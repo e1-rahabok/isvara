@@ -55,11 +55,11 @@ Source: the author, 2026-11-29 ("I worry about spam."); the author, 2026-11-30 (
 - Given the email address iwan.ang@gmail.com, the author's public email, set as a setting of the deployment, and the LinkedIn profile https://www.linkedin.com/in/e1ang/ (the author's profile, already in the team page)
 - When a page is built
 - Then no page's HTML, sitemap, `llms.txt` or MCP answer holds the email address, whole or as a `mailto:` link
-- And the browser puts the address together only when the visitor clicks an email button
+- And the address is in no HTML the server sends; the page's script may hold it and opens the `mailto:` link only when the visitor clicks an email button (a collector that runs scripts is outside the reason above)
 - And the site's source holds the address only as that setting's value, so it can be replaced by changing one setting when spam grows
 
 Test scenarios:
-- T-WRITE-004a (anywhere, page test on a build with a fixture address): the built HTML of every page in the sitemap, `llms.txt` and `robots.txt` holds neither the fixture address nor `mailto:`; clicking the email button on `/team` opens a `mailto:` link with the fixture address.
+- T-WRITE-004a (anywhere, page test on a build with a fixture address): the built HTML of every page in the sitemap, `llms.txt` and `robots.txt` holds neither the fixture address nor `mailto:`; the answers of the MCP server's `isvara://index` resource, its tool list and its `ops_score` tool hold neither either (no model call); clicking the email button on `/team` opens a `mailto:` link with the fixture address.
 
 ### R-WRITE-005 Credit is given on request, and a reader's question reaches the site only as reviewed knowledge
 
