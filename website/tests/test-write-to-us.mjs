@@ -3,7 +3,7 @@
 //  001a: no page of the sitemap holds a form or a file input, but those of the pages that need them (Ask, search, practice, tools).
 //  002a: /team#write-to-us shows the six kinds, both buttons and both sentences word for word; the footer's "Write to us" opens it.
 //  003a: "Report a mistake" on a page of the Book builds a mailto: link with the title and the address of the page.
-//  004a: no page of the sitemap, llms.txt or robots.txt holds the address or `mailto:`; a click on the email button builds the link.
+//  004a: no page of the sitemap, llms.txt, robots.txt or MCP answer without a model holds the address or `mailto:`; a click on the email button builds the link.
 import { chromium } from 'playwright-core'
 const base = process.env.BASE_URL
 if (!base) { console.error('test-write-to-us: set BASE_URL'); process.exit(2) }
@@ -24,6 +24,21 @@ for (const { p, status, body } of pages) {
   expect(!body.includes(FIXTURE) && !/mailto:/i.test(body), `004a: ${p} holds the address or a mailto: link`)
 }
 for (const f of ['/llms.txt', '/robots.txt']) { const { body } = await text(f); expect(!body.includes(FIXTURE) && !/mailto:/i.test(body), `004a: ${f} holds the address or a mailto: link`) }
+
+// 004a, MCP: the answers that need no model (the tool list, the index resource, ops_score) hold neither the address nor `mailto:`.
+{
+  const { Client } = await import('@modelcontextprotocol/sdk/client/index.js')
+  const { StreamableHTTPClientTransport } = await import('@modelcontextprotocol/sdk/client/streamableHttp.js')
+  const client = new Client({ name: 'write-to-us-test', version: '1.0.0' })
+  await client.connect(new StreamableHTTPClientTransport(new URL(base + '/api/mcp')))
+  const answers = {
+    'the tool list': JSON.stringify(await client.listTools()),
+    'isvara://index': JSON.stringify(await client.readResource({ uri: 'isvara://index' })),
+    'ops_score': JSON.stringify(await client.callTool({ name: 'ops_score', arguments: { metric: 'disk_latency', value: 40 } })),
+  }
+  for (const [name, body] of Object.entries(answers)) expect(body.length > 20 && !body.includes(FIXTURE) && !/mailto:/i.test(body), `004a: the MCP answer ${name} is empty or holds the address or a mailto: link`)
+  await client.close()
+}
 
 const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH, args: ['--no-sandbox'] })
 const ctx = await browser.newContext()
