@@ -17,6 +17,7 @@ import { ReaderActions } from '@/user-interface/screens/ReaderActions';
 import { HashResolver } from '@/user-interface/reader/HashResolver';
 import { ChapterNav } from '@/user-interface/reader/ChapterNav';
 import { ReaderLightbox } from '@/user-interface/reader/Lightbox';
+import { WriteButtons } from '@/user-interface/learn/WriteButtons';
 import { ReaderOutline } from '@/user-interface/reader/Outline';
 import { ReaderSelectToAsk } from '@/user-interface/reader/SelectToAsk';
 import { ReaderSession } from '@/user-interface/reader/ReaderSession';
@@ -259,6 +260,9 @@ export default async function Page({ params }: { params: Promise<{ slug: string;
           <span>/</span>
           <span style={{ color: 'var(--ink)' }}>{pg.title}</span>
         </div>
+        <p data-report-mistake style={{ margin: '8px 0 0', fontFamily: MONO, fontSize: '12.5px', color: 'var(--mute)' }}>
+          <WriteButtons subject={`Correction: ${pg.title}`} section={`${label(book)}, ${pg.title}`} label="Report a mistake" quiet />
+        </p>
         <CourseTrail uses={uses} lessons={courseLessons} />
         {uses.length > 0 && (
           <p data-courses style={{ margin: '8px 0 0', fontFamily: MONO, fontSize: '12.5px', color: 'var(--mute)' }}>

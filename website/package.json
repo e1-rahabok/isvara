@@ -33,6 +33,7 @@
     "check:drawings": "node tests/check-drawings.mjs",
     "check:diagram-facts": "node tests/check-diagram-facts.mjs",
     "test:diagrams": "node tests/test-diagrams.mjs",
+    "test:write-to-us": "node tests/test-write-to-us.mjs",
     "test:protection": "node tests/test-protection.mjs",
     "check:bot-check": "node tests/check-bot-check.mjs",
     "test:protection-burst": "node tests/protection-burst.mjs",
