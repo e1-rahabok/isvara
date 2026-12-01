@@ -1,6 +1,6 @@
 # Requirements: writing to isvara.io
 
-How a visitor writes to isvara.io, and how each part is tested. Every way to write is an email or a LinkedIn message; the site has no form for it, stores nothing a visitor writes and needs no queue. Written from DESIGN-11 in the workspace's [system design](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/design/system.md). Every requirement here belongs to milestone M5 in the workspace's [ROADMAP.md](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/ROADMAP.md). IDs are explained in the [glossary](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/glossary.md); tests named "page test" are Playwright tests in `tests/`, to write.
+How a visitor writes to isvara.io, and how each part is tested. Every way to write is an email or a LinkedIn message; the site has no form for it, stores nothing a visitor writes and needs no queue. Written from DESIGN-11 in the workspace's [system design](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/design/system.md). R-WRITE-001 to R-WRITE-004 belong to milestone M5, and R-WRITE-005 to milestone M7 (it needs the What's New page of R-SITE-003), in the workspace's [ROADMAP.md](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/ROADMAP.md). IDs are explained in the [glossary](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/glossary.md); tests named "page test" are Playwright tests in `tests/`, to write.
 
 ### R-WRITE-001 Every message reaches the author by email or LinkedIn
 
