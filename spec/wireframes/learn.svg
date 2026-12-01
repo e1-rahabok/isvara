@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="563" viewBox="0 0 1000 563" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">
+<rect width="1000" height="563" fill="#ffffff"/>
+<text x="20" y="26" font-size="15" font-weight="bold" fill="#222">The Book: the framework and three starts</text>
+<text x="20" y="44" font-size="11.5" fill="#555">/learn · desktop, 1,440 px wide</text>
+<text x="980" y="26" font-size="11" fill="#555" text-anchor="end">Dashed: shown only in the case it names</text>
+<text x="980" y="44" font-size="11" fill="#555" text-anchor="end">Darker: something the visitor uses</text>
+<rect x="20" y="60" width="960" height="466.66666666666663" rx="8" fill="#fafafa" stroke="#333" stroke-width="1.5"/>
+<rect x="20.0" y="60.0" width="960.0" height="42.7" rx="5" fill="#e6e6e6" stroke="#8a8a8a" stroke-width="1.2"/>
+<text x="28.0" y="77.0" font-size="12" font-weight="bold" fill="#222">Header</text>
+<text x="28.0" y="92.0" font-size="10.5" fill="#333">isvara · Read · Ask · Applications · Practice · Tools · How it's built · Download · About us · Search ⌘K · theme</text>
+<rect x="100.0" y="124.0" width="800.0" height="40.0" rx="5" fill="#f3f3f3" stroke="#8a8a8a" stroke-width="1.2"/>
+<text x="108.0" y="141.0" font-size="12" font-weight="bold" fill="#222">Title and trail</text>
+<text x="108.0" y="156.0" font-size="10.5" fill="#333">The Book · in its order, the SP5 framework, or from three starts that branch into each other</text>
+<rect x="100.0" y="180.0" width="188.0" height="200.0" rx="5" fill="#f3f3f3" stroke="#8a8a8a" stroke-width="1.2"/>
+<text x="108.0" y="197.0" font-size="12" font-weight="bold" fill="#222">The SP5 framework, in order</text>
+<text x="108.0" y="212.0" font-size="10.5" fill="#333">Executive Summary</text>
+<text x="108.0" y="227.0" font-size="10.5" fill="#333">Strategy, SLA, SP5 framework</text>
+<text x="108.0" y="242.0" font-size="10.5" fill="#333">Value management</text>
+<text x="108.0" y="257.0" font-size="10.5" fill="#333">Proactive operations, roles</text>
+<text x="108.0" y="272.0" font-size="10.5" fill="#333">SDDC vs IaaS, Epilogue</text>
+<rect x="304.0" y="180.0" width="188.0" height="200.0" rx="5" fill="#f3f3f3" stroke="#8a8a8a" stroke-width="1.2"/>
+<text x="312.0" y="197.0" font-size="12" font-weight="bold" fill="#222">Start from an object</text>
+<text x="312.0" y="212.0" font-size="10.5" fill="#333">Guest OS</text>
+<text x="312.0" y="227.0" font-size="10.5" fill="#333">VM</text>
+<text x="312.0" y="242.0" font-size="10.5" fill="#333">ESXi</text>
+<text x="312.0" y="257.0" font-size="10.5" fill="#333">Cluster</text>
+<text x="312.0" y="272.0" font-size="10.5" fill="#333">Datastore</text>
+<rect x="508.0" y="180.0" width="188.0" height="200.0" rx="5" fill="#f3f3f3" stroke="#8a8a8a" stroke-width="1.2"/>
+<text x="516.0" y="197.0" font-size="12" font-weight="bold" fill="#222">Start from a technology</text>
+<text x="516.0" y="212.0" font-size="10.5" fill="#333">CPU</text>
+<text x="516.0" y="227.0" font-size="10.5" fill="#333">Memory</text>
+<text x="516.0" y="242.0" font-size="10.5" fill="#333">Storage</text>
+<text x="516.0" y="257.0" font-size="10.5" fill="#333">Network</text>
+<rect x="712.0" y="180.0" width="188.0" height="200.0" rx="5" fill="#f3f3f3" stroke="#8a8a8a" stroke-width="1.2"/>
+<text x="720.0" y="197.0" font-size="12" font-weight="bold" fill="#222">Start from an operation</text>
+<text x="720.0" y="212.0" font-size="10.5" fill="#333">Performance</text>
+<text x="720.0" y="227.0" font-size="10.5" fill="#333">Capacity</text>
+<text x="720.0" y="242.0" font-size="10.5" fill="#333">Availability</text>
+<text x="720.0" y="257.0" font-size="10.5" fill="#333">Configuration</text>
+<rect x="100.0" y="396.0" width="800.0" height="40.0" rx="5" fill="#f3f3f3" stroke="#8a8a8a" stroke-width="1.2"/>
+<text x="108.0" y="413.0" font-size="12" font-weight="bold" fill="#222">Read first, and the tools</text>
+<text x="108.0" y="428.0" font-size="10.5" fill="#333">The World of Metrics · VM, it is not what you think  ·  Dashboards · Reports · Logs · esxtop</text>
+<rect x="100.0" y="452.0" width="800.0" height="50.7" rx="5" fill="#f3f3f3" stroke="#8a8a8a" stroke-width="1.2"/>
+<text x="108.0" y="469.0" font-size="12" font-weight="bold" fill="#222">One book</text>
+<text x="108.0" y="484.0" font-size="10.5" fill="#333">Every route opens the same pages; each page links to the pages it names</text>
+<text x="108.0" y="499.0" font-size="10.5" fill="#333">In the Book's own order: Executive Summary, Parts 1 to 4, then the technical notes</text>
+<text x="20" y="549" font-size="10.5" fill="#777">Drawn by website/scripts/draw-wireframes.mjs; the same parts are listed as text under the image.</text>
+</svg>

@@ -1,0 +1,46 @@
+name: lighthouse
+
+# R-PERF-001 (T-PERF-001a): three pages of the preview inside the Core Web Vitals limits, on Lighthouse's mobile profile, three runs each,
+# the median judged by website/tests/lighthouse-assert.mjs. The reports are kept as files of the run. The Ask page joins in M5, the home page in M7.
+on:
+  deployment_status:
+
+permissions:
+  contents: read
+
+jobs:
+  lighthouse:
+    # A Vercel preview that is ready; the production deployment of isvara.io is not walked here.
+    if: github.event.deployment_status.state == 'success' && github.event.deployment.environment != 'Production'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    defaults:
+      run:
+        working-directory: website
+    env:
+      PREVIEW: ${{ github.event.deployment_status.environment_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.deployment.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Three runs of each page
+        run: |
+          mkdir -p ../lighthouse-reports
+          for page in "read-part-3-cpu:/read/part-3/cpu" "learn-cpu:/learn/cpu" "learn:/learn"; do
+            name="${page%%:*}"; path="${page#*:}"
+            for n in 1 2 3; do
+              npx --yes lighthouse@12.2.1 "${PREVIEW%/}${path}" --only-categories=performance --output=json \
+                --output-path="../lighthouse-reports/${name}-${n}.json" --quiet \
+                --chrome-flags="--headless=new --no-sandbox"
+            done
+          done
+      - name: The medians are inside the limits
+        run: node tests/lighthouse-assert.mjs ../lighthouse-reports
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lighthouse-reports
+          path: lighthouse-reports

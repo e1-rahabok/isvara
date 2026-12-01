@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="696" viewBox="0 0 1000 696" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">
+<rect width="1000" height="696" fill="#ffffff"/>
+<text x="20" y="26" font-size="15" font-weight="bold" fill="#222">For leaders</text>
+<text x="20" y="44" font-size="11.5" fill="#555">/leaders · desktop, 1,440 px wide</text>
+<text x="980" y="26" font-size="11" fill="#555" text-anchor="end">Dashed: shown only in the case it names</text>
+<text x="980" y="44" font-size="11" fill="#555" text-anchor="end">Darker: something the visitor uses</text>
+<rect x="20" y="60" width="960" height="600" rx="8" fill="#fafafa" stroke="#333" stroke-width="1.5"/>
+<rect x="20.0" y="60.0" width="960.0" height="42.7" rx="5" fill="#e6e6e6" stroke="#8a8a8a" stroke-width="1.2"/>
+<text x="28.0" y="77.0" font-size="12" font-weight="bold" fill="#222">Header</text>
+<text x="28.0" y="92.0" font-size="10.5" fill="#333">isvara · Read · Ask · Applications · Practice · Tools · How it's built · Download · About us · Search ⌘K · theme</text>
+<rect x="100.0" y="116.0" width="800.0" height="53.3" rx="5" fill="#f3f3f3" stroke="#8a8a8a" stroke-width="1.2"/>
+<text x="108.0" y="133.0" font-size="12" font-weight="bold" fill="#222">The answer</text>
+<text x="108.0" y="148.0" font-size="10.5" fill="#333">From reactive to proactive, from alert-driven to insight-driven</text>
+<text x="108.0" y="163.0" font-size="10.5" fill="#333">The author's SP5 corrections, on one page</text>
+<rect x="100.0" y="180.0" width="528.0" height="373.3" rx="5" fill="#f3f3f3" stroke="#8a8a8a" stroke-width="1.2"/>
+<text x="108.0" y="197.0" font-size="12" font-weight="bold" fill="#222">The corrections, one row each</text>
+<text x="108.0" y="212.0" font-size="10.5" fill="#333">The mistake, struck through (a method shows none)</text>
+<text x="108.0" y="227.0" font-size="10.5" fill="#333">The author's line, word for word</text>
+<text x="108.0" y="242.0" font-size="10.5" fill="#333">Read it in the Book →</text>
+<text x="108.0" y="257.0" font-size="10.5" fill="#333">… eleven rows, the SLA first</text>
+<rect x="644.0" y="180.0" width="256.0" height="133.3" rx="5" fill="#dcdcdc" stroke="#5c5c5c" stroke-width="1.2"/>
+<text x="652.0" y="197.0" font-size="12" font-weight="bold" fill="#222">To take away</text>
+<text x="652.0" y="212.0" font-size="10.5" fill="#333">Print this page</text>
+<text x="652.0" y="227.0" font-size="10.5" fill="#333">Send to my team: copy the link</text>
+<text x="652.0" y="242.0" font-size="10.5" fill="#333">Write to us</text>
+<rect x="644.0" y="324.0" width="256.0" height="229.3" rx="5" fill="#f3f3f3" stroke="#8a8a8a" stroke-width="1.2"/>
+<text x="652.0" y="341.0" font-size="12" font-weight="bold" fill="#222">Who stands behind it</text>
+<text x="652.0" y="356.0" font-size="10.5" fill="#333">Operationalize Your World: a framework,</text>
+<text x="652.0" y="371.0" font-size="10.5" fill="#333">workshops and a curriculum for VCF</text>
+<text x="652.0" y="386.0" font-size="10.5" fill="#333">The author's books</text>
+<text x="652.0" y="401.0" font-size="10.5" fill="#333">Not an official Broadcom publication</text>
+<rect x="100.0" y="564.0" width="800.0" height="64.0" rx="5" fill="#f3f3f3" stroke="#8a8a8a" stroke-width="1.2"/>
+<text x="108.0" y="581.0" font-size="12" font-weight="bold" fill="#222">Next</text>
+<text x="108.0" y="596.0" font-size="10.5" fill="#333">This week's quote · The SP5 framework, in order · Ask Agent E2</text>
+<text x="20" y="682" font-size="10.5" fill="#777">Drawn by website/scripts/draw-wireframes.mjs; the same parts are listed as text under the image.</text>
+</svg>

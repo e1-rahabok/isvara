@@ -1,0 +1,75 @@
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { isIndexed } from './site-logic/common/deployment.mjs';
+import { bookMoveRedirects, guideRedirects } from './site-logic/book-reading/oldAddresses.mjs';
+
+// /learn is built when a page.tsx for it exists under app/, in a route group or not.
+const learnBuilt = ['app', ...readdirSync('app').filter((d) => /^\(.*\)$/.test(d)).map((d) => `app/${d}`)].some((d) =>
+  existsSync(`${d}/learn/page.tsx`),
+);
+const bookMoves = JSON.parse(readFileSync('book/book-moves.json', 'utf8'));
+
+/** @type {import('next').NextConfig} */
+const nextConfig = {
+  // Ship the books' Markdown with the chat function (it reads book/** at runtime).
+  // NOTE: /api/download/[slug] serves the book PDFs (redirecting to Blob in prod, streaming ./Books
+  // in dev); those large files are intentionally NOT traced into the function (they would blow the
+  // bundle). Works in local dev as-is; in production the PDFs live in Vercel Blob under downloads/.
+  outputFileTracingIncludes: {
+    // These functions read the book Markdown from book/** at runtime.
+    '/api/chat': ['./book/**/*'],
+    '/api/search': ['./book/**/*'],
+    '/api/download/capacity-planning-stage': ['./book/notes/*.xlsx'],
+    '/api/[transport]': ['./book/**/*'], // the MCP server (ask_isvara + book resources)
+  },
+  // The Signal redesign was previewed under /prototype before it became the site. Links shared
+  // from that preview land on the same screen at its real URL.
+  // The hosted copy of Your own vCenter is a folder of static files in public/ (R-VCENTER-013). A directory
+  // address does not open its index.html by itself, so the address answers with it, with or without a slash.
+  async rewrites() {
+    return [
+      { source: '/applications/your-own-vcenter', destination: '/applications/your-own-vcenter/index.html' },
+    ];
+  },
+  async redirects() {
+    return [
+      { source: '/prototype', destination: '/', permanent: true },
+      { source: '/prototype/:path*', destination: '/:path*', permanent: true },
+      // The guide map was its own page; it is now the top of the Guide page, then /learn (R-CONTENT-015).
+      ...guideRedirects({ learnBuilt }),
+      // An address of an earlier edition of the Book leads to the page that holds the text now.
+      ...bookMoveRedirects(bookMoves),
+      // The health check was at /estate (R-REPO-010). A browser keeps the #live= fragment of an
+      // MCP link across the redirect, so links that health_check handed out still open their report.
+      { source: '/estate', destination: '/health-check', permanent: true },
+    ];
+  },
+  async headers() {
+    return [
+      // Security headers on every response. Only the site may frame its pages (it frames its own
+      // Fleet Console at /fleet); no content sniffing; referrers stop at the origin cross-site; and the
+      // browser features the site never uses are switched off. Scripts and styles are deliberately
+      // not restricted: the design is inline-styled throughout.
+      {
+        source: '/:path*',
+        headers: [
+          { key: 'Content-Security-Policy', value: "frame-ancestors 'self'; base-uri 'self'; object-src 'none'; form-action 'self'" },
+          { key: 'X-Frame-Options', value: 'SAMEORIGIN' },
+          { key: 'X-Content-Type-Options', value: 'nosniff' },
+          { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
+          { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()' },
+        ],
+      },
+      // Non-fingerprinted static assets in public/ default to max-age=0,must-revalidate (a 304
+      // round-trip on every repeat visit). The partner logos are effectively immutable, so cache them
+      // hard; rename the file if one ever changes content.
+      {
+        source: '/partner-logos/:file*',
+        headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }],
+      },
+      // Only isvara.io itself is indexed (R-DEPLOY-002): every other deployment says so on every
+      // response, so a page found through a link is still left out of search results.
+      ...(isIndexed() ? [] : [{ source: '/:path*', headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }] }]),
+    ];
+  },
+};
+export default nextConfig;

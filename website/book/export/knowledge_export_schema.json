@@ -1,0 +1,135 @@
+{
+  "title": "Knowledge export of Agent E2 for isvara.io (contract C4)",
+  "description": "What project/tools/knowledge_export.py of agent-e2 writes and what isvara.io's build reads. Both sides check against this file (R-EXPORT-001). A field a record holds and this file does not name fails the check. The keywords are the subset that contract-checks/knowledge_export.py and isvara's website/scripts/lib/export-schema.mjs both read: type, enum, pattern, minLength, minItems, required, properties, additionalProperties, items, anyOf, $ref.",
+  "schema_version": 1,
+  "files": {
+    "manifest.json": "manifest",
+    "ai-knowledge/records.json": "aiRecords",
+    "ai-knowledge/catalog.json": "catalog",
+    "ai-knowledge/glossary.json": "glossary",
+    "ai-knowledge/user-terms.json": "userTerms",
+    "human-knowledge/records.json": "humanRecords"
+  },
+  "$defs": {
+    "date": {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"},
+    "fingerprint": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "stringList": {"type": "array", "items": {"type": "string"}},
+    "manifest": {
+      "type": "object",
+      "required": ["schema_version", "commit", "ai_knowledge_records", "human_knowledge_records"],
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {"type": "integer", "enum": [1]},
+        "commit": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+        "ai_knowledge_records": {"type": "integer"},
+        "human_knowledge_records": {"type": "integer"}
+      }
+    },
+    "image": {
+      "type": "object",
+      "required": ["path"],
+      "additionalProperties": false,
+      "properties": {
+        "path": {"type": "string", "minLength": 1},
+        "product": {"$ref": "#/$defs/stringList"},
+        "object": {"$ref": "#/$defs/stringList"},
+        "metric": {"$ref": "#/$defs/stringList"},
+        "image_type": {"$ref": "#/$defs/stringList"}
+      }
+    },
+    "catalogRowCited": {
+      "type": "object",
+      "required": ["catalog", "section", "row"],
+      "additionalProperties": false,
+      "properties": {
+        "catalog": {"type": "string", "minLength": 1},
+        "section": {"type": "string", "minLength": 1},
+        "row": {"type": "object"}
+      }
+    },
+    "aiRecord": {
+      "type": "object",
+      "required": ["id", "title", "sections", "misconceptions", "retriever_guide", "technology", "pillar", "product", "object", "layer", "metric_class", "related", "internal_derive", "images", "source_path", "catalog_rows", "fingerprint", "changed"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {"type": "string", "minLength": 1},
+        "title": {"type": "string"},
+        "sections": {"type": "array", "items": {"type": "object", "required": ["heading", "text"], "additionalProperties": false, "properties": {"heading": {"type": "string"}, "text": {"type": "string"}}}},
+        "misconceptions": {"type": "string"},
+        "retriever_guide": {"$ref": "#/$defs/stringList"},
+        "technology": {"$ref": "#/$defs/stringList"},
+        "pillar": {"$ref": "#/$defs/stringList"},
+        "product": {"$ref": "#/$defs/stringList"},
+        "object": {"$ref": "#/$defs/stringList"},
+        "layer": {"$ref": "#/$defs/stringList"},
+        "metric_class": {"$ref": "#/$defs/stringList"},
+        "related": {"$ref": "#/$defs/stringList"},
+        "internal_derive": {"$ref": "#/$defs/stringList"},
+        "images": {"type": "array", "items": {"$ref": "#/$defs/image"}},
+        "source_path": {"type": "string"},
+        "catalog_rows": {"type": "array", "items": {"$ref": "#/$defs/catalogRowCited"}},
+        "fingerprint": {"$ref": "#/$defs/fingerprint"},
+        "changed": {"$ref": "#/$defs/date"}
+      }
+    },
+    "aiRecords": {
+      "type": "object",
+      "required": ["records"],
+      "additionalProperties": false,
+      "properties": {"records": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/aiRecord"}}}
+    },
+    "catalog": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["id", "title", "sections"],
+        "additionalProperties": false,
+        "properties": {
+          "id": {"type": "string"},
+          "title": {"type": "string"},
+          "sections": {"type": "object", "additionalProperties": {"type": "array", "items": {"type": "object"}}}
+        }
+      }
+    },
+    "glossaryEntry": {
+      "type": "object",
+      "required": ["term", "meaning", "area", "also", "confusable", "file", "label", "invites", "better"],
+      "additionalProperties": false,
+      "properties": {
+        "term": {"type": "string", "minLength": 1},
+        "meaning": {"type": "string"},
+        "area": {"type": "string"},
+        "also": {"$ref": "#/$defs/stringList"},
+        "confusable": {"anyOf": [{"type": "null"}, {"type": "object", "required": ["term", "difference"], "additionalProperties": false, "properties": {"term": {"type": "string"}, "difference": {"type": "string"}}}]},
+        "file": {"type": "string"},
+        "label": {"type": "string"},
+        "invites": {"type": "string"},
+        "better": {"anyOf": [{"type": "null"}, {"type": "object", "required": ["name", "model"], "additionalProperties": false, "properties": {"name": {"type": "string"}, "model": {"type": "string"}}}]}
+      }
+    },
+    "glossary": {
+      "type": "object",
+      "required": ["entries"],
+      "additionalProperties": false,
+      "properties": {"entries": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/glossaryEntry"}}}
+    },
+    "userTerms": {
+      "type": "object",
+      "required": ["rows"],
+      "additionalProperties": false,
+      "properties": {"rows": {"type": "array", "minItems": 1, "items": {"type": "object", "required": ["id", "match", "means"], "properties": {"id": {"type": "string"}, "match": {"type": "array", "items": {"type": "string"}}, "means": {"type": "string"}, "files": {"type": "array", "items": {"type": "string"}}}}}}
+    },
+    "humanRecord": {
+      "type": "object",
+      "required": ["name", "fingerprint", "changed"],
+      "additionalProperties": false,
+      "properties": {"name": {"type": "string", "minLength": 1}, "fingerprint": {"$ref": "#/$defs/fingerprint"}, "changed": {"$ref": "#/$defs/date"}}
+    },
+    "humanRecords": {
+      "type": "object",
+      "required": ["records"],
+      "additionalProperties": false,
+      "properties": {"records": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/humanRecord"}}}
+    }
+  }
+}

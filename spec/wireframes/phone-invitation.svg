@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="771" viewBox="0 0 560 771" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">
+<rect width="560" height="771" fill="#ffffff"/>
+<text x="20" y="26" font-size="15" font-weight="bold" fill="#222">A desktop page opened on a phone</text>
+<text x="20" y="44" font-size="11.5" fill="#555">/tools/capacity-planner · phone, 390 px wide</text>
+<text x="540" y="26" font-size="11" fill="#555" text-anchor="end">Dashed: shown only in the case it names</text>
+<text x="540" y="44" font-size="11" fill="#555" text-anchor="end">Darker: something the visitor uses</text>
+<rect x="20" y="60" width="312" height="675.2" rx="8" fill="#fafafa" stroke="#333" stroke-width="1.5"/>
+<rect x="20.0" y="60.0" width="312.0" height="44.8" rx="5" fill="#e6e6e6" stroke="#8a8a8a" stroke-width="1.2"/>
+<text x="28.0" y="77.0" font-size="12" font-weight="bold" fill="#222">Header</text>
+<text x="28.0" y="92.0" font-size="10.5" fill="#333">isvara · Search · Menu</text>
+<rect x="32.8" y="120.8" width="286.4" height="88.0" rx="5" fill="#f3f3f3" stroke="#8a8a8a" stroke-width="1.2"/>
+<text x="40.8" y="137.8" font-size="12" font-weight="bold" fill="#222">What the page does</text>
+<text x="40.8" y="152.8" font-size="10.5" fill="#333">The capacity planner is built</text>
+<text x="40.8" y="167.8" font-size="10.5" fill="#333">for a desktop screen. It sizes</text>
+<text x="40.8" y="182.8" font-size="10.5" fill="#333">a cluster and cites each number.</text>
+<rect x="32.8" y="221.6" width="286.4" height="176.0" rx="5" fill="#f3f3f3" stroke="#8a8a8a" stroke-width="1.2"/>
+<text x="40.8" y="238.6" font-size="12" font-weight="bold" fill="#222">Screenshot of the tool</text>
+<rect x="32.8" y="410.4" width="138.4" height="44.8" rx="5" fill="#dcdcdc" stroke="#5c5c5c" stroke-width="1.2"/>
+<text x="40.8" y="427.4" font-size="12" font-weight="bold" fill="#222">Copy link</text>
+<rect x="180.8" y="410.4" width="138.4" height="44.8" rx="5" fill="#dcdcdc" stroke="#5c5c5c" stroke-width="1.2"/>
+<text x="188.8" y="427.4" font-size="12" font-weight="bold" fill="#222">Share</text>
+<rect x="32.8" y="468.0" width="286.4" height="96.0" rx="5" fill="#f3f3f3" stroke="#8a8a8a" stroke-width="1.2"/>
+<text x="40.8" y="485.0" font-size="12" font-weight="bold" fill="#222">On this phone</text>
+<text x="40.8" y="500.0" font-size="10.5" fill="#333">Read the Book · Ask</text>
+<text x="40.8" y="515.0" font-size="10.5" fill="#333">Today's question</text>
+<text x="20" y="757" font-size="10.5" fill="#777">Drawn by website/scripts/draw-wireframes.mjs; the same parts are listed as text under the image.</text>
+</svg>

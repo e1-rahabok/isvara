@@ -1,0 +1,163 @@
+[
+ {
+  "kind": "note",
+  "id": "vmware-vsphere-numa-architecture-and-sizing-guide",
+  "file": "book/notes/vmware_vsphere_numa_architecture_and_sizing_guide.md",
+  "deepens": [
+   {
+    "book": "part-3",
+    "page": "cpu",
+    "heading": "CPU vs vCPU"
+   }
+  ]
+ },
+ {
+  "kind": "note",
+  "id": "vm-cpu-sizing-best-practices",
+  "file": "book/notes/vm_cpu_sizing_best_practices.md",
+  "deepens": [
+   {
+    "book": "part-3",
+    "page": "consumer-objects",
+    "heading": "Guest OS Sizing"
+   },
+   {
+    "book": "part-1",
+    "page": "capacity-management",
+    "heading": "Rightsizing"
+   }
+  ]
+ },
+ {
+  "kind": "note",
+  "id": "hypervisor-memory-management-manual",
+  "file": "book/notes/hypervisor_memory_management_manual.md",
+  "deepens": [
+   {
+    "book": "part-3",
+    "page": "memory",
+    "heading": "The 4 Layers"
+   },
+   {
+    "book": "part-3",
+    "page": "memory",
+    "heading": "Consumption Metrics",
+    "under": "VM"
+   }
+  ]
+ },
+ {
+  "kind": "note",
+  "id": "vmware-esxi-memory-architecture",
+  "file": "book/notes/vmware_esxi_memory_architecture.md",
+  "deepens": [
+   {
+    "book": "part-3",
+    "page": "memory",
+    "heading": "“Contention” Metrics",
+    "under": "VM"
+   }
+  ]
+ },
+ {
+  "kind": "note",
+  "id": "esxi-memory-reclamation-manual",
+  "file": "book/notes/esxi_memory_reclamation_manual.md",
+  "deepens": [
+   {
+    "book": "part-3",
+    "page": "memory",
+    "heading": "“Contention” Metrics",
+    "under": "ESXi"
+   }
+  ]
+ },
+ {
+  "kind": "note",
+  "id": "vmware-esxi-disk-queue-architecture-i-o-data-path",
+  "file": "book/notes/vmware_esxi_disk_queue_architecture_i_o_data_path.md",
+  "deepens": [
+   {
+    "book": "part-3",
+    "page": "storage",
+    "heading": "ESXi Layer"
+   },
+   {
+    "book": "part-3",
+    "page": "storage",
+    "heading": "Disk or Device"
+   },
+   {
+    "book": "part-3",
+    "page": "esxtop",
+    "heading": "Storage"
+   }
+  ]
+ },
+ {
+  "kind": "note",
+  "id": "windows-disk-queue-architecture-i-o-data-path",
+  "file": "book/notes/windows_disk_queue_architecture_i_o_data_path.md",
+  "deepens": [
+   {
+    "book": "part-3",
+    "page": "ms-windows",
+    "heading": "Disk Queue"
+   }
+  ]
+ },
+ {
+  "kind": "note",
+  "id": "linux-disk-queue-architecture-i-o-data-path",
+  "file": "book/notes/linux_disk_queue_architecture_i_o_data_path.md",
+  "deepens": []
+ },
+ {
+  "kind": "note",
+  "id": "vcf-operations-9-1-1-capacity-engine-technical-manual",
+  "file": "book/notes/vcf_operations_9_1_1_capacity_engine_technical_manual.md",
+  "deepens": [
+   {
+    "book": "part-3",
+    "page": "capacity",
+    "heading": "Key Metrics"
+   },
+   {
+    "book": "part-1",
+    "page": "capacity-management",
+    "heading": "Capacity Model"
+   }
+  ]
+ },
+ {
+  "kind": "note",
+  "id": "alert-close-cycle-design-best-practices",
+  "file": "book/notes/alert_close_cycle_design_best_practices.md",
+  "deepens": [
+   {
+    "book": "part-2",
+    "page": "proactive-operations",
+    "heading": "Alerts Planning"
+   }
+  ]
+ },
+ {
+  "kind": "download",
+  "id": "capacity-planning-stage",
+  "file": "book/notes/Capacity Planning Stage.xlsx",
+  "title": "Capacity Planning Stage (spreadsheet)",
+  "href": "/api/download/capacity-planning-stage",
+  "deepens": [
+   {
+    "book": "part-1",
+    "page": "capacity-management",
+    "heading": "Stages"
+   },
+   {
+    "book": "part-1",
+    "page": "capacity-management",
+    "heading": "4 Dimensions of Capacity"
+   }
+  ]
+ }
+]

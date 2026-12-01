@@ -1,0 +1,182 @@
+{
+ "exec-summary/introduction": {
+  "hash": "fb8238e72f64e4fbe89104e5d2ab85c16f8b2176e95459ea59cbe5e7404673ae",
+  "changed": "2026-12-01"
+ },
+ "exec-summary/next-steps": {
+  "hash": "0ca254320fea8f48ca4b848847e7eb803d304b3ad9b3c06478acbe9dd8fb5821",
+  "changed": "2026-12-01"
+ },
+ "exec-summary/operations-management": {
+  "hash": "fcd80cd6bc4d8e35aa5d2f721cb68efb7c26cb25d4309a83a89dde45c3b9f8e2",
+  "changed": "2026-12-01"
+ },
+ "exec-summary/service-level-agreements": {
+  "hash": "af9a7df0651de1c602164468d440e5baafc469ab7c9bcb3b29b4cd48ce53b496",
+  "changed": "2026-12-01"
+ },
+ "exec-summary/what-does-good-look-like": {
+  "hash": "441968ab4a03ead4095ca26375afb132ed41fc479c063b76fe754db89d28f75e",
+  "changed": "2026-12-01"
+ },
+ "part-1/capacity-management": {
+  "hash": "35dfecd5cd75673331067a87bbb27eb2c531f77a5dbcdcae3c26eec8fea9d414",
+  "changed": "2026-12-01"
+ },
+ "part-1/configuration-management": {
+  "hash": "cf497bbcefc26ee9908e70e6da4502037d66338bb5682d9f4c5b82e376d9ca12",
+  "changed": "2026-12-01"
+ },
+ "part-1/part-1": {
+  "hash": "669408dd076d16d800db794ed9703ca00563e340608d193d0557c294c3f68080",
+  "changed": "2026-12-01"
+ },
+ "part-1/performance--capacity": {
+  "hash": "f34f1835760e6b5f82dbfad9f14e84d388c6d48d95f950270f6028e67abd8d43",
+  "changed": "2026-12-01"
+ },
+ "part-1/performance-management": {
+  "hash": "74566fff3ee35cfd2cf3243b6ea15e9485a5ea3133cf09152413d6419dfd4031",
+  "changed": "2026-12-01"
+ },
+ "part-1/purpose-driven-architecture": {
+  "hash": "c4743dbf2488553969a4476ccec2e48576e794142bb7a3c988f8c43bfb48e653",
+  "changed": "2026-12-01"
+ },
+ "part-1/service-level-agreement": {
+  "hash": "ddb1553f7075a641333a00aaaed9420934ad3ff701765fb39cfbc316b9482006",
+  "changed": "2026-12-01"
+ },
+ "part-1/sp5-framework": {
+  "hash": "73921bc9ca04250e37f8426704f87d04515ea02c60491474494091c9696983b9",
+  "changed": "2026-12-01"
+ },
+ "part-1/sp5-framework-people": {
+  "hash": "007879aacc46259068f3915950ee9d485a57d8a7bde32beefea1d9c5b6d5d959",
+  "changed": "2026-12-01"
+ },
+ "part-1/sp5-framework-pillars": {
+  "hash": "26e2f6a4f06ef580be877c4ffaa2be7d97277fe88f8d2eb77d3807faebdb0468",
+  "changed": "2026-12-01"
+ },
+ "part-1/sp5-framework-process": {
+  "hash": "ad4aec5d7406cda2b196cb60c8f1159235ed243b4821357417ca31e06c2a84e6",
+  "changed": "2026-12-01"
+ },
+ "part-1/value-management": {
+  "hash": "3b969fd94155f63b61d6b44297a70d2c2b587f82ed3da65e5f6ef5a7e370538b",
+  "changed": "2026-12-01"
+ },
+ "part-1/your-private-cloud": {
+  "hash": "fa3f1674e65f744e3eace34a4d6503cd2a0f9288b46d5b75cc0520c0c28ac9e0",
+  "changed": "2026-12-01"
+ },
+ "part-2/availability": {
+  "hash": "cebe46aa7468cebeb63da08dfe4061d4164bd84fad65c23e5e930d4a6a3923db",
+  "changed": "2026-12-01"
+ },
+ "part-2/capacity": {
+  "hash": "9d903ebdd620650c99dc9ca22491e4738650d045c9f4115b0fd5fbeb6e7d28a8",
+  "changed": "2026-12-01"
+ },
+ "part-2/configuration": {
+  "hash": "d8fb36541d8d03809197a086159e33a288d36d58da71c034c6375281e592f0d5",
+  "changed": "2026-12-01"
+ },
+ "part-2/inventory": {
+  "hash": "94bafcc075ed654fde8f6b9fa308d55e94565480c34c90537e040fd2b8c7b0c0",
+  "changed": "2026-12-01"
+ },
+ "part-2/logs-analysis": {
+  "hash": "3b6f431ce48c409a3e5e579a33c612eccb6affc919fb7626e38fce9b2f6092b6",
+  "changed": "2026-12-01"
+ },
+ "part-2/part-2": {
+  "hash": "ff7f15bfb167c8378fa598db7ff28be2b26b1494dfb506966e7d745723e2c66b",
+  "changed": "2026-12-01"
+ },
+ "part-2/performance": {
+  "hash": "906746891f5833a07bbed56a12fa413f3a750b0a2b9f7f7eceaaddc41a5aaf01",
+  "changed": "2026-12-01"
+ },
+ "part-2/proactive-operations": {
+  "hash": "d64370c276b886e1d6cd433768133d43c6f567201cd8303326846b7a81b2e877",
+  "changed": "2026-12-01"
+ },
+ "part-2/reports": {
+  "hash": "8f41093cdedcf53e2fe5aebcce361dc46103c7243c2996de1be610d6dcc84329",
+  "changed": "2026-12-01"
+ },
+ "part-2/role-based-contents": {
+  "hash": "90095faad3f001c097fc78d1758f744ec533af8d0a694224326f85e89ff04e6e",
+  "changed": "2026-12-01"
+ },
+ "part-2/the-art-of-dashboard": {
+  "hash": "c7fa70de6c5aa222098475f1adef85c162aebf8577fa103f25d8978566a4e743",
+  "changed": "2026-12-01"
+ },
+ "part-3/capacity": {
+  "hash": "877632f02b8a5caa0a16c05997cc4db39cce1ce22e5c00928808869c9a737840",
+  "changed": "2026-12-01"
+ },
+ "part-3/consumer-objects": {
+  "hash": "99a32d5d0ee97adec55d3b67ebaed39c01bbc4c735def33e68ccf841bc9eeff2",
+  "changed": "2026-12-01"
+ },
+ "part-3/cpu": {
+  "hash": "b98361053635963f85383174f8180b3d7df6b9c4a5a9a111a9d11c2ce172b57e",
+  "changed": "2026-12-01"
+ },
+ "part-3/esxtop": {
+  "hash": "bed5ee4c6445ab6d7957bc864dc7c80aee514eeee89528f064ecfc58353e81d0",
+  "changed": "2026-12-01"
+ },
+ "part-3/memory": {
+  "hash": "caf7d0d3a3069aab8a2b3f86a7868e443f358d7d2a73692d2b06451ac6efaeec",
+  "changed": "2026-12-01"
+ },
+ "part-3/ms-windows": {
+  "hash": "a53feebaa9179a42f6ff05bb820c75d14bf5e99f72f49bb71587b118f3d5bb24",
+  "changed": "2026-12-01"
+ },
+ "part-3/network": {
+  "hash": "daec138f3fd3daab79c0b0a54623b84a5d0d94826fdd1ad7188f2ba6d19bb1aa",
+  "changed": "2026-12-01"
+ },
+ "part-3/other-metrics": {
+  "hash": "84c4cdc9e95454445f1475ab217bef49aecfc8c5b8ed5772e0bb8b538ce52c53",
+  "changed": "2026-12-01"
+ },
+ "part-3/part-3": {
+  "hash": "de5e1e885f911733f6131f6c6964d567a80aceb032c72ca8851f0e5643af4994",
+  "changed": "2026-12-01"
+ },
+ "part-3/performance": {
+  "hash": "ecf61aa6db734e9b080cc0fe30b5247985fd3b88ee33dc8c17b1e8ab0a1dd6b5",
+  "changed": "2026-12-01"
+ },
+ "part-3/provider-objects": {
+  "hash": "9391c9e62124273883c84f6d2fd6aea3b28675ce17103a8e637946f7bb60fae5",
+  "changed": "2026-12-01"
+ },
+ "part-3/storage": {
+  "hash": "172b8397c34a79d5d9c6e112783436f961e896925c2156d297e4c7b1c6ff6bf3",
+  "changed": "2026-12-01"
+ },
+ "part-3/the-world-of-metrics": {
+  "hash": "7c3fa5fbfb5c69b6dd7017d14d5327119c9dafa5dbf0a0ff51af324946b7cf6f",
+  "changed": "2026-12-01"
+ },
+ "part-4/epilogue": {
+  "hash": "983f5f11c131fed245bba91aa458479d88c132f470c8ab9f3e5683c064481549",
+  "changed": "2026-12-01"
+ },
+ "part-4/part-4": {
+  "hash": "4a1ab83e8bed839b72fe5d48033f90eb914fa2ab6f2911edc0a77c6b0a1eaa57",
+  "changed": "2026-12-01"
+ },
+ "part-4/sddc-vs-iaas": {
+  "hash": "7457d573714b306a60d7976d1f2361790f7a8fa1462ccd2a742df93fc684885b",
+  "changed": "2026-12-01"
+ }
+}

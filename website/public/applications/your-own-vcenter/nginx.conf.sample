@@ -1,0 +1,23 @@
+# Sample nginx server block for Your own vCenter.
+# Copy the built folder (dist/your-own-vcenter/) to /var/www/your-own-vcenter, then adapt the names and certificate paths.
+# The page also works without this file: the headers below only tighten what the browser lets it do.
+server {
+    listen 443 ssl;
+    server_name vcenter-tools.example.internal;
+    ssl_certificate     /etc/nginx/tls/your-own-vcenter.crt;
+    ssl_certificate_key /etc/nginx/tls/your-own-vcenter.key;
+
+    root /var/www/your-own-vcenter;
+    index index.html;
+
+    # Everything the page loads comes from this server. blob: is the spreadsheet parsing worker.
+    # style-src-attr allows the style attributes of the page's own markup; style elements stay limited to this server.
+    add_header Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self'; style-src-attr 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self'; worker-src 'self' blob:; base-uri 'self'; form-action 'none'; frame-ancestors 'self'; object-src 'none'" always;
+    add_header X-Content-Type-Options "nosniff" always;
+    add_header Referrer-Policy "no-referrer" always;
+    add_header X-Frame-Options "SAMEORIGIN" always;
+
+    location / {
+        try_files $uri $uri/ =404;
+    }
+}

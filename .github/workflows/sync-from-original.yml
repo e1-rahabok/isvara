@@ -1,0 +1,43 @@
+name: Sync from the original
+
+# The fork e1-rahabok/isvara takes the commits of agent-isv/isvara, the weekly book refresh among
+# them, so the parallel site and isvara.io show the same books (R-DEPLOY-003 in
+# spec/requirements/deployment.md, DESIGN-29 in the workspace's system design). Weekly, after the
+# refresh, and on demand before a side-by-side comparison. The run merges the original's main into the
+# fork's main; when the two conflict the run fails, so the conflict is seen and resolved in a pull request.
+# The run's own token reaches only this fork, so it can neither read the private original nor push a
+# change to a workflow file: the secret UPSTREAM_SYNC_TOKEN does both (R-DEPLOY-003).
+on:
+  schedule:
+    - cron: '17 9 * * 1' # Mondays 09:17 UTC, three hours after the refresh in the original
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    if: github.repository == 'e1-rahabok/isvara'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check the secret
+        env:
+          TOKEN: ${{ secrets.UPSTREAM_SYNC_TOKEN }}
+        run: |
+          if [ -z "$TOKEN" ]; then echo "::error::Secret UPSTREAM_SYNC_TOKEN is not set (R-DEPLOY-003)"; exit 1; fi
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+          token: ${{ secrets.UPSTREAM_SYNC_TOKEN }}
+      - name: Merge the original's main into this fork's main
+        env:
+          TOKEN: ${{ secrets.UPSTREAM_SYNC_TOKEN }}
+        run: |
+          git config user.name "isvara-sync"
+          git config user.email "isvara-sync@users.noreply.github.com"
+          git remote add original "https://x-access-token:${TOKEN}@github.com/agent-isv/isvara.git"
+          git fetch original main
+          if git merge-base --is-ancestor original/main HEAD; then echo "Already up to date"; exit 0; fi
+          git merge --no-edit original/main
+          git push origin HEAD:main

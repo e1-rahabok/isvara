@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="696" viewBox="0 0 1000 696" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">
+<rect width="1000" height="696" fill="#ffffff"/>
+<text x="20" y="26" font-size="15" font-weight="bold" fill="#222">A page of the Book</text>
+<text x="20" y="44" font-size="11.5" fill="#555">/read/part-3/cpu#architecture · desktop, 1,440 px wide</text>
+<text x="980" y="26" font-size="11" fill="#555" text-anchor="end">Dashed: shown only in the case it names</text>
+<text x="980" y="44" font-size="11" fill="#555" text-anchor="end">Darker: something the visitor uses</text>
+<rect x="20" y="60" width="960" height="600" rx="8" fill="#fafafa" stroke="#333" stroke-width="1.5"/>
+<rect x="20.0" y="60.0" width="960.0" height="42.7" rx="5" fill="#e6e6e6" stroke="#8a8a8a" stroke-width="1.2"/>
+<text x="28.0" y="77.0" font-size="12" font-weight="bold" fill="#222">Header</text>
+<text x="28.0" y="92.0" font-size="10.5" fill="#333">isvara · Read · Ask · Applications · Practice · Tools · How it's built · Download · About us · Search ⌘K · theme</text>
+<rect x="100.0" y="118.7" width="800.0" height="37.3" rx="5" fill="#f3f3f3" stroke="#8a8a8a" stroke-width="1.2"/>
+<text x="108.0" y="135.7" font-size="12" font-weight="bold" fill="#222">Trail and chips</text>
+<text x="108.0" y="150.7" font-size="10.5" fill="#333">The Book / Part 3 Counters / CPU   in these courses: CPU · Performance · VM</text>
+<rect x="100.0" y="166.7" width="528.0" height="60.0" rx="5" fill="#f3f3f3" stroke="#8a8a8a" stroke-width="1.2"/>
+<text x="108.0" y="183.7" font-size="12" font-weight="bold" fill="#222">Title</text>
+<text x="108.0" y="198.7" font-size="10.5" fill="#333">CPU · 25 min read</text>
+<text x="108.0" y="213.7" font-size="10.5" fill="#333">Last changed 21 Nov 2026 · Corrected on 14 Nov 2026</text>
+<rect x="100.0" y="237.3" width="528.0" height="286.7" rx="5" fill="#f3f3f3" stroke="#8a8a8a" stroke-width="1.2"/>
+<text x="108.0" y="254.3" font-size="12" font-weight="bold" fill="#222">The page</text>
+<text x="108.0" y="269.3" font-size="10.5" fill="#333">The Book's text, with a link wherever it names another page</text>
+<text x="108.0" y="284.3" font-size="10.5" fill="#333">Its tables and figures, as in Word; a figure opens full size</text>
+<text x="108.0" y="299.3" font-size="10.5" fill="#333">Where it names another chapter, a link</text>
+<rect x="644.0" y="166.7" width="256.0" height="260.0" rx="5" fill="#f3f3f3" stroke="#8a8a8a" stroke-width="1.2"/>
+<text x="652.0" y="183.7" font-size="12" font-weight="bold" fill="#222">Right column</text>
+<text x="652.0" y="198.7" font-size="10.5" fill="#333">On this page (scroll-spy)</text>
+<text x="652.0" y="213.7" font-size="10.5" fill="#333">From a course: this lesson, Next lesson</text>
+<text x="652.0" y="228.7" font-size="10.5" fill="#333">Technical note: the NUMA guide →</text>
+<text x="652.0" y="243.7" font-size="10.5" fill="#333">Previous: The World of Metrics</text>
+<text x="652.0" y="258.7" font-size="10.5" fill="#333">Next: Memory</text>
+<rect x="644.0" y="437.3" width="256.0" height="86.7" rx="5" fill="#dcdcdc" stroke="#5c5c5c" stroke-width="1.2"/>
+<text x="652.0" y="454.3" font-size="12" font-weight="bold" fill="#222">Actions</text>
+<text x="652.0" y="469.3" font-size="10.5" fill="#333">Ask about this</text>
+<text x="652.0" y="484.3" font-size="10.5" fill="#333">Download the book</text>
+<text x="652.0" y="499.3" font-size="10.5" fill="#333">Report a mistake</text>
+<rect x="100.0" y="540.0" width="800.0" height="73.3" rx="5" fill="#f3f3f3" stroke="#8a8a8a" stroke-width="1.2"/>
+<text x="108.0" y="557.0" font-size="12" font-weight="bold" fill="#222">Footer of the page</text>
+<text x="108.0" y="572.0" font-size="10.5" fill="#333">With thanks to: the senders of accepted corrections</text>
+<text x="108.0" y="587.0" font-size="10.5" fill="#333">Part 3 Counters, from the Word book · Download</text>
+<text x="20" y="682" font-size="10.5" fill="#777">Drawn by website/scripts/draw-wireframes.mjs; the same parts are listed as text under the image.</text>
+</svg>

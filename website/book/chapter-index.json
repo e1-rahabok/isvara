@@ -1,0 +1,4612 @@
+[
+  {
+    "book": "exec-summary",
+    "bookTitle": "Executive Summary",
+    "altitude": "Summary",
+    "level": 1,
+    "title": "Introduction",
+    "anchor": "introduction",
+    "page": "introduction",
+    "href": "/read/exec-summary/introduction#introduction"
+  },
+  {
+    "book": "exec-summary",
+    "bookTitle": "Executive Summary",
+    "altitude": "Summary",
+    "level": 3,
+    "title": "Do you need this whitepaper?",
+    "anchor": "do-you-need-this-whitepaper",
+    "page": "introduction",
+    "href": "/read/exec-summary/introduction#do-you-need-this-whitepaper"
+  },
+  {
+    "book": "exec-summary",
+    "bookTitle": "Executive Summary",
+    "altitude": "Summary",
+    "level": 1,
+    "title": "What does “good” look like?",
+    "anchor": "what-does-good-look-like",
+    "page": "what-does-good-look-like",
+    "href": "/read/exec-summary/what-does-good-look-like#what-does-good-look-like"
+  },
+  {
+    "book": "exec-summary",
+    "bookTitle": "Executive Summary",
+    "altitude": "Summary",
+    "level": 1,
+    "title": "Service Level Agreements",
+    "anchor": "service-level-agreements",
+    "page": "service-level-agreements",
+    "href": "/read/exec-summary/service-level-agreements#service-level-agreements"
+  },
+  {
+    "book": "exec-summary",
+    "bookTitle": "Executive Summary",
+    "altitude": "Summary",
+    "level": 2,
+    "title": "Anatomy of an SLA",
+    "anchor": "anatomy-of-an-sla",
+    "page": "service-level-agreements",
+    "href": "/read/exec-summary/service-level-agreements#anatomy-of-an-sla"
+  },
+  {
+    "book": "exec-summary",
+    "bookTitle": "Executive Summary",
+    "altitude": "Summary",
+    "level": 3,
+    "title": "Service Level Objective",
+    "anchor": "service-level-objective",
+    "page": "service-level-agreements",
+    "href": "/read/exec-summary/service-level-agreements#service-level-objective"
+  },
+  {
+    "book": "exec-summary",
+    "bookTitle": "Executive Summary",
+    "altitude": "Summary",
+    "level": 3,
+    "title": "How many SLAs do you need?",
+    "anchor": "how-many-slas-do-you-need",
+    "page": "service-level-agreements",
+    "href": "/read/exec-summary/service-level-agreements#how-many-slas-do-you-need"
+  },
+  {
+    "book": "exec-summary",
+    "bookTitle": "Executive Summary",
+    "altitude": "Summary",
+    "level": 3,
+    "title": "Measuring SLAs",
+    "anchor": "measuring-slas",
+    "page": "service-level-agreements",
+    "href": "/read/exec-summary/service-level-agreements#measuring-slas"
+  },
+  {
+    "book": "exec-summary",
+    "bookTitle": "Executive Summary",
+    "altitude": "Summary",
+    "level": 3,
+    "title": "SLA Leading Indicators",
+    "anchor": "sla-leading-indicators",
+    "page": "service-level-agreements",
+    "href": "/read/exec-summary/service-level-agreements#sla-leading-indicators"
+  },
+  {
+    "book": "exec-summary",
+    "bookTitle": "Executive Summary",
+    "altitude": "Summary",
+    "level": 2,
+    "title": "Availability SLA",
+    "anchor": "availability-sla",
+    "page": "service-level-agreements",
+    "href": "/read/exec-summary/service-level-agreements#availability-sla"
+  },
+  {
+    "book": "exec-summary",
+    "bookTitle": "Executive Summary",
+    "altitude": "Summary",
+    "level": 2,
+    "title": "Performance SLA",
+    "anchor": "performance-sla",
+    "page": "service-level-agreements",
+    "href": "/read/exec-summary/service-level-agreements#performance-sla"
+  },
+  {
+    "book": "exec-summary",
+    "bookTitle": "Executive Summary",
+    "altitude": "Summary",
+    "level": 1,
+    "title": "Operations Management",
+    "anchor": "operations-management",
+    "page": "operations-management",
+    "href": "/read/exec-summary/operations-management#operations-management"
+  },
+  {
+    "book": "exec-summary",
+    "bookTitle": "Executive Summary",
+    "altitude": "Summary",
+    "level": 2,
+    "title": "Performance Management",
+    "anchor": "performance-management",
+    "page": "operations-management",
+    "href": "/read/exec-summary/operations-management#performance-management"
+  },
+  {
+    "book": "exec-summary",
+    "bookTitle": "Executive Summary",
+    "altitude": "Summary",
+    "level": 3,
+    "title": "Overview",
+    "anchor": "overview",
+    "page": "operations-management",
+    "href": "/read/exec-summary/operations-management#overview"
+  },
+  {
+    "book": "exec-summary",
+    "bookTitle": "Executive Summary",
+    "altitude": "Summary",
+    "level": 3,
+    "title": "Performance Profiling",
+    "anchor": "performance-profiling",
+    "page": "operations-management",
+    "href": "/read/exec-summary/operations-management#performance-profiling"
+  },
+  {
+    "book": "exec-summary",
+    "bookTitle": "Executive Summary",
+    "altitude": "Summary",
+    "level": 3,
+    "title": "Key Performance Indicators",
+    "anchor": "key-performance-indicators",
+    "page": "operations-management",
+    "href": "/read/exec-summary/operations-management#key-performance-indicators"
+  },
+  {
+    "book": "exec-summary",
+    "bookTitle": "Executive Summary",
+    "altitude": "Summary",
+    "level": 3,
+    "title": "Performance Metrics",
+    "anchor": "performance-metrics",
+    "page": "operations-management",
+    "href": "/read/exec-summary/operations-management#performance-metrics"
+  },
+  {
+    "book": "exec-summary",
+    "bookTitle": "Executive Summary",
+    "altitude": "Summary",
+    "level": 3,
+    "title": "Outcomes",
+    "anchor": "outcomes",
+    "page": "operations-management",
+    "href": "/read/exec-summary/operations-management#outcomes"
+  },
+  {
+    "book": "exec-summary",
+    "bookTitle": "Executive Summary",
+    "altitude": "Summary",
+    "level": 2,
+    "title": "Capacity Management",
+    "anchor": "capacity-management",
+    "page": "operations-management",
+    "href": "/read/exec-summary/operations-management#capacity-management"
+  },
+  {
+    "book": "exec-summary",
+    "bookTitle": "Executive Summary",
+    "altitude": "Summary",
+    "level": 3,
+    "title": "Capacity Model",
+    "anchor": "capacity-model",
+    "page": "operations-management",
+    "href": "/read/exec-summary/operations-management#capacity-model"
+  },
+  {
+    "book": "exec-summary",
+    "bookTitle": "Executive Summary",
+    "altitude": "Summary",
+    "level": 3,
+    "title": "Capacity Planning",
+    "anchor": "capacity-planning",
+    "page": "operations-management",
+    "href": "/read/exec-summary/operations-management#capacity-planning"
+  },
+  {
+    "book": "exec-summary",
+    "bookTitle": "Executive Summary",
+    "altitude": "Summary",
+    "level": 3,
+    "title": "Optimizing & Reclaiming Resources",
+    "anchor": "optimizing--reclaiming-resources",
+    "page": "operations-management",
+    "href": "/read/exec-summary/operations-management#optimizing--reclaiming-resources"
+  },
+  {
+    "book": "exec-summary",
+    "bookTitle": "Executive Summary",
+    "altitude": "Summary",
+    "level": 3,
+    "title": "Outcomes",
+    "anchor": "outcomes-1",
+    "page": "operations-management",
+    "href": "/read/exec-summary/operations-management#outcomes-1"
+  },
+  {
+    "book": "exec-summary",
+    "bookTitle": "Executive Summary",
+    "altitude": "Summary",
+    "level": 2,
+    "title": "Cost & Price Management",
+    "anchor": "cost--price-management",
+    "page": "operations-management",
+    "href": "/read/exec-summary/operations-management#cost--price-management"
+  },
+  {
+    "book": "exec-summary",
+    "bookTitle": "Executive Summary",
+    "altitude": "Summary",
+    "level": 3,
+    "title": "Overview",
+    "anchor": "overview-1",
+    "page": "operations-management",
+    "href": "/read/exec-summary/operations-management#overview-1"
+  },
+  {
+    "book": "exec-summary",
+    "bookTitle": "Executive Summary",
+    "altitude": "Summary",
+    "level": 3,
+    "title": "Cost vs Price",
+    "anchor": "cost-vs-price",
+    "page": "operations-management",
+    "href": "/read/exec-summary/operations-management#cost-vs-price"
+  },
+  {
+    "book": "exec-summary",
+    "bookTitle": "Executive Summary",
+    "altitude": "Summary",
+    "level": 3,
+    "title": "Cost",
+    "anchor": "cost",
+    "page": "operations-management",
+    "href": "/read/exec-summary/operations-management#cost"
+  },
+  {
+    "book": "exec-summary",
+    "bookTitle": "Executive Summary",
+    "altitude": "Summary",
+    "level": 3,
+    "title": "Price",
+    "anchor": "price",
+    "page": "operations-management",
+    "href": "/read/exec-summary/operations-management#price"
+  },
+  {
+    "book": "exec-summary",
+    "bookTitle": "Executive Summary",
+    "altitude": "Summary",
+    "level": 3,
+    "title": "Outcomes",
+    "anchor": "outcomes-2",
+    "page": "operations-management",
+    "href": "/read/exec-summary/operations-management#outcomes-2"
+  },
+  {
+    "book": "exec-summary",
+    "bookTitle": "Executive Summary",
+    "altitude": "Summary",
+    "level": 1,
+    "title": "Next Steps",
+    "anchor": "next-steps",
+    "page": "next-steps",
+    "href": "/read/exec-summary/next-steps#next-steps"
+  },
+  {
+    "book": "part-1",
+    "bookTitle": "Part 1",
+    "altitude": "Concepts",
+    "level": 1,
+    "title": "PART 1",
+    "anchor": "part-1",
+    "page": "part-1",
+    "href": "/read/part-1/part-1#part-1"
+  },
+  {
+    "book": "part-1",
+    "bookTitle": "Part 1",
+    "altitude": "Concepts",
+    "level": 2,
+    "title": "Your Private Cloud",
+    "anchor": "your-private-cloud",
+    "page": "your-private-cloud",
+    "href": "/read/part-1/your-private-cloud#your-private-cloud"
+  },
+  {
+    "book": "part-1",
+    "bookTitle": "Part 1",
+    "altitude": "Concepts",
+    "level": 3,
+    "title": "Overview",
+    "anchor": "overview",
+    "page": "your-private-cloud",
+    "href": "/read/part-1/your-private-cloud#overview"
+  },
+  {
+    "book": "part-1",
+    "bookTitle": "Part 1",
+    "altitude": "Concepts",
+    "level": 4,
+    "title": "Complaint-based Operations",
+    "anchor": "complaint-based-operations",
+    "page": "your-private-cloud",
+    "href": "/read/part-1/your-private-cloud#complaint-based-operations"
+  },
+  {
+    "book": "part-1",
+    "bookTitle": "Part 1",
+    "altitude": "Concepts",
+    "level": 4,
+    "title": "Maturity Model",
+    "anchor": "maturity-model",
+    "page": "your-private-cloud",
+    "href": "/read/part-1/your-private-cloud#maturity-model"
+  },
+  {
+    "book": "part-1",
+    "bookTitle": "Part 1",
+    "altitude": "Concepts",
+    "level": 4,
+    "title": "The Business of IaaS",
+    "anchor": "the-business-of-iaas",
+    "page": "your-private-cloud",
+    "href": "/read/part-1/your-private-cloud#the-business-of-iaas"
+  },
+  {
+    "book": "part-1",
+    "bookTitle": "Part 1",
+    "altitude": "Concepts",
+    "level": 3,
+    "title": "Purpose-Driven Architecture",
+    "anchor": "purpose-driven-architecture",
+    "page": "purpose-driven-architecture",
+    "href": "/read/part-1/purpose-driven-architecture#purpose-driven-architecture"
+  },
+  {
+    "book": "part-1",
+    "bookTitle": "Part 1",
+    "altitude": "Concepts",
+    "level": 4,
+    "title": "Begin with The End in Mind",
+    "anchor": "begin-with-the-end-in-mind",
+    "page": "purpose-driven-architecture",
+    "href": "/read/part-1/purpose-driven-architecture#begin-with-the-end-in-mind"
+  },
+  {
+    "book": "part-1",
+    "bookTitle": "Part 1",
+    "altitude": "Concepts",
+    "level": 4,
+    "title": "Automate | Operate",
+    "anchor": "automate--operate",
+    "page": "purpose-driven-architecture",
+    "href": "/read/part-1/purpose-driven-architecture#automate--operate"
+  },
+  {
+    "book": "part-1",
+    "bookTitle": "Part 1",
+    "altitude": "Concepts",
+    "level": 4,
+    "title": "Observability",
+    "anchor": "observability",
+    "page": "purpose-driven-architecture",
+    "href": "/read/part-1/purpose-driven-architecture#observability"
+  },
+  {
+    "book": "part-1",
+    "bookTitle": "Part 1",
+    "altitude": "Concepts",
+    "level": 4,
+    "title": "The 2 Sides of VCF",
+    "anchor": "the-2-sides-of-vcf",
+    "page": "purpose-driven-architecture",
+    "href": "/read/part-1/purpose-driven-architecture#the-2-sides-of-vcf"
+  },
+  {
+    "book": "part-1",
+    "bookTitle": "Part 1",
+    "altitude": "Concepts",
+    "level": 3,
+    "title": "Service Level Agreement",
+    "anchor": "service-level-agreement",
+    "page": "service-level-agreement",
+    "href": "/read/part-1/service-level-agreement#service-level-agreement"
+  },
+  {
+    "book": "part-1",
+    "bookTitle": "Part 1",
+    "altitude": "Concepts",
+    "level": 4,
+    "title": "The 4 SLAs of IaaS",
+    "anchor": "the-4-slas-of-iaas",
+    "page": "service-level-agreement",
+    "href": "/read/part-1/service-level-agreement#the-4-slas-of-iaas"
+  },
+  {
+    "book": "part-1",
+    "bookTitle": "Part 1",
+    "altitude": "Concepts",
+    "level": 4,
+    "title": "The Metrics of SLAs",
+    "anchor": "the-metrics-of-slas",
+    "page": "service-level-agreement",
+    "href": "/read/part-1/service-level-agreement#the-metrics-of-slas"
+  },
+  {
+    "book": "part-1",
+    "bookTitle": "Part 1",
+    "altitude": "Concepts",
+    "level": 4,
+    "title": "Class of Service",
+    "anchor": "class-of-service",
+    "page": "service-level-agreement",
+    "href": "/read/part-1/service-level-agreement#class-of-service"
+  },
+  {
+    "book": "part-1",
+    "bookTitle": "Part 1",
+    "altitude": "Concepts",
+    "level": 4,
+    "title": "Compute & Storage",
+    "anchor": "compute--storage",
+    "page": "service-level-agreement",
+    "href": "/read/part-1/service-level-agreement#compute--storage"
+  },
+  {
+    "book": "part-1",
+    "bookTitle": "Part 1",
+    "altitude": "Concepts",
+    "level": 3,
+    "title": "SP5 Framework",
+    "anchor": "sp5-framework",
+    "page": "sp5-framework",
+    "href": "/read/part-1/sp5-framework#sp5-framework"
+  },
+  {
+    "book": "part-1",
+    "bookTitle": "Part 1",
+    "altitude": "Concepts",
+    "level": 4,
+    "title": "Timeline",
+    "anchor": "timeline",
+    "page": "sp5-framework",
+    "href": "/read/part-1/sp5-framework#timeline"
+  },
+  {
+    "book": "part-1",
+    "bookTitle": "Part 1",
+    "altitude": "Concepts",
+    "level": 4,
+    "title": "Basic Terminology",
+    "anchor": "basic-terminology",
+    "page": "sp5-framework",
+    "href": "/read/part-1/sp5-framework#basic-terminology"
+  },
+  {
+    "book": "part-1",
+    "bookTitle": "Part 1",
+    "altitude": "Concepts",
+    "level": 4,
+    "title": "Health",
+    "anchor": "health",
+    "page": "sp5-framework",
+    "href": "/read/part-1/sp5-framework#health"
+  },
+  {
+    "book": "part-1",
+    "bookTitle": "Part 1",
+    "altitude": "Concepts",
+    "level": 4,
+    "title": "Why a New Framework?",
+    "anchor": "why-a-new-framework",
+    "page": "sp5-framework",
+    "href": "/read/part-1/sp5-framework#why-a-new-framework"
+  },
+  {
+    "book": "part-1",
+    "bookTitle": "Part 1",
+    "altitude": "Concepts",
+    "level": 3,
+    "title": "SP5 Framework: Pillars",
+    "anchor": "sp5-framework-pillars",
+    "page": "sp5-framework-pillars",
+    "href": "/read/part-1/sp5-framework-pillars#sp5-framework-pillars"
+  },
+  {
+    "book": "part-1",
+    "bookTitle": "Part 1",
+    "altitude": "Concepts",
+    "level": 4,
+    "title": "Availability",
+    "anchor": "availability",
+    "page": "sp5-framework-pillars",
+    "href": "/read/part-1/sp5-framework-pillars#availability"
+  },
+  {
+    "book": "part-1",
+    "bookTitle": "Part 1",
+    "altitude": "Concepts",
+    "level": 4,
+    "title": "Performance",
+    "anchor": "performance",
+    "page": "sp5-framework-pillars",
+    "href": "/read/part-1/sp5-framework-pillars#performance"
+  },
+  {
+    "book": "part-1",
+    "bookTitle": "Part 1",
+    "altitude": "Concepts",
+    "level": 4,
+    "title": "Capacity",
+    "anchor": "capacity",
+    "page": "sp5-framework-pillars",
+    "href": "/read/part-1/sp5-framework-pillars#capacity"
+  },
+  {
+    "book": "part-1",
+    "bookTitle": "Part 1",
+    "altitude": "Concepts",
+    "level": 4,
+    "title": "Compliance and Security",
+    "anchor": "compliance-and-security",
+    "page": "sp5-framework-pillars",
+    "href": "/read/part-1/sp5-framework-pillars#compliance-and-security"
+  },
+  {
+    "book": "part-1",
+    "bookTitle": "Part 1",
+    "altitude": "Concepts",
+    "level": 4,
+    "title": "Cost and Price",
+    "anchor": "cost-and-price",
+    "page": "sp5-framework-pillars",
+    "href": "/read/part-1/sp5-framework-pillars#cost-and-price"
+  },
+  {
+    "book": "part-1",
+    "bookTitle": "Part 1",
+    "altitude": "Concepts",
+    "level": 4,
+    "title": "Non-Pillars",
+    "anchor": "non-pillars",
+    "page": "sp5-framework-pillars",
+    "href": "/read/part-1/sp5-framework-pillars#non-pillars"
+  },
+  {
+    "book": "part-1",
+    "bookTitle": "Part 1",
+    "altitude": "Concepts",
+    "level": 3,
+    "title": "SP5 Framework: People",
+    "anchor": "sp5-framework-people",
+    "page": "sp5-framework-people",
+    "href": "/read/part-1/sp5-framework-people#sp5-framework-people"
+  },
+  {
+    "book": "part-1",
+    "bookTitle": "Part 1",
+    "altitude": "Concepts",
+    "level": 4,
+    "title": "Day to Day Roles",
+    "anchor": "day-to-day-roles",
+    "page": "sp5-framework-people",
+    "href": "/read/part-1/sp5-framework-people#day-to-day-roles"
+  },
+  {
+    "book": "part-1",
+    "bookTitle": "Part 1",
+    "altitude": "Concepts",
+    "level": 4,
+    "title": "Other Roles",
+    "anchor": "other-roles",
+    "page": "sp5-framework-people",
+    "href": "/read/part-1/sp5-framework-people#other-roles"
+  },
+  {
+    "book": "part-1",
+    "bookTitle": "Part 1",
+    "altitude": "Concepts",
+    "level": 4,
+    "title": "Exit Criteria | Entry Criteria",
+    "anchor": "exit-criteria--entry-criteria",
+    "page": "sp5-framework-people",
+    "href": "/read/part-1/sp5-framework-people#exit-criteria--entry-criteria"
+  },
+  {
+    "book": "part-1",
+    "bookTitle": "Part 1",
+    "altitude": "Concepts",
+    "level": 3,
+    "title": "SP5 Framework: Process",
+    "anchor": "sp5-framework-process",
+    "page": "sp5-framework-process",
+    "href": "/read/part-1/sp5-framework-process#sp5-framework-process"
+  },
+  {
+    "book": "part-1",
+    "bookTitle": "Part 1",
+    "altitude": "Concepts",
+    "level": 4,
+    "title": "3 Categories",
+    "anchor": "3-categories",
+    "page": "sp5-framework-process",
+    "href": "/read/part-1/sp5-framework-process#3-categories"
+  },
+  {
+    "book": "part-1",
+    "bookTitle": "Part 1",
+    "altitude": "Concepts",
+    "level": 4,
+    "title": "Proactive Operations",
+    "anchor": "proactive-operations",
+    "page": "sp5-framework-process",
+    "href": "/read/part-1/sp5-framework-process#proactive-operations"
+  },
+  {
+    "book": "part-1",
+    "bookTitle": "Part 1",
+    "altitude": "Concepts",
+    "level": 3,
+    "title": "Performance | Capacity",
+    "anchor": "performance--capacity",
+    "page": "performance--capacity",
+    "href": "/read/part-1/performance--capacity#performance--capacity"
+  },
+  {
+    "book": "part-1",
+    "bookTitle": "Part 1",
+    "altitude": "Concepts",
+    "level": 4,
+    "title": "Utilization vs Demand",
+    "anchor": "utilization-vs-demand",
+    "page": "performance--capacity",
+    "href": "/read/part-1/performance--capacity#utilization-vs-demand"
+  },
+  {
+    "book": "part-1",
+    "bookTitle": "Part 1",
+    "altitude": "Concepts",
+    "level": 4,
+    "title": "Contention vs Consumption",
+    "anchor": "contention-vs-consumption",
+    "page": "performance--capacity",
+    "href": "/read/part-1/performance--capacity#contention-vs-consumption"
+  },
+  {
+    "book": "part-1",
+    "bookTitle": "Part 1",
+    "altitude": "Concepts",
+    "level": 4,
+    "title": "Pattern Difference",
+    "anchor": "pattern-difference",
+    "page": "performance--capacity",
+    "href": "/read/part-1/performance--capacity#pattern-difference"
+  },
+  {
+    "book": "part-1",
+    "bookTitle": "Part 1",
+    "altitude": "Concepts",
+    "level": 2,
+    "title": "Performance Management",
+    "anchor": "performance-management",
+    "page": "performance-management",
+    "href": "/read/part-1/performance-management#performance-management"
+  },
+  {
+    "book": "part-1",
+    "bookTitle": "Part 1",
+    "altitude": "Concepts",
+    "level": 3,
+    "title": "A Day in the Life of a Cloud Admin",
+    "anchor": "a-day-in-the-life-of-a-cloud-admin",
+    "page": "performance-management",
+    "href": "/read/part-1/performance-management#a-day-in-the-life-of-a-cloud-admin"
+  },
+  {
+    "book": "part-1",
+    "bookTitle": "Part 1",
+    "altitude": "Concepts",
+    "level": 3,
+    "title": "The 3 Realms",
+    "anchor": "the-3-realms",
+    "page": "performance-management",
+    "href": "/read/part-1/performance-management#the-3-realms"
+  },
+  {
+    "book": "part-1",
+    "bookTitle": "Part 1",
+    "altitude": "Concepts",
+    "level": 4,
+    "title": "The Layers in IT Systems",
+    "anchor": "the-layers-in-it-systems",
+    "page": "performance-management",
+    "href": "/read/part-1/performance-management#the-layers-in-it-systems"
+  },
+  {
+    "book": "part-1",
+    "bookTitle": "Part 1",
+    "altitude": "Concepts",
+    "level": 4,
+    "title": "The Layers in IaaS",
+    "anchor": "the-layers-in-iaas",
+    "page": "performance-management",
+    "href": "/read/part-1/performance-management#the-layers-in-iaas"
+  },
+  {
+    "book": "part-1",
+    "bookTitle": "Part 1",
+    "altitude": "Concepts",
+    "level": 4,
+    "title": "Optimized Performance",
+    "anchor": "optimized-performance",
+    "page": "performance-management",
+    "href": "/read/part-1/performance-management#optimized-performance"
+  },
+  {
+    "book": "part-1",
+    "bookTitle": "Part 1",
+    "altitude": "Concepts",
+    "level": 3,
+    "title": "Key Performance Indicator",
+    "anchor": "key-performance-indicator",
+    "page": "performance-management",
+    "href": "/read/part-1/performance-management#key-performance-indicator"
+  },
+  {
+    "book": "part-1",
+    "bookTitle": "Part 1",
+    "altitude": "Concepts",
+    "level": 4,
+    "title": "KPIs as a Stepping Stone",
+    "anchor": "kpis-as-a-stepping-stone",
+    "page": "performance-management",
+    "href": "/read/part-1/performance-management#kpis-as-a-stepping-stone"
+  },
+  {
+    "book": "part-1",
+    "bookTitle": "Part 1",
+    "altitude": "Concepts",
+    "level": 4,
+    "title": "KPI | SLA",
+    "anchor": "kpi--sla",
+    "page": "performance-management",
+    "href": "/read/part-1/performance-management#kpi--sla"
+  },
+  {
+    "book": "part-1",
+    "bookTitle": "Part 1",
+    "altitude": "Concepts",
+    "level": 4,
+    "title": "KPIs in IaaS",
+    "anchor": "kpis-in-iaas",
+    "page": "performance-management",
+    "href": "/read/part-1/performance-management#kpis-in-iaas"
+  },
+  {
+    "book": "part-1",
+    "bookTitle": "Part 1",
+    "altitude": "Concepts",
+    "level": 3,
+    "title": "Baseline Profiling",
+    "anchor": "baseline-profiling",
+    "page": "performance-management",
+    "href": "/read/part-1/performance-management#baseline-profiling"
+  },
+  {
+    "book": "part-1",
+    "bookTitle": "Part 1",
+    "altitude": "Concepts",
+    "level": 4,
+    "title": "Methodology",
+    "anchor": "methodology",
+    "page": "performance-management",
+    "href": "/read/part-1/performance-management#methodology"
+  },
+  {
+    "book": "part-1",
+    "bookTitle": "Part 1",
+    "altitude": "Concepts",
+    "level": 4,
+    "title": "Consideration",
+    "anchor": "consideration",
+    "page": "performance-management",
+    "href": "/read/part-1/performance-management#consideration"
+  },
+  {
+    "book": "part-1",
+    "bookTitle": "Part 1",
+    "altitude": "Concepts",
+    "level": 3,
+    "title": "Noisy Neighbor",
+    "anchor": "noisy-neighbor",
+    "page": "performance-management",
+    "href": "/read/part-1/performance-management#noisy-neighbor"
+  },
+  {
+    "book": "part-1",
+    "bookTitle": "Part 1",
+    "altitude": "Concepts",
+    "level": 4,
+    "title": "CPU",
+    "anchor": "cpu",
+    "page": "performance-management",
+    "href": "/read/part-1/performance-management#cpu"
+  },
+  {
+    "book": "part-1",
+    "bookTitle": "Part 1",
+    "altitude": "Concepts",
+    "level": 4,
+    "title": "Memory",
+    "anchor": "memory",
+    "page": "performance-management",
+    "href": "/read/part-1/performance-management#memory"
+  },
+  {
+    "book": "part-1",
+    "bookTitle": "Part 1",
+    "altitude": "Concepts",
+    "level": 4,
+    "title": "Disk",
+    "anchor": "disk",
+    "page": "performance-management",
+    "href": "/read/part-1/performance-management#disk"
+  },
+  {
+    "book": "part-1",
+    "bookTitle": "Part 1",
+    "altitude": "Concepts",
+    "level": 4,
+    "title": "Network",
+    "anchor": "network",
+    "page": "performance-management",
+    "href": "/read/part-1/performance-management#network"
+  },
+  {
+    "book": "part-1",
+    "bookTitle": "Part 1",
+    "altitude": "Concepts",
+    "level": 4,
+    "title": "Solution",
+    "anchor": "solution",
+    "page": "performance-management",
+    "href": "/read/part-1/performance-management#solution"
+  },
+  {
+    "book": "part-1",
+    "bookTitle": "Part 1",
+    "altitude": "Concepts",
+    "level": 2,
+    "title": "Capacity Management",
+    "anchor": "capacity-management",
+    "page": "capacity-management",
+    "href": "/read/part-1/capacity-management#capacity-management"
+  },
+  {
+    "book": "part-1",
+    "bookTitle": "Part 1",
+    "altitude": "Concepts",
+    "level": 3,
+    "title": "Overview",
+    "anchor": "overview",
+    "page": "capacity-management",
+    "href": "/read/part-1/capacity-management#overview"
+  },
+  {
+    "book": "part-1",
+    "bookTitle": "Part 1",
+    "altitude": "Concepts",
+    "level": 4,
+    "title": "“Good” Advice",
+    "anchor": "good-advice",
+    "page": "capacity-management",
+    "href": "/read/part-1/capacity-management#good-advice"
+  },
+  {
+    "book": "part-1",
+    "bookTitle": "Part 1",
+    "altitude": "Concepts",
+    "level": 4,
+    "title": "Concept",
+    "anchor": "concept",
+    "page": "capacity-management",
+    "href": "/read/part-1/capacity-management#concept"
+  },
+  {
+    "book": "part-1",
+    "bookTitle": "Part 1",
+    "altitude": "Concepts",
+    "level": 4,
+    "title": "Stages",
+    "anchor": "stages",
+    "page": "capacity-management",
+    "href": "/read/part-1/capacity-management#stages"
+  },
+  {
+    "book": "part-1",
+    "bookTitle": "Part 1",
+    "altitude": "Concepts",
+    "level": 4,
+    "title": "Optimized Capacity",
+    "anchor": "optimized-capacity",
+    "page": "capacity-management",
+    "href": "/read/part-1/capacity-management#optimized-capacity"
+  },
+  {
+    "book": "part-1",
+    "bookTitle": "Part 1",
+    "altitude": "Concepts",
+    "level": 3,
+    "title": "Capacity Model",
+    "anchor": "capacity-model",
+    "page": "capacity-management",
+    "href": "/read/part-1/capacity-management#capacity-model"
+  },
+  {
+    "book": "part-1",
+    "bookTitle": "Part 1",
+    "altitude": "Concepts",
+    "level": 4,
+    "title": "4 Dimensions of Capacity",
+    "anchor": "4-dimensions-of-capacity",
+    "page": "capacity-management",
+    "href": "/read/part-1/capacity-management#4-dimensions-of-capacity"
+  },
+  {
+    "book": "part-1",
+    "bookTitle": "Part 1",
+    "altitude": "Concepts",
+    "level": 3,
+    "title": "Reclamation",
+    "anchor": "reclamation",
+    "page": "capacity-management",
+    "href": "/read/part-1/capacity-management#reclamation"
+  },
+  {
+    "book": "part-1",
+    "bookTitle": "Part 1",
+    "altitude": "Concepts",
+    "level": 4,
+    "title": "Reclamation Approach",
+    "anchor": "reclamation-approach",
+    "page": "capacity-management",
+    "href": "/read/part-1/capacity-management#reclamation-approach"
+  },
+  {
+    "book": "part-1",
+    "bookTitle": "Part 1",
+    "altitude": "Concepts",
+    "level": 4,
+    "title": "Powered Off VM",
+    "anchor": "powered-off-vm",
+    "page": "capacity-management",
+    "href": "/read/part-1/capacity-management#powered-off-vm"
+  },
+  {
+    "book": "part-1",
+    "bookTitle": "Part 1",
+    "altitude": "Concepts",
+    "level": 4,
+    "title": "2 Sides of a Running VM",
+    "anchor": "2-sides-of-a-running-vm",
+    "page": "capacity-management",
+    "href": "/read/part-1/capacity-management#2-sides-of-a-running-vm"
+  },
+  {
+    "book": "part-1",
+    "bookTitle": "Part 1",
+    "altitude": "Concepts",
+    "level": 4,
+    "title": "Idle VM",
+    "anchor": "idle-vm",
+    "page": "capacity-management",
+    "href": "/read/part-1/capacity-management#idle-vm"
+  },
+  {
+    "book": "part-1",
+    "bookTitle": "Part 1",
+    "altitude": "Concepts",
+    "level": 4,
+    "title": "TRIM and Unmap",
+    "anchor": "trim-and-unmap",
+    "page": "capacity-management",
+    "href": "/read/part-1/capacity-management#trim-and-unmap"
+  },
+  {
+    "book": "part-1",
+    "bookTitle": "Part 1",
+    "altitude": "Concepts",
+    "level": 4,
+    "title": "Unused VM",
+    "anchor": "unused-vm",
+    "page": "capacity-management",
+    "href": "/read/part-1/capacity-management#unused-vm"
+  },
+  {
+    "book": "part-1",
+    "bookTitle": "Part 1",
+    "altitude": "Concepts",
+    "level": 3,
+    "title": "Rightsizing",
+    "anchor": "rightsizing",
+    "page": "capacity-management",
+    "href": "/read/part-1/capacity-management#rightsizing"
+  },
+  {
+    "book": "part-1",
+    "bookTitle": "Part 1",
+    "altitude": "Concepts",
+    "level": 4,
+    "title": "Challenges",
+    "anchor": "challenges",
+    "page": "capacity-management",
+    "href": "/read/part-1/capacity-management#challenges"
+  },
+  {
+    "book": "part-1",
+    "bookTitle": "Part 1",
+    "altitude": "Concepts",
+    "level": 4,
+    "title": "VM Footprint | Guest OS Sizing",
+    "anchor": "vm-footprint--guest-os-sizing",
+    "page": "capacity-management",
+    "href": "/read/part-1/capacity-management#vm-footprint--guest-os-sizing"
+  },
+  {
+    "book": "part-1",
+    "bookTitle": "Part 1",
+    "altitude": "Concepts",
+    "level": 4,
+    "title": "Oversized Guest OS",
+    "anchor": "oversized-guest-os",
+    "page": "capacity-management",
+    "href": "/read/part-1/capacity-management#oversized-guest-os"
+  },
+  {
+    "book": "part-1",
+    "bookTitle": "Part 1",
+    "altitude": "Concepts",
+    "level": 4,
+    "title": "Best Practices",
+    "anchor": "best-practices",
+    "page": "capacity-management",
+    "href": "/read/part-1/capacity-management#best-practices"
+  },
+  {
+    "book": "part-1",
+    "bookTitle": "Part 1",
+    "altitude": "Concepts",
+    "level": 4,
+    "title": "Sizing Logic",
+    "anchor": "sizing-logic",
+    "page": "capacity-management",
+    "href": "/read/part-1/capacity-management#sizing-logic"
+  },
+  {
+    "book": "part-1",
+    "bookTitle": "Part 1",
+    "altitude": "Concepts",
+    "level": 3,
+    "title": "Migration",
+    "anchor": "migration",
+    "page": "capacity-management",
+    "href": "/read/part-1/capacity-management#migration"
+  },
+  {
+    "book": "part-1",
+    "bookTitle": "Part 1",
+    "altitude": "Concepts",
+    "level": 4,
+    "title": "Challenges",
+    "anchor": "challenges-1",
+    "page": "capacity-management",
+    "href": "/read/part-1/capacity-management#challenges-1"
+  },
+  {
+    "book": "part-1",
+    "bookTitle": "Part 1",
+    "altitude": "Concepts",
+    "level": 4,
+    "title": "Infrastructure Sizing",
+    "anchor": "infrastructure-sizing",
+    "page": "capacity-management",
+    "href": "/read/part-1/capacity-management#infrastructure-sizing"
+  },
+  {
+    "book": "part-1",
+    "bookTitle": "Part 1",
+    "altitude": "Concepts",
+    "level": 4,
+    "title": "Reporting",
+    "anchor": "reporting",
+    "page": "capacity-management",
+    "href": "/read/part-1/capacity-management#reporting"
+  },
+  {
+    "book": "part-1",
+    "bookTitle": "Part 1",
+    "altitude": "Concepts",
+    "level": 2,
+    "title": "Configuration Management",
+    "anchor": "configuration-management",
+    "page": "configuration-management",
+    "href": "/read/part-1/configuration-management#configuration-management"
+  },
+  {
+    "book": "part-1",
+    "bookTitle": "Part 1",
+    "altitude": "Concepts",
+    "level": 3,
+    "title": "Approach",
+    "anchor": "approach",
+    "page": "configuration-management",
+    "href": "/read/part-1/configuration-management#approach"
+  },
+  {
+    "book": "part-1",
+    "bookTitle": "Part 1",
+    "altitude": "Concepts",
+    "level": 4,
+    "title": "Purpose-driven Architecture",
+    "anchor": "purpose-driven-architecture",
+    "page": "configuration-management",
+    "href": "/read/part-1/configuration-management#purpose-driven-architecture"
+  },
+  {
+    "book": "part-1",
+    "bookTitle": "Part 1",
+    "altitude": "Concepts",
+    "level": 4,
+    "title": "Review Approach",
+    "anchor": "review-approach",
+    "page": "configuration-management",
+    "href": "/read/part-1/configuration-management#review-approach"
+  },
+  {
+    "book": "part-1",
+    "bookTitle": "Part 1",
+    "altitude": "Concepts",
+    "level": 4,
+    "title": "The 4 Types of Check",
+    "anchor": "the-4-types-of-check",
+    "page": "configuration-management",
+    "href": "/read/part-1/configuration-management#the-4-types-of-check"
+  },
+  {
+    "book": "part-1",
+    "bookTitle": "Part 1",
+    "altitude": "Concepts",
+    "level": 3,
+    "title": "Review List",
+    "anchor": "review-list",
+    "page": "configuration-management",
+    "href": "/read/part-1/configuration-management#review-list"
+  },
+  {
+    "book": "part-1",
+    "bookTitle": "Part 1",
+    "altitude": "Concepts",
+    "level": 4,
+    "title": "Consumer Objects",
+    "anchor": "consumer-objects",
+    "page": "configuration-management",
+    "href": "/read/part-1/configuration-management#consumer-objects"
+  },
+  {
+    "book": "part-1",
+    "bookTitle": "Part 1",
+    "altitude": "Concepts",
+    "level": 4,
+    "title": "Resource Management",
+    "anchor": "resource-management",
+    "page": "configuration-management",
+    "href": "/read/part-1/configuration-management#resource-management"
+  },
+  {
+    "book": "part-1",
+    "bookTitle": "Part 1",
+    "altitude": "Concepts",
+    "level": 4,
+    "title": "Compute",
+    "anchor": "compute",
+    "page": "configuration-management",
+    "href": "/read/part-1/configuration-management#compute"
+  },
+  {
+    "book": "part-1",
+    "bookTitle": "Part 1",
+    "altitude": "Concepts",
+    "level": 4,
+    "title": "Storage",
+    "anchor": "storage",
+    "page": "configuration-management",
+    "href": "/read/part-1/configuration-management#storage"
+  },
+  {
+    "book": "part-1",
+    "bookTitle": "Part 1",
+    "altitude": "Concepts",
+    "level": 4,
+    "title": "Network",
+    "anchor": "network",
+    "page": "configuration-management",
+    "href": "/read/part-1/configuration-management#network"
+  },
+  {
+    "book": "part-1",
+    "bookTitle": "Part 1",
+    "altitude": "Concepts",
+    "level": 4,
+    "title": "Security",
+    "anchor": "security",
+    "page": "configuration-management",
+    "href": "/read/part-1/configuration-management#security"
+  },
+  {
+    "book": "part-1",
+    "bookTitle": "Part 1",
+    "altitude": "Concepts",
+    "level": 2,
+    "title": "Value Management",
+    "anchor": "value-management",
+    "page": "value-management",
+    "href": "/read/part-1/value-management#value-management"
+  },
+  {
+    "book": "part-1",
+    "bookTitle": "Part 1",
+    "altitude": "Concepts",
+    "level": 3,
+    "title": "Cost versus Price",
+    "anchor": "cost-versus-price",
+    "page": "value-management",
+    "href": "/read/part-1/value-management#cost-versus-price"
+  },
+  {
+    "book": "part-1",
+    "bookTitle": "Part 1",
+    "altitude": "Concepts",
+    "level": 4,
+    "title": "Break-Even",
+    "anchor": "break-even",
+    "page": "value-management",
+    "href": "/read/part-1/value-management#break-even"
+  },
+  {
+    "book": "part-1",
+    "bookTitle": "Part 1",
+    "altitude": "Concepts",
+    "level": 4,
+    "title": "VM Cost vs VM Price",
+    "anchor": "vm-cost-vs-vm-price",
+    "page": "value-management",
+    "href": "/read/part-1/value-management#vm-cost-vs-vm-price"
+  },
+  {
+    "book": "part-1",
+    "bookTitle": "Part 1",
+    "altitude": "Concepts",
+    "level": 3,
+    "title": "Cost | Capacity",
+    "anchor": "cost--capacity",
+    "page": "value-management",
+    "href": "/read/part-1/value-management#cost--capacity"
+  },
+  {
+    "book": "part-1",
+    "bookTitle": "Part 1",
+    "altitude": "Concepts",
+    "level": 3,
+    "title": "Cost",
+    "anchor": "cost",
+    "page": "value-management",
+    "href": "/read/part-1/value-management#cost"
+  },
+  {
+    "book": "part-1",
+    "bookTitle": "Part 1",
+    "altitude": "Concepts",
+    "level": 4,
+    "title": "Total Cost",
+    "anchor": "total-cost",
+    "page": "value-management",
+    "href": "/read/part-1/value-management#total-cost"
+  },
+  {
+    "book": "part-1",
+    "bookTitle": "Part 1",
+    "altitude": "Concepts",
+    "level": 4,
+    "title": "Unit Cost",
+    "anchor": "unit-cost",
+    "page": "value-management",
+    "href": "/read/part-1/value-management#unit-cost"
+  },
+  {
+    "book": "part-1",
+    "bookTitle": "Part 1",
+    "altitude": "Concepts",
+    "level": 4,
+    "title": "Cost Avoidance",
+    "anchor": "cost-avoidance",
+    "page": "value-management",
+    "href": "/read/part-1/value-management#cost-avoidance"
+  },
+  {
+    "book": "part-1",
+    "bookTitle": "Part 1",
+    "altitude": "Concepts",
+    "level": 4,
+    "title": "Cost Avoidance",
+    "anchor": "cost-avoidance-1",
+    "page": "value-management",
+    "href": "/read/part-1/value-management#cost-avoidance-1"
+  },
+  {
+    "book": "part-1",
+    "bookTitle": "Part 1",
+    "altitude": "Concepts",
+    "level": 4,
+    "title": "Cost Optimization",
+    "anchor": "cost-optimization",
+    "page": "value-management",
+    "href": "/read/part-1/value-management#cost-optimization"
+  },
+  {
+    "book": "part-1",
+    "bookTitle": "Part 1",
+    "altitude": "Concepts",
+    "level": 4,
+    "title": "Optimized Cost",
+    "anchor": "optimized-cost",
+    "page": "value-management",
+    "href": "/read/part-1/value-management#optimized-cost"
+  },
+  {
+    "book": "part-1",
+    "bookTitle": "Part 1",
+    "altitude": "Concepts",
+    "level": 4,
+    "title": "Complexity",
+    "anchor": "complexity",
+    "page": "value-management",
+    "href": "/read/part-1/value-management#complexity"
+  },
+  {
+    "book": "part-1",
+    "bookTitle": "Part 1",
+    "altitude": "Concepts",
+    "level": 3,
+    "title": "Price",
+    "anchor": "price",
+    "page": "value-management",
+    "href": "/read/part-1/value-management#price"
+  },
+  {
+    "book": "part-1",
+    "bookTitle": "Part 1",
+    "altitude": "Concepts",
+    "level": 4,
+    "title": "Usage-based Pricing",
+    "anchor": "usage-based-pricing",
+    "page": "value-management",
+    "href": "/read/part-1/value-management#usage-based-pricing"
+  },
+  {
+    "book": "part-1",
+    "bookTitle": "Part 1",
+    "altitude": "Concepts",
+    "level": 4,
+    "title": "Progressive Pricing",
+    "anchor": "progressive-pricing",
+    "page": "value-management",
+    "href": "/read/part-1/value-management#progressive-pricing"
+  },
+  {
+    "book": "part-1",
+    "bookTitle": "Part 1",
+    "altitude": "Concepts",
+    "level": 4,
+    "title": "Class of Service",
+    "anchor": "class-of-service",
+    "page": "value-management",
+    "href": "/read/part-1/value-management#class-of-service"
+  },
+  {
+    "book": "part-1",
+    "bookTitle": "Part 1",
+    "altitude": "Concepts",
+    "level": 3,
+    "title": "Private Cloud | Public Cloud",
+    "anchor": "private-cloud--public-cloud",
+    "page": "value-management",
+    "href": "/read/part-1/value-management#private-cloud--public-cloud"
+  },
+  {
+    "book": "part-1",
+    "bookTitle": "Part 1",
+    "altitude": "Concepts",
+    "level": 4,
+    "title": "Sample Comparison",
+    "anchor": "sample-comparison",
+    "page": "value-management",
+    "href": "/read/part-1/value-management#sample-comparison"
+  },
+  {
+    "book": "part-2",
+    "bookTitle": "Part 2",
+    "altitude": "Consumption",
+    "level": 1,
+    "title": "PART 2",
+    "anchor": "part-2",
+    "page": "part-2",
+    "href": "/read/part-2/part-2#part-2"
+  },
+  {
+    "book": "part-2",
+    "bookTitle": "Part 2",
+    "altitude": "Consumption",
+    "level": 2,
+    "title": "Proactive Operations",
+    "anchor": "proactive-operations",
+    "page": "proactive-operations",
+    "href": "/read/part-2/proactive-operations#proactive-operations"
+  },
+  {
+    "book": "part-2",
+    "bookTitle": "Part 2",
+    "altitude": "Consumption",
+    "level": 3,
+    "title": "System Engagement",
+    "anchor": "system-engagement",
+    "page": "proactive-operations",
+    "href": "/read/part-2/proactive-operations#system-engagement"
+  },
+  {
+    "book": "part-2",
+    "bookTitle": "Part 2",
+    "altitude": "Consumption",
+    "level": 4,
+    "title": "Synergy",
+    "anchor": "synergy",
+    "page": "proactive-operations",
+    "href": "/read/part-2/proactive-operations#synergy"
+  },
+  {
+    "book": "part-2",
+    "bookTitle": "Part 2",
+    "altitude": "Consumption",
+    "level": 4,
+    "title": "Timeline",
+    "anchor": "timeline",
+    "page": "proactive-operations",
+    "href": "/read/part-2/proactive-operations#timeline"
+  },
+  {
+    "book": "part-2",
+    "bookTitle": "Part 2",
+    "altitude": "Consumption",
+    "level": 3,
+    "title": "Live Screen",
+    "anchor": "live-screen",
+    "page": "proactive-operations",
+    "href": "/read/part-2/proactive-operations#live-screen"
+  },
+  {
+    "book": "part-2",
+    "bookTitle": "Part 2",
+    "altitude": "Consumption",
+    "level": 3,
+    "title": "Daily Health Check",
+    "anchor": "daily-health-check",
+    "page": "proactive-operations",
+    "href": "/read/part-2/proactive-operations#daily-health-check"
+  },
+  {
+    "book": "part-2",
+    "bookTitle": "Part 2",
+    "altitude": "Consumption",
+    "level": 4,
+    "title": "Morning Routine",
+    "anchor": "morning-routine",
+    "page": "proactive-operations",
+    "href": "/read/part-2/proactive-operations#morning-routine"
+  },
+  {
+    "book": "part-2",
+    "bookTitle": "Part 2",
+    "altitude": "Consumption",
+    "level": 4,
+    "title": "Overall Daily Check",
+    "anchor": "overall-daily-check",
+    "page": "proactive-operations",
+    "href": "/read/part-2/proactive-operations#overall-daily-check"
+  },
+  {
+    "book": "part-2",
+    "bookTitle": "Part 2",
+    "altitude": "Consumption",
+    "level": 4,
+    "title": "vSphere Daily Log Check",
+    "anchor": "vsphere-daily-log-check",
+    "page": "proactive-operations",
+    "href": "/read/part-2/proactive-operations#vsphere-daily-log-check"
+  },
+  {
+    "book": "part-2",
+    "bookTitle": "Part 2",
+    "altitude": "Consumption",
+    "level": 3,
+    "title": "Business Applications",
+    "anchor": "business-applications",
+    "page": "proactive-operations",
+    "href": "/read/part-2/proactive-operations#business-applications"
+  },
+  {
+    "book": "part-2",
+    "bookTitle": "Part 2",
+    "altitude": "Consumption",
+    "level": 4,
+    "title": "The Crown Jewel",
+    "anchor": "the-crown-jewel",
+    "page": "proactive-operations",
+    "href": "/read/part-2/proactive-operations#the-crown-jewel"
+  },
+  {
+    "book": "part-2",
+    "bookTitle": "Part 2",
+    "altitude": "Consumption",
+    "level": 4,
+    "title": "vSphere Folder Structure",
+    "anchor": "vsphere-folder-structure",
+    "page": "proactive-operations",
+    "href": "/read/part-2/proactive-operations#vsphere-folder-structure"
+  },
+  {
+    "book": "part-2",
+    "bookTitle": "Part 2",
+    "altitude": "Consumption",
+    "level": 4,
+    "title": "Objects Design",
+    "anchor": "objects-design",
+    "page": "proactive-operations",
+    "href": "/read/part-2/proactive-operations#objects-design"
+  },
+  {
+    "book": "part-2",
+    "bookTitle": "Part 2",
+    "altitude": "Consumption",
+    "level": 4,
+    "title": "Dashboard Design",
+    "anchor": "dashboard-design",
+    "page": "proactive-operations",
+    "href": "/read/part-2/proactive-operations#dashboard-design"
+  },
+  {
+    "book": "part-2",
+    "bookTitle": "Part 2",
+    "altitude": "Consumption",
+    "level": 3,
+    "title": "Alert",
+    "anchor": "alert",
+    "page": "proactive-operations",
+    "href": "/read/part-2/proactive-operations#alert"
+  },
+  {
+    "book": "part-2",
+    "bookTitle": "Part 2",
+    "altitude": "Consumption",
+    "level": 4,
+    "title": "Alerts Planning",
+    "anchor": "alerts-planning",
+    "page": "proactive-operations",
+    "href": "/read/part-2/proactive-operations#alerts-planning"
+  },
+  {
+    "book": "part-2",
+    "bookTitle": "Part 2",
+    "altitude": "Consumption",
+    "level": 4,
+    "title": "Application Team",
+    "anchor": "application-team",
+    "page": "proactive-operations",
+    "href": "/read/part-2/proactive-operations#application-team"
+  },
+  {
+    "book": "part-2",
+    "bookTitle": "Part 2",
+    "altitude": "Consumption",
+    "level": 4,
+    "title": "CPU Alerts",
+    "anchor": "cpu-alerts",
+    "page": "proactive-operations",
+    "href": "/read/part-2/proactive-operations#cpu-alerts"
+  },
+  {
+    "book": "part-2",
+    "bookTitle": "Part 2",
+    "altitude": "Consumption",
+    "level": 4,
+    "title": "Memory Alerts",
+    "anchor": "memory-alerts",
+    "page": "proactive-operations",
+    "href": "/read/part-2/proactive-operations#memory-alerts"
+  },
+  {
+    "book": "part-2",
+    "bookTitle": "Part 2",
+    "altitude": "Consumption",
+    "level": 4,
+    "title": "Storage Alerts",
+    "anchor": "storage-alerts",
+    "page": "proactive-operations",
+    "href": "/read/part-2/proactive-operations#storage-alerts"
+  },
+  {
+    "book": "part-2",
+    "bookTitle": "Part 2",
+    "altitude": "Consumption",
+    "level": 4,
+    "title": "Network Alerts",
+    "anchor": "network-alerts",
+    "page": "proactive-operations",
+    "href": "/read/part-2/proactive-operations#network-alerts"
+  },
+  {
+    "book": "part-2",
+    "bookTitle": "Part 2",
+    "altitude": "Consumption",
+    "level": 2,
+    "title": "The Art of Dashboard",
+    "anchor": "the-art-of-dashboard",
+    "page": "the-art-of-dashboard",
+    "href": "/read/part-2/the-art-of-dashboard#the-art-of-dashboard"
+  },
+  {
+    "book": "part-2",
+    "bookTitle": "Part 2",
+    "altitude": "Consumption",
+    "level": 3,
+    "title": "Design Consideration",
+    "anchor": "design-consideration",
+    "page": "the-art-of-dashboard",
+    "href": "/read/part-2/the-art-of-dashboard#design-consideration"
+  },
+  {
+    "book": "part-2",
+    "bookTitle": "Part 2",
+    "altitude": "Consumption",
+    "level": 4,
+    "title": "Design Methodology",
+    "anchor": "design-methodology",
+    "page": "the-art-of-dashboard",
+    "href": "/read/part-2/the-art-of-dashboard#design-methodology"
+  },
+  {
+    "book": "part-2",
+    "bookTitle": "Part 2",
+    "altitude": "Consumption",
+    "level": 4,
+    "title": "Clean Layout",
+    "anchor": "clean-layout",
+    "page": "the-art-of-dashboard",
+    "href": "/read/part-2/the-art-of-dashboard#clean-layout"
+  },
+  {
+    "book": "part-2",
+    "bookTitle": "Part 2",
+    "altitude": "Consumption",
+    "level": 4,
+    "title": "Color as Meaning",
+    "anchor": "color-as-meaning",
+    "page": "the-art-of-dashboard",
+    "href": "/read/part-2/the-art-of-dashboard#color-as-meaning"
+  },
+  {
+    "book": "part-2",
+    "bookTitle": "Part 2",
+    "altitude": "Consumption",
+    "level": 4,
+    "title": "Past vs Present",
+    "anchor": "past-vs-present",
+    "page": "the-art-of-dashboard",
+    "href": "/read/part-2/the-art-of-dashboard#past-vs-present"
+  },
+  {
+    "book": "part-2",
+    "bookTitle": "Part 2",
+    "altitude": "Consumption",
+    "level": 4,
+    "title": "Summary List Detail",
+    "anchor": "summary-list-detail",
+    "page": "the-art-of-dashboard",
+    "href": "/read/part-2/the-art-of-dashboard#summary-list-detail"
+  },
+  {
+    "book": "part-2",
+    "bookTitle": "Part 2",
+    "altitude": "Consumption",
+    "level": 4,
+    "title": "Interaction",
+    "anchor": "interaction",
+    "page": "the-art-of-dashboard",
+    "href": "/read/part-2/the-art-of-dashboard#interaction"
+  },
+  {
+    "book": "part-2",
+    "bookTitle": "Part 2",
+    "altitude": "Consumption",
+    "level": 3,
+    "title": "Widgets",
+    "anchor": "widgets",
+    "page": "the-art-of-dashboard",
+    "href": "/read/part-2/the-art-of-dashboard#widgets"
+  },
+  {
+    "book": "part-2",
+    "bookTitle": "Part 2",
+    "altitude": "Consumption",
+    "level": 4,
+    "title": "Scoreboard",
+    "anchor": "scoreboard",
+    "page": "the-art-of-dashboard",
+    "href": "/read/part-2/the-art-of-dashboard#scoreboard"
+  },
+  {
+    "book": "part-2",
+    "bookTitle": "Part 2",
+    "altitude": "Consumption",
+    "level": 4,
+    "title": "Table",
+    "anchor": "table",
+    "page": "the-art-of-dashboard",
+    "href": "/read/part-2/the-art-of-dashboard#table"
+  },
+  {
+    "book": "part-2",
+    "bookTitle": "Part 2",
+    "altitude": "Consumption",
+    "level": 4,
+    "title": "Distribution Chart",
+    "anchor": "distribution-chart",
+    "page": "the-art-of-dashboard",
+    "href": "/read/part-2/the-art-of-dashboard#distribution-chart"
+  },
+  {
+    "book": "part-2",
+    "bookTitle": "Part 2",
+    "altitude": "Consumption",
+    "level": 4,
+    "title": "Summary",
+    "anchor": "summary-1",
+    "page": "the-art-of-dashboard",
+    "href": "/read/part-2/the-art-of-dashboard#summary-1"
+  },
+  {
+    "book": "part-2",
+    "bookTitle": "Part 2",
+    "altitude": "Consumption",
+    "level": 4,
+    "title": "Heat Map",
+    "anchor": "heat-map",
+    "page": "the-art-of-dashboard",
+    "href": "/read/part-2/the-art-of-dashboard#heat-map"
+  },
+  {
+    "book": "part-2",
+    "bookTitle": "Part 2",
+    "altitude": "Consumption",
+    "level": 4,
+    "title": "Top N",
+    "anchor": "top-n",
+    "page": "the-art-of-dashboard",
+    "href": "/read/part-2/the-art-of-dashboard#top-n"
+  },
+  {
+    "book": "part-2",
+    "bookTitle": "Part 2",
+    "altitude": "Consumption",
+    "level": 4,
+    "title": "Limitations",
+    "anchor": "limitations",
+    "page": "the-art-of-dashboard",
+    "href": "/read/part-2/the-art-of-dashboard#limitations"
+  },
+  {
+    "book": "part-2",
+    "bookTitle": "Part 2",
+    "altitude": "Consumption",
+    "level": 3,
+    "title": "Implementation",
+    "anchor": "implementation",
+    "page": "the-art-of-dashboard",
+    "href": "/read/part-2/the-art-of-dashboard#implementation"
+  },
+  {
+    "book": "part-2",
+    "bookTitle": "Part 2",
+    "altitude": "Consumption",
+    "level": 4,
+    "title": "Overall Design",
+    "anchor": "overall-design",
+    "page": "the-art-of-dashboard",
+    "href": "/read/part-2/the-art-of-dashboard#overall-design"
+  },
+  {
+    "book": "part-2",
+    "bookTitle": "Part 2",
+    "altitude": "Consumption",
+    "level": 4,
+    "title": "Multi-Dashboard",
+    "anchor": "multi-dashboard",
+    "page": "the-art-of-dashboard",
+    "href": "/read/part-2/the-art-of-dashboard#multi-dashboard"
+  },
+  {
+    "book": "part-2",
+    "bookTitle": "Part 2",
+    "altitude": "Consumption",
+    "level": 4,
+    "title": "Logical Design",
+    "anchor": "logical-design",
+    "page": "the-art-of-dashboard",
+    "href": "/read/part-2/the-art-of-dashboard#logical-design"
+  },
+  {
+    "book": "part-2",
+    "bookTitle": "Part 2",
+    "altitude": "Consumption",
+    "level": 4,
+    "title": "Large Environment",
+    "anchor": "large-environment",
+    "page": "the-art-of-dashboard",
+    "href": "/read/part-2/the-art-of-dashboard#large-environment"
+  },
+  {
+    "book": "part-2",
+    "bookTitle": "Part 2",
+    "altitude": "Consumption",
+    "level": 2,
+    "title": "Inventory",
+    "anchor": "inventory",
+    "page": "inventory",
+    "href": "/read/part-2/inventory#inventory"
+  },
+  {
+    "book": "part-2",
+    "bookTitle": "Part 2",
+    "altitude": "Consumption",
+    "level": 3,
+    "title": "Overall Design",
+    "anchor": "overall-design",
+    "page": "inventory",
+    "href": "/read/part-2/inventory#overall-design"
+  },
+  {
+    "book": "part-2",
+    "bookTitle": "Part 2",
+    "altitude": "Consumption",
+    "level": 3,
+    "title": "VM Inventory",
+    "anchor": "vm-inventory",
+    "page": "inventory",
+    "href": "/read/part-2/inventory#vm-inventory"
+  },
+  {
+    "book": "part-2",
+    "bookTitle": "Part 2",
+    "altitude": "Consumption",
+    "level": 4,
+    "title": "Summary section",
+    "anchor": "summary-section",
+    "page": "inventory",
+    "href": "/read/part-2/inventory#summary-section"
+  },
+  {
+    "book": "part-2",
+    "bookTitle": "Part 2",
+    "altitude": "Consumption",
+    "level": 4,
+    "title": "Detail section",
+    "anchor": "detail-section",
+    "page": "inventory",
+    "href": "/read/part-2/inventory#detail-section"
+  },
+  {
+    "book": "part-2",
+    "bookTitle": "Part 2",
+    "altitude": "Consumption",
+    "level": 4,
+    "title": "Individual VM Section",
+    "anchor": "individual-vm-section",
+    "page": "inventory",
+    "href": "/read/part-2/inventory#individual-vm-section"
+  },
+  {
+    "book": "part-2",
+    "bookTitle": "Part 2",
+    "altitude": "Consumption",
+    "level": 3,
+    "title": "vSphere Inventory",
+    "anchor": "vsphere-inventory",
+    "page": "inventory",
+    "href": "/read/part-2/inventory#vsphere-inventory"
+  },
+  {
+    "book": "part-2",
+    "bookTitle": "Part 2",
+    "altitude": "Consumption",
+    "level": 4,
+    "title": "Compute Inventory",
+    "anchor": "compute-inventory",
+    "page": "inventory",
+    "href": "/read/part-2/inventory#compute-inventory"
+  },
+  {
+    "book": "part-2",
+    "bookTitle": "Part 2",
+    "altitude": "Consumption",
+    "level": 2,
+    "title": "Performance",
+    "anchor": "performance",
+    "page": "performance",
+    "href": "/read/part-2/performance#performance"
+  },
+  {
+    "book": "part-2",
+    "bookTitle": "Part 2",
+    "altitude": "Consumption",
+    "level": 3,
+    "title": "Overall Design",
+    "anchor": "overall-design",
+    "page": "performance",
+    "href": "/read/part-2/performance#overall-design"
+  },
+  {
+    "book": "part-2",
+    "bookTitle": "Part 2",
+    "altitude": "Consumption",
+    "level": 3,
+    "title": "IaaS Performance Profiling",
+    "anchor": "iaas-performance-profiling",
+    "page": "performance",
+    "href": "/read/part-2/performance#iaas-performance-profiling"
+  },
+  {
+    "book": "part-2",
+    "bookTitle": "Part 2",
+    "altitude": "Consumption",
+    "level": 4,
+    "title": "VM Perspective",
+    "anchor": "vm-perspective",
+    "page": "performance",
+    "href": "/read/part-2/performance#vm-perspective"
+  },
+  {
+    "book": "part-2",
+    "bookTitle": "Part 2",
+    "altitude": "Consumption",
+    "level": 4,
+    "title": "Infrastructure Perspective",
+    "anchor": "infrastructure-perspective",
+    "page": "performance",
+    "href": "/read/part-2/performance#infrastructure-perspective"
+  },
+  {
+    "book": "part-2",
+    "bookTitle": "Part 2",
+    "altitude": "Consumption",
+    "level": 3,
+    "title": "Guest OS Performance Profiling",
+    "anchor": "guest-os-performance-profiling",
+    "page": "performance",
+    "href": "/read/part-2/performance#guest-os-performance-profiling"
+  },
+  {
+    "book": "part-2",
+    "bookTitle": "Part 2",
+    "altitude": "Consumption",
+    "level": 4,
+    "title": "How to Use",
+    "anchor": "how-to-use",
+    "page": "performance",
+    "href": "/read/part-2/performance#how-to-use"
+  },
+  {
+    "book": "part-2",
+    "bookTitle": "Part 2",
+    "altitude": "Consumption",
+    "level": 3,
+    "title": "VM Performance",
+    "anchor": "vm-performance",
+    "page": "performance",
+    "href": "/read/part-2/performance#vm-performance"
+  },
+  {
+    "book": "part-2",
+    "bookTitle": "Part 2",
+    "altitude": "Consumption",
+    "level": 4,
+    "title": "Dashboard",
+    "anchor": "dashboard",
+    "page": "performance",
+    "href": "/read/part-2/performance#dashboard"
+  },
+  {
+    "book": "part-2",
+    "bookTitle": "Part 2",
+    "altitude": "Consumption",
+    "level": 4,
+    "title": "Summary",
+    "anchor": "summary-1",
+    "page": "performance",
+    "href": "/read/part-2/performance#summary-1"
+  },
+  {
+    "book": "part-2",
+    "bookTitle": "Part 2",
+    "altitude": "Consumption",
+    "level": 4,
+    "title": "Multi-VM Analysis",
+    "anchor": "multi-vm-analysis",
+    "page": "performance",
+    "href": "/read/part-2/performance#multi-vm-analysis"
+  },
+  {
+    "book": "part-2",
+    "bookTitle": "Part 2",
+    "altitude": "Consumption",
+    "level": 4,
+    "title": "Per-VM Analysis",
+    "anchor": "per-vm-analysis",
+    "page": "performance",
+    "href": "/read/part-2/performance#per-vm-analysis"
+  },
+  {
+    "book": "part-2",
+    "bookTitle": "Part 2",
+    "altitude": "Consumption",
+    "level": 3,
+    "title": "Heavy Hitters VM",
+    "anchor": "heavy-hitters-vm",
+    "page": "performance",
+    "href": "/read/part-2/performance#heavy-hitters-vm"
+  },
+  {
+    "book": "part-2",
+    "bookTitle": "Part 2",
+    "altitude": "Consumption",
+    "level": 4,
+    "title": "Points to Note",
+    "anchor": "points-to-note",
+    "page": "performance",
+    "href": "/read/part-2/performance#points-to-note"
+  },
+  {
+    "book": "part-2",
+    "bookTitle": "Part 2",
+    "altitude": "Consumption",
+    "level": 3,
+    "title": "Compute Performance",
+    "anchor": "compute-performance",
+    "page": "performance",
+    "href": "/read/part-2/performance#compute-performance"
+  },
+  {
+    "book": "part-2",
+    "bookTitle": "Part 2",
+    "altitude": "Consumption",
+    "level": 4,
+    "title": "Overall Analysis",
+    "anchor": "overall-analysis",
+    "page": "performance",
+    "href": "/read/part-2/performance#overall-analysis"
+  },
+  {
+    "book": "part-2",
+    "bookTitle": "Part 2",
+    "altitude": "Consumption",
+    "level": 4,
+    "title": "Multi-Cluster Analysis",
+    "anchor": "multi-cluster-analysis",
+    "page": "performance",
+    "href": "/read/part-2/performance#multi-cluster-analysis"
+  },
+  {
+    "book": "part-2",
+    "bookTitle": "Part 2",
+    "altitude": "Consumption",
+    "level": 4,
+    "title": "Per-Cluster Analysis",
+    "anchor": "per-cluster-analysis",
+    "page": "performance",
+    "href": "/read/part-2/performance#per-cluster-analysis"
+  },
+  {
+    "book": "part-2",
+    "bookTitle": "Part 2",
+    "altitude": "Consumption",
+    "level": 4,
+    "title": "Resource Pool Analysis",
+    "anchor": "resource-pool-analysis",
+    "page": "performance",
+    "href": "/read/part-2/performance#resource-pool-analysis"
+  },
+  {
+    "book": "part-2",
+    "bookTitle": "Part 2",
+    "altitude": "Consumption",
+    "level": 4,
+    "title": "ESXi Analysis",
+    "anchor": "esxi-analysis",
+    "page": "performance",
+    "href": "/read/part-2/performance#esxi-analysis"
+  },
+  {
+    "book": "part-2",
+    "bookTitle": "Part 2",
+    "altitude": "Consumption",
+    "level": 4,
+    "title": "VM Analysis",
+    "anchor": "vm-analysis",
+    "page": "performance",
+    "href": "/read/part-2/performance#vm-analysis"
+  },
+  {
+    "book": "part-2",
+    "bookTitle": "Part 2",
+    "altitude": "Consumption",
+    "level": 4,
+    "title": "Datastore Analysis",
+    "anchor": "datastore-analysis",
+    "page": "performance",
+    "href": "/read/part-2/performance#datastore-analysis"
+  },
+  {
+    "book": "part-2",
+    "bookTitle": "Part 2",
+    "altitude": "Consumption",
+    "level": 3,
+    "title": "Storage Performance",
+    "anchor": "storage-performance",
+    "page": "performance",
+    "href": "/read/part-2/performance#storage-performance"
+  },
+  {
+    "book": "part-2",
+    "bookTitle": "Part 2",
+    "altitude": "Consumption",
+    "level": 4,
+    "title": "Overall Analysis",
+    "anchor": "overall-analysis-1",
+    "page": "performance",
+    "href": "/read/part-2/performance#overall-analysis-1"
+  },
+  {
+    "book": "part-2",
+    "bookTitle": "Part 2",
+    "altitude": "Consumption",
+    "level": 4,
+    "title": "Datastore Analysis",
+    "anchor": "datastore-analysis-1",
+    "page": "performance",
+    "href": "/read/part-2/performance#datastore-analysis-1"
+  },
+  {
+    "book": "part-2",
+    "bookTitle": "Part 2",
+    "altitude": "Consumption",
+    "level": 4,
+    "title": "VM Analysis",
+    "anchor": "vm-analysis-1",
+    "page": "performance",
+    "href": "/read/part-2/performance#vm-analysis-1"
+  },
+  {
+    "book": "part-2",
+    "bookTitle": "Part 2",
+    "altitude": "Consumption",
+    "level": 4,
+    "title": "Relationship",
+    "anchor": "relationship-1",
+    "page": "performance",
+    "href": "/read/part-2/performance#relationship-1"
+  },
+  {
+    "book": "part-2",
+    "bookTitle": "Part 2",
+    "altitude": "Consumption",
+    "level": 3,
+    "title": "vSAN Performance",
+    "anchor": "vsan-performance",
+    "page": "performance",
+    "href": "/read/part-2/performance#vsan-performance"
+  },
+  {
+    "book": "part-2",
+    "bookTitle": "Part 2",
+    "altitude": "Consumption",
+    "level": 4,
+    "title": "Cluster Analysis",
+    "anchor": "cluster-analysis",
+    "page": "performance",
+    "href": "/read/part-2/performance#cluster-analysis"
+  },
+  {
+    "book": "part-2",
+    "bookTitle": "Part 2",
+    "altitude": "Consumption",
+    "level": 4,
+    "title": "Disk Group Analysis",
+    "anchor": "disk-group-analysis",
+    "page": "performance",
+    "href": "/read/part-2/performance#disk-group-analysis"
+  },
+  {
+    "book": "part-2",
+    "bookTitle": "Part 2",
+    "altitude": "Consumption",
+    "level": 3,
+    "title": "Network Performance",
+    "anchor": "network-performance",
+    "page": "performance",
+    "href": "/read/part-2/performance#network-performance"
+  },
+  {
+    "book": "part-2",
+    "bookTitle": "Part 2",
+    "altitude": "Consumption",
+    "level": 4,
+    "title": "How to Use",
+    "anchor": "how-to-use-1",
+    "page": "performance",
+    "href": "/read/part-2/performance#how-to-use-1"
+  },
+  {
+    "book": "part-2",
+    "bookTitle": "Part 2",
+    "altitude": "Consumption",
+    "level": 4,
+    "title": "Points to Note",
+    "anchor": "points-to-note-1",
+    "page": "performance",
+    "href": "/read/part-2/performance#points-to-note-1"
+  },
+  {
+    "book": "part-2",
+    "bookTitle": "Part 2",
+    "altitude": "Consumption",
+    "level": 2,
+    "title": "Capacity",
+    "anchor": "capacity",
+    "page": "capacity",
+    "href": "/read/part-2/capacity#capacity"
+  },
+  {
+    "book": "part-2",
+    "bookTitle": "Part 2",
+    "altitude": "Consumption",
+    "level": 3,
+    "title": "Overall Design",
+    "anchor": "overall-design",
+    "page": "capacity",
+    "href": "/read/part-2/capacity#overall-design"
+  },
+  {
+    "book": "part-2",
+    "bookTitle": "Part 2",
+    "altitude": "Consumption",
+    "level": 3,
+    "title": "Compute Capacity",
+    "anchor": "compute-capacity",
+    "page": "capacity",
+    "href": "/read/part-2/capacity#compute-capacity"
+  },
+  {
+    "book": "part-2",
+    "bookTitle": "Part 2",
+    "altitude": "Consumption",
+    "level": 4,
+    "title": "Overall Analysis",
+    "anchor": "overall-analysis",
+    "page": "capacity",
+    "href": "/read/part-2/capacity#overall-analysis"
+  },
+  {
+    "book": "part-2",
+    "bookTitle": "Part 2",
+    "altitude": "Consumption",
+    "level": 4,
+    "title": "Cluster Analysis",
+    "anchor": "cluster-analysis",
+    "page": "capacity",
+    "href": "/read/part-2/capacity#cluster-analysis"
+  },
+  {
+    "book": "part-2",
+    "bookTitle": "Part 2",
+    "altitude": "Consumption",
+    "level": 4,
+    "title": "ESXi Analysis",
+    "anchor": "esxi-analysis",
+    "page": "capacity",
+    "href": "/read/part-2/capacity#esxi-analysis"
+  },
+  {
+    "book": "part-2",
+    "bookTitle": "Part 2",
+    "altitude": "Consumption",
+    "level": 4,
+    "title": "VM Analysis",
+    "anchor": "vm-analysis",
+    "page": "capacity",
+    "href": "/read/part-2/capacity#vm-analysis"
+  },
+  {
+    "book": "part-2",
+    "bookTitle": "Part 2",
+    "altitude": "Consumption",
+    "level": 3,
+    "title": "Datastore Capacity",
+    "anchor": "datastore-capacity",
+    "page": "capacity",
+    "href": "/read/part-2/capacity#datastore-capacity"
+  },
+  {
+    "book": "part-2",
+    "bookTitle": "Part 2",
+    "altitude": "Consumption",
+    "level": 4,
+    "title": "Overall Analysis",
+    "anchor": "overall-analysis-1",
+    "page": "capacity",
+    "href": "/read/part-2/capacity#overall-analysis-1"
+  },
+  {
+    "book": "part-2",
+    "bookTitle": "Part 2",
+    "altitude": "Consumption",
+    "level": 4,
+    "title": "Datastore Analysis",
+    "anchor": "datastore-analysis",
+    "page": "capacity",
+    "href": "/read/part-2/capacity#datastore-analysis"
+  },
+  {
+    "book": "part-2",
+    "bookTitle": "Part 2",
+    "altitude": "Consumption",
+    "level": 4,
+    "title": "VM Analysis",
+    "anchor": "vm-analysis-1",
+    "page": "capacity",
+    "href": "/read/part-2/capacity#vm-analysis-1"
+  },
+  {
+    "book": "part-2",
+    "bookTitle": "Part 2",
+    "altitude": "Consumption",
+    "level": 4,
+    "title": "Local Datastores",
+    "anchor": "local-datastores",
+    "page": "capacity",
+    "href": "/read/part-2/capacity#local-datastores"
+  },
+  {
+    "book": "part-2",
+    "bookTitle": "Part 2",
+    "altitude": "Consumption",
+    "level": 4,
+    "title": "Points to Note",
+    "anchor": "points-to-note",
+    "page": "capacity",
+    "href": "/read/part-2/capacity#points-to-note"
+  },
+  {
+    "book": "part-2",
+    "bookTitle": "Part 2",
+    "altitude": "Consumption",
+    "level": 3,
+    "title": "­vSAN Capacity",
+    "anchor": "vsan-capacity",
+    "page": "capacity",
+    "href": "/read/part-2/capacity#vsan-capacity"
+  },
+  {
+    "book": "part-2",
+    "bookTitle": "Part 2",
+    "altitude": "Consumption",
+    "level": 4,
+    "title": "Overall Analysis",
+    "anchor": "overall-analysis-2",
+    "page": "capacity",
+    "href": "/read/part-2/capacity#overall-analysis-2"
+  },
+  {
+    "book": "part-2",
+    "bookTitle": "Part 2",
+    "altitude": "Consumption",
+    "level": 4,
+    "title": "Cluster Analysis",
+    "anchor": "cluster-analysis-1",
+    "page": "capacity",
+    "href": "/read/part-2/capacity#cluster-analysis-1"
+  },
+  {
+    "book": "part-2",
+    "bookTitle": "Part 2",
+    "altitude": "Consumption",
+    "level": 4,
+    "title": "Disk Group Analysis",
+    "anchor": "disk-group-analysis",
+    "page": "capacity",
+    "href": "/read/part-2/capacity#disk-group-analysis"
+  },
+  {
+    "book": "part-2",
+    "bookTitle": "Part 2",
+    "altitude": "Consumption",
+    "level": 4,
+    "title": "VM Analysis",
+    "anchor": "vm-analysis-2",
+    "page": "capacity",
+    "href": "/read/part-2/capacity#vm-analysis-2"
+  },
+  {
+    "book": "part-2",
+    "bookTitle": "Part 2",
+    "altitude": "Consumption",
+    "level": 3,
+    "title": "VM Capacity",
+    "anchor": "vm-capacity",
+    "page": "capacity",
+    "href": "/read/part-2/capacity#vm-capacity"
+  },
+  {
+    "book": "part-2",
+    "bookTitle": "Part 2",
+    "altitude": "Consumption",
+    "level": 4,
+    "title": "Overall Analysis",
+    "anchor": "overall-analysis-3",
+    "page": "capacity",
+    "href": "/read/part-2/capacity#overall-analysis-3"
+  },
+  {
+    "book": "part-2",
+    "bookTitle": "Part 2",
+    "altitude": "Consumption",
+    "level": 4,
+    "title": "VM Analysis",
+    "anchor": "vm-analysis-3",
+    "page": "capacity",
+    "href": "/read/part-2/capacity#vm-analysis-3"
+  },
+  {
+    "book": "part-2",
+    "bookTitle": "Part 2",
+    "altitude": "Consumption",
+    "level": 3,
+    "title": "Reclamation",
+    "anchor": "reclamation-1",
+    "page": "capacity",
+    "href": "/read/part-2/capacity#reclamation-1"
+  },
+  {
+    "book": "part-2",
+    "bookTitle": "Part 2",
+    "altitude": "Consumption",
+    "level": 4,
+    "title": "Overall Analysis",
+    "anchor": "overall-analysis-4",
+    "page": "capacity",
+    "href": "/read/part-2/capacity#overall-analysis-4"
+  },
+  {
+    "book": "part-2",
+    "bookTitle": "Part 2",
+    "altitude": "Consumption",
+    "level": 4,
+    "title": "VM Analysis",
+    "anchor": "vm-analysis-4",
+    "page": "capacity",
+    "href": "/read/part-2/capacity#vm-analysis-4"
+  },
+  {
+    "book": "part-2",
+    "bookTitle": "Part 2",
+    "altitude": "Consumption",
+    "level": 4,
+    "title": "Points to Note",
+    "anchor": "points-to-note-1",
+    "page": "capacity",
+    "href": "/read/part-2/capacity#points-to-note-1"
+  },
+  {
+    "book": "part-2",
+    "bookTitle": "Part 2",
+    "altitude": "Consumption",
+    "level": 3,
+    "title": "Rightsizing",
+    "anchor": "rightsizing",
+    "page": "capacity",
+    "href": "/read/part-2/capacity#rightsizing"
+  },
+  {
+    "book": "part-2",
+    "bookTitle": "Part 2",
+    "altitude": "Consumption",
+    "level": 4,
+    "title": "Before vs After",
+    "anchor": "before-vs-after",
+    "page": "capacity",
+    "href": "/read/part-2/capacity#before-vs-after"
+  },
+  {
+    "book": "part-2",
+    "bookTitle": "Part 2",
+    "altitude": "Consumption",
+    "level": 4,
+    "title": "Overall Analysis",
+    "anchor": "overall-analysis-5",
+    "page": "capacity",
+    "href": "/read/part-2/capacity#overall-analysis-5"
+  },
+  {
+    "book": "part-2",
+    "bookTitle": "Part 2",
+    "altitude": "Consumption",
+    "level": 4,
+    "title": "VM Analysis",
+    "anchor": "vm-analysis-5",
+    "page": "capacity",
+    "href": "/read/part-2/capacity#vm-analysis-5"
+  },
+  {
+    "book": "part-2",
+    "bookTitle": "Part 2",
+    "altitude": "Consumption",
+    "level": 4,
+    "title": "Points to Note",
+    "anchor": "points-to-note-2",
+    "page": "capacity",
+    "href": "/read/part-2/capacity#points-to-note-2"
+  },
+  {
+    "book": "part-2",
+    "bookTitle": "Part 2",
+    "altitude": "Consumption",
+    "level": 2,
+    "title": "Configuration",
+    "anchor": "configuration",
+    "page": "configuration",
+    "href": "/read/part-2/configuration#configuration"
+  },
+  {
+    "book": "part-2",
+    "bookTitle": "Part 2",
+    "altitude": "Consumption",
+    "level": 3,
+    "title": "Overall Design",
+    "anchor": "overall-design",
+    "page": "configuration",
+    "href": "/read/part-2/configuration#overall-design"
+  },
+  {
+    "book": "part-2",
+    "bookTitle": "Part 2",
+    "altitude": "Consumption",
+    "level": 3,
+    "title": "Resource Management",
+    "anchor": "resource-management",
+    "page": "configuration",
+    "href": "/read/part-2/configuration#resource-management"
+  },
+  {
+    "book": "part-2",
+    "bookTitle": "Part 2",
+    "altitude": "Consumption",
+    "level": 3,
+    "title": "Consumer Dashboards",
+    "anchor": "consumer-dashboards",
+    "page": "configuration",
+    "href": "/read/part-2/configuration#consumer-dashboards"
+  },
+  {
+    "book": "part-2",
+    "bookTitle": "Part 2",
+    "altitude": "Consumption",
+    "level": 4,
+    "title": "How to Use",
+    "anchor": "how-to-use",
+    "page": "configuration",
+    "href": "/read/part-2/configuration#how-to-use"
+  },
+  {
+    "book": "part-2",
+    "bookTitle": "Part 2",
+    "altitude": "Consumption",
+    "level": 3,
+    "title": "ESXi Configuration",
+    "anchor": "esxi-configuration",
+    "page": "configuration",
+    "href": "/read/part-2/configuration#esxi-configuration"
+  },
+  {
+    "book": "part-2",
+    "bookTitle": "Part 2",
+    "altitude": "Consumption",
+    "level": 3,
+    "title": "Cluster Configuration",
+    "anchor": "cluster-configuration",
+    "page": "configuration",
+    "href": "/read/part-2/configuration#cluster-configuration"
+  },
+  {
+    "book": "part-2",
+    "bookTitle": "Part 2",
+    "altitude": "Consumption",
+    "level": 4,
+    "title": "Points to Note",
+    "anchor": "points-to-note",
+    "page": "configuration",
+    "href": "/read/part-2/configuration#points-to-note"
+  },
+  {
+    "book": "part-2",
+    "bookTitle": "Part 2",
+    "altitude": "Consumption",
+    "level": 3,
+    "title": "Network Configuration",
+    "anchor": "network-configuration",
+    "page": "configuration",
+    "href": "/read/part-2/configuration#network-configuration"
+  },
+  {
+    "book": "part-2",
+    "bookTitle": "Part 2",
+    "altitude": "Consumption",
+    "level": 3,
+    "title": "Storage Configuration",
+    "anchor": "storage-configuration",
+    "page": "configuration",
+    "href": "/read/part-2/configuration#storage-configuration"
+  },
+  {
+    "book": "part-2",
+    "bookTitle": "Part 2",
+    "altitude": "Consumption",
+    "level": 2,
+    "title": "Availability",
+    "anchor": "availability",
+    "page": "availability",
+    "href": "/read/part-2/availability#availability"
+  },
+  {
+    "book": "part-2",
+    "bookTitle": "Part 2",
+    "altitude": "Consumption",
+    "level": 3,
+    "title": "VM Availability",
+    "anchor": "vm-availability",
+    "page": "availability",
+    "href": "/read/part-2/availability#vm-availability"
+  },
+  {
+    "book": "part-2",
+    "bookTitle": "Part 2",
+    "altitude": "Consumption",
+    "level": 4,
+    "title": "Design Consideration",
+    "anchor": "design-consideration",
+    "page": "availability",
+    "href": "/read/part-2/availability#design-consideration"
+  },
+  {
+    "book": "part-2",
+    "bookTitle": "Part 2",
+    "altitude": "Consumption",
+    "level": 4,
+    "title": "How to Use",
+    "anchor": "how-to-use",
+    "page": "availability",
+    "href": "/read/part-2/availability#how-to-use"
+  },
+  {
+    "book": "part-2",
+    "bookTitle": "Part 2",
+    "altitude": "Consumption",
+    "level": 4,
+    "title": "Points to Note",
+    "anchor": "points-to-note",
+    "page": "availability",
+    "href": "/read/part-2/availability#points-to-note"
+  },
+  {
+    "book": "part-2",
+    "bookTitle": "Part 2",
+    "altitude": "Consumption",
+    "level": 3,
+    "title": "vSphere Availability",
+    "anchor": "vsphere-availability",
+    "page": "availability",
+    "href": "/read/part-2/availability#vsphere-availability"
+  },
+  {
+    "book": "part-2",
+    "bookTitle": "Part 2",
+    "altitude": "Consumption",
+    "level": 4,
+    "title": "How to Use",
+    "anchor": "how-to-use-1",
+    "page": "availability",
+    "href": "/read/part-2/availability#how-to-use-1"
+  },
+  {
+    "book": "part-2",
+    "bookTitle": "Part 2",
+    "altitude": "Consumption",
+    "level": 4,
+    "title": "Points to Note",
+    "anchor": "points-to-note-1",
+    "page": "availability",
+    "href": "/read/part-2/availability#points-to-note-1"
+  },
+  {
+    "book": "part-2",
+    "bookTitle": "Part 2",
+    "altitude": "Consumption",
+    "level": 2,
+    "title": "Role-based Contents",
+    "anchor": "role-based-contents",
+    "page": "role-based-contents",
+    "href": "/read/part-2/role-based-contents#role-based-contents"
+  },
+  {
+    "book": "part-2",
+    "bookTitle": "Part 2",
+    "altitude": "Consumption",
+    "level": 3,
+    "title": "IT Leadership Team",
+    "anchor": "it-leadership-team",
+    "page": "role-based-contents",
+    "href": "/read/part-2/role-based-contents#it-leadership-team"
+  },
+  {
+    "book": "part-2",
+    "bookTitle": "Part 2",
+    "altitude": "Consumption",
+    "level": 4,
+    "title": "General Requirements",
+    "anchor": "general-requirements",
+    "page": "role-based-contents",
+    "href": "/read/part-2/role-based-contents#general-requirements"
+  },
+  {
+    "book": "part-2",
+    "bookTitle": "Part 2",
+    "altitude": "Consumption",
+    "level": 4,
+    "title": "Sample Requirements Analysis",
+    "anchor": "sample-requirements-analysis",
+    "page": "role-based-contents",
+    "href": "/read/part-2/role-based-contents#sample-requirements-analysis"
+  },
+  {
+    "book": "part-2",
+    "bookTitle": "Part 2",
+    "altitude": "Consumption",
+    "level": 4,
+    "title": "Sample Dashboards",
+    "anchor": "sample-dashboards",
+    "page": "role-based-contents",
+    "href": "/read/part-2/role-based-contents#sample-dashboards"
+  },
+  {
+    "book": "part-2",
+    "bookTitle": "Part 2",
+    "altitude": "Consumption",
+    "level": 3,
+    "title": "Level 1 Team",
+    "anchor": "level-1-team",
+    "page": "role-based-contents",
+    "href": "/read/part-2/role-based-contents#level-1-team"
+  },
+  {
+    "book": "part-2",
+    "bookTitle": "Part 2",
+    "altitude": "Consumption",
+    "level": 4,
+    "title": "Live! vSphere VM Changes",
+    "anchor": "live-vsphere-vm-changes",
+    "page": "role-based-contents",
+    "href": "/read/part-2/role-based-contents#live-vsphere-vm-changes"
+  },
+  {
+    "book": "part-2",
+    "bookTitle": "Part 2",
+    "altitude": "Consumption",
+    "level": 4,
+    "title": "Live! Heavy Hitter VMs",
+    "anchor": "live-heavy-hitter-vms",
+    "page": "role-based-contents",
+    "href": "/read/part-2/role-based-contents#live-heavy-hitter-vms"
+  },
+  {
+    "book": "part-2",
+    "bookTitle": "Part 2",
+    "altitude": "Consumption",
+    "level": 4,
+    "title": "Cluster Dashboards",
+    "anchor": "cluster-dashboards",
+    "page": "role-based-contents",
+    "href": "/read/part-2/role-based-contents#cluster-dashboards"
+  },
+  {
+    "book": "part-2",
+    "bookTitle": "Part 2",
+    "altitude": "Consumption",
+    "level": 3,
+    "title": "Storage Team",
+    "anchor": "storage-team",
+    "page": "role-based-contents",
+    "href": "/read/part-2/role-based-contents#storage-team"
+  },
+  {
+    "book": "part-2",
+    "bookTitle": "Part 2",
+    "altitude": "Consumption",
+    "level": 4,
+    "title": "Storage Heavy Hitters",
+    "anchor": "storage-heavy-hitters",
+    "page": "role-based-contents",
+    "href": "/read/part-2/role-based-contents#storage-heavy-hitters"
+  },
+  {
+    "book": "part-2",
+    "bookTitle": "Part 2",
+    "altitude": "Consumption",
+    "level": 3,
+    "title": "Network Team",
+    "anchor": "network-team",
+    "page": "role-based-contents",
+    "href": "/read/part-2/role-based-contents#network-team"
+  },
+  {
+    "book": "part-2",
+    "bookTitle": "Part 2",
+    "altitude": "Consumption",
+    "level": 4,
+    "title": "Network Top Talkers",
+    "anchor": "network-top-talkers",
+    "page": "role-based-contents",
+    "href": "/read/part-2/role-based-contents#network-top-talkers"
+  },
+  {
+    "book": "part-2",
+    "bookTitle": "Part 2",
+    "altitude": "Consumption",
+    "level": 3,
+    "title": "Migration Team",
+    "anchor": "migration-team",
+    "page": "role-based-contents",
+    "href": "/read/part-2/role-based-contents#migration-team"
+  },
+  {
+    "book": "part-2",
+    "bookTitle": "Part 2",
+    "altitude": "Consumption",
+    "level": 4,
+    "title": "Migration Sign Off",
+    "anchor": "migration-sign-off",
+    "page": "role-based-contents",
+    "href": "/read/part-2/role-based-contents#migration-sign-off"
+  },
+  {
+    "book": "part-2",
+    "bookTitle": "Part 2",
+    "altitude": "Consumption",
+    "level": 4,
+    "title": "Migration Tracking",
+    "anchor": "migration-tracking",
+    "page": "role-based-contents",
+    "href": "/read/part-2/role-based-contents#migration-tracking"
+  },
+  {
+    "book": "part-2",
+    "bookTitle": "Part 2",
+    "altitude": "Consumption",
+    "level": 2,
+    "title": "Logs Analysis",
+    "anchor": "logs-analysis",
+    "page": "logs-analysis",
+    "href": "/read/part-2/logs-analysis#logs-analysis"
+  },
+  {
+    "book": "part-2",
+    "bookTitle": "Part 2",
+    "altitude": "Consumption",
+    "level": 3,
+    "title": "vSphere",
+    "anchor": "vsphere",
+    "page": "logs-analysis",
+    "href": "/read/part-2/logs-analysis#vsphere"
+  },
+  {
+    "book": "part-2",
+    "bookTitle": "Part 2",
+    "altitude": "Consumption",
+    "level": 4,
+    "title": "vCenter Events Analysis",
+    "anchor": "vcenter-events-analysis",
+    "page": "logs-analysis",
+    "href": "/read/part-2/logs-analysis#vcenter-events-analysis"
+  },
+  {
+    "book": "part-2",
+    "bookTitle": "Part 2",
+    "altitude": "Consumption",
+    "level": 4,
+    "title": "vCenter Tasks Analysis",
+    "anchor": "vcenter-tasks-analysis",
+    "page": "logs-analysis",
+    "href": "/read/part-2/logs-analysis#vcenter-tasks-analysis"
+  },
+  {
+    "book": "part-2",
+    "bookTitle": "Part 2",
+    "altitude": "Consumption",
+    "level": 4,
+    "title": "Snapshot Analysis",
+    "anchor": "snapshot-analysis",
+    "page": "logs-analysis",
+    "href": "/read/part-2/logs-analysis#snapshot-analysis"
+  },
+  {
+    "book": "part-2",
+    "bookTitle": "Part 2",
+    "altitude": "Consumption",
+    "level": 4,
+    "title": "Template Analysis",
+    "anchor": "template-analysis",
+    "page": "logs-analysis",
+    "href": "/read/part-2/logs-analysis#template-analysis"
+  },
+  {
+    "book": "part-2",
+    "bookTitle": "Part 2",
+    "altitude": "Consumption",
+    "level": 4,
+    "title": "vSphere Health",
+    "anchor": "vsphere-health",
+    "page": "logs-analysis",
+    "href": "/read/part-2/logs-analysis#vsphere-health"
+  },
+  {
+    "book": "part-2",
+    "bookTitle": "Part 2",
+    "altitude": "Consumption",
+    "level": 3,
+    "title": "Aria Operations",
+    "anchor": "aria-operations",
+    "page": "logs-analysis",
+    "href": "/read/part-2/logs-analysis#aria-operations"
+  },
+  {
+    "book": "part-2",
+    "bookTitle": "Part 2",
+    "altitude": "Consumption",
+    "level": 4,
+    "title": "Authentication Analysis",
+    "anchor": "authentication-analysis",
+    "page": "logs-analysis",
+    "href": "/read/part-2/logs-analysis#authentication-analysis"
+  },
+  {
+    "book": "part-2",
+    "bookTitle": "Part 2",
+    "altitude": "Consumption",
+    "level": 4,
+    "title": "Activity Audit",
+    "anchor": "activity-audit",
+    "page": "logs-analysis",
+    "href": "/read/part-2/logs-analysis#activity-audit"
+  },
+  {
+    "book": "part-2",
+    "bookTitle": "Part 2",
+    "altitude": "Consumption",
+    "level": 4,
+    "title": "Delete Activity Audit",
+    "anchor": "delete-activity-audit",
+    "page": "logs-analysis",
+    "href": "/read/part-2/logs-analysis#delete-activity-audit"
+  },
+  {
+    "book": "part-2",
+    "bookTitle": "Part 2",
+    "altitude": "Consumption",
+    "level": 4,
+    "title": "Upgrade Monitoring",
+    "anchor": "upgrade-monitoring",
+    "page": "logs-analysis",
+    "href": "/read/part-2/logs-analysis#upgrade-monitoring"
+  },
+  {
+    "book": "part-2",
+    "bookTitle": "Part 2",
+    "altitude": "Consumption",
+    "level": 2,
+    "title": "Reports",
+    "anchor": "reports",
+    "page": "reports",
+    "href": "/read/part-2/reports#reports"
+  },
+  {
+    "book": "part-2",
+    "bookTitle": "Part 2",
+    "altitude": "Consumption",
+    "level": 3,
+    "title": "Report | Dashboard",
+    "anchor": "report--dashboard",
+    "page": "reports",
+    "href": "/read/part-2/reports#report--dashboard"
+  },
+  {
+    "book": "part-2",
+    "bookTitle": "Part 2",
+    "altitude": "Consumption",
+    "level": 4,
+    "title": "Suitability",
+    "anchor": "suitability",
+    "page": "reports",
+    "href": "/read/part-2/reports#suitability"
+  },
+  {
+    "book": "part-2",
+    "bookTitle": "Part 2",
+    "altitude": "Consumption",
+    "level": 3,
+    "title": "Target Audience",
+    "anchor": "target-audience",
+    "page": "reports",
+    "href": "/read/part-2/reports#target-audience"
+  },
+  {
+    "book": "part-2",
+    "bookTitle": "Part 2",
+    "altitude": "Consumption",
+    "level": 4,
+    "title": "Auditor",
+    "anchor": "auditor",
+    "page": "reports",
+    "href": "/read/part-2/reports#auditor"
+  },
+  {
+    "book": "part-2",
+    "bookTitle": "Part 2",
+    "altitude": "Consumption",
+    "level": 4,
+    "title": "Capacity Planning Team",
+    "anchor": "capacity-planning-team",
+    "page": "reports",
+    "href": "/read/part-2/reports#capacity-planning-team"
+  },
+  {
+    "book": "part-2",
+    "bookTitle": "Part 2",
+    "altitude": "Consumption",
+    "level": 4,
+    "title": "Finance Department",
+    "anchor": "finance-department",
+    "page": "reports",
+    "href": "/read/part-2/reports#finance-department"
+  },
+  {
+    "book": "part-2",
+    "bookTitle": "Part 2",
+    "altitude": "Consumption",
+    "level": 4,
+    "title": "Tenant",
+    "anchor": "tenant",
+    "page": "reports",
+    "href": "/read/part-2/reports#tenant"
+  },
+  {
+    "book": "part-2",
+    "bookTitle": "Part 2",
+    "altitude": "Consumption",
+    "level": 4,
+    "title": "Consultant",
+    "anchor": "consultant",
+    "page": "reports",
+    "href": "/read/part-2/reports#consultant"
+  },
+  {
+    "book": "part-2",
+    "bookTitle": "Part 2",
+    "altitude": "Consumption",
+    "level": 3,
+    "title": "Technical Considerations",
+    "anchor": "technical-considerations",
+    "page": "reports",
+    "href": "/read/part-2/reports#technical-considerations"
+  },
+  {
+    "book": "part-2",
+    "bookTitle": "Part 2",
+    "altitude": "Consumption",
+    "level": 4,
+    "title": "Output",
+    "anchor": "output",
+    "page": "reports",
+    "href": "/read/part-2/reports#output"
+  },
+  {
+    "book": "part-2",
+    "bookTitle": "Part 2",
+    "altitude": "Consumption",
+    "level": 4,
+    "title": "Widgets",
+    "anchor": "widgets",
+    "page": "reports",
+    "href": "/read/part-2/reports#widgets"
+  },
+  {
+    "book": "part-2",
+    "bookTitle": "Part 2",
+    "altitude": "Consumption",
+    "level": 3,
+    "title": "Functional Considerations",
+    "anchor": "functional-considerations",
+    "page": "reports",
+    "href": "/read/part-2/reports#functional-considerations"
+  },
+  {
+    "book": "part-2",
+    "bookTitle": "Part 2",
+    "altitude": "Consumption",
+    "level": 4,
+    "title": "Synergy",
+    "anchor": "synergy",
+    "page": "reports",
+    "href": "/read/part-2/reports#synergy"
+  },
+  {
+    "book": "part-2",
+    "bookTitle": "Part 2",
+    "altitude": "Consumption",
+    "level": 4,
+    "title": "Overall Design",
+    "anchor": "overall-design",
+    "page": "reports",
+    "href": "/read/part-2/reports#overall-design"
+  },
+  {
+    "book": "part-3",
+    "bookTitle": "Part 3",
+    "altitude": "Counters",
+    "level": 1,
+    "title": "PART 3",
+    "anchor": "part-3",
+    "page": "part-3",
+    "href": "/read/part-3/part-3#part-3"
+  },
+  {
+    "book": "part-3",
+    "bookTitle": "Part 3",
+    "altitude": "Counters",
+    "level": 2,
+    "title": "The World of Metrics",
+    "anchor": "the-world-of-metrics",
+    "page": "the-world-of-metrics",
+    "href": "/read/part-3/the-world-of-metrics#the-world-of-metrics"
+  },
+  {
+    "book": "part-3",
+    "bookTitle": "Part 3",
+    "altitude": "Counters",
+    "level": 3,
+    "title": "Metrics Nuances",
+    "anchor": "metrics-nuances",
+    "page": "the-world-of-metrics",
+    "href": "/read/part-3/the-world-of-metrics#metrics-nuances"
+  },
+  {
+    "book": "part-3",
+    "bookTitle": "Part 3",
+    "altitude": "Counters",
+    "level": 4,
+    "title": "Complexity",
+    "anchor": "complexity",
+    "page": "the-world-of-metrics",
+    "href": "/read/part-3/the-world-of-metrics#complexity"
+  },
+  {
+    "book": "part-3",
+    "bookTitle": "Part 3",
+    "altitude": "Counters",
+    "level": 4,
+    "title": "Virtualization Impact",
+    "anchor": "virtualization-impact",
+    "page": "the-world-of-metrics",
+    "href": "/read/part-3/the-world-of-metrics#virtualization-impact"
+  },
+  {
+    "book": "part-3",
+    "bookTitle": "Part 3",
+    "altitude": "Counters",
+    "level": 3,
+    "title": "Metric Mastery",
+    "anchor": "metric-mastery",
+    "page": "the-world-of-metrics",
+    "href": "/read/part-3/the-world-of-metrics#metric-mastery"
+  },
+  {
+    "book": "part-3",
+    "bookTitle": "Part 3",
+    "altitude": "Counters",
+    "level": 4,
+    "title": "Triple See Method",
+    "anchor": "triple-see-method",
+    "page": "the-world-of-metrics",
+    "href": "/read/part-3/the-world-of-metrics#triple-see-method"
+  },
+  {
+    "book": "part-3",
+    "bookTitle": "Part 3",
+    "altitude": "Counters",
+    "level": 4,
+    "title": "Collection Interval",
+    "anchor": "collection-interval",
+    "page": "the-world-of-metrics",
+    "href": "/read/part-3/the-world-of-metrics#collection-interval"
+  },
+  {
+    "book": "part-3",
+    "bookTitle": "Part 3",
+    "altitude": "Counters",
+    "level": 4,
+    "title": "Units",
+    "anchor": "units",
+    "page": "the-world-of-metrics",
+    "href": "/read/part-3/the-world-of-metrics#units"
+  },
+  {
+    "book": "part-3",
+    "bookTitle": "Part 3",
+    "altitude": "Counters",
+    "level": 4,
+    "title": "Aggregation",
+    "anchor": "aggregation",
+    "page": "the-world-of-metrics",
+    "href": "/read/part-3/the-world-of-metrics#aggregation"
+  },
+  {
+    "book": "part-3",
+    "bookTitle": "Part 3",
+    "altitude": "Counters",
+    "level": 3,
+    "title": "Modeling",
+    "anchor": "modeling",
+    "page": "the-world-of-metrics",
+    "href": "/read/part-3/the-world-of-metrics#modeling"
+  },
+  {
+    "book": "part-3",
+    "bookTitle": "Part 3",
+    "altitude": "Counters",
+    "level": 4,
+    "title": "Actual | Potential",
+    "anchor": "actual--potential",
+    "page": "the-world-of-metrics",
+    "href": "/read/part-3/the-world-of-metrics#actual--potential"
+  },
+  {
+    "book": "part-3",
+    "bookTitle": "Part 3",
+    "altitude": "Counters",
+    "level": 4,
+    "title": "Calculation",
+    "anchor": "calculation",
+    "page": "the-world-of-metrics",
+    "href": "/read/part-3/the-world-of-metrics#calculation"
+  },
+  {
+    "book": "part-3",
+    "bookTitle": "Part 3",
+    "altitude": "Counters",
+    "level": 4,
+    "title": "Optional Features",
+    "anchor": "optional-features",
+    "page": "the-world-of-metrics",
+    "href": "/read/part-3/the-world-of-metrics#optional-features"
+  },
+  {
+    "book": "part-3",
+    "bookTitle": "Part 3",
+    "altitude": "Counters",
+    "level": 4,
+    "title": "Validation",
+    "anchor": "validation",
+    "page": "the-world-of-metrics",
+    "href": "/read/part-3/the-world-of-metrics#validation"
+  },
+  {
+    "book": "part-3",
+    "bookTitle": "Part 3",
+    "altitude": "Counters",
+    "level": 2,
+    "title": "CPU",
+    "anchor": "cpu",
+    "page": "cpu",
+    "href": "/read/part-3/cpu#cpu"
+  },
+  {
+    "book": "part-3",
+    "bookTitle": "Part 3",
+    "altitude": "Counters",
+    "level": 3,
+    "title": "Architecture",
+    "anchor": "architecture",
+    "page": "cpu",
+    "href": "/read/part-3/cpu#architecture"
+  },
+  {
+    "book": "part-3",
+    "bookTitle": "Part 3",
+    "altitude": "Counters",
+    "level": 4,
+    "title": "Guest OS vs VM",
+    "anchor": "guest-os-vs-vm",
+    "page": "cpu",
+    "href": "/read/part-3/cpu#guest-os-vs-vm"
+  },
+  {
+    "book": "part-3",
+    "bookTitle": "Part 3",
+    "altitude": "Counters",
+    "level": 4,
+    "title": "ESXi ≠ VM + Kernel",
+    "anchor": "esxi--vm--kernel",
+    "page": "cpu",
+    "href": "/read/part-3/cpu#esxi--vm--kernel"
+  },
+  {
+    "book": "part-3",
+    "bookTitle": "Part 3",
+    "altitude": "Counters",
+    "level": 4,
+    "title": "CPU vs vCPU",
+    "anchor": "cpu-vs-vcpu",
+    "page": "cpu",
+    "href": "/read/part-3/cpu#cpu-vs-vcpu"
+  },
+  {
+    "book": "part-3",
+    "bookTitle": "Part 3",
+    "altitude": "Counters",
+    "level": 4,
+    "title": "vCPU 0",
+    "anchor": "vcpu-0",
+    "page": "cpu",
+    "href": "/read/part-3/cpu#vcpu-0"
+  },
+  {
+    "book": "part-3",
+    "bookTitle": "Part 3",
+    "altitude": "Counters",
+    "level": 4,
+    "title": "State of a VM vCPU",
+    "anchor": "state-of-a-vm-vcpu",
+    "page": "cpu",
+    "href": "/read/part-3/cpu#state-of-a-vm-vcpu"
+  },
+  {
+    "book": "part-3",
+    "bookTitle": "Part 3",
+    "altitude": "Counters",
+    "level": 4,
+    "title": "2 Metrics Not 1",
+    "anchor": "2-metrics-not-1",
+    "page": "cpu",
+    "href": "/read/part-3/cpu#2-metrics-not-1"
+  },
+  {
+    "book": "part-3",
+    "bookTitle": "Part 3",
+    "altitude": "Counters",
+    "level": 4,
+    "title": "Frequency | Efficiency | Efficacy",
+    "anchor": "frequency--efficiency--efficacy",
+    "page": "cpu",
+    "href": "/read/part-3/cpu#frequency--efficiency--efficacy"
+  },
+  {
+    "book": "part-3",
+    "bookTitle": "Part 3",
+    "altitude": "Counters",
+    "level": 3,
+    "title": "VM",
+    "anchor": "vm",
+    "page": "cpu",
+    "href": "/read/part-3/cpu#vm"
+  },
+  {
+    "book": "part-3",
+    "bookTitle": "Part 3",
+    "altitude": "Counters",
+    "level": 4,
+    "title": "Contention Metrics",
+    "anchor": "contention-metrics",
+    "page": "cpu",
+    "href": "/read/part-3/cpu#contention-metrics"
+  },
+  {
+    "book": "part-3",
+    "bookTitle": "Part 3",
+    "altitude": "Counters",
+    "level": 4,
+    "title": "Wait Metrics",
+    "anchor": "wait-metrics",
+    "page": "cpu",
+    "href": "/read/part-3/cpu#wait-metrics"
+  },
+  {
+    "book": "part-3",
+    "bookTitle": "Part 3",
+    "altitude": "Counters",
+    "level": 4,
+    "title": "Consumption Metrics",
+    "anchor": "consumption-metrics",
+    "page": "cpu",
+    "href": "/read/part-3/cpu#consumption-metrics"
+  },
+  {
+    "book": "part-3",
+    "bookTitle": "Part 3",
+    "altitude": "Counters",
+    "level": 4,
+    "title": "Quiz!",
+    "anchor": "quiz-1",
+    "page": "cpu",
+    "href": "/read/part-3/cpu#quiz-1"
+  },
+  {
+    "book": "part-3",
+    "bookTitle": "Part 3",
+    "altitude": "Counters",
+    "level": 3,
+    "title": "ESXi",
+    "anchor": "esxi",
+    "page": "cpu",
+    "href": "/read/part-3/cpu#esxi"
+  },
+  {
+    "book": "part-3",
+    "bookTitle": "Part 3",
+    "altitude": "Counters",
+    "level": 4,
+    "title": "Consumption Metrics",
+    "anchor": "consumption-metrics-1",
+    "page": "cpu",
+    "href": "/read/part-3/cpu#consumption-metrics-1"
+  },
+  {
+    "book": "part-3",
+    "bookTitle": "Part 3",
+    "altitude": "Counters",
+    "level": 4,
+    "title": "Wait Metric",
+    "anchor": "wait-metric",
+    "page": "cpu",
+    "href": "/read/part-3/cpu#wait-metric"
+  },
+  {
+    "book": "part-3",
+    "bookTitle": "Part 3",
+    "altitude": "Counters",
+    "level": 4,
+    "title": "Contention Metrics",
+    "anchor": "contention-metrics-1",
+    "page": "cpu",
+    "href": "/read/part-3/cpu#contention-metrics-1"
+  },
+  {
+    "book": "part-3",
+    "bookTitle": "Part 3",
+    "altitude": "Counters",
+    "level": 2,
+    "title": "Memory",
+    "anchor": "memory",
+    "page": "memory",
+    "href": "/read/part-3/memory#memory"
+  },
+  {
+    "book": "part-3",
+    "bookTitle": "Part 3",
+    "altitude": "Counters",
+    "level": 3,
+    "title": "Architecture",
+    "anchor": "architecture",
+    "page": "memory",
+    "href": "/read/part-3/memory#architecture"
+  },
+  {
+    "book": "part-3",
+    "bookTitle": "Part 3",
+    "altitude": "Counters",
+    "level": 4,
+    "title": "The 4 Layers",
+    "anchor": "the-4-layers",
+    "page": "memory",
+    "href": "/read/part-3/memory#the-4-layers"
+  },
+  {
+    "book": "part-3",
+    "bookTitle": "Part 3",
+    "altitude": "Counters",
+    "level": 4,
+    "title": "Guest OS vs VM",
+    "anchor": "guest-os-vs-vm",
+    "page": "memory",
+    "href": "/read/part-3/memory#guest-os-vs-vm"
+  },
+  {
+    "book": "part-3",
+    "bookTitle": "Part 3",
+    "altitude": "Counters",
+    "level": 3,
+    "title": "VM",
+    "anchor": "vm",
+    "page": "memory",
+    "href": "/read/part-3/memory#vm"
+  },
+  {
+    "book": "part-3",
+    "bookTitle": "Part 3",
+    "altitude": "Counters",
+    "level": 4,
+    "title": "Overview",
+    "anchor": "overview",
+    "page": "memory",
+    "href": "/read/part-3/memory#overview"
+  },
+  {
+    "book": "part-3",
+    "bookTitle": "Part 3",
+    "altitude": "Counters",
+    "level": 4,
+    "title": "“Contention” Metrics",
+    "anchor": "contention-metrics",
+    "page": "memory",
+    "href": "/read/part-3/memory#contention-metrics"
+  },
+  {
+    "book": "part-3",
+    "bookTitle": "Part 3",
+    "altitude": "Counters",
+    "level": 4,
+    "title": "Consumption Metrics",
+    "anchor": "consumption-metrics",
+    "page": "memory",
+    "href": "/read/part-3/memory#consumption-metrics"
+  },
+  {
+    "book": "part-3",
+    "bookTitle": "Part 3",
+    "altitude": "Counters",
+    "level": 4,
+    "title": "Quiz!",
+    "anchor": "quiz-1",
+    "page": "memory",
+    "href": "/read/part-3/memory#quiz-1"
+  },
+  {
+    "book": "part-3",
+    "bookTitle": "Part 3",
+    "altitude": "Counters",
+    "level": 3,
+    "title": "ESXi",
+    "anchor": "esxi",
+    "page": "memory",
+    "href": "/read/part-3/memory#esxi"
+  },
+  {
+    "book": "part-3",
+    "bookTitle": "Part 3",
+    "altitude": "Counters",
+    "level": 4,
+    "title": "Overview",
+    "anchor": "overview-1",
+    "page": "memory",
+    "href": "/read/part-3/memory#overview-1"
+  },
+  {
+    "book": "part-3",
+    "bookTitle": "Part 3",
+    "altitude": "Counters",
+    "level": 4,
+    "title": "“Contention” Metrics",
+    "anchor": "contention-metrics-1",
+    "page": "memory",
+    "href": "/read/part-3/memory#contention-metrics-1"
+  },
+  {
+    "book": "part-3",
+    "bookTitle": "Part 3",
+    "altitude": "Counters",
+    "level": 4,
+    "title": "Consumption Metrics",
+    "anchor": "consumption-metrics-1",
+    "page": "memory",
+    "href": "/read/part-3/memory#consumption-metrics-1"
+  },
+  {
+    "book": "part-3",
+    "bookTitle": "Part 3",
+    "altitude": "Counters",
+    "level": 2,
+    "title": "Storage",
+    "anchor": "storage",
+    "page": "storage",
+    "href": "/read/part-3/storage#storage"
+  },
+  {
+    "book": "part-3",
+    "bookTitle": "Part 3",
+    "altitude": "Counters",
+    "level": 3,
+    "title": "Architecture",
+    "anchor": "architecture",
+    "page": "storage",
+    "href": "/read/part-3/storage#architecture"
+  },
+  {
+    "book": "part-3",
+    "bookTitle": "Part 3",
+    "altitude": "Counters",
+    "level": 4,
+    "title": "Storage Layers",
+    "anchor": "storage-layers",
+    "page": "storage",
+    "href": "/read/part-3/storage#storage-layers"
+  },
+  {
+    "book": "part-3",
+    "bookTitle": "Part 3",
+    "altitude": "Counters",
+    "level": 4,
+    "title": "VM Layer",
+    "anchor": "vm-layer",
+    "page": "storage",
+    "href": "/read/part-3/storage#vm-layer"
+  },
+  {
+    "book": "part-3",
+    "bookTitle": "Part 3",
+    "altitude": "Counters",
+    "level": 4,
+    "title": "ESXi Layer",
+    "anchor": "esxi-layer",
+    "page": "storage",
+    "href": "/read/part-3/storage#esxi-layer"
+  },
+  {
+    "book": "part-3",
+    "bookTitle": "Part 3",
+    "altitude": "Counters",
+    "level": 4,
+    "title": "Datastore Layer",
+    "anchor": "datastore-layer",
+    "page": "storage",
+    "href": "/read/part-3/storage#datastore-layer"
+  },
+  {
+    "book": "part-3",
+    "bookTitle": "Part 3",
+    "altitude": "Counters",
+    "level": 3,
+    "title": "VM",
+    "anchor": "vm",
+    "page": "storage",
+    "href": "/read/part-3/storage#vm"
+  },
+  {
+    "book": "part-3",
+    "bookTitle": "Part 3",
+    "altitude": "Counters",
+    "level": 4,
+    "title": "Overview",
+    "anchor": "overview",
+    "page": "storage",
+    "href": "/read/part-3/storage#overview"
+  },
+  {
+    "book": "part-3",
+    "bookTitle": "Part 3",
+    "altitude": "Counters",
+    "level": 4,
+    "title": "Performance Metrics",
+    "anchor": "performance-metrics",
+    "page": "storage",
+    "href": "/read/part-3/storage#performance-metrics"
+  },
+  {
+    "book": "part-3",
+    "bookTitle": "Part 3",
+    "altitude": "Counters",
+    "level": 4,
+    "title": "Capacity Metrics",
+    "anchor": "capacity-metrics",
+    "page": "storage",
+    "href": "/read/part-3/storage#capacity-metrics"
+  },
+  {
+    "book": "part-3",
+    "bookTitle": "Part 3",
+    "altitude": "Counters",
+    "level": 3,
+    "title": "ESXi",
+    "anchor": "esxi",
+    "page": "storage",
+    "href": "/read/part-3/storage#esxi"
+  },
+  {
+    "book": "part-3",
+    "bookTitle": "Part 3",
+    "altitude": "Counters",
+    "level": 4,
+    "title": "Disk or Device",
+    "anchor": "disk-or-device",
+    "page": "storage",
+    "href": "/read/part-3/storage#disk-or-device"
+  },
+  {
+    "book": "part-3",
+    "bookTitle": "Part 3",
+    "altitude": "Counters",
+    "level": 4,
+    "title": "Storage Adapter & Path",
+    "anchor": "storage-adapter--path",
+    "page": "storage",
+    "href": "/read/part-3/storage#storage-adapter--path"
+  },
+  {
+    "book": "part-3",
+    "bookTitle": "Part 3",
+    "altitude": "Counters",
+    "level": 4,
+    "title": "Datastore",
+    "anchor": "datastore-3",
+    "page": "storage",
+    "href": "/read/part-3/storage#datastore-3"
+  },
+  {
+    "book": "part-3",
+    "bookTitle": "Part 3",
+    "altitude": "Counters",
+    "level": 2,
+    "title": "Network",
+    "anchor": "network",
+    "page": "network",
+    "href": "/read/part-3/network#network"
+  },
+  {
+    "book": "part-3",
+    "bookTitle": "Part 3",
+    "altitude": "Counters",
+    "level": 3,
+    "title": "Architecture",
+    "anchor": "architecture",
+    "page": "network",
+    "href": "/read/part-3/network#architecture"
+  },
+  {
+    "book": "part-3",
+    "bookTitle": "Part 3",
+    "altitude": "Counters",
+    "level": 4,
+    "title": "Unique Characteristics",
+    "anchor": "unique-characteristics",
+    "page": "network",
+    "href": "/read/part-3/network#unique-characteristics"
+  },
+  {
+    "book": "part-3",
+    "bookTitle": "Part 3",
+    "altitude": "Counters",
+    "level": 4,
+    "title": "Network Observability",
+    "anchor": "network-observability",
+    "page": "network",
+    "href": "/read/part-3/network#network-observability"
+  },
+  {
+    "book": "part-3",
+    "bookTitle": "Part 3",
+    "altitude": "Counters",
+    "level": 3,
+    "title": "VM",
+    "anchor": "vm",
+    "page": "network",
+    "href": "/read/part-3/network#vm"
+  },
+  {
+    "book": "part-3",
+    "bookTitle": "Part 3",
+    "altitude": "Counters",
+    "level": 4,
+    "title": "Overview",
+    "anchor": "overview",
+    "page": "network",
+    "href": "/read/part-3/network#overview"
+  },
+  {
+    "book": "part-3",
+    "bookTitle": "Part 3",
+    "altitude": "Counters",
+    "level": 4,
+    "title": "Contention Metrics",
+    "anchor": "contention-metrics",
+    "page": "network",
+    "href": "/read/part-3/network#contention-metrics"
+  },
+  {
+    "book": "part-3",
+    "bookTitle": "Part 3",
+    "altitude": "Counters",
+    "level": 4,
+    "title": "Consumption Metrics",
+    "anchor": "consumption-metrics",
+    "page": "network",
+    "href": "/read/part-3/network#consumption-metrics"
+  },
+  {
+    "book": "part-3",
+    "bookTitle": "Part 3",
+    "altitude": "Counters",
+    "level": 3,
+    "title": "ESXi",
+    "anchor": "esxi",
+    "page": "network",
+    "href": "/read/part-3/network#esxi"
+  },
+  {
+    "book": "part-3",
+    "bookTitle": "Part 3",
+    "altitude": "Counters",
+    "level": 4,
+    "title": "Contention Metrics",
+    "anchor": "contention-metrics-1",
+    "page": "network",
+    "href": "/read/part-3/network#contention-metrics-1"
+  },
+  {
+    "book": "part-3",
+    "bookTitle": "Part 3",
+    "altitude": "Counters",
+    "level": 4,
+    "title": "Consumption Metrics",
+    "anchor": "consumption-metrics-1",
+    "page": "network",
+    "href": "/read/part-3/network#consumption-metrics-1"
+  },
+  {
+    "book": "part-3",
+    "bookTitle": "Part 3",
+    "altitude": "Counters",
+    "level": 2,
+    "title": "Consumer Objects",
+    "anchor": "consumer-objects",
+    "page": "consumer-objects",
+    "href": "/read/part-3/consumer-objects#consumer-objects"
+  },
+  {
+    "book": "part-3",
+    "bookTitle": "Part 3",
+    "altitude": "Counters",
+    "level": 3,
+    "title": "Performance: Guest OS & VM",
+    "anchor": "performance-guest-os--vm",
+    "page": "consumer-objects",
+    "href": "/read/part-3/consumer-objects#performance-guest-os--vm"
+  },
+  {
+    "book": "part-3",
+    "bookTitle": "Part 3",
+    "altitude": "Counters",
+    "level": 4,
+    "title": "Approach",
+    "anchor": "approach",
+    "page": "consumer-objects",
+    "href": "/read/part-3/consumer-objects#approach"
+  },
+  {
+    "book": "part-3",
+    "bookTitle": "Part 3",
+    "altitude": "Counters",
+    "level": 4,
+    "title": "vMotion",
+    "anchor": "vmotion",
+    "page": "consumer-objects",
+    "href": "/read/part-3/consumer-objects#vmotion"
+  },
+  {
+    "book": "part-3",
+    "bookTitle": "Part 3",
+    "altitude": "Counters",
+    "level": 4,
+    "title": "Latency Sensitivity",
+    "anchor": "latency-sensitivity",
+    "page": "consumer-objects",
+    "href": "/read/part-3/consumer-objects#latency-sensitivity"
+  },
+  {
+    "book": "part-3",
+    "bookTitle": "Part 3",
+    "altitude": "Counters",
+    "level": 3,
+    "title": "Capacity: Guest OS and VM",
+    "anchor": "capacity-guest-os-and-vm",
+    "page": "consumer-objects",
+    "href": "/read/part-3/consumer-objects#capacity-guest-os-and-vm"
+  },
+  {
+    "book": "part-3",
+    "bookTitle": "Part 3",
+    "altitude": "Counters",
+    "level": 4,
+    "title": "Benefits",
+    "anchor": "benefits",
+    "page": "consumer-objects",
+    "href": "/read/part-3/consumer-objects#benefits"
+  },
+  {
+    "book": "part-3",
+    "bookTitle": "Part 3",
+    "altitude": "Counters",
+    "level": 4,
+    "title": "Guest OS Sizing",
+    "anchor": "guest-os-sizing",
+    "page": "consumer-objects",
+    "href": "/read/part-3/consumer-objects#guest-os-sizing"
+  },
+  {
+    "book": "part-3",
+    "bookTitle": "Part 3",
+    "altitude": "Counters",
+    "level": 4,
+    "title": "VM Footprint",
+    "anchor": "vm-footprint",
+    "page": "consumer-objects",
+    "href": "/read/part-3/consumer-objects#vm-footprint"
+  },
+  {
+    "book": "part-3",
+    "bookTitle": "Part 3",
+    "altitude": "Counters",
+    "level": 2,
+    "title": "Provider Objects",
+    "anchor": "provider-objects",
+    "page": "provider-objects",
+    "href": "/read/part-3/provider-objects#provider-objects"
+  },
+  {
+    "book": "part-3",
+    "bookTitle": "Part 3",
+    "altitude": "Counters",
+    "level": 3,
+    "title": "Overview",
+    "anchor": "overview",
+    "page": "provider-objects",
+    "href": "/read/part-3/provider-objects#overview"
+  },
+  {
+    "book": "part-3",
+    "bookTitle": "Part 3",
+    "altitude": "Counters",
+    "level": 4,
+    "title": "vSphere Cluster",
+    "anchor": "vsphere-cluster",
+    "page": "provider-objects",
+    "href": "/read/part-3/provider-objects#vsphere-cluster"
+  },
+  {
+    "book": "part-3",
+    "bookTitle": "Part 3",
+    "altitude": "Counters",
+    "level": 4,
+    "title": "Imbalance",
+    "anchor": "imbalance",
+    "page": "provider-objects",
+    "href": "/read/part-3/provider-objects#imbalance"
+  },
+  {
+    "book": "part-3",
+    "bookTitle": "Part 3",
+    "altitude": "Counters",
+    "level": 4,
+    "title": "Inter-Host Imbalance",
+    "anchor": "inter-host-imbalance",
+    "page": "provider-objects",
+    "href": "/read/part-3/provider-objects#inter-host-imbalance"
+  },
+  {
+    "book": "part-3",
+    "bookTitle": "Part 3",
+    "altitude": "Counters",
+    "level": 3,
+    "title": "Performance",
+    "anchor": "performance",
+    "page": "performance",
+    "href": "/read/part-3/performance#performance"
+  },
+  {
+    "book": "part-3",
+    "bookTitle": "Part 3",
+    "altitude": "Counters",
+    "level": 4,
+    "title": "Contention vs Consumption",
+    "anchor": "contention-vs-consumption",
+    "page": "performance",
+    "href": "/read/part-3/performance#contention-vs-consumption"
+  },
+  {
+    "book": "part-3",
+    "bookTitle": "Part 3",
+    "altitude": "Counters",
+    "level": 4,
+    "title": "Cluster Performance (%)",
+    "anchor": "cluster-performance-",
+    "page": "performance",
+    "href": "/read/part-3/performance#cluster-performance-"
+  },
+  {
+    "book": "part-3",
+    "bookTitle": "Part 3",
+    "altitude": "Counters",
+    "level": 4,
+    "title": "Service Level Metrics",
+    "anchor": "service-level-metrics",
+    "page": "performance",
+    "href": "/read/part-3/performance#service-level-metrics"
+  },
+  {
+    "book": "part-3",
+    "bookTitle": "Part 3",
+    "altitude": "Counters",
+    "level": 3,
+    "title": "Capacity",
+    "anchor": "capacity",
+    "page": "capacity",
+    "href": "/read/part-3/capacity#capacity"
+  },
+  {
+    "book": "part-3",
+    "bookTitle": "Part 3",
+    "altitude": "Counters",
+    "level": 4,
+    "title": "Key Metrics",
+    "anchor": "key-metrics",
+    "page": "capacity",
+    "href": "/read/part-3/capacity#key-metrics"
+  },
+  {
+    "book": "part-3",
+    "bookTitle": "Part 3",
+    "altitude": "Counters",
+    "level": 4,
+    "title": "Hypervisor",
+    "anchor": "hypervisor",
+    "page": "capacity",
+    "href": "/read/part-3/capacity#hypervisor"
+  },
+  {
+    "book": "part-3",
+    "bookTitle": "Part 3",
+    "altitude": "Counters",
+    "level": 4,
+    "title": "CPU",
+    "anchor": "cpu",
+    "page": "capacity",
+    "href": "/read/part-3/capacity#cpu"
+  },
+  {
+    "book": "part-3",
+    "bookTitle": "Part 3",
+    "altitude": "Counters",
+    "level": 4,
+    "title": "Memory",
+    "anchor": "memory",
+    "page": "capacity",
+    "href": "/read/part-3/capacity#memory"
+  },
+  {
+    "book": "part-3",
+    "bookTitle": "Part 3",
+    "altitude": "Counters",
+    "level": 4,
+    "title": "Storage",
+    "anchor": "storage",
+    "page": "capacity",
+    "href": "/read/part-3/capacity#storage"
+  },
+  {
+    "book": "part-3",
+    "bookTitle": "Part 3",
+    "altitude": "Counters",
+    "level": 4,
+    "title": "Implementation",
+    "anchor": "implementation",
+    "page": "capacity",
+    "href": "/read/part-3/capacity#implementation"
+  },
+  {
+    "book": "part-3",
+    "bookTitle": "Part 3",
+    "altitude": "Counters",
+    "level": 4,
+    "title": "Cluster Capacity",
+    "anchor": "cluster-capacity",
+    "page": "capacity",
+    "href": "/read/part-3/capacity#cluster-capacity"
+  },
+  {
+    "book": "part-3",
+    "bookTitle": "Part 3",
+    "altitude": "Counters",
+    "level": 3,
+    "title": "Other Metrics",
+    "anchor": "other-metrics",
+    "page": "other-metrics",
+    "href": "/read/part-3/other-metrics#other-metrics"
+  },
+  {
+    "book": "part-3",
+    "bookTitle": "Part 3",
+    "altitude": "Counters",
+    "level": 4,
+    "title": "Cluster Consumption (%)",
+    "anchor": "cluster-consumption-",
+    "page": "other-metrics",
+    "href": "/read/part-3/other-metrics#cluster-consumption-"
+  },
+  {
+    "book": "part-3",
+    "bookTitle": "Part 3",
+    "altitude": "Counters",
+    "level": 4,
+    "title": "Cluster Risk (%)",
+    "anchor": "cluster-risk-",
+    "page": "other-metrics",
+    "href": "/read/part-3/other-metrics#cluster-risk-"
+  },
+  {
+    "book": "part-3",
+    "bookTitle": "Part 3",
+    "altitude": "Counters",
+    "level": 4,
+    "title": "Availability",
+    "anchor": "availability",
+    "page": "other-metrics",
+    "href": "/read/part-3/other-metrics#availability"
+  },
+  {
+    "book": "part-3",
+    "bookTitle": "Part 3",
+    "altitude": "Counters",
+    "level": 3,
+    "title": "esxtop",
+    "anchor": "esxtop",
+    "page": "esxtop",
+    "href": "/read/part-3/esxtop#esxtop"
+  },
+  {
+    "book": "part-3",
+    "bookTitle": "Part 3",
+    "altitude": "Counters",
+    "level": 4,
+    "title": "Overview",
+    "anchor": "overview",
+    "page": "esxtop",
+    "href": "/read/part-3/esxtop#overview"
+  },
+  {
+    "book": "part-3",
+    "bookTitle": "Part 3",
+    "altitude": "Counters",
+    "level": 4,
+    "title": "CPU",
+    "anchor": "cpu",
+    "page": "esxtop",
+    "href": "/read/part-3/esxtop#cpu"
+  },
+  {
+    "book": "part-3",
+    "bookTitle": "Part 3",
+    "altitude": "Counters",
+    "level": 4,
+    "title": "Memory",
+    "anchor": "memory",
+    "page": "esxtop",
+    "href": "/read/part-3/esxtop#memory"
+  },
+  {
+    "book": "part-3",
+    "bookTitle": "Part 3",
+    "altitude": "Counters",
+    "level": 4,
+    "title": "Storage",
+    "anchor": "storage",
+    "page": "esxtop",
+    "href": "/read/part-3/esxtop#storage"
+  },
+  {
+    "book": "part-3",
+    "bookTitle": "Part 3",
+    "altitude": "Counters",
+    "level": 4,
+    "title": "Network",
+    "anchor": "network",
+    "page": "esxtop",
+    "href": "/read/part-3/esxtop#network"
+  },
+  {
+    "book": "part-3",
+    "bookTitle": "Part 3",
+    "altitude": "Counters",
+    "level": 2,
+    "title": "MS Windows",
+    "anchor": "ms-windows",
+    "page": "ms-windows",
+    "href": "/read/part-3/ms-windows#ms-windows"
+  },
+  {
+    "book": "part-3",
+    "bookTitle": "Part 3",
+    "altitude": "Counters",
+    "level": 3,
+    "title": "Introduction",
+    "anchor": "introduction",
+    "page": "ms-windows",
+    "href": "/read/part-3/ms-windows#introduction"
+  },
+  {
+    "book": "part-3",
+    "bookTitle": "Part 3",
+    "altitude": "Counters",
+    "level": 3,
+    "title": "CPU",
+    "anchor": "cpu",
+    "page": "ms-windows",
+    "href": "/read/part-3/ms-windows#cpu"
+  },
+  {
+    "book": "part-3",
+    "bookTitle": "Part 3",
+    "altitude": "Counters",
+    "level": 4,
+    "title": "Thread State",
+    "anchor": "thread-state",
+    "page": "ms-windows",
+    "href": "/read/part-3/ms-windows#thread-state"
+  },
+  {
+    "book": "part-3",
+    "bookTitle": "Part 3",
+    "altitude": "Counters",
+    "level": 4,
+    "title": "Run Queue",
+    "anchor": "run-queue",
+    "page": "ms-windows",
+    "href": "/read/part-3/ms-windows#run-queue"
+  },
+  {
+    "book": "part-3",
+    "bookTitle": "Part 3",
+    "altitude": "Counters",
+    "level": 4,
+    "title": "Context Switch",
+    "anchor": "context-switch",
+    "page": "ms-windows",
+    "href": "/read/part-3/ms-windows#context-switch"
+  },
+  {
+    "book": "part-3",
+    "bookTitle": "Part 3",
+    "altitude": "Counters",
+    "level": 4,
+    "title": "DPC Time",
+    "anchor": "dpc-time",
+    "page": "ms-windows",
+    "href": "/read/part-3/ms-windows#dpc-time"
+  },
+  {
+    "book": "part-3",
+    "bookTitle": "Part 3",
+    "altitude": "Counters",
+    "level": 4,
+    "title": "Runaway Process",
+    "anchor": "runaway-process",
+    "page": "ms-windows",
+    "href": "/read/part-3/ms-windows#runaway-process"
+  },
+  {
+    "book": "part-3",
+    "bookTitle": "Part 3",
+    "altitude": "Counters",
+    "level": 4,
+    "title": "Usage | Utilization | Time",
+    "anchor": "usage--utilization--time",
+    "page": "ms-windows",
+    "href": "/read/part-3/ms-windows#usage--utilization--time"
+  },
+  {
+    "book": "part-3",
+    "bookTitle": "Part 3",
+    "altitude": "Counters",
+    "level": 3,
+    "title": "Memory",
+    "anchor": "memory",
+    "page": "ms-windows",
+    "href": "/read/part-3/ms-windows#memory"
+  },
+  {
+    "book": "part-3",
+    "bookTitle": "Part 3",
+    "altitude": "Counters",
+    "level": 4,
+    "title": "In Use",
+    "anchor": "in-use",
+    "page": "ms-windows",
+    "href": "/read/part-3/ms-windows#in-use"
+  },
+  {
+    "book": "part-3",
+    "bookTitle": "Part 3",
+    "altitude": "Counters",
+    "level": 4,
+    "title": "Modified",
+    "anchor": "modified",
+    "page": "ms-windows",
+    "href": "/read/part-3/ms-windows#modified"
+  },
+  {
+    "book": "part-3",
+    "bookTitle": "Part 3",
+    "altitude": "Counters",
+    "level": 4,
+    "title": "Standby",
+    "anchor": "standby",
+    "page": "ms-windows",
+    "href": "/read/part-3/ms-windows#standby"
+  },
+  {
+    "book": "part-3",
+    "bookTitle": "Part 3",
+    "altitude": "Counters",
+    "level": 4,
+    "title": "Cache",
+    "anchor": "cache",
+    "page": "ms-windows",
+    "href": "/read/part-3/ms-windows#cache"
+  },
+  {
+    "book": "part-3",
+    "bookTitle": "Part 3",
+    "altitude": "Counters",
+    "level": 4,
+    "title": "Free",
+    "anchor": "free",
+    "page": "ms-windows",
+    "href": "/read/part-3/ms-windows#free"
+  },
+  {
+    "book": "part-3",
+    "bookTitle": "Part 3",
+    "altitude": "Counters",
+    "level": 4,
+    "title": "Page File",
+    "anchor": "page-file",
+    "page": "ms-windows",
+    "href": "/read/part-3/ms-windows#page-file"
+  },
+  {
+    "book": "part-3",
+    "bookTitle": "Part 3",
+    "altitude": "Counters",
+    "level": 4,
+    "title": "Active File Cache Memory",
+    "anchor": "active-file-cache-memory",
+    "page": "ms-windows",
+    "href": "/read/part-3/ms-windows#active-file-cache-memory"
+  },
+  {
+    "book": "part-3",
+    "bookTitle": "Part 3",
+    "altitude": "Counters",
+    "level": 4,
+    "title": "Committed",
+    "anchor": "committed",
+    "page": "ms-windows",
+    "href": "/read/part-3/ms-windows#committed"
+  },
+  {
+    "book": "part-3",
+    "bookTitle": "Part 3",
+    "altitude": "Counters",
+    "level": 4,
+    "title": "Needed Memory",
+    "anchor": "needed-memory",
+    "page": "ms-windows",
+    "href": "/read/part-3/ms-windows#needed-memory"
+  },
+  {
+    "book": "part-3",
+    "bookTitle": "Part 3",
+    "altitude": "Counters",
+    "level": 3,
+    "title": "Storage",
+    "anchor": "storage",
+    "page": "ms-windows",
+    "href": "/read/part-3/ms-windows#storage"
+  },
+  {
+    "book": "part-3",
+    "bookTitle": "Part 3",
+    "altitude": "Counters",
+    "level": 4,
+    "title": "Disk Queue",
+    "anchor": "disk-queue",
+    "page": "ms-windows",
+    "href": "/read/part-3/ms-windows#disk-queue"
+  },
+  {
+    "book": "part-4",
+    "bookTitle": "Part 4",
+    "altitude": "Miscellaneous",
+    "level": 1,
+    "title": "PART 4",
+    "anchor": "part-4",
+    "page": "part-4",
+    "href": "/read/part-4/part-4#part-4"
+  },
+  {
+    "book": "part-4",
+    "bookTitle": "Part 4",
+    "altitude": "Miscellaneous",
+    "level": 2,
+    "title": "SDDC vs IaaS",
+    "anchor": "sddc-vs-iaas",
+    "page": "sddc-vs-iaas",
+    "href": "/read/part-4/sddc-vs-iaas#sddc-vs-iaas"
+  },
+  {
+    "book": "part-4",
+    "bookTitle": "Part 4",
+    "altitude": "Miscellaneous",
+    "level": 3,
+    "title": "VM, it is not what you think!",
+    "anchor": "vm-it-is-not-what-you-think",
+    "page": "sddc-vs-iaas",
+    "href": "/read/part-4/sddc-vs-iaas#vm-it-is-not-what-you-think"
+  },
+  {
+    "book": "part-4",
+    "bookTitle": "Part 4",
+    "altitude": "Miscellaneous",
+    "level": 4,
+    "title": "Journey into the Virtual World",
+    "anchor": "journey-into-the-virtual-world",
+    "page": "sddc-vs-iaas",
+    "href": "/read/part-4/sddc-vs-iaas#journey-into-the-virtual-world"
+  },
+  {
+    "book": "part-4",
+    "bookTitle": "Part 4",
+    "altitude": "Miscellaneous",
+    "level": 4,
+    "title": "Virtual Machine vs Physical Machine",
+    "anchor": "virtual-machine-vs-physical-machine",
+    "page": "sddc-vs-iaas",
+    "href": "/read/part-4/sddc-vs-iaas#virtual-machine-vs-physical-machine"
+  },
+  {
+    "book": "part-4",
+    "bookTitle": "Part 4",
+    "altitude": "Miscellaneous",
+    "level": 3,
+    "title": "SDDC vs HDDC",
+    "anchor": "sddc-vs-hddc",
+    "page": "sddc-vs-iaas",
+    "href": "/read/part-4/sddc-vs-iaas#sddc-vs-hddc"
+  },
+  {
+    "book": "part-4",
+    "bookTitle": "Part 4",
+    "altitude": "Miscellaneous",
+    "level": 4,
+    "title": "Disaster Recovery",
+    "anchor": "disaster-recovery",
+    "page": "sddc-vs-iaas",
+    "href": "/read/part-4/sddc-vs-iaas#disaster-recovery"
+  },
+  {
+    "book": "part-4",
+    "bookTitle": "Part 4",
+    "altitude": "Miscellaneous",
+    "level": 4,
+    "title": "Compute Function",
+    "anchor": "compute-function",
+    "page": "sddc-vs-iaas",
+    "href": "/read/part-4/sddc-vs-iaas#compute-function"
+  },
+  {
+    "book": "part-4",
+    "bookTitle": "Part 4",
+    "altitude": "Miscellaneous",
+    "level": 4,
+    "title": "Storage Function",
+    "anchor": "storage-function",
+    "page": "sddc-vs-iaas",
+    "href": "/read/part-4/sddc-vs-iaas#storage-function"
+  },
+  {
+    "book": "part-4",
+    "bookTitle": "Part 4",
+    "altitude": "Miscellaneous",
+    "level": 4,
+    "title": "Network Function",
+    "anchor": "network-function",
+    "page": "sddc-vs-iaas",
+    "href": "/read/part-4/sddc-vs-iaas#network-function"
+  },
+  {
+    "book": "part-4",
+    "bookTitle": "Part 4",
+    "altitude": "Miscellaneous",
+    "level": 4,
+    "title": "People & Process",
+    "anchor": "people--process",
+    "page": "sddc-vs-iaas",
+    "href": "/read/part-4/sddc-vs-iaas#people--process"
+  },
+  {
+    "book": "part-4",
+    "bookTitle": "Part 4",
+    "altitude": "Miscellaneous",
+    "level": 2,
+    "title": "Epilogue",
+    "anchor": "epilogue",
+    "page": "epilogue",
+    "href": "/read/part-4/epilogue#epilogue"
+  },
+  {
+    "book": "part-4",
+    "bookTitle": "Part 4",
+    "altitude": "Miscellaneous",
+    "level": 3,
+    "title": "Rise of The Private Cloud Architect",
+    "anchor": "rise-of-the-private-cloud-architect",
+    "page": "epilogue",
+    "href": "/read/part-4/epilogue#rise-of-the-private-cloud-architect"
+  },
+  {
+    "book": "part-4",
+    "bookTitle": "Part 4",
+    "altitude": "Miscellaneous",
+    "level": 3,
+    "title": "History of The Books",
+    "anchor": "history-of-the-books",
+    "page": "epilogue",
+    "href": "/read/part-4/epilogue#history-of-the-books"
+  }
+]

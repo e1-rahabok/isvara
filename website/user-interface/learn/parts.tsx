@@ -1,0 +1,88 @@
+import Link from 'next/link';
+import { MONO } from '../frame/ui';
+import { SectionText } from './SectionText';
+
+// Pieces shared by the pages of /learn (R-CONTENT-009 to R-CONTENT-011): server components, so a page ships no script of its own.
+export type SectionView = { href: string; book: string; page: string; anchor: string; heading: string; caption: string; inside: string[]; group: string | null };
+
+export const kicker: React.CSSProperties = { fontFamily: MONO, fontSize: '12px', letterSpacing: '.08em', textTransform: 'uppercase', color: 'var(--accent)' };
+export const wrap: React.CSSProperties = { maxWidth: '1100px', margin: '0 auto', padding: 'clamp(36px,5vw,64px) clamp(16px,4vw,56px) clamp(64px,8vw,104px)' };
+export const h1: React.CSSProperties = { margin: '16px 0 0', fontSize: 'clamp(34px,5vw,60px)', fontWeight: '500', letterSpacing: '-.04em', lineHeight: '1.05' };
+export const h2: React.CSSProperties = { margin: '0', fontSize: 'clamp(22px,2.4vw,30px)', fontWeight: '500', letterSpacing: '-.03em', lineHeight: '1.2' };
+export const label: React.CSSProperties = { fontFamily: MONO, fontSize: '11.5px', letterSpacing: '.08em', textTransform: 'uppercase', color: 'var(--mute)' };
+
+/** The trail above a title: each crumb a link, the last one plain. */
+export function Trail({ items }: { items: { name: string; href?: string }[] }) {
+  return (
+    <nav aria-label="Trail" style={{ display: 'flex', flexWrap: 'wrap', gap: '4px 10px', fontFamily: MONO, fontSize: '12.5px', color: 'var(--mute)' }}>
+      {items.map((c, i) => (
+        <span key={`${i}-${c.name}`} style={{ display: 'inline-flex', gap: '10px' }}>
+          {c.href ? <Link href={c.href} className="h-text-accent" style={{ color: 'var(--ink3)' }}>{c.name}</Link> : <span aria-current={i === items.length - 1 ? 'page' : undefined}>{c.name}</span>}
+          {i < items.length - 1 && <span aria-hidden="true">/</span>}
+        </span>
+      ))}
+    </nav>
+  );
+}
+
+/** Sections of the Book as links to their headings, each with where it sits and the headings inside it. */
+export function Sections({ sections }: { sections: SectionView[] }) {
+  const groups: { name: string | null; items: SectionView[] }[] = [];
+  for (const s of sections) {
+    const last = groups[groups.length - 1];
+    if (last && last.name === s.group) last.items.push(s);
+    else groups.push({ name: s.group, items: [s] });
+  }
+  return (
+    <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
+      {groups.map((g, gi) => (
+        <div key={gi}>
+          {g.name && <div style={{ ...label, marginBottom: '6px' }}>{g.name}</div>}
+          <ol style={{ listStyle: 'none', margin: '0', padding: '0', display: 'flex', flexDirection: 'column', gap: '10px' }}>
+            {g.items.map((s) => (
+              <li key={s.href}>
+                <Link href={s.href} className="h-text-accent" style={{ fontSize: '16px', fontWeight: '500', color: 'var(--ink)' }}>{s.heading}</Link>
+                <div style={{ fontFamily: MONO, fontSize: '11.5px', color: 'var(--mute)', marginTop: '2px' }}>{s.caption}</div>
+                {s.inside.length > 0 && <div style={{ fontSize: '14px', lineHeight: '1.5', color: 'var(--ink3)', marginTop: '3px' }}>{s.inside.join(' · ')}</div>}
+              </li>
+            ))}
+          </ol>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+/** Technical notes that go deeper. A note's own page comes with R-CONTENT-025, so for now its title shows as text. */
+export function Notes({ notes }: { notes: { id: string; title: string }[] }) {
+  if (notes.length === 0) return null;
+  return (
+    <div>
+      <div style={{ ...label, marginBottom: '6px' }}>Technical notes that go deeper</div>
+      <ul style={{ margin: '0', padding: '0 0 0 18px', fontSize: '15px', lineHeight: '1.55', color: 'var(--ink3)' }}>
+        {notes.map((n) => <li key={n.id}>{n.title}</li>)}
+      </ul>
+    </div>
+  );
+}
+
+/** The sections with the Book's own text in them, each under its heading, with the way to open it in the Book. */
+export function SectionBlocks({ sections }: { sections: SectionView[] }) {
+  const out: React.ReactNode[] = [];
+  let group: string | null | undefined;
+  for (const s of sections) {
+    if (s.group && s.group !== group) out.push(<div key={`g-${s.href}`} style={{ ...label, margin: '28px 0 -4px', color: 'var(--accent)' }}>{s.group}</div>);
+    group = s.group;
+    out.push(
+      <section key={s.href} aria-label={s.heading} style={{ marginTop: '26px' }}>
+        <h3 style={{ margin: '0', fontSize: '22px', fontWeight: '500', letterSpacing: '-.02em', lineHeight: '1.25' }}>{s.heading}</h3>
+        <div style={{ fontFamily: MONO, fontSize: '11.5px', color: 'var(--mute)', margin: '4px 0 12px' }}>{s.caption}</div>
+        <SectionText book={s.book} page={s.page} anchor={s.anchor} />
+        <p style={{ margin: '12px 0 0', fontSize: '14px' }}>
+          <Link href={s.href} className="h-text-accent" style={{ color: 'var(--accent)', fontWeight: '600' }}>Open in the Book →</Link>
+        </p>
+      </section>,
+    );
+  }
+  return <div>{out}</div>;
+}

@@ -1,0 +1,92 @@
+{
+ "51613351-5865-478e-9f26-b9d5598fed4d": {
+  "resourceKinds": [
+   {
+    "resourceKindKey": "HostSystem",
+    "adapterKindKey": "VMWARE"
+   }
+  ],
+  "modificationTime": 1753166113862,
+  "name": "Network Speed Degradation",
+  "formula": "avg ([${this, attribute=net|speed}]) / avg(${this, attribute=net|configuredSpeed}) * 100",
+  "description": "Actual speed vs configured speed. If the number is lower than 100%, that means there is bandwidth degradation.",
+  "unitId": "percent",
+  "modifiedBy": "8a399472-453b-435f-b57d-84aa33550d08"
+ },
+ "3ec095da-c812-4baf-b0fa-3c2413392518": {
+  "resourceKinds": [
+   {
+    "resourceKindKey": "DistributedVirtualPortgroup",
+    "adapterKindKey": "VMWARE"
+   },
+   {
+    "resourceKindKey": "VmwareDistributedVirtualSwitch",
+    "adapterKindKey": "VMWARE"
+   }
+  ],
+  "modificationTime": 1753166106247,
+  "name": "Number of VM",
+  "formula": "count(${adaptertype=VMWARE, objecttype=VirtualMachine, attribute=badge|health, depth=2})",
+  "description": "Total count of virtual machines (running or not) connected to the switch",
+  "unitId": "",
+  "modifiedBy": "8a399472-453b-435f-b57d-84aa33550d08"
+ },
+ "0c648c9c-cede-4403-b8fe-500067629bf0": {
+  "resourceKinds": [
+   {
+    "resourceKindKey": "VMwareAdapter Instance",
+    "adapterKindKey": "VMWARE"
+   },
+   {
+    "resourceKindKey": "vSphere World",
+    "adapterKindKey": "VMWARE"
+   },
+   {
+    "resourceKindKey": "VmwareDistributedVirtualSwitch",
+    "adapterKindKey": "VMWARE"
+   },
+   {
+    "resourceKindKey": "Datacenter",
+    "adapterKindKey": "VMWARE"
+   }
+  ],
+  "modificationTime": 1753166113903,
+  "name": "Total Network Configuration Issues",
+  "formula": "sum(${adaptertype=VMWARE, objecttype=VmwareDistributedVirtualSwitch, attribute=host|config_outofsync, depth=3}) + sum(${adaptertype=VMWARE, objecttype=VmwareDistributedVirtualSwitch, attribute=host|mtu_mismatch, depth=3}) + sum(${adaptertype=VMWARE, objecttype=VmwareDistributedVirtualSwitch, attribute=host|vlans_unsupported, depth=3}) + sum(${adaptertype=VMWARE, objecttype=VmwareDistributedVirtualSwitch, attribute=host|mtu_unsupported, depth=3}) + sum(${adaptertype=VMWARE, objecttype=VmwareDistributedVirtualSwitch, attribute=host|teaming_mismatch, depth=3}) ",
+  "description": "Sum of the following network issues in all distributed switches: out of sync configuration, mismatched teaming, mismatched MTU size, unsupported MTU, and unsupported VLAN",
+  "unitId": "",
+  "modifiedBy": "8a399472-453b-435f-b57d-84aa33550d08"
+ },
+ "3d21df83-083e-46b6-a6c0-5f7f2ae776c5": {
+  "resourceKinds": [
+   {
+    "resourceKindKey": "vSphere World",
+    "adapterKindKey": "VMWARE"
+   },
+   {
+    "resourceKindKey": "Datacenter",
+    "adapterKindKey": "VMWARE"
+   }
+  ],
+  "modificationTime": 1753166113784,
+  "name": "Total Network Speed Degradation",
+  "formula": "count(${adaptertype=VMWARE, objecttype=HostSystem, attribute=Super Metric|sm_51613351-5865-478e-9f26-b9d5598fed4d, depth=4, \n        where=($value < 100)\n})",
+  "description": "Count of number of ESXi whose actual NIC speed is lower than its configured speed. Expect this number to be 0.",
+  "unitId": "",
+  "modifiedBy": "8a399472-453b-435f-b57d-84aa33550d08"
+ },
+ "f30f298c-385f-4ef8-b511-4092a348a346": {
+  "resourceKinds": [
+   {
+    "resourceKindKey": "VmwareDistributedVirtualSwitch",
+    "adapterKindKey": "VMWARE"
+   }
+  ],
+  "modificationTime": 1753166113814,
+  "name": "Total Non-default Settings",
+  "formula": "count(${adaptertype=VMWARE, objecttype=DistributedVirtualPortgroup, attribute=config|policies|override|block_override_allowed, depth=1,  where=($value equals 'false')}) + count(${adaptertype=VMWARE, objecttype=DistributedVirtualPortgroup, attribute=config|policies|override|ipfix_override_allowed, depth=1,  where=($value equals 'false')}) + count(${adaptertype=VMWARE, objecttype=DistributedVirtualPortgroup, attribute=config|policies|override|live_port_moving_allowed, depth=1,  where=($value equals 'false')}) + count(${adaptertype=VMWARE, objecttype=DistributedVirtualPortgroup, attribute=config|policies|override|network_resourcepool_moving_override_allowed, depth=1,  where=($value equals 'false')}) + count(${adaptertype=VMWARE, objecttype=DistributedVirtualPortgroup, attribute=config|policies|override|port_config_reset_at_disconnect, depth=1,  where=($value equals 'false')}) + count(${adaptertype=VMWARE, objecttype=DistributedVirtualPortgroup, attribute=config|policies|override|security_policy_override_allowed, depth=1,  where=($value equals 'false')}) + count(${adaptertype=VMWARE, objecttype=DistributedVirtualPortgroup, attribute=config|policies|override|shaping_override_allowed, depth=1,  where=($value equals 'false')}) + count(${adaptertype=VMWARE, objecttype=DistributedVirtualPortgroup, attribute=config|policies|override|traffic_filter_override_allowed, depth=1,  where=($value equals 'false')}) + count(${adaptertype=VMWARE, objecttype=DistributedVirtualPortgroup, attribute=config|policies|override|uplink_teaming_override_allowed, depth=1,  where=($value equals 'false')}) + count(${adaptertype=VMWARE, objecttype=DistributedVirtualPortgroup, attribute=config|policies|override|vendor_config_override_allowed, depth=1,  where=($value equals 'false')}) + count(${adaptertype=VMWARE, objecttype=DistributedVirtualPortgroup, attribute=config|policies|override|vlan_override_allowed, depth=1,  where=($value equals 'false')})",
+  "description": "Sum of all security changes that deviates from default value. This should be minimal and matches your design.",
+  "unitId": "",
+  "modifiedBy": "8a399472-453b-435f-b57d-84aa33550d08"
+ }
+}

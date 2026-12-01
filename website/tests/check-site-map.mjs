@@ -1,0 +1,99 @@
+// Fails when spec/site-map.md and the pages on disk disagree (R-SITE-015, T-SITE-015a, T-SITE-015b).
+//
+//   node tests/check-site-map.mjs             the map against website/app, and against the requirement files
+//   node tests/check-site-map.mjs --selftest  the same check on changed copies: each change must make it fail
+//
+// A page is a `page.tsx` under website/app. Its address drops the route groups (a folder name
+// in round brackets) and turns a segment in square brackets into `*`. The map's rows are the table
+// rows that start with an address in backticks; an address segment in pointy brackets is also `*`.
+import { readFileSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
+import { join, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
+const STATUSES = ['live', 'parallel only', 'planned'];
+const BUILT_IN = /^(M\d+(\.\d+)?|after release 1\.0)$/;
+
+const normalise = (address) => {
+  const path = address.split(/[?#]/)[0].replace(/\/+$/, '');
+  return (path === '' ? '/' : path).split('/').map((s) => (/^[<[].*[>\]]$/.test(s) ? '*' : s)).join('/');
+};
+
+export function routesOnDisk(files) {
+  return files
+    .filter((f) => /^website\/app\/.*page\.tsx$/.test(f))
+    .map((f) => f.replace(/^website\/app\//, '').replace(/page\.tsx$/, ''))
+    .map((p) => p.split('/').filter((s) => s && !/^\(.*\)$/.test(s)).map((s) => (/^\[.*\]$/.test(s) ? '*' : s)).join('/'))
+    .map((p) => '/' + p);
+}
+
+export function rowsOfMap(text) {
+  return text.split('\n').filter((l) => /^\|\s*`\//.test(l)).map((l) => {
+    const cells = l.split('|').slice(1, -1).map((c) => c.trim());
+    const [status = '', builtIn = ''] = (cells[2] || '').split(/,\s*/);
+    return { address: cells[0].replace(/^`|`$/g, ''), page: cells[1], who: (cells[1].match(/ For: ([^.]+)\.$/) || [])[1] || '', status, builtIn, reqs: cells[3] || '' };
+  });
+}
+
+export function check(mapText, disk, requirementIds) {
+  const problems = [];
+  const rows = rowsOfMap(mapText);
+  if (rows.length === 0) problems.push('the site map has no table row');
+  const seen = new Map();
+  for (const r of rows) {
+    const key = normalise(r.address);
+    if (seen.has(key)) problems.push(`${r.address} is listed twice (also as ${seen.get(key)})`);
+    seen.set(key, r.address);
+    if (!STATUSES.includes(r.status)) problems.push(`${r.address}: status "${r.status}" is none of ${STATUSES.join(', ')}`);
+    if (!BUILT_IN.test(r.builtIn)) problems.push(`${r.address}: "Built in" is "${r.builtIn}", not a milestone such as M4 or "after release 1.0"`);
+    if (!r.who) problems.push(`${r.address}: the page cell does not end with "For: <visitor>."`);
+    const ids = r.reqs.match(/R-[A-Z]+-\d+/g) || [];
+    if (ids.length === 0) problems.push(`${r.address}: no requirement ID`);
+    for (const id of ids) if (!requirementIds.has(id)) problems.push(`${r.address}: ${id} is in no requirement file`);
+    const onDisk = disk.includes(key);
+    if ((r.status === 'live' || r.status === 'parallel only') && !onDisk) problems.push(`${r.address} is marked ${r.status} and has no page on disk`);
+    if (r.status === 'planned' && onDisk) problems.push(`${r.address} is marked planned and has a page on disk`);
+  }
+  for (const route of disk) if (!seen.has(route)) problems.push(`${route} is a page on disk and is not in the site map`);
+  return problems;
+}
+
+function load() {
+  const files = execFileSync('git', ['ls-files'], { cwd: ROOT, encoding: 'utf8' }).split('\n').filter(Boolean);
+  const mapText = readFileSync(join(ROOT, 'spec', 'site-map.md'), 'utf8');
+  const ids = new Set();
+  for (const f of files.filter((x) => /^spec\/requirements\/.*\.md$/.test(x))) {
+    for (const m of readFileSync(join(ROOT, f), 'utf8').matchAll(/^### (R-[A-Z]+-\d+) /gm)) ids.add(m[1]);
+  }
+  return { mapText, disk: routesOnDisk(files), ids };
+}
+
+const { mapText, disk, ids } = load();
+const problems = check(mapText, disk, ids);
+if (problems.length) { console.error(problems.join('\n')); process.exit(1); }
+const n = rowsOfMap(mapText).length;
+console.log(`site map matches the pages: ${n} rows, ${disk.length} pages on disk`);
+
+if (process.argv.includes('--selftest')) {
+  // Each changed copy must fail, or the check would pass on a map that has drifted from the pages.
+  const rows = rowsOfMap(mapText);
+  const live = rows.find((r) => r.status === 'live');
+  const planned = rows.find((r) => r.status === 'planned');
+  const lines = mapText.split('\n');
+  const cases = {
+    'a page on disk with no row': () => check(mapText, [...disk, '/brand-new-page'], ids),
+    'a live row whose page is gone': () => check(mapText, disk.filter((d) => d !== normalise(live.address)), ids),
+    'a planned row whose page exists': () => check(mapText, [...disk, normalise(planned.address)], ids),
+    'a row deleted': () => check(lines.filter((l) => !l.startsWith(`| \`${live.address}\``)).join('\n'), disk, ids),
+    'a status that is none of the three': () => check(mapText.replace(`| ${live.status}, ${live.builtIn} |`, '| soon, M1 |'), disk, ids),
+    'a requirement that does not exist': () => check(mapText.replace(live.reqs.match(/R-[A-Z]+-\d+/)[0], 'R-NOPE-999'), disk, ids),
+  };
+  let bad = 0;
+  for (const [name, run] of Object.entries(cases)) {
+    const found = run().length > 0;
+    console.log(`${found ? 'fails, as it must' : 'PASSES, and must fail'}: ${name}`);
+    if (!found) bad++;
+  }
+  if (bad) process.exit(1);
+}

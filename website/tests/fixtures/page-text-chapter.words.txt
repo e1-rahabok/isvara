@@ -1,0 +1,7 @@
+Memory Reclamation
+Ballooning asks the guest to give pages back. Compression comes next, and swapping to disk is the last resort.
+Stages
+State Threshold High 400 percent of the minimum
+First bullet, with a note. Second bullet.
+Figure 1: The balloon driver inflates inside the guest.
+The note is read after the page text.

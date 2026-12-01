@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="603" viewBox="0 0 1000 603" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">
+<rect width="1000" height="603" fill="#ffffff"/>
+<text x="20" y="26" font-size="15" font-weight="bold" fill="#222">A tool page</text>
+<text x="20" y="44" font-size="11.5" fill="#555">/tools/capacity-planner · desktop, 1,440 px wide</text>
+<text x="980" y="26" font-size="11" fill="#555" text-anchor="end">Dashed: shown only in the case it names</text>
+<text x="980" y="44" font-size="11" fill="#555" text-anchor="end">Darker: something the visitor uses</text>
+<rect x="20" y="60" width="960" height="506.66666666666663" rx="8" fill="#fafafa" stroke="#333" stroke-width="1.5"/>
+<rect x="20.0" y="60.0" width="960.0" height="42.7" rx="5" fill="#e6e6e6" stroke="#8a8a8a" stroke-width="1.2"/>
+<text x="28.0" y="77.0" font-size="12" font-weight="bold" fill="#222">Header</text>
+<text x="28.0" y="92.0" font-size="10.5" fill="#333">isvara · Read · Ask · Applications · Practice · Tools · How it's built · Download · About us · Search ⌘K · theme</text>
+<rect x="100.0" y="124.0" width="800.0" height="40.0" rx="5" fill="#f3f3f3" stroke="#8a8a8a" stroke-width="1.2"/>
+<text x="108.0" y="141.0" font-size="12" font-weight="bold" fill="#222">Trail and title</text>
+<text x="108.0" y="156.0" font-size="10.5" fill="#333">Tools / Capacity planner</text>
+<rect x="100.0" y="180.0" width="324.0" height="320.0" rx="5" fill="#dcdcdc" stroke="#5c5c5c" stroke-width="1.2"/>
+<text x="108.0" y="197.0" font-size="12" font-weight="bold" fill="#222">Inputs</text>
+<text x="108.0" y="212.0" font-size="10.5" fill="#333">Hosts, cores, memory</text>
+<text x="108.0" y="227.0" font-size="10.5" fill="#333">Class of service</text>
+<text x="108.0" y="242.0" font-size="10.5" fill="#333">The values are kept in the address</text>
+<rect x="440.0" y="180.0" width="460.0" height="213.3" rx="5" fill="#f3f3f3" stroke="#8a8a8a" stroke-width="1.2"/>
+<text x="448.0" y="197.0" font-size="12" font-weight="bold" fill="#222">Result</text>
+<text x="448.0" y="212.0" font-size="10.5" fill="#333">VMs per cluster, headroom, the verdict</text>
+<rect x="440.0" y="404.0" width="460.0" height="96.0" rx="5" fill="#f3f3f3" stroke="#8a8a8a" stroke-width="1.2"/>
+<text x="448.0" y="421.0" font-size="12" font-weight="bold" fill="#222">Where each number comes from</text>
+<text x="448.0" y="436.0" font-size="10.5" fill="#333">The page and catalog row behind each number</text>
+<text x="448.0" y="451.0" font-size="10.5" fill="#333">Ask about this result · Copy link · PDF</text>
+<text x="20" y="589" font-size="10.5" fill="#777">Drawn by website/scripts/draw-wireframes.mjs; the same parts are listed as text under the image.</text>
+</svg>

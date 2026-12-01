@@ -1,0 +1,143 @@
+name: Refresh book content
+
+# Weekly (R-CONTENT-016): take Agent E2's knowledge export at its newest commit, which holds the author's Word books converted
+# to text (agent-e2's human-knowledge/books, DESIGN-37), re-index the pages, check every link and open one pull request that
+# lists the pages that changed, the addresses that moved, the notes not yet placed and the courses that lost a section.
+# The conversion of the Word books runs in agent-e2 (refresh-books.yml there); this workflow never reads the media store's Word files.
+#
+# Requirements (repo settings):
+#   - Secret  AGENT_E2_READ_TOKEN            (a token that reads e1-rahabok/agent-e2 and e1-rahabok/private-cloud-workspace)
+#   - Secret  BLOB_READ_WRITE_TOKEN          (Vercel Blob read-write token, for the downloads archives only)
+#   - Variable NEXT_PUBLIC_BOOK_MEDIA_BASE   (optional; the store base URL)
+
+on:
+  schedule:
+    - cron: '17 7 * * 1' # Mondays 07:17 UTC, after agent-e2's refresh-books.yml (06:17)
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: refresh-content
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    # The refresh runs only in the repository that serves isvara.io; the fork takes its commits
+    # through sync-from-original.yml and never holds the Blob store's write token (R-DEPLOY-003).
+    if: github.repository == 'agent-isv/isvara'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: isvara
+          fetch-depth: 0
+      - uses: actions/checkout@v4
+        with:
+          repository: e1-rahabok/agent-e2
+          token: ${{ secrets.AGENT_E2_READ_TOKEN }}
+          path: agent-e2
+      - uses: actions/checkout@v4
+        with:
+          repository: e1-rahabok/private-cloud-workspace
+          token: ${{ secrets.AGENT_E2_READ_TOKEN }}
+          path: private-cloud-workspace
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: isvara/website/package-lock.json
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+
+      - name: Install dependencies
+        working-directory: isvara/website
+        run: |
+          npm ci --no-audit --no-fund
+          python -m pip install --upgrade pip
+          pip install pyyaml==6.0.2 pypandoc-binary python-docx
+
+      - name: Take the export of agent-e2's newest commit
+        working-directory: isvara/website
+        run: node scripts/take-export.mjs --from ../../agent-e2 --schema ../../private-cloud-workspace/contract-checks/knowledge_export_schema.json
+
+      - name: Draw the diagrams of the notes (R-CONTENT-025)
+        working-directory: isvara/website
+        run: npm run diagrams:notes
+
+      - name: Re-index the pages
+        working-directory: isvara/website
+        run: npm run reindex
+
+      - name: Date the pages whose text changed (R-CONTENT-008)
+        working-directory: isvara/website
+        run: node scripts/update-page-dates.mjs
+
+      - name: Check the snapshot and every link
+        working-directory: isvara/website
+        run: |
+          npm run check:export
+          npm run check-links
+
+      # The figures of the Book live in the media store, not in the export. When a Book page changed, take the Word books
+      # (read-only, as agent-e2's refresh-books.yml does), extract their figures with agent-e2's converter and upload them.
+      - name: Upload the figures of the changed Book
+        env:
+          BLOB_READ_WRITE_TOKEN: ${{ secrets.BLOB_READ_WRITE_TOKEN }}
+        run: |
+          if git -C isvara diff --quiet -- website/book/books; then
+            echo "No Book page changed: no figures to upload."
+            exit 0
+          fi
+          (cd agent-e2 && python project/tools/book_refresh.py && python project/tools/book_conversion.py --figures "$GITHUB_WORKSPACE/isvara/website/public/book-media")
+          (cd isvara/website && node scripts/upload-media-to-blob.mjs)
+
+      - name: Report what changed
+        id: report
+        working-directory: isvara/website
+        run: |
+          set +e
+          node scripts/refresh-report.mjs --before-ref origin/main > "$RUNNER_TEMP/report.txt"
+          echo "status=$?" >> "$GITHUB_OUTPUT"
+          cat "$RUNNER_TEMP/report.txt" >> "$GITHUB_STEP_SUMMARY"
+
+      # Downloads section: rebuild the Complete Pack + guide-only zip whenever their Blob sources
+      # (Part PDFs, spreadsheets, Diagrams/, Reports/) changed since site-logic/common/downloads-version.json.
+      - name: Refresh the downloads archives (only when the sources changed)
+        id: packs
+        working-directory: isvara/website
+        env:
+          BLOB_READ_WRITE_TOKEN: ${{ secrets.BLOB_READ_WRITE_TOKEN }}
+        run: node scripts/build-pack.mjs --if-changed
+
+      - name: Open one pull request with the refreshed content
+        working-directory: isvara
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "Agent Isvara"
+          git config user.email "agent.isvara@gmail.com"
+          git add website/book website/site-logic/common/downloads-version.json website/site-logic/common/pack-meta.json
+          if git diff --cached --quiet; then
+            echo "Nothing changed: no pull request."
+            exit 0
+          fi
+          branch="refresh-content-$(date +%Y%m%d)"
+          git checkout -b "$branch"
+          git commit -m "chore: refresh the Book from Agent E2's export"
+          git push origin "$branch"
+          {
+            echo "The weekly refresh took Agent E2's export, re-indexed the pages and checked every link."
+            echo
+            cat "$RUNNER_TEMP/report.txt"
+            if [ "${{ steps.report.outputs.status }}" != "0" ]; then
+              echo
+              echo "**The report found a vanished page or a lost course section: fix it before merging.**"
+            fi
+          } > "$RUNNER_TEMP/body.md"
+          gh pr create --title "Refresh the Book from Agent E2's export" --body-file "$RUNNER_TEMP/body.md"

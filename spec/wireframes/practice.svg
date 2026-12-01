@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="576" viewBox="0 0 1000 576" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">
+<rect width="1000" height="576" fill="#ffffff"/>
+<text x="20" y="26" font-size="15" font-weight="bold" fill="#222">Practice</text>
+<text x="20" y="44" font-size="11.5" fill="#555">/practice · desktop, 1,440 px wide</text>
+<text x="980" y="26" font-size="11" fill="#555" text-anchor="end">Dashed: shown only in the case it names</text>
+<text x="980" y="44" font-size="11" fill="#555" text-anchor="end">Darker: something the visitor uses</text>
+<rect x="20" y="60" width="960" height="480" rx="8" fill="#fafafa" stroke="#333" stroke-width="1.5"/>
+<rect x="20.0" y="60.0" width="960.0" height="42.7" rx="5" fill="#e6e6e6" stroke="#8a8a8a" stroke-width="1.2"/>
+<text x="28.0" y="77.0" font-size="12" font-weight="bold" fill="#222">Header</text>
+<text x="28.0" y="92.0" font-size="10.5" fill="#333">isvara · Read · Ask · Applications · Practice · Tools · How it's built · Download · About us · Search ⌘K · theme</text>
+<rect x="100.0" y="124.0" width="800.0" height="40.0" rx="5" fill="#f3f3f3" stroke="#8a8a8a" stroke-width="1.2"/>
+<text x="108.0" y="141.0" font-size="12" font-weight="bold" fill="#222">Title</text>
+<text x="108.0" y="156.0" font-size="10.5" fill="#333">Practice · six ways to test what you know</text>
+<rect x="100.0" y="180.0" width="256.0" height="133.3" rx="5" fill="#dcdcdc" stroke="#5c5c5c" stroke-width="1.2"/>
+<text x="108.0" y="197.0" font-size="12" font-weight="bold" fill="#222">Quiz</text>
+<text x="108.0" y="212.0" font-size="10.5" fill="#333">A path or a crossing; 5 questions</text>
+<text x="108.0" y="227.0" font-size="10.5" fill="#333">Start a round</text>
+<rect x="372.0" y="180.0" width="256.0" height="133.3" rx="5" fill="#dcdcdc" stroke="#5c5c5c" stroke-width="1.2"/>
+<text x="380.0" y="197.0" font-size="12" font-weight="bold" fill="#222">Mastery map</text>
+<text x="380.0" y="212.0" font-size="10.5" fill="#333">Paths × lenses, filled as you prove each part</text>
+<text x="380.0" y="227.0" font-size="10.5" fill="#333">Open</text>
+<rect x="644.0" y="180.0" width="256.0" height="133.3" rx="5" fill="#dcdcdc" stroke="#5c5c5c" stroke-width="1.2"/>
+<text x="652.0" y="197.0" font-size="12" font-weight="bold" fill="#222">Today's question</text>
+<text x="652.0" y="212.0" font-size="10.5" fill="#333">One question for everyone</text>
+<text x="652.0" y="227.0" font-size="10.5" fill="#333">Answer</text>
+<rect x="100.0" y="329.3" width="392.0" height="133.3" rx="5" fill="#dcdcdc" stroke="#5c5c5c" stroke-width="1.2"/>
+<text x="108.0" y="346.3" font-size="12" font-weight="bold" fill="#222">Exam</text>
+<text x="108.0" y="361.3" font-size="10.5" fill="#333">10 very hard questions, +3 / −1</text>
+<text x="108.0" y="376.3" font-size="10.5" fill="#333">Take the exam</text>
+<rect x="508.0" y="329.3" width="392.0" height="133.3" rx="5" fill="#dcdcdc" stroke="#5c5c5c" stroke-width="1.2"/>
+<text x="516.0" y="346.3" font-size="12" font-weight="bold" fill="#222">2am game</text>
+<text x="516.0" y="361.3" font-size="10.5" fill="#333">Three incidents</text>
+<text x="516.0" y="376.3" font-size="10.5" fill="#333">Play</text>
+<text x="20" y="562" font-size="10.5" fill="#777">Drawn by website/scripts/draw-wireframes.mjs; the same parts are listed as text under the image.</text>
+</svg>

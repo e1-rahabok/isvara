@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="260" viewBox="0 0 1060 260" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#555555"/></marker></defs>
+<rect width="1060" height="260" fill="#ffffff"/>
+<text x="20" y="26" font-size="16" font-weight="bold" fill="#222" text-anchor="start">One step, from approval to done</text>
+<rect x="20" y="40" width="14" height="14" rx="3" fill="#e6f4e4" stroke="#2e7d32" stroke-width="1.4"/>
+<text x="40" y="52" font-size="11.5" font-weight="normal" fill="#333" text-anchor="start">The person</text>
+<rect x="125.0" y="40" width="14" height="14" rx="3" fill="#e4edfa" stroke="#1f5fae" stroke-width="1.4"/>
+<text x="145.0" y="52" font-size="11.5" font-weight="normal" fill="#333" text-anchor="start">Architect session</text>
+<rect x="274.1" y="40" width="14" height="14" rx="3" fill="#f2f2f2" stroke="#666666" stroke-width="1.4"/>
+<text x="294.1" y="52" font-size="11.5" font-weight="normal" fill="#333" text-anchor="start">Implementer session</text>
+<rect x="435.8" y="40" width="14" height="14" rx="3" fill="#fdebd3" stroke="#c25e00" stroke-width="1.4"/>
+<text x="455.8" y="52" font-size="11.5" font-weight="normal" fill="#333" text-anchor="start">QA session</text>
+<rect x="20" y="80" width="155" height="100" rx="6" fill="#e6f4e4" stroke="#2e7d32" stroke-width="1.4"/>
+<text x="30" y="99" font-size="13" font-weight="bold" fill="#173a16" text-anchor="start">1 Approve</text>
+<text x="30" y="118" font-size="11.5" font-weight="normal" fill="#173a16" text-anchor="start">The person gives the</text>
+<text x="30" y="133" font-size="11.5" font-weight="normal" fill="#173a16" text-anchor="start">architect input or</text>
+<text x="30" y="148" font-size="11.5" font-weight="normal" fill="#173a16" text-anchor="start">permission to start</text>
+<rect x="195" y="80" width="155" height="100" rx="6" fill="#e4edfa" stroke="#1f5fae" stroke-width="1.4"/>
+<text x="205" y="99" font-size="13" font-weight="bold" fill="#0d2a4d" text-anchor="start">2 Plan, hand off</text>
+<text x="205" y="118" font-size="11.5" font-weight="normal" fill="#0d2a4d" text-anchor="start">The architect updates</text>
+<text x="205" y="133" font-size="11.5" font-weight="normal" fill="#0d2a4d" text-anchor="start">the specification and</text>
+<text x="205" y="148" font-size="11.5" font-weight="normal" fill="#0d2a4d" text-anchor="start">hands off the build</text>
+<path d="M 175 130 L 195 130" fill="none" stroke="#555555" stroke-width="1.5" marker-end="url(#ah)"/>
+<rect x="370" y="80" width="155" height="100" rx="6" fill="#f2f2f2" stroke="#666666" stroke-width="1.4"/>
+<text x="380" y="99" font-size="13" font-weight="bold" fill="#222222" text-anchor="start">3 Build</text>
+<text x="380" y="118" font-size="11.5" font-weight="normal" fill="#222222" text-anchor="start">The implementer builds</text>
+<text x="380" y="133" font-size="11.5" font-weight="normal" fill="#222222" text-anchor="start">and reports to the</text>
+<text x="380" y="148" font-size="11.5" font-weight="normal" fill="#222222" text-anchor="start">architect</text>
+<path d="M 350 130 L 370 130" fill="none" stroke="#555555" stroke-width="1.5" marker-end="url(#ah)"/>
+<rect x="545" y="80" width="155" height="100" rx="6" fill="#fdebd3" stroke="#c25e00" stroke-width="1.4"/>
+<text x="555" y="99" font-size="13" font-weight="bold" fill="#4a2400" text-anchor="start">4 QA tests</text>
+<text x="555" y="118" font-size="11.5" font-weight="normal" fill="#4a2400" text-anchor="start">QA runs every test</text>
+<text x="555" y="133" font-size="11.5" font-weight="normal" fill="#4a2400" text-anchor="start">of the hand-off and</text>
+<text x="555" y="148" font-size="11.5" font-weight="normal" fill="#4a2400" text-anchor="start">shows its proof</text>
+<path d="M 525 130 L 545 130" fill="none" stroke="#555555" stroke-width="1.5" marker-end="url(#ah)"/>
+<rect x="720" y="80" width="155" height="100" rx="6" fill="#e4edfa" stroke="#1f5fae" stroke-width="1.4"/>
+<text x="730" y="99" font-size="13" font-weight="bold" fill="#0d2a4d" text-anchor="start">5 Merge, report</text>
+<text x="730" y="118" font-size="11.5" font-weight="normal" fill="#0d2a4d" text-anchor="start">The implementer merges;</text>
+<text x="730" y="133" font-size="11.5" font-weight="normal" fill="#0d2a4d" text-anchor="start">the architect marks it</text>
+<text x="730" y="148" font-size="11.5" font-weight="normal" fill="#0d2a4d" text-anchor="start">done and reports</text>
+<path d="M 700 130 L 720 130" fill="none" stroke="#555555" stroke-width="1.5" marker-end="url(#ah)"/>
+<rect x="895" y="80" width="155" height="100" rx="6" fill="#e6f4e4" stroke="#2e7d32" stroke-width="1.4" stroke-dasharray="6 4"/>
+<text x="905" y="99" font-size="13" font-weight="bold" fill="#173a16" text-anchor="start">6 Person's review</text>
+<text x="905" y="118" font-size="11.5" font-weight="normal" fill="#173a16" text-anchor="start">Optional: the person</text>
+<text x="905" y="133" font-size="11.5" font-weight="normal" fill="#173a16" text-anchor="start">reads the finished</text>
+<text x="905" y="148" font-size="11.5" font-weight="normal" fill="#173a16" text-anchor="start">work</text>
+<path d="M 875 130 L 895 130" fill="none" stroke="#555555" stroke-width="1.5" marker-end="url(#ah)"/>
+<path d="M 622 180 L 622 210 L 447 210 L 447 180" fill="none" stroke="#555555" stroke-width="1.5" marker-end="url(#ah)"/>
+<rect x="461" y="214" width="148" height="15" fill="#ffffff" opacity="0.92"/>
+<text x="535" y="225" font-size="10.5" font-weight="normal" fill="#555555" text-anchor="middle">back to the implementer</text>
+<text x="20" y="250" font-size="11.5" font-weight="normal" fill="#555" text-anchor="start">The person talks only to the architect. Dashed: optional.</text>
+</svg>

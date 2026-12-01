@@ -1,0 +1,1207 @@
+{
+ "entries": [
+  {
+   "also": [
+    "ESX",
+    "ESXi Host",
+    "HostSystem"
+   ],
+   "area": "Objects and layers",
+   "better": null,
+   "confusable": null,
+   "file": "",
+   "invites": "",
+   "label": "",
+   "meaning": "HostSystem is the vSphere API object type. The 9.1 performance document uses \"ESX\".",
+   "term": "ESXi"
+  },
+  {
+   "also": [
+    "VM"
+   ],
+   "area": "Objects and layers",
+   "better": null,
+   "confusable": null,
+   "file": "vsphere/architecture/vm-vs-guest-os",
+   "invites": "",
+   "label": "",
+   "meaning": "What a VM is: vCPU, memory, virtual disks and vNICs that run a Guest OS. The Guest OS is not part of it.",
+   "term": "Virtual motherboard"
+  },
+  {
+   "also": [],
+   "area": "Objects and layers",
+   "better": null,
+   "confusable": null,
+   "file": "",
+   "invites": "",
+   "label": "",
+   "meaning": "VCF Operations object above all vCenter Server instances.",
+   "term": "vSphere World"
+  },
+  {
+   "also": [
+    "All Core Boost (AMD)"
+   ],
+   "area": "CPU",
+   "better": null,
+   "confusable": null,
+   "file": "",
+   "invites": "",
+   "label": "",
+   "meaning": "Frequency when all cores of a socket are busy.",
+   "term": "All-Core Turbo"
+  },
+  {
+   "also": [
+    "Nominal frequency",
+    "base clock speed"
+   ],
+   "area": "CPU",
+   "better": null,
+   "confusable": null,
+   "file": "",
+   "invites": "",
+   "label": "",
+   "meaning": "Nominal frequency: the clock that Total Capacity (GHz) counts.",
+   "term": "Base frequency"
+  },
+  {
+   "also": [],
+   "area": "CPU",
+   "better": null,
+   "confusable": null,
+   "file": "",
+   "invites": "",
+   "label": "",
+   "meaning": "Core Complex Die: a die of cores inside an AMD socket. On most generations one CCD is one L3 domain; on Zen 4c a CCD holds two 8-core CCX, each its own L3 domain.",
+   "term": "CCD"
+  },
+  {
+   "also": [
+    "Co-Stop",
+    "CoStop"
+   ],
+   "area": "CPU",
+   "better": null,
+   "confusable": null,
+   "file": "",
+   "invites": "",
+   "label": "",
+   "meaning": "vCPU state: held back because a sibling vCPU of the same VM is too far behind.",
+   "term": "Co-stop"
+  },
+  {
+   "also": [],
+   "area": "CPU",
+   "better": null,
+   "confusable": null,
+   "file": "vsphere/technology/cpu/metrics/virtual-motherboard/contention",
+   "invites": "",
+   "label": "",
+   "meaning": "Overlap + Co-stop + Ready + Other Wait (when below 1%). Before Aria Operations 8.18 (July 2024): mapped to CPU Latency.",
+   "term": "Contention (VCF Operations)"
+  },
+  {
+   "also": [],
+   "area": "CPU",
+   "better": null,
+   "confusable": {
+    "difference": "ESXi Core Utilization counts a core as fully used when one of its two threads runs; ESXi Thread Utilization counts each thread, at most 100% each, so it shows the idle thread that can still take work",
+    "term": "Thread Utilization"
+   },
+   "file": "vsphere/technology/cpu/metrics/host/core-utilization",
+   "invites": "",
+   "label": "",
+   "meaning": "100% when 1 or 2 threads of a core run.",
+   "term": "Core Utilization"
+  },
+  {
+   "also": [
+    "Intel HWP"
+   ],
+   "area": "CPU",
+   "better": null,
+   "confusable": null,
+   "file": "",
+   "invites": "",
+   "label": "",
+   "meaning": "Collaborative Processor Performance Control (ACPI 5.0+).",
+   "term": "CPPC"
+  },
+  {
+   "also": [],
+   "area": "CPU",
+   "better": {
+    "model": "completed work, not busy time; at Run 100% it falls as the host fills up. Busy time is Run on a VM, Utilization on ESXi.",
+    "name": "CPU Throughput"
+   },
+   "confusable": null,
+   "file": "vsphere/technology/cpu/concepts/run-time-vs-run-quality",
+   "invites": "how busy the CPU is, as busy time.",
+   "label": "Usage (MHz) (vSphere Client, VM and host CPU charts); Used (host summary)",
+   "meaning": "Productive cycles attributed to a vCPU or a physical thread, scaled by frequency. Excludes the idle loop.",
+   "term": "CPU Usage (MHz)"
+  },
+  {
+   "also": [
+    "rescpu"
+   ],
+   "area": "CPU",
+   "better": null,
+   "confusable": null,
+   "file": "vsphere/technology/cpu/metrics/host/cpu-utilization-for-resources",
+   "invites": "",
+   "label": "",
+   "meaning": "17 legacy rescpu.* metrics. Avoid.",
+   "term": "CPU Utilization for Resources"
+  },
+  {
+   "also": [],
+   "area": "CPU",
+   "better": null,
+   "confusable": null,
+   "file": "",
+   "invites": "",
+   "label": "",
+   "meaning": "Work per cycle from core architecture. Not accounted by any metric.",
+   "term": "Efficacy (CPU)"
+  },
+  {
+   "also": [],
+   "area": "CPU",
+   "better": null,
+   "confusable": null,
+   "file": "",
+   "invites": "",
+   "label": "",
+   "meaning": "Hyper-Threading effect on cycles completed. Accounted as 1.25x per core in VM CPU Used and VM CPU Usage: 0.625x per vCPU when the sibling thread runs. ESXi CPU Used gives each thread of a busy pair 0.5x.",
+   "term": "Efficiency (CPU)"
+  },
+  {
+   "also": [],
+   "area": "CPU",
+   "better": null,
+   "confusable": {
+    "difference": "kernel work is in ESXi CPU Usage only, so a host with no VMs shows ESXi CPU Demand 0 in vCenter (flat at the kernel reservation in VCF Operations) and ESXi CPU Usage above 0",
+    "term": "ESXi CPU Usage"
+   },
+   "file": "vsphere/technology/cpu/metrics/host/demand",
+   "invites": "",
+   "label": "",
+   "meaning": "vCenter: sum over the running VMs of the CPU they would use with no contention. VCF Operations: per VM the higher of that and its CPU reservation (the Demand (capacity) model), plus the kernel's CPU reservation.",
+   "term": "ESXi CPU Demand"
+  },
+  {
+   "also": [
+    "Imbalance Score"
+   ],
+   "area": "CPU",
+   "better": null,
+   "confusable": null,
+   "file": "vsphere/technology/cpu/metrics/host/imbalance",
+   "invites": "",
+   "label": "",
+   "meaning": "Running threads / running cores, per host.",
+   "term": "ESXi CPU Imbalance"
+  },
+  {
+   "also": [],
+   "area": "CPU",
+   "better": {
+    "model": "Turbo takes it above 100%, power saving below Core Utilization. Headroom is read in Thread and Core Utilization, performance in contention counters.",
+    "name": "CPU Throughput (% of nominal)"
+   },
+   "confusable": {
+    "difference": "ESXi Thread Utilization is busy time per thread at static frequency; ESXi CPU Usage (%) counts per core and moves with Turbo and power saving",
+    "term": "Thread Utilization"
+   },
+   "file": "vsphere/technology/cpu/metrics/comparisons/host-consumption-metrics",
+   "invites": "the host is full at 100%, with no headroom left.",
+   "label": "Usage (%) (vSphere Client, host CPU chart; VCF Operations); Consumed CPU (%) (vSphere Client host list)",
+   "meaning": "Busy time per physical core, scaled by frequency against the base clock: one or both threads busy count once, 100% at the base clock.",
+   "term": "ESXi CPU Usage (%)"
+  },
+  {
+   "also": [
+    "Steal Time (Linux",
+    "for Ready)"
+   ],
+   "area": "CPU",
+   "better": null,
+   "confusable": null,
+   "file": "",
+   "invites": "",
+   "label": "",
+   "meaning": "Time a vCPU is de-scheduled. The Guest OS sees a time jump.",
+   "term": "Frozen time"
+  },
+  {
+   "also": [
+    "Limbo time"
+   ],
+   "area": "CPU",
+   "better": null,
+   "confusable": null,
+   "file": "",
+   "invites": "",
+   "label": "",
+   "meaning": "Part of Ready caused by a CPU limit.",
+   "term": "Max Limited"
+  },
+  {
+   "also": [],
+   "area": "CPU",
+   "better": null,
+   "confusable": null,
+   "file": "",
+   "invites": "",
+   "label": "",
+   "meaning": "VM worlds charged to VM-level Used: console, VM management and emulation, IO helpers.",
+   "term": "MKS, VMX, Helper"
+  },
+  {
+   "also": [],
+   "area": "CPU",
+   "better": null,
+   "confusable": null,
+   "file": "",
+   "invites": "",
+   "label": "",
+   "meaning": "VCF Operations metric: Run - Overlap.",
+   "term": "Net Run"
+  },
+  {
+   "also": [],
+   "area": "CPU",
+   "better": null,
+   "confusable": null,
+   "file": "",
+   "invites": "",
+   "label": "",
+   "meaning": "Non-Halted Core Cycles. Hardware counter behind Used.",
+   "term": "NHCC"
+  },
+  {
+   "also": [
+    "VM Wait"
+   ],
+   "area": "CPU",
+   "better": null,
+   "confusable": null,
+   "file": "",
+   "invites": "",
+   "label": "",
+   "meaning": "Wait not caused by idle or swap: disk IO, network IO, vMotion, snapshots.",
+   "term": "Other Wait"
+  },
+  {
+   "also": [
+    "Stolen (some VMware documents)"
+   ],
+   "area": "CPU",
+   "better": null,
+   "confusable": null,
+   "file": "",
+   "invites": "",
+   "label": "",
+   "meaning": "Time a running vCPU is interrupted by a kernel system service.",
+   "term": "Overlap"
+  },
+  {
+   "also": [
+    "Peak CPU Core Usage"
+   ],
+   "area": "CPU",
+   "better": null,
+   "confusable": null,
+   "file": "",
+   "invites": "",
+   "label": "",
+   "meaning": "VCF Operations: highest Usage among the cores of a host.",
+   "term": "Peak Core Usage"
+  },
+  {
+   "also": [
+    "Logical Processor (vSphere Client)",
+    "PCPU"
+   ],
+   "area": "CPU",
+   "better": null,
+   "confusable": null,
+   "file": "",
+   "invites": "",
+   "label": "",
+   "meaning": "One hardware execution context: a thread with Hyper-Threading on, a core with it off.",
+   "term": "Physical CPU (esxtop)"
+  },
+  {
+   "also": [
+    "Ready (%)"
+   ],
+   "area": "CPU",
+   "better": null,
+   "confusable": null,
+   "file": "",
+   "invites": "",
+   "label": "",
+   "meaning": "Ready expressed in %, normalized by vCPU count.",
+   "term": "Readiness"
+  },
+  {
+   "also": [],
+   "area": "CPU",
+   "better": null,
+   "confusable": null,
+   "file": "",
+   "invites": "",
+   "label": "",
+   "meaning": "Cycles completed while running. Varies with frequency and Hyper-Threading. Used for performance.",
+   "term": "Run Quality"
+  },
+  {
+   "also": [
+    "Run (VM)",
+    "Utilization (ESXi)"
+   ],
+   "area": "CPU",
+   "better": null,
+   "confusable": null,
+   "file": "",
+   "invites": "",
+   "label": "",
+   "meaning": "How long a CPU or vCPU runs. Binary per moment. Used for capacity.",
+   "term": "Run Time"
+  },
+  {
+   "also": [
+    "Max Turbo Frequency (Intel)"
+   ],
+   "area": "CPU",
+   "better": null,
+   "confusable": null,
+   "file": "",
+   "invites": "",
+   "label": "",
+   "meaning": "Highest frequency of one busy core.",
+   "term": "Single-Core Turbo"
+  },
+  {
+   "also": [
+    "Hyper-Threading (Intel)"
+   ],
+   "area": "CPU",
+   "better": null,
+   "confusable": null,
+   "file": "",
+   "invites": "",
+   "label": "",
+   "meaning": "Simultaneous multithreading.",
+   "term": "SMT"
+  },
+  {
+   "also": [
+    "Utilization (%)"
+   ],
+   "area": "CPU",
+   "better": null,
+   "confusable": null,
+   "file": "vsphere/technology/cpu/metrics/host/utilization",
+   "invites": "",
+   "label": "",
+   "meaning": "ESXi Utilization (%) read per physical thread. Binary per moment.",
+   "term": "Thread Utilization"
+  },
+  {
+   "also": [],
+   "area": "CPU",
+   "better": {
+    "model": "capacity at base (nominal) frequency, no Turbo, no Hyper-Threading; not the throughput the host delivers, which is activity. Capacity is the count of physical threads: 16 cores with Hyper-Threading = 32 threads, at any clock.",
+    "name": "Total Base Capacity (GHz)"
+   },
+   "confusable": null,
+   "file": "vsphere/technology/cpu/concepts/cpu-measurement-levels",
+   "invites": "the CPU capacity of the host, so vCPUs are sized and bought in GHz.",
+   "label": "Total Capacity, GHz (vSphere Client host and cluster CPU; VCF Operations)",
+   "meaning": "Cores × base frequency, for an ESXi host or a cluster: no Turbo, no Hyper-Threading.",
+   "term": "Total Capacity (GHz)"
+  },
+  {
+   "also": [
+    "vCPU imbalance",
+    "Imbalance vCPU Usage (avoid)"
+   ],
+   "area": "CPU",
+   "better": null,
+   "confusable": null,
+   "file": "",
+   "invites": "",
+   "label": "",
+   "meaning": "Spread of usage across the vCPUs of one VM.",
+   "term": "Usage Disparity"
+  },
+  {
+   "also": [],
+   "area": "CPU",
+   "better": {
+    "model": "not a throughput loss, because it includes the Hyper-Threading effect; it counts time lost against a whole core at nominal frequency, by waiting or by running slower. It rises with no wait and leaves out a limit; the wait is in Ready and Co-stop.",
+    "name": "VM CPU Latency (label kept)"
+   },
+   "confusable": null,
+   "file": "vsphere/technology/cpu/metrics/virtual-motherboard/latency",
+   "invites": "the VM waits for CPU, so it has CPU contention.",
+   "label": "Latency (%) (vSphere Client, VM CPU); %LAT_C (esxtop)",
+   "meaning": "Overlap, Co-stop and Ready without Max Limited, plus the Hyper-Threading and power-saving effects.",
+   "term": "VM CPU Latency"
+  },
+  {
+   "also": [
+    "%USED (esxtop)"
+   ],
+   "area": "CPU",
+   "better": null,
+   "confusable": {
+    "difference": "VM CPU Run is time only; VM CPU Used moves with frequency, Hyper-Threading and System, so it can sit far above or below Run",
+    "term": "VM CPU Run"
+   },
+   "file": "vsphere/technology/cpu/troubleshooting/run-vs-used-gap",
+   "invites": "",
+   "label": "",
+   "meaning": "Run minus Overlap, scaled by frequency and Hyper-Threading; at VM level plus System and the VMX, MKS and Helper worlds.",
+   "term": "VM CPU Used"
+  },
+  {
+   "also": [
+    "Touch (ESXi)",
+    "Non Zero Active (VCF Operations)"
+   ],
+   "area": "Memory",
+   "better": null,
+   "confusable": null,
+   "file": "vsphere/technology/memory/metrics/virtual-motherboard/active",
+   "invites": "",
+   "label": "",
+   "meaning": "Sampled estimate of recently touched VM memory.",
+   "term": "Active (memory)"
+  },
+  {
+   "also": [],
+   "area": "Memory",
+   "better": null,
+   "confusable": null,
+   "file": "",
+   "invites": "",
+   "label": "",
+   "meaning": "Memory ESXi asks the balloon driver to reclaim.",
+   "term": "Balloon Target"
+  },
+  {
+   "also": [],
+   "area": "Memory",
+   "better": null,
+   "confusable": null,
+   "file": "vsphere/technology/memory/metrics/virtual-motherboard/entitlement",
+   "invites": "",
+   "label": "",
+   "meaning": "Host memory the ESXi scheduler allocates to the VM, from its estimated demand and the reservation, limit and shares policies. A VMkernel value, not an operations counter: troubleshooting reads it only when below configured memory, with Ballooned, Swapped, Compressed and Latency.",
+   "term": "Entitlement (memory)"
+  },
+  {
+   "also": [],
+   "area": "Memory",
+   "better": {
+    "model": "it maps closest to Consumed; pages held, much of it cache; near 100% is normal. Pressure shows in ballooning, compression, swapping and VM Memory Contention.",
+    "name": "ESXi Memory Usage (%) (label kept)"
+   },
+   "confusable": null,
+   "file": "vsphere/technology/memory/metrics/host/usage",
+   "invites": "the host is short of memory near 95%.",
+   "label": "Usage (%) (vSphere Client and VCF Operations, host and cluster memory)",
+   "meaning": "ESXi Memory Consumed / Total Capacity: pages held by VMs, VM overhead, the kernel, vSAN and NSX.",
+   "term": "ESXi Memory Usage (%)"
+  },
+  {
+   "also": [
+    "machine pages",
+    "machine memory"
+   ],
+   "area": "Memory",
+   "better": null,
+   "confusable": null,
+   "file": "",
+   "invites": "",
+   "label": "",
+   "meaning": "Pages ESXi manages on DIMM, host cache or tiered NVMe.",
+   "term": "ESXi pages"
+  },
+  {
+   "also": [],
+   "area": "Memory",
+   "better": null,
+   "confusable": null,
+   "file": "",
+   "invites": "",
+   "label": "",
+   "meaning": "VM pages with ESXi pages mapped. VM view.",
+   "term": "Granted"
+  },
+  {
+   "also": [
+    "In Use (Windows)"
+   ],
+   "area": "Memory",
+   "better": null,
+   "confusable": {
+    "difference": "Windows In Use is a Guest OS page class; VM Memory Consumed counts the ESXi pages the VM has touched and does not drop when Windows frees memory; the two have no mapping",
+    "term": "VM Memory Consumed"
+   },
+   "file": "vsphere/technology/memory/concepts/guest-os-vs-vm-memory",
+   "invites": "",
+   "label": "",
+   "meaning": "Windows page class In Use (beside Modified, Cache, Free); Windows can compress part of it.",
+   "term": "Guest OS In Use"
+  },
+  {
+   "also": [],
+   "area": "Memory",
+   "better": null,
+   "confusable": null,
+   "file": "",
+   "invites": "",
+   "label": "",
+   "meaning": "VCF Operations guest metric behind VM Memory Usage (%) and VM Memory Utilization, the per-VM memory input of capacity Demand.",
+   "term": "Guest OS Needed Memory"
+  },
+  {
+   "also": [
+    "Compress-swap target"
+   ],
+   "area": "Memory",
+   "better": null,
+   "confusable": null,
+   "file": "",
+   "invites": "",
+   "label": "",
+   "meaning": "Memory ESXi aims to reclaim by compression and swapping.",
+   "term": "Swap Target"
+  },
+  {
+   "also": [],
+   "area": "Memory",
+   "better": {
+    "model": "ESXi pages the VM holds from first touch until ESXi reclaims them, guest cache and freed pages included; it does not drop when the Guest OS frees memory. Guest OS need is read inside the Guest OS.",
+    "name": "VM Memory Consumed (label kept)"
+   },
+   "confusable": null,
+   "file": "vsphere/technology/memory/metrics/virtual-motherboard/consumed",
+   "invites": "what the Guest OS uses now, so a VM near its configured memory needs more.",
+   "label": "Consumed (vSphere Client, VM memory)",
+   "meaning": "Granted minus sharing savings: the ESXi pages mapped to the VM, without overhead and swapped pages.",
+   "term": "VM Memory Consumed"
+  },
+  {
+   "also": [
+    "memory latency + NVMe wait",
+    "Memory Latency (the KPI row)"
+   ],
+   "area": "Memory",
+   "better": null,
+   "confusable": null,
+   "file": "vsphere/object-types/vm/vm-performance",
+   "invites": "",
+   "label": "",
+   "meaning": "Memory Contention plus NVMe wait: the share of a VM's vCPU time spent waiting for memory. The memory row of VM Performance, and the source of the memory rows of Cluster Performance and ESXi Performance. Created because memory tiering moves the wait out of Memory Contention: cold pages go to NVMe instead of being compressed or swapped, so compression and swap become rare and Memory Contention reads near 0, while the VM waits on NVMe reads that the counter does not count.",
+   "term": "Memory Wait"
+  },
+  {
+   "also": [
+    "page-fault latency",
+    "Memory Latency (%)",
+    "esxtop %LAT_M"
+   ],
+   "area": "Memory",
+   "better": null,
+   "confusable": null,
+   "file": "vsphere/technology/memory/metrics/virtual-motherboard/latency",
+   "invites": "",
+   "label": "",
+   "meaning": "Share of time a vCPU waits for a page fault to complete: mostly swap-in, plus decompression and copy-on-write breaks. The only VM memory speed counter. VCF Operations: VM Memory Contention.",
+   "term": "VM Memory Latency"
+  },
+  {
+   "also": [],
+   "area": "Memory",
+   "better": {
+    "model": "a kernel estimate or a Guest OS counter, not VM capacity. Guest OS need is read inside the Guest OS: paging, free memory, cache.",
+    "name": "Active (%) in vCenter, Guest OS Needed Memory (%) in VCF Operations"
+   },
+   "confusable": {
+    "difference": "ESXi and cluster Memory Usage (%) is Consumed, a capacity reading; VM Memory Usage (%) is Active (vCenter) or Guest OS Needed Memory (VCF Operations), not a capacity reading. Read as one metric, they have led customers to buy RAM they did not need",
+    "term": "ESXi Memory Usage (%)"
+   },
+   "file": "vsphere/technology/memory/metrics/virtual-motherboard/usage",
+   "invites": "the VM needs more memory; read beside ESXi Memory Usage (%) as the same metric.",
+   "label": "Usage (%) (vSphere Client and VCF Operations, VM memory)",
+   "meaning": "vCenter: from Active. VCF Operations: Guest OS Needed Memory / VM memory, falling back to Active without Guest OS data. Disabled by default in VCF Operations 9.1; Guest|Needed Memory over Mem|Total Capacity gives the same ratio.",
+   "term": "VM Memory Usage (%)"
+  },
+  {
+   "also": [
+    "guest physical pages",
+    "guest physical memory"
+   ],
+   "area": "Memory",
+   "better": null,
+   "confusable": null,
+   "file": "",
+   "invites": "",
+   "label": "",
+   "meaning": "Pages in the VM address space. Vendor term kept for search.",
+   "term": "VM pages"
+  },
+  {
+   "also": [
+    "device",
+    "LUN"
+   ],
+   "area": "Storage",
+   "better": null,
+   "confusable": {
+    "difference": "the vSphere Client shows a VM's storage in 3 layers: virtual disk (the VM's own), datastore (VMFS, NFS, vSAN or vVol), disk (the device, shared by every VM on it). Each has its own counters; compare values only within one layer",
+    "term": "Virtual disk, datastore"
+   },
+   "file": "vsphere/technology/storage/concepts/storage-layers",
+   "invites": "",
+   "label": "",
+   "meaning": "A physical disk or LUN presented to ESXi. The vSphere Client uses device and disk for the same thing; a LUN is the array's logical volume, which can span RAID groups.",
+   "term": "Disk (device)"
+  },
+  {
+   "also": [],
+   "area": "Performance, SLA and KPI",
+   "better": null,
+   "confusable": null,
+   "file": "",
+   "invites": "",
+   "label": "",
+   "meaning": "Availability as it happened. Same scope as the Availability SLA: the Guest OS. Usually lower than Operational Availability.",
+   "term": "Actual Availability (%)"
+  },
+  {
+   "also": [
+    "Tier",
+    "standard production (Silver)",
+    "test and development (Bronze)",
+    "non-production (Bronze)"
+   ],
+   "area": "Performance, SLA and KPI",
+   "better": null,
+   "confusable": null,
+   "file": "",
+   "invites": "",
+   "label": "",
+   "meaning": "Gold, Silver, Bronze: classes of the data centre infrastructure a VM runs on, each with its own price, overcommit ratio, maximum VM size and availability SLA. Gold is mission critical, Silver standard production and DR, Bronze test and development or non-production.",
+   "term": "Class of service"
+  },
+  {
+   "also": [
+    "Mission-critical applications"
+   ],
+   "area": "Performance, SLA and KPI",
+   "better": null,
+   "confusable": null,
+   "file": "sp5-framework/performance/business-application-kpi",
+   "invites": "",
+   "label": "",
+   "meaning": "The critical business applications, strategic to the core business: few VMs, essential to revenue, reputation or both. Each gets a KPI at the infrastructure layer.",
+   "term": "Crown jewels"
+  },
+  {
+   "also": [
+    "availability KPI",
+    "uptime KPI"
+   ],
+   "area": "Performance, SLA and KPI",
+   "better": null,
+   "confusable": null,
+   "file": "sp5-framework/performance/performance-kpi-design",
+   "invites": "",
+   "label": "",
+   "meaning": "Key availability indicator: the internal availability indicator, the availability counterpart of the KPI. Provider objects carry a KPI and a KAI, never an SLA.",
+   "term": "KAI"
+  },
+  {
+   "also": [
+    "Key Performance Indicator",
+    "service level (for performance)"
+   ],
+   "area": "Performance, SLA and KPI",
+   "better": null,
+   "confusable": {
+    "difference": "the KPI is for operations, covers performance, says how bad, is read daily, per object; the SLA is a business contract between two parties, on the consumer's object (VM, pod), read monthly. When a user cites an SLA, ask its metric, object, target and window",
+    "term": "SLA"
+   },
+   "file": "sp5-framework/performance/kpi-vs-sla",
+   "invites": "",
+   "label": "",
+   "meaning": "Key performance indicator: an internal baseline for performance only, the P in KPI. Performance monitoring and troubleshooting use the KPI. A Performance SLA and an SLI exist as theory; there is no SLO. One 0-100% score per object: VM, Guest OS, ESXi and Cluster Performance. Availability has KAI; security has KSI.",
+   "term": "KPI"
+  },
+  {
+   "also": [
+    "security KPI",
+    "compliance KPI"
+   ],
+   "area": "Performance, SLA and KPI",
+   "better": null,
+   "confusable": null,
+   "file": "sp5-framework/performance/performance-kpi-design",
+   "invites": "",
+   "label": "",
+   "meaning": "Key security indicator: the internal security and compliance indicator, 100% where the contract (SLA) says 99.95%.",
+   "term": "KSI"
+  },
+  {
+   "also": [],
+   "area": "Performance, SLA and KPI",
+   "better": null,
+   "confusable": null,
+   "file": "sp5-framework/performance/noisy-neighbour",
+   "invites": "",
+   "label": "",
+   "meaning": "A consumer whose demand degrades others on shared capacity (villain and victims).",
+   "term": "Noisy neighbour"
+  },
+  {
+   "also": [],
+   "area": "Performance, SLA and KPI",
+   "better": null,
+   "confusable": null,
+   "file": "sp5-framework/concepts/sla-metrics",
+   "invites": "",
+   "label": "",
+   "meaning": "Availability without the downtime inside the green zone or caused by the customer, accounting for the HA design: the number the Availability SLA reports. Usually higher than Actual Availability.",
+   "term": "Operational Availability (%)"
+  },
+  {
+   "also": [
+    "Compliance SLA"
+   ],
+   "area": "Performance, SLA and KPI",
+   "better": null,
+   "confusable": null,
+   "file": "sp5-framework/concepts/sla-metrics",
+   "invites": "",
+   "label": "",
+   "meaning": "The contract's security and compliance figure: 99.95% for every class of service; the internal KSI is 100%. The term, not compliance SLA, which is correct but narrower: security also covers activity (attacks, misuse of administrator accounts), not only settings. The IT security industry has not defined it well.",
+   "term": "Security SLA"
+  },
+  {
+   "also": [],
+   "area": "Capacity",
+   "better": {
+    "model": "the tightest point of a 3-day projection, against usable capacity. A month-end peak beyond the 3 days shows only in Time Remaining.",
+    "name": "3-Day Forecast Capacity Remaining (%)"
+   },
+   "confusable": null,
+   "file": "vcf-operations/features/capacity-forecast",
+   "invites": "the capacity free now, so the next peak fits.",
+   "label": "Capacity Remaining (%), Capacity Remaining Percentage (%) (VCF Operations, cluster and other containers)",
+   "meaning": "VCF Operations: usable capacity minus the highest projected utilization in the next 3 days, for the most constrained resource.",
+   "term": "Capacity Remaining (%)"
+  },
+  {
+   "also": [
+    "Closed cluster",
+    "Stop provisioning"
+   ],
+   "area": "Capacity",
+   "better": null,
+   "confusable": null,
+   "file": "vsphere/object-types/cluster/models/close-for-business",
+   "invites": "",
+   "label": "",
+   "meaning": "The cluster decision: 1 = closed (no new VM, no VM upsize), 0 = open, decided from Cluster Consumption (%), Cluster Performance (%) and Cluster Risk (%).",
+   "term": "Close for Business"
+  },
+  {
+   "also": [
+    "Cluster Consumption KPI"
+   ],
+   "area": "Capacity",
+   "better": null,
+   "confusable": null,
+   "file": "vsphere/object-types/cluster/models/cluster-consumption",
+   "invites": "",
+   "label": "",
+   "meaning": "How much of a cluster's usable capacity is consumed: utilization plus saturation, a model, not a KPI. 0 nothing consumed, 100 fully consumed.",
+   "term": "Cluster Consumption (%)"
+  },
+  {
+   "also": [
+    "Cluster Risk KPI"
+   ],
+   "area": "Capacity",
+   "better": null,
+   "confusable": {
+    "difference": "Cluster Risk reads the running cluster now (short-term capacity: stop provisioning, no projection); Time Remaining is the long-term runway, days until the forecast crosses usable capacity (buy hardware)",
+    "term": "Time Remaining"
+   },
+   "file": "vsphere/object-types/cluster/models/cluster-risk",
+   "invites": "",
+   "label": "",
+   "meaning": "How close the worst ESXi host of a cluster is to contention: a leading indicator and a model, not a KPI. 0 no risk, 100 maximum risk.",
+   "term": "Cluster Risk (%)"
+  },
+  {
+   "also": [],
+   "area": "Capacity",
+   "better": null,
+   "confusable": {
+    "difference": "VM CPU Demand and vCenter ESXi CPU Demand are the runtime the VMs would use with no contention, reservations left out; capacity Demand also counts reservations, and VCF Operations ESXi CPU Demand follows it. Two more uses: the VCF Operations setting Capacity Buffer (Demand); memory Demand on the VCF Operations capacity pages, which is ESXi Memory Utilization, this model applied to memory (Broadcom KB 439253). Not the VM footprint (Consumed plus ballooned, compressed and swapped)",
+    "term": "CPU Demand (VM and ESXi)"
+   },
+   "file": "sp5-framework/capacity/demand",
+   "invites": "",
+   "label": "",
+   "meaning": "Per VM, the higher of utilization and reservation.",
+   "term": "Demand (capacity)"
+  },
+  {
+   "also": [
+    "VM rightsizing (inside the guest)"
+   ],
+   "area": "Capacity",
+   "better": null,
+   "confusable": {
+    "difference": "Guest OS sizing reads Guest OS counters (inside), guest queue included, VM overhead excluded; VM footprint reads vSphere counters (outside), VM overhead included, guest queue excluded. Two jobs, two formulas",
+    "term": "VM footprint"
+   },
+   "file": "guest-os/system/guest-os-sizing",
+   "invites": "",
+   "label": "",
+   "meaning": "Sizing vCPU and memory from Guest OS counters (inside).",
+   "term": "Guest OS sizing"
+  },
+  {
+   "also": [],
+   "area": "Capacity",
+   "better": null,
+   "confusable": {
+    "difference": "a KPI scores performance only; capacity and risk are scored by models, so Cluster Risk is a model, not a KPI",
+    "term": "KPI"
+   },
+   "file": "sp5-framework/concepts/modelling",
+   "invites": "",
+   "label": "",
+   "meaning": "How one pillar of one object is quantified into a number and a decision: capacity, availability, security model. Example: Cluster Consumption and Cluster Risk decide, with Cluster Performance, whether a cluster is closed.",
+   "term": "Model"
+  },
+  {
+   "also": [],
+   "area": "Capacity",
+   "better": null,
+   "confusable": null,
+   "file": "vsphere/object-types/cluster/models/cluster-consumption",
+   "invites": "",
+   "label": "",
+   "meaning": "The part of consumption beyond utilization: ballooned, compressed and swapped memory, and the NVMe tier in use. Consumption = Utilization + Saturation. Not contention: nothing is slow yet.",
+   "term": "Saturation"
+  },
+  {
+   "also": [],
+   "area": "Capacity",
+   "better": null,
+   "confusable": {
+    "difference": "overhead is added by the virtualization layer and cannot be negotiated; Enterprise Readiness is set by a requirement (N+1 or N+2, number of test copies, retention) and can be tuned",
+    "term": "virtualization overhead"
+   },
+   "file": "vsphere/architecture/overhead",
+   "invites": "",
+   "label": "",
+   "meaning": "The architectural, operational, security and governance maturity an enterprise requires before it runs a system at scale: availability, recoverability, security, observability, governance, IT operations management, and extra environment copies for development, test and QA. Mandatory by policy, not by technology; it consumes capacity but is not virtualization overhead, because a physical server needs it too.",
+   "term": "Enterprise Readiness"
+  },
+  {
+   "also": [],
+   "area": "Capacity",
+   "better": null,
+   "confusable": null,
+   "file": "",
+   "invites": "",
+   "label": "",
+   "meaning": "Total capacity minus HA, buffer and hypervisor overhead. Performance management is never measured against Usable Capacity numbers.",
+   "term": "Usable capacity"
+  },
+  {
+   "also": [],
+   "area": "Operations management",
+   "better": null,
+   "confusable": {
+    "difference": "security covers live threats and activity, and a security issue is present and urgent; a non-compliant setting is risk (future health) until it is exploited or exposed",
+    "term": "Security"
+   },
+   "file": "sp5-framework/concepts/overview",
+   "invites": "",
+   "label": "",
+   "meaning": "Settings measured against internal policy, industry benchmarks and regulation; binary.",
+   "term": "Compliance"
+  },
+  {
+   "also": [],
+   "area": "Operations management",
+   "better": null,
+   "confusable": {
+    "difference": "a decision tree answers one question, usually on one pillar; a health check covers every pillar of one object and may read a decision tree's result as one step",
+    "term": "Health check"
+   },
+   "file": "sp5-framework/concepts/health-check",
+   "invites": "",
+   "label": "",
+   "meaning": "A flow that answers one operational question (can it, should it, how much) and ends in a choice to act, with its reason. Folder `decision-tree/`.",
+   "term": "Decision tree"
+  },
+  {
+   "also": [],
+   "area": "Operations management",
+   "better": null,
+   "confusable": null,
+   "file": "",
+   "invites": "",
+   "label": "",
+   "meaning": "Result of troubleshooting or analysis from logs, events, metrics, tasks. Positive feeds insight; negative is an issue.",
+   "term": "Finding"
+  },
+  {
+   "also": [],
+   "area": "Operations management",
+   "better": null,
+   "confusable": null,
+   "file": "sp5-framework/concepts/health-check",
+   "invites": "",
+   "label": "",
+   "meaning": "An expert's order of checks, with branches, for one object or question. Three kinds, told apart by what starts them: a health check (a schedule, no known problem), troubleshooting (a symptom: down or slow), a decision tree (one operational question). A flow starts where the symptom or question is stated and hands off to another flow at an object or realm boundary.",
+   "term": "Flow"
+  },
+  {
+   "also": [],
+   "area": "Operations management",
+   "better": null,
+   "confusable": null,
+   "file": "sp5-framework/concepts/overview",
+   "invites": "",
+   "label": "",
+   "meaning": "How IT operations are managed: policy, pillars, process, people, platform. The SP5 framework; ITIL and COBIT are other frameworks.",
+   "term": "Framework"
+  },
+  {
+   "also": [
+    "Risk"
+   ],
+   "area": "Operations management",
+   "better": null,
+   "confusable": null,
+   "file": "",
+   "invites": "",
+   "label": "",
+   "meaning": "Risk: no problem yet; security exposure, compliance, configuration, capacity.",
+   "term": "Future health"
+  },
+  {
+   "also": [
+    "Change window",
+    "maintenance window",
+    "authorized execution window"
+   ],
+   "area": "Operations management",
+   "better": null,
+   "confusable": null,
+   "file": "sp5-framework/concepts/sla-metrics",
+   "invites": "",
+   "label": "",
+   "meaning": "The change window: the agreed time when approved changes, deployments and patches may enter production. Downtime inside it is excluded from Operational Availability.",
+   "term": "Green zone"
+  },
+  {
+   "also": [
+    "what to monitor",
+    "monitoring checklist",
+    "verification",
+    "daily check"
+   ],
+   "area": "Operations management",
+   "better": null,
+   "confusable": null,
+   "file": "sp5-framework/concepts/health-check",
+   "invites": "",
+   "label": "",
+   "meaning": "Check of one object type (VM, host, cluster), never a technology or a single pillar, in the order availability, performance, security, capacity, with configuration as the drill-down. The what; a superset of troubleshooting. A failed step opens a troubleshooting flow.",
+   "term": "Health check"
+  },
+  {
+   "also": [],
+   "area": "Operations management",
+   "better": null,
+   "confusable": {
+    "difference": "an alert is an urgent issue (red or orange), bottom up, on one object, with a ticket; yellow is not urgent, so it is an insight, read in the daily health check",
+    "term": "Alert"
+   },
+   "file": "sp5-framework/outputs/alerts-and-insights",
+   "invites": "",
+   "label": "",
+   "meaning": "A top-down reading of alerts, symptoms and findings, with their context and supporting metrics. Proactive; no ticket, no automatic close.",
+   "term": "Insight"
+  },
+  {
+   "also": [],
+   "area": "Operations management",
+   "better": null,
+   "confusable": null,
+   "file": "",
+   "invites": "",
+   "label": "",
+   "meaning": "A negative finding, identified by one or more symptoms.",
+   "term": "Issue"
+  },
+  {
+   "also": [],
+   "area": "Operations management",
+   "better": null,
+   "confusable": null,
+   "file": "",
+   "invites": "",
+   "label": "",
+   "meaning": "Leading: underlying metric read in insights. Lagging: customer-facing metric used in alerts.",
+   "term": "Leading indicator, lagging indicator"
+  },
+  {
+   "also": [],
+   "area": "Operations management",
+   "better": null,
+   "confusable": null,
+   "file": "sp5-framework/outputs/alerts-and-insights",
+   "invites": "",
+   "label": "",
+   "meaning": "How VCF Operations pushes an alert to a person at once, by email or mobile: red alerts only (urgent and important). An orange alert stays in the NOC alert list; an insight is read on a dashboard.",
+   "term": "Notification"
+  },
+  {
+   "also": [
+    "Health"
+   ],
+   "area": "Operations management",
+   "better": null,
+   "confusable": null,
+   "file": "sp5-framework/concepts/health-risk-efficiency",
+   "invites": "",
+   "label": "",
+   "meaning": "Real problems now: availability, performance, security incidents.",
+   "term": "Present health"
+  },
+  {
+   "also": [],
+   "area": "Operations management",
+   "better": null,
+   "confusable": null,
+   "file": "",
+   "invites": "",
+   "label": "",
+   "meaning": "Time between the operations team knowing of a problem (insight) and customers noticing it (alert).",
+   "term": "Prevention window"
+  },
+  {
+   "also": [],
+   "area": "Operations management",
+   "better": null,
+   "confusable": null,
+   "file": "sp5-framework/observability/triple-see-method",
+   "invites": "",
+   "label": "",
+   "meaning": "Primary: the what of one use case, usually 0-100% and colour coded (VM Performance (%), Capacity Remaining (%)); read in monitoring. Secondary: the why, the possible causes of the primary value; read in troubleshooting.",
+   "term": "Primary metric, secondary metric"
+  },
+  {
+   "also": [],
+   "area": "Operations management",
+   "better": null,
+   "confusable": {
+    "difference": "a metric is produced every interval, even when constant (a power state or a VM count is a metric); a property is set by configuration",
+    "term": "Metric"
+   },
+   "file": "sp5-framework/observability/input-types",
+   "invites": "",
+   "label": "",
+   "meaning": "An input set by configuration or capability (configured hosts, maximum VMs), not produced every interval.",
+   "term": "Property"
+  },
+  {
+   "also": [],
+   "area": "Operations management",
+   "better": null,
+   "confusable": null,
+   "file": "sp5-framework/concepts/realms-and-layers",
+   "invites": "",
+   "label": "",
+   "meaning": "A world with a boundary: its owner controls it, and the layer below cannot see into it. Two levels: business, application and IaaS; the Guest OS against the VM. Each realm has its own KPIs, with SLAs between realms.",
+   "term": "Realm"
+  },
+  {
+   "also": [
+    "Condition"
+   ],
+   "area": "Operations management",
+   "better": null,
+   "confusable": null,
+   "file": "sp5-framework/outputs/alerts-and-insights",
+   "invites": "",
+   "label": "",
+   "meaning": "A test on one metric, property or event (VCF Operations). A symptom definition is reusable across alert definitions; a condition is the same test written inside one alert definition. Triggered alone, it is a minor, non-urgent issue, read in the daily health check; when its alert's set of symptoms holds, the issue has become urgent: an alert.",
+   "term": "Symptom"
+  },
+  {
+   "also": [
+    "Triple See"
+   ],
+   "area": "Operations management",
+   "better": null,
+   "confusable": null,
+   "file": "sp5-framework/observability/triple-see-method",
+   "invites": "",
+   "label": "",
+   "meaning": "The SP5 Framework's observability method for VCF: read contention, consumption and context metrics as one set before concluding.",
+   "term": "Triple See Method"
+  },
+  {
+   "also": [
+    "diagnosis",
+    "diagnose",
+    "root cause analysis",
+    "triage"
+   ],
+   "area": "Operations management",
+   "better": null,
+   "confusable": {
+    "difference": "the health check first finds whether there is a problem (the what); troubleshooting starts from a known one (complaint, alert, failed health check step) and asks why",
+    "term": "Health check"
+   },
+   "file": "sp5-framework/concepts/health-check",
+   "invites": "",
+   "label": "",
+   "meaning": "The reactive process for an object that is down or slow: why, and the fix, in the order of checks of its pillar. A security breach gets a forensic investigation instead; compliance is drift detection.",
+   "term": "Troubleshooting"
+  },
+  {
+   "also": [
+    "Cost and price"
+   ],
+   "area": "Operations management",
+   "better": null,
+   "confusable": null,
+   "file": "sp5-framework/concepts/overview",
+   "invites": "",
+   "label": "",
+   "meaning": "One of the five SP5 pillars. Keeps apart cost (what IT spends on infrastructure), price (what IT charges a tenant) and business value (what the investment returns). Formerly cost management.",
+   "term": "Value (pillar)"
+  }
+ ]
+}

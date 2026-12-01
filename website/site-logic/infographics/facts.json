@@ -1,0 +1,14 @@
+{
+  "cadence": {
+    "daily": "5 minutes",
+    "weekly": "1 hour",
+    "monthly": "1 day"
+  },
+  "pillars": [
+    "Availability",
+    "Performance",
+    "Security",
+    "Capacity",
+    "Value"
+  ]
+}

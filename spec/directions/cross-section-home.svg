@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="683" viewBox="0 0 1000 683" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">
+<rect width="1000" height="683" fill="#ffffff"/>
+<text x="20" y="26" font-size="15" font-weight="bold" fill="#222">Direction 1: the cross-section, home page</text>
+<text x="20" y="44" font-size="11.5" fill="#555">/ · desktop, 1,440 px wide · a rough sketch</text>
+<text x="980" y="26" font-size="11" fill="#555" text-anchor="end">Thick outline: the direction's big idea</text>
+<text x="980" y="44" font-size="11" fill="#555" text-anchor="end">Darker: something the visitor uses · dashed: only in that case</text>
+<rect x="20" y="60" width="960" height="586.6666666666666" rx="8" fill="#fafafa" stroke="#333" stroke-width="1.5"/>
+<rect x="20.0" y="60.0" width="960.0" height="42.7" rx="5" fill="#e6e6e6" stroke="#8a8a8a" stroke-width="1.2"/>
+<text x="28.0" y="77.0" font-size="12" font-weight="bold" fill="#222">Header</text>
+<text x="28.0" y="92.0" font-size="10.5" fill="#1a1a1a">isvara · Read · Ask · Applications · Practice · Tools · How it's built · Download · About us · Search ⌘K · theme</text>
+<rect x="100.0" y="113.3" width="800.0" height="37.3" rx="5" fill="#f3f3f3" stroke="#8a8a8a" stroke-width="1.2"/>
+<text x="108.0" y="130.3" font-size="12" font-weight="bold" fill="#222">Lead line</text>
+<text x="108.0" y="145.3" font-size="10.5" fill="#1a1a1a">Every team sees one layer. The drawing shows all of them, and the path a problem takes.</text>
+<rect x="100.0" y="161.3" width="596.0" height="394.7" rx="5" fill="#f3f3f3" stroke="#1a1a1a" stroke-width="3"/>
+<text x="108.0" y="178.3" font-size="12" font-weight="bold" fill="#222">The cross-section: layers down, resources across</text>
+<rect x="712.0" y="161.3" width="188.0" height="194.7" rx="5" fill="#f3f3f3" stroke="#8a8a8a" stroke-width="1.2"/>
+<text x="720.0" y="178.3" font-size="12" font-weight="bold" fill="#222">Selected cell: VM × Storage</text>
+<text x="720.0" y="193.3" font-size="10.5" fill="#1a1a1a">How it works: n articles</text>
+<text x="720.0" y="208.3" font-size="10.5" fill="#1a1a1a">How it is measured: n</text>
+<text x="720.0" y="223.3" font-size="10.5" fill="#1a1a1a">How it is managed: n</text>
+<text x="720.0" y="238.3" font-size="10.5" fill="#1a1a1a">How it fails: n flows</text>
+<text x="720.0" y="253.3" font-size="10.5" fill="#1a1a1a">Start here →</text>
+<rect x="712.0" y="366.7" width="188.0" height="93.3" rx="5" fill="#dcdcdc" stroke="#5c5c5c" stroke-width="1.2"/>
+<text x="720.0" y="383.7" font-size="12" font-weight="bold" fill="#222">Ask at this layer</text>
+<text x="720.0" y="398.7" font-size="10.5" fill="#1a1a1a">Ask about VM × Storage</text>
+<text x="720.0" y="413.7" font-size="10.5" fill="#1a1a1a">or drop a screenshot here</text>
+<rect x="712.0" y="470.7" width="188.0" height="85.3" rx="5" fill="#f3f3f3" stroke="#8a8a8a" stroke-width="1.2"/>
+<text x="720.0" y="487.7" font-size="12" font-weight="bold" fill="#222">This week</text>
+<text x="720.0" y="502.7" font-size="10.5" fill="#1a1a1a">Cells with changes are marked</text>
+<text x="720.0" y="517.7" font-size="10.5" fill="#1a1a1a">n added · n changed</text>
+<rect x="100.0" y="566.7" width="800.0" height="61.3" rx="5" fill="#f3f3f3" stroke="#8a8a8a" stroke-width="1.2"/>
+<text x="108.0" y="583.7" font-size="12" font-weight="bold" fill="#222">Across every layer: how it is managed</text>
+<text x="108.0" y="598.7" font-size="10.5" fill="#1a1a1a">Performance · Capacity · Availability · Security · Value</text>
+<text x="108.0" y="613.7" font-size="10.5" fill="#1a1a1a">The KPIs, class of service and the limits of the catalog</text>
+<text x="253.3" y="194.7" font-size="10" fill="#333" font-weight="bold">CPU</text>
+<text x="363.3" y="194.7" font-size="10" fill="#333" font-weight="bold">Memory</text>
+<text x="473.3" y="194.7" font-size="10" fill="#333" font-weight="bold">Storage</text>
+<text x="583.3" y="194.7" font-size="10" fill="#333" font-weight="bold">Network</text>
+<text x="108.0" y="214.7" font-size="9.5" fill="#333" font-weight="bold">Application</text>
+<text x="108.0" y="226.7" font-size="9" fill="#666">application teams</text>
+<rect x="250.0" y="202.0" width="106.0" height="52.0" fill="#ffffff" stroke="#9a9a9a" stroke-width="0.8" stroke-dasharray="4 3"/>
+<rect x="360.0" y="202.0" width="106.0" height="52.0" fill="#ffffff" stroke="#9a9a9a" stroke-width="0.8" stroke-dasharray="4 3"/>
+<rect x="470.0" y="202.0" width="106.0" height="52.0" fill="#ffffff" stroke="#9a9a9a" stroke-width="0.8" stroke-dasharray="4 3"/>
+<rect x="580.0" y="202.0" width="106.0" height="52.0" fill="#ffffff" stroke="#9a9a9a" stroke-width="0.8" stroke-dasharray="4 3"/>
+<text x="108.0" y="270.7" font-size="9.5" fill="#333" font-weight="bold">Guest OS</text>
+<text x="108.0" y="282.7" font-size="9" fill="#666">Windows and Linux teams</text>
+<rect x="250.0" y="258.0" width="106.0" height="52.0" fill="#e2e2e2" stroke="#9a9a9a" stroke-width="0.8"/>
+<rect x="360.0" y="258.0" width="106.0" height="52.0" fill="#e2e2e2" stroke="#9a9a9a" stroke-width="0.8"/>
+<rect x="470.0" y="258.0" width="106.0" height="52.0" fill="#e2e2e2" stroke="#9a9a9a" stroke-width="0.8"/>
+<rect x="580.0" y="258.0" width="106.0" height="52.0" fill="#f4f4f4" stroke="#9a9a9a" stroke-width="0.8"/>
+<text x="108.0" y="326.7" font-size="9.5" fill="#333" font-weight="bold">VM: the virtual motherboard</text>
+<text x="108.0" y="338.7" font-size="9" fill="#666">VMware team</text>
+<rect x="250.0" y="314.0" width="106.0" height="52.0" fill="#c8c8c8" stroke="#9a9a9a" stroke-width="0.8"/>
+<rect x="360.0" y="314.0" width="106.0" height="52.0" fill="#c8c8c8" stroke="#9a9a9a" stroke-width="0.8"/>
+<rect x="470.0" y="314.0" width="106.0" height="52.0" fill="#c8c8c8" stroke="#9a9a9a" stroke-width="0.8"/>
+<rect x="580.0" y="314.0" width="106.0" height="52.0" fill="#e2e2e2" stroke="#9a9a9a" stroke-width="0.8"/>
+<text x="108.0" y="382.7" font-size="9.5" fill="#333" font-weight="bold">ESXi host</text>
+<text x="108.0" y="394.7" font-size="9" fill="#666">VMware team</text>
+<rect x="250.0" y="370.0" width="106.0" height="52.0" fill="#c8c8c8" stroke="#9a9a9a" stroke-width="0.8"/>
+<rect x="360.0" y="370.0" width="106.0" height="52.0" fill="#c8c8c8" stroke="#9a9a9a" stroke-width="0.8"/>
+<rect x="470.0" y="370.0" width="106.0" height="52.0" fill="#c8c8c8" stroke="#9a9a9a" stroke-width="0.8"/>
+<rect x="580.0" y="370.0" width="106.0" height="52.0" fill="#e2e2e2" stroke="#9a9a9a" stroke-width="0.8"/>
+<text x="108.0" y="438.7" font-size="9.5" fill="#333" font-weight="bold">Cluster</text>
+<text x="108.0" y="450.7" font-size="9" fill="#666">VMware team</text>
+<rect x="250.0" y="426.0" width="106.0" height="52.0" fill="#c8c8c8" stroke="#9a9a9a" stroke-width="0.8"/>
+<rect x="360.0" y="426.0" width="106.0" height="52.0" fill="#c8c8c8" stroke="#9a9a9a" stroke-width="0.8"/>
+<rect x="470.0" y="426.0" width="106.0" height="52.0" fill="#e2e2e2" stroke="#9a9a9a" stroke-width="0.8"/>
+<rect x="580.0" y="426.0" width="106.0" height="52.0" fill="#f4f4f4" stroke="#9a9a9a" stroke-width="0.8"/>
+<text x="108.0" y="494.7" font-size="9.5" fill="#333" font-weight="bold">Physical</text>
+<text x="108.0" y="506.7" font-size="9" fill="#666">server, network, storage teams</text>
+<rect x="250.0" y="482.0" width="106.0" height="52.0" fill="#f4f4f4" stroke="#9a9a9a" stroke-width="0.8"/>
+<rect x="360.0" y="482.0" width="106.0" height="52.0" fill="#f4f4f4" stroke="#9a9a9a" stroke-width="0.8"/>
+<rect x="470.0" y="482.0" width="106.0" height="52.0" fill="#f4f4f4" stroke="#9a9a9a" stroke-width="0.8"/>
+<rect x="580.0" y="482.0" width="106.0" height="52.0" fill="#ffffff" stroke="#9a9a9a" stroke-width="0.8" stroke-dasharray="4 3"/>
+<text x="108.0" y="548.0" font-size="9" fill="#555">Darker cell: more articles today. Dashed: none yet, opens Contribute.</text>
+<polyline points="482.7,228.0 482.7,284.0 482.7,340.0 482.7,396.0 482.7,452.0 482.7,508.0" fill="none" stroke="#1a1a1a" stroke-width="2.4"/>
+<circle cx="482.7" cy="228.0" r="3.6" fill="#1a1a1a"/>
+<text x="490.7" y="230.7" font-size="9.5" font-weight="bold" fill="#1a1a1a">slow page</text>
+<circle cx="482.7" cy="284.0" r="3.6" fill="#1a1a1a"/>
+<text x="490.7" y="286.7" font-size="9.5" font-weight="bold" fill="#1a1a1a">long disk queue</text>
+<circle cx="482.7" cy="340.0" r="3.6" fill="#1a1a1a"/>
+<text x="490.7" y="342.7" font-size="9.5" font-weight="bold" fill="#1a1a1a">40 ms</text>
+<circle cx="482.7" cy="396.0" r="3.6" fill="#1a1a1a"/>
+<text x="490.7" y="398.7" font-size="9.5" font-weight="bold" fill="#1a1a1a">latency stack</text>
+<circle cx="482.7" cy="452.0" r="3.6" fill="#1a1a1a"/>
+<text x="490.7" y="454.7" font-size="9.5" font-weight="bold" fill="#1a1a1a">datastore</text>
+<circle cx="482.7" cy="508.0" r="3.6" fill="#1a1a1a"/>
+<text x="490.7" y="510.7" font-size="9.5" font-weight="bold" fill="#1a1a1a">array: 2 ms</text>
+<text x="20" y="669" font-size="10.5" fill="#777">Drawn by website/scripts/draw-directions.mjs; the same parts are listed as text under the image.</text>
+</svg>

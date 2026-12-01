@@ -1,0 +1,42 @@
+{
+  "note": "Every script of website/scripts/ that imports @vercel/blob and calls put, del, copy, list or head, with where it runs, the prefix it may write and the scripts it may run. The author's laptop script writes figures under next/book-media/ and the named files of downloads/ alone. T-DEPLOY-005i, T-DEPLOY-007f, R-DEPLOY-005.",
+  "scripts": {
+    "upload-edition.mjs": {
+      "runsIn": "author's laptop",
+      "prefixes": [
+        "next/book-media/"
+      ],
+      "namedFiles": [
+        "downloads/"
+      ],
+      "guard": "uploadEdition",
+      "runs": [
+        "build-pack.mjs"
+      ]
+    },
+    "build-pack.mjs": {
+      "runsIn": "agent-isv/isvara",
+      "prefixes": [
+        "downloads/"
+      ]
+    },
+    "publish-books.mjs": {
+      "runsIn": "agent-isv/isvara",
+      "prefixes": [
+        "downloads/"
+      ]
+    },
+    "upload-downloads-to-blob.mjs": {
+      "runsIn": "agent-isv/isvara",
+      "prefixes": [
+        "downloads/"
+      ]
+    },
+    "upload-media-to-blob.mjs": {
+      "runsIn": "agent-isv/isvara",
+      "prefixes": [
+        "book-media/"
+      ]
+    }
+  }
+}

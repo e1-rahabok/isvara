@@ -1,0 +1,40 @@
+name: journeys
+
+# R-JOURNEY-010 (T-JOURNEY-010a): every journey of website/tests/journeys/ walks the preview of the pull request, at 1,000 and at 375 pixels
+# wide. A journey fails on a 4xx or 5xx of the site's own address, a console error or a link that goes nowhere; a failing one keeps its
+# Playwright trace and a screenshot as files of the run, a passing one keeps none.
+on:
+  deployment_status:
+
+permissions:
+  contents: read
+
+jobs:
+  journeys:
+    if: github.event.deployment_status.state == 'success' && github.event.deployment.environment != 'Production'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    defaults:
+      run:
+        working-directory: website
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.deployment.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: website/package-lock.json
+      - run: npm ci --no-audit --no-fund
+      - run: npx playwright-core install --with-deps chromium
+      - name: Walk the preview
+        env:
+          BASE_URL: ${{ github.event.deployment_status.environment_url }}
+          JOURNEY_OUT: journeys-out
+        run: node tests/journeys/runner.mjs
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: journey-traces
+          path: website/journeys-out

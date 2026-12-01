@@ -1,0 +1,119 @@
+# Open questions
+
+Questions about isvara only, for the author (DESIGN-23 in the workspace's [system design](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/design/system.md)). A question that binds several repositories goes to the workspace's [OPEN-QUESTIONS.md](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/OPEN-QUESTIONS.md). IDs are `Q-ISVARA-n` (DESIGN-23). Write the reply after `Answer:`.
+
+## Answered
+
+### Q-ISVARA-13 Does the MCP tool that asks Agent E2 stay open to anyone?
+
+The MCP server's tool `ask_isvara` spends the same model budget as a visitor's question, and an MCP client cannot pass the bot check that protects Ask (R-MCP-007 in [mcp.md](spec/requirements/mcp.md)). The read tools cost no model and stay open.
+
+- **Working assumption:** `ask_isvara` stays open with no key, under the limits of Ask for one address, a share of the daily ceiling for MCP calls (first one fifth), and the switch that closes Ask. If the share is spent often, a free key per user is added in a later release.
+- **Needed from you:** yes if anyone may ask Agent E2 through MCP, no if only people you name, with a key.
+
+Answer: "Yes no key." (2026-12-01). Result: `ask_isvara` stays open with no key, under the limits of R-MCP-007 and R-MCP-008.
+
+### Q-ISVARA-7 The email address and LinkedIn profile that receive messages
+
+Every message to isvara.io comes by email or a LinkedIn message (R-WRITE-001 in [write-to-us.md](spec/requirements/write-to-us.md)). The site needs the two addresses as settings before M5 is built; neither is written in the repository, which is public.
+
+- Which mailbox receives isvara.io's email, and which LinkedIn profile receives the messages?
+- Can a stranger message that LinkedIn profile? LinkedIn lets someone who is not a connection send a message only when the profile is open to it.
+- **Working assumption (withdrawn):** a new address for isvara.io alone, forwarded to the author's own mailbox; the author's own LinkedIn profile. The author gives the address in the deployment's settings, not in a message here.
+
+Answer: E1, 2026-11-30: "the email address is my public email iwan.ang@gmail.com, my LinkedIn profile". The email is iwan.ang@gmail.com. The LinkedIn profile is https://www.linkedin.com/in/e1ang/, the author's own, found in the team page and the PCM-Adapter README; E1 gave no URL, so this is read from the repository, not from E1's message. The outcome is in R-WRITE-004 in [write-to-us.md](spec/requirements/write-to-us.md).
+
+### Q-ISVARA-11 Whether performance has an SLA
+
+E1's review of the tools (2026-11-30): "The 4 forms the SLI metric. Consider it when you design the SLA page." Agent E2's knowledge file `sp5-framework/concepts/sla-metrics.md` says: "Performance has no SLA: fast is defined by the KPI" and "no performance SLA, no SLI, no SLO". The Book's Litmus Test (Part 1, Chapter 1) says complete SLAs include "Performance SLAs and Compliance SLAs, not just Availability SLAs". The three disagree. See [spec/tools-review.md](spec/tools-review.md), section Architect's own review.
+
+- Does a VM have a performance SLA, or only a performance KPI?
+- If it has one, which metrics are its indicators: the 4 of the old Operations Score, or the sub-metrics of VM Performance (%)?
+- **Working assumption (withdrawn):** Agent E2 holds: performance has a KPI, not an SLA. The SLA page covers availability, security and service; it shows the KPI as how performance is kept, and the Book's Litmus Test line is the older wording.
+
+Answer: E1, 2026-11-30: "That is wrong. There is performance SLA. There is performance SLI. There is no SLO. However it's not implemented in PCM adapter. It's a theory only." The Book's Part 1 section Performance SLA defines it (VM level, 5-minute averages). Agent E2's `sla-metrics.md` and `kpi-vs-sla.md` say the opposite and must be corrected in Agent E2.
+
+### Q-ISVARA-10 The new edition of the books and the live site
+
+Asked whether the live isvara.io may show the new edition of the books before the switch-over, with at least 22 fixed links of its tools, health check, game and sample answers broken until then, or keeps the edition it shows today.
+
+Answer: chose "Keep the live site as it is" when asked "Decide whether the live isvara.io takes the new books before the switch-over" (2026-11-30).
+
+- Follows: the new edition is converted in the fork and shown on the parallel site alone; its figures sit beside the old under the prefix `next/` of the one store, and no live figure is overwritten before the switch-over; its Word, PDF and archive files replace the old at their names, with no backup (the author, 2026-12-01: no second copy of the Word and PDF files; chose "Replace, no backup") (R-DEPLOY-005 in [deployment.md](spec/requirements/deployment.md)).
+- Checked on 2026-11-30: the five Word file addresses the live site's Monday conversion reads all answered "not found", while the PDF files beside them answered. The conversion cannot take a new edition from there today. Not known: why the Word files are missing; the live site's own repository is outside this session's reach.
+
+### Q-ISVARA-9 Which source files join the Book
+
+Asked which files of agent-e2's [project/sources](https://github.com/e1-rahabok/agent-e2/tree/main/project/sources) join the Book, and where each sits.
+
+Answer: "As stated earlier, include files from https://github.com/e1-rahabok/agent-e2/tree/main/project/sources/include-for-isvara as you deem necessary." (2026-11-30).
+
+- Follows: the ten notes of that folder join the Book as technical notes, each at the section it deepens, and its spreadsheet as a download ([book-structure.md](spec/book-structure.md#technical-notes); R-CONTENT-025 in [content.md](spec/requirements/content.md)).
+
+### Q-ISVARA-5 Whether the Contribute page waits for after release 1.0
+
+The specification had a Contribute page in release 1.0 (M5), for corrections to an article, with a private queue.
+
+Answer: "I worry about spam. Are you confident you can protect the site? Engagement types: feedback, contribution, errata, compliment, surveys, share a story, etc. Since isvara is a small team, can feedback simply come as email and LinkedIn message? I don't envisage a lot of feedback." (2026-11-29).
+
+- Follows: the Contribute page, its queue and `/contributors` are gone; every message comes by email or a LinkedIn message ([write-to-us.md](spec/requirements/write-to-us.md)).
+
+### Q-ISVARA-6 The health check and the 2am game
+
+Two sentences of the author's review of 2026-11-29 stopped short: the material the health check needs, and what the 2am game's metrics and thresholds rest on.
+
+Answer: "The current health check and the 2 AM game are basically outdated. Leave them as they are. We will change them later on." (2026-11-29).
+
+- Follows: R-TOOL-006 in [tools.md](spec/requirements/tools.md) and R-PRACTICE-007 in [practice.md](spec/requirements/practice.md) move to after release 1.0; both pages stay as they are today.
+
+### Q-ISVARA-4 The author's taste for the new look
+
+Asked for sites the author admires, what a CIO should feel and do after three minutes, and the one thing isvara.io has that nobody else has.
+
+Answer (2026-11-28): no reference sites; a CIO should feel hope, that the world does have an answer; the one thing is the SP5 framework's corrections of common industry mistakes.
+
+- Follows: [design-directions.md](spec/design-directions.md#the-goal-of-the-site-from-the-author), sections The goal of the site, from the author, and The SP5 corrections, from the author.
+
+### Q-ISVARA-2 Where first visits arrive
+
+Asked where visitors land today, to draw the journeys on it.
+
+Answer: "Where do visitors land today is irrelevant. We should think of where we want them to land in the future." (2026-11-28).
+
+- Follows: the entry pages are designed by where a visitor comes from, in [visitor-experience.md](spec/visitor-experience.md), section Entry pages; [R-JOURNEY-001](spec/requirements/journeys.md#r-journey-001-a-first-visitor-from-a-search-reaches-the-topic), a first visitor from a search reaches the topic, rests on it.
+
+### Q-ISVARA-3 Which devices visitors use
+
+Asked which devices visitors read and ask on.
+
+Answer: "Optimize for desktop not mobile. Mobile should be just to encourage them to try the full experience. It should have small screen relevant features and not cram for the sake of features." (2026-11-28).
+
+- Follows: PRINCIPLE-8 in the workspace's [brief](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/brief.md); the phone's pages in [visitor-experience.md](spec/visitor-experience.md), section On a phone; R-SITE-008 in [site.md](spec/requirements/site.md).
+
+### Q-ISVARA-1 Folder names that a newcomer misread
+
+A fresh session guessed each folder from its name alone (T-WS-007b in the workspace's [workspace.md](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/requirements/workspace.md)). By R-WS-007 each wrong guess becomes a rename in M2, the milestone then open in the workspace's [ROADMAP.md](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/ROADMAP.md). These need your call, because they are your source folders or public addresses:
+
+- `Input File/` read as "an input file for a script". It holds the source deck of the Homelabs pages. Proposed: `homelabs-source/`.
+- `Tools/` read as "utility scripts". It holds the two source workbooks of the Capacity Planner and the Cost Calculator, and four other folders already use the word "tools" for code. Proposed: `website/site-logic/calculators/workbooks/`.
+- `website/app/estate/` read as "an estate overview". It is the RVTools health check, which the header calls Health check. Proposed: `website/app/health-check/`, with a 308 redirect from `/estate`, so the links that `health_check` returns (`/estate#live=...`) keep working.
+- `website/public/brand/` read as "Isvara's logos". It holds one partner's logo for the "Powered by" panel. Proposed: `website/public/partner-logos/`; its address changes from `/brand/...`.
+- `website/app/_signal/` read as "something named signal". It holds the whole site interface, named after the "Signal" design. Proposed: `website/app/_ui/`; no address changes.
+- Partly right, no rename proposed: `components/` holds three providers while most components are in `website/app/_signal/`; `website/app/2am/` and `website/app/result/` are addresses users know.
+
+- **Recommendation:** all five renames, in one pull request with the redirects, in M4, when the rebuild moves these pages anyway, so they move once. That departs from R-WS-007's rename in the same milestone, so it needs your yes; otherwise they are renamed in M2.
+
+Answer: "AGREE" (2026-11-28).
+
+- Follows: replaced on 2026-11-28, when the author asked for the whole layout to be designed (round 6 in the workspace's [author input](https://github.com/e1-rahabok/private-cloud-workspace/tree/main/spec/author-input)). R-REPO-010 in [clean-up.md](spec/requirements/clean-up.md) sets every folder in M2, these five included: `Input File/` went with Homelabs (R-REPO-011), `Tools/` is `website/site-logic/calculators/workbooks/`, `website/app/estate/` is `website/app/(tools)/health-check/` with a redirect from `/estate`, `website/public/brand/` is `website/public/partner-logos/`, and `website/app/_signal/` is `website/user-interface/`.
+
+### Q-ISVARA-12 Does M4 ship the Word files now in the project files folder?
+
+On 2026-12-01 QA found that four of the five Word files in the project files folder `book` (Parts 1 to 4) differ from the fingerprints that M4 step 1 converted from; only the Executive Summary matches. Either you updated the Word files after step 1 was built, or QA's earlier copy differed. Claude cannot tell which, and the edition decides which text the Book shows (CONSTRAINT-11).
+
+- **Working assumption:** the folder holds your current edition. M4 step 1 stays as built. A next step reconverts Parts 1 to 4 from the folder's files with `convert-books.py`, refreshes `website/book/books-version.json` from them, and records the new fingerprints in its commit. Nothing is changed before your answer.
+- **Needed from you:** yes if the files in the folder are the edition to ship, no if they are a draft.
+
+Answer: "The files I gave you in the project is the latest. The ones in Vercel is older version" (2026-12-01). Yes: the files in the project files folder `book` are the edition to ship. The parallel site's `main` still holds the older edition's fingerprints; the build of M4 step 1 (isvara PR 82) already holds the folder's fingerprints, so no reconversion step is added.
+
+Answer, Part 1 only (2026-12-01): "Use newer file. Anyway the delta is minor." Part 1's Word file in the store, saved 2026-11-30 (revision 35), is the edition's; the project folder's copy (revision 33) is older. The Book was converted from the older copy, so Part 1 is converted again in a fork step with take-export.mjs (R-DEPLOY-005); the other four files stand as answered.

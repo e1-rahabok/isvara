@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="603" viewBox="0 0 1000 603" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">
+<rect width="1000" height="603" fill="#ffffff"/>
+<text x="20" y="26" font-size="15" font-weight="bold" fill="#222">Direction 2: the correction, a page of the Book</text>
+<text x="20" y="44" font-size="11.5" fill="#555">/read/part-3/cpu#architecture · desktop, 1,440 px wide · a rough sketch</text>
+<text x="980" y="26" font-size="11" fill="#555" text-anchor="end">Thick outline: the direction's big idea</text>
+<text x="980" y="44" font-size="11" fill="#555" text-anchor="end">Darker: something the visitor uses · dashed: only in that case</text>
+<rect x="20" y="60" width="960" height="506.66666666666663" rx="8" fill="#fafafa" stroke="#333" stroke-width="1.5"/>
+<rect x="20.0" y="60.0" width="960.0" height="42.7" rx="5" fill="#e6e6e6" stroke="#8a8a8a" stroke-width="1.2"/>
+<text x="28.0" y="77.0" font-size="12" font-weight="bold" fill="#222">Header</text>
+<text x="28.0" y="92.0" font-size="10.5" fill="#1a1a1a">isvara · Read · Ask · Applications · Practice · Tools · How it's built · Download · About us · Search ⌘K · theme</text>
+<rect x="100.0" y="113.3" width="800.0" height="37.3" rx="5" fill="#f3f3f3" stroke="#8a8a8a" stroke-width="1.2"/>
+<text x="108.0" y="130.3" font-size="12" font-weight="bold" fill="#222">Trail</text>
+<text x="108.0" y="145.3" font-size="10.5" fill="#1a1a1a">The Book / Technology / CPU · Part 3, CPU: Architecture</text>
+<rect x="644.0" y="161.3" width="256.0" height="100.0" rx="5" fill="#dcdcdc" stroke="#5c5c5c" stroke-width="1.2"/>
+<text x="652.0" y="178.3" font-size="12" font-weight="bold" fill="#222">Actions</text>
+<text x="652.0" y="193.3" font-size="10.5" fill="#1a1a1a">Ask about this</text>
+<text x="652.0" y="208.3" font-size="10.5" fill="#1a1a1a">Download the book</text>
+<text x="652.0" y="223.3" font-size="10.5" fill="#1a1a1a">Report a mistake</text>
+<rect x="100.0" y="161.3" width="528.0" height="313.3" rx="5" fill="#f3f3f3" stroke="#8a8a8a" stroke-width="1.2"/>
+<text x="108.0" y="178.3" font-size="12" font-weight="bold" fill="#222">The page, at reading width</text>
+<text x="108.0" y="193.3" font-size="10.5" fill="#1a1a1a">The Word book's text, unchanged</text>
+<text x="108.0" y="208.3" font-size="10.5" fill="#1a1a1a">Links beside the paragraphs that name another page</text>
+<rect x="644.0" y="272.0" width="256.0" height="202.7" rx="5" fill="#f3f3f3" stroke="#8a8a8a" stroke-width="1.2"/>
+<text x="652.0" y="289.0" font-size="12" font-weight="bold" fill="#222">Margin notes, beside their paragraph</text>
+<rect x="100.0" y="485.3" width="800.0" height="61.3" rx="5" fill="#f3f3f3" stroke="#8a8a8a" stroke-width="1.2"/>
+<text x="108.0" y="502.3" font-size="12" font-weight="bold" fill="#222">End of the page</text>
+<text x="108.0" y="517.3" font-size="10.5" fill="#1a1a1a">Next page in the Book · the courses that use it · last changed</text>
+<rect x="113.3" y="216.0" width="484.2" height="4.0" fill="#cfcfcf"/>
+<rect x="113.3" y="226.7" width="478.8" height="4.0" fill="#cfcfcf"/>
+<rect x="113.3" y="237.3" width="234.9" height="4.0" fill="#cfcfcf"/>
+<rect x="113.3" y="257.3" width="482.7" height="4.0" fill="#cfcfcf"/>
+<rect x="113.3" y="268.0" width="487.1" height="4.0" fill="#cfcfcf"/>
+<rect x="113.3" y="278.7" width="485.1" height="4.0" fill="#cfcfcf"/>
+<rect x="113.3" y="289.3" width="485.3" height="4.0" fill="#cfcfcf"/>
+<rect x="113.3" y="300.0" width="270.8" height="4.0" fill="#cfcfcf"/>
+<rect x="113.3" y="320.0" width="495.1" height="4.0" fill="#cfcfcf"/>
+<rect x="113.3" y="330.7" width="471.8" height="4.0" fill="#cfcfcf"/>
+<rect x="113.3" y="341.3" width="285.8" height="4.0" fill="#cfcfcf"/>
+<rect x="113.3" y="361.3" width="499.6" height="4.0" fill="#cfcfcf"/>
+<rect x="113.3" y="372.0" width="481.6" height="4.0" fill="#cfcfcf"/>
+<rect x="113.3" y="382.7" width="469.6" height="4.0" fill="#cfcfcf"/>
+<rect x="113.3" y="393.3" width="261.1" height="4.0" fill="#cfcfcf"/>
+<rect x="113.3" y="413.3" width="490.1" height="4.0" fill="#cfcfcf"/>
+<rect x="113.3" y="424.0" width="488.6" height="4.0" fill="#cfcfcf"/>
+<rect x="113.3" y="434.7" width="485.5" height="4.0" fill="#cfcfcf"/>
+<rect x="113.3" y="445.3" width="475.7" height="4.0" fill="#cfcfcf"/>
+<rect x="653.3" y="306.7" width="233.3" height="40.0" fill="#ffffff" stroke="#8a8a8a" stroke-width="0.9"/>
+<text x="660.0" y="321.3" font-size="9.5" fill="#333">Limits: the catalog's bands</text>
+<rect x="653.3" y="357.3" width="233.3" height="40.0" fill="#ffffff" stroke="#8a8a8a" stroke-width="0.9"/>
+<text x="660.0" y="372.0" font-size="9.5" fill="#333">Read first: The World of Metrics</text>
+<rect x="653.3" y="408.0" width="233.3" height="40.0" fill="#ffffff" stroke="#8a8a8a" stroke-width="0.9"/>
+<text x="660.0" y="422.7" font-size="9.5" fill="#333">Figure, full size</text>
+<text x="20" y="589" font-size="10.5" fill="#777">Drawn by website/scripts/draw-directions.mjs; the same parts are listed as text under the image.</text>
+</svg>

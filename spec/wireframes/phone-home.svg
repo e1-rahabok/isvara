@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="771" viewBox="0 0 560 771" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">
+<rect width="560" height="771" fill="#ffffff"/>
+<text x="20" y="26" font-size="15" font-weight="bold" fill="#222">Home on a phone</text>
+<text x="20" y="44" font-size="11.5" fill="#555">/ · phone, 390 px wide</text>
+<text x="540" y="26" font-size="11" fill="#555" text-anchor="end">Dashed: shown only in the case it names</text>
+<text x="540" y="44" font-size="11" fill="#555" text-anchor="end">Darker: something the visitor uses</text>
+<rect x="20" y="60" width="312" height="675.2" rx="8" fill="#fafafa" stroke="#333" stroke-width="1.5"/>
+<rect x="20.0" y="60.0" width="312.0" height="44.8" rx="5" fill="#e6e6e6" stroke="#8a8a8a" stroke-width="1.2"/>
+<text x="28.0" y="77.0" font-size="12" font-weight="bold" fill="#222">Header</text>
+<text x="28.0" y="92.0" font-size="10.5" fill="#333">isvara · Search · Menu</text>
+<rect x="32.8" y="120.8" width="286.4" height="96.0" rx="5" fill="#dcdcdc" stroke="#5c5c5c" stroke-width="1.2"/>
+<text x="40.8" y="137.8" font-size="12" font-weight="bold" fill="#222">Ask box</text>
+<text x="40.8" y="152.8" font-size="10.5" fill="#333">A typed question or a photo</text>
+<rect x="32.8" y="229.6" width="286.4" height="44.8" rx="5" fill="#dcdcdc" stroke="#5c5c5c" stroke-width="1.2"/>
+<text x="40.8" y="246.6" font-size="12" font-weight="bold" fill="#222">Search</text>
+<rect x="32.8" y="287.2" width="286.4" height="96.0" rx="5" fill="#f3f3f3" stroke="#8a8a8a" stroke-width="1.2"/>
+<text x="40.8" y="304.2" font-size="12" font-weight="bold" fill="#222">This week</text>
+<text x="40.8" y="319.2" font-size="10.5" fill="#333">The three newest titles</text>
+<rect x="32.8" y="396.0" width="286.4" height="120.0" rx="5" fill="#dcdcdc" stroke="#5c5c5c" stroke-width="1.2"/>
+<text x="40.8" y="413.0" font-size="12" font-weight="bold" fill="#222">Quiz of the week</text>
+<text x="40.8" y="428.0" font-size="10.5" fill="#333">Five questions, one per screen</text>
+<rect x="32.8" y="528.8" width="286.4" height="104.0" rx="5" fill="#f3f3f3" stroke="#8a8a8a" stroke-width="1.2"/>
+<text x="40.8" y="545.8" font-size="12" font-weight="bold" fill="#222">The invitation</text>
+<text x="40.8" y="560.8" font-size="10.5" fill="#333">Tools, Practice and the health check</text>
+<text x="40.8" y="575.8" font-size="10.5" fill="#333">are built for a desktop screen</text>
+<text x="40.8" y="590.8" font-size="10.5" fill="#333">Copy link · Share</text>
+<text x="20" y="757" font-size="10.5" fill="#777">Drawn by website/scripts/draw-wireframes.mjs; the same parts are listed as text under the image.</text>
+</svg>

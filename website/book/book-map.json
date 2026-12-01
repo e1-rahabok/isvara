@@ -1,0 +1,3554 @@
+{
+  "starts": [
+    {
+      "id": "object",
+      "name": "Object",
+      "topics": [
+        {
+          "id": "guest-os",
+          "name": "Guest OS"
+        },
+        {
+          "id": "vm",
+          "name": "VM"
+        },
+        {
+          "id": "esxi",
+          "name": "ESXi"
+        },
+        {
+          "id": "cluster",
+          "name": "Cluster"
+        },
+        {
+          "id": "datastore",
+          "name": "Datastore"
+        }
+      ]
+    },
+    {
+      "id": "technology",
+      "name": "Technology",
+      "topics": [
+        {
+          "id": "cpu",
+          "name": "CPU"
+        },
+        {
+          "id": "memory",
+          "name": "Memory"
+        },
+        {
+          "id": "storage",
+          "name": "Storage"
+        },
+        {
+          "id": "network",
+          "name": "Network"
+        }
+      ]
+    },
+    {
+      "id": "operation",
+      "name": "Operations",
+      "topics": [
+        {
+          "id": "performance",
+          "name": "Performance"
+        },
+        {
+          "id": "capacity",
+          "name": "Capacity"
+        },
+        {
+          "id": "availability",
+          "name": "Availability"
+        },
+        {
+          "id": "configuration",
+          "name": "Configuration"
+        }
+      ]
+    }
+  ],
+  "framework": [
+    {
+      "line": "Executive Summary",
+      "sections": [
+        {
+          "book": "exec-summary",
+          "page": "introduction",
+          "heading": "Introduction"
+        },
+        {
+          "book": "exec-summary",
+          "page": "what-does-good-look-like",
+          "heading": "What does “good” look like?"
+        },
+        {
+          "book": "exec-summary",
+          "page": "service-level-agreements",
+          "heading": "Service Level Agreements"
+        },
+        {
+          "book": "exec-summary",
+          "page": "operations-management",
+          "heading": "Operations Management"
+        },
+        {
+          "book": "exec-summary",
+          "page": "next-steps",
+          "heading": "Next Steps"
+        }
+      ]
+    },
+    {
+      "line": "Part 1, Your Private Cloud",
+      "sections": [
+        {
+          "book": "part-1",
+          "page": "your-private-cloud",
+          "heading": "Overview"
+        },
+        {
+          "book": "part-1",
+          "page": "purpose-driven-architecture",
+          "heading": "Purpose-Driven Architecture"
+        },
+        {
+          "book": "part-1",
+          "page": "service-level-agreement",
+          "heading": "Service Level Agreement"
+        },
+        {
+          "book": "part-1",
+          "page": "sp5-framework",
+          "heading": "SP5 Framework"
+        },
+        {
+          "book": "part-1",
+          "page": "sp5-framework-pillars",
+          "heading": "SP5 Framework: Pillars"
+        },
+        {
+          "book": "part-1",
+          "page": "sp5-framework-people",
+          "heading": "SP5 Framework: People"
+        },
+        {
+          "book": "part-1",
+          "page": "sp5-framework-process",
+          "heading": "SP5 Framework: Process"
+        }
+      ]
+    },
+    {
+      "line": "Part 1, Value Management",
+      "sections": [
+        {
+          "book": "part-1",
+          "page": "value-management",
+          "heading": "Cost versus Price"
+        },
+        {
+          "book": "part-1",
+          "page": "value-management",
+          "heading": "Cost | Capacity"
+        },
+        {
+          "book": "part-1",
+          "page": "value-management",
+          "heading": "Cost"
+        },
+        {
+          "book": "part-1",
+          "page": "value-management",
+          "heading": "Price"
+        },
+        {
+          "book": "part-1",
+          "page": "value-management",
+          "heading": "Private Cloud | Public Cloud"
+        }
+      ]
+    },
+    {
+      "line": "Part 2, Proactive Operations",
+      "sections": [
+        {
+          "book": "part-2",
+          "page": "proactive-operations",
+          "heading": "System Engagement"
+        },
+        {
+          "book": "part-2",
+          "page": "proactive-operations",
+          "heading": "Live Screen"
+        },
+        {
+          "book": "part-2",
+          "page": "proactive-operations",
+          "heading": "Daily Health Check"
+        },
+        {
+          "book": "part-2",
+          "page": "proactive-operations",
+          "heading": "Business Applications"
+        },
+        {
+          "book": "part-2",
+          "page": "proactive-operations",
+          "heading": "Alert"
+        }
+      ]
+    },
+    {
+      "line": "Part 2, Role-based Contents",
+      "sections": [
+        {
+          "book": "part-2",
+          "page": "role-based-contents",
+          "heading": "IT Leadership Team"
+        },
+        {
+          "book": "part-2",
+          "page": "role-based-contents",
+          "heading": "Level 1 Team"
+        },
+        {
+          "book": "part-2",
+          "page": "role-based-contents",
+          "heading": "Storage Team"
+        },
+        {
+          "book": "part-2",
+          "page": "role-based-contents",
+          "heading": "Network Team"
+        },
+        {
+          "book": "part-2",
+          "page": "role-based-contents",
+          "heading": "Migration Team"
+        }
+      ]
+    },
+    {
+      "line": "Part 4, SDDC vs IaaS",
+      "sections": [
+        {
+          "book": "part-4",
+          "page": "sddc-vs-iaas",
+          "heading": "SDDC vs HDDC"
+        }
+      ]
+    },
+    {
+      "line": "Part 4, Epilogue",
+      "sections": [
+        {
+          "book": "part-4",
+          "page": "epilogue",
+          "heading": "Rise of The Private Cloud Architect"
+        },
+        {
+          "book": "part-4",
+          "page": "epilogue",
+          "heading": "History of The Books"
+        }
+      ]
+    }
+  ],
+  "readFirst": [
+    {
+      "book": "part-3",
+      "page": "the-world-of-metrics",
+      "heading": "The World of Metrics"
+    },
+    {
+      "book": "part-4",
+      "page": "sddc-vs-iaas",
+      "heading": "VM, it is not what you think!"
+    }
+  ],
+  "tools": [
+    {
+      "book": "part-2",
+      "page": "the-art-of-dashboard",
+      "heading": "The Art of Dashboard"
+    },
+    {
+      "book": "part-2",
+      "page": "reports",
+      "heading": "Reports"
+    },
+    {
+      "book": "part-2",
+      "page": "logs-analysis",
+      "heading": "Logs Analysis"
+    },
+    {
+      "book": "part-3",
+      "page": "esxtop",
+      "heading": "Overview"
+    }
+  ],
+  "courses": [
+    {
+      "id": "cpu",
+      "reviewed": "2026-11-30",
+      "lessons": [
+        {
+          "title": "How CPU works in a virtual world",
+          "line": "tell the Guest OS’s CPU from the VM’s and from the ESXi host’s, and name the states a vCPU can be in.",
+          "readFirst": [
+            {
+              "book": "part-3",
+              "page": "the-world-of-metrics",
+              "heading": "Metrics Nuances"
+            },
+            {
+              "book": "part-3",
+              "page": "the-world-of-metrics",
+              "heading": "Metric Mastery"
+            }
+          ],
+          "sections": [
+            {
+              "book": "part-3",
+              "page": "cpu",
+              "heading": "Architecture"
+            }
+          ],
+          "notes": [
+            "vmware_vsphere_numa_architecture_and_sizing_guide"
+          ]
+        },
+        {
+          "title": "How CPU is measured, at each layer",
+          "line": "read the contention, wait and consumption counters of a VM and a host, and explain why a weekly chart hides a spike.",
+          "sections": [
+            {
+              "book": "part-3",
+              "page": "cpu",
+              "heading": "Contention Metrics",
+              "under": "VM",
+              "group": "VM"
+            },
+            {
+              "book": "part-3",
+              "page": "cpu",
+              "heading": "Wait Metrics",
+              "under": "VM",
+              "group": "VM"
+            },
+            {
+              "book": "part-3",
+              "page": "cpu",
+              "heading": "Consumption Metrics",
+              "under": "VM",
+              "group": "VM"
+            },
+            {
+              "book": "part-3",
+              "page": "cpu",
+              "heading": "Consumption Metrics",
+              "under": "ESXi",
+              "group": "ESXi"
+            },
+            {
+              "book": "part-3",
+              "page": "cpu",
+              "heading": "Wait Metric",
+              "under": "ESXi",
+              "group": "ESXi"
+            },
+            {
+              "book": "part-3",
+              "page": "cpu",
+              "heading": "Contention Metrics",
+              "under": "ESXi",
+              "group": "ESXi"
+            },
+            {
+              "book": "part-3",
+              "page": "ms-windows",
+              "heading": "CPU",
+              "group": "Guest OS"
+            },
+            {
+              "book": "part-3",
+              "page": "esxtop",
+              "heading": "CPU",
+              "group": "Command line"
+            }
+          ],
+          "notes": []
+        },
+        {
+          "title": "How CPU performance is managed",
+          "line": "set a CPU contention promise per class of service, and score a VM and a cluster against it.",
+          "readFirst": [
+            {
+              "book": "part-1",
+              "page": "service-level-agreement",
+              "heading": "Service Level Agreement"
+            }
+          ],
+          "sections": [
+            {
+              "book": "part-1",
+              "page": "performance--capacity",
+              "heading": "Contention vs Consumption"
+            },
+            {
+              "book": "part-1",
+              "page": "performance-management",
+              "heading": "CPU",
+              "under": "Noisy Neighbor"
+            },
+            {
+              "book": "part-3",
+              "page": "consumer-objects",
+              "heading": "Performance: Guest OS & VM"
+            },
+            {
+              "book": "part-3",
+              "page": "performance",
+              "heading": "Contention vs Consumption"
+            },
+            {
+              "book": "part-3",
+              "page": "performance",
+              "heading": "Cluster Performance (%)"
+            },
+            {
+              "book": "part-3",
+              "page": "performance",
+              "heading": "Service Level Metrics"
+            },
+            {
+              "book": "part-2",
+              "page": "performance",
+              "heading": "VM Performance"
+            },
+            {
+              "book": "part-2",
+              "page": "performance",
+              "heading": "Compute Performance"
+            },
+            {
+              "book": "part-2",
+              "page": "proactive-operations",
+              "heading": "CPU Alerts"
+            }
+          ],
+          "notes": []
+        },
+        {
+          "title": "How CPU capacity is managed",
+          "line": "rightsize a VM and size a cluster’s CPU.",
+          "sections": [
+            {
+              "book": "part-1",
+              "page": "capacity-management",
+              "heading": "Rightsizing"
+            },
+            {
+              "book": "part-1",
+              "page": "capacity-management",
+              "heading": "Infrastructure Sizing",
+              "under": "Migration"
+            },
+            {
+              "book": "part-3",
+              "page": "consumer-objects",
+              "heading": "Guest OS Sizing"
+            },
+            {
+              "book": "part-3",
+              "page": "consumer-objects",
+              "heading": "VM Footprint"
+            },
+            {
+              "book": "part-3",
+              "page": "capacity",
+              "heading": "CPU"
+            },
+            {
+              "book": "part-2",
+              "page": "capacity",
+              "heading": "Rightsizing"
+            }
+          ],
+          "notes": [
+            "vm_cpu_sizing_best_practices",
+            "vmware_vsphere_numa_architecture_and_sizing_guide"
+          ]
+        },
+        {
+          "title": "When CPU goes wrong",
+          "line": "follow a slow VM’s CPU problem from the Guest OS down to the host and the cluster.",
+          "sections": [
+            {
+              "book": "part-3",
+              "page": "the-world-of-metrics",
+              "heading": "Collection Interval"
+            },
+            {
+              "book": "part-3",
+              "page": "performance",
+              "heading": "Cluster Performance (%)"
+            },
+            {
+              "book": "part-3",
+              "page": "provider-objects",
+              "heading": "Imbalance"
+            },
+            {
+              "book": "part-3",
+              "page": "provider-objects",
+              "heading": "Inter-Host Imbalance"
+            },
+            {
+              "book": "part-3",
+              "page": "ms-windows",
+              "heading": "Runaway Process"
+            }
+          ],
+          "notes": [],
+          "gap": "The Book has no CPU walk-through from a symptom to its cause; it gives the method only."
+        },
+        {
+          "title": "Check yourself",
+          "sections": [
+            {
+              "book": "part-3",
+              "page": "cpu",
+              "heading": "Quiz!",
+              "under": "VM"
+            },
+            {
+              "book": "part-3",
+              "page": "cpu",
+              "heading": "Consumption Metrics",
+              "under": "ESXi"
+            }
+          ],
+          "notes": [],
+          "check": true
+        }
+      ]
+    },
+    {
+      "id": "memory",
+      "lessons": [
+        {
+          "title": "How memory works in a virtual world",
+          "line": "tell the Guest OS’s memory from the VM’s and from the ESXi host’s, and name the four layers a page passes through.",
+          "readFirst": [
+            {
+              "book": "part-3",
+              "page": "the-world-of-metrics",
+              "heading": "Metrics Nuances"
+            },
+            {
+              "book": "part-3",
+              "page": "the-world-of-metrics",
+              "heading": "Metric Mastery"
+            }
+          ],
+          "sections": [
+            {
+              "book": "part-3",
+              "page": "memory",
+              "heading": "Architecture"
+            }
+          ],
+          "notes": [
+            "hypervisor_memory_management_manual"
+          ]
+        },
+        {
+          "title": "How memory is measured, at each layer",
+          "line": "read the contention and consumption counters of a VM and a host, and tell ballooning and swapping from plain consumption.",
+          "sections": [
+            {
+              "book": "part-3",
+              "page": "memory",
+              "heading": "Overview",
+              "under": "VM",
+              "group": "VM"
+            },
+            {
+              "book": "part-3",
+              "page": "memory",
+              "heading": "“Contention” Metrics",
+              "under": "VM",
+              "group": "VM"
+            },
+            {
+              "book": "part-3",
+              "page": "memory",
+              "heading": "Consumption Metrics",
+              "under": "VM",
+              "group": "VM"
+            },
+            {
+              "book": "part-3",
+              "page": "memory",
+              "heading": "Overview",
+              "under": "ESXi",
+              "group": "ESXi"
+            },
+            {
+              "book": "part-3",
+              "page": "memory",
+              "heading": "“Contention” Metrics",
+              "under": "ESXi",
+              "group": "ESXi"
+            },
+            {
+              "book": "part-3",
+              "page": "memory",
+              "heading": "Consumption Metrics",
+              "under": "ESXi",
+              "group": "ESXi"
+            },
+            {
+              "book": "part-3",
+              "page": "ms-windows",
+              "heading": "Memory",
+              "group": "Guest OS"
+            },
+            {
+              "book": "part-3",
+              "page": "esxtop",
+              "heading": "Memory",
+              "group": "Command line"
+            }
+          ],
+          "notes": [
+            "vmware_esxi_memory_architecture",
+            "esxi_memory_reclamation_manual"
+          ]
+        },
+        {
+          "title": "How memory performance is managed",
+          "line": "set a memory contention promise per class of service, and score a VM and a cluster against it.",
+          "readFirst": [
+            {
+              "book": "part-1",
+              "page": "service-level-agreement",
+              "heading": "Service Level Agreement"
+            }
+          ],
+          "sections": [
+            {
+              "book": "part-1",
+              "page": "performance--capacity",
+              "heading": "Contention vs Consumption"
+            },
+            {
+              "book": "part-1",
+              "page": "performance-management",
+              "heading": "Memory",
+              "under": "Noisy Neighbor"
+            },
+            {
+              "book": "part-3",
+              "page": "consumer-objects",
+              "heading": "Performance: Guest OS & VM"
+            },
+            {
+              "book": "part-3",
+              "page": "performance",
+              "heading": "Contention vs Consumption"
+            },
+            {
+              "book": "part-3",
+              "page": "performance",
+              "heading": "Cluster Performance (%)"
+            },
+            {
+              "book": "part-3",
+              "page": "performance",
+              "heading": "Service Level Metrics"
+            },
+            {
+              "book": "part-2",
+              "page": "performance",
+              "heading": "VM Performance"
+            },
+            {
+              "book": "part-2",
+              "page": "performance",
+              "heading": "Compute Performance"
+            },
+            {
+              "book": "part-2",
+              "page": "proactive-operations",
+              "heading": "Memory Alerts"
+            }
+          ],
+          "notes": []
+        },
+        {
+          "title": "How memory capacity is managed",
+          "line": "rightsize a VM’s memory and size a cluster’s memory.",
+          "sections": [
+            {
+              "book": "part-1",
+              "page": "capacity-management",
+              "heading": "Rightsizing"
+            },
+            {
+              "book": "part-1",
+              "page": "capacity-management",
+              "heading": "Infrastructure Sizing",
+              "under": "Migration"
+            },
+            {
+              "book": "part-3",
+              "page": "consumer-objects",
+              "heading": "Guest OS Sizing"
+            },
+            {
+              "book": "part-3",
+              "page": "consumer-objects",
+              "heading": "VM Footprint"
+            },
+            {
+              "book": "part-3",
+              "page": "capacity",
+              "heading": "Memory"
+            },
+            {
+              "book": "part-2",
+              "page": "capacity",
+              "heading": "Rightsizing"
+            }
+          ],
+          "notes": [],
+          "gap": "Memory Tiering has no text yet."
+        },
+        {
+          "title": "When memory goes wrong",
+          "line": "follow a slow VM’s memory problem from the Guest OS down to the host and the cluster.",
+          "sections": [
+            {
+              "book": "part-3",
+              "page": "the-world-of-metrics",
+              "heading": "Collection Interval"
+            },
+            {
+              "book": "part-3",
+              "page": "performance",
+              "heading": "Cluster Performance (%)"
+            },
+            {
+              "book": "part-3",
+              "page": "provider-objects",
+              "heading": "Imbalance"
+            },
+            {
+              "book": "part-3",
+              "page": "provider-objects",
+              "heading": "Inter-Host Imbalance"
+            }
+          ],
+          "notes": [],
+          "gap": "The Book has no walk-through from a symptom to its cause; it gives the method only."
+        },
+        {
+          "title": "Check yourself",
+          "sections": [
+            {
+              "book": "part-3",
+              "page": "memory",
+              "heading": "Quiz!",
+              "under": "VM"
+            }
+          ],
+          "notes": [],
+          "check": true
+        }
+      ]
+    },
+    {
+      "id": "storage",
+      "lessons": [
+        {
+          "title": "How storage works in a virtual world",
+          "line": "follow one request from the application to the disk, through the Guest OS, the VM, the ESXi host and the datastore.",
+          "readFirst": [
+            {
+              "book": "part-3",
+              "page": "the-world-of-metrics",
+              "heading": "Metrics Nuances"
+            },
+            {
+              "book": "part-3",
+              "page": "the-world-of-metrics",
+              "heading": "Metric Mastery"
+            }
+          ],
+          "sections": [
+            {
+              "book": "part-3",
+              "page": "storage",
+              "heading": "Architecture"
+            }
+          ],
+          "notes": [
+            "windows_disk_queue_architecture_i_o_data_path",
+            "linux_disk_queue_architecture_i_o_data_path",
+            "vmware_esxi_disk_queue_architecture_i_o_data_path"
+          ]
+        },
+        {
+          "title": "How storage is measured, at each layer",
+          "line": "read the latency, queue and capacity counters of a VM, a device, a path and a datastore.",
+          "sections": [
+            {
+              "book": "part-3",
+              "page": "storage",
+              "heading": "Overview",
+              "under": "VM",
+              "group": "VM"
+            },
+            {
+              "book": "part-3",
+              "page": "storage",
+              "heading": "Performance Metrics",
+              "under": "VM",
+              "group": "VM"
+            },
+            {
+              "book": "part-3",
+              "page": "storage",
+              "heading": "Capacity Metrics",
+              "under": "VM",
+              "group": "VM"
+            },
+            {
+              "book": "part-3",
+              "page": "storage",
+              "heading": "Disk or Device",
+              "under": "ESXi",
+              "group": "ESXi"
+            },
+            {
+              "book": "part-3",
+              "page": "storage",
+              "heading": "Storage Adapter & Path",
+              "under": "ESXi",
+              "group": "ESXi"
+            },
+            {
+              "book": "part-3",
+              "page": "storage",
+              "heading": "Datastore",
+              "under": "ESXi",
+              "group": "ESXi"
+            },
+            {
+              "book": "part-3",
+              "page": "ms-windows",
+              "heading": "Disk Queue",
+              "group": "Guest OS"
+            },
+            {
+              "book": "part-3",
+              "page": "esxtop",
+              "heading": "Storage",
+              "group": "Command line"
+            }
+          ],
+          "notes": [
+            "windows_disk_queue_architecture_i_o_data_path",
+            "linux_disk_queue_architecture_i_o_data_path",
+            "vmware_esxi_disk_queue_architecture_i_o_data_path"
+          ]
+        },
+        {
+          "title": "How storage performance is managed",
+          "line": "set a storage latency promise per class of service, and score a VM and a datastore against it.",
+          "readFirst": [
+            {
+              "book": "part-1",
+              "page": "service-level-agreement",
+              "heading": "Service Level Agreement"
+            }
+          ],
+          "sections": [
+            {
+              "book": "part-1",
+              "page": "performance--capacity",
+              "heading": "Contention vs Consumption"
+            },
+            {
+              "book": "part-1",
+              "page": "performance-management",
+              "heading": "Disk",
+              "under": "Noisy Neighbor"
+            },
+            {
+              "book": "part-3",
+              "page": "consumer-objects",
+              "heading": "Performance: Guest OS & VM"
+            },
+            {
+              "book": "part-3",
+              "page": "performance",
+              "heading": "Contention vs Consumption"
+            },
+            {
+              "book": "part-3",
+              "page": "performance",
+              "heading": "Cluster Performance (%)"
+            },
+            {
+              "book": "part-3",
+              "page": "performance",
+              "heading": "Service Level Metrics"
+            },
+            {
+              "book": "part-2",
+              "page": "performance",
+              "heading": "Storage Performance"
+            },
+            {
+              "book": "part-2",
+              "page": "performance",
+              "heading": "vSAN Performance"
+            },
+            {
+              "book": "part-2",
+              "page": "proactive-operations",
+              "heading": "Storage Alerts"
+            }
+          ],
+          "notes": []
+        },
+        {
+          "title": "How storage capacity is managed",
+          "line": "size a datastore, and reclaim the space that no VM uses.",
+          "sections": [
+            {
+              "book": "part-1",
+              "page": "capacity-management",
+              "heading": "Reclamation"
+            },
+            {
+              "book": "part-1",
+              "page": "capacity-management",
+              "heading": "TRIM and Unmap"
+            },
+            {
+              "book": "part-3",
+              "page": "capacity",
+              "heading": "Storage"
+            },
+            {
+              "book": "part-2",
+              "page": "capacity",
+              "heading": "Datastore Capacity"
+            },
+            {
+              "book": "part-2",
+              "page": "capacity",
+              "heading": "­vSAN Capacity"
+            }
+          ],
+          "notes": [],
+          "gap": "The cluster’s storage section of the Book is short."
+        },
+        {
+          "title": "When storage goes wrong",
+          "line": "follow a slow VM’s storage problem from the Guest OS down to the device and the datastore.",
+          "sections": [
+            {
+              "book": "part-3",
+              "page": "the-world-of-metrics",
+              "heading": "Collection Interval"
+            },
+            {
+              "book": "part-3",
+              "page": "performance",
+              "heading": "Cluster Performance (%)"
+            }
+          ],
+          "notes": [],
+          "gap": "The Book has no walk-through from a symptom to its cause; it gives the method only."
+        },
+        {
+          "title": "Check yourself",
+          "sections": [],
+          "notes": [],
+          "check": true,
+          "gap": "The Book has no quiz on storage; a practice round follows when it is built."
+        }
+      ]
+    },
+    {
+      "id": "network",
+      "lessons": [
+        {
+          "title": "How network works in a virtual world",
+          "line": "name what is unique about network counters, and how network is observed.",
+          "readFirst": [
+            {
+              "book": "part-3",
+              "page": "the-world-of-metrics",
+              "heading": "Metrics Nuances"
+            },
+            {
+              "book": "part-3",
+              "page": "the-world-of-metrics",
+              "heading": "Metric Mastery"
+            }
+          ],
+          "sections": [
+            {
+              "book": "part-3",
+              "page": "network",
+              "heading": "Architecture"
+            }
+          ],
+          "notes": []
+        },
+        {
+          "title": "How network is measured, at each layer",
+          "line": "read the contention and consumption counters of a VM and a host.",
+          "sections": [
+            {
+              "book": "part-3",
+              "page": "network",
+              "heading": "Overview",
+              "under": "VM",
+              "group": "VM"
+            },
+            {
+              "book": "part-3",
+              "page": "network",
+              "heading": "Contention Metrics",
+              "under": "VM",
+              "group": "VM"
+            },
+            {
+              "book": "part-3",
+              "page": "network",
+              "heading": "Consumption Metrics",
+              "under": "VM",
+              "group": "VM"
+            },
+            {
+              "book": "part-3",
+              "page": "network",
+              "heading": "Contention Metrics",
+              "under": "ESXi",
+              "group": "ESXi"
+            },
+            {
+              "book": "part-3",
+              "page": "network",
+              "heading": "Consumption Metrics",
+              "under": "ESXi",
+              "group": "ESXi"
+            },
+            {
+              "book": "part-3",
+              "page": "esxtop",
+              "heading": "Network",
+              "group": "Command line"
+            }
+          ],
+          "notes": []
+        },
+        {
+          "title": "How network performance is managed",
+          "line": "set a network contention promise per class of service, and score a VM and a cluster against it.",
+          "readFirst": [
+            {
+              "book": "part-1",
+              "page": "service-level-agreement",
+              "heading": "Service Level Agreement"
+            }
+          ],
+          "sections": [
+            {
+              "book": "part-1",
+              "page": "performance--capacity",
+              "heading": "Contention vs Consumption"
+            },
+            {
+              "book": "part-1",
+              "page": "performance-management",
+              "heading": "Network",
+              "under": "Noisy Neighbor"
+            },
+            {
+              "book": "part-3",
+              "page": "consumer-objects",
+              "heading": "Performance: Guest OS & VM"
+            },
+            {
+              "book": "part-3",
+              "page": "performance",
+              "heading": "Contention vs Consumption"
+            },
+            {
+              "book": "part-3",
+              "page": "performance",
+              "heading": "Cluster Performance (%)"
+            },
+            {
+              "book": "part-3",
+              "page": "performance",
+              "heading": "Service Level Metrics"
+            },
+            {
+              "book": "part-2",
+              "page": "performance",
+              "heading": "Network Performance"
+            },
+            {
+              "book": "part-2",
+              "page": "proactive-operations",
+              "heading": "Network Alerts"
+            }
+          ],
+          "notes": []
+        },
+        {
+          "title": "How network capacity is managed",
+          "line": "",
+          "sections": [],
+          "notes": [],
+          "gap": "The Book has no section on network capacity; Part 2 says the nature of the network makes its capacity model largely a non-issue."
+        },
+        {
+          "title": "When network goes wrong",
+          "line": "follow a slow VM’s network problem from the Guest OS down to the host.",
+          "sections": [
+            {
+              "book": "part-3",
+              "page": "the-world-of-metrics",
+              "heading": "Collection Interval"
+            },
+            {
+              "book": "part-3",
+              "page": "performance",
+              "heading": "Cluster Performance (%)"
+            }
+          ],
+          "notes": [],
+          "gap": "The Book has no walk-through from a symptom to its cause; it gives the method only."
+        },
+        {
+          "title": "Check yourself",
+          "sections": [],
+          "notes": [],
+          "check": true,
+          "gap": "The Book has no quiz on network; a practice round follows when it is built."
+        }
+      ]
+    },
+    {
+      "id": "guest-os",
+      "lessons": [
+        {
+          "title": "How Guest OS works",
+          "sections": [
+            {
+              "book": "part-3",
+              "page": "ms-windows",
+              "heading": "Introduction"
+            }
+          ],
+          "notes": [],
+          "gap": "Linux has no text of its own in the Book: only the note on its disk queue covers it."
+        },
+        {
+          "title": "How Guest OS is measured",
+          "sections": [
+            {
+              "book": "part-3",
+              "page": "ms-windows",
+              "heading": "CPU",
+              "group": "CPU"
+            },
+            {
+              "book": "part-3",
+              "page": "cpu",
+              "heading": "Guest OS vs VM",
+              "under": "Architecture",
+              "group": "CPU"
+            },
+            {
+              "book": "part-3",
+              "page": "ms-windows",
+              "heading": "Memory",
+              "group": "Memory"
+            },
+            {
+              "book": "part-3",
+              "page": "memory",
+              "heading": "Guest OS vs VM",
+              "under": "Architecture",
+              "group": "Memory"
+            },
+            {
+              "book": "part-3",
+              "page": "ms-windows",
+              "heading": "Disk Queue",
+              "under": "Storage",
+              "group": "Storage"
+            }
+          ],
+          "notes": [
+            "windows_disk_queue_architecture_i_o_data_path",
+            "linux_disk_queue_architecture_i_o_data_path"
+          ]
+        },
+        {
+          "title": "How Guest OS performance is managed",
+          "sections": [
+            {
+              "book": "part-3",
+              "page": "consumer-objects",
+              "heading": "Performance: Guest OS & VM",
+              "group": "Guest OS"
+            },
+            {
+              "book": "part-2",
+              "page": "performance",
+              "heading": "Guest OS Performance Profiling",
+              "group": "Guest OS"
+            }
+          ],
+          "notes": []
+        },
+        {
+          "title": "How Guest OS capacity is managed",
+          "sections": [
+            {
+              "book": "part-3",
+              "page": "consumer-objects",
+              "heading": "Capacity: Guest OS and VM",
+              "group": "Guest OS"
+            },
+            {
+              "book": "part-3",
+              "page": "consumer-objects",
+              "heading": "Guest OS Sizing",
+              "group": "Guest OS"
+            },
+            {
+              "book": "part-1",
+              "page": "capacity-management",
+              "heading": "VM Footprint | Guest OS Sizing",
+              "group": "Guest OS"
+            },
+            {
+              "book": "part-1",
+              "page": "capacity-management",
+              "heading": "Oversized Guest OS",
+              "group": "Guest OS"
+            }
+          ],
+          "notes": [
+            "vm_cpu_sizing_best_practices"
+          ]
+        },
+        {
+          "title": "How Guest OS is kept available, and how it is configured",
+          "sections": [
+            {
+              "book": "part-1",
+              "page": "configuration-management",
+              "heading": "Review List",
+              "group": "Configuration"
+            }
+          ],
+          "notes": []
+        },
+        {
+          "title": "When Guest OS goes wrong",
+          "sections": [
+            {
+              "book": "part-3",
+              "page": "the-world-of-metrics",
+              "heading": "Collection Interval"
+            },
+            {
+              "book": "part-3",
+              "page": "performance",
+              "heading": "Cluster Performance (%)"
+            }
+          ],
+          "notes": [],
+          "gap": "The Book has no walk-through from a symptom to its cause; it gives the method only."
+        },
+        {
+          "title": "Check yourself",
+          "sections": [],
+          "notes": [],
+          "gap": "The Book has no quiz on this topic. A practice round follows when it is built.",
+          "check": true
+        }
+      ]
+    },
+    {
+      "id": "vm",
+      "lessons": [
+        {
+          "title": "How VM works",
+          "sections": [
+            {
+              "book": "part-4",
+              "page": "sddc-vs-iaas",
+              "heading": "VM, it is not what you think!"
+            },
+            {
+              "book": "part-3",
+              "page": "the-world-of-metrics",
+              "heading": "Virtualization Impact"
+            }
+          ],
+          "notes": []
+        },
+        {
+          "title": "How VM is measured",
+          "sections": [
+            {
+              "book": "part-3",
+              "page": "cpu",
+              "heading": "VM",
+              "group": "CPU"
+            },
+            {
+              "book": "part-3",
+              "page": "cpu",
+              "heading": "State of a VM vCPU",
+              "under": "Architecture",
+              "group": "CPU"
+            },
+            {
+              "book": "part-3",
+              "page": "memory",
+              "heading": "VM",
+              "group": "Memory"
+            },
+            {
+              "book": "part-3",
+              "page": "storage",
+              "heading": "VM Layer",
+              "under": "Architecture",
+              "group": "Storage"
+            },
+            {
+              "book": "part-3",
+              "page": "storage",
+              "heading": "VM",
+              "group": "Storage"
+            },
+            {
+              "book": "part-3",
+              "page": "network",
+              "heading": "VM",
+              "group": "Network"
+            }
+          ],
+          "notes": [
+            "vmware_esxi_memory_architecture"
+          ]
+        },
+        {
+          "title": "How VM performance is managed",
+          "sections": [
+            {
+              "book": "part-3",
+              "page": "consumer-objects",
+              "heading": "Performance: Guest OS & VM",
+              "group": "VM"
+            },
+            {
+              "book": "part-2",
+              "page": "performance",
+              "heading": "VM Performance",
+              "group": "VM"
+            },
+            {
+              "book": "part-2",
+              "page": "performance",
+              "heading": "Heavy Hitters VM",
+              "group": "VM"
+            },
+            {
+              "book": "part-1",
+              "page": "performance-management",
+              "heading": "Noisy Neighbor",
+              "group": "VM"
+            },
+            {
+              "book": "part-3",
+              "page": "consumer-objects",
+              "heading": "Latency Sensitivity",
+              "group": "CPU"
+            }
+          ],
+          "notes": []
+        },
+        {
+          "title": "How VM capacity is managed",
+          "sections": [
+            {
+              "book": "part-3",
+              "page": "consumer-objects",
+              "heading": "Capacity: Guest OS and VM",
+              "group": "VM"
+            },
+            {
+              "book": "part-2",
+              "page": "capacity",
+              "heading": "VM Capacity",
+              "group": "VM"
+            },
+            {
+              "book": "part-2",
+              "page": "capacity",
+              "heading": "Reclamation",
+              "group": "VM"
+            },
+            {
+              "book": "part-2",
+              "page": "capacity",
+              "heading": "Rightsizing",
+              "group": "VM"
+            },
+            {
+              "book": "part-1",
+              "page": "capacity-management",
+              "heading": "Reclamation",
+              "group": "VM"
+            },
+            {
+              "book": "part-1",
+              "page": "capacity-management",
+              "heading": "Rightsizing",
+              "group": "VM"
+            },
+            {
+              "book": "part-3",
+              "page": "consumer-objects",
+              "heading": "VM Footprint",
+              "group": "CPU"
+            }
+          ],
+          "notes": [
+            "vm_cpu_sizing_best_practices",
+            "vmware_vsphere_numa_architecture_and_sizing_guide"
+          ]
+        },
+        {
+          "title": "How VM is kept available, and how it is configured",
+          "sections": [
+            {
+              "book": "part-2",
+              "page": "availability",
+              "heading": "VM Availability",
+              "group": "Availability"
+            },
+            {
+              "book": "part-2",
+              "page": "inventory",
+              "heading": "VM Inventory",
+              "group": "Configuration"
+            },
+            {
+              "book": "part-1",
+              "page": "configuration-management",
+              "heading": "Review List",
+              "group": "Configuration"
+            },
+            {
+              "book": "part-2",
+              "page": "configuration",
+              "heading": "Consumer Dashboards",
+              "group": "Configuration"
+            }
+          ],
+          "notes": []
+        },
+        {
+          "title": "When VM goes wrong",
+          "sections": [
+            {
+              "book": "part-3",
+              "page": "the-world-of-metrics",
+              "heading": "Collection Interval"
+            },
+            {
+              "book": "part-3",
+              "page": "performance",
+              "heading": "Cluster Performance (%)"
+            }
+          ],
+          "notes": [],
+          "gap": "The Book has no walk-through from a symptom to its cause; it gives the method only."
+        },
+        {
+          "title": "Check yourself",
+          "sections": [
+            {
+              "book": "part-3",
+              "page": "cpu",
+              "heading": "Quiz!",
+              "under": "VM"
+            },
+            {
+              "book": "part-3",
+              "page": "memory",
+              "heading": "Quiz!",
+              "under": "VM"
+            }
+          ],
+          "notes": [],
+          "check": true
+        }
+      ]
+    },
+    {
+      "id": "esxi",
+      "lessons": [
+        {
+          "title": "How ESXi works",
+          "sections": [
+            {
+              "book": "part-3",
+              "page": "cpu",
+              "heading": "ESXi ≠ VM + Kernel",
+              "under": "Architecture"
+            },
+            {
+              "book": "part-3",
+              "page": "storage",
+              "heading": "ESXi Layer",
+              "under": "Architecture"
+            }
+          ],
+          "notes": [],
+          "gap": "The topic has no section of its own; it opens with the sections of CPU and storage that name ESXi."
+        },
+        {
+          "title": "How ESXi is measured",
+          "sections": [
+            {
+              "book": "part-3",
+              "page": "cpu",
+              "heading": "ESXi",
+              "group": "CPU"
+            },
+            {
+              "book": "part-3",
+              "page": "cpu",
+              "heading": "ESXi ≠ VM + Kernel",
+              "under": "Architecture",
+              "group": "CPU"
+            },
+            {
+              "book": "part-3",
+              "page": "esxtop",
+              "heading": "CPU",
+              "group": "CPU"
+            },
+            {
+              "book": "part-3",
+              "page": "memory",
+              "heading": "ESXi",
+              "group": "Memory"
+            },
+            {
+              "book": "part-3",
+              "page": "esxtop",
+              "heading": "Memory",
+              "group": "Memory"
+            },
+            {
+              "book": "part-3",
+              "page": "storage",
+              "heading": "ESXi Layer",
+              "under": "Architecture",
+              "group": "Storage"
+            },
+            {
+              "book": "part-3",
+              "page": "storage",
+              "heading": "ESXi",
+              "group": "Storage"
+            },
+            {
+              "book": "part-3",
+              "page": "esxtop",
+              "heading": "Storage",
+              "group": "Storage"
+            },
+            {
+              "book": "part-3",
+              "page": "network",
+              "heading": "ESXi",
+              "group": "Network"
+            },
+            {
+              "book": "part-3",
+              "page": "esxtop",
+              "heading": "Network",
+              "group": "Network"
+            }
+          ],
+          "notes": [
+            "esxi_memory_reclamation_manual",
+            "vmware_esxi_disk_queue_architecture_i_o_data_path"
+          ]
+        },
+        {
+          "title": "How ESXi performance is managed",
+          "sections": [
+            {
+              "book": "part-2",
+              "page": "performance",
+              "heading": "ESXi Analysis",
+              "under": "Compute Performance",
+              "group": "ESXi"
+            }
+          ],
+          "notes": []
+        },
+        {
+          "title": "How ESXi capacity is managed",
+          "sections": [
+            {
+              "book": "part-3",
+              "page": "capacity",
+              "heading": "Hypervisor",
+              "group": "ESXi"
+            },
+            {
+              "book": "part-2",
+              "page": "capacity",
+              "heading": "ESXi Analysis",
+              "under": "Compute Capacity",
+              "group": "ESXi"
+            }
+          ],
+          "notes": []
+        },
+        {
+          "title": "How ESXi is kept available, and how it is configured",
+          "sections": [
+            {
+              "book": "part-3",
+              "page": "other-metrics",
+              "heading": "Availability",
+              "group": "Availability"
+            },
+            {
+              "book": "part-2",
+              "page": "configuration",
+              "heading": "ESXi Configuration",
+              "group": "Configuration"
+            },
+            {
+              "book": "part-2",
+              "page": "inventory",
+              "heading": "vSphere Inventory",
+              "group": "Configuration"
+            },
+            {
+              "book": "part-1",
+              "page": "configuration-management",
+              "heading": "Review List",
+              "group": "Configuration"
+            }
+          ],
+          "notes": []
+        },
+        {
+          "title": "When ESXi goes wrong",
+          "sections": [
+            {
+              "book": "part-3",
+              "page": "the-world-of-metrics",
+              "heading": "Collection Interval"
+            },
+            {
+              "book": "part-3",
+              "page": "performance",
+              "heading": "Cluster Performance (%)"
+            }
+          ],
+          "notes": [],
+          "gap": "The Book has no walk-through from a symptom to its cause; it gives the method only."
+        },
+        {
+          "title": "Check yourself",
+          "sections": [],
+          "notes": [],
+          "gap": "The Book has no quiz on this topic. A practice round follows when it is built.",
+          "check": true
+        }
+      ]
+    },
+    {
+      "id": "cluster",
+      "lessons": [
+        {
+          "title": "How Cluster works",
+          "sections": [
+            {
+              "book": "part-3",
+              "page": "provider-objects",
+              "heading": "vSphere Cluster"
+            },
+            {
+              "book": "part-3",
+              "page": "provider-objects",
+              "heading": "Imbalance"
+            },
+            {
+              "book": "part-3",
+              "page": "provider-objects",
+              "heading": "Inter-Host Imbalance"
+            }
+          ],
+          "notes": []
+        },
+        {
+          "title": "How Cluster is measured",
+          "sections": [
+            {
+              "book": "part-3",
+              "page": "performance",
+              "heading": "Contention vs Consumption",
+              "group": "Counters"
+            },
+            {
+              "book": "part-3",
+              "page": "performance",
+              "heading": "Cluster Performance (%)",
+              "group": "Counters"
+            },
+            {
+              "book": "part-3",
+              "page": "performance",
+              "heading": "Service Level Metrics",
+              "group": "Counters"
+            },
+            {
+              "book": "part-3",
+              "page": "other-metrics",
+              "heading": "Cluster Consumption (%)",
+              "group": "Counters"
+            },
+            {
+              "book": "part-3",
+              "page": "other-metrics",
+              "heading": "Cluster Risk (%)",
+              "group": "Counters"
+            }
+          ],
+          "notes": []
+        },
+        {
+          "title": "How Cluster performance is managed",
+          "sections": [
+            {
+              "book": "part-2",
+              "page": "performance",
+              "heading": "IaaS Performance Profiling",
+              "group": "Cluster"
+            },
+            {
+              "book": "part-3",
+              "page": "performance",
+              "heading": "Contention vs Consumption",
+              "group": "Memory"
+            }
+          ],
+          "notes": []
+        },
+        {
+          "title": "How Cluster capacity is managed",
+          "sections": [
+            {
+              "book": "part-3",
+              "page": "capacity",
+              "heading": "Key Metrics",
+              "group": "Cluster"
+            },
+            {
+              "book": "part-3",
+              "page": "capacity",
+              "heading": "Implementation",
+              "group": "Cluster"
+            },
+            {
+              "book": "part-3",
+              "page": "capacity",
+              "heading": "Cluster Capacity",
+              "group": "Cluster"
+            },
+            {
+              "book": "part-2",
+              "page": "capacity",
+              "heading": "Compute Capacity",
+              "group": "Cluster"
+            },
+            {
+              "book": "part-1",
+              "page": "capacity-management",
+              "heading": "Capacity Model",
+              "group": "Cluster"
+            },
+            {
+              "book": "part-3",
+              "page": "capacity",
+              "heading": "CPU",
+              "group": "CPU"
+            },
+            {
+              "book": "part-3",
+              "page": "capacity",
+              "heading": "Memory",
+              "group": "Memory"
+            },
+            {
+              "book": "part-3",
+              "page": "capacity",
+              "heading": "Storage",
+              "group": "Storage"
+            }
+          ],
+          "notes": [
+            "vcf_operations_9_1_1_capacity_engine_technical_manual"
+          ]
+        },
+        {
+          "title": "How Cluster is kept available, and how it is configured",
+          "sections": [
+            {
+              "book": "part-2",
+              "page": "availability",
+              "heading": "vSphere Availability",
+              "group": "Availability"
+            },
+            {
+              "book": "part-3",
+              "page": "other-metrics",
+              "heading": "Availability",
+              "group": "Availability"
+            },
+            {
+              "book": "part-2",
+              "page": "configuration",
+              "heading": "Cluster Configuration",
+              "group": "Configuration"
+            },
+            {
+              "book": "part-1",
+              "page": "configuration-management",
+              "heading": "Review List",
+              "group": "Configuration"
+            }
+          ],
+          "notes": []
+        },
+        {
+          "title": "When Cluster goes wrong",
+          "sections": [
+            {
+              "book": "part-3",
+              "page": "the-world-of-metrics",
+              "heading": "Collection Interval"
+            },
+            {
+              "book": "part-3",
+              "page": "performance",
+              "heading": "Cluster Performance (%)"
+            }
+          ],
+          "notes": [],
+          "gap": "The Book has no walk-through from a symptom to its cause; it gives the method only."
+        },
+        {
+          "title": "Check yourself",
+          "sections": [],
+          "notes": [],
+          "gap": "The Book has no quiz on this topic. A practice round follows when it is built.",
+          "check": true
+        }
+      ]
+    },
+    {
+      "id": "datastore",
+      "lessons": [
+        {
+          "title": "How Datastore works",
+          "sections": [
+            {
+              "book": "part-3",
+              "page": "storage",
+              "heading": "Datastore Layer",
+              "under": "Architecture"
+            }
+          ],
+          "notes": []
+        },
+        {
+          "title": "How Datastore is measured",
+          "sections": [
+            {
+              "book": "part-3",
+              "page": "storage",
+              "heading": "Datastore Layer",
+              "under": "Architecture",
+              "group": "Storage"
+            },
+            {
+              "book": "part-3",
+              "page": "storage",
+              "heading": "Datastore",
+              "under": "ESXi",
+              "group": "Storage"
+            }
+          ],
+          "notes": []
+        },
+        {
+          "title": "How Datastore performance is managed",
+          "sections": [
+            {
+              "book": "part-2",
+              "page": "performance",
+              "heading": "Storage Performance",
+              "group": "Datastore"
+            },
+            {
+              "book": "part-2",
+              "page": "performance",
+              "heading": "vSAN Performance",
+              "group": "Datastore"
+            }
+          ],
+          "notes": []
+        },
+        {
+          "title": "How Datastore capacity is managed",
+          "sections": [
+            {
+              "book": "part-2",
+              "page": "capacity",
+              "heading": "Datastore Capacity",
+              "group": "Datastore"
+            },
+            {
+              "book": "part-2",
+              "page": "capacity",
+              "heading": "­vSAN Capacity",
+              "group": "Datastore"
+            }
+          ],
+          "notes": []
+        },
+        {
+          "title": "How Datastore is kept available, and how it is configured",
+          "sections": [
+            {
+              "book": "part-2",
+              "page": "configuration",
+              "heading": "Storage Configuration",
+              "group": "Configuration"
+            },
+            {
+              "book": "part-1",
+              "page": "configuration-management",
+              "heading": "Review List",
+              "group": "Configuration"
+            }
+          ],
+          "notes": [],
+          "gap": "The Book has no section on datastore availability."
+        },
+        {
+          "title": "When Datastore goes wrong",
+          "sections": [
+            {
+              "book": "part-3",
+              "page": "the-world-of-metrics",
+              "heading": "Collection Interval"
+            },
+            {
+              "book": "part-3",
+              "page": "performance",
+              "heading": "Cluster Performance (%)"
+            }
+          ],
+          "notes": [],
+          "gap": "The Book has no walk-through from a symptom to its cause; it gives the method only."
+        },
+        {
+          "title": "Check yourself",
+          "sections": [],
+          "notes": [],
+          "gap": "The Book has no quiz on this topic. A practice round follows when it is built.",
+          "check": true
+        }
+      ]
+    },
+    {
+      "id": "performance",
+      "lessons": [
+        {
+          "title": "What performance is",
+          "sections": [
+            {
+              "book": "part-1",
+              "page": "performance--capacity",
+              "heading": "Performance | Capacity"
+            },
+            {
+              "book": "part-1",
+              "page": "performance-management",
+              "heading": "A Day in the Life of a Cloud Admin"
+            },
+            {
+              "book": "part-1",
+              "page": "performance-management",
+              "heading": "The 3 Realms"
+            },
+            {
+              "book": "part-1",
+              "page": "performance-management",
+              "heading": "Key Performance Indicator"
+            },
+            {
+              "book": "part-1",
+              "page": "performance-management",
+              "heading": "Baseline Profiling"
+            },
+            {
+              "book": "part-2",
+              "page": "performance",
+              "heading": "Overall Design"
+            },
+            {
+              "book": "part-1",
+              "page": "sp5-framework-pillars",
+              "heading": "Performance",
+              "under": "SP5 Framework: Pillars"
+            }
+          ],
+          "notes": []
+        },
+        {
+          "title": "Performance, one object at a time",
+          "sections": [
+            {
+              "book": "part-3",
+              "page": "consumer-objects",
+              "heading": "Performance: Guest OS & VM",
+              "group": "Guest OS"
+            },
+            {
+              "book": "part-2",
+              "page": "performance",
+              "heading": "Guest OS Performance Profiling",
+              "group": "Guest OS"
+            },
+            {
+              "book": "part-2",
+              "page": "performance",
+              "heading": "VM Performance",
+              "group": "VM"
+            },
+            {
+              "book": "part-2",
+              "page": "performance",
+              "heading": "Heavy Hitters VM",
+              "group": "VM"
+            },
+            {
+              "book": "part-1",
+              "page": "performance-management",
+              "heading": "Noisy Neighbor",
+              "group": "VM"
+            },
+            {
+              "book": "part-2",
+              "page": "performance",
+              "heading": "ESXi Analysis",
+              "under": "Compute Performance",
+              "group": "ESXi"
+            },
+            {
+              "book": "part-3",
+              "page": "performance",
+              "heading": "Contention vs Consumption",
+              "group": "Cluster"
+            },
+            {
+              "book": "part-3",
+              "page": "performance",
+              "heading": "Cluster Performance (%)",
+              "group": "Cluster"
+            },
+            {
+              "book": "part-3",
+              "page": "performance",
+              "heading": "Service Level Metrics",
+              "group": "Cluster"
+            },
+            {
+              "book": "part-3",
+              "page": "other-metrics",
+              "heading": "Cluster Consumption (%)",
+              "group": "Cluster"
+            },
+            {
+              "book": "part-3",
+              "page": "other-metrics",
+              "heading": "Cluster Risk (%)",
+              "group": "Cluster"
+            },
+            {
+              "book": "part-2",
+              "page": "performance",
+              "heading": "IaaS Performance Profiling",
+              "group": "Cluster"
+            },
+            {
+              "book": "part-2",
+              "page": "performance",
+              "heading": "Storage Performance",
+              "group": "Datastore"
+            },
+            {
+              "book": "part-2",
+              "page": "performance",
+              "heading": "vSAN Performance",
+              "group": "Datastore"
+            }
+          ],
+          "notes": []
+        },
+        {
+          "title": "Performance, one resource at a time",
+          "sections": [
+            {
+              "book": "part-1",
+              "page": "performance-management",
+              "heading": "CPU",
+              "under": "Noisy Neighbor",
+              "group": "CPU"
+            },
+            {
+              "book": "part-2",
+              "page": "proactive-operations",
+              "heading": "CPU Alerts",
+              "group": "CPU"
+            },
+            {
+              "book": "part-1",
+              "page": "performance-management",
+              "heading": "Memory",
+              "under": "Noisy Neighbor",
+              "group": "Memory"
+            },
+            {
+              "book": "part-2",
+              "page": "proactive-operations",
+              "heading": "Memory Alerts",
+              "group": "Memory"
+            },
+            {
+              "book": "part-1",
+              "page": "performance-management",
+              "heading": "Disk",
+              "under": "Noisy Neighbor",
+              "group": "Storage"
+            },
+            {
+              "book": "part-2",
+              "page": "proactive-operations",
+              "heading": "Storage Alerts",
+              "group": "Storage"
+            },
+            {
+              "book": "part-2",
+              "page": "performance",
+              "heading": "Network Performance",
+              "group": "Network"
+            },
+            {
+              "book": "part-1",
+              "page": "performance-management",
+              "heading": "Network",
+              "under": "Noisy Neighbor",
+              "group": "Network"
+            },
+            {
+              "book": "part-2",
+              "page": "proactive-operations",
+              "heading": "Network Alerts",
+              "group": "Network"
+            },
+            {
+              "book": "part-3",
+              "page": "consumer-objects",
+              "heading": "Latency Sensitivity",
+              "group": "VM · CPU"
+            },
+            {
+              "book": "part-3",
+              "page": "performance",
+              "heading": "Contention vs Consumption",
+              "group": "Cluster · Memory"
+            }
+          ],
+          "notes": []
+        },
+        {
+          "title": "When performance goes wrong",
+          "sections": [
+            {
+              "book": "part-3",
+              "page": "the-world-of-metrics",
+              "heading": "Collection Interval"
+            },
+            {
+              "book": "part-3",
+              "page": "performance",
+              "heading": "Cluster Performance (%)"
+            }
+          ],
+          "notes": [],
+          "gap": "The Book has no walk-through from a symptom to its cause; it gives the method only."
+        },
+        {
+          "title": "Check yourself",
+          "sections": [],
+          "notes": [],
+          "gap": "A practice round follows when it is built.",
+          "check": true
+        }
+      ]
+    },
+    {
+      "id": "capacity",
+      "lessons": [
+        {
+          "title": "What capacity is",
+          "sections": [
+            {
+              "book": "part-1",
+              "page": "performance--capacity",
+              "heading": "Performance | Capacity"
+            },
+            {
+              "book": "part-1",
+              "page": "capacity-management",
+              "heading": "Overview"
+            },
+            {
+              "book": "part-1",
+              "page": "capacity-management",
+              "heading": "Capacity Model"
+            },
+            {
+              "book": "part-1",
+              "page": "capacity-management",
+              "heading": "Migration"
+            },
+            {
+              "book": "part-2",
+              "page": "capacity",
+              "heading": "Overall Design"
+            },
+            {
+              "book": "part-1",
+              "page": "sp5-framework-pillars",
+              "heading": "Capacity",
+              "under": "SP5 Framework: Pillars"
+            }
+          ],
+          "notes": [
+            "vcf_operations_9_1_1_capacity_engine_technical_manual"
+          ]
+        },
+        {
+          "title": "Capacity, one object at a time",
+          "sections": [
+            {
+              "book": "part-3",
+              "page": "consumer-objects",
+              "heading": "Capacity: Guest OS and VM",
+              "group": "Guest OS"
+            },
+            {
+              "book": "part-3",
+              "page": "consumer-objects",
+              "heading": "Guest OS Sizing",
+              "group": "Guest OS"
+            },
+            {
+              "book": "part-1",
+              "page": "capacity-management",
+              "heading": "VM Footprint | Guest OS Sizing",
+              "group": "Guest OS"
+            },
+            {
+              "book": "part-1",
+              "page": "capacity-management",
+              "heading": "Oversized Guest OS",
+              "group": "Guest OS"
+            },
+            {
+              "book": "part-2",
+              "page": "capacity",
+              "heading": "VM Capacity",
+              "group": "VM"
+            },
+            {
+              "book": "part-2",
+              "page": "capacity",
+              "heading": "Reclamation",
+              "group": "VM"
+            },
+            {
+              "book": "part-2",
+              "page": "capacity",
+              "heading": "Rightsizing",
+              "group": "VM"
+            },
+            {
+              "book": "part-1",
+              "page": "capacity-management",
+              "heading": "Reclamation",
+              "group": "VM"
+            },
+            {
+              "book": "part-1",
+              "page": "capacity-management",
+              "heading": "Rightsizing",
+              "group": "VM"
+            },
+            {
+              "book": "part-3",
+              "page": "capacity",
+              "heading": "Hypervisor",
+              "group": "ESXi"
+            },
+            {
+              "book": "part-2",
+              "page": "capacity",
+              "heading": "ESXi Analysis",
+              "under": "Compute Capacity",
+              "group": "ESXi"
+            },
+            {
+              "book": "part-3",
+              "page": "capacity",
+              "heading": "Key Metrics",
+              "group": "Cluster"
+            },
+            {
+              "book": "part-3",
+              "page": "capacity",
+              "heading": "Implementation",
+              "group": "Cluster"
+            },
+            {
+              "book": "part-3",
+              "page": "capacity",
+              "heading": "Cluster Capacity",
+              "group": "Cluster"
+            },
+            {
+              "book": "part-2",
+              "page": "capacity",
+              "heading": "Compute Capacity",
+              "group": "Cluster"
+            },
+            {
+              "book": "part-1",
+              "page": "capacity-management",
+              "heading": "Capacity Model",
+              "group": "Cluster"
+            },
+            {
+              "book": "part-2",
+              "page": "capacity",
+              "heading": "Datastore Capacity",
+              "group": "Datastore"
+            },
+            {
+              "book": "part-2",
+              "page": "capacity",
+              "heading": "­vSAN Capacity",
+              "group": "Datastore"
+            }
+          ],
+          "notes": [
+            "vcf_operations_9_1_1_capacity_engine_technical_manual"
+          ]
+        },
+        {
+          "title": "Capacity, one resource at a time",
+          "sections": [
+            {
+              "book": "part-3",
+              "page": "consumer-objects",
+              "heading": "Guest OS Sizing",
+              "group": "Guest OS · CPU"
+            },
+            {
+              "book": "part-3",
+              "page": "consumer-objects",
+              "heading": "VM Footprint",
+              "group": "VM · CPU"
+            },
+            {
+              "book": "part-3",
+              "page": "capacity",
+              "heading": "CPU",
+              "group": "Cluster · CPU"
+            },
+            {
+              "book": "part-3",
+              "page": "capacity",
+              "heading": "Memory",
+              "group": "Cluster · Memory"
+            },
+            {
+              "book": "part-3",
+              "page": "capacity",
+              "heading": "Storage",
+              "group": "Cluster · Storage"
+            }
+          ],
+          "notes": [
+            "vm_cpu_sizing_best_practices",
+            "vmware_vsphere_numa_architecture_and_sizing_guide"
+          ],
+          "gap": "The Book has no section on network capacity; Part 2 says the nature of the network makes its capacity model largely a non-issue."
+        },
+        {
+          "title": "When capacity goes wrong",
+          "sections": [
+            {
+              "book": "part-3",
+              "page": "the-world-of-metrics",
+              "heading": "Collection Interval"
+            },
+            {
+              "book": "part-3",
+              "page": "performance",
+              "heading": "Cluster Performance (%)"
+            }
+          ],
+          "notes": [],
+          "gap": "The Book has no walk-through from a symptom to its cause; it gives the method only."
+        },
+        {
+          "title": "Check yourself",
+          "sections": [],
+          "notes": [],
+          "gap": "A practice round follows when it is built.",
+          "check": true
+        }
+      ]
+    },
+    {
+      "id": "availability",
+      "lessons": [
+        {
+          "title": "What availability is",
+          "sections": [
+            {
+              "book": "part-2",
+              "page": "availability",
+              "heading": "Availability"
+            },
+            {
+              "book": "part-3",
+              "page": "other-metrics",
+              "heading": "Availability"
+            },
+            {
+              "book": "part-1",
+              "page": "sp5-framework-pillars",
+              "heading": "Availability",
+              "under": "SP5 Framework: Pillars"
+            }
+          ],
+          "notes": []
+        },
+        {
+          "title": "Availability, one object at a time",
+          "sections": [
+            {
+              "book": "part-2",
+              "page": "availability",
+              "heading": "VM Availability",
+              "group": "VM"
+            },
+            {
+              "book": "part-3",
+              "page": "other-metrics",
+              "heading": "Availability",
+              "group": "ESXi"
+            },
+            {
+              "book": "part-2",
+              "page": "availability",
+              "heading": "vSphere Availability",
+              "group": "Cluster"
+            }
+          ],
+          "notes": [],
+          "gap": "The Book has no section on network or datastore availability."
+        },
+        {
+          "title": "When availability goes wrong",
+          "sections": [
+            {
+              "book": "part-3",
+              "page": "the-world-of-metrics",
+              "heading": "Collection Interval"
+            },
+            {
+              "book": "part-3",
+              "page": "performance",
+              "heading": "Cluster Performance (%)"
+            }
+          ],
+          "notes": [],
+          "gap": "The Book has no walk-through from a symptom to its cause; it gives the method only."
+        },
+        {
+          "title": "Check yourself",
+          "sections": [],
+          "notes": [],
+          "gap": "A practice round follows when it is built.",
+          "check": true
+        }
+      ]
+    },
+    {
+      "id": "configuration",
+      "lessons": [
+        {
+          "title": "What configuration is",
+          "sections": [
+            {
+              "book": "part-1",
+              "page": "configuration-management",
+              "heading": "Approach"
+            },
+            {
+              "book": "part-1",
+              "page": "configuration-management",
+              "heading": "Review List"
+            },
+            {
+              "book": "part-2",
+              "page": "configuration",
+              "heading": "Overall Design"
+            },
+            {
+              "book": "part-2",
+              "page": "configuration",
+              "heading": "Consumer Dashboards"
+            },
+            {
+              "book": "part-2",
+              "page": "inventory",
+              "heading": "Overall Design"
+            }
+          ],
+          "notes": []
+        },
+        {
+          "title": "Configuration, one object at a time",
+          "sections": [
+            {
+              "book": "part-1",
+              "page": "configuration-management",
+              "heading": "Review List",
+              "group": "Guest OS"
+            },
+            {
+              "book": "part-2",
+              "page": "inventory",
+              "heading": "VM Inventory",
+              "group": "VM"
+            },
+            {
+              "book": "part-2",
+              "page": "configuration",
+              "heading": "Consumer Dashboards",
+              "group": "VM"
+            },
+            {
+              "book": "part-2",
+              "page": "configuration",
+              "heading": "ESXi Configuration",
+              "group": "ESXi"
+            },
+            {
+              "book": "part-2",
+              "page": "inventory",
+              "heading": "vSphere Inventory",
+              "group": "ESXi"
+            },
+            {
+              "book": "part-2",
+              "page": "configuration",
+              "heading": "Cluster Configuration",
+              "group": "Cluster"
+            },
+            {
+              "book": "part-2",
+              "page": "configuration",
+              "heading": "Storage Configuration",
+              "group": "Datastore"
+            }
+          ],
+          "notes": []
+        },
+        {
+          "title": "Configuration, one resource at a time",
+          "sections": [
+            {
+              "book": "part-2",
+              "page": "configuration",
+              "heading": "Network Configuration",
+              "group": "Network"
+            },
+            {
+              "book": "part-1",
+              "page": "configuration-management",
+              "heading": "Review List",
+              "group": "Network"
+            }
+          ],
+          "notes": []
+        },
+        {
+          "title": "When configuration goes wrong",
+          "sections": [
+            {
+              "book": "part-3",
+              "page": "the-world-of-metrics",
+              "heading": "Collection Interval"
+            },
+            {
+              "book": "part-3",
+              "page": "performance",
+              "heading": "Cluster Performance (%)"
+            }
+          ],
+          "notes": [],
+          "gap": "The Book has no walk-through from a symptom to its cause; it gives the method only."
+        },
+        {
+          "title": "Check yourself",
+          "sections": [],
+          "notes": [],
+          "gap": "A practice round follows when it is built.",
+          "check": true
+        }
+      ]
+    }
+  ],
+  "points": [
+    {
+      "topics": [
+        "guest-os",
+        "cpu"
+      ],
+      "sections": [
+        {
+          "book": "part-3",
+          "page": "ms-windows",
+          "heading": "CPU"
+        },
+        {
+          "book": "part-3",
+          "page": "cpu",
+          "heading": "Guest OS vs VM",
+          "under": "Architecture"
+        }
+      ]
+    },
+    {
+      "topics": [
+        "vm",
+        "cpu"
+      ],
+      "sections": [
+        {
+          "book": "part-3",
+          "page": "cpu",
+          "heading": "VM"
+        },
+        {
+          "book": "part-3",
+          "page": "cpu",
+          "heading": "State of a VM vCPU",
+          "under": "Architecture"
+        }
+      ]
+    },
+    {
+      "topics": [
+        "esxi",
+        "cpu"
+      ],
+      "sections": [
+        {
+          "book": "part-3",
+          "page": "cpu",
+          "heading": "ESXi"
+        },
+        {
+          "book": "part-3",
+          "page": "cpu",
+          "heading": "ESXi ≠ VM + Kernel",
+          "under": "Architecture"
+        },
+        {
+          "book": "part-3",
+          "page": "esxtop",
+          "heading": "CPU"
+        }
+      ]
+    },
+    {
+      "topics": [
+        "cpu",
+        "performance"
+      ],
+      "sections": [
+        {
+          "book": "part-1",
+          "page": "performance-management",
+          "heading": "CPU",
+          "under": "Noisy Neighbor"
+        },
+        {
+          "book": "part-2",
+          "page": "proactive-operations",
+          "heading": "CPU Alerts"
+        }
+      ]
+    },
+    {
+      "topics": [
+        "guest-os",
+        "cpu",
+        "capacity"
+      ],
+      "sections": [
+        {
+          "book": "part-3",
+          "page": "consumer-objects",
+          "heading": "CPU Sizing",
+          "under": "Guest OS Sizing"
+        }
+      ],
+      "notes": [
+        "vm_cpu_sizing_best_practices"
+      ]
+    },
+    {
+      "topics": [
+        "vm",
+        "cpu",
+        "capacity"
+      ],
+      "sections": [
+        {
+          "book": "part-3",
+          "page": "consumer-objects",
+          "heading": "CPU Sizing",
+          "under": "VM Footprint"
+        }
+      ],
+      "notes": [
+        "vm_cpu_sizing_best_practices",
+        "vmware_vsphere_numa_architecture_and_sizing_guide"
+      ]
+    },
+    {
+      "topics": [
+        "cluster",
+        "cpu",
+        "capacity"
+      ],
+      "sections": [
+        {
+          "book": "part-3",
+          "page": "capacity",
+          "heading": "CPU"
+        }
+      ]
+    },
+    {
+      "topics": [
+        "vm",
+        "cpu",
+        "performance"
+      ],
+      "sections": [
+        {
+          "book": "part-3",
+          "page": "consumer-objects",
+          "heading": "Latency Sensitivity"
+        }
+      ]
+    },
+    {
+      "topics": [
+        "guest-os",
+        "memory"
+      ],
+      "sections": [
+        {
+          "book": "part-3",
+          "page": "ms-windows",
+          "heading": "Memory"
+        },
+        {
+          "book": "part-3",
+          "page": "memory",
+          "heading": "Guest OS vs VM",
+          "under": "Architecture"
+        }
+      ]
+    },
+    {
+      "topics": [
+        "guest-os",
+        "storage"
+      ],
+      "sections": [
+        {
+          "book": "part-3",
+          "page": "ms-windows",
+          "heading": "Disk Queue",
+          "under": "Storage"
+        }
+      ],
+      "notes": [
+        "windows_disk_queue_architecture_i_o_data_path",
+        "linux_disk_queue_architecture_i_o_data_path"
+      ]
+    },
+    {
+      "topics": [
+        "guest-os",
+        "performance"
+      ],
+      "sections": [
+        {
+          "book": "part-3",
+          "page": "consumer-objects",
+          "heading": "Performance: Guest OS & VM"
+        },
+        {
+          "book": "part-2",
+          "page": "performance",
+          "heading": "Guest OS Performance Profiling"
+        }
+      ]
+    },
+    {
+      "topics": [
+        "guest-os",
+        "capacity"
+      ],
+      "sections": [
+        {
+          "book": "part-3",
+          "page": "consumer-objects",
+          "heading": "Capacity: Guest OS and VM"
+        },
+        {
+          "book": "part-3",
+          "page": "consumer-objects",
+          "heading": "Guest OS Sizing"
+        },
+        {
+          "book": "part-1",
+          "page": "capacity-management",
+          "heading": "VM Footprint | Guest OS Sizing"
+        },
+        {
+          "book": "part-1",
+          "page": "capacity-management",
+          "heading": "Oversized Guest OS"
+        }
+      ]
+    },
+    {
+      "topics": [
+        "guest-os",
+        "configuration"
+      ],
+      "sections": [
+        {
+          "book": "part-1",
+          "page": "configuration-management",
+          "heading": "Review List"
+        }
+      ]
+    },
+    {
+      "topics": [
+        "vm",
+        "memory"
+      ],
+      "sections": [
+        {
+          "book": "part-3",
+          "page": "memory",
+          "heading": "VM"
+        }
+      ],
+      "notes": [
+        "vmware_esxi_memory_architecture"
+      ]
+    },
+    {
+      "topics": [
+        "vm",
+        "storage"
+      ],
+      "sections": [
+        {
+          "book": "part-3",
+          "page": "storage",
+          "heading": "VM Layer",
+          "under": "Architecture"
+        },
+        {
+          "book": "part-3",
+          "page": "storage",
+          "heading": "VM"
+        }
+      ]
+    },
+    {
+      "topics": [
+        "vm",
+        "network"
+      ],
+      "sections": [
+        {
+          "book": "part-3",
+          "page": "network",
+          "heading": "VM"
+        }
+      ]
+    },
+    {
+      "topics": [
+        "vm",
+        "performance"
+      ],
+      "sections": [
+        {
+          "book": "part-3",
+          "page": "consumer-objects",
+          "heading": "Performance: Guest OS & VM"
+        },
+        {
+          "book": "part-2",
+          "page": "performance",
+          "heading": "VM Performance"
+        },
+        {
+          "book": "part-2",
+          "page": "performance",
+          "heading": "Heavy Hitters VM"
+        },
+        {
+          "book": "part-1",
+          "page": "performance-management",
+          "heading": "Noisy Neighbor"
+        }
+      ]
+    },
+    {
+      "topics": [
+        "vm",
+        "capacity"
+      ],
+      "sections": [
+        {
+          "book": "part-3",
+          "page": "consumer-objects",
+          "heading": "Capacity: Guest OS and VM"
+        },
+        {
+          "book": "part-2",
+          "page": "capacity",
+          "heading": "VM Capacity"
+        },
+        {
+          "book": "part-2",
+          "page": "capacity",
+          "heading": "Reclamation"
+        },
+        {
+          "book": "part-2",
+          "page": "capacity",
+          "heading": "Rightsizing"
+        },
+        {
+          "book": "part-1",
+          "page": "capacity-management",
+          "heading": "Reclamation"
+        },
+        {
+          "book": "part-1",
+          "page": "capacity-management",
+          "heading": "Rightsizing"
+        }
+      ]
+    },
+    {
+      "topics": [
+        "vm",
+        "availability"
+      ],
+      "sections": [
+        {
+          "book": "part-2",
+          "page": "availability",
+          "heading": "VM Availability"
+        }
+      ]
+    },
+    {
+      "topics": [
+        "vm",
+        "configuration"
+      ],
+      "sections": [
+        {
+          "book": "part-2",
+          "page": "inventory",
+          "heading": "VM Inventory"
+        },
+        {
+          "book": "part-1",
+          "page": "configuration-management",
+          "heading": "Review List"
+        },
+        {
+          "book": "part-2",
+          "page": "configuration",
+          "heading": "Consumer Dashboards"
+        }
+      ]
+    },
+    {
+      "topics": [
+        "esxi",
+        "memory"
+      ],
+      "sections": [
+        {
+          "book": "part-3",
+          "page": "memory",
+          "heading": "ESXi"
+        },
+        {
+          "book": "part-3",
+          "page": "esxtop",
+          "heading": "Memory"
+        }
+      ],
+      "notes": [
+        "esxi_memory_reclamation_manual"
+      ]
+    },
+    {
+      "topics": [
+        "esxi",
+        "storage"
+      ],
+      "sections": [
+        {
+          "book": "part-3",
+          "page": "storage",
+          "heading": "ESXi Layer",
+          "under": "Architecture"
+        },
+        {
+          "book": "part-3",
+          "page": "storage",
+          "heading": "ESXi"
+        },
+        {
+          "book": "part-3",
+          "page": "esxtop",
+          "heading": "Storage"
+        }
+      ],
+      "notes": [
+        "vmware_esxi_disk_queue_architecture_i_o_data_path"
+      ]
+    },
+    {
+      "topics": [
+        "esxi",
+        "network"
+      ],
+      "sections": [
+        {
+          "book": "part-3",
+          "page": "network",
+          "heading": "ESXi"
+        },
+        {
+          "book": "part-3",
+          "page": "esxtop",
+          "heading": "Network"
+        }
+      ]
+    },
+    {
+      "topics": [
+        "esxi",
+        "performance"
+      ],
+      "sections": [
+        {
+          "book": "part-2",
+          "page": "performance",
+          "heading": "ESXi Analysis",
+          "under": "Compute Performance"
+        }
+      ]
+    },
+    {
+      "topics": [
+        "esxi",
+        "capacity"
+      ],
+      "sections": [
+        {
+          "book": "part-3",
+          "page": "capacity",
+          "heading": "Hypervisor"
+        },
+        {
+          "book": "part-2",
+          "page": "capacity",
+          "heading": "ESXi Analysis",
+          "under": "Compute Capacity"
+        }
+      ]
+    },
+    {
+      "topics": [
+        "esxi",
+        "availability"
+      ],
+      "sections": [
+        {
+          "book": "part-3",
+          "page": "other-metrics",
+          "heading": "Availability"
+        }
+      ]
+    },
+    {
+      "topics": [
+        "esxi",
+        "configuration"
+      ],
+      "sections": [
+        {
+          "book": "part-2",
+          "page": "configuration",
+          "heading": "ESXi Configuration"
+        },
+        {
+          "book": "part-2",
+          "page": "inventory",
+          "heading": "vSphere Inventory"
+        },
+        {
+          "book": "part-1",
+          "page": "configuration-management",
+          "heading": "Review List"
+        }
+      ]
+    },
+    {
+      "topics": [
+        "cluster",
+        "performance"
+      ],
+      "sections": [
+        {
+          "book": "part-3",
+          "page": "performance",
+          "heading": "Contention vs Consumption"
+        },
+        {
+          "book": "part-3",
+          "page": "performance",
+          "heading": "Cluster Performance (%)"
+        },
+        {
+          "book": "part-3",
+          "page": "performance",
+          "heading": "Service Level Metrics"
+        },
+        {
+          "book": "part-3",
+          "page": "other-metrics",
+          "heading": "Cluster Consumption (%)"
+        },
+        {
+          "book": "part-3",
+          "page": "other-metrics",
+          "heading": "Cluster Risk (%)"
+        },
+        {
+          "book": "part-2",
+          "page": "performance",
+          "heading": "IaaS Performance Profiling"
+        }
+      ]
+    },
+    {
+      "topics": [
+        "cluster",
+        "capacity"
+      ],
+      "sections": [
+        {
+          "book": "part-3",
+          "page": "capacity",
+          "heading": "Key Metrics"
+        },
+        {
+          "book": "part-3",
+          "page": "capacity",
+          "heading": "Implementation"
+        },
+        {
+          "book": "part-3",
+          "page": "capacity",
+          "heading": "Cluster Capacity"
+        },
+        {
+          "book": "part-2",
+          "page": "capacity",
+          "heading": "Compute Capacity"
+        },
+        {
+          "book": "part-1",
+          "page": "capacity-management",
+          "heading": "Capacity Model"
+        }
+      ],
+      "notes": [
+        "vcf_operations_9_1_1_capacity_engine_technical_manual"
+      ]
+    },
+    {
+      "topics": [
+        "cluster",
+        "availability"
+      ],
+      "sections": [
+        {
+          "book": "part-2",
+          "page": "availability",
+          "heading": "vSphere Availability"
+        },
+        {
+          "book": "part-3",
+          "page": "other-metrics",
+          "heading": "Availability"
+        }
+      ]
+    },
+    {
+      "topics": [
+        "cluster",
+        "configuration"
+      ],
+      "sections": [
+        {
+          "book": "part-2",
+          "page": "configuration",
+          "heading": "Cluster Configuration"
+        },
+        {
+          "book": "part-1",
+          "page": "configuration-management",
+          "heading": "Review List"
+        }
+      ]
+    },
+    {
+      "topics": [
+        "datastore",
+        "storage"
+      ],
+      "sections": [
+        {
+          "book": "part-3",
+          "page": "storage",
+          "heading": "Datastore Layer",
+          "under": "Architecture"
+        },
+        {
+          "book": "part-3",
+          "page": "storage",
+          "heading": "Datastore",
+          "under": "ESXi"
+        }
+      ]
+    },
+    {
+      "topics": [
+        "datastore",
+        "performance"
+      ],
+      "sections": [
+        {
+          "book": "part-2",
+          "page": "performance",
+          "heading": "Storage Performance"
+        },
+        {
+          "book": "part-2",
+          "page": "performance",
+          "heading": "vSAN Performance"
+        }
+      ]
+    },
+    {
+      "topics": [
+        "datastore",
+        "capacity"
+      ],
+      "sections": [
+        {
+          "book": "part-2",
+          "page": "capacity",
+          "heading": "Datastore Capacity"
+        },
+        {
+          "book": "part-2",
+          "page": "capacity",
+          "heading": "­vSAN Capacity"
+        }
+      ]
+    },
+    {
+      "topics": [
+        "datastore",
+        "configuration"
+      ],
+      "sections": [
+        {
+          "book": "part-2",
+          "page": "configuration",
+          "heading": "Storage Configuration"
+        },
+        {
+          "book": "part-1",
+          "page": "configuration-management",
+          "heading": "Review List"
+        }
+      ]
+    },
+    {
+      "topics": [
+        "memory",
+        "performance"
+      ],
+      "sections": [
+        {
+          "book": "part-1",
+          "page": "performance-management",
+          "heading": "Memory",
+          "under": "Noisy Neighbor"
+        },
+        {
+          "book": "part-2",
+          "page": "proactive-operations",
+          "heading": "Memory Alerts"
+        }
+      ]
+    },
+    {
+      "topics": [
+        "storage",
+        "performance"
+      ],
+      "sections": [
+        {
+          "book": "part-1",
+          "page": "performance-management",
+          "heading": "Disk",
+          "under": "Noisy Neighbor"
+        },
+        {
+          "book": "part-2",
+          "page": "proactive-operations",
+          "heading": "Storage Alerts"
+        }
+      ]
+    },
+    {
+      "topics": [
+        "network",
+        "performance"
+      ],
+      "sections": [
+        {
+          "book": "part-2",
+          "page": "performance",
+          "heading": "Network Performance"
+        },
+        {
+          "book": "part-1",
+          "page": "performance-management",
+          "heading": "Network",
+          "under": "Noisy Neighbor"
+        },
+        {
+          "book": "part-2",
+          "page": "proactive-operations",
+          "heading": "Network Alerts"
+        }
+      ]
+    },
+    {
+      "topics": [
+        "network",
+        "configuration"
+      ],
+      "sections": [
+        {
+          "book": "part-2",
+          "page": "configuration",
+          "heading": "Network Configuration"
+        },
+        {
+          "book": "part-1",
+          "page": "configuration-management",
+          "heading": "Review List"
+        }
+      ]
+    },
+    {
+      "topics": [
+        "guest-os",
+        "memory",
+        "capacity"
+      ],
+      "sections": [
+        {
+          "book": "part-3",
+          "page": "consumer-objects",
+          "heading": "Memory Sizing",
+          "under": "Guest OS Sizing"
+        }
+      ]
+    },
+    {
+      "topics": [
+        "vm",
+        "memory",
+        "capacity"
+      ],
+      "sections": [
+        {
+          "book": "part-3",
+          "page": "consumer-objects",
+          "heading": "Memory Sizing",
+          "under": "VM Footprint"
+        }
+      ]
+    },
+    {
+      "topics": [
+        "vm",
+        "memory",
+        "performance"
+      ],
+      "sections": [
+        {
+          "book": "part-3",
+          "page": "consumer-objects",
+          "heading": "Latency Sensitivity"
+        }
+      ]
+    },
+    {
+      "topics": [
+        "cluster",
+        "memory",
+        "capacity"
+      ],
+      "sections": [
+        {
+          "book": "part-3",
+          "page": "capacity",
+          "heading": "Memory"
+        }
+      ]
+    },
+    {
+      "topics": [
+        "cluster",
+        "storage",
+        "capacity"
+      ],
+      "sections": [
+        {
+          "book": "part-3",
+          "page": "capacity",
+          "heading": "Storage"
+        }
+      ]
+    },
+    {
+      "topics": [
+        "cluster",
+        "memory",
+        "performance"
+      ],
+      "sections": [
+        {
+          "book": "part-3",
+          "page": "performance",
+          "heading": "Contention vs Consumption"
+        }
+      ]
+    }
+  ]
+}

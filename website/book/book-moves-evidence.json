@@ -1,0 +1,19 @@
+{
+  "dropped": [
+    "part-4/automation",
+    "part-4/terminology"
+  ],
+  "phrases": {
+    "part-1/performance-vs-capacity": "Infrastructure capacity is about maximizing utilization, but it gets overridden by",
+    "part-1/cost--price-management": "With hardware becoming commodity and infrastructure becoming invisible, price has become a",
+    "part-3/vm": "VM is not an Operating System, so it has far less networking",
+    "part-3/performance-vm": "With so many metrics, how do you monitor at scale? Say you",
+    "part-3/capacity-vm": "Here is an example where accuracy in right-sizing matters:",
+    "part-3/esxi": "In vSphere Client, you can’t see the virtual network traffic. The following",
+    "part-3/overview": "A cluster is operationally a collection of ESXi hosts. As a result,",
+    "part-3/introduction": "They use different names. It is also possible that they use different",
+    "part-3/cpu-1": "Performance Monitor is still the main tool for Microsoft Windows, despite the",
+    "part-3/memory-1": "Windows Performance Monitor provides many metrics, some are shown below.",
+    "part-3/storage-1": "This is the layer that application team care as it is what"
+  }
+}

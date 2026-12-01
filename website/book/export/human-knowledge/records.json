@@ -1,0 +1,94 @@
+{
+ "records": [
+  {
+   "changed": "2026-12-01",
+   "fingerprint": "c09e9127b1eb5eece2e42a70345735094d3bca6c713c218a1e685d6cf799a172",
+   "name": "books/books-version.json"
+  },
+  {
+   "changed": "2026-12-01",
+   "fingerprint": "e7ba001a4cb0c341562c4d0fa359d92450ed887e47017ce04b3d4418c9fc9c34",
+   "name": "books/books.json"
+  },
+  {
+   "changed": "2026-12-01",
+   "fingerprint": "9759d37c3d61956310fdf38e7098fd029bb2938a52a9368d722e4c740fca4c16",
+   "name": "books/exec-summary.md"
+  },
+  {
+   "changed": "2026-12-01",
+   "fingerprint": "c0b0acf39a6361dfc6b02192e38195dc05404c47077befb2354bd3c4a2d318d2",
+   "name": "books/part-1.md"
+  },
+  {
+   "changed": "2026-12-01",
+   "fingerprint": "982831ae71a735a5d22246575a2cb5ec62c475e4f6c3bf8dc9c0f8e67b387a8a",
+   "name": "books/part-2.md"
+  },
+  {
+   "changed": "2026-12-01",
+   "fingerprint": "336416ecc6a483e229dca2618d8310fb5559fb70384f59224adb07c91f80aec2",
+   "name": "books/part-3.md"
+  },
+  {
+   "changed": "2026-12-01",
+   "fingerprint": "3811759b8971604c52346170b24048d658ab26680175c0849e4e542f0fca9ff2",
+   "name": "books/part-4.md"
+  },
+  {
+   "changed": "2026-11-30",
+   "fingerprint": "c65755a8fb398a21c4929d2d7dc0921d34f7918e6998fb659e0027cd14477927",
+   "name": "notes/Capacity Planning Stage.xlsx"
+  },
+  {
+   "changed": "2026-11-30",
+   "fingerprint": "c5db4a68dd538c37b29747240c5b3611b13a5fb6a568a56a035d8f5542b8b46e",
+   "name": "notes/alert_close_cycle_design_best_practices.md"
+  },
+  {
+   "changed": "2026-11-30",
+   "fingerprint": "c30378d42fe38b78f94bf2456675547ca98093f2f96af089f83193f3809a278a",
+   "name": "notes/esxi_memory_reclamation_manual.md"
+  },
+  {
+   "changed": "2026-11-30",
+   "fingerprint": "7514288e8ca0a4c152aac5f1cce867a16c9a0b83ebdba23fd040cb20bc06c38c",
+   "name": "notes/hypervisor_memory_management_manual.md"
+  },
+  {
+   "changed": "2026-11-30",
+   "fingerprint": "8921d1955c22d2a780dc66c85c7bdfe104bb13ad47106a106cdf6488ffdb3c9b",
+   "name": "notes/linux_disk_queue_architecture_i_o_data_path.md"
+  },
+  {
+   "changed": "2026-11-30",
+   "fingerprint": "0f81a000ec8c5e03ff9e4e1e43d582defb87e2ef997b632352522812d935f2ce",
+   "name": "notes/vcf_operations_9_1_1_capacity_engine_technical_manual.md"
+  },
+  {
+   "changed": "2026-11-30",
+   "fingerprint": "7facaddc925b069a0da3ae813356aaeabdb6f33e91ab5c7f8293217ad8fe09d1",
+   "name": "notes/vm_cpu_sizing_best_practices.md"
+  },
+  {
+   "changed": "2026-11-30",
+   "fingerprint": "e3cbb3df4a55f1708b0a2eefd69aafa852a931faf1fbd55aef15cef80b859a36",
+   "name": "notes/vmware_esxi_disk_queue_architecture_i_o_data_path.md"
+  },
+  {
+   "changed": "2026-11-30",
+   "fingerprint": "28688fcaa392a83eb2e9dd8bd7c74f83ae68698598fb0e9aa8b57ac04e540fb8",
+   "name": "notes/vmware_esxi_memory_architecture.md"
+  },
+  {
+   "changed": "2026-11-30",
+   "fingerprint": "40df5224857adb73675bc9d7402c2586ab16c1e5457e03fb823c167559f68a5a",
+   "name": "notes/vmware_vsphere_numa_architecture_and_sizing_guide.md"
+  },
+  {
+   "changed": "2026-11-30",
+   "fingerprint": "60eac5faaeca465436f4ac3097b50613a3a676e62a38dfd49b235990140bfa2e",
+   "name": "notes/windows_disk_queue_architecture_i_o_data_path.md"
+  }
+ ]
+}

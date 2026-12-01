@@ -1,0 +1,131 @@
+# Requirements: practice on isvara.io
+
+What the quiz, the quiz of the week, the mastery map, the daily question and the 2am game must do, and how each part is tested. The exam has its own file, [exam.md](exam.md). Written from the Practice section of the [isvara.io plan](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/design/isvara-plan.md) and the [before and after](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/design/isvara-before-and-after.md). Every requirement here belongs to milestone M6 in the workspace's [ROADMAP.md](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/ROADMAP.md). IDs are explained in the [glossary](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/glossary.md); tests named "page test" are Playwright tests in `tests/`, to write.
+
+### R-PRACTICE-001 Practice has one page
+
+Why: one page lets a reader find every way to practise (SCOPE-9).
+
+Source: SCOPE-9 (a quiz with a mastery map, the exam and the 2am game); Claude's call in the [before and after](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/design/isvara-before-and-after.md), which the author reviews before M4 (Q-WS-41) for the one page.
+
+- Given the header's Practice entry
+- When it opens `/practice`
+- Then the page offers the quiz, the quiz of the week, the mastery map, the exam, the daily question and the 2am game
+
+Test scenarios:
+- T-PRACTICE-001a (anywhere, page test): from the home page, Practice opens `/practice` with five links that resolve.
+
+### R-PRACTICE-002 A quiz round is short and drawn from a pool
+
+Why: a short round fits a few minutes, and a pool keeps repeated rounds fresh.
+
+Source: SCOPE-9 (short rounds on one path or crossing, from a pool, so a visitor can come back); Q-WS-111 (the quiz draws from a pool).
+
+- Given the pool, which holds at least 10 questions for every topic of the three paths whose course has at least 10 sections of the Book, and at least 3 for every other topic with a course; a round on a crossing draws from the questions tagged with all its topics, and a crossing with fewer than 3 offers the rounds of its topics instead
+- When a visitor starts a round on it
+- Then the round has 5 questions drawn from the pool, or all of them when the topic or crossing holds fewer, each multiple choice with four options and one correct
+- And a wrong answer shows the correction with a link to the section of the Book that explains it (R-CONTENT-024)
+- And a second round on the same topic avoids the questions of the first while the pool allows
+
+Test scenarios:
+- T-PRACTICE-002a (anywhere, automated by a unit test of the round drawer, to write): with a pool of 12, two rounds hold 10 different questions; with a pool of 7, the second repeats the fewest; with a pool of 3, a round has 3 questions; a crossing whose topics share 2 questions offers no round of its own and links to its topics' rounds.
+- T-PRACTICE-002b (anywhere, page test): answer one question wrong; the correction and its link show; the link opens the Book at that section.
+- T-PRACTICE-002c (anywhere, automated by the quiz data check, to write): count the pool's questions per topic against the course map; a topic whose course has 10 or more sections and fewer than 10 questions fails, and so does a course with fewer than 3.
+
+### R-PRACTICE-003 Quiz questions stay true to the knowledge files
+
+Why: a question written from a file that has changed may now be wrong (DESIGN-2).
+
+Source: Q-WS-112 (written from the misconception lines of the files cited; fingerprints; the build stops when a cited file changes; a judge rechecks); DESIGN-2.
+
+- Given each quiz question, with the knowledge files it cites and their fingerprints from the export
+- When the site is built with a newer export
+- Then the build fails when a cited file changed or no longer exists, and names the question and the file
+- And a judge model has confirmed that the marked option is right by the files and each other option wrong
+- And the author reviews a sample of 20 questions of the pool once, before go-live
+
+Test scenarios:
+- T-PRACTICE-003a (anywhere, automated by the quiz data check, to write): a fixture with a changed fingerprint fails and names the question; a fixture with a missing file fails.
+- T-PRACTICE-003b (anywhere with the gateway key, automated by the judge battery, to write): a fixture question whose marked option contradicts its file is rejected; the pool passes.
+- T-PRACTICE-003c (anywhere, manual once): the author reviews 20 questions picked at random; the result is recorded in the M6 pull request.
+
+### R-PRACTICE-004 The mastery map shows strong and weak lenses
+
+Why: the reader sees which lenses to study next, and the map replaces the self-assessment (SCOPE-9).
+
+Source: SCOPE-9 (the mastery map: the paths as a grid, filled in as the visitor proves each part, showing which lens is weak; kept in the browser).
+
+- Given a visitor's answered quiz questions, each tagged with its path topic and its lens
+- When `/practice/mastery` opens
+- Then it shows a grid of topics against the four lenses, each cell coloured by the share answered right, and blank where nothing was answered
+- And it names the weakest lens of the strongest topic, for example "strong in how CPU works, weak in how it is measured"
+- And the record lives only in the visitor's browser, and the page says so
+
+Test scenarios:
+- T-PRACTICE-004a (anywhere, page test): answer 5 CPU questions of how it works right and 5 of how it is measured wrong; the grid colours both cells and names the weak lens; reload keeps it; clearing the site's storage clears it.
+
+### R-PRACTICE-005 Scores compare as percentiles, with a share card
+
+Why: comparison motivates readers, and anonymous percentiles keep no profile of anyone.
+
+Source: SCOPE-9 (anonymous percentiles, a share card; no global board); the author, 2026-11-28 (no board for an event: "Drop VMUG event").
+
+- Given a finished quiz round
+- When the result shows
+- Then it says what share of visitors scored lower on that topic, once 20 rounds exist, and offers a share card with the score, the topic and the percentile
+- And there is no board of quiz scores across all visitors
+
+Test scenarios:
+- T-PRACTICE-005a (anywhere, automated by a unit test of the percentile store, to write): with 30 stored scores, a score's percentile is right; with 19 it says too few.
+- T-PRACTICE-005b (anywhere, page test with a stub store): a finished round shows the percentile and the share card, and no page offers a board of scores or a room code.
+
+### R-PRACTICE-006 One daily question for everyone
+
+Why: one question for everyone gives readers who come more often than weekly a reason to come back (GOAL-6); it stays off the home page, which is designed for a weekly visit ([design-directions.md](../design-directions.md), section The rhythm of a visit).
+
+Source: SCOPE-9 (one question a day, with how many visitors got it right).
+
+- Given the quiz pool
+- When a visitor opens `/practice` on a UTC day
+- Then the same question shows to every visitor that day
+- And after answering, the visitor sees the share of visitors who got it right that day
+
+Test scenarios:
+- T-PRACTICE-006a (anywhere, automated by a unit test, to write): the question picked for 2026-12-01 is the same in two runs and differs on 2026-12-02.
+- T-PRACTICE-006b (anywhere, page test with a stub store): answer it; the share right shows.
+
+### R-PRACTICE-008 A quiz of the week on the quote of the week
+
+Milestone: M6.
+
+Why: the site is designed for a weekly visit, and a short quiz on the week's correction is the fun reason to come back each week; the author: "the quote is deep and the quiz is fun".
+
+Source: SCOPE-9 (the quiz, with anonymous percentiles and a share card); the author, 2026-11-29 ([round 6](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/author-input/interview-round-6.md)); [design-directions.md](../design-directions.md), section The rhythm of a visit.
+
+- Given the quote of the week, chosen in the weekly workflow
+- When a visitor opens the quiz of the week from the home page or `/practice/week`
+- Then they get five questions on that correction's topic, the same five for every visitor that ISO week, each drawn from knowledge files the author has reviewed (R-PRACTICE-003)
+- And after the fifth answer they see their score, the right answers with their reasons, and a share card; the share of visitors who scored lower shows once 20 rounds exist (R-PRACTICE-005)
+- And the quiz needs no sign-in, and keeps no profile
+
+Test scenarios:
+- T-PRACTICE-008a (anywhere, automated by a unit test, to write): the five questions picked for 2026-W49 are the same in two runs, differ in 2026-W50, and all come from reviewed files on the week's topic.
+- T-PRACTICE-008b (anywhere, page test with a stub store): answer five; the score, the reasons and the share card show; with 20 stored rounds the percentile shows.
+
+### R-PRACTICE-007 The 2am game cites the Book
+
+Milestone: after release 1.0.
+
+Why: the game teaches the same knowledge, so its debriefs lead to the Book.
+
+Source: SCOPE-9 (2am game kept; debriefs cite the Book; numbers checked against the knowledge); Claude's call in the [before and after](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/design/isvara-before-and-after.md), which the author reviews before M4 (Q-WS-41) for its board; until then the game stays as it is today: the author, 2026-11-29 ("The current health check and the 2 AM game are basically outdated. Leave them as they are. We will change them later on.").
+
+- Given the 2am game's debriefs
+- When a debrief names a concept
+- Then its citation is a link to the section of the Book that explains it (R-CONTENT-024)
+- And every number in an incident (a counter's value against its limit) agrees with the catalog row of that counter in the export
+- And its nightly board stays as it is today, one board per UTC day that resets; SCOPE-9's dropped global board is the quiz's
+
+Test scenarios:
+- T-PRACTICE-007a (anywhere, automated by the link check, extended, to write): every citation of the game resolves to a section of the Book.
+- T-PRACTICE-007b (anywhere, automated by a unit test, to write): every incident value said to be over a limit is over that counter's catalog limit for the band named.

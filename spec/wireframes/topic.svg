@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="603" viewBox="0 0 1000 603" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">
+<rect width="1000" height="603" fill="#ffffff"/>
+<text x="20" y="26" font-size="15" font-weight="bold" fill="#222">A course: CPU</text>
+<text x="20" y="44" font-size="11.5" fill="#555">/learn/cpu · desktop, 1,440 px wide</text>
+<text x="980" y="26" font-size="11" fill="#555" text-anchor="end">Dashed: shown only in the case it names</text>
+<text x="980" y="44" font-size="11" fill="#555" text-anchor="end">Darker: something the visitor uses</text>
+<rect x="20" y="60" width="960" height="506.66666666666663" rx="8" fill="#fafafa" stroke="#333" stroke-width="1.5"/>
+<rect x="20.0" y="60.0" width="960.0" height="42.7" rx="5" fill="#e6e6e6" stroke="#8a8a8a" stroke-width="1.2"/>
+<text x="28.0" y="77.0" font-size="12" font-weight="bold" fill="#222">Header</text>
+<text x="28.0" y="92.0" font-size="10.5" fill="#333">isvara · Read · Ask · Applications · Practice · Tools · How it's built · Download · About us · Search ⌘K · theme</text>
+<rect x="100.0" y="124.0" width="596.0" height="40.0" rx="5" fill="#f3f3f3" stroke="#8a8a8a" stroke-width="1.2"/>
+<text x="108.0" y="141.0" font-size="12" font-weight="bold" fill="#222">Trail and title</text>
+<text x="108.0" y="156.0" font-size="10.5" fill="#333">The Book / Technology / CPU: a course in six lessons</text>
+<rect x="712.0" y="124.0" width="188.0" height="40.0" rx="5" fill="#dcdcdc" stroke="#5c5c5c" stroke-width="1.2"/>
+<text x="720.0" y="141.0" font-size="12" font-weight="bold" fill="#222">Ask about CPU</text>
+<text x="720.0" y="156.0" font-size="10.5" fill="#333">Opens Ask about the topic</text>
+<rect x="100.0" y="174.7" width="800.0" height="37.3" rx="5" fill="#dcdcdc" stroke="#5c5c5c" stroke-width="1.2"/>
+<text x="108.0" y="191.7" font-size="12" font-weight="bold" fill="#222">Branch to</text>
+<text x="108.0" y="206.7" font-size="10.5" fill="#333">An object: Guest OS · VM · ESXi · Cluster · Datastore   An operation: Performance · Capacity …</text>
+<rect x="100.0" y="222.7" width="800.0" height="50.7" rx="5" fill="#f3f3f3" stroke="#8a8a8a" stroke-width="1.2"/>
+<text x="108.0" y="239.7" font-size="12" font-weight="bold" fill="#222">1 How CPU works in a virtual world</text>
+<text x="108.0" y="254.7" font-size="10.5" fill="#333">You will be able to: tell the Guest OS CPU from the VM and the host</text>
+<text x="108.0" y="269.7" font-size="10.5" fill="#333">Read first: The World of Metrics  ·  Part 3, CPU: Architecture  ·  Technical note: NUMA →</text>
+<rect x="100.0" y="280.0" width="800.0" height="50.7" rx="5" fill="#f3f3f3" stroke="#8a8a8a" stroke-width="1.2"/>
+<text x="108.0" y="297.0" font-size="12" font-weight="bold" fill="#222">2 How CPU is measured, at each layer</text>
+<text x="108.0" y="312.0" font-size="10.5" fill="#333">You will be able to: read contention, wait and consumption counters</text>
+<text x="108.0" y="327.0" font-size="10.5" fill="#333">Part 3, CPU: VM, ESXi  ·  MS Windows: CPU  ·  esxtop →</text>
+<rect x="100.0" y="337.3" width="800.0" height="50.7" rx="5" fill="#f3f3f3" stroke="#8a8a8a" stroke-width="1.2"/>
+<text x="108.0" y="354.3" font-size="12" font-weight="bold" fill="#222">3 How CPU performance is managed</text>
+<text x="108.0" y="369.3" font-size="10.5" fill="#333">You will be able to: set and score a CPU promise per class of service</text>
+<text x="108.0" y="384.3" font-size="10.5" fill="#333">Part 1, Performance Management  ·  Part 3, Consumer Objects, Provider Objects →</text>
+<rect x="100.0" y="394.7" width="800.0" height="50.7" rx="5" fill="#f3f3f3" stroke="#8a8a8a" stroke-width="1.2"/>
+<text x="108.0" y="411.7" font-size="12" font-weight="bold" fill="#222">4 How CPU capacity is managed</text>
+<text x="108.0" y="426.7" font-size="10.5" fill="#333">You will be able to: rightsize a VM and size a cluster</text>
+<text x="108.0" y="441.7" font-size="10.5" fill="#333">Part 1, Capacity Management  ·  Part 3, Capacity  ·  Technical notes: VM CPU sizing, NUMA →</text>
+<rect x="100.0" y="452.0" width="800.0" height="50.7" rx="5" fill="#f3f3f3" stroke="#8a8a8a" stroke-width="1.2"/>
+<text x="108.0" y="469.0" font-size="12" font-weight="bold" fill="#222">5 When CPU goes wrong</text>
+<text x="108.0" y="484.0" font-size="10.5" fill="#333">Part 3: Performance Troubleshooting, Imbalance →</text>
+<text x="108.0" y="499.0" font-size="10.5" fill="#333">No walk-through from symptom to cause yet. Know this area? Write to us →</text>
+<rect x="100.0" y="509.3" width="800.0" height="37.3" rx="5" fill="#f3f3f3" stroke="#8a8a8a" stroke-width="1.2"/>
+<text x="108.0" y="526.3" font-size="12" font-weight="bold" fill="#222">Check yourself</text>
+<text x="108.0" y="541.3" font-size="10.5" fill="#333">The Book's quizzes · a practice round on CPU</text>
+<text x="20" y="589" font-size="10.5" fill="#777">Drawn by website/scripts/draw-wireframes.mjs; the same parts are listed as text under the image.</text>
+</svg>

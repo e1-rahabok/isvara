@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="696" viewBox="0 0 1000 696" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">
+<rect width="1000" height="696" fill="#ffffff"/>
+<text x="20" y="26" font-size="15" font-weight="bold" fill="#222">Ask</text>
+<text x="20" y="44" font-size="11.5" fill="#555">/ask · desktop, 1,440 px wide</text>
+<text x="980" y="26" font-size="11" fill="#555" text-anchor="end">Dashed: shown only in the case it names</text>
+<text x="980" y="44" font-size="11" fill="#555" text-anchor="end">Darker: something the visitor uses</text>
+<rect x="20" y="60" width="960" height="600" rx="8" fill="#fafafa" stroke="#333" stroke-width="1.5"/>
+<rect x="20.0" y="60.0" width="960.0" height="42.7" rx="5" fill="#e6e6e6" stroke="#8a8a8a" stroke-width="1.2"/>
+<text x="28.0" y="77.0" font-size="12" font-weight="bold" fill="#222">Header</text>
+<text x="28.0" y="92.0" font-size="10.5" fill="#333">isvara · Read · Ask · Applications · Practice · Tools · How it's built · Download · About us · Search ⌘K · theme</text>
+<rect x="100.0" y="124.0" width="596.0" height="40.0" rx="5" fill="#f3f3f3" stroke="#8a8a8a" stroke-width="1.2"/>
+<text x="108.0" y="141.0" font-size="12" font-weight="bold" fill="#222">Title</text>
+<text x="108.0" y="156.0" font-size="10.5" fill="#333">Ask Agent E2 · Day 2 operations of VCF and vSphere</text>
+<rect x="712.0" y="124.0" width="188.0" height="40.0" rx="5" fill="#dcdcdc" stroke="#5c5c5c" stroke-width="1.2"/>
+<text x="720.0" y="141.0" font-size="12" font-weight="bold" fill="#222">New thread</text>
+<rect x="100.0" y="174.7" width="800.0" height="29.3" rx="5" fill="#ffffff" stroke="#5c5c5c" stroke-width="1.2" stroke-dasharray="6 4"/>
+<text x="108.0" y="191.7" font-size="12" font-weight="bold" fill="#222">About: CPU Ready (opened from a page of the Book)</text>
+<rect x="100.0" y="214.7" width="800.0" height="240.0" rx="5" fill="#f3f3f3" stroke="#8a8a8a" stroke-width="1.2"/>
+<text x="108.0" y="231.7" font-size="12" font-weight="bold" fill="#222">The thread</text>
+<text x="108.0" y="246.7" font-size="10.5" fill="#333">You: Why is this VM slow? [screenshot.png]</text>
+<text x="108.0" y="261.7" font-size="10.5" fill="#333">Agent E2: Reading the knowledge base · 1 min 20 s</text>
+<text x="108.0" y="276.7" font-size="10.5" fill="#333">Agent E2: the answer</text>
+<text x="108.0" y="291.7" font-size="10.5" fill="#333">Sources: [CPU Ready] [Co-stop] · thumbs up, thumbs down</text>
+<text x="108.0" y="306.7" font-size="10.5" fill="#333">Agent E2 asks: can you add the 7-day chart?</text>
+<rect x="100.0" y="465.3" width="800.0" height="46.7" rx="5" fill="#ffffff" stroke="#5c5c5c" stroke-width="1.2" stroke-dasharray="6 4"/>
+<text x="108.0" y="482.3" font-size="12" font-weight="bold" fill="#222">First visit: four sample questions, answered at once</text>
+<rect x="100.0" y="522.7" width="664.0" height="46.7" rx="5" fill="#dcdcdc" stroke="#5c5c5c" stroke-width="1.2"/>
+<text x="108.0" y="539.7" font-size="12" font-weight="bold" fill="#222">Question box</text>
+<text x="108.0" y="554.7" font-size="10.5" fill="#333">Ask a question…</text>
+<rect x="780.0" y="522.7" width="120.0" height="46.7" rx="5" fill="#dcdcdc" stroke="#5c5c5c" stroke-width="1.2"/>
+<text x="788.0" y="539.7" font-size="12" font-weight="bold" fill="#222">Send</text>
+<rect x="100.0" y="580.0" width="800.0" height="53.3" rx="5" fill="#dcdcdc" stroke="#5c5c5c" stroke-width="1.2"/>
+<text x="108.0" y="597.0" font-size="12" font-weight="bold" fill="#222">Files and the privacy box</text>
+<text x="108.0" y="612.0" font-size="10.5" fill="#333">+ Screenshot (up to 5 × 5 MB) · + CSV (up to 3 × 2 MB)</text>
+<text x="108.0" y="627.0" font-size="10.5" fill="#333">I removed IP addresses and host names (Send stays off until ticked)</text>
+<text x="20" y="682" font-size="10.5" fill="#777">Drawn by website/scripts/draw-wireframes.mjs; the same parts are listed as text under the image.</text>
+</svg>

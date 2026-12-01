@@ -1,0 +1,17 @@
+# Files excluded from the Vercel deploy upload (same glob syntax as .gitignore).
+# Keeps the CLI upload small and matches what a Git-built deploy would have.
+node_modules
+.next
+.git
+.vercel
+.env
+.env.*
+*.tsbuildinfo
+
+# Book figures (~108 MB) are served from Vercel Blob via NEXT_PUBLIC_BOOK_MEDIA_BASE
+# (isvara-media store), so don't upload them with every deploy. They remain in public/ for
+# local dev; regenerate with agent-e2's project/tools/book_conversion.py and re-upload with scripts/upload-media-to-blob.mjs.
+public/book-media
+
+# NOTE: Books/ (.docx, ~109 MB) is still uploaded so /api/download/[slug] keeps working from
+# disk. Once that route is wired to Blob, add `Books` below to drop it from uploads too.

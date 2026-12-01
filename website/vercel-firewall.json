@@ -1,0 +1,20 @@
+{
+  "project": "isvara-next",
+  "note": "The firewall rule of R-PROTECT-001, as set in the Vercel project. The live project gets the same rule before the switch-over (M7).",
+  "rule": {
+    "name": "Ask: 60 requests a minute per address",
+    "paths": [
+      "/ask",
+      "/api/ask",
+      "/api/chat"
+    ],
+    "algo": "fixed_window",
+    "windowSeconds": 60,
+    "limit": 60,
+    "keys": [
+      "ip"
+    ],
+    "action": "rate_limit"
+  },
+  "botId": true
+}

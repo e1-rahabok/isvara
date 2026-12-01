@@ -1,0 +1,800 @@
+{
+  "diagrams": [
+    {
+      "id": "sp5",
+      "boxes": [
+        {
+          "box": "Strategy",
+          "sections": [
+            {
+              "book": "part-1",
+              "page": "sp5-framework",
+              "heading": "SP5 Framework"
+            }
+          ]
+        },
+        {
+          "box": "Policy",
+          "sections": [
+            {
+              "book": "part-1",
+              "page": "sp5-framework",
+              "heading": "SP5 Framework"
+            }
+          ]
+        },
+        {
+          "box": "People",
+          "sections": [
+            {
+              "book": "part-1",
+              "page": "sp5-framework-people",
+              "heading": "SP5 Framework: People"
+            }
+          ]
+        },
+        {
+          "box": "Process",
+          "sections": [
+            {
+              "book": "part-1",
+              "page": "sp5-framework-process",
+              "heading": "SP5 Framework: Process"
+            }
+          ]
+        },
+        {
+          "box": "Availability",
+          "sections": [
+            {
+              "book": "part-1",
+              "page": "sp5-framework-pillars",
+              "heading": "Availability",
+              "under": [
+                "SP5 Framework: Pillars"
+              ]
+            }
+          ]
+        },
+        {
+          "box": "Performance",
+          "sections": [
+            {
+              "book": "part-1",
+              "page": "sp5-framework-pillars",
+              "heading": "Performance",
+              "under": [
+                "SP5 Framework: Pillars"
+              ]
+            }
+          ]
+        },
+        {
+          "box": "Security",
+          "sections": [
+            {
+              "book": "part-1",
+              "page": "sp5-framework-pillars",
+              "heading": "Compliance and Security",
+              "under": [
+                "SP5 Framework: Pillars"
+              ]
+            }
+          ]
+        },
+        {
+          "box": "Capacity",
+          "sections": [
+            {
+              "book": "part-1",
+              "page": "sp5-framework-pillars",
+              "heading": "Capacity",
+              "under": [
+                "SP5 Framework: Pillars"
+              ]
+            }
+          ]
+        },
+        {
+          "box": "Value",
+          "sections": [
+            {
+              "book": "part-1",
+              "page": "sp5-framework-pillars",
+              "heading": "Cost and Price",
+              "under": [
+                "SP5 Framework: Pillars"
+              ]
+            }
+          ]
+        },
+        {
+          "box": "Inventory and Configuration",
+          "sections": [
+            {
+              "book": "part-1",
+              "page": "sp5-framework-pillars",
+              "heading": "Non-Pillars",
+              "under": [
+                "SP5 Framework: Pillars"
+              ]
+            }
+          ]
+        },
+        {
+          "box": "Platform",
+          "sections": [
+            {
+              "book": "part-1",
+              "page": "purpose-driven-architecture",
+              "heading": "Purpose-Driven Architecture"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "proactive",
+      "boxes": [
+        {
+          "box": "Complaint or alert",
+          "sections": [
+            {
+              "book": "part-2",
+              "page": "proactive-operations",
+              "heading": "Alert",
+              "under": [
+                "Proactive Operations"
+              ]
+            }
+          ]
+        },
+        {
+          "box": "Manual process",
+          "sections": [
+            {
+              "book": "part-2",
+              "page": "proactive-operations",
+              "heading": "Proactive Operations"
+            }
+          ]
+        },
+        {
+          "box": "Live Screen",
+          "sections": [
+            {
+              "book": "part-2",
+              "page": "proactive-operations",
+              "heading": "Live Screen",
+              "under": [
+                "Proactive Operations"
+              ]
+            }
+          ]
+        },
+        {
+          "box": "Daily check",
+          "sections": [
+            {
+              "book": "part-2",
+              "page": "proactive-operations",
+              "heading": "Daily Health Check",
+              "under": [
+                "Proactive Operations"
+              ]
+            }
+          ]
+        },
+        {
+          "box": "Weekly check",
+          "sections": [
+            {
+              "book": "part-2",
+              "page": "capacity",
+              "heading": "Capacity"
+            }
+          ]
+        },
+        {
+          "box": "Monthly review",
+          "sections": [
+            {
+              "book": "part-2",
+              "page": "reports",
+              "heading": "Reports"
+            }
+          ]
+        },
+        {
+          "box": "Human expert",
+          "sections": [
+            {
+              "book": "part-2",
+              "page": "proactive-operations",
+              "heading": "Proactive Operations"
+            }
+          ]
+        },
+        {
+          "box": "Remediation",
+          "sections": [
+            {
+              "book": "part-2",
+              "page": "proactive-operations",
+              "heading": "Proactive Operations"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cadence",
+      "boxes": [
+        {
+          "box": "Live",
+          "sections": [
+            {
+              "book": "part-2",
+              "page": "proactive-operations",
+              "heading": "Live Screen",
+              "under": [
+                "Proactive Operations"
+              ]
+            }
+          ]
+        },
+        {
+          "box": "Daily",
+          "sections": [
+            {
+              "book": "part-2",
+              "page": "proactive-operations",
+              "heading": "Daily Health Check",
+              "under": [
+                "Proactive Operations"
+              ]
+            }
+          ]
+        },
+        {
+          "box": "Weekly",
+          "sections": [
+            {
+              "book": "part-2",
+              "page": "capacity",
+              "heading": "Capacity"
+            }
+          ]
+        },
+        {
+          "box": "Monthly",
+          "sections": [
+            {
+              "book": "part-2",
+              "page": "reports",
+              "heading": "Reports"
+            }
+          ]
+        },
+        {
+          "box": "NOC and Help Desk",
+          "sections": [
+            {
+              "book": "part-2",
+              "page": "role-based-contents",
+              "heading": "Level 1 Team",
+              "under": [
+                "Role-based Contents"
+              ]
+            }
+          ]
+        },
+        {
+          "box": "L2",
+          "sections": [
+            {
+              "book": "part-2",
+              "page": "role-based-contents",
+              "heading": "Role-based Contents"
+            }
+          ]
+        },
+        {
+          "box": "Security and Compliance",
+          "sections": [
+            {
+              "book": "part-2",
+              "page": "role-based-contents",
+              "heading": "Role-based Contents"
+            }
+          ]
+        },
+        {
+          "box": "Capacity and FinOps",
+          "sections": [
+            {
+              "book": "part-1",
+              "page": "capacity-management",
+              "heading": "Capacity Management"
+            }
+          ]
+        },
+        {
+          "box": "L3 and Backup and DR",
+          "sections": [
+            {
+              "book": "part-2",
+              "page": "role-based-contents",
+              "heading": "Role-based Contents"
+            }
+          ]
+        },
+        {
+          "box": "IT Leaders",
+          "sections": [
+            {
+              "book": "part-2",
+              "page": "role-based-contents",
+              "heading": "IT Leadership Team",
+              "under": [
+                "Role-based Contents"
+              ]
+            }
+          ]
+        },
+        {
+          "box": "Live Screen",
+          "sections": [
+            {
+              "book": "part-2",
+              "page": "proactive-operations",
+              "heading": "Live Screen",
+              "under": [
+                "Proactive Operations"
+              ]
+            }
+          ]
+        },
+        {
+          "box": "AI Alerts",
+          "sections": [
+            {
+              "book": "part-2",
+              "page": "proactive-operations",
+              "heading": "Alert",
+              "under": [
+                "Proactive Operations"
+              ]
+            }
+          ]
+        },
+        {
+          "box": "AI Dashboard",
+          "sections": [
+            {
+              "book": "part-2",
+              "page": "the-art-of-dashboard",
+              "heading": "The Art of Dashboard"
+            }
+          ]
+        },
+        {
+          "box": "Reports",
+          "sections": [
+            {
+              "book": "part-2",
+              "page": "reports",
+              "heading": "Reports"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "alert-flow",
+      "boxes": [
+        {
+          "box": "Finding",
+          "sections": [
+            {
+              "book": "part-2",
+              "page": "proactive-operations",
+              "heading": "Alert",
+              "under": [
+                "Proactive Operations"
+              ]
+            }
+          ]
+        },
+        {
+          "box": "Insight or issue",
+          "sections": [
+            {
+              "book": "part-2",
+              "page": "proactive-operations",
+              "heading": "Alert",
+              "under": [
+                "Proactive Operations"
+              ]
+            }
+          ]
+        },
+        {
+          "box": "Alert",
+          "sections": [
+            {
+              "book": "part-2",
+              "page": "proactive-operations",
+              "heading": "Alert",
+              "under": [
+                "Proactive Operations"
+              ]
+            }
+          ]
+        },
+        {
+          "box": "Urgent or not",
+          "sections": [
+            {
+              "book": "part-2",
+              "page": "proactive-operations",
+              "heading": "Alert",
+              "under": [
+                "Proactive Operations"
+              ]
+            }
+          ]
+        },
+        {
+          "box": "High importance",
+          "sections": [
+            {
+              "book": "part-2",
+              "page": "proactive-operations",
+              "heading": "Alert",
+              "under": [
+                "Proactive Operations"
+              ]
+            }
+          ]
+        },
+        {
+          "box": "Medium importance",
+          "sections": [
+            {
+              "book": "part-2",
+              "page": "proactive-operations",
+              "heading": "Alert",
+              "under": [
+                "Proactive Operations"
+              ]
+            }
+          ]
+        },
+        {
+          "box": "Low importance",
+          "sections": [
+            {
+              "book": "part-2",
+              "page": "proactive-operations",
+              "heading": "Alert",
+              "under": [
+                "Proactive Operations"
+              ]
+            }
+          ]
+        },
+        {
+          "box": "Notification",
+          "sections": [
+            {
+              "book": "part-2",
+              "page": "proactive-operations",
+              "heading": "Alert",
+              "under": [
+                "Proactive Operations"
+              ]
+            }
+          ]
+        },
+        {
+          "box": "Daily Health Check",
+          "sections": [
+            {
+              "book": "part-2",
+              "page": "proactive-operations",
+              "heading": "Daily Health Check",
+              "under": [
+                "Proactive Operations"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pillars",
+      "boxes": [
+        {
+          "box": "Share",
+          "sections": [
+            {
+              "book": "part-1",
+              "page": "capacity-management",
+              "heading": "Capacity Model",
+              "under": [
+                "Capacity Management"
+              ]
+            }
+          ]
+        },
+        {
+          "box": "Reservation",
+          "sections": [
+            {
+              "book": "part-1",
+              "page": "capacity-management",
+              "heading": "Capacity Model",
+              "under": [
+                "Capacity Management"
+              ]
+            }
+          ]
+        },
+        {
+          "box": "Commitment",
+          "sections": [
+            {
+              "book": "part-1",
+              "page": "capacity-management",
+              "heading": "Capacity Model",
+              "under": [
+                "Capacity Management"
+              ]
+            }
+          ]
+        },
+        {
+          "box": "Utilization",
+          "sections": [
+            {
+              "book": "part-1",
+              "page": "capacity-management",
+              "heading": "Capacity Model",
+              "under": [
+                "Capacity Management"
+              ]
+            }
+          ]
+        },
+        {
+          "box": "Allocation",
+          "sections": [
+            {
+              "book": "part-1",
+              "page": "capacity-management",
+              "heading": "Capacity Model",
+              "under": [
+                "Capacity Management"
+              ]
+            }
+          ]
+        },
+        {
+          "box": "Contention",
+          "sections": [
+            {
+              "book": "part-1",
+              "page": "performance-management",
+              "heading": "Performance Management"
+            }
+          ]
+        },
+        {
+          "box": "Availability",
+          "sections": [
+            {
+              "book": "part-1",
+              "page": "sp5-framework-pillars",
+              "heading": "Availability",
+              "under": [
+                "SP5 Framework: Pillars"
+              ]
+            }
+          ]
+        },
+        {
+          "box": "Performance",
+          "sections": [
+            {
+              "book": "part-1",
+              "page": "sp5-framework-pillars",
+              "heading": "Performance",
+              "under": [
+                "SP5 Framework: Pillars"
+              ]
+            }
+          ]
+        },
+        {
+          "box": "Capacity",
+          "sections": [
+            {
+              "book": "part-1",
+              "page": "sp5-framework-pillars",
+              "heading": "Capacity",
+              "under": [
+                "SP5 Framework: Pillars"
+              ]
+            }
+          ]
+        },
+        {
+          "box": "Security",
+          "sections": [
+            {
+              "book": "part-1",
+              "page": "sp5-framework-pillars",
+              "heading": "Compliance and Security",
+              "under": [
+                "SP5 Framework: Pillars"
+              ]
+            }
+          ]
+        },
+        {
+          "box": "Value",
+          "sections": [
+            {
+              "book": "part-1",
+              "page": "sp5-framework-pillars",
+              "heading": "Cost and Price",
+              "under": [
+                "SP5 Framework: Pillars"
+              ]
+            }
+          ]
+        },
+        {
+          "box": "Cost",
+          "sections": [
+            {
+              "book": "part-1",
+              "page": "value-management",
+              "heading": "Cost",
+              "under": [
+                "Value Management"
+              ]
+            }
+          ]
+        },
+        {
+          "box": "Price",
+          "sections": [
+            {
+              "book": "part-1",
+              "page": "value-management",
+              "heading": "Price",
+              "under": [
+                "Value Management"
+              ]
+            }
+          ]
+        },
+        {
+          "box": "Inventory",
+          "sections": [
+            {
+              "book": "part-1",
+              "page": "sp5-framework-pillars",
+              "heading": "Non-Pillars",
+              "under": [
+                "SP5 Framework: Pillars"
+              ]
+            }
+          ]
+        },
+        {
+          "box": "Configuration",
+          "sections": [
+            {
+              "book": "part-1",
+              "page": "sp5-framework-pillars",
+              "heading": "Non-Pillars",
+              "under": [
+                "SP5 Framework: Pillars"
+              ]
+            }
+          ]
+        },
+        {
+          "box": "Sustainability",
+          "sections": [
+            {
+              "book": "part-1",
+              "page": "sp5-framework-pillars",
+              "heading": "Non-Pillars",
+              "under": [
+                "SP5 Framework: Pillars"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "consumer-provider",
+      "boxes": [
+        {
+          "box": "Tenant portal",
+          "sections": [
+            {
+              "book": "part-1",
+              "page": "your-private-cloud",
+              "heading": "Overview",
+              "under": [
+                "Your Private Cloud"
+              ]
+            }
+          ]
+        },
+        {
+          "box": "IaaS management",
+          "sections": [
+            {
+              "book": "part-4",
+              "page": "sddc-vs-iaas",
+              "heading": "SDDC vs IaaS"
+            }
+          ]
+        },
+        {
+          "box": "Private cloud operations",
+          "sections": [
+            {
+              "book": "part-2",
+              "page": "proactive-operations",
+              "heading": "Proactive Operations"
+            }
+          ]
+        },
+        {
+          "box": "Security operations",
+          "sections": [
+            {
+              "book": "part-1",
+              "page": "sp5-framework-pillars",
+              "heading": "Compliance and Security",
+              "under": [
+                "SP5 Framework: Pillars"
+              ]
+            }
+          ]
+        },
+        {
+          "box": "Cloud platform management",
+          "sections": [
+            {
+              "book": "part-1",
+              "page": "purpose-driven-architecture",
+              "heading": "Purpose-Driven Architecture"
+            }
+          ]
+        },
+        {
+          "box": "Virtualization",
+          "sections": [
+            {
+              "book": "part-4",
+              "page": "sddc-vs-iaas",
+              "heading": "SDDC vs HDDC",
+              "under": [
+                "SDDC vs IaaS"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

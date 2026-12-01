@@ -1,0 +1,295 @@
+/* Isvara — dark-first design system. Tokens, base, animations, and reader prose live here;
+   component layout is inline in TSX. Accent is the Isvara mint. */
+
+:root{
+  --bg:#0a0f0e; --surface:#111a18; --surface-2:#172220; --raise:#1c2926;
+  --border:rgba(255,255,255,.085); --border-2:rgba(255,255,255,.16);
+  --text:#e9efeb; --text-2:#9fb1a9; --text-3:#7f9189;
+  --accent:#35e3a1; --accent-2:#5cead0; --accent-soft:rgba(53,227,161,.12); --accent-ink:#04130c;
+  --signal:#4ce393; --warn:#ffce6a; --alert:#ff6f64;
+  --code-bg:#0b1413; --shadow:0 1px 2px rgba(0,0,0,.4),0 22px 60px -24px rgba(0,0,0,.75);
+  --ease:cubic-bezier(.22,.61,.36,1);
+  --bar-bg:rgba(10,15,14,.82); --field-edge:rgba(53,227,161,.42);
+}
+[data-theme="light"]{
+  --bg:#f2f7f4; --surface:#ffffff; --surface-2:#dfece6; --raise:#ffffff;
+  --border:rgba(14,40,32,.10); --border-2:rgba(14,40,32,.18);
+  --text:#0e1714; --text-2:#4d5c55; --text-3:#5a6861;
+  --accent:#0a7653; --accent-2:#10b87e; --accent-soft:rgba(10,128,90,.10); --accent-ink:#ffffff;
+  --signal:#0a7653; --warn:#8d5e0f; --alert:#bc382f;
+  --code-bg:#0e1c1a; --shadow:0 1px 2px rgba(14,40,32,.06),0 8px 24px rgba(14,40,32,.08);
+  --bar-bg:rgba(242,247,244,.85); --field-edge:rgba(10,128,90,.42);
+}
+*{box-sizing:border-box}
+/* --bg on the root keeps the overscroll/rubber-band region themed. color-scheme themes native
+   surfaces (scrollbars, overscroll, form controls) light or dark to match. */
+:root{color-scheme:dark}
+[data-theme="light"]{color-scheme:light}
+html,body{margin:0;padding:0;scrollbar-width:thin;scrollbar-color:var(--border-2) transparent;background:var(--bg)}
+body{
+  background:var(--bg);
+  color:var(--text);
+  overflow-x:hidden;
+  font-family:var(--font-display),'Space Grotesk',system-ui,sans-serif;
+  -webkit-font-smoothing:antialiased;
+  transition:background .45s var(--ease),color .45s var(--ease);
+}
+a{text-decoration:none;color:inherit}
+button{font:inherit;color:inherit;background:none;border:none;cursor:pointer;padding:0}
+input{font:inherit}
+input::placeholder,textarea::placeholder{color:var(--text-3);opacity:1}
+:where(a,button,input,select,[tabindex]):focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}
+input[type=number]{-moz-appearance:textfield;appearance:textfield}
+input[type=number]::-webkit-outer-spin-button,input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+::selection{background:var(--accent);color:var(--accent-ink)}
+::-webkit-scrollbar{width:11px;height:11px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--border-2);border-radius:8px;border:3px solid var(--bg)}
+
+[data-mobileonly]{display:none}
+[data-chaptersbtn]{display:none}
+[data-reveal]{transform:translateY(16px);transition:transform .7s var(--ease);will-change:transform}
+[data-reveal][data-shown]{transform:none}
+
+@keyframes pan{to{background-position:48px 48px}}
+@keyframes float1{0%,100%{transform:translate(0,0)}50%{transform:translate(22px,26px)}}
+@keyframes float2{0%,100%{transform:translate(0,0)}50%{transform:translate(-26px,18px)}}
+@keyframes pulse{0%,100%{opacity:.35}50%{opacity:1}}
+@keyframes blink{50%{opacity:0}}
+@keyframes fabpulse{0%{box-shadow:0 0 0 0 var(--accent-soft)}70%,100%{box-shadow:0 0 0 16px rgba(53,227,161,0)}}
+@keyframes pop{from{transform:translateY(14px) scale(.985)}to{transform:none}}
+@keyframes slideInLeft{from{transform:translateX(-100%)}to{transform:translateX(0)}}
+@keyframes sugfade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+@keyframes radarSweep{to{transform:rotate(360deg)}}
+
+@media (prefers-reduced-motion:reduce){
+  *{animation-duration:.001ms!important;animation-iteration-count:1!important}
+  [data-reveal]{transform:none!important}
+}
+
+/* Reusable hover states (replace the design's inline style-hover attribute) */
+.hov-accent{transition:border-color .18s,color .18s,background .18s}
+.hov-accent:hover{border-color:var(--accent)!important;color:var(--text)}
+.hov-ring{transition:border-color .18s,box-shadow .18s}
+.hov-ring:hover{border-color:var(--accent)!important;box-shadow:0 0 0 3px var(--accent-soft)}
+.hov-surface{transition:background .18s}
+.hov-surface:hover{background:var(--surface-2)}
+.hov-soft{transition:background .18s}
+.hov-soft:hover{background:var(--accent-soft)}
+.hov-lift{transition:transform .18s var(--ease)}
+.hov-lift:hover{transform:translateY(-1px)}
+.hov-lift3{transition:transform .18s var(--ease)}
+.hov-lift3:hover{transform:translateY(-3px)}
+
+/* Responsive (mirrors the design's breakpoints) */
+/* Collapse the desktop nav (and the visits pill) to the hamburger before the header row runs
+   out of room — the full seven-item nav + Ask iO + theme toggle + visits pill need ~1050px. */
+@media (max-width:1100px){
+  [data-navlinks]{display:none!important}
+  [data-mobileonly]{display:inline-flex!important}
+  .visits-pill{display:none!important}
+}
+@media (max-width:1080px){
+  [data-outline]{display:none!important}
+  [data-readergrid]{grid-template-columns:230px minmax(0,1fr)!important}
+}
+@media (max-width:860px){
+  [data-readerside]{display:none!important}
+  [data-readergrid]{grid-template-columns:minmax(0,1fr)!important}
+  [data-chaptersbtn]{display:inline-flex!important}
+}
+@media (max-width:540px){ [data-fablabel]{display:none} }
+@media (max-width:640px){
+  [data-readercrumb]{display:none!important} [data-asklabel]{display:none} [data-kbd]{display:none}
+  /* Header must fit a phone: tighten the row gap and collapse the Search pill to an icon so the
+     logo + search + hamburger + theme picker never run past the viewport (was a ~19px overflow). */
+  .header-row{gap:10px!important}
+  .search-btn{min-width:0!important;width:38px!important;padding:0!important;justify-content:center!important}
+  [data-searchlabel]{display:none}
+}
+
+/* Modal max-height with iOS dynamic-viewport fallback (vh first, dvh overrides where supported) */
+.modal-h-ask{max-height:82vh;max-height:82dvh}
+.modal-h-team{max-height:90vh;max-height:90dvh}
+
+/* Reader prose — real Markdown rendered into the dark theme */
+.prose{max-width:680px;min-width:0}
+/* scroll-margin-top on every heading so a #anchor citation lands BELOW the ~110px of sticky chrome
+   (main header + reader sub-header), not hidden under it. h1/h4 previously lacked it, so citations
+   to those sections landed obscured. */
+.prose h1{font-size:clamp(30px,4.6vw,46px);letter-spacing:-.035em;line-height:1.05;font-weight:700;margin:30px 0 0;scroll-margin-top:120px}
+.prose h2{font-size:24px;letter-spacing:-.02em;font-weight:700;margin:38px 0 0;line-height:1.15;scroll-margin-top:120px}
+.prose h3{font-size:21px;font-weight:600;margin:28px 0 0;color:var(--text);scroll-margin-top:120px}
+/* h4/h5/h6 carried no font-size, so they fell back to the UA scale (16/13/11px) and rendered SMALLER
+   than the 17px body they introduce. The books lean on them heavily (h4 327, h5 436, h6 203), so
+   every one of those sections read as a caption. Each level is now sized above the body text and
+   below the level before it. */
+.prose h4{font-size:18.5px;font-weight:600;margin:24px 0 0;color:var(--text);line-height:1.3;scroll-margin-top:120px}
+.prose h5{font-size:17.5px;font-weight:600;margin:22px 0 0;color:var(--text);line-height:1.35;scroll-margin-top:120px}
+.prose h6{font-size:17.5px;font-weight:600;margin:20px 0 0;color:var(--text-2);letter-spacing:.01em;line-height:1.35;scroll-margin-top:120px}
+.prose p{font-family:var(--font-serif),'Spectral',Georgia,serif;font-size:17px;line-height:1.72;color:var(--text-2);margin:14px 0 0}
+.prose ul,.prose ol{font-family:var(--font-serif),'Spectral',Georgia,serif;color:var(--text-2);font-size:17px;line-height:1.7;margin:14px 0 0 22px}
+.prose li{margin:6px 0 0}
+.prose a{color:var(--accent);text-decoration:underline;text-underline-offset:2px}
+.prose blockquote{margin:26px 0 0;padding:4px 0 4px 22px;border-left:3px solid var(--accent);font-family:var(--font-serif),'Spectral',Georgia,serif;font-size:20px;line-height:1.45;font-style:italic;color:var(--text)}
+.prose code{font-family:var(--font-mono),'JetBrains Mono',monospace;font-size:.88em;background:var(--surface-2);border:1px solid var(--border);padding:1px 6px;border-radius:5px;color:var(--text)}
+.prose pre{margin:22px 0 0;background:var(--code-bg);border:1px solid var(--border);border-radius:12px;padding:16px 18px;overflow:auto}
+.prose pre code{background:none;border:none;padding:0;font-size:12.5px;line-height:1.7;color:#cfe5df}
+/* The table scrolls inside a wrapper rather than being a scroll box itself. As `display:block` it
+   could not shrink-to-fit, so `width:100%` forced every column into the 680px column and cells
+   wrapped even when a neighbouring column had room to spare. As a real table with `width:auto`, the
+   browser's auto layout gives each column the width its content wants, and only what genuinely
+   exceeds the column scrolls. */
+.prose-tablewrap{overflow-x:auto;margin:18px 0 0;max-width:100%}
+/* `width:max-content` lets every column take the width its content actually wants, so a short label
+   like "MS Windows Metric" stays on one line instead of breaking into three while a neighbouring
+   column sits half empty. The cell `max-width` keeps that honest: prose-heavy cells still wrap at a
+   readable measure rather than running the table off to the right. Anything genuinely too wide
+   scrolls inside .prose-tablewrap.
+
+   28ch was measured, not guessed: swept 24/26/30/34/46ch over the table-heavy reader pages. Every
+   value from 24 to 34 removes all short-label wrapping; above that it returns (46ch left two cells
+   wrapped and six tables scrolling). Below ~26ch prose cells grow tall, above ~30ch more tables
+   scroll. 28ch is the flat part of that curve. */
+.prose table{border-collapse:collapse;width:max-content;min-width:100%;font-size:13.5px}
+/* Every cell shares one typeface and size so tables read consistently. Some of these are complex
+   content tables where the source promoted the first content row to a header, and cell text is a
+   mix of bare text and <p> (which would otherwise pick up the serif prose style) — normalise both.
+   Header cells differ only by weight + a subtle background, not an uppercase monospace treatment. */
+/* Cells default to left/top because that is what the books do (measured across the five docx:
+   horizontal left 4635 / centre 581 / right 26; vertical top 4889 / centre 292 / bottom 61). The
+   minority that Word centres, right-aligns or vertically centres carries an inline style stamped by
+   agent-e2's project/tools/table_alignment.py, so each table matches its printed original rather than being uniformly
+   centred. */
+.prose th,.prose td{border:1px solid var(--border);padding:9px 12px;text-align:left;vertical-align:top;font-family:var(--font-display),'Space Grotesk',system-ui,sans-serif;font-size:13.5px;line-height:1.55;color:var(--text-2);max-width:28ch}
+.prose th{background:var(--surface-2);font-weight:600;color:var(--text)}
+.prose td p,.prose th p,.prose td ul,.prose th ul,.prose td ol,.prose th ol,.prose td li,.prose th li{font-family:inherit;font-size:inherit;line-height:inherit;color:inherit}
+.prose td p,.prose th p{margin:0 0 8px}
+.prose td p:last-child,.prose th p:last-child{margin:0}
+/* width/height attributes on figures reserve their box (anti-CLS); height:auto keeps the aspect
+   ratio when the image scales down to the 680px column. */
+.prose img{max-width:100%;height:auto;border-radius:10px;margin:18px auto 0;display:block;cursor:zoom-in}
+/* A bare image (not wrapped in a <figure>) sits inside its own <p> in the converted Markdown and
+   stays left-aligned; .prose img's margin:auto still centres any figure/caption image below. */
+.prose p:has(> img){text-align:left}
+.prose p:has(> img) img{margin-left:0;margin-right:0}
+.prose figure{margin:18px 0 0;text-align:center}
+.prose figure img{margin-left:auto;margin-right:auto}
+.prose figcaption{font-size:13px;color:var(--text-3);margin-top:8px}
+.prose hr{border:none;border-top:1px solid var(--border);margin:30px 0 0}
+
+/* Downloads orbit: satellites ring a centre card on a dashed circle. Below 760px the ring cannot
+   hold six chips without them colliding, so the whole thing linearises into a stack and the ring and
+   its absolute positioning are dropped. */
+.dl-orbit{position:relative;width:100%;max-width:760px;margin:0 auto;aspect-ratio:1/1}
+.dl-ring{position:absolute;inset:8%;border-radius:50%;border:1px dashed color-mix(in srgb,var(--accent) 34%,transparent)}
+.dl-sat{position:absolute;transform:translate(-50%,-50%);white-space:nowrap}
+.dl-core{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(56%,340px)}
+
+/* The constellation travels the ring. .dl-spin carries every satellite around the centre; each chip
+   counter-rotates at the same rate so its label stays upright and readable rather than tumbling.
+   The two animations must keep identical duration and timing or the chips drift out of level.
+   Hovering anywhere in the orbit parks it, because clicking a moving target is miserable. */
+@keyframes dlSpin{to{transform:rotate(360deg)}}
+@keyframes dlSpinBack{to{transform:rotate(-360deg)}}
+.dl-spin{position:absolute;inset:0;animation:dlSpin 90s linear infinite}
+.dl-upright{animation:dlSpinBack 90s linear infinite}
+.dl-orbit:hover .dl-spin,.dl-orbit:hover .dl-upright,.dl-orbit:hover .dl-ring2,
+.dl-orbit:focus-within .dl-spin,.dl-orbit:focus-within .dl-upright,
+.dl-orbit:focus-within .dl-ring2{animation-play-state:paused}
+
+.dl-svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+/* A second, inner ring turning against the satellites. A plain circle cannot show rotation, so it is
+   dashed: the marks travel, and running it the other way at a different period keeps the two from
+   ever looking locked together. inset 18% puts it at r=32%, clear of the core card's corners
+   (which sit ~27% out) and inside the satellites at r=42%. */
+.dl-ring2{position:absolute;inset:18%;border-radius:50%;
+  border:1px dashed color-mix(in srgb,var(--accent) 24%,transparent);
+  animation:dlSpinBack 70s linear infinite}
+/* One dash chasing the circumference. r=42 in a 0-100 viewBox, so C = 2*pi*42 = 263.9: the dash and
+   the gap have to sum to that, and the lap ends at exactly -C, or the pulse stutters each cycle. */
+.dl-comet{fill:none;stroke:var(--accent);stroke-width:.45;stroke-linecap:round;stroke-dasharray:7 256.9;animation:dlComet 9s linear infinite;opacity:.7}
+@keyframes dlComet{to{stroke-dashoffset:-263.9}}
+
+/* Hovering one satellite dims the others, so the pointer picks a folder out of the set. The lift
+   goes on the chip itself: .dl-upright carries the counter-rotation, and an animated transform
+   always beats a plain one, so a scale there would never apply. */
+.dl-orbit:hover .dl-sat{opacity:.4;transition:opacity .3s var(--ease)}
+.dl-orbit .dl-sat:hover{opacity:1}
+.dl-orbit .dl-upright > *{transition:transform .3s var(--ease)}
+.dl-orbit .dl-sat:hover .dl-upright > *{transform:scale(1.08)}
+
+@media (max-width:760px){
+  .dl-orbit{aspect-ratio:auto;display:flex;flex-direction:column;gap:12px;max-width:460px}
+  .dl-ring,.dl-ring2,.dl-svg{display:none}
+  .dl-spin{position:static;display:contents;animation:none}
+  .dl-upright{animation:none}
+  .dl-orbit:hover .dl-sat{opacity:1}
+  .dl-sat{position:static;transform:none;white-space:normal}
+  .dl-core{position:static;transform:none;width:100%;order:-1;margin-bottom:6px}
+}
+@media (prefers-reduced-motion:reduce){
+  .dl-spin,.dl-upright,.dl-comet,.dl-ring2{animation:none}
+  .dl-comet{opacity:0}
+}
+
+/* Markdown inside chat answers */
+.md p{margin:0 0 8px}
+.md p:last-child{margin-bottom:0}
+.md ul,.md ol{margin:6px 0 8px 18px}
+.md li{margin:0 0 4px}
+.md a{color:var(--accent);text-decoration:underline;text-underline-offset:2px}
+.md code{font-family:var(--font-mono),monospace;font-size:.88em;background:var(--surface-2);border:1px solid var(--border);padding:1px 5px;border-radius:4px}
+.md pre{margin:8px 0;background:var(--code-bg);border:1px solid var(--border);border-radius:8px;padding:12px 14px;overflow:auto}
+.md pre code{background:none;border:none;padding:0;font-size:12.5px;line-height:1.6;color:#cfe5df}
+
+/* Team loop (TeamModal) — per-role hover hue + stack on mobile */
+.team-card{transition:border-color .25s var(--ease),transform .25s var(--ease),background .25s var(--ease)}
+.team-card:hover{transform:translateY(-3px);background:var(--surface-2)}
+.team-card[data-role="Creator"]:hover{border-color:color-mix(in srgb,var(--warn) 55%,transparent)}
+.team-card[data-role="Builder"]:hover{border-color:color-mix(in srgb,var(--accent) 55%,transparent)}
+.team-card[data-role="Challenger"]:hover{border-color:color-mix(in srgb,var(--alert) 55%,transparent)}
+@media (max-width:720px){
+  .team-loop{flex-direction:column!important}
+  .team-arrow{transform:rotate(90deg)}
+  /* In the stacked layout each card must size to its content; the row's flex:1 1 0 would give a
+     height basis of 0 and collapse every card to a thin strip, clipping the name and bio. */
+  .team-card{flex:none!important}
+}
+
+/* Footer */
+.footer-link{transition:color .16s var(--ease)}
+.footer-link:hover{color:var(--accent)}
+@media (max-width:640px){
+  .footer-grid{grid-template-columns:1fr!important;gap:34px!important}
+  .footer-legal{justify-content:flex-start!important}
+}
+
+/* Tools index cards */
+.tool-card{transition:border-color .2s var(--ease),transform .2s var(--ease),box-shadow .2s var(--ease)}
+.tool-card:hover{border-color:color-mix(in srgb,var(--accent) 55%,transparent);transform:translateY(-3px);box-shadow:var(--shadow)}
+.tool-arrow{transition:transform .2s var(--ease)}
+.tool-card:hover .tool-arrow{transform:translateX(3px)}
+
+/* Ops-score sliders: the track carries a green->red gradient (set inline per metric), the thumb is
+   a crisp accent-ringed dot. */
+.score-range{-webkit-appearance:none;appearance:none;width:100%;height:6px;border-radius:3px;outline:none;cursor:pointer;border:none}
+.score-range::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:16px;height:16px;border-radius:50%;background:var(--text);border:3px solid var(--accent);box-shadow:0 1px 6px rgba(0,0,0,.4)}
+.score-range::-moz-range-thumb{width:12px;height:12px;border-radius:50%;background:var(--text);border:3px solid var(--accent);box-shadow:0 1px 6px rgba(0,0,0,.4)}
+.score-range::-moz-range-track{background:transparent}
+.score-range:focus-visible{box-shadow:0 0 0 2px color-mix(in srgb,var(--accent) 55%,transparent)}
+
+/* R-CONTENT-019: a long address in the Book's text breaks at the screen's edge instead of widening the page on a phone. */
+.prose a,.prose p,.prose li{overflow-wrap:anywhere}
+
+/* R-CONTENT-025: a diagram of a technical note is an SVG drawn on a light panel, so it reads in both themes. */
+.note-diagram{margin:20px 0;padding:14px;background:#fff;color:#111;border-radius:10px;overflow-x:auto}
+.note-diagram svg{max-width:100%;height:auto}
+/* Mermaid measured each label in Arial: draw it in Arial too, or a wider face cuts the label off. */
+.note-diagram svg, .note-diagram svg *{font-family:Arial,'Liberation Sans',Helvetica,sans-serif !important}
+.note-diagram foreignObject, .note-diagram foreignObject *{color:#111 !important;font-size:16px !important;line-height:1.5 !important;margin:0 !important;padding:0 !important}
+.note-diagram .nodeLabel, .note-diagram .edgeLabel, .note-diagram .label{color:#111 !important}
+.note-text math{font-size:1.05em}
+.note-text .katex-display{display:block;overflow-x:auto;max-width:100%;padding:4px 0}
+.note-text span.katex:has(math[display="block"]){display:block;overflow-x:auto;max-width:100%;padding:4px 0}
+.note-text span.katex{display:inline-block;max-width:100%;overflow-x:auto;vertical-align:middle}

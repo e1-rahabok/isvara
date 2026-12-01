@@ -1,0 +1,243 @@
+/* The site's design ("Isvara Signal v3", from Claude Design): its own tokens, scoped to .sig (the
+   wrapper app/layout.tsx puts around every route). globals.css keeps the older site tokens on :root;
+   the bridge below re-points them inside .sig. Theme follows [data-theme=light] on <html>. */
+
+.sig{
+  --bg:#0e1014;--bg-rgb:14,16,20;--panel:#13161b;--panel2:#15181e;--panel-deep:#101317;--raised:#232831;--card-a:#1a1f26;--card-b:#111418;
+  --ink:#eceee8;--ink2:#e1e4dd;--ink3:#c8ccd1;--mute:#9ba0a7;--mute2:#7d828a;--dim:#6b7078;--faint:#5a5f66;--faint2:#45494f;
+  --line-rgb:236,238,232;--shadow-rgb:0,0,0;--shadow-k:1;
+  --accent:oklch(0.9 0.19 120);--accent-fill:oklch(0.9 0.19 120);--accent-hover:oklch(0.94 0.17 120);
+  --alert:#ff8a6a;--green:#5fd39a;--yellow:#e5c454;--orange:#ee8a45;--red:#f0605a;
+  color-scheme:dark;
+  min-height:100vh;
+  background:var(--bg);color:var(--ink);
+  font-family:var(--sig-sans),system-ui,sans-serif;line-height:normal;
+  -webkit-font-smoothing:antialiased;
+  transition:background-color .3s,color .3s;
+}
+/* Light: a neutral off-white with the faintest green cast (the warm greige it replaced read muddy
+   beside the lime), white surfaces lifting off it, and a soft lime light at the top of the page.
+   The greys are text (--dim alone colours ~80 captions, kickers and SVG labels), so each of --mute,
+   --mute2 and --dim holds 5:1 or better on the page and on raised panels; --faint and
+   --faint2 are only for deliberately dimmed states (the map's unlit Parts, empty placeholders). */
+[data-theme=light] .sig{
+  --bg:#f3f4f1;--bg-rgb:243,244,241;--panel:#ffffff;--panel2:#ffffff;--panel-deep:#fafbf9;--raised:#e8e9e5;--card-a:#ffffff;--card-b:#f7f8f5;
+  --ink:#121418;--ink2:#1f2228;--ink3:#3b3f47;--mute:#474c55;--mute2:#525760;--dim:#5c616a;--faint:#7d828a;--faint2:#9a9ea4;
+  --line-rgb:18,20,26;--shadow-rgb:30,32,40;--shadow-k:.28;
+  --accent:oklch(0.5 0.13 135);--accent-fill:oklch(0.89 0.19 122);--accent-hover:oklch(0.85 0.2 122);
+  --alert:#c2410c;--green:#17915a;--yellow:#a87c00;--orange:#c8601a;--red:#c8362f;
+  color-scheme:light;
+  background:radial-gradient(1100px 420px at 50% -140px,color-mix(in oklch, var(--accent-fill) 22%, transparent),transparent 72%) no-repeat,var(--bg);
+}
+/* The token bridge. Site components shown in place here (the troubleshooting canvas and its tool
+   chrome, the reader's prose) are drawn in the site's own tokens (--surface, --text-2, --font-serif,
+   ...). Redefining those tokens from this design's palette inside .sig re-skins them in place, in
+   both themes, without forking a line of their code. */
+.sig{
+  --surface:var(--panel);--surface-2:var(--panel-deep);--raise:var(--raised);
+  --border:rgba(var(--line-rgb),.1);--border-2:rgba(var(--line-rgb),.18);
+  --text:var(--ink);--text-2:var(--ink3);--text-3:var(--mute);
+  --accent-2:var(--accent-hover);--accent-soft:color-mix(in oklch, var(--accent-fill) 12%, transparent);--accent-ink:#0e1014;
+  --signal:var(--green);--warn:var(--yellow);--alert:var(--red);
+  --code-bg:var(--panel-deep);--field-edge:color-mix(in oklch, var(--accent-fill) 45%, transparent);
+  --bar-bg:rgba(var(--bg-rgb),.84);
+  --shadow:0 1px 2px rgba(var(--shadow-rgb),calc(.4 * var(--shadow-k))),0 22px 60px -24px rgba(var(--shadow-rgb),calc(.75 * var(--shadow-k)));
+  --font-display:var(--sig-sans);--font-serif:var(--sig-sans);--font-mono:var(--sig-mono);
+}
+/* Light: the accent is a dark green there, so ink on an accent fill must be light. */
+[data-theme=light] .sig{--accent-ink:#ffffff}
+/* Many site components name their fonts literally in inline styles; re-point those too. */
+.sig [style*="JetBrains Mono"]{font-family:var(--sig-mono),ui-monospace,monospace!important}
+.sig [style*="Spectral"],.sig [style*="Space Grotesk"]{font-family:var(--sig-sans),system-ui,sans-serif!important}
+.sig [font-family*="JetBrains"]{font-family:var(--sig-mono),ui-monospace,monospace}
+
+/* The Advanced Troubleshooting canvas reads --at-* variables whose fallbacks are its own dark-stage
+   palette (user-interface/tools/advanced-troubleshooting/shared.tsx). Defining them here puts the
+   canvas in this design's palette and lets it follow the light theme. *-rgb are triplets for
+   rgba(). */
+.sig{
+  --at-bg:#0e1014;--at-bg-rgb:14,16,20;--at-surface:#13161b;--at-surface-rgb:19,22,27;--at-raise-rgb:26,31,38;--at-well:#101317;
+  --at-text:#eceee8;--at-text2:#9ba0a7;--at-text3:#7d828a;--at-faint:#5a5f66;--at-dim:#45494f;
+  --at-accent:#cfef46;--at-accent-rgb:207,239,70;--at-accent2:#ddfc6e;--at-accent2-rgb:221,252,110;
+  --at-line:236,238,232;--at-shadow:0,0,0;
+  --at-green:#5fd39a;--at-green-rgb:95,211,154;--at-yellow:#e5c454;--at-yellow-rgb:229,196,84;
+  --at-orange:#ee8a45;--at-orange-rgb:238,138,69;--at-red:#f0605a;--at-red-rgb:240,96,90;
+  --at-pink:#ff5cc4;--at-pink-rgb:255,92,196;--at-grey:#9ba0a7;--at-grey-rgb:155,160,167;
+  --at-amber:#e5c454;--at-amber-rgb:229,196,84;
+}
+[data-theme=light] .sig{
+  --at-bg:#f3f4f1;--at-bg-rgb:243,244,241;--at-surface:#ffffff;--at-surface-rgb:255,255,255;--at-raise-rgb:232,233,229;--at-well:#fafbf9;
+  --at-text:#121418;--at-text2:#474c55;--at-text3:#525760;--at-faint:#5c616a;--at-dim:#7d828a;
+  --at-accent:#40731a;--at-accent-rgb:64,115,26;--at-accent2:#5d8f26;--at-accent2-rgb:93,143,38;
+  --at-line:18,20,26;--at-shadow:30,32,40;
+  --at-green:#17915a;--at-green-rgb:23,145,90;--at-yellow:#a87c00;--at-yellow-rgb:168,124,0;
+  --at-orange:#c8601a;--at-orange-rgb:200,96,26;--at-red:#c8362f;--at-red-rgb:200,54,47;
+  --at-pink:#c2187a;--at-pink-rgb:194,24,122;--at-grey:#5c616a;--at-grey-rgb:92,97,106;
+  --at-amber:#a87c00;--at-amber-rgb:168,124,0;
+}
+
+/* The 2am game in this design (user-interface/screens/TwoAm.tsx). Keyframes are s2- prefixed so they never
+   meet the live game's g2- ones or the site's. The ticket sticks under the header and the game's
+   own shift bar on wide screens. */
+@keyframes s2-rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes s2-pulse{0%{box-shadow:0 0 0 0 color-mix(in oklch,var(--red) 60%,transparent)}70%{box-shadow:0 0 0 9px transparent}100%{box-shadow:0 0 0 0 transparent}}
+@keyframes s2-blink{50%{opacity:0}}
+@keyframes s2-shake{0%,62%,100%{transform:rotate(-4deg)}64%{transform:rotate(-7deg) translateX(-3px)}66%{transform:rotate(-1deg) translateX(3px)}68%{transform:rotate(-7deg) translateX(-3px)}70%{transform:rotate(-1deg) translateX(3px)}72%{transform:rotate(-6deg)}74%{transform:rotate(-2deg)}}
+@keyframes s2-invert{0%,40%,100%{background:transparent;color:#17261d}45%,60%{background:#17261d;color:#6c9577}}
+@keyframes s2-draw{to{stroke-dashoffset:0}}
+@keyframes s2-ring{0%{transform:scale(.6);opacity:.7}100%{transform:scale(1.9);opacity:0}}
+@keyframes s2-flip{from{transform:rotateX(70deg);opacity:0}to{transform:none;opacity:1}}
+.sig .h-tile:not(:disabled):hover{border-color:var(--accent)!important;transform:translateY(-2px)!important}
+@media (min-width:1080px){.sig .s2-ticket{position:sticky;top:150px}}
+
+/* The overscroll region and the page behind the wrapper. */
+body:has(.sig){background:#0e1014}
+[data-theme=light] body:has(.sig){background:#f3f4f1}
+
+/* The design was drawn on browser defaults: content-box everywhere except buttons. */
+.sig *{box-sizing:content-box}
+.sig button{box-sizing:border-box;font:inherit;color:inherit;cursor:pointer}
+.sig a{color:var(--ink);text-decoration:none}
+.sig a:hover{color:var(--accent)}
+/* Older components shown in place (the troubleshooting canvas, the reader's prose) were built on
+   the site's border-box base and inherited link colour; .sig-site gives them that back. */
+.sig .sig-site,.sig .sig-site *{box-sizing:border-box}
+.sig .sig-site a{color:inherit}
+.sig input{font:inherit;color:inherit}
+.sig input::placeholder{color:var(--mute2)}
+.sig ::selection{background:var(--accent-fill);color:#0e1014}
+.sig input[type=range]{accent-color:var(--accent);width:100%}
+.sig button:disabled{cursor:default;opacity:.55}
+/* Navigation drawn as a button but built as a link (next/link), so crawlers can follow it: the
+   button defaults it relies on (inline-block, border-box, centred text, inherited colour, no lime
+   hover of its own). Inline styles and the h-* hover classes still win where they are set. */
+.sig a.sig-btn{display:inline-block;box-sizing:border-box;font:inherit;color:inherit;text-align:center;cursor:pointer}
+.sig a.sig-btn:hover{color:inherit}
+/* The calculator kit's fields (user-interface/tools/kit.tsx). */
+.sig .sig-num,.sig .sig-field{color:var(--ink);transition:border-color .15s}
+.sig .sig-num:focus,.sig .sig-field:focus{border-color:color-mix(in oklch, var(--accent-fill) 70%, transparent)!important}
+.sig .sig-field option{background:var(--panel);color:var(--ink)}
+
+@keyframes isv-pulse{0%{box-shadow:0 0 0 0 color-mix(in oklch, var(--accent-fill) 50%, transparent)}70%{box-shadow:0 0 0 8px oklch(0.9 0.19 120 / 0)}100%{box-shadow:0 0 0 0 oklch(0.9 0.19 120 / 0)}}
+@keyframes isv-blink{50%{opacity:0}}
+@keyframes isv-rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes isv-dash{to{stroke-dashoffset:-12}}
+@keyframes isv-spin{to{transform:rotate(360deg)}}
+@keyframes isv-ripple{0%{transform:scale(1);opacity:.8}100%{transform:scale(3.2);opacity:0}}
+@keyframes isv-drift{0%{transform:translate(0,0) scale(1)}100%{transform:translate(-4%,3%) scale(1.08)}}
+@keyframes isv-scan{0%{transform:translateY(-120px)}100%{transform:translateY(900px)}}
+@keyframes isv-sweep{0%{left:-30%}100%{left:100%}}
+@keyframes isv-hint{0%,25%{transform:translateX(0)}75%,100%{transform:translateX(var(--hint-shift))}}
+@media (prefers-reduced-motion:reduce){.sig *{animation-duration:.001s!important;animation-iteration-count:1!important}}
+/* Without motion the Ask bar's hint cannot scroll, so it ends in an ellipsis instead. */
+@media (prefers-reduced-motion:reduce){.sig .isv-hint-text{overflow:hidden;text-overflow:ellipsis;max-width:100%;animation:none!important}}
+
+/* Breakpoints the design switched in JS (window width), done in CSS so SSR and hydration agree.
+   The design switched headers at 1180px, but its full header runs ~1250px wide (and grows with
+   the visit count), so between the two Download fell off the edge; the compact one now takes over
+   below 1300px. */
+@media (max-width:1299.98px){.sig-hdr-wide{display:none!important}}
+@media (min-width:1300px){.sig-hdr-narrow{display:none!important}}
+/* The design's narrow header (logo, search, visits, theme, menu) overflows a phone by ~100px; like
+   the site header, the visits pill drops out on small screens, as do keyboard hints a phone lacks. */
+@media (max-width:559.98px){.sig-hide-phone{display:none!important}}
+@media (max-width:699.98px){.sig-map-wide{display:none!important}}
+@media (min-width:700px){.sig-map-compact{display:none!important}}
+/* The Guide page's books, one row each: number, name, size, toggle; the size drops under the name
+   on a phone. --book-indent lines an opened book's chapters up under its name. */
+.sig .sig-books{--book-indent:44px}
+.sig .sig-book-row{grid-template-columns:28px minmax(0,1fr) auto 20px}
+.sig .sig-book-row:hover{background:rgba(var(--line-rgb),.03)!important}
+@media (max-width:599.98px){.sig .sig-books{--book-indent:4px}.sig .sig-book-row{grid-template-columns:28px minmax(0,1fr) 20px}.sig .sig-book-meta{grid-column:2;grid-row:2}}
+/* The footer: the mark on the left, the links in the middle, the copyright on the right; stacked and
+   centred when there is no room for three columns, with room below so the last row clears the fixed
+   Ask iO button. In three columns the copyright keeps clear of that button instead (the margin
+   falls to 0 once the column ends before it). */
+.sig .sig-foot{display:flex;flex-direction:column;align-items:center;gap:18px;text-align:center;padding-bottom:96px!important}
+@media (min-width:1280px){
+  .sig .sig-foot{display:grid;grid-template-columns:1fr auto 1fr;gap:24px;text-align:left;padding-bottom:28px!important}
+  .sig .sig-foot>:first-child{justify-self:start}
+  .sig .sig-foot-copy{justify-self:end;white-space:nowrap;margin-right:clamp(0px,calc(918px - 50vw),200px)}
+}
+/* The health check's matrix and cluster detail: side by side once the matrix fits without scrolling
+   (later with the fifth, Contention, column), stacked before that. */
+.sig .est-split{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;align-items:start}
+@media (min-width:1100px){.sig .est-split:not(.est-wide){grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}}
+@media (min-width:1400px){.sig .est-split.est-wide{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr)}}
+/* The hero backdrop fades in from the dial side: from the right on wide screens, from below when
+   the dial stacks under the copy. --bgx/--bgy place the "lines" backdrop's focus the same way. */
+.sig-herobg{--bgx:50%;--bgy:78%;-webkit-mask-image:linear-gradient(180deg,transparent 0,transparent 52%,#000 72%);mask-image:linear-gradient(180deg,transparent 0,transparent 52%,#000 72%)}
+@media (min-width:1120px){.sig-herobg{--bgx:76%;--bgy:50%;-webkit-mask-image:linear-gradient(90deg,transparent 0,transparent 38%,#000 60%);mask-image:linear-gradient(90deg,transparent 0,transparent 38%,#000 60%)}}
+
+/* The book, in the design's article type (the site's .prose rules supply tables, figures, code and
+   footnotes; these set the measure, size and headings the Signal reader uses). */
+.sig .sig-prose{max-width:none;margin-top:8px}
+.sig .sig-prose p,.sig .sig-prose ul,.sig .sig-prose ol{font-size:18px;line-height:1.75;color:var(--ink2)}
+.sig .sig-prose li{margin-top:6px}
+.sig .sig-prose :is(td,th) :is(p,ul,ol,li){font-size:inherit;line-height:inherit;color:inherit}
+.sig .sig-prose h1,.sig .sig-prose h2,.sig .sig-prose h3,.sig .sig-prose h4{font-weight:500;letter-spacing:-.02em;color:var(--ink);scroll-margin-top:96px}
+.sig .sig-prose h1{font-size:clamp(30px,3.6vw,42px);letter-spacing:-.035em;margin-top:48px}
+.sig .sig-prose h2{font-size:clamp(24px,2.6vw,30px);margin-top:44px}
+.sig .sig-prose h3{font-size:22px;margin-top:36px}
+.sig .sig-prose h4{font-size:19px;margin-top:28px}
+/* The page's own heading opens the article at the design's headline size. */
+.sig .sig-prose > :is(h1,h2,h3):first-child{margin-top:20px;font-size:clamp(38px,5vw,60px);letter-spacing:-.04em;line-height:1.02}
+.sig .sig-prose blockquote{margin:36px 0;padding:24px 26px;border:1px solid rgba(var(--line-rgb),.1);border-left:3px solid var(--accent-fill);border-radius:12px;background:var(--panel2);font-style:normal;font-size:20px;line-height:1.5;color:var(--ink)}
+.sig .sig-prose img{border-radius:10px}
+
+/* iO's answers: real Markdown from /api/chat, set in the design's answer type. */
+.sig-md{font-size:17px;line-height:1.7;color:var(--ink2);text-wrap:pretty}
+.sig-md p{margin:0 0 .85em}
+.sig-md > :last-child{margin-bottom:0}
+.sig-md ul,.sig-md ol{margin:.3em 0 .9em;padding-left:1.3em}
+.sig-md li{margin:.25em 0}
+.sig-md strong{color:var(--ink);font-weight:600}
+.sig-md h1,.sig-md h2,.sig-md h3,.sig-md h4{margin:1.1em 0 .4em;font-size:1.05em;font-weight:600;letter-spacing:-.01em;color:var(--ink)}
+.sig-md code{font-family:var(--sig-mono),ui-monospace,monospace;font-size:.85em;padding:1px 5px;border-radius:4px;background:rgba(var(--line-rgb),.07)}
+.sig-md a{color:var(--accent);text-decoration:underline;text-decoration-color:color-mix(in oklch, var(--accent-fill) 45%, transparent);text-underline-offset:3px}
+.sig-md table{border-collapse:collapse;margin:.6em 0 1em;font-size:.88em}
+.sig-md th,.sig-md td{padding:6px 10px;border:1px solid rgba(var(--line-rgb),.12);text-align:left;vertical-align:top}
+.sig-md blockquote{margin:.6em 0;padding-left:14px;border-left:2px solid rgba(var(--line-rgb),.2);color:var(--ink3)}
+
+/* Hover states, lifted from the design's style-hover attributes (inline styles cannot :hover, so
+   these need !important to win over them). */
+.sig .h-nav:hover{color:var(--ink)!important;background:rgba(var(--line-rgb),.05)!important}
+.sig .h-line28:hover{border-color:rgba(var(--line-rgb),.28)!important}
+.sig .h-line32:hover{border-color:rgba(var(--line-rgb),.32)!important}
+.sig .h-fill:hover{background:var(--accent-hover)!important}
+.sig .h-accent-ink:hover{border-color:var(--accent)!important;color:var(--ink)!important}
+.sig .h-text-accent:hover{color:var(--accent)!important}
+.sig .h-tint10:hover{background:color-mix(in oklch, var(--accent-fill) 10%, transparent)!important}
+.sig .h-card:hover{transform:translateY(-3px)!important;border-color:color-mix(in oklch, var(--accent-fill) 50%, transparent)!important;box-shadow:0 30px 60px -36px rgba(var(--shadow-rgb),calc(.8 * var(--shadow-k)))!important}
+.sig .h-soft12:hover{background:rgba(var(--line-rgb),.12)!important}
+.sig .h-accent:hover{border-color:var(--accent)!important;color:var(--accent)!important}
+.sig .h-chip:hover{background:rgba(var(--line-rgb),.06)!important;color:var(--ink)!important}
+.sig .h-panel:hover{background:var(--panel)!important}
+.sig .h-border-accent:hover{border-color:var(--accent)!important}
+.sig .h-line30:hover{border-color:rgba(var(--line-rgb),.3)!important}
+.sig .h-tint-border50:hover{border-color:color-mix(in oklch, var(--accent-fill) 50%, transparent)!important}
+.sig .h-tint-border60:hover{border-color:color-mix(in oklch, var(--accent-fill) 60%, transparent)!important}
+.sig .h-cite:hover{background:color-mix(in oklch, var(--accent-fill) 35%, transparent)!important}
+.sig .h-tint12:hover{background:color-mix(in oklch, var(--accent-fill) 12%, transparent)!important}
+.sig .h-border-var:hover{border-color:var(--hv)!important}
+.sig .h-lift2:hover{transform:translateY(-2px)!important}
+.sig .h-card-var:hover{transform:translateY(-3px)!important;border-color:var(--hv)!important}
+.sig .h-ink:hover{color:var(--ink)!important}
+.sig .h-soft14:hover{background:rgba(var(--line-rgb),.14)!important}
+.sig .h-fab:hover{border-color:var(--accent)!important;transform:translateY(-2px)!important}
+.sig .h-row:hover{background:rgba(var(--line-rgb),.03)!important}
+.sig .h-fill-dark:hover{background:var(--accent-hover)!important;color:#0e1014!important}
+.sig .h-soft06:hover{background:rgba(var(--line-rgb),.06)!important}
+
+/* Reader: chapter pages (app/(reading)/read/[slug]/[page], client parts in user-interface/reader). The Part/chapter
+   nav sticks beside the article on wide screens; once the columns wrap it sits on its own line above
+   the article, where sticking would float it over the text, so there it scrolls away instead. */
+@media (max-width:979.98px){.sig .sig-reader-nav{position:static!important}}
+/* The reader's chapter list (reader/ChapterNav): the left rail when there is room for it, folded
+   behind a "Chapters" line on narrower screens, where it would otherwise come before the chapter. */
+@media (min-width:980px){.sig .sig-toc-toggle{display:none!important}}
+@media (max-width:979.98px){.sig .sig-reader-nav{max-height:none!important;overflow:visible!important}.sig .sig-reader-nav{flex-basis:100%!important}.sig .sig-toc-list{margin-top:12px}.sig .sig-toc-list:not([data-open]){display:none}}
+
+/* The tutorial's contents list (app/(about)/how-its-built/layout.tsx): beside the page when there is room, behind a "Contents" line above it on narrower screens. */
+@media (min-width:980px){.sig .sig-tut-top{display:none!important}}
+@media (max-width:979.98px){.sig .sig-tut-side{display:none!important}}

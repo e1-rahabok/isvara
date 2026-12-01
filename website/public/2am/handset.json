@@ -1,0 +1,13 @@
+{
+  "w": 460,
+  "h": 1081,
+  "screen": {
+    "leftPct": 14.68,
+    "topPct": 26.44,
+    "widthPct": 70.36,
+    "heightPct": 21.66,
+    "lcdRgb": "#658b6f",
+    "glass": "#6c9577",
+    "ink": "#17261d"
+  }
+}

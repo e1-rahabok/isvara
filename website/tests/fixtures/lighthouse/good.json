@@ -1,0 +1,22 @@
+{
+ "audits": {
+  "largest-contentful-paint": {
+   "numericValue": 1800
+  },
+  "cumulative-layout-shift": {
+   "numericValue": 0.02
+  },
+  "total-blocking-time": {
+   "numericValue": 90
+  },
+  "network-requests": {
+   "details": {
+    "items": [
+     {
+      "url": "https://isvara-next.vercel.app/_next/static/a.woff2"
+     }
+    ]
+   }
+  }
+ }
+}

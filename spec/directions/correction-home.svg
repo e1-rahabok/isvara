@@ -1,0 +1,164 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="731" viewBox="0 0 1000 731" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">
+<rect width="1000" height="731" fill="#ffffff"/>
+<text x="20" y="26" font-size="15" font-weight="bold" fill="#222">Direction 2: the correction, home page</text>
+<text x="20" y="44" font-size="11.5" fill="#555">/ · desktop, 1,440 px wide · a rough sketch</text>
+<text x="980" y="26" font-size="11" fill="#555" text-anchor="end">Thick outline: the direction's big idea</text>
+<text x="980" y="44" font-size="11" fill="#555" text-anchor="end">Darker: something the visitor uses · dashed: only in that case</text>
+<rect x="20" y="60" width="960" height="634.6666666666666" rx="8" fill="#fafafa" stroke="#333" stroke-width="1.5"/>
+<rect x="20.0" y="60.0" width="960.0" height="42.7" rx="5" fill="#e6e6e6" stroke="#8a8a8a" stroke-width="1.2"/>
+<text x="28.0" y="77.0" font-size="12" font-weight="bold" fill="#222">Header</text>
+<text x="28.0" y="92.0" font-size="10.5" fill="#1a1a1a">isvara · Read · Ask · Applications · Practice · Tools · How it's built · Download · About us · Search ⌘K · theme</text>
+<rect x="100.0" y="116.0" width="800.0" height="37.3" rx="5" fill="#f3f3f3" stroke="#1a1a1a" stroke-width="3"/>
+<text x="108.0" y="133.0" font-size="12" font-weight="bold" fill="#222">The answer</text>
+<text x="108.0" y="148.0" font-size="10.5" fill="#1a1a1a">Operations still run on complaints, alerts and firefighting. There is an answer: from reactive to proactive, from alert-driven to insight-driven.</text>
+<rect x="100.0" y="164.0" width="528.0" height="157.3" rx="5" fill="#f3f3f3" stroke="#1a1a1a" stroke-width="3"/>
+<text x="108.0" y="181.0" font-size="12" font-weight="bold" fill="#222">Quote of the week</text>
+<text x="108.0" y="196.0" font-size="12" fill="#1a1a1a" font-family="Georgia,serif" textLength="246.0" lengthAdjust="spacingAndGlyphs">"Our SLA is cluster availability 99.95%."</text>
+<line x1="108.0" y1="192.0" x2="354.0" y2="192.0" stroke="#1a1a1a" stroke-width="1.6"/>
+<text x="108.0" y="211.0" font-size="10.5" fill="#1a1a1a">SLA is not measured on infrastructure.</text>
+<text x="108.0" y="226.0" font-size="10.5" fill="#1a1a1a">A vSphere cluster running 1000 VM does not have 1 SLA. It has 1000 SLA.</text>
+<text x="108.0" y="241.0" font-size="10.5" fill="#1a1a1a">To take to your team: how many of our VMs met their SLA this month?</text>
+<text x="108.0" y="256.0" font-size="10.5" fill="#1a1a1a">Read why · Ask about it · Share</text>
+<rect x="644.0" y="164.0" width="256.0" height="73.3" rx="5" fill="#dcdcdc" stroke="#5c5c5c" stroke-width="1.2"/>
+<text x="652.0" y="181.0" font-size="12" font-weight="bold" fill="#222">For a CIO: the SP5 corrections</text>
+<text x="652.0" y="196.0" font-size="10.5" fill="#1a1a1a">Eleven corrections on one page</text>
+<text x="652.0" y="211.0" font-size="10.5" fill="#1a1a1a">Print · Send to my team</text>
+<rect x="644.0" y="248.0" width="256.0" height="73.3" rx="5" fill="#dcdcdc" stroke="#5c5c5c" stroke-width="1.2"/>
+<text x="652.0" y="265.0" font-size="12" font-weight="bold" fill="#222">Quiz of the week</text>
+<text x="652.0" y="280.0" font-size="10.5" fill="#1a1a1a">Five questions on this correction</text>
+<text x="652.0" y="295.0" font-size="10.5" fill="#1a1a1a">Your score, shareable, against others</text>
+<rect x="100.0" y="332.0" width="528.0" height="130.7" rx="5" fill="#f3f3f3" stroke="#8a8a8a" stroke-width="1.2"/>
+<text x="108.0" y="349.0" font-size="12" font-weight="bold" fill="#222">The evidence</text>
+<text x="108.0" y="364.0" font-size="10.5" fill="#1a1a1a">One cluster, each VM measured against its own SLA,</text>
+<text x="108.0" y="379.0" font-size="10.5" fill="#1a1a1a">from the knowledge file; sample data, labelled</text>
+<rect x="644.0" y="332.0" width="256.0" height="130.7" rx="5" fill="#f3f3f3" stroke="#8a8a8a" stroke-width="1.2"/>
+<text x="652.0" y="349.0" font-size="12" font-weight="bold" fill="#222">Who stands behind it</text>
+<text x="652.0" y="364.0" font-size="10.5" fill="#1a1a1a">Operationalize Your World: a framework,</text>
+<text x="652.0" y="379.0" font-size="10.5" fill="#1a1a1a">workshops and a curriculum for VCF;</text>
+<text x="652.0" y="394.0" font-size="10.5" fill="#1a1a1a">the author's books</text>
+<text x="652.0" y="409.0" font-size="10.5" fill="#1a1a1a">Not an official Broadcom publication</text>
+<rect x="100.0" y="473.3" width="800.0" height="141.3" rx="5" fill="#f3f3f3" stroke="#8a8a8a" stroke-width="1.2"/>
+<text x="108.0" y="490.3" font-size="12" font-weight="bold" fill="#222">The board of corrections</text>
+<text x="108.0" y="505.3" font-size="10.5" fill="#1a1a1a">The author's SP5 corrections, one row each, each linking to its page of the Book</text>
+<rect x="100.0" y="625.3" width="800.0" height="50.7" rx="5" fill="#dcdcdc" stroke="#5c5c5c" stroke-width="1.2"/>
+<text x="108.0" y="642.3" font-size="12" font-weight="bold" fill="#222">Check a claim</text>
+<text x="108.0" y="657.3" font-size="10.5" fill="#1a1a1a">Paste a sentence or a paragraph copied from a blog, a forum post or a vendor note</text>
+<text x="108.0" y="672.3" font-size="10.5" fill="#1a1a1a">Agent E2 says where it agrees with the knowledge base and where not, with sources</text>
+<circle cx="120.0" cy="401.4" r="3.2" fill="#1a1a1a"/>
+<circle cx="239.6" cy="384.9" r="3.2" fill="#1a1a1a"/>
+<circle cx="421.5" cy="392.4" r="3.2" fill="#1a1a1a"/>
+<circle cx="256.1" cy="397.4" r="3.2" fill="#1a1a1a"/>
+<circle cx="432.1" cy="392.6" r="3.2" fill="#1a1a1a"/>
+<circle cx="402.9" cy="394.8" r="3.2" fill="#1a1a1a"/>
+<circle cx="457.6" cy="428.6" r="2.2" fill="#a8a8a8"/>
+<circle cx="274.7" cy="440.1" r="2.2" fill="#a8a8a8"/>
+<circle cx="408.5" cy="423.9" r="2.2" fill="#a8a8a8"/>
+<circle cx="402.7" cy="434.2" r="2.2" fill="#a8a8a8"/>
+<circle cx="501.3" cy="442.6" r="2.2" fill="#a8a8a8"/>
+<circle cx="170.8" cy="435.3" r="2.2" fill="#a8a8a8"/>
+<circle cx="501.6" cy="439.7" r="2.2" fill="#a8a8a8"/>
+<circle cx="386.1" cy="436.9" r="2.2" fill="#a8a8a8"/>
+<circle cx="497.0" cy="445.1" r="2.2" fill="#a8a8a8"/>
+<circle cx="273.9" cy="430.9" r="2.2" fill="#a8a8a8"/>
+<circle cx="466.0" cy="430.8" r="2.2" fill="#a8a8a8"/>
+<circle cx="183.1" cy="430.0" r="2.2" fill="#a8a8a8"/>
+<circle cx="297.1" cy="429.9" r="2.2" fill="#a8a8a8"/>
+<circle cx="507.4" cy="436.4" r="2.2" fill="#a8a8a8"/>
+<circle cx="421.4" cy="444.3" r="2.2" fill="#a8a8a8"/>
+<circle cx="144.2" cy="429.4" r="2.2" fill="#a8a8a8"/>
+<circle cx="351.7" cy="435.2" r="2.2" fill="#a8a8a8"/>
+<circle cx="294.2" cy="427.4" r="2.2" fill="#a8a8a8"/>
+<circle cx="495.7" cy="424.0" r="2.2" fill="#a8a8a8"/>
+<circle cx="271.1" cy="431.1" r="2.2" fill="#a8a8a8"/>
+<circle cx="394.6" cy="445.5" r="2.2" fill="#a8a8a8"/>
+<circle cx="332.8" cy="426.7" r="2.2" fill="#a8a8a8"/>
+<circle cx="287.7" cy="429.6" r="2.2" fill="#a8a8a8"/>
+<circle cx="270.6" cy="433.1" r="2.2" fill="#a8a8a8"/>
+<circle cx="257.5" cy="435.8" r="2.2" fill="#a8a8a8"/>
+<circle cx="373.8" cy="428.4" r="2.2" fill="#a8a8a8"/>
+<circle cx="494.7" cy="433.9" r="2.2" fill="#a8a8a8"/>
+<circle cx="476.7" cy="438.3" r="2.2" fill="#a8a8a8"/>
+<circle cx="382.2" cy="435.4" r="2.2" fill="#a8a8a8"/>
+<circle cx="328.7" cy="439.7" r="2.2" fill="#a8a8a8"/>
+<circle cx="508.4" cy="432.4" r="2.2" fill="#a8a8a8"/>
+<circle cx="412.7" cy="428.8" r="2.2" fill="#a8a8a8"/>
+<circle cx="362.6" cy="431.3" r="2.2" fill="#a8a8a8"/>
+<circle cx="256.6" cy="432.3" r="2.2" fill="#a8a8a8"/>
+<circle cx="448.5" cy="444.3" r="2.2" fill="#a8a8a8"/>
+<circle cx="165.9" cy="442.9" r="2.2" fill="#a8a8a8"/>
+<circle cx="152.1" cy="432.7" r="2.2" fill="#a8a8a8"/>
+<circle cx="183.5" cy="424.5" r="2.2" fill="#a8a8a8"/>
+<circle cx="531.8" cy="428.1" r="2.2" fill="#a8a8a8"/>
+<circle cx="381.4" cy="426.2" r="2.2" fill="#a8a8a8"/>
+<circle cx="308.9" cy="437.3" r="2.2" fill="#a8a8a8"/>
+<circle cx="177.0" cy="445.4" r="2.2" fill="#a8a8a8"/>
+<circle cx="485.6" cy="444.7" r="2.2" fill="#a8a8a8"/>
+<circle cx="485.9" cy="445.1" r="2.2" fill="#a8a8a8"/>
+<circle cx="434.6" cy="429.4" r="2.2" fill="#a8a8a8"/>
+<circle cx="124.3" cy="428.8" r="2.2" fill="#a8a8a8"/>
+<circle cx="151.4" cy="422.7" r="2.2" fill="#a8a8a8"/>
+<circle cx="375.0" cy="428.3" r="2.2" fill="#a8a8a8"/>
+<circle cx="426.3" cy="434.7" r="2.2" fill="#a8a8a8"/>
+<circle cx="404.2" cy="428.5" r="2.2" fill="#a8a8a8"/>
+<circle cx="484.6" cy="428.4" r="2.2" fill="#a8a8a8"/>
+<circle cx="274.6" cy="444.7" r="2.2" fill="#a8a8a8"/>
+<circle cx="168.9" cy="434.7" r="2.2" fill="#a8a8a8"/>
+<circle cx="121.2" cy="445.2" r="2.2" fill="#a8a8a8"/>
+<circle cx="383.3" cy="445.4" r="2.2" fill="#a8a8a8"/>
+<circle cx="128.7" cy="444.9" r="2.2" fill="#a8a8a8"/>
+<circle cx="197.8" cy="446.6" r="2.2" fill="#a8a8a8"/>
+<circle cx="353.6" cy="439.4" r="2.2" fill="#a8a8a8"/>
+<circle cx="230.1" cy="428.1" r="2.2" fill="#a8a8a8"/>
+<circle cx="206.4" cy="436.6" r="2.2" fill="#a8a8a8"/>
+<circle cx="141.6" cy="441.7" r="2.2" fill="#a8a8a8"/>
+<circle cx="409.6" cy="440.3" r="2.2" fill="#a8a8a8"/>
+<circle cx="325.9" cy="423.4" r="2.2" fill="#a8a8a8"/>
+<circle cx="165.6" cy="445.4" r="2.2" fill="#a8a8a8"/>
+<circle cx="174.0" cy="439.6" r="2.2" fill="#a8a8a8"/>
+<circle cx="489.1" cy="423.5" r="2.2" fill="#a8a8a8"/>
+<circle cx="485.0" cy="443.9" r="2.2" fill="#a8a8a8"/>
+<circle cx="530.3" cy="446.2" r="2.2" fill="#a8a8a8"/>
+<circle cx="436.2" cy="433.0" r="2.2" fill="#a8a8a8"/>
+<circle cx="222.6" cy="440.6" r="2.2" fill="#a8a8a8"/>
+<circle cx="484.6" cy="432.5" r="2.2" fill="#a8a8a8"/>
+<circle cx="217.0" cy="432.6" r="2.2" fill="#a8a8a8"/>
+<circle cx="486.6" cy="436.4" r="2.2" fill="#a8a8a8"/>
+<circle cx="265.3" cy="438.0" r="2.2" fill="#a8a8a8"/>
+<circle cx="423.8" cy="430.9" r="2.2" fill="#a8a8a8"/>
+<circle cx="419.7" cy="433.1" r="2.2" fill="#a8a8a8"/>
+<circle cx="202.1" cy="430.3" r="2.2" fill="#a8a8a8"/>
+<circle cx="527.3" cy="447.2" r="2.2" fill="#a8a8a8"/>
+<circle cx="381.4" cy="444.2" r="2.2" fill="#a8a8a8"/>
+<circle cx="499.6" cy="427.6" r="2.2" fill="#a8a8a8"/>
+<circle cx="386.7" cy="426.0" r="2.2" fill="#a8a8a8"/>
+<circle cx="325.6" cy="436.4" r="2.2" fill="#a8a8a8"/>
+<circle cx="438.8" cy="446.0" r="2.2" fill="#a8a8a8"/>
+<circle cx="319.3" cy="427.2" r="2.2" fill="#a8a8a8"/>
+<line x1="113.3" y1="452.0" x2="540.0" y2="452.0" stroke="#8a8a8a" stroke-width="0.8"/>
+<line x1="113.3" y1="533.3" x2="886.7" y2="533.3" stroke="#c4c4c4" stroke-width="0.8"/>
+<text x="113.3" y="526.7" font-size="10" fill="#333" textLength="165.0" lengthAdjust="spacingAndGlyphs">"No alert fired, so all is well."</text>
+<line x1="113.3" y1="523.3" x2="278.3" y2="523.3" stroke="#1a1a1a" stroke-width="1.4"/>
+<text x="620.0" y="526.7" font-size="10" fill="#333" font-weight="bold">wrong</text>
+<text x="713.3" y="526.7" font-size="10" fill="#555">the article →</text>
+<line x1="113.3" y1="550.7" x2="886.7" y2="550.7" stroke="#c4c4c4" stroke-width="0.8"/>
+<text x="113.3" y="544.0" font-size="10" fill="#333" textLength="175.0" lengthAdjust="spacingAndGlyphs">"One dashboard for the whole team."</text>
+<line x1="113.3" y1="540.6" x2="288.3" y2="540.6" stroke="#1a1a1a" stroke-width="1.4"/>
+<text x="620.0" y="544.0" font-size="10" fill="#333" font-weight="bold">wrong</text>
+<text x="713.3" y="544.0" font-size="10" fill="#555">the article →</text>
+<line x1="113.3" y1="568.0" x2="886.7" y2="568.0" stroke="#c4c4c4" stroke-width="0.8"/>
+<text x="113.3" y="561.3" font-size="10" fill="#333" textLength="130.0" lengthAdjust="spacingAndGlyphs">"Keep utilization at 80%."</text>
+<line x1="113.3" y1="557.9" x2="243.3" y2="557.9" stroke="#1a1a1a" stroke-width="1.4"/>
+<text x="620.0" y="561.3" font-size="10" fill="#333" font-weight="bold">wrong</text>
+<text x="713.3" y="561.3" font-size="10" fill="#555">the article →</text>
+<line x1="113.3" y1="585.3" x2="886.7" y2="585.3" stroke="#c4c4c4" stroke-width="0.8"/>
+<text x="113.3" y="578.7" font-size="10" fill="#333" textLength="110.0" lengthAdjust="spacingAndGlyphs">"Agree the SLA first."</text>
+<line x1="113.3" y1="575.3" x2="223.3" y2="575.3" stroke="#1a1a1a" stroke-width="1.4"/>
+<text x="620.0" y="578.7" font-size="10" fill="#333" font-weight="bold">misleading</text>
+<text x="713.3" y="578.7" font-size="10" fill="#555">the article →</text>
+<line x1="113.3" y1="602.7" x2="886.7" y2="602.7" stroke="#c4c4c4" stroke-width="0.8"/>
+<text x="113.3" y="596.0" font-size="10" fill="#333" textLength="155.0" lengthAdjust="spacingAndGlyphs">"Automate first, then operate."</text>
+<line x1="113.3" y1="592.6" x2="268.3" y2="592.6" stroke="#1a1a1a" stroke-width="1.4"/>
+<text x="620.0" y="596.0" font-size="10" fill="#333" font-weight="bold">wrong</text>
+<text x="713.3" y="596.0" font-size="10" fill="#555">the article →</text>
+<text x="20" y="717" font-size="10.5" fill="#777">Drawn by website/scripts/draw-directions.mjs; the same parts are listed as text under the image.</text>
+</svg>

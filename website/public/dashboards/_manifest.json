@@ -1,0 +1,101 @@
+[
+  {
+    "slug": "leadership",
+    "persona": "IT Leadership",
+    "dashboardName": "vCommunity/Critical Business Applications",
+    "dashboardFile": "Critical Business Applications .json",
+    "dashboardBytes": 29700,
+    "smCount": 5,
+    "smNames": [
+      "Business Application Performance",
+      "Business Application Tier Performance",
+      "Business Applications Performance",
+      "Memory Zipped and Swapped",
+      "VM Performance"
+    ],
+    "smBytes": 7614
+  },
+  {
+    "slug": "noc",
+    "persona": "Level 1 / NOC",
+    "dashboardName": "vCommunity/Cluster Performance 2.0",
+    "dashboardFile": "Cluster Performance 2.0.json",
+    "dashboardBytes": 151276,
+    "smCount": 13,
+    "smNames": [
+      "Bad Network Packets",
+      "CPU Co-Stop",
+      "CPU Ready",
+      "Cluster Performance",
+      "Count of Non-green Clusters",
+      "Memory Ballooned",
+      "Memory Contention",
+      "Memory Zip Swap",
+      "Total vMotions",
+      "Worst ESXi Bad Network Packets",
+      "Worst VM CPU Co-Stop",
+      "Worst VM CPU Ready",
+      "Worst VM Memory Contention"
+    ],
+    "smBytes": 12660
+  },
+  {
+    "slug": "platform",
+    "persona": "Platform Team",
+    "dashboardName": "vCommunity/ESXi Host Details",
+    "dashboardFile": "ESXi Host Details Dashboard.json",
+    "dashboardBytes": 51458,
+    "smCount": 0,
+    "smNames": [],
+    "smBytes": 0
+  },
+  {
+    "slug": "appteam",
+    "persona": "VM Owner / App Team",
+    "dashboardName": "vCommunity/VM Performance 2.0",
+    "dashboardFile": "VM Performance 2.0.json",
+    "dashboardBytes": 80105,
+    "smCount": 2,
+    "smNames": [
+      "Memory Zipped and Swapped",
+      "VM Performance"
+    ],
+    "smBytes": 5316
+  },
+  {
+    "slug": "storage",
+    "persona": "Storage Team",
+    "dashboardName": "vCommunity/VM Storage Configuration",
+    "dashboardFile": "VM Storage Configuration.json",
+    "dashboardBytes": 22975,
+    "smCount": 0,
+    "smNames": [],
+    "smBytes": 0
+  },
+  {
+    "slug": "network",
+    "persona": "Network Team",
+    "dashboardName": "vCommunity/vSphere Network Configuration 2.0",
+    "dashboardFile": "vSphere Network Configuration 2.0.json",
+    "dashboardBytes": 31229,
+    "smCount": 5,
+    "smNames": [
+      "Network Speed Degradation",
+      "Number of VM",
+      "Total Network Configuration Issues",
+      "Total Network Speed Degradation",
+      "Total Non-default Settings"
+    ],
+    "smBytes": 5690
+  },
+  {
+    "slug": "migration",
+    "persona": "Migration Team",
+    "dashboardName": "vCommunity/VM Details",
+    "dashboardFile": "VM Details.json",
+    "dashboardBytes": 95496,
+    "smCount": 0,
+    "smNames": [],
+    "smBytes": 0
+  }
+]

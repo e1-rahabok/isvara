@@ -1,0 +1,108 @@
+import { addressOf, canonical, courseView, findPoint, isDraftPoint, nextTopics, pointView, routesOfPoint, startOf, topicName, viewOfSection, shownCourses, visibleCourses } from './bookMap.mjs';
+import { isLiveSite } from '@/site-logic/common/deployment.mjs';
+import { bookMap, noteTitle, viewData } from './learnData';
+import { sp5Door } from '@/site-logic/infographics/diagramData';
+import { pageTitle } from './bookPages';
+import type { CourseModel } from '@/user-interface/learn/Course';
+import type { LearnModel } from '@/user-interface/learn/Learn';
+import type { PointModel } from '@/user-interface/learn/Point';
+import type { PathsModel } from '@/user-interface/learn/PathsNav';
+
+// Turns the course map into what the three /learn pages draw. Pure given the map and the Book's indexes (bookMap.mjs holds the rules).
+const START_NAME: Record<string, string> = { object: 'Object', technology: 'Technology', operation: 'Operations' };
+// The parallel site also shows the built courses the author has not reviewed, as drafts; isvara.io shows reviewed ones only (R-CONTENT-012).
+const drafts = !isLiveSite();
+const shown = () => shownCourses(bookMap, { drafts }) as { id: string; reviewed?: string }[];
+const isDraft = (topic: string) => shown().some((c) => c.id === topic && !c.reviewed);
+const hasCourse = (topic: string) => shown().some((c) => c.id === topic);
+
+export const courseTopics = (): string[] => shown().map((c) => c.id);
+
+export function learnModel(): LearnModel {
+  const v = (s: object) => viewOfSection(viewData, s);
+  return {
+    diagram: sp5Door(),
+    framework: (bookMap.framework ?? []).map((f) => ({ line: f.line, sections: f.sections.map(v) })),
+    starts: bookMap.starts.map((st) => ({
+      id: st.id,
+      name: st.name,
+      topics: st.topics.map((t) => ({ id: t.id, name: t.name, href: hasCourse(t.id) ? `/learn/${t.id}` : null, draft: isDraft(t.id) })),
+    })),
+    readFirst: bookMap.readFirst.map(v),
+    tools: bookMap.tools.map(v),
+    books: viewData.books.map((b) => ({
+      id: b.id,
+      name: b.id === 'exec-summary' ? b.title : `${b.title}: ${b.altitude}`,
+      first: viewData.pages[b.id]?.[0]?.slug,
+      chapters: (viewData.pages[b.id] ?? []).map((p) => ({ slug: p.slug, title: pageTitle(p.title) })),
+    })),
+  };
+}
+
+/** The three paths for a route: the topics of the route, the topics the Book lets the reader add, and the rest. */
+function pathsOf(route: string[]): PathsModel {
+  const offered = new Set<string>(nextTopics(bookMap, route));
+  return {
+    starts: bookMap.starts.map((st) => ({
+      id: st.id,
+      name: START_NAME[st.id] ?? st.name,
+      topics: st.topics.map((t) => {
+        const here = route.includes(t.id);
+        return {
+          id: t.id,
+          name: t.name,
+          state: here ? ('here' as const) : offered.has(t.id) ? ('next' as const) : ('off' as const),
+          href: here ? (hasCourse(t.id) ? `/learn/${t.id}` : null) : offered.has(t.id) ? addressOf([...route, t.id]) : null,
+        };
+      }),
+    })),
+  };
+}
+
+const crumbs = (topics: string[]) => [
+  { name: 'The Book', href: '/learn' },
+  ...topics.map((t) => ({ name: topicName(bookMap, t), href: hasCourse(t) ? `/learn/${t}` : undefined })),
+];
+
+export function courseModel(topic: string): CourseModel | null {
+  const c = courseView(bookMap, viewData, topic, noteTitle, { drafts });
+  if (!c) return null;
+  const startName = START_NAME[startOf(bookMap, topic) as string] ?? '';
+  return {
+    name: c.name,
+    draft: c.draft,
+    trail: [{ name: 'The Book', href: '/learn' }, { name: startName }, { name: c.name }],
+    lessons: c.lessons,
+    paths: pathsOf([topic]),
+  };
+}
+
+/** The point at a route (any order of its topics), with the canonical address its page names. */
+export function pointModel(route: string[]): (PointModel & { canonical: string }) | null {
+  const p = pointView(bookMap, viewData, route, noteTitle);
+  if (!p) return null;
+  const course = route.find(hasCourse);
+  return {
+    canonical: p.address,
+    draft: p.draft,
+    title: p.names.join(' · '),
+    trail: crumbs(route),
+    sections: p.sections,
+    notes: p.notes,
+    // The address follows the route the reader took.
+    paths: pathsOf(route),
+    courseHref: course ? `/learn/${course}` : null,
+  };
+}
+
+/** Every address of a point of two or three topics, for the static build. */
+export const pointRoutes = (): string[][] => (bookMap.points ?? []).flatMap((p) => routesOfPoint(p));
+export const hasPoint = (route: string[]) => Boolean(findPoint(bookMap, route));
+export const canonicalRoute = (route: string[]) => canonical(bookMap, route);
+
+/** The addresses to list in the sitemap: each reviewed course, and each point at its canonical address. */
+export const learnAddresses = (): string[] => [
+  ...(visibleCourses(bookMap) as { id: string }[]).map((c) => c.id).map((t) => `/learn/${t}`),
+  // A point built only from draft courses is a draft: noindex and not listed (R-CONTENT-012).
+  ...(bookMap.points ?? []).filter((p) => !isDraftPoint(bookMap, p)).map((p) => addressOf(canonical(bookMap, p.topics))),
+];

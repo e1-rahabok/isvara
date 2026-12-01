@@ -1,0 +1,42 @@
+[
+  {
+    "id": "exec-summary",
+    "title": "Executive Summary",
+    "altitude": "Summary",
+    "byline": "Andrew Richardson and Iwan Rahabok, VCF Division, Broadcom",
+    "file": "book/books/exec-summary.md",
+    "words": 8454
+  },
+  {
+    "id": "part-1",
+    "title": "Part 1",
+    "altitude": "Concepts",
+    "byline": "Iwan Rahabok, VCF Division, Broadcom",
+    "file": "book/books/part-1.md",
+    "words": 66648
+  },
+  {
+    "id": "part-2",
+    "title": "Part 2",
+    "altitude": "Consumption",
+    "byline": "Iwan Rahabok, VCF Division, Broadcom",
+    "file": "book/books/part-2.md",
+    "words": 53424
+  },
+  {
+    "id": "part-3",
+    "title": "Part 3",
+    "altitude": "Counters",
+    "byline": "Iwan Rahabok, VCF Division, Broadcom",
+    "file": "book/books/part-3.md",
+    "words": 98388
+  },
+  {
+    "id": "part-4",
+    "title": "Part 4",
+    "altitude": "Miscellaneous",
+    "byline": "Iwan Rahabok, VCF Division, Broadcom",
+    "file": "book/books/part-4.md",
+    "words": 16636
+  }
+]

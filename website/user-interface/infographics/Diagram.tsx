@@ -1,0 +1,56 @@
+'use client';
+import { useRouter } from 'next/navigation';
+import { useEffect, useMemo, useRef, useState } from 'react';
+
+// One drawing (R-DIAGRAM-001): the SVG the server drew, with its boxes as links. Hover, focus and a press show a box's short text
+// under the drawing; a click, a tap or Enter opens the section it names. The same text is written under the drawing as a list.
+export type BoxText = { name: string; label: string; text: string; href: string };
+
+const HINT = 'Pick a box to read what it is. A click, a tap or Enter opens its section of the Book.';
+
+export function Diagram({ svg, boxes }: { svg: string; boxes: BoxText[] }) {
+  const router = useRouter();
+  const ref = useRef<HTMLDivElement>(null);
+  const [active, setActive] = useState<string | null>(null);
+  // One object for the life of the page: a new object each render makes React write the drawing again and drops the focus.
+  const html = useMemo(() => ({ __html: svg }), [svg]);
+  const box = boxes.find((b) => b.name === active);
+
+  useEffect(() => {
+    const root = ref.current?.querySelector('svg');
+    if (!root) return;
+    if (active) root.setAttribute('data-active', active); else root.removeAttribute('data-active');
+    root.querySelectorAll('[data-link]').forEach((p) => p.classList.toggle('on', !!active && (p.getAttribute('data-link') ?? '').split('|').includes(active)));
+  }, [active]);
+
+  const nameOf = (t: EventTarget | null) => (t instanceof Element ? t.closest('[data-box]')?.getAttribute('data-box') ?? null : null);
+
+  return (
+    <div className="dg-wrap">
+      <style>{`
+        .dg-wrap svg{display:block;width:100%;height:auto;max-width:560px;margin:0 auto}
+        .dg-box{cursor:pointer;outline:none}
+        .dg-box:hover rect,.dg-box:focus-visible rect{stroke-width:3.2;fill:var(--panel)}
+        .dg-box:focus rect,.dg-box:focus-visible rect{stroke:var(--accent);stroke-width:4}
+        .dg-wrap svg[data-active] [data-link]{opacity:.18}
+        .dg-wrap svg[data-active] [data-link].on{opacity:1;stroke-width:2.6}
+      `}</style>
+      <div
+        ref={ref}
+        dangerouslySetInnerHTML={html}
+        onPointerOver={(e) => { const n = nameOf(e.target); if (n) setActive(n); }}
+        onPointerDown={(e) => { const n = nameOf(e.target); if (n) setActive(n); }}
+        onFocus={(e) => { const n = nameOf(e.target); if (n) setActive(n); }}
+        onClick={(e) => {
+          const a = e.target instanceof Element ? e.target.closest('a[href]') : null;
+          if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+          e.preventDefault();
+          router.push(a.getAttribute('href') as string);
+        }}
+      />
+      <p data-detail aria-live="polite" style={{ margin: '14px 0 0', minHeight: '3.2em', fontSize: '15px', lineHeight: 1.55, color: box ? 'var(--ink)' : 'var(--mute)' }}>
+        {box ? <><strong>{box.label}.</strong> {box.text}</> : HINT}
+      </p>
+    </div>
+  );
+}
