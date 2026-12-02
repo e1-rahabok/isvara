@@ -5,6 +5,7 @@
 
 // Broadcom techdocs pages, each fetched and verified live (vSphere 9.0 availability guide, the vSphere inside VCF 9.x).
 import { esc, fmt } from './format';
+import { NOT_OFFICIAL } from '../common/notOfficial';
 
 /** The sections of the Book this tool cites (R-TOOL-003). */
 export const READS = [
@@ -93,7 +94,8 @@ export function failoverMarkdown(m: ReturnType<typeof computeFailover>, cpuUtil:
     `| Memory | ${ramUtil}% | ${fmt.num(m.ramTotal, 0)} GB | ${fmt.num(m.ramReserved, 0)} GB | ${fmt.num(m.ramSurviving, 0)} GB | ${pctWord(m.ramPost)}% |`, '',
     `Stay at or below ${Math.floor(m.maxGreenUtil)}% of the full cluster to stay green after ${m.f} failure${m.f > 1 ? 's' : ''}. HA reserve: ${fmt.num(m.reserveFrac * 100, 0)}% (the default cluster resource percentage).`, '',
     'In the guide:', ...READS.map((r) => `- [${r.label}](https://isvara.io${r.href})`), '',
-    'Failover capacity tool: https://isvara.io/tools/failover-capacity',
+    'Failover capacity tool: https://isvara.io/tools/failover-capacity', '',
+    NOT_OFFICIAL,
   ].join('\n');
 }
 
@@ -110,5 +112,5 @@ export function failoverPdf(m: ReturnType<typeof computeFailover>, cpuUtil: numb
     `<p>Stay at or below ${Math.floor(m.maxGreenUtil)}% of the full cluster to stay green after ${m.f} failure${m.f > 1 ? 's' : ''}. HA reserve: ${fmt.num(m.reserveFrac * 100, 0)}% (the default cluster resource percentage).</p>`,
     '<h2>In the guide</h2>', `<ul>${READS.map((r) => `<li><a href="https://isvara.io${esc(r.href)}">${esc(r.label)}</a></li>`).join('')}</ul>`,
   ];
-  return { title: 'Failover Capacity', subtitle: `${m.n} hosts, N+${m.f}`, html: H.join('') };
+  return { title: 'Failover Capacity', subtitle: `${m.n} hosts, N+${m.f}`, html: H.join(''), note: NOT_OFFICIAL };
 }

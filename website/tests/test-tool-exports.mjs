@@ -17,7 +17,9 @@ const compile = (name, fix = (s) => s) => {
   fs.writeFileSync(path.join(OUT, `${name}.mjs`), js)
 }
 compile('format')
-compile('failoverCapacity', (s) => s.replace("'./format'", "'./format.mjs'"))
+fs.writeFileSync(path.join(OUT, 'notOfficial.mjs'), ts.transpileModule(fs.readFileSync(path.join(ROOT, 'site-logic/common/notOfficial.ts'), 'utf8'), { compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022 } }).outputText)
+const NO = (await import(pathToFileURL(path.join(OUT, 'notOfficial.mjs')).href)).NOT_OFFICIAL
+compile('failoverCapacity', (s) => s.replace("'./format'", "'./format.mjs'").replace("'../common/notOfficial'", "'./notOfficial.mjs'"))
 const keys = fs.readFileSync(path.join(ROOT, 'site-logic/calculators/super-metric-keys.json'), 'utf8')
 compile('superMetric', (s) => s.replace(/import keyFile from '\.\/super-metric-keys\.json';?/, `const keyFile = ${keys};`))
 const E = await import(pathToFileURL(path.join(OUT, 'format.mjs')).href)
@@ -42,6 +44,7 @@ check('failover Markdown holds the stay-below figure', md.includes(`${Math.floor
 check('failover print report holds the tool title', pdf.title === 'Failover Capacity' && pdf.html.includes('Failover capacity'))
 check('failover print report holds the cited Book section', F.READS.every((r) => pdf.html.includes(r.href)))
 check('failover print report holds the HA reserve sentence and the verdict label', pdf.html.includes('HA reserve:') && pdf.html.includes('Verdict:'))
+check('failover grades, so the Markdown and the print report carry the not-official line (R-SITE-018)', md.includes(NO) && pdf.note === NO)
 check('a different cluster changes the Markdown', F.failoverMarkdown(F.computeFailover({ ...input, hosts: 4 }), 55, 70) !== md)
 check('every failover citation is a heading of the Book', F.READS.every((r) => anchors.has(r.href)), F.READS.filter((r) => !anchors.has(r.href)).map((r) => r.href).join(', '))
 

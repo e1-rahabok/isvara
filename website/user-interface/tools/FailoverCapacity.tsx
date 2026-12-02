@@ -82,6 +82,7 @@ export default function FailoverCapacity() {
 
   return (
     <ToolScreen
+      notOfficial
       no="08" name="Failover Capacity"
       title="Lose a host at peak."
       lede="Size the cluster, set the host failures it must survive, and see what is left."
