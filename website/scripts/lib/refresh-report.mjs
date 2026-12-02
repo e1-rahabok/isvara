@@ -21,7 +21,7 @@ export function headingsOf(text) {
     if (/^\s*(```|~~~)/.test(line)) { fenced = !fenced; continue }
     if (fenced) continue
     const m = /^#{1,6}\s+(.+?)\s*$/.exec(line)
-    if (m) out.add(m[1].replace(/<[^>]+>/g, '').replace(/[*_`~]/g, '').replace(/\s+/g, ' ').trim())
+    if (m) out.add(m[1].replace(/\\([|\\])/g, '$1').replace(/<[^>]+>/g, '').replace(/[*_`~]/g, '').replace(/\s+/g, ' ').trim())
   }
   return out
 }

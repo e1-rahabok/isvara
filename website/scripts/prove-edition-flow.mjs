@@ -87,13 +87,13 @@ function main() {
     for (const d of [a, s]) { git(d, 'config', 'user.email', 'flow@example.invalid'); git(d, 'config', 'user.name', 'edition flow') }
     git(s, 'add', '-A'); git(s, 'commit', '-q', '--allow-empty', '-m', 'scratch: working tree')
 
-    const week = (storeDir) => {
+    const week = (storeDir, force = false) => {
       // agent-e2's weekly refresh-books.yml
       const out = run('python3', ['project/tools/book_refresh.py', '--base', store(storeDir)], { cwd: a })
       const changed = /changed=true/.test(out)
-      if (changed) {
+      if (changed || force) {
         run('python3', ['project/tools/book_conversion.py', '--figures', join(root, 'figures')], { cwd: a, env: { ...process.env, SCRATCH: join(root, 'scratch') } })
-        git(a, 'add', 'human-knowledge/books'); git(a, 'commit', '-q', '-m', 'Convert the changed Word books')
+        git(a, 'add', 'human-knowledge/books'); git(a, 'commit', '-q', '--allow-empty', '-m', 'Convert the changed Word books')
       }
       return changed
     }
@@ -118,7 +118,9 @@ function main() {
     const diff = () => git(s, 'status', '--porcelain', '--', 'website/book').split('\n').filter(Boolean).map((l) => l.slice(3))
 
     // 1. The edition before: converted, exported, taken, committed as the state of main.
-    assert.equal(week(before), true, 'the first fetch reads every book as new')
+    // The edition before is converted whether or not agent-e2 already holds its fingerprints (E1's real files usually match them).
+    const first = week(before, true)
+    if (generated) assert.equal(first, true, 'the first fetch reads every book as new')
     const baseline = refresh(); git(s, 'add', '-A'); git(s, 'commit', '-q', '--allow-empty', '-m', 'main: the edition before')
     log('edition before taken')
 
