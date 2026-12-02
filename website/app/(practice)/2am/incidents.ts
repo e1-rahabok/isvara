@@ -128,7 +128,7 @@ export const INCIDENTS: Incident[] = [
       { id: 'disk3', l: 'Disk latency', v: '2.9 ms', cls: 'noise', n: 'Green. The platform is not the story.' },
       { id: 'net3', l: 'Dropped TX packets', v: '0', cls: 'noise', n: 'Green. Four for four.' },
       { id: 'guest3', l: 'Guest CPU, inside VM', v: '100% flat', cls: 'culprit', n: 'Pegged inside the guest. The platform underneath it is idle.' },
-      { id: 'chg3', l: 'Change log', v: 'deployed · 2 vCPU', cls: 'support', n: 'Sized in a meeting, with no measurement behind it.' },
+      { id: 'chg3', l: 'Change log', v: 'deployed · 2 vCPU', cls: 'support', n: 'Sized in a meeting, not from a measurement.' },
       { id: 'host3', l: 'Host CPU usage', v: '38% avg', cls: 'noise', n: 'Plenty of room. That is not what they asked, though.' },
       { id: 'vmo3', l: 'vMotion history', v: '0 tonight', cls: 'noise', n: 'Nothing has moved. Nothing needed to.' },
     ],

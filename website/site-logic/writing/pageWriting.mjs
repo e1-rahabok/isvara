@@ -61,7 +61,7 @@ const CODE_OPEN = '\u0001'
 const CODE_CLOSE = '\u0002'
 
 /** Walks the markup once and returns the text between the tags, with a newline at each block tag. Hidden elements are skipped. */
-function textOf(html, { block = true } = {}) {
+function textOf(html, { block = true, marks = null } = {}) {
   let out = ''
   let hidden = null
   // The Book's own text shown inside another page is marked data-source="book" or data-source="author": it is the author's text and is not read (CONSTRAINT-11).
@@ -77,10 +77,14 @@ function textOf(html, { block = true } = {}) {
     if (gt === -1) break
     const m = /^<(\/?)([a-z][a-z0-9-]*)/i.exec(html.slice(lt, gt + 1))
     if (m && book) {
-      if (m[2].toLowerCase() === book.name) { if (m[1]) { if (--book.depth === 0) book = null } else if (!/\/>$/.test(html.slice(lt, gt + 1))) book.depth++ }
+      if (m[2].toLowerCase() === book.name) {
+        if (m[1]) { if (--book.depth === 0) { marks?.push({ kind: book.kind, text: html.slice(book.from, lt) }); book = null } }
+        else if (!/\/>$/.test(html.slice(lt, gt + 1))) book.depth++
+      }
     } else if (m) {
       const name = m[2].toLowerCase()
-      if (!m[1] && !hidden && /\sdata-source=["']?(?:book|author)["']?(?=[\s>/])/.test(html.slice(lt, gt + 1))) book = { name, depth: 1 }
+      const mark = !m[1] && !hidden ? /\sdata-source=["']?(book|author)["']?(?=[\s>/])/.exec(html.slice(lt, gt + 1)) : null
+      if (mark) book = { name, depth: 1, kind: mark[1], from: gt + 1 }
       else if (hidden) { if (m[1] && name === hidden) hidden = null }
       else if (block && (name === 'code' || name === 'pre')) { if (m[1]) { if (code > 0 && --code === 0) out += CODE_CLOSE } else if (code++ === 0) out += CODE_OPEN }
       else if (!m[1] && HIDDEN.has(name)) hidden = name
@@ -92,9 +96,9 @@ function textOf(html, { block = true } = {}) {
 }
 
 /** The visible text of an HTML page, one block element for each line. Scripts, styles and templates are dropped. */
-export function visibleText(html) {
+export function visibleText(html, marks = null) {
   const at = html.search(/<body[\s>]/i)
-  return decode(textOf(at === -1 ? html : html.slice(at))).split('\n').map((l) => l.replace(/\s+/g, ' ').trim()).filter(Boolean)
+  return decode(textOf(at === -1 ? html : html.slice(at), { marks })).split('\n').map((l) => l.replace(/\s+/g, ' ').trim()).filter(Boolean)
 }
 
 /** The text of an SVG: each text element is one line. */
@@ -159,9 +163,18 @@ export function checkLines(lines, lists) {
 }
 
 /** Everything the check reads of one HTML page. */
-export function checkHtml(html, lists) {
-  const lines = visibleText(html)
+export function checkHtml(html, lists, authorTexts = []) {
+  const marks = []
+  const lines = visibleText(html, marks)
   const problems = checkLines(lines, lists)
+  // An author mark is honoured only for text that is one of the author's own strings (or the start of one, as the game types its text).
+  const norm = (t) => decode(textOf(t, { block: false })).replace(/\s+/g, ' ').trim()
+  const known = authorTexts.map(norm)
+  for (const mk of marks) {
+    if (mk.kind !== 'author') continue
+    const t = norm(mk.text)
+    if (t && !known.some((a) => a.startsWith(t))) problems.push({ line: 0, rule: 'a data-source="author" mark on text that is not one of the author\'s own strings', text: t.slice(0, 120) })
+  }
   for (const t of templateLists(html)) {
     const line = lines.findIndex((l) => LABELS.test(l)) + 1
     problems.push({ line, rule: 'three or more list items that begin with Does, Sends or Reads', text: t })
@@ -187,11 +200,21 @@ export function stringsOf(value, where = '') {
   return []
 }
 
+// The fields of a 2am incident that are the author's own: title, headline, counters and story. The rest (the debrief, the answers, the labels) is read.
+const AUTHOR_KEYS = new Set(['chapter', 'em', 'h1', 'lede', 'body'])
+const isAuthorField = (where) => AUTHOR_KEYS.has(where) || /^counters\[\d+\]\.(l|v|n)$/.test(where)
+
+/** The author's own strings of the incidents, whole as the page shows them. */
+export function authorStrings(incidents) {
+  return incidents.flatMap((inc) => stringsOf(inc).filter((s) => isAuthorField(s.where)).map((s) => s.text))
+}
+
 /** The problems of the incident texts of the 2am game, read from their source data: { where, line, rule, text }. */
 export function checkIncidents(incidents, lists) {
   const out = []
   for (const inc of incidents) {
     for (const { where, text } of stringsOf(inc)) {
+      if (isAuthorField(where)) continue
       for (const p of checkLines(linesOfString(text), lists)) out.push({ where: `2am incident ${inc.no} ${where}`, ...p })
     }
   }

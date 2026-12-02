@@ -11,7 +11,7 @@ import path from 'node:path'
 import { tmpdir } from 'node:os'
 import { pathToFileURL } from 'node:url'
 import { createRequire } from 'node:module'
-import { checkHtml, checkIncidents, checkSvg, parseLists, withoutScripts } from '../site-logic/writing/pageWriting.mjs'
+import { authorStrings, checkHtml, checkIncidents, checkSvg, parseLists, withoutScripts } from '../site-logic/writing/pageWriting.mjs'
 
 const clone = process.argv.slice(2).find((a) => !a.startsWith('--')) ?? process.env.WORKSPACE_DIR ?? path.resolve('..', '..', 'private-cloud-workspace')
 const listFile = path.join(clone, 'writing', 'flagged-phrases.yaml')
@@ -63,8 +63,19 @@ expect(checkHtml(page(`<h2>Course</h2>${bookBlock}`), lists).length === 0, 'a Bo
 expect(checkHtml(page('<h2>Course</h2><p>It is not a tool, but a method.</p>'), lists).length > 0, 'the same text outside a Book-sourced block must fail')
 expect(checkHtml(page(`${bookBlock}<p>See R-WS-006.</p>`), lists).some((p) => /internal ID/.test(p.rule)), 'R-WS-006 in a sibling of a Book-sourced block must fail')
 expect(checkHtml(page(`<div data-source="book"><div><p>Inner.</p></div></div><p>See R-WS-006.</p>`), lists).length > 0, 'a nested block inside a Book-sourced block must not end the skip early')
-expect(checkIncidents([{ no: 99, h1: 'Fixed in M3.5', counters: [{ n: 'fine' }], debrief: '<h3>What happened</h3><p>Plain.</p>' }], lists).some((p) => /internal ID/.test(p.rule) && /incident 99 h1/.test(p.where)), 'a planted incident with M3.5 must fail and name it')
+expect(checkIncidents([{ no: 99, hint: 'Fixed in M3.5', counters: [{ n: 'fine' }], debrief: '<h3>What happened</h3><p>Plain.</p>' }], lists).some((p) => /internal ID/.test(p.rule) && /incident 99 hint/.test(p.where)), 'a planted incident with M3.5 must fail and name it')
 expect(checkIncidents([{ no: 98, debrief: '<h3>What happened</h3><p>Plain.</p>' }], lists).length === 0, 'a plain incident must pass')
+// The author mark is honoured only for the author's own strings.
+const own = ['Every counter you open costs a read.']
+expect(checkHtml(page('<h1 data-source="author">Every counter you open costs a read.</h1>'), lists, own).length === 0, 'an author string with the mark must pass')
+expect(checkHtml(page('<p data-source="author">Every counter you open costs a read, and we leverage it.</p>'), lists, own).some((p) => /author's own/.test(p.rule)), 'a builder sentence carrying the author mark must fail')
+expect(checkHtml(page('<p data-source="author">Every counter you open costs a read.</p><p>See R-WS-006.</p>'), lists, own).some((p) => /internal ID/.test(p.rule)), 'R-WS-006 in a sibling of an author block must fail')
+expect(checkIncidents([{ no: 97, h1: 'A title, not a sentence', body: 'The story, not the fix.', counters: [{ l: 'a, not b', v: 'x', n: 'y' }], debrief: '<p>Plain.</p>' }], lists).length === 0, 'the author fields of an incident are not read')
+// T-WS-039f: the forms "X and not Y" and "X rather than Y".
+expect(checkHtml(page('<p>Think of a TV and not a monitor.</p>'), lists).some((p) => /X and not Y/.test(p.rule)), 'X and not Y must fail')
+expect(checkHtml(page('<p>Fix the cause rather than the symptom.</p>'), lists).some((p) => /rather than/.test(p.rule)), 'X rather than Y must fail')
+expect(checkHtml(page('<p>It is not done and not yet tested.</p>'), lists).length === 0, '"and not yet" must pass')
+expect(checkHtml(page('<p>The tool <code>reads and not writes</code>.</p><pre>grep ready and not idle</pre>'), lists).length === 0, 'the forms inside code and pre must pass')
 expect(withoutScripts('a<SCRIPT x>b</script\t\n bar>c<scripture>d</scripture>') === 'ac<scripture>d</scripture>', 'withoutScripts drops a script in any case, with any end tag, and keeps a scripture element')
 // The source of the check holds no list of allowed lines or pages.
 for (const file of ['tests/check-page-writing.mjs', 'site-logic/writing/pageWriting.mjs']) {
@@ -90,6 +101,7 @@ for (const f of svgs) report(f, checkSvg(readFileSync(f, 'utf8'), lists))
 console.log(`read ${svgs.length} drawings under public/`)
 
 // T-WS-039e: the incident texts of the 2am game, read from their source data.
+let authorTexts = []
 {
   const dir = mkdtempSync(path.join(tmpdir(), 'incidents-'))
   const ts = createRequire(import.meta.url)('typescript')
@@ -97,6 +109,7 @@ console.log(`read ${svgs.length} drawings under public/`)
   writeFileSync(path.join(dir, 'incidents.mjs'), ts.transpileModule(src, { compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022 } }).outputText)
   const { INCIDENTS } = await import(pathToFileURL(path.join(dir, 'incidents.mjs')).href)
   rmSync(dir, { recursive: true, force: true })
+  authorTexts = authorStrings(INCIDENTS)
   for (const p of checkIncidents(INCIDENTS, lists)) problems.push(`${p.where} line ${p.line}: ${p.rule} (“${p.text}”)`)
   console.log(`read ${INCIDENTS.length} incidents of the 2am game`)
 }
@@ -117,7 +130,7 @@ if (base) {
     const res = await fetch(new URL(p, base), { redirect: 'follow' })
     if (!res.ok || !(res.headers.get('content-type') ?? '').includes('text/html')) { if (res.status !== 404) console.log(`skipped ${p}: ${res.status}`); continue }
     const html = await res.text()
-    report(p, checkHtml(html, lists))
+    report(p, checkHtml(html, lists, authorTexts))
     for (const m of html.matchAll(/<a\b[^>]*\shref="([^"#?]*)/g)) {
       if (m[1].startsWith('/') && !m[1].startsWith('//')) queue.push(m[1])
     }
