@@ -16,6 +16,9 @@
     "check:folders": "node tests/check-folder-map.mjs",
     "check:site-map": "node tests/check-site-map.mjs",
     "check:quotes": "node tests/check-quotes.mjs",
+    "gen:daily-pool": "node scripts/gen-daily-pool.mjs",
+    "check:daily-pool": "node scripts/gen-daily-pool.mjs --check",
+    "test:daily": "node tests/test-daily-question.mjs",
     "test:2am-debrief": "node tests/test-2am-debrief.mjs",
     "wireframes": "node scripts/draw-wireframes.mjs",
     "check:wireframes": "node scripts/draw-wireframes.mjs --check",
@@ -46,7 +49,7 @@
     "check:csp": "node tests/check-csp.mjs",
     "test:csp-report": "node tests/test-csp-report.mjs",
     "test:protection-burst": "node tests/protection-burst.mjs",
-    "test:rvtools": "node tests/test-rvtools.mjs && node tests/test-super-metric.mjs",
+    "test:rvtools": "node tests/test-rvtools.mjs && node tests/test-super-metric.mjs && node tests/test-dropped-tools.mjs && node tests/test-home-doors.mjs",
     "test:super-metric": "node tests/test-super-metric.mjs",
     "check:super-metric-keys": "node scripts/gen-super-metric-keys.mjs --check",
     "gen:super-metric-keys": "node scripts/gen-super-metric-keys.mjs",
@@ -92,7 +95,8 @@
     "test:refresh-report": "node tests/test-refresh-report.mjs",
     "take-export": "node scripts/take-export.mjs",
     "refresh-report": "node scripts/refresh-report.mjs",
-    "test:store-baseline": "node tests/store-baseline.mjs --selftest"
+    "test:store-baseline": "node tests/store-baseline.mjs --selftest",
+    "test:site-pages": "node tests/test-site-pages.mjs"
   },
   "dependencies": {
     "@ai-sdk/openai-compatible": "^2.0.52",

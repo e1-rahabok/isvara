@@ -127,6 +127,10 @@ jobs:
           npm run check:tutorial
       - name: The overview of the whole concept against its pin (R-CONTENT-023, T-CONTENT-023a)
         run: npm run check:concept
+      - name: The daily question's pool follows Agent E2's export, and the day's question holds (R-PRACTICE-006)
+        run: |
+          npm run check:daily-pool
+          npm run test:daily
       - name: The I/O path infographic is what its module draws (R-CONTENT-014)
         run: npm run check:io-path
       - name: The pin names the workspace's newest tutorial change (R-WS-034, T-WS-034d)

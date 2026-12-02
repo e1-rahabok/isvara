@@ -1,0 +1,24 @@
+import type { Metadata } from 'next';
+import pool from '@/book/daily-pool.json';
+import { OG_IMAGE } from '@/site-logic/common/seo';
+import { dayDate, questionOfDay, utcDay } from '@/site-logic/practice/dailyQuestion.mjs';
+import { DailyQuestion } from '@/user-interface/screens/DailyQuestion';
+
+const TITLE = 'Daily question';
+const DESC = 'One question about running a private cloud, the same for every visitor each day, with the share of visitors who got it right.';
+
+export const metadata: Metadata = {
+  title: TITLE,
+  description: DESC,
+  alternates: { canonical: '/practice/daily' },
+  openGraph: { images: OG_IMAGE, type: 'website', title: `${TITLE} · Isvara`, url: '/practice/daily' },
+  twitter: { card: 'summary_large_image', title: `${TITLE} · Isvara`, description: DESC },
+};
+
+// A page for the UTC day it is asked on (R-PRACTICE-006): the question follows from the day alone.
+export const dynamic = 'force-dynamic';
+
+export default function Daily() {
+  const day = utcDay();
+  return <DailyQuestion day={day} date={dayDate(day)} q={questionOfDay(pool, day)} />;
+}

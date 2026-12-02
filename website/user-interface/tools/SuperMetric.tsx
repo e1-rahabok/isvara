@@ -1,12 +1,10 @@
 'use client';
 
 import { Fragment, useEffect, useMemo, useRef, useState } from 'react';
-import Link from 'next/link';
 import {
   CUSTOM, CUSTOM_PLACEHOLDER, HIER, METRICS, METRIC_REFERENCE, OBJECTS, PATTERNS, PRESETS, SOURCES, TECHDOCS, TECHDOCS_NOTE,
   codeString, resolveMetric, superMetricSeed, type Pattern, type Preset,
 } from '@/site-logic/calculators/superMetric';
-import { hrefFor } from '../frame/model';
 import { MONO } from '../frame/ui';
 import { Actions, AskButton, Columns, CopyButton, Docs, Instrument, Kicker, Note, NumberRow, Panel, Segmented, Stack, ToolScreen } from './kit';
 
@@ -329,7 +327,6 @@ export default function SuperMetric() {
                   <li key={x.h}><a href={x.h} target="_blank" rel="noopener noreferrer" className="h-ink" style={linkStyle}>{x.t}</a>, by {x.by}, {x.where}</li>
                 ))}
               </ul>
-              <Link href={hrefFor('/tools/cluster-kpi')} className="h-ink" style={{ ...linkStyle, display: 'inline-block', marginTop: '16px' }}>See these signals combined: the Cluster KPI →</Link>
             </Panel>
 
             <Docs links={TECHDOCS} note={TECHDOCS_NOTE} />
