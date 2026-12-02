@@ -327,18 +327,21 @@ Test scenarios:
 
 ### R-CONTENT-026 The export step carries Agent E2's questions to the quiz
 
-Why: the quiz questions must be Agent E2's words, taken from its export.
+Why: the quiz questions must be Agent E2's words, taken from its export, and a question's topic and lens must come from one recorded file, not from a guess.
 
-Source: SCOPE-10; R-E2-036 in agent-e2's [knowledge-export.md](https://github.com/e1-rahabok/agent-e2/blob/main/project/requirements/knowledge-export.md); contract C4; the author, 2026-12-02 ("pick Level 400 but short"; "1 set of fun quiz"); R-CONTENT-017.
+Source: SCOPE-10; R-E2-036 in agent-e2's [knowledge-export.md](https://github.com/e1-rahabok/agent-e2/blob/main/project/requirements/knowledge-export.md); contract C4; the author, 2026-12-02 ("pick Level 400 but short"; "1 set of fun quiz"; "Derive from file"); R-CONTENT-017.
 
 - Given the agent-e2 commit isvara.io pins
 - When the export step runs
 - Then it copies the question files of Agent E2's export (R-E2-036), each file's text unchanged, and the question records, each with its identifier, the knowledge files it lists with their fingerprints, and its counts, into the export folder under `website/book/export`
 - And the quiz reads its questions from there and from nowhere else
 - And `check:export` fails, and names the question, when a question file differs from its question record's identifier or text in the export, or a question file has no question record
+- And every question record carries `main_knowledge`, an id that is in its knowledge files; the quiz takes its topic and lens from it (R-PRACTICE-002, R-PRACTICE-004)
+- And `check:export` fails, and names the question, when a question record has no `main_knowledge` or its `main_knowledge` is not in its knowledge list
 
 Test scenarios:
 - T-CONTENT-026a (anywhere, automated by `check:export`, to write): change one word of a question file in the export folder; `check:export` fails and names the question; the unchanged folder passes.
+- T-CONTENT-026x (anywhere, automated by `check:export`, to write): a fixture record without `main_knowledge`, and a fixture whose `main_knowledge` is not in its knowledge list, each fail `check:export` and name the question; the real export passes.
 - T-CONTENT-026b (anywhere, page test, to write): the quiz shows a question whose scenario, question, options and explanation are identical to its question file in the export folder.
 
 ### R-CONTENT-018 Every course is built on the parallel site and read there once, side by side

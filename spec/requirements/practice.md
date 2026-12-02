@@ -19,17 +19,18 @@ Test scenarios:
 
 Why: a short round fits a few minutes, and a pool keeps repeated rounds fresh.
 
-Source: SCOPE-9 (short rounds on one path or crossing, from a pool, so a visitor can come back); Q-WS-111 (the quiz draws from a pool); R-PRACTICE-009 (the pool is Agent E2's short Level 4 questions, so its size is what they give, which Claude reports per topic); the author, 2026-12-02 ("Just have 1 set of fun quiz, not 2."); Claude's call: 10 questions a play, because the pool is about 36, so a play of 10 gives several different plays and takes a few minutes.
+Source: SCOPE-9 (short rounds on one path or crossing, from a pool, so a visitor can come back); Q-WS-111 (the quiz draws from a pool); R-PRACTICE-009 (the pool is Agent E2's short Level 4 questions, so its size is what they give, which Claude reports per topic); the author, 2026-12-02 ("Just have 1 set of fun quiz, not 2."); the author, 2026-12-02 12:06 UTC, tapping "Derive from file" on the decision card: How does a quiz question get its topic and lens? (the topic comes from the question's main knowledge file); Claude's call: 10 questions a play, because the pool is about 36, so a play of 10 gives several different plays and takes a few minutes.
 
-- Given the pool of R-PRACTICE-009, in which each question belongs to the topics of the knowledge files it cites; a topic offers rounds when it holds at least 3 questions; a round on a crossing draws from the questions tagged with all its topics, and a crossing with fewer than 3 offers the rounds of its topics instead
+- Given the pool of R-PRACTICE-009, in which each question has one topic, the first three segments of its `main_knowledge` id from the export (R-E2-036), for example `vsphere/technology/cpu`; a topic offers rounds when it holds at least 3 questions; a crossing is a topic and a lens together (R-PRACTICE-004), and a round on a crossing draws from the questions with that topic and that lens, and a crossing with fewer than 3 offers the round of its topic instead
 - When a visitor starts a round on it
 - Then the round has 10 questions drawn from the pool, or all of them when the topic or crossing holds fewer, each multiple choice as in Agent E2, with at least four options, as in Agent E2, of which the visitor ticks every one that applies, and counted right only when the ticked options are exactly the correct ones
 - And each answer shows its reasoning, with links to the Book, as R-PRACTICE-010 and R-PRACTICE-011 set
 - And a second round on the same topic avoids the questions of the first while the pool allows
+- And a reader sees a topic by its name, the last segment of its id, written by this table: `cpu` CPU, `memory` Memory, `storage` Storage, `network` Network, `gpu` GPU, `cluster` Cluster, `esxi` ESXi host, `vm` Virtual machine, `datastore` Datastore, `resource-pool` Resource pool, `esxtop` esxtop; a topic not in the table is named by its last segment with hyphens as spaces and a capital letter, and the check of T-PRACTICE-002c prints it so the author can name it
 
 Test scenarios:
-- T-PRACTICE-002a (anywhere, automated by a unit test of the round drawer, to write): with a pool of 20, two rounds hold 20 different questions; with a pool of 12, the second round holds the 2 questions the first left out and 8 repeats; with a pool of 7, a round holds all 7; with a pool of 3, a round has 3 questions; a crossing whose topics share 2 questions offers no round of its own and links to its topics' rounds.
-- T-PRACTICE-002c (anywhere, automated by the quiz data check, to write): count the pool's questions per topic against the course map; a topic with fewer than 3 questions offers no round, and the check prints the count of every topic for the author; the build does not fail on a small topic.
+- T-PRACTICE-002a (anywhere, automated by a unit test of the round drawer, to write): with a pool of 20, two rounds hold 20 different questions; with a pool of 12, the second round holds the 2 questions the first left out and 8 repeats; with a pool of 7, a round holds all 7; with a pool of 3, a round has 3 questions; a crossing of one topic and one lens that holds 2 questions offers no round of its own and links to its topic's round; fixture questions with `main_knowledge` ids under `vsphere/technology/cpu/...` and `vsphere/technology/memory/...` land in the topics `vsphere/technology/cpu` and `vsphere/technology/memory`, and a question with no `main_knowledge` is left out of the quiz.
+- T-PRACTICE-002c (anywhere, automated by the quiz data check, to write): count the pool's questions per topic, the first three segments of each `main_knowledge` id, and the questions of each topic in each lens; a topic with fewer than 3 questions offers no round, and the check prints the count of every topic and of every topic-and-lens cell, and the topics the name table lacks, for the author; the build does not fail on a small topic.
 
 ### R-PRACTICE-009 Quiz and daily questions come from Agent E2's question set
 
@@ -143,15 +144,17 @@ Test scenarios:
 
 Why: the reader sees which lenses to study next, and the map replaces the self-assessment (SCOPE-9).
 
-Source: SCOPE-9 (the mastery map: the paths as a grid, filled in as the visitor proves each part, showing which lens is weak; kept in the browser).
+Source: SCOPE-9 (the mastery map: the paths as a grid, filled in as the visitor proves each part, showing which lens is weak; kept in the browser); the four lenses of the knowledge model (agent-e2's KNOWLEDGE-ENGINEERING.md, section Four lenses as a completeness check); the author, 2026-12-02 12:06 UTC, tapping "Derive from file" on the decision card: How does a quiz question get its topic and lens? (the lens comes from the folder of the question's main knowledge file).
 
-- Given a visitor's answered quiz questions, each tagged with its path topic and its lens
+- Given a visitor's answered quiz questions, each with its topic (R-PRACTICE-002) and its lens, which comes from its `main_knowledge` id (R-E2-036) by this table: an id that contains `/metrics/` or starts with `catalog/` is "how it is measured"; one that contains `/concepts/` or `/architecture/` is "how it works"; one that contains `/troubleshooting/` is "how it fails"; one that starts with `sp5-framework/` or contains `/configuration/` or `/decision-tree/` is "how it is managed"; any other id has no lens
 - When `/practice/mastery` opens
-- Then it shows a grid of topics against the four lenses, each cell coloured by the share answered right, and blank where nothing was answered
+- Then it shows a grid of topics against the four lenses, each cell coloured by the share answered right, and blank where nothing was answered; a question with no lens counts in its topic's total and colours no lens cell
 - And it names the weakest lens of the strongest topic, for example "strong in how CPU works, weak in how it is measured"
 - And the record lives only in the visitor's browser, and the page says so
 
 Test scenarios:
+- T-PRACTICE-004b (anywhere, automated by a unit test of the lens function, to write): one fixture id for each row of the table (`vsphere/technology/cpu/metrics/x`, `catalog/x`, `vsphere/technology/cpu/concepts/x`, `vsphere/architecture/x`, `guest-os/system/troubleshooting/x`, `sp5-framework/x`, `vsphere/x/configuration/y`, `vsphere/x/decision-tree/y`) lands in the lens of its row; an id that matches no row has no lens and colours no cell; an id that fits two rows takes the first row of the table in the order written.
+- T-PRACTICE-004c (anywhere, automated by the quiz data check, to write): print, for the real pool, the number of questions per lens and the number with no lens, and the topic-and-lens grid; QA reads the printed table against the real knowledge files' folders.
 - T-PRACTICE-004a (anywhere, page test): answer 5 CPU questions of how it works right and 5 of how it is measured wrong; the grid colours both cells and names the weak lens; reload keeps it; clearing the site's storage clears it.
 
 ### R-PRACTICE-005 Scores compare as percentiles, with a share card
