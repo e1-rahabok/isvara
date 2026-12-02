@@ -148,14 +148,13 @@ Test scenarios:
 
 Why: a quiz that calls no service costs nothing per reader and cannot fail with the gateway (CONSTRAINT-1).
 
-Source: CONSTRAINT-1 (the US$50 a month limit on Vercel AI Gateway); the retired R-EXAM-007 ("The exam is kept in isvara.io and calls no service", deleted with exam.md), whose rule the quiz keeps; SCOPE-9 (anonymous percentiles, no global board).
+Source: Q-WS-56 ("Keep the exams at isvara.io", the answer that kept the practice at isvara.io without a service); SCOPE-10; CONSTRAINT-1 (the US$50 a month limit on Vercel AI Gateway); the retired R-EXAM-007 ("The exam is kept in isvara.io and calls no service", deleted with exam.md), whose rule the quiz keeps; SCOPE-9 (anonymous percentiles, no global board).
 
 - Given the site is built and served
 - When a visitor plays a quiz round to its end
 - Then the questions, options, correct options, explanations and marks come only from the quiz data file (R-PRACTICE-009)
-- And the quiz page and its data make no call to Vercel AI Gateway, to a model, to Agent E2 or to any other service, to show or score a round
-- And on finishing, at most one anonymous record leaves the browser for the percentile of R-PRACTICE-005: the topic and the score; no answer, name or address goes with it
+- And playing a round makes no call to the AI Gateway or to a model; the one anonymous score record of R-PRACTICE-005 (the topic and the score; no answer, name or address) is the only request a played round sends
 
 Test scenarios:
-- T-PRACTICE-015a (anywhere, automated by a page test that records network requests, to write): play a whole round; after the page loads, the only request made is the one record on finishing, it carries the topic and the score and nothing else, and none goes to the gateway, a model or Agent E2.
-- T-PRACTICE-015b (anywhere, automated by a source check, to write): the quiz page and its data module import no model client, gateway client or Agent E2 client; a fixture module that imports one fails the check and is named.
+- T-PRACTICE-015a (anywhere, automated by a page test that records network requests, to write): play a whole round; after the page loads, no request goes to the gateway or to a model, and the only request is the one score record on finishing, which carries the topic and the score and nothing else.
+- T-PRACTICE-015b (anywhere, automated by a source check, to write): the quiz page and its data module import no model client and no gateway client; a fixture module that imports one fails the check and is named.

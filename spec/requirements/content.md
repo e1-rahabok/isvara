@@ -311,15 +311,15 @@ Test scenarios:
 - T-CONTENT-016a (anywhere, automated by `npm run test:refresh-report`, a dry run of the refresh's report with a fixture book): one changed chapter is listed as changed; a course section whose heading the fixture removed fails and is named.
 - T-CONTENT-016b (anywhere, manual by QA after the merge, in agent-isv/isvara): the refresh run on demand opens a pull request, or reports nothing changed, and its log shows the export commit it took.
 
-### R-CONTENT-017 Agent E2's export feeds search and numbers only
+### R-CONTENT-017 Agent E2's export feeds search, numbers and the quiz's questions only
 
-Why: the Book is the author's text, and Agent E2's knowledge reaches readers through Ask, search's terms and the tools' numbers.
+Why: the Book is the author's text, and Agent E2's knowledge reaches readers through Ask, search's terms, the tools' numbers and the quiz's questions (R-CONTENT-026).
 
-Source: Q-WS-142; DESIGN-3; contract C4.
+Source: Q-WS-142; DESIGN-3; contract C4; R-E2-036 in agent-e2's [knowledge-export.md](https://github.com/e1-rahabok/agent-e2/blob/main/project/requirements/knowledge-export.md) (the quiz questions).
 
 - Given the agent-e2 commit isvara.io pins
 - When the site is built
-- Then the glossary, the misreadings, the metric names, the `user-terms` rows and the catalog numbers come from Agent E2's export at that commit
+- Then the glossary, the misreadings, the metric names, the `user-terms` rows, the catalog numbers and the questions of the quiz come from Agent E2's export at that commit
 - And no page of the Book is written from the export
 
 Test scenarios:
@@ -329,17 +329,17 @@ Test scenarios:
 
 Why: the quiz questions must be Agent E2's words, and the build reaches no other repository.
 
-Source: the author, 2026-12-02 ("pick Level 400 but short"; "1 set of fun quiz"); R-E2-036 in agent-e2's [knowledge-export.md](https://github.com/e1-rahabok/agent-e2/blob/main/project/requirements/knowledge-export.md); DESIGN-37; R-CONTENT-017 (the export is read at the pinned commit).
+Source: SCOPE-10; R-E2-036 in agent-e2's [knowledge-export.md](https://github.com/e1-rahabok/agent-e2/blob/main/project/requirements/knowledge-export.md); contract C4; the author, 2026-12-02 ("pick Level 400 but short"; "1 set of fun quiz"); DESIGN-37; R-CONTENT-017.
 
 - Given the agent-e2 commit isvara.io pins
 - When the export step runs
-- Then it copies the question records and the question files of Agent E2's export (R-E2-036) into the export folder under `website/book/export`, word for word, with their fingerprints
-- And the quiz reads the questions from there and from nowhere else
-- And `check:export` fails, and names the question, when a question file differs from its record
+- Then it copies the question files of Agent E2's export (R-E2-036), each file's text unchanged, and the question records, each with its identifier, the knowledge files it lists with their fingerprints, and its counts, into the export folder under `website/book/export`
+- And the quiz reads its questions from there and from nowhere else
+- And `check:export` fails, and names the question, when a question file differs from its question record's identifier or text in the export, or a question file has no question record
 
 Test scenarios:
 - T-CONTENT-026a (anywhere, automated by `check:export`, to write): change one word of a question file in the export folder; `check:export` fails and names the question; the unchanged folder passes.
-- T-CONTENT-026b (anywhere, page test, to write): the quiz shows a question whose scenario, question, options and explanation are identical to its source file in the export folder.
+- T-CONTENT-026b (anywhere, page test, to write): the quiz shows a question whose scenario, question, options and explanation are identical to its question file in the export folder.
 
 ### R-CONTENT-018 Every course is built on the parallel site and read there once, side by side
 
