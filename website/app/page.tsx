@@ -1,5 +1,7 @@
 import { Home } from '@/user-interface/screens/Home';
 import books from '@/book/books.json';
+import { QUOTES, quoteNow } from '@/site-logic/practice/quotes';
+import { QuoteOfTheWeek } from '@/user-interface/screens/QuoteOfTheWeek';
 
 // The home's title, description and canonical are the site defaults in app/layout.tsx.
 // FAQ structured data (GEO): concise, accurate answers to the questions iO is built to answer,
@@ -104,11 +106,13 @@ const productLd = {
 };
 
 export default function Page() {
+  const now = quoteNow();
   return (
     <>
       <script type="application/ld+json">{JSON.stringify(faqLd)}</script>
       <script type="application/ld+json">{JSON.stringify(productLd)}</script>
       <Home />
+      <QuoteOfTheWeek items={QUOTES.map(({ subject, quote, strike, source }) => ({ subject, quote, strike, source }))} initial={{ index: now.index, id: now.id }} />
     </>
   );
 }
