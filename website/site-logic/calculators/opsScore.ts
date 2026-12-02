@@ -1,5 +1,5 @@
 // The book's signature four-band 0-100 operations score: pure maths, no server/tool dependencies,
-// so both the agent tool (site-logic/answering/tools.ts wraps it for iO) and the health check
+// so both the agent tool (site-logic/answering/tools.ts wraps it for Ask) and the health check
 // share this ONE implementation — the numbers cannot drift apart.
 // Thresholds are the book's service-level indicators.
 

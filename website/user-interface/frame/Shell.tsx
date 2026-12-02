@@ -16,7 +16,7 @@ import { STACK } from './stack';
 import { SigProvider, useSig } from './store';
 import { MONO, SANS } from './ui';
 
-/** The site chrome around every route: header, footer, palette and the Ask iO button. Rendered
+/** The site chrome around every route: header, footer, palette and the Ask button. Rendered
  *  once by app/layout.tsx, so its state persists across screens. Everything that navigates is a
  *  real link (next/link), so crawlers can follow the header and footer. */
 export function SignalShell({ children }: { children: React.ReactNode }) {
@@ -252,8 +252,8 @@ function Fab() {
   const sc = useShortcutLabel();
   return (
     <button type="button" onClick={() => go('ask', true)} className="h-fab" style={{ position: 'fixed', right: 'clamp(16px,3vw,32px)', bottom: 'clamp(16px,3vw,32px)', zIndex: '40', display: 'flex', alignItems: 'center', gap: '12px', padding: '9px 16px 9px 9px', border: '1px solid color-mix(in oklch, var(--accent-fill) 55%, transparent)', borderRadius: '999px', background: 'var(--panel2)', boxShadow: '0 20px 50px -16px rgba(var(--shadow-rgb),calc(.8 * var(--shadow-k)))', fontSize: '15px', fontWeight: '500', animation: 'isv-rise .4s ease both' }}>
-      <span style={{ width: '36px', height: '36px', borderRadius: '50%', background: 'var(--accent-fill)', color: '#0e1014', display: 'grid', placeItems: 'center', fontFamily: MONO, fontSize: '12px', fontWeight: '600' }}>iO</span>
-      Ask iO
+      <span style={{ width: '36px', height: '36px', borderRadius: '50%', background: 'var(--accent-fill)', color: '#0e1014', display: 'grid', placeItems: 'center', fontFamily: MONO, fontSize: '12px', fontWeight: '600' }}>›</span>
+      Ask
       <span className="sig-hide-phone" style={{ fontFamily: MONO, fontSize: '11px', padding: '2px 6px', border: '1px solid rgba(var(--line-rgb),.16)', borderRadius: '4px', color: 'var(--mute)', whiteSpace: 'nowrap' }}>{sc('I')}</span>
     </button>
   );
@@ -298,7 +298,7 @@ function Footer() {
 
 const KIND: Record<string, string> = { section: 'Text', glossary: 'Term', figure: 'Figure', misreading: 'Myth', metric: 'Metric', note: 'Note' };
 type Item = { kind: string; label: string; run: () => void };
-/** One palette row: a quick match (`Item`), a full-text passage from /api/search, or "ask iO". */
+/** One palette row: a quick match (`Item`), a full-text passage from /api/search, or "ask". */
 type Row = Item & { key: string; hit?: SearchResult };
 const PAGE_NUM = new Map<string, string>(PARTS.flatMap((p) => p.pages.map((pg) => [`/read/${p.id}/${pg.slug}`, pg.num])));
 const numOf = (href: string) => PAGE_NUM.get(href.split('#')[0]);
@@ -363,7 +363,7 @@ function Palette() {
   // the full text of the guide (useFullText, below these quick matches).
   const items = useMemo<Item[]>(() => {
     const close = (fn: () => void) => () => { set({ palette: false }); fn(); };
-    const pages: [keyof typeof PATH, string][] = [['home', 'Home'], ['healthCheck', 'Health check'], ['map', 'Guide map'], ['ask', 'Ask iO'], ['guide', 'The Guide'], ['tools', 'Tools'], ['2am', '2am Game'], ['mcp', 'MCP server'], ['team', 'Team'], ['download', 'Download']];
+    const pages: [keyof typeof PATH, string][] = [['home', 'Home'], ['healthCheck', 'Health check'], ['map', 'Guide map'], ['ask', 'Ask'], ['guide', 'The Guide'], ['tools', 'Tools'], ['2am', '2am Game'], ['mcp', 'MCP server'], ['team', 'Team'], ['download', 'Download']];
     const all: Item[] = [
       ...pages.map(([p, label]) => ({ kind: 'Page', label, run: close(() => go(p, p === 'ask')) })),
       ...PARTS.map((p) => ({ kind: 'Guide', label: p.id === 'exec-summary' ? p.title : `${p.title} · ${p.altitude}`, run: close(() => follow(`book:${p.id}`)) })),
@@ -381,16 +381,16 @@ function Palette() {
   }, [S.q, set, go, follow, ask]);
 
   // The rows, in three runs: the quick matches above (pages, Parts, tools, questions, chapter
-  // titles), then the full-text passages, then "ask iO" with the query. With no quick match the ask
+  // titles), then the full-text passages, then "ask" with the query. With no quick match the ask
   // row leads instead, so Enter on a fresh query does what it always did (the first quick match, or
-  // ask iO) whether or not the passages have arrived yet: they only ever land below.
+  // ask) whether or not the passages have arrived yet: they only ever land below.
   const { quick, text, tail } = useMemo(() => {
     const quick: Row[] = items.map((it, i) => ({ ...it, key: `q${i}` }));
     const text: Row[] = query.length < 2 ? [] : hits.map((h, i) => ({
       kind: KIND[h.kind] ?? 'Text', label: h.title, hit: h, key: `t${i}:${h.href}`,
       run: () => { set({ palette: false }); follow(h.href); },
     }));
-    const askRow: Row[] = query ? [{ kind: 'Ask', label: `Ask iO “${query}”`, key: 'ask', run: () => { set({ palette: false }); ask(query); } }] : [];
+    const askRow: Row[] = query ? [{ kind: 'Ask', label: `Ask “${query}”`, key: 'ask', run: () => { set({ palette: false }); ask(query); } }] : [];
     return quick.length ? { quick, text, tail: askRow } : { quick: askRow, text, tail: [] as Row[] };
   }, [items, hits, query, set, follow, ask]);
   const rows = useMemo(() => [...quick, ...text, ...tail], [quick, text, tail]);

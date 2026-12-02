@@ -143,7 +143,7 @@ export function Home() {
         <div style={{ position: 'relative', zIndex: '1', display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(min(100%,480px),1fr))', gap: 'clamp(40px,5vw,80px)', alignItems: 'center', maxWidth: '1360px', margin: '0 auto', padding: 'clamp(56px,8vw,104px) clamp(18px,4vw,56px)', boxSizing: 'border-box' }}>
           <div style={{ minWidth: '0', animation: 'isv-rise .6s ease both' }}>
             <h1 style={{ margin: '0', fontSize: 'clamp(42px,5.8vw,82px)', fontWeight: '500', lineHeight: '1', letterSpacing: '-.045em', textWrap: 'balance' }}>
-              Ask iO how to run your private cloud well.
+              Ask how to run your private cloud well.
             </h1>
             <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginTop: '34px', padding: '10px 10px 10px 22px', border: '1px solid color-mix(in oklch, var(--accent-fill) 60%, transparent)', borderRadius: '14px', background: 'var(--panel2)', boxShadow: '0 0 0 7px color-mix(in oklch, var(--accent-fill) 8%, transparent),0 30px 60px -30px rgba(var(--shadow-rgb),calc(.7 * var(--shadow-k)))' }}>
               <span style={{ fontFamily: MONO, fontSize: '22px', color: 'var(--accent)' }}>›</span>
@@ -153,14 +153,14 @@ export function Home() {
                   value={S.draft}
                   onChange={(e) => set({ draft: e.target.value })}
                   onKeyDown={(e) => { if (e.key === 'Enter' && !e.nativeEvent.isComposing) ask(S.draft); }}
-                  aria-label={`Ask iO a question. ${HINT}`}
+                  aria-label={`Ask a question. ${HINT}`}
                   style={{ flex: '1', minWidth: '0', padding: '14px 0', border: '0', outline: '0', background: 'none', font: 'inherit' }}
                 />
                 {!S.draft && <ScrollingHint text={HINT} />}
               </span>
               <span className="sig-hide-phone" style={{ fontFamily: MONO, fontSize: '11.5px', padding: '3px 7px', border: '1px solid rgba(var(--line-rgb),.16)', borderRadius: '4px', color: 'var(--ink3)', whiteSpace: 'nowrap' }}>{sc('I')}</span>
               <button type="button" onClick={submitDraft} disabled={busy} className="h-fill" style={{ padding: '15px 26px', border: '0', borderRadius: '9px', background: 'var(--accent-fill)', color: '#0e1014', fontSize: '16px', fontWeight: '600', whiteSpace: 'nowrap' }}>
-                Ask iO
+                Ask
               </button>
             </div>
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', marginTop: '16px' }}>
@@ -222,7 +222,7 @@ export function Home() {
               </div>
             </div>
             <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '10px', maxWidth: '440px', marginTop: '6px', textAlign: 'center' }}>
-              <button type="button" onClick={() => ask(dialQ)} disabled={busy} title="Ask iO this" aria-live="polite" className="h-text-accent" style={{ padding: '0', border: '0', background: 'none', fontSize: '17px', lineHeight: '1.45', color: 'var(--ink2)', textWrap: 'balance' }}>“{dialQ}”</button>
+              <button type="button" onClick={() => ask(dialQ)} disabled={busy} title="Ask this" aria-live="polite" className="h-text-accent" style={{ padding: '0', border: '0', background: 'none', fontSize: '17px', lineHeight: '1.45', color: 'var(--ink2)', textWrap: 'balance' }}>“{dialQ}”</button>
             </div>
           </div>
         </div>

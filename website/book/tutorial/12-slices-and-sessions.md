@@ -2,7 +2,7 @@
 
 ## Slices
 
-Build in thin slices. A slice goes end to end through every part it touches but covers only a narrow case, for example one cluster and one score, rather than all of them. After each slice the whole system still works and every check passes.
+Build in thin slices. A slice goes end to end through every part it touches but covers only a narrow case, for example one cluster and one score. After each slice the whole system still works and every check passes.
 
 Order the slices by how much is unknown, and start with the most. In this project, connecting the web app to the live lab held the most unknowns: the API had never been called against a live instance, the metric keys had never been read for real, and nobody knew whether the web app's server could reach the lab at all. Whatever that slice teaches changes the later ones. Extending the same pattern to more scores has few unknowns, so it comes after.
 
@@ -12,7 +12,7 @@ Finishing one repository before starting the next sounds tidy, but it pushes eve
 
 ## Sessions
 
-Work in one long session per slice, rather than many small ones. Each session follows the same shape:
+Give each slice one long session, with no splitting into many small ones. Each session follows the same shape:
 
 1. The agent reads the map, the contracts, the roadmap and the requirements, and the working rules of each repository the slice touches.
 2. It names the milestone and the requirement IDs it is working on. If the request belongs to none, it says so before starting.

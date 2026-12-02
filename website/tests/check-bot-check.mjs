@@ -6,7 +6,9 @@ const out = (() => { try { return execFileSync('git', ['grep', '-n', '-i', '-E',
 let bad = 0
 if (out.trim()) { bad++; console.error('FAIL 002c: another bot check or a bot-check secret is named:\n' + out) }
 const guard = readFileSync(new URL('../site-logic/answering/askGuard.ts', import.meta.url), 'utf8')
-const route = readFileSync(new URL('../app/api/chat/route.ts', import.meta.url), 'utf8')
+const route = readFileSync(new URL('../app/api/ask/route.ts', import.meta.url), 'utf8') + readFileSync(new URL('../site-logic/answering/askDeps.ts', import.meta.url), 'utf8')
+const client = readFileSync(new URL('../instrumentation-client.ts', import.meta.url), 'utf8')
+if (!/initBotId\(\{ protect: \[\{ path: '\/api\/ask'/.test(client)) { bad++; console.error('FAIL 002c: the browser does not start BotID for the Ask route') }
 if (!/checkBotId/.test(guard) || !/botid\/server/.test(guard)) { bad++; console.error("FAIL 002c: the guard does not call BotID's server check") }
 if (!/guardQuestion/.test(route)) { bad++; console.error('FAIL 002c: the Ask route does not use the guard') }
 if (bad) process.exit(1)

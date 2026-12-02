@@ -6,7 +6,7 @@ import {
   codeString, resolveMetric, superMetricSeed, type Pattern, type Preset,
 } from '@/site-logic/calculators/superMetric';
 import { MONO } from '../frame/ui';
-import { Actions, AskIoButton, Columns, CopyButton, Docs, Instrument, Kicker, Note, NumberRow, Panel, Segmented, Stack, ToolScreen } from './kit';
+import { Actions, AskButton, Columns, CopyButton, Docs, Instrument, Kicker, Note, NumberRow, Panel, Segmented, Stack, ToolScreen } from './kit';
 
 // Tool 05 in the Signal design. Same data and the same generator as /tools/super-metric
 // (site-logic/calculators/superMetric): the formula is the instrument, the builder below composes it.
@@ -180,7 +180,7 @@ export default function SuperMetric() {
           <div style={{ marginTop: '18px' }}>
             <Actions>
               <CopyButton primary text={code} label="Copy the formula" />
-              <AskIoButton seed={seed} label="Check it with iO" />
+              <AskButton seed={seed} label="Ask about this" />
             </Actions>
           </div>
           <div style={{ marginTop: '18px', paddingTop: '14px', borderTop: '1px solid rgba(var(--line-rgb),.08)', fontFamily: MONO, fontSize: '11.5px', lineHeight: 1.5, color: activePreset ? 'var(--ink3)' : 'var(--dim)' }}>
@@ -314,7 +314,7 @@ export default function SuperMetric() {
               <p style={{ margin: '18px 0 0', fontSize: '16px', lineHeight: 1.6, color: 'var(--ink3)', textWrap: 'pretty' }}>{pattern.reads(metricLabel, objDef.plural, thr)}</p>
               <div style={{ marginTop: '20px' }}>
                 <Actions>
-                  <AskIoButton primary seed={seed} label="Check it with iO" />
+                  <AskButton primary seed={seed} label="Ask about this" />
                   <CopyButton text={code} label="Copy the formula" />
                 </Actions>
               </div>

@@ -1,7 +1,8 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
-import { readQuestionsForDigest, type QuestionRecord } from '@/site-logic/telemetry/questionLog';
+import type { QuestionRecord } from '@/site-logic/telemetry/questionLog';
+import { readAskRecords } from '@/site-logic/answering/askLogStore';
 import { readFeedback } from '@/site-logic/telemetry/feedback';
 import { readDownloads } from '@/site-logic/telemetry/downloadLog';
 import { GROUPS, PACK_NAME } from '@/site-logic/common/downloads';
@@ -9,8 +10,7 @@ import { USAGE_NAMES } from '@/site-logic/telemetry/usage';
 import { readUsage } from '@/site-logic/telemetry/usageLog';
 
 // Internal usage digest. Key-gated (?key=ADMIN_KEY), always fresh, and kept out of search engines
-// and the main portal (no nav link, not in the sitemap, noindex). Reads from the fast Redis index
-// (seeded once from Blob), falling back to the per-question blob scan when Redis is unavailable.
+// and the main portal (no nav link, not in the sitemap, noindex). Reads the Ask log of the last 30 days (R-ASK-009): counts and examples.
 // Drawn in the Signal design's tokens (user-interface/styles/signal.css); a server component, so the filters are links.
 export const dynamic = 'force-dynamic';
 export const metadata: Metadata = { title: 'Usage digest', robots: { index: false, follow: false } };
@@ -129,7 +129,7 @@ export default async function AdminQuestions({ searchParams }: { searchParams: P
   if (!adminKey || key !== adminKey) notFound();
 
   const [records, feedback, downloads, usage] = await Promise.all([
-    readQuestionsForDigest(2000),
+    readAskRecords(2000),
     readFeedback(24),
     readDownloads(24),
     readUsage(),
@@ -143,10 +143,9 @@ export default async function AdminQuestions({ searchParams }: { searchParams: P
   const errors = count(SHOW.errors[1]);
   const abandoned = count(SHOW.abandoned[1]); // baseline never overwritten = client disconnected mid-answer
   const cached = count(SHOW.cache[1]); // sample-question answer served from cache, no LLM call
-  const usedSearch = count((r) => r.tools.includes('searchTechDocs'));
-  const usedScore = count((r) => r.tools.includes('computeOpsScore'));
-  const citedRead = count((r) => r.citations.read);
-  const citedTd = count((r) => r.citations.techdocs);
+  const withSources = count((r) => r.sources > 0);
+  const ratedDown = count((r) => r.rating === 'down');
+  const withFiles = count((r) => r.attachments > 0);
   const injAttempts = count(isAttack); // routed to the sturdy model + counted
   const injSuspect = count((r) => r.injection?.suspect === true); // single-side match, logged only
   const injRecent = records.filter(isAttack).slice(0, 10);
@@ -179,7 +178,8 @@ export default async function AdminQuestions({ searchParams }: { searchParams: P
     const meta = [
       r.turn > 1 ? `turn ${r.turn}` : '',
       r.chapter ?? '',
-      ...r.tools.map((t) => t.replace('computeOpsScore', 'ops score').replace('searchTechDocs', 'techdocs')),
+      r.sources > 0 ? `${r.sources} sources` : '',
+      r.rating ? `rated ${r.rating}` : '',
       r.model === 'cache' ? 'cache' : (r.model || '').replace(/^google\//, ''),
     ].filter(Boolean).join(' · ');
     return (
@@ -226,15 +226,15 @@ export default async function AdminQuestions({ searchParams }: { searchParams: P
 
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(min(100%,520px),1fr))', gap: '16px', marginTop: 'clamp(32px,4vw,48px)' }}>
         <Strip title="Quality" cells={[
-          ['Cited a book', `${pct(citedRead)}%`, `${citedRead} answers`],
-          ['Cited techdocs', `${pct(citedTd)}%`, `${citedTd} answers`],
+          ['Listed sources', `${pct(withSources)}%`, `${withSources} answers`],
+          ['Rated down', `${pct(ratedDown)}%`, `${ratedDown} answers`],
           ['Errors', errors, `${pct(errors)}%`],
           ['Feedback', feedback ? <>{feedback.up}<span style={{ color: 'var(--green)', fontSize: '16px' }}> ▲</span> {feedback.down}<span style={{ color: 'var(--red)', fontSize: '16px' }}> ▼</span></> : '–', 'votes'],
         ]} />
         <Strip title="Usage" cells={[
           ['From cache', `${pct(cached)}%`, `${cached} answers`],
-          ['TechDocs search', `${pct(usedSearch)}%`, `${usedSearch} questions`],
-          ['Ops score', `${pct(usedScore)}%`, `${usedScore} questions`],
+          ['With attachments', `${pct(withFiles)}%`, `${withFiles} questions`],
+          ['Flagged by the guard', `${pct(injAttempts)}%`, `${injAttempts} questions`],
           ['Abandoned', abandoned, `${pct(abandoned)}% mid-answer`],
         ]} />
       </div>
