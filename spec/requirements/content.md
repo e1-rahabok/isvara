@@ -327,7 +327,7 @@ Test scenarios:
 
 ### R-CONTENT-026 The export step carries Agent E2's questions to the quiz
 
-Why: the quiz questions must be Agent E2's words, and the build reaches no other repository.
+Why: the quiz questions must be Agent E2's words, taken from its export.
 
 Source: SCOPE-10; R-E2-036 in agent-e2's [knowledge-export.md](https://github.com/e1-rahabok/agent-e2/blob/main/project/requirements/knowledge-export.md); contract C4; the author, 2026-12-02 ("pick Level 400 but short"; "1 set of fun quiz"); DESIGN-37; R-CONTENT-017.
 

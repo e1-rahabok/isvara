@@ -78,7 +78,7 @@ Test scenarios:
 
 Why: an agent that wants one fact would otherwise download a Part or ask the model, so a reader's agent needs the same search the reader has, and its answer must cite the Book so the agent's own answer can be checked.
 
-Source: SCOPE-9; the author, 2026-12-01 ([round 7](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/author-input/interview-round-7.md#the-richer-mcp-server): "redesign the MCP so that it is richer and providing greater functionality"); R-CONTENT-013 (the search over the Book, figures, glossary, misreadings and metric names); R-CONTENT-017 (the export feeds search and numbers only); R-CONTENT-024 (every citation opens the Book where it can); the author, 2026-11-29 ("Can it return image, not just text?").
+Source: SCOPE-9; the author, 2026-12-01 ([round 7](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/author-input/interview-round-7.md#the-richer-mcp-server): "redesign the MCP so that it is richer and providing greater functionality"); R-CONTENT-013 (the search over the Book, figures, glossary, misreadings and metric names); R-CONTENT-017 (the export feeds search, numbers and the quiz's questions only); R-CONTENT-024 (every citation opens the Book where it can); the author, 2026-11-29 ("Can it return image, not just text?").
 
 - Given the search index of R-CONTENT-013, built with the site
 - When an agent calls `search_book` with `query`, and optionally `kind` (section, note, figure, term, misreading, metric) and `regex` (default off)
@@ -131,7 +131,7 @@ Test scenarios:
 
 Why: the glossary, the misreadings, the metric names and the catalog's limits are what Agent E2 knows best, and an agent that reads them directly gets the same words and numbers a visitor's Ask answer rests on.
 
-Source: the author, 2026-12-01 ([round 7](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/author-input/interview-round-7.md#the-richer-mcp-server): "redesign the MCP so that it is richer and providing greater functionality"); R-CONTENT-017 (the export feeds search and numbers); R-CONTENT-024 (the knowledge file at `/knowledge/<id>`, with its note); R-EXPORT-002 (isvara.io reads only what the schema names); DESIGN-2 (isvara.io holds no knowledge of its own).
+Source: the author, 2026-12-01 ([round 7](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/author-input/interview-round-7.md#the-richer-mcp-server): "redesign the MCP so that it is richer and providing greater functionality"); R-CONTENT-017 (the export feeds search, numbers and the quiz's questions); R-CONTENT-024 (the knowledge file at `/knowledge/<id>`, with its note); R-EXPORT-002 (isvara.io reads only what the schema names); DESIGN-2 (isvara.io holds no knowledge of its own).
 
 - Given Agent E2's export at the pinned commit
 - When an agent calls `lookup_term` with a word, or `read_knowledge` with a knowledge file ID

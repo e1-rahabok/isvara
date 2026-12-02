@@ -153,8 +153,8 @@ Source: Q-WS-56 ("Keep the exams at isvara.io", the answer that kept the practic
 - Given the site is built and served
 - When a visitor plays a quiz round to its end
 - Then the questions, options, correct options, explanations and marks come only from the quiz data file (R-PRACTICE-009)
-- And playing a round makes no call to the AI Gateway or to a model; the one anonymous score record of R-PRACTICE-005 (the topic and the score; no answer, name or address) is the only request a played round sends
+- And a played quiz calls no service: not the AI Gateway, not Agent E2, not any other; the one anonymous score record of R-PRACTICE-005 to the site's own store (the topic and the score; no answer, name or address) is the only request
 
 Test scenarios:
-- T-PRACTICE-015a (anywhere, automated by a page test that records network requests, to write): play a whole round; after the page loads, no request goes to the gateway or to a model, and the only request is the one score record on finishing, which carries the topic and the score and nothing else.
-- T-PRACTICE-015b (anywhere, automated by a source check, to write): the quiz page and its data module import no model client and no gateway client; a fixture module that imports one fails the check and is named.
+- T-PRACTICE-015a (anywhere, automated by a page test that records network requests, to write): play a whole round; after the page loads, the only request is the one score record on finishing, which carries the topic and the score and nothing else.
+- T-PRACTICE-015b (anywhere, automated by a page test with a stub, to write): with a stub that fails any request except that record, a played round passes; a request to the gateway or to Agent E2's address fails the test.
