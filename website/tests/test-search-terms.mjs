@@ -38,8 +38,11 @@ function fixture(glossaryMeaning) {
     'ai-knowledge/catalog.json': { 'thresholds-x': { id: 'catalog/x', title: 'X', sections: { kpi: [{ metric: 'M', kb: 'm/one' }] } } },
     'ai-knowledge/glossary.json': { entries: [{ term: 'Demand', meaning: glossaryMeaning, area: 'CPU', also: [], confusable: null, file: '', label: '', invites: '', better: null }] },
     'ai-knowledge/user-terms.json': { rows: [{ id: 'want', match: ['want'], means: 'Demand' }] },
-    'questions/records.json': { records: [{ id: 'L4-001-x', text: '# T\n', knowledge: [{ id: 'm/one', fingerprint: 'a'.repeat(64) }], cites_no_file: false, attachments: 0,
-      options: 4, correct: 1, scenario_words: 5, longest_option_words: 3 }] },
+    'questions/records.json': { records: [{
+      id: 'L4-001-x', text: '# X\n\n## Prompt\n- A fact.\n\nWhich is correct?\n\n- A. One.\n- B. Two.\n\n## Answers\nA\n',
+      options: 2, correct: 1, attachments: 0, scenario_words: 5, longest_option_words: 1, cites_no_file: false,
+      knowledge: [{ id: 'm/one', fingerprint: 'a'.repeat(64) }],
+    }] },
     'human-knowledge/records.json': { records: [{ name: 'books/part-1.md', fingerprint: sha(book), changed: '2026-12-01' }] },
   }
   for (const [f, data] of Object.entries(files)) { mkdirSync(dirname(join(dir, f)), { recursive: true }); writeFileSync(join(dir, f), JSON.stringify(data)) }

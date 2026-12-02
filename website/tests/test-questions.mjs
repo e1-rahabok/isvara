@@ -13,6 +13,7 @@ const left = [rec('a', 10, { cites_no_file: true }), rec('b', 10, { attachments:
 assert.equal(eligible([...fixture, ...left], { maxWords: 70, maxOption: 25 }).length, 12)
 assert.deepEqual(quizSelection(fixture).map((r) => r.id), fixture.map((r) => r.id)) // shortest first, ties by id
 assert.equal(quizSelection([rec('e', 100), rec('f', 101)]).length, 1)
+assert.deepEqual(quizSelection([rec('g', 10, { longest_option_words: 25 }), rec('h', 10, { longest_option_words: 26 })]).map((r) => r.id), ['g']) // the default option limit is 25
 
 // R-PRACTICE-002: right only when the ticked options are exactly the correct ones.
 assert.equal(isRight(['A', 'C'], ['C', 'A']), true)

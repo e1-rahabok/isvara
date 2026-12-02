@@ -6,7 +6,7 @@
 //   book/books/<book>.md        the author's Word books as Agent E2 converts them (byte copies; the Book reads these files)
 //   book/books-version.json     the fingerprint of the Word file each came from
 //   book/notes/...              the author's technical notes, with their evidence under book/notes/evidence/
-//   book/export/...             the manifest, a copy of the schema, the records, the catalog, the glossary and the user-terms rows
+//   book/export/...             the manifest, a copy of the schema, the records, the catalog, the glossary, the user-terms rows and the questions
 //   book/search-terms.json      what search and the tools read from the export (R-CONTENT-017)
 //   book/export-pin.json        the agent-e2 commit, the schema's fingerprint and the fingerprint of each file written
 // The build never reaches agent-e2: Vercel reads only this repository (no token). tests/check-export.mjs checks the pin.
