@@ -325,6 +325,22 @@ Source: Q-WS-142; DESIGN-3; contract C4.
 Test scenarios:
 - T-CONTENT-017a (anywhere, automated by a unit test of the build, to write): the search index's glossary entries equal the export's at the pinned commit; the Book's pages are unchanged when the pin moves.
 
+### R-CONTENT-026 The export step carries Agent E2's questions to the quiz
+
+Why: the quiz questions must be Agent E2's words, and the build reaches no other repository.
+
+Source: the author, 2026-12-02 ("pick Level 400 but short"; "1 set of fun quiz"); R-E2-036 in agent-e2's [knowledge-export.md](https://github.com/e1-rahabok/agent-e2/blob/main/project/requirements/knowledge-export.md); DESIGN-37; R-CONTENT-017 (the export is read at the pinned commit).
+
+- Given the agent-e2 commit isvara.io pins
+- When the export step runs
+- Then it copies the question records and the question files of Agent E2's export (R-E2-036) into the export folder under `website/book/export`, word for word, with their fingerprints
+- And the quiz reads the questions from there and from nowhere else
+- And `check:export` fails, and names the question, when a question file differs from its record
+
+Test scenarios:
+- T-CONTENT-026a (anywhere, automated by `check:export`, to write): change one word of a question file in the export folder; `check:export` fails and names the question; the unchanged folder passes.
+- T-CONTENT-026b (anywhere, page test, to write): the quiz shows a question whose scenario, question, options and explanation are identical to its source file in the export folder.
+
 ### R-CONTENT-018 Every course is built on the parallel site and read there once, side by side
 
 Why: the author reviews the pages as a reader before the whole Book is reorganised (the author, 2026-11-29: "do you plan to generate the pages in advance for review first?"), and reads them once, beside the live site, when the whole parallel site is up, because one read of everything side by side shows more than a read of each part alone (the author, 2026-12-01: "Why can't this wait until the website is up so I can review side by side?").
