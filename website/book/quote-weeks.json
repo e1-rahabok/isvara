@@ -1,0 +1,636 @@
+[
+ {
+  "n": 1,
+  "subject": "SLA on each paying VM",
+  "quote": "Correct means the SLA is measured on each paying VM, and not at the infrastructure level.",
+  "strike": "Our SLA is cluster availability 99.95%.",
+  "source": "Part 1, Your Private Cloud, Overview, Complaint-based Operations, The Litmus Test",
+  "book": "part-1",
+  "bookTitle": "Part 1",
+  "section": {
+   "title": "Complaint-based Operations",
+   "href": "/read/part-1/your-private-cloud#complaint-based-operations"
+  },
+  "paragraphs": [
+   "The reason why you rely on complaints is the operations team have no other means by which to measure success. You have not defined the performance of your IaaS. That’s one of the goals of this book.",
+   "A sign of matured operations is that you have complete, correct, and accurate SLAs (Service-level agreements). Complete means you have Performance SLAs and Compliance SLAs, not just Availability SLAs. Correct means the SLA is measured on each paying VM, and not at the infrastructure level. It also means you use the right metrics. Accurate means the measurement has to be measured every 5 minutes, as any longer intervals than this can miss the problem."
+  ],
+  "figure": null,
+  "links": [
+   {
+    "title": "Overview",
+    "href": "/read/part-1/your-private-cloud#overview"
+   },
+   {
+    "title": "Service Level Agreement",
+    "href": "/read/part-1/service-level-agreement#service-level-agreement"
+   },
+   {
+    "title": "Key Performance Indicator",
+    "href": "/read/part-1/performance-management#key-performance-indicator"
+   },
+   {
+    "title": "What does “good” look like?",
+    "href": "/read/exec-summary/what-does-good-look-like#what-does-good-look-like"
+   }
+  ]
+ },
+ {
+  "n": 2,
+  "subject": "Alert as the tip of the iceberg",
+  "quote": "The main limitation of alert is bottom-up. It can’t show the complete picture. Alert is the tip of the iceberg.",
+  "strike": "No alert fired, so all is well.",
+  "source": "Part 1, Your Private Cloud, SP5 Framework: Process, Proactive Operations, Day-to-day Operations",
+  "book": "part-1",
+  "bookTitle": "Part 1",
+  "section": {
+   "title": "Proactive Operations",
+   "href": "/read/part-1/sp5-framework-process#proactive-operations"
+  },
+  "paragraphs": [
+   "They complement alert well. The main limitation of alert is bottom-up. It can’t show the complete picture. Alert is the tip of the iceberg.",
+   "Why do we add critical business applications in the methodology?"
+  ],
+  "figure": {
+   "src": "/book-media/part-1/image56.png",
+   "alt": "A screenshot of a computer Description automatically generated"
+  },
+  "links": [
+   {
+    "title": "Live Screen",
+    "href": "/read/part-2/proactive-operations#live-screen"
+   },
+   {
+    "title": "Alert Close Cycle Design: Architectural Best Practices",
+    "href": "/read/notes/alert-close-cycle-design-best-practices"
+   }
+  ]
+ },
+ {
+  "n": 3,
+  "subject": "What proactive means",
+  "quote": "Proactive means you’re acting before something happened which forces you to react. The moment you react, you’re reactive. Just because the business is not impacted does not make it proactive.",
+  "strike": null,
+  "source": "Part 1, Your Private Cloud, Purpose-Driven Architecture, Observability, Symptom | Alert | Insight",
+  "book": "part-1",
+  "bookTitle": "Part 1",
+  "section": {
+   "title": "Observability",
+   "href": "/read/part-1/purpose-driven-architecture#observability"
+  },
+  "paragraphs": [
+   "Proactive Alert is an oxymoron.",
+   "Proactive means you’re acting before something happened which forces you to react. The moment you react, you’re reactive. Just because the business is not impacted does not make it proactive."
+  ],
+  "figure": {
+   "src": "/book-media/part-1/image16.jpeg",
+   "alt": "Generated image"
+  },
+  "links": [
+   {
+    "title": "Observability",
+    "href": "/read/part-1/purpose-driven-architecture#observability"
+   },
+   {
+    "title": "Proactive Operations",
+    "href": "/read/part-1/sp5-framework-process#proactive-operations"
+   },
+   {
+    "title": "Proactive Operations",
+    "href": "/read/part-2/proactive-operations#proactive-operations"
+   }
+  ]
+ },
+ {
+  "n": 4,
+  "subject": "One dashboard cannot fit all",
+  "quote": "Each operation is like a fingerprint. While there are commonalities, each customer runs their operations a little differently. Hence it’s not possible to design one dashboard that meet every customer’s operational needs.",
+  "strike": "One dashboard for the whole team.",
+  "source": "Part 2, The Art of Dashboard, Implementation",
+  "book": "part-2",
+  "bookTitle": "Part 2",
+  "section": {
+   "title": "Implementation",
+   "href": "/read/part-2/the-art-of-dashboard#implementation"
+  },
+  "paragraphs": [
+   "Architecting a suite of dashboards spanning a wide area is complex. To address this, begin with the end in mind. Different team in a large organization are interested in different things. Once you have the standards, you can personalize as individuals within a team have specific ways of doing his or her job.",
+   "Each operation is like a fingerprint. While there are commonalities, each customer runs their operations a little differently. Hence it’s not possible to design one dashboard that meet every customer’s operational needs. A configuration that is important for one may not even be relevant for another. Tailor this dashboard to your unique environment. If needed, widgets can be collapsed or expanded allowing more relevant data to be displayed.",
+   "In VCF Operations, the primary role we target in our default dashboards is the VMware team. They are often called the Platform Team, especially if they run vSAN and own the Guest OS that runs on top of vSphere. The team supports the Level 1 Team and performs troubleshooting. That’s why the default dashboards span both monitoring and troubleshooting. They are interested in inventory, performance, availability and configuration."
+  ],
+  "figure": null,
+  "links": [
+   {
+    "title": "The Art of Dashboard",
+    "href": "/read/part-2/the-art-of-dashboard#the-art-of-dashboard"
+   },
+   {
+    "title": "Role-based Contents",
+    "href": "/read/part-2/role-based-contents#role-based-contents"
+   }
+  ]
+ },
+ {
+  "n": 5,
+  "subject": "Triple See method",
+  "quote": "There are 3 types of metrics you need to see and verify as 1 integrated set, before you make your final conclusion.",
+  "strike": null,
+  "source": "Part 3, The World of Metrics, Metric Mastery, Triple See Method",
+  "book": "part-3",
+  "bookTitle": "Part 3",
+  "section": {
+   "title": "Triple See Method",
+   "href": "/read/part-3/the-world-of-metrics#triple-see-method"
+  },
+  "paragraphs": [
+   "There are 3 types of metrics you need to see and verify as 1 integrated set, before you make your final conclusion. These Triple See metric-type are peers, and they have their own purpose. They map well with the Pillar of Operations."
+  ],
+  "figure": null,
+  "links": [
+   {
+    "title": "Metric Mastery",
+    "href": "/read/part-3/the-world-of-metrics#metric-mastery"
+   },
+   {
+    "title": "Performance | Capacity",
+    "href": "/read/part-1/performance--capacity#performance--capacity"
+   }
+  ]
+ },
+ {
+  "n": 6,
+  "subject": "Utilization is not managed",
+  "quote": "Utilization is not something you manage. It is just an input to what you actually care, which is capacity and performance.",
+  "strike": "Keep utilization at 80%.",
+  "source": "Part 1, Your Private Cloud, Performance | Capacity, Utilization vs Demand",
+  "book": "part-1",
+  "bookTitle": "Part 1",
+  "section": {
+   "title": "Utilization vs Demand",
+   "href": "/read/part-1/performance--capacity#utilization-vs-demand"
+  },
+  "paragraphs": [
+   "Utilization is not something you manage. It is just an input to what you actually care, which is capacity and performance. The nuance is both use utilization differently. In addition, capacity uses demand metrics, which takes the highest of utilization & reservation.",
+   "Performance will be absolute (real value), Capacity will be relative (it depends on settings). Unlike performance, Capacity is measured against usable capacity, not absolute capacity. There is no such thing as usable performance."
+  ],
+  "figure": {
+   "src": "/book-media/part-1/image60.png",
+   "alt": "A screenshot of a computer screen Description automatically generated"
+  },
+  "links": [
+   {
+    "title": "Performance | Capacity",
+    "href": "/read/part-1/performance--capacity#performance--capacity"
+   },
+   {
+    "title": "Capacity Model",
+    "href": "/read/part-1/capacity-management#capacity-model"
+   },
+   {
+    "title": "The World of Metrics",
+    "href": "/read/part-3/the-world-of-metrics#the-world-of-metrics"
+   }
+  ]
+ },
+ {
+  "n": 7,
+  "subject": "Automate last",
+  "quote": "Do not automate what you cannot operate. You’re speeding up the problem if your operations is not well governed.",
+  "strike": "Automate first, then operate.",
+  "source": "Part 1, Your Private Cloud, Purpose-Driven Architecture, Automate | Operate",
+  "book": "part-1",
+  "bookTitle": "Part 1",
+  "section": {
+   "title": "Automate | Operate",
+   "href": "/read/part-1/purpose-driven-architecture#automate--operate"
+  },
+  "paragraphs": [
+   "For me, that’s part of architecture. You should not automate what you cannot even operate. So, automation is not part of operations. Automation is a feature of your Architecture, meaning you design the system with automation in mind. Using an analogy, it’s like a plane with many automation features. Fly-by-wire. That’s a feature of the plane. How you use the plane to ensure passengers arrive at the destination safely, comfortably, timely and fresh: that’s operations.",
+   "In terms of transformation journey, automation should be placed last. Do not automate what you cannot operate. You’re speeding up the problem if your operations is not well governed."
+  ],
+  "figure": {
+   "src": "/book-media/part-1/image13.png",
+   "alt": "Timeline Description automatically generated with medium confidence"
+  },
+  "links": [
+   {
+    "title": "Automate | Operate",
+    "href": "/read/part-1/purpose-driven-architecture#automate--operate"
+   },
+   {
+    "title": "SP5 Framework: Process",
+    "href": "/read/part-1/sp5-framework-process#sp5-framework-process"
+   }
+  ]
+ },
+ {
+  "n": 8,
+  "subject": "The real architect",
+  "quote": "The owner of the hands on the keyboard figuring out the root cause when there is a massive problem that no one knows why. That’s your real architect. The team who drew the architecture diagrams are not.",
+  "strike": "The architect is the team that drew the diagrams.",
+  "source": "Part 1, Your Private Cloud, Purpose-Driven Architecture, Begin with The End in Mind, VCDX | VCMX",
+  "book": "part-1",
+  "bookTitle": "Part 1",
+  "section": {
+   "title": "Begin with The End in Mind",
+   "href": "/read/part-1/purpose-driven-architecture#begin-with-the-end-in-mind"
+  },
+  "paragraphs": [
+   "The owner of the hands on the keyboard figuring out the root cause when there is a massive problem that no one knows why. That’s your real architect. The team who drew the architecture diagrams are not."
+  ],
+  "figure": {
+   "src": "/book-media/part-1/image11.png",
+   "alt": "Icon Description automatically generated"
+  },
+  "links": [
+   {
+    "title": "Purpose-Driven Architecture",
+    "href": "/read/part-1/purpose-driven-architecture#purpose-driven-architecture"
+   },
+   {
+    "title": "Rise of The Private Cloud Architect",
+    "href": "/read/part-4/epilogue#rise-of-the-private-cloud-architect"
+   }
+  ]
+ },
+ {
+  "n": 9,
+  "subject": "Cloud is how, not where",
+  "quote": "Cloud computing is not about where you do computing, it’s about how you do computing.",
+  "strike": "A private cloud is virtualisation on our own hardware.",
+  "source": "Executive Summary, Introduction",
+  "book": "exec-summary",
+  "bookTitle": "Executive Summary",
+  "section": {
+   "title": "Introduction",
+   "href": "/read/exec-summary/introduction#introduction"
+  },
+  "paragraphs": [
+   "We don’t use terms like “private cloud” to capitalize on buzzwords. Describing something as a “Cloud” really implies a lot about how customers can consume the services available to build and power their applications. In the context of a private cloud, “cloud” also implies things about how the infrastructure team operates and manages performance, capacity, and cost to facilitate consumption and to provide a contestable alternative to public cloud offerings.",
+   "Cloud computing is not about where you do computing, it’s about how you do computing. So, providing a private cloud to your business is about more than just having a virtualization platform to run VMs and containers. Private Cloud depends upon frictionless, cloud-like consumption of infrastructure and services (databases, load balancers, object storage, and so on), to simplify the way your customers design and build their applications. Underpinning a Private Cloud is the effective and proactive management of performance, capacity, and cost of the infrastructure and workloads, backed up by Service Level Agreements (SLAs) that explicitly define what level of service you are providing your customers.",
+   "Included within VCF 9 is VCF Operations; an operations tool which forms the cloud management component of the software-defined data center. It provides customers with the tools they need to effectively operate their software-defined data center as a private cloud. However, the implementation of SLAs to cover availability and performance is not an out-of-the-box experience, as it requires tailoring to your organization policies and procedures."
+  ],
+  "figure": null,
+  "links": [
+   {
+    "title": "Introduction",
+    "href": "/read/exec-summary/introduction#introduction"
+   },
+   {
+    "title": "Overview",
+    "href": "/read/part-1/your-private-cloud#overview"
+   }
+  ]
+ },
+ {
+  "n": 10,
+  "subject": "Complaint-based operations",
+  "quote": "If there are no complaints, there are no problems. We call this “complaint-based operations”.",
+  "strike": null,
+  "source": "Executive Summary, Introduction, Do you need this whitepaper?",
+  "book": "exec-summary",
+  "bookTitle": "Executive Summary",
+  "section": {
+   "title": "Do you need this whitepaper?",
+   "href": "/read/exec-summary/introduction#do-you-need-this-whitepaper"
+  },
+  "paragraphs": [
+   "Do application team and SRE team blame you when things go wrong?",
+   "If this is the case, there is a high chance you are relying on complaints to drive your operations. If there are no complaints, there are no problems. We call this “complaint-based operations”.",
+   "The reason some customers run their infrastructure via complaint-based operations is because the operations team has no other means by which to measure success. They have not defined the acceptable performance of their infrastructure and have no benchmark for “good”. Solving this challenge is one of the goals of this whitepaper."
+  ],
+  "figure": null,
+  "links": [
+   {
+    "title": "Complaint-based Operations",
+    "href": "/read/part-1/your-private-cloud#complaint-based-operations"
+   },
+   {
+    "title": "What does “good” look like?",
+    "href": "/read/exec-summary/what-does-good-look-like#what-does-good-look-like"
+   }
+  ]
+ },
+ {
+  "n": 11,
+  "subject": "SLA marks an enterprise cloud",
+  "quote": "The difference between an enterprise grade Cloud and non-enterprise grade Cloud is the SLA.",
+  "strike": null,
+  "source": "Part 1, Your Private Cloud, Service Level Agreement",
+  "book": "part-1",
+  "bookTitle": "Part 1",
+  "section": {
+   "title": "Service Level Agreement",
+   "href": "/read/part-1/service-level-agreement#service-level-agreement"
+  },
+  "paragraphs": [
+   "The difference between an enterprise grade Cloud and non-enterprise grade Cloud is the SLA. A cloud provider can state that they have the best technology, the most experienced professionals, the most innovative process, industry certifications, blah blah blah to prove that they are the best. All that will not carry weight if they are afraid to back it up with the SLA in their contract. The SLA enables customers to hold the cloud provider accountable as it carries a financial penalty.",
+   "Once the SLA is defined, then customers want to know how it will be delivered. This is where the process, architecture, certification etc. come in. The what always comes before the how."
+  ],
+  "figure": {
+   "src": "/book-media/part-1/image21.png",
+   "alt": ""
+  },
+  "links": [
+   {
+    "title": "Service Level Agreement",
+    "href": "/read/part-1/service-level-agreement#service-level-agreement"
+   },
+   {
+    "title": "Service Level Agreements",
+    "href": "/read/exec-summary/service-level-agreements#service-level-agreements"
+   }
+  ]
+ },
+ {
+  "n": 12,
+  "subject": "SLA and class of service",
+  "quote": "The primary components of Private Cloud are SLAs and Class of Service, hence it’s operations-centric, not automation-centric.",
+  "strike": "A private cloud is a self-service portal.",
+  "source": "Part 1, Your Private Cloud, Overview, Complaint-based Operations, Common Mistakes",
+  "book": "part-1",
+  "bookTitle": "Part 1",
+  "section": {
+   "title": "Complaint-based Operations",
+   "href": "/read/part-1/your-private-cloud#complaint-based-operations"
+  },
+  "paragraphs": [
+   "Using automation as the primary solution for transformation.",
+   "Private Cloud is seen as automation project as opposed to operation. Private Cloud is not virtualization with automation and self-service. It is the required technical foundation to transform the business of enterprise IT from system builder to service provider. The automation, workflow and self-service portal are merely supporting features. The primary components of Private Cloud are SLAs and Class of Service, hence it’s operations-centric, not automation-centric.",
+   "VMware Cloud Foundation is architected with server-consolidation mindset. That means the system has no awareness of IaaS and SLAs. Different classes of service are mixed in the same cluster or datastore."
+  ],
+  "figure": null,
+  "links": [
+   {
+    "title": "Overview",
+    "href": "/read/part-1/your-private-cloud#overview"
+   },
+   {
+    "title": "Class of Service",
+    "href": "/read/part-1/service-level-agreement#class-of-service"
+   }
+  ]
+ },
+ {
+  "n": 13,
+  "subject": "SLA as a lagging indicator",
+  "quote": "The SLA is a lagging indicator of service quality because it’s a counter of the average over the last month.",
+  "strike": "We will see the SLA miss at month end, and then act.",
+  "source": "Executive Summary, Service Level Agreements, Anatomy of an SLA, SLA Leading Indicators",
+  "book": "exec-summary",
+  "bookTitle": "Executive Summary",
+  "section": {
+   "title": "SLA Leading Indicators",
+   "href": "/read/exec-summary/service-level-agreements#sla-leading-indicators"
+  },
+  "paragraphs": [
+   "Figure 3: How SLA is derived from SLI",
+   "Adjacent to the SLO is the SLA Leading Indicator (SLI). Where the SLO (and thereby, the SLA) shows the customer the promise you are making, the SLI shows you the reality of how your platform is actually performing. It is a leading indicator of service quality because it shows you the current, real-time view of your environment. The SLA is a lagging indicator of service quality because it’s a counter of the average over the last month.",
+   "If the leading indicator is worse than the SLO, then your service runs the risk of violating its SLA. By providing insight into how the service is comparing to its SLA, it will give you an indication about whether you will meet your SLA at the end of the month."
+  ],
+  "figure": {
+   "src": "/book-media/exec-summary/image4.png",
+   "alt": ""
+  },
+  "links": [
+   {
+    "title": "Service Level Agreements",
+    "href": "/read/exec-summary/service-level-agreements#service-level-agreements"
+   },
+   {
+    "title": "Service Level Agreement",
+    "href": "/read/part-1/service-level-agreement#service-level-agreement"
+   }
+  ]
+ },
+ {
+  "n": 14,
+  "subject": "Nines in an SLA",
+  "quote": "SLA is expressed in “nines”, such as 99.93 or 3 nines. It is never expressed in lower number such as 95% as that translates into 1 in 20 failure rates.",
+  "strike": "A 95% SLA is a high bar.",
+  "source": "Part 1, Your Private Cloud, Service Level Agreement, Class of Service, Price/Performance",
+  "book": "part-1",
+  "bookTitle": "Part 1",
+  "section": {
+   "title": "Class of Service",
+   "href": "/read/part-1/service-level-agreement#class-of-service"
+  },
+  "paragraphs": [
+   "10% is too high a number. A VM experiencing 9.9% CPU Ready constantly for entire month will pass the SLA. This is obviously unacceptable. A fairer number is 2.5% since it is an average of 5-minute.",
+   "“At all times” translates into 100% SLA. It’s cost prohibitive. On the other hand, average is far too loose. SLA is expressed in “nines”, such as 99.93 or 3 nines. It is never expressed in lower number such as 95% as that translates into 1 in 20 failure rates.",
+   "2.5% will serve all classes. You just need to adjust the “nines”."
+  ],
+  "figure": null,
+  "links": [
+   {
+    "title": "Service Level Agreement",
+    "href": "/read/part-1/service-level-agreement#service-level-agreement"
+   },
+   {
+    "title": "Key Performance Indicator",
+    "href": "/read/part-1/performance-management#key-performance-indicator"
+   }
+  ]
+ },
+ {
+  "n": 15,
+  "subject": "High utilization, no problem",
+  "quote": "High utilization does not compromise performance, so long as there is no queue or contention.",
+  "strike": "High utilization means a performance problem.",
+  "source": "Part 1, Your Private Cloud, Performance | Capacity, Contention vs Consumption",
+  "book": "part-1",
+  "bookTitle": "Part 1",
+  "section": {
+   "title": "Contention vs Consumption",
+   "href": "/read/part-1/performance--capacity#contention-vs-consumption"
+  },
+  "paragraphs": [
+   "Don’t confuse “ultra-high” utilization indicators as a performance problem. High utilization does not compromise performance, so long as there is no queue or contention. Just because an ESXi Host is experiencing ballooning, compression, and swapping does not mean your VM has memory performance problems."
+  ],
+  "figure": {
+   "src": "/book-media/part-1/image62.png",
+   "alt": "Chart, bar chart Description automatically generated"
+  },
+  "links": [
+   {
+    "title": "Performance | Capacity",
+    "href": "/read/part-1/performance--capacity#performance--capacity"
+   },
+   {
+    "title": "The World of Metrics",
+    "href": "/read/part-3/the-world-of-metrics#the-world-of-metrics"
+   },
+   {
+    "title": "Architecture",
+    "href": "/read/part-3/cpu#architecture"
+   }
+  ]
+ },
+ {
+  "n": 16,
+  "subject": "Memory pressure hidden by utilization",
+  "quote": "Balloon, Compressed, Swapped. Notice they can exist even though utilization is not even 90%, indicating there was high pressure in the past. If you look at only utilization, you’d think you are safe!",
+  "strike": "Memory is below 90%, so it is safe.",
+  "source": "Part 2, Performance, Compute Performance, Per-Cluster Analysis, Memory Metrics",
+  "book": "part-2",
+  "bookTitle": "Part 2",
+  "section": {
+   "title": "Per-Cluster Analysis",
+   "href": "/read/part-2/performance#per-cluster-analysis"
+  },
+  "paragraphs": [
+   "Expect memory utilization to be higher than CPU, as it’s a form of cache. The Memory Consumed counter is used, as it’s more appropriate than the Memory Active counter. If active is low, no need to upgrade RAM as Consumed contains disk cache. For me, it’s fine for Consumed to be 99% so long RAM Contention is 0.",
+   "The high utilization metrics are explicitly shown. Balloon, Compressed, Swapped. Notice they can exist even though utilization is not even 90%, indicating there was high pressure in the past. If you look at only utilization, you’d think you are safe!",
+   "I use the following settings for the threshold. What do you notice?"
+  ],
+  "figure": {
+   "src": "/book-media/part-2/image143.png",
+   "alt": ""
+  },
+  "links": [
+   {
+    "title": "Compute Performance",
+    "href": "/read/part-2/performance#compute-performance"
+   },
+   {
+    "title": "Architecture",
+    "href": "/read/part-3/cpu#architecture"
+   },
+   {
+    "title": "Hypervisor Memory Management & SLAT Mechanics",
+    "href": "/read/notes/hypervisor-memory-management-manual"
+   }
+  ]
+ },
+ {
+  "n": 17,
+  "subject": "Bigger VM, not faster",
+  "quote": "More CPU, memory and disk do not translate into faster performance. In fact, it carries additional overhead.",
+  "strike": "A bigger VM is a safer VM.",
+  "source": "Part 1, Capacity Management, Rightsizing, Oversized Guest OS, Cost of Oversized",
+  "book": "part-1",
+  "bookTitle": "Part 1",
+  "section": {
+   "title": "Oversized Guest OS",
+   "href": "/read/part-1/capacity-management#oversized-guest-os"
+  },
+  "paragraphs": [
+   "More CPU, memory and disk do not translate into faster performance. In fact, it carries additional overhead."
+  ],
+  "figure": {
+   "src": "/book-media/part-1/image105.png",
+   "alt": ""
+  },
+  "links": [
+   {
+    "title": "Rightsizing",
+    "href": "/read/part-1/capacity-management#rightsizing"
+   },
+   {
+    "title": "Architecture",
+    "href": "/read/part-3/cpu#architecture"
+   },
+   {
+    "title": "VM CPU Sizing Best Practices",
+    "href": "/read/notes/vm-cpu-sizing-best-practices"
+   }
+  ]
+ },
+ {
+  "n": 18,
+  "subject": "Low utilization is waste",
+  "quote": "The color indicates usage. Low utilization is marked as gray, not green, as it represents waste.",
+  "strike": "Low utilization is healthy, so show it green.",
+  "source": "Part 2, Capacity, Compute Capacity, Overall Analysis",
+  "book": "part-2",
+  "bookTitle": "Part 2",
+  "section": {
+   "title": "Overall Analysis",
+   "href": "/read/part-2/capacity#overall-analysis"
+  },
+  "paragraphs": [
+   "The three heat maps are Time Remaining, Capacity Remaining, and VM Remaining.",
+   "The color indicates usage. Low utilization is marked as gray, not green, as it represents waste.",
+   "Why is the box size made identical?"
+  ],
+  "figure": {
+   "src": "/book-media/part-2/image189.png",
+   "alt": ""
+  },
+  "links": [
+   {
+    "title": "Capacity",
+    "href": "/read/part-2/capacity#capacity"
+   },
+   {
+    "title": "Capacity Management",
+    "href": "/read/part-1/capacity-management#capacity-management"
+   }
+  ]
+ },
+ {
+  "n": 19,
+  "subject": "VM is not a physical server",
+  "quote": "VM is not just a physical server virtualized.",
+  "strike": "A VM is a physical server in software.",
+  "source": "Part 4, SDDC vs IaaS, VM, it is not what you think!, Virtual Machine vs Physical Machine",
+  "book": "part-4",
+  "bookTitle": "Part 4",
+  "section": {
+   "title": "Virtual Machine vs Physical Machine",
+   "href": "/read/part-4/sddc-vs-iaas#virtual-machine-vs-physical-machine"
+  },
+  "paragraphs": [
+   "VM is not just a physical server virtualized. Yes, there is a P2V process. However, once it is virtualized, it takes on a new shape. That shape has many new and changed properties, and some old properties are no longer applicable or available. The following is an old screenshot, taken years ago. Can you spot properties that do not exist in physical server?"
+  ],
+  "figure": {
+   "src": "/book-media/part-4/image62.png",
+   "alt": ""
+  },
+  "links": [
+   {
+    "title": "SDDC vs IaaS",
+    "href": "/read/part-4/sddc-vs-iaas#sddc-vs-iaas"
+   },
+   {
+    "title": "Metrics Nuances",
+    "href": "/read/part-3/the-world-of-metrics#metrics-nuances"
+   }
+  ]
+ },
+ {
+  "n": 20,
+  "subject": "Culture slows virtualization",
+  "quote": "In fact, if your virtualization journey is not fast enough, look at your organization's structure and culture.",
+  "strike": "Our virtualization is slow because of technology.",
+  "source": "Part 4, SDDC vs IaaS, VM, it is not what you think!, Journey into the Virtual World",
+  "book": "part-4",
+  "bookTitle": "Part 4",
+  "section": {
+   "title": "Journey into the Virtual World",
+   "href": "/read/part-4/sddc-vs-iaas#journey-into-the-virtual-world"
+  },
+  "paragraphs": [
+   "Notice how Gartner talks about change in culture. So, virtualization has a cultural impact too. In fact, if your virtualization journey is not fast enough, look at your organization's structure and culture. Have you broken the silos? Do you empower your people to take risk and do things that have never been done before? Are you willing to flatten the organization chart?",
+   "The siloes that have served you well is likely your #1 barrier to multi-cloud. The complexity of multi-cloud have made some customers repatriating workload back to private cloud."
+  ],
+  "figure": {
+   "src": "/book-media/part-4/image61.png",
+   "alt": ""
+  },
+  "links": [
+   {
+    "title": "SDDC vs IaaS",
+    "href": "/read/part-4/sddc-vs-iaas#sddc-vs-iaas"
+   },
+   {
+    "title": "Epilogue",
+    "href": "/read/part-4/epilogue#epilogue"
+   },
+   {
+    "title": "SP5 Framework: People",
+    "href": "/read/part-1/sp5-framework-people#sp5-framework-people"
+   }
+  ]
+ }
+]

@@ -190,12 +190,12 @@ Source: the author, 2026-12-02 ("pick Level 400 but short, as human can't read l
 - When the exam check runs
 - Then every exam question names the identifier of one Agent E2 question, and its scenario, question, options, correct options and explanation equal that question's text word for word
 - And a question written for the site, or an edited copy of one, fails the check and is named
-- And an identifier that is not in the export, or whose question is longer than R-EXAM-011 allows, fails
-- And the 10 questions are the 10 shortest, by the word count of the export, of the questions that meet R-EXAM-011 and list a knowledge file; fewer than 10 such questions fails the build and names the count; a question may also be in the quiz
+- And an identifier that is not in the export, or whose question is longer than R-EXAM-011 allows, or whose question has an attachment, fails, because the page shows text only and a reader cannot answer a question about a chart or a table that is not on the page (the author, 2026-12-02: short questions a human can read)
+- And the 10 questions are the 10 shortest, by the word count of the export, of the questions that meet R-EXAM-011, list a knowledge file and have no attachment; fewer than 10 such questions fails the build and names the count; a question may also be in the quiz
 
 Test scenarios:
-- T-EXAM-012a (anywhere, automated by the exam data check, to write): a fixture question with an identifier of the export and one changed word in an option fails and names the question; a fixture with an unknown identifier fails; a fixture question not in the export, with fresh text, fails; the real file passes.
-- T-EXAM-012b (anywhere, automated by the same check, to write): a fixture export of 12 qualifying questions gives the exam exactly the 10 shortest; a fixture of 9 qualifying questions fails and names the count 9; a fixture file that holds a question that is not among the 10 shortest fails.
+- T-EXAM-012a (anywhere, automated by the exam data check, to write): a fixture question with an identifier of the export and one changed word in an option fails and names the question; a fixture with an unknown identifier fails; a fixture with a question that has one attachment fails; a fixture question not in the export, with fresh text, fails; the real file passes.
+- T-EXAM-012b (anywhere, automated by the same check, to write): a fixture export of 12 qualifying questions gives the exam exactly the 10 shortest, and a shorter fixture question that has an attachment is not among them; a fixture of 9 qualifying questions fails and names the count 9; a fixture file that holds a question that is not among the 10 shortest fails.
 
 ### R-EXAM-013 The exam keeps the site's look
 
