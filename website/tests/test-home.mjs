@@ -30,6 +30,8 @@ try {
   }
   const tops = boxes.map((b) => b.y)
   expect(boxes.length === SEL.length && tops.every((t, i) => i === 0 || t >= tops[i - 1] - 1), `002a: the parts come in order (${boxes.map((b) => `${b.s}@${Math.round(b.y)}`).join(' ')})`)
+  const pa = boxes.find((b) => b.s === '[data-home-paths]'), an = boxes.find((b) => b.s === '[data-home-answer]')
+  expect(pa && an && Math.abs(pa.y - an.y) < 1 && pa.x + pa.width <= an.x, '002a: the answer stands beside the paths, at the same top, without overlap')
   const fv = boxes.find((b) => b.s === '[data-home-first]'), dl = boxes.find((b) => b.s === '[data-home-download]')
   expect(fv && dl && Math.abs(fv.y - dl.y) < 2 && fv.x < dl.x, '002a: the welcome strip stands beside Download, to its left')
   const paths = boxes.find((b) => b.s === '[data-home-paths]')
@@ -68,6 +70,8 @@ try {
   expect(await rt('[data-home-paths]') <= await rt('[data-home-picture]') && await rt('[data-home-picture]') <= await rt('[data-home-since]') && await rt('[data-home-since]') <= await rt('[data-home-download]'), '002a: on a return, "Since your last visit" comes after the big picture and beside Download')
   expect(Math.abs(await rt('[data-home-since]') - await rt('[data-home-download]')) < 2, '002a: "Since your last visit" stands beside Download')
   expect(!/\d{4}-\d{2}-\d{2}/.test(await r.textContent('[data-home-since]')) && /20 November 2026/.test(await r.textContent('[data-home-since]')), '008: the date is in plain words')
+  const rp = await r.locator('[data-home-paths]').first().boundingBox(), ra = await r.locator('[data-home-answer]').first().boundingBox()
+  expect(Math.abs(rp.y - ra.y) < 1 && rp.x + rp.width <= ra.x, `002a: on a return with nothing to continue, the answer stands beside the paths (${Math.round(rp.y)} ${Math.round(ra.y)})`)
   const items = await r.$$eval('[data-home-since] li', (l) => l.length)
   expect(items >= 1 && items <= 3, `009a: at most three titles (${items})`)
   expect(!/\b\d+ (new|changes|updates|articles|pages)\b/i.test(await r.textContent('[data-home-return]')), '009a: no count of changes')

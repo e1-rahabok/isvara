@@ -97,19 +97,19 @@ export function Home({ starts, parts, entries, applications }: HomeProps) {
       <section style={section} aria-label="The Book, the applications and the rest">
         <div className="home-grid">
           {visit?.kind === 'return' && (
-            <div data-home-return className="hg-8">
+            <div data-home-return className="hg-8 hg-continue">
               <ContinueReading />
             </div>
           )}
           {visit?.kind === 'return' && (
-          <div className="hg-4" data-home-answer style={box}>
+          <div className="hg-4 hg-answer-return" data-home-answer style={box}>
             <div style={label}>The answer</div>
             <p style={{ margin: '12px 0 0', fontSize: 'clamp(18px,1.8vw,22px)', lineHeight: '1.45', letterSpacing: '-.01em' }}>
               Operations still run on complaints, alerts and firefighting. There is an answer: from reactive to proactive, from alert-driven to insight-driven.
             </p>
           </div>
           )}
-                    <div className="hg-8" data-home-paths style={box}>
+                    <div className="hg-8 hg-paths" data-home-paths style={box}>
             <div style={label}>Read</div>
             <h2 style={h2}>The Book, one guide, three ways in</h2>
             <p style={body}>The Executive Summary and four Parts, in order or from the object, the technology or the operation you work on.</p>
