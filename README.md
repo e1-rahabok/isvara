@@ -48,7 +48,7 @@ book into `human-knowledge/books` and opens a pull request. isvara's weekly acti
 `.github/workflows/refresh-content.yml` (also runnable on demand), then takes Agent E2's export
 (`website/scripts/take-export.mjs`), re-indexes the pages (`npm run reindex`), checks every link and opens one pull request
 with the refreshed `website/book`; merging it redeploys the site. The figures are uploaded from the laptop with
-`website/scripts/upload-media-to-blob.mjs`. The action needs the secrets `AGENT_E2_READ_TOKEN` and `BLOB_READ_WRITE_TOKEN`
+`website/scripts/upload-media-to-blob.mjs`. The action needs the secret `BLOB_READ_WRITE_TOKEN`
 (the second for the downloads archives only), and optionally the variable `NEXT_PUBLIC_BOOK_MEDIA_BASE`.
 
 ## Local testing (no Gateway key)

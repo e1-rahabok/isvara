@@ -303,7 +303,7 @@ Source: Q-WS-142; DESIGN-37 (the conversion runs in Agent E2).
 - When agent-e2's weekly book refresh has converted it (R-E2-033) and its pull request has merged, and isvara's weekly refresh then runs
 - Then isvara's refresh takes Agent E2's export at its newest commit (`website/scripts/take-export.mjs`), re-indexes the pages, checks the export snapshot and every link, and opens one pull request that lists the pages that changed, the addresses that moved (R-CONTENT-015), the notes not yet placed (R-CONTENT-025) and the differences of R-CONTENT-004
 - And a page a course names that no longer exists fails the check and is listed
-- And the refresh reads no Word file and converts nothing: it needs a read token for agent-e2 and the workspace, and the store's write token only for the downloads archives
+- And the refresh reads no Word file and converts nothing: it reads the public agent-e2 and workspace with no token, and needs the store's write token only for the downloads archives
 - And the figures reach the media store from the author's laptop (R-DEPLOY-005), not from the refresh
 
 Test scenarios:
