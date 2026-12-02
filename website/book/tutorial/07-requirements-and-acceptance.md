@@ -15,11 +15,11 @@ Quality requirements are the ones most often left out, because nobody asks for t
 
 Each requirement has an ID, a short title, its reason, its source, the behaviour written as Given, When, Then, and one or more test scenarios. Here is one from this project, slightly shortened, in the form of the workspace's [requirement format](../spec/requirements/README.md):
 
-> **R-LIVE-015 A stale value shows "No data" at once**
+> **A stale value shows "No data" at once**
 >
-> Why: a stale value looks like a current one, and the audience acts on it (DESIGN-17).
+> Why: a stale value looks like a current one, and the audience acts on it (the design choice that missing data is never shown as a value).
 >
-> Source: answer to Q-WS-27 ("No need to wait 15 minutes"); SCOPE-5; Q-WS-64 (10 minutes for a value).
+> Source: the author's answer to a question ("No need to wait 15 minutes"); the scope in the brief; a second answer (10 minutes for a value).
 >
 > - Given the VCF vCommunity Adapter collects every 5 minutes
 > - When the newest sample of a metric is more than 10 minutes old (one cycle plus a margin of one cycle) when PCM reads it
@@ -27,13 +27,13 @@ Each requirement has an ID, a short title, its reason, its source, the behaviour
 > - And it is never shown as 0 or coloured green
 >
 > Test scenarios:
-> - T-LIVE-015a (anywhere, automated by a unit test of PCM's live pages): a fake API returns samples ending 9 minutes ago for one cluster and 11 minutes ago for another. The first shows its value; the second shows "No data".
-> - T-LIVE-015b (lab, automated by the lab test script): a powered-off lab VM, for which no new samples arrive. Its page shows "No data" with the time of the last sample.
+> - Test 1 (anywhere, automated by a unit test of PCM's live pages): a fake API returns samples ending 9 minutes ago for one cluster and 11 minutes ago for another. The first shows its value; the second shows "No data".
+> - Test 2 (lab, automated by the lab test script): a powered-off lab VM, for which no new samples arrive. Its page shows "No data" with the time of the last sample.
 
 A few things to notice:
 
-- **The Why and Source lines.** The Why line gives the reason in one sentence, so a reader can judge the requirement without opening anything else. The Why line here also names the design choice it applies, DESIGN-17. The Source line points at the input: the author's answer to Q-WS-27, the scope line of the live demo, SCOPE-5, and Q-WS-64, where the agent set the limit at 10 minutes at the author's request. A source can also be a goal, a constraint or a principle. A Why line written long after the answer is easy to invent: 170 requirements in the child repositories gained theirs in one pass during the restructure. A reason written that way should cite the input it rests on, or say that it is the agent's reading, so the person can tell the two apart. A requirement with no source is the agent's invention, and it gets questioned. A script fails the build if a source is missing or points at nothing ([tools/spec_check.py](../tools/spec_check.py)).
-- **The reason, beside the requirement.** When the restructure began on 2026-11-28, 157 of the 202 requirements in this project cited a decision such as WD-015 in their source, and the reason sat in the decision log. A reader had to open a second file to learn why. The method puts the reason next to what it shaped. When one reason serves many requirements, it lives once, in the principle or constraint they all cite ([chapter 2](02-the-method.md)).
+- **The Why and Source lines.** The Why line gives the reason in one sentence, so a reader can judge the requirement without opening anything else. The Why line here also names the design choice it applies. The Source line points at the input: the author's answer to a question, the scope line of the live demo, and a second question, where the agent set the limit at 10 minutes at the author's request. A source can also be a goal, a constraint or a principle. A Why line written long after the answer is easy to invent: 170 requirements in the child repositories gained theirs in one pass during the restructure. A reason written that way should cite the input it rests on, or say that it is the agent's reading, so the person can tell the two apart. A requirement with no source is the agent's invention, and it gets questioned. A script fails the build if a source is missing or points at nothing ([tools/spec_check.py](../tools/spec_check.py)).
+- **The reason, beside the requirement.** When the restructure began on 2026-11-28, 157 of the 202 requirements in this project cited a numbered decision in their source, and the reason sat in the decision log. A reader had to open a second file to learn why. The method puts the reason next to what it shaped. When one reason serves many requirements, it lives once, in the principle or constraint they all cite ([chapter 2](02-the-method.md)).
 - **Failure cases are explicit.** What happens when data is missing, late or wrong is where agents guess most, so those cases get their own requirements.
 - **The numbers are pinned.** "Stale" is defined as more than 10 minutes old; a test can measure that, and "too old" it could not. The number is the agent's design, derived from the author's input and from a constraint, the 5-minute cycle. Where a number is not yet known, the requirement says so and names the assumption it uses meanwhile.
 
