@@ -6,6 +6,7 @@ import { drawRound, roundKey, ROUND, percentileLine } from '@/site-logic/practic
 import { reasonsByLetter } from '@/site-logic/practice/explain.mjs';
 import { isRight } from '@/site-logic/practice/questions.mjs';
 import { MONO } from '../frame/ui';
+import { DesktopInvitation } from '../frame/DesktopInvitation';
 import { readQuiz, writeQuiz, type QuizRecord, EMPTY_QUIZ } from './quizStore';
 
 // The quiz (R-PRACTICE-002, 010, 011, 014, 015): a round of questions from Agent E2's short Level 4 set, every option that applies ticked, counted right only on the exact set.
@@ -27,6 +28,8 @@ export function Quiz({ pool }: { pool: QuizQuestion[] }) {
   const [rec, setRec] = useState<QuizRecord>(EMPTY_QUIZ);
   const [ready, setReady] = useState(false);
   const [ticked, setTicked] = useState<string[]>([]);
+  const [pct, setPct] = useState<number | null>(null);
+  const [copied, setCopied] = useState(false);
   useEffect(() => { setRec(readQuiz()); setReady(true); }, []);
 
   const byId = new Map(pool.map((q) => [q.id, q]));
@@ -42,7 +45,7 @@ export function Quiz({ pool }: { pool: QuizQuestion[] }) {
     const seen = { ...rec.seen, [key]: { ...(rec.seen[key] ?? {}) } };
     for (const x of r.questions) seen[key][x.id] = (seen[key][x.id] ?? 0) + 1;
     setTicked([]);
-    commit({ round: r.questions.map((x) => x.id), answers: {}, seen });
+    commit({ round: r.questions.map((x) => x.id), answers: {}, seen, reported: false });
   };
   const toggle = (letter: string) => setTicked((t) => (t.includes(letter) ? t.filter((x) => x !== letter) : [...t, letter]));
   const check = () => { if (q && ticked.length) { commit({ ...rec, answers: { ...rec.answers, [q.id]: ticked } }); } };
@@ -53,16 +56,33 @@ export function Quiz({ pool }: { pool: QuizQuestion[] }) {
   const locked = current ? rec.answers[current.id] : undefined;
   const right = round.filter((x) => rec.answers[x.id] && isRight(x.answers, rec.answers[x.id])).length;
 
+  // The one request of a played round (R-PRACTICE-015): its topic and score, once, when the last answer is checked. The record keeps that it was sent.
+  useEffect(() => {
+    if (!finished || rec.reported) return;
+    const next = { ...rec, reported: true };
+    commit(next);
+    fetch('/api/quiz/score', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ topic: 'all', score: right }) })
+      .then((r) => r.json()).then((d) => setPct(typeof d?.percentile === 'number' ? d.percentile : null)).catch(() => setPct(null));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [finished]);
+
   if (!ready) return <main style={{ padding: '48px' }} />;
+  const shareText = `I got ${right} of ${round.length} right on the Isvara quiz.${pct !== null ? ` That is higher than ${pct}% of the rounds played.` : ''}`;
   return (
-    <main style={{ maxWidth: '860px', margin: '0 auto', padding: 'clamp(36px,5vw,64px) clamp(18px,4vw,40px) clamp(64px,8vw,104px)' }}>
+    <>
+      <DesktopInvitation name="The quiz" what="Rounds of ten multiple-choice questions on running a private cloud. You tick every option that applies, then read why each is right or wrong." shot="/practice-quiz-shot.png" path="/practice/quiz" />
+      <div className="desktop-only"><main style={{ maxWidth: '860px', margin: '0 auto', padding: 'clamp(36px,5vw,64px) clamp(18px,4vw,40px) clamp(64px,8vw,104px)' }}>
       {!current || (finished && !lastChecked) ? (
         <>
           <h1 style={{ margin: 0, fontSize: 'clamp(34px,4.5vw,56px)', fontWeight: 500, letterSpacing: '-.03em' }}>Quiz</h1>
           {finished ? (
             <div style={{ ...card, marginTop: '24px' }} data-testid="round-result">
               <h2 style={{ margin: 0, fontSize: '20px', fontWeight: 600 }}>{right} of {round.length} right</h2>
-              <p style={{ margin: '8px 0 0', color: 'var(--mute)' }} data-testid="percentile">{percentileLine(0)}</p>
+              <p style={{ margin: '8px 0 0', color: 'var(--mute)' }} data-testid="percentile">{percentileLine(pct)}</p>
+              <div data-testid="share-card" style={{ marginTop: '14px', padding: '14px 16px', border: '1px solid rgba(var(--line-rgb),.18)', borderRadius: '10px' }}>
+                <p style={{ margin: 0, lineHeight: 1.5 }}>{shareText}</p>
+                <button type="button" data-testid="share-copy" style={{ ...primary, marginTop: '10px', padding: '9px 16px', fontSize: '14px' }} onClick={() => { try { navigator.clipboard.writeText(shareText); setCopied(true); } catch {} }}>{copied ? 'Copied' : 'Copy this result'}</button>
+              </div>
             </div>
           ) : null}
           <p style={{ margin: '16px 0 0', maxWidth: '640px', fontSize: '17px', lineHeight: 1.6, color: 'var(--mute)' }}>
@@ -111,7 +131,8 @@ export function Quiz({ pool }: { pool: QuizQuestion[] }) {
           )}
         </>
       )}
-    </main>
+    </main></div>
+    </>
   );
 }
 

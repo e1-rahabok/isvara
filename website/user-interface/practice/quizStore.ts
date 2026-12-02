@@ -3,6 +3,7 @@ export type QuizRecord = {
   round: string[]; // the ids of the round in play, in order
   answers: Record<string, string[]>; // id -> the options ticked and checked (locked)
   seen: Record<string, Record<string, number>>; // round key -> id -> times asked
+  reported?: boolean; // the round's score was sent once
 }
 export const QUIZ_KEY = 'isvara:quiz'
 export const EMPTY_QUIZ: QuizRecord = { round: [], answers: {}, seen: {} }
@@ -16,6 +17,7 @@ export function readQuiz(): QuizRecord {
         round: Array.isArray(p.round) ? p.round : [],
         answers: p.answers && typeof p.answers === 'object' ? p.answers : {},
         seen: p.seen && typeof p.seen === 'object' ? p.seen : {},
+        reported: p.reported === true,
       }
     }
   } catch {}

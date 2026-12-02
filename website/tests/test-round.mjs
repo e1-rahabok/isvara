@@ -1,6 +1,6 @@
 // The round drawer (T-PRACTICE-002a): npm run test:round
 import assert from 'node:assert/strict'
-import { drawRound, roundKey, ROUND } from '../site-logic/practice/round.mjs'
+import { drawRound, roundKey, ROUND, percentileOf, percentileLine } from '../site-logic/practice/round.mjs'
 
 const mk = (n, topics = ['cpu']) => Array.from({ length: n }, (_, i) => ({ id: `q${i}`, topics }))
 const ids = (r) => r.questions.map((q) => q.id)
@@ -35,4 +35,11 @@ assert.equal(drawRound(mk(25, []), [], { random }).questions.length, 10)
   assert.equal(drawRound(pool, ['cpu'], { random }).questions.length, 10)
 }
 assert.equal(roundKey(['b', 'a']), roundKey(['a', 'b']))
+// T-PRACTICE-005a: with 30 stored rounds a score's percentile is right; with 19 it says too few.
+{
+  const counts = { 3: 10, 5: 10, 8: 10 }
+  assert.equal(percentileOf(counts, 5), 33); assert.equal(percentileOf(counts, 8), 67); assert.equal(percentileOf(counts, 3), 0)
+  assert.equal(percentileOf({ 3: 9, 5: 10 }, 5), null)
+  assert.match(percentileLine(null), /Too few/); assert.match(percentileLine(33), /33%/)
+}
 console.log('test-round: ok')

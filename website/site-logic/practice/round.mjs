@@ -35,5 +35,15 @@ export function drawRound(pool, topics, { seen = {}, size = ROUND, random = Math
 /** The key a round's seen-counts are kept under: the same for the same topics in any order. */
 export const roundKey = (topics) => [...topics].sort().join('+') || 'all'
 
-/** What a finished round says about the percentile: the store holds no rounds on the parallel site, so it says so (R-PRACTICE-005). */
-export const percentileLine = (stored) => (stored >= 20 ? null : 'Too few rounds have been played yet to say how this compares.')
+/** Rounds needed before a result says how it compares (R-PRACTICE-005). */
+export const MIN_ROUNDS = 20
+
+/** The share of stored rounds that scored lower: `counts` maps a score to how many rounds had it. Null with fewer than 20 rounds. */
+export function percentileOf(counts, score) {
+  let total = 0, lower = 0
+  for (const [k, n] of Object.entries(counts ?? {})) { total += Number(n) || 0; if (Number(k) < score) lower += Number(n) || 0 }
+  return total < MIN_ROUNDS ? null : Math.round((100 * lower) / total)
+}
+
+/** What a finished round says about the percentile. */
+export const percentileLine = (pct) => (pct === null || pct === undefined ? `Too few rounds have been played yet to say how this compares.` : `You scored higher than ${pct}% of the rounds played.`)
