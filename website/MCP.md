@@ -47,6 +47,12 @@ router, and the ops-score maths.
 - **`isvara://thresholds`** — the SLI thresholds and how the 0-100 score is derived.
 - **`isvara://book/{id}`** — the outline of a Part (each section's ID, title and word count; read the text with `read_section`). Ids: `exec-summary`, `part-1`, `part-2`,
   `part-3`, `part-4`.
+- **`isvara://edition`**, **`isvara://catalog`** and **`isvara://catalog/{page}`** — the edition this site was built from, and the catalog rows of Agent E2, 40 to a page.
+
+## Prompts
+
+- **`score_my_estate(period?)`** — steps for an agent: read the four counters from VCF Operations the way `isvara://thresholds` states, then call `health_check`.
+- **`answer_with_citations(question)`** — steps for an agent: search the Book, read the sections, then answer with the address of each section used.
 
 ## Adding it
 
@@ -67,7 +73,8 @@ URL `https://isvara.io/api/mcp`.
 
 ```bash
 npm run dev            # serves /api/mcp locally
-npm run mcp:smoke      # MCP client handshake test (tools, resources, ops_score, health_check, fleet_view, resource reads)
+npm run mcp:smoke      # MCP client handshake test: compares the server with its list (tools, resources, prompts), then calls each one
+npm run check:mcp-page # the /mcp page lists what the server registers, no more and no less
 ```
 
 `ask_isvara` needs `AGENT_E2_URL` and `AGENT_E2_SECRET` (Agent E2) and the AI Gateway for its guard model to answer; the smoke test skips it, so it runs without them.
