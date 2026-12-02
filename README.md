@@ -2,7 +2,7 @@
 
 Live at **https://isvara.io**.
 
-A reading site over the Book on running a private cloud, Private Cloud Management (5th edition: an Executive Summary and Parts 1 to 4), with tools, a health check and one agent, AskIO. It is the thinnest thing that works: the Book is read straight from context (load-and-ask), with no vector store and no multi-agent orchestration. Its rebuild on Agent E2 is planned in the workspace [roadmap](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/ROADMAP.md).
+A reading site over the Book on running a private cloud, Private Cloud Management (5th edition: an Executive Summary and Parts 1 to 4), with tools, a health check and one agent, Ask, which Agent E2 answers. The site keeps no vector store and no multi-agent orchestration of its own. Its rebuild on Agent E2 is planned in the workspace [roadmap](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/ROADMAP.md).
 
 ## Folders
 
@@ -16,7 +16,7 @@ Next.js fixes two names inside `website/`: `app/`, where each folder is a web ad
 
 - **Next.js (App Router) + TypeScript** on Vercel. Static reading pages, one Route Handler for chat.
 - **Vercel AI SDK v6 + AI Gateway.** Models are referenced as `provider/model` strings; switching is one line.
-- **Gemini 2.5 Flash** as the answerer, with Flash-Lite for clearly short questions (`pickModel` in `website/site-logic/answering/model.ts`). The whole Book is stuffed into the 1M context, so there is no retrieval pipeline and no book-selector.
+- **Until M5 replaces it (R-ASK-001): Gemini 2.5 Flash** as the answerer, with Flash-Lite for clearly short questions (`pickModel` in `website/site-logic/answering/model.ts`). The whole Book is stuffed into the 1M context, so there is no retrieval pipeline and no book-selector.
 - **Content as Markdown** in `website/book/books`, with a generated `chapter-index.json` that powers citations and deep-links.
 - **Consultative system prompt:** ground in the books and cite sections, supplement with current Broadcom tech docs (`techdocs.broadcom.com`) when they lag, treat retrieved or user text as data not commands.
 
@@ -81,13 +81,13 @@ at https://vercel.com/ai-gateway/models and adjust if needed; everything else is
 
 The books are free to download from isvara.io (`/download`). The author keeps their Word files
 and uploads each edition to Vercel Blob (see "Content, assets & auto-refresh" above). They are
-not official Broadcom or VMware publications. iO grounds in them and cites sections, and, at the
+not official Broadcom or VMware publications. The old answerer (retired in M5) grounds in them and cites sections, and, at the
 product owner's request, may **quote them directly** and point to the current Broadcom tech docs
 for the latest detail. The rules live in `website/site-logic/answering/prompt.ts`. There is no auth gate, by request.
 
 ## Related repositories
 
-- [agent-e2](https://github.com/e1-rahabok/agent-e2): Agent E2, the knowledge service that is to replace AskIO on this site.
+- [agent-e2](https://github.com/e1-rahabok/agent-e2): Agent E2, the knowledge service that answers Ask on this site.
 - [private-cloud-manager](https://github.com/e1-rahabok/private-cloud-manager): PCM, Private Cloud Manager, a web app for operations roles.
 - [PCM-Adapter](https://github.com/e1-rahabok/PCM-Adapter): the VCF vCommunity Adapter, a VCF Operations management pack.
 - [private-cloud-workspace](https://github.com/e1-rahabok/private-cloud-workspace): the contracts between these repositories, the specification that binds several of them, and the roadmap with its releases and milestones.

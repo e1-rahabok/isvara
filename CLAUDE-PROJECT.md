@@ -21,7 +21,7 @@ Isvara: a Next.js (App Router) site over the Book on running a private cloud (VM
 - The author's technical notes are pages of the Book (R-CONTENT-025). Never edit a note.
 - Search, the glossary, the misreadings, the metric names and every number come from Agent E2's export at the pinned commit, never from a copy kept here (R-CONTENT-001, R-CONTENT-013, R-CONTENT-017). A number that differs between the Book and the export is listed for the author (R-CONTENT-004).
 - Search is a local keyword scan with a time-limited regular-expression mode. A vector store or retrieval service needs a requirement that names it first.
-- Ask is Agent E2's, reached through the Ask requirements (ask.md). Until M5 lands, AskIO below still answers on the live path: the whole Book stuffed into the model's context ("load-and-ask"), the injection layers and the loop guard. Keep those rules while AskIO runs.
+- Ask is Agent E2's, reached through the Ask requirements (ask.md): the Ask screen sends a question as a job and reads its stages and sources. The guard stands before Agent E2: the pre-scan, the spotlight fence and one small model call. The loop guard cuts an answer that repeats itself, here and in the MCP tool. The old design, the whole Book stuffed into the model's context, is retired (SCOPE-8), and stays in the code until M5 replaces it: the sections below that name "iO", Gemini, `prompt.ts` or `systemPrompt()` describe that old design as it runs today, and go when M5's build removes it (R-ASK-001).
 - Redis and Vercel Blob hold telemetry, the 2am score board, figures and downloads. A new store needs a requirement that names it first.
 - The rules that hold on every page: the SEO bounds, navigation by real links, no sideways scroll at 375 pixels, each page names its edition and its download.
 
@@ -159,7 +159,7 @@ the same path without the prefix.
   route groups by the visitor's reason (`(reading)`, `(asking)`, `(practice)`, `(tools)`, `(about)`),
   which change no address. A new folder at either level needs a requirement that names it first.
 - **`website/user-interface/`** holds the design: `frame/` (`Shell.tsx`: header with the
-  nav, visits pill, theme toggle and Download; footer; the ⌘K palette; the Ask iO button; the
+  nav, visits pill, theme toggle and Download; footer; the ⌘K palette; the Ask button; the
   "Powered by" overlay over `stack.tsx`; `store.tsx` (`SigProvider`/`useSig`: one state object for
   the design, which persists across routes because the shell does); `model.ts` (routes, the four
   SLIs, Parts, `TOOL_GROUPS`, the map, the sample estate, `hrefFor`); `ui.tsx`; `ThemeProvider.tsx`),
@@ -178,11 +178,11 @@ the same path without the prefix.
   the home, tools or map pages at all**. `go(page, focus)` / `follow(target)` in the store remain
   for navigations with a side effect (focusing the Ask composer, the palette's rows).
 - **`website/user-interface/ask/AgentProvider.tsx`** — one shared `useChat` (`@ai-sdk/react` +
-  `DefaultChatTransport`); the Ask screen, the palette's "Ask iO" row and every hand-off share the
+  `DefaultChatTransport`); the Ask screen, the palette's "Ask" row and every hand-off share the
   thread. Hand-offs land in the Ask screen's composer (`set({ draft }); go('ask', true)`) or send
   at once (`ask(text, chapter)`); an `open(seed)` from older code is bridged to the same. **Chapter
   grounding:** a chapter page registers itself with `setChapter` (`reader/ReaderSession.tsx`), it
-  survives the move to `/ask` (where ⌘I, the Ask iO button and select-to-ask lead), and the store
+  survives the move to `/ask` (where ⌘I, the Ask button and select-to-ask lead), and the store
   clears it on any other route.
 - **Ask screen** (`screens/Ask.tsx` + `Answer.tsx`): Markdown answers with numbered `/read` cite
   chips, the ops-score pill for `tool-computeOpsScore` parts, a tool status line, copy, edit and
@@ -192,7 +192,7 @@ the same path without the prefix.
   plus **full-text passages** from **`website/app/api/search/route.ts`** → `website/site-logic/book-reading/search.ts` (debounced,
   from 2 characters; a local keyword scan over the h1–h3 sections, the figures, and the glossary, misreadings and metric names of the export, parsed once per server instance; the regular-expression mode runs under a one-second limit (`timedRegex.mjs`);
   no external service; results edge-cached per deployment), and an
-  explicit "Ask iO" row. ↑/↓ across all rows, ↵ opens.
+  explicit "Ask" row. ↑/↓ across all rows, ↵ opens.
 - **`website/user-interface/frame/ThemeProvider.tsx`** — dark default + light toggle, persisted to `localStorage`
   (`iops:theme`); the list in `website/site-logic/common/themes.ts` also feeds the no-flash whitelist. The four franchise
   themes that predated this design (it could not render them) were removed on 2026-10-12, with
@@ -320,7 +320,7 @@ browser and never uploaded**. The engine is **`website/site-logic/health-check/`
   in it scores identically (tested), so people can share a real estate to improve the engine.
 **The estate's names never reach iO.** A report on screen registers its names (`website/site-logic/health-check/names.ts`:
 clusters, VMs, hosts, datastores, vCenters, datacenters, snapshots) in the chat provider's name book
-(`website/site-logic/answering/aliases.ts`, browser memory only). From then on every question, the health check's own Ask iO
+(`website/site-logic/answering/aliases.ts`, browser memory only). From then on every question, the health check's own Ask
 buttons and anything typed, goes out with each name swapped for a stand-in (`cluster-x01`,
 `vm-x007`), so the model, the question log and the feedback votes only ever see stand-ins; the Ask
 screen shows every message through `showNames`, so the reader sees their own names, in the answer
@@ -389,7 +389,7 @@ module, so server code such as a future MCP tool can import them; shared helpers
 `radarSvgString` are in `website/site-logic/calculators/format.ts`). Its layout is `website/user-interface/tools/<Name>.tsx`, built
 on the kit in **`website/user-interface/tools/kit.tsx`**: `ToolScreen` (breadcrumb, kicker, headline, and the
 tool's headline result as the hero's `Instrument` card), `Panel`, `Columns`, `NumberRow`,
-`SliderRow`, `Segmented`, `Toggle`, `StatGrid`, `OutRow`, `Verdict`, and the actions `AskIoButton`
+`SliderRow`, `Segmented`, `Toggle`, `StatGrid`, `OutRow`, `Verdict`, and the actions `AskButton`
 (seeds the Ask composer), `CopyButton`, `PdfButton` (→ `website/user-interface/tools/report.ts`, an IBM Plex
 print report opened through the browser's print dialog), `Cites` and `Docs`. Never copy a formula
 into a layout.
