@@ -33,7 +33,7 @@ function Drawing({ both }: { both: boolean }) {
       {both && (
         <>
           <Box x={22} y={256} w={170} h={72} title="Your own vCenter" strong />
-          <Box x={268} y={272} w={170} h={40} title="The vCenters it imitates" />
+          <Box x={268} y={264} w={170} h={56} title="The vCenters" sub="it imitates" />
           <path d="M192 292 L268 292" stroke={LINE} strokeWidth="1.4" fill="none" />
         </>
       )}

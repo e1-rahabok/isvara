@@ -48,7 +48,7 @@ expect(JSON.stringify(labelsIn(both)) === JSON.stringify(LABELS), `021a: the six
 const cells = [...both.matchAll(/<tr data-apps-row[^>]*>([\s\S]*?)<\/tr>/g)].map((m) => [...m[1].matchAll(/<td>([\s\S]*?)<\/td>/g)].map((c) => text(c[1]).trim()))
 expect(cells.length === 6 && cells.every((r) => r.length === 2 && r.every((c) => c.length > 3)), '021a: every cell of the two columns is filled')
 expect(/two web applications that are meant to run in your own private cloud/.test(text(both)), '021a: the opening sentence says there are two web applications meant to run in the private cloud')
-expect(both.includes('<svg') && /Your private cloud/.test(both) && both.includes('VCF Operations') && both.includes('Agent E2') && both.includes('The vCenters it imitates'), '021a: the drawing names the boundary, PCM beside VCF Operations and Agent E2, and Your own vCenter beside its vCenters')
+{ const seen = text(both); expect(both.includes('<svg') && /Your private cloud/.test(seen) && seen.includes('VCF Operations') && seen.includes('Agent E2') && seen.includes('The vCenters it imitates'), '021a: the drawing shows, as visible text, the boundary, PCM beside VCF Operations and Agent E2, and Your own vCenter beside its vCenters') }
 expect(both.includes('href="https://pcm.example.test/"') && both.includes('href="/applications/your-own-vcenter"') && (both.match(/target="_blank"/g) ?? []).length >= 3, '021a: the hosted copies open in a new tab')
 // Without the hosted copy of Your own vCenter and without PCM's address.
 const alone = render({ pcmDemo: null, vcenter: null })
@@ -79,6 +79,15 @@ try {
     expect(over <= 0, `021a at ${w}: no sideways scroll (${over} px over)`)
     const svg = await page.locator('[data-apps-drawing] svg').boundingBox()
     expect(svg && svg.width > 250, `021a at ${w}: the drawing shows (${svg?.width})`)
+    const spill = await page.$$eval('[data-apps-drawing] svg text', (l) => l.filter((t) => {
+      let r = t.previousElementSibling
+      while (r && r.tagName !== 'rect') r = r.previousElementSibling
+      if (!r) return false
+      const q = t.getBBox(), b = { x: q.x, y: q.y, width: q.width, height: q.height }
+      const x = +r.getAttribute('x'), y = +r.getAttribute('y'), rw = +r.getAttribute('width'), rh = +r.getAttribute('height')
+      return b.x < x || b.y < y || b.x + b.width > x + rw || b.y + b.height > y + rh
+    }).map((t) => t.textContent))
+    expect(spill.length === 0, `021a at ${w}: every label of the drawing stays inside its box (${spill.join(', ')})`)
     const header = await page.$$eval('header a', (l) => l.map((a) => a.textContent.trim()))
     if (w >= 1440) expect(header.includes('Applications'), '001a: the header has the entry Applications')
     const href = await page.$$eval('header a', (l) => l.filter((a) => a.textContent.trim() === 'Applications').map((a) => a.getAttribute('href')))
