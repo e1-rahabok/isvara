@@ -219,3 +219,18 @@ Source: SCOPE-9 (2am game kept; debriefs cite the Book; numbers checked against 
 Test scenarios:
 - T-PRACTICE-007a (anywhere, automated by the link check, extended, to write): every citation of the game resolves to a section of the Book.
 - T-PRACTICE-007b (anywhere, automated by a unit test, to write): every incident value said to be over a limit is over that counter's catalog limit for the band named.
+
+### R-PRACTICE-015 Playing the quiz calls no service
+
+Why: a quiz that calls no service costs nothing per reader and cannot fail with the gateway (CONSTRAINT-1).
+
+Source: Q-WS-56 ("Keep the exams at isvara.io", the answer that kept the practice at isvara.io without a service); SCOPE-10; CONSTRAINT-1 (the US$50 a month limit on Vercel AI Gateway); the retired R-EXAM-007 ("The exam is kept in isvara.io and calls no service", deleted with exam.md), whose rule the quiz keeps; SCOPE-9 (anonymous percentiles, no global board).
+
+- Given the site is built and served
+- When a visitor plays a quiz round to its end
+- Then the questions, options, correct options, explanations and marks come only from the quiz data file (R-PRACTICE-009)
+- And a played quiz calls no service: not the AI Gateway, not Agent E2, not any other; the one anonymous score record of R-PRACTICE-005 to the site's own store (the topic and the score; no answer, name or address) is the only request
+
+Test scenarios:
+- T-PRACTICE-015a (anywhere, automated by a page test that records network requests, to write): play a whole round; after the page loads, the only request is the one score record on finishing, which carries the topic and the score and nothing else.
+- T-PRACTICE-015b (anywhere, automated by a page test with a stub, to write): with a stub that fails any request except that record, a played round passes; a request to the gateway or to Agent E2's address fails the test.
