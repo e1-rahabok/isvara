@@ -1,16 +1,16 @@
 # Requirements: practice on isvara.io
 
-What the quiz, the quiz of the week, the mastery map, the daily question and the 2am game must do, and how each part is tested. The exam has its own file, [exam.md](exam.md). Written from the Practice section of the [isvara.io plan](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/design/isvara-plan.md) and the [before and after](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/design/isvara-before-and-after.md). Every requirement here belongs to milestone M6 in the workspace's [ROADMAP.md](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/ROADMAP.md). IDs are explained in the [glossary](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/glossary.md); tests named "page test" are Playwright tests in `tests/`, to write.
+What the quiz, the quiz of the week, the mastery map, the daily question and the 2am game must do, and how each part is tested. There is one quiz and one set of questions: Agent E2's short Level 4 questions. Written from the Practice section of the [isvara.io plan](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/design/isvara-plan.md) and the [before and after](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/design/isvara-before-and-after.md). Every requirement here belongs to milestone M6 in the workspace's [ROADMAP.md](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/ROADMAP.md). IDs are explained in the [glossary](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/glossary.md); tests named "page test" are Playwright tests in `tests/`, to write.
 
 ### R-PRACTICE-001 Practice has one page
 
 Why: one page lets a reader find every way to practise (SCOPE-9).
 
-Source: SCOPE-9 (a quiz with a mastery map, the exam and the 2am game); Claude's call in the [before and after](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/design/isvara-before-and-after.md), which the author reviews before M4 (Q-WS-41) for the one page.
+Source: SCOPE-9 (a quiz with a mastery map, and the 2am game); the author, 2026-12-02 ("Just have 1 set of fun quiz, not 2."); Claude's call in the [before and after](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/design/isvara-before-and-after.md), which the author reviews before M4 (Q-WS-41) for the one page.
 
 - Given the header's Practice entry
 - When it opens `/practice`
-- Then the page offers the quiz, the quiz of the week, the mastery map, the exam, the daily question and the 2am game
+- Then the page offers the quiz, the quiz of the week, the mastery map, the daily question and the 2am game
 
 Test scenarios:
 - T-PRACTICE-001a (anywhere, page test): from the home page, Practice opens `/practice` with five links that resolve.
@@ -19,49 +19,142 @@ Test scenarios:
 
 Why: a short round fits a few minutes, and a pool keeps repeated rounds fresh.
 
-Source: SCOPE-9 (short rounds on one path or crossing, from a pool, so a visitor can come back); Q-WS-111 (the quiz draws from a pool).
+Source: SCOPE-9 (short rounds on one path or crossing, from a pool, so a visitor can come back); Q-WS-111 (the quiz draws from a pool); R-PRACTICE-009 (the pool is Agent E2's short Level 4 questions, so its size is what they give, which Claude reports per topic); the author, 2026-12-02 ("Just have 1 set of fun quiz, not 2."); the author, 2026-12-02 12:06 UTC, tapping "Derive from file" on the decision card: How does a quiz question get its topic and lens? (the topic comes from the question's main knowledge file); Claude's call: 10 questions a play, because the pool is about 36, so a play of 10 gives several different plays and takes a few minutes.
 
-- Given the pool, which holds at least 10 questions for every topic of the three paths whose course has at least 10 sections of the Book, and at least 3 for every other topic with a course; a round on a crossing draws from the questions tagged with all its topics, and a crossing with fewer than 3 offers the rounds of its topics instead
+- Given the pool of R-PRACTICE-009, in which each question has one topic, the first three segments of its `main_knowledge` id from the export (R-E2-036), for example `vsphere/technology/cpu`; a topic offers rounds when it holds at least 3 questions; a crossing is a topic and a lens together (R-PRACTICE-004), and a round on a crossing draws from the questions with that topic and that lens, and a crossing with fewer than 3 offers the round of its topic instead
 - When a visitor starts a round on it
-- Then the round has 5 questions drawn from the pool, or all of them when the topic or crossing holds fewer, each multiple choice with four options and one correct
-- And a wrong answer shows the correction with a link to the section of the Book that explains it (R-CONTENT-024)
+- Then the round has 10 questions drawn from the pool, or all of them when the topic or crossing holds fewer, each multiple choice as in Agent E2, with at least four options, as in Agent E2, of which the visitor ticks every one that applies, and counted right only when the ticked options are exactly the correct ones
+- And each answer shows its reasoning, with links to the Book, as R-PRACTICE-010 and R-PRACTICE-011 set
 - And a second round on the same topic avoids the questions of the first while the pool allows
+- And a reader sees a topic by its name, the last segment of its id, written by this table: `cpu` CPU, `memory` Memory, `storage` Storage, `network` Network, `gpu` GPU, `cluster` Cluster, `esxi` ESXi host, `vm` Virtual machine, `datastore` Datastore, `resource-pool` Resource pool, `esxtop` esxtop; a topic not in the table is named by its last segment with hyphens as spaces and a capital letter, and the check of T-PRACTICE-002c prints it so the author can name it
 
 Test scenarios:
-- T-PRACTICE-002a (anywhere, automated by a unit test of the round drawer, to write): with a pool of 12, two rounds hold 10 different questions; with a pool of 7, the second repeats the fewest; with a pool of 3, a round has 3 questions; a crossing whose topics share 2 questions offers no round of its own and links to its topics' rounds.
-- T-PRACTICE-002b (anywhere, page test): answer one question wrong; the correction and its link show; the link opens the Book at that section.
-- T-PRACTICE-002c (anywhere, automated by the quiz data check, to write): count the pool's questions per topic against the course map; a topic whose course has 10 or more sections and fewer than 10 questions fails, and so does a course with fewer than 3.
+- T-PRACTICE-002a (anywhere, automated by a unit test of the round drawer, to write): with a pool of 20, two rounds hold 20 different questions; with a pool of 12, the second round holds the 2 questions the first left out and 8 repeats; with a pool of 7, a round holds all 7; with a pool of 3, a round has 3 questions; a crossing of one topic and one lens that holds 2 questions offers no round of its own and links to its topic's round; fixture questions with `main_knowledge` ids under `vsphere/technology/cpu/...` and `vsphere/technology/memory/...` land in the topics `vsphere/technology/cpu` and `vsphere/technology/memory`, and a question with no `main_knowledge` is left out of the quiz.
+- T-PRACTICE-002c (anywhere, automated by the quiz data check, to write): count the pool's questions per topic, the first three segments of each `main_knowledge` id, and the questions of each topic in each lens; a topic with fewer than 3 questions offers no round, and the check prints the count of every topic and of every topic-and-lens cell, and the topics the name table lacks, for the author; the build does not fail on a small topic.
+
+### R-PRACTICE-009 Quiz and daily questions come from Agent E2's question set
+
+Why: Agent E2 holds 167 reviewed Level 4 questions, so a second set written for the site costs tokens, drifts from the first and adds a review the author has already done (the author, 2026-12-02: "Why did you waste time and token to generate 20 questions when Agent E2 has 300?... Why did you ignore your own document?").
+
+Source: SCOPE-10; the author, 2026-12-02 ("pick Level 400 but short, as human can't read long questions"; the quiz uses Agent E2's Level 4 questions, short ones; no question is written fresh unless the author says so); R-E2-036 in agent-e2's [knowledge-export.md](https://github.com/e1-rahabok/agent-e2/blob/main/project/requirements/knowledge-export.md); the author, 2026-12-02 ("Just have 1 set of fun quiz, not 2."). The benchmark is an AI benchmark with no prize, so publishing its questions needs no protection (the author, 2026-12-02: "Even if VMware Admin knows the answer, he is only cheating himself. There is no prize here."). Claude's calls: the pool is every export question marked short (scenario and question at most 100 words, each option at most 25) that lists a knowledge file and has no attachment (the page shows text only), which is about 36 of the 167 today, counted as R-E2-036 counts; a play draws 10 of them (R-PRACTICE-002).
+
+- Given the quiz pool and the daily question's source
+- When the site is built
+- Then every question in them names the identifier of one short Level 4 question of Agent E2's export, and its scenario, question, options, correct options and explanation equal that question's text word for word
+- And a question written for the site, an edited copy of one, an identifier missing from the export, a question that is not short or a question that has an attachment fails the build and is named
+- And a question the author wants written fresh comes from the author's word and is marked so in the data file with the date of that word
+
+Test scenarios:
+- T-PRACTICE-009a (anywhere, automated by the quiz data check, to write): a fixture question with one attachment fails and names the question; a fixture question with an export identifier and one changed word fails and names the question; a fixture with fresh text fails; a fixture with an unknown identifier fails; a fixture marked as written on the author's word with a date passes; the real pool passes.
+- T-PRACTICE-009b (anywhere, automated by the same check): the check prints, for the real pool, the number of questions per topic and the number of Agent E2 questions left out because they are not short, cite no file or have an attachment.
 
 ### R-PRACTICE-003 Quiz questions stay true to the knowledge files
 
 Why: a question written from a file that has changed may now be wrong (DESIGN-2).
 
-Source: Q-WS-112 (written from the misconception lines of the files cited; fingerprints; the build stops when a cited file changes; a judge rechecks); DESIGN-2.
+Source: Q-WS-112 (fingerprints; the build stops when a cited file changes; a judge rechecks; the questions are no longer written from misconception lines but taken from Agent E2: R-PRACTICE-009); DESIGN-2.
 
-- Given each quiz question, with the knowledge files it cites and their fingerprints from the export
+- Given each quiz question, with the knowledge files its `knowledge:` list names in Agent E2 and their fingerprints from the export
 - When the site is built with a newer export
 - Then the build fails when a cited file changed or no longer exists, and names the question and the file
-- And a judge model has confirmed that the marked option is right by the files and each other option wrong
-- And the author reviews a sample of 20 questions of the pool once, before go-live
+- And the build passes again only after the question has been checked against the new file and its fingerprints updated, and the author approves only the questions that changed (Q-WS-112)
+- And a judge model has confirmed that the marked option is right by the files, each other option wrong, and that the reasoning makes no claim the files do not support
+- And a question the judge rejects is not published, and the check prints how many were left out (R-PRACTICE-009)
 
 Test scenarios:
-- T-PRACTICE-003a (anywhere, automated by the quiz data check, to write): a fixture with a changed fingerprint fails and names the question; a fixture with a missing file fails.
-- T-PRACTICE-003b (anywhere with the gateway key, automated by the judge battery, to write): a fixture question whose marked option contradicts its file is rejected; the pool passes.
-- T-PRACTICE-003c (anywhere, manual once): the author reviews 20 questions picked at random; the result is recorded in the M6 pull request.
+- T-PRACTICE-003a (anywhere, automated by the quiz data check, to write): a fixture with a changed fingerprint fails and names the question; a fixture with a missing file fails; a fixture with every cited file unchanged passes.
+- T-PRACTICE-003b (anywhere with the gateway key, automated by the judge battery, to write): a fixture question whose marked option contradicts its file is rejected; a fixture question whose reasoning states what its file does not say is rejected; the pool passes.
+
+### R-PRACTICE-010 The reasoning is shown after each answer, and the answer is then locked
+
+Why: the quiz teaches as well as tests, and a locked answer keeps the score honest once the reasoning is seen.
+
+Source: SCOPE-10; answer to Q-WS-56; the author, 2026-12-02 ("Just have 1 set of fun quiz, not 2.").
+
+- Given a quiz question on screen
+- When the reader checks the ticked options
+- Then the correct options are marked, with why each is correct
+- And when a ticked option is wrong, why it is wrong, with a link to the section of the Book that explains it (R-CONTENT-024)
+- And the reader's choice can no longer be changed
+
+Test scenarios:
+- T-PRACTICE-010a (anywhere, page test, to write): tick a wrong option on question 2 and check; the correct options and both explanations appear; the link opens the Book at that section; ticking another option changes nothing; the result counts question 2 as wrong.
+- T-PRACTICE-010b (anywhere, page test, to write): tick exactly the correct options on question 3 and check; it is marked right with its explanation.
+
+### R-PRACTICE-011 The reasoning links to the knowledge it rests on
+
+Why: the reader must be able to check the reasoning against the knowledge it rests on.
+
+Source: SCOPE-8 ("a cited source opens the knowledge file"); answers to Q-WS-45 and Q-WS-I5.
+
+- Given a question's reasoning on screen
+- When the reader follows a source link in it
+- Then it opens as R-CONTENT-024 sets: the section of the Book that explains it, and beside it the knowledge file itself, with the note that it is written for an AI model (Q-WS-45)
+- And every question lists at least one knowledge file
+
+Test scenarios:
+- T-PRACTICE-011a (anywhere, automated by the quiz data check, to write): every knowledge file named by a question exists in the export, and every section of the Book it names exists; a fixture that names a missing file fails the build.
+- T-PRACTICE-011b (anywhere, page test, to write): after answering question 1, follow its first source link; the section of the Book or the knowledge file it names opens.
+
+### R-PRACTICE-012 Questions test a mechanism and need no calculation
+
+Why: the quiz tests understanding of mechanisms, and arithmetic tests something else.
+
+Source: SCOPE-10 ("test depth of understanding, not calculation").
+
+- Given a question of the pool
+- When the judge checks it
+- Then answering it needs no arithmetic
+- And it asks about how something works, or about a reading that misleads, as its knowledge files explain it
+- And a question the judge rejects is not published (R-PRACTICE-003)
+
+Test scenarios:
+- T-PRACTICE-012a (anywhere with the gateway key, automated by the judge battery, to write): each question of the pool is classed as answerable without calculation and as testing a mechanism or a misleading reading; a fixture question that asks for a computed value is rejected.
+
+### R-PRACTICE-013 The quiz keeps the site's look
+
+Why: the quiz is part of the site, and readers expect one look.
+
+Source: SCOPE-8 ("same look and feel"); answer to Q-WS-44; PRINCIPLE-8 (the quiz is built for the desktop).
+
+- Given the dark and the light theme, and a desktop screen
+- When `/practice/quiz` opens and a question is answered
+- Then the page uses the site's design in both themes
+- And on a screen 375 pixels wide `/practice/quiz` and `/practice/week` (the quiz of the week, R-PRACTICE-008, a round of the quiz) show the invitation of R-SITE-008
+
+Test scenarios:
+- T-PRACTICE-013a (anywhere, automated by a page test with screenshots, to write): open `/practice/quiz` at desktop width in both themes and answer one question; at 375 pixels the invitation shows, on `/practice/week` too; the screenshots are kept for review.
+
+### R-PRACTICE-014 Progress stays in the reader's browser
+
+Why: a reader who closes the tab must not lose the answers given, and nothing about the reader is stored on a server.
+
+Source: Q-WS-118 (progress kept in the browser, no time limit; the page says that clearing the browser clears it).
+
+- Given a reader who answered 4 questions of a round and closed the page
+- When the reader opens the quiz again in the same browser
+- Then the round continues at question 5, with the 4 answers locked
+- And there is no time limit
+- And the page says that the progress lives in this browser and goes when its data is cleared
+
+Test scenarios:
+- T-PRACTICE-014a (anywhere, page test, to write): answer 4 questions, reload; question 5 shows and the 4 answers are locked; clear the site's storage and reload; question 1 shows.
 
 ### R-PRACTICE-004 The mastery map shows strong and weak lenses
 
 Why: the reader sees which lenses to study next, and the map replaces the self-assessment (SCOPE-9).
 
-Source: SCOPE-9 (the mastery map: the paths as a grid, filled in as the visitor proves each part, showing which lens is weak; kept in the browser).
+Source: SCOPE-9 (the mastery map: the paths as a grid, filled in as the visitor proves each part, showing which lens is weak; kept in the browser); the four lenses of the knowledge model (agent-e2's KNOWLEDGE-ENGINEERING.md, section Four lenses as a completeness check); the author, 2026-12-02 12:06 UTC, tapping "Derive from file" on the decision card: How does a quiz question get its topic and lens? (the lens comes from the folder of the question's main knowledge file).
 
-- Given a visitor's answered quiz questions, each tagged with its path topic and its lens
+- Given a visitor's answered quiz questions, each with its topic (R-PRACTICE-002) and its lens, which comes from its `main_knowledge` id (R-E2-036) by this table: an id that contains `/metrics/` or starts with `catalog/` is "how it is measured"; one that contains `/concepts/` or `/architecture/` is "how it works"; one that contains `/troubleshooting/` is "how it fails"; one that starts with `sp5-framework/` or contains `/configuration/` or `/decision-tree/` is "how it is managed"; any other id has no lens
 - When `/practice/mastery` opens
-- Then it shows a grid of topics against the four lenses, each cell coloured by the share answered right, and blank where nothing was answered
+- Then it shows a grid of topics against the four lenses, each cell coloured by the share answered right, and blank where nothing was answered; a question with no lens counts in its topic's total and colours no lens cell
 - And it names the weakest lens of the strongest topic, for example "strong in how CPU works, weak in how it is measured"
 - And the record lives only in the visitor's browser, and the page says so
 
 Test scenarios:
+- T-PRACTICE-004b (anywhere, automated by a unit test of the lens function, to write): one fixture id for each row of the table (`vsphere/technology/cpu/metrics/x`, `catalog/x`, `vsphere/technology/cpu/concepts/x`, `vsphere/architecture/x`, `guest-os/system/troubleshooting/x`, `sp5-framework/x`, `vsphere/x/configuration/y`, `vsphere/x/decision-tree/y`) lands in the lens of its row; an id that matches no row has no lens and colours no cell; an id that fits two rows takes the first row of the table in the order written.
+- T-PRACTICE-004c (anywhere, automated by the quiz data check, to write): print, for the real pool, the number of questions per lens and the number with no lens, and the topic-and-lens grid; QA reads the printed table against the real knowledge files' folders.
 - T-PRACTICE-004a (anywhere, page test): answer 5 CPU questions of how it works right and 5 of how it is measured wrong; the grid colours both cells and names the weak lens; reload keeps it; clearing the site's storage clears it.
 
 ### R-PRACTICE-005 Scores compare as percentiles, with a share card
@@ -85,7 +178,7 @@ Why: one question for everyone gives readers who come more often than weekly a r
 
 Source: SCOPE-9 (one question a day, with how many visitors got it right).
 
-- Given the quiz pool
+- Given the quiz pool (R-PRACTICE-009)
 - When a visitor opens `/practice` on a UTC day
 - Then the same question shows to every visitor that day
 - And after answering, the visitor sees the share of visitors who got it right that day
@@ -104,12 +197,12 @@ Source: SCOPE-9 (the quiz, with anonymous percentiles and a share card); the aut
 
 - Given the quote of the week, chosen in the weekly workflow
 - When a visitor opens the quiz of the week from the home page or `/practice/week`
-- Then they get five questions on that correction's topic, the same five for every visitor that ISO week, each drawn from knowledge files the author has reviewed (R-PRACTICE-003)
+- Then they get five questions on that correction's topic, the same five for every visitor that ISO week, each an Agent E2 short Level 4 question (R-PRACTICE-009)
 - And after the fifth answer they see their score, the right answers with their reasons, and a share card; the share of visitors who scored lower shows once 20 rounds exist (R-PRACTICE-005)
 - And the quiz needs no sign-in, and keeps no profile
 
 Test scenarios:
-- T-PRACTICE-008a (anywhere, automated by a unit test, to write): the five questions picked for 2026-W49 are the same in two runs, differ in 2026-W50, and all come from reviewed files on the week's topic.
+- T-PRACTICE-008a (anywhere, automated by a unit test, to write): the five questions picked for 2026-W49 are the same in two runs, differ in 2026-W50, and all are short Level 4 questions of the export on the week's topic.
 - T-PRACTICE-008b (anywhere, page test with a stub store): answer five; the score, the reasons and the share card show; with 20 stored rounds the percentile shows.
 
 ### R-PRACTICE-007 The 2am game cites the Book
@@ -129,3 +222,18 @@ Source: SCOPE-9 (2am game kept; debriefs cite the Book; numbers checked against 
 Test scenarios:
 - T-PRACTICE-007a (anywhere, automated by the link check, extended, to write): every citation of the game resolves to a section of the Book.
 - T-PRACTICE-007b (anywhere, automated by a unit test, to write): every incident value said to be over a limit is over that counter's catalog limit for the band named.
+
+### R-PRACTICE-015 Playing the quiz calls no service
+
+Why: a quiz that calls no service costs nothing per reader and cannot fail with the gateway (CONSTRAINT-1).
+
+Source: Q-WS-56 (the author's answer, "Keep the exams at isvara.io"); SCOPE-10; CONSTRAINT-1 (the US$50 a month limit on Vercel AI Gateway); the retired R-EXAM-007, whose rule the quiz keeps; SCOPE-9 (anonymous percentiles, no global board).
+
+- Given the site is built and served
+- When a visitor plays a quiz round to its end
+- Then the questions, options, correct options, explanations and marks come only from the quiz data file (R-PRACTICE-009)
+- And a played quiz calls no service: not the AI Gateway, not Agent E2, not any other; the one anonymous score record of R-PRACTICE-005 to the site's own store (the topic and the score; no answer, name or address) is the only request. The site's visit counter (POST /api/visits, sent by the page shell) is not the quiz's request and is not counted.
+
+Test scenarios:
+- T-PRACTICE-015a (anywhere, automated by a page test that records network requests, to write): play a whole round; after the page loads, the only request is the one score record on finishing, which carries the topic and the score and nothing else; the visit counter's POST /api/visits, sent by the page shell, is not counted.
+- T-PRACTICE-015b (anywhere, automated by a page test with a stub, to write): with a stub that fails any request except that record, a played round passes; a request to the gateway or to Agent E2's address fails the test.

@@ -1,6 +1,6 @@
 // Data and pure helpers for the Signal design. Ported from the Claude Design file
 // "Isvara Signal v3", with its mock maths swapped for the real thing: every score here comes from
-// site-logic/calculators/opsScore.ts (the one curve the site, iO and the MCP server share), chapter counts come from
+// site-logic/calculators/opsScore.ts (the one curve the site, Ask and the MCP server share), chapter counts come from
 // the generated page manifest, download sizes from the Blob manifest, and every /read link is
 // checked by `npm run check-links`. The one sample left is the health-check estate, which says so
 // on screen and is replaced by any per-VM counter export the reader loads.
@@ -14,19 +14,19 @@ import type { Report } from '@/site-logic/health-check/analyse';
 // Every screen is a real route inside one persistent shell (app/layout.tsx -> Shell), so state
 // survives moving between them and every screen has a shareable URL.
 export type Page =
-  | 'home' | 'assess' | 'result' | 'healthCheck' | 'map' | 'ask' | 'guide' | 'read' | 'tools' | 'tool' | 'score'
+  | 'home' | 'healthCheck' | 'map' | 'ask' | 'guide' | 'read' | 'tools' | 'tool'
   | '2am' | 'mcp' | 'download' | 'team' | 'fleet' | 'applications'
   // Anything else (a 404, the admin digest): no screen of the design.
   | 'other';
 export const PATH: Record<Exclude<Page, 'read' | 'tool' | 'other'>, string> = {
-  home: '/', assess: '/assess', result: '/result', healthCheck: '/health-check', map: '/guide#map',
-  ask: '/ask', guide: '/guide', tools: '/tools', score: '/tools/ops-score',
+  home: '/', healthCheck: '/health-check', map: '/guide#map',
+  ask: '/ask', guide: '/guide', tools: '/tools',
   '2am': '/2am', mcp: '/mcp', download: '/download', team: '/team', fleet: '/fleet', applications: '/applications',
 };
 export function pageOf(pathname: string | null): Page {
   const [a, b] = (pathname ?? '').replace(/^\//, '').split('/');
   if (!a) return 'home';
-  if (a === 'tools') return b === 'ops-score' ? 'score' : b ? 'tool' : 'tools';
+  if (a === 'tools') return b ? 'tool' : 'tools';
   if (a === 'read') return 'read';
   return (Object.keys(PATH) as Page[]).includes(a as Page) ? (a as Page) : 'other';
 }
@@ -130,42 +130,24 @@ export const readTime = (words: number) => {
 // ---- Tools -------------------------------------------------------------------------------------
 type ToolRow = [n: string, kicker: string, name: string, desc: string, cta: string, slug: string];
 export const TOOL_GROUPS: { name: string; short: string; color: string; tools: ToolRow[] }[] = [
-  { name: 'Define good', short: 'Set the standard, and know where you stand against it.', color: 'var(--yellow)', tools: [
-    ['01', 'The agreement', 'SLA Builder', 'Set your service classes and indicators, and export the SLA.', 'Build an SLA', 'sla-builder'],
-    ['02', 'The assessment', 'Operations Maturity', 'Fifteen questions across the guide\'s five SP5 areas.', 'Assess your operations', 'maturity']] },
-  { name: 'Measure & operate', short: 'Put a number on contention, then run by the right screen.', color: 'var(--accent)', tools: [
-    ['03', 'The dial', 'Operations Score', 'Score a measured signal against its indicator.', 'Open the dial', 'ops-score'],
-    ['04', 'The instrument', 'Cluster KPI', 'Depth and breadth in one score: one red weighs as much as eight greens.', 'Simulate the KPI', 'cluster-kpi'],
-    ['05', 'The formula', 'Super Metric Builder', 'Copy the exact VCF Operations super-metric syntax.', 'Compose a super metric', 'super-metric'],
-    ['06', 'The screens', 'Dashboard Blueprint', 'The dashboards, alerts and reports for each persona.', 'Design the dashboards', 'dashboard-blueprint']] },
-  { name: 'Plan & prove', short: 'Size it, survive a host loss, and fund it.', color: 'var(--green)', tools: [
-    ['07', 'Capacity', 'Capacity Planner', 'Size Gold, Silver and Bronze classes on your hosts.', 'Open the Planner', 'capacity-planner'],
-    ['08', 'Resilience', 'Failover Capacity', 'What is left when hosts fail.', 'Model a host loss', 'failover-capacity'],
-    ['09', 'Cost & price', 'Cost & Price Calculator', 'Private-cloud cost and savings against the public cloud.', 'Open the calculator', 'cost-calculator']] },
+  { name: 'Measure & operate', short: 'Put a name on the metric, then run by the right screen.', color: 'var(--accent)', tools: [
+    ['01', 'The formula', 'Super Metric Builder', 'Copy the exact VCF Operations super-metric syntax.', 'Compose a super metric', 'super-metric'],
+    ['02', 'The screens', 'Dashboard Blueprint', 'The dashboards, alerts and reports for each persona.', 'Design the dashboards', 'dashboard-blueprint']] },
+  { name: 'Plan & prove', short: 'Size it, and survive a host loss.', color: 'var(--green)', tools: [
+    ['03', 'Capacity', 'Capacity Planner', 'Size Gold, Silver and Bronze classes on your hosts.', 'Open the Planner', 'capacity-planner'],
+    ['04', 'Resilience', 'Failover Capacity', 'What is left when hosts fail.', 'Model a host loss', 'failover-capacity']] },
   { name: 'Diagnose & prevent', short: 'The finite list of checks when it is slow anyway.', color: 'var(--orange)', tools: [
-    ['10', 'The method', 'Advanced Troubleshooting', 'The five checks any slowness reduces to.', 'Walk the map', 'advanced-troubleshooting']] },
+    ['05', 'The method', 'Advanced Troubleshooting', 'The five checks any slowness reduces to.', 'Walk the map', 'advanced-troubleshooting']] },
 ];
 export const TOOL_OUT: Record<string, [string, string]> = {
-  '01': ['SLA document', 'guide'], '02': ['Maturity level', 'guide'], '03': ['0-100 score', 'guide'], '04': ['Cluster KPI', 'guide + docs'],
-  '05': ['Super-metric syntax', 'guide + docs'], '06': ['Dashboard set', 'guide + docs'], '07': ['Capacity plan', 'guide'],
-  '08': ['Failover verdict', 'guide + docs'], '09': ['Business case', 'guide'], '10': ['Troubleshooting map', 'guide'],
+  '01': ['Super-metric syntax', 'guide + docs'], '02': ['Dashboard set', 'guide + docs'], '03': ['Capacity plan', 'guide'],
+  '04': ['Failover verdict', 'guide + docs'], '05': ['Troubleshooting map', 'guide'],
 };
-/** Every tool's route: the dial (03) is its own screen, the other eight calculators are Signal
- *  layouts over the maths in site-logic/calculators/* (user-interface/tools), and the troubleshooting canvas (10)
- *  is drawn in the older tool primitives, re-skinned in place (see screens/ToolFrame). */
+/** Every tool's route: the calculators are Signal layouts over the maths in site-logic/calculators/*
+ *  (user-interface/tools), and the troubleshooting canvas (05) is drawn in the older tool primitives,
+ *  re-skinned in place (see screens/ToolFrame). */
 export const toolTarget = (slug: string): Target => `/tools/${slug}`;
 export const TOOL_SLUGS = TOOL_GROUPS.flatMap((g) => g.tools.map((t) => t[5]));
-
-// ---- Self-assessment ---------------------------------------------------------------------------
-export type Area = { key: string; area: string; q: string; reads: [string, Target][] };
-export const AREAS: Area[] = [
-  { key: 'define', area: 'Define good', q: 'Do your tenants have an agreed SLA with measurable indicators?', reads: [['Part 1 · Concepts', 'book:part-1'], ['Tool 01 · SLA Builder', '/tools/sla-builder']] },
-  { key: 'measure', area: 'Measure', q: 'Do you measure contention per VM, not only utilisation per host?', reads: [['Part 3 · Counters', 'book:part-3'], ['Tool 03 · Operations Score', 'score']] },
-  { key: 'operate', area: 'Operate', q: 'Does each persona have its own dashboards, alerts and reports?', reads: [['Part 2 · Consumption', 'book:part-2'], ['Tool 06 · Dashboard Blueprint', '/tools/dashboard-blueprint']] },
-  { key: 'plan', area: 'Plan & prove', q: 'Can you say whether each cluster survives losing a host at peak?', reads: [['Tool 08 · Failover Capacity', '/tools/failover-capacity'], ['Tool 07 · Capacity Planner', '/tools/capacity-planner']] },
-  { key: 'diagnose', area: 'Diagnose', q: 'When something is slow, do you work from a fixed list of checks?', reads: [['Tool 10 · Advanced Troubleshooting', '/tools/advanced-troubleshooting'], ['Part 4 · Miscellaneous', 'book:part-4']] },
-];
-export const PERF_READS: [string, Target][] = [['Part 1 · Concepts', 'book:part-1'], ['Tool 03 · Operations Score', 'score']];
 
 // ---- The guide map -----------------------------------------------------------------------------
 export type MapNode = { l: string; x: number; y: number; part?: string; d: string; to: Target };
@@ -178,7 +160,7 @@ export const MAP_NODES: Record<string, MapNode> = {
   good: { l: 'Defining good', x: 95, y: 90, d: 'Until you’ve defined good, every complaint is a crisis.', to: '/read/exec-summary/what-does-good-look-like#what-does-good-look-like' },
   sli: { l: 'Service-level indicators', x: 330, y: 110, d: 'One agreed threshold per resource, set with the tenant before anything goes wrong.', to: '/read/part-1/service-level-agreement#service-level-agreement' },
   contention: { l: 'Contention', x: 300, y: 340, d: 'Contention is proof of slowness: the time a VM waits for a resource it asked for.', to: '/read/part-1/performance--capacity#contention-vs-consumption' },
-  score: { l: 'Operations Score', x: 560, y: 285, d: 'The four-band 0-100 score for one measured signal.', to: 'score' },
+  score: { l: 'Operations Score', x: 560, y: 285, d: 'A measured reading judged against its agreed threshold.', to: 'book:part-3' },
   depth: { l: 'Depth & breadth', x: 725, y: 345, d: 'How bad the worst VM is, and how many VMs are affected.', to: '/read/part-4/part-4' },
   dash: { l: 'Persona dashboards', x: 905, y: 90, d: 'The right screen for the right person.', to: '/read/part-2/the-art-of-dashboard#the-art-of-dashboard' },
   usage: { l: 'Usage vs Utilization', x: 120, y: 470, d: 'Why the two CPU counters disagree, and which to use for what.', to: '/read/part-3/ms-windows#usage--utilization--time' },

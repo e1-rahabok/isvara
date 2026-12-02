@@ -2,11 +2,10 @@
 
 > Isvara is a grounded reading site and AI co-pilot for running a private cloud on VMware Cloud
 > Foundation (VCF) and vSphere. It is built on the Isvara private-cloud field guide (not an official Broadcom or VMware publication)
-> and answers operational questions with citations to that guide and to the current Broadcom documentation.
+> and answers operational questions from Agent E2's knowledge files, with the sources it used.
 
-Isvara turns its private-cloud field guide into a reading experience plus "iO", a
-consultative co-pilot. iO answers questions, cites the exact section it used, can look up the
-current Broadcom documentation at techdocs.broadcom.com, and computes the guide's four-band
+Isvara turns its private-cloud field guide into a reading experience plus Ask, an
+operations advisor. Ask is answered by Agent E2: it answers questions, lists the knowledge files it used, points to the current Broadcom documentation at techdocs.broadcom.com without calling it. The Operations Score tool computes the guide's four-band
 operations score (0-100) for measurable signals such as CPU ready time, memory and disk latency,
 and dropped packets. Answers are written in British English and may quote the guide directly.
 
@@ -17,26 +16,20 @@ and dropped packets. Answers are written in British English and may quote the gu
 - [Part 3: Counters](https://isvara.io/read/part-3): the reference section; every vSphere performance counter across the consumer and provider realms, with the SLI thresholds and the operations score.
 - [Part 4: Miscellaneous](https://isvara.io/read/part-4): supporting material; query techniques for building your own metrics and views, plus the terminology.
 
-## Ask, score and check
-- [Ask iO](https://isvara.io/ask): ask an operations question and get an answer grounded in the guide, with the sections it used.
-- [Operations Score](https://isvara.io/assess): four measured readings (CPU ready, memory latency, disk latency, dropped packets) and five practice questions give the four-band score and the chapters to read next.
+## Ask and check
+- [Ask](https://isvara.io/ask): ask an operations question and get an answer grounded in the guide, with the sections it used.
 - [Health check](https://isvara.io/health-check): load an RVTools export (.xlsx, .xls or .csv) and every cluster is checked against the guide's rules (memory pressure, overcommit, VM size, datastores, snapshots, HA, VMware Tools, limits), with overcommit graded by class of service and findings ranked worst first, downloadable; add a per-VM export of the four contention counters from VCF Operations and each cluster gains a contention score on the Operations Score curve. Files are read in the browser, never uploaded.
 - [Read the Book](https://isvara.io/learn): the guide in its order, the SP5 framework, and three starts (an object, a technology or an operation) that branch into each other; the CPU course takes the Book's own sections in a teaching order.
 - [The 2am game](https://isvara.io/2am): three fictional private-cloud incidents to diagnose from a counter board in as few reads as possible.
 
 ## Tools (https://isvara.io/tools)
-- [SLA Builder](https://isvara.io/tools/sla-builder): service classes over one shared set of indicator thresholds, exported as an agreement document.
-- [Operations Maturity](https://isvara.io/tools/maturity): fifteen questions across the five SP5 areas, placing you between complaint-based and SLA-based operations.
-- [Operations Score dial](https://isvara.io/tools/ops-score): the four-band 0-100 score for one measured signal.
-- [Cluster KPI](https://isvara.io/tools/cluster-kpi): per-signal depth and breadth scores combined with progressive weightage, where one red weighs as much as eight greens.
 - [Super Metric Builder](https://isvara.io/tools/super-metric): compose VCF Operations super-metric syntax from a function, a metric, a depth and a where clause.
 - [Dashboard Blueprint](https://isvara.io/tools/dashboard-blueprint): the guide's recommended VCF Operations dashboards, alerts and reports for each persona.
 - [Capacity Planner](https://isvara.io/tools/capacity-planner): model ESXi capacity, size Gold/Silver/Bronze VM classes, set a VM mix, and read planned consumption across the allocation, reservation and utilisation models.
 - [Failover Capacity](https://isvara.io/tools/failover-capacity): vSphere HA N+1/N+2 admission-control reserve, post-failure headroom and the verdict.
-- [Cost Calculator](https://isvara.io/tools/cost-calculator): compare public-cloud unit pricing to private sellable capacity, VMs per host, and per-class VM prices.
 - [Advanced Troubleshooting](https://isvara.io/tools/advanced-troubleshooting): an explorable map of the five checks any slowness reduces to.
 
-## Key facts iO grounds in
+## Key facts Agent E2 grounds in
 - Utilisation is not contention: a busy VM (high CPU or memory usage) is not the same as a slow one. Slowness shows up as contention.
 - The four service-level indicator (SLI) thresholds: CPU ready time 2.5%, memory latency 1.0%, disk latency 10 ms, transmit-dropped packets 0. Crossing any one is a service-level breach.
 - The operations score is a four-band 0-100 score: green is 75 or above, yellow 50 or above, orange 25 or above, red below 25.
@@ -47,7 +40,7 @@ and dropped packets. Answers are written in British English and may quote the gu
 - [MCP server](https://isvara.io/mcp): Isvara is also a Model Context Protocol server at https://isvara.io/api/mcp, with `ask_isvara` (grounded, cited answers), `ops_score` (the operations score) `health_check` (scores every cluster from per-VM contention counters an agent reads live from VCF Operations, and links the report on the health check) and `fleet_view` (the estate read from VCF Operations, opened in Fleet Console at https://isvara.io/fleet as if from RVTools, with the guide's checks and contention scored) as tools, and the guide as resources.
 
 ## About
-- [Home](https://isvara.io/): ask iO a question, or open the guide.
+- [Home](https://isvara.io/): ask a question, or open the guide.
 - [Downloads](https://isvara.io/download): the guide's PDFs, the calculator spreadsheets, diagrams and sample reports.
 - [The whole concept](https://isvara.io/concept): how Isvara, Agent E2, the VCF vCommunity Adapter, Private Cloud Manager and the Private Cloud Workspace fit together as one design.
 - [How it is built](https://isvara.io/how-its-built): a self-guided tutorial on spec-driven development with an AI agent, one chapter a page, with its templates.

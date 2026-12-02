@@ -5,9 +5,11 @@ import { learnAddresses } from '@/site-logic/book-reading/learnModels';
 import { VCENTER_PATH, VCENTER_SOURCE, vcenterLive } from '@/site-logic/common/applications';
 import { PCM_DEMO_HREF } from '@/site-logic/common/pcmDemo';
 import { entries as whatsNewEntries } from '@/site-logic/weekly-changes/whatsNew';
+import { QUOTES, quoteNow } from '@/site-logic/practice/quotes';
+import { QuoteOfTheWeek } from '@/user-interface/screens/QuoteOfTheWeek';
 
 // The home's title, description and canonical are the site defaults in app/layout.tsx.
-// FAQ structured data (GEO): concise, accurate answers to the questions iO is built to answer,
+// FAQ structured data (GEO): concise, accurate answers to the questions Ask is built to answer,
 // so generative engines can surface and cite them. Facts mirror site-logic/answering/tools.ts and the books.
 const faqLd = {
   '@context': 'https://schema.org',
@@ -40,10 +42,10 @@ const faqLd = {
     },
     {
       '@type': 'Question',
-      name: 'What is iO?',
+      name: 'What is Ask?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'iO is the consultative co-pilot in Isvara. It answers private-cloud operations questions grounded in the Isvara field guide, cites the exact section, can look up the current Broadcom documentation, and computes the operations score.',
+        text: 'Ask is the question page of Isvara. It sends your private-cloud operations question to Agent E2, the assistant built on the author\'s knowledge files, and shows the answer with the files it used. It does not search the web or call Broadcom\'s documentation.',
       },
     },
   ],
@@ -66,7 +68,7 @@ const productLd = {
       operatingSystem: 'Web',
       url: `${SITE}/`,
       description:
-        'Isvara is a private cloud operations field guide and AI co-pilot (iO) for VMware Cloud Foundation, vSphere, ESXi and vSAN: service-level indicators and thresholds, the four-band operations score, capacity planning, cost modelling, dashboards, alerts, reports and performance metrics.',
+        'Isvara is a private cloud operations field guide and question page (Ask) for VMware Cloud Foundation, vSphere, ESXi and vSAN: service-level indicators and thresholds, capacity planning, dashboards, alerts, reports and performance metrics.',
       disambiguatingDescription:
         'Isvara here is the private-cloud operations product and reading site for VMware Cloud Foundation and vSphere, not the Sanskrit term Ishvara / Isvara.',
       isPartOf: { '@id': `${SITE}/#website` },
@@ -79,10 +81,9 @@ const productLd = {
           'Cloud architects, platform and infrastructure engineers, VMware administrators, SREs and IT operations leaders',
       },
       featureList: [
-        'Grounded AI co-pilot (iO) with cited answers',
-        'Four-band operations score for measured signals',
+        'Ask: answers from Agent E2 with the knowledge files it used',
         'Capacity planning calculator',
-        'Cost and price / cloud-repatriation calculator',
+        'Failover capacity, super metric and dashboard blueprint tools',
         'Full private-cloud field guide (Concepts, Consumption, Counters, Miscellaneous)',
       ],
     },
@@ -118,11 +119,13 @@ export default function Page() {
   }));
   const parts = (books as { id: string; title: string; altitude: string }[]).map((b) => ({ id: b.id, name: b.id === 'exec-summary' ? b.title : `${b.title} · ${b.altitude}`, altitude: b.altitude }));
   const applications = { pcmDemo: PCM_DEMO_HREF, vcenter: vcenterLive() ? { hosted: VCENTER_PATH, source: VCENTER_SOURCE } : null };
+  const now = quoteNow();
   return (
     <>
       <script type="application/ld+json">{JSON.stringify(faqLd)}</script>
       <script type="application/ld+json">{JSON.stringify(productLd)}</script>
       <Home starts={starts} parts={parts} entries={whatsNewEntries()} applications={applications} />
+      <QuoteOfTheWeek items={QUOTES.map(({ subject, quote, strike, source }) => ({ subject, quote, strike, source }))} initial={{ index: now.index, id: now.id }} />
     </>
   );
 }

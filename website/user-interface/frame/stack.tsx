@@ -2,13 +2,6 @@
 // overlay (Stack in Shell.tsx).
 export type StackItem = { name: string; desc: string; href: string; mark?: React.ReactNode; img?: string };
 
-function GeminiMark() {
-  return (
-    <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true">
-      <path d="M11.04 19.32Q12 21.51 12 24q0-2.49.93-4.68.96-2.19 2.58-3.81t3.81-2.55Q21.51 12 24 12q-2.49 0-4.68-.93a12.3 12.3 0 0 1-3.81-2.58 12.3 12.3 0 0 1-2.58-3.81Q12 2.49 12 0q0 2.49-.96 4.68-.93 2.19-2.55 3.81a12.3 12.3 0 0 1-3.81 2.58Q2.49 12 0 12q2.49 0 4.68.96 2.19.93 3.81 2.55t2.55 3.81" />
-    </svg>
-  );
-}
 
 function NextMark() {
   return (
@@ -45,9 +38,7 @@ function RedisMark() {
 
 export const STACK: StackItem[] = [
   { name: 'Next.js', desc: 'The App Router framework the whole site is built on.', href: 'https://nextjs.org', mark: <NextMark /> },
-  { name: 'Vercel', desc: 'Hosting and deploys, the AI Gateway, Blob storage and analytics.', href: 'https://vercel.com', mark: <VercelMark /> },
-  { name: 'Google Gemini', desc: 'The grounded model behind the iO co-pilot.', href: 'https://deepmind.google/technologies/gemini', mark: <GeminiMark /> },
-  { name: 'TinyFish', desc: 'Live web search for the current Broadcom tech docs.', href: 'https://www.tinyfish.ai', img: '/partner-logos/tinyfish.png' },
+  { name: 'Vercel', desc: 'Hosting and deploys, the AI Gateway for the small guard model call, Blob storage and analytics.', href: 'https://vercel.com', mark: <VercelMark /> },
   { name: 'Redis', desc: 'The atomic store behind the live visit counter (via Upstash).', href: 'https://redis.io', mark: <RedisMark /> },
   { name: 'GitHub', desc: 'Source of truth and the weekly content-refresh pipeline.', href: 'https://github.com', mark: <GitHubMark /> },
 ];
