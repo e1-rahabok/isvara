@@ -13,7 +13,7 @@ import { extractFigures, safeRegex } from '@/site-logic/book-reading/searchIndex
 import { searchBooks, type SearchResult } from '@/site-logic/book-reading/search';
 import { figureUrl } from '@/site-logic/common/store-address.mjs';
 import { ownOrigin } from '@/site-logic/common/deployment.mjs';
-import { LIMITS, addressOf, chunk, clip, closestIds, fenced, idOfHref } from './reading.mjs';
+import { LIMITS, addressOf, chunk, clip, closestIds, fenced, field, idOfHref } from './reading.mjs';
 
 // The read tools of the MCP server (R-MCP-002 to R-MCP-004): the Book's sections, notes and figures read by their ID, and the search
 // of the site shown as a list. They answer from the files built with the site and call no model.
@@ -87,9 +87,9 @@ export function readSection(rawId: string, next?: string): ReadResult {
   const badNext = next !== undefined && next !== '' && !/^\d+$/.test(next);
   const id = rawId.trim().replace(/^\/?read\//, '').replace(/^https?:\/\/[^/]+\/read\//, '');
   const o = origin();
-  const bad = (): ReadResult => ({ ok: false, id, title: '', path: [], address: '', text: '', next: null, left: 0, previous: null, following: null, notes: [], kind: 'section', closest: closestIds(id, knownIds()) });
+  const bad = (): ReadResult => ({ ok: false, id: field(id), title: '', path: [], address: '', text: '', next: null, left: 0, previous: null, following: null, notes: [], kind: 'section', closest: closestIds(id, knownIds()) });
 
-  if (badNext) return { ...bad(), closest: undefined, text: `"${next}" is not a next value. Pass the next value of the previous answer, or leave it out to read from the start.` };
+  if (badNext) return { ...bad(), closest: undefined, text: `"${field(next)}" is not a next value. Pass the next value of the previous answer, or leave it out to read from the start.` };
   const fig = /^(.*)\/figure-(\d+)$/.exec(id);
   if (fig) {
     const e = resolve(fig[1]);
@@ -149,7 +149,7 @@ function imageBlock(src: string): { mimeType?: string; data?: string } {
 /** The text a read tool answers: the first line with the address, isvara.io and the edition, then the section's navigation and its text. */
 export function sectionAnswer(r: ReadResult): string {
   const ed = editionOf(r.kind === 'section' ? r.id.split('/')[0] : undefined);
-  if (!r.ok) return r.closest ? `No section "${r.id}". The closest IDs: ${r.closest.join(', ')}.` : r.text;
+  if (!r.ok) return fenced({ source: 'the Book', edition: ed, text: r.closest ? `No section "${field(r.id)}". The closest IDs: ${r.closest.join(', ')}.` : r.text });
   const head = [`Path: ${r.path.join(' > ')}`];
   if (r.previous) head.push(`Previous: ${r.previous}`);
   if (r.following) head.push(`Next: ${r.following}`);
