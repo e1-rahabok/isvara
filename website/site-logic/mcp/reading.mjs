@@ -71,7 +71,8 @@ export function closestIds(id, ids, n = 5) {
 
 /** A snippet of at most `max` characters (R-MCP-002), cut at a space. */
 export function clip(text, max = LIMITS.snippet) {
-  const t = (text ?? '').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/\s+/g, ' ').trim()
+  const ENTITIES = { '&amp;': '&', '&lt;': '<', '&gt;': '>', '&quot;': '"', '&#39;': "'" }
+  const t = (text ?? '').replace(/&(?:amp|lt|gt|quot|#39);/g, (m) => ENTITIES[m]).replace(/\s+/g, ' ').trim()
   if (t.length <= max) return t
   const cut = t.slice(0, max - 1)
   const sp = cut.lastIndexOf(' ')

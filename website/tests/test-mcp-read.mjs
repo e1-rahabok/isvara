@@ -52,7 +52,7 @@ expect(clip('  short   text ') === 'short text', '002b: a short snippet is kept,
 {
   const ed = { name: 'Private Cloud Management', edition: '5th edition', fingerprint: '0123456789abcdef', exportCommit: 'b539eeaf27d' }
   const out = fenced({ source: 'the Book, CPU', address: 'https://isvara.io/read/part-3/cpu#cpu', edition: ed, text: 'Body text.' }).split('\n')
-  expect(out[0].startsWith('https://isvara.io/read/part-3/cpu#cpu') && out[0].includes('isvara.io') && out[0].includes('5th edition'), '009c: the first line holds the address, isvara.io and the edition')
+  expect(out[0].startsWith('https://isvara.io/read/part-3/cpu#cpu | isvara.io | ') && out[0].includes('5th edition'), '009c: the first line holds the address, isvara.io and the edition')
   expect(out.includes('Body text.') && out.some((l) => l.startsWith('----- begin')) && out.some((l) => l.startsWith('----- end')), '009c: the text sits between marker lines')
   expect(fenced({ source: 'a search', address: null, edition: ed, text: 'x' }).startsWith('a search | isvara.io'), '009c: an answer with no address starts with its source')
   expect(editionLine(ed).includes('0123456789') && editionLine(ed).includes('b539eea'), '009c: the edition line names the Word book and the export')
