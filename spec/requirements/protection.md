@@ -138,13 +138,15 @@ Milestone: M5.
 
 - Given every HTML page of the site
 - When it is sent
-- Then it carries a `Content-Security-Policy` with `default-src 'self'`, `script-src` limited to isvara.io's own script, each inline script allowed only by a per-request nonce or by the hash of its text, `style-src 'self'` (inline style attributes allowed through `style-src-attr`, since the design uses them, and nothing else inline), `img-src 'self' data: blob:` plus isvara.io's media host, `connect-src 'self'`, `object-src 'none'`, `base-uri 'self'`, `form-action 'self'` and `frame-ancestors 'none'`, and no `unsafe-inline` or `unsafe-eval` in `script-src`
+- Then it carries a `Content-Security-Policy` with `default-src 'self'`, `script-src` limited to isvara.io's own script, each inline script allowed only by a per-request nonce or by the hash of its text, `style-src 'self'` (inline style attributes allowed through `style-src-attr`, since the design uses them, and an inline `<style>` element allowed only by the hash of its text, since pages hold inline drawings, and nothing else inline), `img-src 'self' data: blob:` plus isvara.io's media host, `connect-src 'self'`, `object-src 'none'`, `base-uri 'self'`, `form-action 'self'` and `frame-ancestors 'none'`, and no `unsafe-inline` or `unsafe-eval` in `script-src`
+- And a page's header stays under 8 KB: the build joins the consecutive inline data scripts of a page into one script, and one hash covers the joined text
+- And each page answers with exactly one policy header, the report-only one before enforcement and the enforcing one after, never both
 - And the policy first goes out as `Content-Security-Policy-Report-Only`, with violations reported to a route that logs one line for each (the directive and the blocked address without its query, never the page's text or the visitor's address), and it is enforced when every journey of [journeys.md](journeys.md) and the whole site map pass with no violation
 - And an origin added to the policy is named in the milestone's pull request with its need; the bot check's origin is the first
 - And pages that are built once, the Book and the courses, stay static: the policy must not make them render on each request, and R-PERF-001 passes with the header on
 - And `Referrer-Policy: strict-origin-when-cross-origin`, `X-Content-Type-Options: nosniff` and `Strict-Transport-Security` with a year's age go out with it
 
-Design choice: a nonce for the routes that are drawn per request (Ask, the admin pages); the hash of each inline script, computed by the build, for the static pages. Rejected: a nonce on every page, because it turns static pages into per-request pages and costs the speed of R-PERF-001; `unsafe-inline`, because it defeats the policy. When the build cannot hash a script Next.js adds, the implementer stops and reports to the architect.
+Design choice: a nonce for the routes that are drawn per request (Ask, the admin pages); the hash of each inline script, computed by the build, for the static pages. Rejected: a nonce on every page, because it turns static pages into per-request pages and costs the speed of R-PERF-001; `unsafe-inline`, because it defeats the policy. The joining of data scripts is the build's, because hashing each of a long page's 530 scripts made a 29 KB header on the first build; inline drawings take a style hash on the same terms as a script. When the build cannot hash a script Next.js adds, the implementer stops and reports to the architect.
 
 Test scenarios:
 - T-PROTECT-009a (anywhere, automated by `website/tests/check-csp.mjs` against the built site, to write): every route of the site map answers with the policy's directives above, with the report-only header before enforcement and the enforcing header after; no `script-src` holds `unsafe-inline`.
@@ -152,6 +154,7 @@ Test scenarios:
 - T-PROTECT-009c (anywhere, page test in enforcing mode, to write): a stub answer that holds `<script>window.pwned=1</script>` and an `onerror` image shows no running script and `window.pwned` stays undefined; one violation is reported.
 - T-PROTECT-009d (anywhere, automated by T-PERF-001a with the header on, to write): the Lighthouse budget still passes with the enforcing policy; a Book page's response is served from the cache, not drawn per request.
 - T-PROTECT-009e (anywhere, automated by a unit test of the report route, to write): a report with a query string and a page text in it is logged with neither.
+- T-PROTECT-009f (anywhere, automated by `website/tests/check-csp.mjs` against the built site, to write): for every route, the response holds exactly one of the two policy headers, its size is under 8 KB, and the longest Book page's header holds fewer script hashes than the page has inline scripts; a planted page with an inline `<style>` that the build did not hash shows one violation in a page test.
 
 ### R-PROTECT-010 The headers and the measurement scripts of today stay
 
