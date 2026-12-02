@@ -2,6 +2,7 @@
 //   T-PRACTICE-007a  every citation of the incidents opens a section of the Book that exists, and none renders as a plain chip
 //   T-PRACTICE-007b  every counter said to be the culprit is over that counter's limit in the export's catalog, and every counter
 //                    said to be quiet is within it
+//   T-PRACTICE-007d  every figure of a debrief's prose is a counter tile, a line of the catalog, or listed with its reason
 //   T-PRACTICE-007c  (with BASE_URL) play an incident to its debrief in a browser: each citation is a link, and it opens the Book at its section
 // Run: node tests/test-2am-debrief.mjs      BASE_URL=http://localhost:3000 node tests/test-2am-debrief.mjs   (CHROME_PATH names a Chrome)
 import { readFileSync } from 'node:fs'
@@ -69,6 +70,55 @@ const labelled = INCIDENTS.flatMap((i) => i.counters).filter((k) => COUNTERS.som
 expect(checked === labelled && labelled > 0, `007b: ${checked} of ${labelled} counters were read against the catalog`)
 // The fixture: a culprit under the limit fails, so the rule compares with the catalog and not with the incident's own words.
 expect(!(0.5 > limitOf('CPU Ready')), '007b: a fixture culprit of 0.5% is under the limit, so the rule would fail it')
+
+// T-PRACTICE-007d. Every figure of a debrief's prose is accounted for: it is a counter tile of the same incident, a line the catalog
+// states, or listed with the reason the catalog has no row for it. A figure not in the table fails, so a new number cannot slip in.
+const BANDS = ['green', 'yellow', 'orange', 'red']
+const bandOf = (key, value) => {
+  const edges = rows.find((r) => r.key === key)?.['20s']
+  if (!edges) return undefined
+  let band = 0
+  for (let n = 1; n < edges.length - 1; n++) if (value > edges[n]) band = n
+  return BANDS[Math.min(band, 3)]
+}
+const CLAIMS = {
+  '1:6.8%': { tile: 'ready' },
+  '1:2.5%': { note: 'the performance SLA line, a 5-minute average; the catalog row for a 20-second peak leaves green above 2%' },
+  '2:38 ms': { tile: 'disk2' },
+  '2:10 ms': { line: 'Disk Latency' },
+  '9:10 ms': { line: 'Disk Latency' },
+  '3:100%': { note: 'a datastore at full: no catalog row' },
+  '4:9.2 GB': { tile: 'bal4' },
+  '4:64 GB': { note: 'host memory of the story: no catalog row' },
+  '4:71%': { note: 'host memory use of the story: no catalog row' },
+  '6:38 GB': { note: 'growth of a datastore in the story: the catalog has no row in GB' },
+  '6:85%': { note: 'the datastore capacity line: the catalog has no datastore row' },
+  '7:92%': { tile: 'usage7' },
+  '7:31%': { note: 'the cluster average of the story: no catalog row' },
+  '8:260 ms': { note: 'a failover time of the story: no catalog row' },
+}
+const seen = new Set()
+for (const i of INCIDENTS) {
+  const text = i.debrief.replace(/<[^>]+>/g, ' ')
+  for (const m of text.matchAll(/\d+(?:\.\d+)?\s?(?:ms|GB|MB|TB|%)(?![A-Za-z])/g)) {
+    const key = `${i.no}:${m[0]}`
+    const claim = CLAIMS[key]
+    seen.add(key)
+    if (!claim) { expect(false, `007d: incident ${i.no}: the figure "${m[0]}" of the debrief is not accounted for against a counter, a catalog line or a stated reason`); continue }
+    const num = parseFloat(m[0])
+    if (claim.tile) {
+      const tile = i.counters.find((k) => k.id === claim.tile)
+      expect(!!tile && parseFloat(tile.v.replace(/[^\d.]/g, ' ').trim().split(/\s+/).pop()) === num, `007d: incident ${i.no}: "${m[0]}" is the value of the tile ${claim.tile} (${tile?.v})`)
+    }
+    if (claim.line) expect(limitOf(claim.line) === num, `007d: incident ${i.no}: "${m[0]}" is the catalog line of ${claim.line} (${limitOf(claim.line)})`)
+    if (claim.note) notes.push(`incident ${i.no}, "${m[0]}": ${claim.note}`)
+  }
+}
+for (const key of Object.keys(CLAIMS)) expect(seen.has(key), `007d: the table lists "${key}", which no debrief holds`)
+// The 20-second row of the catalog puts 6.8% of CPU Ready and 38 ms of disk latency in orange.
+expect(bandOf('CPU Ready', 6.8) === 'orange', `007d: 6.8% of CPU Ready is orange on the 20-second row (${bandOf('CPU Ready', 6.8)})`)
+expect(bandOf('Disk Latency', 38) === 'orange', `007d: 38 ms of disk latency is orange on the 20-second row (${bandOf('Disk Latency', 38)})`)
+expect(bandOf('CPU Ready', 1) === 'green' && bandOf('CPU Ready', 20) === 'red', '007d: the band rule puts 1% in green and 20% in red')
 
 // T-PRACTICE-007c: the pages of a running build.
 const base = process.env.BASE_URL
