@@ -28,10 +28,8 @@ import { courseModel, courseTopics } from '@/site-logic/book-reading/learnModels
 import { diagramsForPage } from '@/site-logic/infographics/diagramData';
 import { coursesOfPage, linkTargets, linkTitles } from '@/site-logic/book-reading/pageFrame.mjs';
 import { OG_IMAGE } from '@/site-logic/common/seo';
-import type { Metric } from '@/site-logic/calculators/opsScore';
 
 /** The chapters of the four counters, where the reader can score a reading of that counter. */
-const COUNTER_PAGES: Record<string, Metric> = { 'part-3/cpu': 'cpu_ready', 'part-3/memory': 'mem_latency', 'part-3/storage': 'disk_latency', 'part-3/network': 'dropped_packets' };
 
 // A chapter page of the guide: one Markdown slice of a book (site-logic/book-reading/chapterMarkdown, the same tables
 // and figures everywhere), set in the Signal three-column reading layout. Every page is prerendered;
@@ -313,7 +311,6 @@ export default async function Page({ params }: { params: Promise<{ slug: string;
         <ReaderActions
           question={`What are the key points of "${pg.title}" in ${book.title}, and how do I apply them?`}
           chapter={chapter}
-          metric={COUNTER_PAGES[`${slug}/${page}`]}
         />
       </aside>
     </main>

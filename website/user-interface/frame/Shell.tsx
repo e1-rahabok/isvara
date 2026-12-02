@@ -103,8 +103,8 @@ function Shell({ children }: { children: React.ReactNode }) {
   useTopOnNewPage();
   useToolUsage();
   // Not on the Ask screen (it is the composer), nor over the home hero (it has its own ask box).
-  // Not on Ask itself, nor over the assessment's and the result's own buttons or the 2am game's board.
-  const showFab = page !== 'ask' && page !== 'assess' && page !== 'result' && page !== '2am' && page !== 'fleet' && !S.palette && (page !== 'home' || S.heroOff);
+  // Not on Ask itself, nor over the 2am game's board.
+  const showFab = page !== 'ask' && page !== '2am' && page !== 'fleet' && !S.palette && (page !== 'home' || S.heroOff);
   return (
     <>
       <Header />
@@ -129,8 +129,8 @@ const Mark = ({ size }: { size: number }) => (
 // The nav. Sub-screens light their parent tab: a tool or the dial lights Tools, a chapter or the
 // guide map lights Guide, and so on. (The design called the first tab "Guide map" and pointed it at
 // the map; it is the way into the book itself, so it opens the guide, and the map is one click on.)
-const NAV: [keyof typeof PATH, string][] = [['guide', 'Guide'], ['tools', 'Tools'], ['healthCheck', 'Health check'], ['assess', 'Score'], ['2am', '2am'], ['mcp', 'MCP'], ['team', 'Team']];
-const ALIAS: Partial<Record<Page, Page>> = { score: 'tools', tool: 'tools', result: 'assess', read: 'guide', map: 'guide', fleet: 'healthCheck' };
+const NAV: [keyof typeof PATH, string][] = [['guide', 'Guide'], ['tools', 'Tools'], ['healthCheck', 'Health check'], ['2am', '2am'], ['mcp', 'MCP'], ['team', 'Team']];
+const ALIAS: Partial<Record<Page, Page>> = { tool: 'tools', read: 'guide', map: 'guide', fleet: 'healthCheck' };
 
 function Header() {
   const { S, page, set, openPalette } = useSig();
@@ -375,7 +375,7 @@ function Palette() {
   // the full text of the guide (useFullText, below these quick matches).
   const items = useMemo<Item[]>(() => {
     const close = (fn: () => void) => () => { set({ palette: false }); fn(); };
-    const pages: [keyof typeof PATH, string][] = [['home', 'Home'], ['assess', 'Operations Score assessment'], ['healthCheck', 'Health check'], ['map', 'Guide map'], ['ask', 'Ask'], ['guide', 'The Guide'], ['tools', 'Tools'], ['score', 'Operations Score'], ['2am', '2am Game'], ['mcp', 'MCP server'], ['team', 'Team'], ['download', 'Download']];
+    const pages: [keyof typeof PATH, string][] = [['home', 'Home'], ['healthCheck', 'Health check'], ['map', 'Guide map'], ['ask', 'Ask'], ['guide', 'The Guide'], ['tools', 'Tools'], ['2am', '2am Game'], ['mcp', 'MCP server'], ['team', 'Team'], ['download', 'Download']];
     const all: Item[] = [
       ...pages.map(([p, label]) => ({ kind: 'Page', label, run: close(() => go(p, p === 'ask')) })),
       ...PARTS.map((p) => ({ kind: 'Guide', label: p.id === 'exec-summary' ? p.title : `${p.title} · ${p.altitude}`, run: close(() => follow(`book:${p.id}`)) })),

@@ -64,6 +64,8 @@ try {
   await page.goto(`${base}/manual`, { waitUntil: 'networkidle' })
   const m = (await page.textContent('main')).toLowerCase()
   expect(m.includes('the pak alone') && m.includes('the whole product'), '004a: both ways to deploy are named')
+  const lic = m.indexOf('no licence'), step = m.indexOf('git clone --bare')
+  expect(lic >= 0 && m.includes("author's written permission") && m.includes('write to us') && step > lic, '004b: the missing licence, the permission and Write to us come before the first copy step')
   expect(m.includes('copying a repository privately') && m.includes('git push --mirror'), '004a: the private copy is explained')
   expect(m.includes('fork of a public repository') && m.includes('always public'), '004a: the page says a fork of a public repository is public')
   const installs = await page.$$eval('main table tbody tr', (rows) => rows.map((r) => r.querySelectorAll('td')[2]?.querySelector('a')?.getAttribute('href') ?? ''))

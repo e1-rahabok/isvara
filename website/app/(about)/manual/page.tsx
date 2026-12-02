@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import type { Metadata } from 'next';
 import { PCM_DEMO_HREF, PCM_DEMO_LABEL } from '@/site-logic/common/pcmDemo';
 import { OG_IMAGE } from '@/site-logic/common/seo';
@@ -82,6 +83,7 @@ export default function Page() {
         </div>
 
         <h2>Copying a repository privately</h2>
+        <p>The repositories carry no licence in release 1.0. To copy one for use at your company you need the author&apos;s written permission. The terms come with your own deployment after release 1.0. To ask, use <Link href="/team#write-to-us">Write to us</Link>.</p>
         <p>A fork of a public repository on GitHub is always public. To keep your changes private, mirror the repository into a private one that you own.</p>
         <ol>
           <li>Create an empty private repository in your own account or organisation, with no README and no licence file.</li>
@@ -90,7 +92,7 @@ export default function Page() {
           <li>Delete the bare copy and clone your private repository to work in it.</li>
         </ol>
         <p>To take later changes, add the public repository as a second remote of your private one, fetch from it and merge the branch you follow.</p>
-        <p>Do this for each repository you deploy. The repositories carry no licence file in release 1.0, by the author&apos;s decision. GitHub allows anyone to view and fork a public repository but gives no right to copy or run it elsewhere.</p>
+        <p>Do this for each repository you deploy.</p>
       </SitePage>
     </>
   );

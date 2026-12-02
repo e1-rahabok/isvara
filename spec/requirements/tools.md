@@ -11,11 +11,11 @@ Source: SCOPE-9 (dropped: the Operations Score, the cost calculator and SLA buil
 - Given the Operations Score, the cost calculator, the SLA builder, Cluster KPI, Maturity and the self-assessment
 - When the site is built
 - Then their pages, their code and their entries in the tools index, the sitemap and `llms.txt` are gone, after R-TOOL-006 has removed the health check's use of their modules (`website/site-logic/calculators/opsScore.ts`, `website/site-logic/calculators/clusterKpi.ts`)
-- And the MCP tool `ops_score`, the Ask screen's score pill and the home page's door to the score go with them, so no code imports `website/site-logic/calculators/opsScore.ts`
+- And the MCP tool `ops_score`, the Ask screen's score pill and the home page's door to the score go with them, after release 1.0 for the first two (the author, 2026-12-02: content first), so no code imports `website/site-logic/calculators/opsScore.ts`
 - And each old address redirects permanently to `/tools`
 
 Test scenarios:
-- T-TOOL-001b (anywhere, automated by the build): no file imports `website/site-logic/calculators/opsScore.ts` or `website/site-logic/calculators/clusterKpi.ts`, and they no longer exist; the MCP tool list has no `ops_score`.
+- T-TOOL-001b (anywhere, automated by the build; deferred to after release 1.0, when R-TOOL-006 removes the health check's use of the two modules; until then the two modules stay, and the MCP tool `ops_score` and the Ask screen's score pill stay with them): no file imports `website/site-logic/calculators/opsScore.ts` or `website/site-logic/calculators/clusterKpi.ts`, and they no longer exist; the MCP tool list has no `ops_score`.
 - T-TOOL-001a (anywhere, page test): each of `/tools/ops-score`, `/tools/cost-calculator`, `/tools/sla-builder`, `/tools/cluster-kpi`, `/tools/maturity`, `/assess` and `/result` lands on `/tools` with a 308; the tools index lists none of them.
 
 ### R-TOOL-002 The capacity planner works on Agent E2's capacity model
@@ -144,7 +144,8 @@ Milestone: M6.
 - Given each kept tool of the tools index (R-TOOL-002 to R-TOOL-005)
 - When a result is shown
 - Then the tool offers "Copy as Markdown" where it does today, a print report through the browser's print dialog, and "Ask about this result", which opens Ask with the result named
-- And the print report and the Markdown carry the line of R-SITE-018 where the tool grades
+- And the print report and the Markdown carry the line of R-SITE-018 where the tool shows a score, a band or a verdict, which includes the failover capacity
 
 Test scenarios:
-- T-TOOL-009a (anywhere, page test, to write): for each kept tool, the three actions exist and the copied Markdown holds the result's numbers; the print report holds the tool's title and the Book section it cites.
+- T-TOOL-009a (anywhere, automated by `npm run test:rvtools` and its tool-export checks, which call the tools' functions): for each kept tool, the Markdown holds the result's numbers, and the print report holds the tool's title, the Book section it cites and, where the tool shows a verdict, the line of R-SITE-018.
+- T-TOOL-009b (anywhere, page test, to write): for each kept tool, the three actions exist on the page; "Copy as Markdown" puts the result's numbers on the clipboard; the print action opens the print report; "Ask about this result" opens Ask. The page test is owed before M6 goes to review; the tool builds do not wait for it.
