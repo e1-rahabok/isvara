@@ -34,7 +34,8 @@ await page.route('**/*', async (route) => {
   if (own && (u.pathname === '/api/quiz/score' || u.pathname === '/api/visits')) return route.fallback()
   // Next's prefetch of a page a visible link leads to (a static page of the site, asked with an RSC header) and the site icon are the page's own files too.
   const h = r.headers()
-  if (own && (OWN_FILES.has(r.resourceType()) || h['next-router-prefetch'] || (h['rsc'] && r.method() === 'GET') || u.pathname === '/icon.svg')) return route.continue()
+  // Nothing under /api/ is ever a page's own file, whatever its type or headers; the score record and the visits counter were let through above.
+  if (own && !u.pathname.startsWith('/api/') && (OWN_FILES.has(r.resourceType()) || h['next-router-prefetch'] || (h['rsc'] && r.method() === 'GET') || u.pathname === '/icon.svg')) return route.continue()
   requests.push(`${r.method()} ${own ? u.pathname : r.url()}`)
   return route.abort()
 })
@@ -45,8 +46,8 @@ const tick = async (letters) => { for (const l of letters) await page.click(`[da
 
 await page.goto(base + '/practice/quiz', { waitUntil: 'networkidle' })
 // 015b: the stub works: planted requests to the site's own search, the gateway and Agent E2 are caught, and the list is emptied before the round
-await page.evaluate(() => Promise.allSettled([fetch('/api/search?q=cpu'), fetch('https://ai-gateway.vercel.sh/v1/chat/completions', { method: 'POST', body: '{}' }), fetch('https://agent-e2.example/jobs', { method: 'POST', body: '{}' })]))
-expect(requests.some((r) => r.includes('/api/search')) && requests.some((r) => r.includes('ai-gateway')) && requests.some((r) => r.includes('agent-e2')), `015b: the stub must catch a search, a gateway and an Agent E2 request (got ${JSON.stringify(requests)})`)
+await page.evaluate(() => Promise.allSettled([fetch('/api/search?q=cpu'), fetch('/api/search?q=cpu&rsc=1', { headers: { rsc: '1' } }), fetch('/api/search?q=cpu&img=1', { headers: { 'next-router-prefetch': '1' } }), new Promise((ok) => { const i = new Image(); i.onload = i.onerror = ok; i.src = '/api/search?q=cpu&as=image' }), fetch('https://ai-gateway.vercel.sh/v1/chat/completions', { method: 'POST', body: '{}' }), fetch('https://agent-e2.example/jobs', { method: 'POST', body: '{}' })]))
+expect(requests.filter((r) => r.includes('/api/search')).length === 4 && requests.some((r) => r.includes('/api/search')) && requests.some((r) => r.includes('ai-gateway')) && requests.some((r) => r.includes('agent-e2')), `015b: the stub must catch four searches (plain, with an rsc header, with a prefetch header, as an image), a gateway and an Agent E2 request (got ${JSON.stringify(requests)})`)
 requests.length = 0
 expect((await page.textContent('.desktop-only main')).includes('stay in this browser'), '014a: the page must say the progress lives in this browser')
 await page.click('[data-testid=start]')
