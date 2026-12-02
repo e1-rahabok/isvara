@@ -45,5 +45,6 @@ and dropped packets. Answers are written in British English and may quote the gu
 - [The whole concept](https://isvara.io/concept): how Isvara, Agent E2, the VCF vCommunity Adapter, Private Cloud Manager and the Private Cloud Workspace fit together as one design.
 - [How it is built](https://isvara.io/how-its-built): a self-guided tutorial on spec-driven development with an AI agent, one chapter a page, with its templates.
 - [What's New](https://isvara.io/whats-new): one entry for each week: the pages of the Book added, changed or corrected, and what changed on the site.
+- [Applications](https://isvara.io/applications): PCM (Private Cloud Manager) and Your own vCenter, two web applications that run in your own private cloud, compared.
 - [Manual](https://isvara.io/manual): the two ways to deploy Agent E2, the VCF vCommunity Adapter and Private Cloud Manager, and how to copy each repository privately.
 - [Team](https://isvara.io/team): the three people behind Isvara.
