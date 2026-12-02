@@ -13,7 +13,10 @@ export function checkAnswer({ path, html, headers }, { enforcing = false } = {})
   const problems = [];
   const bad = (m) => problems.push(`${path}: ${m}`);
   const name = enforcing ? 'content-security-policy' : 'content-security-policy-report-only';
+  const other = headers.get(enforcing ? 'content-security-policy-report-only' : 'content-security-policy');
+  if (other) bad(`holds both policy headers (also ${enforcing ? 'report-only' : 'enforcing'})`);
   const value = headers.get(name);
+  if (value && value.length >= 8192) bad(`the policy header is ${value.length} bytes, not under 8 KB`);
   if (!value) { bad(`no ${name} header`); return problems; }
   const dirs = new Map(value.split(';').map((d) => d.trim()).filter(Boolean).map((d) => { const [k, ...v] = d.split(/\s+/); return [k, v]; }));
   const has = (k, token) => (dirs.get(k) ?? []).includes(token);
@@ -37,7 +40,6 @@ export function checkAnswer({ path, html, headers }, { enforcing = false } = {})
   else {
     // Until the policy is enforced, today's frame rule stays (R-PROTECT-010): the Fleet Console frames a page of the site.
     expect('x-frame-options', 'SAMEORIGIN');
-    if (!/frame-ancestors 'self'/.test(headers.get('content-security-policy') ?? '')) bad("the enforced frame rule frame-ancestors 'self' is gone");
   }
   return problems;
 }
@@ -49,7 +51,7 @@ function selftest() {
   if (sh.length !== 1 || st.length !== 1) throw new Error(`fixture: expected one script hash and one style hash, got ${sh.length} and ${st.length}`)
   const good = () => new Headers({
     'content-security-policy-report-only': `default-src 'self'; script-src 'self' ${sh[0]}; style-src 'self' ${st[0]}; style-src-attr 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; report-uri /api/csp-report`,
-    'content-security-policy': "frame-ancestors 'self'; base-uri 'self'", 'x-frame-options': 'SAMEORIGIN', 'x-content-type-options': 'nosniff',
+    'x-frame-options': 'SAMEORIGIN', 'x-content-type-options': 'nosniff',
     'referrer-policy': 'strict-origin-when-cross-origin', 'permissions-policy': PERMISSIONS, 'strict-transport-security': 'max-age=31536000',
   })
   const fails = []
@@ -64,7 +66,9 @@ function selftest() {
   want('no report address', run(swap((h) => h.set('content-security-policy-report-only', h.get('content-security-policy-report-only').replace('; report-uri /api/csp-report', '')))), 'no report-uri')
   want('no HSTS', run(swap((h) => h.delete('strict-transport-security'))), 'strict-transport-security')
   want('a short HSTS', run(swap((h) => h.set('strict-transport-security', 'max-age=60'))), 'strict-transport-security')
-  want('enforcing wants DENY', run(swap((h) => h.set('content-security-policy', h.get('content-security-policy-report-only'))), { enforcing: true }), 'x-frame-options')
+  want('enforcing wants DENY', run(swap((h) => { h.set('content-security-policy', h.get('content-security-policy-report-only')); h.delete('content-security-policy-report-only') }), { enforcing: true }), 'x-frame-options')
+  want('both policy headers', run(swap((h) => h.set('content-security-policy', "frame-ancestors 'self'"))), 'both policy headers')
+  want('a header of 8 KB', run(swap((h) => h.set('content-security-policy-report-only', h.get('content-security-policy-report-only') + ' ' + "'sha256-A'".repeat(900)))), 'under 8 KB')
   // The data scripts of a long page are joined into one, with the same statements in the same order; other scripts are left alone.
   const flight = '<script src="/a.js" async=""></script><script>(self.__next_f=self.__next_f||[]).push([0])</script><script>self.__next_f.push([1,"a<b"])</script><script>self.__next_f.push([1,"c"])</script><script id="x">other()</script><script>self.__next_f.push([1,"d"])</script>'
   const joined = mergeFlightScripts(flight)
@@ -91,6 +95,10 @@ async function live(base, opts) {
   }))
   // A page built once stays built once (R-PERF-001): a Book page is served from the cache and not drawn on each request.
   const book = await fetch(`${base}/read/exec-summary/introduction`)
+  // T-PROTECT-009f: the longest page's policy names a handful of script hashes, not one for each data script.
+  const long = await fetch(`${base}/learn/cpu`)
+  const scripts = (long.headers.get('content-security-policy-report-only') ?? long.headers.get('content-security-policy') ?? '').split(';').find((d) => d.trim().startsWith('script-src')) ?? ''
+  if ((scripts.match(/'sha256-/g) ?? []).length > 15) problems.push(`/learn/cpu: script-src holds ${(scripts.match(/'sha256-/g) ?? []).length} hashes, not a handful`)
   if (!/s-maxage=\d+/.test(book.headers.get('cache-control') ?? '')) problems.push(`/read/exec-summary/introduction: cache-control is "${book.headers.get('cache-control')}", not a cached page`)
   if (problems.length) { console.error(problems.slice(0, Number(process.env.CSP_SHOW ?? 40)).join('\n') + (problems.length > 40 ? `\n... and ${problems.length - 40} more` : '')); process.exit(1) }
   console.log(`check:csp: ${paths.length} addresses answer with the policy, the hash of each inline script and style, and the headers that go with it${opts.enforcing ? ' (enforcing)' : ' (report-only)'}`)

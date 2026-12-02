@@ -13,13 +13,14 @@ const pages = {
   '/': '<a id="ok" href="/next">next</a> <a id="broken" href="/missing">missing</a> <a id="nowhere" href="#">nowhere</a>',
   '/next': '<h1>next</h1>',
   '/policy': '<h1>policy</h1><script>window.pwned=1</script>',
+  '/style': '<h1>style</h1><svg><style>.a{fill:red}</style></svg>',
   '/noisy': '<h1>noisy</h1><script>console.error("planted error")</script>',
 }
 const server = createServer((req, res) => {
   if (req.url === '/favicon.ico') { res.writeHead(204); res.end(); return }
   const html = pages[req.url.split('?')[0]]
   if (!html) { res.writeHead(404, { 'content-type': 'text/html' }); res.end('not found'); return }
-  res.writeHead(200, { 'content-type': 'text/html', 'content-security-policy-report-only': "default-src 'self'; script-src 'self'" }); res.end(`<!doctype html><title>fixture</title>${html}`)
+  res.writeHead(200, { 'content-type': 'text/html', 'content-security-policy-report-only': "default-src 'self'; script-src 'self'; style-src 'self'" }); res.end(`<!doctype html><title>fixture</title>${html}`)
 })
 await new Promise((r) => server.listen(0, '127.0.0.1', r))
 const base = `http://127.0.0.1:${server.address().port}`
@@ -33,6 +34,7 @@ try {
     { id: 'broken-link', run: async (j) => { await j.step('open', () => j.open('/')); await j.step('follow the missing page', () => j.follow(j.page.locator('#broken'))) } },
     { id: 'no-address', run: async (j) => { await j.step('open', () => j.open('/')); await j.step('follow a link with no address', () => j.follow(j.page.locator('#nowhere'))) } },
     { id: 'policy-violation', run: async (j) => { await j.step('open the page with an unallowed script', () => j.open('/policy')) } },
+    { id: 'style-violation', run: async (j) => { await j.step('open the page with an unhashed style', () => j.open('/style')) } },
     { id: 'console-error', run: async (j) => { await j.step('open the noisy page', () => j.open('/noisy')) } },
   ]
   const { results } = await runJourneys({ base, journeys, widths: [1000], outDir: out, browser })
@@ -47,6 +49,8 @@ try {
   expect(c && !c.ok && c.page === '/noisy' && /planted error/.test(c.reason), `010c: a planted console error does not fail the run and name the page: ${c && describe(c)}`)
   const v = by['policy-violation']
   expect(v && !v.ok && v.page === '/policy' && /script policy violation: script-src-elem/.test(v.reason), `009b: a script the policy does not allow does not fail the run: ${v && describe(v)}`)
+  const st = by['style-violation']
+  expect(st && !st.ok && st.page === '/style' && /style-src-elem/.test(st.reason), `009f: an inline style the policy does not allow does not fail the run: ${st && describe(st)}`)
   const files = readdirSync(out)
   expect(!files.some((f) => f.startsWith('good-')), '010b: a passing journey keeps a file')
 } finally { await browser.close(); server.close(); rmSync(out, { recursive: true, force: true }) }
