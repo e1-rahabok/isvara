@@ -8,7 +8,8 @@
     "ai-knowledge/catalog.json": "catalog",
     "ai-knowledge/glossary.json": "glossary",
     "ai-knowledge/user-terms.json": "userTerms",
-    "human-knowledge/records.json": "humanRecords"
+    "human-knowledge/records.json": "humanRecords",
+    "questions/records.json": "questionRecords"
   },
   "$defs": {
     "date": {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"},
@@ -22,7 +23,8 @@
         "schema_version": {"type": "integer", "enum": [1]},
         "commit": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
         "ai_knowledge_records": {"type": "integer"},
-        "human_knowledge_records": {"type": "integer"}
+        "human_knowledge_records": {"type": "integer"},
+        "question_records": {"type": "integer"}
       }
     },
     "image": {
@@ -124,6 +126,34 @@
       "required": ["name", "fingerprint", "changed"],
       "additionalProperties": false,
       "properties": {"name": {"type": "string", "minLength": 1}, "fingerprint": {"$ref": "#/$defs/fingerprint"}, "changed": {"$ref": "#/$defs/date"}}
+    },
+    "questionKnowledge": {
+      "type": "object",
+      "required": ["id", "fingerprint"],
+      "additionalProperties": false,
+      "properties": {"id": {"type": "string", "minLength": 1}, "fingerprint": {"$ref": "#/$defs/fingerprint"}}
+    },
+    "questionRecord": {
+      "type": "object",
+      "required": ["id", "text", "knowledge", "cites_no_file", "attachments", "options", "correct", "scenario_words", "longest_option_words"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {"type": "string", "pattern": "^L4-"},
+        "text": {"type": "string", "minLength": 1},
+        "knowledge": {"type": "array", "items": {"$ref": "#/$defs/questionKnowledge"}},
+        "cites_no_file": {"type": "boolean"},
+        "attachments": {"type": "integer"},
+        "options": {"type": "integer"},
+        "correct": {"type": "integer"},
+        "scenario_words": {"type": "integer"},
+        "longest_option_words": {"type": "integer"}
+      }
+    },
+    "questionRecords": {
+      "type": "object",
+      "required": ["records"],
+      "additionalProperties": false,
+      "properties": {"records": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/questionRecord"}}}
     },
     "humanRecords": {
       "type": "object",
