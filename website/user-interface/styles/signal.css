@@ -241,3 +241,13 @@ body:has(.sig){background:#0e1014}
 /* The tutorial's contents list (app/(about)/how-its-built/layout.tsx): beside the page when there is room, behind a "Contents" line above it on narrower screens. */
 @media (min-width:980px){.sig .sig-tut-top{display:none!important}}
 @media (max-width:979.98px){.sig .sig-tut-side{display:none!important}}
+
+/* Home page (R-SITE-002): the three paths take two thirds of the width, the answer and the notices the rest; below 900px one column. */
+.sig .home-main{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:clamp(24px,3vw,48px);align-items:start}
+.sig .home-pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,3vw,48px);align-items:start}
+.sig .home-trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.sig .home-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(18px,2.4vw,36px);align-items:start}
+.sig .hg-8{grid-column:span 8}.sig .hg-6{grid-column:span 6}.sig .hg-4{grid-column:span 4}.sig .hg-continue:empty{display:none}.sig .hg-continue{grid-column:1 / span 8;grid-row:1}.sig .hg-answer-return{grid-column:9 / span 4;grid-row:1 / span 2}.sig .hg-continue:empty~.hg-answer-return{grid-row:1}.sig .hg-dl{grid-column:5 / span 4}
+.sig .home-grid>[data-home-since],.sig .home-grid>[data-home-first]{grid-column:1 / span 4}
+.sig .home-grid>[data-home-built]{grid-column:9 / span 4}
+@media (max-width:900px){.sig .home-grid>*{grid-column:1 / -1!important;grid-row:auto!important}.sig .home-main,.sig .home-pair,.sig .home-trio{grid-template-columns:minmax(0,1fr)}}
