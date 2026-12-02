@@ -20,7 +20,7 @@ export type CourseModel = {
 const WORDS = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'];
 
 export function Course({ c }: { c: CourseModel }) {
-  const taught = c.lessons.filter((l) => !l.check).length;
+  const taught = c.lessons.length;
   return (
     <main style={{ display: 'flex', flexWrap: 'wrap', gap: 'clamp(28px,4vw,64px)', maxWidth: '1280px', margin: '0 auto', padding: 'clamp(28px,4vw,56px) clamp(16px,4vw,56px) clamp(64px,8vw,104px)', alignItems: 'flex-start' }}>
       <aside style={{ flex: '0 1 260px', minWidth: 'min(100%,220px)', position: 'sticky', top: '96px', display: 'flex', flexDirection: 'column', gap: '28px', maxHeight: 'calc(100vh - 120px)', overflowY: 'auto' }} className="sig-reader-nav">
