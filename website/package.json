@@ -66,6 +66,7 @@
     "eval:injection": "node tests/injection.mjs",
     "mcp:smoke": "node tests/mcp-smoke.mjs",
     "test:mcp-read": "node tests/test-mcp-read.mjs && node tests/test-mcp-terms.mjs",
+    "check:mcp-page": "node tests/check-mcp-page.mjs",
     "check:indexing": "node tests/check-indexing.mjs",
     "check:store-writes": "node tests/check-store-writes.mjs",
     "test:store-address": "node tests/test-store-address.mjs",

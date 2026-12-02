@@ -5,6 +5,7 @@ import { useEffect, useState } from 'react';
 import { MCP_CFG, MCP_URL, hrefFor } from '../frame/model';
 import { useSig } from '../frame/store';
 import { MONO } from '../frame/ui';
+import { GROUPS, OFFERED } from '../../site-logic/mcp/serverList.mjs';
 
 const panel: React.CSSProperties = { padding: '20px', border: '1px solid rgba(var(--line-rgb),.12)', borderRadius: '12px', background: 'var(--panel)' };
 const copyBtn: React.CSSProperties = { padding: '6px 12px', border: '1px solid rgba(var(--line-rgb),.16)', borderRadius: '5px', background: 'none', fontFamily: MONO, fontSize: '12px', color: 'var(--accent)' };
@@ -31,22 +32,6 @@ const DESKTOP_BOTH = JSON.stringify({
   },
 }, null, 2);
 const pathCode: React.CSSProperties = { fontFamily: MONO, fontSize: '13px', color: 'var(--ink)' };
-// The signatures follow the zod schemas in app/api/[transport]/route.ts; an agent reads the full
-// schemas from the server, so the page only says what each tool is for.
-const TOOLS: [string, string][] = [
-  ['search_book(query, kind?, regex?)', 'Search the Book, its notes, figures and terms with the site’s own search. Up to 10 results, each with its section ID and link. No model.'],
-  ['read_section(id, next?)', 'Read one section, note or figure by its ID, exactly as the Book has it, in parts of up to 24,000 characters. No model.'],
-  ['ask_isvara(question, chapter?)', 'Ask a question. It answers from the guide and links the sections it used.'],
-  ['ops_score(metric, value)', 'Turn one reading (CPU ready, memory latency, disk latency or dropped packets) into a 0 to 100 score. Plain maths, no model.'],
-  ['health_check(vms, period?, source?)', 'Give it the four counters for each VM and every cluster is scored, with a link to the full report.'],
-  ['fleet_view(vms, hosts?, clusters?, datastores?)', 'Give it the estate from VCF Operations and it opens in Fleet Console, every vCenter as if from RVTools, with the checks and contention scored.'],
-];
-const RESOURCES: [string, string][] = [
-  ['isvara://index', 'Every chapter, with its link.'],
-  ['isvara://thresholds', 'The four indicators, their thresholds and how the score works.'],
-  ['isvara://book/{id}', 'The outline of one Part: each section’s ID, title and word count. Ids: exec-summary, part-1 to part-4. Read a section with read_section.'],
-];
-
 export function Mcp() {
   const { S, copy } = useSig();
   const label = (k: string) => (S.copied === k ? 'Copied ✓' : 'Copy');
@@ -126,15 +111,28 @@ export function Mcp() {
       </div>
 
       <section style={section}>
-        <h2 style={h2}>Four tools.</h2>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(min(100%,320px),1fr))', gap: '12px', marginTop: '24px' }}>
-          {TOOLS.map(([sig, desc]) => (
-            <div key={sig} style={card}>
-              <code style={{ fontFamily: MONO, fontSize: '14px', color: 'var(--accent)', overflowWrap: 'anywhere' }}>{sig}</code>
-              <p style={body}>{desc}</p>
+        <h2 style={h2}>What the server offers.</h2>
+        <p style={{ ...body, maxWidth: '720px' }}>
+          Only <code style={pathCode}>ask_isvara</code> calls a model, and it is the only one that can take minutes. Every other entry reads the Book or does plain maths, at no model cost. The server keeps only how many times each tool was called, and nothing a caller sends.
+        </p>
+        {GROUPS.map((g) => (
+          <div key={g} style={{ marginTop: '32px' }}>
+            <h3 style={{ margin: '0', fontSize: '20px', fontWeight: '500', letterSpacing: '-.02em' }}>{g}</h3>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(min(100%,320px),1fr))', gap: '12px', marginTop: '16px' }}>
+              {OFFERED.filter((e: { group: string }) => e.group === g).map((e: { name: string; kind: string; model: boolean; inputs: string; call: string; sample: string }) => (
+                <div key={e.name} style={card}>
+                  <code style={{ fontFamily: MONO, fontSize: '14px', color: 'var(--accent)', overflowWrap: 'anywhere' }}>{e.name}</code>
+                  <span style={{ marginTop: '6px', fontFamily: MONO, fontSize: '11.5px', letterSpacing: '.06em', textTransform: 'uppercase', color: 'var(--mute)' }}>
+                    {e.kind === 'template' ? 'resource template' : e.kind}{e.model ? ', uses a model' : ', no model'}
+                  </span>
+                  <p style={body}>Inputs: {e.inputs}.</p>
+                  <pre style={{ margin: '10px 0 0', padding: '10px 12px', borderRadius: '8px', background: 'var(--bg)', fontFamily: MONO, fontSize: '12.5px', lineHeight: '1.6', color: 'var(--ink3)', whiteSpace: 'pre-wrap', overflowWrap: 'anywhere' }}>{e.call}</pre>
+                  <p style={body}>{e.sample}</p>
+                </div>
+              ))}
             </div>
-          ))}
-        </div>
+          </div>
+        ))}
       </section>
 
       <section id="vcf-operations" style={{ ...section, scrollMarginTop: '96px' }}>
@@ -180,18 +178,6 @@ export function Mcp() {
         <p style={{ margin: '16px 0 0', fontSize: '14px', lineHeight: '1.6', color: 'var(--mute)' }}>
           Your credentials stay with your agent. Isvara only sees the counters and stores nothing.
         </p>
-      </section>
-
-      <section style={section}>
-        <h2 style={h2}>Three resources.</h2>
-        <div style={{ display: 'flex', flexDirection: 'column', maxWidth: '720px', marginTop: '20px', borderTop: '1px solid rgba(var(--line-rgb),.1)' }}>
-          {RESOURCES.map(([uri, desc]) => (
-            <div key={uri} style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'baseline', gap: '4px 20px', padding: '14px 0', borderBottom: '1px solid rgba(var(--line-rgb),.08)' }}>
-              <code style={{ flex: '0 0 200px', fontFamily: MONO, fontSize: '14px', color: 'var(--accent)' }}>{uri}</code>
-              <span style={{ flex: '1 1 260px', fontSize: '14.5px', color: 'var(--mute)' }}>{desc}</span>
-            </div>
-          ))}
-        </div>
       </section>
     </main>
   );

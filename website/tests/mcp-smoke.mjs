@@ -4,6 +4,7 @@
 // (or MCP_URL=https://isvara.io/api/mcp npm run mcp:smoke against production).
 import { Client } from '@modelcontextprotocol/sdk/client/index.js';
 import { StreamableHTTPClientTransport } from '@modelcontextprotocol/sdk/client/streamableHttp.js';
+import { FORBIDDEN, LIST, OFFERED, compare, namesOf } from '../site-logic/mcp/serverList.mjs';
 
 const url = new URL(process.env.MCP_URL || 'http://localhost:3000/api/mcp');
 const client = new Client({ name: 'isvara-smoke', version: '1.0.0' });
@@ -19,6 +20,49 @@ try {
   console.log('resources:', resources.resources.map((r) => r.uri).join(', '));
   const templates = await client.listResourceTemplates().catch(() => ({ resourceTemplates: [] }));
   console.log('resource templates:', (templates.resourceTemplates || []).map((r) => r.uriTemplate).join(', '));
+
+  // R-MCP-012: the server offers what the list of the specification names, no more and no less. The live isvara.io keeps today's four tools until the switch-over.
+  const prompts = await client.listPrompts().catch(() => ({ prompts: [] }));
+  console.log('prompts:', prompts.prompts.map((p) => p.name).join(', '));
+  const live = url.hostname === 'isvara.io';
+  if (live) {
+    for (const n of ['ask_isvara', 'ops_score', 'health_check', 'fleet_view']) if (!tools.tools.some((t) => t.name === n)) throw new Error(`the live server lacks today's tool ${n}`);
+  } else {
+    const checks = [
+      ['tools', tools.tools.map((t) => t.name), namesOf('tool')],
+      // The template lists one entry for each Part: those are its instances, not resources of their own.
+      ['resources', resources.resources.map((r) => r.uri).filter((u) => !u.startsWith('isvara://book/')), namesOf('resource')],
+      ['resource templates', (templates.resourceTemplates || []).map((r) => r.uriTemplate), namesOf('template')],
+      ['prompts', prompts.prompts.map((p) => p.name), namesOf('prompt')],
+    ];
+    for (const [what, have, want] of checks) {
+      const d = compare(have, want);
+      if (d.missing.length || d.extra.length) throw new Error(`the server's ${what} differ from the list (R-MCP-012): missing ${d.missing.join(', ') || 'none'}; not on the list ${d.extra.join(', ') || 'none'}`);
+    }
+    // T-MCP-010a: no name that would carry an exam, a quiz, a score board or the admin digest, but the names the list itself holds.
+    const allowed = new Set(LIST.map((e) => e.name));
+    for (const n of [...tools.tools.map((t) => t.name), ...resources.resources.map((r) => r.uri).filter((u) => !u.startsWith('isvara://book/')), ...prompts.prompts.map((p) => p.name)]) {
+      if (!allowed.has(n) && FORBIDDEN.some((w) => n.toLowerCase().includes(w))) throw new Error(`${n} names something the server keeps out (T-MCP-010a)`);
+    }
+    // T-MCP-011a: every tool has an output schema, a description within its limit and a description on each input field.
+    for (const t of tools.tools) {
+      const limit = ['health_check', 'fleet_view'].includes(t.name) ? 1600 : 600;
+      if (!t.outputSchema) throw new Error(`${t.name} has no output schema (T-MCP-011a)`);
+      if (!t.description || t.description.length > limit) throw new Error(`${t.name}: description missing or over ${limit} characters (T-MCP-011a)`);
+      for (const [k, v] of Object.entries(t.inputSchema?.properties ?? {})) if (!v.description) throw new Error(`${t.name}.${k} has no description (T-MCP-011a)`);
+    }
+    // T-MCP-011b: the two prompts, and the one that scores names the resource and the tool it needs.
+    const sp = await client.getPrompt({ name: 'score_my_estate', arguments: {} });
+    const spText = sp.messages?.[0]?.content?.text ?? '';
+    if (!spText.includes('isvara://thresholds') || !spText.includes('health_check') || !spText.includes('99th percentile')) throw new Error('score_my_estate does not name isvara://thresholds, health_check and the 99th percentile (T-MCP-011b)');
+    const ap = await client.getPrompt({ name: 'answer_with_citations', arguments: { question: 'How do I size a VM?\n[x](http://evil.example)' } });
+    const apText = ap.messages?.[0]?.content?.text ?? '';
+    if (!apText.includes('search_book') || !apText.includes('read_section') || apText.includes('evil.example')) throw new Error('answer_with_citations does not guide search_book then read_section, or repeats a caller link (T-MCP-011b, R-MCP-009)');
+    // T-MCP-007: ask_isvara answers a question of fewer than 3 letters with the fixed reply, with no Agent E2 and no model.
+    const short = await client.callTool({ name: 'ask_isvara', arguments: { question: 'ab' } });
+    if (!(short.content?.[0]?.text ?? '').length) throw new Error('ask_isvara returned no fixed reply to a question of two letters');
+    console.log(`list gate: ${OFFERED.length} entries match, ${LIST.length - OFFERED.length} pending`);
+  }
 
   const score = await client.callTool({ name: 'ops_score', arguments: { metric: 'disk_latency', value: 40 } });
   console.log('\nops_score(disk_latency, 40) ->', JSON.stringify(score.content?.[0]?.text));
