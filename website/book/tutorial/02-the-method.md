@@ -20,7 +20,7 @@ Each slice feeds back into the first steps. A correction or a new answer from th
 
 The person is the domain expert and the user. The person gives what only they know: the goals, the scope, the users and what they expect, the domain knowledge, the constraints, and the reason behind each. The agent works as the architect. It decides how the product meets the goals, writes each decision where it takes effect, and shows its reasoning, so the person can check it and learn from it.
 
-The author of this project put it this way on 2026-11-28: "Decision is yours, not mine. I give the input and knowledge as I'm the expert and the user." The author went on: "As you're more technical on application development, you design security, scalability, performance, maintainability, etc. Show me so I can learn."
+The author of this project put it this way on 2026-11-28: "I give the input and knowledge as I'm the expert and the user." The decisions, the author said, are the agent's to make. The author went on: "As you're more technical on application development, you design security, scalability, performance, maintainability, etc. Show me so I can learn."
 
 Each decision is written where it takes effect:
 
@@ -33,25 +33,25 @@ The agent then has a second role. As the implementer, it builds the code and the
 
 ## One home for each reason
 
-This project first kept a separate decision log, [DECISIONS.md](https://github.com/e1-rahabok/private-cloud-workspace/blob/8677e71/DECISIONS.md), with 46 entries from WD-001 to WD-046 (WD for "workspace decision"). The workspace retired it on 2026-11-28, for three reasons.
+This project first kept a separate decision log, [DECISIONS.md](https://github.com/e1-rahabok/private-cloud-workspace/blob/8677e71/DECISIONS.md), with 46 numbered entries. The workspace retired it on 2026-11-28, for three reasons.
 
 - **It turned answers into rulings.** Each answer the author gave in the interview became a numbered decision, and the agent then carried out the numbered decisions as orders. The answers were knowledge to design with. [Chapter 13](13-working-with-the-agent.md) shows where the habit led.
 - **It held a second copy.** An entry restated what the requirements already said, so a change had two places to land.
-- **It only grew.** An entry overtaken by a later one stayed, with a pointer: WD-022 says it was "replaced by WD-027", and WD-040 was "renamed by WD-042". A reader had to follow the chain to find what holds now.
+- **It only grew.** An entry overtaken by a later one stayed, with a pointer: one says it was "replaced by" another, and a third was "renamed by" a fourth. A reader had to follow the chain to find what holds now.
 
-One entry shows the second copy. [WD-015](https://github.com/e1-rahabok/private-cloud-workspace/blob/8677e71/DECISIONS.md#wd-015-pcms-live-demo), on PCM's live demo, holds five kinds of statement in one paragraph, and each of them has a better home:
+One entry shows the second copy. [The entry on PCM's live demo](https://github.com/e1-rahabok/private-cloud-workspace/blob/8677e71/DECISIONS.md#wd-015-pcms-live-demo) holds five kinds of statement in one paragraph (its "L2 workspace" is PCM's performance and capacity workspace), and each of them has a better home:
 
-| Part of WD-015 | Kind | Home |
+| Part of that entry | Kind | Home |
 |---|---|---|
-| "the L2 workspace only, for performance and capacity management only" | Scope | Brief, SCOPE-5 |
-| "says 'No data' when a value is stale" | Requirement | R-LIVE-015, with its reason |
-| "never writes to VCF Operations" | Constraint | Brief, SCOPE-5 |
-| "reads through with a 60-second cache and stores no metrics" | Design choice | DESIGN-15, with the options rejected |
-| "Actions, stories, cases and the calendar are out of 1.0" | Scope | Brief, SCOPE-5 |
+| "the L2 workspace only, for performance and capacity management only" | Scope | The brief, section Scope |
+| "says 'No data' when a value is stale" | Requirement | A requirement, with its reason |
+| "never writes to VCF Operations" | Constraint | The brief, section Scope |
+| "reads through with a 60-second cache and stores no metrics" | Design choice | The system design, with the options rejected |
+| "Actions, stories, cases and the calendar are out of 1.0" | Scope | The brief, section Scope |
 
-An objection came up, and it has an answer. One reason can serve many requirements: WD-001, which makes Agent E2 the source of all domain knowledge, is cited by 12 requirements in four repositories, and copying its reason twelve times would let the copies drift apart. Such a reason gets a home of its own, at the level where it belongs: a principle or a constraint with its own ID, which each requirement cites. The reason is then written once. In this project that reason is PRINCIPLE-5 in the brief, "One master copy of each fact". The design choice that applies it, DESIGN-2, lists the twelve requirements in its Serves line.
+An objection came up, and it has an answer. One reason can serve many requirements: the rule that makes Agent E2 the source of all domain knowledge is cited by 12 requirements in four repositories, and copying its reason twelve times would let the copies drift apart. Such a reason gets a home of its own, at the level where it belongs: a principle or a constraint with its own name, which each requirement cites. The reason is then written once. In this project that reason is the principle "One master copy of each fact" in the brief. The design choice that applies it lists the twelve requirements in its Serves line.
 
-The checks change with the method. [tools/spec_check.py](../tools/spec_check.py) fails a requirement whose Source line names no existing question or decision, and 157 of the 202 requirements in the five repositories cited a WD decision. The check exists to hold the method in place, so it moves when the method moves, in the three steps used for any contract ([chapter 9](09-seams-and-owners.md)): accept the new IDs, move each requirement to them, then refuse the old ones. The restructure took all three. The check first accepted the brief's and the design's IDs beside WD-; each repository then moved its requirements to them; and last, the check refused WD-, in the same pull request that deleted the decision log. Every check stayed green on the way.
+The checks change with the method. [tools/spec_check.py](../tools/spec_check.py) fails a requirement whose Source line names no existing question or decision, and 157 of the 202 requirements in the five repositories cited an entry of the old decision log. The check exists to hold the method in place, so it moves when the method moves, in the three steps used for any contract ([chapter 9](09-seams-and-owners.md)): accept the new IDs, move each requirement to them, then refuse the old ones. The restructure took all three. The check first accepted the brief's and the design's IDs beside the log's; each repository then moved its requirements to them; and last, the check refused the log's IDs, in the same pull request that deleted the decision log. Every check stayed green on the way.
 
 ## The loop back
 

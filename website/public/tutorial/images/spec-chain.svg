@@ -27,9 +27,9 @@
 <text x="410" y="168" font-size="11.5" font-weight="normal" fill="#4a2400" text-anchor="start">When, Then; scenarios</text>
 <rect x="620" y="60" width="160" height="84" rx="6" fill="#e4edfa" stroke="#1f5fae" stroke-width="1.4"/>
 <text x="630" y="79" font-size="13" font-weight="bold" fill="#0d2a4d" text-anchor="start">System design</text>
-<text x="630" y="98" font-size="11.5" font-weight="normal" fill="#0d2a4d" text-anchor="start">How, and why: DESIGN-n</text>
+<text x="630" y="98" font-size="11.5" font-weight="normal" fill="#0d2a4d" text-anchor="start">How, and why: design choices</text>
 <text x="630" y="113" font-size="11.5" font-weight="normal" fill="#0d2a4d" text-anchor="start">with rejected options;</text>
-<text x="630" y="128" font-size="11.5" font-weight="normal" fill="#0d2a4d" text-anchor="start">contracts C1 to C5</text>
+<text x="630" y="128" font-size="11.5" font-weight="normal" fill="#0d2a4d" text-anchor="start">the contracts between parts</text>
 <rect x="620" y="170" width="160" height="84" rx="6" fill="#fdebd3" stroke="#c25e00" stroke-width="1.4"/>
 <text x="630" y="189" font-size="13" font-weight="bold" fill="#4a2400" text-anchor="start">Test plan</text>
 <text x="630" y="208" font-size="11.5" font-weight="normal" fill="#4a2400" text-anchor="start">Levels, environments,</text>
