@@ -21,6 +21,8 @@ assert.equal(topicOf('vsphere/technology/cpu/metrics/virtual-motherboard/latency
 // names by the table; a topic not in the table is its last segment with hyphens as spaces and a capital letter
 const names = { cpu: 'CPU', memory: 'Memory', storage: 'Storage', network: 'Network', gpu: 'GPU', cluster: 'Cluster', esxi: 'ESXi host', vm: 'Virtual machine', datastore: 'Datastore', 'resource-pool': 'Resource pool', esxtop: 'esxtop' }
 for (const [k, v] of Object.entries(names)) { assert.equal(topicName(`vsphere/technology/${k}`), v); assert.ok(topicNamed(`vsphere/technology/${k}`)) }
+const more = { 'vsphere/architecture/resource-controls': 'Resource controls', 'vcf-operations/features/peak-20-second-metrics': 'Peak 20-second metrics', 'vsphere/architecture/vm-vs-guest-os': 'VM versus Guest OS', 'guest-os/system/troubleshooting': 'Guest OS troubleshooting', 'guest-os/storage/disk-queue': 'Guest OS disk queue', 'guest-os/memory/sql-server-memory': 'SQL Server memory' }
+for (const [k, v] of Object.entries(more)) { assert.equal(topicName(k), v); assert.ok(topicNamed(k)) }
 assert.equal(topicName('vsphere/technology/ha-and-drs'), 'Ha and drs'); assert.ok(!topicNamed('vsphere/technology/ha-and-drs'))
 assert.equal(lensPhrase('vsphere/technology/cpu', 'works'), 'how CPU works')
 assert.equal(lensPhrase('vsphere/technology/cpu', 'measured'), 'how CPU is measured')

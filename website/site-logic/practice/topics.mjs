@@ -7,6 +7,8 @@ export const topicOf = (id) => String(id ?? '').split('/').slice(0, 3).join('/')
 const NAMES = {
   cpu: 'CPU', memory: 'Memory', storage: 'Storage', network: 'Network', gpu: 'GPU', cluster: 'Cluster', esxi: 'ESXi host', vm: 'Virtual machine',
   datastore: 'Datastore', 'resource-pool': 'Resource pool', esxtop: 'esxtop',
+  'resource-controls': 'Resource controls', 'peak-20-second-metrics': 'Peak 20-second metrics', 'vm-vs-guest-os': 'VM versus Guest OS',
+  troubleshooting: 'Guest OS troubleshooting', 'disk-queue': 'Guest OS disk queue', 'sql-server-memory': 'SQL Server memory',
 }
 
 /** True when the table of names has the topic (R-PRACTICE-002); the data check lists the topics it lacks, so the author can name them. */
