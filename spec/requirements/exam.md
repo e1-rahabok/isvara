@@ -171,26 +171,26 @@ Test scenarios:
 
 Why: short questions keep the exam about knowledge, and reading speed out of it.
 
-Source: SCOPE-10 ("10 short, very hard multiple-choice questions"); Q-WS-117 in the [interview, round 2](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/author-input/interview-round-2.md); the author, 2026-12-02 ("short ones"); Claude's call: Agent E2's Level 4 questions open with a scenario, and only 2 of its 167 fit 50 words, so the limit is 100 words for the scenario and the question and 25 words for each option, which 50 of them meet.
+Source: SCOPE-10 ("10 short, very hard multiple-choice questions"); the author ("pick Level 400 but short, as human can't read long questions"), 2026-12-02; Q-WS-117 in the [interview, round 2](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/author-input/interview-round-2.md); the author, 2026-12-02 ("short ones"); Claude's call: Agent E2's Level 4 questions open with a scenario, and only 2 of its 167 fit 50 words, so the exam's limit is 70 words for the scenario and the question and 25 words for each option, which 18 of the 167 meet, and the exam takes the 10 shortest of them that cite a file; the quiz allows 100 words, which 50 meet (R-PRACTICE-009).
 
 - Given the exam data file
 - When the site is built
-- Then each question's scenario and question text together are at most 100 words and each option at most 25 words
+- Then each question's scenario and question text together are at most 70 words and each option at most 25 words
 
 Test scenarios:
-- T-EXAM-011a (anywhere, automated by the exam data check, to write): a fixture question of 101 words fails the build; a fixture option of 26 words fails; the real file passes.
+- T-EXAM-011a (anywhere, automated by the exam data check, to write): a fixture question of 71 words fails the build; a fixture option of 26 words fails; the real file passes.
 
 ### R-EXAM-012 The exam questions are Agent E2's Level 4 questions
 
 Why: Agent E2 already holds hundreds of reviewed Level 4 questions, and a second set written for the site costs tokens, drifts from the first and is one more thing the author reviews (the author, 2026-12-02).
 
-Source: the author, 2026-12-02 ("Why did you waste time and token to generate 20 questions when Agent E2 has 300?"; the exam and the quiz use the Level 4 questions, short ones); R-E2-036 in agent-e2's [knowledge-export.md](https://github.com/e1-rahabok/agent-e2/blob/main/project/requirements/knowledge-export.md); SCOPE-10; DESIGN-2. The benchmark is an AI benchmark with no prize, so nothing is kept secret and no overlap check is needed (the author, 2026-12-02: "Even if VMware Admin knows the answer, he is only cheating himself. There is no prize here.").
+Source: the author, 2026-12-02 ("pick Level 400 but short, as human can't read long questions"; "Why did you waste time and token to generate 20 questions when Agent E2 has 300?"; the exam and the quiz use the Level 4 questions, short ones); R-E2-036 in agent-e2's [knowledge-export.md](https://github.com/e1-rahabok/agent-e2/blob/main/project/requirements/knowledge-export.md); SCOPE-10; DESIGN-2. The benchmark is an AI benchmark with no prize, so nothing is kept secret and no overlap check is needed (the author, 2026-12-02: "Even if VMware Admin knows the answer, he is only cheating himself. There is no prize here.").
 
 - Given the exam data file and the short Level 4 questions of Agent E2's export
 - When the exam check runs
 - Then every exam question names the identifier of one Agent E2 question, and its scenario, question, options, correct options and explanation equal that question's text word for word
 - And a question written for the site, or an edited copy of one, fails the check and is named
-- And an identifier that is not in the export, or whose question is not short (R-EXAM-011), fails
+- And an identifier that is not in the export, or whose question is longer than R-EXAM-011 allows, fails
 
 Test scenarios:
 - T-EXAM-012a (anywhere, automated by the exam data check, to write): a fixture question with an identifier of the export and one changed word in an option fails and names the question; a fixture with an unknown identifier fails; a fixture question not in the export, with fresh text, fails; the real file passes.
