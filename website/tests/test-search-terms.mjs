@@ -33,11 +33,13 @@ function fixture(glossaryMeaning) {
   const dir = mkdtempSync(join(tmpdir(), 'fixture-export-'))
   const book = Buffer.from('# PART 1\n\nThe author\'s words.\n')
   const files = {
-    'manifest.json': { schema_version: 1, commit: COMMIT, ai_knowledge_records: 1, human_knowledge_records: 1 },
+    'manifest.json': { schema_version: 1, commit: COMMIT, ai_knowledge_records: 1, human_knowledge_records: 1, question_records: 1 },
     'ai-knowledge/records.json': { records: [record('m/one', 'metric-meaning', 'a'.repeat(64))] },
     'ai-knowledge/catalog.json': { 'thresholds-x': { id: 'catalog/x', title: 'X', sections: { kpi: [{ metric: 'M', kb: 'm/one' }] } } },
     'ai-knowledge/glossary.json': { entries: [{ term: 'Demand', meaning: glossaryMeaning, area: 'CPU', also: [], confusable: null, file: '', label: '', invites: '', better: null }] },
     'ai-knowledge/user-terms.json': { rows: [{ id: 'want', match: ['want'], means: 'Demand' }] },
+    'questions/records.json': { records: [{ id: 'L4-001-x', text: '# T\n', knowledge: [{ id: 'm/one', fingerprint: 'a'.repeat(64) }], cites_no_file: false, attachments: 0,
+      options: 4, correct: 1, scenario_words: 5, longest_option_words: 3 }] },
     'human-knowledge/records.json': { records: [{ name: 'books/part-1.md', fingerprint: sha(book), changed: '2026-12-01' }] },
   }
   for (const [f, data] of Object.entries(files)) { mkdirSync(dirname(join(dir, f)), { recursive: true }); writeFileSync(join(dir, f), JSON.stringify(data)) }
