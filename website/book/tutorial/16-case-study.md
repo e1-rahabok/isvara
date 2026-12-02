@@ -258,6 +258,7 @@ The author's reason fits on one line: "The best documentation is No Documentatio
 - Run a new paid tool once on one question before the set. Scripted tests never see a real reply, and a cap can cut it.
 - Give each kind of consent its own word, and put the word in the glossary and in the generator. A word a tool prints is the word every session repeats.
 - When the person defers a piece of scope, write it into the brief's list of what comes later, in their words, with the work it carries. A deferral kept only in chat is proposed again by the next session.
+- A writing rule that only a reader can check is not followed. Pages the author reads held generated wording and internal IDs although the rule existed, because no check ran on those pages. Give each kind of page a check that fails the build, and a QA row that reads the page as its reader.
 - When two documents disagree, find the master before proposing a change. The newer document is often the copy that drifted.
 - A number in a test scenario is no design decision. Where the requirements are silent, the person's knowledge of the user sets the number.
 - A name says who a project belongs to. Even when the person delegates naming, the agent should check the choice with them.
