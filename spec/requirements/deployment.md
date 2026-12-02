@@ -150,7 +150,7 @@ Test scenarios:
 
 ### R-DEPLOY-007 One zip holds every Microsoft Office file the site offers
 
-Milestone: after release 1.0 (the author, 2026-12-02); the requirement was written in M4.
+Milestone: after release 1.0 (the author, 2026-12-02).
 
 Why: a reader who wants the five Word books and the workbooks to keep or to read offline would otherwise open eight download links one by one, and one file is quicker to fetch and to pass to a colleague. The zip must hold the very files the page offers and nothing else, or a reader would keep a copy that differs from the site's, or a file the site does not show.
 
