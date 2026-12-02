@@ -26,13 +26,6 @@ The one list of every page of isvara.io: its address, who it is for, which miles
 | `/tools/dashboard-blueprint` | Dashboard blueprint. For: Practitioner. | live, M6 | R-TOOL-005 |
 | `/tools/failover-capacity` | Failover capacity. For: Practitioner. | live, M6 | R-TOOL-003 |
 | `/tools/advanced-troubleshooting` | The Advanced Troubleshooting talk as an explorable canvas. For: Reader. | live, M6 | R-TOOL-003 |
-| `/tools/ops-score` | Operations Score. M6 removes it and redirects it to `/tools`. For: Practitioner. | live, M6 | R-TOOL-001 |
-| `/tools/cost-calculator` | Cost calculator. M6 removes it and redirects it to `/tools`. For: Practitioner. | live, M6 | R-TOOL-001 |
-| `/tools/sla-builder` | SLA builder. M6 removes it and redirects it to `/tools`. For: Practitioner. | live, M6 | R-TOOL-001 |
-| `/tools/cluster-kpi` | Cluster KPI. M6 removes it and redirects it to `/tools`. For: Practitioner. | live, M6 | R-TOOL-001 |
-| `/tools/maturity` | Maturity. M6 removes it and redirects it to `/tools`. For: Practitioner. | live, M6 | R-TOOL-001 |
-| `/assess` | The self-assessment. M6 removes it and redirects it to `/tools`. For: Reader. | live, M6 | R-TOOL-001 |
-| `/result` | The self-assessment's result card. M6 redirects it. For: Reader. | live, M6 | R-TOOL-001 |
 | `/health-check` | The RVTools health check; it stays as it is in release 1.0. For: Practitioner. | live, after release 1.0 | R-TOOL-006 |
 | `/fleet` | The Fleet Console, framed; see the notes below. For: Practitioner. | live, M6 | R-TOOL-007 |
 | `/2am` | The 2am game; it stays as it is in release 1.0. For: Reader. | live, after release 1.0 | R-PRACTICE-007 |
@@ -63,15 +56,15 @@ The one list of every page of isvara.io: its address, who it is for, which miles
 | `/practice` | Practice: the page that leads to every round. For: Reader. | planned, M6 | R-PRACTICE-001 |
 | `/practice/quiz` | A quiz round on a path or crossing. For: Reader. | planned, M6 | R-PRACTICE-002 |
 | `/practice/mastery` | The mastery map. For: Reader. | planned, M6 | R-PRACTICE-004 |
-| `/practice/daily` | The daily question. For: Reader. | planned, M6 | R-PRACTICE-006 |
+| `/practice/daily` | The daily question. For: Reader. | parallel only, M6 | R-PRACTICE-006 |
 | `/practice/week` | The quiz of the week. For: Reader. | planned, M6 | R-PRACTICE-008 |
 | `/exam` | The exam of ten questions. For: Reader. | planned, M6 | R-EXAM-001 |
 | `/week/<week>` | The quote of the week and its detail. For: Reader. | parallel only, M6 | R-SITE-012 |
 | `/leaders` | For leaders: the author's SP5 corrections on one page. For: Leader. | planned, M7 | R-SITE-014 |
-| `/whats-new` | What's New: one entry a week. For: Reader. | planned, M7 | R-SITE-003 |
-| `/whats-new/<week>` | One week of What's New, an address never reused. For: Reader. | planned, M7 | R-SITE-003 |
+| `/whats-new` | What's New: one entry a week. For: Reader. | parallel only, M7 | R-SITE-003 |
+| `/whats-new/<week>` | One week of What's New, an address never reused. For: Reader. | parallel only, M7 | R-SITE-003 |
 | `/applications` | PCM and Your own vCenter, compared. For: Practitioner. | planned, M7 | R-SITE-021 |
-| `/manual` | How to take the product and copy it privately. For: Practitioner. | planned, M7 | R-SITE-004 |
+| `/manual` | How to take the product and copy it privately. For: Practitioner. | parallel only, M7 | R-SITE-004 |
 | `/applications/your-own-vcenter` | Your own vCenter, a standalone app (hosted copy). For: Practitioner. | planned, M9 | R-VCENTER-001 |
 
 ## Notes on single rows
