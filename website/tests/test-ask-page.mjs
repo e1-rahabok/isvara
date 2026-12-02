@@ -38,6 +38,7 @@ await p.locator('[data-source-link]').first().waitFor({ timeout: 40000 });
 const links = await p.locator('[data-source-link]').evaluateAll((a) => a.map((x) => x.getAttribute('href')));
 expect(links.length === 2 && links.every((h) => h.startsWith('/knowledge/')), `004a: two sources open /knowledge/<id> (${links.join(', ')})`);
 const tl = p.locator('[data-bot-msg] a[href*="techdocs.broadcom.com"]');
+await tl.first().waitFor({ timeout: 10000 });
 expect((await tl.count()) === 1 && (await tl.getAttribute('target')) === '_blank', '008a: the pointer is a working link that opens in a new tab');
 const [a1] = await answers();
 expect(a1.body.async === true && a1.body.role === 'reader' && !('facts' in a1.body) && !('page' in a1.body), '001a: the stub received async, role reader, no facts and no page');

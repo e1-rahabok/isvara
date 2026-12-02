@@ -20,12 +20,12 @@ import { ownOrigin } from '@/site-logic/common/deployment.mjs';
 
 // Isvara's Model Context Protocol server. It exposes the site's grounded advisor and its pure
 // instruments to any MCP client (claude.ai connectors, Claude Desktop, Claude Code, other agents),
-// reusing the SAME backend modules as the web app so nothing can drift: the books loader, the system
-// prompt (with the hardened Rule 4 injection guard), the model router, and the ops-score maths.
+// reusing the SAME backend modules as the web app so nothing can drift: the Ask guard, the Agent E2
+// job calls (askFlow.mjs), and the ops-score maths.
 //
 // The route is served over Streamable HTTP by Vercel's mcp-handler at /api/mcp (the [transport]
 // segment resolves to "mcp"). Node runtime, because the tools and resources read the book Markdown
-// from disk. maxDuration is generous: ask_isvara runs a full-corpus model call.
+// from disk. maxDuration is generous: ask_isvara waits for an Agent E2 job.
 //
 // ask_isvara is the same public, AI-Gateway-capped exposure as the Ask page (authless by
 // design); the deterministic tools and resources cost nothing.

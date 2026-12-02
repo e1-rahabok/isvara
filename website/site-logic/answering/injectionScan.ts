@@ -50,7 +50,7 @@ const any = (arr: RegExp[], s: string) => arr.some((re) => re.test(s));
 
 export function scanInjection(text: string): InjectionScan {
   // Scan the TAIL, not the head. Callers join a thread with the newest turn LAST (see the chat
-  // route), and iO's own answers run 1.5-3k characters each — a head window is spent on previous
+  // route), and Agent E2's own answers run 1.5-3k characters each — a head window is spent on previous
   // assistant text and stops covering the current turn from about the third exchange, exactly when
   // a slow-boil injection matters. The window is a cost bound, so it belongs at the live end.
   const s = (text || '').slice(-4000);

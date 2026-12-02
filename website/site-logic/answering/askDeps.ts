@@ -10,31 +10,14 @@ import { makeAskLog, redisLogStore } from './askLog.mjs';
 import { LOOP_NOTICE } from './askFlow.mjs';
 import bookMap from '@/book/book-map.json';
 import { redisRaw } from '../common/redis';
-import { logQuestion, newQuestionId, type QuestionRecord } from '../telemetry/questionLog';
+import { newQuestionId } from '../telemetry/questionLog';
 
 // The real parts the Ask routes hand to askFlow.mjs (R-ASK-001 to 013). Everything outside the process is named here once.
 
 const askLog = makeAskLog(redisLogStore(redisRaw));
 
-type Rec = { id: string; ts: string; question: string; turn: number; chapter: string | null; status: string; answer?: string; model?: string; outcome?: string; tokens?: number; injection?: QuestionRecord['injection']; rating?: string };
-
-// The admin digest keeps reading its own record; the Ask log of R-ASK-009 is the one that holds the answer, the trace and the rating.
-function digestRecord(r: Rec): QuestionRecord {
-  return {
-    id: r.id, ts: r.ts, question: r.question, chapter: r.chapter, turn: r.turn,
-    status: r.status === 'answered' ? 'answered' : r.status === 'asked' ? 'asked' : 'error',
-    answerChars: r.answer?.length ?? 0, tools: [], citations: { read: false, techdocs: false },
-    model: r.model ?? 'agent-e2', finishReason: r.outcome ?? (r.status === 'asked' ? null : r.status),
-    usage: { inputTokens: null, outputTokens: r.tokens ?? null }, injection: r.injection,
-  };
-}
-
-const log = {
-  async write(rec: Rec) {
-    await askLog.write(rec);
-    if (rec.id && rec.ts && rec.question) await logQuestion(digestRecord(rec));
-  },
-};
+// The Ask log of R-ASK-009 is the only record of a question: Redis, 30 days. No question writes to the Blob store from M5 on.
+const log = askLog;
 
 /** Writes after the response is sent where the platform allows, else before it returns. */
 export async function later(work: () => Promise<unknown>) {
