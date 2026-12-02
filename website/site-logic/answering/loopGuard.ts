@@ -86,5 +86,26 @@ export function cutDegenerate(text: string): { text: string; tripped: LoopReason
   for (let i = 0; i < text.length; i += 512) {
     if (w.feed(text.slice(i, i + 512))) return { text: w.answer(), tripped: w.tripped };
   }
+  // The whole text is in hand, so the tail is judged once more: a loop shorter than the scan interval at the very end still counts.
+  if (text.length >= MIN_LEN) {
+    const tripped = detectDegeneration(text.slice(-TAIL));
+    if (tripped) return { text: dropLoop(text, tripped), tripped };
+  }
   return { text, tripped: null };
+}
+
+// The text without the loop at its end: a repeated word is kept once, and a repeated phrase is kept once.
+function dropLoop(text: string, reason: LoopReason): string {
+  if (reason === 'word-run') {
+    const m = text.match(/(\S{3,})(?:\s+\1)+\s*$/);
+    return m ? text.slice(0, m.index! + m[1].length) : text;
+  }
+  for (let p = MIN_PERIOD; p <= MAX_PERIOD; p++) {
+    const unit = text.slice(-p);
+    if (!/[a-z]/i.test(unit)) continue;
+    let end = text.length;
+    while (end - p >= 0 && text.slice(end - p, end) === unit) end -= p;
+    if ((text.length - end) / p >= CYCLES) return text.slice(0, end + p);
+  }
+  return text;
 }

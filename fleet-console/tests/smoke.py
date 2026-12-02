@@ -21,7 +21,7 @@ subprocess.run([sys.executable, str(ROOT / 'build' / 'build.py'), '--empty', '--
 # ---- Checks on the files (T-VCENTER-004b, 005b, 007b, 009b, 009c, 014a)
 src_files = [p for p in ROOT.rglob('*') if p.is_file() and not set(p.relative_to(ROOT).parts) & {'dist', 'vendor', '__pycache__'} and p.suffix in {'.js', '.html', '.css', '.py', '.md', '.sample'} and p.name != 'smoke.py']
 text = {p: p.read_text(encoding='utf-8', errors='replace') for p in src_files}
-check(not [p for p, t in text.items() if re.search(r'AskIO|Ask iO|askio', t, re.I)], 'T-VCENTER-005b: no file of fleet-console/ names AskIO or Ask iO')
+check(not [p for p, t in text.items() if re.search('ask ?' + 'io', t, re.I)], 'T-VCENTER-005b: no file of fleet-console/ names the retired assistant')
 check(not [p for p, t in text.items() if re.search(r'website/|\.\./website|site-logic', t) and p.suffix in {'.js', '.html', '.css', '.py'} and p.name != 'build.py'], 'T-VCENTER-009b: no file of fleet-console/ has a path into website/')
 check('website' not in (ROOT / 'build' / 'build.py').read_text().replace('Reads only', ''), 'T-VCENTER-009b: the build reads nothing of website/')
 built = {p: p.read_text(encoding='utf-8', errors='replace') for p in DIST.rglob('*') if p.is_file() and p.suffix in {'.js', '.html', '.css', '.md', '.sample', '.svg'} and 'xlsx.full' not in p.name}

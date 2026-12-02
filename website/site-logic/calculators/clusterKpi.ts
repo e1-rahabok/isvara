@@ -1,4 +1,4 @@
-// Cluster KPI: the data and maths behind /tools/cluster-kpi. Kept apart from the layout
+// Cluster KPI: the data and maths the health check scores clusters with. Kept apart from the layout
 // (user-interface/tools) and free of React, so the maths can be reused (an MCP tool, a test) without
 // dragging the UI along.
 //
@@ -127,7 +127,7 @@ export function computeClusterKpi(values: Record<string, number>, errPackets: nu
   return { rows, weighted, naive: Math.round(naive), kpi, kpiBand: band(kpi), overrideActive: errPackets < weighted, dragSorted };
 }
 
-/** The Ask iO hand-off both layouts send. */
+/** The Ask hand-off both layouts send. */
 export function clusterKpiSeed(m: Pick<ClusterKpiResult, 'kpi' | 'kpiBand' | 'dragSorted'>): string {
   return `My cluster KPI works out at ${m.kpi} (${m.kpiBand}); the biggest drag is ${m.dragSorted[0] ? m.dragSorted[0].label + ' at ' + m.dragSorted[0].v : 'nothing'}. Walk me through what to investigate first, per the guide's cluster performance method.`;
 }

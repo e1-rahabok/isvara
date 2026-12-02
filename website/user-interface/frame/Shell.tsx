@@ -16,7 +16,7 @@ import { STACK } from './stack';
 import { SigProvider, useSig } from './store';
 import { MONO, SANS } from './ui';
 
-/** The site chrome around every route: header, footer, palette and the Ask iO button. Rendered
+/** The site chrome around every route: header, footer, palette and the Ask button. Rendered
  *  once by app/layout.tsx, so its state persists across screens. Everything that navigates is a
  *  real link (next/link), so crawlers can follow the header and footer. */
 export function SignalShell({ children }: { children: React.ReactNode }) {
@@ -103,8 +103,8 @@ function Shell({ children }: { children: React.ReactNode }) {
   useTopOnNewPage();
   useToolUsage();
   // Not on the Ask screen (it is the composer), nor over the home hero (it has its own ask box).
-  // Not on Ask itself, nor over the assessment's and the result's own buttons or the 2am game's board.
-  const showFab = page !== 'ask' && page !== 'assess' && page !== 'result' && page !== '2am' && page !== 'fleet' && !S.palette && (page !== 'home' || S.heroOff);
+  // Not on Ask itself, nor over the 2am game's board.
+  const showFab = page !== 'ask' && page !== '2am' && page !== 'fleet' && !S.palette && (page !== 'home' || S.heroOff);
   return (
     <>
       <Header />
@@ -129,8 +129,8 @@ const Mark = ({ size }: { size: number }) => (
 // The nav. Sub-screens light their parent tab: a tool or the dial lights Tools, a chapter or the
 // guide map lights Guide, and so on. (The design called the first tab "Guide map" and pointed it at
 // the map; it is the way into the book itself, so it opens the guide, and the map is one click on.)
-const NAV: [keyof typeof PATH, string][] = [['guide', 'Guide'], ['tools', 'Tools'], ['healthCheck', 'Health check'], ['assess', 'Score'], ['2am', '2am'], ['mcp', 'MCP'], ['team', 'Team']];
-const ALIAS: Partial<Record<Page, Page>> = { score: 'tools', tool: 'tools', result: 'assess', read: 'guide', map: 'guide', fleet: 'healthCheck' };
+const NAV: [keyof typeof PATH, string][] = [['guide', 'Guide'], ['tools', 'Tools'], ['healthCheck', 'Health check'], ['2am', '2am'], ['mcp', 'MCP'], ['team', 'Team']];
+const ALIAS: Partial<Record<Page, Page>> = { tool: 'tools', read: 'guide', map: 'guide', fleet: 'healthCheck' };
 
 function Header() {
   const { S, page, set, openPalette } = useSig();
@@ -234,6 +234,14 @@ function Header() {
             How it is built
             <span style={{ fontFamily: MONO, fontSize: '12px', color: 'var(--accent)' }}>→</span>
           </Link>
+          <Link href={WHATS_NEW_HREF} className="sig-btn" style={{ display: 'flex', justifyContent: 'space-between', padding: '16px 0', border: '0', borderBottom: '1px solid rgba(var(--line-rgb),.08)', background: 'none', fontSize: '20px', fontWeight: '500', textAlign: 'left' }}>
+            What&apos;s New
+            <span style={{ fontFamily: MONO, fontSize: '12px', color: 'var(--accent)' }}>→</span>
+          </Link>
+          <Link href={MANUAL_HREF} className="sig-btn" style={{ display: 'flex', justifyContent: 'space-between', padding: '16px 0', border: '0', borderBottom: '1px solid rgba(var(--line-rgb),.08)', background: 'none', fontSize: '20px', fontWeight: '500', textAlign: 'left' }}>
+            Manual
+            <span style={{ fontFamily: MONO, fontSize: '12px', color: 'var(--accent)' }}>→</span>
+          </Link>
           <Link href={WRITE_HREF} className="sig-btn" data-write-link style={{ display: 'flex', justifyContent: 'space-between', padding: '16px 0', border: '0', borderBottom: '1px solid rgba(var(--line-rgb),.08)', background: 'none', fontSize: '20px', fontWeight: '500', textAlign: 'left' }}>
             Write to us
             <span style={{ fontFamily: MONO, fontSize: '12px', color: 'var(--accent)' }}>→</span>
@@ -252,8 +260,8 @@ function Fab() {
   const sc = useShortcutLabel();
   return (
     <button type="button" onClick={() => go('ask', true)} className="h-fab" style={{ position: 'fixed', right: 'clamp(16px,3vw,32px)', bottom: 'clamp(16px,3vw,32px)', zIndex: '40', display: 'flex', alignItems: 'center', gap: '12px', padding: '9px 16px 9px 9px', border: '1px solid color-mix(in oklch, var(--accent-fill) 55%, transparent)', borderRadius: '999px', background: 'var(--panel2)', boxShadow: '0 20px 50px -16px rgba(var(--shadow-rgb),calc(.8 * var(--shadow-k)))', fontSize: '15px', fontWeight: '500', animation: 'isv-rise .4s ease both' }}>
-      <span style={{ width: '36px', height: '36px', borderRadius: '50%', background: 'var(--accent-fill)', color: '#0e1014', display: 'grid', placeItems: 'center', fontFamily: MONO, fontSize: '12px', fontWeight: '600' }}>iO</span>
-      Ask iO
+      <span style={{ width: '36px', height: '36px', borderRadius: '50%', background: 'var(--accent-fill)', color: '#0e1014', display: 'grid', placeItems: 'center', fontFamily: MONO, fontSize: '12px', fontWeight: '600' }}>›</span>
+      Ask
       <span className="sig-hide-phone" style={{ fontFamily: MONO, fontSize: '11px', padding: '2px 6px', border: '1px solid rgba(var(--line-rgb),.16)', borderRadius: '4px', color: 'var(--mute)', whiteSpace: 'nowrap' }}>{sc('I')}</span>
     </button>
   );
@@ -263,6 +271,8 @@ function Fab() {
 const TUTORIAL_HREF = '/how-its-built';
 const CONCEPT_HREF = '/concept';
 const WRITE_HREF = '/team#write-to-us';
+const WHATS_NEW_HREF = '/whats-new';
+const MANUAL_HREF = '/manual';
 
 const FOOT: [keyof typeof PATH | `book:${string}`, string][] = [
   ['guide', 'Guide'], ['tools', 'Tools'], ['healthCheck', 'Health check'], ['2am', '2am'], ['mcp', 'MCP'], ['download', 'Download'], ['team', 'Team'],
@@ -287,6 +297,8 @@ function Footer() {
           )}
           <Link href={CONCEPT_HREF} className="sig-btn h-text-accent" style={link}>The whole concept</Link>
           <Link href={TUTORIAL_HREF} className="sig-btn h-text-accent" style={link}>How it is built</Link>
+          <Link href={WHATS_NEW_HREF} className="sig-btn h-text-accent" style={link}>What&apos;s New</Link>
+          <Link href={MANUAL_HREF} className="sig-btn h-text-accent" style={link}>Manual</Link>
           <Link href={WRITE_HREF} className="sig-btn h-text-accent" data-write-link style={link}>Write to us</Link>
           <button type="button" onClick={() => set({ stack: true })} className="h-text-accent" style={link}>Powered by</button>
         </nav>
@@ -298,7 +310,7 @@ function Footer() {
 
 const KIND: Record<string, string> = { section: 'Text', glossary: 'Term', figure: 'Figure', misreading: 'Myth', metric: 'Metric', note: 'Note' };
 type Item = { kind: string; label: string; run: () => void };
-/** One palette row: a quick match (`Item`), a full-text passage from /api/search, or "ask iO". */
+/** One palette row: a quick match (`Item`), a full-text passage from /api/search, or "ask". */
 type Row = Item & { key: string; hit?: SearchResult };
 const PAGE_NUM = new Map<string, string>(PARTS.flatMap((p) => p.pages.map((pg) => [`/read/${p.id}/${pg.slug}`, pg.num])));
 const numOf = (href: string) => PAGE_NUM.get(href.split('#')[0]);
@@ -363,7 +375,7 @@ function Palette() {
   // the full text of the guide (useFullText, below these quick matches).
   const items = useMemo<Item[]>(() => {
     const close = (fn: () => void) => () => { set({ palette: false }); fn(); };
-    const pages: [keyof typeof PATH, string][] = [['home', 'Home'], ['assess', 'Operations Score assessment'], ['healthCheck', 'Health check'], ['map', 'Guide map'], ['ask', 'Ask iO'], ['guide', 'The Guide'], ['tools', 'Tools'], ['score', 'Operations Score'], ['2am', '2am Game'], ['mcp', 'MCP server'], ['team', 'Team'], ['download', 'Download']];
+    const pages: [keyof typeof PATH, string][] = [['home', 'Home'], ['healthCheck', 'Health check'], ['map', 'Guide map'], ['ask', 'Ask'], ['guide', 'The Guide'], ['tools', 'Tools'], ['2am', '2am Game'], ['mcp', 'MCP server'], ['team', 'Team'], ['download', 'Download']];
     const all: Item[] = [
       ...pages.map(([p, label]) => ({ kind: 'Page', label, run: close(() => go(p, p === 'ask')) })),
       ...PARTS.map((p) => ({ kind: 'Guide', label: p.id === 'exec-summary' ? p.title : `${p.title} · ${p.altitude}`, run: close(() => follow(`book:${p.id}`)) })),
@@ -381,16 +393,16 @@ function Palette() {
   }, [S.q, set, go, follow, ask]);
 
   // The rows, in three runs: the quick matches above (pages, Parts, tools, questions, chapter
-  // titles), then the full-text passages, then "ask iO" with the query. With no quick match the ask
+  // titles), then the full-text passages, then "ask" with the query. With no quick match the ask
   // row leads instead, so Enter on a fresh query does what it always did (the first quick match, or
-  // ask iO) whether or not the passages have arrived yet: they only ever land below.
+  // ask) whether or not the passages have arrived yet: they only ever land below.
   const { quick, text, tail } = useMemo(() => {
     const quick: Row[] = items.map((it, i) => ({ ...it, key: `q${i}` }));
     const text: Row[] = query.length < 2 ? [] : hits.map((h, i) => ({
       kind: KIND[h.kind] ?? 'Text', label: h.title, hit: h, key: `t${i}:${h.href}`,
       run: () => { set({ palette: false }); follow(h.href); },
     }));
-    const askRow: Row[] = query ? [{ kind: 'Ask', label: `Ask iO “${query}”`, key: 'ask', run: () => { set({ palette: false }); ask(query); } }] : [];
+    const askRow: Row[] = query ? [{ kind: 'Ask', label: `Ask “${query}”`, key: 'ask', run: () => { set({ palette: false }); ask(query); } }] : [];
     return quick.length ? { quick, text, tail: askRow } : { quick: askRow, text, tail: [] as Row[] };
   }, [items, hits, query, set, follow, ask]);
   const rows = useMemo(() => [...quick, ...text, ...tail], [quick, text, tail]);

@@ -4,10 +4,11 @@ import React from 'react';
 import Link from 'next/link';
 import { INCIDENTS, type Counter, type Incident, type Opt } from '@/app/(practice)/2am/incidents';
 import { MONO } from '../frame/ui';
+import { citeHref } from '@/site-logic/practice/twoAmCites.mjs';
 
 // The 2am incident game in the Signal design, ported from the Claude Design file "Isvara 2am"
 // (the redesign of the live /2am). Same rules as the design: three incidents drawn at random per
-// load, every counter read costs a read and four minutes, iO can nudge for two reads, the bridge
+// load, every counter read costs a read and four minutes, a hint costs two reads, the bridge
 // escalates at four and six reads, and the diagnosis must come before the action. The data is the
 // live game's (app/(practice)/2am/incidents.ts, which the design's own asset was copied from), the handle is
 // shared with /2am, and a finished shift posts to the real nightly board (/api/2am/score), falling
@@ -18,27 +19,7 @@ const SERIF = 'var(--sig-serif),Georgia,serif';
 const SANS = 'var(--sig-sans),system-ui,sans-serif';
 const HANDLE_KEY = 'iops:2am:handle'; // shared with the live game
 
-// Each debrief citation names a concept; this is the chapter that covers it (checked by
-// `npm run check-links`). Unknown labels render as plain chips.
-const CITE_HREF: Record<string, string> = {
-  'Until you’ve defined good': '/read/exec-summary/what-does-good-look-like#what-does-good-look-like',
-  'Reading the storage counters': '/read/part-3/storage#storage',
-  'Disk latency and the 10 ms line': '/read/part-3/storage#storage',
-  'Sizing from measurement': '/read/part-1/capacity-management#capacity-management',
-  'CPU Ready and contention': '/read/part-3/cpu#contention-metrics',
-  'Utilisation vs usage': '/read/part-3/ms-windows#usage--utilization--time',
-  'Two realms: consumer and provider': '/read/part-1/performance-management#the-3-realms',
-  'Consumer vs provider realms': '/read/part-1/performance-management#the-3-realms',
-  'Snapshots are not backups': '/read/part-1/capacity-management#reclamation',
-  'Rules outlive reasons': '/read/part-1/configuration-management#configuration-management',
-  'Reading the network counters': '/read/part-3/network#network',
-  'Measure both ends': '/read/part-3/network#network',
-  'Averages and tails': '/read/part-3/network#network',
-  'HA and the blast radius': '/read/part-2/availability#vsphere-availability',
-  'Ballooning and reclaim': '/read/part-3/memory#memory',
-  'Contention is the only proof': '/read/part-1/performance--capacity#contention-vs-consumption',
-};
-const citeHref = (label: string) => CITE_HREF[label.replace(/^cited · /, '')];
+// Each debrief citation names a concept; site-logic/practice/twoAmCites.mjs names the section of the Book that explains it.
 
 // ---- pure helpers ------------------------------------------------------------------------------
 const toMin = (t: string) => { const p = t.split(':'); return +p[0] * 60 + +p[1]; };
@@ -223,7 +204,7 @@ export class TwoAm extends React.Component<Record<string, never>, State> {
     const s = this.state;
     if (s.done || s.nudgeUsed) return;
     const reads = s.reads + 2, fr = this.escFor(s.reads, reads, true);
-    this.setState({ nudgeUsed: true, nudged: true, reads, escal: s.escal.concat(fr), nudgeText: 'iO: ' + this.inc().hint });
+    this.setState({ nudgeUsed: true, nudged: true, reads, escal: s.escal.concat(fr), nudgeText: 'Hint: ' + this.inc().hint });
     if (fr.length) this.sfx('esc');
   };
   pickDx(k: number) {
@@ -550,15 +531,15 @@ export class TwoAm extends React.Component<Record<string, never>, State> {
               </div>
             </div>
             <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '10px 16px', padding: '14px 18px', border: '1px solid rgba(var(--line-rgb),.1)', borderRadius: '12px', background: 'var(--panel)' }}>
-              <span style={{ width: '28px', height: '28px', flex: 'none', borderRadius: '6px', background: 'var(--accent-fill)', color: '#0e1014', display: 'grid', placeItems: 'center', fontFamily: MONO, fontSize: '10.5px', fontWeight: 600 }}>iO</span>
+              <span style={{ width: '28px', height: '28px', flex: 'none', borderRadius: '6px', background: 'var(--accent-fill)', color: '#0e1014', display: 'grid', placeItems: 'center', fontFamily: MONO, fontSize: '10.5px', fontWeight: 600 }}>?</span>
               {!S.nudgeUsed && !S.done && (
                 <>
-                  <span style={{ flex: '1 1 200px', fontSize: '14px', color: 'var(--mute)' }}>Stuck? iO can point you, for the price of two reads.</span>
-                  <button type="button" onClick={this.nudge} className="h-tint10" style={{ padding: '8px 14px', border: '1px solid color-mix(in oklch,var(--accent-fill) 50%,transparent)', borderRadius: '8px', background: 'none', fontSize: '13.5px', fontWeight: 500, color: 'var(--accent)', whiteSpace: 'nowrap' }}>Ask iO for a nudge · +2 reads</button>
+                  <span style={{ flex: '1 1 200px', fontSize: '14px', color: 'var(--mute)' }}>Stuck? A hint costs two reads.</span>
+                  <button type="button" onClick={this.nudge} className="h-tint10" style={{ padding: '8px 14px', border: '1px solid color-mix(in oklch,var(--accent-fill) 50%,transparent)', borderRadius: '8px', background: 'none', fontSize: '13.5px', fontWeight: 500, color: 'var(--accent)', whiteSpace: 'nowrap' }}>Ask for a nudge · +2 reads</button>
                 </>
               )}
               {S.nudgeText && <span style={{ flex: '1 1 200px', fontFamily: SERIF, fontStyle: 'italic', fontSize: '16px', lineHeight: 1.5, color: 'var(--ink3)' }}>{S.nudgeText}</span>}
-              {S.done && !S.nudgeText && <span style={{ flex: 1, fontSize: '14px', color: 'var(--dim)' }}>iO is listening. Commit when you’re sure.</span>}
+              {S.done && !S.nudgeText && <span style={{ flex: 1, fontSize: '14px', color: 'var(--dim)' }}>Commit when you’re sure.</span>}
             </div>
           </section>
 
@@ -634,7 +615,7 @@ export class TwoAm extends React.Component<Record<string, never>, State> {
                   </div>
                   {S.showPar && <div style={{ marginTop: '14px', padding: '10px 14px', borderRadius: '8px', background: 'rgba(var(--line-rgb),.05)', fontFamily: MONO, fontSize: '12.5px', color: 'var(--ink3)', animation: 's2-rise .35s ease both' }}>par {I.par} · {I.parline}</div>}
                   <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', marginTop: '18px' }}>
-                    <button type="button" onClick={this.race} className="h-accent" style={{ padding: '11px 16px', border: '1px solid rgba(var(--line-rgb),.2)', borderRadius: '9px', background: 'none', fontSize: '14px', fontWeight: 500, whiteSpace: 'nowrap' }}>Race iO</button>
+                    <button type="button" onClick={this.race} className="h-accent" style={{ padding: '11px 16px', border: '1px solid rgba(var(--line-rgb),.2)', borderRadius: '9px', background: 'none', fontSize: '14px', fontWeight: 500, whiteSpace: 'nowrap' }}>Watch a replay</button>
                     <button type="button" onClick={() => { this.setState({ debriefShown: true }); this.later(() => this.scrollTo(this.debriefRef.current), 60); }} className="h-accent" style={{ padding: '11px 16px', border: '1px solid rgba(var(--line-rgb),.2)', borderRadius: '9px', background: 'none', fontSize: '14px', fontWeight: 500, whiteSpace: 'nowrap' }}>Debrief</button>
                     <button type="button" onClick={() => this.copy(this.shareText)} className="h-soft12" style={{ padding: '11px 16px', border: 0, borderRadius: '9px', background: 'rgba(var(--line-rgb),.07)', fontSize: '14px', fontWeight: 500, whiteSpace: 'nowrap' }}>Copy result</button>
                     <button type="button" onClick={this.next} className="h-fill" style={{ padding: '11px 18px', border: 0, borderRadius: '9px', background: 'var(--accent-fill)', color: '#0e1014', fontSize: '14px', fontWeight: 600, whiteSpace: 'nowrap' }}>{S.idx < 2 ? 'Next incident →' : 'Shift report →'}</button>
@@ -646,7 +627,7 @@ export class TwoAm extends React.Component<Record<string, never>, State> {
             {S.ioShown && (
               <div style={{ padding: '20px 22px', border: '1px solid rgba(var(--line-rgb),.12)', borderRadius: '14px', background: '#0b0d10', color: '#dfe3dc', fontFamily: MONO, fontSize: '13.5px', lineHeight: 1.7, animation: 's2-rise .35s ease both' }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '10px', fontSize: '11px', color: '#7d828a' }}>
-                  <span>iO · same board, same counters</span>
+                  <span>Replay · same board, same counters</span>
                   <span>{S.ioTyping ? 'replaying…' : 'done in ' + I.par + ' reads'}</span>
                 </div>
                 {S.ioLines.map((l, i) =>
@@ -674,7 +655,7 @@ export class TwoAm extends React.Component<Record<string, never>, State> {
                   {deb.cites.map((c) => {
                     const href = citeHref(c);
                     const chip: React.CSSProperties = { padding: '6px 12px', border: '1px solid rgba(var(--line-rgb),.16)', borderRadius: '999px', fontFamily: MONO, fontSize: '11.5px', color: 'var(--ink3)', whiteSpace: 'nowrap' };
-                    return href ? <Link key={c} href={href} className="h-accent" style={chip}>{c} →</Link> : <span key={c} style={chip}>{c}</span>;
+                    return href ? <Link key={c} href={href} data-cite className="h-accent" style={chip}>{c} →</Link> : <span key={c} style={chip}>{c}</span>;
                   })}
                 </div>
               </article>

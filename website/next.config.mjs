@@ -8,6 +8,9 @@ const learnBuilt = ['app', ...readdirSync('app').filter((d) => /^\(.*\)$/.test(d
 );
 const bookMoves = JSON.parse(readFileSync('book/book-moves.json', 'utf8'));
 
+// The page tests turn BotID's browser script off (it cannot load outside Vercel); a build on Vercel never may.
+if (process.env.NEXT_PUBLIC_BOTID_OFF === '1' && process.env.VERCEL) throw new Error('NEXT_PUBLIC_BOTID_OFF is for the page tests and must not be set on Vercel.');
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   // Ship the books' Markdown with the chat function (it reads book/** at runtime).
@@ -16,10 +19,9 @@ const nextConfig = {
   // bundle). Works in local dev as-is; in production the PDFs live in Vercel Blob under downloads/.
   outputFileTracingIncludes: {
     // These functions read the book Markdown from book/** at runtime.
-    '/api/chat': ['./book/**/*'],
     '/api/search': ['./book/**/*'],
     '/api/download/capacity-planning-stage': ['./book/notes/*.xlsx'],
-    '/api/[transport]': ['./book/**/*'], // the MCP server (ask_isvara + book resources)
+    '/api/[transport]': ['./book/**/*', '../spec/site-map.md'], // the MCP server (ask_isvara, book resources, the site map tool)
   },
   // The Signal redesign was previewed under /prototype before it became the site. Links shared
   // from that preview land on the same screen at its real URL.
@@ -41,6 +43,10 @@ const nextConfig = {
       // The health check was at /estate (R-REPO-010). A browser keeps the #live= fragment of an
       // MCP link across the redirect, so links that health_check handed out still open their report.
       { source: '/estate', destination: '/health-check', permanent: true },
+      // The tools that left (R-TOOL-001): each old address leads to the tools page.
+      ...['ops-score', 'cost-calculator', 'sla-builder', 'cluster-kpi', 'maturity'].map((slug) => ({ source: `/tools/${slug}`, destination: '/tools', permanent: true })),
+      { source: '/assess', destination: '/tools', permanent: true },
+      { source: '/result', destination: '/tools', permanent: true },
     ];
   },
   async headers() {
