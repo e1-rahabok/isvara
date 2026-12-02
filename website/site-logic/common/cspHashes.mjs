@@ -7,8 +7,8 @@ export function hashOf(text) {
 }
 
 // A script that the browser runs: one with no src, and not a data block (type application/ld+json, application/json).
-const INLINE_SCRIPT = /<script((?:\s[^>]*)?)>([\s\S]*?)<\/script>/gi;
-const INLINE_STYLE = /<style((?:\s[^>]*)?)>([\s\S]*?)<\/style>/gi;
+const INLINE_SCRIPT = /<script((?:\s[^>]*)?)>([\s\S]*?)<\/script[^>]*>/gi;
+const INLINE_STYLE = /<style((?:\s[^>]*)?)>([\s\S]*?)<\/style[^>]*>/gi;
 
 /** The hashes of the inline scripts of a page, each once. */
 export function scriptHashes(html) {
@@ -33,8 +33,8 @@ export function styleHashes(html) {
 // Next streams a page's data into the page as one inline script for each chunk: a long page holds hundreds of
 // them in a row, and a policy that names the hash of each would not fit in a response header. Each run of
 // adjacent scripts of that kind is joined into one script, which runs the same statements in the same order.
-const FLIGHT_RUN = /(?:<script>\(?self\.__next_f(?:[^<]|<(?!\/script>))*<\/script>){2,}/gi;
-const FLIGHT_ONE = /<script>((?:[^<]|<(?!\/script>))*)<\/script>/gi;
+const FLIGHT_RUN = /(?:<script>\(?self\.__next_f(?:[^<]|<(?!\/script[\s/>]))*<\/script[^>]*>){2,}/gi;
+const FLIGHT_ONE = /<script>((?:[^<]|<(?!\/script[\s/>]))*)<\/script[^>]*>/gi;
 
 export function mergeFlightScripts(html) {
   return html.replace(FLIGHT_RUN, (run) => `<script>${[...run.matchAll(FLIGHT_ONE)].map((m) => m[1]).join(';')}</script>`);

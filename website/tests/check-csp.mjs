@@ -69,6 +69,9 @@ function selftest() {
   want('enforcing wants DENY', run(swap((h) => { h.set('content-security-policy', h.get('content-security-policy-report-only')); h.delete('content-security-policy-report-only') }), { enforcing: true }), 'x-frame-options')
   want('both policy headers', run(swap((h) => h.set('content-security-policy', "frame-ancestors 'self'"))), 'both policy headers')
   want('a header of 8 KB', run(swap((h) => h.set('content-security-policy-report-only', h.get('content-security-policy-report-only') + ' ' + "'sha256-A'".repeat(900)))), 'under 8 KB')
+  // An end tag the browser accepts with a space or a slash before the closing bracket still ends the script (CodeQL: bad HTML filtering regexp).
+  const odd = '<script>a()</script ><SCRIPT>b()</SCRIPT\n><style>.a{}</style ><script>c()</script foo>'
+  if (scriptHashes(odd).length !== 3 || styleHashes(odd).length !== 1) fails.push(`fixture "end tags with a space": ${scriptHashes(odd).length} scripts, ${styleHashes(odd).length} styles`)
   // The data scripts of a long page are joined into one, with the same statements in the same order; other scripts are left alone.
   const flight = '<script src="/a.js" async=""></script><script>(self.__next_f=self.__next_f||[]).push([0])</script><script>self.__next_f.push([1,"a<b"])</script><script>self.__next_f.push([1,"c"])</script><script id="x">other()</script><script>self.__next_f.push([1,"d"])</script>'
   const joined = mergeFlightScripts(flight)
