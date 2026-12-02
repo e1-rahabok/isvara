@@ -5,7 +5,7 @@ import { band, type Band } from '@/site-logic/calculators/opsScore';
 import { DEFAULT_PRESET, DIM_LABEL, PRESETS, READS, SIGNALS, TECHDOCS, TECHDOCS_NOTE, WEIGHT, clusterKpiSeed, computeClusterKpi, type ClusterKpiRow, type Signal } from '@/site-logic/calculators/clusterKpi';
 import { MONO } from '../frame/ui';
 import { ScoreGauge } from '../screens/Assess';
-import { Actions, AskIoButton, Cites, Columns, Docs, Instrument, Kicker, Note, OutRow, Panel, Stack, StatGrid, TONE, ToolScreen, type Tone } from './kit';
+import { Actions, AskButton, Cites, Columns, Docs, Instrument, Kicker, Note, OutRow, Panel, Stack, StatGrid, TONE, ToolScreen, type Tone } from './kit';
 
 // Tool 04 in the Signal design. Same engine as /tools/cluster-kpi (site-logic/calculators/clusterKpi): each
 // signal's four-band score, progressively weighted (green x1, yellow x2, orange x4, red x8) and
@@ -291,7 +291,7 @@ export default function ClusterKpi() {
               )}
               <div style={{ marginTop: '18px' }}>
                 <Actions>
-                  <AskIoButton primary seed={clusterKpiSeed(m)} label="Ask iO about this cluster" />
+                  <AskButton primary seed={clusterKpiSeed(m)} label="Ask about this cluster" />
                 </Actions>
               </div>
             </Panel>

@@ -83,7 +83,7 @@ input[type=number]::-webkit-outer-spin-button,input[type=number]::-webkit-inner-
 
 /* Responsive (mirrors the design's breakpoints) */
 /* Collapse the desktop nav (and the visits pill) to the hamburger before the header row runs
-   out of room — the full seven-item nav + Ask iO + theme toggle + visits pill need ~1050px. */
+   out of room — the full seven-item nav + Ask + theme toggle + visits pill need ~1050px. */
 @media (max-width:1100px){
   [data-navlinks]{display:none!important}
   [data-mobileonly]{display:inline-flex!important}
