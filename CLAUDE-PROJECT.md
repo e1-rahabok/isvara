@@ -619,7 +619,7 @@ there was no `rehype-raw`.
   **exact** techdocs.broadcom.com page URL from the tool's results (rule 2), never the bare homepage;
   `computeOpsScore` is confined to real measured values (rule 6).
 - Answers are written in **British English** (no em dashes / double hyphens).
-- **Not an official assessment.** Health checks and scores say "Isvara's reading of the guide, not an
+- **Not an official assessment.** Health checks and scores say "Isvara's reading of the guide. It is no
   official Broadcom or VMware assessment." (`NOT_OFFICIAL` in `website/site-logic/common/notOfficial.ts`; the product
   owner's request), and **only those**: not iO's answers or the tools that do not score. On screen
   through `NotOfficial` (`website/user-interface/frame/ui.tsx`): the health check, the dial, the self-assessment and its

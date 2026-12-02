@@ -311,11 +311,11 @@ Milestone: M6.
 
 - Given a score, a health check or a kept tool that grades an estate, on screen
 - When it is shown, downloaded as a workbook, a CSV or a PDF, or returned by the MCP tool `health_check`
-- Then it holds the line "Isvara's reading of the guide, not an official Broadcom or VMware assessment", from the one source `website/site-logic/common/notOfficial.ts`
+- Then it holds the line "Isvara's reading of the guide. It is no official Broadcom or VMware assessment.", from the one source `website/site-logic/common/notOfficial.ts`
 - And no page, structured data or answer calls the guide Broadcom's
 
 Test scenarios:
-- T-SITE-018a (anywhere, page test and unit test of the MCP answer, to write): the health check's page, its three downloads and the MCP answer hold the line; a search of the built pages for "the Broadcom guide" finds none.
+- T-SITE-018a (anywhere, page test and unit test of the MCP answer, to write): the health check's page, its three downloads and the MCP answer hold the line word for word; a search of the built pages, the downloads and the MCP answer for "reading of the guide, not an official" finds none, and a search of the built pages for "the Broadcom guide" finds none.
 
 ### R-SITE-019 An unknown address shows a page that leads home
 
