@@ -144,7 +144,8 @@ Milestone: M6.
 - Given each kept tool of the tools index (R-TOOL-002 to R-TOOL-005)
 - When a result is shown
 - Then the tool offers "Copy as Markdown" where it does today, a print report through the browser's print dialog, and "Ask about this result", which opens Ask with the result named
-- And the print report and the Markdown carry the line of R-SITE-018 where the tool grades
+- And the print report and the Markdown carry the line of R-SITE-018 where the tool shows a score, a band or a verdict, which includes the failover capacity
 
 Test scenarios:
-- T-TOOL-009a (anywhere, page test, to write): for each kept tool, the three actions exist and the copied Markdown holds the result's numbers; the print report holds the tool's title and the Book section it cites.
+- T-TOOL-009a (anywhere, automated by `npm run test:rvtools` and its tool-export checks, which call the tools' functions): for each kept tool, the Markdown holds the result's numbers, and the print report holds the tool's title, the Book section it cites and, where the tool shows a verdict, the line of R-SITE-018.
+- T-TOOL-009b (anywhere, page test, to write): for each kept tool, the three actions exist on the page; "Copy as Markdown" puts the result's numbers on the clipboard; the print action opens the print report; "Ask about this result" opens Ask. The page test is owed before M6 goes to review; the tool builds do not wait for it.
