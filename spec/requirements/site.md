@@ -77,7 +77,7 @@ Source: answer to Q-WS-55 (the weekly Word refresh continues, as a download); Q-
 - Then the downloads and the complete pack are refreshed, as today, and the book is not converted into Markdown pages
 - And a list of the places where the changed book disagrees with Agent E2's knowledge is opened as an issue for the author
 - And each download keeps the address it has today (`/api/download/<name>`, and the complete pack's) with its "last updated" date, and each served download is counted in the store (CAP-11)
-- And one more download, the zip of every Microsoft Office file the site offers, sits beside the others and is specified in [R-DEPLOY-007](deployment.md#r-deploy-007-one-zip-holds-every-microsoft-office-file-the-site-offers); it is read from `downloads/` by both sites
+- And after release 1.0, one more download, the zip of every Microsoft Office file the site offers, sits beside the others and is specified in [R-DEPLOY-007](deployment.md#r-deploy-007-one-zip-holds-every-microsoft-office-file-the-site-offers); it is read from `downloads/` by both sites
 
 Test scenarios:
 - T-SITE-005a (anywhere, automated by a dry run of the workflow, to write): with one changed book, the pack step runs, the conversion step does not, and the disagreement step writes its list.
@@ -311,11 +311,11 @@ Milestone: M6.
 
 - Given a score, a health check or a kept tool that grades an estate, on screen
 - When it is shown, downloaded as a workbook, a CSV or a PDF, or returned by the MCP tool `health_check`
-- Then it holds the line "Isvara's reading of the guide, not an official Broadcom or VMware assessment", from the one source `website/site-logic/common/notOfficial.ts`
+- Then it holds the line "Isvara's reading of the guide. It is no official Broadcom or VMware assessment.", from the one source `website/site-logic/common/notOfficial.ts`
 - And no page, structured data or answer calls the guide Broadcom's
 
 Test scenarios:
-- T-SITE-018a (anywhere, page test and unit test of the MCP answer, to write): the health check's page, its three downloads and the MCP answer hold the line; a search of the built pages for "the Broadcom guide" finds none.
+- T-SITE-018a (anywhere, page test and unit test of the MCP answer, to write): the health check's page, its three downloads and the MCP answer hold the line word for word; a search of the built pages, the downloads and the MCP answer for "reading of the guide, not an official" finds none, and a search of the built pages for "the Broadcom guide" finds none.
 
 ### R-SITE-019 An unknown address shows a page that leads home
 

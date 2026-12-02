@@ -101,6 +101,8 @@ jobs:
         run: |
           npm run test:protection
           npm run check:bot-check
+      - name: The health address reports Ask open or closed and the kill switch, with no model call (R-WS-028, T-WS-028b)
+        run: npm run test:health
       - name: The script policy's report route logs the directive and the blocked address only; the checks catch a weak policy (R-PROTECT-009, T-PROTECT-009e)
         run: |
           npm run test:csp-report
