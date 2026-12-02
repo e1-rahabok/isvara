@@ -64,7 +64,7 @@ const CODE_CLOSE = '\u0002'
 function textOf(html, { block = true, marks = null } = {}) {
   let out = ''
   let hidden = null
-  // The Book's own text shown inside another page is marked data-source="book" or data-source="author": it is the author's text and is not read (CONSTRAINT-11).
+  // The Book's own text shown inside another page is marked data-source="book", "author" or "knowledge": it is the author's text and is not read (CONSTRAINT-11).
   let book = null
   let code = 0
   let i = 0
@@ -83,7 +83,7 @@ function textOf(html, { block = true, marks = null } = {}) {
       }
     } else if (m) {
       const name = m[2].toLowerCase()
-      const mark = !m[1] && !hidden ? /\sdata-source=["']?(book|author)["']?(?=[\s>/])/.exec(html.slice(lt, gt + 1)) : null
+      const mark = !m[1] && !hidden ? /\sdata-source=["']?(book|author|knowledge)["']?(?=[\s>/])/.exec(html.slice(lt, gt + 1)) : null
       if (mark) book = { name, depth: 1, kind: mark[1], from: gt + 1 }
       else if (hidden) { if (m[1] && name === hidden) hidden = null }
       else if (block && (name === 'code' || name === 'pre')) { if (m[1]) { if (code > 0 && --code === 0) out += CODE_CLOSE } else if (code++ === 0) out += CODE_OPEN }
@@ -163,14 +163,30 @@ export function checkLines(lines, lists) {
 }
 
 /** Everything the check reads of one HTML page. */
-export function checkHtml(html, lists, authorTexts = []) {
+/** The letters and digits of a text in lower case: what a Markdown file and its rendered page share. */
+export const alnum = (t) => t.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '')
+
+/** The text a knowledge file shows on its page: its title, its headings (not "Intro") and its sections, links as their words. */
+export function knowledgeText(record) {
+  const md = (t) => (t ?? '').replace(/^\s*(```|~~~)[^\n]*$/gm, ' ').replace(/!\[[^\]]*\]\([^)]*\)/g, ' ').replace(/\[([^\]]*)\]\([^)]*\)/g, '$1')
+  return [record.title, ...(record.sections ?? []).flatMap((s) => [s.heading && s.heading !== 'Intro' ? s.heading : '', md(s.text)])].join(' ')
+}
+
+export function checkHtml(html, lists, authorTexts = [], knowledgeTexts = []) {
   const marks = []
   const lines = visibleText(html, marks)
   const problems = checkLines(lines, lists)
   // An author mark is honoured only for text that is one of the author's own strings (or the start of one, as the game types its text).
   const norm = (t) => decode(textOf(t, { block: false })).replace(/\s+/g, ' ').trim()
   const known = authorTexts.map(norm)
+  // A knowledge mark is honoured only for the text of a file of the pinned export (R-WS-039).
+  const files = knowledgeTexts.map(alnum)
   for (const mk of marks) {
+    if (mk.kind === 'knowledge') {
+      const k = alnum(norm(mk.text))
+      if (!k || !files.includes(k)) problems.push({ line: 0, rule: 'a data-source="knowledge" mark on text that is not the text of a knowledge file of the export', text: norm(mk.text).slice(0, 120) })
+      continue
+    }
     if (mk.kind !== 'author') continue
     const t = norm(mk.text)
     if (t && !known.some((a) => a.startsWith(t))) problems.push({ line: 0, rule: 'a data-source="author" mark on text that is not one of the author\'s own strings', text: t.slice(0, 120) })

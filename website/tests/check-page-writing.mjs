@@ -11,7 +11,8 @@ import path from 'node:path'
 import { tmpdir } from 'node:os'
 import { pathToFileURL } from 'node:url'
 import { createRequire } from 'node:module'
-import { authorStrings, checkHtml, checkIncidents, checkSvg, parseLists, withoutScripts } from '../site-logic/writing/pageWriting.mjs'
+import { authorStrings, checkHtml, knowledgeText, checkIncidents, checkSvg, parseLists, withoutScripts } from '../site-logic/writing/pageWriting.mjs'
+import { field, readExport } from '../scripts/lib/export-reader.mjs'
 
 const clone = process.argv.slice(2).find((a) => !a.startsWith('--')) ?? process.env.WORKSPACE_DIR ?? path.resolve('..', '..', 'private-cloud-workspace')
 const listFile = path.join(clone, 'writing', 'flagged-phrases.yaml')
@@ -71,6 +72,14 @@ expect(checkHtml(page('<h1 data-source="author">Every counter you open costs a r
 expect(checkHtml(page('<p data-source="author">Every counter you open costs a read, and we leverage it.</p>'), lists, own).some((p) => /author's own/.test(p.rule)), 'a builder sentence carrying the author mark must fail')
 expect(checkHtml(page('<p data-source="author">Every counter you open costs a read.</p><p>See R-WS-006.</p>'), lists, own).some((p) => /internal ID/.test(p.rule)), 'R-WS-006 in a sibling of an author block must fail')
 expect(checkIncidents([{ no: 97, h1: 'A title, not a sentence', body: 'The story, not the fix.', counters: [{ l: 'a, not b', v: 'x', n: 'y' }], debrief: '<p>Plain.</p>' }], lists).length === 0, 'the author fields of an incident are not read')
+// T-WS-039g: the text of a knowledge file is skipped only inside the mark and only when it is the file's text.
+const rec = { id: 'x/y', title: 'A file', sections: [{ heading: 'Intro', text: 'Set at the pool, not the VM. See [the Book](/read/a#b).' }] }
+const kt = [knowledgeText(rec)]
+const kpage = (inner) => page(`<main><p data-knowledge-note>Agent E2 reads this file.</p>${inner}</main>`)
+expect(checkHtml(kpage('<div data-source="knowledge"><h1>A file</h1><section><p>Set at the pool, not the VM. See <a href="/read/a#b">the Book</a>.</p></section></div>'), lists, [], kt).length === 0, 'a knowledge file text with "X, not Y" inside the mark must pass')
+expect(checkHtml(kpage('<h1>A file</h1><section><p>Set at the pool, not the VM.</p></section>'), lists, [], kt).length > 0, 'the same text outside the mark must fail')
+expect(checkHtml(kpage('<div data-source="knowledge"><h1>A file</h1><p>Set at the pool, not the VM. We leverage it.</p></div>'), lists, [], kt).some((p) => /knowledge file/.test(p.rule)), 'a marked element with other text must fail')
+expect(checkHtml(page('<p data-knowledge-note>See R-WS-006.</p><div data-source="knowledge"><h1>A file</h1><p>Set at the pool, not the VM. See the Book.</p></div>'), lists, [], kt).some((p) => /internal ID/.test(p.rule)), 'a planted R-WS-006 in the note beside the mark must fail')
 // T-WS-039f: the forms "X and not Y" and "X rather than Y".
 expect(checkHtml(page('<p>Think of a TV and not a monitor.</p>'), lists).some((p) => /X and not Y/.test(p.rule)), 'X and not Y must fail')
 expect(checkHtml(page('<p>Fix the cause rather than the symptom.</p>'), lists).some((p) => /rather than/.test(p.rule)), 'X rather than Y must fail')
@@ -102,6 +111,7 @@ console.log(`read ${svgs.length} drawings under public/`)
 
 // T-WS-039e: the incident texts of the 2am game, read from their source data.
 let authorTexts = []
+const knowledgeTexts = readExport().records.map((r) => knowledgeText({ title: field(r, 'title'), sections: field(r, 'sections') }))
 {
   const dir = mkdtempSync(path.join(tmpdir(), 'incidents-'))
   const ts = createRequire(import.meta.url)('typescript')
@@ -130,7 +140,7 @@ if (base) {
     const res = await fetch(new URL(p, base), { redirect: 'follow' })
     if (!res.ok || !(res.headers.get('content-type') ?? '').includes('text/html')) { if (res.status !== 404) console.log(`skipped ${p}: ${res.status}`); continue }
     const html = await res.text()
-    report(p, checkHtml(html, lists, authorTexts))
+    report(p, checkHtml(html, lists, authorTexts, knowledgeTexts))
     for (const m of html.matchAll(/<a\b[^>]*\shref="([^"#?]*)/g)) {
       if (m[1].startsWith('/') && !m[1].startsWith('//')) queue.push(m[1])
     }

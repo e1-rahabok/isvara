@@ -39,7 +39,7 @@ export default async function Page({ params }: { params: Promise<{ id: string[] 
         {v.note} <Link href="/learn" className="h-text-accent">Open the Book</Link>
       </p>
       <div style={{ fontFamily: MONO, fontSize: '12px', color: 'var(--mute)' }}>{v.id}</div>
-      <div className="sig-site prose sig-prose">
+      <div className="sig-site prose sig-prose" data-source="knowledge">
         <h1>{v.title}</h1>
         {v.sections.map((s: { heading: string; text: string }, i: number) => (
           <section key={i}>
