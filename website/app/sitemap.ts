@@ -4,7 +4,7 @@ import { chapters } from '@/site-logic/tutorial/load';
 import { pagesForBook } from '@/site-logic/book-reading/chapterIndex';
 import { noteEntries } from '@/site-logic/book-reading/notesData';
 import { diagramAddresses } from '@/site-logic/infographics/diagramData';
-import { entries as whatsNewEntries } from '@/site-logic/whats-new/whatsNew';
+import { entries as whatsNewEntries } from '@/site-logic/weekly-changes/whatsNew';
 import { learnAddresses } from '@/site-logic/book-reading/learnModels';
 
 const SITE_URL = 'https://isvara.io';

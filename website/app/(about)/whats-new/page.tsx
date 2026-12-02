@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { OG_IMAGE } from '@/site-logic/common/seo';
-import { entries } from '@/site-logic/whats-new/whatsNew';
+import { entries } from '@/site-logic/weekly-changes/whatsNew';
 import { SitePage } from '@/user-interface/screens/SitePage';
 import { WhatsNewWeek } from '@/user-interface/screens/WhatsNewWeek';
 

@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { OG_IMAGE } from '@/site-logic/common/seo';
-import { entries, entryOf } from '@/site-logic/whats-new/whatsNew';
+import { entries, entryOf } from '@/site-logic/weekly-changes/whatsNew';
 import { SitePage } from '@/user-interface/screens/SitePage';
 import { WhatsNewWeek } from '@/user-interface/screens/WhatsNewWeek';
 

@@ -1,8 +1,8 @@
-import raw from './whats-new.json';
+import raw from './changes.json';
 import { isWeek, newestChanges, sortEntries } from './entries.mjs';
 
 // What's New (R-SITE-003): one entry for each week, newest first. The weekly workflow adds a draft entry to
-// whats-new.json in its pull request; the author reviews and posts. A week's address, /whats-new/<year>-w<week>,
+// changes.json in its pull request; the author reviews and posts. A week's address, /whats-new/<year>-w<week>,
 // is never reused.
 
 export type ChangeKind = 'added' | 'changed' | 'corrected' | 'site';

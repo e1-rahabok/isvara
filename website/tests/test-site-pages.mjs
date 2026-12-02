@@ -5,7 +5,7 @@
 // a page that resolves, a correction is marked, and the footer holds What's New and the manual. The manual names both ways
 // to deploy and the private copy, and each install link points to a repository's README or installation guide on GitHub.
 import { readFileSync } from 'node:fs'
-import { newestChanges, sortEntries } from '../site-logic/whats-new/entries.mjs'
+import { newestChanges, sortEntries } from '../site-logic/weekly-changes/entries.mjs'
 
 const base = process.env.BASE_URL
 const problems = []
@@ -25,7 +25,7 @@ expect(newestChanges(fixture, '2027-01-01', 3).length === 0, 'a visit after ever
 // A fixture that would fail if the order were taken from the file and not from the week: the list is given oldest first.
 expect(sortEntries([...fixture].reverse())[0].week === '2026-w50', 'the order comes from the week, not from the file')
 
-const real = JSON.parse(readFileSync(new URL('../site-logic/whats-new/whats-new.json', import.meta.url), 'utf8'))
+const real = JSON.parse(readFileSync(new URL('../site-logic/weekly-changes/changes.json', import.meta.url), 'utf8'))
 for (const e of real) {
   expect(/^\d{4}-w\d{2}$/.test(e.week) && e.from <= e.to, `${e.week}: a week and a span of days that run forward`)
   expect(e.changes.length > 0 && e.changes.every((c) => ['added', 'changed', 'corrected', 'site'].includes(c.kind) && c.title && c.text && c.href.startsWith('/')), `${e.week}: each change has a kind, a title, a text and a site address`)
