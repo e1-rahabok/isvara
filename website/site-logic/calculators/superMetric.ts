@@ -65,7 +65,7 @@ export const PRESETS: Preset[] = [
   { name: 'Worst VM memory usage', note: 'max across VMs, key named in the memory usage file', pattern: 'worst', obj: 'VirtualMachine', key: 'mem|usage_average', depth: 3, thr: 0 },
   { name: 'Worst VM peak vCPU queue', note: 'max across VMs, guest run queue', pattern: 'worst', obj: 'VirtualMachine', key: 'guest|20_sec_peak_cpu_queue', depth: 3, thr: 0 },
   { name: 'Total VM memory demand', note: 'sum across VMs, the capacity reading of a VM', pattern: 'sum', obj: 'VirtualMachine', key: 'mem|vmMemoryDemand', depth: 3, thr: 0 },
-  { name: 'Average VM memory usage', note: 'average across VMs: a trend, not a KPI breadth', pattern: 'average', obj: 'VirtualMachine', key: 'mem|usage_average', depth: 3, thr: 0 },
+  { name: 'Average VM memory usage', note: 'average across VMs, which shows a trend and is no measure of breadth', pattern: 'average', obj: 'VirtualMachine', key: 'mem|usage_average', depth: 3, thr: 0 },
 ];
 
 /** The inventory ladder the depth hint draws: Group to VM is depth 3. */
