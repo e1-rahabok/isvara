@@ -6,7 +6,8 @@ name: Refresh book content
 # The conversion of the Word books runs in agent-e2 (refresh-books.yml there); this workflow never reads the media store's Word files.
 #
 # Requirements (repo settings):
-#   - agent-e2 and private-cloud-workspace are public, so the checkouts below need no token\n#   - Secret  BLOB_READ_WRITE_TOKEN          (Vercel Blob read-write token, for the downloads archives only)
+#   - agent-e2 and private-cloud-workspace are public, so the checkouts below need no token
+#   - Secret  BLOB_READ_WRITE_TOKEN          (Vercel Blob read-write token, for the downloads archives only)
 #   - Variable NEXT_PUBLIC_BOOK_MEDIA_BASE   (optional; the store base URL)
 
 on:
