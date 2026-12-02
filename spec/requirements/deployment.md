@@ -95,7 +95,7 @@ Source: the author, 2026-11-30 (asked why he must supply the PDF files: the buil
 - When the Book of the parallel site is built
 - Then the files are converted in this repository, from that copy, and the converted text is committed to this repository with the files' fingerprints
 - And there is one store, the live Blob store, and no book store of the parallel site's own
-- And the five Word files, the five PDF files, the guide-only and complete archives and the Office zip of the new edition are written at their names under `downloads/<name>`, replacing the file there, with no backup copy (the author's choice, 2026-12-01); a name that does not exist yet is written new, the Office zip (R-DEPLOY-007) among them; and the figures go under `next/book-media/<book>/<file>`, never under a key that exists
+- And the five Word files, the five PDF files, the guide-only and complete archives of the new edition, and after release 1.0 the Office zip (R-DEPLOY-007), are written at their names under `downloads/<name>`, replacing the file there, with no backup copy (the author's choice, 2026-12-01); a name that does not exist yet is written new, the Office zip (R-DEPLOY-007) among them; and the figures go under `next/book-media/<book>/<file>`, never under a key that exists
 - And the files the edition does not change (the diagrams, the sample reports, the two workbooks) stay where they are, under `downloads/`
 - And the site reads one variable, `BOOK_EDITION_PREFIX`, for the figures alone: unset on the live project until the switch-over, `next` on `isvara-next`; the figures are read at `<prefix>/book-media/...`, and every download, the Word, PDF and archive files included, at `downloads/...` by both sites
 - And no code of the live site lists, reads or deletes under `next/`, and the upload script writes only the named Word, PDF and archive files under `downloads/` and the figures under `next/`, so no figure, diagram, report or workbook the live site reads can change; the scripts that write the store at other keys (`publish-books.mjs`, `upload-media-to-blob.mjs`, `upload-downloads-to-blob.mjs`, `build-pack.mjs`) run only in agent-isv/isvara with the live write token, which this repository never holds before the switch-over
@@ -150,7 +150,7 @@ Test scenarios:
 
 ### R-DEPLOY-007 One zip holds every Microsoft Office file the site offers
 
-Milestone: M4.
+Milestone: after release 1.0 (the author, 2026-12-02).
 
 Why: a reader who wants the five Word books and the workbooks to keep or to read offline would otherwise open eight download links one by one, and one file is quicker to fetch and to pass to a colleague. The zip must hold the very files the page offers and nothing else, or a reader would keep a copy that differs from the site's, or a file the site does not show.
 
