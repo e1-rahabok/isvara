@@ -1,0 +1,95 @@
+// Fails when a page a person reads holds generated wording (R-WS-039, T-WS-039a, T-WS-039b, T-WS-039d).
+//
+//   node tests/check-page-writing.mjs <workspace clone>                      the rules on planted pages, then the drawings under public/
+//   BASE_URL=http://localhost:3000 node tests/check-page-writing.mjs <clone>  also every page of a running build
+//
+// The three lists (flagged_phrases, page_phrases, page_id_patterns) are read from writing/flagged-phrases.yaml of the
+// workspace clone; this file keeps no copy. The Book's chapters and the technical notes (/read/...) are the author's text and
+// are not read. A failure names the page, the line and the rule.
+import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
+import path from 'node:path'
+import { checkHtml, checkSvg, parseLists } from '../site-logic/writing/pageWriting.mjs'
+
+const clone = process.argv.slice(2).find((a) => !a.startsWith('--')) ?? process.env.WORKSPACE_DIR ?? path.resolve('..', '..', 'private-cloud-workspace')
+const listFile = path.join(clone, 'writing', 'flagged-phrases.yaml')
+if (!existsSync(listFile)) { console.error(`no ${listFile}: pass the workspace clone as the first argument`); process.exit(2) }
+const lists = parseLists(readFileSync(listFile, 'utf8'))
+const problems = []
+const expect = (ok, what) => { if (!ok) problems.push(`selftest: ${what}`) }
+
+// Planted pages (T-WS-039a, T-WS-039d): each must fail and name its rule; the plain pages must pass.
+const page = (body) => `<html><body><main>${body}</main></body></html>`
+const planted = [
+  ['R-WS-006', '<p>This follows R-WS-006 of the rules.</p>', /internal ID/],
+  ['DESIGN-7', '<p>The design choice DESIGN-7 applies.</p>', /internal ID/],
+  ['M3.5', '<p>Arrives in M3.5.</p>', /internal ID/],
+  ['Q-WS-4', '<p>See Q-WS-4.</p>', /internal ID/],
+  ['contract C2', '<p>It uses contract C2 to send.</p>', /internal ID/],
+  ['scenario 7', '<p>It runs scenario 7 first.</p>', /internal ID/],
+  ['a flagged word', '<p>We leverage the data.</p>', /flagged phrase/],
+  ['not a tool, but a method', '<p>It is not a tool, but a method.</p>', /not X, but Y|X, not Y/],
+  ['X, not Y', '<p>A guide for operators, not for vendors.</p>', /X, not Y/],
+  ['not only X but Y', '<p>It is not only fast but exact.</p>', /not only X but Y/],
+  ['in plain words', '<p>In plain words, the score is a mean.</p>', /page phrase/],
+  ['the slogan', '<p>Until you’ve defined good, every complaint is a crisis.</p>', /page phrase/],
+  ['a Does/Sends/Reads list of three', '<ul><li>Does: shows KPIs</li><li>Sends: nothing</li><li>Reads: the export</li></ul>', /Does, Sends or Reads/],
+]
+for (const [name, body, rule] of planted) {
+  const found = checkHtml(page(body), lists)
+  expect(found.length > 0 && found.every((p) => p.line >= 1) && found.some((p) => rule.test(p.rule)), `the planted page "${name}" must fail with ${rule}, got ${JSON.stringify(found)}`)
+}
+const plain = [
+  ['a list of two Does/Sends/Reads items', '<ul><li>Does: shows KPIs</li><li>Reads: the export</li></ul>'],
+  ['a plain page', '<h1>Cluster check</h1><p>The score is the mean of the four counters, read from the export. A cluster of 20 or fewer VMs scores on its worst VM.</p>'],
+  ['a script that holds a flagged word', '<script>const leverage = "leverage"</script><p>Seven clusters.</p>'],
+]
+for (const [name, body] of plain) {
+  const found = checkHtml(page(body), lists)
+  expect(found.length === 0, `the page "${name}" must pass, got ${JSON.stringify(found)}`)
+}
+expect(checkSvg('<svg><text>Articles written by AI from Agent E2.</text></svg>', lists).length > 0, 'a drawing with the line "Articles written by AI from Agent E2" must fail')
+expect(checkSvg('<svg><text>the scenario 7 reads C1</text><text>Opens in M3.5</text></svg>', lists).length >= 2, 'a drawing with an internal ID must fail')
+
+const report = (where, found) => { for (const p of found) problems.push(`${where} line ${p.line}: ${p.rule} (“${p.text}”)`) }
+
+// T-WS-039b: the drawings pages show.
+const svgs = []
+const walk = (dir) => {
+  for (const e of readdirSync(dir)) {
+    const f = path.join(dir, e)
+    if (statSync(f).isDirectory()) walk(f)
+    else if (f.endsWith('.svg')) svgs.push(f)
+  }
+}
+walk('public')
+for (const f of svgs) report(f, checkSvg(readFileSync(f, 'utf8'), lists))
+console.log(`read ${svgs.length} drawings under public/`)
+
+// T-WS-039a: every page of a running build that is not a Book chapter or a note.
+const base = process.env.BASE_URL
+if (base) {
+  const skip = (p) => p.startsWith('/read') || p.startsWith('/api') || p.startsWith('/admin') || /\.[a-z0-9]+$/i.test(p)
+  const seen = new Set()
+  const queue = ['/']
+  const sitemap = await fetch(new URL('/sitemap.xml', base)).then((r) => (r.ok ? r.text() : ''))
+  for (const m of sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)) queue.push(new URL(m[1]).pathname)
+  for (const extra of ['/result', '/fleet']) queue.push(extra)
+  while (queue.length) {
+    const p = queue.shift().replace(/\/+$/, '') || '/'
+    if (seen.has(p) || skip(p)) continue
+    seen.add(p)
+    const res = await fetch(new URL(p, base), { redirect: 'follow' })
+    if (!res.ok || !(res.headers.get('content-type') ?? '').includes('text/html')) { if (res.status !== 404) console.log(`skipped ${p}: ${res.status}`); continue }
+    const html = await res.text()
+    report(p, checkHtml(html, lists))
+    for (const m of html.matchAll(/<a\b[^>]*\shref="([^"#?]*)/g)) {
+      if (m[1].startsWith('/') && !m[1].startsWith('//')) queue.push(m[1])
+    }
+  }
+  console.log(`read ${seen.size} pages of ${base}`)
+  if (seen.size < 10) problems.push(`only ${seen.size} pages found at ${base}: the crawl did not reach the site`)
+}
+
+for (const p of problems) console.error(`FAIL ${p}`)
+if (problems.length) { console.error(`${problems.length} problem(s)`); process.exit(1) }
+console.log('page writing: ok')

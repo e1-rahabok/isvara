@@ -291,7 +291,7 @@ export function Home() {
               <h2 style={{ margin: '14px 0 0', fontSize: 'clamp(28px,3vw,40px)', fontWeight: '500', letterSpacing: '-.035em', lineHeight: '1.1', textWrap: 'balance' }}>Good, in four numbers.</h2>
             </div>
             <p style={{ margin: '0', maxWidth: '560px', fontSize: '16px', lineHeight: '1.6', color: 'var(--mute)', textWrap: 'pretty' }}>
-              Until you’ve defined good, every complaint is a crisis.
+              A complaint can only be judged against a level of performance that the team agreed beforehand.
             </p>
           </div>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(min(100%,340px),1fr))', gap: ROW_GAP, marginTop: 'clamp(32px,4vw,48px)' }}>

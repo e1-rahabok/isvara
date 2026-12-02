@@ -175,7 +175,7 @@ export const MAP_NODES: Record<string, MapNode> = {
   p2: { l: 'Consumption', x: 790, y: 210, part: '02', d: `Dashboards, alerts and reports that put the concepts to work, for each persona. ${partById('part-2').pages.length} chapters.`, to: 'book:part-2' },
   p3: { l: 'Counters', x: 500, y: 450, part: '03', d: `The reference: the metrics behind the dashboards, reports and alerts. ${partById('part-3').pages.length} chapters.`, to: 'book:part-3' },
   p4: { l: 'Miscellaneous', x: 880, y: 420, part: '04', d: `Super metrics, automation and terminology: building your own metrics and views. ${partById('part-4').pages.length} chapters.`, to: 'book:part-4' },
-  good: { l: 'Defining good', x: 95, y: 90, d: 'Until you’ve defined good, every complaint is a crisis.', to: '/read/exec-summary/what-does-good-look-like#what-does-good-look-like' },
+  good: { l: 'Defining good', x: 95, y: 90, d: 'The agreed level of performance that every complaint is judged against.', to: '/read/exec-summary/what-does-good-look-like#what-does-good-look-like' },
   sli: { l: 'Service-level indicators', x: 330, y: 110, d: 'One agreed threshold per resource, set with the tenant before anything goes wrong.', to: '/read/part-1/service-level-agreement#service-level-agreement' },
   contention: { l: 'Contention', x: 300, y: 340, d: 'Contention is proof of slowness: the time a VM waits for a resource it asked for.', to: '/read/part-1/performance--capacity#contention-vs-consumption' },
   score: { l: 'Operations Score', x: 560, y: 285, d: 'The four-band 0-100 score for one measured signal.', to: 'score' },
