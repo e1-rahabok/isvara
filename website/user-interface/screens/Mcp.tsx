@@ -34,7 +34,7 @@ const pathCode: React.CSSProperties = { fontFamily: MONO, fontSize: '13px', colo
 // The signatures follow the zod schemas in app/api/[transport]/route.ts; an agent reads the full
 // schemas from the server, so the page only says what each tool is for.
 const TOOLS: [string, string][] = [
-  ['ask_isvara(question, chapter?)', 'Ask iO a question. It answers from the guide and links the sections it used.'],
+  ['ask_isvara(question, chapter?)', 'Ask a question. It answers from the guide and links the sections it used.'],
   ['ops_score(metric, value)', 'Turn one reading (CPU ready, memory latency, disk latency or dropped packets) into a 0 to 100 score. Plain maths, no model.'],
   ['health_check(vms, period?, source?)', 'Give it the four counters for each VM and every cluster is scored, with a link to the full report.'],
   ['fleet_view(vms, hosts?, clusters?, datastores?)', 'Give it the estate from VCF Operations and it opens in Fleet Console, every vCenter as if from RVTools, with the checks and contention scored.'],
@@ -99,7 +99,7 @@ export function Mcp() {
       <div style={{ fontFamily: MONO, fontSize: '12px', letterSpacing: '.08em', textTransform: 'uppercase', color: 'var(--accent)' }}>Model Context Protocol</div>
       <h1 style={{ margin: '16px 0 0', fontSize: 'clamp(46px,6.5vw,88px)', fontWeight: '500', letterSpacing: '-.045em', lineHeight: '.98' }}>Isvara, in your agent.</h1>
       <p style={{ margin: '24px 0 0', maxWidth: '720px', fontSize: 'clamp(16px,1.4vw,18px)', lineHeight: '1.6', color: 'var(--mute)', textWrap: 'pretty' }}>
-        Add one URL and any MCP client can ask iO, run the health check on live counters and read the guide.
+        Add one URL and any MCP client can ask, run the health check on live counters and read the guide.
       </p>
       <div style={{ ...panel, maxWidth: '720px', marginTop: '40px', border: '1px solid color-mix(in oklch, var(--accent-fill) 40%, transparent)' }}>
         <div style={{ fontFamily: MONO, fontSize: '12px', color: 'var(--mute)' }}>Add as a custom connector in Claude, or in any MCP client</div>

@@ -6,7 +6,7 @@ import { GROUPS } from '@/site-logic/common/downloads';
 import { COST_DEFAULTS, computeCost, costSeed, type CostInput, type CostResult } from '@/site-logic/calculators/costCalculator';
 import { blobMeta } from '../frame/model';
 import { MONO } from '../frame/ui';
-import { Actions, AskIoButton, Cites, Columns, Instrument, Kicker, Note, NumberRow, OutRow, Panel, SliderRow, Stack, TONE, ToolScreen, Verdict } from './kit';
+import { Actions, AskButton, Cites, Columns, Instrument, Kicker, Note, NumberRow, OutRow, Panel, SliderRow, Stack, TONE, ToolScreen, Verdict } from './kit';
 
 // Tool 09 in the Signal design. Same maths as /tools/cost-calculator (site-logic/calculators/costCalculator, the
 // port of the guide's Cost and Price workbook), laid out as the dial is: the saving at scale is the
@@ -298,7 +298,7 @@ export default function CostCalculator() {
             </div>
             <div style={{ marginTop: '18px' }}>
               <Actions>
-                <AskIoButton primary seed={costSeed(m, input)} label="Ask iO about this case" />
+                <AskButton primary seed={costSeed(m, input)} label="Ask about this case" />
               </Actions>
             </div>
           </Panel>

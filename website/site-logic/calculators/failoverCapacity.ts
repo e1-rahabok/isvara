@@ -76,7 +76,7 @@ export function hostTiles(n: number, f: number) {
   return { tileCount, perTile, failedTiles };
 }
 
-/** The question handed to iO from either layout. */
+/** The question handed to Ask from either layout. */
 export const failoverSeed = (m: ReturnType<typeof computeFailover>, cpuUtil: number, ramUtil: number) =>
   `My ${m.n}-host cluster runs at ${cpuUtil}% CPU and ${ramUtil}% RAM at peak. After losing ${m.f} host${m.f > 1 ? 's' : ''} the survivors would sit at ${Math.round(m.worstPost)}% ${m.worstResource}. What should I check or change?`;
 

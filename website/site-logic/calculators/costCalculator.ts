@@ -108,7 +108,7 @@ export type CostResult = ReturnType<typeof computeCost>;
 
 const usd = (n: number) => (Number.isFinite(n) ? (n < 0 ? '-$' : '$') + Math.abs(Math.round(n)).toLocaleString('en-GB') : '·');
 
-/** The question handed to iO from the calculator. */
+/** The question handed to Ask from the calculator. */
 export const costSeed = (m: CostResult, i: CostInput) =>
   `I am building the private-cloud business case. Public cloud averages ${usd(m.avg)} a year for a ${i.vmVcpu} vCPU / ${i.vmRam} GB VM. ` +
   `My ${i.cores}-core, ${i.memory} GB hosts fit ${m.vmsPerBox} of those VMs each, on a budget of ${usd(m.investPerEsxi)} per host over ${i.tcoYears} years ` +

@@ -1,6 +1,6 @@
 // Data and pure helpers for the Signal design. Ported from the Claude Design file
 // "Isvara Signal v3", with its mock maths swapped for the real thing: every score here comes from
-// site-logic/calculators/opsScore.ts (the one curve the site, iO and the MCP server share), chapter counts come from
+// site-logic/calculators/opsScore.ts (the one curve the site, Ask and the MCP server share), chapter counts come from
 // the generated page manifest, download sizes from the Blob manifest, and every /read link is
 // checked by `npm run check-links`. The one sample left is the health-check estate, which says so
 // on screen and is replaced by any per-VM counter export the reader loads.

@@ -4,7 +4,7 @@ import { useMemo, useState } from 'react';
 import { fmt } from '@/site-logic/calculators/format';
 import { READS, TECHDOCS, computeFailover, failoverMarkdown, failoverPdf, failoverSeed, hostTiles, postPct, verdictFor } from '@/site-logic/calculators/failoverCapacity';
 import { MONO } from '../frame/ui';
-import { Actions, AskIoButton, CopyButton, Cites, PdfButton, Columns, Docs, Instrument, Kicker, Note, NumberRow, Panel, Segmented, SliderRow, Stack, StatGrid, TONE, ToolScreen, Verdict, bandTone } from './kit';
+import { Actions, AskButton, CopyButton, Cites, PdfButton, Columns, Docs, Instrument, Kicker, Note, NumberRow, Panel, Segmented, SliderRow, Stack, StatGrid, TONE, ToolScreen, Verdict, bandTone } from './kit';
 
 // Tool 08 in the Signal design. Same maths as /tools/failover-capacity (site-logic/calculators/failoverCapacity),
 // laid out as the dial is: the verdict is the instrument, the cluster drives it.
@@ -146,7 +146,7 @@ export default function FailoverCapacity() {
             Green means the survivors run at or below 90%. Slot policy and dedicated failover hosts reserve differently from the percentage policy modelled here.
           </Note>
           <Actions>
-            <AskIoButton primary seed={failoverSeed(m, cpuUtil, ramUtil)} label="Ask iO about this cluster" />
+            <AskButton primary seed={failoverSeed(m, cpuUtil, ramUtil)} label="Ask about this cluster" />
             <CopyButton text={failoverMarkdown(m, cpuUtil, ramUtil)} label="Copy as Markdown" />
             <PdfButton get={() => failoverPdf(m, cpuUtil, ramUtil)} label="Print the result" />
           </Actions>

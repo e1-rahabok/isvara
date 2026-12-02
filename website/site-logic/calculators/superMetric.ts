@@ -7,7 +7,7 @@
 // The metric keys come from Agent E2's files; any other key can be typed, and the product metric reference lists them all.
 
 import keyFile from './super-metric-keys.json';
-import { esc } from './format';
+const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
 export type Obj = { key: string; plural: string };
 export const OBJECTS: Obj[] = [
@@ -79,7 +79,7 @@ export function codeString(p: Pattern, obj: string, key: string, depth: number, 
   return p.fn + '( ' + ref + ' )';
 }
 
-/** The question handed to iO with the formula. */
+/** The question handed to Ask with the formula. */
 export const superMetricSeed = (code: string) =>
   `Explain and, if needed, correct this VCF Operations super metric, and tell me how to enable it as a KPI:\n\n${code}`;
 
