@@ -18,7 +18,7 @@ One list of what the server offers. The smoke test of R-MCP-012 and the page of 
 | `read_section` | tool | none | R-MCP-004 |
 | `list_courses`, `read_course`, `site_map` | tools | none | R-MCP-005 |
 | `lookup_term`, `read_knowledge` | tools | none | R-MCP-006 |
-| `ask_isvara`, `get_answer` | tools | `ask_isvara` only | R-MCP-007 |
+| `ask_isvara`, `get_answer` | tools | `ask_isvara` only | R-MCP-007; built with R-MCP-008's limits in one build after the first build of this file's other requirements has merged, and until then the list marks `get_answer` pending |
 | `health_check` | tool | none | kept as it is (R-MCP-012) |
 | `fleet_view` | tool | none | kept as it is; while the Fleet Console is hidden (R-TOOL-007) a call answers that it is removed and names `ask_isvara` (R-SITE-006) |
 | `ops_score` | tool | none | kept as it is in release 1.0; it goes after release 1.0 with the health check's use of the score modules (R-TOOL-001, R-TOOL-006), and after that a call answers that it is removed and names `ask_isvara` (R-SITE-006) |
@@ -171,6 +171,7 @@ Test scenarios:
 - T-MCP-007e (anywhere, automated by a unit test with a stub job that stays running, to write): `ask_isvara` returns a handle after 55 seconds; `get_answer` called twice within 10 seconds reads the stub once.
 - T-MCP-007h (anywhere, automated by a unit test with a network guard and a stub Agent E2, to write): a call to `ask_isvara` makes no outbound request but the one to the stub, and the route holds no reference to `searchTechDocs` or `TINYFISH_API_KEY`.
 - T-MCP-007g (anywhere, automated by a unit test, to write): a question of 5,000 characters and one of 2 letters get the fixed reply and the stub records no call; `get_answer` with a handle asked by another address answers that the handle is unknown.
+- T-MCP-007h (anywhere, automated by the smoke test, to write): while the list marks `get_answer` pending, the server's `tools/list` holds no `get_answer`, and `ask_isvara` stays as it is; when the pending mark goes, `get_answer` appears and the limits of R-MCP-008 answer.
 - T-MCP-007f (anywhere, automated by `npm run eval:injection`, extended with a mode that sends each case through the MCP tool, to write): 0 violations, and the one-off formatting requests are answered as asked.
 
 ### R-MCP-008 Read tools cost no model and are limited per address
@@ -222,7 +223,7 @@ Source: R-EXAM-007 (the exam is kept in isvara.io); R-EXAM-005 (the answer is sh
 - And the tools of the Tools page keep out until a requirement names them: the capacity planner, the failover calculator and the super metric builder read their numbers from the catalog (R-TOOL-002 to R-TOOL-005), and a tool is offered only when the page's own module serves it and its answer names the catalog row
 
 Test scenarios:
-- T-MCP-010a (anywhere, automated by a smoke test, to write): the lists of tools, resources and prompts hold no name from a fixed list (exam, quiz, answer, score, admin, feedback, usage); a call to `search_book` for the text of an exam question of the fixture returns no exam data.
+- T-MCP-010a (anywhere, automated by a smoke test, to write): the lists of tools, resources and prompts hold no name that contains exam, quiz, admin, feedback or usage, and the only names that contain answer or score are the ones of the table above (`ask_isvara`'s sibling `get_answer`, `ops_score`, `score_my_estate`, `answer_with_citations`), so a fixture tool named `quiz_answer`, `get_score_board` or `exam_key` fails and the table's own names pass; a call to `search_book` for the text of an exam question of the fixture returns no exam data.
 - T-MCP-010b (anywhere, automated by the build, to write): no file of the MCP route imports the exam data file, the question log's reader or the admin digest's module.
 
 ### R-MCP-011 Each tool describes itself, and two prompts package the workflows
