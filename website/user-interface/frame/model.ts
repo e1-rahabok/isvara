@@ -15,13 +15,13 @@ import type { Report } from '@/site-logic/health-check/analyse';
 // survives moving between them and every screen has a shareable URL.
 export type Page =
   | 'home' | 'assess' | 'result' | 'healthCheck' | 'map' | 'ask' | 'guide' | 'read' | 'tools' | 'tool' | 'score'
-  | '2am' | 'mcp' | 'download' | 'team' | 'fleet'
+  | '2am' | 'mcp' | 'download' | 'team' | 'fleet' | 'applications'
   // Anything else (a 404, the admin digest): no screen of the design.
   | 'other';
 export const PATH: Record<Exclude<Page, 'read' | 'tool' | 'other'>, string> = {
   home: '/', assess: '/assess', result: '/result', healthCheck: '/health-check', map: '/guide#map',
   ask: '/ask', guide: '/guide', tools: '/tools', score: '/tools/ops-score',
-  '2am': '/2am', mcp: '/mcp', download: '/download', team: '/team', fleet: '/fleet',
+  '2am': '/2am', mcp: '/mcp', download: '/download', team: '/team', fleet: '/fleet', applications: '/applications',
 };
 export function pageOf(pathname: string | null): Page {
   const [a, b] = (pathname ?? '').replace(/^\//, '').split('/');

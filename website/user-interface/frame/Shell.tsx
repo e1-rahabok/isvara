@@ -129,7 +129,7 @@ const Mark = ({ size }: { size: number }) => (
 // The nav. Sub-screens light their parent tab: a tool or the dial lights Tools, a chapter or the
 // guide map lights Guide, and so on. (The design called the first tab "Guide map" and pointed it at
 // the map; it is the way into the book itself, so it opens the guide, and the map is one click on.)
-const NAV: [keyof typeof PATH, string][] = [['guide', 'Guide'], ['tools', 'Tools'], ['healthCheck', 'Health check'], ['assess', 'Score'], ['2am', '2am'], ['mcp', 'MCP'], ['team', 'Team']];
+const NAV: [keyof typeof PATH, string][] = [['guide', 'Guide'], ['applications', 'Applications'], ['tools', 'Tools'], ['healthCheck', 'Health check'], ['assess', 'Score'], ['2am', '2am'], ['mcp', 'MCP'], ['team', 'Team']];
 const ALIAS: Partial<Record<Page, Page>> = { score: 'tools', tool: 'tools', result: 'assess', read: 'guide', map: 'guide', fleet: 'healthCheck' };
 
 function Header() {
@@ -275,7 +275,7 @@ const WHATS_NEW_HREF = '/whats-new';
 const MANUAL_HREF = '/manual';
 
 const FOOT: [keyof typeof PATH | `book:${string}`, string][] = [
-  ['guide', 'Guide'], ['tools', 'Tools'], ['healthCheck', 'Health check'], ['2am', '2am'], ['mcp', 'MCP'], ['download', 'Download'], ['team', 'Team'],
+  ['guide', 'Guide'], ['applications', 'Applications'], ['tools', 'Tools'], ['healthCheck', 'Health check'], ['2am', '2am'], ['mcp', 'MCP'], ['download', 'Download'], ['team', 'Team'],
 ];
 
 function Footer() {
