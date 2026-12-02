@@ -1,4 +1,4 @@
-// Questions of Agent E2's Level 4 set, read from the export word for word (R-E2-036, R-EXAM-012, R-PRACTICE-009).
+// Questions of Agent E2's Level 4 set, read from the export word for word (R-E2-036, R-PRACTICE-009).
 // Pure: no file access. The records come from readExport().questions; nothing here writes a question.
 
 const SECTION = /^## (.+?)\s*$/gm
@@ -40,22 +40,14 @@ export function eligible(records, { maxWords, maxOption }) {
     .sort((a, b) => a.scenario_words - b.scenario_words || (a.id < b.id ? -1 : 1))
 }
 
-/** The exam's questions: the `count` shortest of those eligible (R-EXAM-012). Fewer than `count` is an error that says how many. */
-export function examSelection(records, { count = 10, maxWords = 70, maxOption = 25 } = {}) {
-  const pool = eligible(records, { maxWords, maxOption })
-  if (pool.length < count) throw new Error(`the exam needs ${count} questions of at most ${maxWords} words with options of at most ${maxOption}; the export holds ${pool.length}`)
-  return pool.slice(0, count)
-}
-
 /** The quiz's pool: every eligible question of at most 100 words (R-PRACTICE-009). */
 export function quizSelection(records, { maxWords = 100, maxOption = 25 } = {}) {
   return eligible(records, { maxWords, maxOption })
 }
 
-/** Exact match scores +3, any other ticked set -1, nothing ticked 0 (R-EXAM-003). */
-export function scoreAnswer(correct, ticked) {
-  if (ticked.length === 0) return 0
+/** A question counts right only when the ticked options are exactly the correct ones (R-PRACTICE-002). */
+export function isRight(correct, ticked) {
   const a = [...new Set(correct)].sort().join(',')
   const b = [...new Set(ticked)].sort().join(',')
-  return a === b ? 3 : -1
+  return ticked.length > 0 && a === b
 }

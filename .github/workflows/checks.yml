@@ -59,7 +59,7 @@ jobs:
         run: npm run test:page-text
       - name: The export snapshot matches its schema and its pin (T-EXPORT-001b, T-EXPORT-002a)
         run: npm run check:export
-      - name: The exam and quiz questions come from the export, with their cited files unchanged (T-EXAM-012a, T-EXAM-003a)
+      - name: The quiz questions come from the export, with their cited files unchanged (T-PRACTICE-009a, T-PRACTICE-003a)
         run: npm run test:questions
       - name: The search terms equal the export, and the Book does not move with it (T-CONTENT-017a)
         run: npm run test:search-terms
