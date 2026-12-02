@@ -1,6 +1,6 @@
 // The quiz data check on fixtures (T-PRACTICE-003a, 009a, 002c, 004c, 009b): npm run test:quiz-data
 import assert from 'node:assert/strict'
-import { checkAgainstExport, checkFingerprints, publishable, counts, leftOut, judgeQuestion, runJudge } from '../site-logic/practice/quizData.mjs'
+import { checkAgainstExport, checkFingerprints, publishable, counts, leftOut, judgeQuestion, runJudge, sha } from '../site-logic/practice/quizData.mjs'
 
 const exp = (id, over = {}) => ({ id, text: `text of ${id}`, attachments: 0, cites_no_file: false, scenario_words: 40, longest_option_words: 12, ...over })
 const exported = new Map([exp('a'), exp('att', { attachments: 1 }), exp('long', { scenario_words: 140 }), exp('nofile', { cites_no_file: true })].map((e) => [e.id, e]))
@@ -17,9 +17,9 @@ assert.deepEqual(names(checkAgainstExport([{ id: 'nofile', text: 'text of nofile
 assert.deepEqual(checkAgainstExport([{ id: 'w', text: 'written', fresh: { date: '2026-12-02' } }], exported), [])
 
 // T-PRACTICE-003a: a changed fingerprint fails and names the question; a missing file fails; unchanged files pass; a question the judge rejected is left out and counted
-const q = (id, ...files) => ({ id, topic: 't', lens: null, knowledge: files.map((f) => ({ id: f })) })
+const q = (id, ...files) => ({ id, text: `body ${id}`, topic: 't', lens: null, knowledge: files.map((f) => ({ id: f })) })
 const known = new Map([['f1', 'x1'], ['f2', 'x2']])
-const ok = { q1: { fingerprints: { f1: 'x1' }, judge: 'pass' }, q2: { fingerprints: { f2: 'x2' }, judge: 'reject' } }
+const ok = { q1: { fingerprints: { f1: 'x1' }, text_sha: sha('body q1'), judge: 'pass' }, q2: { fingerprints: { f2: 'x2' }, text_sha: sha('body q2'), judge: 'reject' } }
 {
   const r = checkFingerprints([q('q1', 'f1'), q('q2', 'f2')], known, ok)
   assert.deepEqual(r.problems, []); assert.deepEqual(r.rejected, ['q2'])
@@ -28,6 +28,12 @@ const ok = { q1: { fingerprints: { f1: 'x1' }, judge: 'pass' }, q2: { fingerprin
 assert.match(checkFingerprints([q('q1', 'f1')], new Map([['f1', 'changed']]), ok).problems[0], /^q1: the file f1 changed/)
 assert.match(checkFingerprints([q('q1', 'f1')], new Map(), ok).problems[0], /^q1: the file f1 no longer exists/)
 assert.match(checkFingerprints([q('q9', 'f1')], known, ok).problems[0], /^q9: no judge verdict/)
+// T-PRACTICE-012c: a planted change to a question's text fails the check, names the question, and leaves it unpublished until it is judged again
+{
+  const edited = { ...q('q1', 'f1'), text: 'body q1, one word changed' }
+  assert.match(checkFingerprints([edited], known, ok).problems[0], /^q1: its text changed/)
+  assert.deepEqual(publishable([edited], ok), [])
+}
 
 // T-PRACTICE-002c and 004c: counts per topic, lens and cell; a topic below 3 has no round; the topics the name table lacks
 {

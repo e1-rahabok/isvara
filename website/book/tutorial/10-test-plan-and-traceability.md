@@ -85,20 +85,20 @@ Traceability is the chain from why to proof. The workspace's [specification](../
 Colour key: green = The author's input; orange = Written together; blue = The architect decides; white = Code.
 
 Boxes, nested as drawn:
-- n1 **System design** (The architect decides): How, and why: design choices with rejected options; the contracts between parts
-- n2 **Author input** (The author's input): Answers to questions, word for word author-input/
-- n3 **Brief** (The author's input): Goals, scope, principles, constraints, assumptions, risks, dependencies
-- n4 **Requirements** (Written together): What each part must do: Why, Source, Given, When, Then; scenarios
-- n5 **Tests and code** (Code): In each repository, generated from the specification
-- n6 **Test plan** (Written together): Levels, environments, data, criteria, traceability
+- **System design** (The architect decides): How, and why: design choices with rejected options; the contracts between parts
+- **Author input** (The author's input): Answers to questions, word for word author-input/
+- **Brief** (The author's input): Goals, scope, principles, constraints, assumptions, risks, dependencies
+- **Requirements** (Written together): What each part must do: Why, Source, Given, When, Then; scenarios
+- **Tests and code** (Code): In each repository, generated from the specification
+- **Test plan** (Written together): Levels, environments, data, criteria, traceability
 
 Arrows (from, to, label):
-- n2 Author input --> n3 Brief
-- n3 Brief --> n4 Requirements
-- n4 Requirements --> n1 System design
-- n4 Requirements --> n6 Test plan
-- n1 System design --> n5 Tests and code
-- n6 Test plan --> n5 Tests and code
+- Author input --> Brief
+- Brief --> Requirements
+- Requirements --> System design
+- Requirements --> Test plan
+- System design --> Tests and code
+- Test plan --> Tests and code
 
 Notes on the diagram:
 - tools/spec_check.py checks every link it can read; the brief and the design hold each outcome once, with its reason.

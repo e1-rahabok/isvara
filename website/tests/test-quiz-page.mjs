@@ -146,14 +146,14 @@ expect(!(await page.$('[data-testid=desktop-invitation]:not([hidden])')) || !(aw
 // a reload keeps it; clearing the storage clears it
 {
   const cpu = '[data-testid="topic-vsphere/technology/cpu"]'
-  // the CPU round holds every published CPU question (6 or fewer than 10); the how-it-works ones are answered right, the others wrong
+  // the CPU round holds up to 10 published CPU questions; the how-it-works ones are answered right, the others wrong
   const published = publishable(buildPool(), readChecks()).filter((x) => x.topic === 'vsphere/technology/cpu')
   const lensOfId = new Map(published.map((x) => [x.id, x.lens]))
   const want = {}
   await page.goto(base + '/practice/quiz', { waitUntil: 'networkidle' })
   await page.click(`${cpu} [data-testid=start]`)
   const n = +(/of (\d+)/.exec(await page.textContent('[data-testid=progress]'))[1])
-  expect(n === published.length, `004a: the CPU round holds all ${published.length} published CPU questions (got ${n})`)
+  expect(n === Math.min(10, published.length), `004a: the CPU round holds ${Math.min(10, published.length)} of the ${published.length} published CPU questions (got ${n})`)
   for (let i = 1; i <= n; i++) {
     await waitFor(i); const c = await current()
     const lens = lensOfId.get(c.id) ?? null

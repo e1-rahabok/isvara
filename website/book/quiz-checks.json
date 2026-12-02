@@ -41,9 +41,9 @@
       "vsphere/technology/cpu/concepts/hyper-threading": "08017e8aa5a4ec72567fcbecf9d9c0c2c77a119ed8a00c20c0f62624dcf156e2"
     },
     "text_sha": "82d90fed8a23c38a7afbe56d3f75626bee285ef08698099f2ee236e18314e14c",
-    "judge": "reject",
+    "judge": "pass",
     "class": {
-      "no_calculation": false,
+      "no_calculation": true,
       "tests_mechanism": true
     },
     "note": "",
@@ -72,9 +72,9 @@
       "vsphere/technology/cpu/concepts/hyper-threading": "08017e8aa5a4ec72567fcbecf9d9c0c2c77a119ed8a00c20c0f62624dcf156e2"
     },
     "text_sha": "f6d5687339441c53f6231512b2f1fcc7d6680c187a6a834498a66420def7baf1",
-    "judge": "reject",
+    "judge": "pass",
     "class": {
-      "no_calculation": false,
+      "no_calculation": true,
       "tests_mechanism": true
     },
     "note": "",
@@ -91,7 +91,7 @@
       "no_calculation": false,
       "tests_mechanism": true
     },
-    "note": "",
+    "note": "no_calculation is false, A: the reader must work out the projected active memory 435 GB from 290 GB and 1.5.",
     "judged": "2026-12-02"
   },
   "L4-075-ha-performance-degradation-warning": {
@@ -99,9 +99,9 @@
       "vsphere/object-types/cluster/concepts/admission-control-and-cluster-state": "45503e64803391a09d51e12aadca5baa9d9aecc1bdfc82207b203bf561ace48f"
     },
     "text_sha": "6de609dcc98fe749f931710b282f30bc6b218e05231548be450dcb9312c5c0cd",
-    "judge": "reject",
+    "judge": "pass",
     "class": {
-      "no_calculation": false,
+      "no_calculation": true,
       "tests_mechanism": true
     },
     "note": "",
@@ -116,9 +116,9 @@
       "vsphere/technology/cpu/metrics/virtual-motherboard/usage": "2b8f338960c0fd8114226a70e0a8cb8634d832f545dea06980faab1ae53dbf95"
     },
     "text_sha": "63ff1cccbca38936b9062a0595e15dcac6c5c79fe4c13f99da93ab8dc938d167",
-    "judge": "reject",
+    "judge": "pass",
     "class": {
-      "no_calculation": false,
+      "no_calculation": true,
       "tests_mechanism": true
     },
     "note": "",
@@ -176,9 +176,9 @@
       "vsphere/architecture/resource-controls": "9dc8eecfdb44aad0e08218860181424c7464fbec083d6e7c3f19d494f7e9d1ed"
     },
     "text_sha": "a4ec511b619879ef1081a03ac7f09373c79c035027ebd01be96a7fc8d9d718ef",
-    "judge": "reject",
+    "judge": "pass",
     "class": {
-      "no_calculation": false,
+      "no_calculation": true,
       "tests_mechanism": true
     },
     "note": "",
@@ -191,9 +191,9 @@
       "vsphere/technology/cpu/concepts/cpu-frequency": "27d1ef40c387ce9c2c70b4d4e4a57fa071e7d14db7424fcdfcc42dd3e284b896"
     },
     "text_sha": "2ed28d334fec842a076b0077d48133cf464677507112273eb33e57a3fb734a54",
-    "judge": "reject",
+    "judge": "pass",
     "class": {
-      "no_calculation": false,
+      "no_calculation": true,
       "tests_mechanism": true
     },
     "note": "",
@@ -222,9 +222,9 @@
       "sp5-framework/observability/thresholds": "5a00ad325bde86b2a848bae28a8cbeeaf0a6548c8d2d92a7a4db294d106d39c7"
     },
     "text_sha": "9d2674c34ef8ba42bf357929f548755a2e647d8e93b88aec9ebb3ef69e17b941",
-    "judge": "reject",
+    "judge": "pass",
     "class": {
-      "no_calculation": false,
+      "no_calculation": true,
       "tests_mechanism": true
     },
     "note": "",
@@ -242,7 +242,7 @@
       "no_calculation": false,
       "tests_mechanism": true
     },
-    "note": "",
+    "note": "no_calculation is false: to evaluate option E, the reader must calculate the 64 outstanding I/Os from the 16,000 IOPS and 4 ms latency.",
     "judged": "2026-12-02"
   },
   "L4-081-linux-steal-time-and-windows-busy-time": {
@@ -305,7 +305,7 @@
       "no_calculation": false,
       "tests_mechanism": true
     },
-    "note": "Option F requires a subtraction (2.60 - 1.00) to determine the ready time component of the load average.",
+    "note": "The check for no_calculation fails for option F, which requires calculating the ready component of the load average (1.60) from the given total (2.60) and the run component (1.00), a figure the reader must derive from the 100% utilization figure.",
     "judged": "2026-12-02"
   },
   "L4-015-host-demand-130-is-it-overloaded": {
@@ -317,9 +317,9 @@
       "vsphere/technology/cpu/metrics/host/demand": "9cdff8f18f0cf99bfc74f92f9030f3ad269ee152beae0f9d4249ec113125eb96"
     },
     "text_sha": "1f682d93187fa02bb7bddf45ae393798761b67858f2c7d7f10eff2bd33f019c2",
-    "judge": "reject",
+    "judge": "pass",
     "class": {
-      "no_calculation": false,
+      "no_calculation": true,
       "tests_mechanism": true
     },
     "note": "",
@@ -383,9 +383,9 @@
       "vsphere/architecture/resource-controls": "9dc8eecfdb44aad0e08218860181424c7464fbec083d6e7c3f19d494f7e9d1ed"
     },
     "text_sha": "8a91c453e81ccffae57742209f02838afee772d7543b7f909571952b87d26ff3",
-    "judge": "reject",
+    "judge": "pass",
     "class": {
-      "no_calculation": false,
+      "no_calculation": true,
       "tests_mechanism": true
     },
     "note": "",
@@ -397,9 +397,9 @@
       "vsphere/technology/storage/concepts/esxi-storage-latency-stack": "e94536c692068fe5722f0b673717214b2397199107024afeea3338f4bba3749a"
     },
     "text_sha": "c2ca856f0cf1f180e3bf312a464198d310a708cc4fd7899c2f0eaceced101234",
-    "judge": "reject",
+    "judge": "pass",
     "class": {
-      "no_calculation": false,
+      "no_calculation": true,
       "tests_mechanism": true
     },
     "note": "",
@@ -414,9 +414,9 @@
       "vsphere/technology/storage/metrics/virtual-motherboard/outstanding-io": "aa71900aae167137779ee9e40e0ee4cb76c3aaa72e1b1a6f2c4dcd422be4220d"
     },
     "text_sha": "e3071f2805909b8e60dfa16378678a23724770c4f8338daa95610d9418e0b449",
-    "judge": "reject",
+    "judge": "pass",
     "class": {
-      "no_calculation": false,
+      "no_calculation": true,
       "tests_mechanism": true
     },
     "note": "",
@@ -480,10 +480,10 @@
     "text_sha": "6331f9de5c4c5ee76fbc43dded33a6666ba79a7f80e12062c44da4cb4f3c7b23",
     "judge": "reject",
     "class": {
-      "no_calculation": false,
+      "no_calculation": true,
       "tests_mechanism": true
     },
-    "note": "Option B, marked correct, is not supported by the files, which do not describe Linux kernel OOM messages or cgroups.",
+    "note": "The reasoning for option B is not supported, as the files do not contain the information about different kernel log messages for cgroup and system-wide OOM kills.",
     "judged": "2026-12-02"
   },
   "L4-012-is-overcommit-affecting-this-vm": {
@@ -509,12 +509,12 @@
       "vsphere/technology/storage/concepts/storage-layers": "871cd32659c0215fc8a121b20d47c5e05ca9f1fca56c9a6f4092aace52a2f0f1"
     },
     "text_sha": "69301827ba533cf683222d0698452fc17cf89a2341952a42e9a78e53d32a80b1",
-    "judge": "reject",
+    "judge": "pass",
     "class": {
-      "no_calculation": false,
+      "no_calculation": true,
       "tests_mechanism": true
     },
-    "note": "To evaluate option A, the reader must calculate the number of paths per HBA from the design (10 LUNs × 2 paths/LUN = 20), which is a product.",
+    "note": "",
     "judged": "2026-12-02"
   },
   "L4-018-dropped-packets-95-percent-spike": {
@@ -523,9 +523,9 @@
       "vsphere/technology/network/metrics/virtual-motherboard/packets": "761215d25f6f5d72dea88b02d4ec95f3bb481a08ba99a186e698a0f77091cbfa"
     },
     "text_sha": "aa83de251098da371f23544f19ce739ac3dbd2e9597b810ce2ba820ff8089938",
-    "judge": "reject",
+    "judge": "pass",
     "class": {
-      "no_calculation": false,
+      "no_calculation": true,
       "tests_mechanism": true
     },
     "note": "",
@@ -544,7 +544,7 @@
       "no_calculation": false,
       "tests_mechanism": true
     },
-    "note": "",
+    "note": "no_calculation: the exact value the reader must work out is 2.64 GHz, from 3.3 GHz and the 0.8 factor.",
     "judged": "2026-12-02"
   },
   "L4-150-latency-sensitivity-high-with-hyperthreading": {
@@ -559,7 +559,7 @@
       "no_calculation": false,
       "tests_mechanism": true
     },
-    "note": "",
+    "note": "no_calculation failed for option E: the reader must work out the 32 GHz reservation from 16 vCPUs and 2.0 GHz.",
     "judged": "2026-12-02"
   }
 }

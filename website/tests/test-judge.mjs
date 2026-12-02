@@ -17,26 +17,31 @@ const wrongKey = q.text.replace(/## Answers\n[^\n]*/, `## Answers\n${[wrongLette
 const unsupported = q.text.replace(new RegExp(`(- ${first} is correct: [^\\n]*)`), '$1 A reading above 5% always means the host needs another CPU socket.')
 assert.notEqual(wrongKey, q.text); assert.notEqual(unsupported, q.text)
 
-// a question that asks for a computed value, on the same files (R-PRACTICE-012): the arithmetic is the question
-const calc = `# CPU Ready as a percent
+// a question whose answer needs a figure the question never states, worked out from other figures (R-PRACTICE-012). The files it cites carry the formula, so only the arithmetic fails.
+const formulaId = 'fixture/ready-formula'
+const formulaText = `# VM CPU Ready as a percent
+## Meaning
+- A vCPU is ready when it can run but has no physical core. The chart reports it as a summation in milliseconds over the chart interval.
+- Ready percent = summation in milliseconds / (interval in milliseconds x number of vCPUs) x 100.
+- A VM is at risk of contention when its Ready percent is above 5%.
+`
+const calc = `# CPU Ready against the 5% line
 ## Prompt
-- A VM has 2 vCPUs. In a 20-second chart interval its CPU Ready summation is 2,000 ms.
+- A VM has 4 vCPUs. In a 20-second chart interval its CPU Ready summation is 6,000 ms.
 
-What is the VM's CPU Ready percentage per vCPU?
+Which statement is correct?
 
-- A. 1%
-- B. 5%
-- C. 10%
-- D. 20%
+- A. The VM is above the 5% line, so it is at risk of contention.
+- B. The VM is below the 5% line, so it is not at risk of contention.
+- C. Ready percent cannot be compared with the 5% line for a VM with more than one vCPU.
 
 ## Answers
-B
+A
 
 ## Explanation
-- A is wrong: 2,000 ms over 20,000 ms across 2 vCPUs is not 1%.
-- B is correct: 2,000 / (20,000 x 2) = 5%.
-- C is wrong: that is 2,000 / 20,000 without dividing by the vCPUs.
-- D is wrong: that is not a ratio of the figures given.
+- A is correct: 6,000 / (20,000 x 4) x 100 = 7.5%, which is above 5%.
+- B is wrong: 7.5% is above the line, not below it.
+- C is wrong: the formula divides by the number of vCPUs, so the comparison works.
 `
 // a question that only compares two figures it gives (R-PRACTICE-012): no value to work out, so it passes on the same files
 const compare = `# CPU Ready against Run
@@ -60,11 +65,11 @@ A, C
 const a = await judgeQuestion({ text: q.text, files: given }, model)
 const b = await judgeQuestion({ text: wrongKey, files: given }, model)
 const c = await judgeQuestion({ text: unsupported, files: given }, model)
-const d = await judgeQuestion({ text: calc, files: given }, model)
+const d = await judgeQuestion({ text: calc, files: [{ id: formulaId, text: formulaText }] }, model)
 const readyId = 'vsphere/technology/cpu/metrics/virtual-motherboard/ready'
 const e = await judgeQuestion({ text: compare, files: [{ id: readyId, text: files.get(readyId).text }] }, model)
 console.log(`computed value ${d.judge} (${d.note}); original ${a.judge}; wrong key ${b.judge} (${b.note}); unsupported reasoning ${c.judge} (${c.note})`)
-assert.equal(a.judge, 'pass', a.note); assert.equal(b.judge, 'reject'); assert.equal(c.judge, 'reject'); assert.equal(d.judge, 'reject'); assert.equal(e.judge, 'pass', e.note); assert.equal(d.class.no_calculation, false)
+assert.equal(a.judge, 'pass', a.note); assert.equal(b.judge, 'reject'); assert.equal(c.judge, 'reject'); assert.equal(d.judge, 'reject'); assert.equal(e.judge, 'pass', e.note); assert.equal(d.class.no_calculation, false); assert.deepEqual([d.flags.marked_right, d.flags.others_wrong, d.flags.reasoning_supported], [true, true, true]) // only the arithmetic fails
 assert.deepEqual(a.class, { no_calculation: true, tests_mechanism: true })
 
 // the real pool: every question has a verdict and a class (R-PRACTICE-012) for the files it now cites

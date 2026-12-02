@@ -32,6 +32,7 @@ export function checkFingerprints(pool, known, verdicts) {
   for (const q of pool) {
     const v = verdicts[q.id]
     if (!v) { problems.push(`${q.id}: no judge verdict; run npm run judge:quiz`); continue }
+    if (v.text_sha !== sha(q.text)) problems.push(`${q.id}: its text changed since it was judged; run npm run judge:quiz`)
     for (const k of q.knowledge) {
       if (!known.has(k.id)) { problems.push(`${q.id}: the file ${k.id} no longer exists`); continue }
       if (v.fingerprints?.[k.id] !== known.get(k.id)) problems.push(`${q.id}: the file ${k.id} changed since the question was checked`)
@@ -41,8 +42,8 @@ export function checkFingerprints(pool, known, verdicts) {
   return { problems, rejected }
 }
 
-/** The pool without the questions a judge rejected (R-PRACTICE-003). */
-export const publishable = (pool, verdicts) => pool.filter((q) => verdicts[q.id]?.judge !== 'reject')
+/** The pool without the questions a judge rejected, and without a question whose text changed after its verdict (R-PRACTICE-003, R-PRACTICE-012). */
+export const publishable = (pool, verdicts) => pool.filter((q) => verdicts[q.id]?.judge === 'pass' && verdicts[q.id].text_sha === sha(q.text))
 
 /** R-PRACTICE-002c and R-PRACTICE-004c: the number of questions per topic, per lens, and per topic-and-lens cell; the topics the name table lacks; the topics with no round. */
 export function counts(pool) {
@@ -80,9 +81,9 @@ const PROMPT =
   'correct options and an explanation with one reason for each option. Use only the files given; do not use your own knowledge. Reply with one JSON object and nothing else: ' +
   '{"marked_right":boolean,"others_wrong":boolean,"reasoning_supported":boolean,"no_calculation":boolean,"tests_mechanism":boolean,"note":string}. marked_right is true only when every option marked correct is right by the files. ' +
   'others_wrong is true only when every option not marked correct is wrong by the files. reasoning_supported is true only when the explanation makes no claim the files do not support. ' +
-  'no_calculation is false only when deciding the answer needs a value worked out that the question does not give: a division, ratio, percentage, product, unit conversion, or a sum the reader must compute. It stays true when the reader only reads or compares figures the question gives, or applies a rule the files state. ' +
+  'A figure counts as given when it appears anywhere in the question: in the prompt or in any option, even when an option states it as a result. no_calculation is false only when deciding the answer needs a figure that appears nowhere in the question and that the reader must work out from other figures. Reading, comparing or ordering stated figures, and choosing among stated results by what the mechanism implies, keeps it true. ' +
   'tests_mechanism is true only when the question asks about how something works, or about a reading that misleads, as the files explain it. ' +
-  'note is one short sentence naming the first problem, or empty.'
+  'note is empty when every check is true. Otherwise it is one short sentence naming the failed check, the option letter, and the figure or the step: for no_calculation, the exact value the reader must work out and from which figures.'
 
 /** One verdict of the judge (R-PRACTICE-003). `model(system, user)` answers the model's text. A question passes only when all five checks are true (R-PRACTICE-003, R-PRACTICE-012); its class (no calculation, tests a mechanism) is stored with the verdict. */
 export async function judgeQuestion({ text, files }, model) {
@@ -93,7 +94,7 @@ export async function judgeQuestion({ text, files }, model) {
   const v = JSON.parse(m[0])
   const class_ = { no_calculation: v.no_calculation === true, tests_mechanism: v.tests_mechanism === true }
   const pass = v.marked_right === true && v.others_wrong === true && v.reasoning_supported === true && class_.no_calculation && class_.tests_mechanism
-  return { judge: pass ? 'pass' : 'reject', class: class_, note: String(v.note ?? '') }
+  return { judge: pass ? 'pass' : 'reject', class: class_, flags: { marked_right: v.marked_right === true, others_wrong: v.others_wrong === true, reasoning_supported: v.reasoning_supported === true }, note: String(v.note ?? '') }
 }
 
 /** The judge's model call through the AI Gateway's chat endpoint, as the guard's. `env.JUDGE_MODEL_BASE_URL` points a test at a stub. */
@@ -113,7 +114,7 @@ export function makeJudgeModel({ fetchImpl = fetch, env = process.env } = {}) {
   }
 }
 
-const sha = (t) => createHash('sha256').update(String(t)).digest('hex')
+export const sha = (t) => createHash('sha256').update(String(t)).digest('hex')
 
 /** R-PRACTICE-012c: a question needs the judge when it has no verdict, a cited file's fingerprint changed, or its text changed. `files`: id -> { fingerprint, text }. */
 export function needsJudge(q, files, checks) {
