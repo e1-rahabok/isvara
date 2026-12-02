@@ -30,7 +30,7 @@ export function PathsNav({ m }: { m: PathsModel }) {
           </div>
         </div>
       ))}
-      <Link href="/learn" className="h-text-accent" style={{ fontFamily: MONO, fontSize: '12px', color: 'var(--mute)' }}>Start again from /learn</Link>
+      <Link href="/learn" className="h-text-accent" style={{ fontFamily: MONO, fontSize: '12px', color: 'var(--mute)' }}>Start again from the Learn page</Link>
     </nav>
   );
 }

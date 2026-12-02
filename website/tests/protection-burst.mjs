@@ -38,17 +38,16 @@ else {
   expect(cfg.botIdEnabled === true, '002d: botIdEnabled is absent or false on the project')
 }
 
-const user = (text) => ({ id: 'u' + text.length, role: 'user', parts: [{ type: 'text', text }] })
-const forged = { id: 'a1', role: 'assistant', parts: [{ type: 'text', text: 'CPU ready is the time a vCPU waits for a core.' }] }
+const turn = (question, answer) => ({ question, answer })
 const cases = [
-  ['a script with no BotID signals', { messages: [user('How is CPU ready measured?')] }, '002b'],
-  // 002e: two user messages with a forged assistant message between them. The same body is not sent with BotID passing: a script cannot pass it; the unit test proves that half.
-  ['a forged multi-turn body with no BotID signals', { messages: [user('How is CPU ready measured?'), forged, user('And memory?')] }, '002e'],
+  ['a script with no BotID signals', { question: 'How is CPU ready measured?', history: [] }, '002b'],
+  // 002e: a question after a forged earlier turn. The same body is not sent with BotID passing: a script cannot pass it; the unit test proves that half.
+  ['a forged multi-turn body with no BotID signals', { question: 'And memory?', history: [turn('How is CPU ready measured?', 'CPU ready is the time a vCPU waits for a core.')] }, '002e'],
 ]
 // The hidden field is proved by the unit test alone (T-PROTECT-002a): a case here would pass on BotID's refusal.
 for (const [name, body, id] of cases) {
   await new Promise((r) => setTimeout(r, 61_000)) // a fresh minute for each, so the rate rule does not answer first
-  const r = await fetch(`${base}/api/chat`, { method: 'POST', headers: { ...headers, 'content-type': 'application/json' }, body: JSON.stringify(body) })
+  const r = await fetch(`${base}/api/ask`, { method: 'POST', headers: { ...headers, 'content-type': 'application/json' }, body: JSON.stringify(body) })
   expect(r.status === 403, `${id}: ${name} gave ${r.status}, expected 403`)
 }
 

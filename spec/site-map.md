@@ -36,7 +36,7 @@ The one list of every page of isvara.io: its address, who it is for, which miles
 | `/health-check` | The RVTools health check; it stays as it is in release 1.0. For: Practitioner. | live, after release 1.0 | R-TOOL-006 |
 | `/fleet` | The Fleet Console, framed; see the notes below. For: Practitioner. | live, M6 | R-TOOL-007 |
 | `/2am` | The 2am game; it stays as it is in release 1.0. For: Reader. | live, after release 1.0 | R-PRACTICE-007 |
-| `/download` | Downloads, and one zip of the Office files. For: Reader. | live, M7 | R-SITE-005, R-DEPLOY-007 |
+| `/download` | Downloads, and one zip of the Office files (the zip after release 1.0). For: Reader. | live, M7 | R-SITE-005, R-DEPLOY-007 |
 | `/mcp` | The page that documents the MCP server. For: Practitioner. | live, M7 | R-SITE-006, R-MCP-013 |
 | `/team` | About us; it also says how to write to the author. For: Every visitor. | live, M5 | R-WRITE-002 |
 | `/how-its-built` | The tutorial on spec-driven development: its contents list. For: Reader. | parallel only, M3.6 | R-CONTENT-022 |

@@ -5,7 +5,7 @@
 // export works without renaming: "CPU|Ready (%)", "Memory Latency", "Virtual Disk Latency (ms)",
 // ...), or live, through the MCP server's health_check tool, which an agent feeds from VCF
 // Operations and which hands back a link carrying each cluster's summary (`LivePayload`). Pure: the
-// scoring is site-logic/calculators/opsScore.ts, the one curve iO, the dial and the MCP server share.
+// scoring is site-logic/calculators/opsScore.ts, the one curve Ask, the dial and the MCP server share.
 import { scoreFor, type Metric } from '@/site-logic/calculators/opsScore';
 import { csvRows } from './csv';
 

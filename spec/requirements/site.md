@@ -54,17 +54,19 @@ Test scenarios:
 
 ### R-SITE-004 The manual explains how to take the product
 
-Why: a customer must be able to install without contacting the author (GOAL-3).
+Why: a customer must be able to install without contacting the author (GOAL-3), and must not be led to copy a repository whose licence does not yet exist without knowing it.
 
-Source: SCOPE-3 (customers take Agent E2, the VCF vCommunity Adapter and PCM with the workspace; the pak alone is the simplest deployment; copying privately, since a fork of a public repository is public).
+Source: SCOPE-3 (customers take Agent E2, the VCF vCommunity Adapter and PCM with the workspace; the pak alone is the simplest deployment; copying privately, since a fork of a public repository is public); CONSTRAINT-4 and R-VCENTER-014 (no licence file in release 1.0); QA of the manual build, 2026-12-02.
 
 - Given `/manual`
 - When it opens
 - Then it explains the two ways to deploy and how to copy each repository privately
 - And it links to each repository's own install steps and copies none of them
+- And it says, before the copy steps, that the repositories carry no licence in release 1.0, so the author's written permission is needed to copy one for use at a customer; the terms come with the customer's own deployment after release 1.0; and the way to ask is Write to us
 
 Test scenarios:
 - T-SITE-004a (anywhere, page test): the manual names both deployments and the private copy; every install link points to a repository's README or installation guide on GitHub.
+- T-SITE-004b (anywhere, page test, would fail if a customer could read the copy steps without learning that a licence is missing): the manual's text names the missing licence, the permission it needs and Write to us, and that statement comes before the first copy step on the page.
 
 ### R-SITE-005 Downloads stay; the books are no longer pages
 
@@ -77,7 +79,7 @@ Source: answer to Q-WS-55 (the weekly Word refresh continues, as a download); Q-
 - Then the downloads and the complete pack are refreshed, as today, and the book is not converted into Markdown pages
 - And a list of the places where the changed book disagrees with Agent E2's knowledge is opened as an issue for the author
 - And each download keeps the address it has today (`/api/download/<name>`, and the complete pack's) with its "last updated" date, and each served download is counted in the store (CAP-11)
-- And one more download, the zip of every Microsoft Office file the site offers, sits beside the others and is specified in [R-DEPLOY-007](deployment.md#r-deploy-007-one-zip-holds-every-microsoft-office-file-the-site-offers); it is read from `downloads/` by both sites
+- And after release 1.0, one more download, the zip of every Microsoft Office file the site offers, sits beside the others and is specified in [R-DEPLOY-007](deployment.md#r-deploy-007-one-zip-holds-every-microsoft-office-file-the-site-offers); it is read from `downloads/` by both sites
 
 Test scenarios:
 - T-SITE-005a (anywhere, automated by a dry run of the workflow, to write): with one changed book, the pack step runs, the conversion step does not, and the disagreement step writes its list.
