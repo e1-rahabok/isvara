@@ -19,6 +19,8 @@ import { recordUse } from '@/site-logic/telemetry/usageLog';
 import { NOT_OFFICIAL } from '@/site-logic/common/notOfficial';
 import { ownOrigin } from '@/site-logic/common/deployment.mjs';
 import { registerReadTools } from '@/site-logic/mcp/registerReadTools';
+import { registerLearnTools } from '@/site-logic/mcp/registerLearnTools';
+import { registerTermTools } from '@/site-logic/mcp/registerTermTools';
 
 // Isvara's Model Context Protocol server. It exposes the site's grounded advisor and its pure
 // instruments to any MCP client (claude.ai connectors, Claude Desktop, Claude Code, other agents),
@@ -369,6 +371,8 @@ const handler = createMcpHandler(
 
     // ---- The read tools and the outline of a Part (R-MCP-002 to R-MCP-004) ----------------------
     registerReadTools(server);
+    registerLearnTools(server);
+    registerTermTools(server);
   },
   {
     serverInfo: { name: 'isvara', version: '1.0.0' },

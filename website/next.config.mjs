@@ -19,7 +19,7 @@ const nextConfig = {
     '/api/chat': ['./book/**/*'],
     '/api/search': ['./book/**/*'],
     '/api/download/capacity-planning-stage': ['./book/notes/*.xlsx'],
-    '/api/[transport]': ['./book/**/*'], // the MCP server (ask_isvara + book resources)
+    '/api/[transport]': ['./book/**/*', '../spec/site-map.md'], // the MCP server (ask_isvara, book resources, the site map tool)
   },
   // The Signal redesign was previewed under /prototype before it became the site. Links shared
   // from that preview land on the same screen at its real URL.
