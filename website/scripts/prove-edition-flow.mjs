@@ -70,7 +70,7 @@ end
 
 // What the copy keeps of the Book it was built from (R-CONTENT-016: T-CONTENT-016c to 016f). `s` is the scratch copy of this
 // repository after the first refresh; its website/book holds the Book taken back from the generated Word files.
-function fidelity(s) {
+export function fidelity(s, site = join(s, 'website')) {
   const copy = join(s, 'website/book'), own = resolve('book')
   const json = (d, f) => JSON.parse(readFileSync(join(d, f), 'utf8'))
   // T-CONTENT-016c: the page list is the same, page by page.
@@ -80,7 +80,7 @@ function fidelity(s) {
   assert.deepEqual([missing, extra], [[], []], `the copy's pages differ from the Book's: missing ${missing.join(', ') || 'none'}; extra ${extra.join(', ') || 'none'}`)
   // T-CONTENT-016d: check:book-map prints no warning on the copy.
   let out = '', code = 0
-  try { out = run('npm', ['run', '--silent', 'check:book-map'], { cwd: join(s, 'website'), stdio: ['ignore', 'pipe', 'pipe'] }) } catch (e) { code = e.status ?? 1; out = `${e.stdout ?? ''}${e.stderr ?? ''}` }
+  try { out = run('npm', ['run', '--silent', 'check:book-map'], { cwd: site, stdio: ['ignore', 'pipe', 'pipe'] }) } catch (e) { code = e.status ?? 1; out = `${e.stdout ?? ''}${e.stderr ?? ''}` }
   const count = (out.match(/^\s+- /gm) ?? []).length
   assert.ok(code === 0 && count === 0, `check:book-map printed ${count} warning(s) on the copy (exit ${code}):\n${out.split('\n').slice(0, 12).join('\n')}`)
   // T-CONTENT-016e: the headings of each Part, counted at each level from 1 to 7.
