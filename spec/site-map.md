@@ -56,7 +56,7 @@ The one list of every page of isvara.io: its address, who it is for, which miles
 | `/practice` | Practice: the page that leads to every round. For: Reader. | planned, M6 | R-PRACTICE-001 |
 | `/practice/quiz` | A quiz round on a path or crossing. For: Reader. | planned, M6 | R-PRACTICE-002 |
 | `/practice/mastery` | The mastery map. For: Reader. | planned, M6 | R-PRACTICE-004 |
-| `/practice/daily` | The daily question. For: Reader. | planned, M6 | R-PRACTICE-006 |
+| `/practice/daily` | The daily question. For: Reader. | parallel only, M6 | R-PRACTICE-006 |
 | `/practice/week` | The quiz of the week. For: Reader. | planned, M6 | R-PRACTICE-008 |
 | `/exam` | The exam of ten questions. For: Reader. | planned, M6 | R-EXAM-001 |
 | `/week/<week>` | The quote of the week and its detail. For: Reader. | planned, M6 | R-SITE-012 |
