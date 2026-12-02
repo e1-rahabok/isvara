@@ -151,7 +151,7 @@ const PAGES = [
       { c: 1, w: 4, y: 76, h: 120, kind: 'input', t: 'Ask box', l: ['A typed question or a photo'] },
       { c: 1, w: 4, y: 212, h: 56, kind: 'input', t: 'Search', l: [''] },
       { c: 1, w: 4, y: 284, h: 120, t: 'This week', l: ['The three newest titles'] },
-      { c: 1, w: 4, y: 420, h: 150, kind: 'input', t: 'Quiz of the week', l: ['Five questions, one per screen'] },
+      { c: 1, w: 4, y: 420, h: 150, kind: 'input', t: "Today's question", l: ['One question, one screen'] },
       { c: 1, w: 4, y: 586, h: 130, t: 'The invitation', l: ['Tools, Practice and the health check', 'are built for a desktop screen', 'Copy link · Share'] },
     ],
   },
