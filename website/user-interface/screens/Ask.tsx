@@ -2,40 +2,33 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react';
 import dynamic from 'next/dynamic';
+import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import type { UIMessage } from 'ai';
-import { useAgent } from '@/user-interface/ask/AgentProvider';
-import { QUESTIONS, bandOf, citesOf, hrefFor } from '../frame/model';
+import { useAgent, type Turn, type Payload } from '@/user-interface/ask/AgentProvider';
+import { ATTACH, csvHasAddress, kindOf, refuseAttachments } from '@/site-logic/answering/attachments.mjs';
+import { QUESTIONS, citesOf, hrefFor } from '../frame/model';
 import { useSig } from '../frame/store';
 import { Caret, MONO, PulseDot } from '../frame/ui';
 
 const Answer = dynamic(() => import('../ask/Answer'), { ssr: false });
 
-// Ask iO, wired to the real agent: the thread is the site's one AgentProvider thread (so it carries
-// over from the ⌘I modal on other pages), answers stream from /api/chat, and the four suggested
-// questions are served from the pre-generated answer cache. Citations open the prototype's reader.
-function textOf(m: UIMessage): string {
-  // A tool round-trip splits an answer into [text, tool, text] parts; join on a paragraph break.
-  return m.parts.filter((p) => p.type === 'text').map((p) => (p as { text: string }).text).join('\n\n');
-}
-type ScoreOutput = { label: string; value: number; unit: string; score: number; band: string };
+// Ask, wired to Agent E2: a question is sent as a job and read every 10 seconds (the thread is the site's one AgentProvider thread, so
+// it carries over from the ⌘I modal on other pages), the time so far counts up in the browser, and the four suggested questions are
+// served from the pre-generated answer cache. A source opens the knowledge file it names (R-ASK-004).
 type Vote = 'up' | 'down';
 
-// A tool call still waiting on its result: the stream can sit still for several seconds while a
-// live techdocs lookup runs, so the status line names what iO is doing instead of "Writing…".
-const TOOL_STATUS: Record<string, string> = {
-  searchTechDocs: 'Checking the Broadcom docs…',
-  computeOpsScore: 'Scoring your reading…',
-};
-function pendingTool(m: UIMessage): string | null {
-  for (const p of m.parts as { type: string; state?: string }[]) {
-    if (p.type.startsWith('tool-') && (p.state === 'input-streaming' || p.state === 'input-available')) return p.type.slice(5);
-  }
-  return null;
+/** Re-renders every second while `on`, so the time so far counts up with no call to Agent E2 (R-ASK-002). */
+function useTick(on: boolean) {
+  const [, setN] = useState(0);
+  useEffect(() => {
+    if (!on) return;
+    const t = window.setInterval(() => setN((n) => n + 1), 1000);
+    return () => window.clearInterval(t);
+  }, [on]);
 }
 
-const ioMark = (
-  <span style={{ flex: 'none', width: '30px', height: '30px', borderRadius: '6px', background: 'var(--accent-fill)', color: '#0e1014', display: 'grid', placeItems: 'center', fontFamily: MONO, fontSize: '11px', fontWeight: '600' }}>iO</span>
+const mark = (
+  <span style={{ flex: 'none', width: '30px', height: '30px', borderRadius: '6px', background: 'var(--accent-fill)', color: '#0e1014', display: 'grid', placeItems: 'center', fontFamily: MONO, fontSize: '11px', fontWeight: '600' }}>E2</span>
 );
 const LINE = '1px solid rgba(var(--line-rgb),.14)';
 const pill: React.CSSProperties = { display: 'inline-flex', alignItems: 'center', gap: '6px', height: '30px', padding: '0 12px', border: LINE, borderRadius: '999px', background: 'none', fontFamily: MONO, fontSize: '11.5px', color: 'var(--mute)', whiteSpace: 'nowrap' };
@@ -107,14 +100,48 @@ function Thumbs({ voted, onVote }: { voted: Vote | undefined; onVote: (v: Vote) 
   );
 }
 
+const small: React.CSSProperties = { fontFamily: MONO, fontSize: '11.5px', color: 'var(--mute2)' };
+const fillBtn: React.CSSProperties = { height: '30px', padding: '0 14px', border: '0', borderRadius: '999px', background: 'var(--accent-fill)', color: '#0e1014', fontSize: '13.5px', fontWeight: '600' };
+
+type Picked = Payload & { size: number; address: boolean };
+
+const toBase64 = (buf: ArrayBuffer) => {
+  let s = '';
+  const b = new Uint8Array(buf);
+  for (let i = 0; i < b.length; i += 0x8000) s += String.fromCharCode(...b.subarray(i, i + 0x8000));
+  return btoa(s);
+};
+
+/** The line under a working answer: the stage in words and the time so far (R-ASK-002). */
+function Working({ t, onRetry }: { t: Turn; onRetry: () => void }) {
+  useTick(true);
+  const secs = Math.max(0, Math.floor((Date.now() - t.startedAt) / 1000));
+  return (
+    <>
+      <div style={{ fontFamily: MONO, fontSize: '12px', color: 'var(--mute)' }} data-stage>{t.stage} · <span data-elapsed>{secs} s</span></div>
+      <div style={{ marginTop: '10px' }}><Caret /></div>
+      {t.stale && (
+        <div role="alert" data-stale style={{ marginTop: '12px' }}>
+          <p style={{ margin: '0 0 8px', fontSize: '15px', color: 'var(--ink3)' }}>Agent E2 is not responding.</p>
+          <button type="button" onClick={onRetry} className="h-tint10" style={{ padding: '8px 14px', border: '1px solid color-mix(in oklch, var(--accent-fill) 50%, transparent)', borderRadius: '999px', background: 'none', fontSize: '13.5px', fontWeight: '500', color: 'var(--accent)' }}>Try again</button>
+        </div>
+      )}
+    </>
+  );
+}
+
 export function Ask() {
   const { S, set, ask, busy, askRef, showRoute } = useSig();
-  // Messages are stored as sent: with an estate's names swapped for stand-ins (site-logic/answering/aliases.ts).
+  // Questions are stored as sent: with an estate's names swapped for stand-ins (site-logic/answering/aliases.ts).
   // Everything shown or put back in a field goes through showNames, so the reader sees their own.
-  const { messages, error, newChat, edit, showNames } = useAgent();
+  const { turns, newChat, edit, retry, showNames, hidden, ask: agentAsk } = useAgent();
   const router = useRouter();
   const lastUserRef = useRef<HTMLDivElement>(null);
+  const fileRef = useRef<HTMLInputElement>(null);
   const onNavigate = useCallback((href: string) => router.push(hrefFor(href)), [router]);
+  const [files, setFiles] = useState<Picked[]>([]);
+  const [confirmed, setConfirmed] = useState(false);
+  const [problem, setProblem] = useState('');
 
   // Arriving from ⌘I, the FAB or a calculator's hand-off: put the cursor in the composer.
   useEffect(() => {
@@ -123,18 +150,40 @@ export function Ask() {
     set({ focusAsk: false });
   }, [S.focusAsk, askRef, set]);
 
-  const last = messages[messages.length - 1];
-  const lastRole = last?.role;
-  const thinking = busy && lastRole === 'user';
-
-  // A new question scrolls its bubble to the top of the view, so the answer streams in below it.
+  const last = turns[turns.length - 1];
+  // A new question scrolls its bubble to the top of the view, so the answer shows in below it.
   useEffect(() => {
-    if (lastRole === 'user') lastUserRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  }, [messages.length, lastRole]);
+    lastUserRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }, [turns.length]);
 
-  const retry = () => {
-    const lastUser = [...messages].reverse().find((m) => m.role === 'user');
-    if (lastUser) edit(lastUser.id, showNames(textOf(lastUser)), undefined, true);
+  // Attach files (R-ASK-003): each one is checked before it is read, and the first refused is told with its reason.
+  const pick = async (list: FileList | null) => {
+    if (!list) return;
+    let next = files.slice();
+    let why = '';
+    for (const f of Array.from(list)) {
+      const buf = await f.arrayBuffer();
+      const kind = kindOf(f.name, new Uint8Array(buf.slice(0, 16)));
+      const entry = { name: f.name, kind, size: f.size };
+      const refused = refuseAttachments([...next.map((n) => ({ name: n.name, kind: kindOf(n.name, new Uint8Array(atob(n.data.slice(0, 24)).split('').map((c) => c.charCodeAt(0)))), size: n.size })), entry]);
+      if (refused) { why = refused; continue; }
+      const address = kind === 'csv' && csvHasAddress(new TextDecoder().decode(buf));
+      next = [...next, { name: f.name, type: kind === 'png' ? 'image/png' : kind === 'jpeg' ? 'image/jpeg' : 'text/csv', data: toBase64(buf), size: f.size, address }];
+    }
+    setFiles(next);
+    setProblem(why);
+    setConfirmed(false);
+    if (fileRef.current) fileRef.current.value = '';
+  };
+
+  const canSend = !busy && !!S.draft.trim() && (files.length === 0 || confirmed);
+  const submit = () => {
+    if (!canSend) return;
+    agentAsk(S.draft, undefined, files.length ? { attachments: files.map(({ name, type, data }) => ({ name, type, data })), confirmed } : undefined);
+    set({ draft: '' });
+    setFiles([]);
+    setConfirmed(false);
+    setProblem('');
   };
 
   // Edit an earlier question: edit() truncates the thread to just before it and re-asks.
@@ -146,44 +195,39 @@ export function Ask() {
     setEditing(null);
   };
 
-  // Vote on an answer: remember it (one vote per answer) and fire-and-forget the same payload the
-  // old panel sent, { q: the question that produced it, vote }, so the admin digest keeps counting.
+  // Vote on an answer: remember it (one vote per answer) and fire-and-forget the question's ID and the vote, so the record keeps its rating.
   // Telemetry only: a failed POST is swallowed and never touches the thread.
   const sent = useRef(new Set<string>());
-  const vote = (mi: number, id: string, v: Vote) => {
-    if (S.votes[id] || sent.current.has(id)) return;
-    sent.current.add(id);
-    set((s) => ({ votes: { ...s.votes, [id]: v } }));
-    let q = '';
-    for (let i = mi - 1; i >= 0; i--) {
-      if (messages[i].role === 'user') { q = textOf(messages[i]); break; }
-    }
+  const vote = (t: Turn, v: Vote) => {
+    if (S.votes[t.id] || sent.current.has(t.id)) return;
+    sent.current.add(t.id);
+    set((s) => ({ votes: { ...s.votes, [t.id]: v } }));
     try {
       fetch('/api/feedback', {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ q, vote: v }),
+        body: JSON.stringify({ q: t.question, vote: v, id: t.qid }),
       }).catch(() => { /* telemetry only */ });
     } catch {
       /* telemetry only */
     }
   };
 
-
   return (
     <main style={{ display: 'flex', flexWrap: 'wrap', gap: 'clamp(24px,4vw,56px)', maxWidth: '1360px', margin: '0 auto', padding: 'clamp(28px,4vw,48px) clamp(18px,4vw,56px) 0', alignItems: 'flex-start' }}>
       {/* One readable column: answers run long, and a full-width line is hard to follow. */}
       <div style={{ flex: '1 1 620px', minWidth: '0', maxWidth: '920px', margin: '0 auto', display: 'flex', flexDirection: 'column', minHeight: 'calc(100vh - 140px)' }}>
-        {messages.length === 0 && (
+        {turns.length === 0 && (
           <div style={{ padding: 'clamp(24px,6vw,72px) 0 32px' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '10px', fontFamily: MONO, fontSize: '12.5px', color: 'var(--accent)' }}>
               <PulseDot />
-              iO · ready
+              Agent E2 · ready
             </div>
             <h1 style={{ margin: '18px 0 0', fontSize: 'clamp(40px,5vw,64px)', fontWeight: '500', letterSpacing: '-.04em', lineHeight: '1' }}>What are you trying to fix?</h1>
+            <p data-agent-e2 style={{ margin: '14px 0 0', maxWidth: '620px', fontSize: '15px', lineHeight: 1.5, color: 'var(--ink3)' }}>Agent E2 is the assistant that answers here. It reads the knowledge files behind this site and replies with the files it used.</p>
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(min(100%,200px),1fr))', gap: '10px', marginTop: '32px' }}>
               {QUESTIONS.map((q, i) => (
-                <button key={q} type="button" onClick={() => ask(q)} disabled={busy} className="h-tint-border60" style={{ display: 'flex', flexDirection: 'column', gap: '10px', padding: '18px', border: '1px solid rgba(var(--line-rgb),.12)', borderRadius: '10px', background: 'var(--panel)', fontSize: '15px', lineHeight: '1.45', textAlign: 'left' }}>
+                <button key={q} type="button" data-sample onClick={() => ask(q)} disabled={busy} className="h-tint-border60" style={{ display: 'flex', flexDirection: 'column', gap: '10px', padding: '18px', border: '1px solid rgba(var(--line-rgb),.12)', borderRadius: '10px', background: 'var(--panel)', fontSize: '15px', lineHeight: '1.45', textAlign: 'left' }}>
                   <span style={{ fontFamily: MONO, fontSize: '11.5px', color: 'var(--dim)' }}>{'0' + (i + 1)}</span>
                   {q}
                 </button>
@@ -193,16 +237,20 @@ export function Ask() {
         )}
 
         <div aria-live="polite" style={{ display: 'flex', flexDirection: 'column', gap: '22px', padding: '8px 0 24px' }}>
-          {messages.map((m, mi) => {
-            if (m.role === 'user') {
-              const isLastUser = !messages.slice(mi + 1).some((x) => x.role === 'user');
-              if (editing?.id === m.id) {
-                return (
-                  <div key={m.id} ref={isLastUser ? lastUserRef : undefined} style={{ alignSelf: 'flex-end', flex: 'none', width: 'min(560px,100%)', display: 'flex', flexDirection: 'column', gap: '10px', scrollMarginTop: '96px' }}>
+          {turns.map((t, ti) => {
+            const isLast = ti === turns.length - 1;
+            const text = t.answer ? showNames(t.answer.content) : '';
+            const cites = citesOf(text);
+            const qi = QUESTIONS.indexOf(t.question.trim());
+            const live = t.status === 'sending' || t.status === 'working';
+            return (
+              <div key={t.id} style={{ display: 'flex', flexDirection: 'column', gap: '22px' }}>
+                {editing?.id === t.id ? (
+                  <div ref={isLast ? lastUserRef : undefined} style={{ alignSelf: 'flex-end', flex: 'none', width: 'min(560px,100%)', display: 'flex', flexDirection: 'column', gap: '10px', scrollMarginTop: '96px' }}>
                     <textarea
                       autoFocus
                       value={editing.text}
-                      onChange={(e) => setEditing({ id: m.id, text: e.target.value })}
+                      onChange={(e) => setEditing({ id: t.id, text: e.target.value })}
                       onKeyDown={(e) => {
                         if (e.key === 'Escape') { e.stopPropagation(); setEditing(null); }
                         else if (e.key === 'Enter' && (e.metaKey || e.ctrlKey) && !e.nativeEvent.isComposing) { e.preventDefault(); saveEdit(); }
@@ -212,122 +260,141 @@ export function Ask() {
                       style={{ width: '100%', boxSizing: 'border-box', minHeight: '56px', resize: 'vertical', padding: '14px 18px', border: '1px solid color-mix(in oklch, var(--accent-fill) 55%, transparent)', borderRadius: '14px 14px 4px 14px', outline: '0', background: 'var(--panel2)', color: 'var(--ink)', font: 'inherit', fontSize: '16px', lineHeight: '1.5' }}
                     />
                     <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'flex-end', gap: '8px' }}>
-                      <span style={{ marginRight: 'auto', fontFamily: MONO, fontSize: '11.5px', color: 'var(--mute2)' }}>Resends from here</span>
+                      <span style={{ marginRight: 'auto', ...small }}>Resends from here</span>
                       <button type="button" onClick={() => setEditing(null)} className="h-accent" style={pill}>Cancel</button>
-                      <button type="button" onClick={saveEdit} disabled={busy || !editing.text.trim()} className="h-fill" style={{ height: '30px', padding: '0 14px', border: '0', borderRadius: '999px', background: 'var(--accent-fill)', color: '#0e1014', fontSize: '13.5px', fontWeight: '600' }}>Update</button>
+                      <button type="button" onClick={saveEdit} disabled={busy || !editing.text.trim()} className="h-fill" style={fillBtn}>Update</button>
                     </div>
                   </div>
-                );
-              }
-              return (
-                <div key={m.id} ref={isLastUser ? lastUserRef : undefined} style={{ alignSelf: 'flex-end', flex: 'none', display: 'flex', alignItems: 'center', gap: '8px', maxWidth: '96%', scrollMarginTop: '96px', animation: 'isv-rise .3s ease both' }}>
-                  {!busy && (
-                    <button type="button" onClick={() => setEditing({ id: m.id, text: showNames(textOf(m)) })} aria-label="Edit this question" title="Edit this question" className="h-accent" style={{ flex: 'none', display: 'grid', placeItems: 'center', width: '30px', height: '30px', padding: '0', border: LINE, borderRadius: '8px', background: 'none', color: 'var(--mute)' }}>
-                      <svg {...svgProps} strokeWidth="2"><path d="M12 20h9" /><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z" /></svg>
-                    </button>
-                  )}
-                  <div style={{ minWidth: '0', maxWidth: '560px', boxSizing: 'border-box', padding: '14px 18px', borderRadius: '14px 14px 4px 14px', background: 'var(--raised)', fontSize: '16px', lineHeight: '1.5', whiteSpace: 'pre-wrap', overflowWrap: 'anywhere' }}>
-                    {showNames(textOf(m))}
-                  </div>
-                </div>
-              );
-            }
-            const text = showNames(textOf(m));
-            const streaming = busy && m.id === last?.id;
-            const cites = citesOf(text);
-            const scores = m.parts.filter((p) => p.type === 'tool-computeOpsScore' && 'output' in p && (p as { output?: unknown }).output).map((p) => (p as { output: ScoreOutput }).output);
-            const asked = mi > 0 ? textOf(messages[mi - 1]) : '';
-            const qi = QUESTIONS.indexOf(asked.trim());
-            const tool = streaming ? pendingTool(m) : null;
-            const status = tool ? (TOOL_STATUS[tool] ?? 'Working…') : streaming ? (text ? 'Writing…' : 'Reading the guide…') : cites.length ? `Answered from ${cites.length} ${cites.length === 1 ? 'source' : 'sources'}` : 'iO';
-            return (
-              <div key={m.id} data-bot-msg="" style={{ display: 'flex', flex: 'none', gap: '14px', animation: 'isv-rise .3s ease both' }}>
-                {ioMark}
-                <div style={{ flex: '1', minWidth: '0' }}>
-                  <div style={{ fontFamily: MONO, fontSize: '12px', color: 'var(--mute)' }}>{status}</div>
-                  <div style={{ marginTop: '10px' }}>
-                    {text && <Answer text={text} onNavigate={onNavigate} />}
-                    {streaming && <Caret />}
-                  </div>
-                  {scores.map((o, i) => {
-                    const color = bandOf(o.score)[1];
-                    return (
-                      <div key={i} style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', marginTop: '12px', padding: '7px 12px', border: `1px solid ${color}`, borderRadius: '999px', fontFamily: MONO, fontSize: '12px' }}>
-                        <span style={{ width: '8px', height: '8px', borderRadius: '2px', background: color }} />
-                        {o.label}: {o.value}{o.unit} → <b style={{ color }}>{o.score}/100</b> · {o.band}
-                      </div>
-                    );
-                  })}
-                  {!streaming && cites.length > 0 && (
-                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', marginTop: '16px', animation: 'isv-rise .3s ease both' }}>
-                      {cites.map((c) => (
-                        <button key={c.href} type="button" onClick={() => onNavigate(c.href)} className="h-accent" style={{ display: 'flex', gap: '8px', alignItems: 'center', maxWidth: '100%', padding: '7px 12px', border: '1px solid rgba(var(--line-rgb),.14)', borderRadius: '999px', background: 'none', fontSize: '13px', color: 'var(--ink3)' }}>
-                          <span style={{ fontFamily: MONO, fontSize: '11px', color: 'var(--accent)' }}>{c.n}</span>
-                          <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{c.label}</span>
-                        </button>
-                      ))}
+                ) : (
+                  <div data-user-msg ref={isLast ? lastUserRef : undefined} style={{ alignSelf: 'flex-end', flex: 'none', display: 'flex', alignItems: 'center', gap: '8px', maxWidth: '96%', scrollMarginTop: '96px', animation: 'isv-rise .3s ease both' }}>
+                    {!busy && (
+                      <button type="button" onClick={() => setEditing({ id: t.id, text: showNames(t.question) })} aria-label="Edit this question" title="Edit this question" className="h-accent" style={{ flex: 'none', display: 'grid', placeItems: 'center', width: '30px', height: '30px', padding: '0', border: LINE, borderRadius: '8px', background: 'none', color: 'var(--mute)' }}>
+                        <svg {...svgProps} strokeWidth="2"><path d="M12 20h9" /><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z" /></svg>
+                      </button>
+                    )}
+                    <div style={{ minWidth: '0', maxWidth: '560px', boxSizing: 'border-box', padding: '14px 18px', borderRadius: '14px 14px 4px 14px', background: 'var(--raised)', fontSize: '16px', lineHeight: '1.5', whiteSpace: 'pre-wrap', overflowWrap: 'anywhere' }}>
+                      {showNames(t.question)}
+                      {t.files.length > 0 && <div style={{ marginTop: '8px', ...small }} data-sent-files>{t.files.map((f) => f.name).join(' · ')}</div>}
                     </div>
-                  )}
-                  {!streaming && text.trim() && (
-                    <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '8px 8px', marginTop: '16px' }}>
-                      <CopyAnswer />
-                      <Thumbs voted={S.votes[m.id]} onVote={(v) => vote(mi, m.id, v)} />
-                    </div>
-                  )}
-                  {!streaming && qi >= 0 && (
-                    <button type="button" onClick={() => showRoute('q' + qi)} className="h-ink" style={{ marginTop: '14px', padding: '0', border: '0', background: 'none', fontFamily: MONO, fontSize: '12px', color: 'var(--accent)' }}>
-                      See the route on the guide map →
-                    </button>
-                  )}
+                  </div>
+                )}
+
+                <div data-bot-msg="" style={{ display: 'flex', flex: 'none', gap: '14px', animation: 'isv-rise .3s ease both' }}>
+                  {mark}
+                  <div style={{ flex: '1', minWidth: '0' }}>
+                    {live ? <Working t={t} onRetry={() => retry(t.id)} /> : (
+                      <>
+                        <div style={{ fontFamily: MONO, fontSize: '12px', color: 'var(--mute)' }}>
+                          {t.status === 'failed' ? 'Agent E2' : t.answer?.sources.length ? `Answered from ${t.answer.sources.length} ${t.answer.sources.length === 1 ? 'source' : 'sources'}` : cites.length ? `Answered from ${cites.length} ${cites.length === 1 ? 'source' : 'sources'}` : 'Agent E2'}
+                        </div>
+                        {t.notice && <p data-notice style={{ margin: '10px 0 0', fontSize: '15px', lineHeight: '1.55', color: 'var(--ink3)' }}>{t.notice}</p>}
+                        {t.status === 'failed' && t.error && (
+                          <div role="alert" data-failed style={{ marginTop: '10px' }}>
+                            <p style={{ margin: '4px 0 0', fontSize: '15px', lineHeight: '1.55', color: 'var(--ink3)' }}>
+                              {t.error.file ? `${t.error.file}: ` : ''}{t.error.message}
+                            </p>
+                            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', marginTop: '10px' }}>
+                              {t.error.kind === 'rejected' && t.error.file && (
+                                <button type="button" data-send-without onClick={() => retry(t.id, t.error?.file ?? undefined)} className="h-tint10" style={{ padding: '8px 14px', border: '1px solid color-mix(in oklch, var(--accent-fill) 50%, transparent)', borderRadius: '999px', background: 'none', fontSize: '13.5px', fontWeight: '500', color: 'var(--accent)' }}>Send again without {t.error.file}</button>
+                              )}
+                              {t.error.kind !== 'bot' && t.error.kind !== 'limit' && (
+                                <button type="button" onClick={() => retry(t.id)} className="h-tint10" style={{ padding: '8px 14px', border: '1px solid color-mix(in oklch, var(--accent-fill) 50%, transparent)', borderRadius: '999px', background: 'none', fontSize: '13.5px', fontWeight: '500', color: 'var(--accent)' }}>Try again</button>
+                              )}
+                            </div>
+                          </div>
+                        )}
+                        {t.answer && (
+                          <div style={{ marginTop: '10px' }}>
+                            {text && <Answer text={text} onNavigate={onNavigate} />}
+                            {t.answer.type === 'clarify' && t.answer.questions.length > 0 && (
+                              <ul data-clarify style={{ margin: '12px 0 0', paddingLeft: '20px' }}>
+                                {t.answer.questions.map((q, i) => <li key={i}>{showNames(q)}</li>)}
+                              </ul>
+                            )}
+                            {t.answer.type === 'clarify' && <p style={{ margin: '12px 0 0', ...small }}>Reply below. You can attach a screenshot or a CSV file.</p>}
+                          </div>
+                        )}
+                        {t.answer && (t.answer.sources.length > 0 || cites.length > 0) && (
+                          <div data-sources style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', marginTop: '16px', animation: 'isv-rise .3s ease both' }}>
+                            {t.answer.sources.map((s, i) => (
+                              <span key={s.id} style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', maxWidth: '100%', padding: '7px 12px', border: '1px solid rgba(var(--line-rgb),.14)', borderRadius: '999px', fontSize: '13px', color: 'var(--ink3)' }}>
+                                <span style={{ fontFamily: MONO, fontSize: '11px', color: 'var(--accent)' }}>{i + 1}</span>
+                                <Link href={`/knowledge/${s.id}`} data-source-link className="h-text-accent" style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{s.title}</Link>
+                                {s.book && <Link href={s.book} data-source-book className="h-text-accent" style={{ whiteSpace: 'nowrap' }}>the Book</Link>}
+                              </span>
+                            ))}
+                            {t.answer.sources.length === 0 && cites.map((c) => (
+                              <button key={c.href} type="button" onClick={() => onNavigate(c.href)} className="h-accent" style={{ display: 'flex', gap: '8px', alignItems: 'center', maxWidth: '100%', padding: '7px 12px', border: '1px solid rgba(var(--line-rgb),.14)', borderRadius: '999px', background: 'none', fontSize: '13px', color: 'var(--ink3)' }}>
+                                <span style={{ fontFamily: MONO, fontSize: '11px', color: 'var(--accent)' }}>{c.n}</span>
+                                <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{c.label}</span>
+                              </button>
+                            ))}
+                          </div>
+                        )}
+                        {t.answer && text.trim() && (
+                          <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '8px 8px', marginTop: '16px' }}>
+                            <CopyAnswer />
+                            <Thumbs voted={S.votes[t.id]} onVote={(v) => vote(t, v)} />
+                          </div>
+                        )}
+                        {t.answer && qi >= 0 && (
+                          <button type="button" onClick={() => showRoute('q' + qi)} className="h-ink" style={{ marginTop: '14px', padding: '0', border: '0', background: 'none', fontFamily: MONO, fontSize: '12px', color: 'var(--accent)' }}>
+                            See the route on the guide map →
+                          </button>
+                        )}
+                      </>
+                    )}
+                  </div>
                 </div>
               </div>
             );
           })}
-
-          {thinking && (
-            <div style={{ display: 'flex', flex: 'none', gap: '14px', animation: 'isv-rise .3s ease both' }}>
-              {ioMark}
-              <div style={{ flex: '1', minWidth: '0' }}>
-                <div style={{ fontFamily: MONO, fontSize: '12px', color: 'var(--mute)' }}>Reading the guide…</div>
-                <div style={{ marginTop: '10px' }}><Caret /></div>
-              </div>
-            </div>
-          )}
-
-          {/* Nothing came back and nothing is streaming (a model error before any text): offer a retry
-              on the sturdy model, as the site's own panel does. */}
-          {!busy && lastRole === 'user' && (
-            <div style={{ display: 'flex', flex: 'none', gap: '14px' }}>
-              {ioMark}
-              <div>
-                <p style={{ margin: '4px 0 0', fontSize: '15px', lineHeight: '1.55', color: 'var(--ink3)' }}>That one didn’t come back, sorry: usually a brief model hiccup, nothing you did.</p>
-                <button type="button" onClick={retry} className="h-tint10" style={{ marginTop: '10px', padding: '8px 14px', border: '1px solid color-mix(in oklch, var(--accent-fill) 50%, transparent)', borderRadius: '999px', background: 'none', fontSize: '13.5px', fontWeight: '500', color: 'var(--accent)' }}>Try again</button>
-              </div>
-            </div>
-          )}
-          {error && lastRole !== 'user' && (
-            <div role="alert" style={{ padding: '10px 14px', border: '1px solid color-mix(in oklch, var(--red) 45%, transparent)', borderRadius: '10px', fontFamily: MONO, fontSize: '12px', color: 'var(--red)' }}>
-              Something went wrong reaching the model. Try again in a moment.
-            </div>
-          )}
+          {last && null}
         </div>
 
         <div style={{ position: 'sticky', bottom: '0', marginTop: 'auto', padding: '16px 0 24px', background: 'linear-gradient(transparent,var(--bg) 30%)' }}>
+          {files.length > 0 && (
+            <div data-attachments style={{ marginBottom: '10px', display: 'flex', flexDirection: 'column', gap: '8px' }}>
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
+                {files.map((f) => (
+                  <span key={f.name} style={{ ...pill, height: 'auto', padding: '6px 12px' }}>
+                    {f.name}
+                    <button type="button" aria-label={`Remove ${f.name}`} onClick={() => { setFiles(files.filter((x) => x !== f)); setConfirmed(false); }} style={{ padding: '0', border: '0', background: 'none', color: 'var(--mute)' }}>×</button>
+                  </span>
+                ))}
+              </div>
+              {files.filter((f) => f.address).map((f) => (
+                <p key={f.name} data-address-reminder style={{ margin: '0', fontSize: '13.5px', color: 'var(--ink3)' }}>{f.name} seems to hold an IP address. Remove IP addresses and host names before you send it.</p>
+              ))}
+              <label style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '13.5px', color: 'var(--ink3)' }}>
+                <input type="checkbox" data-confirm-files checked={confirmed} onChange={(e) => setConfirmed(e.target.checked)} />
+                IP addresses and host names are removed from these files.
+              </label>
+            </div>
+          )}
+          {problem && <p role="alert" data-attach-problem style={{ margin: '0 0 10px', fontSize: '13.5px', color: 'var(--red)' }}>{problem}</p>}
           <div style={{ display: 'flex', alignItems: 'center', gap: '12px', padding: '8px 8px 8px 20px', border: '1px solid color-mix(in oklch, var(--accent-fill) 50%, transparent)', borderRadius: '10px', background: 'var(--panel2)', boxShadow: '0 0 0 6px color-mix(in oklch, var(--accent-fill) 6%, transparent)' }}>
             <span style={{ fontFamily: MONO, fontSize: '18px', color: 'var(--accent)' }}>›</span>
             <input
               ref={askRef}
               value={S.draft}
               onChange={(e) => set({ draft: e.target.value })}
-              onKeyDown={(e) => { if (e.key === 'Enter' && !e.nativeEvent.isComposing) ask(S.draft); }}
-              placeholder="Ask iO a question"
-              aria-label="Ask iO a question"
+              onKeyDown={(e) => { if (e.key === 'Enter' && !e.nativeEvent.isComposing) submit(); }}
+              placeholder="Ask a question"
+              aria-label="Ask a question"
               style={{ flex: '1', minWidth: '0', padding: '12px 0', border: '0', outline: '0', background: 'none', fontSize: '17px' }}
             />
-            <button type="button" onClick={() => ask(S.draft)} disabled={busy || !S.draft.trim()} className="h-fill" style={{ padding: '12px 20px', border: '0', borderRadius: '7px', background: 'var(--accent-fill)', color: '#0e1014', fontSize: '15px', fontWeight: '600' }}>Ask</button>
+            <input
+              type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" data-hp
+              onChange={(e) => { hidden.current = e.target.value; }}
+              style={{ position: 'absolute', left: '-10000px', width: '1px', height: '1px', opacity: 0 }}
+            />
+            <input ref={fileRef} type="file" multiple accept="image/png,image/jpeg,.csv,text/csv" data-file-input onChange={(e) => { void pick(e.target.files); }} style={{ display: 'none' }} />
+            <button type="button" onClick={() => fileRef.current?.click()} disabled={busy} aria-label="Attach screenshots or CSV files" title={`Up to ${ATTACH.images} PNG or JPEG images of 5 MB and ${ATTACH.csvs} CSV files of 2 MB`} className="h-accent" style={pill}>Attach</button>
+            <button type="button" onClick={submit} disabled={!canSend} className="h-fill" style={{ padding: '12px 20px', border: '0', borderRadius: '7px', background: 'var(--accent-fill)', color: '#0e1014', fontSize: '15px', fontWeight: '600' }}>Ask</button>
           </div>
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '16px', justifyContent: 'flex-end', marginTop: '10px', fontFamily: MONO, fontSize: '11.5px', color: 'var(--mute2)' }}>
-            <button type="button" onClick={() => { newChat(); set({ draft: '' }); setEditing(null); }} disabled={busy} className="h-ink" style={{ padding: '0', border: '0', background: 'none', color: 'var(--mute)', whiteSpace: 'nowrap' }}>New chat</button>
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '16px', justifyContent: 'flex-end', marginTop: '10px', ...small }}>
+            <button type="button" onClick={() => { newChat(); set({ draft: '' }); setEditing(null); setFiles([]); setConfirmed(false); setProblem(''); }} disabled={busy} className="h-ink" style={{ padding: '0', border: '0', background: 'none', color: 'var(--mute)', whiteSpace: 'nowrap' }}>New chat</button>
           </div>
         </div>
       </div>

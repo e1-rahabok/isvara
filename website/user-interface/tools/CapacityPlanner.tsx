@@ -8,7 +8,7 @@ import {
 } from '@/site-logic/calculators/capacityPlanner';
 import { blobMeta } from '../frame/model';
 import { MONO } from '../frame/ui';
-import { Actions, AskIoButton, Cites, Columns, Instrument, Kicker, Note, NumberRow, OutRow, Panel, SliderRow, Stack, StatGrid, TONE, ToolScreen, Verdict, bandTone } from './kit';
+import { Actions, AskButton, Cites, Columns, Instrument, Kicker, Note, NumberRow, OutRow, Panel, SliderRow, Stack, StatGrid, TONE, ToolScreen, Verdict, bandTone } from './kit';
 
 // Tool 07 in the Signal design. Same maths as /tools/capacity-planner (site-logic/calculators/capacityPlanner, a
 // port of the guide's Capacity Planning worksheet), laid out as the dial is: how many VMs fit is the
@@ -305,7 +305,7 @@ export default function CapacityPlanner() {
             </Note>
             <div style={{ marginTop: '18px' }}>
               <Actions>
-                <AskIoButton primary seed={capacitySeed(inp, m)} label="Ask iO about this plan" />
+                <AskButton primary seed={capacitySeed(inp, m)} label="Ask about this plan" />
               </Actions>
             </div>
           </Panel>

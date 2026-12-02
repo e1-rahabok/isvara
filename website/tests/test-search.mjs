@@ -3,7 +3,7 @@
 //   BASE_URL=http://localhost:3000 node tests/test-search.mjs   also 013b and 013c in a real browser against a running build
 import { readFileSync } from 'node:fs'
 import { timedTest } from '../site-logic/book-reading/timedRegex.mjs'
-import { extractFigures, safeRegex, searchIndex } from '../site-logic/book-reading/searchIndex.mjs'
+import { extractFigures, safeRegex, searchIndex, variants } from '../site-logic/book-reading/searchIndex.mjs'
 
 const problems = []
 const expect = (ok, what) => { if (!ok) problems.push(what) }
@@ -42,6 +42,29 @@ for (const ok of ['co-?stop', 'ballo+n', '\\b(drs|vmotion)\\b']) expect(safeRege
 const lines = ['Some words before.', '', '<img src="/book-media/part-3/image7.png" style="width:1in;height:1in" alt="A graph Description automatically generated" />', '', 'Words after the figure.']
 const [f] = extractFigures(lines)
 expect(f.key === 'image7' && f.alt === 'A graph' && /before/.test(f.around) && /after/.test(f.around), '013a: a figure keeps its key, its alt text without the boilerplate and the words around it')
+
+// T-CONTENT-013e on fixtures: words the Book does not use still find the Book. Each of these fails on a search that matches the typed letters only.
+{
+  const many = []
+  for (let i = 0; i < 30; i++) many.push(sec(`VM page ${i}`, `The vm and the guest os share a host, vm ${i}.`, `/fixture/vm${i}#vm${i}`))
+  const book = {
+    sections: [
+      ...many,
+      sec('Ballooning', 'The balloon driver takes memory back from a guest.', '/fixture/memory#ballooning'),
+      sec('Noisy Neighbor', 'A noisy neighbor takes the cores of the others.', '/fixture/noisy#noisy-neighbor'),
+      sec('Contention', 'Contention is a vCPU waiting for a core while it has work.', '/fixture/cpu#contention'),
+    ],
+    figures: [],
+    terms: { glossary: [], misreadings: [], metricNames: [], userTerms: [{ id: 'vm-slow', match: ['\\bvm (is|feels) laggy'], means: 'VM contention waiting' }] },
+  }
+  const top = (q) => searchIndex(book, q).filter((r) => r.kind === 'section').slice(0, 3).map((r) => r.href)
+  expect(top('ballooning')[0] === '/fixture/memory#ballooning', '013e: "ballooning" finds the section that writes "balloon"')
+  expect(top('neighbour')[0] === '/fixture/noisy#noisy-neighbor', '013e: the British "neighbour" finds the section that writes "neighbor"')
+  expect(top('my vm is laggy').includes('/fixture/cpu#contention'), '013e: "my vm is laggy" reaches the contention section through the mapped words, though 30 other sections hold "vm"')
+  expect(top('the vm is laggy')[0] === '/fixture/cpu#contention', '013e: the mapped row outranks sections that only repeat the common word "vm"')
+  expect(top('how do i')?.length >= 0, '013e: a query made only of little words still runs')
+  expect(variants('utilisation').includes('utilization') && variants('latencies').includes('latency'), '013e: spelling variants of a word')
+}
 
 // T-CONTENT-013a: a pattern that backtracks without end is stopped, and a normal search runs after it.
 {
@@ -165,6 +188,18 @@ if (base) {
       await page.waitForSelector(`[id="${id}"]`)
       expect(await page.$eval(`[id="${id}"]`, (el) => el.getBoundingClientRect().top < innerHeight), '013d: Enter opens the note at the heading')
     }
+
+    // T-CONTENT-013e on the real Book: words the Book does not use find the section, the glossary entry or the note that answers.
+    const ask = async (q) => (await (await fetch(`${base}/api/search?q=${encodeURIComponent(q)}`)).json()).results ?? []
+    const real = [
+      ['ballooning', (r) => /balloon/i.test(r.title)],
+      ['neighbour', (r) => /neighbou?r/i.test(r.title)],
+      ['my vm is laggy', (r) => r.kind === 'glossary' && /troubleshooting/i.test(r.title)],
+      ['cpu steal', (r) => /co-stop|ready/i.test(r.title)],
+      ['hypervisor scheduler', (r) => r.kind === 'section'],
+    ]
+    for (const [q, ok] of real) expect((await ask(q)).some(ok), `013e: "${q}" lists a result that answers it`)
+    expect((await ask('virtio')).some((r) => r.kind === 'note'), '013e: "virtio", a word only a technical note uses, lists a note')
 
     await open()
     await page.check('[role=dialog] input[type=checkbox]')

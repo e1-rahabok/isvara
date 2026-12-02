@@ -21,7 +21,7 @@ Isvara: a Next.js (App Router) site over the Book on running a private cloud (VM
 - The author's technical notes are pages of the Book (R-CONTENT-025). Never edit a note.
 - Search, the glossary, the misreadings, the metric names and every number come from Agent E2's export at the pinned commit, never from a copy kept here (R-CONTENT-001, R-CONTENT-013, R-CONTENT-017). A number that differs between the Book and the export is listed for the author (R-CONTENT-004).
 - Search is a local keyword scan with a time-limited regular-expression mode. A vector store or retrieval service needs a requirement that names it first.
-- Ask is Agent E2's, reached through the Ask requirements (ask.md): the Ask screen sends a question as a job and reads its stages and sources. The guard stands before Agent E2: the pre-scan, the spotlight fence and one small model call. The loop guard cuts an answer that repeats itself, here and in the MCP tool. The old design, the whole Book stuffed into the model's context, is retired (SCOPE-8), and stays in the code until M5 replaces it: the sections below that name "iO", Gemini, `prompt.ts` or `systemPrompt()` describe that old design as it runs today, and go when M5's build removes it (R-ASK-001).
+- Ask is Agent E2's, reached through the Ask requirements (ask.md): the Ask screen sends a question as a job and reads its stages and sources. The guard stands before Agent E2: the pre-scan, the spotlight fence and one small model call. The loop guard cuts an answer that repeats itself, here and in the MCP tool. The old design, the whole Book stuffed into the model's context, is retired (SCOPE-8), and stays in the code until M5 replaces it: the sections below that name the old assistant, Gemini, `prompt.ts` or `systemPrompt()` describe that old design as it runs today, and go when M5's build removes it (R-ASK-001).
 - Redis and Vercel Blob hold telemetry, the 2am score board, figures and downloads. A new store needs a requirement that names it first.
 - The rules that hold on every page: the SEO bounds, navigation by real links, no sideways scroll at 375 pixels, each page names its edition and its download.
 
@@ -113,7 +113,7 @@ surfaces, everything grounded in the books.
   slim modules, **never** `website/site-logic/book-reading/chapterIndex.ts`, to keep the full index out of the browser bundle.
   The reader is **paginated**: each book splits into chapter pages (see the reader below), so every
   index entry carries a `page` slug and its href is `/read/<slug>/<page>#<anchor>`. The prompt tells
-  the model to cite *only* these hrefs, so iO's citations, the guide pages, and the reader nav all
+  the model to cite *only* these hrefs, so the Ask answers' citations, the guide pages, and the reader nav all
   resolve to the right chapter page.
   **Pagination is relative, not h1-based:** a book is paged at the **shallowest heading level it
   actually uses** (the Parts open with h1; the Executive Summary's chapters are h2s), sub-split one
@@ -214,7 +214,7 @@ the same path without the prefix.
   the Parts with the current Part's chapters, the article, and "On this page" (`reader/Outline.tsx`,
   scroll-spy) with the reader actions. Boundaries are every h1, plus over-threshold h1s split at
   their h2s, which keeps any page ≤ ~25k words. `reader/` also holds the figure **Lightbox**,
-  **SelectToAsk** (select text → seeds iO with the quote and the chapter), and **ReaderSession**
+  **SelectToAsk** (select text → seeds Ask with the quote and the chapter), and **ReaderSession**
   (chapter grounding, and the **continue-reading** position saved via `website/site-logic/book-reading/resume.ts`, which the
   home offers through `reader/ContinueReading.tsx`; **only that link resumes**, through a one-shot
   sessionStorage request: any other way into a chapter opens it at the top or at its #section). `website/app/(reading)/read/[slug]/page.tsx` **redirects** to the
@@ -318,13 +318,13 @@ browser and never uploaded**. The engine is **`website/site-logic/health-check/`
   every VM, host, cluster, datacenter, vCenter, datastore, snapshot and disk name replaced
   consistently, and only the columns the engine reads (no IPs, annotations, folders). Dropped back
   in it scores identically (tested), so people can share a real estate to improve the engine.
-**The estate's names never reach iO.** A report on screen registers its names (`website/site-logic/health-check/names.ts`:
+**The estate's names never reach Ask.** A report on screen registers its names (`website/site-logic/health-check/names.ts`:
 clusters, VMs, hosts, datastores, vCenters, datacenters, snapshots) in the chat provider's name book
 (`website/site-logic/answering/aliases.ts`, browser memory only). From then on every question, the health check's own Ask
 buttons and anything typed, goes out with each name swapped for a stand-in (`cluster-x01`,
 `vm-x007`), so the model, the question log and the feedback votes only ever see stand-ins; the Ask
 screen shows every message through `showNames`, so the reader sees their own names, in the answer
-too. Generic default names ("Datacenter") and numbers are left alone. Don't send estate text to iO
+too. Generic default names ("Datacenter") and numbers are left alone. Don't send estate text to Ask
 any other way.
 The screen is `website/user-interface/screens/HealthCheck.tsx` (landing, reading, count-up) plus `HealthCheckReport.tsx`
 (results, including the class-of-service picker and "add the counters / add the RVTools export").
@@ -497,7 +497,7 @@ real examples to tune Rule 4 from.
 
 ### Telemetry & admin (all best-effort, never on the chat response path)
 
-- **Question log** (`website/site-logic/telemetry/questionLog.ts`): every iO question is one **immutable JSON blob** under
+- **Question log** (`website/site-logic/telemetry/questionLog.ts`): every Ask question is one **immutable JSON blob** under
   `analytics/questions/` (one blob per event — no read-modify-write, because Blob reads come back
   stale from the CDN and lose increments). Each key is written at most twice: an `asked` baseline,
   then the `answered`/`error` outcome (a record still `asked` = client abandoned mid-stream). A
@@ -603,7 +603,7 @@ there was no `rehype-raw`.
 
 ## Guardrails and constraints (don't break these)
 
-- iO is a **consultative** operations advisor (`website/site-logic/answering/prompt.ts`): it grounds in the books first and
+- Ask is a **consultative** operations advisor (`website/site-logic/answering/prompt.ts`): it grounds in the books first and
   cites the closest section, but **may quote the books directly** and **may point to the current
   Broadcom tech docs** (`https://techdocs.broadcom.com`) when the books lag the product, making
   clear when it goes beyond the books. (The earlier "summarise, never reproduce verbatim" IP
@@ -621,7 +621,7 @@ there was no `rehype-raw`.
 - Answers are written in **British English** (no em dashes / double hyphens).
 - **Not an official assessment.** Health checks and scores say "Isvara's reading of the guide. It is no
   official Broadcom or VMware assessment." (`NOT_OFFICIAL` in `website/site-logic/common/notOfficial.ts`; the product
-  owner's request), and **only those**: not iO's answers or the tools that do not score. On screen
+  owner's request), and **only those**: not Ask's answers or the tools that do not score. On screen
   through `NotOfficial` (`website/user-interface/frame/ui.tsx`): the health check, the dial, the self-assessment and its
   result card, and the scoring calculators (`ToolScreen notOfficial`: Cluster KPI, Maturity). In the
   health check's PDF, workbook and CSV and Maturity's PDF and Markdown (`printReport` takes it as an
