@@ -143,3 +143,19 @@ Source: SCOPE-9 (2am game kept; debriefs cite the Book; numbers checked against 
 Test scenarios:
 - T-PRACTICE-007a (anywhere, automated by the link check, extended, to write): every citation of the game resolves to a section of the Book.
 - T-PRACTICE-007b (anywhere, automated by a unit test, to write): every incident value said to be over a limit is over that counter's catalog limit for the band named.
+
+### R-PRACTICE-015 Playing the quiz calls no service
+
+Why: a quiz that calls no service costs nothing per reader and cannot fail with the gateway (CONSTRAINT-1).
+
+Source: CONSTRAINT-1 (the US$50 a month limit on Vercel AI Gateway); the retired R-EXAM-007 ("The exam is kept in isvara.io and calls no service", deleted with exam.md), whose rule the quiz keeps; SCOPE-9 (anonymous percentiles, no global board).
+
+- Given the site is built and served
+- When a visitor plays a quiz round to its end
+- Then the questions, options, correct options, explanations and marks come only from the quiz data file (R-PRACTICE-009)
+- And the quiz page and its data make no call to Vercel AI Gateway, to a model, to Agent E2 or to any other service, to show or score a round
+- And on finishing, at most one anonymous record leaves the browser for the percentile of R-PRACTICE-005: the topic and the score; no answer, name or address goes with it
+
+Test scenarios:
+- T-PRACTICE-015a (anywhere, automated by a page test that records network requests, to write): play a whole round; after the page loads, the only request made is the one record on finishing, it carries the topic and the score and nothing else, and none goes to the gateway, a model or Agent E2.
+- T-PRACTICE-015b (anywhere, automated by a source check, to write): the quiz page and its data module import no model client, gateway client or Agent E2 client; a fixture module that imports one fails the check and is named.
