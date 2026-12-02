@@ -83,7 +83,13 @@
       "label": "Capacity management"
      }
     ],
-    "book": []
+    "book": [
+     {
+      "book": "part-1",
+      "page": "your-private-cloud",
+      "heading": "Your Private Cloud"
+     }
+    ]
    }
   },
   {
@@ -450,7 +456,13 @@
       "label": "VM resource settings"
      }
     ],
-    "book": []
+    "book": [
+     {
+      "book": "part-1",
+      "page": "configuration-management",
+      "heading": "Review List"
+     }
+    ]
    }
   },
   {
@@ -1469,7 +1481,13 @@
       "label": "Purpose-driven architecture"
      }
     ],
-    "book": []
+    "book": [
+     {
+      "book": "part-1",
+      "page": "your-private-cloud",
+      "heading": "Your Private Cloud"
+     }
+    ]
    }
   },
   {
@@ -1790,7 +1808,13 @@
       "label": "SP5 framework"
      }
     ],
-    "book": []
+    "book": [
+     {
+      "book": "part-1",
+      "page": "your-private-cloud",
+      "heading": "Your Private Cloud"
+     }
+    ]
    }
   },
   {
@@ -2389,7 +2413,13 @@
       "label": "Proactive operations"
      }
     ],
-    "book": []
+    "book": [
+     {
+      "book": "part-1",
+      "page": "your-private-cloud",
+      "heading": "Your Private Cloud"
+     }
+    ]
    }
   },
   {
@@ -2474,7 +2504,13 @@
       "label": "Capacity management"
      }
     ],
-    "book": []
+    "book": [
+     {
+      "book": "part-1",
+      "page": "your-private-cloud",
+      "heading": "Your Private Cloud"
+     }
+    ]
    }
   },
   {
@@ -2654,7 +2690,13 @@
       "label": "Service level agreement (SLA)"
      }
     ],
-    "book": []
+    "book": [
+     {
+      "book": "part-1",
+      "page": "your-private-cloud",
+      "heading": "Your Private Cloud"
+     }
+    ]
    }
   },
   {
@@ -2834,7 +2876,13 @@
       "label": "Service level agreement (SLA)"
      }
     ],
-    "book": []
+    "book": [
+     {
+      "book": "part-1",
+      "page": "your-private-cloud",
+      "heading": "Your Private Cloud"
+     }
+    ]
    }
   },
   {
@@ -2875,7 +2923,13 @@
       "label": "Class of service"
      }
     ],
-    "book": []
+    "book": [
+     {
+      "book": "part-1",
+      "page": "your-private-cloud",
+      "heading": "Your Private Cloud"
+     }
+    ]
    }
   },
   {
@@ -3337,7 +3391,13 @@
       "label": "VM resource settings"
      }
     ],
-    "book": []
+    "book": [
+     {
+      "book": "part-1",
+      "page": "configuration-management",
+      "heading": "Review List"
+     }
+    ]
    }
   },
   {
@@ -3424,7 +3484,13 @@
       "label": "Proactive operations"
      }
     ],
-    "book": []
+    "book": [
+     {
+      "book": "part-1",
+      "page": "your-private-cloud",
+      "heading": "Your Private Cloud"
+     }
+    ]
    }
   },
   {
@@ -4027,7 +4093,13 @@
       "label": "Class of service"
      }
     ],
-    "book": []
+    "book": [
+     {
+      "book": "part-1",
+      "page": "your-private-cloud",
+      "heading": "Your Private Cloud"
+     }
+    ]
    }
   },
   {
@@ -4303,7 +4375,13 @@
       "label": "Resource pool design"
      }
     ],
-    "book": []
+    "book": [
+     {
+      "book": "part-1",
+      "page": "configuration-management",
+      "heading": "Review List"
+     }
+    ]
    }
   },
   {
@@ -4437,7 +4515,13 @@
       "label": "Cluster configuration review"
      }
     ],
-    "book": []
+    "book": [
+     {
+      "book": "part-1",
+      "page": "configuration-management",
+      "heading": "Review List"
+     }
+    ]
    }
   },
   {
@@ -4619,7 +4703,13 @@
       "label": "Cluster configuration review"
      }
     ],
-    "book": []
+    "book": [
+     {
+      "book": "part-1",
+      "page": "configuration-management",
+      "heading": "Review List"
+     }
+    ]
    }
   },
   {
@@ -4753,7 +4843,13 @@
       "label": "Resource pool design"
      }
     ],
-    "book": []
+    "book": [
+     {
+      "book": "part-1",
+      "page": "configuration-management",
+      "heading": "Review List"
+     }
+    ]
    }
   },
   {

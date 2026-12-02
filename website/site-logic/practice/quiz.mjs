@@ -77,8 +77,8 @@ export function checkQuiz(data, ctx) {
       if (have === undefined) problems.push(`${at}: the knowledge file ${f.id} is not in the export`)
       else if (have !== f.fingerprint) problems.push(`${at}: the knowledge file ${f.id} has changed since the question was checked`)
     }
-    // A question whose file names no section deeper than a chapter has no Book link: the page shows none rather than a coarse one.
     const book = q?.sources?.book ?? []
+    if (book.length < 1) problems.push(`${at}: names no section of the Book for the link after a wrong answer`)
     for (const s of book) if (!ctx.hasSection(s)) problems.push(`${at}: the section of the Book ${s.book}/${s.page}/${s.heading} does not exist`)
   }
   for (const q of qs) {

@@ -31,6 +31,7 @@ const expectProblem = (name, data, mustName, withCtx = ctx) => {
 { const d = copy(); d.questions[1].correct = 'z'; expectProblem('no correct option', d, `${d.questions[1].id}: exactly 1 option`) }
 { const d = copy(); d.questions[2].topics = ['no-such-topic']; expectProblem('unknown topic', d, `${d.questions[2].id}: a topic`) }
 { const d = copy(); d.questions[3].lens = 'x'; expectProblem('unknown lens', d, `${d.questions[3].id}: the lens`) }
+{ const d = copy(); d.questions[4].sources.book = []; expectProblem('no Book section', d, `${d.questions[4].id}: names no section`) }
 { const d = copy(); d.questions[5].sources.book = [{ book: 'part-3', page: 'cpu', heading: 'No such heading' }]; expectProblem('missing Book section', d, `${d.questions[5].id}: the section of the Book`) }
 // product names: a capital V in vMotion, vCenter or vSAN, in an option, the question or the correction
 { const d = copy(); d.questions[8].options[0].text = 'VMotion is not in the KPI.'; expectProblem('VMotion in an option', d, `${d.questions[8].id}: the product name VMotion`) }
