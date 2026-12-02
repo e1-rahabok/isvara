@@ -120,14 +120,14 @@ Source: SCOPE-10 ("test depth of understanding, not calculation").
 
 - Given a question of the pool
 - When the judge checks it
-- Then answering it needs no arithmetic
+- Then answering it needs no arithmetic: the judge rejects a question that needs a value worked out that the question does not give, and accepts one that reads or compares figures the question gives
 - And it asks about how something works, or about a reading that misleads, as its knowledge files explain it
 - And a question the judge rejects is not published (R-PRACTICE-003)
 - And each verdict of the judge is kept in the file `website/book/quiz-checks.json`, and the judge runs again on a question only when the question has no verdict, or a fingerprint of a knowledge file it cites has changed, or the question's text has changed (R-PRACTICE-003)
 - And a question the judge rejected leaves the pool until a later check passes it
 
 Test scenarios:
-- T-PRACTICE-012a (anywhere with the gateway key, automated by the judge battery, to write): each question of the pool is classed as answerable without calculation and as testing a mechanism or a misleading reading; a fixture question that asks for a computed value is rejected.
+- T-PRACTICE-012a (anywhere with the gateway key, automated by the judge battery, to write): each question of the pool is classed as answerable without calculation and as testing a mechanism or a misleading reading; a fixture question that asks for a computed value is rejected, and a fixture question that compares two figures it gives passes.
 - T-PRACTICE-012b (anywhere, automated by a unit test of the quiz data check with a stub judge, to write): after a run, every question of the pool has its verdict in `website/book/quiz-checks.json`.
 - T-PRACTICE-012c (anywhere, same unit test, to write): with unchanged fingerprints and unchanged text, a second run does not call the judge for a question that has a verdict; a question with no verdict, one with a changed fingerprint and one with changed text each call it once.
 - T-PRACTICE-012d (anywhere, same unit test, to write): a question the stub judge rejects is absent from the pool the quiz draws from, and the check prints how many were left out.
