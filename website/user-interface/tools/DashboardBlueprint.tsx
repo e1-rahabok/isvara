@@ -79,7 +79,7 @@ function FilePanel({ id }: { id: string }) {
       <Kicker>Agent E2 file</Kicker>
       <h3 data-source="knowledge" style={{ margin: '10px 0 0', fontSize: '21px', fontWeight: 500, letterSpacing: '-.02em', lineHeight: 1.25 }}>{v.title}</h3>
       <div style={{ marginTop: '4px' }}>
-        <Link href={`/knowledge/${id}`} className="h-text-accent" style={{ fontFamily: MONO, fontSize: '12px', color: 'var(--accent)', overflowWrap: 'anywhere' }}>{id}</Link>
+        <Link href={`/knowledge/${id}`} className="h-text-accent" style={{ fontSize: '13px', color: 'var(--accent)' }}>Open the knowledge file</Link>
       </div>
       {v.sections.filter((x) => x.heading !== 'Intro').map((sec) => (
         <section key={sec.heading} style={{ marginTop: '18px' }}>
