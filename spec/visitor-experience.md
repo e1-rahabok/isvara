@@ -102,7 +102,7 @@ The pages a visitor is meant to arrive on, by where they come from. These are th
 |---|---|---|
 | A search engine | A page of the Book, a course or a tool | Answer the search, then lead to the next read |
 | The author's weekly post | What's New, this week's entry | List the week's changes, each a link |
-| A share card | The quiz of the week or a quiz round | Let the visitor answer at once |
+| A share card | The quiz of the week or a quiz round | Let the visitor answer at once; on a phone it opens the invitation, whose Copy link and Share let the visitor send it to a desktop |
 | A link to Ask in the author's posts or slides | `/ask` | Take a question with no other step |
 | A typed address or a bookmark | The home page | Offer Ask, search, the paths and this week |
 
@@ -137,7 +137,7 @@ Built for the desktop, shown on a phone as the invitation: the lessons of a cour
 2. **Ask box** (columns 1 to 4 of 4, to use): A typed question or a photo
 3. **Search** (columns 1 to 4 of 4, to use)
 4. **This week** (columns 1 to 4 of 4): The three newest titles
-5. **Quiz of the week** (columns 1 to 4 of 4, to use): Five questions, one per screen
+5. **Today's question** (columns 1 to 4 of 4, to use): One question, one screen
 6. **The invitation** (columns 1 to 4 of 4): Tools, Practice and the health check; are built for a desktop screen; Copy link · Share
 
 </details>
