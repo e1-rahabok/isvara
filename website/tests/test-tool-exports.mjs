@@ -41,6 +41,7 @@ check('failover Markdown holds the cluster totals', md.includes(`| ${E.fmt.num(m
 check('failover Markdown holds the stay-below figure', md.includes(`${Math.floor(m.maxGreenUtil)}%`))
 check('failover print report holds the tool title', pdf.title === 'Failover Capacity' && pdf.html.includes('Failover capacity'))
 check('failover print report holds the cited Book section', F.READS.every((r) => pdf.html.includes(r.href)))
+check('failover print report holds the HA reserve sentence and the verdict label', pdf.html.includes('HA reserve:') && pdf.html.includes('Verdict:'))
 check('a different cluster changes the Markdown', F.failoverMarkdown(F.computeFailover({ ...input, hosts: 4 }), 55, 70) !== md)
 check('every failover citation is a heading of the Book', F.READS.every((r) => anchors.has(r.href)), F.READS.filter((r) => !anchors.has(r.href)).map((r) => r.href).join(', '))
 
@@ -56,6 +57,11 @@ check('super metric Markdown links the knowledge files of the key', cites.length
 check('super metric print report holds the tool title and the formula', spdf.title === 'Super Metric Builder' && spdf.html.includes('The formula'))
 const unresolved = S.METRICS.flatMap((x) => S.metricCitations(x.key)).filter((c) => !ids.has(c.href.replace('/knowledge/', '')))
 check('every super metric citation is a file of the export', unresolved.length === 0, unresolved.map((c) => c.href).join(', '))
+const title = new Map(exp.records.map((r) => [r.id, r.title]))
+const badLabel = S.METRICS.flatMap((x) => S.metricCitations(x.key)).filter((c) => c.label !== title.get(c.href.replace('/knowledge/', '')))
+check('every citation is labelled with the title of its file', badLabel.length === 0, badLabel.map((c) => c.label).join(', '))
+const same = S.METRICS.filter((x) => { const l = S.metricCitations(x.key).map((c) => c.label); return new Set(l).size !== l.length })
+check('the chips of one key read differently', same.length === 0, same.map((x) => x.key).join(', '))
 check('a custom key adds no citation', S.metricCitations(S.CUSTOM).length === 0)
 if (failed) { console.error(`${failed} check(s) failed`); process.exit(1) }
 console.log('tool exports: all checks passed')

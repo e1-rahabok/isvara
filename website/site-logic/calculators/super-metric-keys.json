@@ -1,5 +1,15 @@
 {
  "commit": "b539eeaf27d209c37915df8561709b68e3a4ebfe",
+ "titles": {
+  "guest-os/cpu/metrics/run-queue": "Guest OS CPU Run Queue",
+  "vsphere/architecture/overhead": "Overhead",
+  "vsphere/object-types/cluster/models/cluster-consumption": "Cluster Consumption (%)",
+  "vsphere/object-types/vm/vm-performance": "VM Performance (%)",
+  "vsphere/technology/memory/concepts/memory-limit": "Memory limit",
+  "vsphere/technology/memory/metrics/host/utilization": "ESXi Memory Utilization (VCF Operations)",
+  "vsphere/technology/memory/metrics/virtual-motherboard/usage": "VM Memory Usage",
+  "vsphere/technology/memory/metrics/virtual-motherboard/utilization": "VM Memory Utilization (VCF Operations)"
+ },
  "keys": [
   {
    "key": "cpu|capacity_provisioned",

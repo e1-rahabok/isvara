@@ -102,12 +102,12 @@ export function failoverPdf(m: ReturnType<typeof computeFailover>, cpuUtil: numb
   const row = (a: string[]) => `<tr>${a.map((c) => `<td>${esc(c)}</td>`).join('')}</tr>`;
   const H = [
     `<h1>Failover capacity: ${m.n} hosts, N+${m.f}</h1>`,
-    `<p><em>${esc(m.verdict.word)}</em>. After losing ${m.f} of ${m.n} hosts the ${esc(m.worstResource)} of the survivors sits at ${pctWord(m.worstPost)}%: ${esc(m.verdict.note)}.</p>`,
+    `<p>Verdict: ${esc(m.verdict.word)}. After losing ${m.f} of ${m.n} hosts the ${esc(m.worstResource)} of the survivors sits at ${pctWord(m.worstPost)}%: ${esc(m.verdict.note)}.</p>`,
     '<table><tr><th>Resource</th><th>Peak use</th><th>Total</th><th>HA reserve</th><th>Survivors</th><th>After the failure</th></tr>',
     row(['CPU', `${cpuUtil}%`, `${fmt.num(m.cpuTotal, 0)} GHz`, `${fmt.num(m.cpuReserved, 0)} GHz`, `${fmt.num(m.cpuSurviving, 0)} GHz`, `${pctWord(m.cpuPost)}%`]),
     row(['Memory', `${ramUtil}%`, `${fmt.num(m.ramTotal, 0)} GB`, `${fmt.num(m.ramReserved, 0)} GB`, `${fmt.num(m.ramSurviving, 0)} GB`, `${pctWord(m.ramPost)}%`]),
     '</table>',
-    `<p>Stay at or below ${Math.floor(m.maxGreenUtil)}% of the full cluster to stay green after ${m.f} failure${m.f > 1 ? 's' : ''}.</p>`,
+    `<p>Stay at or below ${Math.floor(m.maxGreenUtil)}% of the full cluster to stay green after ${m.f} failure${m.f > 1 ? 's' : ''}. HA reserve: ${fmt.num(m.reserveFrac * 100, 0)}% (the default cluster resource percentage).</p>`,
     '<h2>In the guide</h2>', `<ul>${READS.map((r) => `<li><a href="https://isvara.io${esc(r.href)}">${esc(r.label)}</a></li>`).join('')}</ul>`,
   ];
   return { title: 'Failover Capacity', subtitle: `${m.n} hosts, N+${m.f}`, html: H.join('') };

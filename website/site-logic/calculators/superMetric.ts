@@ -108,7 +108,7 @@ export const TECHDOCS_NOTE =
 /** The knowledge files that name the selected key: each is a page of the site (R-TOOL-003). A key typed by hand has none. */
 export function metricCitations(metricSel: string): { label: string; href: string }[] {
   const m = METRICS.find((x) => x.key === metricSel);
-  return (m?.files ?? []).map((f) => ({ label: f.split('/').slice(-1)[0].replace(/-/g, ' '), href: `/knowledge/${f}` }));
+  return (m?.files ?? []).map((f) => ({ label: (keyFile.titles as Record<string, string>)[f] ?? f, href: `/knowledge/${f}` }));
 }
 
 /** The result as Markdown, for a document or a ticket. */
