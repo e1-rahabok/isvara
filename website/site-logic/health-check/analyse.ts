@@ -140,7 +140,7 @@ const unitText = (m: Metric, v: number) => {
 const contention = (m: Metric): Check => ({
   id: `contention-${m}`, lens: 'contention', label: CONTENTION_NAME[m], basis: 'threshold', needs: [],
   missing: 'Needs the four counters per VM from VCF Operations: RVTools does not carry them.',
-  rule: `The guide's service-level threshold for ${CONTENTION_NAME[m].toLowerCase()} is ${unitText(m, THRESHOLDS[m].limit)}. Scored on the Operations Score curve (the same one as the dial and iO): a reading at the threshold scores 75, the floor of green, and 4x the threshold scores 0. The cluster's depth is the guide's average of worsts, the mean of its worst 5% of VMs (just the worst VM in a cluster of 20 or fewer), so one outlier VM does not set it; the count over the threshold is the breadth.`,
+  rule: `The guide's service-level threshold for ${CONTENTION_NAME[m].toLowerCase()} is ${unitText(m, THRESHOLDS[m].limit)}. Scored on the Operations Score curve (the same one as the dial): a reading at the threshold scores 75, the floor of green, and 4x the threshold scores 0. The cluster's depth is the guide's average of worsts, the mean of its worst 5% of VMs (just the worst VM in a cluster of 20 or fewer), so one outlier VM does not set it; the count over the threshold is the breadth.`,
   cite: { label: `Part 3 · ${CONTENTION_NAME[m]}`, href: CONTENTION_READ[m] },
   run: ({ contention }) => {
     const s = contention?.[m];

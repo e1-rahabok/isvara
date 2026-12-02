@@ -52,7 +52,7 @@ Name the folder for what only it holds. This workspace first kept its checks in 
 
 - Locally, with one command: `uv run contract-checks/run_all.py`.
 - In GitHub Actions, on every push and pull request to this repository, once a day, and on demand.
-- On every pull request in each of the other repositories, through one shared workflow each of them calls, so a break is caught before it merges rather than the next morning.
+- On every pull request in each of the other repositories, through one shared workflow each of them calls, so a break is caught before it merges, with no wait for the next morning.
 
 ## Rules for the agent
 
