@@ -32,6 +32,9 @@ const DESKTOP_BOTH = JSON.stringify({
   },
 }, null, 2);
 const pathCode: React.CSSProperties = { fontFamily: MONO, fontSize: '13px', color: 'var(--ink)' };
+/** `kind?` read as "kind (optional)". */
+const inputsText = (inputs: string) => inputs.replace(/(\w+)\?/g, '$1 (optional)');
+
 export function Mcp() {
   const { S, copy } = useSig();
   const label = (k: string) => (S.copied === k ? 'Copied ✓' : 'Copy');
@@ -115,6 +118,9 @@ export function Mcp() {
         <p style={{ ...body, maxWidth: '720px' }}>
           Only <code style={pathCode}>ask_isvara</code> calls a model, and it is the only one that can take minutes. Every other entry reads the Book or does plain maths, at no model cost. The server keeps only how many times each tool was called, and nothing a caller sends.
         </p>
+        <p style={{ ...body, maxWidth: '720px' }}>
+          Agent E2 is the advisor behind this site. Its knowledge is a set of notes, called knowledge files, that are written for an AI model to read. A section ID is the address of a section of the Book without the site name, such as <code style={pathCode}>part-3/cpu#cpu-vs-vcpu</code>. An input marked optional can be left out.
+        </p>
         {GROUPS.map((g) => (
           <div key={g} style={{ marginTop: '32px' }}>
             <h3 style={{ margin: '0', fontSize: '20px', fontWeight: '500', letterSpacing: '-.02em' }}>{g}</h3>
@@ -125,7 +131,7 @@ export function Mcp() {
                   <span style={{ marginTop: '6px', fontFamily: MONO, fontSize: '11.5px', letterSpacing: '.06em', textTransform: 'uppercase', color: 'var(--mute)' }}>
                     {e.kind === 'template' ? 'resource template' : e.kind}{e.model ? ', uses a model' : ', no model'}
                   </span>
-                  <p style={body}>Inputs: {e.inputs}.</p>
+                  <p style={body}>Inputs: {inputsText(e.inputs)}.</p>
                   <pre style={{ margin: '10px 0 0', padding: '10px 12px', borderRadius: '8px', background: 'var(--bg)', fontFamily: MONO, fontSize: '12.5px', lineHeight: '1.6', color: 'var(--ink3)', whiteSpace: 'pre-wrap', overflowWrap: 'anywhere' }}>{e.call}</pre>
                   <p style={body}>{e.sample}</p>
                 </div>
