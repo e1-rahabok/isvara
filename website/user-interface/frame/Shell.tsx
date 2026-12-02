@@ -234,6 +234,14 @@ function Header() {
             How it is built
             <span style={{ fontFamily: MONO, fontSize: '12px', color: 'var(--accent)' }}>→</span>
           </Link>
+          <Link href={WHATS_NEW_HREF} className="sig-btn" style={{ display: 'flex', justifyContent: 'space-between', padding: '16px 0', border: '0', borderBottom: '1px solid rgba(var(--line-rgb),.08)', background: 'none', fontSize: '20px', fontWeight: '500', textAlign: 'left' }}>
+            What&apos;s New
+            <span style={{ fontFamily: MONO, fontSize: '12px', color: 'var(--accent)' }}>→</span>
+          </Link>
+          <Link href={MANUAL_HREF} className="sig-btn" style={{ display: 'flex', justifyContent: 'space-between', padding: '16px 0', border: '0', borderBottom: '1px solid rgba(var(--line-rgb),.08)', background: 'none', fontSize: '20px', fontWeight: '500', textAlign: 'left' }}>
+            Manual
+            <span style={{ fontFamily: MONO, fontSize: '12px', color: 'var(--accent)' }}>→</span>
+          </Link>
           <Link href={WRITE_HREF} className="sig-btn" data-write-link style={{ display: 'flex', justifyContent: 'space-between', padding: '16px 0', border: '0', borderBottom: '1px solid rgba(var(--line-rgb),.08)', background: 'none', fontSize: '20px', fontWeight: '500', textAlign: 'left' }}>
             Write to us
             <span style={{ fontFamily: MONO, fontSize: '12px', color: 'var(--accent)' }}>→</span>
@@ -263,6 +271,8 @@ function Fab() {
 const TUTORIAL_HREF = '/how-its-built';
 const CONCEPT_HREF = '/concept';
 const WRITE_HREF = '/team#write-to-us';
+const WHATS_NEW_HREF = '/whats-new';
+const MANUAL_HREF = '/manual';
 
 const FOOT: [keyof typeof PATH | `book:${string}`, string][] = [
   ['guide', 'Guide'], ['tools', 'Tools'], ['healthCheck', 'Health check'], ['2am', '2am'], ['mcp', 'MCP'], ['download', 'Download'], ['team', 'Team'],
@@ -287,6 +297,8 @@ function Footer() {
           )}
           <Link href={CONCEPT_HREF} className="sig-btn h-text-accent" style={link}>The whole concept</Link>
           <Link href={TUTORIAL_HREF} className="sig-btn h-text-accent" style={link}>How it is built</Link>
+          <Link href={WHATS_NEW_HREF} className="sig-btn h-text-accent" style={link}>What&apos;s New</Link>
+          <Link href={MANUAL_HREF} className="sig-btn h-text-accent" style={link}>Manual</Link>
           <Link href={WRITE_HREF} className="sig-btn h-text-accent" data-write-link style={link}>Write to us</Link>
           <button type="button" onClick={() => set({ stack: true })} className="h-text-accent" style={link}>Powered by</button>
         </nav>
