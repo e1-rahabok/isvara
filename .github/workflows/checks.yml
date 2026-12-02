@@ -133,6 +133,8 @@ jobs:
       - name: The built /concept page shows the pinned overview (R-CONTENT-023)
         run: npm run check:concept -- --built
       - name: The build passes with the network cut (T-PERF-003d)
+        env:
+          NEXT_PUBLIC_WRITE_TO_EMAIL: fixture@example.test
         run: npm run test:offline-build
       - name: A built Book page preloads at most 4 font files, and no generic-named face (T-PERF-003a, b)
         run: npm run check:fonts -- --built
