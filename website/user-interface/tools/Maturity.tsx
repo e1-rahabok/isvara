@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { DIMENSIONS, JOURNEY, READS, SCALE, assessMaturity, maturityMarkdown, maturityReport, maturitySeed, readNextLabel, stageFor, type Answers, type Maturity } from '@/site-logic/calculators/maturity';
 import { hrefFor } from '../frame/model';
 import { MONO } from '../frame/ui';
-import { Actions, AskIoButton, Cites, Columns, CopyButton, Instrument, Kicker, Note, Panel, PdfButton, Stack, TONE, ToolScreen, Verdict, type Tone } from './kit';
+import { Actions, AskButton, Cites, Columns, CopyButton, Instrument, Kicker, Note, Panel, PdfButton, Stack, TONE, ToolScreen, Verdict, type Tone } from './kit';
 
 // Tool 02 in the Signal design. Same questions, scoring and documents as /tools/maturity
 // (site-logic/calculators/maturity): the stage and the five-area radar are the instrument, the fifteen
@@ -268,7 +268,7 @@ export default function Maturity() {
             <Actions>
               <CopyButton primary text={md} label="Copy my assessment" />
               {started && <PdfButton get={() => maturityReport(m, stage)} label="Download PDF" />}
-              <AskIoButton seed={maturitySeed(m, stage)} label="Plan the next step with iO" />
+              <AskButton seed={maturitySeed(m, stage)} label="Plan the next step with iO" />
             </Actions>
             <Panel title="In the guide" note="the maturity model">
               <Note>

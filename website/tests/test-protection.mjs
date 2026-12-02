@@ -7,7 +7,7 @@ let bad = 0
 const expect = (ok, msg) => { if (!ok) { bad++; console.error('FAIL ' + msg) } }
 
 let clock = Date.UTC(2026, 11, 1, 8, 0, 0)
-const req = (ip = '10.20.0.1') => new Request('http://x/api/chat', { headers: { 'x-forwarded-for': ip } })
+const req = (ip = '10.20.0.1') => new Request('http://x/api/ask', { headers: { 'x-forwarded-for': ip } })
 
 // `person` stands for BotID's answer: true for a person, false for a bot.
 function rig({ bot = true, person = true } = {}) {

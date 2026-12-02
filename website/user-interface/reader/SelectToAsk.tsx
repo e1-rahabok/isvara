@@ -65,7 +65,7 @@ export function ReaderSelectToAsk({ pageTitle }: { pageTitle: string }) {
         set({ draft: `Explain this passage from ${pageTitle}: "${quote}"` });
         go('ask', true);
       }}
-      aria-label="Ask iO about the selected passage"
+      aria-label="Ask about the selected passage"
       className="h-fill"
       style={{
         position: 'fixed', left: `${pos.x}px`, top: `${pos.y}px`, translate: '-50% 0', zIndex: 45, // translate, not transform: isv-rise animates transform

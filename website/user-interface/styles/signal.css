@@ -151,7 +151,7 @@ body:has(.sig){background:#0e1014}
 @media (max-width:599.98px){.sig .sig-books{--book-indent:4px}.sig .sig-book-row{grid-template-columns:28px minmax(0,1fr) 20px}.sig .sig-book-meta{grid-column:2;grid-row:2}}
 /* The footer: the mark on the left, the links in the middle, the copyright on the right; stacked and
    centred when there is no room for three columns, with room below so the last row clears the fixed
-   Ask iO button. In three columns the copyright keeps clear of that button instead (the margin
+   Ask button. In three columns the copyright keeps clear of that button instead (the margin
    falls to 0 once the column ends before it). */
 .sig .sig-foot{display:flex;flex-direction:column;align-items:center;gap:18px;text-align:center;padding-bottom:96px!important}
 @media (min-width:1280px){

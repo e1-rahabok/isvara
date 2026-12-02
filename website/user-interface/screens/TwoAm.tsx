@@ -554,7 +554,7 @@ export class TwoAm extends React.Component<Record<string, never>, State> {
               {!S.nudgeUsed && !S.done && (
                 <>
                   <span style={{ flex: '1 1 200px', fontSize: '14px', color: 'var(--mute)' }}>Stuck? iO can point you, for the price of two reads.</span>
-                  <button type="button" onClick={this.nudge} className="h-tint10" style={{ padding: '8px 14px', border: '1px solid color-mix(in oklch,var(--accent-fill) 50%,transparent)', borderRadius: '8px', background: 'none', fontSize: '13.5px', fontWeight: 500, color: 'var(--accent)', whiteSpace: 'nowrap' }}>Ask iO for a nudge · +2 reads</button>
+                  <button type="button" onClick={this.nudge} className="h-tint10" style={{ padding: '8px 14px', border: '1px solid color-mix(in oklch,var(--accent-fill) 50%,transparent)', borderRadius: '8px', background: 'none', fontSize: '13.5px', fontWeight: 500, color: 'var(--accent)', whiteSpace: 'nowrap' }}>Ask for a nudge · +2 reads</button>
                 </>
               )}
               {S.nudgeText && <span style={{ flex: '1 1 200px', fontFamily: SERIF, fontStyle: 'italic', fontSize: '16px', lineHeight: 1.5, color: 'var(--ink3)' }}>{S.nudgeText}</span>}

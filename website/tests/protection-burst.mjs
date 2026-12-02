@@ -39,9 +39,9 @@ const per = rl ? rl.window : kept.rule.windowSeconds
 expect(action === 'rate_limit' && limit === 60 && per === 60, `001b: the rule is ${action} at ${limit} a ${per} seconds, expected rate_limit at 60 a minute`)
 expect((cfg ? cfg.botIdEnabled : kept.botId) === true, '002d: botIdEnabled is absent or false on the project')
 
-for (const [name, body] of [['a script with no BotID signals', { messages: [{ role: 'user', parts: [{ type: 'text', text: 'How is CPU ready measured?' }] }] }], ['filled hidden field', { hp: 'http://spam', messages: [{ role: 'user', parts: [{ type: 'text', text: 'How is CPU ready measured?' }] }] }]]) {
+for (const [name, body] of [['a script with no BotID signals', { question: 'How is CPU ready measured?', history: [] }], ['filled hidden field', { hp: 'http://spam', question: 'How is CPU ready measured?', history: [] }]]) {
   await new Promise((r) => setTimeout(r, 61_000)) // a fresh minute for each, so the rate rule does not answer first
-  const r = await fetch(`${base}/api/chat`, { method: 'POST', headers: { ...headers, 'content-type': 'application/json' }, body: JSON.stringify(body) })
+  const r = await fetch(`${base}/api/ask`, { method: 'POST', headers: { ...headers, 'content-type': 'application/json' }, body: JSON.stringify(body) })
   expect(r.status === 403, `002b: ${name} gave ${r.status}, expected 403`)
 }
 

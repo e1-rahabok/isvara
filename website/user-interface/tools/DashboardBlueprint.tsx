@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { PERSONAS, PRINCIPLES, TECHDOCS_LINKS, blueprintMarkdown, blueprintPdf, dashboardFiles, type Persona, type Wire } from '@/site-logic/calculators/dashboardBlueprint';
 import { hrefFor } from '../frame/model';
 import { MONO } from '../frame/ui';
-import { Actions, AskIoButton, Columns, CopyButton, Docs, Instrument, Kicker, Note, Panel, PdfButton, ToolScreen } from './kit';
+import { Actions, AskButton, Columns, CopyButton, Docs, Instrument, Kicker, Note, Panel, PdfButton, ToolScreen } from './kit';
 
 // Tool 06 in the Signal design. Same personas, dashboards, downloads and Markdown as
 // /tools/dashboard-blueprint (site-logic/calculators/dashboardBlueprint); the instrument is the shape of the
@@ -330,7 +330,7 @@ export default function DashboardBlueprint() {
           <Actions>
             <CopyButton primary text={md} label="Copy blueprint as Markdown" />
             <PdfButton get={() => blueprintPdf(p)} />
-            <AskIoButton seed={p.ask} label="Refine it with iO" />
+            <AskButton seed={p.ask} label="Refine it with iO" />
           </Actions>
         </div>
         <div style={{ marginTop: '14px' }}><DownloadPanel p={p} /></div>

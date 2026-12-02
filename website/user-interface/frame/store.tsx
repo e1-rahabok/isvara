@@ -140,7 +140,7 @@ export function SigProvider({ children }: { children: React.ReactNode }) {
   const { ask: agentAsk, busy, isOpen, seed, close, setChapter } = agent;
 
   // Chapter grounding: a chapter page registers itself with setChapter (reader/ReaderSession), and
-  // it stays registered on the Ask screen, where ⌘I, the Ask iO button and select-to-ask lead.
+  // it stays registered on the Ask screen, where ⌘I, the Ask button and select-to-ask lead.
   // Anywhere else the question is no longer about that chapter, so drop it.
   useEffect(() => {
     if (page !== 'read' && page !== 'ask') setChapter(undefined);
@@ -154,7 +154,7 @@ export function SigProvider({ children }: { children: React.ReactNode }) {
   }, [agentAsk, busy, set, router]);
 
   // Site components hand off to iO by opening the ⌘I modal with a seeded question. Inside the
-  // prototype that modal stays hidden (see AskIoModal); its seed lands in the Ask screen instead.
+  // prototype that modal stays hidden (see AskModal); its seed lands in the Ask screen instead.
   useEffect(() => {
     if (!isOpen) return;
     const s = seed;

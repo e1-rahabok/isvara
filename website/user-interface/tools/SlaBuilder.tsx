@@ -7,7 +7,7 @@ import {
   type Sli, type Tier,
 } from '@/site-logic/calculators/slaBuilder';
 import { MONO } from '../frame/ui';
-import { AskIoButton, Cites, Columns, CopyButton, Instrument, Kicker, Note, NumberRow, Panel, PdfButton, Segmented, Stack, Toggle, ToolScreen, Verdict } from './kit';
+import { AskButton, Cites, Columns, CopyButton, Instrument, Kicker, Note, NumberRow, Panel, PdfButton, Segmented, Stack, Toggle, ToolScreen, Verdict } from './kit';
 
 // Tool 01 in the Signal design. Same data and documents as /tools/sla-builder (site-logic/calculators/slaBuilder),
 // laid out as the dial is: the agreement is the instrument, the classes and the one shared benchmark
@@ -388,7 +388,7 @@ export default function SlaBuilder() {
               <div style={{ display: 'grid', gap: '10px', marginTop: '16px' }}>
                 <CopyButton primary text={md} label="Copy the SLA as Markdown" />
                 <PdfButton get={() => slaPdf(org, tiers, slis, compliance)} label="Download PDF" />
-                <AskIoButton seed={slaSeed(onTiers, slis)} label="Review it with iO" />
+                <AskButton seed={slaSeed(onTiers, slis)} label="Review it with iO" />
               </div>
             </Panel>
             <Panel title="In the guide" note="Part 1 · SLA">

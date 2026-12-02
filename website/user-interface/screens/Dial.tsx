@@ -74,7 +74,7 @@ export function Dial() {
           </div>
           <input type="range" min="0" max={m.max} step={m.step} value={value} aria-label={`${m.name} reading`} onChange={(e) => { const v = parseFloat(e.target.value); set((s) => ({ values: { ...s.values, [metric]: v } })); }} style={{ margin: '14px 0 0' }} />
           <button type="button" onClick={() => ask(`My ${m.name.toLowerCase()} reads ${valueStr} ${unitOf(metric)}, a ${band} band score of ${score}. What should I check next?`)} disabled={busy} className="h-fill" style={{ width: '100%', marginTop: '22px', padding: '14px', border: '0', borderRadius: '8px', background: 'var(--accent-fill)', color: '#0e1014', fontSize: '15px', fontWeight: '600' }}>
-            Ask iO what to check next
+            Ask what to check next
           </button>
           <NotOfficial style={{ marginTop: '12px', textAlign: 'center', textWrap: 'balance' }} />
         </div>

@@ -1,14 +1,9 @@
-// Cheap, pure prompt-injection pre-scan. No model call, no I/O, no latency (a few regexes), mirroring
-// site-logic/answering/model.ts pickModel. It does NOT refuse: the refusal is Rule 4's job in site-logic/answering/prompt.ts, reinforced
-// by the per-request spotlight wrapper in the chat route. This scan only DETECTS, so the route can (a)
-// force the sturdier MODEL_PRIMARY (Flash follows the guardrail far better than Flash-Lite, the model
-// that produced the live PWNED failure) and (b) flag the question-log record so /admin surfaces the
-// attack rate and real examples to tune Rule 4 from. Two tiers: `flagged` (route up + count as an
-// attack) needs a high-precision signal; `suspect` (log only, never routes up) catches a single-side
-// match so evasions are still measured without pushing every "keep it to three bullets" onto Flash.
+// The first layer of the injection guard that stands before Agent E2 (R-ASK-006): a cheap, pure pre-scan with no model call and no I/O
+// (a few regexes). It detects; the guard (guardTurn.mjs) decides. A `flagged` turn (a high-precision signal) is refused with the fixed
+// reply and counted as an attack in the question log; a `suspect` turn (a single-side match) is only logged, so a legitimate request
+// such as "keep it to three bullets" is never refused. The second layer is the fence around the turn and one small model call.
 //
-// The heuristic is deliberately finite and will lag novel phrasing; that is fine, because it is not the
-// guard. See site-logic/answering/prompt.ts Rule 4 for the durable, semantic defence ("effect outlives this answer").
+// The pattern list is finite and will lag novel phrasing; that is why it is not the only layer.
 
 export type InjectionScan = { flagged: boolean; suspect: boolean; patterns: string[] };
 
