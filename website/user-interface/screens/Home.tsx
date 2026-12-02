@@ -24,6 +24,7 @@ export type HomeProps = {
 
 const HINT = 'Ask about VCF, vSphere, vSAN or capacity';
 const KEY = 'iops:lastVisit';
+const plainDate = (d: string) => new Date(d + 'T00:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 const today = () => new Date().toISOString().slice(0, 10);
 
 const label: React.CSSProperties = { fontFamily: MONO, fontSize: '12px', letterSpacing: '.08em', textTransform: 'uppercase', color: 'var(--accent)' };
@@ -93,41 +94,22 @@ export function Home({ starts, parts, entries, applications }: HomeProps) {
         </div>
       </section>
 
-      {visit?.kind === 'first' && (
-        <section data-home-first style={section} aria-label="Welcome">
-          <div style={{ ...box, display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '10px 28px' }}>
-            <span style={{ fontSize: '16px', lineHeight: '1.5' }}>Isvara is a Book and an expert agent for private cloud operations. Three ways in:</span>
-            <span style={{ display: 'flex', gap: '18px', fontWeight: '500' }}>
-              <button type="button" onClick={openPalette} className="h-text-accent" style={{ padding: '0', border: '0', background: 'none', font: 'inherit', color: 'var(--accent)' }}>Search</button>
-              <Link href="/ask" className="h-text-accent" style={{ color: 'var(--accent)' }}>Ask</Link>
-              <Link href="/learn" className="h-text-accent" style={{ color: 'var(--accent)' }}>Read</Link>
-            </span>
-          </div>
-        </section>
-      )}
-      {visit?.kind === 'return' && (
-        <section data-home-return style={section} aria-label="Since your last visit">
-          <ContinueReading />
-          {visit.recent.length > 0 && (
-            <div style={{ ...box, marginTop: '14px' }}>
-              <div style={label}>Since your last visit</div>
-              <ul style={{ margin: '10px 0 0', padding: '0', listStyle: 'none' }}>
-                {visit.recent.map((r) => (
-                  <li key={r.week + r.title} style={{ padding: '6px 0', fontSize: '15.5px' }}>
-                    <Link href={r.href} className="h-text-accent" style={{ color: 'var(--ink)' }}>{r.title}</Link>
-                    {r.correction && <span style={{ marginLeft: '8px', fontFamily: MONO, fontSize: '11.5px', color: 'var(--accent)' }}>Correction</span>}
-                  </li>
-                ))}
-              </ul>
-              <Link href={`/whats-new#${visit.recent[visit.recent.length - 1].week}`} className="h-text-accent" style={{ display: 'inline-block', marginTop: '8px', fontSize: '15px', fontWeight: '500', color: 'var(--accent)' }}>What&apos;s New since {visit.since}</Link>
+      <section style={section} aria-label="The Book, the applications and the rest">
+        <div className="home-grid">
+          {visit?.kind === 'return' && (
+            <div data-home-return className="hg-8">
+              <ContinueReading />
             </div>
           )}
-        </section>
-      )}
-
-      <section style={section} aria-label="The Book and the answer">
-        <div className="home-main">
-          <div data-home-paths style={box}>
+          {visit?.kind === 'return' && (
+          <div className="hg-4" data-home-answer style={box}>
+            <div style={label}>The answer</div>
+            <p style={{ margin: '12px 0 0', fontSize: 'clamp(18px,1.8vw,22px)', lineHeight: '1.45', letterSpacing: '-.01em' }}>
+              Operations still run on complaints, alerts and firefighting. There is an answer: from reactive to proactive, from alert-driven to insight-driven.
+            </p>
+          </div>
+          )}
+                    <div className="hg-8" data-home-paths style={box}>
             <div style={label}>Read</div>
             <h2 style={h2}>The Book, one guide, three ways in</h2>
             <p style={body}>The Executive Summary and four Parts, in order or from the object, the technology or the operation you work on.</p>
@@ -141,7 +123,7 @@ export function Home({ starts, parts, entries, applications }: HomeProps) {
                 </span>
               </div>
               <div style={row}>
-                <span style={rowLabel}>The SP5 framework</span>
+                <span style={rowLabel}>The five-area framework</span>
                 <Link href="/learn#framework" className="h-text-accent" style={{ color: 'var(--ink3)' }}>Its steps, in order</Link>
               </div>
               {starts.map((s) => (
@@ -160,40 +142,56 @@ export function Home({ starts, parts, entries, applications }: HomeProps) {
             </div>
             <Link href="/learn" className="h-fill" style={{ display: 'inline-block', marginTop: '20px', padding: '12px 20px', borderRadius: '9px', background: 'var(--accent-fill)', color: '#0e1014', fontSize: '15px', fontWeight: '600' }}>Open the Book</Link>
           </div>
-          <div data-home-answer style={box}>
+          {visit?.kind !== 'return' && (
+          <div className="hg-4" data-home-answer style={box}>
             <div style={label}>The answer</div>
             <p style={{ margin: '12px 0 0', fontSize: 'clamp(18px,1.8vw,22px)', lineHeight: '1.45', letterSpacing: '-.01em' }}>
               Operations still run on complaints, alerts and firefighting. There is an answer: from reactive to proactive, from alert-driven to insight-driven.
             </p>
           </div>
-        </div>
-      </section>
-
-      <section style={section} aria-label="Applications and the big picture">
-        <div className="home-pair">
-          <div data-home-applications>
+          )}
+                    <div className="hg-6" data-home-applications>
             <div style={label}>Applications</div>
             <h2 style={h2}>{applications.vcenter ? 'Two applications for your private cloud' : 'An application for your private cloud'}</h2>
             <div style={{ marginTop: '16px' }}><ApplicationCards {...applications} /></div>
           </div>
-          <div data-home-picture style={box}>
+                    <div className="hg-6" data-home-picture style={box}>
             <div style={label}>The big picture</div>
-            <h2 style={h2}>Six parts that share one body of knowledge</h2>
-            <p style={body}>Agent E2 holds the knowledge. isvara.io, the VCF vCommunity Adapter and PCM each use it.</p>
+            <h2 style={h2}>Six parts, one body of knowledge</h2>
+            <p style={body}>The Book, the Workshop, isvara.io, Agent E2, the VCF vCommunity Adapter and PCM (Private Cloud Manager) all draw on the knowledge Agent E2 holds.</p>
             <Link href="/concept" className="h-text-accent" style={{ display: 'inline-block', marginTop: '14px', fontSize: '15px', fontWeight: '500', color: 'var(--accent)' }}>How the parts fit</Link>
           </div>
-        </div>
-      </section>
-
-      <section style={{ ...section, paddingBottom: 'clamp(64px,8vw,104px)' }} aria-label="Download and how it is built">
-        <div className="home-pair">
-          <div data-home-download style={box}>
+          {visit?.kind === 'first' && (
+            <div data-home-first className="hg-4" style={{ ...box, alignSelf: 'start' }}>
+              <span style={{ fontSize: '16px', lineHeight: '1.5' }}>Isvara is a Book and an expert agent for private cloud operations. Three ways in:</span>
+              <span style={{ display: 'flex', gap: '18px', fontWeight: '500', marginTop: '10px' }}>
+                <button type="button" onClick={openPalette} className="h-text-accent" style={{ padding: '0', border: '0', background: 'none', font: 'inherit', color: 'var(--accent)' }}>Search</button>
+                <Link href="/ask" className="h-text-accent" style={{ color: 'var(--accent)' }}>Ask</Link>
+                <Link href="/learn" className="h-text-accent" style={{ color: 'var(--accent)' }}>Read</Link>
+              </span>
+            </div>
+          )}
+          {visit?.kind === 'return' && visit.recent.length > 0 && (
+            <div data-home-since className="hg-4" style={{ ...box, alignSelf: 'start' }}>
+              <div style={label}>Since your last visit</div>
+              <ul style={{ margin: '10px 0 0', padding: '0', listStyle: 'none' }}>
+                {visit.recent.map((r) => (
+                  <li key={r.week + r.title} style={{ padding: '6px 0', fontSize: '15.5px' }}>
+                    <Link href={r.href} className="h-text-accent" style={{ color: 'var(--ink)' }}>{r.title}</Link>
+                    {r.correction && <span style={{ marginLeft: '8px', fontFamily: MONO, fontSize: '11.5px', color: 'var(--accent)' }}>Correction</span>}
+                  </li>
+                ))}
+              </ul>
+              <Link href={`/whats-new#${visit.recent[visit.recent.length - 1].week}`} className="h-text-accent" style={{ display: 'inline-block', marginTop: '8px', fontSize: '15px', fontWeight: '500', color: 'var(--accent)' }}>What&apos;s New since {plainDate(visit.since)}</Link>
+            </div>
+          )}
+                    <div className="hg-dl" data-home-download style={box}>
             <div style={label}>Download</div>
             <h2 style={h2}>The Book and its files</h2>
             <p style={body}>The five Word books as PDF files, the calculator workbooks, editable diagrams and sample VCF Operations reports.</p>
             <Link href="/download" className="h-text-accent" style={{ display: 'inline-block', marginTop: '14px', fontSize: '15px', fontWeight: '500', color: 'var(--accent)' }}>Go to downloads</Link>
           </div>
-          <div data-home-built style={box}>
+                    <div className="hg-4" data-home-built style={box}>
             <div style={label}>How it is built</div>
             <h2 style={h2}>The whole product, built with specifications</h2>
             <p style={body}>A tutorial on spec-driven development with an AI agent, one chapter to a page, with the templates it uses.</p>

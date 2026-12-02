@@ -19,6 +19,7 @@ export function ApplicationCards({ pcmDemo, vcenter }: CardsProps) {
         <p style={{ margin: '12px 0 0', fontSize: '15px', lineHeight: '1.55', color: 'var(--mute)' }}>A rebuilt VCF Operations screen for performance and capacity, with Agent E2 explaining each score.</p>
         <div style={{ marginTop: '12px', fontFamily: MONO, fontSize: '12px', color: 'var(--ink3)' }}>Runs in your private cloud</div>
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px 20px', marginTop: 'auto', paddingTop: '16px' }}>
+          {!pcmDemo && <span data-pcm-closed style={{ fontSize: '15px', color: 'var(--mute)' }}>The hosted copy is not open yet.</span>}
           {pcmDemo && <a href={pcmDemo} target="_blank" rel="noopener" data-pcm-demo className="h-text-accent" style={linkStyle}>Try the hosted copy</a>}
           <Link href="/manual" className="h-text-accent" style={linkStyle}>How to get it</Link>
         </div>
@@ -27,7 +28,7 @@ export function ApplicationCards({ pcmDemo, vcenter }: CardsProps) {
         <div data-app="your-own-vcenter" style={card}>
           <h3 style={{ margin: '0', fontSize: '24px', fontWeight: '500', letterSpacing: '-.025em' }}>Your own vCenter</h3>
           <div style={{ fontFamily: MONO, fontSize: '12px', color: 'var(--mute)', marginTop: '4px' }}>&nbsp;</div>
-          <p style={{ margin: '12px 0 0', fontSize: '15px', lineHeight: '1.55', color: 'var(--mute)' }}>A rebuilt vCenter screen with a Fleet level above it, which you fork and change with an AI assistant.</p>
+          <p style={{ margin: '12px 0 0', fontSize: '15px', lineHeight: '1.55', color: 'var(--mute)' }}>A rebuilt vCenter screen with an overview of all your vCenters above it, which you fork and change with an AI assistant.</p>
           <div style={{ marginTop: '12px', fontFamily: MONO, fontSize: '12px', color: 'var(--ink3)' }}>Runs in your private cloud</div>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px 20px', marginTop: 'auto', paddingTop: '16px' }}>
             <a href={vcenter.hosted} target="_blank" rel="noopener" className="h-text-accent" style={linkStyle}>Try the hosted copy</a>

@@ -12,7 +12,7 @@ const expect = (ok, name) => { if (!ok) problems.push(name) }
 const { chromium } = await import('playwright-core')
 const exe = process.env.CHROME_PATH || process.env.CHROMIUM_PATH
 const browser = await chromium.launch({ ...(exe ? { executablePath: exe } : { channel: 'chrome' }), args: ['--no-sandbox'] })
-const SEL = ['[data-home-search]', '[data-home-paths]', '[data-home-answer]', '[data-home-applications]', '[data-home-picture]', '[data-home-download]', '[data-home-built]']
+const SEL = ['[data-home-search]', '[data-home-paths]', '[data-home-answer]', '[data-home-applications]', '[data-home-picture]', '[data-home-first]', '[data-home-download]', '[data-home-built]']
 try {
   // T-SITE-002a, at 1,440 pixels, as a first visit.
   const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } })
@@ -30,12 +30,14 @@ try {
   }
   const tops = boxes.map((b) => b.y)
   expect(boxes.length === SEL.length && tops.every((t, i) => i === 0 || t >= tops[i - 1] - 1), `002a: the parts come in order (${boxes.map((b) => `${b.s}@${Math.round(b.y)}`).join(' ')})`)
+  const fv = boxes.find((b) => b.s === '[data-home-first]'), dl = boxes.find((b) => b.s === '[data-home-download]')
+  expect(fv && dl && Math.abs(fv.y - dl.y) < 2 && fv.x < dl.x, '002a: the welcome strip stands beside Download, to its left')
   const paths = boxes.find((b) => b.s === '[data-home-paths]')
   const others = boxes.filter((b) => !['[data-home-paths]', '[data-home-search]'].includes(b.s))
   expect(paths && others.every((o) => paths.width > o.width && paths.height > o.height), '002a: at 1,440 pixels the three paths are the widest and tallest part')
   const hrefs = await page.$$eval('main a[href^="/"]', (l) => [...new Set(l.map((a) => a.getAttribute('href').split('#')[0]))])
   for (const h of hrefs) expect((await page.request.get(base + h)).status() === 200, `002a: ${h} resolves`)
-  for (const t of ['Executive Summary', 'The SP5 framework', 'From an object', 'From a technology', 'From an operation']) expect((await page.textContent('[data-home-paths]')).includes(t), `002a: the paths name "${t}"`)
+  for (const t of ['Executive Summary', 'The five-area framework', 'From an object', 'From a technology', 'From an operation']) expect((await page.textContent('[data-home-paths]')).includes(t), `002a: the paths name "${t}"`)
   // The two applications: PCM first; the Your own vCenter card exactly when the hosted copy is in the build.
   const cards = await page.$$eval('[data-app]', (l) => l.map((e) => e.getAttribute('data-app')))
   const live = existsSync(new URL('../public/applications/your-own-vcenter/index.html', import.meta.url))
@@ -62,7 +64,11 @@ try {
   const r = await back.newPage()
   await r.goto(base + '/', { waitUntil: 'networkidle' })
   expect(await r.locator('[data-home-return]').count() === 1 && await r.locator('[data-home-first]').count() === 0, '009a: a return sees "Since your last visit" and not the welcome strip')
-  const items = await r.$$eval('[data-home-return] li', (l) => l.length)
+  const rt = async (s) => (await r.locator(s).first().boundingBox())?.y ?? -1
+  expect(await rt('[data-home-paths]') <= await rt('[data-home-picture]') && await rt('[data-home-picture]') <= await rt('[data-home-since]') && await rt('[data-home-since]') <= await rt('[data-home-download]'), '002a: on a return, "Since your last visit" comes after the big picture and beside Download')
+  expect(Math.abs(await rt('[data-home-since]') - await rt('[data-home-download]')) < 2, '002a: "Since your last visit" stands beside Download')
+  expect(!/\d{4}-\d{2}-\d{2}/.test(await r.textContent('[data-home-since]')) && /20 November 2026/.test(await r.textContent('[data-home-since]')), '008: the date is in plain words')
+  const items = await r.$$eval('[data-home-since] li', (l) => l.length)
   expect(items >= 1 && items <= 3, `009a: at most three titles (${items})`)
   expect(!/\b\d+ (new|changes|updates|articles|pages)\b/i.test(await r.textContent('[data-home-return]')), '009a: no count of changes')
   await back.close()
