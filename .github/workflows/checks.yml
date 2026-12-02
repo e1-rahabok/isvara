@@ -106,7 +106,9 @@ jobs:
       - name: Nothing outside spec/ keeps the old name of the assistant (T-ASK-001b)
         run: npm run check:ask-names
       - name: No module that makes an answer calls Broadcom's documentation or a search service (T-ASK-008b)
-        run: npm run check:answer-calls
+        run: |
+          npm run check:answer-calls
+          npm run check:no-question-blob
       - name: The health address reports Ask open or closed and the kill switch, with no model call (R-WS-028, T-WS-028b)
         run: npm run test:health
       - name: The script policy's report route logs the directive and the blocked address only; the checks catch a weak policy (R-PROTECT-009, T-PROTECT-009e)
@@ -162,6 +164,10 @@ jobs:
         run: npm run build
       - name: Every built tutorial page shows its pinned chapter (R-CONTENT-022)
         run: npm run check:tutorial -- --built
+      - name: The built pages and code keep the old names of the assistant out, and write no question to the Blob store (T-ASK-001b, R-ASK-009)
+        run: |
+          npm run check:ask-names -- --built
+          npm run check:no-question-blob -- --built
       - name: The built /concept page shows the pinned overview (R-CONTENT-023)
         run: npm run check:concept -- --built
       - name: The build passes with the network cut (T-PERF-003d)

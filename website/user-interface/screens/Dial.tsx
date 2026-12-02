@@ -7,7 +7,7 @@ import { MONO, NotOfficial } from '../frame/ui';
 import { ScoreGauge } from './Assess';
 
 // The dial: one measured signal against its service-level indicator, on site-logic/calculators/opsScore's curve (the
-// same function iO's tool and the MCP server's ops_score run).
+// same function Ask's tool and the MCP server's ops_score run).
 const LEGEND: [string, string, string][] = [['Green', '75-100', 'var(--green)'], ['Yellow', '50-74', 'var(--yellow)'], ['Orange', '25-49', 'var(--orange)'], ['Red', '0-24', 'var(--red)']];
 
 export function Dial() {

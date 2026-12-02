@@ -66,7 +66,7 @@ export function HealthCheckReport({ report: r, source: from, onReset, onAdd, onT
   onFleet?: () => void;
 }) {
   const { S, set, ask, busy, showRoute } = useSig();
-  // The estate's names never reach iO: registered as soon as a report shows (the guide map can ask
+  // The estate's names never reach Ask: registered as soon as a report shows (the guide map can ask
   // about its clusters too), they go out as stand-ins and come back as the names on this page.
   const { addNames } = useAgent();
   useEffect(() => { addNames(estateNames(r)); }, [r, addNames]);

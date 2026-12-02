@@ -91,7 +91,7 @@ export function codeString(p: Pattern, obj: string, key: string, depth: number, 
   return p.fn + '( ' + ref + ' )';
 }
 
-/** The question handed to iO with the formula. */
+/** The question handed to Ask with the formula. */
 export const superMetricSeed = (code: string) =>
   `Explain and, if needed, correct this VCF Operations super metric, and tell me how to enable it as a KPI:\n\n${code}`;
 

@@ -109,7 +109,7 @@ export async function handleJob(body, { e2, log, cut, sectionFor, now = () => Da
     const cutText = cut(String(j.result.content ?? ''));
     const answer = answerOf(j.result, cutText, sectionFor);
     const u = j.result.usage ?? {};
-    if (base.id) await log.write({ ...base, status: 'answered', answer: answer.content, traceId: j.result.trace_id ?? null, elapsedS: j.result.elapsed_s ?? j.elapsed_s ?? null, tokens: (u.prompt_tokens ?? 0) + (u.completion_tokens ?? 0), model: 'agent-e2', outcome: answer.looped ? `loop-${cutText.tripped}` : answer.type });
+    if (base.id) await log.write({ ...base, status: 'answered', answer: answer.content, traceId: j.result.trace_id ?? null, elapsedS: j.result.elapsed_s ?? j.elapsed_s ?? null, tokens: (u.prompt_tokens ?? 0) + (u.completion_tokens ?? 0), sources: (answer.sources ?? []).map((x) => String(x.id)), model: 'agent-e2', outcome: answer.looped ? `loop-${cutText.tripped}` : answer.type });
     return json({ state: 'done', elapsed_s: j.elapsed_s ?? null, answer: { ...answer, traceId: j.result.trace_id ?? null } });
   }
   if (j.state === 'failed') {

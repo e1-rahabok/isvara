@@ -6,15 +6,12 @@ import { scanInjection } from './injectionScan';
 import { cutDegenerate } from './loopGuard';
 import { makeModelGuard } from './guardTurn.mjs';
 import { startJob, readJob, refusalOf } from './agentE2.mjs';
-import { makeAskLog, redisLogStore } from './askLog.mjs';
+import { askLog } from './askLogStore';
 import { LOOP_NOTICE } from './askFlow.mjs';
 import bookMap from '@/book/book-map.json';
-import { redisRaw } from '../common/redis';
 import { newQuestionId } from '../telemetry/questionLog';
 
 // The real parts the Ask routes hand to askFlow.mjs (R-ASK-001 to 013). Everything outside the process is named here once.
-
-const askLog = makeAskLog(redisLogStore(redisRaw));
 
 // The Ask log of R-ASK-009 is the only record of a question: Redis, 30 days. No question writes to the Blob store from M5 on.
 const log = askLog;

@@ -252,7 +252,7 @@ function Fab() {
   const sc = useShortcutLabel();
   return (
     <button type="button" onClick={() => go('ask', true)} className="h-fab" style={{ position: 'fixed', right: 'clamp(16px,3vw,32px)', bottom: 'clamp(16px,3vw,32px)', zIndex: '40', display: 'flex', alignItems: 'center', gap: '12px', padding: '9px 16px 9px 9px', border: '1px solid color-mix(in oklch, var(--accent-fill) 55%, transparent)', borderRadius: '999px', background: 'var(--panel2)', boxShadow: '0 20px 50px -16px rgba(var(--shadow-rgb),calc(.8 * var(--shadow-k)))', fontSize: '15px', fontWeight: '500', animation: 'isv-rise .4s ease both' }}>
-      <span style={{ width: '36px', height: '36px', borderRadius: '50%', background: 'var(--accent-fill)', color: '#0e1014', display: 'grid', placeItems: 'center', fontFamily: MONO, fontSize: '12px', fontWeight: '600' }}>iO</span>
+      <span style={{ width: '36px', height: '36px', borderRadius: '50%', background: 'var(--accent-fill)', color: '#0e1014', display: 'grid', placeItems: 'center', fontFamily: MONO, fontSize: '12px', fontWeight: '600' }}>›</span>
       Ask
       <span className="sig-hide-phone" style={{ fontFamily: MONO, fontSize: '11px', padding: '2px 6px', border: '1px solid rgba(var(--line-rgb),.16)', borderRadius: '4px', color: 'var(--mute)', whiteSpace: 'nowrap' }}>{sc('I')}</span>
     </button>

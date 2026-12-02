@@ -388,7 +388,7 @@ export default function SlaBuilder() {
               <div style={{ display: 'grid', gap: '10px', marginTop: '16px' }}>
                 <CopyButton primary text={md} label="Copy the SLA as Markdown" />
                 <PdfButton get={() => slaPdf(org, tiers, slis, compliance)} label="Download PDF" />
-                <AskButton seed={slaSeed(onTiers, slis)} label="Review it with iO" />
+                <AskButton seed={slaSeed(onTiers, slis)} label="Ask about this" />
               </div>
             </Panel>
             <Panel title="In the guide" note="Part 1 · SLA">

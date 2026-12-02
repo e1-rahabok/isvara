@@ -198,6 +198,16 @@ const data = async (r) => r.json();
   expect(!/logQuestion|blobPut|@vercel\/blob/.test(deps), '009: the Ask routes\' dependencies write no Blob record');
 }
 
+// R-ASK-009, the admin digest: it reads the Ask log, newest first, and a record older than 30 days is gone from it.
+{
+  const t = mk();
+  for (const n of ['one', 'two', 'three']) { clock += 1000; await handleAsk({ question: `Question ${n} about cpu` }, t.deps); }
+  const recent = await t.log.recent(10);
+  expect(recent.length === 3 && recent[0].question.includes('three'), '009: the digest reads three records, newest first');
+  clock += 31 * 86_400_000;
+  expect((await t.log.recent(10)).length === 0, '009: the digest reads none of them 31 days later');
+}
+
 // T-ASK-008b (the stub half): while an answer is made, a recorder of outgoing requests sees only the call to Agent E2.
 {
   const realFetch = globalThis.fetch; const out = [];

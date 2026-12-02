@@ -25,7 +25,7 @@ const CHIP = 'cited · Part 1 · Contention vs Consumption';
 
 export default async function OgImage() {
   const FOOT = 'A private-cloud field guide, in four Parts, with an agent that has read it.';
-  const sansText = `Isvara${HEADLINE}${LEDE}${QUESTION}${ANSWER}iO› `;
+  const sansText = `Isvara${HEADLINE}${LEDE}${QUESTION}${ANSWER}› `;
   const monoText = `${KICKER}${CHIP}${FOOT}isvara.io ready`;
   const [sans, sansMedium, mono] = await Promise.all([
     font('IBM+Plex+Sans', 400, sansText),
@@ -64,7 +64,7 @@ export default async function OgImage() {
           <div style={{ display: 'flex', flexDirection: 'column', flex: 1, border: '1px solid rgba(236,238,232,0.14)', borderRadius: 22, backgroundColor: '#13161b', padding: '26px 28px' }}>
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-                <span style={{ width: 36, height: 36, borderRadius: 18, backgroundColor: LIME, color: BG, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 16, fontWeight: 500 }}>iO</span>
+                <span style={{ width: 36, height: 36, borderRadius: 18, backgroundColor: LIME, color: BG, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 16, fontWeight: 500 }}>›</span>
                 <span style={{ fontSize: 22, fontWeight: 500 }}>Ask</span>
               </div>
               <span style={{ display: 'flex', alignItems: 'center', gap: 8, fontFamily: monoFace, fontSize: 17, color: MUTE }}>

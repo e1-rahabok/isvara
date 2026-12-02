@@ -325,12 +325,12 @@ export default function DashboardBlueprint() {
         <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: '16px 28px', padding: 'clamp(18px,2.4vw,24px)', border: `1px solid ${hair}`, borderRadius: '18px', background: 'var(--panel)' }}>
           <div style={{ flex: '1 1 320px', minWidth: 0 }}>
             <div style={{ fontSize: '18px', fontWeight: 600, letterSpacing: '-.01em' }}>The {p.name} blueprint</div>
-            <Note style={{ marginTop: '6px' }}>Every dashboard, rule, alert and report above with its chapter link, plus the official docs to build from. Or hand it to iO to refine for your estate.</Note>
+            <Note style={{ marginTop: '6px' }}>Every dashboard, rule, alert and report above with its chapter link, plus the official docs to build from. Or ask about it on the Ask page to fit your estate.</Note>
           </div>
           <Actions>
             <CopyButton primary text={md} label="Copy blueprint as Markdown" />
             <PdfButton get={() => blueprintPdf(p)} />
-            <AskButton seed={p.ask} label="Refine it with iO" />
+            <AskButton seed={p.ask} label="Ask about this" />
           </Actions>
         </div>
         <div style={{ marginTop: '14px' }}><DownloadPanel p={p} /></div>

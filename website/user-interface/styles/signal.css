@@ -185,7 +185,7 @@ body:has(.sig){background:#0e1014}
 .sig .sig-prose blockquote{margin:36px 0;padding:24px 26px;border:1px solid rgba(var(--line-rgb),.1);border-left:3px solid var(--accent-fill);border-radius:12px;background:var(--panel2);font-style:normal;font-size:20px;line-height:1.5;color:var(--ink)}
 .sig .sig-prose img{border-radius:10px}
 
-/* iO's answers: real Markdown from /api/chat, set in the design's answer type. */
+/* Ask's answers: real Markdown from /api/chat, set in the design's answer type. */
 .sig-md{font-size:17px;line-height:1.7;color:var(--ink2);text-wrap:pretty}
 .sig-md p{margin:0 0 .85em}
 .sig-md > :last-child{margin-bottom:0}

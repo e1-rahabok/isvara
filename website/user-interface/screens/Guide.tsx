@@ -87,7 +87,7 @@ export function Guide({ book }: { book: string }) {
           </div>
           {questions.length > 0 && (
             <>
-              <h2 id="sig-questions" style={h2}>Questions iO answers from it</h2>
+              <h2 id="sig-questions" style={h2}>Questions it answers</h2>
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', marginTop: '16px' }}>
                 {questions.map((q) => (
                   <button key={q} type="button" onClick={() => ask(q)} disabled={busy} className="h-accent-ink" style={{ padding: '9px 14px', border: '1px solid rgba(var(--line-rgb),.14)', borderRadius: '999px', background: 'none', fontSize: '14px', lineHeight: '1.35', color: 'var(--ink3)', textAlign: 'left' }}>{q}</button>
@@ -116,7 +116,7 @@ export function Guide({ book }: { book: string }) {
         <div style={{ fontFamily: MONO, fontSize: '12px', letterSpacing: '.08em', textTransform: 'uppercase', color: 'var(--mute)' }}>On this page</div>
         <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: '10px', fontSize: '14px', color: 'var(--ink3)' }}>
           <button type="button" onClick={() => scrollToId('sig-chapters')} className="h-text-accent" style={{ padding: '0', border: '0', background: 'none', color: 'var(--ink3)' }}>Chapters</button>
-          {questions.length > 0 && <button type="button" onClick={() => scrollToId('sig-questions')} className="h-text-accent" style={{ padding: '0', border: '0', background: 'none', color: 'var(--ink3)' }}>Questions iO answers from it</button>}
+          {questions.length > 0 && <button type="button" onClick={() => scrollToId('sig-questions')} className="h-text-accent" style={{ padding: '0', border: '0', background: 'none', color: 'var(--ink3)' }}>Questions it answers</button>}
         </div>
         <button type="button" onClick={() => ask(`What does ${crumb} cover, and where should I start?`, crumb)} disabled={busy} className="h-tint12" style={{ marginTop: '12px', padding: '16px', border: '1px solid color-mix(in oklch, var(--accent-fill) 40%, transparent)', borderRadius: '10px', background: 'color-mix(in oklch, var(--accent-fill) 6%, transparent)', textAlign: 'left' }}>
           <span style={{ display: 'block', fontFamily: MONO, fontSize: '11.5px', color: 'var(--accent)' }}>{sc('I')}</span>

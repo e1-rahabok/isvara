@@ -224,6 +224,7 @@ export function Ask() {
               Agent E2 · ready
             </div>
             <h1 style={{ margin: '18px 0 0', fontSize: 'clamp(40px,5vw,64px)', fontWeight: '500', letterSpacing: '-.04em', lineHeight: '1' }}>What are you trying to fix?</h1>
+            <p data-agent-e2 style={{ margin: '14px 0 0', maxWidth: '620px', fontSize: '15px', lineHeight: 1.5, color: 'var(--ink3)' }}>Agent E2 is the assistant that answers here. It reads the knowledge files behind this site and replies with the files it used.</p>
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(min(100%,200px),1fr))', gap: '10px', marginTop: '32px' }}>
               {QUESTIONS.map((q, i) => (
                 <button key={q} type="button" data-sample onClick={() => ask(q)} disabled={busy} className="h-tint-border60" style={{ display: 'flex', flexDirection: 'column', gap: '10px', padding: '18px', border: '1px solid rgba(var(--line-rgb),.12)', borderRadius: '10px', background: 'var(--panel)', fontSize: '15px', lineHeight: '1.45', textAlign: 'left' }}>
