@@ -6,7 +6,7 @@ import { ogFont as font } from '@/site-logic/common/ogFont';
 // block points back at this image (see OG_IMAGE in site-logic/common/seo.ts), because a page-level openGraph
 // replaces the one this file would otherwise give it. Rendered once at build.
 
-export const alt = 'Isvara: ask iO how to run your private cloud well';
+export const alt = 'Isvara: ask how to run your private cloud well';
 export const size = { width: 1200, height: 630 };
 export const contentType = 'image/png';
 
@@ -16,7 +16,7 @@ const MUTE = '#9ba0a7';
 const DIM = '#6b7078';
 const LIME = '#cfef46';
 
-const HEADLINE = 'Ask iO how to run your private cloud well.';
+const HEADLINE = 'Ask how to run your private cloud well.';
 const LEDE = 'The field guide for VMware Cloud Foundation and vSphere, read by an agent that answers from it and cites the section.';
 const KICKER = 'PRIVATE CLOUD OPERATIONS';
 const QUESTION = 'Is a busy VM the same as a slow one?';
@@ -25,7 +25,7 @@ const CHIP = 'cited · Part 1 · Contention vs Consumption';
 
 export default async function OgImage() {
   const FOOT = 'A private-cloud field guide, in four Parts, with an agent that has read it.';
-  const sansText = `Isvara${HEADLINE}${LEDE}${QUESTION}${ANSWER}iO› `;
+  const sansText = `Isvara${HEADLINE}${LEDE}${QUESTION}${ANSWER}› `;
   const monoText = `${KICKER}${CHIP}${FOOT}isvara.io ready`;
   const [sans, sansMedium, mono] = await Promise.all([
     font('IBM+Plex+Sans', 400, sansText),
@@ -64,8 +64,8 @@ export default async function OgImage() {
           <div style={{ display: 'flex', flexDirection: 'column', flex: 1, border: '1px solid rgba(236,238,232,0.14)', borderRadius: 22, backgroundColor: '#13161b', padding: '26px 28px' }}>
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-                <span style={{ width: 36, height: 36, borderRadius: 18, backgroundColor: LIME, color: BG, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 16, fontWeight: 500 }}>iO</span>
-                <span style={{ fontSize: 22, fontWeight: 500 }}>Ask iO</span>
+                <span style={{ width: 36, height: 36, borderRadius: 18, backgroundColor: LIME, color: BG, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 16, fontWeight: 500 }}>›</span>
+                <span style={{ fontSize: 22, fontWeight: 500 }}>Ask</span>
               </div>
               <span style={{ display: 'flex', alignItems: 'center', gap: 8, fontFamily: monoFace, fontSize: 17, color: MUTE }}>
                 <span style={{ width: 9, height: 9, borderRadius: 5, backgroundColor: '#5fd39a' }} />ready

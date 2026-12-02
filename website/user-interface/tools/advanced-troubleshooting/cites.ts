@@ -3,7 +3,7 @@ import type { NodeId } from './story';
 // Where each card sends you in the guide. The design prototype linked to mocked-up site pages; on
 // the real site every card has to resolve to a section that exists, so each href below appears
 // verbatim in book/chapter-index.json. Re-check them after `npm run reindex` whenever the book
-// Markdown changes, the same discipline as iO's own citations.
+// Markdown changes, the same discipline as Ask's own citations.
 
 export const CITES: Record<NodeId, { href: string; label: string }> = {
   premise: { href: '/read/part-1/your-private-cloud#complaint-based-operations', label: 'Complaint-based Operations' },
