@@ -7,8 +7,8 @@ import { loadResume, saveResume, takeResumeRequest } from '@/site-logic/book-rea
 // The reader's invisible half (the Signal port of what components/ReaderChrome.tsx did on mount):
 //
 // 1. Chapter grounding. The open chapter is registered with AgentProvider.setChapter, so every
-//    question to iO carries it as context (the store's ask() and the Ask screen fall back to it).
-//    ⌘I, the Ask iO button and select-to-ask move to the Ask screen, which unmounts the reader, so
+//    question to Ask carries it as context (the store's ask() and the Ask screen fall back to it).
+//    ⌘I, the Ask button and select-to-ask move to the Ask screen, which unmounts the reader, so
 //    nothing is cleared here: the store drops the chapter on any route other than the reader and
 //    the Ask screen (see SigProvider), and another chapter simply registers its own.
 // 2. Continue reading. The reading position (page + scroll fraction) is saved to localStorage via

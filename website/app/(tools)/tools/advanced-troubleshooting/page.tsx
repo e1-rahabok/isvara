@@ -1,7 +1,7 @@
 import TalkCanvas from '@/user-interface/tools/advanced-troubleshooting/TalkCanvas';
 import { STORY } from '@/user-interface/tools/advanced-troubleshooting/story';
 import { ToolFrame } from '@/user-interface/screens/ToolFrame';
-import { Actions, AskIoButton, Cites, Columns, Note, Panel, ToolScreen } from '@/user-interface/tools/kit';
+import { Actions, AskButton, Cites, Columns, Note, Panel, ToolScreen } from '@/user-interface/tools/kit';
 import { MONO } from '@/user-interface/frame/ui';
 
 // The Advanced Troubleshooting map. Unlike the other nine tools this one computes nothing: it is the
@@ -80,7 +80,7 @@ export default function AdvancedTroubleshootingPage() {
 
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: '20px 32px', alignItems: 'flex-end', marginTop: '24px' }}>
           <Actions>
-            <AskIoButton primary seed="Walk me through the five checks for a slow VM, and tell me which one to start with." label="Ask iO about the five checks" />
+            <AskButton primary seed="Walk me through the five checks for a slow VM, and tell me which one to start with." label="Ask about the five checks" />
           </Actions>
           <Cites links={[{ label: 'The performance chapter', href: '/read/part-2/performance' }]} label="Read in the guide" />
         </div>
