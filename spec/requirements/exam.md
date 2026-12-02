@@ -1,6 +1,6 @@
 # Requirements: the isvara.io exam
 
-The exam for people on isvara.io, roadmap milestone M6 ([ROADMAP.md](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/ROADMAP.md)). It has ten short, Level 400 multiple-choice questions that test depth of understanding. A wrong answer loses marks, and no answer scores 0. The exam is kept in isvara.io and is separate from Agent E2's benchmark, which tests the machine ([SCOPE-10](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/brief.md), a decision binding several repositories).
+The exam for people on isvara.io, roadmap milestone M6 ([ROADMAP.md](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/ROADMAP.md)). It has ten short multiple-choice questions, taken as they are from Agent E2's Level 4 questions, that test depth of understanding. A wrong answer loses marks, and no answer scores 0. The exam is kept in isvara.io; its questions are Agent E2's own (R-EXAM-012) ([SCOPE-10](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/brief.md), a decision binding several repositories).
 
 Question IDs (Q-) point at your answers in the [interview, round 1](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/author-input/interview-round-1.md). Brief items (GOAL-, SCOPE-, CONSTRAINT- and the rest) are in the workspace's [brief](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/brief.md), design choices (DESIGN-) in its [system design](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/design/system.md). Other IDs are explained in the [glossary](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/glossary.md). The rest of the site's revamp is in the workspace's [before and after](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/design/isvara-before-and-after.md).
 
@@ -23,39 +23,40 @@ Source: SCOPE-10; answer to Q-WS-56; SCOPE-9 (the exam in Practice, beside the q
 Test scenarios:
 - T-EXAM-001a (anywhere, automated by a page test in isvara, to write): open `/practice`; find a link to `/exam` next to the link to `/2am`; follow it; question 1 of 10 is shown.
 
-### R-EXAM-002 Ten questions, four options each, one correct
+### R-EXAM-002 Ten questions, each with its options, one or more correct
 
-Why: a fixed, dated set of 10 lets readers compare scores.
+Why: a fixed, dated set of 10 lets readers compare scores, and Agent E2's Level 4 questions are multiple choice with one to nine correct options out of four to eighteen.
 
-Source: SCOPE-10 ("10 short, very hard multiple-choice questions that test depth of understanding"); answer to Q-WS-56 ("Format is MCQ"); Q-WS-109 (one correct option); Q-WS-110 (four options); Q-WS-111 (one fixed set of 10, dated, so results compare).
+Source: SCOPE-10; answer to Q-WS-56 ("Format is MCQ"); Q-WS-111 (one fixed set of 10, dated, so results compare); the author, 2026-12-02 (the questions are Agent E2's Level 4 questions, short ones: R-EXAM-012); Claude's call: the question keeps the form it has in Agent E2, with the reader ticking every option that applies, because a question reduced to one correct option is a new question.
 
 - Given the exam data file
 - When the site is built
 - Then the build accepts it only if it holds exactly 10 questions and the date of the set
-- And every question has 4 options, with exactly one marked correct
-- And the exam page shows the date of the set
+- And every question has at least 4 options, with at least one marked correct, as in Agent E2's question (the questions there have 4 to 18 options)
+- And the exam page shows the date of the set, and tells the reader to tick every option that applies
 
 Test scenarios:
-- T-EXAM-002a (anywhere, automated by the exam data check in isvara, to write): a fixture with 9 questions fails the build; a fixture with a question that has two correct options fails; a fixture with a question that has no correct option fails; a fixture with a question of 3 options fails; a fixture without a date fails; the real file passes.
+- T-EXAM-002a (anywhere, automated by the exam data check in isvara, to write): a fixture with 9 questions fails the build; a fixture with a question that has no correct option fails; a fixture with a question of 3 options fails; a fixture with a question of 12 options and two correct passes; a fixture without a date fails; the real file passes.
 
 ### R-EXAM-003 A wrong answer loses marks and no answer scores 0
 
 Why: the author wants a very hard exam where guessing does not pay (SCOPE-10).
 
-Source: SCOPE-10; answer to Q-WS-56 ("Have a penalty for wrong answer. 0 for no answer"); Q-WS-110 (3 marks for a correct answer, 1 lost for a wrong one, so random guessing averages 0).
+Source: SCOPE-10; answer to Q-WS-56 ("Have a penalty for wrong answer. 0 for no answer"); Q-WS-110 (3 marks for a correct answer, 1 lost for a wrong one); Claude's call: an answer is correct only when the ticked options are exactly the correct options, because partial credit rewards ticking every option, and a question with 4 or more options and at least one correct has at least 15 possible answers, so a random answer averages below 0.
 
 - Given the exam data file sets the mark for a correct answer to 3 and the penalty for a wrong one to 1
 - When a reader finishes the exam
-- Then each correct answer adds the mark, each wrong answer subtracts the penalty, and each unanswered question adds 0
+- Then a question whose ticked options are exactly its correct options adds the mark, a question with any other ticked options subtracts the penalty, and a question with no option ticked adds 0
 - And the result shows the total, the highest possible total, and how many answers were correct, wrong and unanswered
 - And the total is shown as it is, also when it is below 0
 
 Test scenarios:
 - T-EXAM-003a (anywhere, automated by a unit test of the scoring function, to write): with mark 3 and penalty 1:
-  - all 10 correct scores 30;
-  - all 10 wrong scores −10;
-  - all 10 unanswered scores 0;
-  - 5 correct, 2 wrong and 3 unanswered scores 13.
+  - all 10 exact scores 30;
+  - all 10 with one correct option missing score −10;
+  - all 10 unanswered score 0;
+  - 5 exact, 2 with an extra option ticked and 3 unanswered score 13;
+  - a question with all correct options ticked and one extra scores −1.
 - T-EXAM-003b (anywhere, automated by a page test, to write): skip all 10 questions and finish; the result shows 0 of 30, with 0 correct, 0 wrong and 10 unanswered.
 
 ### R-EXAM-004 A reader may leave any question unanswered
@@ -170,27 +171,31 @@ Test scenarios:
 
 Why: short questions keep the exam about knowledge, and reading speed out of it.
 
-Source: SCOPE-10 ("10 short, very hard multiple-choice questions").
+Source: SCOPE-10 ("10 short, very hard multiple-choice questions"); the author ("pick Level 400 but short, as human can't read long questions"), 2026-12-02; Q-WS-117 in the [interview, round 2](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/author-input/interview-round-2.md); the author, 2026-12-02 ("short ones"); Claude's call: Agent E2's Level 4 questions open with a scenario, and only 7 of its 167 fit 50 words, so the exam's limit is 70 words for the scenario and the question and 25 words for each option, counted as R-E2-036 counts, which 26 of the 167 meet; the quiz allows 100 words, which 71 meet (R-PRACTICE-009). Both counts are before the filter that a question must list a knowledge file, which all 167 do today.
 
 - Given the exam data file
 - When the site is built
-- Then each question's text is at most 50 words and each option at most 20 words (Q-WS-117 in the [interview, round 2](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/author-input/interview-round-2.md))
+- Then each question's scenario and question text together are at most 70 words and each option at most 25 words
 
 Test scenarios:
-- T-EXAM-011a (anywhere, automated by the exam data check, to write): a fixture question of 51 words fails the build; a fixture option of 21 words fails; the real file passes.
+- T-EXAM-011a (anywhere, automated by the exam data check, to write): a fixture question of 71 words fails the build; a fixture option of 26 words fails; the real file passes.
 
-### R-EXAM-012 The exam is separate from Agent E2's benchmark
+### R-EXAM-012 The exam questions are Agent E2's Level 4 questions
 
-Why: an exam question that repeats a benchmark question leaks the benchmark's key (Q-WS-12).
+Why: Agent E2 already holds hundreds of reviewed Level 4 questions, and a second set written for the site costs tokens, drifts from the first and is one more thing the author reviews (the author, 2026-12-02).
 
-Source: SCOPE-10 ("separate from Agent E2's benchmark"); Q-WS-12.
+Source: the author, 2026-12-02 ("pick Level 400 but short, as human can't read long questions"; "Why did you waste time and token to generate 20 questions when Agent E2 has 300?"; the exam and the quiz use the Level 4 questions, short ones); R-E2-036 in agent-e2's [knowledge-export.md](https://github.com/e1-rahabok/agent-e2/blob/main/project/requirements/knowledge-export.md); SCOPE-10; DESIGN-2. The benchmark is an AI benchmark with no prize, so nothing is kept secret and no overlap check is needed (the author, 2026-12-02: "Even if VMware Admin knows the answer, he is only cheating himself. There is no prize here.").
 
-- Given the exam questions and the questions in Agent E2's [benchmark](https://github.com/e1-rahabok/agent-e2/tree/main/benchmark), where any remain
+- Given the exam data file and the short Level 4 questions of Agent E2's export
 - When the exam check runs
-- Then no exam question shares a run of 12 or more words with a benchmark question
+- Then every exam question names the identifier of one Agent E2 question, and its scenario, question, options, correct options and explanation equal that question's text word for word
+- And a question written for the site, or an edited copy of one, fails the check and is named
+- And an identifier that is not in the export, or whose question is longer than R-EXAM-011 allows, fails
+- And the 10 questions are the 10 shortest, by the word count of the export, of the questions that meet R-EXAM-011 and list a knowledge file; fewer than 10 such questions fails the build and names the count; a question may also be in the quiz
 
 Test scenarios:
-- T-EXAM-012a (anywhere, automated by `website/tests/check-exam-overlap.mjs` in isvara's CI, outside the build, reading a clone of agent-e2, to write): a fixture question copied from a benchmark question fails; the real file passes.
+- T-EXAM-012a (anywhere, automated by the exam data check, to write): a fixture question with an identifier of the export and one changed word in an option fails and names the question; a fixture with an unknown identifier fails; a fixture question not in the export, with fresh text, fails; the real file passes.
+- T-EXAM-012b (anywhere, automated by the same check, to write): a fixture export of 12 qualifying questions gives the exam exactly the 10 shortest; a fixture of 9 qualifying questions fails and names the count 9; a fixture file that holds a question that is not among the 10 shortest fails.
 
 ### R-EXAM-013 The exam keeps the site's look
 

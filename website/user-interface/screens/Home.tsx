@@ -230,21 +230,9 @@ export function Home() {
 
       <section style={{ maxWidth: '1360px', margin: '0 auto', padding: 'clamp(48px,6vw,80px) clamp(18px,4vw,56px) 0' }}>
         <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'baseline', gap: '12px' }}>
-          <h2 style={{ margin: '0', fontSize: 'clamp(28px,3vw,40px)', fontWeight: '500', letterSpacing: '-.035em' }}>Three ways to start</h2>
+          <h2 style={{ margin: '0', fontSize: 'clamp(28px,3vw,40px)', fontWeight: '500', letterSpacing: '-.035em' }}>Two ways to start</h2>
         </div>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(min(100%,320px),1fr))', gap: '14px', marginTop: '24px' }}>
-          <Link href={hrefFor('assess')} className="sig-btn h-card" style={doorCard}>
-            <span style={doorArt}>
-              <span style={{ position: 'relative', width: '160px', aspectRatio: '300/236' }}>
-                <svg viewBox="0 0 300 236" aria-hidden="true" style={{ position: 'absolute', inset: '0', width: '100%', height: '100%', overflow: 'visible' }}>
-                  <path d="M46.1 210.0 A120 120 0 1 1 253.9 210.0" strokeWidth="14" style={{ fill: 'none', stroke: 'rgba(var(--line-rgb),.12)' }} />
-                  <path d="M46.1 210.0 A120 120 0 1 1 253.9 210.0" pathLength="100" strokeWidth="14" strokeLinecap="round" style={{ fill: 'none', stroke: 'var(--yellow)', strokeDasharray: '58 100' }} />
-                </svg>
-                <span style={{ position: 'absolute', left: '0', right: '0', top: '40%', textAlign: 'center', fontSize: '40px', fontWeight: '600', letterSpacing: '-.05em' }}>58</span>
-              </span>
-            </span>
-            <DoorText n="01" meta="2 minutes" title="Score yourself" desc="Answer a few questions about how you run things and see where you stand." />
-          </Link>
           <Link href={hrefFor('healthCheck')} className="sig-btn h-card" style={doorCard}>
             <span style={doorArt}>
               <span style={{ display: 'flex', flexDirection: 'column', gap: '10px', width: 'min(240px,80%)' }}>
@@ -262,7 +250,7 @@ export function Home() {
                 })}
               </span>
             </span>
-            <DoorText n="02" meta="RVTools export" title="Connect your estate" desc="Drop in your export and see which clusters to fix first." />
+            <DoorText n="01" meta="RVTools export" title="Connect your estate" desc="Drop in your export and see which clusters to fix first." />
           </Link>
           <Link href={hrefFor('map')} className="sig-btn h-card" style={doorCard}>
             <span style={doorArt}>
@@ -278,7 +266,7 @@ export function Home() {
                 <circle cx="200" cy="85" r="5" style={{ fill: 'var(--accent)' }} />
               </svg>
             </span>
-            <DoorText n="03" meta={`${CHAPTERS} chapters`} title="Explore the guide map" desc="See how the topics fit together, then pick a chapter." />
+            <DoorText n="02" meta={`${CHAPTERS} chapters`} title="Explore the guide map" desc="See how the topics fit together, then pick a chapter." />
           </Link>
         </div>
       </section>
@@ -308,9 +296,6 @@ export function Home() {
                 ))}
               </div>
             ))}
-          </div>
-          <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '12px 14px', marginTop: 'clamp(32px,4vw,44px)' }}>
-            <Link href={hrefFor('score')} className="sig-btn h-fill" style={{ padding: '13px 20px', borderRadius: '10px', background: 'var(--accent-fill)', color: '#0e1014', fontSize: '15px', fontWeight: '600', whiteSpace: 'nowrap' }}>Score a reading on the dial →</Link>
           </div>
         </div>
       </section>

@@ -1,7 +1,6 @@
 // T-ASK-001b: no page, label, file, folder or name in the code keeps the old names of the assistant (R-ASK-001).
 // Two names: the one written as two words or one (any case), and the short one, searched as a whole word, case-sensitive.
-// The source search covers every text file outside spec/, which keeps the history of the names. CLAUDE-PROJECT.md is left out until
-// the architect rewrites its description of the old design (it names the short name in eight lines); the search with --built reads the
+// The source search covers every text file outside spec/, which keeps the history of the names. The search with --built reads the
 // pages of the built site, where a visitor would read it.
 import { execFileSync } from 'node:child_process';
 import { readdirSync, readFileSync, statSync } from 'node:fs';
@@ -9,7 +8,7 @@ import { join } from 'node:path';
 const OLD = ['ask', ' ?', 'io'].join('');
 const SHORT = ['\\b', 'i', 'O', '\\b'].join('');
 const run = (args) => { try { return execFileSync('git', args, { encoding: 'utf8' }); } catch { return ''; } };
-const EXCLUDE = ['--', '..', ':!../spec', ':!../CLAUDE-PROJECT.md'];
+const EXCLUDE = ['--', '..', ':!../spec'];
 const hits = [
   ...run(['grep', '-n', '-I', '-i', '-E', OLD, ...EXCLUDE]).split('\n'),
   ...run(['grep', '-n', '-I', '-E', SHORT, ...EXCLUDE]).split('\n'),

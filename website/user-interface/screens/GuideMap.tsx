@@ -131,7 +131,7 @@ export function GuideMapPanel() {
                   </>
                 ) : (
                   <>
-                    <Link href={hrefFor(nd.to)} className="sig-btn h-accent" style={action}>{nd.to === 'score' ? 'Open the dial' : 'Read it'}</Link>
+                    <Link href={hrefFor(nd.to)} className="sig-btn h-accent" style={action}>Read it</Link>
                     <button type="button" onClick={() => ask('Explain ' + nd.l.toLowerCase() + ' and why it matters for a private cloud.')} disabled={busy} className="h-fill" style={{ ...action, border: '0', background: 'var(--accent-fill)', color: '#0e1014', fontWeight: '600' }}>Ask</button>
                   </>
                 )}
