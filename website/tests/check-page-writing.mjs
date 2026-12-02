@@ -73,10 +73,10 @@ expect(checkHtml(page('<p data-source="author">Every counter you open costs a re
 expect(checkHtml(page('<p data-source="author">Every counter you open costs a read.</p><p>See R-WS-006.</p>'), lists, own).some((p) => /internal ID/.test(p.rule)), 'R-WS-006 in a sibling of an author block must fail')
 expect(checkIncidents([{ no: 97, h1: 'A title, not a sentence', body: 'The story, not the fix.', counters: [{ l: 'a, not b', v: 'x', n: 'y' }], debrief: '<p>Plain.</p>' }], lists).length === 0, 'the author fields of an incident are not read')
 // T-WS-039g: the text of a knowledge file is skipped only inside the mark and only when it is the file's text.
-const rec = { id: 'x/y', title: 'A file', sections: [{ heading: 'Intro', text: 'Set at the pool, not the VM. See [the Book](/read/a#b).' }] }
+const rec = { id: 'x/y', title: 'A file', sections: [{ heading: 'Intro', text: 'Set at the pool, not the VM. See [the Book](/learn).' }] }
 const kt = [knowledgeText(rec)]
 const kpage = (inner) => page(`<main><p data-knowledge-note>Agent E2 reads this file.</p>${inner}</main>`)
-expect(checkHtml(kpage('<div data-source="knowledge"><h1>A file</h1><section><p>Set at the pool, not the VM. See <a href="/read/a#b">the Book</a>.</p></section></div>'), lists, [], kt).length === 0, 'a knowledge file text with "X, not Y" inside the mark must pass')
+expect(checkHtml(kpage('<div data-source="knowledge"><h1>A file</h1><section><p>Set at the pool, not the VM. See <a href="/learn">the Book</a>.</p></section></div>'), lists, [], kt).length === 0, 'a knowledge file text with "X, not Y" inside the mark must pass')
 expect(checkHtml(kpage('<h1>A file</h1><section><p>Set at the pool, not the VM.</p></section>'), lists, [], kt).length > 0, 'the same text outside the mark must fail')
 expect(checkHtml(kpage('<div data-source="knowledge"><h1>A file</h1><p>Set at the pool, not the VM. We leverage it.</p></div>'), lists, [], kt).some((p) => /knowledge file/.test(p.rule)), 'a marked element with other text must fail')
 expect(checkHtml(page('<p data-knowledge-note>See R-WS-006.</p><div data-source="knowledge"><h1>A file</h1><p>Set at the pool, not the VM. See the Book.</p></div>'), lists, [], kt).some((p) => /internal ID/.test(p.rule)), 'a planted R-WS-006 in the note beside the mark must fail')
