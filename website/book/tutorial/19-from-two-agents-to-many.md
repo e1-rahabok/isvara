@@ -10,22 +10,22 @@ People who build with AI agents describe teams of many agents: some plan, some b
 Colour key: green = The person; blue = Architect; grey = Builders; orange = Checkers.
 
 Boxes, nested as drawn:
-- n1 **Specification reviewer** (Checkers): Reads every change to the specification before a build
-- n2 **The person** (The person): Goals, scope, money, facts from the field, milestone review
-- n3 **Architect** (Architect): Keeps the specification, hands off slices, reviews and reports
-- n4 **QA** (Checkers): Tests every build from the hand-off, never from the code
-- n5 **Implementers** (Builders): One per slice or repository, each on its own branch
-- n6 **Release** (Builders): Merges only when every check and review has passed
-- n7 **Security reviewer** (Checkers): Secrets, rights, dependencies, what a visitor can reach
+- **Specification reviewer** (Checkers): Reads every change to the specification before a build
+- **The person** (The person): Goals, scope, money, facts from the field, milestone review
+- **Architect** (Architect): Keeps the specification, hands off slices, reviews and reports
+- **QA** (Checkers): Tests every build from the hand-off, never from the code
+- **Implementers** (Builders): One per slice or repository, each on its own branch
+- **Release** (Builders): Merges only when every check and review has passed
+- **Security reviewer** (Checkers): Secrets, rights, dependencies, what a visitor can reach
 
 Arrows (from, to, label):
-- n2 The person --> n3 Architect: input
-- n3 Architect --> n1 Specification reviewer: change
-- n3 Architect --> n5 Implementers: hand-off
-- n5 Implementers --> n4 QA
-- n5 Implementers --> n7 Security reviewer
-- n4 QA --> n6 Release
-- n7 Security reviewer --> n6 Release
+- The person --> Architect: input
+- Architect --> Specification reviewer: change
+- Architect --> Implementers: hand-off
+- Implementers --> QA
+- Implementers --> Security reviewer
+- QA --> Release
+- Security reviewer --> Release
 
 Notes on the diagram:
 - Every result reports back to the architect. Only the architect talks to the person.
