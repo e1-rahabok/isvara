@@ -211,7 +211,7 @@ Money is input, as scope is: the person sets each budget and gives the go for ea
 - **A budget caps a step and approves none.** A step below the budget still needs the go, or the standing rule.
 - **A limit on how often a step may run never becomes a requirement that it runs.**
 - **Size each test to the change,** by the table of changes and tests in the test plan, and run no larger one ([chapter 10](10-test-plan-and-traceability.md)).
-- **A monthly budget on the key,** with an alert at 50% and at 80% of it, so a leaked or looping key spends a bounded amount ([chapter 20](20-making-it-public.md)).
+- **A monthly budget on the key** (planned after release 1.0 in this project), with an alert at 50% and at 80% of it, so a leaked or looping key spends a bounded amount ([chapter 20](20-making-it-public.md)).
 - **After a paid step:** the agent reports what it spent and what the budget has left.
 - **Asking for a key or an account:** the agent names the step it pays for and its cost. Giving a key starts nothing.
 
