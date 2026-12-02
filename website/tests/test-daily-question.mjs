@@ -85,7 +85,8 @@ async function pageTest(browser, base, todays, label) {
     const wrongPick = partial.length ? partial : [tq.options.find((o) => !tq.answers.includes(o.letter)).letter]
     for (const l of wrongPick) await page.click(`[data-option="${l}"]`)
     await page.click('[data-check]')
-    await page.waitForSelector('[data-share]')
+    // The share shows at once from the first read of the tally; wait until it holds the answer just counted.
+    await page.waitForFunction(() => /7 of 12 visitors/.test(document.querySelector('[data-share]')?.textContent ?? ''), null, { timeout: 15000 }).catch(() => {})
     const result = flat((await page.textContent('[data-result]')) ?? '')
     expect(result.includes('Not quite.'), '006b: a part of the right set is not right (exact match)')
     expect(result.includes(`The right options: ${tq.answers.join(', ')}.`), '006b: a wrong answer shows the right options')
@@ -107,7 +108,7 @@ async function pageTest(browser, base, todays, label) {
     await p2.goto(`${base}/practice/daily`, { waitUntil: 'networkidle' })
     for (const l of tq.answers) await p2.click(`[data-option="${l}"]`)
     await p2.click('[data-check]')
-    await p2.waitForSelector('[data-share]')
+    await p2.waitForFunction(() => /8 of 13 visitors/.test(document.querySelector('[data-share]')?.textContent ?? ''), null, { timeout: 15000 }).catch(() => {})
     expect(((await p2.textContent('[data-result]')) ?? '').startsWith('Right.'), '006b: exactly the right set says right')
     expect(flat((await p2.textContent('[data-share]')) ?? '').includes('8 of 13 visitors'), `006b: the right answer moves both counters (${await p2.textContent('[data-share]')})`)
     expect((await p2.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)) <= 0, '006b: no sideways scroll at 375 pixels')
@@ -125,7 +126,7 @@ if (base) {
     // A second build serves a question with several right options, whatever the day's question is (the exact-match rule needs one every day).
     const multi = pool.find((r) => r.correct > 1)
     const port = 4600
-    const env = { ...process.env, DAILY_QUESTION_ID: multi.id, BOTID_DEVELOPMENT: '1' }
+    const env = { ...process.env, DAILY_QUESTION_ID: multi.id, BOTID_DEVELOPMENT: '1', VERCEL_ENV: 'preview' }
     const srv = spawn('npx', ['next', 'start', '-p', String(port)], { env, stdio: 'ignore' })
     try {
       for (let i = 0; i < 60; i++) { if (await fetch(`http://127.0.0.1:${port}/robots.txt`).then((r) => r.ok).catch(() => false)) break; await new Promise((r) => setTimeout(r, 1000)) }

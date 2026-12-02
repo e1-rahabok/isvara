@@ -22,8 +22,8 @@ export const dynamic = 'force-dynamic';
 export default function Daily() {
   const day = utcDay();
   const exp = readExport();
-  // DAILY_QUESTION_ID fixes the question for the page test, which must also ask a question with several right options. It is set nowhere else.
-  const pinned = process.env.DAILY_QUESTION_ID;
+  // DAILY_QUESTION_ID fixes the question for the page test, which must also ask a question with several right options. It is set nowhere else, and it is ignored on the production deployment.
+  const pinned = process.env.VERCEL_ENV === 'production' ? undefined : process.env.DAILY_QUESTION_ID;
   const pool = dailyPool(exp.questions);
   const rec = (pinned && pool.find((r: { id: string }) => r.id === pinned)) || questionOfDay(pool, day);
   const q = parseQuestion(rec.text);
