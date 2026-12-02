@@ -39,6 +39,7 @@
     "check:ask-names": "node tests/check-ask-names.mjs",
     "check:answer-calls": "node tests/check-answer-calls.mjs",
     "test:protection": "node tests/test-protection.mjs",
+    "test:health": "node tests/test-health.mjs",
     "check:bot-check": "node tests/check-bot-check.mjs",
     "check:csp": "node tests/check-csp.mjs",
     "test:csp-report": "node tests/test-csp-report.mjs",

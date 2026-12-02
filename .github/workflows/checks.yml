@@ -107,6 +107,8 @@ jobs:
         run: npm run check:ask-names
       - name: No module that makes an answer calls Broadcom's documentation or a search service (T-ASK-008b)
         run: npm run check:answer-calls
+      - name: The health address reports Ask open or closed and the kill switch, with no model call (R-WS-028, T-WS-028b)
+        run: npm run test:health
       - name: The script policy's report route logs the directive and the blocked address only; the checks catch a weak policy (R-PROTECT-009, T-PROTECT-009e)
         run: |
           npm run test:csp-report
