@@ -31,4 +31,8 @@ assert.equal(failed(r3), false)
 // A note the export holds and the list does not name is listed as not placed.
 const r4 = reportRefresh({ before, after: same, exportedNotes: ['numa.md', 'capacity.xlsx', 'disk.md'], placedNotes: ['numa.md'] })
 assert.deepEqual(r4.notPlaced, ['disk.md'])
-console.log('test:refresh-report: 4 fixture runs pass')
+// A heading that holds a pipe is written `\|` in the Markdown and shown as `|`: a course that names it as shown is not reported lost.
+const piped = { pages: { 'part-3': pages }, text: { 'part-3': ['# Part 3', '', '## CPU', 'x', '#### VM Footprint \\| Guest OS Sizing', 'y', '## Memory', 'z', ''].join('\n') } }
+const r5 = reportRefresh({ before: piped, after: piped, courses: [{ course: 'guest-os', lesson: 4, book: 'part-3', heading: 'VM Footprint | Guest OS Sizing' }] })
+assert.deepEqual(r5.courseFailures, [])
+console.log('test:refresh-report: 5 fixture runs pass')

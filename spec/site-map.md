@@ -62,7 +62,7 @@ The one list of every page of isvara.io: its address, who it is for, which miles
 | `/leaders` | For leaders: the author's SP5 corrections on one page. For: Leader. | planned, M7 | R-SITE-014 |
 | `/whats-new` | What's New: one entry a week. For: Reader. | parallel only, M7 | R-SITE-003 |
 | `/whats-new/<week>` | One week of What's New, an address never reused. For: Reader. | parallel only, M7 | R-SITE-003 |
-| `/applications` | PCM and Your own vCenter, compared. For: Practitioner. | planned, M7 | R-SITE-021 |
+| `/applications` | PCM and Your own vCenter, compared. For: Practitioner. | parallel only, M7 | R-SITE-021 |
 | `/manual` | How to take the product and copy it privately. For: Practitioner. | parallel only, M7 | R-SITE-004 |
 | `/applications/your-own-vcenter` | Your own vCenter, a standalone app (hosted copy). For: Practitioner. | planned, M9 | R-VCENTER-001 |
 
