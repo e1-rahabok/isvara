@@ -7,7 +7,7 @@
 //   - a write names a key by a variable and the script is for the author's laptop without calling its guard,
 //   - a script of the author's laptop names a live-only writer that its `runs` does not list,
 //   - the author's laptop script lists any prefix other than `next/book-media/` and the named files of `downloads/`,
-//   - a script not for `next/` is run by a workflow of the fork that has no `agent-isv/isvara` condition,
+//   - a script not for `next/` is run by a workflow of this repository that has no `agent-isv/isvara` condition,
 //   - the live site's code (app/, site-logic/) that uses the store names a key under `next/`.
 // The fixture run below always runs first: a script that writes outside its prefix, a script on no list
 // and an ungated workflow each fail and are named; a script that stays inside its prefix passes.
@@ -60,7 +60,7 @@ export function scan({ scriptsDir, workflowsDir, appDirs = [], list, packageScri
       const text = readFileSync(path.join(workflowsDir, name), 'utf8');
       const runsWriter = live.some((n) => text.includes(n)) || liveCommands.some((k) => text.includes(`npm run ${k}`));
       if (runsWriter && !text.includes("github.repository == 'agent-isv/isvara'")) {
-        problems.push(`${name}: runs a writer that is not for next/ and has no condition that keeps it out of the fork`);
+        problems.push(`${name}: runs a writer that is not for next/ and has no condition that keeps it out of this repository`);
       }
     }
   }

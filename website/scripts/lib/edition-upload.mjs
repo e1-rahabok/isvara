@@ -1,4 +1,4 @@
-// The rule of the fork's upload script (R-DEPLOY-005, T-DEPLOY-005g), apart from the store so a test
+// The rule of this repository's upload script (R-DEPLOY-005, T-DEPLOY-005g), apart from the store so a test
 // can run it on a fake one.
 //   - A figure key lies under `next/book-media/`; it must not exist yet.
 //   - A named file (the Word, PDF and archive files and the Office zip) lies at its own name under
