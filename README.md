@@ -34,7 +34,7 @@ project settings (on Vercel, OIDC may authenticate automatically).
 
 ## Content, assets & auto-refresh
 
-isvara.io deploys from `main` of agent-isv/isvara, of which this repository is a fork; the fork's `main` is served at `https://isvara-next.vercel.app`, a parallel site that is not indexed, until the author approves the switch-over (CLAUDE-PROJECT.md, section Deploy). Book **figures** and the
+isvara.io deploys from `main` of agent-isv/isvara (this repository is public, not a fork); this repository's `main` is served at `https://isvara-next.vercel.app`, a parallel site that is not indexed, until the author approves the switch-over (CLAUDE-PROJECT.md, section Deploy). Book **figures** and the
 downloadable **.docx** are served from **Vercel Blob**, not git: the reader prefixes
 `NEXT_PUBLIC_BOOK_MEDIA_BASE` onto `/book-media/...`, and `/api/download/[slug]` 307-redirects to
 the `.docx` under the store's `downloads/` prefix. The git repo only carries the rendered

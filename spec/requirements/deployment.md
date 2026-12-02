@@ -10,7 +10,7 @@ Why: the author compares the rebuilt site with isvara.io side by side before the
 
 Source: CONSTRAINT-10 (the live site changes only after the author's side-by-side review); DESIGN-29 (the parallel site, open without sign-in); the author's messages of 2026-11-28 in [round 6](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/author-input/interview-round-6.md#isvaraios-deployment).
 
-- Given the Vercel project `isvara-next` in the team Agent ISV (`agent-isv`), connected to the fork e1-rahabok/isvara
+- Given the Vercel project `isvara-next` in the team Agent ISV (`agent-isv`), connected to the repository e1-rahabok/isvara
 - When a commit reaches the fork's `main`
 - Then it is built from `website/`, the project's Root Directory (R-REPO-013 in [clean-up.md](clean-up.md)), and served at `https://isvara-next.vercel.app` as the project's production deployment
 - And each pull request of the fork gets a preview deployment of its own from the same project
@@ -45,7 +45,7 @@ Milestone: M2.
 
 Why: tests on the parallel site must not add to isvara.io's visit counts, question log, feedback or 2am score board, and no step on the parallel site may change what isvara.io shows.
 
-Source: DESIGN-29 (own telemetry stores; the fork takes the original's commits every week); CONSTRAINT-1 (spending on the gateway).
+Source: DESIGN-29 (own telemetry stores; the repository is public and not a fork); CONSTRAINT-1 (spending on the gateway).
 
 - Given the project `isvara-next`
 - Then it holds none of the live project's stores or keys: no `KV_*`, `REDIS_URL` or `BLOB_READ_WRITE_TOKEN` of the live stores, except the store link of a store write (R-DEPLOY-005), which exists only from the first to the last upload of an edition, and no `ADMIN_KEY` of the live project: its admin digest opens only once the author gives it a key of its own, typed into Vercel by the author so no session sees it
@@ -53,14 +53,13 @@ Source: DESIGN-29 (own telemetry stores; the fork takes the original's commits e
 - And it reaches the model gateway with its own project's token (Vercel OIDC), so its spending shows apart from the live site's
 - And it reads the books' figures and downloads from the live Blob store's public base address (`NEXT_PUBLIC_BOOK_MEDIA_BASE`), with no write token of that store outside a store write (R-DEPLOY-005): the new edition's figures from the `next/` prefix of that store, every download at its own name under `downloads/` (R-DEPLOY-005)
 - And a link the site gives a visitor to continue on, such as the MCP server's `health_check` link, names the deployment's own address, so a link from the parallel site opens the parallel site
-- And a workflow in the fork syncs its `main` with the original's `main` every week and on demand, and fails, so the author sees it, when the two conflict
-- And that workflow uses the secret `UPSTREAM_SYNC_TOKEN` of the fork, a fine-grained token of the author's with read access to agent-isv/isvara and contents and workflow write access to the fork, because the run's own token reaches only the fork (it is refused with HTTP 403 on the original, which is private) and cannot push a change to a workflow file; the run fails, with the secret named, when it is missing
-- And the weekly book refresh runs only in agent-isv/isvara, so the fork never needs the live Blob store's write token
+- And this repository is not a fork: it takes no commits of agent-isv/isvara, and a changed book export reaches it through a pull request made by `website/scripts/take-export.mjs`
+- And the weekly book refresh workflow runs only in the repository named by its gate (`github.repository == 'agent-isv/isvara'`), which holds the live Blob store's write token; the gate names agent-isv/isvara until the switch-over (R-DEPLOY-004) and e1-rahabok/isvara from it, so this repository never needs that token before the author approves
 
 Test scenarios:
 - T-DEPLOY-003a (anywhere, manual through the Vercel connector): the environment variables of `isvara-next` name no store of the live project, and its `ADMIN_KEY`, if set, was set for it.
 - T-DEPLOY-003b (anywhere, automated by `npm run mcp:smoke` against the built site with `VERCEL_PROJECT_PRODUCTION_URL` set to another address): the `health_check` link starts with that address.
-- T-DEPLOY-003c (anywhere, manual): the sync workflow, run on demand, reports the fork in step with the original or merges its new commits; the refresh workflow in the fork is skipped.
+- T-DEPLOY-003c (anywhere, manual): the refresh workflow, listed in this repository's Actions, shows its run as skipped on demand, and no workflow of this repository reads agent-isv/isvara.
 
 ### R-DEPLOY-004 The rebuild replaces isvara.io only after the author's approval
 
@@ -68,15 +67,16 @@ Milestone: M7.
 
 Why: isvara.io is visible to the world, and only the author can judge that the rebuild is ready from the side-by-side comparison.
 
-Source: CONSTRAINT-10; DESIGN-29 (the switch-over merges the fork into the original); the author's message of 2026-11-28 in [round 6](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/author-input/interview-round-6.md#isvaraios-deployment) ("Only when I'm satisfied, we replace the old site").
+Source: CONSTRAINT-10; DESIGN-29 (the switch-over changes the live project's Git source to this repository); the author's message of 2026-11-28 in [round 6](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/author-input/interview-round-6.md#isvaraios-deployment) ("Only when I'm satisfied, we replace the old site").
 
 - Given the author's review of the parallel site beside isvara.io, from M7's review page, and the author's approval of the switch-over
-- When the fork's `main` is merged into agent-isv/isvara's `main` through a pull request
+- When the live project `isvara`'s Git source is changed from agent-isv/isvara to e1-rahabok/isvara, branch `main`
 - Then the live project builds it and isvara.io serves the rebuilt site, with no change of domain or project
 - And the live project's environment holds every variable the rebuilt site needs before the merge
 - And the live project's Root Directory is set to `website/` just before the merge, so its first build of the merged `main` finds the site; isvara.io keeps serving its last deployment between the two steps
 - And if isvara.io fails after the merge, Vercel's Instant Rollback returns it to the deployment before, and the merge is reverted together with the Root Directory and the removal of the variable `BOOK_EDITION_PREFIX`, which returns the site to the old figures at their old keys; the Word, PDF and archive files stay as uploaded
-- And no change reaches agent-isv/isvara before that approval
+- And the gate of the refresh workflow changes to e1-rahabok/isvara, and the secrets `AGENT_E2_READ_TOKEN` and `BLOB_READ_WRITE_TOKEN` are set in this repository, in the same step
+- And no change reaches the live project's source before that approval
 - And the live project's variable `BOOK_EDITION_PREFIX` is set to `next` in the same step, so the live site reads the new edition's figures from the `next/` prefix of its store (R-DEPLOY-005); the figures were uploaded before, on the author's word
 
 Test scenarios:
@@ -139,7 +139,7 @@ Source: CONSTRAINT-10; DESIGN-29; the author, 2026-12-01 (project chat message c
 Milestone: M7.
 
 - Given the Vercel project `isvara`, which serves isvara.io, and its variables `ADMIN_KEY`, `TINYFISH_API_KEY`, `NEXT_PUBLIC_BOOK_MEDIA_BASE`, `BLOB_READ_WRITE_TOKEN`, `KV_URL`, `KV_REST_API_URL`, `KV_REST_API_TOKEN`, `KV_REST_API_READ_ONLY_TOKEN` and `REDIS_URL`, and its Redis and Blob stores
-- When the fork's `main` is merged into the original's
+- When the live project's Git source is changed to e1-rahabok/isvara
 - Then the same stores stay attached and no variable is removed or renamed by the merge, except `TINYFISH_API_KEY`, which is dropped because Ask looks up no page of Broadcom's documentation (R-ASK-008); the pull request lists each variable name of the project and of the fork's `.env.example` with its use, and says for each one whether it is kept, replaced or dropped (`USE_LOCAL`, `LOCAL_BASE_URL`, `LOCAL_MODEL` and `LOCAL_CONTEXT_CHARS` serve only the local run, CAP-20)
 - And each new key the rebuilt site needs (Agent E2's address and secret, the spending ceiling and the switch that closes Ask) is set in the project before the merge, and the preview of the merge shows Ask answering
 - And the question log, the visit and download counters and the 2am board of the day before the merge are still read after it
