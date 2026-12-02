@@ -329,7 +329,7 @@ Test scenarios:
 
 Why: the quiz questions must be Agent E2's words, taken from its export.
 
-Source: SCOPE-10; R-E2-036 in agent-e2's [knowledge-export.md](https://github.com/e1-rahabok/agent-e2/blob/main/project/requirements/knowledge-export.md); contract C4; the author, 2026-12-02 ("pick Level 400 but short"; "1 set of fun quiz"); DESIGN-37; R-CONTENT-017.
+Source: SCOPE-10; R-E2-036 in agent-e2's [knowledge-export.md](https://github.com/e1-rahabok/agent-e2/blob/main/project/requirements/knowledge-export.md); contract C4; the author, 2026-12-02 ("pick Level 400 but short"; "1 set of fun quiz"); R-CONTENT-017.
 
 - Given the agent-e2 commit isvara.io pins
 - When the export step runs
