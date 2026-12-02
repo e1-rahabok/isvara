@@ -11,12 +11,12 @@ In this project the goals and scope open the brief, [spec/brief.md](../spec/brie
 ## Contents
 
 - **The problem.** What goes wrong today, and for whom.
-- **Goals.** The outcomes the product must bring about, each with an ID such as GOAL-1.
+- **Goals.** The outcomes the product must bring about, each with an ID made of the word goal and a number.
 - **Users.** Who uses each part, and what they already know.
 - **Success.** How each goal is measured, by whom, and when.
 - **Failure.** What would make the product fail even if every requirement passed.
-- **Scope.** What is in this release, and what is out, each with its reason. IDs such as SCOPE-1.
-- **Principles.** Rules that settle a conflict between two good things without asking anyone. IDs such as PRINCIPLE-1.
+- **Scope.** What is in this release, and what is out, each with its reason. IDs made of the word scope and a number.
+- **Principles.** Rules that settle a conflict between two good things without asking anyone. IDs made of the word principle and a number.
 
 ## The problem
 
@@ -34,7 +34,7 @@ Other statements of success are judgements, such as customers who see the PCM de
 
 ## Failure
 
-Failure statements catch what the goals miss. In this project each one sits beside the item it protects. The reason given for GOAL-3, value without the author, protects all the others: "every requirement can pass and the product still fail if a customer needs the author". PRINCIPLE-2, accurate before complete, sets a priority that shaped the design of the knowledge service: "A confident wrong answer is worse than none; Agent E2 fails if it gives one". Saying "I don't know" is acceptable, as it is from an expert.
+Failure statements catch what the goals miss. In this project each one sits beside the item it protects. The reason given for the goal "value without the author" protects all the others: "every requirement can pass and the product still fail if a customer needs the author". The principle "accurate before complete" sets a priority that shaped the design of the knowledge service: "A confident wrong answer is worse than none; Agent E2 fails if it gives one". Saying "I don't know" is acceptable, as it is from an expert.
 
 ## Scope and non-goals
 
@@ -50,7 +50,7 @@ A non-goal is as useful to the agent as a goal. Without "the customer's own inst
 A principle decides a conflict between two good things, so nobody has to be asked each time. This project has seven. Two of them did real work:
 
 - **Accurate before complete.** A confident wrong answer is worse than none. The author's answer on the knowledge service's speed follows the same order: accuracy comes before speed, an answer may take minutes, and the user always sees that it is still working.
-- **One master copy of each fact.** Knowledge lives in Agent E2, and every other copy is generated from it or checked against it. The design choice that applies it, DESIGN-2, serves twelve requirements in four repositories, and the contract check of [chapter 11](11-checks.md) enforces it.
+- **One master copy of each fact.** Knowledge lives in Agent E2, and every other copy is generated from it or checked against it. The design choice that applies it serves twelve requirements in four repositories, and the contract check of [chapter 11](11-checks.md) enforces it.
 
 ## Division of work
 

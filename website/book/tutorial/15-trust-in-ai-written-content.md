@@ -31,7 +31,7 @@ None of these scales to hundreds of pages with one reviewer who has no time, whi
 
 AI cannot replace an expert's judgement, but it can reduce how much of that judgement each page needs.
 
-- **Rule on disagreements instead of reviewing everything.** An AI sweep reads the whole knowledge base and lists only the doubtful places: two files with different numbers for the same thing, a claim that contradicts current vendor documentation, a statement with no support. The expert then rules on perhaps forty flags, not three hundred files. A second, independent model checks the first one's flags, to cut false alarms.
+- **Rule on disagreements instead of reviewing everything.** An AI sweep reads the whole knowledge base and lists only the doubtful places: two files with different numbers for the same thing, a claim that contradicts current vendor documentation, a statement with no support. The expert then rules on perhaps forty flags instead of three hundred files. A second, independent model checks the first one's flags, to cut false alarms.
 - **Let scripts check what scripts can check.** Numbers, limits and formulas live in one catalog, and every page, quiz and calculator is checked against it automatically.
 - **Test every rewrite.** Extract the claims from a generated page and compare them with the source file. Anything added or missing fails the page.
 - **Review in order of exposure.** Start with the pages people actually read, and the files the AI assistant cites most. A small number of pages usually carries most of the risk.

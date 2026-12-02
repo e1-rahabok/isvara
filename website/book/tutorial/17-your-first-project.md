@@ -55,11 +55,11 @@ The rest of this chapter uses the first row: an inventory script and the dashboa
 
 The empty template is in [templates/REQUIREMENTS.md](templates/REQUIREMENTS.md). Here is the first requirement of the invented project, filled in:
 
-> ### R-INV-001 Memory is exported in GB
+> ### Memory is exported in GB
 >
 > Why: the dashboard's capacity chart sums memory in GB, and a figure in MB would show a total 1,024 times too large to the on-call team.
 >
-> Source: the person's answer to Q-2 ("capacity is read in GB").
+> Source: the person's answer to the second question ("capacity is read in GB").
 >
 > - Given a vCenter that holds a VM with 8,192 MB of memory
 > - When the script exports the inventory
@@ -67,8 +67,8 @@ The empty template is in [templates/REQUIREMENTS.md](templates/REQUIREMENTS.md).
 > - And the column holds a number with no unit text
 >
 > Test scenarios:
-> - T-INV-001a (anywhere, automated by a test against a fake vCenter): the fake holds one VM of 8,192 MB; the script's CSV has `memory_gb` 8.
-> - T-INV-001b (anywhere, automated by a page test): the dashboard loads that CSV; its total memory reads 8 GB. The test fails when the script writes MB, because the dashboard then reads 8,192 GB. This is the scenario that fails if the Why is not met.
+> - First test (anywhere, automated by a test against a fake vCenter): the fake holds one VM of 8,192 MB; the script's CSV has `memory_gb` 8.
+> - Second test (anywhere, automated by a page test): the dashboard loads that CSV; its total memory reads 8 GB. The test fails when the script writes MB, because the dashboard then reads 8,192 GB. This is the scenario that fails if the Why is not met.
 
 - Read the pair against the questions of [chapter 7](07-requirements-and-acceptance.md): does the reason say what goes wrong for a user, and does one scenario fail when the reason is unmet? A check that only compares the CSV with the script's own description proves that the two agree.
 - Add every new ID to GLOSSARY.md with its meaning.
@@ -82,8 +82,8 @@ The empty template is in [templates/REQUIREMENTS.md](templates/REQUIREMENTS.md).
 
 ## Day 5: roadmap, specification merge and hand-offs
 
-- Prompt: "Write ROADMAP.md with milestone M1: one vCenter, three columns, end to end, with a line for each of R-INV-001 to R-INV-003. Mark M1 in progress."
-- Open a pull request that holds only the specification: brief, requirements, design, test plan and roadmap. Its description holds the line `Roadmap: M1, <the start of its line>`. Ask the agent to merge it.
+- Prompt: "Write ROADMAP.md with a first milestone: one vCenter, three columns, end to end, with a line for each of the three requirements. Mark the first milestone in progress."
+- Open a pull request that holds only the specification: brief, requirements, design, test plan and roadmap. Its description holds the line `Roadmap: M1, <the start of its line>`, where M1 is the first milestone. Ask the agent to merge it.
 - Prompt: "The specification is merged. Write the hand-off for the implementer and the hand-off for QA, as chapter 13 shows: requirement IDs, test scenario IDs, the specification commit, the checks to pass, and how to report."
 - Open two new sessions and paste one hand-off into each. You talk to neither again; they report to the architect.
 
@@ -98,7 +98,7 @@ The empty template is in [templates/REQUIREMENTS.md](templates/REQUIREMENTS.md).
 ## Day 7: a correction through the specification
 
 - Tell the architect something you know from the field and the specification does not: "A template is not a VM and must never appear in the CSV."
-- The architect asks itself why the specification missed it, adds the requirement with its reason and its source, merges the change, and writes new hand-offs. The implementer then searches the files for the fact the requirement states, not for your words.
+- The architect asks itself why the specification missed it, adds the requirement with its reason and its source, merges the change, and writes new hand-offs. The implementer then searches the files for the fact the requirement states and ignores your words.
 - Prompt if it jumps to the code: "Stay in the method. Why did the specification miss this, and what does it say now?"
 - Add the lessons of the week to a short case log, as [chapter 16](16-case-study.md) does for this project.
 
@@ -146,9 +146,9 @@ In the order they appear, each with the prompt that corrects it.
 6. **A test compares the build with its own description.** "What would this test do if the code were wrong? Write one that fails then."
 7. **The agent tests its own build.** "Who tested this, in which session, and where is the proof? Start QA from the hand-off."
 8. **The implementer changes the specification.** "Stop. Report to the architect that the specification is wrong or silent."
-9. **A correction fixes one sentence.** "Why did the specification miss this? Change it, then search for the fact, not for my words."
+9. **A correction fixes one sentence.** "Why did the specification miss this? Change it, then search for the fact and ignore my words."
 10. **The agent reports work done without proof.** "Read it on the main branch and show me the proof."
-11. **Replies are full of IDs and file paths.** "Say that for someone who has not seen the files, in plain words."
+11. **Replies are full of IDs and file paths.** "Say that for someone who has not seen the files."
 12. **The roadmap lags the work.** "Name every merged pull request on its roadmap line, and tick a line only with QA's report."
 13. **A check is weakened to pass.** "Restore the check. A failure is a bug to fix or a question for me."
 14. **An administrator credential reaches the agent.** Revoke it, and give the agent a read-only account on a non-production system.
