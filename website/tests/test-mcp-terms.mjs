@@ -41,7 +41,7 @@ expect(catalogPage(big, 99, 40).page === 3 && catalogPage(big, undefined, 40).pa
 {
   const rows = rowsOf('| `/guide/<book>` | A Part\'s overview. M4 replaces it with `/learn` and redirects it. For: Reader. | live, M4 | R-X |\n| `/` | Home, rebuilt in M7. For: Every visitor. | live, M7 | R-X |')
   expect(rows.every((r) => !/\bM\d/.test(r.name)), 'site map names: no milestone name')
-  expect(plain('Ask: today AskIO over the books; M5 moves it to Agent E2.') === 'Ask: today AskIO over the books; later it moves to Agent E2.', 'site map names: a move reads in plain words')
+  expect(plain('Ask: today it answers from the books; M5 moves it to Agent E2.') === 'Ask: today it answers from the books; later it moves to Agent E2.', 'site map names: a move reads in plain words')
 }
 
 if (problems.length) {
