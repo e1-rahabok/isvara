@@ -59,6 +59,15 @@ jobs:
         run: npm run test:page-text
       - name: The export snapshot matches its schema and its pin (T-EXPORT-001b, T-EXPORT-002a)
         run: npm run check:export
+      - name: The exam's scoring and percentile, its data file and fixtures (T-EXAM-002a, T-EXAM-003a, T-EXAM-006a, T-EXAM-008a to T-EXAM-008c, T-EXAM-011a, T-EXAM-014a)
+        run: |
+          npm run test:exam
+          npm run check:exam
+      - name: No exam question shares a run of 12 words with the benchmark (T-EXAM-012a)
+        run: |
+          # agent-e2 is public, so the clone needs no token.
+          git clone --quiet --depth 1 https://github.com/e1-rahabok/agent-e2.git "$RUNNER_TEMP/agent-e2"
+          npm run check:exam-overlap -- "$RUNNER_TEMP/agent-e2"
       - name: The search terms equal the export, and the Book does not move with it (T-CONTENT-017a)
         run: npm run test:search-terms
       - name: Search of the Book on fixtures (T-CONTENT-013a)
@@ -191,6 +200,7 @@ jobs:
           BASE_URL=http://localhost:3000 npm run test:io-path-page
           BASE_URL=http://localhost:3000 npm run test:diagrams
           BASE_URL=http://localhost:3000 npm run test:write-to-us
+          BASE_URL=http://localhost:3000 npm run test:exam-page
           MCP_URL=http://localhost:3000/api/mcp EXPECT_ORIGIN=https://isvara-next.example npm run mcp:smoke
 
   your-own-vcenter:
