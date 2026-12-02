@@ -34,6 +34,8 @@ const pathCode: React.CSSProperties = { fontFamily: MONO, fontSize: '13px', colo
 // The signatures follow the zod schemas in app/api/[transport]/route.ts; an agent reads the full
 // schemas from the server, so the page only says what each tool is for.
 const TOOLS: [string, string][] = [
+  ['search_book(query, kind?, regex?)', 'Search the Book, its notes, figures and terms with the site’s own search. Up to 10 results, each with its section ID and link. No model.'],
+  ['read_section(id, next?)', 'Read one section, note or figure by its ID, exactly as the Book has it, in parts of up to 24,000 characters. No model.'],
   ['ask_isvara(question, chapter?)', 'Ask iO a question. It answers from the guide and links the sections it used.'],
   ['ops_score(metric, value)', 'Turn one reading (CPU ready, memory latency, disk latency or dropped packets) into a 0 to 100 score. Plain maths, no model.'],
   ['health_check(vms, period?, source?)', 'Give it the four counters for each VM and every cluster is scored, with a link to the full report.'],
@@ -42,7 +44,7 @@ const TOOLS: [string, string][] = [
 const RESOURCES: [string, string][] = [
   ['isvara://index', 'Every chapter, with its link.'],
   ['isvara://thresholds', 'The four indicators, their thresholds and how the score works.'],
-  ['isvara://book/{id}', 'A whole book as Markdown: exec-summary, part-1 to part-4.'],
+  ['isvara://book/{id}', 'The outline of one Part: each section’s ID, title and word count. Ids: exec-summary, part-1 to part-4. Read a section with read_section.'],
 ];
 
 export function Mcp() {

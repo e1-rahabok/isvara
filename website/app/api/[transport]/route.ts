@@ -347,7 +347,7 @@ const handler = createMcpHandler(
       'isvara://index',
       {
         title: 'Isvara chapter index',
-        description: 'Every cite-able chapter of the Book (the Executive Summary and Parts 1 to 4), each with its /read deep-link.',
+        description: 'Every cite-able chapter of the Book (the Executive Summary and Parts 1 to 4), each with its section ID and a link to the section.',
         mimeType: 'text/plain',
       },
       async (uri) => ({ contents: [{ uri: uri.href, text: chapterListForPrompt() }] }),

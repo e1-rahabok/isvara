@@ -72,13 +72,13 @@ try {
   const results = found.structuredContent?.results ?? [];
   if (!results.length || results.length > 10) throw new Error(`search_book("ready") returned ${results.length} results`);
   if (results.some((r) => r.snippet.length > 300)) throw new Error('a snippet is over 300 characters (T-MCP-002b)');
-  if (!/^.* \| isvara\.io \| /.test(found.content?.[0]?.text ?? '')) throw new Error('search_book answer does not start with the line that names isvara.io and the edition (T-MCP-009c)');
+  if (!/^isvara\.io \| /.test(found.content?.[0]?.text ?? '')) throw new Error('search_book answer does not start with the line that names isvara.io and the edition (T-MCP-009c)');
   console.log(`search_book("ready") -> ${results.length} results, first: ${results[0].id}`);
   const secId = results.find((r) => r.kind === 'section')?.id;
   if (!secId) throw new Error('search_book("ready") lists no section');
   const sec = await client.callTool({ name: 'read_section', arguments: { id: secId } });
   const secText = sec.content?.[0]?.text ?? '';
-  if (!secText.includes(`/read/${secId}`)) throw new Error(`read_section does not start with the section address: ${secText.slice(0, 120)}`);
+  if (!(secText.split('\n')[1] ?? '').includes(`/read/${secId}`)) throw new Error(`read_section does not carry the section address on its second line: ${secText.slice(0, 120)}`);
   if (secText.length > 24000) throw new Error('read_section answered over 24,000 characters (R-MCP-002)');
   console.log(`read_section(${secId}) -> ${secText.length} characters, next: ${sec.structuredContent?.next ?? 'none'}`);
   // T-MCP-002a: a long section comes in parts of at most 24,000 characters that join to the whole.
@@ -100,6 +100,15 @@ try {
   if (!note.structuredContent?.text) throw new Error('read_section returned no text for a note');
   const unknown = await client.callTool({ name: 'read_section', arguments: { id: 'part-3/cpu#no-such' } });
   if ((unknown.structuredContent?.closest ?? []).length !== 5) throw new Error('an unknown ID did not get five closest IDs (T-MCP-004b)');
+  // QA of pull request 43: a next value that is no offset is refused in words, and a long query gets a plain message, not a schema error.
+  const badNext = await client.callTool({ name: 'read_section', arguments: { id: 'part-3/cpu', next: 'abc' } });
+  if (!/not a next value/.test(badNext.content?.[0]?.text ?? '')) throw new Error('a bad next value was not refused in words');
+  const longQ = await client.callTool({ name: 'search_book', arguments: { query: 'a'.repeat(300), regex: true } });
+  if (longQ.isError || !/longer than 200/.test(longQ.content?.[0]?.text ?? '')) throw new Error('a 300-character query did not get the plain message (T-MCP-003b)');
+  const backRef = await client.callTool({ name: 'search_book', arguments: { query: '(a)\\1', regex: true } });
+  if (!/not accepted/.test(backRef.content?.[0]?.text ?? '')) throw new Error('a back-reference was not refused with a message (T-MCP-003b)');
+  const fig2 = await client.callTool({ name: 'read_section', arguments: { id: 'part-3/cpu#cpu-vs-vcpu/figure-1' } }).catch(() => null);
+  if (fig2 && /Alt text:\s*$/m.test(fig2.content?.[0]?.text ?? '')) throw new Error('a figure answer has an empty alt text line');
   // R-MCP-002: a search of a common word lists at most 10 results and says how many more there are.
   const many = await client.callTool({ name: 'search_book', arguments: { query: 'the' } });
   if ((many.structuredContent?.results ?? []).length !== 10 || !(many.structuredContent?.more > 0)) throw new Error('a common word did not give 10 results and a count of the rest (T-MCP-002b)');

@@ -9,7 +9,7 @@ import edition from '@/book/edition.json';
 import { sectionMarkdown } from '@/site-logic/book-reading/sectionMarkdown';
 import { linesFor } from '@/site-logic/book-reading/chapterMarkdown';
 import { noteEntries, notesOfPage } from '@/site-logic/book-reading/notesData';
-import { extractFigures } from '@/site-logic/book-reading/searchIndex.mjs';
+import { extractFigures, safeRegex } from '@/site-logic/book-reading/searchIndex.mjs';
 import { searchBooks, type SearchResult } from '@/site-logic/book-reading/search';
 import { figureUrl } from '@/site-logic/common/store-address.mjs';
 import { ownOrigin } from '@/site-logic/common/deployment.mjs';
@@ -27,6 +27,17 @@ const TEXT_PART = LIMITS.chunk - 1500;
 const MEDIA_BASE = process.env.NEXT_PUBLIC_BOOK_MEDIA_BASE ?? '';
 
 export const origin = () => ownOrigin();
+
+/** The words around a figure, from the scan that cuts each of its two parts at 240 characters: a part cut there loses its last partial word. */
+function wholeWords(t: string): string {
+  const cut = (x: string) => {
+    if (x.length < 240) return x;
+    const sp = x.lastIndexOf(' ');
+    return `${sp > 0 ? x.slice(0, sp) : x} …`;
+  };
+  if (t.length > 240 && t[240] === ' ') return `${cut(t.slice(0, 240))} ${cut(t.slice(241))}`;
+  return cut(t);
+}
 
 /** The edition of the Book and of the export a book was built from (R-MCP-005). */
 export function editionOf(bookId?: string) {
@@ -73,10 +84,12 @@ export type ReadResult = { ok: boolean; id: string; title: string; path: string[
 
 /** Reads a section, a note or a figure by its ID (R-MCP-004), in parts of at most 24,000 characters (R-MCP-002). */
 export function readSection(rawId: string, next?: string): ReadResult {
+  const badNext = next !== undefined && next !== '' && !/^\d+$/.test(next);
   const id = rawId.trim().replace(/^\/?read\//, '').replace(/^https?:\/\/[^/]+\/read\//, '');
   const o = origin();
   const bad = (): ReadResult => ({ ok: false, id, title: '', path: [], address: '', text: '', next: null, left: 0, previous: null, following: null, notes: [], kind: 'section', closest: closestIds(id, knownIds()) });
 
+  if (badNext) return { ...bad(), closest: undefined, text: `"${next}" is not a next value. Pass the next value of the previous answer, or leave it out to read from the start.` };
   const fig = /^(.*)\/figure-(\d+)$/.exec(id);
   if (fig) {
     const e = resolve(fig[1]);
@@ -84,8 +97,8 @@ export function readSection(rawId: string, next?: string): ReadResult {
     if (!e || !f) return bad();
     const url = figureUrl(MEDIA_BASE, f.src);
     const address = url.startsWith('http') ? url : `${o}${url}`;
-    const caption = f.around || f.alt;
-    return { ok: true, id, title: `${e.title}, figure ${fig[2]}`, path: [e.bookTitle, e.title], address: addressOf(o, sectionId(e)), text: [`Caption: ${caption}`, `Alt text: ${f.alt}`, `Image: ${address}`, `Section: ${addressOf(o, sectionId(e))}`].join('\n'), next: null, left: 0, previous: null, following: null, notes: [], kind: 'figure', image: { address, alt: f.alt, caption, ...imageBlock(f.src) } };
+    const caption = wholeWords(f.around || f.alt);
+    return { ok: true, id, title: `${e.title}, figure ${fig[2]}`, path: [e.bookTitle, e.title], address: addressOf(o, sectionId(e)), text: [`Caption: ${caption}`, ...(f.alt ? [`Alt text: ${f.alt}`] : []), `Image: ${address}`, `Section: ${addressOf(o, sectionId(e))}`].join('\n'), next: null, left: 0, previous: null, following: null, notes: [], kind: 'figure', image: { address, alt: f.alt, caption, ...imageBlock(f.src) } };
   }
 
   if (id.startsWith('notes/')) {
@@ -136,13 +149,13 @@ function imageBlock(src: string): { mimeType?: string; data?: string } {
 /** The text a read tool answers: the first line with the address, isvara.io and the edition, then the section's navigation and its text. */
 export function sectionAnswer(r: ReadResult): string {
   const ed = editionOf(r.kind === 'section' ? r.id.split('/')[0] : undefined);
-  if (!r.ok) return `No section "${r.id}". The closest IDs: ${(r.closest ?? []).join(', ')}.`;
-  const head = [`Title: ${r.title}`, `Path: ${r.path.join(' > ')}`];
+  if (!r.ok) return r.closest ? `No section "${r.id}". The closest IDs: ${r.closest.join(', ')}.` : r.text;
+  const head = [`Path: ${r.path.join(' > ')}`];
   if (r.previous) head.push(`Previous: ${r.previous}`);
   if (r.following) head.push(`Next: ${r.following}`);
   if (r.notes.length) head.push(`Notes that deepen it: ${r.notes.map((n) => `${n.id} (${n.title})`).join('; ')}`);
   const tail = r.next ? `\n[${r.left} characters left. Call again with next="${r.next}".]` : '';
-  return fenced({ source: `the Book, ${r.title}`, address: r.address, edition: ed, text: `${head.join('\n')}\n\n${r.text}` }) + tail;
+  return fenced({ source: `the Book`, id: r.id, title: r.title, address: r.address, edition: ed, text: `${head.join('\n')}\n\n${r.text}` }) + tail;
 }
 
 export type SearchKind = 'section' | 'note' | 'figure' | 'term' | 'misreading' | 'metric';
@@ -164,7 +177,8 @@ function figureId(r: SearchResult): string | null {
 
 /** The site's own search (R-CONTENT-013) as a list of at most 10 results with snippets of at most 300 characters (R-MCP-002, R-MCP-003). */
 export function searchTool(query: string, kind?: SearchKind, regex = false): { hits: Hit[]; more: number; refused?: string } {
-  if (regex && query.length > 200) return { hits: [], more: 0, refused: 'The pattern is longer than 200 characters.' };
+  if (query.length > 200) return { hits: [], more: 0, refused: 'The query is longer than 200 characters. Use a shorter one.' };
+  if (regex && !safeRegex(query.trim())) return { hits: [], more: 0, refused: 'This pattern is not accepted: patterns are at most 80 characters, with no back-reference and no repeated group inside a repeated group.' };
   const o = origin();
   const all = searchBooks(query, 60, regex);
   const kindOf = (r: SearchResult): SearchKind => (r.kind === 'glossary' ? 'term' : (r.kind as SearchKind));

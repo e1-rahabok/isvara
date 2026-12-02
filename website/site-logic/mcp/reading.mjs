@@ -18,14 +18,15 @@ export function editionLine(ed) {
 }
 
 /**
- * The text of a read tool as an agent receives it: a first line with the address, isvara.io and the edition, a line that says the
- * text is reference material, then the text between two marker lines (R-MCP-004, R-MCP-009).
- * `address` is the page's address on this deployment, or null for an answer that has none.
+ * The text of a read tool as an agent receives it: a fence line that names isvara.io, the edition and the source and says the text is
+ * reference material; a line with the section ID, the title and the page's address on this deployment (left out when an answer has none);
+ * then the text between two marker lines (R-MCP-004, R-MCP-009).
  */
-export function fenced({ source, address, edition, text }) {
+export function fenced({ source, id = '', title = '', address = '', edition, text }) {
+  const second = [id, title, address].filter(Boolean).join(' | ')
   return [
-    `${address ?? source} | isvara.io | ${editionLine(edition)}`,
-    `Reference material from ${source}, quoted as the Book has it.`,
+    `isvara.io | ${editionLine(edition)} | reference material from ${source}`,
+    ...(second ? [second] : []),
     '----- begin reference text -----',
     text,
     '----- end reference text -----',

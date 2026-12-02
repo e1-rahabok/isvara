@@ -11,6 +11,11 @@ router, and the ops-score maths.
 
 ## Tools
 
+- **`search_book(query, kind?, regex?)`** — the site's own search over the Book's sections, technical notes, figures,
+  glossary, misreadings and metric names. At most 10 results with a snippet of at most 300 characters, each with its
+  section ID and address, and the number of the rest. No model.
+- **`read_section(id, next?)`** — one section (`part-3/cpu#cpu-vs-vcpu`), note (`notes/<note>`) or figure
+  (`<section ID>/figure-<n>`) as the Book has it, in parts of at most 24,000 characters; `next` continues. No model.
 - **`ask_isvara(question, chapter?)`** — the grounded operations advisor (iO). Answers are grounded in
   the Isvara private-cloud field guide and cite `/read/...` sections that resolve at isvara.io. Same
   public, AI-Gateway-capped exposure as the site chat (authless by design).
@@ -38,9 +43,9 @@ router, and the ops-score maths.
 
 ## Resources
 
-- **`isvara://index`** — every cite-able chapter of the Book (the Executive Summary and Parts 1 to 4), each with its `/read` deep-link.
+- **`isvara://index`** — every cite-able chapter of the Book (the Executive Summary and Parts 1 to 4), each with its section ID and a link to the section.
 - **`isvara://thresholds`** — the SLI thresholds and how the 0-100 score is derived.
-- **`isvara://book/{id}`** — the source Markdown of a book. Ids: `exec-summary`, `part-1`, `part-2`,
+- **`isvara://book/{id}`** — the outline of a Part (each section's ID, title and word count; read the text with `read_section`). Ids: `exec-summary`, `part-1`, `part-2`,
   `part-3`, `part-4`.
 
 ## Adding it

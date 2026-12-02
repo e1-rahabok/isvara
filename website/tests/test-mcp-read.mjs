@@ -51,10 +51,11 @@ expect(clip('  short   text ') === 'short text', '002b: a short snippet is kept,
 // T-MCP-009c: the answer starts with a line that names isvara.io and the edition, and the text sits between marker lines.
 {
   const ed = { name: 'Private Cloud Management', edition: '5th edition', fingerprint: '0123456789abcdef', exportCommit: 'b539eeaf27d' }
-  const out = fenced({ source: 'the Book, CPU', address: 'https://isvara.io/read/part-3/cpu#cpu', edition: ed, text: 'Body text.' }).split('\n')
-  expect(out[0].startsWith('https://isvara.io/read/part-3/cpu#cpu | isvara.io | ') && out[0].includes('5th edition'), '009c: the first line holds the address, isvara.io and the edition')
+  const out = fenced({ source: 'the Book', id: 'part-3/cpu#cpu', title: 'CPU', address: 'https://isvara.io/read/part-3/cpu#cpu', edition: ed, text: 'Body text.' }).split('\n')
+  expect(out[0].startsWith('isvara.io | ') && out[0].includes('5th edition') && out[0].includes('reference material'), '009c: the first line is the fence line: isvara.io, the edition, reference material')
+  expect(out[1] === 'part-3/cpu#cpu | CPU | https://isvara.io/read/part-3/cpu#cpu', '004: the second line holds the section ID, the title and the address')
   expect(out.includes('Body text.') && out.some((l) => l.startsWith('----- begin')) && out.some((l) => l.startsWith('----- end')), '009c: the text sits between marker lines')
-  expect(fenced({ source: 'a search', address: null, edition: ed, text: 'x' }).startsWith('a search | isvara.io'), '009c: an answer with no address starts with its source')
+  expect(fenced({ source: 'a search', edition: ed, text: 'x' }).split('\n')[1].startsWith('-----'), '009c: an answer with no address has no second line of its own')
   expect(editionLine(ed).includes('0123456789') && editionLine(ed).includes('b539eea'), '009c: the edition line names the Word book and the export')
 }
 

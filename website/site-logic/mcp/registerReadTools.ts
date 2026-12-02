@@ -28,7 +28,7 @@ export function registerReadTools(server: McpServer) {
         'Search the Book, its technical notes, figures and Agent E2\'s terms (glossary, misreadings, metric names) with the same search as the site. ' +
         'Returns at most 10 results, each with its kind, title, section ID, a snippet and its address. Use first, then read_section on an ID.',
       inputSchema: {
-        query: z.string().min(2).max(200).describe('Words to look for, in the reader\'s own wording, or a pattern when regex is true.'),
+        query: z.string().min(2).max(4000).describe('Words to look for, in the reader\'s own wording, or a pattern when regex is true.'),
         kind: z.enum(['section', 'note', 'figure', 'term', 'misreading', 'metric']).optional().describe('Keep only this kind of result.'),
         regex: z.boolean().optional().describe('Read the query as a regular expression (at most 200 characters, no back-references). Default false.'),
       },
@@ -42,9 +42,9 @@ export function registerReadTools(server: McpServer) {
       counted('search_book');
       const r = searchTool(query, kind as SearchKind | undefined, regex ?? false);
       const ed = editionOf();
-      if (r.refused) return { content: [{ type: 'text' as const, text: `The pattern is refused: ${r.refused}` }], structuredContent: { results: [], more: 0 } };
+      if (r.refused) return { content: [{ type: 'text' as const, text: r.refused }], structuredContent: { results: [], more: 0 } };
       const lines = r.hits.map((h, i) => `${i + 1}. [${h.kind}] ${h.title}\n   ID: ${h.id}\n   ${h.snippet}\n   ${h.address}${h.image ? `\n   Image: ${h.image}` : ''}`);
-      const text = fenced({ source: `a search of the Book for "${query.replace(/\s+/g, ' ').slice(0, 80)}"`, address: null, edition: ed, text: (lines.join('\n') || 'No result.') + (r.more ? `\n${r.more} more results.` : '') });
+      const text = fenced({ source: `a search of the Book for "${query.replace(/\s+/g, ' ').slice(0, 80)}"`, edition: ed, text: (lines.join('\n') || 'No result.') + (r.more ? `\n${r.more} more results.` : '') });
       return { content: [{ type: 'text' as const, text }], structuredContent: { results: r.hits, more: r.more } };
     },
   );
@@ -57,7 +57,7 @@ export function registerReadTools(server: McpServer) {
         'Read one section of the Book, one technical note (notes/<note>) or one figure (<section ID>/figure-<n>) by its ID, as the Book has it. ' +
         'Returns the text with its address, path, neighbouring sections and the notes that deepen it. A long text comes in parts: pass next to continue.',
       inputSchema: {
-        id: z.string().min(1).max(200).describe('A section ID such as part-3/cpu#co-stop, a note ID such as notes/vm-cpu-sizing-best-practices, or a figure ID.'),
+        id: z.string().min(1).max(200).describe('A section ID such as part-3/cpu#cpu-vs-vcpu, a note ID such as notes/vm-cpu-sizing-best-practices, or a figure ID.'),
         next: z.string().max(12).optional().describe('The next value of the previous answer, to read the following part.'),
       },
       outputSchema: {
