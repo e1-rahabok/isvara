@@ -17,7 +17,8 @@ new Function('require', 'module', 'exports', out)((id) => require(id), mod, mod.
 const { renderToStaticMarkup } = require('react-dom/server')
 const React = require('react')
 const render = (props) => renderToStaticMarkup(React.createElement(mod.exports.ApplicationsContent, props))
-const text = (html) => html.replace(/<script[\s\S]*?<\/script>/g, '').replace(/<title[\s\S]*?<\/title>/g, '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ')
+const strip = (s, re, to = '') => { let prev; do { prev = s; s = s.replace(re, to) } while (s !== prev); return s }
+const text = (html) => strip(strip(strip(html, /<script[\s\S]*?<\/script\s*>/gi), /<title[\s\S]*?<\/title\s*>/gi), /<[^>]+>/g, ' ').replace(/\s+/g, ' ')
 
 const LABELS = ['What it is', 'Who it is for', 'Where it runs', 'What it reads', 'How to get it', 'Try it online']
 const both = render({ pcmDemo: 'https://pcm.example.test/', vcenter: { hosted: '/applications/your-own-vcenter', source: 'https://github.com/e1-rahabok/isvara/tree/main/fleet-console' } })
