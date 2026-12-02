@@ -52,7 +52,7 @@ with the refreshed `website/book`; merging it redeploys the site. The figures ar
 (the second for the downloads archives only), and optionally the variable `NEXT_PUBLIC_BOOK_MEDIA_BASE`.
 
 To prove the whole chain on a changed Word book without waiting for Monday, run **`npm run prove:edition-flow`** from `website/`,
-with agent-e2 and private-cloud-workspace cloned beside this repository. It works in a scratch copy and changes nothing here.
+with agent-e2 and private-cloud-workspace cloned beside this repository. It needs Python 3 and the Python package pypandoc (agent-e2's converter imports it): install it with `pip install pypandoc-binary==1.17`, which brings its own copy of pandoc. The run with no arguments also calls a `pandoc` program on the path to build the Word files; install pandoc for that (for example `apt install pandoc`). It works in a scratch copy and changes nothing here.
 It fetches the Word files from a folder, converts them with agent-e2's tools, takes the export, re-indexes, checks and prints
 the refresh report. With no arguments it builds the Word files from the Book's text and changes one sentence of the CPU
 chapter. With **`-- --before <folder> --after <folder>`** it reads two folders of the five real Word files, the edition
