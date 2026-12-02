@@ -23,7 +23,7 @@ Source: SCOPE-9 (short rounds on one path or crossing, from a pool, so a visitor
 
 - Given the pool of R-PRACTICE-009, in which each question belongs to the topics of the knowledge files it cites; a topic offers rounds when it holds at least 3 questions; a round on a crossing draws from the questions tagged with all its topics, and a crossing with fewer than 3 offers the rounds of its topics instead
 - When a visitor starts a round on it
-- Then the round has 5 questions drawn from the pool, or all of them when the topic or crossing holds fewer, each multiple choice as in Agent E2, with four to nine options of which the visitor ticks every one that applies, and counted right only when the ticked options are exactly the correct ones
+- Then the round has 5 questions drawn from the pool, or all of them when the topic or crossing holds fewer, each multiple choice as in Agent E2, with at least four options, as in Agent E2, of which the visitor ticks every one that applies, and counted right only when the ticked options are exactly the correct ones
 - And a wrong answer shows the correction with a link to the section of the Book that explains it (R-CONTENT-024)
 - And a second round on the same topic avoids the questions of the first while the pool allows
 
@@ -36,7 +36,7 @@ Test scenarios:
 
 Why: Agent E2 holds 167 reviewed Level 4 questions, so a second set written for the site costs tokens, drifts from the first and adds a review the author has already done (the author, 2026-12-02: "Why did you waste time and token to generate 20 questions when Agent E2 has 300?... Why did you ignore your own document?").
 
-Source: SCOPE-10; the author, 2026-12-02 ("pick Level 400 but short, as human can't read long questions"; the quiz and the exam use Agent E2's Level 4 questions, short ones; no question is written fresh unless the author says so); R-E2-036 in agent-e2's [knowledge-export.md](https://github.com/e1-rahabok/agent-e2/blob/main/project/requirements/knowledge-export.md); R-EXAM-012. The benchmark is an AI benchmark with no prize, so publishing its questions needs no protection (the author, 2026-12-02: "Even if VMware Admin knows the answer, he is only cheating himself. There is no prize here."). Claude's calls: the pool is every export question marked short (scenario and question at most 100 words, each option at most 25) that names a cited file, which is about 50 of the 167 today; the exam takes 10 of them, so the quiz and the exam may share a question.
+Source: SCOPE-10; the author, 2026-12-02 ("pick Level 400 but short, as human can't read long questions"; the quiz and the exam use Agent E2's Level 4 questions, short ones; no question is written fresh unless the author says so); R-E2-036 in agent-e2's [knowledge-export.md](https://github.com/e1-rahabok/agent-e2/blob/main/project/requirements/knowledge-export.md); R-EXAM-012. The benchmark is an AI benchmark with no prize, so publishing its questions needs no protection (the author, 2026-12-02: "Even if VMware Admin knows the answer, he is only cheating himself. There is no prize here."). Claude's calls: the pool is every export question marked short (scenario and question at most 100 words, each option at most 25) that lists a knowledge file, which is 71 of the 167 today, counted as R-E2-036 counts; the exam takes 10 of the shorter ones (R-EXAM-012), so the quiz and the exam may share a question.
 
 - Given the quiz pool, the exam data file and the daily question's source
 - When the site is built
@@ -54,7 +54,7 @@ Why: a question written from a file that has changed may now be wrong (DESIGN-2)
 
 Source: Q-WS-112 (fingerprints; the build stops when a cited file changes; a judge rechecks; the questions are no longer written from misconception lines but taken from Agent E2: R-PRACTICE-009); DESIGN-2.
 
-- Given each quiz question, with the knowledge files its `## Files` section names in Agent E2 and their fingerprints from the export
+- Given each quiz question, with the knowledge files its `knowledge:` list names in Agent E2 and their fingerprints from the export
 - When the site is built with a newer export
 - Then the build fails when a cited file changed or no longer exists, and names the question and the file
 - And a judge model has confirmed that the marked option is right by the files and each other option wrong
@@ -118,12 +118,12 @@ Source: SCOPE-9 (the quiz, with anonymous percentiles and a share card); the aut
 
 - Given the quote of the week, chosen in the weekly workflow
 - When a visitor opens the quiz of the week from the home page or `/practice/week`
-- Then they get five questions on that correction's topic, the same five for every visitor that ISO week, each drawn from knowledge files the author has reviewed (R-PRACTICE-003)
+- Then they get five questions on that correction's topic, the same five for every visitor that ISO week, each an Agent E2 short Level 4 question (R-PRACTICE-009)
 - And after the fifth answer they see their score, the right answers with their reasons, and a share card; the share of visitors who scored lower shows once 20 rounds exist (R-PRACTICE-005)
 - And the quiz needs no sign-in, and keeps no profile
 
 Test scenarios:
-- T-PRACTICE-008a (anywhere, automated by a unit test, to write): the five questions picked for 2026-W49 are the same in two runs, differ in 2026-W50, and all come from reviewed files on the week's topic.
+- T-PRACTICE-008a (anywhere, automated by a unit test, to write): the five questions picked for 2026-W49 are the same in two runs, differ in 2026-W50, and all are short Level 4 questions of the export on the week's topic.
 - T-PRACTICE-008b (anywhere, page test with a stub store): answer five; the score, the reasons and the share card show; with 20 stored rounds the percentile shows.
 
 ### R-PRACTICE-007 The 2am game cites the Book

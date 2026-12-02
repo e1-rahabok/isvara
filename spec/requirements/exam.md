@@ -25,18 +25,18 @@ Test scenarios:
 
 ### R-EXAM-002 Ten questions, each with its options, one or more correct
 
-Why: a fixed, dated set of 10 lets readers compare scores, and Agent E2's Level 4 questions are multiple choice with one to nine correct options out of four to nine.
+Why: a fixed, dated set of 10 lets readers compare scores, and Agent E2's Level 4 questions are multiple choice with one to nine correct options out of four to eighteen.
 
 Source: SCOPE-10; answer to Q-WS-56 ("Format is MCQ"); Q-WS-111 (one fixed set of 10, dated, so results compare); the author, 2026-12-02 (the questions are Agent E2's Level 4 questions, short ones: R-EXAM-012); Claude's call: the question keeps the form it has in Agent E2, with the reader ticking every option that applies, because a question reduced to one correct option is a new question.
 
 - Given the exam data file
 - When the site is built
 - Then the build accepts it only if it holds exactly 10 questions and the date of the set
-- And every question has between 4 and 9 options, with at least one marked correct, as in Agent E2's question
+- And every question has at least 4 options, with at least one marked correct, as in Agent E2's question (the questions there have 4 to 18 options)
 - And the exam page shows the date of the set, and tells the reader to tick every option that applies
 
 Test scenarios:
-- T-EXAM-002a (anywhere, automated by the exam data check in isvara, to write): a fixture with 9 questions fails the build; a fixture with a question that has no correct option fails; a fixture with a question of 3 options fails; a fixture with a question of 10 options fails; a fixture without a date fails; the real file passes.
+- T-EXAM-002a (anywhere, automated by the exam data check in isvara, to write): a fixture with 9 questions fails the build; a fixture with a question that has no correct option fails; a fixture with a question of 3 options fails; a fixture with a question of 12 options and two correct passes; a fixture without a date fails; the real file passes.
 
 ### R-EXAM-003 A wrong answer loses marks and no answer scores 0
 
@@ -171,7 +171,7 @@ Test scenarios:
 
 Why: short questions keep the exam about knowledge, and reading speed out of it.
 
-Source: SCOPE-10 ("10 short, very hard multiple-choice questions"); the author ("pick Level 400 but short, as human can't read long questions"), 2026-12-02; Q-WS-117 in the [interview, round 2](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/author-input/interview-round-2.md); the author, 2026-12-02 ("short ones"); Claude's call: Agent E2's Level 4 questions open with a scenario, and only 2 of its 167 fit 50 words, so the exam's limit is 70 words for the scenario and the question and 25 words for each option, which 18 of the 167 meet, and the exam takes the 10 shortest of them that cite a file; the quiz allows 100 words, which 50 meet (R-PRACTICE-009).
+Source: SCOPE-10 ("10 short, very hard multiple-choice questions"); the author ("pick Level 400 but short, as human can't read long questions"), 2026-12-02; Q-WS-117 in the [interview, round 2](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/author-input/interview-round-2.md); the author, 2026-12-02 ("short ones"); Claude's call: Agent E2's Level 4 questions open with a scenario, and only 2 of its 167 fit 50 words, so the exam's limit is 70 words for the scenario and the question and 25 words for each option, counted as R-E2-036 counts, which 26 of the 167 meet; the quiz allows 100 words, which 71 meet (R-PRACTICE-009). Both counts are before the filter that a question must list a knowledge file, which all 167 do today.
 
 - Given the exam data file
 - When the site is built
@@ -191,9 +191,11 @@ Source: the author, 2026-12-02 ("pick Level 400 but short, as human can't read l
 - Then every exam question names the identifier of one Agent E2 question, and its scenario, question, options, correct options and explanation equal that question's text word for word
 - And a question written for the site, or an edited copy of one, fails the check and is named
 - And an identifier that is not in the export, or whose question is longer than R-EXAM-011 allows, fails
+- And the 10 questions are the 10 shortest, by the word count of the export, of the questions that meet R-EXAM-011 and list a knowledge file; fewer than 10 such questions fails the build and names the count; a question may also be in the quiz
 
 Test scenarios:
 - T-EXAM-012a (anywhere, automated by the exam data check, to write): a fixture question with an identifier of the export and one changed word in an option fails and names the question; a fixture with an unknown identifier fails; a fixture question not in the export, with fresh text, fails; the real file passes.
+- T-EXAM-012b (anywhere, automated by the same check, to write): a fixture export of 12 qualifying questions gives the exam exactly the 10 shortest; a fixture of 9 qualifying questions fails and names the count 9; a fixture file that holds a question that is not among the 10 shortest fails.
 
 ### R-EXAM-013 The exam keeps the site's look
 
