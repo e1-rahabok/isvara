@@ -1,0 +1,460 @@
+{
+ "set": "2026-12-02",
+ "mark": 3,
+ "penalty": 1,
+ "questions": [
+  {
+   "id": "E01",
+   "topic": "cpu",
+   "text": "A VM shows Ready and Co-stop near 0% yet runs slowly, and its vCPUs share cores with busy sibling threads. Which counter shows the loss that the vCPU states cannot see?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Wait",
+     "why": "Wait covers idle and IO wait. It says nothing about a busy sibling thread."
+    },
+    {
+     "id": "b",
+     "text": "Run",
+     "why": "Run is time on a thread. It ignores how much work the shared core completed."
+    },
+    {
+     "id": "c",
+     "text": "CPU Latency",
+     "why": "The vCPU states are blind to Hyper-Threading, because the contention happens in hardware. CPU Latency counts that lost time."
+    },
+    {
+     "id": "d",
+     "text": "Co-stop",
+     "why": "Co-stop comes from sibling vCPUs of the same VM drifting apart. A busy hardware thread does not cause it."
+    }
+   ],
+   "correct": "c",
+   "sources": {
+    "files": [
+     {
+      "id": "vsphere/technology/cpu/concepts/vcpu-states",
+      "fingerprint": "45a6513b426a958dab16f77c5470ff806a5a41ab7e4c268ebe46a1c02f64364b",
+      "label": "States of a VM vCPU"
+     },
+     {
+      "id": "vsphere/technology/cpu/concepts/hyper-threading",
+      "fingerprint": "08017e8aa5a4ec72567fcbecf9d9c0c2c77a119ed8a00c20c0f62624dcf156e2",
+      "label": "Hyper-Threading"
+     }
+    ],
+    "book": [
+     {
+      "book": "part-3",
+      "page": "cpu",
+      "heading": "State of a VM vCPU"
+     }
+    ]
+   }
+  },
+  {
+   "id": "E02",
+   "topic": "memory",
+   "text": "Ballooned stays flat at 10 GB for weeks after the host pressure ended, and the guest never asked for those pages back. What explains it?",
+   "options": [
+    {
+     "id": "a",
+     "text": "The balloon deflates only when its target falls, not when the guest asks. The target is still held.",
+     "why": "A flat balloon means the target held: host pressure, a limit, or an idle VM on a host that stays overcommitted."
+    },
+    {
+     "id": "b",
+     "text": "The guest must request the pages back through VMware Tools before the balloon deflates.",
+     "why": "The balloon deflates when the VMkernel lowers the Balloon Target. The guest does not ask."
+    },
+    {
+     "id": "c",
+     "text": "The balloon deflates only after the VM is vMotioned to another host.",
+     "why": "A move to another host is not what lowers the target."
+    },
+    {
+     "id": "d",
+     "text": "The balloon driver keeps its peak size until the next reboot of the guest.",
+     "why": "The driver follows the target up and down. It does not keep a peak."
+    }
+   ],
+   "correct": "a",
+   "sources": {
+    "files": [
+     {
+      "id": "vsphere/technology/memory/concepts/ballooning",
+      "fingerprint": "5bb684b9a7b17e84efcf00a8cb4132fa5d5d5f4216458d4adb523ff74b6b9f22",
+      "label": "Ballooning"
+     }
+    ],
+    "book": [
+     {
+      "book": "part-3",
+      "page": "memory",
+      "heading": "“Contention” Metrics",
+      "under": "VM"
+     }
+    ]
+   }
+  },
+  {
+   "id": "E03",
+   "topic": "memory",
+   "text": "A host with no VMs shows 17 GB of ESXi Memory Consumed. Why is it not 0?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Consumed counts the memory ESXi reserves for its kernel, whether used or not.",
+     "why": "Consumed counts actual kernel use, not the kernel reservation. The reservation appears in ESX System Usage."
+    },
+    {
+     "id": "b",
+     "text": "Host Consumed must equal the sum of the VMs' Consumed, so the 17 GB is a counter fault.",
+     "why": "The host value adds the kernel, vSAN, NSX and VM overhead to the VMs, so the sum of the VMs is lower."
+    },
+    {
+     "id": "c",
+     "text": "Consumed is the installed memory minus the memory reserved by VMs.",
+     "why": "Consumed is the physical memory minus the free memory."
+    },
+    {
+     "id": "d",
+     "text": "The kernel and services such as vSAN and NSX use memory, and Consumed counts all ESXi pages.",
+     "why": "Consumed is physical memory minus free memory: VMs, VM overhead, the kernel and services."
+    }
+   ],
+   "correct": "d",
+   "sources": {
+    "files": [
+     {
+      "id": "vsphere/technology/memory/metrics/host/consumed",
+      "fingerprint": "0f70f44e43c83a58033681913ee543e79ce2177a99ce2abbbcfe9e5c4e7e4244",
+      "label": "ESXi Memory Consumed"
+     }
+    ],
+    "book": [
+     {
+      "book": "part-3",
+      "page": "memory",
+      "heading": "Consumption Metrics",
+      "under": "ESXi"
+     }
+    ]
+   }
+  },
+  {
+   "id": "E04",
+   "topic": "metrics",
+   "text": "In VCF Operations, a CPU value stamped 9:00:00 describes what?",
+   "options": [
+    {
+     "id": "a",
+     "text": "The state of the vCPU at exactly 9:00:00.",
+     "why": "The stored value is a mean over a cycle. It does not describe one second."
+    },
+    {
+     "id": "b",
+     "text": "The average of the preceding collection cycle, not the state at that second.",
+     "why": "A value at 9:00:00 is the average of the previous cycle."
+    },
+    {
+     "id": "c",
+     "text": "The worst 20-second reading of the cycle before 9:00:00.",
+     "why": "VCF Operations stores the average of the samples. The worst reading is a separate choice, kept beside the average."
+    },
+    {
+     "id": "d",
+     "text": "A running total of milliseconds since the host started.",
+     "why": "The raw counter is a running total, but the stored value is the difference between two readings, averaged over the cycle."
+    }
+   ],
+   "correct": "b",
+   "sources": {
+    "files": [
+     {
+      "id": "sp5-framework/observability/collection-interval",
+      "fingerprint": "96b90ade08539a4e89852dfac6eadf95e7362f62705f845b7c589b2f9d175110",
+      "label": "Collection interval and granularity"
+     }
+    ],
+    "book": [
+     {
+      "book": "part-3",
+      "page": "the-world-of-metrics",
+      "heading": "Collection Interval"
+     }
+    ]
+   }
+  },
+  {
+   "id": "E05",
+   "topic": "storage",
+   "text": "A flash array reports 0.5 ms device latency, but ESXi shows 2 ms of kernel latency (KAVG). How should you read it?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Kernel latency is healthy up to 2 ms.",
+     "why": "The VMkernel stack adds a fraction of a millisecond. Above that, commands are queueing."
+    },
+    {
+     "id": "b",
+     "text": "Kernel latency measures time inside the array, so the array is slow.",
+     "why": "Array time is device latency (DAVG). Kernel latency is time in the VMkernel."
+    },
+    {
+     "id": "c",
+     "text": "It is queueing in the VMkernel. Read the queue latency (QAVG) and the queue depths.",
+     "why": "On a fast array a KAVG of 2 ms more than triples the guest latency, and the delay is queueing."
+    },
+    {
+     "id": "d",
+     "text": "Queue time cannot exceed kernel time, so the queue is not the cause.",
+     "why": "Queue latency can exceed kernel latency, because it also covers kernel IO."
+    }
+   ],
+   "correct": "c",
+   "sources": {
+    "files": [
+     {
+      "id": "vsphere/technology/storage/concepts/esxi-storage-latency-stack",
+      "fingerprint": "e94536c692068fe5722f0b673717214b2397199107024afeea3338f4bba3749a",
+      "label": "ESXi storage latency stack"
+     }
+    ],
+    "book": [
+     {
+      "book": "part-3",
+      "page": "storage",
+      "heading": "Disk or Device"
+     }
+    ]
+   }
+  },
+  {
+   "id": "E06",
+   "topic": "memory",
+   "text": "A VM has a flat balloon near 65% of its configured memory and some compressed pages, on a host with free memory. What should you look for first?",
+   "options": [
+    {
+     "id": "a",
+     "text": "A host in the Soft memory state.",
+     "why": "The host has free memory, so it is not under pressure."
+    },
+    {
+     "id": "b",
+     "text": "A missing balloon driver.",
+     "why": "The balloon is present and inflated, so the driver runs."
+    },
+    {
+     "id": "c",
+     "text": "Page sharing turned off on the host.",
+     "why": "Page sharing runs whatever the limit. It does not cause this picture."
+    },
+    {
+     "id": "d",
+     "text": "A memory limit on the VM, its resource pool or a pool above it.",
+     "why": "A limit is enforced even on a host with free memory, and the balloon stops at its ceiling, so compression follows."
+    }
+   ],
+   "correct": "d",
+   "sources": {
+    "files": [
+     {
+      "id": "vsphere/technology/memory/concepts/memory-limit",
+      "fingerprint": "b6ae0b6946ffe5b862f6aecc01dca2e6a2eb0c97b1bfede88471e2d831511278",
+      "label": "Memory limit"
+     },
+     {
+      "id": "vsphere/technology/memory/concepts/ballooning",
+      "fingerprint": "5bb684b9a7b17e84efcf00a8cb4132fa5d5d5f4216458d4adb523ff74b6b9f22",
+      "label": "Ballooning"
+     }
+    ],
+    "book": [
+     {
+      "book": "part-3",
+      "page": "memory",
+      "heading": "“Contention” Metrics",
+      "under": "VM"
+     }
+    ]
+   }
+  },
+  {
+   "id": "E07",
+   "topic": "cpu",
+   "text": "A VM first powered on a host with large NUMA nodes is vMotioned to a host with smaller nodes. What happens to its vNUMA layout?",
+   "options": [
+    {
+     "id": "a",
+     "text": "It stays as it was. The next power cycle on the new host rebuilds it.",
+     "why": "Until then ESXi spreads the VM over two physical nodes while the guest places memory for one."
+    },
+    {
+     "id": "b",
+     "text": "ESXi rebuilds it during the vMotion.",
+     "why": "The guest cannot take a NUMA change while it runs, so the layout stays through the move."
+    },
+    {
+     "id": "c",
+     "text": "It stays fixed for the life of the VM in vSphere 9.1.",
+     "why": "From virtual hardware 20, ESXi rebuilds it at every power cycle, unless the cluster setting keeps it."
+    },
+    {
+     "id": "d",
+     "text": "Changing corespersocket rebuilds it on the new host.",
+     "why": "Since vSphere 6.5, corespersocket only changes how sockets are presented to the guest."
+    }
+   ],
+   "correct": "a",
+   "sources": {
+    "files": [
+     {
+      "id": "vsphere/technology/cpu/concepts/virtual-numa",
+      "fingerprint": "42287290a9851fc21cd3c8a296e690b769b9dfedb4538443558780e4eabac43a",
+      "label": "Virtual NUMA (vNUMA)"
+     }
+    ],
+    "book": [
+     {
+      "book": "part-3",
+      "page": "cpu",
+      "heading": "Architecture"
+     }
+    ]
+   }
+  },
+  {
+   "id": "E08",
+   "topic": "cpu",
+   "text": "A vCPU shows Run at 100% for the period. What does that tell you?",
+   "options": [
+    {
+     "id": "a",
+     "text": "It got full performance for the whole period.",
+     "why": "Run is time. The work done depends on frequency and Hyper-Threading."
+    },
+    {
+     "id": "b",
+     "text": "It ran the whole time. How much work it did depends on frequency and Hyper-Threading.",
+     "why": "Run measures duration, not intensity."
+    },
+    {
+     "id": "c",
+     "text": "ESXi charged it exactly 100%, because CPU Used equals Run.",
+     "why": "Used is adjusted for a shared core, frequency and hypervisor IO."
+    },
+    {
+     "id": "d",
+     "text": "Its MHz shows how well the core architecture works.",
+     "why": "No counter shows efficacy, the work done per cycle that differs between CPU generations."
+    }
+   ],
+   "correct": "b",
+   "sources": {
+    "files": [
+     {
+      "id": "vsphere/technology/cpu/concepts/run-time-vs-run-quality",
+      "fingerprint": "8c2dcc77fbe69a1df5e17810e3be23c72cd3a4ce5b92d5ba4998ee35dcf6145f",
+      "label": "Run Time vs Run Quality"
+     }
+    ],
+    "book": [
+     {
+      "book": "part-3",
+      "page": "cpu",
+      "heading": "2 Metrics Not 1"
+     }
+    ]
+   }
+  },
+  {
+   "id": "E09",
+   "topic": "storage",
+   "text": "On VCF 9, a team gives a critical VM High disk shares to protect it from a noisy VM on another host. What does Storage I/O Control do?",
+   "options": [
+    {
+     "id": "a",
+     "text": "It throttles the other VMs in proportion to the shares.",
+     "why": "From VCF 9.0, Storage I/O Control ignores shares and reservations."
+    },
+    {
+     "id": "b",
+     "text": "It enforces the shares on every host that uses the datastore.",
+     "why": "It does not enforce them on any host."
+    },
+    {
+     "id": "c",
+     "text": "It applies the shares only while its activity counter reads 0.",
+     "why": "Activity above 0 means it was throttling. Shares decide nothing either way."
+    },
+    {
+     "id": "d",
+     "text": "It ignores the shares. An IOPS limit on the noisy VM's disks protects the critical VM.",
+     "why": "From VCF 9.0 it honours only IOPS limits."
+    }
+   ],
+   "correct": "d",
+   "sources": {
+    "files": [
+     {
+      "id": "vsphere/technology/storage/metrics/datastore/storage-io-control",
+      "fingerprint": "084777bce4f61730393f968d71e7a35d38a208621f1116f9b90b03ce971cf73e",
+      "label": "Datastore Storage I/O Control metrics"
+     }
+    ],
+    "book": [
+     {
+      "book": "part-3",
+      "page": "storage",
+      "heading": "Datastore"
+     }
+    ]
+   }
+  },
+  {
+   "id": "E10",
+   "topic": "cpu",
+   "text": "Both threads of one core run flat out. Which esxtop reading is right?",
+   "options": [
+    {
+     "id": "a",
+     "text": "PCPU UTIL reads 100% on each thread, and CORE UTIL reads 100% for the core.",
+     "why": "No esxtop field adds the two threads of a core."
+    },
+    {
+     "id": "b",
+     "text": "CORE UTIL reads 200% for the core.",
+     "why": "200% appears only as a group value, such as the %RUN of a 2-vCPU VM."
+    },
+    {
+     "id": "c",
+     "text": "PCPU UTIL reads 50% on each thread.",
+     "why": "Each thread has its own 100%."
+    },
+    {
+     "id": "d",
+     "text": "CORE UTIL reads 50%, because the threads share the core.",
+     "why": "A core counts as fully used when its threads run."
+    }
+   ],
+   "correct": "a",
+   "sources": {
+    "files": [
+     {
+      "id": "vsphere/technology/cpu/concepts/hyper-threading",
+      "fingerprint": "08017e8aa5a4ec72567fcbecf9d9c0c2c77a119ed8a00c20c0f62624dcf156e2",
+      "label": "Hyper-Threading"
+     }
+    ],
+    "book": [
+     {
+      "book": "part-3",
+      "page": "cpu",
+      "heading": "Architecture"
+     }
+    ]
+   }
+  }
+ ]
+}
