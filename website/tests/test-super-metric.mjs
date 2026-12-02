@@ -29,5 +29,6 @@ check('no property key (a string) is offered', S.METRICS.every((m) => !m.key.sta
 check('a key no file names can still be typed', S.resolveMetric(S.CUSTOM, 'cpu|costop_summation').key === 'cpu|costop_summation')
 check('the old book keys that no file names are gone from the list', !S.METRICS.some((m) => m.key === 'cpu|readyPct'))
 check('the average is no longer taught as the KPI breadth', !/cluster KPI scores the average/.test(source))
+check('no pattern uses a key that no file names (the percentage pattern is gone)', !S.PATTERNS.some((p) => p.id === 'pct') && !source.includes('running_vms'))
 if (failed) { console.error(`${failed} check(s) failed`); process.exit(1) }
 console.log('super metric: all checks passed')

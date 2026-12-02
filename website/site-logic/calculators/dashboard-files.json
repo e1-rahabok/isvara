@@ -1,0 +1,301 @@
+{
+ "commit": "b539eeaf27d209c37915df8561709b68e3a4ebfe",
+ "files": {
+  "sp5-framework/outputs/it-leaders-dashboards": {
+   "title": "Dashboards for IT leaders",
+   "sections": [
+    {
+     "heading": "Layers of management",
+     "text": "- In a large organisation there are several layers between the operations team and the CIO, and each has its own needs. Find the need behind each request: the questions, the answers expected, the actions taken on them.\n- Decide what you want from them as well: they hold budget and resources. Live data proves a hardware request, and shows where wastage is and how large.\n- Show what supports the approval you need, without burying them in detail."
+    },
+    {
+     "heading": "General requirements",
+     "text": "- Summary first:\n  - the big picture, then drill-down;\n  - the trend of the last few months, ideally with a projection, averaged so a 5-minute spike does not show;\n  - exceptions that need their attention. Complete means nothing more can be taken out.\n- Offline:\n  - they prefer email, to read anywhere without logging in to VCF Operations;\n  - they are mobile; some ask for one phone screen or one screenshot. Check the screen size: a 7-inch screen shows much less than a 14-inch one.\n- Simple:\n  - minimal interaction (clicks, zoom, sort); larger fonts; round numbers (significant figures);\n  - one specific question per dashboard;\n  - the 5-second test: understood in 5 seconds buys a few more minutes;\n  - business terms, not IT terms: replace datastore or distributed switch with words the organisation uses;\n  - few widgets and little scrolling.\n- A self-service portal for them must be easy to reach and should not need a password: they forget it."
+    },
+    {
+     "heading": "Sample analysis: two layers",
+     "text": "- Middle IT management (two named managers in the example):\n  - read on their laptop; log in to VCF Operations only occasionally;\n  - know the environment well;\n  - focus: keeping the lights on; availability, performance, security;\n  - authority: medium changes, with a budget limit.\n- Senior IT leadership (three named leaders in the example):\n  - expect a 15-minute live presentation and a PDF copy in their inbox;\n  - need explanation;\n  - focus: last month against plan and SLA, next month's plan; capacity and cost, lowering cost while adding capacity;\n  - authority: strategic, long-term IT decisions; represent IT to business leaders.\n- Approach that follows:\n\n| Channel | Middle IT management | Senior IT leadership |\n|---|---|---|\n| Mobile | Daily, first thing; forward looking; 1 screen | Weekly on Monday; 1-week outlook; 1 screen |\n| Desktop | Weekly; 2 pages, all read | Monthly; 4 pages, presented in the operations review |\n| Other | Log in on demand for detail | A wall screen near their office; no interaction |"
+    },
+    {
+     "heading": "Business applications report",
+     "text": "- Likely the most important view for both sides: it proves the infrastructure does its part.\n- A summary of all mission-critical business applications, grouped by business unit, since they are equally important.\n- Fields:\n  - Name: as the business calls it. Applications span tiers, VMs and Kubernetes pods, so build the structure in VCF Operations first (`vcf-operations/dashboards/business-applications`).\n  - Availability: average uptime in the period, as Actual Availability (%), not Operational Availability (%). End customers, often external, do not care about scheduled downtime, and most websites are expected up 24x7 all year (`sp5-framework/concepts/sla-metrics`).\n  - Performance: average over the period. The average can hide poor moments, so they may ask for the worst too; with many applications, the average of all, possibly over time like a stock chart.\n  - Compliance: configuration compliant with security and with the master template.\n- An infrastructure-centric report is the other common request. A request for basic facts usually means they do not know the environment."
+    },
+    {
+     "heading": "Operations overview report",
+     "text": "- Summarizes how operations went: was the week or month busy and volatile? Were availability and compliance within SLA, and performance within the KPI levels?\n- Fields:\n  - inventory: key items, absolute or relative; items added or removed; settings changed;\n  - configuration: what they care about, or what you want them to see;\n  - capacity: enough? If not, when to act? What changed?\n  - performance: against the KPI."
+    },
+    {
+     "heading": "Sample dashboards in VCF Operations",
+     "text": "- VCF Operations ships two sample dashboards for presenting live information to senior management: Inventory Summary and Capacity Summary. The operations team presents them; they are not for self-service.\n- Capacity Summary as built (World summary, compute and storage heat maps, why network and World-level capacity remaining are left out): `vcf-operations/dashboards/capacity-summary-dashboard`."
+    },
+    {
+     "heading": "Misconceptions",
+     "text": "- \"Executives want detail\" → summary and trend first, exceptions only; drill-down on request.\n- \"One leadership dashboard fits all layers\" → middle managers and senior leaders differ in channel, frequency, focus and authority.\n- \"Report Operational Availability to the business\" → end customers count scheduled downtime too; report Actual Availability.\n- \"Use technical terms on executive dashboards\" → use the organisation's business terms."
+    }
+   ]
+  },
+  "vcf-operations/dashboards/capacity-summary-dashboard": {
+   "title": "Capacity Summary dashboard",
+   "sections": [
+    {
+     "heading": "Purpose",
+     "text": "- VCF Operations ships two sample dashboards for presenting live information to senior management: Inventory Summary and Capacity Summary. They are for the operations team to present, not for self-service.\n- Capacity Summary explains remaining capacity and time; Inventory Summary explains available resources and what runs on them.\n- How to design dashboards for IT leaders (layers of management, requirements, reports): `sp5-framework/outputs/it-leaders-dashboards`."
+    },
+    {
+     "heading": "Top section: vSphere World summary",
+     "text": "- Weekly average VM growth across all data centres, running and powered off. VM count rising without utilization rising means the new VMs are not yet used.\n- Overcommit ratio: the efficiency of running many workloads on shared hosts. Read it together with contention (performance dashboards). Overcommit is what makes a private cloud cheaper than the public cloud.\n- VCF Operations counts physical cores, not logical (hyper-threaded) cores, in all CPU capacity calculations.\n- Capacity remaining is not shown at the World level: it misleads in a large or global estate, and clusters serve different purposes and are not interchangeable."
+    },
+    {
+     "heading": "Bottom section: compute and storage",
+     "text": "- Two columns, compute and storage, with the same design.\n- Network is left out: it is an interconnect, not a node, so its capacity is much harder to compute.\n- The words compute and storage replace vSphere cluster and datastore to keep it simple.\n- A heat map sized by capacity and coloured by time remaining. Compute boxes have a fixed size: no single metric sizes a cluster (hosts, CPU GHz, CPU cores, memory).\n- Selecting a cluster or datastore drills down to remaining capacity and time remaining in days.\n- With on-premises and public cloud (for example VMware Cloud on AWS), split the dashboard into two columns, given the screen space."
+    },
+    {
+     "heading": "Misconceptions",
+     "text": "- \"Show capacity remaining for the whole World\" → clusters are not interchangeable; show it per cluster and datastore.\n- \"VM count growth means demand growth\" → without utilization growth, the new VMs are not yet used.\n- \"A high overcommit ratio is a problem\" → it is efficiency; read it with contention.\n- \"CPU capacity counts hyper-threads\" → VCF Operations counts physical cores (Total Capacity (GHz) = cores × base frequency: capacity at base clock); plan capacity per physical thread."
+    }
+   ]
+  },
+  "vcf-operations/dashboards/business-applications": {
+   "title": "Business applications in VCF Operations",
+   "sections": [
+    {
+     "heading": "Business views",
+     "text": "- Business owners ask about logical business units: services, applications, departments, divisions, teams.\n- Performance, capacity and cost reported per business unit mean more to business leaders than per cluster. A service or application can span private, hybrid and public infrastructure.\n- Typical questions from a business owner:\n  - What is the infrastructure cost of an application, service or department?\n  - How can we reduce it?\n  - How much compute and storage does it consume?\n  - Which VMs of the application stack perform poorly, and why?\n- The questions are about infrastructure, asked from the application side. Element managers show objects in a fixed hierarchy that does not map to an elastic business structure, which is why IT finds them hard to answer."
+    },
+    {
+     "heading": "Business application dashboard",
+     "text": "- Top row: one tile per application, coloured by health.\n- Selecting an application shows the health of every VM that makes it up, colour coded.\n- Selecting a VM shows the counters that make up its KPI. KPI: `vsphere/object-types/vm/vm-performance`.\n![Dashboard layout: a row of application tiles coloured green, yellow or orange; selecting one (App DEF) fills a Health Chart with the health of every VM of that application, colour coded; selecting a VM fills Detailed KPI with the actual counters that define a VM KPI](images/business-application-health-chart-and-kpi-dashboard-layout-diagram.png)"
+    },
+    {
+     "heading": "vSphere folder structure",
+     "text": "- First step: a vSphere VM folder structure that reflects the organisation. VCF Operations groups and business applications use these folders and their parent-child links.\n- Levels, top down: business unit, department, business application, tier, VM.\n  - A business unit has one or more departments.\n  - A department owns several business applications.\n  - An application has tiers, such as web, application and database.\n  - A tier is a group of VMs with the same function, the same software and identical hardware configuration. Its VMs are either scale-out (a farm) or active/passive.\n![Folder tree: Business Units B, C and D; Business Unit C has Departments 1, 2 and 3; Department 2 owns Applications A, B and C (labels C.2: Application A, B, C); Application B has Web, App and DB tiers (labels C.2.B: Web Tier, App Tier, DB Tier); the App tier holds VM 1, VM 2 and VM 3](images/vsphere-folder-business-unit-department-application-tier-diagram.png)\n- Keep only 2 organisation levels (business unit, department). A reorganisation means renaming folders, moving them to new parents and deleting old ones. Example: Business Unit B merges into C under a new name; rename one folder and delete the other. The goal is context, not a copy of the organisation chart.\n- Naming:\n  - the application name is unique; if not, prefix it with the department name;\n  - folder names are unique across all vCenter instances, so prefix the folder with the application name;\n  - names are the same across all vCenter instances."
+    },
+    {
+     "heading": "Objects in VCF Operations",
+     "text": "- A business application is not a vSphere object. It can hold objects from outside VMware, so its parent is not a vSphere object.\n- Inventory path: Container > Entire Enterprise > Entire Enterprise Applications > one Business Application object per application.\n- An application object holds its tiers; a tier holds its VMs.\n- Limit: tiers are added by hand. They have no dynamic membership, as custom groups have.\n- The objects in a tier are static when the business application is created manually (Define Manually): a VM that is added or deleted later needs a manual edit of the application. Folder, tag and name do not move a VM into a tier.\n- A custom group can be connected to a business application without a tier: dropped on the application directly, or nested. Custom groups and applications can be nested in each other.\n- So the way to keep a manually created application current is a custom group with dynamic membership, added to the application in place of the single VMs. VCF Operations finds the objects that match the group's membership rules and updates the group members, so the application follows the group.\n- The membership rules of a custom group are criteria on Metrics, Relationship, Properties, Object Name and Tag. Name operators include contains, starts with, does not contain, does not start with and matches regular expression. Objects to Always Include and Objects to Always Exclude override the rules. Preview lists the matching objects before saving.\n- A rule runs on the inventory of the object type, so one group can hold VMs of several vCenter instances (adapter instances).\n- A name prefix rule also matches every longer name that starts with the same prefix (a test or clone naming scheme that extends the production prefix). Tighten the rule with a regular expression, a does not contain or does not start with rule, or the exclude list. A tag rule separates two sets of VMs only when their tags differ.\n- How soon a dynamic group picks up a new VM is not documented: do not promise the next collection cycle."
+    },
+    {
+     "heading": "Misconceptions",
+     "text": "- \"Mirror the full organisation chart in vSphere folders\" → every reorganisation becomes folder renames, moves and deletions. Two levels give enough context.\n- \"Folder names only need to be unique per vCenter\" → VCF Operations reads several vCenter instances; prefix with the application name so names are unique across all.\n- \"A business application lives under a vSphere object\" → it can hold non-VMware objects, so it sits under Entire Enterprise Applications.\n- \"Tier membership updates itself\" → tiers are manual; a new VM must be added by hand, unlike a custom group with dynamic membership.\n- \"A manually created business application cannot follow new VMs without a manual edit, or only through an API script\" → add a custom group with dynamic membership to the application directly, without a tier; the group follows its rules.\n- \"Object Name starts with <prefix> selects only the production VMs\" → it also takes every name that extends the prefix, such as test VMs. Use a regular expression, a negative name rule or the exclude list.\n- \"Report business units per cluster\" → a business unit spans clusters and clouds; report by application."
+    }
+   ]
+  },
+  "sp5-framework/outputs/noc-live-screen": {
+   "title": "NOC live screen design",
+   "sections": [
+    {
+     "heading": "Audience",
+     "text": "- The live screen runs on the wall of the Network Operations Center (NOC). The NOC team consumes it, so design it with them: what they need, what you need from them, the entry and exit criteria of each screen.\n- Its life is real time, so it needs a different design from a laptop dashboard.\n- Requirements: zero interaction, large numbers, now, colour, the 5-second test, action, auto-rotate."
+    },
+    {
+     "heading": "Zero interaction",
+     "text": "- Treat the screen as a TV, not a monitor. There is no keyboard or mouse, so content auto-refreshes and auto-rotates.\n- A touch screen is a bonus. The screen must still work from a distance without it.\n- No toolbars or buttons: they confuse and cannot be used from afar.\n- Most widgets do not fit as a result."
+    },
+    {
+     "heading": "Large numbers",
+     "text": "- The screen is read from a distance, so fonts are much larger than on a laptop. Less fits on the screen.\n- Design on a 14-inch screen, not a 24-inch one, to get the real space."
+    },
+    {
+     "heading": "Now",
+     "text": "- The screen shows time-sensitive information. Capacity, cost and sustainability stay the same for hours, so they do not belong on it.\n- Show the latest 5-minute data. The past matters less. Ideally, project the next hour.\n- Refresh often: every minute, not every 10 minutes. A display that stays static for 300 seconds does not draw the eye.\n- Its content is more urgent than alerts, else an alert would do. It complements alerts."
+    },
+    {
+     "heading": "Colour",
+     "text": "- Use colour heavily. Colour is read without reading; a lot of text confuses and is hard to read from afar.\n- Use green, yellow, orange and red to classify severity.\n- Everything should be green by default. A tile that is red most of the time gets ignored, which defeats the screen. Use alerts for what is less urgent.\n- Ideally every number is a percentage, 0 bad and 100 perfect."
+    },
+    {
+     "heading": "The 5-second test",
+     "text": "- Keep it simple: a viewer understands the screen within 5 seconds, without explanation."
+    },
+    {
+     "heading": "Action, not information",
+     "text": "- The screen shows data to act on now. Remediation of a red item starts as soon as possible.\n- What cannot be fixed the same day does not belong on the screen: remediation that takes more than a day keeps the screen red for hours. Use an alert for a longer remediation window.\n- Problems that need no immediate attention distract. The NOC screen is not a to-do list.\n- Suitable actions: stop provisioning new VMs; act on VMs that abuse the shared infrastructure.\n- Unsuitable actions: increase infrastructure supply, such as adding hardware."
+    },
+    {
+     "heading": "Auto-rotate",
+     "text": "- Auto-refresh is not enough for the amount of content. Auto-rotate shows more without scrolling and stops the boredom of one screen for hours.\n- Rotate in a logical order and explain it to the viewers; it can overwhelm.\n- Recommended order, about 60 seconds per screen: inventory, availability, performance, security, compliance, configuration, then back to inventory.\n![Auto-rotate cycle: Inventory → Availability → Performance → Security → Compliance → Configuration → Inventory; each screen about 60 seconds to prevent boredom from a static screen](images/noc-live-screen-auto-rotate-order-diagram.png)\n- To keep the screen running: disable the Guest OS screen saver and sleep of the display PC, and the VCF Operations user session time-out."
+    },
+    {
+     "heading": "Operators and visitors",
+     "text": "- The rules above apply to the part projected on the wall. The NOC operators can open the same dashboard on their desktop and use keyboard and mouse to drill down.\n- Visitors, such as IT leaders, are not the audience. If a CIO drops by for 10 minutes a day, prepare a dashboard for that visit and bring it up only then; it does not stay on the wall for the other 23 hours 50 minutes."
+    },
+    {
+     "heading": "Misconceptions",
+     "text": "- \"Show capacity on the wall screen\" → capacity stays the same for hours. It belongs to longer-cadence dashboards.\n- \"A red tile keeps attention on a known issue\" → a tile that stays red is ignored. Show only what can be fixed the same day.\n- \"Design the wall screen on a 24-inch monitor\" → large fonts leave the space of a 14-inch screen.\n- \"Refresh every 5 minutes, as the data is 5-minute\" → a static screen does not draw the eye; refresh every minute and rotate.\n- \"Add buttons and filters so the NOC can drill down\" → nobody can click a wall screen. Operators drill down on their own desktop copy.\n- \"Show trends over the past week\" → the live screen is about the last 5 minutes and the next hour."
+    }
+   ]
+  },
+  "sp5-framework/outputs/daily-health-check-dashboards": {
+   "title": "Daily health check dashboards",
+   "sections": [
+    {
+     "heading": "Owners",
+     "text": "- The daily health check is the second proactive view, after the NOC live screen. It is read at the start of each day.\n- Level 2 and Level 1 run it at first. As Level 1 gains confidence, they run it at the start of each shift; 24/7 operations have 2-3 shifts, so the dashboard is used several times a day.\n- It aims to reduce alerts by finding the issues underneath them. Reading it needs knowledge of how the private cloud performs and of what happens that day that can affect performance and security.\n- Order of the check: `sp5-framework/concepts/health-check`, section Order of checks; the verdicts (health, risk, efficiency): `sp5-framework/concepts/health-risk-efficiency`; the steps: the object health checks, such as `vsphere/object-types/cluster/cluster-health-check`."
+    },
+    {
+     "heading": "Morning routine",
+     "text": "- A list of alerts or complaints does not show the big picture.\n- The environment is assumed mostly healthy; where it is not, the problem is known, because it must be explained to management. The dashboard therefore shows what needs attention.\n- It complements alerts in two ways:\n  - insight: situations that have not triggered an alert;\n  - the overall picture: before troubleshooting one object, rule out a problem with the whole environment.\n- Open two browser windows side by side: the VCF Operations daily dashboard and the log dashboard of VCF Operations Log Management (formerly VCF Operations for logs)."
+    },
+    {
+     "heading": "vSphere daily log check",
+     "text": "- Much information exists only in logs. A daily log dashboard covers basic hygiene:\n  - Undesirable VM events: is the count and timing as expected? Harmless events (VM relocation, snapshot, power on) are filtered out.\n  - Undesirable VM changes and snapshots: as expected? Taken during office hours? Harmless changes filtered out.\n  - Issues: vCenter alarms, vCenter tasks that ended in error, ESXi potential problems.\n  - Security: malicious changes, shell commands at the ESXi console, root logins.\n  - vMotion: bandwidth lower than expected, downtime longer than expected, or some clusters with many more vMotions than usual.\n- vMotion is a leading indicator of a larger performance problem. Metric: `vsphere/object-types/vm/vmotion`."
+    },
+    {
+     "heading": "Misconceptions",
+     "text": "- \"The alert list is the morning check\" → alerts show objects above a threshold, one at a time. The daily dashboard shows insight and the whole environment.\n- \"Metrics cover the daily check\" → many changes, security events and failed tasks exist only in logs. Read the log dashboard beside the metrics dashboard.\n- \"Troubleshoot the VM first\" → check the overall picture first; the problem may be the whole environment.\n- \"Slower vMotion is cosmetic\" → it is a leading indicator of a larger performance problem.\n- \"Show every VM event\" → filter harmless events (relocation, snapshot, power on); otherwise the undesirable ones are lost."
+    }
+   ]
+  },
+  "sp5-framework/outputs/performance-dashboards": {
+   "title": "Performance dashboards",
+   "sections": [
+    {
+     "heading": "Goals and users",
+     "text": "- Goals: monitor performance; troubleshoot performance.\n- Questions they answer:\n  - Are the VMs performing well? If not, which are hit, by which resource (CPU, memory, disk, network)?\n  - Is a VM slow because the infrastructure does not serve it, or because of contention inside the Guest OS?\n  - Are VMs running at high utilization? Which, how high, on which resource?\n  - Is that high relative to the infrastructure capacity, enough to strain the shared platform?\n- Users: VMware administrators and architects. The dashboards serve proactive daily monitoring and ad hoc troubleshooting, so they are advanced; not for Level 1.\n- Frequency:\n  - daily for monitoring. What happened more than 24 hours ago rarely matters for troubleshooting, so the views show the last 8-24 hours;\n  - ad hoc for troubleshooting, the same day as the issue or the next day at most.\n- The dashboards of the suite share one design, so they read as one set. The VM Performance dashboard is the reference; read it first (`vcf-operations/dashboards/vm-performance-dashboard`)."
+    },
+    {
+     "heading": "Consumer vs provider troubleshooting",
+     "text": "- Consumer: one VM, container or application. Other consumers have no problem, or are independent.\n- Provider: the shared infrastructure, because the problem hits many consumers, possibly at random: different VMs at different times.\n- Clear the infrastructure first. If it struggles to serve most VMs, troubleshooting one VM is pointless. Only when the infrastructure is free of contention, troubleshoot the VM.\n- Infrastructure health is judged from its VMs, not from infrastructure metrics: does it serve every VM well? Flow: `vsphere/object-types/vm/troubleshooting/vm-slow`."
+    },
+    {
+     "heading": "Three parts: contention, consumption, configuration",
+     "text": "- Contention: first and most visible. It is the primary counter for performance, and the only part that is colour coded.\n- Consumption: once contention is found, check whether very high utilization causes it. Above 100%, performance can suffer, above all when a queue builds inside Windows or Linux.\n  - VCF Operations collects every 5 minutes. A spike of a few seconds disappears when the rest of the 300 seconds is low (`vcf-operations/features/peak-20-second-metrics`).\n- Configuration: only the settings that can affect performance.\n- The split keeps each dashboard simple and puts contention first.\n- Utilization is not colour coded. A health chart does not suit metrics without a ceiling, where 100% is hard to define, such as disk IOPS and CPU context switches. If operations sets a utilization limit, draw it as a line on the chart, so less technical teams can compare."
+    },
+    {
+     "heading": "Colour from best practice, or from a profile",
+     "text": "- Each counter's colours follow its best practice.\n- Unsure of the right values for your environment? Profile the metrics: the Guest OS Performance Profiling dashboard shows how.\n- Design for the trend and for going back to any point in time: by the time someone looks, 5 minutes have passed or the problem is gone."
+    },
+    {
+     "heading": "Grouping in large environments",
+     "text": "- Group VMs by clusters of the same class of service (for example Gold) to see the profile of each class.\n- The vSphere Datacenter is a good boundary: storage, network and compute rarely extend beyond it.\n- Performance problems tend to stay in one physical site, unless the WAN link between sites is the cause. A problem in country A rarely causes one in country B when they share little."
+    },
+    {
+     "heading": "Misconceptions",
+     "text": "- \"Troubleshoot the slow VM first\" → clear the infrastructure first; if it fails most VMs, one VM is not the problem.\n- \"Infrastructure health from host metrics\" → judge it by how well it serves its VMs.\n- \"High utilization is red\" → contention is coloured; utilization is not, and a busy VM with no contention is healthy.\n- \"The 5-minute average shows the spike\" → a few seconds of spike vanish in 300 seconds; use the 20-second peak.\n- \"Colour disk IOPS and context switches like contention\" → they have no ceiling; draw an agreed limit line instead.\n- \"Keep a month of data in the performance view\" → the views show 8-24 hours; older data rarely matters for troubleshooting.\n- \"Group the whole estate in one view\" → group by class of service and by Datacenter."
+    }
+   ]
+  },
+  "vcf-operations/dashboards/vm-performance-dashboard": {
+   "title": "VM Performance dashboard",
+   "sections": [
+    {
+     "heading": "Dashboard choice",
+     "text": "- In VCF Operations 9.1, the VM Performance dashboard is the dashboard for VM performance monitoring and troubleshooting.\n- It supersedes the VM Contention dashboard. In 9.1 the old dashboard is renamed with the suffix (DEP): deprecated, kept for a transition period.\n- The VCF Operations 9.1 documentation still describes VM Contention as current. The documentation was not updated; the product was. When the two differ, the product is the newer source."
+    },
+    {
+     "heading": "Dashboard content",
+     "text": "- Performance means contention: the VM did not get the CPU, memory, disk or network service it demanded. VM Performance (%) is a KPI built from contention counters (`vsphere/object-types/vm/vm-performance`, `sp5-framework/performance/performance-kpi-design`).\n- Contention first and colour coded; utilization second, as context, not colour coded; then the configuration that can affect performance (`sp5-framework/outputs/performance-dashboards`).\n- Counters are VCF Operations metrics on the VM object (VM CPU Ready, Co-stop, Memory Contention, Disk Latency), reported every 5 minutes as an average and as the 20-second peak (`vcf-operations/features/peak-20-second-metrics`). They are not esxtop fields.\n- Widget detail: to be written after the dashboard overhaul."
+    },
+    {
+     "heading": "Misconceptions",
+     "text": "- \"VM Contention is the dashboard for VM contention\" → it is deprecated in 9.1; VM Performance supersedes it. The documentation lags the product.\n- \"VM Contention shows supply, VM Performance shows demand\" → there is no such split. Performance is contention; demand and utilization are consumption, read as context on the same dashboard.\n- \"The dashboard shows %RDY and %CSTP\" → those are esxtop fields, sampled every 2-5 seconds per world. VCF Operations shows VM CPU Ready (%) and Co-stop (%) per 5 minutes, with 20-second peaks; the values are not comparable.\n- \"Active Memory is a performance metric\" → Active is an estimate of recently touched pages for kernel memory management; it measures no wait, so it says nothing about performance (`vsphere/technology/memory/metrics/virtual-motherboard/active`).\n- \"No contention and CPU at 100%: add vCPUs\" → a batch job runs at 100% by design. Add vCPUs only when the Guest OS run queue shows a bottleneck (`vsphere/object-types/vm/vm-alerts`, section VM CPU consumption).\n- \"The official page is current, so follow it\" → for VCF Operations 9.1 dashboards, the documentation is out of date in places; the product names (DEP) dashboards."
+    }
+   ]
+  },
+  "sp5-framework/outputs/capacity-dashboards": {
+   "title": "Capacity dashboards",
+   "sections": [
+    {
+     "heading": "Goals and users",
+     "text": "- Goals:\n  - overall capacity of compute, storage and network. Network covers the ESXi physical NICs, NSX Edge and NSX Manager;\n  - optimization: reclaim, rightsize, redistribute.\n- Questions they answer:\n  - Is there enough CPU, memory, disk and network for today's demand and the near future?\n  - Any hot spot? Rebalance?\n  - How large is the wastage? How much can be reclaimed within a month, and how much takes longer?\n- They complement the built-in capacity pages; they do not replace them.\n- Users:\n  - Capacity team, the main user: owns the capacity life cycle from planning to upgrade. Long-term and top down: future expansion and hardware refresh. Not interested in a host going down or into maintenance. Focus: the provider.\n  - Operations team: runs day-to-day operations; not interested in the long-term past or future. Focus: the consumer, above all oversized VMs.\n  - Storage team: a specialist team; collaboration matters most when the architecture is thin on thin (thin VMDKs on thin-provisioned LUNs).\n- Frequency: weekly and quarterly."
+    },
+    {
+     "heading": "Design",
+     "text": "- Same layout as the performance dashboards: the two pillars have much in common.\n- Top down, in two sections: a summary for the big picture, then a detail section to drill into one object, such as the capacity of one VM.\n- Quick context switch: cycle through objects without changing screens or opening windows.\n- Progressive disclosure keeps the page fast and the content light; the browser session remembers the last selection.\n- Colour: high remaining capacity can be wastage, shown in dark grey. Low utilization can also be a performance problem: a bottleneck elsewhere holds the load down.\n- Beyond the built-in pages: reclamation sizes grouped into buckets, to start with the largest; trend charts in the same view to see growth."
+    },
+    {
+     "heading": "Consumer vs provider capacity",
+     "text": "- Consumer: one VM, container or application; rightsize it and reclaim what is unused (`sp5-framework/capacity/rightsizing`, `sp5-framework/capacity/reclamation`).\n- Provider: the shared infrastructure, because a shortage hits many consumers (`sp5-framework/capacity/supply`).\n- Special clusters change the capacity model. A stretched cluster gets its own model and view: one object or custom group per site, shown side by side."
+    },
+    {
+     "heading": "Misconceptions",
+     "text": "- \"High remaining capacity is good\" → it can be wastage, and low use can hide a bottleneck elsewhere.\n- \"One capacity number for a stretched cluster\" → each site gets its own group and view.\n- \"Capacity dashboards replace the built-in pages\" → they complement them with buckets, trends and customization.\n- \"The operations team plans capacity\" → the capacity team plans; operations watches consumers, above all oversized VMs.\n- \"Storage capacity is the storage team's alone\" → with thin on thin, VM and array views must be read together."
+    }
+   ]
+  },
+  "sp5-framework/outputs/inventory-and-configuration-dashboards": {
+   "title": "Inventory and configuration dashboards",
+   "sections": [
+    {
+     "heading": "Inventory dashboards",
+     "text": "- Goals: check that the inventory matches expectation, both the count and the change; cover every VCF object where inventory matters.\n- Questions: what VMs do I have, where are they, what changed that I should know?\n- Used with the configuration dashboards.\n- Users: the platform team.\n- Frequency: mostly ad hoc; daily for VM inventory changes.\n- Features: the relationships between objects shown visually; fast traversal of the inventory hierarchy; the count of objects at each level, ideally with their movement over time.\n- Inventory gets no alert: it is an account of what exists, not good or bad. Changes are watched on the NOC screen (`sp5-framework/outputs/alert-design`)."
+    },
+    {
+     "heading": "Configuration dashboards",
+     "text": "- Goals: fix configuration issues before they cause impact; when an issue occurs, check whether configuration plays a part.\n- Questions: does configuration match best practice? Are settings consistent and up to date with the plan? Are there undesirable drifts?\n- Assumes the enterprise standard and policy are documented.\n- Users: the platform team.\n- Frequency: daily for urgent settings, weekly for non-urgent ones.\n- Features:\n  - what needs attention first, then the overall configuration, so the dashboard drives action;\n  - a balance between ease of use, page load time and completeness. Not every setting of every object fits; screen space is the other limit.\n- What to review per object: `sp5-framework/concepts/configuration-management` and the object review lists, such as `vsphere/object-types/vm/configuration/vm-configuration-review`.\n- Settings that span object types (shares, reservations and limits across VMs, resource pools and clusters) get their own dashboard rather than a corner of the VM dashboard.\n- Pie charts of settings: add checks or legends when the screen allows.\n- In a large environment, add a filter by class of service (Gold, Silver, Bronze), defaulting to Gold, so less critical workloads do not clutter the view.\n- The configuration dashboards as built in VCF Operations: `vcf-operations/dashboards/configuration-dashboards`."
+    },
+    {
+     "heading": "Misconceptions",
+     "text": "- \"Alert on inventory changes\" → inventory has no good or bad; watch changes on dashboards.\n- \"Show every setting\" → show what needs attention first; completeness costs page speed and space.\n- \"Configuration dashboards without a standard\" → drift has no meaning until the standard is documented.\n- \"Default the filter to all workloads\" → default to Gold; the critical workloads come first."
+    }
+   ]
+  },
+  "vcf-operations/dashboards/configuration-dashboards": {
+   "title": "Configuration dashboards (VCF Operations)",
+   "sections": [
+    {
+     "heading": "The configuration dashboard set",
+     "text": "- VM Configuration and VM Storage Configuration work together. The second was split out because one dashboard was too large to use.\n- ESXi Configuration and vSphere Cluster Configuration work together. The cluster one carries the vSphere prefix because cluster is a generic English word. A drill-down from cluster to ESXi would help but adds UI complexity.\n- vSphere Resource Management is separate: its settings span VMs, resource pools and clusters, and their flexibility and complexity need their own dashboard.\n- vSphere Network Configuration and vSAN Configuration are basic and due for enhancement.\n- How to design configuration dashboards (goals, users, frequency, what needs attention first): `sp5-framework/outputs/inventory-and-configuration-dashboards`."
+    },
+    {
+     "heading": "Misconceptions",
+     "text": "- \"Resource settings fit in the VM dashboard\" → shares, reservations and limits span VMs, resource pools and clusters; they need their own dashboard, vSphere Resource Management."
+    }
+   ]
+  },
+  "sp5-framework/outputs/dashboard-design": {
+   "title": "Dashboard design in VCF Operations",
+   "sections": [
+    {
+     "heading": "Conflicting requirements",
+     "text": "- A dashboard balances requirements that pull against each other:\n  - The 5-second test: what question does it answer? Stick to one main question; if that is not possible, explain with a Text widget. Complete means nothing more can be taken out.\n  - Purpose-built: for the role, the expertise level, the screen resolution, the viewing approach and the size of the environment.\n  - Layout: a top-line header as the summary; the dashboard divided into sections.\n  - Performance of the page: many objects, long periods (one month of 5-minute data is about 8,766 points per metric: 288 a day × 30.44 days, the average month of 365.25 / 12 days), data transformation. For a Top-N, there is rarely a reason to go beyond one day.\n  - Scope: do not mix pillars (performance, capacity, configuration) in one dashboard. Do not mix monitoring and troubleshooting: troubleshooting has many paths, depending on the problem.\n  - Colour and content: blank means good where nothing is expected; red means highly utilized; dark grey means wastage.\n![Six groups of dashboard design considerations: The 5-second Test, Purpose-Built, Layout, Performance, Scope, Color & Content](images/dashboard-design-considerations-diagram.png)\n- A dashboard understood within 5 seconds earns a few more minutes: the user sees what it does and spends time learning it. To pass, ask which object, metric or piece of information can be removed. A dashboard that tries to please everyone and cover every scenario ends up unused.\n- The purpose decides the design. Two dashboards with the same role, purpose and use case still differ when the environments differ in size: 50,000 VMs are managed differently from 500.\n- A good dashboard answers a set of questions. Write them down first, with the metric and the visualization for each.\n- A small environment (100 VMs, 8 hosts, 1 cluster, 1 vCenter) needs fewer dashboards than a large one (10,000 VMs, 800 hosts, 100 clusters, 10 data centres, 3 vCenter instances).\n- Dashboards complement the built-in pages of VCF Operations, which are hand-coded HTML. Dashboards give the customization and personalization the pages do not."
+    },
+    {
+     "heading": "Design method: who, what, how, when, why",
+     "text": "- Who: list every user and persona, and next to each, the information they find useful.\n- What: the activity, granular or high level. Some users want a KPI number, some a trend, some to interact and drill down. The complexity of the activity decides between a complex and a simple widget.\n- How: the workflow after viewing. If the next step is another application or visualization, place navigation to it.\n- When: how often (hourly, daily, weekly, monthly, quarterly); daily work or irregular monitoring.\n- Why: the outcome the user gets from it.\n- Plot the personas on a grid of frequency (not frequent to frequent) against granularity (high level to granular):\n  - executive: not frequent, high level. A granular dashboard that takes effort will not be used;\n  - manager: weekly or monthly, both granular and high level;\n  - administrator: daily; sometimes detailed, sometimes one number.\n![Grid: horizontal axis not frequent to frequent, vertical axis granular to high level; Executive top left (not frequent, high level); Manager bottom centre; Admin bottom right (frequent, granular)](images/dashboard-persona-frequency-granularity-grid-diagram.png)\n- The grid decides one dashboard or one per persona, what comes first, and how complex it can be for the time the stakeholder has."
+    },
+    {
+     "heading": "Layout",
+     "text": "- Divide the screen into visual sections; the dashboard reads more easily.\n- Keep the layout consistent across rows: four rows with the same layout read as four layers.\n- Try dark mode as well.\n- Summary and detail:\n  - summary at the top: the big picture;\n  - detail below: drill down into one object, such as the performance of one VM.\n- Design the detail section for quick context switching: move from one VM to the next and see its KPIs without changing screens or opening windows. Troubleshooting checks many objects in a row."
+    },
+    {
+     "heading": "Past vs present",
+     "text": "- The present value depends on when you look. At 08:00, the 08:00 value does not say what happened overnight.\n- The past has more than one point per object, so it is harder to show. A line chart shows the trend; one number, such as the maximum or the average, hides whether it is going up or down and how long the peak lasted. A line chart takes space.\n- With many objects or metrics, summarize. Show two numbers where one is an average, such as the average and the worst (`sp5-framework/observability/aggregation`)."
+    },
+    {
+     "heading": "Summary, list, detail",
+     "text": "- Large environments have many items (Kubernetes pods, cloud instances). Summarize, work on a subset, then pick the item.\n- Summary: the whole picture, not a subset.\n  - Number oriented, where the absolute value matters: a Scoreboard widget, colour coded. Drill down from it by the object that owns the metric.\n  - Not number oriented, where values matter relative to each other: a distribution chart, such as a bar or pie chart.\n- List: the View List widget, a table of all objects. Filter when there are many. A filter keeps the dashboard fast (tens of thousands of rows slow it) and directs attention to the big picture first (progressive disclosure).\n- Detail: one item, such as one Horizon session. With many metrics, a Scoreboard first (colour coded, drills down to the trend chart)."
+    },
+    {
+     "heading": "Interaction and navigation",
+     "text": "- Interaction links widgets within a dashboard. Navigation links dashboards. Keep both consistent so they stay simple.\n- Draw the information flow first in any drawing tool, such as PowerPoint.\n- Prefer symmetrical interaction: for example, 4 heat maps each driving one of 4 line charts. It looks complex on a screenshot and feels natural in use.\n- Progressive disclosure limits information overload and keeps the page fast. The browser session remembers the last selection."
+    },
+    {
+     "heading": "Misconceptions",
+     "text": "- \"One dashboard for every scenario\" → it ends up unused; one main question per dashboard.\n- \"The same dashboard for 500 and 50,000 VMs\" → size changes the design even for the same role and purpose.\n- \"Mix capacity and performance to save clicks\" → mixing pillars, or monitoring with troubleshooting, makes the dashboard fail the 5-second test.\n- \"A Top-N over a month\" → a month is about 8,766 points per metric; one day is enough for a Top-N.\n- \"Show the current value only\" → at 08:00 it says nothing about the night; show the trend.\n- \"Show the maximum to summarize the past\" → it hides the direction and duration; show a line chart, or the average with the worst.\n- \"List every object in a View List\" → filter first; it keeps the page fast and the focus on the big picture."
+    }
+   ]
+  },
+  "sp5-framework/outputs/dashboard-colour": {
+   "title": "Colour and thresholds in dashboards",
+   "sections": [
+    {
+     "heading": "Colour carries meaning",
+     "text": "- Colour is read faster than numbers when it has a meaning. Operations often only need good or bad before the raw value, and colour scales across hundreds of numbers in a large table.\n- Colour sets in the recommended dashboards:\n  - Green, yellow, orange, red: green is good and gets worse towards red. Performance and compliance.\n  - Dark grey, then green to red: capacity. Dark grey is wastage (unused), which is a bigger issue than over-utilization and can also hurt performance. In a performance dashboard, consider red for oversized, since oversizing hurts performance.\n  - Blue: neutral, where the value has no good or bad.\n  - Grey: system error, the data is missing because collection failed. Mostly in heat maps; grey, not white, because white is hard to read.\n- Provide another cue for users who cannot tell all colours apart, so they keep the function.\n- If a whole dashboard is green, there is no need to read the numbers. Example: a compliance dashboard."
+    },
+    {
+     "heading": "Colour boundaries",
+     "text": "- Use one consistent scale so it is easy to remember:\n  - yellow = 2x green;\n  - orange = 2x yellow;\n  - red = 2x orange, so red is 8x green.\n- The scale fails when the range is small. Example: a Horizon user has 1-4 desktops and rarely more, so the bounds are yellow 2, orange 3, red 4.\n- Colour thresholds per channel can differ; see `sp5-framework/outputs/system-engagement`. Limits of every scored metric: `ai-knowledge/catalog/thresholds-performance.yaml`, `thresholds-capacity.yaml` and `thresholds-risk.yaml`."
+    },
+    {
+     "heading": "Gradient",
+     "text": "- A gradient suits widgets where the relative comparison among many objects matters.\n- Example: a heat map of vSAN disk group utilization (Original Storage Architecture; on Express Storage Architecture, the storage pool of each host), to judge imbalance. With a plain gradient, small differences show as different colours and suggest rebalancing, which can move terabytes.\n- Two fixes:\n  - minor imbalance is expected; identical values would be strange. Colour only a significant imbalance;\n  - utilization turns red only at 75%.\n- After both fixes the heat map shows only what matters."
+    },
+    {
+     "heading": "Misconceptions",
+     "text": "- \"Different colours mean imbalance\" → a gradient colours any difference; minor imbalance is normal. Set the scale so only significant gaps show.\n- \"Low utilization is green\" → in capacity, low utilization is wastage (dark grey), and can point to a bottleneck elsewhere.\n- \"White for missing data\" → white is hard to read; grey means collection error.\n- \"Use the 2x scale everywhere\" → small ranges, such as desktops per user, need explicit bounds.\n- \"Colour alone is enough\" → give colour-blind users another cue."
+    }
+   ]
+  }
+ }
+}

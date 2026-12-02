@@ -20,30 +20,25 @@ export type Pattern = {
   fn: 'max' | 'min' | 'avg' | 'sum' | 'count';
   dim: 'depth' | 'breadth' | 'total';
   needsWhere: boolean;
-  isPct: boolean;
   reads: (metric: string, plural: string, thr: number) => string;
 };
 
 export const PATTERNS: Pattern[] = [
   {
-    id: 'worst', name: 'Worst in the population', fn: 'max', dim: 'depth', needsWhere: false, isPct: false,
+    id: 'worst', name: 'Worst in the population', fn: 'max', dim: 'depth', needsWhere: false,
     reads: (m, p) => `The single worst (highest) ${m} among all ${p} in the population. This is the depth of the problem: the worst VM, which Agent E2's KPI scores as the depth of a cluster.`,
   },
   {
-    id: 'average', name: 'Average across the population', fn: 'avg', dim: 'breadth', needsWhere: false, isPct: false,
+    id: 'average', name: 'Average across the population', fn: 'avg', dim: 'breadth', needsWhere: false,
     reads: (m, p) => `The average ${m} across all ${p}. Good for a total or a trend. For the breadth of a KPI the average reacts too late: Agent E2 reads the 90th percentile of the VMs instead.`,
   },
   {
-    id: 'sum', name: 'Sum across the population', fn: 'sum', dim: 'total', needsWhere: false, isPct: false,
+    id: 'sum', name: 'Sum across the population', fn: 'sum', dim: 'total', needsWhere: false,
     reads: (m, p) => `The total ${m} summed across all ${p}.`,
   },
   {
-    id: 'count', name: 'Count above a threshold', fn: 'count', dim: 'breadth', needsWhere: true, isPct: false,
+    id: 'count', name: 'Count above a threshold', fn: 'count', dim: 'breadth', needsWhere: true,
     reads: (m, p, t) => `How many ${p} have ${m} above ${t}. The where clause filters the population; specify the raw value (${t}, not ${t}% or a fraction).`,
-  },
-  {
-    id: 'pct', name: 'Percentage above a threshold', fn: 'count', dim: 'breadth', needsWhere: true, isPct: true,
-    reads: (m, p, t) => `The percentage of running ${p} whose ${m} is above ${t}. Breadth as a share of the population: count the offenders, divide by the running count, multiply by 100.`,
   },
 ];
 
@@ -80,7 +75,6 @@ export const HIER = ['Group', 'Cluster', 'ESXi Host', 'VM'];
 export function codeString(p: Pattern, obj: string, key: string, depth: number, thr: number): string {
   const where = p.needsWhere ? ', where=($value > ' + thr + ')' : '';
   const ref = '${adaptertype=VMWARE, objecttype=' + obj + ', metric=' + key + ', depth=' + depth + where + '}';
-  if (p.isPct) return 'count( ' + ref + ' )\n/ ${this, metric=summary|running_vms}\n* 100';
   return p.fn + '( ' + ref + ' )';
 }
 

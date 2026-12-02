@@ -117,7 +117,7 @@ function Ladder() {
   );
 }
 
-const SHORT: Record<string, string> = { worst: 'worst', average: 'average', sum: 'total', count: 'above N', pct: '% above N' };
+const SHORT: Record<string, string> = { worst: 'worst', average: 'average', sum: 'total', count: 'above N' };
 const MEASURES: { dim: Pattern['dim']; sub: string }[] = [
   { dim: 'depth', sub: 'the worst one' },
   { dim: 'breadth', sub: 'how widespread' },
@@ -294,9 +294,7 @@ export default function SuperMetric() {
               ) : (
                 <Note style={{ fontSize: '13.5px' }}>
                   This pattern reads every one of the {objDef.plural} in the population, so it carries no where clause. To filter by a threshold, switch to{' '}
-                  <button type="button" onClick={() => setPatternId('count')} className="h-ink" style={{ padding: 0, border: 0, background: 'none', fontFamily: MONO, fontSize: '12.5px', color: 'var(--accent)' }}>count()</button>
-                  {' '}or{' '}
-                  <button type="button" onClick={() => setPatternId('pct')} className="h-ink" style={{ padding: 0, border: 0, background: 'none', fontFamily: MONO, fontSize: '12.5px', color: 'var(--accent)' }}>% above N</button>.
+                  <button type="button" onClick={() => setPatternId('count')} className="h-ink" style={{ padding: 0, border: 0, background: 'none', fontFamily: MONO, fontSize: '12.5px', color: 'var(--accent)' }}>count()</button>.
                 </Note>
               )}
             </Step>
