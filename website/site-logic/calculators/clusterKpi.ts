@@ -1,4 +1,4 @@
-// Cluster KPI: the data and maths behind /tools/cluster-kpi. Kept apart from the layout
+// Cluster KPI: the data and maths the health check scores clusters with. Kept apart from the layout
 // (user-interface/tools) and free of React, so the maths can be reused (an MCP tool, a test) without
 // dragging the UI along.
 //

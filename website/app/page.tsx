@@ -61,7 +61,7 @@ const productLd = {
       operatingSystem: 'Web',
       url: `${SITE}/`,
       description:
-        'Isvara is a private cloud operations field guide and AI co-pilot (iO) for VMware Cloud Foundation, vSphere, ESXi and vSAN: service-level indicators and thresholds, the four-band operations score, capacity planning, cost modelling, dashboards, alerts, reports and performance metrics.',
+        'Isvara is a private cloud operations field guide and AI co-pilot (iO) for VMware Cloud Foundation, vSphere, ESXi and vSAN: service-level indicators and thresholds, capacity planning, dashboards, alerts, reports and performance metrics.',
       disambiguatingDescription:
         'Isvara here is the private-cloud operations product and reading site for VMware Cloud Foundation and vSphere, not the Sanskrit term Ishvara / Isvara.',
       isPartOf: { '@id': `${SITE}/#website` },
@@ -75,9 +75,8 @@ const productLd = {
       },
       featureList: [
         'Grounded AI co-pilot (iO) with cited answers',
-        'Four-band operations score for measured signals',
         'Capacity planning calculator',
-        'Cost and price / cloud-repatriation calculator',
+        'Failover capacity, super metric and dashboard blueprint tools',
         'Full private-cloud field guide (Concepts, Consumption, Counters, Miscellaneous)',
       ],
     },
