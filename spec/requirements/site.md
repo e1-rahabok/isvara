@@ -92,12 +92,12 @@ Source: SCOPE-9; answer to Q-WS-52 (the MCP endpoint, in the before and after); 
 - Given the MCP server at `/api/mcp`
 - When a client lists its tools and resources
 - Then the tools, resources and prompts are the ones of [mcp.md](mcp.md): the read tools for the Book, its notes, figures, courses, the site map and Agent E2's terms; `ask_isvara` and `get_answer`, through Ask's path, guard and limits ([R-ASK-006](ask.md#r-ask-006-the-injection-guard-sits-before-agent-e2), R-MCP-007); `health_check`; the resources and the two prompts of its table
-- And `ops_score` went in M6 (R-TOOL-001); `fleet_view` is not offered while the Fleet Console is hidden (R-TOOL-007)
+- And `ops_score` stays in release 1.0 and goes after it (R-TOOL-001); `fleet_view` is not offered while the Fleet Console is hidden (R-TOOL-007)
 - And a client that calls `ops_score` or `fleet_view` once it is removed or hidden gets an answer that names the tool as removed and points to `ask_isvara` (CAP-02)
 
 Test scenarios:
 - T-SITE-006a (anywhere, automated by `npm run mcp:smoke`, extended as R-MCP-012 says): the tool list is exactly the list of mcp.md; the resources are the ones of that table, among them the Book's outline and the catalog of the export; `ask_isvara` reaches a stub Agent E2 through the guard.
-- T-SITE-006b (anywhere, automated by `npm run mcp:smoke`, extended, to write): the resource list holds `isvara://index` and `isvara://thresholds`; a call to `ops_score`, after M6, returns an answer that holds the word "removed" and names `ask_isvara`.
+- T-SITE-006b (anywhere, automated by `npm run mcp:smoke`, extended, to write): the resource list holds `isvara://index` and `isvara://thresholds`; a call to `fleet_view`, while the Fleet Console is hidden, returns an answer that holds the word "removed" and names `ask_isvara`.
 
 ### R-SITE-007 The new site replaces the old one in one switch
 
