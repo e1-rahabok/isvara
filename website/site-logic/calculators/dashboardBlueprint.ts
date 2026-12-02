@@ -28,7 +28,7 @@ export const PERSONAS: Persona[] = [
   {
     id: 'leadership',
     name: 'IT Leadership',
-    sub: 'summary and the big picture, not details',
+    sub: 'summary and the big picture, with no details',
     href: '/read/part-2/role-based-contents#it-leadership-team',
     dashboards: [
       {
@@ -49,7 +49,7 @@ export const PERSONAS: Persona[] = [
       },
     ],
     rules: [
-      'Summary and the big picture, not details; data averaged so a 5-minute spike does not show',
+      'Summary and the big picture, with no details; data averaged so a 5-minute spike does not show',
       'Business terms, not IT jargon; round numbers; the 5-second test',
       'Middle management: daily one-screen mobile summary. Senior leadership: weekly mobile, monthly 4 pages, and a wall screen with no interaction',
       'A self-service portal for them should not require a password',
@@ -71,7 +71,7 @@ export const PERSONAS: Persona[] = [
   {
     id: 'noc',
     name: 'Level 1 / NOC',
-    sub: 'the live wall: action, not information',
+    sub: 'the live wall: it shows what to act on',
     href: '/read/part-2/role-based-contents#level-1-team',
     dashboards: [
       {
@@ -88,7 +88,7 @@ export const PERSONAS: Persona[] = [
         answers: 'Who is misusing the shared infrastructure?',
         points: [
           'Four heat maps: CPU, disk IOPS, disk throughput and network. The villain is the largest box; the victim is the red box',
-          'Memory and disk space deliberately excluded (capacity problems, not performance)',
+          'Memory and disk space deliberately excluded (they show capacity problems, and performance problems show elsewhere)',
         ],
         href: '/read/part-2/role-based-contents#live-heavy-hitter-vms',
       },
@@ -103,10 +103,10 @@ export const PERSONAS: Persona[] = [
       },
     ],
     rules: [
-      'Think of TV, not monitor: zero interaction, auto-refresh about every minute, auto-rotate',
-      'Large fonts (design for 14 inches, not 24); numbers ideally in % where 0 is bad and 100 perfect',
+      'Think of a TV and not a monitor: zero interaction, auto-refresh about every minute, auto-rotate',
+      'Large fonts (design for a 14-inch screen); numbers ideally in % where 0 is bad and 100 perfect',
       'All green by default: if the wall is red most of the time, viewers ignore it',
-      'Action, not information: the NOC screen is not your to-do list; park planned downtime in a "planned down time" group so the wall is not red for hours',
+      'The wall shows what to act on: the NOC screen is not your to-do list; park planned downtime in a "planned down time" group so the wall is not red for hours',
     ],
     wire: [
       [{ label: 'Changes scoreboard', kind: 'score' }],

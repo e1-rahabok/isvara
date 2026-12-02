@@ -29,7 +29,7 @@ export const SIGNALS: Signal[] = [
   { id: 'ramWorst', label: 'RAM contention · worst VM', dim: 'depth', hint: 'the worst memory latency any VM sees' },
   { id: 'ramAvg', label: 'RAM contention · cluster average', dim: 'breadth', hint: 'memory pressure across the population' },
   { id: 'reclaim', label: 'Ballooned / swapped / zipped', dim: 'secondary', hint: 'sticky reclamation signals; balloon gets 4x the threshold of swap+zip' },
-  { id: 'dropped', label: 'Dropped packets · worst ESXi', dim: 'depth', hint: 'host-level, not per-VM; green is deliberately not zero' },
+  { id: 'dropped', label: 'Dropped packets · worst ESXi', dim: 'depth', hint: 'read for the host as a whole, with no per-VM reading; green is deliberately not zero' },
   { id: 'vmotion', label: 'VMs being vMotioned (%)', dim: 'leading', hint: 'the cluster shuffling VMs to cope is a leading indicator' },
 ];
 
@@ -57,7 +57,7 @@ export const PRESETS: Preset[] = [
   },
   {
     name: 'The book’s example',
-    note: '1 perfect red among 8 perfect green scores 50, not 89',
+    note: '1 perfect red among 8 perfect green scores 50, where an average would give 89',
     values: { readyWorst: 0, readyAvg: 100, costopWorst: 100, costopAvg: 100, ramWorst: 100, ramAvg: 100, reclaim: 100, dropped: 100, vmotion: 100 },
     err: 100,
   },

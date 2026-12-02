@@ -202,7 +202,7 @@ export default function Maturity() {
     >
       <SectionHead kicker="Fifteen questions" title="Five areas, three questions each.">
         <Note>
-          Answer for how you run the platform today, not how you plan to. Each answer scores 0 to 3: an area scores the mean of its answers, and the overall is the mean of the five areas, so an area left blank counts as zero.
+          Answer for how you run the platform today. Leave out how you plan to run it. Each answer scores 0 to 3: an area scores the mean of its answers, and the overall is the mean of the five areas, so an area left blank counts as zero.
         </Note>
       </SectionHead>
 

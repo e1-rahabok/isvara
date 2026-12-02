@@ -116,7 +116,7 @@ export function slaReportHtml(org: string, tiers: Tier[], slis: typeof DEFAULT_S
     `<h1>${esc(org || 'Private Cloud')} &middot; IaaS Service Level Agreement</h1>` +
     `<h2>1 &middot; Service classes</h2>` +
     `<table><thead><tr><th>Class</th><th>Price</th><th>CPU</th><th>Availability</th><th>Performance</th></tr></thead><tbody>${classRows}</tbody></table>` +
-    `<p>All classes are measured against the same service-level indicators below. The classes differ in price, overcommit and the percentage of time promised, not in the threshold itself.</p>` +
+    `<p>All classes are measured against the same service-level indicators below. The classes differ in price, overcommit and the percentage of time promised. The threshold is the same for every class.</p>` +
     `<h2>2 &middot; Performance SLA (slow time)</h2>` +
     `<p>Each VM is scored every 5 minutes against ${sliList}, measured at VM level as 300-second averages. The monthly Performance SLA is the percentage of intervals that pass, per VM. Crossing any one indicator fails the interval; failures are binary.</p>` +
     `<h2>3 &middot; Availability SLA (downtime)</h2>` +

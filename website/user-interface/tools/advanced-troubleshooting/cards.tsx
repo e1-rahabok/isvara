@@ -151,7 +151,7 @@ export const CARDS: Record<Exclude<NodeId, 'premise'>, CardDef> = {
   alerts: {
     kicker: 'Operating model → Alerts', kickerColor: INK.accent, border: 'rgba(var(--at-accent-rgb, 53,227,161),.24)',
     title: 'Alerts', titleSize: 58,
-    lede: 'The backstop, not the front line.',
+    lede: 'The backstop at the end of the line.',
     footer: chips(['NOC: now', 'Daily check: 2×', 'Business app: 4×', { t: 'Alerts: negative', c: redChip }]),
   },
 };

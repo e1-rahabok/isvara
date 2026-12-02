@@ -27,7 +27,7 @@ export const DIMENSIONS: Dimension[] = [
     questions: [
       { id: 'p1', text: 'We have written SLAs per class of service, with financial remedy, that tenants can hold us to', href: '/read/part-1/service-level-agreement#service-level-agreement' },
       { id: 'p2', text: 'Performance thresholds are defined per VM (the four indicators), one shared benchmark across classes', href: '/read/exec-summary/service-level-agreements#performance-sla' },
-      { id: 'p3', text: 'Classes of service differ by price, overcommit and nines, not by threshold', href: '/read/part-1/service-level-agreement#class-of-service' },
+      { id: 'p3', text: 'Classes of service differ by price, overcommit and nines; the threshold is the same for all', href: '/read/part-1/service-level-agreement#class-of-service' },
     ],
   },
   {
@@ -37,7 +37,7 @@ export const DIMENSIONS: Dimension[] = [
     href: '/read/part-1/sp5-framework-people#sp5-framework-people',
     questions: [
       { id: 'pe1', text: 'Level 1 (NOC) and Level 2 (platform specialists) are distinct roles with distinct duties', href: '/read/part-1/sp5-framework-people#sp5-framework-people' },
-      { id: 'pe2', text: 'Level 2 works to prevent alerts, not just respond: insight over alerts', href: '/read/part-2/proactive-operations#proactive-operations' },
+      { id: 'pe2', text: 'Level 2 works to prevent alerts as well as respond to them: insight over alerts', href: '/read/part-2/proactive-operations#proactive-operations' },
       { id: 'pe3', text: 'An operations manager owns the SLA conversation with tenants', href: '/read/part-1/sp5-framework-people#sp5-framework-people' },
     ],
   },
@@ -48,8 +48,8 @@ export const DIMENSIONS: Dimension[] = [
     href: '/read/part-1/your-private-cloud#maturity-model',
     questions: [
       { id: 'pr1', text: 'A daily health check runs every morning with the goal of preventing the day’s alerts', href: '/read/part-2/proactive-operations#proactive-operations' },
-      { id: 'pr2', text: 'Alerts are guard rails, not the starting point of operations; they are rapid, real and rare', href: '/read/part-2/proactive-operations#alert' },
-      { id: 'pr3', text: 'Operations are driven by measured SLIs, not by user complaints', href: '/read/part-1/your-private-cloud#complaint-based-operations' },
+      { id: 'pr2', text: 'Alerts are guard rails; operations start elsewhere, and alerts are rapid, real and rare', href: '/read/part-2/proactive-operations#alert' },
+      { id: 'pr3', text: 'Operations are driven by measured SLIs, and user complaints do not drive them', href: '/read/part-1/your-private-cloud#complaint-based-operations' },
     ],
   },
   {
@@ -58,9 +58,9 @@ export const DIMENSIONS: Dimension[] = [
     blurb: 'How mature is each pillar: availability, performance, capacity, compliance, cost?',
     href: '/read/part-1/sp5-framework-pillars#sp5-framework-pillars',
     questions: [
-      { id: 'pi1', text: 'Performance is quantified as a KPI (0-100), tracked at 20-second granularity, not argued anecdotally', href: '/read/exec-summary/operations-management#key-performance-indicators' },
+      { id: 'pi1', text: 'Performance is quantified as a KPI (0-100), tracked at 20-second granularity and never argued from anecdote', href: '/read/exec-summary/operations-management#key-performance-indicators' },
       { id: 'pi2', text: 'Availability is measured per VM (operational vs actual), with exclusions agreed in writing', href: '/read/part-1/service-level-agreement#the-4-slas-of-iaas' },
-      { id: 'pi3', text: 'Capacity decisions use measured demand and time remaining, not gut feel', href: '/read/part-2/capacity#capacity' },
+      { id: 'pi3', text: 'Capacity decisions use measured demand and time remaining, with no gut feel', href: '/read/part-2/capacity#capacity' },
     ],
   },
   {
@@ -69,9 +69,9 @@ export const DIMENSIONS: Dimension[] = [
     blurb: 'The technology under the workloads, and the tools the team operates with.',
     href: '/read/part-1/your-private-cloud#maturity-model',
     questions: [
-      { id: 'pl1', text: 'VCF Operations dashboards are purpose-built per persona (NOC, platform, leadership), not generic', href: '/read/part-2/role-based-contents#role-based-contents' },
+      { id: 'pl1', text: 'VCF Operations dashboards are purpose-built per persona (NOC, platform, leadership) and none is generic', href: '/read/part-2/role-based-contents#role-based-contents' },
       { id: 'pl2', text: 'The 20-second peak metrics are in use, so short bursts are not missed', href: '/read/part-3/consumer-objects#performance-guest-os--vm' },
-      { id: 'pl3', text: 'KPIs and SLIs are implemented as super metrics, computed by the platform, not by hand', href: '/read/part-4/part-4' },
+      { id: 'pl3', text: 'KPIs and SLIs are implemented as super metrics, computed by the platform without hand calculation', href: '/read/part-4/part-4' },
     ],
   },
 ];

@@ -77,7 +77,7 @@ export function Assess() {
       {S.step === 2 && (
         <>
           <h1 style={{ margin: 'clamp(32px,4vw,56px) 0 0', fontSize: 'clamp(38px,5vw,64px)', fontWeight: '500', letterSpacing: '-.04em', lineHeight: '1' }}>Five questions.</h1>
-          <p style={{ margin: '18px 0 0', maxWidth: '640px', fontSize: 'clamp(16px,1.4vw,18px)', lineHeight: '1.6', color: 'var(--mute)', textWrap: 'pretty' }}>Answer for how you run the platform today, not how you plan to.</p>
+          <p style={{ margin: '18px 0 0', maxWidth: '640px', fontSize: 'clamp(16px,1.4vw,18px)', lineHeight: '1.6', color: 'var(--mute)', textWrap: 'pretty' }}>Answer for how you run the platform today. Leave out how you plan to run it.</p>
           <div style={{ display: 'flex', flexDirection: 'column', marginTop: '32px', borderTop: '1px solid rgba(var(--line-rgb),.14)' }}>
             {AREAS.map((a, i) => (
               <div key={a.key} style={{ display: 'flex', flexWrap: 'wrap', gap: '16px 32px', alignItems: 'center', padding: '22px 0', borderBottom: '1px solid rgba(var(--line-rgb),.1)' }}>

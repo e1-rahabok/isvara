@@ -253,7 +253,7 @@ function Doc({ name, onTiers, slis, compliance }: { name: string; onTiers: Tier[
           rows={onTiers.map((t) => ({ key: t.id, cells: [t.name, `${t.price.toFixed(2)}x`, t.cpuOc, `${t.avail}%`, `${t.perf}%`] }))}
         />
       ) : none}
-      <p style={p}>All classes are measured against the same service-level indicators below. The classes differ in price, overcommit and the percentage of time promised, not in the threshold itself.</p>
+      <p style={p}>All classes are measured against the same service-level indicators below. The classes differ in price, overcommit and the percentage of time promised. The threshold is the same for every class.</p>
 
       <DocHead n={2}>Performance SLA (slow time)</DocHead>
       <p style={p}>Each VM is scored every 5 minutes against four service-level indicators, measured at VM level as 300-second averages:</p>

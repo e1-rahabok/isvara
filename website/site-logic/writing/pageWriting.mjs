@@ -60,18 +60,23 @@ const HIDDEN = new Set(['script', 'style', 'template', 'noscript'])
 function textOf(html, { block = true } = {}) {
   let out = ''
   let hidden = null
+  // The Book's own text shown inside another page is marked data-book-text: it is the author's text and is not read (CONSTRAINT-11).
+  let book = null
   let i = 0
   while (i < html.length) {
     const lt = html.indexOf('<', i)
-    if (lt === -1) { if (!hidden) out += html.slice(i); break }
-    if (!hidden) out += html.slice(i, lt)
+    if (lt === -1) { if (!hidden && !book) out += html.slice(i); break }
+    if (!hidden && !book) out += html.slice(i, lt)
     if (html.startsWith('<!--', lt)) { const end = html.indexOf('-->', lt + 4); i = end === -1 ? html.length : end + 3; continue }
     const gt = html.indexOf('>', lt)
     if (gt === -1) break
     const m = /^<(\/?)([a-z][a-z0-9-]*)/i.exec(html.slice(lt, gt + 1))
-    if (m) {
+    if (m && book) {
+      if (m[2].toLowerCase() === book.name) { if (m[1]) { if (--book.depth === 0) book = null } else if (!/\/>$/.test(html.slice(lt, gt + 1))) book.depth++ }
+    } else if (m) {
       const name = m[2].toLowerCase()
-      if (hidden) { if (m[1] && name === hidden) hidden = null }
+      if (!m[1] && !hidden && /\sdata-book-text(?=[\s=>/])/.test(html.slice(lt, gt + 1))) book = { name, depth: 1 }
+      else if (hidden) { if (m[1] && name === hidden) hidden = null }
       else if (!m[1] && HIDDEN.has(name)) hidden = name
       else if (block && BLOCKS.has(name)) out += '\n'
     }

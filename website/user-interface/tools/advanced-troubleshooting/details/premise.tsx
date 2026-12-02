@@ -21,7 +21,7 @@ export default function PremiseDetail() {
             Capacity Shortfall
           </div>
           <P style={{ lineHeight: 1.4, marginTop: 10 }}>
-            Prevented by policy and automatic closure, not diagnosed.
+            Prevented by policy and automatic closure, so nobody diagnoses it.
           </P>
         </div>
       </div>

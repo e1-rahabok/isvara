@@ -47,6 +47,8 @@ for (const [name, body] of plain) {
   const found = checkHtml(page(body), lists)
   expect(found.length === 0, `the page "${name}" must pass, got ${JSON.stringify(found)}`)
 }
+expect(checkHtml(page('<div data-book-text=""><div><p>It is a tool, not a method; we leverage it.</p></div><p>Still the Book.</p></div>'), lists).length === 0, 'the Book text of another page is not read, even with a div inside it')
+expect(checkHtml(page('<div data-book-text=""><p>The Book.</p></div><p>We leverage the data.</p>'), lists).length === 1, 'text after the Book text is read')
 expect(checkSvg('<svg><text>Articles written by AI from Agent E2.</text></svg>', lists).length > 0, 'a drawing with the line "Articles written by AI from Agent E2" must fail')
 expect(checkSvg('<svg><text>the scenario 7 reads C1</text><text>Opens in M3.5</text></svg>', lists).length >= 2, 'a drawing with an internal ID must fail')
 
