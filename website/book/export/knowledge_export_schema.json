@@ -141,6 +141,7 @@
         "id": {"type": "string", "pattern": "^L4-"},
         "text": {"type": "string", "minLength": 1},
         "knowledge": {"type": "array", "items": {"$ref": "#/$defs/questionKnowledge"}},
+        "main_knowledge": {"type": "string", "minLength": 1},
         "cites_no_file": {"type": "boolean"},
         "attachments": {"type": "integer"},
         "options": {"type": "integer"},
