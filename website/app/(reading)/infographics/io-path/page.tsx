@@ -57,7 +57,7 @@ export default function Page() {
         <h2>Words on this page</h2>
         <ul>
           {TERMS.map(([t, d]: string[]) => (
-            <li key={t}><strong>{t}</strong>: {d}.</li>
+            <li key={t}><strong>{t}</strong>{d.includes('; ') ? ` (${d.split('; ')[0]}): ${d.split('; ').slice(1).join('; ')}` : `: ${d}`}.</li>
           ))}
         </ul>
         <h2>In the Book</h2>
