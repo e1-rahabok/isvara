@@ -2,7 +2,7 @@
 
 ## Slices
 
-Build in thin slices. A slice goes end to end through every part it touches but covers only a narrow case, for example one cluster and one score, rather than all of them. After each slice the whole system still works and every check passes.
+Build in thin slices. A slice goes end to end through every part it touches but covers only a narrow case, for example one cluster and one score. After each slice the whole system still works and every check passes.
 
 Order the slices by how much is unknown, and start with the most. In this project, connecting the web app to the live lab held the most unknowns: the API had never been called against a live instance, the metric keys had never been read for real, and nobody knew whether the web app's server could reach the lab at all. Whatever that slice teaches changes the later ones. Extending the same pattern to more scores has few unknowns, so it comes after.
 
@@ -12,7 +12,7 @@ Finishing one repository before starting the next sounds tidy, but it pushes eve
 
 ## Sessions
 
-Work in one long session per slice, rather than many small ones. Each session follows the same shape:
+Give each slice one long session, with no splitting into many small ones. Each session follows the same shape:
 
 1. The agent reads the map, the contracts, the roadmap and the requirements, and the working rules of each repository the slice touches.
 2. It names the milestone and the requirement IDs it is working on. If the request belongs to none, it says so before starting.
@@ -23,7 +23,7 @@ Work in one long session per slice, rather than many small ones. Each session fo
 7. It adds the session's lessons to the case log and to the chapter of the method each belongs to. In this project the agent forgot this until the author asked, so it is now a written rule.
 8. When work remains, it writes a prompt the person can paste into the next session: the files to read, the scope already settled, the tasks, and how to report.
 
-Before asking the person to review a milestone, the agent checks that every other item of it is done. In this project the agent once asked for the review of M2 while four items of M1 were open, any of which could still change M2.
+Before asking the person to review a milestone, the agent checks that every other item of it is done. In this project the agent once asked for the review of the second milestone while four items of the first were open, any of which could still change the second.
 
 ## Order of work
 
@@ -46,7 +46,7 @@ A milestone has four states, written at the end of its heading in the roadmap: n
 
 The roadmap is also the ledger: each pull request that merges is named in it, by repository and number, on the line of the work it did. Two rules keep it complete.
 
-- **A pull request names its line.** Its description holds one line, `Roadmap: M3, <the start of a work line>` or `Roadmap: none, <a reason>`. A check fails the pull request when the line is missing or names a line that does not exist, so a build cannot start before its line is written.
+- **A pull request names its line.** Its description holds one line, `Roadmap: M3, <the start of a work line>`, where M3 is the third milestone, or `Roadmap: none, <a reason>`. A check fails the pull request when the line is missing or names a line that does not exist, so a build cannot start before its line is written.
 - **A daily check reads the merges.** Every pull request merged more than 24 hours ago is named in the roadmap or carries `Roadmap: none` with its reason.
 - **A tick needs proof.** A line is ticked only with a link to QA's report, or with the words that it changes the specification alone. A line ticked while its own pull request listed a test as not run is the failure this stops.
 - **Why:** the rule "the architect updates the roadmap after each merge" has no trigger in a project that runs one thread for each step, so it failed, and the author found nine unrecorded merges from a drawing. A rule the agent must remember is a check waiting to be written.

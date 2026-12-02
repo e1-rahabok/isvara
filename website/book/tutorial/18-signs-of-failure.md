@@ -7,14 +7,14 @@ The method slips back into prompt and fix without anyone deciding it should. Eac
 - **Sign:** the session you talk to replies to a suggestion by changing files in the same turn.
 - **Question:** "What is strong and weak in my idea, and what do you recommend?"
 - **Prevention:** the rule that a suggestion gets strengths, weaknesses, gaps and a recommendation before any file changes, and three roles in separate sessions, so the one you talk to, the architect, has no code to change ([chapter 13](13-working-with-the-agent.md), section Setting up the agent).
-- **Example:** asked to move a milestone earlier, the agent renumbered every later milestone in five repositories; a half number, M3.5, kept every existing name.
+- **Example:** asked to move a milestone earlier, the agent renumbered every later milestone in five repositories; a half number between the two kept every existing name.
 
 ## Fixing the sentence instead of the specification
 
 - **Sign:** after a correction, the same wrong fact turns up in another file.
 - **Question:** "Why did the specification miss this, and what does it say now?"
 - **Prevention:** the architect changes the specification first, then the implementer searches for the fact it states, in any wording ([chapter 13](13-working-with-the-agent.md), section The architect, then the implementer).
-- **Example:** a corrected sentence about where the books are kept left three other sentences that said the same thing in other words.
+- **Example:** a corrected sentence about where the books are kept left three other sentences that said the same thing in different words.
 
 ## Asking the person to decide the design
 
@@ -47,7 +47,7 @@ The method slips back into prompt and fix without anyone deciding it should. Eac
 ## Replies the person cannot read
 
 - **Sign:** replies full of IDs, abbreviations, file paths and tool names.
-- **Question:** "What does this mean for me, in plain words?"
+- **Question:** "What does this mean for me? Explain it for someone who has not seen the files."
 - **Prevention:** the rule to write for the person's background, as the brief's users section states it, and to name each thing by what it does ([chapter 13](13-working-with-the-agent.md)).
 
 ## A roadmap that lags the work

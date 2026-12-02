@@ -18,7 +18,7 @@ In this project the workspace's design is [spec/design/system.md](../spec/design
 
 ## A design choice, written out
 
-A choice is worth writing down when a reasonable person could have chosen otherwise. Each one has the same fields, and an ID such as DESIGN-3 so that a test or a requirement can cite it:
+A choice is worth writing down when a reasonable person could have chosen otherwise. Each one has the same fields, and an ID made of the word design and a number, so that a test or a requirement can cite it:
 
 - **Context:** the problem, and the constraints that bear on it.
 - **Options:** the realistic ones, including the one a newcomer would try first.
@@ -36,7 +36,7 @@ Agent E2 chose how its model gets its facts, and the choice reads well in this f
 - **Consequences:** an answer is only as good as the files retrieval finds, so every change to the structure needs a before and after number from the retrieval check.
 - **Serves:** accurate before complete; the customer's data stays on site; every answer cites its source.
 
-The workspace's [system design](../spec/design/system.md) writes the same fields in a shorter form: a title and the choice, then Why, Rejected and Serves. DESIGN-17, "Missing data never shown as a value", says that the adapter "publishes no value built from a partial read" and that PCM shows "No data" for a stale value. Why: "a partial read gives values that look normal, which is a correctness bug, and a blank is honest". Rejected: state codes in release 1.0, and a 15-minute wait before a value counts as stale, since "the author asked for no wait". Serves: PRINCIPLE-2 (accurate before complete), SCOPE-5 (PCM's live demo) and four requirements. The context is in the IDs it serves, and the consequences are in the requirements that cite it.
+The workspace's [system design](../spec/design/system.md) writes the same fields in a shorter form: a title and the choice, then Why, Rejected and Serves. The design choice "Missing data never shown as a value" says that the adapter "publishes no value built from a partial read" and that PCM shows "No data" for a stale value. Why: "a partial read gives values that look normal, which is a correctness bug, and a blank is honest". Rejected: state codes in release 1.0, and a 15-minute wait before a value counts as stale, since "the author asked for no wait". Serves: the principle "accurate before complete", the scope line on PCM's live demo and four requirements. The context is in the items it serves, and the consequences are in the requirements that cite it.
 
 ## Same problem, other constraints
 
@@ -55,10 +55,10 @@ Start with a short threat model: what is worth protecting, who might attack it, 
 - **Least privilege.** PCM's users never log in to vCenter through PCM; only PCM's service accounts reach the source systems, and the role a person has decides what they see and do ([pcm-core.md](https://github.com/e1-rahabok/private-cloud-manager/blob/main/pcm/core/design-notes/pcm-core.md), section 3.10). The adapter's tools read and validate with a read-only account, and only installing uses the admin account.
 - **No hidden access.** Agent E2 reads and acts only through PCM's API, with the permissions of the person it acts for, so every action can name a person (section 3.12).
 - **Data leaves only by rule.** When Agent E2 searches the web for current facts, its query drops words that look like the customer's system names, so the names of VMs, hosts and datastores stay on site. It refuses private and local network addresses, so a crafted link cannot reach the customer's internal systems, and it treats every fetched page as untrusted text.
-- **Instructions hidden in a question.** isvara.io will check each visitor's question with one small model call before Agent E2 sees it, and a flagged question gets a fixed reply (DESIGN-10).
-- **Secrets.** The agent never sees a password. On the author's laptop, credentials are encrypted files that only the author's Windows account can open; on the lab's virtual machine they sit in a file that only root and the `pcm` group can read (DESIGN-9).
-- **A public baseline.** A threat model built feature by feature covers only the threats each feature raised. Check the whole design against a published list as well: OWASP ASVS for the application, the OWASP Top 10 and its list for LLM applications, and the twelve-factor rule on configuration. Map each item to the choice that meets it, and reread the map at every milestone review (DESIGN-24, section Security baseline of the [system design](../spec/design/system.md)).
-- **The supply chain.** Most of a web site's code is its dependencies. Dependabot keeps them current, CI fails on a high or critical advisory, and actions from outside GitHub are pinned by commit (DESIGN-25).
+- **Instructions hidden in a question.** isvara.io will check each visitor's question with one small model call before Agent E2 sees it, and a flagged question gets a fixed reply.
+- **Secrets.** The agent never sees a password. On the author's laptop, credentials are encrypted files that only the author's Windows account can open; on the lab's virtual machine they sit in a file that only root and the `pcm` group can read.
+- **A public baseline.** A threat model built feature by feature covers only the threats each feature raised. Check the whole design against a published list as well: OWASP ASVS for the application, the OWASP Top 10 and its list for LLM applications, and the twelve-factor rule on configuration. Map each item to the choice that meets it, and reread the map at every milestone review (section Security baseline of the [system design](../spec/design/system.md)).
+- **The supply chain.** Most of a web site's code is its dependencies. Dependabot keeps them current, CI fails on a high or critical advisory, and actions from outside GitHub are pinned by commit.
 
 ### Scalability
 
@@ -72,18 +72,18 @@ Agent E2 makes the same move for its automated health check: tens of millions of
 
 ### Performance
 
-The target comes from the requirement, and the requirement from the person's knowledge of the users. Agent E2 puts accuracy before speed, so an answer may take minutes. The design follows: no streaming of a half-finished answer; the caller starts a job, reads its state every 10 seconds, and counts the elapsed time up in the browser between reads, so the screen moves every second without a call. The 10 seconds came from the author's input that a VMware administrator "does not mind 10 seconds waiting" (DESIGN-14, ASSUMPTION-2).
+The target comes from the requirement, and the requirement from the person's knowledge of the users. Agent E2 puts accuracy before speed, so an answer may take minutes. The design follows: no streaming of a half-finished answer; the caller starts a job, reads its state every 10 seconds, and counts the elapsed time up in the browser between reads, so the screen moves every second without a call. The 10 seconds came from the author's input that a VMware administrator "does not mind 10 seconds waiting".
 
 ### Reliability
 
 - **Every number carries its age.** Each value in PCM's API carries its source, its time and the version of its definition, and a value older than two collection cycles shows grey. The design note gives the reason in one line: "The most dangerous screen is green because it is blind" (section 3.5).
-- **No value from a partial read.** When one batch of objects fails to read, the adapter publishes nothing for the rows built from it, since a worst-VM value computed from half the VMs looks normal and is wrong (DESIGN-17).
+- **No value from a partial read.** When one batch of objects fails to read, the adapter publishes nothing for the rows built from it, since a worst-VM value computed from half the VMs looks normal and is wrong.
 - **A circuit breaker per source.** After repeated failures PCM stops calling one VCF Operations instance for a while and marks its data stale, so one slow region does not slow every screen (section 3.9).
 - **PCM watches itself.** Once the operations centre runs on PCM, an outage of PCM must never look like a quiet night, so its own health is on its wall (section 3.11).
 
 ### Maintainability
 
-- **One number, one definition, one place.** Every KPI and threshold is defined once, and every other copy is generated from it or checked against it (section 1; DESIGN-2 in the workspace). The contract check of [chapter 11](11-checks.md) is this principle in code.
+- **One number, one definition, one place.** Every KPI and threshold is defined once, and every other copy is generated from it or checked against it (section 1; the workspace's design records it). The contract check of [chapter 11](11-checks.md) is this principle in code.
 - **The specification is the source.** AI generates the code from the specification, and people maintain the specification, so a change starts in the specification.
 - **Plain technology for the prototype.** PCM's prototype uses Python's standard library, plain HTML and JavaScript, with no framework and no build step. The choice covers the prototype only; the product's technology waits for the facts, as the next section shows.
 
@@ -93,7 +93,7 @@ PCM's prototype serves synthetic data, ACME Corp, a made-up global bank, through
 
 ### Cost
 
-Model spending has a monthly limit ([chapter 6](06-constraints-assumptions-risks-dependencies.md)). The design spends model calls only where judgement is needed: code does the scoring, the counting and the parsing of CSV files, and the model explains. A daily ceiling on model calls and question limits per address keep the month inside the budget (DESIGN-20).
+Model spending has a monthly limit ([chapter 6](06-constraints-assumptions-risks-dependencies.md)). The design spends model calls only where judgement is needed: code does the scoring, the counting and the parsing of CSV files, and the model explains. A daily ceiling on model calls and question limits per address keep the month inside the budget.
 
 ## The visitor's view
 

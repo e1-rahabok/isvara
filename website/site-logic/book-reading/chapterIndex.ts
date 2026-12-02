@@ -25,13 +25,11 @@ export type Page = {
 export const chapters = index as Chapter[];
 const pages = bookPages as Record<string, Page[]>;
 
-// A compact list the model is told to cite from, so citations resolve to real deep-links. Capped at
-// h1-h3: the index also carries h4 (for the on-page outline), but offering ~400 extra fine-grained
-// targets to the model would bloat the prompt and dilute citation quality. Memoised — it is a pure
-// function of the compiled-in JSON, so it is built once per server instance rather than per request.
-let promptList: string | null = null;
-export function chapterListForPrompt(): string {
-  return (promptList ??= chapters
+// A compact list of the cite-able sections (h1 to h3), each with its deep link: the MCP resource isvara://index. Memoised, since it is a
+// pure function of the compiled-in JSON.
+let listed: string | null = null;
+export function chapterList(): string {
+  return (listed ??= chapters
     .filter((c) => c.level <= 3)
     .map((c) => `- ${c.bookTitle} :: ${c.title}  ->  ${c.href}`)
     .join('\n'));

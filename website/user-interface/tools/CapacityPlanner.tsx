@@ -8,7 +8,7 @@ import {
 } from '@/site-logic/calculators/capacityPlanner';
 import Link from 'next/link';
 import { MONO } from '../frame/ui';
-import { Actions, AskIoButton, Cites, CopyButton, PdfButton, Columns, Instrument, Kicker, Note, NumberRow, OutRow, Panel, Stack, StatGrid, TONE, ToolScreen, Verdict, bandTone } from './kit';
+import { Actions, AskButton, Cites, CopyButton, PdfButton, Columns, Instrument, Kicker, Note, NumberRow, OutRow, Panel, Stack, StatGrid, TONE, ToolScreen, Verdict, bandTone } from './kit';
 
 // Tool 07 in the Signal design. The maths is Agent E2’s planning calculator (site-logic/calculators/capacityPlanner); every
 // default is a row of Agent E2’s capacity catalog (R-TOOL-002). Laid out as the dial is: how many VMs fit is the
@@ -308,7 +308,7 @@ export default function CapacityPlanner() {
             </Note>
             <div style={{ marginTop: '18px' }}>
               <Actions>
-                <AskIoButton primary seed={capacitySeed(inp, m)} label="Ask iO about this plan" />
+                <AskButton primary seed={capacitySeed(inp, m)} label="Ask about this plan" />
                 <CopyButton text={capacityMarkdown(inp, m)} />
                 <PdfButton get={() => ({ title: 'Capacity plan', subtitle: `${inp.cores} cores, ${inp.memoryGB} GB`, html: `<pre>${capacityMarkdown(inp, m).replace(/&/g, '&amp;').replace(/</g, '&lt;')}</pre>` })} label="Print report" />
               </Actions>

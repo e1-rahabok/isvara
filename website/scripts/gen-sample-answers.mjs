@@ -1,5 +1,5 @@
 // Regenerate site-logic/answering/sample-answers.json: ask the running system each sample question and store the
-// answer verbatim, so the chat route can serve the "Try asking" prompts without an LLM call
+// answer verbatim, so the Ask route can serve the "Try asking" prompts without an LLM call
 // (site-logic/answering/sampleAnswers.ts). The answers are frozen snapshots, so re-run this whenever the sample
 // questions or the books change.
 //
@@ -10,13 +10,14 @@
 // #cluster-performance vs #cluster-performance-) - fix those by hand before relying on the file.
 //
 // Usage (needs a running dev or prod server):
-//   node scripts/gen-sample-answers.mjs                       # http://localhost:3000
+//   node scripts/gen-sample-answers.mjs                       # http://localhost:3000 (a site on a test Agent E2)
 //   BASE_URL=https://isvara.io node scripts/gen-sample-answers.mjs
 import fs from 'node:fs';
 import path from 'node:path';
 
-const BASE = process.env.BASE_URL || 'http://localhost:3000';
 const ROOT = process.cwd();
+
+import { askAndWait } from '../tests/lib/ask-client.mjs';
 
 const SAMPLE = [
   'How do I quantify a VM’s performance?',
@@ -30,13 +31,10 @@ const validHrefs = new Set(
 );
 
 async function ask(q) {
-  const res = await fetch(`${BASE}/api/chat`, {
-    method: 'POST',
-    headers: { 'content-type': 'application/json' },
-    body: JSON.stringify({ messages: [{ role: 'user', parts: [{ type: 'text', text: q }] }] }),
-  });
-  const text = await res.text();
-  return [...text.matchAll(/"delta"\s*:\s*"((?:[^"\\]|\\.)*)"/g)].map((m) => JSON.parse(`"${m[1]}"`)).join('');
+  // A question that is not a sample goes to Agent E2 as a job; the cache is rewritten from what it answers.
+  const a = await askAndWait({ question: q, history: [], escalate: true }); // escalate: skip the cache this script rewrites
+  if (a.kind === 'error') throw new Error(`${q}: ${a.note}`);
+  return a.text;
 }
 
 const out = {};

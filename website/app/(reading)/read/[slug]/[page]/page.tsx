@@ -35,7 +35,7 @@ const COUNTER_PAGES: Record<string, Metric> = { 'part-3/cpu': 'cpu_ready', 'part
 
 // A chapter page of the guide: one Markdown slice of a book (site-logic/book-reading/chapterMarkdown, the same tables
 // and figures everywhere), set in the Signal three-column reading layout. Every page is prerendered;
-// the client parts live in user-interface/reader (chapter grounding for iO + continue-reading, the
+// the client parts live in user-interface/reader (chapter grounding for Ask + continue-reading, the
 // figure lightbox, select-to-ask, and the outline's scroll-spy).
 type Book = { id: string; title: string; altitude: string; byline: string; file: string };
 
@@ -64,7 +64,7 @@ const DESCRIPTIONS: Record<string, string> = {
 // in place of the bare "Part N", and the description is built from the chapter's own sub-section
 // headings — unique per chapter and keyword-rich — falling back to the crafted per-Part summary when
 // a page has no sub-sections (the Part landing pages). This is head/JSON-LD metadata ONLY: the reader
-// UI, sidebar, in-page anchors and iO citations use pg.title and the page/anchor slugs directly, so
+// UI, sidebar, in-page anchors and Ask citations use pg.title and the page/anchor slugs directly, so
 // tuning these strings changes nothing a reader interacts with.
 const PART_TOPIC: Record<string, string> = {
   'exec-summary': 'private cloud operations',
@@ -136,7 +136,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string;
   if (idx === -1) notFound();
   const pg = pages[idx];
   const outline = sectionsForPage(slug, page).map((o) => ({ anchor: o.anchor, title: o.title, level: o.level }));
-  // iO's grounding hint for this page, in the same form the old reader registered.
+  // Ask's grounding hint for this page, in the same form the old reader registered.
   const chapter = `${book.title} — ${pg.title} (${book.altitude})`;
 
   // Previous and next: the adjacent pages, then the adjacent books at a book's ends.

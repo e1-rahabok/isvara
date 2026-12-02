@@ -189,7 +189,7 @@ fs.writeFileSync('book/chapter-index.json', JSON.stringify(index, null, 2) + '\n
 fs.writeFileSync('book/book-pages.json', JSON.stringify(bookPages, null, 2) + '\n');
 
 // Slim, minified client artifacts so the full 665-entry index never ships to the browser.
-// jump-index: the fields the "Jump to" search (AskIoPanel) and the home Library need, h1-h3 only.
+// jump-index: the fields the "Jump to" search (AskPanel) and the home Library need, h1-h3 only.
 // anchor-pages: the anchor -> page map HashResolver uses to forward stray /read/<slug>#anchor links.
 const jumpIndex = index
   .filter((e) => e.level <= 3)
