@@ -35,6 +35,12 @@ expect(shareLine({ answered: 0, right: 0 }) === null, '006a: no answers, no shar
 
 // T-PRACTICE-006c: every question.
 expect(pool.length >= 100, `006c: the pool holds ${pool.length} questions`)
+// A wrong option that comes back in many questions can be dropped without reading the saying (the why of R-PRACTICE-006).
+const offered = new Map()
+for (const q of pool) q.options.forEach((o, i) => { if (i !== q.answer) offered.set(o, (offered.get(o) ?? 0) + 1) })
+const [often, times] = [...offered.entries()].sort((x, y) => y[1] - x[1])[0]
+expect(times <= Math.ceil(pool.length * 0.05), `006c: a wrong option comes back in ${times} of ${pool.length} questions, over 5 percent ("${often.slice(0, 60)}")`)
+expect(pool.every((q) => q.options.every((o) => !/^V(SAN|Center|Sphere|Motion|GPU|Vols)\b/.test(o))), '006c: a product name that starts with v keeps it lower-case')
 for (const q of pool) {
   const where = `006c: question "${q.id}"`
   expect(q.options.length === 4 && new Set(q.options.map((o) => o.toLowerCase())).size === 4, `${where} has four different options`)

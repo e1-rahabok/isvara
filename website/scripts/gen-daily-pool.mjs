@@ -12,7 +12,8 @@ import { field, readExport } from './lib/export-reader.mjs'
 const arg = (name) => { const i = process.argv.indexOf(name); return i > 0 ? process.argv[i + 1] : undefined }
 export const OUT = arg('--pool') ?? 'book/daily-pool.json'
 const hash = (s) => createHash('sha1').update(s).digest('hex')
-const upper = (s) => s.charAt(0).toUpperCase() + s.slice(1)
+// A product name that starts with a lower-case letter (vSphere, vCenter) keeps it.
+const upper = (s) => (/^v[A-Z]/.test(s) ? s : s.charAt(0).toUpperCase() + s.slice(1))
 // A reading that leans on the saying ("It is weighted by command count.") cannot stand as an option beside others.
 const LEANS = /^(wrong|correct|right|it|its|they|their|this|that|these|those|both|each|the same|same|only|no|not|yes|then|so|because|but|and|or|check|read|see|use|plan|look|keep|do not|don't|never|always)\b/i
 const PAIR = /^- "(.+?)"\s*(?:→|->)\s*(.+)$/
@@ -33,6 +34,9 @@ export function buildPool(records) {
     rows.push({ id, title: field(r, 'title'), fingerprint: field(r, 'fingerprint'), technology: [...(field(r, 'technology') ?? [])].sort().join(','), ...pairs[0] })
   }
   const byHash = [...rows].sort((a, b) => hash(a.id).localeCompare(hash(b.id)))
+  // How often each file's reading is offered as a wrong option: no reading may be offered so often that a visitor learns to drop it.
+  const used = new Map()
+  const MOST = 6
   return byHash.map((row) => {
     // Wrong options: readings of other files, the same technology first, never the same folder, never the same text, in a fixed order.
     const seg = (o) => o.id.split('/').slice(0, 3).join('/')
@@ -41,8 +45,10 @@ export function buildPool(records) {
     const others = byHash.filter((o) => seg(o) !== seg(row) && o.right.toLowerCase() !== row.right.toLowerCase())
     const rank = (o) => (o.technology === row.technology ? 0 : shares(o) ? 1 : 2)
     const wrong = [...others]
-      .sort((a, b) => rank(a) - rank(b) || hash(row.id + a.id).localeCompare(hash(row.id + b.id)))
+      .filter((o) => (used.get(o.id) ?? 0) < MOST)
+      .sort((a, b) => rank(a) - rank(b) || (used.get(a.id) ?? 0) - (used.get(b.id) ?? 0) || hash(row.id + a.id).localeCompare(hash(row.id + b.id)))
       .slice(0, 3)
+    for (const w of wrong) used.set(w.id, (used.get(w.id) ?? 0) + 1)
     const options = [{ text: upper(row.right), right: true, file: row.id }, ...wrong.map((w) => ({ text: upper(w.right), right: false, file: w.id }))]
       .sort((a, b) => hash(row.id + a.text).localeCompare(hash(row.id + b.text)))
     return {
