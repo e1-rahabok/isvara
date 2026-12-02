@@ -13,7 +13,8 @@ const index = JSON.parse(readFileSync('book/chapter-index.json', 'utf8'))
 const pages = JSON.parse(readFileSync('book/book-pages.json', 'utf8'))
 const books = JSON.parse(readFileSync('book/books.json', 'utf8'))
 
-const norm = (s) => s.replace(/<[^>]+>/g, '').replace(/[*_`\\]/g, '').replace(/\s+/g, ' ').trim()
+const stripTags = (s) => { let t = s; for (let p = ''; p !== t; ) { p = t; t = t.replace(/<[^<>]*>/g, '') } return t.replace(/[<>]/g, '') }
+const norm = (s) => stripTags(s).replace(/[*_`\\]/g, '').replace(/\s+/g, ' ').trim()
 const key = (s) => norm(s).toLowerCase().replace(/[“”"‘’']/g, '').replace(/[.:]+$/, '')
 const BOOK_OF = { 'executive summary': 'exec-summary', 'part 1': 'part-1', 'part 2': 'part-2', 'part 3': 'part-3', 'part 4': 'part-4' }
 
