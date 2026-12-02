@@ -29,6 +29,8 @@ expect((await page.textContent('[data-testid=progress]')).includes('Question 1 o
 const asked = []
 let linkTested = false
 for (let i = 0; i < 5; i++) {
+  // Wait for the counter to reach this question before reading it: right after "next" the page can still show the one before, and the test would answer by the wrong key.
+  await page.waitForFunction((n) => document.querySelector('[data-testid=progress]')?.textContent?.includes(`Question ${n} of 5`), i + 1)
   const text = await page.textContent('[data-testid=question]')
   const q = byText.get(text)
   expect(!!q, `002b: question ${i + 1} must come from the pool`)
@@ -59,7 +61,7 @@ expect(new Set(asked.map((q) => q.id)).size === 5, '002b: a round must hold 5 di
 await page.click('[data-testid=start]')
 await page.waitForSelector('[data-testid=question]')
 const second = []
-for (let i = 0; i < 5; i++) { second.push(byText.get(await page.textContent('[data-testid=question]'))?.id); await page.click('[data-testid=option-a]'); await page.click('[data-testid=confirm]'); await page.click('[data-testid=next]') }
+for (let i = 0; i < 5; i++) { await page.waitForFunction((n) => document.querySelector('[data-testid=progress]')?.textContent?.includes(`Question ${n} of 5`), i + 1); second.push(byText.get(await page.textContent('[data-testid=question]'))?.id); await page.click('[data-testid=option-a]'); await page.click('[data-testid=confirm]'); await page.click('[data-testid=next]') }
 expect(second.every((id) => !asked.some((q) => q.id === id)), '002b: a second round must avoid the questions of the first while the pool allows')
 
 // T-PRACTICE-004a: the grid colours both cells, names the weak lens, survives a reload, and clears with the storage
