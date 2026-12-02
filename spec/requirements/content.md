@@ -459,12 +459,12 @@ Why: a reader follows a citation to learn, and the Book is the text written for 
 
 Source: Q-WS-142; answer to Q-WS-45 ("User must be able to click on the cited page... Tell him the source is not designed for human, but for LLM").
 
-- Given a citation in a tool, a quiz or exam question, the 2am game, the health check, a week's quote or an Ask answer
+- Given a citation in a tool or a quiz question, the 2am game, the health check, a week's quote or an Ask answer
 - When the reader follows it
 - Then it opens the section of the Book that explains the point, named with the question, tool or check when it is written
 - And when no section of the Book covers the point, it opens the knowledge file at `/knowledge/<id>`, as Agent E2 reads it, with the note that it is written for an AI model
 - And an Ask answer's sources, which are knowledge file IDs, open `/knowledge/<id>` and, where the course map names a section for that file, that section too
 
 Test scenarios:
-- T-CONTENT-024a (anywhere, automated by `npm run check-links`, extended): every citation of the tools, the quiz, the exam and the game resolves to a section of the Book or to a knowledge file in the export; a fixture citation to neither fails.
+- T-CONTENT-024a (anywhere, automated by `npm run check-links`, extended): every citation of the tools, the quiz and the game resolves to a section of the Book or to a knowledge file in the export; a fixture citation to neither fails.
 - T-CONTENT-024b (anywhere, page test): `/knowledge/<id>` of a fixture file shows its text and the note.
