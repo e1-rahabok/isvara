@@ -176,6 +176,19 @@ const data = async (r) => r.json();
   expect(bad === FIXED_REPLY && t2.agent.seen.length === 0, 'mcp: a flagged question gets the fixed reply and no call');
 }
 
+// T-ASK-008b (the stub half): while an answer is made, a recorder of outgoing requests sees only the call to Agent E2.
+{
+  const realFetch = globalThis.fetch; const out = [];
+  globalThis.fetch = async (u, i) => { out.push(String(u)); return realFetch(u, i); };
+  try {
+    const t = mk();
+    await handleAsk({ question: 'Which VCF 9.1 setting changed for DRS? Check the Broadcom documentation.' }, t.deps);
+    await askForTool({ question: 'What is CPU ready?' }, { ...t.deps, pollMs: 0, sleep: async () => {} });
+    expect(out.length === 0, '008b: the global fetch saw ' + out.length + ' outgoing requests: ' + out.join(', '));
+    expect(t.agent.seen.length >= 1 && t.agent.seen.every((c) => c.url.startsWith('http://agent.test/')), '008b: every request the stub recorded went to Agent E2');
+  } finally { globalThis.fetch = realFetch; }
+}
+
 expect(KEEP_MS === 30 * 86_400_000, '009: records are kept 30 days');
 if (failures.length) { console.error(`\n${failures.length} failed`); process.exit(1); }
 console.log('\ntest-ask: the Ask routes\' logic holds with a stub Agent E2');

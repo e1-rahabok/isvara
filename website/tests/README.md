@@ -2,7 +2,7 @@
 
 This page explains how isvara.io protects Ask, the page where a visitor sends a question to Agent E2, and how two batteries of questions test that protection and the answers. It is written for a reader who has not seen the code.
 
-## Where a question goes
+## The path of a question
 
 A question passes five steps before an answer reaches the visitor. Each step runs on isvara.io's server, in the route `website/app/api/ask/route.ts`, apart from the first, which runs in the visitor's browser and at Vercel.
 
@@ -29,4 +29,5 @@ These run in every pull request, against a stub that plays Agent E2 and the guar
 
 - `npm run test:ask` checks the logic of the routes: what Agent E2 receives, that attachments never stay in storage, that a flagged question is not sent on, that a record lives 30 days and holds the rating, and that a repeating answer is cut.
 - `npm run test:ask-page` opens the Ask page in a browser: the stages and the time shown while an answer is written, the limits on attachments, a refused file, a clarifying round, the sources and the pointer to Broadcom's documentation.
+- `npm run check:answer-calls` searches the code that makes an answer for a call to Broadcom's documentation or to a search service, and finds none; `npm run test:ask` also records every outgoing request while an answer is made and sees only the call to Agent E2.
 - `npm run test:protection` checks the filters, the limits with a moved clock and the order of the steps: a sample answers before the bot check.
