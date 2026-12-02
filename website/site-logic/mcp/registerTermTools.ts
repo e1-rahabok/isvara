@@ -5,7 +5,7 @@ import { recordUse } from '@/site-logic/telemetry/usageLog';
 import { field, readExport, searchTerms } from '@/scripts/lib/export-reader.mjs';
 import { KNOWLEDGE_NOTE } from '@/site-logic/book-reading/knowledgeFile.mjs';
 import { editionOf, origin } from './bookReader';
-import { LIMITS, chunk, clip, fenced } from './reading.mjs';
+import { LIMITS, chunk, clip, fenced, field as safe } from './reading.mjs';
 import { catalogPage, lookup } from './terms.mjs';
 
 // Agent E2's terms and knowledge files (R-MCP-006). They read only the fields the export's schema names, through the export reader (R-EXPORT-002).
@@ -57,7 +57,7 @@ export function registerTermTools(server: McpServer) {
         ...r.metrics.map((m: { file: string; title: string }) => `Metric name: ${m.title} (file ${m.file})`),
         ...r.catalog.map((c: { catalog: string; name: string; row: object; file: string | null }) => `Catalog ${c.catalog}, row ${c.name}: ${clip(JSON.stringify(c.row), 400)}${c.file ? ` (file ${c.file})` : ''}`),
       ];
-      const text = fenced({ source: `Agent E2's terms for "${word.replace(/\s+/g, ' ').slice(0, 60)}"`, edition: editionOf(), text: lines.join('\n') || 'No entry.' });
+      const text = fenced({ source: `Agent E2's terms for "${safe(word, 60)}"`, edition: editionOf(), text: lines.join('\n') || 'No entry.' });
       return { content: [{ type: 'text' as const, text }], structuredContent: r };
     },
   );
@@ -79,9 +79,9 @@ export function registerTermTools(server: McpServer) {
       const rec = data().records.find((r) => r.id === id.trim());
       if (!rec) {
         const close = data().records.filter((r) => r.id.includes(id.trim().split('/').pop() ?? '')).slice(0, 5).map((r) => r.id);
-        return { content: [{ type: 'text' as const, text: `No knowledge file "${id.slice(0, 120)}".${close.length ? ` Close IDs: ${close.join(', ')}.` : ''}` }], structuredContent: { id, title: '', fingerprint: '', address: '', note: '', text: '', next: null, left: 0 } };
+        return { content: [{ type: 'text' as const, text: fenced({ source: 'a knowledge file of Agent E2', edition: editionOf(), text: `No knowledge file "${safe(id)}".${close.length ? ` Close IDs: ${close.join(', ')}.` : ''}` }) }], structuredContent: { id: safe(id), title: '', fingerprint: '', address: '', note: '', text: '', next: null, left: 0 } };
       }
-      if (next !== undefined && next !== '' && !/^\d+$/.test(next)) return { content: [{ type: 'text' as const, text: `"${next}" is not a next value. Pass the next value of the previous answer, or leave it out to read from the start.` }], structuredContent: { id: rec.id, title: rec.title, fingerprint: rec.fingerprint, address: '', note: KNOWLEDGE_NOTE, text: '', next: null, left: 0 } };
+      if (next !== undefined && next !== '' && !/^\d+$/.test(next)) return { content: [{ type: 'text' as const, text: fenced({ source: 'a knowledge file of Agent E2', id: rec.id, title: rec.title, edition: editionOf(), text: `"${safe(next)}" is not a next value. Pass the next value of the previous answer, or leave it out to read from the start.` }) }], structuredContent: { id: rec.id, title: rec.title, fingerprint: rec.fingerprint, address: '', note: KNOWLEDGE_NOTE, text: '', next: null, left: 0 } };
       const whole = rec.sections.map((s) => (s.heading && s.heading !== 'Intro' ? `## ${s.heading}\n\n${s.text}` : s.text)).join('\n\n');
       const c = chunk(whole, next, TEXT_PART);
       const address = `${origin()}/knowledge/${rec.id}`;

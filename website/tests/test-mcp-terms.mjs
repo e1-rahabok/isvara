@@ -1,6 +1,6 @@
 // The site map and the terms of the MCP server (R-MCP-005, R-MCP-006) on fixtures: T-MCP-005b, T-MCP-006a (the lookup), T-MCP-006b (the pages).
 //   node tests/test-mcp-terms.mjs
-import { pagesOn, rowsOf } from '../site-logic/mcp/siteMap.mjs'
+import { pagesOn, plain, rowsOf } from '../site-logic/mcp/siteMap.mjs'
 import { catalogPage, lookup } from '../site-logic/mcp/terms.mjs'
 
 const problems = []
@@ -36,6 +36,13 @@ const big = { 'thresholds-capacity': { rows: Array.from({ length: 95 }, (_, i) =
 const p3 = catalogPage(big, 3, 40)
 expect(p3.pages === 3 && p3.rows.length === 15 && p3.total === 95, '006b: the catalog comes in pages of 40 rows')
 expect(catalogPage(big, 99, 40).page === 3 && catalogPage(big, undefined, 40).page === 1, '006b: a page out of range or missing is read as the last or the first')
+
+// R-MCP-005: a page's name holds no milestone name.
+{
+  const rows = rowsOf('| `/guide/<book>` | A Part\'s overview. M4 replaces it with `/learn` and redirects it. For: Reader. | live, M4 | R-X |\n| `/` | Home, rebuilt in M7. For: Every visitor. | live, M7 | R-X |')
+  expect(rows.every((r) => !/\bM\d/.test(r.name)), 'site map names: no milestone name')
+  expect(plain('Ask: today AskIO over the books; M5 moves it to Agent E2.') === 'Ask: today AskIO over the books; later it moves to Agent E2.', 'site map names: a move reads in plain words')
+}
 
 if (problems.length) {
   console.error(`MCP terms and site map: ${problems.length} problem(s)`)

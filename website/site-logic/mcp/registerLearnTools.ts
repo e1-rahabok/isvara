@@ -7,7 +7,7 @@ import { recordUse } from '@/site-logic/telemetry/usageLog';
 import { courseView, shownCourses, topicName } from '@/site-logic/book-reading/bookMap.mjs';
 import { bookMap, noteTitle, viewData } from '@/site-logic/book-reading/learnData';
 import { isLiveSite } from '@/site-logic/common/deployment.mjs';
-import { editionLine, fenced, idOfHref } from './reading.mjs';
+import { editionLine, fenced, field, idOfHref } from './reading.mjs';
 import { pagesOn, rowsOf } from './siteMap.mjs';
 import { editionOf, origin } from './bookReader';
 
@@ -67,7 +67,7 @@ export function registerLearnTools(server: McpServer) {
       const c = courseView(bookMap, viewData, topic.trim().toLowerCase(), noteTitle, { drafts: drafts() }) as null | { id: string; name: string; draft: boolean; lessons: { n: number; title: string; line: string | null; check: boolean; sections: { href: string; heading: string }[]; notes: { id: string; title: string }[]; gap: string | null }[] };
       if (!c) {
         const known = courses().map((x) => x.topic).join(', ');
-        return { content: [{ type: 'text' as const, text: `No course "${topic.slice(0, 60)}". Topics with a course: ${known}.` }], structuredContent: { topic, name: '', draft: false, lessons: [] } };
+        return { content: [{ type: 'text' as const, text: fenced({ source: 'the courses', edition: editionOf(), text: `No course "${field(topic, 60)}". Topics with a course: ${known}.` }) }], structuredContent: { topic: field(topic, 60), name: '', draft: false, lessons: [] } };
       }
       const lessons = c.lessons.map((l) => ({
         n: l.n, title: l.title, line: l.line,
