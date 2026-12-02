@@ -27,12 +27,15 @@ await page.click('[data-testid=start]')
 await page.waitForSelector('[data-testid=question]')
 expect((await page.textContent('[data-testid=progress]')).includes('Question 1 of 5'), '002b: a round must have 5 questions')
 const asked = []
+let linkTested = false
 for (let i = 0; i < 5; i++) {
   const text = await page.textContent('[data-testid=question]')
   const q = byText.get(text)
   expect(!!q, `002b: question ${i + 1} must come from the pool`)
   asked.push(q)
-  const wrong = i === 0
+  // The first question that has a Book link is answered wrong, so its link can be followed; a question with no link shows none.
+  const wrong = !linkTested && q.sources.book.length > 0
+  if (wrong) linkTested = true
   const pick = wrong ? ['a', 'b', 'c', 'd'].find((k) => k !== q.correct) : q.correct
   await page.click(`[data-testid=option-${pick}]`)
   await page.click('[data-testid=confirm]')
@@ -49,6 +52,7 @@ for (let i = 0; i < 5; i++) {
   await page.click('[data-testid=next]')
 }
 await page.waitForSelector('[data-testid=round-result]')
+expect(linkTested, '002b: the round must hold a question with a Book link')
 expect((await page.textContent('[data-testid=round-result]')).includes('4 of 5 right'), '002b: the result must read 4 of 5')
 expect(new Set(asked.map((q) => q.id)).size === 5, '002b: a round must hold 5 different questions')
 // a second round on the same topic avoids the first while the pool allows

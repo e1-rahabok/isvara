@@ -8,6 +8,8 @@ export const LENS_NAME = { works: 'how it works', measured: 'how it is measured'
 export const BIG_COURSE = 10
 export const POOL_BIG = 10
 export const POOL_SMALL = 3
+/** Every lens needs this many questions in the pool, so no column of the mastery map stays blank (R-PRACTICE-004). */
+export const MIN_PER_LENS = 10
 
 /** The questions tagged with every one of the topics (a crossing needs all of its topics). */
 export const poolFor = (pool, topics) => pool.filter((q) => topics.every((t) => q.topics.includes(t)))
@@ -33,6 +35,19 @@ export function drawRound(pool, topics, { seen = {}, size = ROUND, random = Math
     for (const q of shuffle(byCount.get(c), random)) { if (picked.length < size) picked.push(q) }
   }
   return { questions: picked }
+}
+
+/**
+ * The product names of a text that are spelled with a capital V where the catalog spells them with a small one (vMotion, vCenter, vSAN). `names` is the set of the
+ * catalog's spellings that begin with a small v; a name that begins a sentence keeps the small v, so reword the sentence.
+ */
+export function wrongProductNames(text, names) {
+  const found = []
+  for (const m of String(text).matchAll(/\bV[A-Za-z0-9]+/g)) {
+    const right = 'v' + m[0].slice(1)
+    if (names.has(right)) found.push(`${m[0]} (the catalog spells it ${right})`)
+  }
+  return found
 }
 
 /**
@@ -62,9 +77,17 @@ export function checkQuiz(data, ctx) {
       if (have === undefined) problems.push(`${at}: the knowledge file ${f.id} is not in the export`)
       else if (have !== f.fingerprint) problems.push(`${at}: the knowledge file ${f.id} has changed since the question was checked`)
     }
+    // A question whose file names no section deeper than a chapter has no Book link: the page shows none rather than a coarse one.
     const book = q?.sources?.book ?? []
-    if (book.length < 1) problems.push(`${at}: names no section of the Book for the link after a wrong answer`)
     for (const s of book) if (!ctx.hasSection(s)) problems.push(`${at}: the section of the Book ${s.book}/${s.page}/${s.heading} does not exist`)
+  }
+  for (const q of qs) {
+    const texts = [q.text, q.correction, ...(q.options ?? []).map((o) => o.text)]
+    for (const t of texts) for (const w of wrongProductNames(t, ctx.productNames ?? new Set())) problems.push(`${q.id}: the product name ${w}`)
+  }
+  for (const l of LENSES) {
+    const have = qs.filter((q) => q.lens === l).length
+    if (have < MIN_PER_LENS) problems.push(`lens ${l}: ${have} questions in the pool, and a lens needs at least ${MIN_PER_LENS}`)
   }
   for (const c of ctx.courses) {
     const need = c.sections >= BIG_COURSE ? POOL_BIG : POOL_SMALL

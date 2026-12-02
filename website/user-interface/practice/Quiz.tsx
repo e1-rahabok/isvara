@@ -124,7 +124,7 @@ export function Quiz({ pool, topics }: { pool: QuizQuestion[]; topics: { id: str
               <section data-testid="correction" style={{ ...card, marginTop: '22px' }}>
                 <h2 style={{ margin: 0, fontSize: '18px', fontWeight: 600 }}>{locked === q.correct ? 'Right' : 'Not quite'}</h2>
                 <p style={{ margin: '10px 0 0', lineHeight: 1.6 }}><strong>The correct answer.</strong> {q.correction}</p>
-                {locked !== q.correct ? (
+                {locked !== q.correct && q.book.length > 0 ? (
                   <p style={{ margin: '14px 0 0', lineHeight: 1.7 }}>
                     Read more: {q.book.map((b, i) => <span key={b.href}>{i ? ', ' : ''}<Link href={b.href} data-testid="book-link" style={{ color: 'var(--accent)' }}>{b.label}</Link></span>)} (in the Book)
                   </p>

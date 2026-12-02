@@ -83,13 +83,7 @@
       "label": "Capacity management"
      }
     ],
-    "book": [
-     {
-      "book": "part-1",
-      "page": "your-private-cloud",
-      "heading": "Your Private Cloud"
-     }
-    ]
+    "book": []
    }
   },
   {
@@ -133,7 +127,7 @@
      {
       "book": "part-1",
       "page": "configuration-management",
-      "heading": "Review List"
+      "heading": "Network"
      }
     ]
    }
@@ -366,7 +360,7 @@
      {
       "book": "part-2",
       "page": "proactive-operations",
-      "heading": "Alert"
+      "heading": "CPU Alerts"
      }
     ]
    }
@@ -456,13 +450,7 @@
       "label": "VM resource settings"
      }
     ],
-    "book": [
-     {
-      "book": "part-1",
-      "page": "configuration-management",
-      "heading": "Review List"
-     }
-    ]
+    "book": []
    }
   },
   {
@@ -599,7 +587,7 @@
      {
       "book": "part-2",
       "page": "reports",
-      "heading": "Reports"
+      "heading": "Output"
      }
     ]
    }
@@ -646,7 +634,7 @@
      {
       "book": "part-2",
       "page": "proactive-operations",
-      "heading": "Alert"
+      "heading": "CPU Alerts"
      }
     ]
    }
@@ -752,7 +740,7 @@
     "cpu",
     "datastore"
    ],
-   "lens": "managed",
+   "lens": "fails",
    "text": "A colleague says: \"A VM with low CPU Run cannot run out of CPU shares\" What is the right reply?",
    "options": [
     {
@@ -1067,7 +1055,7 @@
      {
       "book": "part-3",
       "page": "cpu",
-      "heading": "Architecture"
+      "heading": "ESXi ≠ VM + Kernel"
      }
     ]
    }
@@ -1127,7 +1115,7 @@
     "storage",
     "vm"
    ],
-   "lens": "works",
+   "lens": "fails",
    "text": "A colleague says: \"Writes do not hurt: only reads come from NVMe\" What is the right reply?",
    "options": [
     {
@@ -1255,7 +1243,7 @@
      {
       "book": "part-2",
       "page": "proactive-operations",
-      "heading": "Alert"
+      "heading": "CPU Alerts"
      }
     ]
    }
@@ -1268,7 +1256,7 @@
     "storage",
     "vm"
    ],
-   "lens": "works",
+   "lens": "fails",
    "text": "A colleague says: \"Disable tiering for a VM and it gets DRAM\" What is the right reply?",
    "options": [
     {
@@ -1314,7 +1302,7 @@
     "performance",
     "storage"
    ],
-   "lens": "measured",
+   "lens": "fails",
    "text": "A colleague says: \"The guest queue equals the I/O rate x the VM latency, so all those requests are in service at the storage\" What is the right reply?",
    "options": [
     {
@@ -1393,7 +1381,7 @@
      {
       "book": "part-3",
       "page": "the-world-of-metrics",
-      "heading": "The World of Metrics"
+      "heading": "Calculation"
      }
     ]
    }
@@ -1481,13 +1469,7 @@
       "label": "Purpose-driven architecture"
      }
     ],
-    "book": [
-     {
-      "book": "part-1",
-      "page": "your-private-cloud",
-      "heading": "Your Private Cloud"
-     }
-    ]
+    "book": []
    }
   },
   {
@@ -1544,7 +1526,7 @@
     "esxi",
     "storage"
    ],
-   "lens": "managed",
+   "lens": "fails",
    "text": "A colleague says: \"The array is fast, so queue depth does not matter\" What is the right reply?",
    "options": [
     {
@@ -1578,7 +1560,7 @@
      {
       "book": "part-1",
       "page": "configuration-management",
-      "heading": "Review List"
+      "heading": "Storage"
      }
     ]
    }
@@ -1672,7 +1654,7 @@
      {
       "book": "part-3",
       "page": "network",
-      "heading": "Architecture"
+      "heading": "Network Observability"
      }
     ]
    }
@@ -1745,7 +1727,7 @@
     },
     {
      "id": "c",
-     "text": "VMotion is not in the KPI; check the maximum stun time instead."
+     "text": "The vMotion is not in the KPI; check the maximum stun time instead."
     },
     {
      "id": "d",
@@ -1808,13 +1790,7 @@
       "label": "SP5 framework"
      }
     ],
-    "book": [
-     {
-      "book": "part-1",
-      "page": "your-private-cloud",
-      "heading": "Your Private Cloud"
-     }
-    ]
+    "book": []
    }
   },
   {
@@ -2291,7 +2267,7 @@
     "esxi",
     "memory"
    ],
-   "lens": "managed",
+   "lens": "fails",
    "text": "A colleague says: \"NVMe consumed is high, so the VMs are slow\" What is the right reply?",
    "options": [
     {
@@ -2413,13 +2389,7 @@
       "label": "Proactive operations"
      }
     ],
-    "book": [
-     {
-      "book": "part-1",
-      "page": "your-private-cloud",
-      "heading": "Your Private Cloud"
-     }
-    ]
+    "book": []
    }
   },
   {
@@ -2504,13 +2474,7 @@
       "label": "Capacity management"
      }
     ],
-    "book": [
-     {
-      "book": "part-1",
-      "page": "your-private-cloud",
-      "heading": "Your Private Cloud"
-     }
-    ]
+    "book": []
    }
   },
   {
@@ -2615,7 +2579,7 @@
     "performance",
     "vm"
    ],
-   "lens": "works",
+   "lens": "fails",
    "text": "A colleague says: \"Swap out means contention\" What is the right reply?",
    "options": [
     {
@@ -2649,7 +2613,7 @@
      {
       "book": "part-3",
       "page": "memory",
-      "heading": "VM"
+      "heading": "Quiz!"
      }
     ]
    }
@@ -2690,13 +2654,7 @@
       "label": "Service level agreement (SLA)"
      }
     ],
-    "book": [
-     {
-      "book": "part-1",
-      "page": "your-private-cloud",
-      "heading": "Your Private Cloud"
-     }
-    ]
+    "book": []
    }
   },
   {
@@ -2707,7 +2665,7 @@
     "performance",
     "vm"
    ],
-   "lens": "measured",
+   "lens": "fails",
    "text": "A colleague says: \"Swap out means the VM is slow\" What is the right reply?",
    "options": [
     {
@@ -2876,13 +2834,7 @@
       "label": "Service level agreement (SLA)"
      }
     ],
-    "book": [
-     {
-      "book": "part-1",
-      "page": "your-private-cloud",
-      "heading": "Your Private Cloud"
-     }
-    ]
+    "book": []
    }
   },
   {
@@ -2923,13 +2875,7 @@
       "label": "Class of service"
      }
     ],
-    "book": [
-     {
-      "book": "part-1",
-      "page": "your-private-cloud",
-      "heading": "Your Private Cloud"
-     }
-    ]
+    "book": []
    }
   },
   {
@@ -2974,7 +2920,7 @@
      {
       "book": "part-2",
       "page": "proactive-operations",
-      "heading": "Alert"
+      "heading": "Storage Alerts"
      }
     ]
    }
@@ -3067,7 +3013,7 @@
      {
       "book": "part-1",
       "page": "your-private-cloud",
-      "heading": "Your Private Cloud"
+      "heading": "Overview"
      }
     ]
    }
@@ -3143,7 +3089,7 @@
     },
     {
      "id": "d",
-     "text": "VCenter uses kilobytes, esxtop megabits."
+     "text": "In vCenter the figure is in kilobytes, in esxtop in megabits."
     }
    ],
    "correct": "b",
@@ -3207,7 +3153,7 @@
      {
       "book": "part-2",
       "page": "proactive-operations",
-      "heading": "Alert"
+      "heading": "Alerts Planning"
      }
     ]
    }
@@ -3267,7 +3213,7 @@
     "storage",
     "vm"
    ],
-   "lens": "managed",
+   "lens": "fails",
    "text": "A colleague says: \"Halve the vCPUs and the queue per vCPU doubles\" What is the right reply?",
    "options": [
     {
@@ -3348,7 +3294,7 @@
      {
       "book": "part-2",
       "page": "proactive-operations",
-      "heading": "Alert"
+      "heading": "CPU Alerts"
      }
     ]
    }
@@ -3391,13 +3337,7 @@
       "label": "VM resource settings"
      }
     ],
-    "book": [
-     {
-      "book": "part-1",
-      "page": "configuration-management",
-      "heading": "Review List"
-     }
-    ]
+    "book": []
    }
   },
   {
@@ -3408,7 +3348,7 @@
     "cpu",
     "esxi"
    ],
-   "lens": "managed",
+   "lens": "fails",
    "text": "A colleague says: \"Host consumed at 95% is a problem\" What is the right reply?",
    "options": [
     {
@@ -3442,7 +3382,7 @@
      {
       "book": "part-2",
       "page": "proactive-operations",
-      "heading": "Alert"
+      "heading": "CPU Alerts"
      }
     ]
    }
@@ -3484,13 +3424,7 @@
       "label": "Proactive operations"
      }
     ],
-    "book": [
-     {
-      "book": "part-1",
-      "page": "your-private-cloud",
-      "heading": "Your Private Cloud"
-     }
-    ]
+    "book": []
    }
   },
   {
@@ -3674,7 +3608,7 @@
      {
       "book": "part-1",
       "page": "configuration-management",
-      "heading": "Review List"
+      "heading": "Network"
      }
     ]
    }
@@ -3880,7 +3814,7 @@
    "options": [
     {
      "id": "a",
-     "text": "VMotion is not in the KPI; check the maximum stun time instead."
+     "text": "The vMotion is not in the KPI; check the maximum stun time instead."
     },
     {
      "id": "b",
@@ -3888,7 +3822,7 @@
     },
     {
      "id": "c",
-     "text": "VCenter sums the 15 samples and VCF Operations averages them; the % agrees."
+     "text": "In vCenter the 15 samples are summed and in VCF Operations they are averaged; the % agrees."
     },
     {
      "id": "d",
@@ -3969,7 +3903,7 @@
     "esxi",
     "memory"
    ],
-   "lens": "managed",
+   "lens": "fails",
    "text": "A colleague says: \"The NIC is 25 Gb\" What is the right reply?",
    "options": [
     {
@@ -4050,7 +3984,7 @@
      {
       "book": "part-2",
       "page": "proactive-operations",
-      "heading": "Alert"
+      "heading": "Alerts Planning"
      }
     ]
    }
@@ -4093,13 +4027,7 @@
       "label": "Class of service"
      }
     ],
-    "book": [
-     {
-      "book": "part-1",
-      "page": "your-private-cloud",
-      "heading": "Your Private Cloud"
-     }
-    ]
+    "book": []
    }
   },
   {
@@ -4298,7 +4226,7 @@
     "cpu",
     "esxi"
    ],
-   "lens": "managed",
+   "lens": "fails",
    "text": "A colleague says: \"Host red at 80% core utilization is too low\" What is the right reply?",
    "options": [
     {
@@ -4332,7 +4260,7 @@
      {
       "book": "part-2",
       "page": "proactive-operations",
-      "heading": "Alert"
+      "heading": "CPU Alerts"
      }
     ]
    }
@@ -4375,13 +4303,7 @@
       "label": "Resource pool design"
      }
     ],
-    "book": [
-     {
-      "book": "part-1",
-      "page": "configuration-management",
-      "heading": "Review List"
-     }
-    ]
+    "book": []
    }
   },
   {
@@ -4438,7 +4360,7 @@
     "guest-os",
     "performance"
    ],
-   "lens": "measured",
+   "lens": "fails",
    "text": "A colleague says: \"Halving the vCPUs doubles the queue per vCPU\" What is the right reply?",
    "options": [
     {
@@ -4515,13 +4437,7 @@
       "label": "Cluster configuration review"
      }
     ],
-    "book": [
-     {
-      "book": "part-1",
-      "page": "configuration-management",
-      "heading": "Review List"
-     }
-    ]
+    "book": []
    }
   },
   {
@@ -4613,7 +4529,7 @@
      {
       "book": "part-2",
       "page": "proactive-operations",
-      "heading": "Alert"
+      "heading": "Alerts Planning"
      }
     ]
    }
@@ -4673,7 +4589,7 @@
     "cpu",
     "memory"
    ],
-   "lens": "managed",
+   "lens": "fails",
    "text": "A colleague says: \"VM-host rules keep the cluster balanced\" What is the right reply?",
    "options": [
     {
@@ -4703,13 +4619,7 @@
       "label": "Cluster configuration review"
      }
     ],
-    "book": [
-     {
-      "book": "part-1",
-      "page": "configuration-management",
-      "heading": "Review List"
-     }
-    ]
+    "book": []
    }
   },
   {
@@ -4800,7 +4710,7 @@
      {
       "book": "part-3",
       "page": "ms-windows",
-      "heading": "Introduction"
+      "heading": "Thread State"
      }
     ]
    }
@@ -4843,13 +4753,7 @@
       "label": "Resource pool design"
      }
     ],
-    "book": [
-     {
-      "book": "part-1",
-      "page": "configuration-management",
-      "heading": "Review List"
-     }
-    ]
+    "book": []
    }
   },
   {
@@ -4920,7 +4824,7 @@
     },
     {
      "id": "c",
-     "text": "VVols are deprecated from VCF 9.0 and will be removed in a future major release."
+     "text": "In VCF 9.0 vVols are deprecated and will be removed in a future major release."
     },
     {
      "id": "d",
@@ -4928,7 +4832,7 @@
     }
    ],
    "correct": "c",
-   "correction": "VVols are deprecated from VCF 9.0 and will be removed in a future major release.",
+   "correction": "In VCF 9.0 vVols are deprecated and will be removed in a future major release.",
    "sources": {
     "files": [
      {
@@ -4941,7 +4845,7 @@
      {
       "book": "part-1",
       "page": "configuration-management",
-      "heading": "Review List"
+      "heading": "Storage"
      }
     ]
    }
@@ -5596,7 +5500,7 @@
      {
       "book": "part-3",
       "page": "ms-windows",
-      "heading": "Introduction"
+      "heading": "Thread State"
      }
     ]
    }
@@ -5737,7 +5641,7 @@
      {
       "book": "part-3",
       "page": "ms-windows",
-      "heading": "CPU"
+      "heading": "DPC Time"
      }
     ]
    }
