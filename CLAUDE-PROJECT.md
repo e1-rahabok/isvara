@@ -588,8 +588,8 @@ request there. `.github/workflows/refresh-content.yml` (Mondays 07:17 UTC, only 
 at its newest commit, re-indexes, runs `check:export` and `check-links`, reports what changed
 (`website/scripts/refresh-report.mjs`) and opens one pull request, which redeploys isvara.io when merged. The same run
 refreshes the downloads archives via `build-pack.mjs --if-changed` (see Downloads above), so a changed PDF, spreadsheet,
-diagram or report in Blob re-ships in the pack + guide zip on the next run with no manual step. Needs the repo secrets
-`AGENT_E2_READ_TOKEN` and `BLOB_READ_WRITE_TOKEN`. To update a book, upload a new `.docx` to Blob `downloads/`
+diagram or report in Blob re-ships in the pack + guide zip on the next run with no manual step. Needs the repo secret
+`BLOB_READ_WRITE_TOKEN`. To update a book, upload a new `.docx` to Blob `downloads/`
 (`npm run publish-books`); agent-e2's refresh then converts it. Production is live at **https://isvara.io** (`metadataBase` in
 `website/app/layout.tsx`).
 
