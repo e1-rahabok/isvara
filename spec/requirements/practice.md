@@ -26,7 +26,23 @@ Source: SCOPE-9 (short rounds on one path or crossing, from a pool, so a visitor
 - Then the round has 10 questions drawn from the pool, or all of them when the topic or crossing holds fewer, each multiple choice as in Agent E2, with at least four options, as in Agent E2, of which the visitor ticks every one that applies, and counted right only when the ticked options are exactly the correct ones
 - And each answer shows its reasoning, with links to the Book, as R-PRACTICE-010 and R-PRACTICE-011 set
 - And a second round on the same topic avoids the questions of the first while the pool allows
-- And a reader sees a topic by its name, the last segment of its id, written by this table: `cpu` CPU, `memory` Memory, `storage` Storage, `network` Network, `gpu` GPU, `cluster` Cluster, `esxi` ESXi host, `vm` Virtual machine, `datastore` Datastore, `resource-pool` Resource pool, `esxtop` esxtop; a topic not in the table is named by its last segment with hyphens as spaces and a capital letter, and the check of T-PRACTICE-002c prints it so the author can name it
+- And a reader sees a topic by its name: the last folder segment of its id in plain words, hyphens as spaces, with a capital letter on the first word and acronyms in capitals (`cpu` is CPU, `resource-pool` is Resource pool); the names already fixed are in the table below, and the quiz data check of T-PRACTICE-002c prints every topic of the real pool so the table is filled from its output
+
+Names of topics (filled from the output of the quiz data check; a name not yet in the table follows the rule above):
+
+| Last segment of the id | Name |
+|---|---|
+| `cpu` | CPU |
+| `memory` | Memory |
+| `storage` | Storage |
+| `network` | Network |
+| `gpu` | GPU |
+| `cluster` | Cluster |
+| `esxi` | ESXi host |
+| `vm` | Virtual machine |
+| `datastore` | Datastore |
+| `resource-pool` | Resource pool |
+| `esxtop` | esxtop |
 
 Test scenarios:
 - T-PRACTICE-002a (anywhere, automated by a unit test of the round drawer, to write): with a pool of 20, two rounds hold 20 different questions; with a pool of 12, the second round holds the 2 questions the first left out and 8 repeats; with a pool of 7, a round holds all 7; with a pool of 3, a round has 3 questions; a crossing of one topic and one lens that holds 2 questions offers no round of its own and links to its topic's round; fixture questions with `main_knowledge` ids under `vsphere/technology/cpu/...` and `vsphere/technology/memory/...` land in the topics `vsphere/technology/cpu` and `vsphere/technology/memory`, and a question with no `main_knowledge` is left out of the quiz.
@@ -107,9 +123,14 @@ Source: SCOPE-10 ("test depth of understanding, not calculation").
 - Then answering it needs no arithmetic: the judge rejects a question that needs a value worked out that the question does not give, and accepts one that reads or compares figures the question gives
 - And it asks about how something works, or about a reading that misleads, as its knowledge files explain it
 - And a question the judge rejects is not published (R-PRACTICE-003)
+- And each verdict of the judge is kept in the file `website/book/quiz-checks.json`, and the judge runs again on a question only when the question has no verdict, or a fingerprint of a knowledge file it cites has changed, or the question's text has changed (R-PRACTICE-003)
+- And a question the judge rejected leaves the pool until a later check passes it
 
 Test scenarios:
 - T-PRACTICE-012a (anywhere with the gateway key, automated by the judge battery, to write): each question of the pool is classed as answerable without calculation and as testing a mechanism or a misleading reading; a fixture question that asks for a computed value is rejected, and a fixture question that compares two figures it gives passes.
+- T-PRACTICE-012b (anywhere, automated by a unit test of the quiz data check with a stub judge, to write): after a run, every question of the pool has its verdict in `website/book/quiz-checks.json`.
+- T-PRACTICE-012c (anywhere, same unit test, to write): with unchanged fingerprints and unchanged text, a second run does not call the judge for a question that has a verdict; a question with no verdict, one with a changed fingerprint and one with changed text each call it once.
+- T-PRACTICE-012d (anywhere, same unit test, to write): a question the stub judge rejects is absent from the pool the quiz draws from, and the check prints how many were left out.
 
 ### R-PRACTICE-013 The quiz keeps the site's look
 
@@ -204,6 +225,7 @@ Source: SCOPE-9 (the quiz, with anonymous percentiles and a share card); the aut
 Test scenarios:
 - T-PRACTICE-008a (anywhere, automated by a unit test, to write): the five questions picked for 2026-W49 are the same in two runs, differ in 2026-W50, and all are short Level 4 questions of the export on the week's topic.
 - T-PRACTICE-008b (anywhere, page test with a stub store): answer five; the score, the reasons and the share card show; with 20 stored rounds the percentile shows.
+- Note on T-PRACTICE-008: the test of the invitation at 375 pixels on `/practice/week` is T-PRACTICE-013a, and it is built together with the quiz of the week.
 
 ### R-PRACTICE-007 The 2am game cites the Book
 
