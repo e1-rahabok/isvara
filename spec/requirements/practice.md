@@ -46,7 +46,7 @@ Source: SCOPE-10; the author, 2026-12-02 ("pick Level 400 but short, as human ca
 
 Test scenarios:
 - T-PRACTICE-009a (anywhere, automated by the quiz data check, to write): a fixture question with one attachment fails and names the question; a fixture question with an export identifier and one changed word fails and names the question; a fixture with fresh text fails; a fixture with an unknown identifier fails; a fixture marked as written on the author's word with a date passes; the real pool passes.
-- T-PRACTICE-009b (anywhere, automated by the same check): the check prints, for the real pool, the number of questions per topic and the number of Agent E2 questions left out because they are not short or cite no file.
+- T-PRACTICE-009b (anywhere, automated by the same check): the check prints, for the real pool, the number of questions per topic and the number of Agent E2 questions left out because they are not short, cite no file or have an attachment.
 
 ### R-PRACTICE-003 Quiz questions stay true to the knowledge files
 
