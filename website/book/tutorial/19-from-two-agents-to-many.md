@@ -1,6 +1,6 @@
 # 19. From three roles to many agents
 
-People who build with AI agents describe teams of many agents: some plan, some build, some review, some test. The person behind them sets the direction and rarely touches the work. This chapter shows how to grow towards that from the three sessions of [chapter 13](13-working-with-the-agent.md), and what has to be true first. Take any report of "a thousand agents" as a direction, not a recipe: what makes it work is the same specification, checks and limits this tutorial has built step by step.
+People who build with AI agents describe teams of many agents: some plan, some build, some review, some test. The person behind them sets the direction and rarely touches the work. This chapter shows how to grow towards that from the three sessions of [chapter 13](13-working-with-the-agent.md), and what has to be true first. Take any report of "a thousand agents" as a direction to head in and no recipe to follow: what makes it work is the same specification, checks and limits this tutorial has built step by step.
 
 ![Many agents around one specification: the person talks only to the architect; the architect hands slices to implementers and the specification to a specification reviewer; QA and a security reviewer check each build; the release agent merges only when every check passes](../images/tutorial-agents.svg)
 
