@@ -68,7 +68,7 @@ The person supplies the input: goals, scope, users, domain knowledge, constraint
 
 ### Choosing between them
 
-The two are not exclusive. Prototyping by prompting is a good way to find out what you want. The trouble starts when the prototype becomes the product and the number of parts grows, because every conversation then has to rediscover what the others decided. In this project that point came when four repositories began to depend on each other: a threshold changed in one place and not in another, and a test passed while the feature it tested was broken in the next repository.
+The two are not exclusive. Prototyping by prompting is a good way to find out what you want. The trouble starts when the prototype becomes the product and the number of parts grows, because every conversation then has to rediscover what the others decided. In this project that point came when four repositories began to depend on each other: a threshold changed in one place and kept its old value in another, and a test passed while the feature it tested was broken in the next repository.
 
 Spec-driven development has real costs, and the tutorial does not hide them:
 
