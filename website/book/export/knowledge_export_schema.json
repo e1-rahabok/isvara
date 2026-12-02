@@ -142,6 +142,7 @@
         "text": {"type": "string", "minLength": 1},
         "knowledge": {"type": "array", "items": {"$ref": "#/$defs/questionKnowledge"}},
         "cites_no_file": {"type": "boolean"},
+        "main_knowledge": {"type": "string", "minLength": 1},
         "attachments": {"type": "integer"},
         "options": {"type": "integer"},
         "correct": {"type": "integer"},
