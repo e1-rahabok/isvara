@@ -4,6 +4,7 @@ import { chapters } from '@/site-logic/tutorial/load';
 import { pagesForBook } from '@/site-logic/book-reading/chapterIndex';
 import { noteEntries } from '@/site-logic/book-reading/notesData';
 import { diagramAddresses } from '@/site-logic/infographics/diagramData';
+import { entries as whatsNewEntries } from '@/site-logic/whats-new/whatsNew';
 import { learnAddresses } from '@/site-logic/book-reading/learnModels';
 
 const SITE_URL = 'https://isvara.io';
@@ -35,8 +36,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${SITE_URL}/learn`, lastModified: now, changeFrequency: 'weekly', priority: 0.8 },
     { url: `${SITE_URL}/concept`, lastModified: now, changeFrequency: 'monthly', priority: 0.6 },
     { url: `${SITE_URL}/how-its-built`, lastModified: now, changeFrequency: 'monthly', priority: 0.5 },
+    { url: `${SITE_URL}/whats-new`, lastModified: now, changeFrequency: 'weekly', priority: 0.6 },
+    { url: `${SITE_URL}/manual`, lastModified: now, changeFrequency: 'monthly', priority: 0.5 },
     { url: `${SITE_URL}/team`, lastModified: now, changeFrequency: 'yearly', priority: 0.4 },
   ];
+  for (const w of whatsNewEntries()) entries.push({ url: `${SITE_URL}/whats-new/${w.week}`, lastModified: now, changeFrequency: 'yearly', priority: 0.4 });
   for (const c of chapters()) {
     entries.push({ url: `${SITE_URL}/how-its-built/${c.slug}`, lastModified: now, changeFrequency: 'monthly', priority: 0.4 });
   }

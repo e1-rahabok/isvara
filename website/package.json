@@ -81,7 +81,8 @@
     "test:refresh-report": "node tests/test-refresh-report.mjs",
     "take-export": "node scripts/take-export.mjs",
     "refresh-report": "node scripts/refresh-report.mjs",
-    "test:store-baseline": "node tests/store-baseline.mjs --selftest"
+    "test:store-baseline": "node tests/store-baseline.mjs --selftest",
+    "test:site-pages": "node tests/test-site-pages.mjs"
   },
   "dependencies": {
     "@ai-sdk/openai-compatible": "^2.0.52",
