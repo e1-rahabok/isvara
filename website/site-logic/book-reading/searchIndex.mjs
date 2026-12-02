@@ -75,30 +75,80 @@ export function safeRegex(source) {
   }
 }
 
-const words = (q) => [...new Set(q.toLowerCase().split(/\s+/).filter((t) => t.length >= 2))]
+// Little words that say nothing about the subject ("my vm is slow" is about "vm" and "slow"). A query made only of them keeps them.
+const STOP = new Set(['a', 'an', 'and', 'are', 'am', 'as', 'at', 'be', 'by', 'can', 'do', 'does', 'for', 'from', 'how', 'i', 'if', 'in', 'is', 'it', 'its', 'me', 'my', 'of', 'on', 'or', 'our', 'so', 'than', 'that', 'the', 'then', 'there', 'this', 'to', 'we', 'what', 'when', 'where', 'which', 'why', 'with', 'you', 'your'])
+
+const words = (q) => {
+  const all = [...new Set(q.toLowerCase().split(/\s+/).filter((t) => t.length >= 2))]
+  const kept = all.filter((t) => !STOP.has(t))
+  return kept.length ? kept : all
+}
+
+/**
+ * The spellings of one query word that count as the same word in the Book: the word itself, without a plural or an ending
+ * ("ballooning" finds "balloon", "latencies" finds "latency"), and in the other English ("neighbour" finds "neighbor", "utilisation" finds "utilization").
+ */
+export function variants(t) {
+  const out = new Set([t])
+  const american = t.replace(/our(s|ed|ing)?$/, 'or$1').replace(/is(e|es|ed|ing|ation|ations)$/, 'iz$1').replace(/yse(s|d)?$/, 'yze$1')
+  const british = t.replace(/or(s)?$/, 'our$1').replace(/iz(e|es|ed|ing|ation|ations)$/, 'is$1')
+  for (const w of [t, american, british]) {
+    out.add(w)
+    if (w.length >= 5) {
+      const stem = w.replace(/(ies)$/, 'y').replace(/(ing|ed|es|s)$/, '')
+      if (stem.length >= 4) out.add(stem)
+      if (/ies$/.test(w)) out.add(w.replace(/ies$/, 'y'))
+    }
+  }
+  return [...out]
+}
 
 function countOf(hay, t, cap = 12) {
-  let idx = hay.indexOf(t)
   let c = 0
-  while (idx !== -1 && c < cap) { c++; idx = hay.indexOf(t, idx + t.length) }
-  return c
+  for (const v of variants(t)) {
+    let idx = hay.indexOf(v)
+    let n = 0
+    while (idx !== -1 && n < cap) { n++; idx = hay.indexOf(v, idx + v.length) }
+    c = Math.max(c, n)
+  }
+  return Math.min(c, cap)
+}
+
+const hasAny = (hay, t) => variants(t).some((v) => hay.includes(v))
+
+// How rare each word is in the Book's sections: a word in every other section ("vm") counts for little, a word in a few ("steal") counts for much.
+const frequency = new WeakMap()
+function weightOf(index, t) {
+  const sections = index.sections ?? []
+  if (!sections.length) return 1
+  let cache = frequency.get(sections)
+  if (!cache) frequency.set(sections, (cache = new Map()))
+  let w = cache.get(t)
+  if (w === undefined) {
+    let df = 0
+    for (const s of sections) if (hasAny(s.textLower, t)) df++
+    w = Math.max(0.15, Math.log(1 + sections.length / (df + 1)) / Math.log(1 + sections.length / 20))
+    cache.set(t, w)
+  }
+  return w
 }
 
 /**
  * Scores one item (title and text, both lowercased) for the words of a query. Zero means no match.
- * `weight` lowers a kind of result that should rank under the Book's own sections.
+ * `weights` maps a word to how much it counts; a word without a weight counts 1.
  */
-export function score(titleLower, textLower, terms, q) {
+export function score(titleLower, textLower, terms, q, weights = null) {
   let s = 0
   let matched = 0
   for (const t of terms) {
-    if (titleLower.includes(t)) s += 8
+    const w = weights?.get(t) ?? 1
+    if (hasAny(titleLower, t)) s += 8 * w
     const c = countOf(textLower, t)
     if (c > 0) matched++
-    s += c
+    s += c * w
   }
   s += matched * 4
-  if (terms.length > 1) {
+  if (terms.length > 1 && q) {
     if (matched === terms.length) s += 10
     if (titleLower.includes(q)) s += 20
     s += countOf(textLower, q) * 6
@@ -175,14 +225,17 @@ function scan(index, query, { regex = false, limit = 12, test = (r, s) => r.test
   const mappedWords = words(mapped.map((r) => r.means).join(' '))
   const terms = re ? [] : words(q)
   if (!re && !terms.length) return []
-  // The reader's own words weigh most; the words an export row maps them to widen the search.
-  const widened = [...new Set([...terms, ...mappedWords])]
+  // The reader's own words weigh most; the words an export row maps them to widen the search, at a lower weight, and count even when the reader's own words match.
+  const own = new Map(terms.map((t) => [t, weightOf(index, t)]))
+  const extra = mappedWords.filter((t) => !own.has(t))
+  const weights = new Map(own)
+  for (const t of extra) weights.set(t, weightOf(index, t) * 0.6)
 
   const hit = (title, text, lower, titleLower) => {
     if (re) return test(re, title) || test(re, text) ? 10 : 0
-    const own = score(titleLower, lower, terms, q)
-    if (own > 0 || !mapped.length) return own
-    return Math.ceil(score(titleLower, lower, widened, q) / 3)
+    const base = score(titleLower, lower, terms, q, weights)
+    if (!mapped.length) return base
+    return base + score(titleLower, lower, extra, '', weights) * 0.8
   }
 
   const results = []
@@ -240,7 +293,7 @@ function scan(index, query, { regex = false, limit = 12, test = (r, s) => r.test
     let sc = 0
     if (re) sc = names.some((n) => test(re, n)) || test(re, g.meaning) ? 10 : 0
     else {
-      sc = score(g.term.toLowerCase(), lower, terms, q)
+      sc = score(g.term.toLowerCase(), lower, terms, q, weights)
       if (names.some((n) => n.toLowerCase() === q)) sc += 40
       // A word people use that the export maps to this term.
       if (mappedWords.length && mapped.some((r) => r.means.toLowerCase().split(/\s+/).includes(g.term.toLowerCase()) || r.means.toLowerCase().includes(g.term.toLowerCase()))) sc += 15
@@ -256,7 +309,7 @@ function scan(index, query, { regex = false, limit = 12, test = (r, s) => r.test
 
   const figs = []
   for (const f of index.figures) {
-    const sc = re ? (test(re, f.alt) || test(re, f.around) ? 10 : 0) : score('', f.textLower, terms, q)
+    const sc = re ? (test(re, f.alt) || test(re, f.around) ? 10 : 0) : score('', f.textLower, terms, q, weights)
     if (sc > 0) figs.push({ f, sc })
   }
   figs.sort((a, b) => b.sc - a.sc)
@@ -275,7 +328,7 @@ function scan(index, query, { regex = false, limit = 12, test = (r, s) => r.test
     const found = []
     for (const r of rows) {
       const lower = `${r.title} ${text(r)}`.toLowerCase()
-      const sc = re ? (test(re, r.title) || test(re, text(r)) ? 10 : 0) : score(r.title.toLowerCase(), lower, terms, q)
+      const sc = re ? (test(re, r.title) || test(re, text(r)) ? 10 : 0) : score(r.title.toLowerCase(), lower, terms, q, weights)
       if (sc > 0) found.push({ r, sc })
     }
     found.sort((a, b) => b.sc - a.sc)
