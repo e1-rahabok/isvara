@@ -2,16 +2,12 @@
 
 import { useMemo, useState } from 'react';
 import { fmt } from '@/site-logic/calculators/format';
-import { TECHDOCS, computeFailover, failoverSeed, hostTiles, postPct, verdictFor } from '@/site-logic/calculators/failoverCapacity';
+import { READS, TECHDOCS, computeFailover, failoverMarkdown, failoverPdf, failoverSeed, hostTiles, postPct, verdictFor } from '@/site-logic/calculators/failoverCapacity';
 import { MONO } from '../frame/ui';
-import { Actions, AskIoButton, Cites, Columns, Docs, Instrument, Kicker, Note, NumberRow, Panel, Segmented, SliderRow, Stack, StatGrid, TONE, ToolScreen, Verdict, bandTone } from './kit';
+import { Actions, AskIoButton, CopyButton, Cites, PdfButton, Columns, Docs, Instrument, Kicker, Note, NumberRow, Panel, Segmented, SliderRow, Stack, StatGrid, TONE, ToolScreen, Verdict, bandTone } from './kit';
 
 // Tool 08 in the Signal design. Same maths as /tools/failover-capacity (site-logic/calculators/failoverCapacity),
 // laid out as the dial is: the verdict is the instrument, the cluster drives it.
-const READS = [
-  { label: 'vSphere Availability dashboard', href: '/read/part-2/availability#vsphere-availability' },
-  { label: 'Cluster configuration: HA admission control', href: '/read/part-2/configuration#cluster-configuration' },
-];
 
 const pctText = (p: number) => (p > 400 ? '>400' : fmt.num(p, 0));
 
@@ -151,6 +147,8 @@ export default function FailoverCapacity() {
           </Note>
           <Actions>
             <AskIoButton primary seed={failoverSeed(m, cpuUtil, ramUtil)} label="Ask iO about this cluster" />
+            <CopyButton text={failoverMarkdown(m, cpuUtil, ramUtil)} label="Copy as Markdown" />
+            <PdfButton get={() => failoverPdf(m, cpuUtil, ramUtil)} label="Print the result" />
           </Actions>
         </Stack>
       </Columns>
