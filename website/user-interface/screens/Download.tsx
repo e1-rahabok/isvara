@@ -64,7 +64,7 @@ export function Download() {
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(min(100%,460px),1fr))', gap: 'clamp(36px,5vw,80px)', alignItems: 'center' }}>
         <div>
           <div style={{ fontFamily: MONO, fontSize: '12px', letterSpacing: '.08em', textTransform: 'uppercase', color: 'var(--accent)' }}>Downloads</div>
-          <h1 style={{ margin: '16px 0 0', fontSize: 'clamp(44px,6vw,84px)', fontWeight: '500', letterSpacing: '-.045em', lineHeight: '.98', textWrap: 'balance' }}>Take the whole thing with you.</h1>
+          <h1 style={{ margin: '16px 0 0', fontSize: 'clamp(44px,6vw,84px)', fontWeight: '500', letterSpacing: '-.045em', lineHeight: '.98', textWrap: 'balance' }}>Downloads</h1>
           <p style={{ margin: '22px 0 0', maxWidth: '560px', fontSize: 'clamp(16px,1.4vw,18px)', lineHeight: '1.6', color: 'var(--mute)', textWrap: 'pretty' }}>
             The guide, the calculator workbooks, editable diagrams and sample VCF Operations reports.
           </p>

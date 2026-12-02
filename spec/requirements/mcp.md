@@ -21,7 +21,7 @@ One list of what the server offers. The smoke test of R-MCP-012 and the page of 
 | `ask_isvara`, `get_answer` | tools | `ask_isvara` only | R-MCP-007 |
 | `health_check` | tool | none | kept as it is (R-MCP-012) |
 | `fleet_view` | tool | none | kept as it is; while the Fleet Console is hidden (R-TOOL-007) a call answers that it is removed and names `ask_isvara` (R-SITE-006) |
-| `ops_score` | tool | none | kept as it is until M6 removes it (R-TOOL-001); after that a call answers that it is removed and names `ask_isvara` (R-SITE-006) |
+| `ops_score` | tool | none | kept as it is in release 1.0; it goes after release 1.0 with the health check's use of the score modules (R-TOOL-001, R-TOOL-006), and after that a call answers that it is removed and names `ask_isvara` (R-SITE-006) |
 | `isvara://index` | resource | none | R-MCP-004: the Book's sections, without the chapters R-CONTENT-002 leaves out |
 | `isvara://thresholds` | resource | none | kept as it is |
 | `isvara://edition` | resource | none | R-MCP-005 |

@@ -341,7 +341,7 @@ The page a CIO reads in three minutes ([design-directions.md](design-directions.
 </details>
 <!-- end wireframe practice -->
 
-- A quiz round: question 3 of 5, four options, Check. A wrong answer shows the correct option, why, and a link to the section that explains it. The end shows the score, "you beat 78% of visitors on this round", a share card, and the mastery map updated.
+- A quiz round: question 3 of 5, the options of the question as in Agent E2 (tick all that apply), Check. A wrong answer shows the correct option, why, and a link to the section that explains it. The end shows the score, "you beat 78% of visitors on this round", a share card, and the mastery map updated.
 
 ### Tools
 
