@@ -15,21 +15,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${SITE_URL}/2am`, lastModified: now, changeFrequency: 'daily', priority: 0.7 },
     { url: `${SITE_URL}/tools`, lastModified: now, changeFrequency: 'monthly', priority: 0.7 },
     { url: `${SITE_URL}/mcp`, lastModified: now, changeFrequency: 'monthly', priority: 0.6 },
-    { url: `${SITE_URL}/tools/ops-score`, lastModified: now, changeFrequency: 'monthly', priority: 0.6 },
-    { url: `${SITE_URL}/tools/cluster-kpi`, lastModified: now, changeFrequency: 'monthly', priority: 0.6 },
     { url: `${SITE_URL}/tools/super-metric`, lastModified: now, changeFrequency: 'monthly', priority: 0.6 },
-    { url: `${SITE_URL}/tools/sla-builder`, lastModified: now, changeFrequency: 'monthly', priority: 0.6 },
-    { url: `${SITE_URL}/tools/maturity`, lastModified: now, changeFrequency: 'monthly', priority: 0.6 },
     { url: `${SITE_URL}/tools/failover-capacity`, lastModified: now, changeFrequency: 'monthly', priority: 0.6 },
     { url: `${SITE_URL}/tools/dashboard-blueprint`, lastModified: now, changeFrequency: 'monthly', priority: 0.6 },
     { url: `${SITE_URL}/tools/capacity-planner`, lastModified: now, changeFrequency: 'monthly', priority: 0.6 },
-    { url: `${SITE_URL}/tools/cost-calculator`, lastModified: now, changeFrequency: 'monthly', priority: 0.6 },
     { url: `${SITE_URL}/tools/advanced-troubleshooting`, lastModified: now, changeFrequency: 'monthly', priority: 0.6 },
     { url: `${SITE_URL}/download`, lastModified: now, changeFrequency: 'monthly', priority: 0.7 },
-    // The Signal screens. /result is deliberately absent: it is a noindex personal share page
-    // (/result?r=<answers>), one URL per person's result.
     { url: `${SITE_URL}/ask`, lastModified: now, changeFrequency: 'monthly', priority: 0.8 },
-    { url: `${SITE_URL}/assess`, lastModified: now, changeFrequency: 'monthly', priority: 0.7 },
     { url: `${SITE_URL}/health-check`, lastModified: now, changeFrequency: 'monthly', priority: 0.7 },
     // /guide, /guide/<book> and /map redirect to /learn (R-CONTENT-015), so only /learn and the pages under it are listed.
     { url: `${SITE_URL}/learn`, lastModified: now, changeFrequency: 'weekly', priority: 0.8 },

@@ -309,9 +309,6 @@ export function Home() {
               </div>
             ))}
           </div>
-          <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '12px 14px', marginTop: 'clamp(32px,4vw,44px)' }}>
-            <Link href={hrefFor('score')} className="sig-btn h-fill" style={{ padding: '13px 20px', borderRadius: '10px', background: 'var(--accent-fill)', color: '#0e1014', fontSize: '15px', fontWeight: '600', whiteSpace: 'nowrap' }}>Score a reading on the dial →</Link>
-          </div>
         </div>
       </section>
     </main>
