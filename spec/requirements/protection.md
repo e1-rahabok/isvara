@@ -154,7 +154,7 @@ Test scenarios:
 - T-PROTECT-009c (anywhere, page test in enforcing mode, to write): a stub answer that holds `<script>window.pwned=1</script>` and an `onerror` image shows no running script and `window.pwned` stays undefined; one violation is reported.
 - T-PROTECT-009d (anywhere, automated by T-PERF-001a with the header on, to write): the Lighthouse budget still passes with the enforcing policy; a Book page's response is served from the cache, not drawn per request.
 - T-PROTECT-009e (anywhere, automated by a unit test of the report route, to write): a report with a query string and a page text in it is logged with neither.
-- T-PROTECT-009f (anywhere, automated by `website/tests/check-csp.mjs` against the built site, to write): for every route, the response holds exactly one of the two policy headers, its size is under 8 KB, and the longest Book page's header holds fewer script hashes than the page has inline scripts; a planted page with an inline `<style>` that the build did not hash shows one violation in a page test.
+- T-PROTECT-009f (anywhere, automated by `website/tests/check-csp.mjs` against the built site, and a page test of the planted style): for every route, the response holds exactly one of the two policy headers, its size is under 8 KB, and the header of `/learn/cpu`, a long page, holds at most 15 script hashes however many inline scripts the page has (the longest Book page, `/read/part-3/cpu`, joins 164 data scripts into 2); a planted page with an inline `<style>` that the build did not hash shows one violation in a page test.
 
 ### R-PROTECT-010 The headers and the measurement scripts of today stay
 
