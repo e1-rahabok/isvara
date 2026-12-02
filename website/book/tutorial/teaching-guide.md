@@ -50,8 +50,8 @@ For a series of video calls, one call per session above:
 - When is iterative prompting the better choice? Where exactly does it stop being enough?
 - The agent's first survey was wrong in four places. Was that a failure of the agent or of the documentation?
 - The author said where the knowledge belongs; the agent designed the master copy and its check. Where is the line between the expert's input and the architect's decision?
-- WD-015 holds five kinds of statement in one paragraph ([chapter 2](02-the-method.md)). Sort them. What happens to each kind when it sits in a decision log?
-- Q-WS-136 asked the author to choose one of three designs for a security guard. Which input did the choice really need, and who should have made it?
+- The decision log entry on PCM's live demo holds five kinds of statement in one paragraph ([chapter 2](02-the-method.md)). Sort them. What happens to each kind when it sits in a decision log?
+- One question asked the author to choose one of three designs for a security guard. Which input did the choice really need, and who should have made it?
 - Agent E2 and isvara.io answered questions about the same books with opposite designs. Which constraint decided each one?
 - A check found 11 known gaps on its first run. Fail every build until they are fixed, or record them as known? What can go wrong with each?
 - The author found a wrong fact about the books' source in a README, and the agent fixed the sentence. What did that fix leave wrong, and what would the architect's step have found first?
@@ -78,7 +78,7 @@ For a project of their own, each participant hands in:
 
 ## Notes for the teacher
 
-- The subject matter of the case study does not matter. Point participants at the shape of the files, not their content.
+- The subject matter of the case study does not matter. Point participants at the shape of the files and away from their content.
 - The most common mistake is describing the plan as if it already existed. Look for it in every map.
 - The second is a check that cannot fail. Always ask to see it fail.
 - The third is an interview full of questions the agent could have answered. Ask participants to cut those first.
