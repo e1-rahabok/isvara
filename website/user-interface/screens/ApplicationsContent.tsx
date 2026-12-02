@@ -64,7 +64,7 @@ export function ApplicationsContent({ pcmDemo, vcenter }: CardsProps) {
     {
       label: 'What it reads',
       pcm: 'VCF Operations, through the VCF vCommunity Adapter.',
-      vc: 'Sample data, and RVTools exports that you drop into the browser.',
+      vc: 'Sample data, and files from RVTools, a free tool that exports a vSphere inventory to a spreadsheet. You drop them into the browser.',
     },
     {
       label: 'How to get it',
@@ -81,7 +81,7 @@ export function ApplicationsContent({ pcmDemo, vcenter }: CardsProps) {
     <>
       <p data-apps-sentence>
         {both
-          ? 'isvara.io has two web applications that are meant to run in your own private cloud: PCM (Private Cloud Manager) and Your own vCenter.'
+          ? 'isvara.io has two web applications that are meant to run in your own private cloud: PCM (Private Cloud Manager) and Your own vCenter. PCM reads the performance data that VMware Cloud Foundation (VCF) collects.'
           : 'isvara.io has a web application that is meant to run in your own private cloud: PCM (Private Cloud Manager).'}
       </p>
       <div data-apps-drawing style={{ margin: '24px 0' }}>
