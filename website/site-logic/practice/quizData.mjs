@@ -1,5 +1,6 @@
 // The quiz data checks (R-PRACTICE-003, R-PRACTICE-009, R-PRACTICE-002c, R-PRACTICE-004c): pure functions over the pool, the export's questions and the file of judge
 // verdicts, so a test can feed fixtures and the build can feed the real data. Nothing here reads a file or calls a service.
+import { createHash } from 'node:crypto'
 import { topicOf, lensOf, topicNamed, LENSES } from './topics.mjs'
 
 /**
@@ -77,19 +78,22 @@ export { topicOf, lensOf }
 const PROMPT =
   'You check one multiple-choice question about VMware private cloud operations against the knowledge files it rests on. The question is Agent E2\'s: a scenario, options, the ' +
   'correct options and an explanation with one reason for each option. Use only the files given; do not use your own knowledge. Reply with one JSON object and nothing else: ' +
-  '{"marked_right":boolean,"others_wrong":boolean,"reasoning_supported":boolean,"note":string}. marked_right is true only when every option marked correct is right by the files. ' +
+  '{"marked_right":boolean,"others_wrong":boolean,"reasoning_supported":boolean,"no_calculation":boolean,"tests_mechanism":boolean,"note":string}. marked_right is true only when every option marked correct is right by the files. ' +
   'others_wrong is true only when every option not marked correct is wrong by the files. reasoning_supported is true only when the explanation makes no claim the files do not support. ' +
+  'no_calculation is false only when deciding the answer needs a value worked out that the question does not give: a division, ratio, percentage, product, unit conversion, or a sum the reader must compute. It stays true when the reader only reads or compares figures the question gives, or applies a rule the files state. ' +
+  'tests_mechanism is true only when the question asks about how something works, or about a reading that misleads, as the files explain it. ' +
   'note is one short sentence naming the first problem, or empty.'
 
-/** One verdict of the judge (R-PRACTICE-003). `model(system, user)` answers the model's text. A question passes only when all three checks are true. */
+/** One verdict of the judge (R-PRACTICE-003). `model(system, user)` answers the model's text. A question passes only when all five checks are true (R-PRACTICE-003, R-PRACTICE-012); its class (no calculation, tests a mechanism) is stored with the verdict. */
 export async function judgeQuestion({ text, files }, model) {
   const user = `QUESTION\n${String(text).split(/\n## Notes\n/)[0]}\n\nKNOWLEDGE FILES\n${files.map((f) => `### ${f.id}\n${f.text}`).join('\n\n')}`
   const raw = await model(PROMPT, user)
   const m = /\{[\s\S]*\}/.exec(raw)
   if (!m) throw new Error('the judge gave no verdict')
   const v = JSON.parse(m[0])
-  const pass = v.marked_right === true && v.others_wrong === true && v.reasoning_supported === true
-  return { judge: pass ? 'pass' : 'reject', note: String(v.note ?? '') }
+  const class_ = { no_calculation: v.no_calculation === true, tests_mechanism: v.tests_mechanism === true }
+  const pass = v.marked_right === true && v.others_wrong === true && v.reasoning_supported === true && class_.no_calculation && class_.tests_mechanism
+  return { judge: pass ? 'pass' : 'reject', class: class_, note: String(v.note ?? '') }
 }
 
 /** The judge's model call through the AI Gateway's chat endpoint, as the guard's. `env.JUDGE_MODEL_BASE_URL` points a test at a stub. */
@@ -107,4 +111,30 @@ export function makeJudgeModel({ fetchImpl = fetch, env = process.env } = {}) {
     const data = await res.json()
     return String(data?.choices?.[0]?.message?.content ?? '')
   }
+}
+
+const sha = (t) => createHash('sha256').update(String(t)).digest('hex')
+
+/** R-PRACTICE-012c: a question needs the judge when it has no verdict, a cited file's fingerprint changed, or its text changed. `files`: id -> { fingerprint, text }. */
+export function needsJudge(q, files, checks) {
+  const v = checks[q.id]
+  if (!v || !v.class || v.text_sha !== sha(q.text)) return true
+  return q.knowledge.some((k) => v.fingerprints?.[k.id] !== files.get(k.id)?.fingerprint)
+}
+
+/** R-PRACTICE-012b and 012c: judges the questions that need it and returns the new verdicts (question id -> verdict) and how many calls were made. Questions no longer in the pool drop out. */
+export async function runJudge(pool, files, checks, model, { all = false, onVerdict = () => {}, concurrency = 4 } = {}) {
+  const next = Object.fromEntries(Object.entries(checks).filter(([id]) => pool.some((q) => q.id === id)))
+  const todo = pool.filter((q) => all || needsJudge(q, files, next))
+  let i = 0
+  async function worker() {
+    while (i < todo.length) {
+      const q = todo[i++]
+      const v = await judgeQuestion({ text: q.text, files: q.knowledge.map((k) => ({ id: k.id, text: files.get(k.id)?.text ?? '' })) }, model)
+      next[q.id] = { fingerprints: Object.fromEntries(q.knowledge.map((k) => [k.id, files.get(k.id)?.fingerprint])), text_sha: sha(q.text), judge: v.judge, class: v.class, note: v.note, judged: new Date().toISOString().slice(0, 10) }
+      onVerdict(q, next)
+    }
+  }
+  await Promise.all(Array.from({ length: concurrency }, worker))
+  return { checks: next, calls: todo.length }
 }

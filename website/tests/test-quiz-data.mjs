@@ -1,6 +1,6 @@
 // The quiz data check on fixtures (T-PRACTICE-003a, 009a, 002c, 004c, 009b): npm run test:quiz-data
 import assert from 'node:assert/strict'
-import { checkAgainstExport, checkFingerprints, publishable, counts, leftOut, judgeQuestion } from '../site-logic/practice/quizData.mjs'
+import { checkAgainstExport, checkFingerprints, publishable, counts, leftOut, judgeQuestion, runJudge } from '../site-logic/practice/quizData.mjs'
 
 const exp = (id, over = {}) => ({ id, text: `text of ${id}`, attachments: 0, cites_no_file: false, scenario_words: 40, longest_option_words: 12, ...over })
 const exported = new Map([exp('a'), exp('att', { attachments: 1 }), exp('long', { scenario_words: 140 }), exp('nofile', { cites_no_file: true })].map((e) => [e.id, e]))
@@ -49,10 +49,35 @@ assert.deepEqual(leftOut([exp('a'), exp('att', { attachments: 1 }), exp('long', 
   let seen = ''
   const model = (verdict) => async (_s, u) => { seen = u; return `Here: ${JSON.stringify(verdict)}` }
   const q1 = { text: '## Prompt\nx\n## Answers\nA\n## Notes\n- secret note', files: [{ id: 'f', text: 'body' }] }
-  assert.equal((await judgeQuestion(q1, model({ marked_right: true, others_wrong: true, reasoning_supported: true, note: '' }))).judge, 'pass')
+  const good = { marked_right: true, others_wrong: true, reasoning_supported: true, no_calculation: true, tests_mechanism: true, note: '' }
+  const r = await judgeQuestion(q1, model(good))
+  assert.equal(r.judge, 'pass'); assert.deepEqual(r.class, { no_calculation: true, tests_mechanism: true })
+  assert.equal((await judgeQuestion(q1, model({ ...good, no_calculation: false }))).judge, 'reject')
+  assert.equal((await judgeQuestion(q1, model({ ...good, tests_mechanism: false }))).judge, 'reject')
   assert.ok(!seen.includes('secret note') && seen.includes('### f'))
-  assert.equal((await judgeQuestion(q1, model({ marked_right: true, others_wrong: false, reasoning_supported: true, note: 'B is right' }))).judge, 'reject')
-  assert.equal((await judgeQuestion(q1, model({ marked_right: true, others_wrong: true, reasoning_supported: false, note: '' }))).judge, 'reject')
+  assert.equal((await judgeQuestion(q1, model({ ...good, others_wrong: false, note: 'B is right' }))).judge, 'reject')
+  assert.equal((await judgeQuestion(q1, model({ ...good, reasoning_supported: false }))).judge, 'reject')
   await assert.rejects(judgeQuestion(q1, async () => 'no json'))
+}
+
+// T-PRACTICE-012b, 012c, 012d: a run keeps a verdict for every pool question; a second run calls the judge only for what changed; a rejected question leaves the pool
+{
+  const pool = [1, 2, 3].map((n) => ({ id: `p${n}`, text: `text ${n}`, topic: 't', lens: null, knowledge: [{ id: `f${n}` }] }))
+  const files = new Map([1, 2, 3].map((n) => [`f${n}`, { fingerprint: `fp${n}`, text: `file ${n}` }]))
+  const calls = []
+  const stub = async (_s, u) => { calls.push(u); const bad = u.includes('text 2'); return JSON.stringify({ marked_right: !bad, others_wrong: true, reasoning_supported: true, no_calculation: true, tests_mechanism: true, note: bad ? 'bad' : '' }) }
+  const first = await runJudge(pool, files, {}, stub)
+  assert.equal(first.calls, 3)
+  assert.ok(pool.every((q) => first.checks[q.id]?.judge && first.checks[q.id].class)) // 012b
+  assert.deepEqual(publishable(pool, first.checks).map((q) => q.id), ['p1', 'p3']) // 012d
+  assert.equal(checkFingerprints(pool, new Map([...files].map(([k, v]) => [k, v.fingerprint])), first.checks).rejected.length, 1)
+  calls.length = 0
+  assert.equal((await runJudge(pool, files, first.checks, stub)).calls, 0) // 012c: nothing changed, no call
+  const changedFile = new Map(files); changedFile.set('f1', { fingerprint: 'new', text: 'file 1 new' })
+  assert.equal((await runJudge(pool, changedFile, first.checks, stub)).calls, 1) // a changed fingerprint
+  const changedText = pool.map((q) => (q.id === 'p3' ? { ...q, text: 'text 3 edited' } : q))
+  assert.equal((await runJudge(changedText, files, first.checks, stub)).calls, 1) // changed text
+  assert.equal((await runJudge(pool.slice(0, 1), files, first.checks, stub)).calls, 0)
+  assert.deepEqual(Object.keys((await runJudge(pool.slice(0, 1), files, first.checks, stub)).checks), ['p1']) // a question gone from the pool drops out
 }
 console.log('test-quiz-data: ok')
