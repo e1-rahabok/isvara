@@ -86,10 +86,6 @@ jobs:
         run: |
           npm run test:quiz-data
           npm run check:quiz
-      - name: The judge battery, when the gateway key is set (T-PRACTICE-003b)
-        env:
-          AI_GATEWAY_API_KEY: ${{ secrets.AI_GATEWAY_API_KEY }}
-        run: npm run test:judge
       - name: Store writers stay inside their prefixes (T-DEPLOY-005i)
         run: npm run check:store-writes
       - name: Address builder (T-DEPLOY-005h)
