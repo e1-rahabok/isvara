@@ -132,7 +132,7 @@ Why: a page test checks one page, and a visitor leaves a site whose pages stop l
 
 Source: DESIGN-8 (every requirement has a test that runs); the author, 2026-11-30 (write the review's gaps into the specification); the workspace's [test plan](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/test-plan.md), which runs journey tests on every pull request of isvara from M4; Claude's call on Playwright (the tool of the page tests) and on two widths.
 
-Milestone: M4.
+Milestone: after release 1.0 (the author, 2026-12-02).
 
 - Given a pull request of this repository, from M4
 - When its Vercel preview is ready
