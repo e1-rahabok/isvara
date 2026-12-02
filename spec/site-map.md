@@ -54,11 +54,10 @@ The one list of every page of isvara.io: its address, who it is for, which miles
 | `/infographics/<id>` | Six drawings, drafts until reviewed. For: Reader. | parallel only, M4.5 | R-DIAGRAM-003 |
 | `/safety` | How the guard and the evals keep Ask safe. For: Leader. | planned, M5 | R-ASK-012 |
 | `/practice` | Practice: the page that leads to every round. For: Reader. | planned, M6 | R-PRACTICE-001 |
-| `/practice/quiz` | A quiz round on a path or crossing. For: Reader. | planned, M6 | R-PRACTICE-002 |
+| `/practice/quiz` | A quiz round on a path or crossing. For: Reader. | parallel only, M6 | R-PRACTICE-002 |
 | `/practice/mastery` | The mastery map. For: Reader. | planned, M6 | R-PRACTICE-004 |
 | `/practice/daily` | The daily question. For: Reader. | parallel only, M6 | R-PRACTICE-006 |
 | `/practice/week` | The quiz of the week. For: Reader. | planned, M6 | R-PRACTICE-008 |
-| `/exam` | The exam of ten questions. For: Reader. | planned, M6 | R-EXAM-001 |
 | `/week/<week>` | The quote of the week and its detail. For: Reader. | parallel only, M6 | R-SITE-012 |
 | `/leaders` | For leaders: the author's SP5 corrections on one page. For: Leader. | planned, M7 | R-SITE-014 |
 | `/whats-new` | What's New: one entry a week. For: Reader. | parallel only, M7 | R-SITE-003 |
@@ -110,7 +109,6 @@ The same pages as the tables, by how a visitor moves down from the home page.
 ├── /ask                            Ask Agent E2
 ├── /practice                       Practice
 │   ├── /practice/quiz  /practice/mastery  /practice/daily  /practice/week
-│   ├── /exam
 │   └── /2am
 ├── /tools                          The tools index
 │   ├── /tools/capacity-planner  /tools/failover-capacity  /tools/super-metric

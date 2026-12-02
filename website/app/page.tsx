@@ -1,5 +1,10 @@
 import { Home } from '@/user-interface/screens/Home';
 import books from '@/book/books.json';
+import bookMap from '@/book/book-map.json';
+import { learnAddresses } from '@/site-logic/book-reading/learnModels';
+import { VCENTER_PATH, VCENTER_SOURCE, vcenterLive } from '@/site-logic/common/applications';
+import { PCM_DEMO_HREF } from '@/site-logic/common/pcmDemo';
+import { entries as whatsNewEntries } from '@/site-logic/weekly-changes/whatsNew';
 import { QUOTES, quoteNow } from '@/site-logic/practice/quotes';
 import { QuoteOfTheWeek } from '@/user-interface/screens/QuoteOfTheWeek';
 
@@ -105,12 +110,21 @@ const productLd = {
 };
 
 export default function Page() {
+  // A topic of the Book's starts is a link only where its course exists; the Your own vCenter card shows only once its hosted copy is in the build.
+  const courses = new Set(learnAddresses());
+  const starts = (bookMap as { starts: { id: string; name: string; topics: { id: string; name: string }[] }[] }).starts.map((s) => ({
+    id: s.id,
+    name: s.name,
+    topics: s.topics.map((t) => ({ id: t.id, name: t.name, href: courses.has(`/learn/${t.id}`) ? `/learn/${t.id}` : null })),
+  }));
+  const parts = (books as { id: string; title: string; altitude: string }[]).map((b) => ({ id: b.id, name: b.id === 'exec-summary' ? b.title : `${b.title} · ${b.altitude}`, altitude: b.altitude }));
+  const applications = { pcmDemo: PCM_DEMO_HREF, vcenter: vcenterLive() ? { hosted: VCENTER_PATH, source: VCENTER_SOURCE } : null };
   const now = quoteNow();
   return (
     <>
       <script type="application/ld+json">{JSON.stringify(faqLd)}</script>
       <script type="application/ld+json">{JSON.stringify(productLd)}</script>
-      <Home />
+      <Home starts={starts} parts={parts} entries={whatsNewEntries()} applications={applications} />
       <QuoteOfTheWeek items={QUOTES.map(({ subject, quote, strike, source }) => ({ subject, quote, strike, source }))} initial={{ index: now.index, id: now.id }} />
     </>
   );

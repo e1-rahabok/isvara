@@ -83,6 +83,9 @@
     "report:edition-files": "node scripts/report-edition-files.mjs",
     "upload-edition": "node scripts/upload-edition.mjs",
     "check:export": "node tests/check-export.mjs",
+    "test:questions": "node tests/test-questions.mjs",
+    "test:round": "node tests/test-round.mjs",
+    "test:quiz-page": "node tests/test-quiz-page.mjs",
     "test:limits": "node tests/test-limits-compare.mjs",
     "check:notes": "node tests/check-notes.mjs",
     "test:note-pages": "node tests/test-note-pages.mjs",
@@ -102,7 +105,8 @@
     "take-export": "node scripts/take-export.mjs",
     "refresh-report": "node scripts/refresh-report.mjs",
     "test:store-baseline": "node tests/store-baseline.mjs --selftest",
-    "test:site-pages": "node tests/test-site-pages.mjs"
+    "test:site-pages": "node tests/test-site-pages.mjs",
+    "test:home": "node tests/test-home.mjs"
   },
   "dependencies": {
     "@ai-sdk/openai-compatible": "^2.0.52",
