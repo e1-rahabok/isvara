@@ -1,14 +1,10 @@
 import { createMcpHandler } from 'mcp-handler';
 import { z } from 'zod';
 import zlib from 'node:zlib';
-import { generateText, stepCountIs, type ToolSet } from 'ai';
-import { loadBooksContext } from '@/site-logic/book-reading/books';
-import { systemPrompt } from '@/site-logic/answering/prompt';
-import { chapterListForPrompt } from '@/site-logic/book-reading/chapterIndex';
-import { pickModel, MODEL_PRIMARY, GENERATION } from '@/site-logic/answering/model';
-import { computeOpsScore, searchTechDocs } from '@/site-logic/answering/tools';
-import { scanInjection } from '@/site-logic/answering/injectionScan';
-import { cutDegenerate } from '@/site-logic/answering/loopGuard';
+import booksManifest from '@/book/books.json';
+import { chapterList } from '@/site-logic/book-reading/chapterIndex';
+import { askForTool } from '@/site-logic/answering/askFlow.mjs';
+import { askDeps } from '@/site-logic/answering/askDeps';
 import { scoreFor, THRESHOLDS, type Metric } from '@/site-logic/calculators/opsScore';
 import { analyse } from '@/site-logic/health-check/analyse';
 import { LIVE_PREFIX, MAX_LIVE_CLUSTERS, METRICS, summariseByCluster, type LivePayload, type VmReading } from '@/site-logic/health-check/counters';
@@ -24,14 +20,14 @@ import { registerTermTools } from '@/site-logic/mcp/registerTermTools';
 
 // Isvara's Model Context Protocol server. It exposes the site's grounded advisor and its pure
 // instruments to any MCP client (claude.ai connectors, Claude Desktop, Claude Code, other agents),
-// reusing the SAME backend modules as the web app so nothing can drift: the books loader, the system
-// prompt (with the hardened Rule 4 injection guard), the model router, and the ops-score maths.
+// reusing the SAME backend modules as the web app so nothing can drift: the Ask guard, the Agent E2
+// job calls (askFlow.mjs), and the ops-score maths.
 //
 // The route is served over Streamable HTTP by Vercel's mcp-handler at /api/mcp (the [transport]
 // segment resolves to "mcp"). Node runtime, because the tools and resources read the book Markdown
-// from disk. maxDuration is generous: ask_isvara runs a full-corpus model call.
+// from disk. maxDuration is generous: ask_isvara waits for an Agent E2 job.
 //
-// ask_isvara is the same public, AI-Gateway-capped exposure as /api/chat (authless by
+// ask_isvara is the same public, AI-Gateway-capped exposure as the Ask page (authless by
 // design); the deterministic tools and resources cost nothing.
 //
 // health_check is the health check's live input (the design's "VCF Operations · MCP, connect live
@@ -101,12 +97,13 @@ const handler = createMcpHandler(
     server.registerTool(
       'ask_isvara',
       {
-        title: 'Ask Isvara (iO)',
+        title: 'Ask Agent E2',
         description:
-          'Ask the Isvara operations advisor a question about running a VMware Cloud Foundation / vSphere private cloud. ' +
-          'Answers are grounded in the Isvara private-cloud field guide and cite the relevant sections as /read/... links ' +
-          '(resolvable at https://isvara.io). Use for concepts, SLIs and thresholds, the operations score, SLAs, dashboards, ' +
-          'capacity, cost, and any vSphere metric. It may also consult the current Broadcom tech docs when the guide lags. ' +
+          'Ask Agent E2, the operations advisor behind isvara.io, a question about running a VMware Cloud Foundation / vSphere ' +
+          'private cloud. Answers come from its knowledge base and list their sources as links to the knowledge files at ' +
+          'https://isvara.io/knowledge/. Use for concepts, SLIs and thresholds, the operations score, SLAs, dashboards, ' +
+          'capacity, cost, and any vSphere metric. A question on design, installation or upgrades gets a pointer to Broadcom\'s ' +
+          'documentation, not steps. An answer can take minutes. ' +
           // An agent asked this tool how to score VMs and took "the worst value in the window" from the guide's
           // daily triage list; the scoring method lives in the thresholds resource, stated once, with chapters.
           'To score VMs against the indicators (which value, which period), follow the method in the isvara://thresholds ' +
@@ -121,33 +118,9 @@ const handler = createMcpHandler(
       },
       async ({ question, chapter }) => {
         counted('ask_isvara');
-        // Reuse the site's injection pre-scan: a flagged question is forced onto the sturdy model,
-        // which follows the hardened Rule 4 guard far better than the cheap tier.
-        const scan = scanInjection(`${question}\n${chapter ?? ''}`);
-        const model = scan.flagged ? MODEL_PRIMARY : pickModel(question);
-        const tools: ToolSet = { computeOpsScore };
-        if (process.env.TINYFISH_API_KEY) tools.searchTechDocs = searchTechDocs;
-
-        const { text } = await generateText({
-          model,
-          system: systemPrompt(loadBooksContext(), chapterListForPrompt(), chapter),
-          prompt: question,
-          tools,
-          stopWhen: stepCountIs(5),
-          temperature: GENERATION.temperature,
-          frequencyPenalty: GENERATION.frequencyPenalty,
-          maxOutputTokens: GENERATION.maxOutputTokens,
-        });
-
-        // Same degeneration guard as the web chat stream, post-hoc (this call is not streamed):
-        // if the model fell into a repetition loop, hand back only the sound part plus a notice
-        // instead of up to 4096 tokens of noise.
-        const cut = cutDegenerate(text);
-        const answer = cut.tripped
-          ? `${cut.text}\n\n[Answer cut short: the model began repeating itself. Please ask again.]`
-          : text;
-
-        return { content: [{ type: 'text', text: answer || 'No answer was produced. Please rephrase the question.' }] };
+        // The same guard and the same Agent E2 as the Ask page (R-ASK-006, R-ASK-013).
+        const text = await askForTool({ question, chapter }, { ...askDeps, origin: ownOrigin() });
+        return { content: [{ type: 'text', text: text || 'No answer was produced. Please rephrase the question.' }] };
       },
     );
 
@@ -352,7 +325,7 @@ const handler = createMcpHandler(
         description: 'Every cite-able chapter of the Book (the Executive Summary and Parts 1 to 4), each with its section ID and a link to the section.',
         mimeType: 'text/plain',
       },
-      async (uri) => ({ contents: [{ uri: uri.href, text: chapterListForPrompt() }] }),
+      async (uri) => ({ contents: [{ uri: uri.href, text: chapterList() }] }),
     );
 
     // ---- Resource: the SLI thresholds and the ops-score curve -------------------------------------

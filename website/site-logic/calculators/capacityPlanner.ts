@@ -133,6 +133,6 @@ export const consumptionRows = (m: CapacityResult): { label: string; cpu: number
   { label: 'Utilisation', cpu: m.cons.utilCpu, mem: m.cons.utilMem },
 ];
 
-/** The question handed to iO. */
+/** The question handed to Ask. */
 export const capacitySeed = (inp: CapacityInput, m: CapacityResult) =>
   `My ESXi host has ${inp.cores} cores at ${inp.cpuSpeed} GHz and ${inp.memoryGB} GB of RAM. A mix of ${inp.counts[0]} Gold, ${inp.counts[1]} Silver and ${inp.counts[2]} Bronze VMs plans ${Math.round(m.cons.allocCpu * 100)}% / ${Math.round(m.cons.allocMem * 100)}% CPU / memory on the allocation model, ${Math.round(m.cons.resCpu * 100)}% / ${Math.round(m.cons.resMem * 100)}% on reservation and ${Math.round(m.cons.utilCpu * 100)}% / ${Math.round(m.cons.utilMem * 100)}% on utilisation${m.bindingKey ? `, so ${bindingLabel(m.bindingKey)} is the binding constraint` : ''}. Is this a good balance between cost and performance, and what should I change?`;

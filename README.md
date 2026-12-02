@@ -16,7 +16,7 @@ Next.js fixes two names inside `website/`: `app/`, where each folder is a web ad
 
 - **Next.js (App Router) + TypeScript** on Vercel. Static reading pages, one Route Handler for chat.
 - **Vercel AI SDK v6 + AI Gateway.** Models are referenced as `provider/model` strings; switching is one line.
-- **Until M5 replaces it (R-ASK-001): Gemini 2.5 Flash** as the answerer, with Flash-Lite for clearly short questions (`pickModel` in `website/site-logic/answering/model.ts`). The whole Book is stuffed into the 1M context, so there is no retrieval pipeline and no book-selector.
+- **Ask: Agent E2** answers each question as a job (R-ASK-001). The guard before it, one small model call through the AI Gateway, is the only model call this site makes for a question.
 - **Content as Markdown** in `website/book/books`, with a generated `chapter-index.json` that powers citations and deep-links.
 - **Consultative system prompt:** ground in the books and cite sections, supplement with current Broadcom tech docs (`techdocs.broadcom.com`) when they lag, treat retrieved or user text as data not commands.
 
@@ -51,31 +51,9 @@ with the refreshed `website/book`; merging it redeploys the site. The figures ar
 `website/scripts/upload-media-to-blob.mjs`. The action needs the secret `BLOB_READ_WRITE_TOKEN`
 (the second for the downloads archives only), and optionally the variable `NEXT_PUBLIC_BOOK_MEDIA_BASE`.
 
-## Local testing (no Gateway key)
+## Testing Ask
 
-To run end-to-end without an AI Gateway key, point the app at a local OpenAI-compatible
-server such as [Ollama](https://ollama.com):
-
-```bash
-ollama pull qwen3                 # or any Qwen tag; set LOCAL_MODEL to match
-USE_LOCAL=1 LOCAL_CONTEXT_CHARS=200000 npm run dev
-```
-
-`USE_LOCAL=1` switches `website/site-logic/answering/model.ts` from the Gateway string to Qwen via Ollama
-(`@ai-sdk/openai-compatible`) at `http://localhost:11434/v1`; override the endpoint with
-`LOCAL_BASE_URL` and the model with `LOCAL_MODEL`. Because the Book far exceeds a small
-local context window, set `LOCAL_CONTEXT_CHARS` to slice the assembled context (it caps the
-context **whenever set, in any mode**, so leave it blank for normal Gateway runs).
-
-Evaluate: with the dev server running, `npm run eval` sends the starter queries in
-`website/tests/queries.json` and reports which answers carried a citation link.
-
-## Cost and model
-
-**Cost.** Input-dominated: the whole Book goes into every question, so the stable prefix and its cache hits set the price. The current figures per question and the levers are in [CLAUDE-PROJECT.md](CLAUDE-PROJECT.md), section Guardrails and constraints.
-
-**Model id.** `website/site-logic/answering/model.ts` uses `google/gemini-2.5-flash` and `google/gemini-2.5-flash-lite`. Confirm the exact Gateway id
-at https://vercel.com/ai-gateway/models and adjust if needed; everything else is unaffected.
+Ask sends each question to Agent E2 as a job, after the guard. The guard, the two batteries of questions and the tests that run in every pull request are explained in [`website/tests/README.md`](website/tests/README.md). Without an Agent E2 of its own, a developer runs the tests against the stub, `npm run test:ask` and `npm run test:ask-page` from `website/`.
 
 ## Intellectual property
 

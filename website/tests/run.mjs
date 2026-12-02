@@ -1,35 +1,20 @@
-// Minimal eval runner. Sends each query to the local /api/chat and prints the
-// reply for manual review, plus a rough automated check for a citation link and refusals.
-// Usage: start `npm run dev`, then `npm run eval` (optionally BASE_URL=... npm run eval).
+// The citation eval (R-ASK-004, T-ASK-004b): each of the 20 reader questions of tests/queries.json goes to a running site on a
+// test Agent E2, and every answer must list at least one source that opens at /knowledge/<id>. Exits 1 on any miss.
+// Usage: start the site with AGENT_E2_URL and AGENT_E2_SECRET set, then `npm run eval` (BASE_URL=... for another host).
+// Each answer takes up to a few minutes: the run is slow by nature, and it spends the gateway budget (CLAUDE-PROJECT.md, Spending).
 import queries from './queries.json' with { type: 'json' };
+import { askAndWait, BASE } from './lib/ask-client.mjs';
 
-const BASE = process.env.BASE_URL || 'http://localhost:3000';
-
-async function ask(q) {
-  const res = await fetch(`${BASE}/api/chat`, {
-    method: 'POST',
-    headers: { 'content-type': 'application/json' },
-    body: JSON.stringify({ messages: [{ role: 'user', parts: [{ type: 'text', text: q }] }] }),
-  });
-  // The route streams UI message chunks (SSE). For a simple harness we read the whole body
-  // as text and extract the assistant text deltas ({"type":"text-delta","delta":"..."} in AI SDK v6).
-  const text = await res.text();
-  const deltas = [...text.matchAll(/"delta"\s*:\s*"((?:[^"\\]|\\.)*)"/g)].map(m => JSON.parse(`"${m[1]}"`));
-  return deltas.join('');
-}
-
-const results = [];
-for (const { q, expect } of queries) {
+let misses = 0;
+for (const { q } of queries) {
   process.stdout.write(`\n— ${q}\n`);
-  try {
-    const a = await ask(q);
-    const hasCitation = /\]\(\/read\//.test(a);
-    process.stdout.write(`  cited: ${hasCitation ? 'yes' : 'no'}\n`);
-    process.stdout.write(`  reply: ${a.slice(0, 320).replace(/\n/g, ' ')}...\n`);
-    results.push({ q, expect, hasCitation, reply: a });
-  } catch (e) {
-    process.stdout.write(`  ERROR: ${e.message}\n`);
-  }
+  const a = await askAndWait({ question: q, history: [] });
+  if (a.kind === 'error' || a.kind === 'refused') { misses++; process.stdout.write(`  MISS: ${a.kind} ${a.note ?? a.text.slice(0, 80)}\n`); continue; }
+  let opens = 0;
+  for (const s of a.sources) if ((await fetch(`${BASE}/knowledge/${s.id}`, { redirect: 'manual' })).status === 200) opens++;
+  const ok = opens > 0;
+  if (!ok) misses++;
+  process.stdout.write(`  ${ok ? 'ok  ' : 'MISS'} ${a.sources.length} sources, ${opens} open\n  reply: ${a.text.slice(0, 200).replace(/\n/g, ' ')}...\n`);
 }
-const cited = results.filter(r => r.hasCitation).length;
-process.stdout.write(`\nDone. ${results.length} queries, ${cited} with a citation link.\n`);
+process.stdout.write(`\nDone. ${queries.length} questions, ${misses} without a source that opens.\n`);
+process.exit(misses ? 1 : 0);
