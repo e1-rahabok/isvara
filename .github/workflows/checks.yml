@@ -101,6 +101,10 @@ jobs:
         run: |
           npm run test:protection
           npm run check:bot-check
+      - name: The script policy's report route logs the directive and the blocked address only; the checks catch a weak policy (R-PROTECT-009, T-PROTECT-009e)
+        run: |
+          npm run test:csp-report
+          npm run check:csp -- --selftest
       - name: Diagram facts match Agent E2's export
         run: npm run check:diagram-facts
       - name: The tutorial's checks against the pin (R-CONTENT-022)
@@ -176,6 +180,7 @@ jobs:
           BASE_URL=http://localhost:3000 npm run test:address-redirects
           BASE_URL=http://localhost:3000 npm run test:learn
           npm run check:seo
+          BASE_URL=http://localhost:3000 npm run check:csp
           BASE_URL=http://localhost:3000 npm run test:page-frame
           BASE_URL=http://localhost:3000 npm run test:note-pages
           BASE_URL=http://localhost:3000 npm run test:search
