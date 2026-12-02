@@ -3,7 +3,7 @@ import localFont from 'next/font/local';
 import '../user-interface/styles/globals.css';
 import '../user-interface/styles/signal.css';
 import { ThemeProvider } from '@/user-interface/frame/ThemeProvider';
-import { THEME_IDS } from '@/site-logic/common/themes';
+import { noFlash } from '@/site-logic/common/noFlash';
 import { AgentProvider } from '@/user-interface/ask/AgentProvider';
 import { SignalShell } from '@/user-interface/frame/Shell';
 import { Analytics } from '@vercel/analytics/next';
@@ -130,7 +130,6 @@ const siteJsonLd = {
 // first paint, which is exactly the flash this exists to prevent.
 // The whitelist is the theme list (site-logic/common/themes.ts), so a localStorage value naming any other theme
 // (such as one of the retired franchise themes) is ignored before paint: the page stays dark.
-const noFlash = `(function(){try{var t=localStorage.getItem('iops:theme');if(${JSON.stringify(THEME_IDS)}.indexOf(t)>-1)document.documentElement.setAttribute('data-theme',t);}catch(e){}})();`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (

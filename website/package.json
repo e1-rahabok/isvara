@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "node scripts/report-edition-files.mjs && node tests/check-export.mjs && next build",
+    "build": "node scripts/report-edition-files.mjs && node tests/check-export.mjs && next build && node scripts/csp-hashes.mjs",
     "start": "next start",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
@@ -39,6 +39,8 @@
     "check:ask-names": "node tests/check-ask-names.mjs",
     "test:protection": "node tests/test-protection.mjs",
     "check:bot-check": "node tests/check-bot-check.mjs",
+    "check:csp": "node tests/check-csp.mjs",
+    "test:csp-report": "node tests/test-csp-report.mjs",
     "test:protection-burst": "node tests/protection-burst.mjs",
     "test:rvtools": "node tests/test-rvtools.mjs",
     "test:pdf": "python3 tests/test_pdf_checks.py",

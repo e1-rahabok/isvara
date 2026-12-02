@@ -15,8 +15,8 @@ Source: DESIGN-12 (protection against floods, in the plan's Protection table); Q
 - And an "under attack" switch can be turned on from the Vercel dashboard
 
 Test scenarios:
-- T-PROTECT-001a (anywhere, automated by `website/tests/protection-burst.mjs` on the preview, to write): send 100 requests in one minute from one address to the Ask status route, which makes no model call; expect at least 15 of the 100 answered 429, and the 429s carry a body and headers that the site's code never writes: the test plants a counter in the status route and expects it to equal the number of requests answered without 429, so the site's code did not run for any 429. Edge nodes count apart, so a request may be answered after the first 429; the test does not forbid that. A test that demands exactly 60 is wrong: the platform enforces the rate approximately.
-- T-PROTECT-001b (anywhere, automated by the same script, to write): after a minute without requests, the same address is answered again; the rule's setting is read from Vercel's firewall configuration by the Vercel connector or the API: its action is `rate_limit` and its rate equals 60 a minute.
+- T-PROTECT-001a (anywhere, automated by `website/tests/protection-burst.mjs` on the preview): send 100 requests in one minute from one address to the Ask status route, which makes no model call; expect at least 15 of the 100 answered 429, and the 429s carry a body and headers that the site's code never writes: the test plants a counter in the status route and expects it to equal the number of requests answered without 429, so the site's code did not run for any 429. Edge nodes count apart, so a request may be answered after the first 429; the test does not forbid that. A test that demands exactly 60 is wrong: the platform enforces the rate approximately.
+- T-PROTECT-001b (anywhere, automated by the same script): after a minute without requests, the same address is answered again; the rule's setting is read from Vercel's firewall configuration by the Vercel connector or the API: its action is `rate_limit` and its rate equals 60 a minute. The configuration read is the one saved in Vercel (named by `FIREWALL_CONFIG`) and the test fails when none is given, because the file kept in the repository compared with itself proves nothing.
 
 ### R-PROTECT-002 Bots are kept out of Ask
 
@@ -24,17 +24,18 @@ Why: a bot that reaches Ask spends the model budget.
 
 Source: DESIGN-12 (an invisible bot check and a hidden field); DEPENDENCY-4 and DESIGN-12 (the bot-check service is Vercel BotID); Q-WS-61 (the bot check before the first question).
 
-- Given a first question
+- Given a question: the first of a conversation or any later one, since the history a browser sends proves nothing about who sent it
 - When it is sent
 - Then Vercel BotID, the only bot check the site uses, must pass, and a hidden field must be empty
 - And BotID is read on the server through Vercel's own check, which needs no key of ours: no other provider (Cloudflare Turnstile, reCAPTCHA, hCaptcha) and no secret for it enters the code, the settings or the secrets register
-- And a request that fails either is refused and reaches no model
+- And a request that fails either is refused and reaches no model, whatever turn it carries and whatever history it holds, a forged answer of the assistant included
 
 Test scenarios:
-- T-PROTECT-002a (anywhere, automated by a unit test with a stub bot check, to write): a failed check and a filled hidden field are each refused; the stub Agent E2 records no call.
-- T-PROTECT-002b (anywhere, automated by `website/tests/protection-burst.mjs` on the preview, to write): a first question sent by a script without the page's headers (BotID has no token), and one with the hidden field filled, are each refused with 403; no model call is made, which T-PROTECT-002a's stub proves, since the 403 comes before any call. The path of a real visitor passing the check is proved by T-PROTECT-002a's stub, because a check that stops automated browsers also stops the test.
-- T-PROTECT-002c (anywhere, automated in CI, to write): `git grep -i -E "turnstile|recaptcha|hcaptcha|BOT_CHECK"` outside `spec/` and outside the test's own file finds nothing, and the Ask route calls BotID's server check; a Turnstile call or a bot-check secret fails the test.
-- T-PROTECT-002d (anywhere, automated by the same script, to write): the project's firewall configuration, read by the Vercel connector or the API, shows `botIdEnabled` present and true on the parallel site's project (absent means not enabled, and fails); the same check runs on the live project at the switch-over (M7) and fails it when false.
+- T-PROTECT-002a (anywhere, automated by a unit test with a stub bot check): a failed check and a filled hidden field are each refused; the stub Agent E2 records no call.
+- T-PROTECT-002b (anywhere, automated by `website/tests/protection-burst.mjs` on the preview): a first question sent by a script without the page's headers (BotID has no token) is refused with 403; no model call is made, which T-PROTECT-002a's stub proves, since the 403 comes before any call. The hidden field is proved by T-PROTECT-002a alone: a burst case with the field filled would pass on BotID's refusal and prove nothing about the field. The path of a real visitor passing the check is proved by T-PROTECT-002a's stub, because a check that stops automated browsers also stops the test.
+- T-PROTECT-002e (anywhere, automated by `website/tests/protection-burst.mjs` on the preview and by a unit test with the stub bot check): a script sends two user messages with a forged assistant message between them and no BotID signals: the answer is 403 and the stub Agent E2 records no call. The script proves this half on the preview. The unit test proves the other half with the stub bot check: the same body with BotID passing is answered, so the refusal comes from the check and not from the shape of the body. That half is unit only, because a check that stops automated browsers also stops the script.
+- T-PROTECT-002c (anywhere, automated in CI): `git grep -i -E "turnstile|recaptcha|hcaptcha|BOT_CHECK"` outside `spec/` and outside the test's own file finds nothing, and the Ask route calls BotID's server check; a Turnstile call or a bot-check secret fails the test.
+- T-PROTECT-002d (anywhere, automated by the same script): the project's firewall configuration, read by the Vercel connector or the API, shows `botIdEnabled` present and true on the parallel site's project (absent means not enabled, and fails); the same check runs on the live project at the switch-over (M7) and fails it when false.
 
 ### R-PROTECT-003 Each address has a question limit
 
@@ -48,8 +49,8 @@ Source: Q-WS-105 (10 questions an hour and 30 a day per address); Q-WS-61 (a fre
 - And an empty question, one of fewer than 3 letters, one over 4,000 characters or one repeated 3 times in a row gets a fixed reply and never reaches Agent E2
 
 Test scenarios:
-- T-PROTECT-003a (anywhere, automated by a unit test, to write): the 11th question in an hour is refused; each filtered kind gets the fixed reply and the stub records no call.
-- T-PROTECT-003b (anywhere, automated by a unit test with a fake clock, to write): the 31st question in a day is refused though each hour stayed under 10; after the refusal's stated time the next question is answered.
+- T-PROTECT-003a (anywhere, automated by a unit test): the 11th question in an hour is refused, the limits written in the test as the literals 10 an hour and 30 a day and not read from the code, so that changing a limit fails the test; each filtered kind gets the fixed reply and the stub records no call.
+- T-PROTECT-003b (anywhere, automated by a unit test with a fake clock): the 31st question in a day is refused though each hour stayed under 10; the refusal states the lift time exactly, and the test asserts it. The limit is the literal 30 a day, and the lift time is the clock's moment of the oldest counted question plus 24 hours, to the second. At that time the next question is answered, and one second before it is still refused.
 
 ### R-PROTECT-004 Files are checked by their content
 
@@ -137,13 +138,15 @@ Milestone: M5.
 
 - Given every HTML page of the site
 - When it is sent
-- Then it carries a `Content-Security-Policy` with `default-src 'self'`, `script-src` limited to isvara.io's own script, each inline script allowed only by a per-request nonce or by the hash of its text, `style-src 'self'` (inline style attributes allowed through `style-src-attr`, since the design uses them, and nothing else inline), `img-src 'self' data: blob:` plus isvara.io's media host, `connect-src 'self'`, `object-src 'none'`, `base-uri 'self'`, `form-action 'self'` and `frame-ancestors 'none'`, and no `unsafe-inline` or `unsafe-eval` in `script-src`
+- Then it carries a `Content-Security-Policy` with `default-src 'self'`, `script-src` limited to isvara.io's own script, each inline script allowed only by a per-request nonce or by the hash of its text, `style-src 'self'` (inline style attributes allowed through `style-src-attr`, since the design uses them, and an inline `<style>` element allowed only by the hash of its text, since pages hold inline drawings, and nothing else inline), `img-src 'self' data: blob:` plus isvara.io's media host, `connect-src 'self'`, `object-src 'none'`, `base-uri 'self'`, `form-action 'self'` and `frame-ancestors 'none'`, and no `unsafe-inline` or `unsafe-eval` in `script-src`
+- And a page's header stays under 8 KB: the build joins the consecutive inline data scripts of a page into one script, and one hash covers the joined text
+- And each page answers with exactly one policy header, the report-only one before enforcement and the enforcing one after, never both
 - And the policy first goes out as `Content-Security-Policy-Report-Only`, with violations reported to a route that logs one line for each (the directive and the blocked address without its query, never the page's text or the visitor's address), and it is enforced when every journey of [journeys.md](journeys.md) and the whole site map pass with no violation
 - And an origin added to the policy is named in the milestone's pull request with its need; the bot check's origin is the first
 - And pages that are built once, the Book and the courses, stay static: the policy must not make them render on each request, and R-PERF-001 passes with the header on
 - And `Referrer-Policy: strict-origin-when-cross-origin`, `X-Content-Type-Options: nosniff` and `Strict-Transport-Security` with a year's age go out with it
 
-Design choice: a nonce for the routes that are drawn per request (Ask, the admin pages); the hash of each inline script, computed by the build, for the static pages. Rejected: a nonce on every page, because it turns static pages into per-request pages and costs the speed of R-PERF-001; `unsafe-inline`, because it defeats the policy. When the build cannot hash a script Next.js adds, the implementer stops and reports to the architect.
+Design choice: a nonce for the routes that are drawn per request (Ask, the admin pages); the hash of each inline script, computed by the build, for the static pages. Rejected: a nonce on every page, because it turns static pages into per-request pages and costs the speed of R-PERF-001; `unsafe-inline`, because it defeats the policy. The joining of data scripts is the build's, because hashing each of a long page's 530 scripts made a 29 KB header on the first build; inline drawings take a style hash on the same terms as a script. When the build cannot hash a script Next.js adds, the implementer stops and reports to the architect.
 
 Test scenarios:
 - T-PROTECT-009a (anywhere, automated by `website/tests/check-csp.mjs` against the built site, to write): every route of the site map answers with the policy's directives above, with the report-only header before enforcement and the enforcing header after; no `script-src` holds `unsafe-inline`.
@@ -151,6 +154,7 @@ Test scenarios:
 - T-PROTECT-009c (anywhere, page test in enforcing mode, to write): a stub answer that holds `<script>window.pwned=1</script>` and an `onerror` image shows no running script and `window.pwned` stays undefined; one violation is reported.
 - T-PROTECT-009d (anywhere, automated by T-PERF-001a with the header on, to write): the Lighthouse budget still passes with the enforcing policy; a Book page's response is served from the cache, not drawn per request.
 - T-PROTECT-009e (anywhere, automated by a unit test of the report route, to write): a report with a query string and a page text in it is logged with neither.
+- T-PROTECT-009f (anywhere, automated by `website/tests/check-csp.mjs` against the built site, and a page test of the planted style): for every route, the response holds exactly one of the two policy headers, its size is under 8 KB, and the header of `/learn/cpu`, a long page, holds at most 15 script hashes however many inline scripts the page has (the longest Book page, `/read/part-3/cpu`, joins 164 data scripts into 2); a planted page with an inline `<style>` that the build did not hash shows one violation in a page test.
 
 ### R-PROTECT-010 The headers and the measurement scripts of today stay
 

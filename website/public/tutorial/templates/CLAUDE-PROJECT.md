@@ -23,7 +23,7 @@ Rules, tools and paths of <project name>. Loaded with [CLAUDE.md](CLAUDE.md), wh
 
 ## Sessions
 
-- The person writes in the project chat. The Claude there is the architect.
+- The person writes in the project chat, which relays each message, unchanged, to one architect thread. That thread is the architect.
 - Models: <the model for build and QA sessions, and the one for design sessions the person allows>.
 - The platform's memory and project instructions hold only a pointer to CLAUDE.md and CLAUDE-PROJECT.md, the repositories' names, and the person's standing permissions in the person's own words.
 

@@ -47,7 +47,7 @@ export async function handleAsk(body, { guard, sampleAnswer, scan, modelGuard, e
   const meta = attachmentMeta(b.attachments.map((a) => ({ name: a?.name, type: a?.type, size: Math.floor(String(a?.data ?? '').length * 0.75) })));
   const base = { id, ts, question: b.question, turn, chapter: b.chapter || null, attachments: meta };
 
-  const step = await firstStep({ question: b.question, turn, escalate: b.escalate, sampleAnswer, guard: () => guard({ text: b.question, earlier: b.history.map((h) => h.question), first: turn === 1, hidden: b.hidden }) });
+  const step = await firstStep({ question: b.question, turn, escalate: b.escalate, sampleAnswer, guard: () => guard({ text: b.question, earlier: b.history.map((h) => h.question), hidden: b.hidden }) });
   if (step.kind === 'refused') return step.response;
   if (step.kind === 'sample') {
     await log.write({ ...base, status: 'answered', answer: step.text, model: 'cache', traceId: null, elapsedS: 0, tokens: 0 });

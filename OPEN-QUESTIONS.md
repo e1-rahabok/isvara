@@ -2,6 +2,17 @@
 
 Questions about isvara only, for the author (DESIGN-23 in the workspace's [system design](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/design/system.md)). A question that binds several repositories goes to the workspace's [OPEN-QUESTIONS.md](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/OPEN-QUESTIONS.md). IDs are `Q-ISVARA-n` (DESIGN-23). Write the reply after `Answer:`.
 
+## Open
+
+### Q-ISVARA-14 What happens to the questions already kept in the Blob store without an end date?
+
+Until M5 the admin digest wrote every visitor question as a file in the Blob store, and none expires. From M5 no new file is written, and the Ask log keeps a question for 30 days (R-ASK-009). The old files hold visitors' questions and answers.
+
+- **Working assumption:** the old files stay, and nobody reads them except the admin digest's older view. Nothing is deleted without your word.
+- **Needed from you:** yes to delete them once the new digest runs, no to keep them.
+
+Answer:
+
 ## Answered
 
 ### Q-ISVARA-13 Does the MCP tool that asks Agent E2 stay open to anyone?
@@ -39,7 +50,7 @@ Asked whether the live isvara.io may show the new edition of the books before th
 
 Answer: chose "Keep the live site as it is" when asked "Decide whether the live isvara.io takes the new books before the switch-over" (2026-11-30).
 
-- Follows: the new edition is converted in the fork and shown on the parallel site alone; its figures sit beside the old under the prefix `next/` of the one store, and no live figure is overwritten before the switch-over; its Word, PDF and archive files replace the old at their names, with no backup (the author, 2026-12-01: no second copy of the Word and PDF files; chose "Replace, no backup") (R-DEPLOY-005 in [deployment.md](spec/requirements/deployment.md)).
+- Follows: the new edition is converted in this repository and shown on the parallel site alone; its figures sit beside the old under the prefix `next/` of the one store, and no live figure is overwritten before the switch-over; its Word, PDF and archive files replace the old at their names, with no backup (the author, 2026-12-01: no second copy of the Word and PDF files; chose "Replace, no backup") (R-DEPLOY-005 in [deployment.md](spec/requirements/deployment.md)).
 - Checked on 2026-11-30: the five Word file addresses the live site's Monday conversion reads all answered "not found", while the PDF files beside them answered. The conversion cannot take a new edition from there today. Not known: why the Word files are missing; the live site's own repository is outside this session's reach.
 
 ### Q-ISVARA-9 Which source files join the Book
@@ -116,4 +127,4 @@ On 2026-12-01 QA found that four of the five Word files in the project files fol
 
 Answer: "The files I gave you in the project is the latest. The ones in Vercel is older version" (2026-12-01). Yes: the files in the project files folder `book` are the edition to ship. The parallel site's `main` still holds the older edition's fingerprints; the build of M4 step 1 (isvara PR 82) already holds the folder's fingerprints, so no reconversion step is added.
 
-Answer, Part 1 only (2026-12-01): "Use newer file. Anyway the delta is minor." Part 1's Word file in the store, saved 2026-11-30 (revision 35), is the edition's; the project folder's copy (revision 33) is older. The Book was converted from the older copy, so Part 1 is converted again in a fork step with take-export.mjs (R-DEPLOY-005); the other four files stand as answered.
+Answer, Part 1 only (2026-12-01): "Use newer file. Anyway the delta is minor." Part 1's Word file in the store, saved 2026-11-30 (revision 35), is the edition's; the project folder's copy (revision 33) is older. The Book was converted from the older copy, so Part 1 is converted again in a step of this repository with take-export.mjs (R-DEPLOY-005); the other four files stand as answered.
