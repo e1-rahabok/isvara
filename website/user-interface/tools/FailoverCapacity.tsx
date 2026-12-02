@@ -2,16 +2,12 @@
 
 import { useMemo, useState } from 'react';
 import { fmt } from '@/site-logic/calculators/format';
-import { TECHDOCS, computeFailover, failoverSeed, hostTiles, postPct, verdictFor } from '@/site-logic/calculators/failoverCapacity';
+import { READS, TECHDOCS, computeFailover, failoverMarkdown, failoverPdf, failoverSeed, hostTiles, postPct, verdictFor } from '@/site-logic/calculators/failoverCapacity';
 import { MONO } from '../frame/ui';
-import { Actions, AskButton, Cites, Columns, Docs, Instrument, Kicker, Note, NumberRow, Panel, Segmented, SliderRow, Stack, StatGrid, TONE, ToolScreen, Verdict, bandTone } from './kit';
+import { Actions, AskButton, CopyButton, Cites, PdfButton, Columns, Docs, Instrument, Kicker, Note, NumberRow, Panel, Segmented, SliderRow, Stack, StatGrid, TONE, ToolScreen, Verdict, bandTone } from './kit';
 
 // Tool 08 in the Signal design. Same maths as /tools/failover-capacity (site-logic/calculators/failoverCapacity),
 // laid out as the dial is: the verdict is the instrument, the cluster drives it.
-const READS = [
-  { label: 'vSphere Availability dashboard', href: '/read/part-2/availability#vsphere-availability' },
-  { label: 'Cluster configuration: HA admission control', href: '/read/part-2/configuration#cluster-configuration' },
-];
 
 const pctText = (p: number) => (p > 400 ? '>400' : fmt.num(p, 0));
 
@@ -86,6 +82,7 @@ export default function FailoverCapacity() {
 
   return (
     <ToolScreen
+      notOfficial
       no="08" name="Failover Capacity"
       title="Lose a host at peak."
       lede="Size the cluster, set the host failures it must survive, and see what is left."
@@ -151,6 +148,8 @@ export default function FailoverCapacity() {
           </Note>
           <Actions>
             <AskButton primary seed={failoverSeed(m, cpuUtil, ramUtil)} label="Ask about this cluster" />
+            <CopyButton text={failoverMarkdown(m, cpuUtil, ramUtil)} label="Copy as Markdown" />
+            <PdfButton get={() => failoverPdf(m, cpuUtil, ramUtil)} label="Print the result" />
           </Actions>
         </Stack>
       </Columns>
