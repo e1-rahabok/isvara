@@ -14,7 +14,6 @@ const browser = await chromium.launch({ ...(process.env.CHROME_PATH ? { executab
 const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 } })
 const page = await ctx.newPage()
 
-// T-PRACTICE-015a: after the page loads, a played round makes no request but the page's own files. The header's visits counter (POST /api/visits, on every page of the site) is the one request left out, and says so here.
 // The architect's reading: the quiz makes no request to the gateway, Agent E2 or a model, and sends at most the one score record; the header's visits counter belongs to the shell.
 const requests = []
 const records = []
@@ -24,13 +23,31 @@ await page.route('**/api/quiz/score', async (route) => {
   records.push(JSON.parse(route.request().postData() ?? 'null'))
   await route.fulfill({ json: stubbed ?? { ok: false, percentile: null } })
 })
-page.on('request', (r) => { const u = new URL(r.url()); if (u.origin !== new URL(base).origin) requests.push(r.url()); else if (r.method() !== 'GET' && !u.pathname.startsWith('/_next') && u.pathname !== '/api/visits' && u.pathname !== '/api/quiz/score') requests.push(`${r.method()} ${u.pathname}`) })
+// T-PRACTICE-015a and 015b: a stub that fails every request a quiz may not make. Only the page's own files (document, scripts, styles, images, fonts) go through. Of the
+// data requests (fetch, XHR, beacons), only the score record and the shell's visits counter are allowed; any other, same origin or not (the gateway, Agent E2, /api/search),
+// is recorded and aborted, and fails the test below.
+// Next's link prefetch is let through: it asks for static pages, and the stub below proves a search, the gateway and Agent E2 are not.
+const OWN_FILES = new Set(['document', 'script', 'stylesheet', 'image', 'font', 'media'])
+await page.route('**/*', async (route) => {
+  const r = route.request(); const u = new URL(r.url())
+  const own = u.origin === new URL(base).origin
+  if (own && (u.pathname === '/api/quiz/score' || u.pathname === '/api/visits')) return route.fallback()
+  // Next's prefetch of a page a visible link leads to (a static page of the site, asked with an RSC header) and the site icon are the page's own files too.
+  const h = r.headers()
+  if (own && (OWN_FILES.has(r.resourceType()) || h['next-router-prefetch'] || (h['rsc'] && r.method() === 'GET') || u.pathname === '/icon.svg')) return route.continue()
+  requests.push(`${r.method()} ${own ? u.pathname : r.url()}`)
+  return route.abort()
+})
 
 const waitFor = (n) => page.waitForFunction((k) => document.querySelector('[data-testid=progress]')?.textContent?.startsWith(`Question ${k} of`), n)
 const current = async () => { const q = byScenario.get((await page.textContent('[data-testid=question]')).trim()); expect(!!q, 'the question on screen must equal a question of the export word for word'); return q }
 const tick = async (letters) => { for (const l of letters) await page.click(`[data-testid=option-${l}]`) }
 
 await page.goto(base + '/practice/quiz', { waitUntil: 'networkidle' })
+// 015b: the stub works: planted requests to the site's own search, the gateway and Agent E2 are caught, and the list is emptied before the round
+await page.evaluate(() => Promise.allSettled([fetch('/api/search?q=cpu'), fetch('https://ai-gateway.vercel.sh/v1/chat/completions', { method: 'POST', body: '{}' }), fetch('https://agent-e2.example/jobs', { method: 'POST', body: '{}' })]))
+expect(requests.some((r) => r.includes('/api/search')) && requests.some((r) => r.includes('ai-gateway')) && requests.some((r) => r.includes('agent-e2')), `015b: the stub must catch a search, a gateway and an Agent E2 request (got ${JSON.stringify(requests)})`)
+requests.length = 0
 expect((await page.textContent('.desktop-only main')).includes('stay in this browser'), '014a: the page must say the progress lives in this browser')
 await page.click('[data-testid=start]')
 await waitFor(1)
@@ -95,7 +112,7 @@ expect((await page.textContent('[data-testid=percentile]')).includes('Too few'),
 expect(records.length === 1 && Object.keys(records[0]).sort().join() === 'score,topic' && records[0].score === 10, `015a: exactly one score record with the topic and the score and nothing else (got ${JSON.stringify(records)})`)
 expect((await page.textContent('[data-testid=share-card]')).includes('10 of 10'), '005: the share card shows the score')
 expect(!(await page.$('a[href*=board]')), '005: no board of scores')
-expect(requests.length === 0, `015a: a played round must make no request but the site's own files (got ${JSON.stringify(requests)})`)
+expect(requests.length === 0, `015a, 015b: a played round must make no request but the score record and the visits counter (got ${JSON.stringify(requests)})`)
 
 // T-PRACTICE-005b: with a stub store holding 40%, a finished round shows the percentile
 stubbed = STUB
