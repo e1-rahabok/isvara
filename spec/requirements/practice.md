@@ -19,35 +19,49 @@ Test scenarios:
 
 Why: a short round fits a few minutes, and a pool keeps repeated rounds fresh.
 
-Source: SCOPE-9 (short rounds on one path or crossing, from a pool, so a visitor can come back); Q-WS-111 (the quiz draws from a pool).
+Source: SCOPE-9 (short rounds on one path or crossing, from a pool, so a visitor can come back); Q-WS-111 (the quiz draws from a pool); R-PRACTICE-009 (the pool is Agent E2's short Level 4 questions, so its size is what they give, which Claude reports per topic).
 
-- Given the pool, which holds at least 10 questions for every topic of the three paths whose course has at least 10 sections of the Book, and at least 3 for every other topic with a course; a round on a crossing draws from the questions tagged with all its topics, and a crossing with fewer than 3 offers the rounds of its topics instead
+- Given the pool of R-PRACTICE-009, in which each question belongs to the topics of the knowledge files it cites; a topic offers rounds when it holds at least 3 questions; a round on a crossing draws from the questions tagged with all its topics, and a crossing with fewer than 3 offers the rounds of its topics instead
 - When a visitor starts a round on it
-- Then the round has 5 questions drawn from the pool, or all of them when the topic or crossing holds fewer, each multiple choice with four options and one correct
+- Then the round has 5 questions drawn from the pool, or all of them when the topic or crossing holds fewer, each multiple choice as in Agent E2, with four to nine options of which the visitor ticks every one that applies, and counted right only when the ticked options are exactly the correct ones
 - And a wrong answer shows the correction with a link to the section of the Book that explains it (R-CONTENT-024)
 - And a second round on the same topic avoids the questions of the first while the pool allows
 
 Test scenarios:
 - T-PRACTICE-002a (anywhere, automated by a unit test of the round drawer, to write): with a pool of 12, two rounds hold 10 different questions; with a pool of 7, the second repeats the fewest; with a pool of 3, a round has 3 questions; a crossing whose topics share 2 questions offers no round of its own and links to its topics' rounds.
 - T-PRACTICE-002b (anywhere, page test): answer one question wrong; the correction and its link show; the link opens the Book at that section.
-- T-PRACTICE-002c (anywhere, automated by the quiz data check, to write): count the pool's questions per topic against the course map; a topic whose course has 10 or more sections and fewer than 10 questions fails, and so does a course with fewer than 3.
+- T-PRACTICE-002c (anywhere, automated by the quiz data check, to write): count the pool's questions per topic against the course map; a topic with fewer than 3 questions offers no round, and the check prints the count of every topic for the author; the build does not fail on a small topic.
+
+### R-PRACTICE-009 Quiz, exam and daily questions come from Agent E2's question set
+
+Why: Agent E2 holds 167 reviewed Level 4 questions, so a second set written for the site costs tokens, drifts from the first and adds a review the author has already done (the author, 2026-12-02: "Why did you waste time and token to generate 20 questions when Agent E2 has 300?... Why did you ignore your own document?").
+
+Source: SCOPE-10; the author, 2026-12-02 (the quiz and the exam use Agent E2's Level 4 questions, short ones; no question is written fresh unless the author says so); R-E2-036 in agent-e2's [knowledge-export.md](https://github.com/e1-rahabok/agent-e2/blob/main/project/requirements/knowledge-export.md); R-EXAM-012. The benchmark is an AI benchmark with no prize, so publishing its questions needs no protection (the author, 2026-12-02: "Even if VMware Admin knows the answer, he is only cheating himself. There is no prize here."). Claude's calls: the pool is every export question marked short (scenario and question at most 100 words, each option at most 25) that names a cited file, which is about 50 of the 167 today; the exam takes 10 of them, so the quiz and the exam may share a question.
+
+- Given the quiz pool, the exam data file and the daily question's source
+- When the site is built
+- Then every question in them names the identifier of one short Level 4 question of Agent E2's export, and its scenario, question, options, correct options and explanation equal that question's text word for word
+- And a question written for the site, an edited copy of one, an identifier missing from the export or a question that is not short fails the build and is named
+- And a question the author wants written fresh comes from the author's word and is marked so in the data file with the date of that word
+
+Test scenarios:
+- T-PRACTICE-009a (anywhere, automated by the quiz data check, to write): a fixture question with an export identifier and one changed word fails and names the question; a fixture with fresh text fails; a fixture with an unknown identifier fails; a fixture marked as written on the author's word with a date passes; the real pool passes.
+- T-PRACTICE-009b (anywhere, automated by the same check): the check prints, for the real pool, the number of questions per topic and the number of Agent E2 questions left out because they are not short or cite no file.
 
 ### R-PRACTICE-003 Quiz questions stay true to the knowledge files
 
 Why: a question written from a file that has changed may now be wrong (DESIGN-2).
 
-Source: Q-WS-112 (written from the misconception lines of the files cited; fingerprints; the build stops when a cited file changes; a judge rechecks); DESIGN-2.
+Source: Q-WS-112 (fingerprints; the build stops when a cited file changes; a judge rechecks; the questions are no longer written from misconception lines but taken from Agent E2: R-PRACTICE-009); DESIGN-2.
 
-- Given each quiz question, with the knowledge files it cites and their fingerprints from the export
+- Given each quiz question, with the knowledge files its `## Files` section names in Agent E2 and their fingerprints from the export
 - When the site is built with a newer export
 - Then the build fails when a cited file changed or no longer exists, and names the question and the file
 - And a judge model has confirmed that the marked option is right by the files and each other option wrong
-- And the author reviews a sample of 20 questions of the pool once, before go-live
 
 Test scenarios:
 - T-PRACTICE-003a (anywhere, automated by the quiz data check, to write): a fixture with a changed fingerprint fails and names the question; a fixture with a missing file fails.
 - T-PRACTICE-003b (anywhere with the gateway key, automated by the judge battery, to write): a fixture question whose marked option contradicts its file is rejected; the pool passes.
-- T-PRACTICE-003c (anywhere, manual once): the author reviews 20 questions picked at random; the result is recorded in the M6 pull request.
 
 ### R-PRACTICE-004 The mastery map shows strong and weak lenses
 
@@ -85,7 +99,7 @@ Why: one question for everyone gives readers who come more often than weekly a r
 
 Source: SCOPE-9 (one question a day, with how many visitors got it right).
 
-- Given the quiz pool
+- Given the quiz pool (R-PRACTICE-009)
 - When a visitor opens `/practice` on a UTC day
 - Then the same question shows to every visitor that day
 - And after answering, the visitor sees the share of visitors who got it right that day
