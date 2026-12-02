@@ -48,7 +48,7 @@ const FORMS = [
 
 const NAMED = { nbsp: ' ', amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", rsquo: '’', lsquo: '‘' }
 /** Decodes the entities in one pass, so a decoded "&" never starts a second entity. */
-const decode = (s) =>
+export const decode = (s) =>
   s.replace(/&(?:#x([0-9a-f]+)|#(\d+)|([a-z]+));/gi, (all, hex, dec, name) => {
     if (hex) return String.fromCodePoint(parseInt(hex, 16))
     if (dec) return String.fromCodePoint(+dec)
@@ -196,4 +196,20 @@ export function checkIncidents(incidents, lists) {
     }
   }
   return out
+}
+
+/** The markup without its script elements, found by scanning, whatever the case of the tag and whatever follows its name. */
+export function withoutScripts(html, to = '') {
+  const lower = html.toLowerCase()
+  let out = ''
+  let i = 0
+  for (;;) {
+    const open = lower.indexOf('<script', i)
+    if (open === -1 || /[a-z0-9-]/.test(lower[open + 7] ?? '')) { if (open !== -1) { out += html.slice(i, open + 7); i = open + 7; continue } out += html.slice(i); return out }
+    out += html.slice(i, open) + to
+    const close = lower.indexOf('</script', open)
+    if (close === -1) return out
+    const end = lower.indexOf('>', close)
+    i = end === -1 ? html.length : end + 1
+  }
 }

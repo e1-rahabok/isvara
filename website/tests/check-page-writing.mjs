@@ -11,7 +11,7 @@ import path from 'node:path'
 import { tmpdir } from 'node:os'
 import { pathToFileURL } from 'node:url'
 import { createRequire } from 'node:module'
-import { checkHtml, checkIncidents, checkSvg, parseLists } from '../site-logic/writing/pageWriting.mjs'
+import { checkHtml, checkIncidents, checkSvg, parseLists, withoutScripts } from '../site-logic/writing/pageWriting.mjs'
 
 const clone = process.argv.slice(2).find((a) => !a.startsWith('--')) ?? process.env.WORKSPACE_DIR ?? path.resolve('..', '..', 'private-cloud-workspace')
 const listFile = path.join(clone, 'writing', 'flagged-phrases.yaml')
@@ -65,6 +65,7 @@ expect(checkHtml(page(`${bookBlock}<p>See R-WS-006.</p>`), lists).some((p) => /i
 expect(checkHtml(page(`<div data-source="book"><div><p>Inner.</p></div></div><p>See R-WS-006.</p>`), lists).length > 0, 'a nested block inside a Book-sourced block must not end the skip early')
 expect(checkIncidents([{ no: 99, h1: 'Fixed in M3.5', counters: [{ n: 'fine' }], debrief: '<h3>What happened</h3><p>Plain.</p>' }], lists).some((p) => /internal ID/.test(p.rule) && /incident 99 h1/.test(p.where)), 'a planted incident with M3.5 must fail and name it')
 expect(checkIncidents([{ no: 98, debrief: '<h3>What happened</h3><p>Plain.</p>' }], lists).length === 0, 'a plain incident must pass')
+expect(withoutScripts('a<SCRIPT x>b</script\t\n bar>c<scripture>d</scripture>') === 'ac<scripture>d</scripture>', 'withoutScripts drops a script in any case, with any end tag, and keeps a scripture element')
 // The source of the check holds no list of allowed lines or pages.
 for (const file of ['tests/check-page-writing.mjs', 'site-logic/writing/pageWriting.mjs']) {
   const src = readFileSync(file, 'utf8').split('\n').filter((l) => !/^\s*\/\//.test(l) && !l.includes('expect(') && !l.includes('allow')).join('\n')
