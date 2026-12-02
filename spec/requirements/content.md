@@ -331,7 +331,7 @@ Source: Q-WS-142; DESIGN-3; contract C4; R-E2-036 in agent-e2's [knowledge-expor
 - And no page of the Book is written from the export
 
 Test scenarios:
-- T-CONTENT-017a (anywhere, automated by a unit test of the build, to write): the search index's glossary entries equal the export's at the pinned commit; the Book's pages are unchanged when the pin moves.
+- T-CONTENT-017a (anywhere, automated by a unit test of the build, written in `website/tests/test-search-terms.mjs`, run by `npm run test:search-terms`): the search index's glossary entries equal the export's at the pinned commit; the Book's pages are unchanged when the pin moves.
 
 ### R-CONTENT-026 The export step carries Agent E2's questions to the quiz
 
