@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { ALT, BOOK_SECTIONS, LATENCIES, LAYERS, STOPS } from '@/site-logic/infographics/ioPath.mjs';
+import { ALT, BOOK_SECTIONS, LATENCIES, LAYERS, STOPS, TERMS } from '@/site-logic/infographics/ioPath.mjs';
 import { OG_IMAGE } from '@/site-logic/common/seo';
 import { MONO } from '@/user-interface/frame/ui';
 
@@ -52,6 +52,12 @@ export default function Page() {
         <ul>
           {LATENCIES.map((m: { id: string; text: string; cite: { label: string; href: string } }) => (
             <li key={m.id}>{m.text}. <Link href={m.cite.href}>{m.cite.label}</Link></li>
+          ))}
+        </ul>
+        <h2>Words on this page</h2>
+        <ul>
+          {TERMS.map(([t, d]: string[]) => (
+            <li key={t}><strong>{t}</strong>: {d}.</li>
           ))}
         </ul>
         <h2>In the Book</h2>

@@ -38,6 +38,21 @@ export const BOOK_SECTIONS = [
   { label: 'Part 2, Storage Performance', href: '/read/part-2/performance#storage-performance' },
 ]
 
+/** The short forms on the drawing, each said in full once, so a reader who does not know them can follow the boxes. */
+export const TERMS = [
+  ['LBA', 'logical block address: the position of a block on a disk, counted in blocks'],
+  ['bio, IRP', 'the packet that carries one request through the block layer: a bio on Linux, an I/O request packet (IRP) on Windows'],
+  ['PVSCSI', 'paravirtual SCSI: the virtual disk controller that VMware provides to the guest'],
+  ['VMM', 'virtual machine monitor: the part of the hypervisor that runs one VM'],
+  ['GPA, HPA', 'guest physical address (what the VM thinks is memory) and host physical address (where the memory really is)'],
+  ['VMFS', 'Virtual Machine File System: the file system ESXi puts on a datastore, which holds the .vmdk files'],
+  ['FSS', 'file system switch: the VMkernel layer that sends a request to the right file system'],
+  ['PSA, HPP', 'pluggable storage architecture and high-performance plugin: the layers that choose the path to the device'],
+  ['HBA, NVMe, PCIe', 'host bus adapter (a storage card), the NVMe protocol for flash disks, and the PCIe bus they sit on'],
+  ['esxtop', 'the ESXi command that shows live performance counters'],
+  ['GAVG, KAVG, DAVG', 'average latency seen by the guest, by the VMkernel and by the device'],
+]
+
 /** Where the drawing stops: the notes end at the controller and the media, so nothing behind them is drawn. */
 export const STOPS = 'The drawing stops at controller memory and media, where the notes stop: no array is drawn.'
 
