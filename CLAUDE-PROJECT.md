@@ -664,7 +664,7 @@ The deployment is DESIGN-29 in the workspace's [system design](https://github.co
 
 - This repository, e1-rahabok/isvara, is public and not a fork; agent-isv/isvara is the repository isvara.io is still built from. A merge here never changes isvara.io.
 - isvara.io is the Vercel project `isvara` in the team Agent ISV (`agent-isv`), built from `main` of agent-isv/isvara.
-- The fork's `main` is served by the project `isvara-next` in the same team, at `https://isvara-next.vercel.app`: the parallel site, live but not advertised. Each pull request of the fork gets a preview there.
+- This repository's `main` is served by the project `isvara-next` in the same team, at `https://isvara-next.vercel.app`: the parallel site, live but not advertised. Each pull request of this repository gets a preview there.
 - Only isvara.io is indexed: `website/site-logic/common/deployment.mjs` reads `VERCEL_ENV` and `VERCEL_PROJECT_PRODUCTION_URL`; every other deployment sends `X-Robots-Tag: noindex, nofollow` and a `robots.txt` that disallows `/`.
 - `isvara-next` holds none of the live project's stores or keys: its telemetry and 2am board run without a store, as in local development, its `ADMIN_KEY`, if the author sets one, is its own, and it reaches the AI Gateway with its own project's OIDC token. It reads figures and downloads from the live store's public base (`NEXT_PUBLIC_BOOK_MEDIA_BASE`) with no write token.
 - `isvara-next` and its previews need no sign-in: anyone with the address can open them, and no search engine indexes them.
