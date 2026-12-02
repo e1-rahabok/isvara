@@ -224,7 +224,7 @@ Test scenarios:
 
 Why: a quiz that calls no service costs nothing per reader and cannot fail with the gateway (CONSTRAINT-1).
 
-Source: Q-WS-56 ("Keep the exams at isvara.io", the answer that kept the practice at isvara.io without a service); SCOPE-10; CONSTRAINT-1 (the US$50 a month limit on Vercel AI Gateway); the retired R-EXAM-007 ("The exam is kept in isvara.io and calls no service", deleted with exam.md), whose rule the quiz keeps; SCOPE-9 (anonymous percentiles, no global board).
+Source: Q-WS-56 (the author's answer, "Keep the exams at isvara.io"); SCOPE-10; CONSTRAINT-1 (the US$50 a month limit on Vercel AI Gateway); the retired R-EXAM-007, whose rule the quiz keeps; SCOPE-9 (anonymous percentiles, no global board).
 
 - Given the site is built and served
 - When a visitor plays a quiz round to its end
