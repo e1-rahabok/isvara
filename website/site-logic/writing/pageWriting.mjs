@@ -155,12 +155,26 @@ export function templateLines(lines) {
   return hits
 }
 
+/** The lines with the text of code and pre elements blanked: a pre element that spans lines keeps its state from line to line. */
+export function proseOf(lines) {
+  let inCode = false
+  return lines.map((l) => {
+    let out = ''
+    for (const ch of l) {
+      if (ch === CODE_OPEN) { inCode = true; out += ' '; continue }
+      if (ch === CODE_CLOSE) { inCode = false; out += ' '; continue }
+      out += inCode ? ' ' : ch
+    }
+    return out
+  })
+}
+
 /** The abbreviations of one page (R-WS-039): a listed term follows its first-use wording, any other needs a definition on the page or a place in the allowed list. */
 export function checkAbbreviations(lines, abbreviations, { drawing = false } = {}) {
   const problems = []
   if (!abbreviations) return problems
   const text = lines.map((l) => l.replace(/[\u0001\u0002]/g, '')).join('\n')
-  const prose = lines.map((l, i) => ({ i, t: l.replace(/\u0001[^\u0002]*\u0002?/g, ' ') }))
+  const prose = proseOf(lines).map((t, i) => ({ i, t }))
   const allowed = new Set(abbreviations.allowed)
   const seen = new Set()
   for (const { i, t } of prose) {
@@ -202,6 +216,7 @@ export function checkLines(lines, lists) {
     ...lists.page_phrases.map((p) => ({ ...p, kind: 'page phrase', re: toRegExp(p.pattern) })),
     ...lists.page_id_patterns.map((p) => ({ ...p, kind: 'internal ID', re: toRegExp(p.pattern) })),
   ]
+  const proses = proseOf(lines)
   lines.forEach((raw, i) => {
     const text = raw.replace(/[\u0001\u0002]/g, '')
     for (const c of compiled) {
@@ -209,7 +224,7 @@ export function checkLines(lines, lists) {
       const m = c.re.exec(text)
       if (m) problems.push({ line: i + 1, rule: c.pattern === '\\bn[1-6]\\b' ? `node tag ${c.pattern}: write the part's name` : `${c.kind} ${c.pattern}: ${c.advice}`, text: m[0].trim() })
     }
-    const prose = raw.replace(/\u0001[^\u0002]*\u0002?/g, ' ')
+    const prose = proses[i]
     for (const f of FORMS) {
       f.re.lastIndex = 0
       const m = f.re.exec(prose)
