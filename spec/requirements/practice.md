@@ -19,7 +19,7 @@ Test scenarios:
 
 Why: a short round fits a few minutes, and a pool keeps repeated rounds fresh.
 
-Source: SCOPE-9 (short rounds on one path or crossing, from a pool, so a visitor can come back); Q-WS-111 (the quiz draws from a pool); R-PRACTICE-009 (the pool is Agent E2's short Level 4 questions, so its size is what they give, which Claude reports per topic); the author, 2026-12-02 ("Just have 1 set of fun quiz, not 2."); the author, 2026-12-02 12:06 UTC, tapping "Derive from file" on the decision card "How does a quiz question get its topic and lens?" (the topic comes from the question's main knowledge file); Claude's call: 10 questions a play, because the pool is about 36, so a play of 10 gives several different plays and takes a few minutes.
+Source: SCOPE-9 (short rounds on one path or crossing, from a pool, so a visitor can come back); Q-WS-111 (the quiz draws from a pool); R-PRACTICE-009 (the pool is Agent E2's short Level 4 questions, so its size is what they give, which Claude reports per topic); the author, 2026-12-02 ("Just have 1 set of fun quiz, not 2."); the author, 2026-12-02 12:06 UTC, tapping "Derive from file" on the decision card: How does a quiz question get its topic and lens? (the topic comes from the question's main knowledge file); Claude's call: 10 questions a play, because the pool is about 36, so a play of 10 gives several different plays and takes a few minutes.
 
 - Given the pool of R-PRACTICE-009, in which each question has one topic, the first three segments of its `main_knowledge` id from the export (R-E2-036), for example `vsphere/technology/cpu`; a topic offers rounds when it holds at least 3 questions; a crossing is a topic and a lens together (R-PRACTICE-004), and a round on a crossing draws from the questions with that topic and that lens, and a crossing with fewer than 3 offers the round of its topic instead
 - When a visitor starts a round on it
@@ -144,7 +144,7 @@ Test scenarios:
 
 Why: the reader sees which lenses to study next, and the map replaces the self-assessment (SCOPE-9).
 
-Source: SCOPE-9 (the mastery map: the paths as a grid, filled in as the visitor proves each part, showing which lens is weak; kept in the browser); the four lenses of the knowledge model (agent-e2's KNOWLEDGE-ENGINEERING.md, section Four lenses as a completeness check); the author, 2026-12-02 12:06 UTC, tapping "Derive from file" on the decision card "How does a quiz question get its topic and lens?" (the lens comes from the folder of the question's main knowledge file).
+Source: SCOPE-9 (the mastery map: the paths as a grid, filled in as the visitor proves each part, showing which lens is weak; kept in the browser); the four lenses of the knowledge model (agent-e2's KNOWLEDGE-ENGINEERING.md, section Four lenses as a completeness check); the author, 2026-12-02 12:06 UTC, tapping "Derive from file" on the decision card: How does a quiz question get its topic and lens? (the lens comes from the folder of the question's main knowledge file).
 
 - Given a visitor's answered quiz questions, each with its topic (R-PRACTICE-002) and its lens, which comes from its `main_knowledge` id (R-E2-036) by this table: an id that contains `/metrics/` or starts with `catalog/` is "how it is measured"; one that contains `/concepts/` or `/architecture/` is "how it works"; one that contains `/troubleshooting/` is "how it fails"; one that starts with `sp5-framework/` or contains `/configuration/` or `/decision-tree/` is "how it is managed"; any other id has no lens
 - When `/practice/mastery` opens
