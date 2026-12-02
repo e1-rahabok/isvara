@@ -237,6 +237,8 @@ Some documents are mainly for people: the readme, the brief, the design, this tu
 - headings that name the topic, as in a reference book: "Stop conditions" rather than "When the agent must stop";
 - short table cells, with bullets instead when the text is long, because GitHub squeezes wide tables.
 
+A page a person reads inside the product, not only a document on GitHub, follows the same rules and uses that reader's words: no internal ID, code name or unexplained abbreviation. The rule is in CLAUDE.md, and QA reads each such page as its reader.
+
 A script ([tools/style.py](../tools/style.py)) reads that list, so the rules exist in one place, and checks every document for people in every repository on each pull request, against each repository's own baseline of known problems. It cannot spot a slogan or an "X, not Y"; those need a reader, who should judge each line together with the lines around it.
 
 **For the agent,** the aim is to be followed exactly: one rule per bullet, the trigger before the action ("Before each commit, run…"), exact file paths and names, and no history or attribution the agent has to skip.
