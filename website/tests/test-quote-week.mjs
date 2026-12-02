@@ -2,6 +2,7 @@
 //   T-SITE-013a  the quote changes at Monday 00:00 in Singapore, and the schedule starts again after the last entry
 //   T-SITE-013c  a changed word of a quote makes check:quotes fail, so the check reads the Book and not its own copy
 //   T-SITE-012b  a week's address keeps its quote after later weeks, and a year with a 53rd week still counts
+//   T-SITE-012c  (with BASE_URL) every week with a figure shows it, and every week without one shows none and no empty frame
 //   T-SITE-012a  (with BASE_URL) the home page's quote opens the week's page, with the quote, the text, a figure and Book links that resolve
 // Run: node tests/test-quote-week.mjs     BASE_URL=http://localhost:3000 node tests/test-quote-week.mjs   (CHROME_PATH names a Chrome)
 import { cpSync, mkdtempSync, readFileSync, writeFileSync, readdirSync } from 'node:fs'
@@ -15,6 +16,7 @@ const expect = (ok, what) => { if (!ok) problems.push(what) }
 const weeks = JSON.parse(readFileSync('book/quote-weeks.json', 'utf8'))
 const N = weeks.length
 const at = (iso) => new Date(iso)
+const entryOfIndex = (i) => currentWeek(new Date(Date.parse(`${WEEK_ONE_MONDAY}T00:00:00+08:00`) + i * 7 * 86400000 + 3600000), N).id
 
 // T-SITE-013a. Singapore is UTC+8: Sunday 23:59 there is 15:59 UTC, and Monday 00:00 there is 16:00 UTC on the Sunday.
 const sundayBefore = currentWeek(at('2026-12-13T15:59:59Z'), N)
@@ -92,6 +94,20 @@ if (base) {
         expect(ok, '012a: the figure is drawn')
       }
       expect((await page.$$('main s')).length === (weeks[now.index].strike ? 1 : 0), '012a: the mistake is struck through, and a method shows no strike')
+    }
+    // T-SITE-012c: a week with a figure shows the figure of its quote's section; a week without one shows none and no empty frame.
+    const books = readdirSync('book/books').map((f) => readFileSync(join('book/books', f), 'utf8')).join('\n')
+    for (let i = 0; i < N; i++) {
+      const id = entryOfIndex(i)
+      await page.goto(`${base}/week/${id}`, { waitUntil: 'networkidle' })
+      const imgs = await page.$$eval('main img', (l) => l.map((x) => x.getAttribute('src')))
+      const frames = (await page.$$('main figure')).length
+      if (weeks[i].figure) {
+        expect(books.includes(weeks[i].figure.src), `012c: week ${i + 1}: the figure ${weeks[i].figure.src} is in the Book`)
+        expect(imgs.length === 1 && imgs[0].endsWith(weeks[i].figure.src) && frames === 1, `012c: week ${i + 1} shows its one figure (${JSON.stringify(imgs)})`)
+      } else {
+        expect(imgs.length === 0 && frames === 0, `012c: week ${i + 1} has no figure in the Book and shows none, with no empty frame (${imgs.length} images, ${frames} frames)`)
+      }
     }
     const first = await page.request.get(`${base}/week/${w50.id}`)
     expect(first.status() === 200, '012b: /week/2026-w50 opens')
