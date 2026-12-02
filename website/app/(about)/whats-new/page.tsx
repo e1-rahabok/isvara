@@ -18,7 +18,7 @@ export const metadata: Metadata = {
 export default function Page() {
   const list = entries();
   return (
-    <SitePage kicker="Each week" title="What's New" intro="Each entry lists the pages of the Book that were added, changed or corrected that week, and what changed on the site. A correction is marked as one.">
+    <SitePage kicker="Each week" title="What's New" intro="Every week brings new pages of the Book, changes to the site and corrections of mistakes in the Book. The newest week comes first.">
       {list.map((e) => <WhatsNewWeek key={e.week} e={e} />)}
     </SitePage>
   );
