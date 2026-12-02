@@ -124,6 +124,25 @@ jobs:
           if [ "$status" = 0 ]; then ref="origin/$BRANCH"; elif [ "$status" != 2 ]; then echo "cannot look up the branch $BRANCH of the workspace"; exit 1; fi
           echo "workspace ref: $ref"
           npm run check:tutorial-pin -- "$clone" "$ref"
+      - name: No scenario of a milestone in review reads to write or to extend (R-WS-020, T-WS-020d)
+        env:
+          BRANCH: ${{ github.head_ref || github.ref_name }}
+        run: |
+          # The workspace's test-debt tool reads the requirement files of the repositories it finds next to its clone,
+          # so isvara's checkout is linked there under its own name. The clone is the one of the step above (R-WS-024).
+          set -o pipefail
+          clone="$RUNNER_TEMP/workspace"
+          [ -d "$clone/.git" ] || git clone --quiet https://github.com/e1-rahabok/private-cloud-workspace.git "$clone"
+          ref=origin/main
+          status=0
+          git -C "$clone" ls-remote --exit-code --heads origin "$BRANCH" > /dev/null || status=$?
+          if [ "$status" = 0 ]; then ref="origin/$BRANCH"; elif [ "$status" != 2 ]; then echo "cannot look up the branch $BRANCH of the workspace"; exit 1; fi
+          git -C "$clone" fetch --quiet origin
+          git -C "$clone" checkout --quiet --detach "$ref"
+          echo "workspace ref: $ref"
+          ln -sfn "$GITHUB_WORKSPACE" "$RUNNER_TEMP/isvara"
+          python3 "$clone/tools/test_debt.py" --repos isvara | tee "$RUNNER_TEMP/test-debt.txt"
+          if grep -q "not run: the requirements of isvara" "$RUNNER_TEMP/test-debt.txt"; then echo "the requirements of isvara were not read"; exit 1; fi
       - name: Production build
         env:
           NEXT_PUBLIC_WRITE_TO_EMAIL: fixture@example.test
