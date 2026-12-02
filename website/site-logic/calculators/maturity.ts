@@ -168,6 +168,6 @@ export const maturityReport = (m: Maturity, stage: Stage) => ({
   note: NOT_OFFICIAL,
 });
 
-/** The question handed to iO from either layout. */
+/** The question handed to Ask from either layout. */
 export const maturitySeed = (m: Maturity, stage: Stage) =>
   `My operations maturity self-assessment: overall ${m.overallPct}% (${stage.name}); per SP5 area: ${m.dims.map((d) => `${d.name} ${Math.round(d.score * 100)}%`).join(', ')}. Weakest is ${m.weakest.name}. What should we tackle first, per the guide?`;

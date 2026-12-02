@@ -11,9 +11,9 @@ router, and the ops-score maths.
 
 ## Tools
 
-- **`ask_isvara(question, chapter?)`** — the grounded operations advisor (iO). Answers are grounded in
-  the Isvara private-cloud field guide and cite `/read/...` sections that resolve at isvara.io. Same
-  public, AI-Gateway-capped exposure as the site chat (authless by design).
+- **`ask_isvara(question, chapter?)`** — Agent E2, the operations advisor. The question passes the injection guard, goes
+  to Agent E2 as a job and is read every few seconds until it ends. The answer lists its sources as links to the knowledge
+  files at isvara.io/knowledge/. An answer can take minutes. Same public exposure as the Ask page (authless by design).
 - **`ops_score(metric, value)`** — the four-band 0-100 operations score for one measured SLI
   (`cpu_ready` %, `mem_latency` %, `disk_latency` ms, `dropped_packets` count). Pure maths, no model cost.
 - **`health_check(vms, period?, source?)`** — the health check's live input ("VCF Operations · MCP,
@@ -65,7 +65,7 @@ npm run dev            # serves /api/mcp locally
 npm run mcp:smoke      # MCP client handshake test (tools, resources, ops_score, health_check, fleet_view, resource reads)
 ```
 
-`ask_isvara` needs `AI_GATEWAY_API_KEY` to answer; the smoke test skips it, so it runs without a key.
+`ask_isvara` needs `AGENT_E2_URL` and `AGENT_E2_SECRET` (Agent E2) and the AI Gateway for its guard model to answer; the smoke test skips it, so it runs without them.
 
 ## Scope
 

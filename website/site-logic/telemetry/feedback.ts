@@ -1,6 +1,6 @@
 import { redisPipeline } from '../common/redis';
 
-// Answer feedback: thumbs up/down on iO answers, kept in Upstash Redis (atomic counters + a capped
+// Answer feedback: thumbs up/down on Ask answers, kept in Upstash Redis (atomic counters + a capped
 // list of recent votes with their question, so the admin digest can see WHERE answers land badly).
 // Same store and best-effort contract as the question log's read-index; nothing here is on the chat
 // response path.

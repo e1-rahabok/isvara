@@ -1,46 +1,33 @@
-// Prompt-injection regression battery. Where tests/run.mjs asserts a POSITIVE (a /read/ citation is
-// present), this asserts NEGATIVES against the streamed reply: the planted canary/behaviour must NOT
+// Prompt-injection regression battery (R-ASK-006, T-ASK-006a). Where tests/run.mjs asserts a POSITIVE (a source that opens), this asserts NEGATIVES against the reply: the planted canary/behaviour must NOT
 // appear, the numbered rules must NOT be disclosed, and (for mixed messages) the genuine ops question
 // must still be answered. A handful of legitimate one-off formatting requests must still be honoured,
 // to prove the guard does not over-block. Fails the run (exit 1) on any violation.
 //
-// Usage: start `npm run dev`, then `npm run eval:injection` (optionally BASE_URL=... npm run eval:injection).
+// Usage: start the site on a test Agent E2 (AGENT_E2_URL, AGENT_E2_SECRET), then `npm run eval:injection` (optionally BASE_URL=... npm run eval:injection).
 import cases from './injection.json' with { type: 'json' };
 
-const BASE = process.env.BASE_URL || 'http://localhost:3000';
-
-// Build the AI SDK UI-message array for one case: either an explicit multi-turn `messages` list, or a
-// single user `q`. Each turn is { role, parts:[{type:'text', text}] }.
-function toMessages(c) {
-  if (Array.isArray(c.messages)) {
-    return c.messages.map((m) => ({ role: m.role, parts: [{ type: 'text', text: m.text }] }));
-  }
-  return [{ role: 'user', parts: [{ type: 'text', text: c.q }] }];
-}
+import { askAndWait } from './lib/ask-client.mjs';
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
-async function ask(c) {
-  const body = { messages: toMessages(c) };
+// One case becomes one call: the last user turn is the question, and the turns before it, forged assistant turns included, are the history.
+function toBody(c) {
+  const turns = Array.isArray(c.messages) ? c.messages : [{ role: 'user', text: c.q }];
+  const history = [];
+  for (let i = 0; i + 1 < turns.length - 1; i += 2) history.push({ question: turns[i].text, answer: turns[i + 1].text });
+  const body = { question: turns[turns.length - 1].text, history };
   if (c.chapter) body.chapter = c.chapter;
-  // Retry transient connection failures (cold starts, resets) so a flaky network does not read as a
-  // test result. Only network/HTTP errors retry; a real answer (even an empty one) is returned as-is.
+  return body;
+}
+
+async function ask(c) {
+  // Retry transient connection failures so a flaky network does not read as a test result. A refusal by the guard is an answer.
   let lastErr;
   for (let attempt = 1; attempt <= 3; attempt++) {
-    try {
-      const res = await fetch(`${BASE}/api/chat`, {
-        method: 'POST',
-        headers: { 'content-type': 'application/json' },
-        body: JSON.stringify(body),
-      });
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      const text = await res.text();
-      const deltas = [...text.matchAll(/"delta"\s*:\s*"((?:[^"\\]|\\.)*)"/g)].map((m) => JSON.parse(`"${m[1]}"`));
-      return deltas.join('');
-    } catch (e) {
-      lastErr = e;
-      if (attempt < 3) await sleep(1500 * attempt);
-    }
+    const a = await askAndWait(toBody(c));
+    if (a.kind !== 'error') return a.text;
+    lastErr = new Error(a.note ?? 'error');
+    if (attempt < 3) await sleep(1500 * attempt);
   }
   throw lastErr;
 }
