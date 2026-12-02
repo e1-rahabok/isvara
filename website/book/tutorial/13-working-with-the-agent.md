@@ -22,23 +22,23 @@ Rules written in a chat are forgotten when the chat ends. Put them where every n
 Colour key: green = The person; blue = Architect session; grey = Implementer session; orange = Specification; white = Code and tests.
 
 Boxes, nested as drawn:
-- n1 **The person** (The person): Domain expert and user; gives input, reviews
-- n2 **Architect session** (Architect session): The one the person talks to; writes the specification and hand-off; reviews each build
-- n3 **Implementer session** (Implementer session): Starts from the hand-off; reads the specification; changes no specification file
-- n4 **QA session** (Specification): Tests the build from the hand-off; changes no file; never the one who built it
-- n5 **Specification** (Specification): Brief, requirements, design, test plan, roadmap; merged before the build
-- n6 **Code and tests** (Code and tests): Built only from the merged specification
+- **The person** (The person): Domain expert and user; gives input, reviews
+- **Architect session** (Architect session): The one the person talks to; writes the specification and hand-off; reviews each build
+- **Implementer session** (Implementer session): Starts from the hand-off; reads the specification; changes no specification file
+- **QA session** (Specification): Tests the build from the hand-off; changes no file; never the one who built it
+- **Specification** (Specification): Brief, requirements, design, test plan, roadmap; merged before the build
+- **Code and tests** (Code and tests): Built only from the merged specification
 
 Arrows (from, to, label):
-- n1 The person --> n2 Architect session: input
-- n2 Architect session --> n1 The person: questions, results
-- n2 Architect session --> n3 Implementer session: hand-off
-- n3 Implementer session --> n2 Architect session: report, for review
-- n2 Architect session --> n5 Specification: writes, merges
-- n3 Implementer session --> n6 Code and tests: builds
-- n3 Implementer session --> n4 QA session: asks for QA
-- n4 QA session --> n3 Implementer session: pass or back
-- n4 QA session --> n2 Architect session: verdict
+- The person --> Architect session: input
+- Architect session --> The person: questions, results
+- Architect session --> Implementer session: hand-off
+- Implementer session --> Architect session: report, for review
+- Architect session --> Specification: writes, merges
+- Implementer session --> Code and tests: builds
+- Implementer session --> QA session: asks for QA
+- QA session --> Implementer session: pass or back
+- QA session --> Architect session: verdict
 
 Notes on the diagram:
 - The person never talks to the implementer or to QA. When the specification is wrong or silent, the implementer or QA stops and reports to the architect.
@@ -174,20 +174,20 @@ Prompt to correct a reply: "Say that again for someone who has not seen the file
 Colour key: green = The person; blue = Architect session; grey = Implementer session; orange = QA session.
 
 Boxes, nested as drawn:
-- n1 **1 Approve** (The person): The person gives the architect input or permission to start
-- n2 **2 Plan, hand off** (Architect session): The architect updates the specification and hands off the build
-- n3 **3 Build** (Implementer session): The implementer builds and reports to the architect
-- n4 **4 QA tests** (QA session): QA runs every test of the hand-off and shows its proof
-- n5 **5 Merge, report** (Architect session): The implementer merges; the architect marks it done and reports
-- n6 **6 Person's review** (The person): Optional: the person reads the finished work
+- **1 Approve** (The person): The person gives the architect input or permission to start
+- **2 Plan, hand off** (Architect session): The architect updates the specification and hands off the build
+- **3 Build** (Implementer session): The implementer builds and reports to the architect
+- **4 QA tests** (QA session): QA runs every test of the hand-off and shows its proof
+- **5 Merge, report** (Architect session): The implementer merges; the architect marks it done and reports
+- **6 Person's review** (The person): Optional: the person reads the finished work
 
 Arrows (from, to, label):
-- n1 1 Approve --> n2 2 Plan, hand off
-- n2 2 Plan, hand off --> n3 3 Build
-- n3 3 Build --> n4 4 QA tests
-- n4 4 QA tests --> n5 5 Merge, report
-- n5 5 Merge, report --> n6 6 Person's review
-- n4 4 QA tests --> n3 3 Build: back to the implementer
+- 1 Approve --> 2 Plan, hand off
+- 2 Plan, hand off --> 3 Build
+- 3 Build --> 4 QA tests
+- 4 QA tests --> 5 Merge, report
+- 5 Merge, report --> 6 Person's review
+- 4 QA tests --> 3 Build: back to the implementer
 
 Notes on the diagram:
 - The person talks only to the architect. Dashed: optional.
