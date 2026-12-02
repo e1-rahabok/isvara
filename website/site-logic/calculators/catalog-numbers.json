@@ -1,0 +1,131 @@
+{
+ "commit": "552054fd5ca874fec7e1aa1100dd82e9097a6412",
+ "file": "catalog/thresholds-capacity.yaml, section rules",
+ "rows": {
+  "planning-gold-cpu-overcommit": {
+   "value": 1,
+   "unit": "number",
+   "kb": "sp5-framework/capacity/class-of-service-planning"
+  },
+  "planning-gold-memory-overcommit": {
+   "value": 1,
+   "unit": "number",
+   "kb": "sp5-framework/capacity/class-of-service-planning"
+  },
+  "planning-gold-cpu-reservation": {
+   "value": 0.5,
+   "unit": "number",
+   "kb": "sp5-framework/capacity/class-of-service-planning"
+  },
+  "planning-gold-memory-reservation": {
+   "value": 1,
+   "unit": "number",
+   "kb": "sp5-framework/capacity/class-of-service-planning"
+  },
+  "planning-gold-cpu-concurrent-peak": {
+   "value": 0.35,
+   "unit": "number",
+   "kb": "sp5-framework/capacity/class-of-service-planning"
+  },
+  "planning-gold-memory-concurrent-peak": {
+   "value": 0.85,
+   "unit": "number",
+   "kb": "sp5-framework/capacity/class-of-service-planning"
+  },
+  "planning-gold-vcpu": {
+   "value": 16,
+   "unit": "number",
+   "kb": "sp5-framework/capacity/class-of-service-planning"
+  },
+  "planning-silver-cpu-overcommit": {
+   "value": 2,
+   "unit": "number",
+   "kb": "sp5-framework/capacity/class-of-service-planning"
+  },
+  "planning-silver-memory-overcommit": {
+   "value": 1.2,
+   "unit": "number",
+   "kb": "sp5-framework/capacity/class-of-service-planning"
+  },
+  "planning-silver-cpu-reservation": {
+   "value": 0.25,
+   "unit": "number",
+   "kb": "sp5-framework/capacity/class-of-service-planning"
+  },
+  "planning-silver-memory-reservation": {
+   "value": 0.5,
+   "unit": "number",
+   "kb": "sp5-framework/capacity/class-of-service-planning"
+  },
+  "planning-silver-cpu-concurrent-peak": {
+   "value": 0.5,
+   "unit": "number",
+   "kb": "sp5-framework/capacity/class-of-service-planning"
+  },
+  "planning-silver-memory-concurrent-peak": {
+   "value": 0.85,
+   "unit": "number",
+   "kb": "sp5-framework/capacity/class-of-service-planning"
+  },
+  "planning-silver-vcpu": {
+   "value": 8,
+   "unit": "number",
+   "kb": "sp5-framework/capacity/class-of-service-planning"
+  },
+  "planning-bronze-cpu-overcommit": {
+   "value": 3,
+   "unit": "number",
+   "kb": "sp5-framework/capacity/class-of-service-planning"
+  },
+  "planning-bronze-memory-overcommit": {
+   "value": 1.4,
+   "unit": "number",
+   "kb": "sp5-framework/capacity/class-of-service-planning"
+  },
+  "planning-bronze-cpu-reservation": {
+   "value": 0.125,
+   "unit": "number",
+   "kb": "sp5-framework/capacity/class-of-service-planning"
+  },
+  "planning-bronze-memory-reservation": {
+   "value": 0.25,
+   "unit": "number",
+   "kb": "sp5-framework/capacity/class-of-service-planning"
+  },
+  "planning-bronze-cpu-concurrent-peak": {
+   "value": 0.65,
+   "unit": "number",
+   "kb": "sp5-framework/capacity/class-of-service-planning"
+  },
+  "planning-bronze-memory-concurrent-peak": {
+   "value": 0.85,
+   "unit": "number",
+   "kb": "sp5-framework/capacity/class-of-service-planning"
+  },
+  "planning-bronze-vcpu": {
+   "value": 4,
+   "unit": "number",
+   "kb": "sp5-framework/capacity/class-of-service-planning"
+  },
+  "planning-gb-per-vcpu": {
+   "value": 4,
+   "unit": "GB",
+   "kb": "sp5-framework/capacity/class-of-service-planning"
+  },
+  "planning-hypervisor-threads": {
+   "value": 14,
+   "unit": "number",
+   "kb": "sp5-framework/capacity/class-of-service-planning"
+  },
+  "planning-hypervisor-memory-gb": {
+   "value": 64,
+   "unit": "GB",
+   "kb": "sp5-framework/capacity/class-of-service-planning"
+  },
+  "planning-system-reservation-ghz": {
+   "value": 10,
+   "unit": "GHz",
+   "kb": "sp5-framework/capacity/class-of-service-planning"
+  }
+ }
+}
