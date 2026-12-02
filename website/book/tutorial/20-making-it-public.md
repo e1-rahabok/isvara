@@ -48,7 +48,7 @@ A public repository lets someone else run their own copy.
 ## Alerts and spend
 
 - **Someone is told when a public service stops or spends.** A service that fails its health address for five minutes, a model feature that closes at its daily ceiling and a kill switch that is turned on each send an email that names the service and the reason, and a recovery sends one more. The checks run from outside the hosting platform, every five minutes, on an address that makes no model call. On 2026-12-01 nothing would have told the owner of a stopped site until a visitor did.
-- **Each spend has its own key,** a monthly budget and an alert at 50% and at 80% of the budget. One key had spent US$373.92 of US$400 with no reset and no alert, and three of six budgets had no alert. A test-run key has the budget of one run and no reset. The sum of the budgets of the deployed keys stays within the figure the owner set for that use.
+- **The key has a monthly budget** and an alert at 50% and at 80% of the budget. One key had spent US$373.92 of US$400 with no reset and no alert, and three of six budgets had no alert. For a demo the owner kept the one existing key and did not make a key for each use; the budget and the alerts are what bound a leaked or looping key. The team's monthly cap stays within the figure the owner set.
 - **Settings are written down.** The hosting platform holds settings, variables, domains and firewall rules that the repository does not. A recovery record lists them per project, by the names of the variables and never their values, and a scratch project is made from the record once, to find what it lacks.
 
 ## Exercise
