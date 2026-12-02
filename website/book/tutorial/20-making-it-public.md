@@ -39,7 +39,7 @@ Strangers read a public repository to judge the work, and anyone can fork it, op
 A public repository lets someone else run their own copy.
 
 - **The owner's live site changes only at the switch-over.** Work happens in a fork that is served as a parallel site on its own hosting project, with a preview for each pull request. The parallel site is live but not advertised, and tells search engines not to index it.
-- **Its own keys and stores.** The parallel site holds none of the live site's stores or keys. Its telemetry runs without a store, as in local development, and it reaches the model gateway with its own key.
+- **Its own keys and stores.** The parallel site holds none of the live site's stores or keys, except the write token of the live file store, which the owner chose to keep for a demo. Its telemetry runs without a store, as in local development, and it reaches the model gateway with its own key.
 - **A fork follows the original.** A workflow merges the original's main into the fork every week, so the switch-over is a pull request with no surprise.
 - **A reader's own copy:** a reader forks the public repository, connects the fork to a hosting project of their own, and sets their own keys. Nothing in the fork needs the owner's secrets to build.
 - **Rollback:** the hosting platform's instant rollback, then a revert.
@@ -48,7 +48,7 @@ A public repository lets someone else run their own copy.
 ## Alerts and spend
 
 - **Someone is told when a public service stops or spends.** A service that fails its health address for five minutes, a model feature that closes at its daily ceiling and a kill switch that is turned on each send an email that names the service and the reason, and a recovery sends one more. The checks run from outside the hosting platform, every five minutes, on an address that makes no model call. On 2026-12-01 nothing would have told the owner of a stopped site until a visitor did.
-- **The key has a monthly budget** and an alert at 50% and at 80% of the budget. One key had spent US$373.92 of US$400 with no reset and no alert, and three of six budgets had no alert. For a demo the owner kept the one existing key and did not make a key for each use; the budget and the alerts are what bound a leaked or looping key. The team's monthly cap stays within the figure the owner set.
+- **The key should have a monthly budget** (planned after release 1.0 in this project) and an alert at 50% and at 80% of the budget. One key had spent US$373.92 of US$400 with no reset and no alert, and three of six budgets had no alert. For a demo the owner kept the one existing key and did not make a key for each use; the budget and the alerts are what bound a leaked or looping key. The team's monthly cap stays within the figure the owner set.
 - **Settings are written down.** The hosting platform holds settings, variables, domains and firewall rules that the repository does not. A recovery record lists them per project, by the names of the variables and never their values, and a scratch project is made from the record once, to find what it lacks.
 
 ## Exercise
