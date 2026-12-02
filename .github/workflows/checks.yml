@@ -110,6 +110,14 @@ jobs:
         run: |
           npm run test:protection
           npm run check:bot-check
+      - name: Ask sends a job to Agent E2 through the guard and keeps what R-ASK-009 says (R-ASK-001, 003, 006, 007, 009, 013)
+        run: npm run test:ask
+      - name: Nothing outside spec/ keeps the old name of the assistant (T-ASK-001b)
+        run: npm run check:ask-names
+      - name: No module that makes an answer calls Broadcom's documentation or a search service (T-ASK-008b)
+        run: |
+          npm run check:answer-calls
+          npm run check:no-question-blob
       - name: The health address reports Ask open or closed and the kill switch, with no model call (R-WS-028, T-WS-028b)
         run: npm run test:health
       - name: The script policy's report route logs the directive and the blocked address only; the checks catch a weak policy (R-PROTECT-009, T-PROTECT-009e)
@@ -161,14 +169,20 @@ jobs:
       - name: Production build
         env:
           NEXT_PUBLIC_WRITE_TO_EMAIL: fixture@example.test
+          NEXT_PUBLIC_BOTID_OFF: '1'
         run: npm run build
       - name: Every built tutorial page shows its pinned chapter (R-CONTENT-022)
         run: npm run check:tutorial -- --built
+      - name: The built pages and code keep the old names of the assistant out, and write no question to the Blob store (T-ASK-001b, R-ASK-009)
+        run: |
+          npm run check:ask-names -- --built
+          npm run check:no-question-blob -- --built
       - name: The built /concept page shows the pinned overview (R-CONTENT-023)
         run: npm run check:concept -- --built
       - name: The build passes with the network cut (T-PERF-003d)
         env:
           NEXT_PUBLIC_WRITE_TO_EMAIL: fixture@example.test
+          NEXT_PUBLIC_BOTID_OFF: '1'
         run: npm run test:offline-build
       - name: A built Book page preloads at most 4 font files, and no generic-named face (T-PERF-003a, b)
         run: npm run check:fonts -- --built
@@ -184,7 +198,12 @@ jobs:
         env:
           VERCEL_ENV: production
           VERCEL_PROJECT_PRODUCTION_URL: isvara-next.example
+          BOTID_DEVELOPMENT: '1'
+          AGENT_E2_URL: http://127.0.0.1:4599
+          AGENT_E2_SECRET: stub-secret
+          GUARD_MODEL_BASE_URL: http://127.0.0.1:4599/v1
         run: |
+          node tests/stub-agent-e2.mjs 4599 > /tmp/stub.log 2>&1 &
           npx next start -p 3000 > /tmp/next.log 2>&1 &
           for i in $(seq 1 60); do curl -fs -o /dev/null http://localhost:3000/robots.txt && break; sleep 1; done
           BASE_URL=http://localhost:3000 npm run check:indexing
@@ -201,6 +220,7 @@ jobs:
           BASE_URL=http://localhost:3000 npm run test:diagrams
           BASE_URL=http://localhost:3000 npm run test:write-to-us
           BASE_URL=http://localhost:3000 npm run test:exam-page
+          BASE_URL=http://localhost:3000 STUB_URL=http://127.0.0.1:4599 npm run test:ask-page
           MCP_URL=http://localhost:3000/api/mcp EXPECT_ORIGIN=https://isvara-next.example npm run mcp:smoke
 
   your-own-vcenter:

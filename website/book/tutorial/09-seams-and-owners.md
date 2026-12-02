@@ -18,7 +18,7 @@ This project has five seams. Two of them only became visible once they were writ
 
 The first was one definition held in three places. The knowledge service defines each performance score and its limits; the management pack computes the scores with its own copy of the limits; the web app shows them using a third copy of the names. Nobody thought of this as an interface, so nobody checked it.
 
-The second was an API hidden by its own error handling. The web app turns any failure from the knowledge service into a polite "unavailable" on screen. That is good for users, but it also meant a renamed field would show up as "unavailable" rather than as an error anyone would notice.
+The second was an API hidden by its own error handling. The web app turns any failure from the knowledge service into a polite "unavailable" on screen. That is good for users, but it also meant a renamed field would show up as "unavailable", which nobody would notice as an error.
 
 ## Owners
 
