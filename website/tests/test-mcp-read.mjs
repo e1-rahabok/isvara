@@ -32,7 +32,7 @@ expect(clip('  short   text ') === 'short text', '002b: a short snippet is kept,
 
 // T-MCP-004b: an unknown ID gets the five closest known IDs.
 {
-  const ids = ['part-3/cpu#co-stop', 'part-3/cpu#cpu-ready', 'part-3/memory#ballooning', 'part-2/storage#latency', 'part-1/sla#nines', 'notes/vm-cpu-sizing-best-practices', 'part-4/epilogue#end']
+  const ids = ['part-3/cpu#cpu-vs-vcpu', 'part-3/cpu#cpu-ready', 'part-3/memory#ballooning', 'part-2/storage#latency', 'part-1/sla#nines', 'notes/vm-cpu-sizing-best-practices', 'part-4/epilogue#end']
   const c = closestIds('part-3/cpu#no-such', ids)
   expect(c.length === 5 && c.every((x) => ids.includes(x)), '004b: five IDs that exist')
   expect(c[0].startsWith('part-3/cpu'), '004b: the closest ID shares the page')
@@ -58,7 +58,7 @@ expect(clip('  short   text ') === 'short text', '002b: a short snippet is kept,
   expect(editionLine(ed).includes('0123456789') && editionLine(ed).includes('b539eea'), '009c: the edition line names the Word book and the export')
 }
 
-expect(idOfHref('/read/part-3/cpu#co-stop') === 'part-3/cpu#co-stop', 'idOfHref drops /read/')
+expect(idOfHref('/read/part-3/cpu#cpu-vs-vcpu') === 'part-3/cpu#cpu-vs-vcpu', 'idOfHref drops /read/')
 
 if (problems.length) {
   console.error(`MCP read rules: ${problems.length} problem(s)`)
