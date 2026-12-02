@@ -51,7 +51,7 @@ function Blocks({ items }: { items: Block[] }) {
               <table style={{ borderCollapse: 'collapse', fontSize: '13.5px', minWidth: '420px' }}>
                 <tbody>
                   {b.rows.map((r, j) => (
-                    <tr key={j}>{r.map((c, k) => <td key={k} style={{ padding: '6px 10px', border: `1px solid ${hair}`, verticalAlign: 'top', fontWeight: j === 0 ? 600 : 400, color: 'var(--ink3)' }}><Line text={c} /></td>)}</tr>
+                    <tr key={j}>{r.map((c, k) => <td key={k} data-source="knowledge" style={{ padding: '6px 10px', border: `1px solid ${hair}`, verticalAlign: 'top', fontWeight: j === 0 ? 600 : 400, color: 'var(--ink3)' }}><Line text={c} /></td>)}</tr>
                   ))}
                 </tbody>
               </table>
@@ -62,11 +62,11 @@ function Blocks({ items }: { items: Block[] }) {
           return (
             <div key={i} style={{ display: 'flex', gap: '10px', padding: '5px 0', paddingLeft: `${b.depth * 18}px`, fontSize: '14.5px', lineHeight: 1.55, color: 'var(--ink3)' }}>
               <span aria-hidden style={{ width: '5px', height: '5px', flex: 'none', marginTop: '9px', borderRadius: '1px', background: b.depth ? 'var(--dim)' : 'var(--accent)' }} />
-              <span style={{ minWidth: 0, textWrap: 'pretty' }}><Line text={b.text} /></span>
+              <span data-source="knowledge" style={{ minWidth: 0, textWrap: 'pretty' }}><Line text={b.text} /></span>
             </div>
           );
         }
-        return <p key={i} style={{ margin: '8px 0', fontSize: '14.5px', lineHeight: 1.55, color: 'var(--ink3)' }}><Line text={b.text} /></p>;
+        return <p key={i} data-source="knowledge" style={{ margin: '8px 0', fontSize: '14.5px', lineHeight: 1.55, color: 'var(--ink3)' }}><Line text={b.text} /></p>;
       })}
     </div>
   );
@@ -77,13 +77,13 @@ function FilePanel({ id }: { id: string }) {
   return (
     <article style={{ minWidth: 0, padding: 'clamp(18px,2.4vw,24px)', border: `1px solid ${hair}`, borderRadius: '18px', background: 'var(--panel)' }}>
       <Kicker>Agent E2 file</Kicker>
-      <h3 style={{ margin: '10px 0 0', fontSize: '21px', fontWeight: 500, letterSpacing: '-.02em', lineHeight: 1.25 }}>{v.title}</h3>
+      <h3 data-source="knowledge" style={{ margin: '10px 0 0', fontSize: '21px', fontWeight: 500, letterSpacing: '-.02em', lineHeight: 1.25 }}>{v.title}</h3>
       <div style={{ marginTop: '4px' }}>
         <Link href={`/knowledge/${id}`} className="h-text-accent" style={{ fontFamily: MONO, fontSize: '12px', color: 'var(--accent)', overflowWrap: 'anywhere' }}>{id}</Link>
       </div>
       {v.sections.filter((x) => x.heading !== 'Intro').map((sec) => (
         <section key={sec.heading} style={{ marginTop: '18px' }}>
-          <h4 style={{ margin: 0, fontSize: '15px', fontWeight: 600 }}>{sec.heading}</h4>
+          <h4 data-source="knowledge" style={{ margin: 0, fontSize: '15px', fontWeight: 600 }}>{sec.heading}</h4>
           <Blocks items={sec.blocks} />
         </section>
       ))}

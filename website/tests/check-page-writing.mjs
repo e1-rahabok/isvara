@@ -11,7 +11,7 @@ import path from 'node:path'
 import { tmpdir } from 'node:os'
 import { pathToFileURL } from 'node:url'
 import { createRequire } from 'node:module'
-import { authorStrings, checkHtml, knowledgeText, checkIncidents, checkSvg, parseLists, withoutScripts } from '../site-logic/writing/pageWriting.mjs'
+import { authorStrings, checkHtml, knowledgeParts, knowledgeText, checkIncidents, checkSvg, parseLists, withoutScripts } from '../site-logic/writing/pageWriting.mjs'
 import { field, readExport } from '../scripts/lib/export-reader.mjs'
 
 const clone = process.argv.slice(2).find((a) => !a.startsWith('--')) ?? process.env.WORKSPACE_DIR ?? path.resolve('..', '..', 'private-cloud-workspace')
@@ -74,12 +74,20 @@ expect(checkHtml(page('<p data-source="author">Every counter you open costs a re
 expect(checkIncidents([{ no: 97, h1: 'A title, not a sentence', body: 'The story, not the fix.', counters: [{ l: 'a, not b', v: 'x', n: 'y' }], debrief: '<p>Plain.</p>' }], lists).length === 0, 'the author fields of an incident are not read')
 // T-WS-039g: the text of a knowledge file is skipped only inside the mark and only when it is the file's text.
 const rec = { id: 'x/y', title: 'A file', sections: [{ heading: 'Intro', text: 'Set at the pool, not the VM. See [the Book](/learn).' }] }
+const rec2 = { id: 'x/z', title: 'Another', sections: [{ heading: 'Screen', text: '- Treat the screen as a TV, not a monitor\n\n| Item | Rule |\n|---|---|\n| Colour | Grey, not white |' }] }
 const kt = [knowledgeText(rec)]
+const kl = knowledgeParts(rec2)
 const kpage = (inner) => page(`<main><p data-knowledge-note>Agent E2 reads this file.</p>${inner}</main>`)
 expect(checkHtml(kpage('<div data-source="knowledge"><h1>A file</h1><section><p>Set at the pool, not the VM. See <a href="/learn">the Book</a>.</p></section></div>'), lists, [], kt).length === 0, 'a knowledge file text with "X, not Y" inside the mark must pass')
 expect(checkHtml(kpage('<h1>A file</h1><section><p>Set at the pool, not the VM.</p></section>'), lists, [], kt).length > 0, 'the same text outside the mark must fail')
 expect(checkHtml(kpage('<div data-source="knowledge"><h1>A file</h1><p>Set at the pool, not the VM. We leverage it.</p></div>'), lists, [], kt).some((p) => /knowledge file/.test(p.rule)), 'a marked element with other text must fail')
 expect(checkHtml(page('<p data-knowledge-note>See R-WS-006.</p><div data-source="knowledge"><h1>A file</h1><p>Set at the pool, not the VM. See the Book.</p></div>'), lists, [], kt).some((p) => /internal ID/.test(p.rule)), 'a planted R-WS-006 in the note beside the mark must fail')
+// T-WS-039h, T-CONTENT-024d: an excerpt line or table cell of a knowledge file.
+expect(checkHtml(kpage('<ul><li data-source="knowledge">Treat the screen as a TV, not a monitor</li></ul>'), lists, [], kt, kl).length === 0, 'a marked excerpt line with "X, not Y" must pass')
+expect(checkHtml(kpage('<table><tr><td data-source="knowledge">Grey, not white</td></tr></table>'), lists, [], kt, kl).length === 0, 'a marked table cell must pass')
+expect(checkHtml(kpage('<ul><li data-source="knowledge">Treat the screen as a TV, not a desk</li></ul>'), lists, [], kt, kl).some((p) => /knowledge file/.test(p.rule)), 'a line with one word changed must fail')
+expect(checkHtml(kpage('<p data-source="knowledge">We leverage the screen, not the desk.</p>'), lists, [], kt, kl).some((p) => /knowledge file/.test(p.rule)), 'a builder sentence carrying the mark must fail')
+expect(checkHtml(kpage('<p>We leverage the screen, not the desk.</p>'), lists, [], kt, kl).some((p) => /X, not Y/.test(p.rule)), 'the same sentence without the mark fails with its rule')
 // T-WS-039f: the forms "X and not Y" and "X rather than Y".
 expect(checkHtml(page('<p>Think of a TV and not a monitor.</p>'), lists).some((p) => /X and not Y/.test(p.rule)), 'X and not Y must fail')
 expect(checkHtml(page('<p>Fix the cause rather than the symptom.</p>'), lists).some((p) => /rather than/.test(p.rule)), 'X rather than Y must fail')
@@ -111,7 +119,9 @@ console.log(`read ${svgs.length} drawings under public/`)
 
 // T-WS-039e: the incident texts of the 2am game, read from their source data.
 let authorTexts = []
-const knowledgeTexts = readExport().records.map((r) => knowledgeText({ title: field(r, 'title'), sections: field(r, 'sections') }))
+const knowledgeRecs = readExport().records.map((r) => ({ title: field(r, 'title'), sections: field(r, 'sections') }))
+const knowledgeTexts = knowledgeRecs.map(knowledgeText)
+const knowledgeLines = knowledgeRecs.flatMap(knowledgeParts)
 {
   const dir = mkdtempSync(path.join(tmpdir(), 'incidents-'))
   const ts = createRequire(import.meta.url)('typescript')
@@ -140,7 +150,7 @@ if (base) {
     const res = await fetch(new URL(p, base), { redirect: 'follow' })
     if (!res.ok || !(res.headers.get('content-type') ?? '').includes('text/html')) { if (res.status !== 404) console.log(`skipped ${p}: ${res.status}`); continue }
     const html = await res.text()
-    report(p, checkHtml(html, lists, authorTexts, knowledgeTexts))
+    report(p, checkHtml(html, lists, authorTexts, knowledgeTexts, knowledgeLines))
     for (const m of html.matchAll(/<a\b[^>]*\shref="([^"#?]*)/g)) {
       if (m[1].startsWith('/') && !m[1].startsWith('//')) queue.push(m[1])
     }

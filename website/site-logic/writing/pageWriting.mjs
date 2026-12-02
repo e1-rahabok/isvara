@@ -172,7 +172,23 @@ export function knowledgeText(record) {
   return [record.title, ...(record.sections ?? []).flatMap((s) => [s.heading && s.heading !== 'Intro' ? s.heading : '', md(s.text)])].join(' ')
 }
 
-export function checkHtml(html, lists, authorTexts = [], knowledgeTexts = []) {
+/** The lines and table cells of a knowledge file, Markdown syntax removed: what an excerpt of the file shows (R-WS-039). */
+export function knowledgeParts(record) {
+  const out = []
+  const clean = (t) => t.replace(/!\[[^\]]*\]\([^)]*\)/g, ' ').replace(/\[([^\]]*)\]\([^)]*\)/g, '$1').replace(/^\s*(#+|[-*+]|\d+[.)]|>)\s+/, '').replace(/[*_`]/g, '').trim()
+  for (const s of record.sections ?? []) {
+    if (s.heading && s.heading !== 'Intro') out.push(s.heading)
+    for (const raw of (s.text ?? '').split('\n')) {
+      if (/^\s*\|/.test(raw)) {
+        if (/^\s*\|[\s:|-]+\|?\s*$/.test(raw)) continue
+        for (const c of raw.split('|')) if (clean(c)) out.push(clean(c))
+      } else if (clean(raw)) out.push(clean(raw))
+    }
+  }
+  return out
+}
+
+export function checkHtml(html, lists, authorTexts = [], knowledgeTexts = [], knowledgeLines = []) {
   const marks = []
   const lines = visibleText(html, marks)
   const problems = checkLines(lines, lists)
@@ -181,10 +197,11 @@ export function checkHtml(html, lists, authorTexts = [], knowledgeTexts = []) {
   const known = authorTexts.map(norm)
   // A knowledge mark is honoured only for the text of a file of the pinned export (R-WS-039).
   const files = knowledgeTexts.map(alnum)
+  const parts = new Set(knowledgeLines.map(alnum))
   for (const mk of marks) {
     if (mk.kind === 'knowledge') {
       const k = alnum(norm(mk.text))
-      if (!k || !files.includes(k)) problems.push({ line: 0, rule: 'a data-source="knowledge" mark on text that is not the text of a knowledge file of the export', text: norm(mk.text).slice(0, 120) })
+      if (!k || !(files.includes(k) || parts.has(k))) problems.push({ line: 0, rule: 'a data-source="knowledge" mark on text that is not the text, a line or a table cell of a knowledge file of the export', text: norm(mk.text).slice(0, 120) })
       continue
     }
     if (mk.kind !== 'author') continue
