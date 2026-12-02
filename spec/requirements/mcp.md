@@ -211,20 +211,20 @@ Test scenarios:
 
 ### R-MCP-010 What stays out
 
-Why: the exam and the quiz measure a reader and lose their meaning when an agent holds the answers, the admin digest holds what visitors asked, and a page that is not yet public must not be advertised.
+Why: the quiz measures a reader and loses its meaning when an agent holds the answers, the admin digest holds what visitors asked, and a page that is not yet public must not be advertised.
 
-Source: R-EXAM-007 (the exam is kept in isvara.io); R-EXAM-005 (the answer is shown after the reader answers); R-PROTECT-007 (admin pages); R-WRITE-004; R-TOOL-007 (the Fleet Console is hidden); CONSTRAINT-10; SCOPE-9.
+Source: R-PRACTICE-010 (the answer is shown after the reader answers); R-PROTECT-007 (admin pages); R-WRITE-004; R-TOOL-007 (the Fleet Console is hidden); CONSTRAINT-10; SCOPE-9.
 
 - Given the MCP server
 - When its tools, resources and prompts are listed
-- Then none holds an exam question or answer, a quiz key, a daily question's answer, a score board, a percentile, the question log, a vote, the usage counts or any other part of the admin digest
+- Then none holds a quiz question or answer, a quiz key, a daily question's answer, a score board, a percentile, the question log, a vote, the usage counts or any other part of the admin digest
 - And none offers a write: no feedback, no message to the author, no submission of a correction
 - And no tool returns the site's code, its settings or its deployment details
 - And the tools of the Tools page keep out until a requirement names them: the capacity planner, the failover calculator and the super metric builder read their numbers from the catalog (R-TOOL-002 to R-TOOL-005), and a tool is offered only when the page's own module serves it and its answer names the catalog row
 
 Test scenarios:
-- T-MCP-010a (anywhere, automated by a smoke test, to write): the lists of tools, resources and prompts hold no name that contains exam, quiz, admin, feedback or usage, and the only names that contain answer or score are the ones of the table above (`ask_isvara`'s sibling `get_answer`, `ops_score`, `score_my_estate`, `answer_with_citations`), so a fixture tool named `quiz_answer`, `get_score_board` or `exam_key` fails and the table's own names pass; a call to `search_book` for the text of an exam question of the fixture returns no exam data.
-- T-MCP-010b (anywhere, automated by the build, to write): no file of the MCP route imports the exam data file, the question log's reader or the admin digest's module.
+- T-MCP-010a (anywhere, automated by a smoke test, to write): the lists of tools, resources and prompts hold no name that contains quiz, admin, feedback or usage, and the only names that contain answer or score are the ones of the table above (`ask_isvara`'s sibling `get_answer`, `ops_score`, `score_my_estate`, `answer_with_citations`), so a fixture tool named `quiz_answer`, `get_score_board` or `quiz_key` fails and the table's own names pass; a call to `search_book` for the text of a quiz question of the fixture returns no quiz data.
+- T-MCP-010b (anywhere, automated by the build, to write): no file of the MCP route imports the quiz data file, the question log's reader or the admin digest's module.
 
 ### R-MCP-011 Each tool describes itself, and two prompts package the workflows
 
