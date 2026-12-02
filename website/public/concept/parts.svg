@@ -22,13 +22,12 @@
 <text x="365" y="153" font-size="11.5" font-weight="normal" fill="#173a16" text-anchor="start">A 1-day workshop for VMware IT</text>
 <text x="365" y="168" font-size="11.5" font-weight="normal" fill="#173a16" text-anchor="start">practitioners, on the SP5 Framework.</text>
 <text x="365" y="138" font-size="12" font-weight="bold" fill="#222" text-anchor="start">Operationalize Your World</text>
-<rect x="690" y="100" width="250" height="120" rx="6" fill="#efe9f8" stroke="#5e35b1" stroke-width="1.4"/>
+<rect x="690" y="100" width="250" height="100" rx="6" fill="#efe9f8" stroke="#5e35b1" stroke-width="1.4"/>
 <text x="700" y="119" font-size="13" font-weight="bold" fill="#2a1650" text-anchor="start">The Site</text>
 <text x="700" y="138" font-size="11.5" font-weight="normal" fill="#2a1650" text-anchor="start"> </text>
 <text x="700" y="153" font-size="11.5" font-weight="normal" fill="#2a1650" text-anchor="start">Public website for learning:</text>
-<text x="700" y="168" font-size="11.5" font-weight="normal" fill="#2a1650" text-anchor="start">articles, tools, practice, Ask.</text>
-<text x="700" y="183" font-size="11.5" font-weight="normal" fill="#2a1650" text-anchor="start">Articles written by AI from Agent E2.</text>
-<text x="700" y="198" font-size="11.5" font-weight="normal" fill="#2a1650" text-anchor="start">The Book to download.</text>
+<text x="700" y="168" font-size="11.5" font-weight="normal" fill="#2a1650" text-anchor="start">the Book to read and download,</text>
+<text x="700" y="183" font-size="11.5" font-weight="normal" fill="#2a1650" text-anchor="start">tools, practice and Ask.</text>
 <text x="700" y="138" font-size="12" font-weight="bold" fill="#222" text-anchor="start">isvara.io</text>
 <rect x="355" y="270" width="250" height="100" rx="6" fill="#e4edfa" stroke="#1f5fae" stroke-width="1.4"/>
 <text x="365" y="289" font-size="13" font-weight="bold" fill="#0d2a4d" text-anchor="start">The AI Brain</text>
@@ -63,9 +62,9 @@
 <path d="M 145 200 L 145 320 L 355 320" fill="none" stroke="#555555" stroke-width="1.5" marker-end="url(#ah)"/>
 <rect x="56" y="249" width="179" height="15" fill="#ffffff" opacity="0.92"/>
 <text x="145" y="260" font-size="10.5" font-weight="normal" fill="#555555" text-anchor="middle">extracted; kept in agreement</text>
-<path d="M 605 320 L 780 320 L 780 220" fill="none" stroke="#555555" stroke-width="1.5" marker-end="url(#ah)"/>
-<rect x="619" y="302" width="142" height="15" fill="#ffffff" opacity="0.92"/>
-<text x="690" y="313" font-size="10.5" font-weight="normal" fill="#555555" text-anchor="middle">articles; Ask Agent E2</text>
+<path d="M 605 320 L 780 320 L 780 200" fill="none" stroke="#555555" stroke-width="1.5" marker-end="url(#ah)"/>
+<rect x="616" y="302" width="148" height="15" fill="#ffffff" opacity="0.92"/>
+<text x="690" y="313" font-size="10.5" font-weight="normal" fill="#555555" text-anchor="middle">Book text; Ask Agent E2</text>
 <path d="M 420 370 L 420 490 L 270 490" fill="none" stroke="#555555" stroke-width="1.5" marker-end="url(#ah)"/>
 <rect x="274" y="472" width="142" height="15" fill="#ffffff" opacity="0.92"/>
 <text x="345" y="483" font-size="10.5" font-weight="normal" fill="#555555" text-anchor="middle">KPI definitions, names</text>

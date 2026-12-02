@@ -73,7 +73,7 @@ A contract changes in three steps, and the checks pass after each: the owner add
 
 ## Choices
 
-### DESIGN-1 <the choice, in a few words>
+### Design choice 1 <the choice, in a few words>
 
 - Context: <the problem, and the constraints that bear on it>
 - Options: <a>, <b>, <c>

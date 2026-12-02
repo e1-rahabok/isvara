@@ -36,30 +36,30 @@
 <text x="690" y="143" font-size="11.5" font-weight="normal" fill="#2a1650" text-anchor="start">on Vercel; no live system</text>
 <rect x="680" y="230" width="260" height="66" rx="6" fill="#e4edfa" stroke="#1f5fae" stroke-width="1.4" stroke-dasharray="6 4"/>
 <text x="690" y="249" font-size="13" font-weight="bold" fill="#0d2a4d" text-anchor="start">Agent E2 for isvara.io</text>
-<text x="690" y="268" font-size="11.5" font-weight="normal" fill="#0d2a4d" text-anchor="start">Where it runs: measured and chosen</text>
-<text x="690" y="283" font-size="11.5" font-weight="normal" fill="#0d2a4d" text-anchor="start">in M3.5 (Q-WS-4)</text>
+<text x="690" y="268" font-size="11.5" font-weight="normal" fill="#0d2a4d" text-anchor="start">Where it runs: measured and</text>
+<text x="690" y="283" font-size="11.5" font-weight="normal" fill="#0d2a4d" text-anchor="start">chosen with the public demo</text>
 <rect x="680" y="390" width="260" height="51" rx="6" fill="#fdebd3" stroke="#c25e00" stroke-width="1.4"/>
 <text x="690" y="409" font-size="13" font-weight="bold" fill="#4a2400" text-anchor="start">Vercel AI Gateway</text>
 <text x="690" y="428" font-size="11.5" font-weight="normal" fill="#4a2400" text-anchor="start">Cloud model for release 1.0</text>
 <path d="M 270 130 L 350 130" fill="none" stroke="#555555" stroke-width="1.5" marker-end="url(#ah)"/>
-<rect x="300" y="112" width="20" height="15" fill="#ffffff" opacity="0.92"/>
-<text x="310" y="123" font-size="10.5" font-weight="normal" fill="#555555" text-anchor="middle">C3</text>
+<rect x="269" y="112" width="81" height="15" fill="#ffffff" opacity="0.92"/>
+<text x="310" y="123" font-size="10.5" font-weight="normal" fill="#555555" text-anchor="middle">Agent E2 API</text>
 <path d="M 145 171 L 145 300" fill="none" stroke="#555555" stroke-width="1.5" marker-end="url(#ah)"/>
-<rect x="68" y="229" width="154" height="15" fill="#ffffff" opacity="0.92"/>
-<text x="145" y="240" font-size="10.5" font-weight="normal" fill="#555555" text-anchor="middle">C2 Suite API, scenario 7</text>
+<rect x="37" y="229" width="215" height="15" fill="#ffffff" opacity="0.92"/>
+<text x="145" y="240" font-size="10.5" font-weight="normal" fill="#555555" text-anchor="middle">KPI metric keys, via the Suite API</text>
 <path d="M 475 171 L 475 410 L 300 410" fill="none" stroke="#555555" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#ah)"/>
-<rect x="416" y="289" width="118" height="15" fill="#ffffff" opacity="0.92"/>
-<text x="475" y="300" font-size="10.5" font-weight="normal" fill="#555555" text-anchor="middle">C1 KPI definitions</text>
+<rect x="425" y="289" width="100" height="15" fill="#ffffff" opacity="0.92"/>
+<text x="475" y="300" font-size="10.5" font-weight="normal" fill="#555555" text-anchor="middle">KPI definitions</text>
 <path d="M 600 150 L 640 150 L 640 415 L 680 415" fill="none" stroke="#555555" stroke-width="1.5" marker-end="url(#ah)"/>
-<rect x="630" y="289" width="20" height="15" fill="#ffffff" opacity="0.92"/>
-<text x="640" y="300" font-size="10.5" font-weight="normal" fill="#555555" text-anchor="middle">C5</text>
+<rect x="596" y="289" width="87" height="15" fill="#ffffff" opacity="0.92"/>
+<text x="640" y="300" font-size="10.5" font-weight="normal" fill="#555555" text-anchor="middle">model gateway</text>
 <path d="M 600 110 L 680 110" fill="none" stroke="#555555" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#ah)"/>
-<rect x="609" y="92" width="63" height="15" fill="#ffffff" opacity="0.92"/>
-<text x="640" y="103" font-size="10.5" font-weight="normal" fill="#555555" text-anchor="middle">C4 export</text>
+<rect x="587" y="92" width="106" height="15" fill="#ffffff" opacity="0.92"/>
+<text x="640" y="103" font-size="10.5" font-weight="normal" fill="#555555" text-anchor="middle">knowledge export</text>
 <path d="M 810 156 L 810 230" fill="none" stroke="#555555" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#ah)"/>
-<rect x="800" y="186" width="20" height="15" fill="#ffffff" opacity="0.92"/>
-<text x="810" y="197" font-size="10.5" font-weight="normal" fill="#555555" text-anchor="middle">C3</text>
+<rect x="769" y="186" width="81" height="15" fill="#ffffff" opacity="0.92"/>
+<text x="810" y="197" font-size="10.5" font-weight="normal" fill="#555555" text-anchor="middle">Agent E2 API</text>
 <path d="M 810 296 L 810 390" fill="none" stroke="#555555" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#ah)"/>
-<rect x="800" y="334" width="20" height="15" fill="#ffffff" opacity="0.92"/>
-<text x="810" y="345" font-size="10.5" font-weight="normal" fill="#555555" text-anchor="middle">C5</text>
+<rect x="766" y="334" width="87" height="15" fill="#ffffff" opacity="0.92"/>
+<text x="810" y="345" font-size="10.5" font-weight="normal" fill="#555555" text-anchor="middle">model gateway</text>
 </svg>
