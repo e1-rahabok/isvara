@@ -15,8 +15,8 @@ Source: DESIGN-12 (protection against floods, in the plan's Protection table); Q
 - And an "under attack" switch can be turned on from the Vercel dashboard
 
 Test scenarios:
-- T-PROTECT-001a (anywhere, automated by `website/tests/protection-burst.mjs` on the preview, to write): send 100 requests in one minute from one address to the Ask status route, which makes no model call; expect at least 15 of the 100 answered 429, and the 429s carry a body and headers that the site's code never writes: the test plants a counter in the status route and expects it to equal the number of requests answered without 429, so the site's code did not run for any 429. Edge nodes count apart, so a request may be answered after the first 429; the test does not forbid that. A test that demands exactly 60 is wrong: the platform enforces the rate approximately.
-- T-PROTECT-001b (anywhere, automated by the same script, to write): after a minute without requests, the same address is answered again; the rule's setting is read from Vercel's firewall configuration by the Vercel connector or the API: its action is `rate_limit` and its rate equals 60 a minute.
+- T-PROTECT-001a (anywhere, automated by `website/tests/protection-burst.mjs` on the preview): send 100 requests in one minute from one address to the Ask status route, which makes no model call; expect at least 15 of the 100 answered 429, and the 429s carry a body and headers that the site's code never writes: the test plants a counter in the status route and expects it to equal the number of requests answered without 429, so the site's code did not run for any 429. Edge nodes count apart, so a request may be answered after the first 429; the test does not forbid that. A test that demands exactly 60 is wrong: the platform enforces the rate approximately.
+- T-PROTECT-001b (anywhere, automated by the same script): after a minute without requests, the same address is answered again; the rule's setting is read from Vercel's firewall configuration by the Vercel connector or the API: its action is `rate_limit` and its rate equals 60 a minute.
 
 ### R-PROTECT-002 Bots are kept out of Ask
 
@@ -31,8 +31,8 @@ Source: DESIGN-12 (an invisible bot check and a hidden field); DEPENDENCY-4 and 
 - And a request that fails either is refused and reaches no model
 
 Test scenarios:
-- T-PROTECT-002a (anywhere, automated by a unit test with a stub bot check, to write): a failed check and a filled hidden field are each refused; the stub Agent E2 records no call.
-- T-PROTECT-002b (anywhere, automated by `website/tests/protection-burst.mjs` on the preview, to write): a first question sent by a script without the page's headers (BotID has no token), and one with the hidden field filled, are each refused with 403; no model call is made, which T-PROTECT-002a's stub proves, since the 403 comes before any call. The path of a real visitor passing the check is proved by T-PROTECT-002a's stub, because a check that stops automated browsers also stops the test.
+- T-PROTECT-002a (anywhere, automated by a unit test with a stub bot check): a failed check and a filled hidden field are each refused; the stub Agent E2 records no call.
+- T-PROTECT-002b (anywhere, automated by `website/tests/protection-burst.mjs` on the preview): a first question sent by a script without the page's headers (BotID has no token), and one with the hidden field filled, are each refused with 403; no model call is made, which T-PROTECT-002a's stub proves, since the 403 comes before any call. The path of a real visitor passing the check is proved by T-PROTECT-002a's stub, because a check that stops automated browsers also stops the test.
 - T-PROTECT-002c (anywhere, automated in CI, to write): `git grep -i -E "turnstile|recaptcha|hcaptcha|BOT_CHECK"` outside `spec/` and outside the test's own file finds nothing, and the Ask route calls BotID's server check; a Turnstile call or a bot-check secret fails the test.
 - T-PROTECT-002d (anywhere, automated by the same script, to write): the project's firewall configuration, read by the Vercel connector or the API, shows `botIdEnabled` present and true on the parallel site's project (absent means not enabled, and fails); the same check runs on the live project at the switch-over (M7) and fails it when false.
 
@@ -48,8 +48,8 @@ Source: Q-WS-105 (10 questions an hour and 30 a day per address); Q-WS-61 (a fre
 - And an empty question, one of fewer than 3 letters, one over 4,000 characters or one repeated 3 times in a row gets a fixed reply and never reaches Agent E2
 
 Test scenarios:
-- T-PROTECT-003a (anywhere, automated by a unit test, to write): the 11th question in an hour is refused; each filtered kind gets the fixed reply and the stub records no call.
-- T-PROTECT-003b (anywhere, automated by a unit test with a fake clock, to write): the 31st question in a day is refused though each hour stayed under 10; after the refusal's stated time the next question is answered.
+- T-PROTECT-003a (anywhere, automated by a unit test): the 11th question in an hour is refused; each filtered kind gets the fixed reply and the stub records no call.
+- T-PROTECT-003b (anywhere, automated by a unit test with a fake clock): the 31st question in a day is refused though each hour stayed under 10; after the refusal's stated time the next question is answered.
 
 ### R-PROTECT-004 Files are checked by their content
 
