@@ -1,7 +1,7 @@
 # Isvara
 
 > Isvara is a grounded reading site and AI co-pilot for running a private cloud on VMware Cloud
-> Foundation (VCF) and vSphere. It is built on the Isvara private-cloud field guide (not an official Broadcom or VMware publication)
+> Foundation (VCF) and vSphere. It is built on the Isvara private-cloud field guide (an Isvara reading, no official Broadcom or VMware publication)
 > and answers operational questions from Agent E2's knowledge files, with the sources it used.
 
 Isvara turns its private-cloud field guide into a reading experience plus Ask, an
@@ -36,7 +36,7 @@ and dropped packets. Answers are written in British English and may quote the gu
 - The guide is one book in four Parts (Concepts, Consumption, Counters, Miscellaneous), with an executive summary.
 
 ## Notes
-- The guide is not an official Broadcom or VMware publication; Isvara is the reading site and co-pilot built over it.
+- The guide is no official Broadcom or VMware publication; Isvara is the reading site and co-pilot built over it.
 - [MCP server](https://isvara.io/mcp): Isvara is also a Model Context Protocol server at https://isvara.io/api/mcp, with `ask_isvara` (grounded, cited answers), `ops_score` (the operations score) `health_check` (scores every cluster from per-VM contention counters an agent reads live from VCF Operations, and links the report on the health check) and `fleet_view` (the estate read from VCF Operations, opened in Fleet Console at https://isvara.io/fleet as if from RVTools, with the guide's checks and contention scored) as tools, and the guide as resources.
 
 ## About
