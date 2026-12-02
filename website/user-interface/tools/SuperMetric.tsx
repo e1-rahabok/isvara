@@ -3,10 +3,10 @@
 import { Fragment, useEffect, useMemo, useRef, useState } from 'react';
 import {
   CUSTOM, CUSTOM_PLACEHOLDER, HIER, METRICS, METRIC_REFERENCE, OBJECTS, PATTERNS, PRESETS, SOURCES, TECHDOCS, TECHDOCS_NOTE,
-  codeString, resolveMetric, superMetricSeed, type Pattern, type Preset,
+  codeString, metricCitations, resolveMetric, superMetricMarkdown, superMetricPdf, superMetricSeed, type Pattern, type Preset,
 } from '@/site-logic/calculators/superMetric';
 import { MONO } from '../frame/ui';
-import { Actions, AskButton, Columns, CopyButton, Docs, Instrument, Kicker, Note, NumberRow, Panel, Segmented, Stack, ToolScreen } from './kit';
+import { Actions, AskButton, Cites, Columns, CopyButton, Docs, PdfButton, Instrument, Kicker, Note, NumberRow, Panel, Segmented, Stack, ToolScreen } from './kit';
 
 // Tool 05 in the Signal design. Same data and the same generator as /tools/super-metric
 // (site-logic/calculators/superMetric): the formula is the instrument, the builder below composes it.
@@ -316,7 +316,10 @@ export default function SuperMetric() {
                 <Actions>
                   <AskButton primary seed={seed} label="Ask about this" />
                   <CopyButton text={code} label="Copy the formula" />
+                  <CopyButton text={superMetricMarkdown(code, pattern.name, metricLabel, objDef.plural, metricCitations(metricSel))} label="Copy as Markdown" />
+                  <PdfButton get={() => superMetricPdf(code, pattern.name, metricLabel, objDef.plural, metricCitations(metricSel))} label="Print the result" />
                 </Actions>
+                {metricCitations(metricSel).length > 0 && <div style={{ marginTop: '16px' }}><Cites links={metricCitations(metricSel)} label="Knowledge behind this metric" /></div>}
               </div>
             </Panel>
 

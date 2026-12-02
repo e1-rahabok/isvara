@@ -4,6 +4,15 @@
 // admission-control policy.
 
 // Broadcom techdocs pages, each fetched and verified live (vSphere 9.0 availability guide, the vSphere inside VCF 9.x).
+import { esc, fmt } from './format';
+import { NOT_OFFICIAL } from '../common/notOfficial';
+
+/** The sections of the Book this tool cites (R-TOOL-003). */
+export const READS = [
+  { label: 'vSphere Availability dashboard', href: '/read/part-2/availability#vsphere-availability' },
+  { label: 'Cluster configuration: HA admission control', href: '/read/part-2/configuration#cluster-configuration' },
+];
+
 export const TECHDOCS: { label: string; url: string }[] = [
   { label: 'vSphere HA Admission Control (the three policies)', url: 'https://techdocs.broadcom.com/us/en/vmware-cis/vsphere/vsphere/9-0/vsphere-availability/creating-and-using-vsphere-ha-clusters/vsphere-ha-admission-control.html' },
   { label: 'Cluster Resources Percentage admission control (the policy this tool models)', url: 'https://techdocs.broadcom.com/us/en/vmware-cis/vsphere/vsphere/9-0/vsphere-availability/creating-and-using-vsphere-ha-clusters/vsphere-ha-admission-control/cluster-resources-percentage-admission-control.html' },
@@ -71,3 +80,37 @@ export function hostTiles(n: number, f: number) {
 /** The question handed to Ask from either layout. */
 export const failoverSeed = (m: ReturnType<typeof computeFailover>, cpuUtil: number, ramUtil: number) =>
   `My ${m.n}-host cluster runs at ${cpuUtil}% CPU and ${ramUtil}% RAM at peak. After losing ${m.f} host${m.f > 1 ? 's' : ''} the survivors would sit at ${Math.round(m.worstPost)}% ${m.worstResource}. What should I check or change?`;
+
+
+const pctWord = (p: number) => (p > 400 ? '>400' : fmt.num(p, 0));
+
+/** The result as Markdown, for a document or a ticket. */
+export function failoverMarkdown(m: ReturnType<typeof computeFailover>, cpuUtil: number, ramUtil: number): string {
+  return [
+    `# Failover capacity: ${m.n} hosts, N+${m.f}`, '',
+    `Verdict: ${m.verdict.word}. After losing ${m.f} of ${m.n} hosts the ${m.worstResource} of the survivors sits at ${pctWord(m.worstPost)}%: ${m.verdict.note}.`, '',
+    '| Resource | Peak use | Total | HA reserve | Survivors | After the failure |', '| --- | --- | --- | --- | --- | --- |',
+    `| CPU | ${cpuUtil}% | ${fmt.num(m.cpuTotal, 0)} GHz | ${fmt.num(m.cpuReserved, 0)} GHz | ${fmt.num(m.cpuSurviving, 0)} GHz | ${pctWord(m.cpuPost)}% |`,
+    `| Memory | ${ramUtil}% | ${fmt.num(m.ramTotal, 0)} GB | ${fmt.num(m.ramReserved, 0)} GB | ${fmt.num(m.ramSurviving, 0)} GB | ${pctWord(m.ramPost)}% |`, '',
+    `Stay at or below ${Math.floor(m.maxGreenUtil)}% of the full cluster to stay green after ${m.f} failure${m.f > 1 ? 's' : ''}. HA reserve: ${fmt.num(m.reserveFrac * 100, 0)}% (the default cluster resource percentage).`, '',
+    'In the guide:', ...READS.map((r) => `- [${r.label}](https://isvara.io${r.href})`), '',
+    'Failover capacity tool: https://isvara.io/tools/failover-capacity', '',
+    NOT_OFFICIAL,
+  ].join('\n');
+}
+
+/** The result as a printable report: the same content as the Markdown. */
+export function failoverPdf(m: ReturnType<typeof computeFailover>, cpuUtil: number, ramUtil: number) {
+  const row = (a: string[]) => `<tr>${a.map((c) => `<td>${esc(c)}</td>`).join('')}</tr>`;
+  const H = [
+    `<h1>Failover capacity: ${m.n} hosts, N+${m.f}</h1>`,
+    `<p>Verdict: ${esc(m.verdict.word)}. After losing ${m.f} of ${m.n} hosts the ${esc(m.worstResource)} of the survivors sits at ${pctWord(m.worstPost)}%: ${esc(m.verdict.note)}.</p>`,
+    '<table><tr><th>Resource</th><th>Peak use</th><th>Total</th><th>HA reserve</th><th>Survivors</th><th>After the failure</th></tr>',
+    row(['CPU', `${cpuUtil}%`, `${fmt.num(m.cpuTotal, 0)} GHz`, `${fmt.num(m.cpuReserved, 0)} GHz`, `${fmt.num(m.cpuSurviving, 0)} GHz`, `${pctWord(m.cpuPost)}%`]),
+    row(['Memory', `${ramUtil}%`, `${fmt.num(m.ramTotal, 0)} GB`, `${fmt.num(m.ramReserved, 0)} GB`, `${fmt.num(m.ramSurviving, 0)} GB`, `${pctWord(m.ramPost)}%`]),
+    '</table>',
+    `<p>Stay at or below ${Math.floor(m.maxGreenUtil)}% of the full cluster to stay green after ${m.f} failure${m.f > 1 ? 's' : ''}. HA reserve: ${fmt.num(m.reserveFrac * 100, 0)}% (the default cluster resource percentage).</p>`,
+    '<h2>In the guide</h2>', `<ul>${READS.map((r) => `<li><a href="https://isvara.io${esc(r.href)}">${esc(r.label)}</a></li>`).join('')}</ul>`,
+  ];
+  return { title: 'Failover Capacity', subtitle: `${m.n} hosts, N+${m.f}`, html: H.join(''), note: NOT_OFFICIAL };
+}
