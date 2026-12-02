@@ -129,10 +129,12 @@ const base = process.env.BASE_URL
 if (base) {
   const get = async (path) => { const r = await fetch(new URL(path, base), { redirect: 'manual' }); return { status: r.status, html: r.status === 200 ? await r.text() : '' } }
   const hrefs = (html, prefix) => [...html.matchAll(/href="([^"]+)"/g)].map((m) => m[1].replace(/&amp;/g, '&')).filter((h) => h.startsWith(prefix))
-  const text = (html) => html.replace(/<script[\s\S]*?<\/script>/g, ' ').replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/&#x27;/g, "'").replace(/\s+/g, ' ')
+  // Removes every script element, whatever its case, until none is left.
+  const noScripts = (html, to) => { let out = html; for (let prev = ''; prev !== out;) { prev = out; out = out.replace(/<script\b[\s\S]*?<\/script\s*>/gi, to) } return out }
+  const text = (html) => noScripts(html, ' ').replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/&#x27;/g, "'").replace(/\s+/g, ' ')
   // The Book's own text (a div marked data-source="book") is the author's words and stays as written; the frame around it is the site's.
   const withoutBookText = (html) => {
-    let out = html.replace(/<script[\s\S]*?<\/script>/g, ''), at
+    let out = noScripts(html, ''), at
     while ((at = out.indexOf('data-source="book"')) >= 0) {
       const open = out.lastIndexOf('<div', at)
       let depth = 0, i = -1
@@ -187,7 +189,7 @@ if (base) {
   expect(miss3 === null, `T-CONTENT-010a: /learn/cpu does not list its lessons in order at "${miss3}"`)
   expect(/A gap/.test(lt2) && /Know this area\? Write to us/.test(lt2), 'T-CONTENT-010a: /learn/cpu shows no gap with "Know this area? Write to us"')
   // R-CONTENT-003, R-CONTENT-010: a lesson holds the Book's own text of its sections, not only their headings.
-  const bookWords = (html) => { const bare = html.replace(/<script[\s\S]*?<\/script>/g, ''); return { blocks: [...bare.matchAll(/data-source="book"/g)].length, chars: bare.length - withoutBookText(bare).length } }
+  const bookWords = (html) => { const bare = noScripts(html, ''); return { blocks: [...bare.matchAll(/data-source="book"/g)].length, chars: bare.length - withoutBookText(bare).length } }
   // T-CONTENT-010b: the lessons that name sections are read from the real map, never from a fixed list. Every built course is read.
   const pageOf = { cpu }
   for (const c of real.courses.filter((c) => c.id !== 'cpu')) pageOf[c.id] = await get(`/learn/${c.id}`)
