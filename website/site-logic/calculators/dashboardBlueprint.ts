@@ -103,7 +103,7 @@ export const PERSONAS: Persona[] = [
       },
     ],
     rules: [
-      'Think of a TV and not a monitor: zero interaction, auto-refresh about every minute, auto-rotate',
+      'Think of a TV: zero interaction, auto-refresh about every minute, auto-rotate',
       'Large fonts (design for a 14-inch screen); numbers ideally in % where 0 is bad and 100 perfect',
       'All green by default: if the wall is red most of the time, viewers ignore it',
       'The wall shows what to act on: the NOC screen is not your to-do list; park planned downtime in a "planned down time" group so the wall is not red for hours',

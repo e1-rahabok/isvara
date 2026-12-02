@@ -41,6 +41,8 @@ export function toRegExp(pattern) {
 const FORMS = [
   { rule: 'the form "X, not Y"', re: /[^\s.!?:;][^.!?\n]*,\s+not\s+(?:a|an|the|just|only|\w+)\b[^.!?\n]*/gi },
   { rule: 'the form "not X, but Y"', re: /\bnot\s+[^.!?,\n]{1,120},\s+but\b[^.!?\n]*/gi },
+  { rule: 'the form "X and not Y"', re: /[^\s.!?:;][^.!?\n]*?\band\s+not\s+(?!yet\b)(?:a|an|the|just|only|\w+)\b[^.!?\n]*/gi },
+  { rule: 'the form "X rather than Y"', re: /[^\s.!?:;][^.!?\n]*?\brather\s+than\b[^.!?\n]*/gi },
   { rule: 'the form "not only X but Y"', re: /\bnot\s+only\b[^.!?\n]{1,160}\bbut\b[^.!?\n]*/gi },
 ]
 
@@ -55,13 +57,16 @@ const decode = (s) =>
 
 const BLOCKS = new Set(['p', 'div', 'li', 'ul', 'ol', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'section', 'article', 'header', 'footer', 'nav', 'main', 'tr', 'td', 'th', 'table', 'figure', 'figcaption', 'details', 'summary', 'br', 'button', 'label', 'blockquote', 'pre', 'a'])
 const HIDDEN = new Set(['script', 'style', 'template', 'noscript'])
+const CODE_OPEN = '\u0001'
+const CODE_CLOSE = '\u0002'
 
 /** Walks the markup once and returns the text between the tags, with a newline at each block tag. Hidden elements are skipped. */
 function textOf(html, { block = true } = {}) {
   let out = ''
   let hidden = null
-  // The Book's own text shown inside another page is marked data-book-text: it is the author's text and is not read (CONSTRAINT-11).
+  // The Book's own text shown inside another page is marked data-source="book" or data-source="author": it is the author's text and is not read (CONSTRAINT-11).
   let book = null
+  let code = 0
   let i = 0
   while (i < html.length) {
     const lt = html.indexOf('<', i)
@@ -75,8 +80,9 @@ function textOf(html, { block = true } = {}) {
       if (m[2].toLowerCase() === book.name) { if (m[1]) { if (--book.depth === 0) book = null } else if (!/\/>$/.test(html.slice(lt, gt + 1))) book.depth++ }
     } else if (m) {
       const name = m[2].toLowerCase()
-      if (!m[1] && !hidden && /\sdata-book-text(?=[\s=>/])/.test(html.slice(lt, gt + 1))) book = { name, depth: 1 }
+      if (!m[1] && !hidden && /\sdata-source=["']?(?:book|author)["']?(?=[\s>/])/.test(html.slice(lt, gt + 1))) book = { name, depth: 1 }
       else if (hidden) { if (m[1] && name === hidden) hidden = null }
+      else if (block && (name === 'code' || name === 'pre')) { if (m[1]) { if (code > 0 && --code === 0) out += CODE_CLOSE } else if (code++ === 0) out += CODE_OPEN }
       else if (!m[1] && HIDDEN.has(name)) hidden = name
       else if (block && BLOCKS.has(name)) out += '\n'
     }
@@ -135,15 +141,17 @@ export function checkLines(lines, lists) {
     ...lists.page_phrases.map((p) => ({ ...p, kind: 'page phrase', re: toRegExp(p.pattern) })),
     ...lists.page_id_patterns.map((p) => ({ ...p, kind: 'internal ID', re: toRegExp(p.pattern) })),
   ]
-  lines.forEach((text, i) => {
+  lines.forEach((raw, i) => {
+    const text = raw.replace(/[\u0001\u0002]/g, '')
     for (const c of compiled) {
       c.re.lastIndex = 0
       const m = c.re.exec(text)
       if (m) problems.push({ line: i + 1, rule: `${c.kind} ${c.pattern}: ${c.advice}`, text: m[0].trim() })
     }
+    const prose = raw.replace(/\u0001[^\u0002]*\u0002?/g, ' ')
     for (const f of FORMS) {
       f.re.lastIndex = 0
-      const m = f.re.exec(text)
+      const m = f.re.exec(prose)
       if (m) problems.push({ line: i + 1, rule: f.rule, text: m[0].trim().slice(0, 120) })
     }
   })
@@ -164,4 +172,28 @@ export function checkHtml(html, lists) {
 /** Everything the check reads of one SVG file. */
 export function checkSvg(svg, lists) {
   return checkLines(svgText(svg), lists)
+}
+
+/** The lines of a text a page builds in code (a string that may hold markup): one line for each block, or the string itself. */
+export function linesOfString(str) {
+  return /<[a-z]/i.test(str) ? visibleText(str) : [str.replace(/\s+/g, ' ').trim()].filter(Boolean)
+}
+
+/** Every string of a data structure, with the path that reaches it. */
+export function stringsOf(value, where = '') {
+  if (typeof value === 'string') return [{ where, text: value }]
+  if (Array.isArray(value)) return value.flatMap((v, i) => stringsOf(v, `${where}[${i}]`))
+  if (value && typeof value === 'object') return Object.entries(value).flatMap(([k, v]) => stringsOf(v, where ? `${where}.${k}` : k))
+  return []
+}
+
+/** The problems of the incident texts of the 2am game, read from their source data: { where, line, rule, text }. */
+export function checkIncidents(incidents, lists) {
+  const out = []
+  for (const inc of incidents) {
+    for (const { where, text } of stringsOf(inc)) {
+      for (const p of checkLines(linesOfString(text), lists)) out.push({ where: `2am incident ${inc.no} ${where}`, ...p })
+    }
+  }
+  return out
 }

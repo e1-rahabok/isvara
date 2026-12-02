@@ -48,7 +48,7 @@ export const DIMENSIONS: Dimension[] = [
     href: '/read/part-1/your-private-cloud#maturity-model',
     questions: [
       { id: 'pr1', text: 'A daily health check runs every morning with the goal of preventing the day’s alerts', href: '/read/part-2/proactive-operations#proactive-operations' },
-      { id: 'pr2', text: 'Alerts are guard rails; operations start elsewhere, and alerts are rapid, real and rare', href: '/read/part-2/proactive-operations#alert' },
+      { id: 'pr2', text: 'Alerts are guard rails, the backstop of operations; they are rapid, real and rare', href: '/read/part-2/proactive-operations#alert' },
       { id: 'pr3', text: 'Operations are driven by measured SLIs, and user complaints do not drive them', href: '/read/part-1/your-private-cloud#complaint-based-operations' },
     ],
   },

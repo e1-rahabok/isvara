@@ -217,7 +217,7 @@ export default function CostCalculator() {
           </div>
         </Panel>
 
-        <Panel title={<Step n="02">Private cloud host</Step>} note="the sellable hosts only">
+        <Panel title={<Step n="02">Private cloud host</Step>} note="the hosts you can sell">
           <Note>Sellable capacity is well below physical: it excludes HA, hypervisor overhead, and a planning buffer.</Note>
           <div style={{ marginTop: '6px' }}>
             <NumberRow label="CPU cores" value={v.cores} onChange={set('cores')} min={0} unit="cores" />
@@ -282,7 +282,7 @@ export default function CostCalculator() {
           </Panel>
 
           <Panel title={<Step n="04">Savings at scale</Step>} note="the total spend, with no per-VM figure">
-            <Note>Across your VM estate, the potential annual saving of private over public, on total spend rather than per VM, because both are committed a year ahead.</Note>
+            <Note>Across your VM estate, the potential annual saving of private over public, on the total spend of the estate, because both are committed a year ahead.</Note>
             <div style={{ marginTop: '6px' }}>
               <NumberRow label="Number of VMs" value={v.numVMs} onChange={set('numVMs')} min={0} step={100} unit="VMs" />
             </div>

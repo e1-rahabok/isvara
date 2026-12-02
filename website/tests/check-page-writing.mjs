@@ -6,9 +6,12 @@
 // The three lists (flagged_phrases, page_phrases, page_id_patterns) are read from writing/flagged-phrases.yaml of the
 // workspace clone; this file keeps no copy. The Book's chapters and the technical notes (/read/...) are the author's text and
 // are not read. A failure names the page, the line and the rule.
-import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
+import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs'
 import path from 'node:path'
-import { checkHtml, checkSvg, parseLists } from '../site-logic/writing/pageWriting.mjs'
+import { tmpdir } from 'node:os'
+import { pathToFileURL } from 'node:url'
+import { createRequire } from 'node:module'
+import { checkHtml, checkIncidents, checkSvg, parseLists } from '../site-logic/writing/pageWriting.mjs'
 
 const clone = process.argv.slice(2).find((a) => !a.startsWith('--')) ?? process.env.WORKSPACE_DIR ?? path.resolve('..', '..', 'private-cloud-workspace')
 const listFile = path.join(clone, 'writing', 'flagged-phrases.yaml')
@@ -32,6 +35,9 @@ const planted = [
   ['not only X but Y', '<p>It is not only fast but exact.</p>', /not only X but Y/],
   ['in plain words', '<p>In plain words, the score is a mean.</p>', /page phrase/],
   ['the slogan', '<p>Until you’ve defined good, every complaint is a crisis.</p>', /page phrase/],
+  ['X and not Y', '<p>Think of a TV and not a monitor.</p>', /X and not Y/],
+  ['X rather than Y', '<p>Fix the cause rather than the symptom.</p>', /X rather than Y/],
+  ['not only a tool but a method', '<p>It is not only a tool but a method.</p>', /not only X but Y/],
   ['a Does/Sends/Reads list of three', '<ul><li>Does: shows KPIs</li><li>Sends: nothing</li><li>Reads: the export</li></ul>', /Does, Sends or Reads/],
 ]
 for (const [name, body, rule] of planted) {
@@ -41,14 +47,29 @@ for (const [name, body, rule] of planted) {
 const plain = [
   ['a list of two Does/Sends/Reads items', '<ul><li>Does: shows KPIs</li><li>Reads: the export</li></ul>'],
   ['a plain page', '<h1>Cluster check</h1><p>The score is the mean of the four counters, read from the export. A cluster of 20 or fewer VMs scores on its worst VM.</p>'],
+  ['and not inside a quoted code line', '<p>The query runs as <code>SELECT name FROM vm WHERE host reads and not writes</code> in the console.</p>'],
+  ['and not inside a block of code', '<pre>grep ready and not idle</pre><p>Plain text.</p>'],
   ['a script that holds a flagged word', '<script>const leverage = "leverage"</script><p>Seven clusters.</p>'],
 ]
 for (const [name, body] of plain) {
   const found = checkHtml(page(body), lists)
   expect(found.length === 0, `the page "${name}" must pass, got ${JSON.stringify(found)}`)
 }
-expect(checkHtml(page('<div data-book-text=""><div><p>It is a tool, not a method; we leverage it.</p></div><p>Still the Book.</p></div>'), lists).length === 0, 'the Book text of another page is not read, even with a div inside it')
-expect(checkHtml(page('<div data-book-text=""><p>The Book.</p></div><p>We leverage the data.</p>'), lists).length === 1, 'text after the Book text is read')
+expect(checkHtml(page('<div data-source="book"><div><p>It is a tool, not a method; we leverage it.</p></div><p>Still the Book.</p></div>'), lists).length === 0, 'the Book text of another page is not read, even with a div inside it')
+expect(checkHtml(page('<div data-source="book"><p>The Book.</p></div><p>We leverage the data.</p>'), lists).length === 1, 'text after the Book text is read')
+// T-WS-039e: Book text is skipped, its frame and its siblings are read; the incidents of the 2am game are read from their data.
+const bookBlock = '<div data-source="book"><p>It is not a tool, but a method.</p></div>'
+expect(checkHtml(page(`<h2>Course</h2>${bookBlock}`), lists).length === 0, 'a Book-sourced block with "not X, but Y" must pass')
+expect(checkHtml(page('<h2>Course</h2><p>It is not a tool, but a method.</p>'), lists).length > 0, 'the same text outside a Book-sourced block must fail')
+expect(checkHtml(page(`${bookBlock}<p>See R-WS-006.</p>`), lists).some((p) => /internal ID/.test(p.rule)), 'R-WS-006 in a sibling of a Book-sourced block must fail')
+expect(checkHtml(page(`<div data-source="book"><div><p>Inner.</p></div></div><p>See R-WS-006.</p>`), lists).length > 0, 'a nested block inside a Book-sourced block must not end the skip early')
+expect(checkIncidents([{ no: 99, h1: 'Fixed in M3.5', counters: [{ n: 'fine' }], debrief: '<h3>What happened</h3><p>Plain.</p>' }], lists).some((p) => /internal ID/.test(p.rule) && /incident 99 h1/.test(p.where)), 'a planted incident with M3.5 must fail and name it')
+expect(checkIncidents([{ no: 98, debrief: '<h3>What happened</h3><p>Plain.</p>' }], lists).length === 0, 'a plain incident must pass')
+// The source of the check holds no list of allowed lines or pages.
+for (const file of ['tests/check-page-writing.mjs', 'site-logic/writing/pageWriting.mjs']) {
+  const src = readFileSync(file, 'utf8').split('\n').filter((l) => !/^\s*\/\//.test(l) && !l.includes('expect(') && !l.includes('allow')).join('\n')
+  expect(!/\b(allowlist|whitelist|exceptions?|EXEMPT\w*|ALLOWED\w*)\b/i.test(src), `${file} holds a list of allowed lines or pages`)
+}
 expect(checkSvg('<svg><text>Articles written by AI from Agent E2.</text></svg>', lists).length > 0, 'a drawing with the line "Articles written by AI from Agent E2" must fail')
 expect(checkSvg('<svg><text>the scenario 7 reads C1</text><text>Opens in M3.5</text></svg>', lists).length >= 2, 'a drawing with an internal ID must fail')
 
@@ -66,6 +87,18 @@ const walk = (dir) => {
 walk('public')
 for (const f of svgs) report(f, checkSvg(readFileSync(f, 'utf8'), lists))
 console.log(`read ${svgs.length} drawings under public/`)
+
+// T-WS-039e: the incident texts of the 2am game, read from their source data.
+{
+  const dir = mkdtempSync(path.join(tmpdir(), 'incidents-'))
+  const ts = createRequire(import.meta.url)('typescript')
+  const src = readFileSync('app/(practice)/2am/incidents.ts', 'utf8')
+  writeFileSync(path.join(dir, 'incidents.mjs'), ts.transpileModule(src, { compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022 } }).outputText)
+  const { INCIDENTS } = await import(pathToFileURL(path.join(dir, 'incidents.mjs')).href)
+  rmSync(dir, { recursive: true, force: true })
+  for (const p of checkIncidents(INCIDENTS, lists)) problems.push(`${p.where} line ${p.line}: ${p.rule} (“${p.text}”)`)
+  console.log(`read ${INCIDENTS.length} incidents of the 2am game`)
+}
 
 // T-WS-039a: every page of a running build that is not a Book chapter or a note.
 const base = process.env.BASE_URL

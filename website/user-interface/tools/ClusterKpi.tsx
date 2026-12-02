@@ -223,7 +223,7 @@ export default function ClusterKpi() {
         <Columns min={460}>
           <Panel title="The signals" note="100 = no contention · 0 = at the SLA breach">
             <Note style={{ fontSize: '13.5px' }}>
-              Each signal carries its own four-band score. Depth reads the worst VM; breadth reads the cluster average. The guide deliberately scores the average and leaves out the percentage of VMs.
+              Each signal carries its own four-band score. Depth reads the worst VM; breadth reads the cluster average. The guide deliberately scores the average of the VMs’ own scores.
             </Note>
             {GROUPS.map((g) => (
               <div key={g.title} style={{ marginTop: '20px' }}>
@@ -306,7 +306,7 @@ export default function ClusterKpi() {
               Depth reads the worst VM because averages arrive too late; breadth reads the cluster average because the population matters. Signals use the 20-second peaks so short bursts are not missed. Bands: green 75+, yellow 50+, orange 25+, red below 25.
             </Note>
             <Note style={{ marginTop: '12px', paddingLeft: '12px', borderLeft: '2px solid var(--yellow)', fontSize: '13.5px' }}>
-              The guide’s per-metric cluster thresholds live in its screenshots and not in its text, so this simulator scores signals (0 to 100 each) and takes no raw counter values.
+              The guide’s per-metric cluster thresholds live only in its screenshots, so this simulator scores signals (0 to 100 each) and takes no raw counter values.
             </Note>
             <div style={{ marginTop: '16px' }}><Cites links={CITES} label="Open the chapter" /></div>
           </Panel>

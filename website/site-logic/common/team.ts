@@ -16,7 +16,7 @@ export const TEAM: Member[] = [
   },
   {
     idx: '02', role: 'Builder', initial: 'S', name: 'amir', color: 'var(--accent)', photo: '/team/samir.jpg',
-    desc: 'Architects the platform and the agentic operations layer, where agents work over the knowledge base rather than just searching it. From the data model up to the agents running in production, this is his build, and the engine the product runs on.',
+    desc: 'Architects the platform and the agentic operations layer, where agents work over the knowledge base and do more than search it. From the data model up to the agents running in production, this is his build, and the engine the product runs on.',
     tags: ['Agentic ops', 'RAG', 'Platform architecture', 'Orchestration', 'FastAPI', 'pgvector'],
     linkedin: 'https://www.linkedin.com/in/samirroshan/', handle: 'in/samirroshan',
     blog: 'https://code4freedom.github.io/architecture-to-autonomy/',

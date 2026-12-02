@@ -17,7 +17,7 @@ export function SectionText({ book, page, anchor }: { book: string; page: string
   const md = file && pg ? sectionMarkdown(file, pg, anchor) : null;
   if (!md) return null;
   return (
-    <div className="sig-site prose sig-prose" data-book-text="" style={{ overflowWrap: 'anywhere' }}>
+    <div className="sig-site prose sig-prose" data-source="book" style={{ overflowWrap: 'anywhere' }}>
       <ReactMarkdown
         remarkPlugins={[remarkGfm]}
         rehypePlugins={[rehypeRaw]}
