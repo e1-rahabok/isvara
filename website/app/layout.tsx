@@ -51,7 +51,7 @@ export const metadata: Metadata = {
   keywords: [
     'VMware Cloud Foundation', 'VCF', 'vSphere', 'private cloud', 'private cloud management',
     'vSAN', 'cloud operations', 'SLI', 'SLA', 'vSphere metrics', 'CPU ready time',
-    'capacity planning', 'Broadcom', 'operations score', 'iO co-pilot',
+    'capacity planning', 'Broadcom', 'operations score', 'Agent E2',
   ],
   authors: [{ name: 'Iwan Rahabok' }, { name: 'Andrew Richardson' }],
   creator: SITE_NAME,

@@ -5,7 +5,7 @@
 > and answers operational questions from Agent E2's knowledge files, with the sources it used.
 
 Isvara turns its private-cloud field guide into a reading experience plus Ask, an
-operations advisor. Ask is answered by Agent E2: it answers questions, lists the knowledge files it used, points to the current Broadcom documentation at techdocs.broadcom.com without calling it, The Operations Score tool computes the guide's four-band
+operations advisor. Ask is answered by Agent E2: it answers questions, lists the knowledge files it used, points to the current Broadcom documentation at techdocs.broadcom.com without calling it. The Operations Score tool computes the guide's four-band
 operations score (0-100) for measurable signals such as CPU ready time, memory and disk latency,
 and dropped packets. Answers are written in British English and may quote the guide directly.
 
