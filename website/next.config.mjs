@@ -43,6 +43,10 @@ const nextConfig = {
       // The health check was at /estate (R-REPO-010). A browser keeps the #live= fragment of an
       // MCP link across the redirect, so links that health_check handed out still open their report.
       { source: '/estate', destination: '/health-check', permanent: true },
+      // The tools that left (R-TOOL-001): each old address leads to the tools page.
+      ...['ops-score', 'cost-calculator', 'sla-builder', 'cluster-kpi', 'maturity'].map((slug) => ({ source: `/tools/${slug}`, destination: '/tools', permanent: true })),
+      { source: '/assess', destination: '/tools', permanent: true },
+      { source: '/result', destination: '/tools', permanent: true },
     ];
   },
   async headers() {

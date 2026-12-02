@@ -46,7 +46,7 @@
     "check:csp": "node tests/check-csp.mjs",
     "test:csp-report": "node tests/test-csp-report.mjs",
     "test:protection-burst": "node tests/protection-burst.mjs",
-    "test:rvtools": "node tests/test-rvtools.mjs && node tests/test-super-metric.mjs",
+    "test:rvtools": "node tests/test-rvtools.mjs && node tests/test-super-metric.mjs && node tests/test-dropped-tools.mjs && node tests/test-home-doors.mjs",
     "test:super-metric": "node tests/test-super-metric.mjs",
     "check:super-metric-keys": "node scripts/gen-super-metric-keys.mjs --check",
     "gen:super-metric-keys": "node scripts/gen-super-metric-keys.mjs",

@@ -26,13 +26,6 @@ The one list of every page of isvara.io: its address, who it is for, which miles
 | `/tools/dashboard-blueprint` | Dashboard blueprint. For: Practitioner. | live, M6 | R-TOOL-005 |
 | `/tools/failover-capacity` | Failover capacity. For: Practitioner. | live, M6 | R-TOOL-003 |
 | `/tools/advanced-troubleshooting` | The Advanced Troubleshooting talk as an explorable canvas. For: Reader. | live, M6 | R-TOOL-003 |
-| `/tools/ops-score` | Operations Score. M6 removes it and redirects it to `/tools`. For: Practitioner. | live, M6 | R-TOOL-001 |
-| `/tools/cost-calculator` | Cost calculator. M6 removes it and redirects it to `/tools`. For: Practitioner. | live, M6 | R-TOOL-001 |
-| `/tools/sla-builder` | SLA builder. M6 removes it and redirects it to `/tools`. For: Practitioner. | live, M6 | R-TOOL-001 |
-| `/tools/cluster-kpi` | Cluster KPI. M6 removes it and redirects it to `/tools`. For: Practitioner. | live, M6 | R-TOOL-001 |
-| `/tools/maturity` | Maturity. M6 removes it and redirects it to `/tools`. For: Practitioner. | live, M6 | R-TOOL-001 |
-| `/assess` | The self-assessment. M6 removes it and redirects it to `/tools`. For: Reader. | live, M6 | R-TOOL-001 |
-| `/result` | The self-assessment's result card. M6 redirects it. For: Reader. | live, M6 | R-TOOL-001 |
 | `/health-check` | The RVTools health check; it stays as it is in release 1.0. For: Practitioner. | live, after release 1.0 | R-TOOL-006 |
 | `/fleet` | The Fleet Console, framed; see the notes below. For: Practitioner. | live, M6 | R-TOOL-007 |
 | `/2am` | The 2am game; it stays as it is in release 1.0. For: Reader. | live, after release 1.0 | R-PRACTICE-007 |
