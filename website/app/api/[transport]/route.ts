@@ -1,11 +1,7 @@
 import { createMcpHandler } from 'mcp-handler';
-import { ResourceTemplate } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { z } from 'zod';
-import fs from 'node:fs';
-import path from 'node:path';
 import zlib from 'node:zlib';
 import { generateText, stepCountIs, type ToolSet } from 'ai';
-import booksManifest from '@/book/books.json';
 import { loadBooksContext } from '@/site-logic/book-reading/books';
 import { systemPrompt } from '@/site-logic/answering/prompt';
 import { chapterListForPrompt } from '@/site-logic/book-reading/chapterIndex';
@@ -22,6 +18,7 @@ import { after } from 'next/server';
 import { recordUse } from '@/site-logic/telemetry/usageLog';
 import { NOT_OFFICIAL } from '@/site-logic/common/notOfficial';
 import { ownOrigin } from '@/site-logic/common/deployment.mjs';
+import { registerReadTools } from '@/site-logic/mcp/registerReadTools';
 
 // Isvara's Model Context Protocol server. It exposes the site's grounded advisor and its pure
 // instruments to any MCP client (claude.ai connectors, Claude Desktop, Claude Code, other agents),
@@ -43,19 +40,6 @@ import { ownOrigin } from '@/site-logic/common/deployment.mjs';
 
 export const runtime = 'nodejs';
 export const maxDuration = 300;
-
-type Book = { id: string; title: string; altitude: string; byline: string; file: string; words: number };
-const BOOKS = booksManifest as Book[];
-
-function readBook(id: string): string | null {
-  const b = BOOKS.find((x) => x.id === id);
-  if (!b) return null;
-  try {
-    return fs.readFileSync(path.join(process.cwd(), b.file), 'utf-8');
-  } catch {
-    return null;
-  }
-}
 
 // Links the tools hand out open on this deployment, so a link from the parallel site opens the
 // parallel site (R-DEPLOY-003).
@@ -383,32 +367,8 @@ const handler = createMcpHandler(
       }),
     );
 
-    // ---- Resource: the source Markdown of a book, by id ------------------------------------------
-    server.registerResource(
-      'book',
-      new ResourceTemplate('isvara://book/{id}', {
-        list: async () => ({
-          resources: BOOKS.map((b) => ({
-            uri: `isvara://book/${b.id}`,
-            name: `${b.title} (${b.altitude})`,
-            description: `${b.byline}. ~${b.words.toLocaleString('en-GB')} words.`,
-            mimeType: 'text/markdown',
-          })),
-        }),
-      }),
-      {
-        title: 'Book source (Markdown)',
-        description: 'The full Markdown of one book. Ids: ' + BOOKS.map((b) => b.id).join(', ') + '.',
-        mimeType: 'text/markdown',
-      },
-      async (uri, { id }) => {
-        const md = readBook(String(id));
-        if (md == null) {
-          return { contents: [{ uri: uri.href, text: `Unknown book id "${String(id)}". Valid ids: ${BOOKS.map((b) => b.id).join(', ')}.` }] };
-        }
-        return { contents: [{ uri: uri.href, mimeType: 'text/markdown', text: md }] };
-      },
-    );
+    // ---- The read tools and the outline of a Part (R-MCP-002 to R-MCP-004) ----------------------
+    registerReadTools(server);
   },
   {
     serverInfo: { name: 'isvara', version: '1.0.0' },
