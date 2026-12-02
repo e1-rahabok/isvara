@@ -13,19 +13,19 @@ Requirements say what the product must do. Four other kinds of statement describ
 
 The difference matters because each kind gets a different treatment. A constraint is designed around. An assumption is verified, and until then the design limits the damage if it is false. A risk gets a response and an owner. A dependency gets a date or a trigger.
 
-In this project all four live in the brief, [spec/brief.md](../spec/brief.md), with IDs such as CONSTRAINT-1, ASSUMPTION-1, RISK-1 and DEPENDENCY-1, so a requirement or a design choice can cite the one it rests on.
+In this project all four live in the brief, [spec/brief.md](../spec/brief.md), each with an ID made of its kind and a number, so a requirement or a design choice can cite the one it rests on.
 
 ## Constraints
 
 A constraint comes from the platform, the budget, the law, the environment, or the person's own policy. It needs its reason, because a constraint without one is either obeyed blindly or quietly worked around. Constraints from this project:
 
-- **The lab sits behind a VPN that only the author's laptop reaches** (CONSTRAINT-6). The agent's cloud sessions cannot reach it. This one fact shaped the plan: every test that needs the lab sits in one milestone, M8 ([chapter 12](12-slices-and-sessions.md)).
+- **The lab sits behind a VPN that only the author's laptop reaches**. The agent's cloud sessions cannot reach it. This one fact shaped the plan: every test that needs the lab sits in one milestone, the lab session near the end of release 1.0 ([chapter 12](12-slices-and-sessions.md)).
 - **The VCF vCommunity Adapter collects every 5 minutes.** No value can be fresher than that, so the limit for a stale value is set in cycles of 5 minutes ([chapter 7](07-requirements-and-acceptance.md)).
-- **Neither the adapter nor Agent E2 knows whether a cluster is production in release 1.0** (CONSTRAINT-5). No data source in the lab holds it. Agent E2's knowledge keeps two closure levels, one for production and one for other clusters, so the design applies the production level to every cluster and states the limitation (DESIGN-18).
-- **Gateway spending stays within US$50 a month once isvara.io is live** (CONSTRAINT-1). The Vercel subscription of US$40 is apart, and a benchmark run has its own budget of US$100. Every design that calls a model is measured against these limits. A limit checked only before a run is a forecast. In November 2026 the US$100 was checked against a projection before each benchmark round, and three rounds in one week spent about US$350, because nothing counted the money while a round ran or limited how often one ran. The constraint now counts each run on the money it spends, never runs the full round, and reuses answers whose inputs have not changed (DESIGN-31).
+- **Neither the adapter nor Agent E2 knows whether a cluster is production in release 1.0**. No data source in the lab holds it. Agent E2's knowledge keeps two closure levels, one for production and one for other clusters, so the design applies the production level to every cluster and states the limitation in a design choice.
+- **Gateway spending stays within US$50 a month once isvara.io is live**. The Vercel subscription of US$40 is apart, and a benchmark run has its own budget of US$100. Every design that calls a model is measured against these limits. A limit checked only before a run is a forecast. In November 2026 the US$100 was checked against a projection before each benchmark round, and three rounds in one week spent about US$350, because nothing counted the money while a round ran or limited how often one ran. The constraint now counts each run on the money it spends, never runs the full round, and reuses answers whose inputs have not changed, which a design choice records.
 - **isvara runs the shared checks in its own pipeline.** The workspace's continuous integration does not check it out.
 
-One rule in this project shows what a missing reason costs. The project's instructions say: "Stay read-only against VCF Operations and vCenter unless the milestone says otherwise." No reason was written next to it. A session could not tell from the text whether the rule protects a shared lab, the author's demo or something else, so it could not judge an edge case, such as a read that also writes a log entry. The brief now holds the rule inside CONSTRAINT-6, with its reason: "it is the author's own lab and network".
+One rule in this project shows what a missing reason costs. The project's instructions say: "Stay read-only against VCF Operations and vCenter unless the milestone says otherwise." No reason was written next to it. A session could not tell from the text whether the rule protects a shared lab, the author's demo or something else, so it could not judge an edge case, such as a read that also writes a log entry. The brief now holds the rule inside its constraint on the lab, with its reason: "it is the author's own lab and network".
 
 ## Assumptions
 
@@ -44,8 +44,8 @@ Assumptions hide in other places too:
 - **In the code.** The interview found that the demo data holds 13 months of history while the lab holds a few days. Nothing stated it; the charts simply relied on it ([chapter 5](05-the-interview.md)).
 - **Inside a requirement.** The adapter's requirement on a read-only account says: "Verify on the lab that the read-only account can read adapters, solutions and resources." It is an assumption, marked so that the lab session tests it.
 - **About customers.** Agent E2's design orders the ways a security team may approve its web access by what they accept most easily, on this assumption: "Many VCF sites already allow outbound HTTPS to Broadcom for the online depot and patches". The author's field experience can confirm that faster than any test.
-- **About users.** ASSUMPTION-2 says a 10-second wait between progress reads is acceptable. Its status is confirmed, by the author's words: "VMware Admin does not mind 10 seconds waiting as he knows this is not a general chat." The expert's experience is the evidence, and the demo is where it is tested.
-- **About cost.** ASSUMPTION-4 says Agent E2 may cost more per visitor than isvara.io's current assistant: its model costs less per call, but it holds conversations and reads CSV files and screenshots. Status: unconfirmed. Check: the cost per answer, measured in M5.
+- **About users.** One assumption says a 10-second wait between progress reads is acceptable. Its status is confirmed, by the author's words: "VMware Admin does not mind 10 seconds waiting as he knows this is not a general chat." The expert's experience is the evidence, and the demo is where it is tested.
+- **About cost.** Another assumption says Agent E2 may cost more per visitor than isvara.io's current assistant: its model costs less per call, but it holds conversations and reads CSV files and screenshots. Status: unconfirmed. Check: the cost per answer, measured in the milestone that builds the answering service.
 
 ## Risks
 
@@ -53,10 +53,10 @@ A risk is written as a cause, an event and an effect, with how likely it is and 
 
 The brief keeps a shorter form: each risk names its effect, what reduces it, and who acts. Four from this project:
 
-- **RISK-1 Agent E2 gives confident wrong answers.** An earlier generation was confidently wrong on 31 to 41% of open answers. Reduced by: a graded answer set on every change of model or prompt, sources on every answer, and the Day 2 scope. Acts: the agent.
-- **RISK-2 No licence gives no right to copy.** The repositories carry no licence file, by the author's choice (CONSTRAINT-4). Without one, GitHub's terms let others view and fork a public repository on GitHub, but give no permission to copy it elsewhere, change it or run it, against the principle that the product can be forked. Reduced by: a licence chosen before the first customer copies the product. Acts: the author, since it is a legal question.
-- **RISK-3 Lab work waits on one laptop.** Reduced by: all lab work in M8, fakes for everything else, and a list of the lab checks each earlier pull request could not run. Acts: the agent prepares, the author runs the session.
-- **RISK-4 Gateway spending exceeds the budget.** Reduced by: a daily ceiling on model calls, limits per visitor and a budget per benchmark run, which the design builds in (DESIGN-20). Acts: the agent builds the limits; the author watches the gateway's dashboard.
+- **Agent E2 gives confident wrong answers.** An earlier generation was confidently wrong on 31 to 41% of open answers. Reduced by: a graded answer set on every change of model or prompt, sources on every answer, and the Day 2 scope. Acts: the agent.
+- **No licence gives no right to copy.** The repositories carry no licence file, by the author's choice. Without one, GitHub's terms let others view and fork a public repository on GitHub, but give no permission to copy it elsewhere, change it or run it, against the principle that the product can be forked. Reduced by: a licence chosen before the first customer copies the product. Acts: the author, since it is a legal question.
+- **Lab work waits on one laptop.** Reduced by: all lab work in one milestone, fakes for everything else, and a list of the lab checks each earlier pull request could not run. Acts: the agent prepares, the author runs the session.
+- **Gateway spending exceeds the budget.** Reduced by: a daily ceiling on model calls, limits per visitor and a budget per benchmark run, which the design builds in. Acts: the agent builds the limits; the author watches the gateway's dashboard.
 
 Most risks are found by the design and the build, after the brief is written ([chapter 8](08-design.md)). The agent keeps the list open and reviews it at the start of each milestone; the person adds what the field has taught.
 
@@ -64,11 +64,11 @@ Most risks are found by the design and the build, after the brief is written ([c
 
 A dependency is anything the work needs that someone else delivers. Writing it down shows who to wait for and what to do meanwhile.
 
-- **Services** (DEPENDENCY-9): VCF Operations and vCenter in the lab, Vercel for hosting and the model gateway, GitHub Actions for the checks, and Broadcom's documentation. Each entry names who provides it and which milestone needs it.
+- **Services:** VCF Operations and vCenter in the lab, Vercel for hosting and the model gateway, GitHub Actions for the checks, and Broadcom's documentation. Each entry names who provides it and which milestone needs it.
 - **Other repositories:** a contract's owner changes first and its consumers follow, so pull requests merge in order of ownership: agent-e2, PCM-Adapter, private-cloud-manager, isvara ([chapter 12](12-slices-and-sessions.md)).
-- **People:** the author's answers, the review of each milestone (DEPENDENCY-1), and a lab session with the author's laptop (DEPENDENCY-7). One answer in this project was "will supply later. remind me". The question stayed open with a trigger: it is asked again when the milestone that needs it starts.
+- **People:** the author's answers, the review of each milestone, and a lab session with the author's laptop. One answer in this project was "will supply later. remind me". The question stayed open with a trigger: it is asked again when the milestone that needs it starts.
 - **Upstream releases:** Agent E2's knowledge follows the current vSphere and VCF releases, so a new Broadcom release is a dependency with work attached.
-- **Files a person keeps:** a book, a spreadsheet or a list whose master copy is on someone's computer. The project holds a copy, and the copy ages. Before planning from it, compare the copy with the owner's file, by date or by content, and write in the plan which file it was drawn from. In this project the books' masters are on the author's laptop (DEPENDENCY-10). A structure of the Book was mapped from the site's converted copy, which was older, and it named chapters the books no longer had.
+- **Files a person keeps:** a book, a spreadsheet or a list whose master copy is on someone's computer. The project holds a copy, and the copy ages. Before planning from it, compare the copy with the owner's file, by date or by content, and write in the plan which file it was drawn from. In this project the books' masters are on the author's laptop. A structure of the Book was mapped from the site's converted copy, which was older, and it named chapters the books no longer had.
 
 ## Division of work
 
