@@ -42,7 +42,7 @@ export function planTake(exportDir, schemaBytes, commit) {
     // books/books.json is Agent E2's own list of the books; isvara keeps its own book/books.json with the site's names.
   }
   for (const f of ['manifest.json', 'ai-knowledge/records.json', 'ai-knowledge/catalog.json', 'ai-knowledge/glossary.json',
-    'ai-knowledge/user-terms.json', 'human-knowledge/records.json']) put(`book/export/${f}`, readFileSync(join(exportDir, f)))
+    'ai-knowledge/user-terms.json', 'human-knowledge/records.json', 'questions/records.json']) put(`book/export/${f}`, readFileSync(join(exportDir, f)))
   put('book/export/knowledge_export_schema.json', schemaBytes)
   const terms = JSON.stringify(searchTermsOf(exportDir, schemaBytes), null, 1) + '\n'
   put('book/search-terms.json', terms)
@@ -55,7 +55,7 @@ function searchTermsOf(exportDir, schemaBytes) {
   const tmp = mkdtempSync(join(tmpdir(), 'export-'))
   try {
     for (const f of ['manifest.json', 'ai-knowledge/records.json', 'ai-knowledge/catalog.json', 'ai-knowledge/glossary.json',
-      'ai-knowledge/user-terms.json', 'human-knowledge/records.json']) {
+      'ai-knowledge/user-terms.json', 'human-knowledge/records.json', 'questions/records.json']) {
       mkdirSync(dirname(join(tmp, f)), { recursive: true })
       writeFileSync(join(tmp, f), readFileSync(join(exportDir, f)))
     }
