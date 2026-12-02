@@ -42,7 +42,7 @@ Test scenarios:
 
 Why: the author wants a very hard exam where guessing does not pay (SCOPE-10).
 
-Source: SCOPE-10; answer to Q-WS-56 ("Have a penalty for wrong answer. 0 for no answer"); Q-WS-110 (3 marks for a correct answer, 1 lost for a wrong one); Claude's call: an answer is correct only when the ticked options are exactly the correct options, because partial credit rewards ticking every option, and a question with 4 to 9 options and at least one correct has at least 15 possible answers, so a random answer averages below 0.
+Source: SCOPE-10; answer to Q-WS-56 ("Have a penalty for wrong answer. 0 for no answer"); Q-WS-110 (3 marks for a correct answer, 1 lost for a wrong one); Claude's call: an answer is correct only when the ticked options are exactly the correct options, because partial credit rewards ticking every option, and a question with 4 or more options and at least one correct has at least 15 possible answers, so a random answer averages below 0.
 
 - Given the exam data file sets the mark for a correct answer to 3 and the penalty for a wrong one to 1
 - When a reader finishes the exam
@@ -171,7 +171,7 @@ Test scenarios:
 
 Why: short questions keep the exam about knowledge, and reading speed out of it.
 
-Source: SCOPE-10 ("10 short, very hard multiple-choice questions"); the author ("pick Level 400 but short, as human can't read long questions"), 2026-12-02; Q-WS-117 in the [interview, round 2](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/author-input/interview-round-2.md); the author, 2026-12-02 ("short ones"); Claude's call: Agent E2's Level 4 questions open with a scenario, and only 2 of its 167 fit 50 words, so the exam's limit is 70 words for the scenario and the question and 25 words for each option, counted as R-E2-036 counts, which 26 of the 167 meet; the quiz allows 100 words, which 71 meet (R-PRACTICE-009). Both counts are before the filter that a question must list a knowledge file, which all 167 do today.
+Source: SCOPE-10 ("10 short, very hard multiple-choice questions"); the author ("pick Level 400 but short, as human can't read long questions"), 2026-12-02; Q-WS-117 in the [interview, round 2](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/author-input/interview-round-2.md); the author, 2026-12-02 ("short ones"); Claude's call: Agent E2's Level 4 questions open with a scenario, and only 7 of its 167 fit 50 words, so the exam's limit is 70 words for the scenario and the question and 25 words for each option, counted as R-E2-036 counts, which 26 of the 167 meet; the quiz allows 100 words, which 71 meet (R-PRACTICE-009). Both counts are before the filter that a question must list a knowledge file, which all 167 do today.
 
 - Given the exam data file
 - When the site is built
