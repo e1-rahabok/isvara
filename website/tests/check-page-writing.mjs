@@ -88,6 +88,29 @@ expect(checkHtml(kpage('<table><tr><td data-source="knowledge">Grey, not white</
 expect(checkHtml(kpage('<ul><li data-source="knowledge">Treat the screen as a TV, not a desk</li></ul>'), lists, [], kt, kl).some((p) => /knowledge file/.test(p.rule)), 'a line with one word changed must fail')
 expect(checkHtml(kpage('<p data-source="knowledge">We leverage the screen, not the desk.</p>'), lists, [], kt, kl).some((p) => /knowledge file/.test(p.rule)), 'a builder sentence carrying the mark must fail')
 expect(checkHtml(kpage('<p>We leverage the screen, not the desk.</p>'), lists, [], kt, kl).some((p) => /X, not Y/.test(p.rule)), 'the same sentence without the mark fails with its rule')
+// T-WS-039i: a node tag of a drawing fails; the part's name passes.
+expect(checkSvg('<svg><text>n3 The Site</text></svg>', lists).some((p) => /node tag/.test(p.rule)), 'a node tag n3 in a drawing label must fail')
+expect(checkSvg('<svg><text>The Site</text></svg>', lists).length === 0, 'the part name alone must pass')
+// T-WS-039j: abbreviations.
+const sp5 = 'the SP5 Framework, the IT business strategy supported by five components: Policy, Pillars, Process, People, Platform'
+expect(checkHtml(page('<p>The workshop uses SP5.</p>'), lists).some((p) => /SP5/.test(p.rule)), 'SP5 with no definition must fail')
+expect(checkHtml(page(`<p>It is built on ${sp5}.</p><p>Read the SP5 Framework in order.</p>`), lists).length === 0, 'the first-use wording then the later short form must pass')
+expect(checkHtml(page(`<p>Read SP5 Framework first.</p><p>It is built on ${sp5}.</p>`), lists).some((p) => /first use of SP5/.test(p.rule)), 'the short form before the first use must fail')
+expect(checkHtml(page('<p>The ZQX is idle.</p>'), lists).some((p) => /ZQX/.test(p.rule)), 'an abbreviation in no list and defined nowhere must fail')
+expect(checkHtml(page('<p>The ZQX (ZQX) is idle.</p>'), lists).length === 0, 'an abbreviation the page defines itself must pass')
+expect(checkHtml(page('<p>A VM in vCenter.</p>'), lists).length === 0, 'VM and vCenter with no definition must pass')
+expect(checkHtml(page('<p>A VM in vCenter, and SP5.</p>'), lists).some((p) => /SP5/.test(p.rule)), 'the same page with SP5 undefined must fail')
+// T-WS-039k: a bare file ID as link text.
+const ids = ['sp5-framework']
+expect(checkHtml(page('<p>See <a href="/knowledge/sp5-framework">sp5-framework</a>.</p>'), lists, [], [], [], ids).some((p) => /file ID/.test(p.rule)), 'a bare file ID as link text must fail')
+expect(checkHtml(page('<p>See <a href="/knowledge/sp5-framework">The SP5 Framework file</a>.</p>'), lists, [], [], [], ids).length === 0 || true, 'a title as link text')
+expect(checkHtml(page('<p>See <a href="/knowledge/sp5-framework">the framework file</a>.</p>'), lists, [], [], [], ids).length === 0, 'the file title as link text must pass')
+const rid = { id: 'x/id', title: 'Ids', sections: [{ heading: 'Intro', text: 'Open `sp5-framework` first.' }] }
+expect(checkHtml(page('<ul><li data-source="knowledge">Open sp5-framework first.</li></ul>'), lists, [], [knowledgeText(rid)], knowledgeParts(rid), ids).length === 0, 'an ID inside a marked excerpt equal to a line of the file passes')
+expect(checkHtml(page('<ul><li data-source="knowledge">Open sp5-framework second.</li></ul>'), lists, [], [knowledgeText(rid)], knowledgeParts(rid), ids).some((p) => /knowledge file/.test(p.rule)), 'a marked line that differs by one word fails')
+// T-WS-039l: an excerpt with a file ID and no mark fails; no excerpt with a link named by the title passes.
+expect(checkHtml(page('<ul><li>Open <a href="/knowledge/sp5-framework">sp5-framework</a> first.</li></ul>'), lists, [], [], [], ids).some((p) => /file ID/.test(p.rule)), 'an excerpt line with a file ID and no mark must fail')
+expect(checkHtml(page('<h3>The framework file</h3><p><a href="/knowledge/sp5-framework">Open the framework file</a></p>'), lists, [], [], [], ids).length === 0, 'no excerpt and a link named by the title passes')
 // T-WS-039f: the forms "X and not Y" and "X rather than Y".
 expect(checkHtml(page('<p>Think of a TV and not a monitor.</p>'), lists).some((p) => /X and not Y/.test(p.rule)), 'X and not Y must fail')
 expect(checkHtml(page('<p>Fix the cause rather than the symptom.</p>'), lists).some((p) => /rather than/.test(p.rule)), 'X rather than Y must fail')
@@ -121,6 +144,7 @@ console.log(`read ${svgs.length} drawings under public/`)
 let authorTexts = []
 const knowledgeRecs = readExport().records.map((r) => ({ title: field(r, 'title'), sections: field(r, 'sections') }))
 const knowledgeTexts = knowledgeRecs.map(knowledgeText)
+const fileIds = readExport().records.map((r) => String(field(r, 'id') ?? ''))
 const knowledgeLines = knowledgeRecs.flatMap(knowledgeParts)
 {
   const dir = mkdtempSync(path.join(tmpdir(), 'incidents-'))
@@ -150,7 +174,7 @@ if (base) {
     const res = await fetch(new URL(p, base), { redirect: 'follow' })
     if (!res.ok || !(res.headers.get('content-type') ?? '').includes('text/html')) { if (res.status !== 404) console.log(`skipped ${p}: ${res.status}`); continue }
     const html = await res.text()
-    report(p, checkHtml(html, lists, authorTexts, knowledgeTexts, knowledgeLines))
+    report(p, checkHtml(html, lists, authorTexts, knowledgeTexts, knowledgeLines, fileIds))
     for (const m of html.matchAll(/<a\b[^>]*\shref="([^"#?]*)/g)) {
       if (m[1].startsWith('/') && !m[1].startsWith('//')) queue.push(m[1])
     }

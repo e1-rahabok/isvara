@@ -24,8 +24,29 @@ export function parseLists(yamlText) {
       if (m) lists[key].push({ pattern: unquote(m[1]), advice: unquote(m[2]) })
     }
   }
-  for (const k of Object.keys(lists)) if (!lists[k].length) throw new Error(`the list ${k} is empty or missing in the flagged-phrases file`)
+  lists.abbreviations = parseAbbreviations(yamlText)
+  for (const k of ['flagged_phrases', 'page_phrases', 'page_id_patterns']) if (!lists[k].length) throw new Error(`the list ${k} is empty or missing in the flagged-phrases file`)
   return lists
+}
+
+/** The abbreviations of the lists: `page_abbreviations` (the Book's terms with the wording of their first use) and `allowed_abbreviations`. */
+export function parseAbbreviations(yamlText) {
+  const out = { terms: {}, allowed: [] }
+  const unq = (s) => { s = s.trim(); return /^'.*'$/.test(s) ? s.slice(1, -1).replaceAll("''", "'") : s }
+  const a = /^allowed_abbreviations:\s*\[(.*)\]\s*$/m.exec(yamlText)
+  if (a) out.allowed = a[1].split(',').map((x) => x.trim()).filter(Boolean)
+  let term = null
+  let inBlock = false
+  for (const raw of yamlText.split('\n')) {
+    if (/^page_abbreviations:\s*$/.test(raw)) { inBlock = true; continue }
+    if (!inBlock) continue
+    if (/^\S/.test(raw) && !/^\s*#/.test(raw)) break
+    const t = /^  ([A-Za-z0-9]+):\s*$/.exec(raw)
+    if (t) { term = t[1]; out.terms[term] = {}; continue }
+    const f = /^    (first_use|later):\s*(.*)$/.exec(raw)
+    if (f && term) out.terms[term][f[1]] = unq(f[2])
+  }
+  return out
 }
 
 /** A Python pattern of the lists as a JavaScript one: a leading (?i) and a (?i:...) group become the i flag. */
@@ -134,6 +155,42 @@ export function templateLines(lines) {
   return hits
 }
 
+/** The abbreviations of one page (R-WS-039): a listed term follows its first-use wording, any other needs a definition on the page or a place in the allowed list. */
+export function checkAbbreviations(lines, abbreviations, { drawing = false } = {}) {
+  const problems = []
+  if (!abbreviations) return problems
+  const text = lines.map((l) => l.replace(/[\u0001\u0002]/g, '')).join('\n')
+  const prose = lines.map((l, i) => ({ i, t: l.replace(/\u0001[^\u0002]*\u0002?/g, ' ') }))
+  const allowed = new Set(abbreviations.allowed)
+  const seen = new Set()
+  for (const { i, t } of prose) {
+    for (const m of t.matchAll(/(?<![\w-])[A-Z][A-Z0-9]+(?![\w-])/g)) {
+      const ab = m[0]
+      if (allowed.has(ab)) continue
+      // A name that holds a digit, such as E2, is a product name, not an abbreviation.
+      if (/\d/.test(ab) && !abbreviations.terms[ab]) continue
+      const term = abbreviations.terms[ab]
+      // A word inside the wording of a listed first use is covered by that wording.
+      if (!term && Object.values(abbreviations.terms).some((x) => x.first_use && t.toLowerCase().includes(x.first_use.toLowerCase()) && m.index >= t.toLowerCase().indexOf(x.first_use.toLowerCase()) && m.index < t.toLowerCase().indexOf(x.first_use.toLowerCase()) + x.first_use.length)) continue
+      if (term) {
+        const rest = t.slice(m.index)
+        const first = !drawing && !seen.has(ab)
+        seen.add(ab)
+        const lead = t.slice(0, m.index)
+        const wording = first ? term.first_use : term.later
+        const at = first && /^the\s+$/i.test(lead.slice(-4)) ? m.index - 4 : m.index
+        const here = t.slice(at)
+        if (!here.toLowerCase().startsWith(wording.toLowerCase())) problems.push({ line: i + 1, rule: first ? `the first use of ${ab} must read "${term.first_use}"` : `a later use of ${ab} must read "${term.later}"`, text: rest.slice(0, 80) })
+        continue
+      }
+      const defined = new RegExp(`\\(${ab}\\)|\\b${ab}\\s+(stands for|means|is short for)\\b|\\(${ab},`).test(text)
+      if (!defined && !seen.has(ab)) problems.push({ line: i + 1, rule: `an abbreviation that is in no list and is defined nowhere on the page: ${ab}`, text: t.slice(0, 80) })
+      seen.add(ab)
+    }
+  }
+  return problems
+}
+
 /**
  * The problems of the lines of one page: { line, rule, text }. `lines` are the visible lines;
  * `lists` is parseLists's result.
@@ -150,7 +207,7 @@ export function checkLines(lines, lists) {
     for (const c of compiled) {
       c.re.lastIndex = 0
       const m = c.re.exec(text)
-      if (m) problems.push({ line: i + 1, rule: `${c.kind} ${c.pattern}: ${c.advice}`, text: m[0].trim() })
+      if (m) problems.push({ line: i + 1, rule: c.pattern === '\\bn[1-6]\\b' ? `node tag ${c.pattern}: write the part's name` : `${c.kind} ${c.pattern}: ${c.advice}`, text: m[0].trim() })
     }
     const prose = raw.replace(/\u0001[^\u0002]*\u0002?/g, ' ')
     for (const f of FORMS) {
@@ -188,10 +245,13 @@ export function knowledgeParts(record) {
   return out
 }
 
-export function checkHtml(html, lists, authorTexts = [], knowledgeTexts = [], knowledgeLines = []) {
+export function checkHtml(html, lists, authorTexts = [], knowledgeTexts = [], knowledgeLines = [], fileIds = []) {
   const marks = []
   const lines = visibleText(html, marks)
-  const problems = checkLines(lines, lists)
+  const problems = [...checkLines(lines, lists), ...checkAbbreviations(lines, lists.abbreviations)]
+  // A bare file ID as the text of a link or a line, outside a marked excerpt, is an internal ID (R-WS-039).
+  const idSet = new Set(fileIds)
+  lines.forEach((l, i) => { const t = l.replace(/[\u0001\u0002]/g, '').trim(); if (idSet.has(t)) problems.push({ line: i + 1, rule: 'file ID: show the file by its title', text: t }) })
   // An author mark is honoured only for text that is one of the author's own strings (or the start of one, as the game types its text).
   const norm = (t) => decode(textOf(t, { block: false })).replace(/\s+/g, ' ').trim()
   const known = authorTexts.map(norm)
@@ -217,7 +277,8 @@ export function checkHtml(html, lists, authorTexts = [], knowledgeTexts = [], kn
 
 /** Everything the check reads of one SVG file. */
 export function checkSvg(svg, lists) {
-  return checkLines(svgText(svg), lists)
+  const lines = svgText(svg)
+  return [...checkLines(lines, lists), ...checkAbbreviations(lines, lists.abbreviations, { drawing: true })]
 }
 
 /** The lines of a text a page builds in code (a string that may hold markup): one line for each block, or the string itself. */

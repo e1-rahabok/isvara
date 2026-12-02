@@ -89,25 +89,25 @@ Read the chapters in this order the first time. Each step is the practice for an
 Colour key: green = Led by the person; orange = Person and architect together; blue = Led by the architect; white = Background.
 
 Boxes, nested as drawn:
-- n1 **1 What a specification is** (Background): The files that say what to build and why
-- n2 **2 Set up the agent** (Led by the person): Rules file, instructions, memory, three sessions
-- n3 **3 Input and decisions** (Person and architect together): The person gives input; the architect decides
-- n4 **4 Write the specification** (Person and architect together): Map, goals, requirements, design, test plan
-- n5 **5 Approve, then review** (Led by the person): Approval before a step; the architect reviews it
-- n6 **6 One milestone at a time** (Led by the architect): The earliest open one, in small slices
-- n7 **7 Need before cost** (Person and architect together): What a step serves first, then what it costs
-- n8 **8 Scripts hold the rules** (Led by the architect): A check fails when a rule is broken
-- n9 **9 Signs of failure** (Led by the person): Ask the question that brings the method back
+- **1 What a specification is** (Background): The files that say what to build and why
+- **2 Set up the agent** (Led by the person): Rules file, instructions, memory, three sessions
+- **3 Input and decisions** (Person and architect together): The person gives input; the architect decides
+- **4 Write the specification** (Person and architect together): Map, goals, requirements, design, test plan
+- **5 Approve, then review** (Led by the person): Approval before a step; the architect reviews it
+- **6 One milestone at a time** (Led by the architect): The earliest open one, in small slices
+- **7 Need before cost** (Person and architect together): What a step serves first, then what it costs
+- **8 Scripts hold the rules** (Led by the architect): A check fails when a rule is broken
+- **9 Signs of failure** (Led by the person): Ask the question that brings the method back
 
 Arrows (from, to, label):
-- n1 1 What a specification is --> n2 2 Set up the agent
-- n2 2 Set up the agent --> n3 3 Input and decisions
-- n3 3 Input and decisions --> n4 4 Write the specification
-- n4 4 Write the specification --> n5 5 Approve, then review
-- n6 6 One milestone at a time --> n7 7 Need before cost
-- n7 7 Need before cost --> n8 8 Scripts hold the rules
-- n8 8 Scripts hold the rules --> n9 9 Signs of failure
-- n5 5 Approve, then review --> n6 6 One milestone at a time
+- 1 What a specification is --> 2 Set up the agent
+- 2 Set up the agent --> 3 Input and decisions
+- 3 Input and decisions --> 4 Write the specification
+- 4 Write the specification --> 5 Approve, then review
+- 6 One milestone at a time --> 7 Need before cost
+- 7 Need before cost --> 8 Scripts hold the rules
+- 8 Scripts hold the rules --> 9 Signs of failure
+- 5 Approve, then review --> 6 One milestone at a time
 
 Arrows: `-->` solid, `..>` dashed.
 

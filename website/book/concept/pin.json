@@ -1,9 +1,9 @@
 {
   "repo": "e1-rahabok/private-cloud-workspace",
-  "commit": "4b07af30a5335435a3ca8db0d5162f324fa395a3",
+  "commit": "c03ad64d92d13073ffcee6c780c858b7dc68268d",
   "files": {
-    "spec/concept.md": "8e6f82d464f1682dffc505d0020d9bb950fc4427a4489c8625286744125875da",
-    "images/parts.svg": "4e2d330593b36a5de747d70fa136bb6d19f101a71b082e499d7d88b442d35580",
+    "spec/concept.md": "727e57d852543956691378151c6fb1a296c688bb33d4d1b9ff800960d4ea1bf6",
+    "images/parts.svg": "beeaea2a883207c0dd3c10455b9cd98f2dc817b4cfa718b6eda3916064f3cb8b",
     "images/system.svg": "e63c83c9e139aefdef4f0ae7e670400f30e2b54f5934245f4e00efc240bb137f"
   }
 }

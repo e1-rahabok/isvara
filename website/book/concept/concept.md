@@ -10,6 +10,8 @@ Private Cloud Manager is five parts built as one design, beside the Book and the
 
 ## The parts and how they fit
 
+The workshop, Operationalize Your World, is built on the SP5 Framework, the IT business strategy supported by five components: Policy, Pillars, Process, People, Platform.
+
 ![The six parts and what flows between them: the Book to the workshop, isvara.io and Agent E2; the workshop to isvara.io; Agent E2 to isvara.io, PCM and the adapter; the adapter to PCM](../images/parts.svg)
 
 <details>
@@ -18,22 +20,22 @@ Private Cloud Manager is five parts built as one design, beside the Book and the
 Colour key: green = By people, for people; blue = For AI to read; purple = For people, built with AI; white = No AI.
 
 Boxes, nested as drawn:
-- n1 **The Book** (By people, for people): Private Cloud Management, 5th edition Executive Summary and 4 parts, with spreadsheets, slides, diagrams.
-- n2 **The Workshop** (By people, for people): Operationalize Your World A 1-day workshop for VMware IT practitioners, on the SP5 Framework.
-- n3 **The Site** (For people, built with AI): isvara.io Public website for learning: the Book to read and download, tools, practice and Ask.
-- n4 **The AI Brain** (For AI to read): Agent E2 Holds the knowledge, for AI to read. Answers questions; defines every KPI, threshold and metric name.
-- n5 **The Data** (No AI): VCF vCommunity Adapter Management pack for VCF Operations. Calculates the Agent E2 KPIs; adds features. No AI.
-- n6 **The Demo** (For people, built with AI): Private Cloud Manager (PCM) Web app for operations teams. Shows the KPIs; Agent E2 explains them. A demo in release 1.0.
+- **The Book** (By people, for people): Private Cloud Management, 5th edition Executive Summary and 4 parts, with spreadsheets, slides, diagrams.
+- **The Workshop** (By people, for people): Operationalize Your World A 1-day workshop for VMware IT practitioners, on the SP5 Framework.
+- **The Site** (For people, built with AI): isvara.io Public website for learning: the Book to read and download, tools, practice and Ask.
+- **The AI Brain** (For AI to read): Agent E2 Holds the knowledge, for AI to read. Answers questions; defines every KPI, threshold and metric name.
+- **The Data** (No AI): VCF vCommunity Adapter Management pack for VCF Operations. Calculates the Agent E2 KPIs; adds features. No AI.
+- **The Demo** (For people, built with AI): Private Cloud Manager (PCM) Web app for operations teams. Shows the KPIs; Agent E2 explains them. A demo in release 1.0.
 
 Arrows (from, to, label):
-- n1 The Book --> n3 The Site: the Book to download
-- n1 The Book --> n2 The Workshop: SP5
-- n2 The Workshop --> n3 The Site: stands behind
-- n1 The Book --> n4 The AI Brain: extracted; kept in agreement
-- n4 The AI Brain --> n3 The Site: Book text; Ask Agent E2
-- n4 The AI Brain --> n5 The Data: KPI definitions, names
-- n4 The AI Brain --> n6 The Demo: explains the KPIs
-- n5 The Data --> n6 The Demo: KPIs, read from VCF Operations
+- The Book --> The Site: the Book to download
+- The Book --> The Workshop: SP5 Framework
+- The Workshop --> The Site: stands behind
+- The Book --> The AI Brain: extracted; kept in agreement
+- The AI Brain --> The Site: Book text; Ask Agent E2
+- The AI Brain --> The Data: KPI definitions, names
+- The AI Brain --> The Demo: explains the KPIs
+- The Data --> The Demo: KPIs, read from VCF Operations
 
 Arrows: `-->` solid, `..>` dashed.
 
@@ -91,22 +93,22 @@ It reads the specification and the code of Agent E2, the adapter, PCM and isvara
 Colour key: grey = PCM; blue = Agent E2; green = VCF vCommunity Adapter; purple = isvara.io; orange = Model.
 
 Boxes, nested as drawn:
-- n1 **PCM** (PCM): Web app for operations roles; synthetic ACME or live data; the lab VM
-- n2 **Agent E2 for PCM** (Agent E2): Knowledge service over HTTP; owns all domain knowledge; same lab VM, port 8090
-- n3 **isvara.io** (isvara.io): Public learning site; on Vercel; no live system
-- n4 **Agent E2 for isvara.io** (Agent E2): Where it runs: measured and chosen with the public demo
-- n5 **VCF Operations**: the lab's VCF Operations
-  - n6 **VCF vCommunity Adapter** (VCF vCommunity Adapter): Computes the KPIs inside VCF Operations, under vCommunity|
-- n7 **Vercel AI Gateway** (Model): Cloud model for release 1.0
+- **PCM** (PCM): Web app for operations roles; synthetic ACME or live data; the lab VM
+- **Agent E2 for PCM** (Agent E2): Knowledge service over HTTP; owns all domain knowledge; same lab VM, port 8090
+- **isvara.io** (isvara.io): Public learning site; on Vercel; no live system
+- **Agent E2 for isvara.io** (Agent E2): Where it runs: measured and chosen with the public demo
+- **VCF Operations**: the lab's VCF Operations
+  - **VCF vCommunity Adapter** (VCF vCommunity Adapter): Computes the KPIs inside VCF Operations, under vCommunity|
+- **Vercel AI Gateway** (Model): Cloud model for release 1.0
 
 Arrows (from, to, label):
-- n1 PCM --> n2 Agent E2 for PCM: Agent E2 API
-- n1 PCM --> n5 VCF Operations: KPI metric keys, via the Suite API
-- n2 Agent E2 for PCM ..> n6 VCF vCommunity Adapter: KPI definitions
-- n2 Agent E2 for PCM --> n7 Vercel AI Gateway: model gateway
-- n2 Agent E2 for PCM ..> n3 isvara.io: knowledge export
-- n3 isvara.io ..> n4 Agent E2 for isvara.io: Agent E2 API
-- n4 Agent E2 for isvara.io ..> n7 Vercel AI Gateway: model gateway
+- PCM --> Agent E2 for PCM: Agent E2 API
+- PCM --> VCF Operations: KPI metric keys, via the Suite API
+- Agent E2 for PCM ..> VCF vCommunity Adapter: KPI definitions
+- Agent E2 for PCM --> Vercel AI Gateway: model gateway
+- Agent E2 for PCM ..> isvara.io: knowledge export
+- isvara.io ..> Agent E2 for isvara.io: Agent E2 API
+- Agent E2 for isvara.io ..> Vercel AI Gateway: model gateway
 
 Notes on the diagram:
 - Dashed: planned, or files with no call at run time
