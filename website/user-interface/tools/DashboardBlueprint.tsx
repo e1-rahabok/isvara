@@ -140,7 +140,7 @@ export default function DashboardBlueprint() {
           </div>
         ) : (
           <Panel title="Not yet in Agent E2" note="migration">
-            <Note>The Book describes the migration from an old platform to a new one. Agent E2 holds no dashboard file for it yet, so the blueprint shows nothing here rather than a copy that would drift.</Note>
+            <Note>The Book describes the migration from an old platform to a new one. Agent E2 holds no dashboard file for it yet, so this blueprint lists no dashboards for it. Every other persona reads its dashboards from Agent E2’s files.</Note>
             {p.book && <div style={{ marginTop: '14px' }}><ReadLink href={p.book.href}>{p.book.label}</ReadLink></div>}
           </Panel>
         )}
