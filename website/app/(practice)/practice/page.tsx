@@ -15,6 +15,8 @@ export const metadata: Metadata = {
 };
 
 const ITEMS: { href: string; name: string; line: string }[] = [
+  { href: '/practice/quiz', name: 'The quiz', line: 'Rounds of five questions on one topic or where two topics meet. A wrong answer shows the correction and the Book section behind it.' },
+  { href: '/practice/mastery', name: 'The mastery map', line: 'A grid of topics against four lenses, filled in from the questions you answer, showing the lens to study next.' },
   { href: '/exam', name: 'The exam', line: `Ten short questions, set of ${exam.set}. A wrong answer loses marks and a skipped one scores 0.` },
   { href: '/2am', name: 'The 2am game', line: 'Three incidents, a pager and a board of counters: find each cause in as few reads as you can.' },
 ];
