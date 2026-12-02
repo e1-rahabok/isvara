@@ -52,10 +52,10 @@ export type Act = (typeof ACTS)[number];
 
 /** Ghost numerals painted behind the cards, one per region. */
 export const REGION_LABELS: { text: string; x: number; y: number }[] = [
-  { text: '01 · THE INCIDENT', x: 1400, y: 120 },
-  { text: '02 · AVAILABILITY', x: 1400, y: 1290 },
-  { text: '03 · PERFORMANCE', x: 1400, y: 2450 },
-  { text: '04 · THE OPERATING MODEL', x: 1400, y: 4980 },
+  { text: '01 · The incident', x: 1400, y: 120 },
+  { text: '02 · Availability', x: 1400, y: 1290 },
+  { text: '03 · Performance', x: 1400, y: 2450 },
+  { text: '04 · The operating model', x: 1400, y: 4980 },
 ];
 
 export type Beat = {
@@ -140,7 +140,7 @@ export const STORY: Beat[] = [
   { act: 'Operating Model', mode: 'all', title: 'The whole argument', note: 'Diagnosis is done. One region left, and it is the one that makes the rest rarer.' },
   { act: 'Operating Model', node: 'advanced-ops', title: 'Advanced operations', note: 'Everything so far was diagnosis. This is the model that makes diagnosis rarer.' },
   { act: 'Operating Model', node: 'advanced-ops', detail: true, title: 'Reactive and proactive', note: 'Both tracks land on the same finite set of remediations. Reactive shrinks only if you keep codifying.' },
-  { act: 'Operating Model', node: 'alerts', title: 'Alerts', note: 'The backstop, not the front line.' },
+  { act: 'Operating Model', node: 'alerts', title: 'Alerts', note: 'The backstop at the end of the line.' },
   { act: 'Operating Model', node: 'alerts', detail: true, title: 'Alerts, first to last', note: 'Land this hard. If your operations day starts with the alert queue, the order is inverted.' },
   { act: 'Operating Model', mode: 'all', finale: true, title: 'The closed loop', note: 'Back to the whole map. Each pass around the loop moves work out of the reactive track. Close on the premise: good troubleshooting means you rarely have to troubleshoot.' },
   { act: 'Operating Model', mode: 'all', qa: true, title: 'Questions', note: 'Free roam: click any card, anywhere, to jump to it and pick the walk up from there. Scroll or drag to move, 0 returns to the whole map. The arrow on a card opens that section of the guide.' },

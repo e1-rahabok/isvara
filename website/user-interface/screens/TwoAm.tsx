@@ -500,11 +500,11 @@ export class TwoAm extends React.Component<Record<string, never>, State> {
             <span style={{ color: 'var(--mute)' }}>{eye.slice(1).join(' · ')}</span>
             {I.hard && <span style={{ padding: '2px 8px', border: '1px solid var(--orange)', borderRadius: '999px', color: 'var(--orange)', letterSpacing: '.12em' }}>hard</span>}
           </div>
-          <h1 style={{ margin: '12px 0 0', maxWidth: '24ch', fontSize: 'clamp(28px,3.8vw,48px)', fontWeight: 600, letterSpacing: '-.035em', lineHeight: 1.08, textWrap: 'balance' }}>
+          <h1 data-source="author" style={{ margin: '12px 0 0', maxWidth: '24ch', fontSize: 'clamp(28px,3.8vw,48px)', fontWeight: 600, letterSpacing: '-.035em', lineHeight: 1.08, textWrap: 'balance' }}>
             {emSplit ? I.h1.slice(0, I.h1.length - I.em.length) : I.h1}
             {emSplit && <em style={{ fontFamily: SERIF, fontWeight: 500, letterSpacing: '-.01em', color: 'var(--accent)' }}>{I.em}</em>}
           </h1>
-          <p style={{ margin: '12px 0 0', maxWidth: '62ch', fontFamily: SERIF, fontSize: '18px', lineHeight: 1.55, color: 'var(--mute)' }}>{I.lede}</p>
+          <p data-source="author" style={{ margin: '12px 0 0', maxWidth: '62ch', fontFamily: SERIF, fontSize: '18px', lineHeight: 1.55, color: 'var(--mute)' }}>{I.lede}</p>
         </div>
 
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 'clamp(16px,2.4vw,28px)', marginTop: '28px', alignItems: 'flex-start' }}>
@@ -516,7 +516,7 @@ export class TwoAm extends React.Component<Record<string, never>, State> {
                 <span style={{ marginLeft: 'auto', color: 'var(--ink3)' }}>{I.time}</span>
               </div>
               <div style={{ padding: '20px 20px 10px', minHeight: '120px', fontFamily: SERIF, fontSize: '19px', lineHeight: 1.6, color: 'var(--ink)', textWrap: 'pretty' }}>
-                {I.body.slice(0, S.typed)}
+                <span data-source="author">{I.body.slice(0, S.typed)}</span>
                 {S.typing && <span style={{ color: 'var(--accent)', animation: 's2-blink .8s steps(1) infinite' }}>▍</span>}
               </div>
               <div style={{ padding: '0 20px 16px', fontFamily: MONO, fontSize: '11.5px', color: 'var(--dim)' }}>{I.meta}</div>
@@ -558,7 +558,7 @@ export class TwoAm extends React.Component<Record<string, never>, State> {
                           <span style={{ width: '22px', height: '22px', border: '1px solid rgba(var(--line-rgb),.2)', borderRadius: '5px', display: 'grid', placeItems: 'center', fontFamily: MONO, fontSize: '11px', color: 'var(--mute)' }}>{k + 1}</span>
                           <span style={{ fontFamily: MONO, fontSize: '10.5px', color: 'var(--dim)' }}>+4 min</span>
                         </span>
-                        <span style={{ marginTop: '14px', fontSize: '15.5px', fontWeight: 500, lineHeight: 1.3 }}>{c.l}</span>
+                        <span style={{ marginTop: '14px', fontSize: '15.5px', fontWeight: 500, lineHeight: 1.3 }} data-source="author">{c.l}</span>
                         <span style={{ marginTop: 'auto', paddingTop: '12px', fontFamily: MONO, fontSize: '20px', letterSpacing: '.2em', color: 'var(--faint)' }}>····</span>
                       </button>
                     );
@@ -572,9 +572,9 @@ export class TwoAm extends React.Component<Record<string, never>, State> {
                         <span style={{ fontFamily: MONO, fontSize: '11px', color: 'var(--mute)' }}>{k + 1} · read {S.order.indexOf(c) + 1}</span>
                         <span style={{ fontFamily: MONO, fontSize: '10px', letterSpacing: '.12em', textTransform: 'uppercase', color: tag[1] }}>{tag[0]}</span>
                       </span>
-                      <span style={{ marginTop: '10px', fontSize: '14px', color: 'var(--mute)' }}>{c.l}</span>
-                      <span style={{ marginTop: '4px', fontSize: '24px', fontWeight: 600, letterSpacing: '-.02em', lineHeight: 1.15 }}>{c.v}</span>
-                      <span style={{ marginTop: 'auto', paddingTop: '10px', fontFamily: SERIF, fontSize: '14px', lineHeight: 1.45, color: 'var(--ink3)' }}>{c.n}</span>
+                      <span style={{ marginTop: '10px', fontSize: '14px', color: 'var(--mute)' }} data-source="author">{c.l}</span>
+                      <span style={{ marginTop: '4px', fontSize: '24px', fontWeight: 600, letterSpacing: '-.02em', lineHeight: 1.15 }} data-source="author">{c.v}</span>
+                      <span style={{ marginTop: 'auto', paddingTop: '10px', fontFamily: SERIF, fontSize: '14px', lineHeight: 1.45, color: 'var(--ink3)' }} data-source="author">{c.n}</span>
                     </div>
                   );
                 })}

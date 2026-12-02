@@ -26,7 +26,7 @@ export function QuoteOfTheWeek({ items, initial }: { items: Item[]; initial: { i
       <Link href={`/week/${now.id}`} className="sig-btn" data-quote-of-the-week style={{ display: 'block', textAlign: 'left', textDecoration: 'none', border: '1px solid rgba(var(--line-rgb),.14)', borderRadius: '10px', padding: '22px 24px', background: 'var(--panel)', color: 'var(--ink)' }}>
         <span style={{ display: 'block', fontFamily: MONO, fontSize: '12px', letterSpacing: '.08em', textTransform: 'uppercase', color: 'var(--accent)', marginBottom: '10px' }}>Quote of the week</span>
         {q.strike && <s style={{ display: 'block', color: 'var(--mute)', fontSize: '15px', marginBottom: '6px' }}>“{q.strike}”</s>}
-        <span style={{ display: 'block', fontSize: 'clamp(19px,2.4vw,24px)', lineHeight: 1.35, fontWeight: 600 }}>“{q.quote}”</span>
+        <span data-source="book" style={{ display: 'block', fontSize: 'clamp(19px,2.4vw,24px)', lineHeight: 1.35, fontWeight: 600 }}>“{q.quote}”</span>
         <span style={{ display: 'block', marginTop: '10px', fontSize: '14px', color: 'var(--mute)' }}>Open the page for this quote</span>
       </Link>
     </section>

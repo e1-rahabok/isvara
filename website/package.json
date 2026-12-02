@@ -25,6 +25,7 @@
     "directions": "node scripts/draw-directions.mjs",
     "check:directions": "node scripts/draw-directions.mjs --check",
     "check:concept": "node tests/check-concept.mjs",
+    "check:page-writing": "node tests/check-page-writing.mjs",
     "sync:concept": "node scripts/take-concept.mjs",
     "test:concept": "node tests/test-concept-page.mjs",
     "test:knowledge-page": "node tests/test-knowledge-page.mjs",

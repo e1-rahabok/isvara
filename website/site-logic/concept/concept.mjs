@@ -22,16 +22,74 @@ export function drawingsOf(text) {
   return [...text.matchAll(/!\[([^\]]*)\]\((?:\.\.\/)+images\/([^)\s]+)\)/g)].map((m) => ({ alt: m[1], file: m[2] }))
 }
 
-/** The sentences of one part in its own section (`### <name>`): what it does, sends and reads. */
+/**
+ * The text of each heading of the overview (R-CONTENT-023): the lines under it up to the next heading of the same or a
+ * higher level. The heading line, the image lines, a `<details>` block and the text of a deeper heading under it are not
+ * part of it. Returns { heading text: lines }.
+ */
 export function partSections(text) {
   const out = {}
-  const re = /^### (.+)$/gm
-  const marks = [...text.matchAll(re)]
-  marks.forEach((m, i) => {
-    const end = i + 1 < marks.length ? marks[i + 1].index : text.length
-    const next = text.slice(m.index + m[0].length, end).split(/^## /m)[0]
-    out[m[1].trim()] = next
+  const lines = text.split('\n')
+  let inDetails = false
+  const heads = []
+  lines.forEach((l, i) => {
+    if (/^<details>/.test(l)) inDetails = true
+    if (!inDetails) { const m = /^(#{1,6})\s+(.+?)\s*$/.exec(l); if (m) heads.push({ at: i, level: m[1].length, name: m[2] }) }
+    if (/^<\/details>/.test(l)) inDetails = false
   })
+  heads.forEach((h, k) => {
+    const own = []
+    let deeper = false
+    let hidden = false
+    for (let i = h.at + 1; i < lines.length; i++) {
+      const next = heads.find((x) => x.at === i)
+      if (next) { if (next.level <= h.level) break; deeper = true; continue }
+      if (/^<details>/.test(lines[i])) hidden = true
+      if (!hidden && !deeper && !/^!\[/.test(lines[i])) own.push(lines[i])
+      if (/^<\/details>/.test(lines[i])) hidden = false
+    }
+    if (k >= 0) out[h.name] = own
+  })
+  return out
+}
+
+/** How each part is spelled in a sentence, in any case and as a whole phrase (R-CONTENT-023). */
+const SPELLINGS = {
+  'Agent E2': ['Agent E2'],
+  'the VCF vCommunity Adapter': ['VCF vCommunity Adapter', 'the adapter'],
+  PCM: ['Private Cloud Manager', 'PCM'],
+  'isvara.io': ['isvara.io', 'Isvara'],
+  'the Private Cloud Workspace': ['Private Cloud Workspace', 'the workspace'],
+}
+const escape = (w) => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+const spelled = (w) => new RegExp(`(?<![\\w.])${escape(w)}(?![\\w])`, 'i')
+
+/** A list item: after any indentation, a dash, an asterisk, a plus sign, a number with a full stop or a closing bracket, or a vertical bar. */
+export const isListItem = (line) => /^[ \t]*([-*+]|\d+[.)]|\|)/.test(line)
+
+/** The sentences of a section's text: runs of at least three words that end at a full stop, a question mark or an exclamation mark. */
+export function sentencesOf(lines) {
+  const text = lines.join(' ')
+    .replace(/`[^`]*`/g, ' ')
+    .replace(/\]\([^)]*\)/g, ']')
+    .replace(/https?:\/\/\S+/g, ' ')
+    .replace(/\b[\w-]+\.(md|svg|json|ya?ml|py|mjs|tsx?|png|pdf|csv|xlsx|docx)\b/gi, ' ')
+  const out = []
+  let start = 0
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i]
+    if (c !== '.' && c !== '?' && c !== '!') continue
+    if (i + 1 < text.length && !/\s/.test(text[i + 1])) continue
+    if (c === '.') {
+      const before = /(\S+)$/.exec(text.slice(start, i))?.[1]?.toLowerCase().replace(/^[("'“]+/, '')
+      if (before && ['e.g', 'i.e', 'etc', 'vs'].includes(before)) continue
+      const after = /^\s*(\S)/.exec(text.slice(i + 1))?.[1]
+      if (after && /[a-z0-9]/.test(after)) continue
+    }
+    const run = text.slice(start, i)
+    if (run.split(/\s+/).filter((w) => /[\p{L}\p{N}]/u.test(w)).length >= 3) out.push(run.trim())
+    start = i + 1
+  }
   return out
 }
 
@@ -50,9 +108,17 @@ export function checkOverview(text, svgs) {
   for (const p of PARTS) {
     const at = names.find((n) => p.words.some((w) => n.includes(w)))
     if (!at) { problems.push(`the overview has no section for ${p.name}`); continue }
-    for (const label of ['Does:', 'Sends:', 'Reads:']) {
-      if (!sections[at].includes(label)) problems.push(`the section of ${p.name} lacks "${label}"`)
+    const lines = sections[at]
+    const body = lines.join('\n')
+    const items = lines.filter(isListItem)
+    if (items.length) problems.push(`the section of ${p.name} holds ${items.length} list item(s): it is written in plain sentences`)
+    const n = sentencesOf(lines).length
+    if (n < 3) problems.push(`the section of ${p.name} holds ${n} sentence(s), and needs at least three`)
+    for (const word of ['sends', 'reads']) {
+      if (!new RegExp(`(?<![\\w])${word}(?![\\w])`, 'i').test(body)) problems.push(`the section of ${p.name} lacks the word "${word}"`)
     }
+    const others = Object.entries(SPELLINGS).filter(([name]) => name !== p.name).flatMap(([, ws]) => ws)
+    if (!others.some((w) => spelled(w).test(body))) problems.push(`the section of ${p.name} names no other part`)
   }
   const drawings = drawingsOf(text)
   if (!drawings.length) problems.push('the overview shows no drawing')

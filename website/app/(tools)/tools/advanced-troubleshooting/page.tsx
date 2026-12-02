@@ -61,7 +61,7 @@ export default function AdvancedTroubleshootingPage() {
         <p style={{ margin: '14px 0 0', fontFamily: MONO, fontSize: '12px', lineHeight: 1.6, color: 'var(--mute)' }}>
           {STORY.length} beats: use → and ← to walk them, or tap any card to jump to it. Drag to pan. On a keyboard,
           click the map once to take control, then Space steps forward, 0 fits the whole thing and N shows the presenter
-          notes. Present goes fullscreen; End or Escape comes back. The ↗ on a card opens that section of the guide.
+          notes. Present goes fullscreen; End or Escape comes back. The ↗ on a card opens that section of the guide. RCA stands for root cause analysis. IOPS stands for input and output operations per second.
         </p>
 
         <div style={{ marginTop: 'clamp(36px,5vw,56px)' }}>

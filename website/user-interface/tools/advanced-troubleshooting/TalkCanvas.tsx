@@ -950,7 +950,7 @@ export default function TalkCanvas() {
               key={r.text}
               style={{
                 position: 'absolute', left: r.x, top: r.y, fontFamily: D, fontSize: 150, fontWeight: 700,
-                letterSpacing: '-.03em', lineHeight: 1, color: 'rgba(var(--at-line, 255,255,255),.062)', whiteSpace: 'nowrap',
+                letterSpacing: '-.03em', lineHeight: 1, color: 'rgba(var(--at-line, 255,255,255),.062)', whiteSpace: 'nowrap', textTransform: 'uppercase',
               }}
               aria-hidden
             >

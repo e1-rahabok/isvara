@@ -1,7 +1,7 @@
 // A knowledge file of Agent E2 as a page (R-CONTENT-024): a citation that no section of the Book covers opens /knowledge/<id>,
 // the file as Agent E2 reads it, with the note that it is written for an AI model.
 
-export const KNOWLEDGE_NOTE = 'This file is written for an AI model, Agent E2, not for people. It is shown as the model reads it. Where the Book explains the same point for readers, follow the link to the Book.'
+export const KNOWLEDGE_NOTE = 'Agent E2, the AI model, reads this file in this form. Where the Book explains the same point for readers, follow the link to the Book.'
 
 /** The page of one record of the export's ai-knowledge records: { id, title, sections: [{ heading, text }], note }. */
 export function knowledgeView(record) {

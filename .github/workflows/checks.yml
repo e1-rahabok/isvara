@@ -195,7 +195,7 @@ jobs:
         run: npm run test:lighthouse
       - name: The journey runner fails a broken link and a console error (T-JOURNEY-010b, T-JOURNEY-010c)
         run: npm run test:journeys
-      - name: Only isvara.io is indexed, and links open on their own deployment (R-DEPLOY-002, R-DEPLOY-003)
+      - name: Only isvara.io is indexed, and links open on their own deployment; no page holds generated wording (R-DEPLOY-002, R-DEPLOY-003, R-WS-039)
         env:
           VERCEL_ENV: production
           VERCEL_PROJECT_PRODUCTION_URL: isvara-next.example
@@ -203,7 +203,17 @@ jobs:
           AGENT_E2_URL: http://127.0.0.1:4599
           AGENT_E2_SECRET: stub-secret
           GUARD_MODEL_BASE_URL: http://127.0.0.1:4599/v1
+          BRANCH: ${{ github.head_ref || github.ref_name }}
         run: |
+          # The writing lists are the workspace's: its branch with this branch's name when it has one, else its main (R-WS-024).
+          clone="$RUNNER_TEMP/workspace"
+          [ -d "$clone/.git" ] || git clone --quiet https://github.com/e1-rahabok/private-cloud-workspace.git "$clone"
+          ref=origin/main
+          status=0
+          git -C "$clone" ls-remote --exit-code --heads origin "$BRANCH" > /dev/null || status=$?
+          if [ "$status" = 0 ]; then ref="origin/$BRANCH"; elif [ "$status" != 2 ]; then echo "cannot look up the branch $BRANCH of the workspace"; exit 1; fi
+          git -C "$clone" fetch --quiet origin
+          git -C "$clone" checkout --quiet --detach "$ref"
           node tests/stub-agent-e2.mjs 4599 > /tmp/stub.log 2>&1 &
           npx next start -p 3000 > /tmp/next.log 2>&1 &
           for i in $(seq 1 60); do curl -fs -o /dev/null http://localhost:3000/robots.txt && break; sleep 1; done
@@ -223,6 +233,7 @@ jobs:
           BASE_URL=http://localhost:3000 npm run test:quiz-page
           BASE_URL=http://localhost:3000 STUB_URL=http://127.0.0.1:4599 npm run test:ask-page
           MCP_URL=http://localhost:3000/api/mcp EXPECT_ORIGIN=https://isvara-next.example npm run mcp:smoke
+          BASE_URL=http://localhost:3000 npm run check:page-writing -- "$clone"
 
   your-own-vcenter:
     # The application Your own vCenter builds and tests with Python alone: no Node, no site packages (R-VCENTER-009).

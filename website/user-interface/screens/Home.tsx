@@ -158,7 +158,7 @@ export function Home({ starts, parts, entries, applications }: HomeProps) {
                     <div className="hg-6" data-home-picture style={box}>
             <div style={label}>The big picture</div>
             <h2 style={h2}>Six parts, one body of knowledge</h2>
-            <p style={body}>The Book, the Workshop, isvara.io, Agent E2, the VCF vCommunity Adapter and PCM (Private Cloud Manager) all draw on the knowledge Agent E2 holds.</p>
+            <p style={body}>The Book, the Workshop, isvara.io, Agent E2, the VCF vCommunity Adapter and Private Cloud Manager all draw on the knowledge Agent E2 holds.</p>
             <Link href="/concept" className="h-text-accent" style={{ display: 'inline-block', marginTop: '14px', fontSize: '15px', fontWeight: '500', color: 'var(--accent)' }}>How the parts fit</Link>
           </div>
           {visit?.kind === 'first' && (

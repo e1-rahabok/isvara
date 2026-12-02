@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { BookRef } from './BookRef';
 import { MONO } from '../frame/ui';
 import { Trail, h1, h2, kicker, label, wrap, type SectionView } from './parts';
 
@@ -21,7 +22,7 @@ function Inline({ sections }: { sections: SectionView[] }) {
       {sections.map((s, i) => (
         <span key={s.href}>
           {i > 0 && ' · '}
-          <Link href={s.href} className="h-text-accent" style={link}>{s.heading}</Link>
+          <Link href={s.href} className="h-text-accent" style={link} data-source="book">{s.heading}</Link>
         </span>
       ))}
     </>
@@ -35,11 +36,11 @@ export function Learn({ m }: { m: LearnModel }) {
       <div style={{ ...kicker, marginTop: '28px' }}>Read</div>
       <h1 style={h1}>The Book, in its order, or from three starts.</h1>
       <p style={{ margin: '14px 0 0', maxWidth: '64ch', fontSize: '17px', lineHeight: '1.55', color: 'var(--ink3)' }}>
-        The SP5 framework is read in its order. The technical part is entered from an object, a technology or an operation, and each start branches into the other two. Every route opens the same pages of the Book.
+        The first part follows the SP5 Framework, the IT business strategy supported by five components: Policy, Pillars, Process, People, Platform. The technical part is entered from an object, a technology or an operation, and each start branches into the other two. Every route opens the same pages of the Book.
       </p>
 
       <section id="framework" aria-labelledby="framework-h" style={{ marginTop: 'clamp(40px,5vw,64px)', scrollMarginTop: '96px' }}>
-        <h2 id="framework-h" style={h2}>The SP5 framework, in order</h2>
+        <h2 id="framework-h" style={h2}>The SP5 Framework, in order</h2>
         {m.diagram && (
           <p data-diagram-door style={{ margin: '10px 0 0', fontSize: '14.5px' }}>
             <Link href={m.diagram.href} className="h-text-accent" style={{ color: 'var(--accent)', fontWeight: '600' }}>See it drawn</Link>{m.diagram.draft ? ' (Draft)' : ''}
@@ -50,7 +51,7 @@ export function Learn({ m }: { m: LearnModel }) {
             <li key={f.line} style={{ display: 'flex', gap: '16px', padding: '14px 0', borderBottom: '1px solid rgba(var(--line-rgb),.1)' }}>
               <span style={{ flex: 'none', minWidth: '22px', fontFamily: MONO, fontSize: '12px', color: 'var(--dim)' }}>{i + 1}</span>
               <div style={{ minWidth: '0' }}>
-                <div style={{ fontSize: '16px', fontWeight: '500' }}>{f.line}</div>
+                <div style={{ fontSize: '16px', fontWeight: '500' }}><BookRef text={f.line} /></div>
                 <div style={{ marginTop: '4px', fontSize: '14.5px', lineHeight: '1.6' }}><Inline sections={f.sections} /></div>
               </div>
             </li>
@@ -95,7 +96,7 @@ export function Learn({ m }: { m: LearnModel }) {
               <ol style={{ listStyle: 'none', margin: '12px 0 0', padding: '0', columns: '3 240px', columnGap: '32px' }}>
                 {b.chapters.map((c) => (
                   <li key={c.slug} style={{ breakInside: 'avoid', padding: '5px 0', fontSize: '15px' }}>
-                    <Link href={`/read/${b.id}/${c.slug}`} className="h-text-accent" style={link}>{c.title}</Link>
+                    <Link href={`/read/${b.id}/${c.slug}`} className="h-text-accent" style={link} {...(/ introduction$/.test(c.title) ? {} : { 'data-source': 'book' })}>{c.title}</Link>
                   </li>
                 ))}
               </ol>

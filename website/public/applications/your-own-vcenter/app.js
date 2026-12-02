@@ -1,6 +1,6 @@
 (function(){
 'use strict';
-const BUILD={date:'2026-12-01',commit:'4a21aac87657c6ac3d15a700de72aaa8a5e7cf10'};
+const BUILD={date:'2026-12-02',commit:'2d1da657bdeb19e9bb560af2ae39f7e25d91f59b'};
 const BASE='/applications/your-own-vcenter/';
 const store={get(k,d){try{const v=localStorage.getItem('vsc.'+k);return v==null?d:JSON.parse(v);}catch(e){return d;}},set(k,v){try{localStorage.setItem('vsc.'+k,JSON.stringify(v));}catch(e){}}};
 /* ---------- Model: turn RVTools sheets into a vCenter inventory ---------- */

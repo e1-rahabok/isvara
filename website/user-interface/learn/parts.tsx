@@ -1,6 +1,8 @@
+import { Fragment } from 'react';
 import Link from 'next/link';
 import { MONO } from '../frame/ui';
 import { SectionText } from './SectionText';
+import { BookRef } from './BookRef';
 
 // Pieces shared by the pages of /learn (R-CONTENT-009 to R-CONTENT-011): server components, so a page ships no script of its own.
 export type SectionView = { href: string; book: string; page: string; anchor: string; heading: string; caption: string; inside: string[]; group: string | null };
@@ -41,9 +43,9 @@ export function Sections({ sections }: { sections: SectionView[] }) {
           <ol style={{ listStyle: 'none', margin: '0', padding: '0', display: 'flex', flexDirection: 'column', gap: '10px' }}>
             {g.items.map((s) => (
               <li key={s.href}>
-                <Link href={s.href} className="h-text-accent" style={{ fontSize: '16px', fontWeight: '500', color: 'var(--ink)' }}>{s.heading}</Link>
-                <div style={{ fontFamily: MONO, fontSize: '11.5px', color: 'var(--mute)', marginTop: '2px' }}>{s.caption}</div>
-                {s.inside.length > 0 && <div style={{ fontSize: '14px', lineHeight: '1.5', color: 'var(--ink3)', marginTop: '3px' }}>{s.inside.join(' · ')}</div>}
+                <Link href={s.href} className="h-text-accent" style={{ fontSize: '16px', fontWeight: '500', color: 'var(--ink)' }} data-source="book">{s.heading}</Link>
+                <div style={{ fontFamily: MONO, fontSize: '11.5px', color: 'var(--mute)', marginTop: '2px' }}><BookRef text={s.caption} /></div>
+                {s.inside.length > 0 && <div style={{ fontSize: '14px', lineHeight: '1.5', color: 'var(--ink3)', marginTop: '3px' }}>{s.inside.map((t, k) => <Fragment key={k}>{k > 0 && ' · '}<span data-source="book">{t}</span></Fragment>)}</div>}
               </li>
             ))}
           </ol>
@@ -60,7 +62,7 @@ export function Notes({ notes }: { notes: { id: string; title: string }[] }) {
     <div>
       <div style={{ ...label, marginBottom: '6px' }}>Technical notes that go deeper</div>
       <ul style={{ margin: '0', padding: '0 0 0 18px', fontSize: '15px', lineHeight: '1.55', color: 'var(--ink3)' }}>
-        {notes.map((n) => <li key={n.id}>{n.title}</li>)}
+        {notes.map((n) => <li key={n.id} data-source="book">{n.title}</li>)}
       </ul>
     </div>
   );
@@ -75,8 +77,8 @@ export function SectionBlocks({ sections }: { sections: SectionView[] }) {
     group = s.group;
     out.push(
       <section key={s.href} aria-label={s.heading} style={{ marginTop: '26px' }}>
-        <h3 style={{ margin: '0', fontSize: '22px', fontWeight: '500', letterSpacing: '-.02em', lineHeight: '1.25' }}>{s.heading}</h3>
-        <div style={{ fontFamily: MONO, fontSize: '11.5px', color: 'var(--mute)', margin: '4px 0 12px' }}>{s.caption}</div>
+        <h3 style={{ margin: '0', fontSize: '22px', fontWeight: '500', letterSpacing: '-.02em', lineHeight: '1.25' }} data-source="book">{s.heading}</h3>
+        <div style={{ fontFamily: MONO, fontSize: '11.5px', color: 'var(--mute)', margin: '4px 0 12px' }}><BookRef text={s.caption} /></div>
         <SectionText book={s.book} page={s.page} anchor={s.anchor} />
         <p style={{ margin: '12px 0 0', fontSize: '14px' }}>
           <Link href={s.href} className="h-text-accent" style={{ color: 'var(--accent)', fontWeight: '600' }}>Open in the Book →</Link>

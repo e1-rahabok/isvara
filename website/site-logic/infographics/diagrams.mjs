@@ -15,8 +15,8 @@ const { cadence, pillars: P } = facts;
 export const DIAGRAMS = [
   {
     id: 'sp5',
-    title: 'The SP5 framework',
-    description: 'Strategy, policy, people and process on one timeline, the five pillars, inventory and configuration under them, and the platform.',
+    title: 'The IT business strategy',
+    description: 'The SP5 Framework, the IT business strategy supported by five components: Policy, Pillars, Process, People, Platform. The drawing puts strategy, policy, people and process on one timeline, the five pillars, inventory and configuration under them, and the platform.',
     cols: 6,
     nodes: [
       { name: 'Strategy', label: ['Strategy', 'SLA-backed enterprise private cloud'], row: 0, col: 0, span: 6, tone: 'a', text: 'The IT private cloud business strategy: an SLA-backed enterprise private cloud, which the framework implements with five Ps: policy, pillars, process, people, platform.' },
@@ -25,7 +25,7 @@ export const DIAGRAMS = [
       { name: 'Process', label: ['Process'], row: 1, col: 4, span: 2, tone: 'b', text: 'The process runs Day 2, then Day 0, then Day 1, on the same timeline as policy and people.' },
       { name: 'Availability', label: ['Availability'], row: 2, col: 0, span: 2, tone: 'c', text: `${P[0]}: a unit of management with its own discipline. Each extra nine shrinks the margin of error tenfold.` },
       { name: 'Performance', label: ['Performance'], row: 2, col: 2, span: 2, tone: 'c', text: `${P[1]}: the most important pillar in day-to-day operations.` },
-      { name: 'Security', label: ['Security'], row: 2, col: 4, span: 2, tone: 'c', text: `${P[2]}: operational, proactive and dynamic. Compliance belongs to the description of Security, not to its name.` },
+      { name: 'Security', label: ['Security'], row: 2, col: 4, span: 2, tone: 'c', text: `${P[2]}: operational, proactive and dynamic. Compliance belongs to the description of Security and is left out of its name.` },
       { name: 'Capacity', label: ['Capacity'], row: 3, col: 0, span: 3, tone: 'c', text: `${P[3]}: is there enough supply for the demand to come, in two stages (planning, running) and two horizons (short term, long term).` },
       { name: 'Value', label: ['Value'], row: 3, col: 3, span: 3, tone: 'c', text: `${P[4]}: cost and price, which allocation, reservation, commitment and share justify.` },
       { name: 'Inventory and Configuration', label: ['Inventory and Configuration'], row: 4, col: 0, span: 6, tone: 'd', text: 'Not pillars: they sit under all five, and the pillars feed them.' },
