@@ -63,6 +63,10 @@ jobs:
         run: |
           npm run test:exam
           npm run check:exam
+      - name: The quiz's round drawer, mastery grid and data file (T-PRACTICE-002a, T-PRACTICE-003a)
+        run: |
+          npm run test:quiz
+          npm run check:quiz
       - name: No exam question shares a run of 12 words with the benchmark (T-EXAM-012a)
         run: |
           # agent-e2 is public, so the clone needs no token.
@@ -201,6 +205,7 @@ jobs:
           BASE_URL=http://localhost:3000 npm run test:diagrams
           BASE_URL=http://localhost:3000 npm run test:write-to-us
           BASE_URL=http://localhost:3000 npm run test:exam-page
+          BASE_URL=http://localhost:3000 npm run test:quiz-page
           MCP_URL=http://localhost:3000/api/mcp EXPECT_ORIGIN=https://isvara-next.example npm run mcp:smoke
 
   your-own-vcenter:
