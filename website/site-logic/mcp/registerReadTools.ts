@@ -30,7 +30,7 @@ export function registerReadTools(server: McpServer) {
       inputSchema: {
         query: z.string().min(2).max(4000).describe('Words to look for, in the reader\'s own wording, or a pattern when regex is true.'),
         kind: z.enum(['section', 'note', 'figure', 'term', 'misreading', 'metric']).optional().describe('Keep only this kind of result.'),
-        regex: z.boolean().optional().describe('Read the query as a regular expression (at most 200 characters, no back-references). Default false.'),
+        regex: z.boolean().optional().describe('Read the query as a regular expression (at most 80 characters, no back-references). Default false.'),
       },
       outputSchema: {
         results: z.array(z.object({ kind: z.string(), title: z.string(), id: z.string(), snippet: z.string(), address: z.string(), image: z.string().optional() })),
