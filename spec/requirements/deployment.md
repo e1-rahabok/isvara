@@ -75,7 +75,7 @@ Source: CONSTRAINT-10; DESIGN-29 (the switch-over changes the live project's Git
 - And the live project's environment holds every variable the rebuilt site needs before the merge
 - And the live project's Root Directory is set to `website/` just before the merge, so its first build of the merged `main` finds the site; isvara.io keeps serving its last deployment between the two steps
 - And if isvara.io fails after the merge, Vercel's Instant Rollback returns it to the deployment before, and the merge is reverted together with the Root Directory and the removal of the variable `BOOK_EDITION_PREFIX`, which returns the site to the old figures at their old keys; the Word, PDF and archive files stay as uploaded
-- And the gate of the refresh workflow changes to e1-rahabok/isvara, and the secrets `BLOB_READ_WRITE_TOKEN` and, while private-cloud-workspace is private, `AGENT_E2_READ_TOKEN` (it reads that repository's export schema; agent-e2 is public) are set in this repository, in the same step
+- And the gate of the refresh workflow changes to e1-rahabok/isvara, and the secret `BLOB_READ_WRITE_TOKEN` is set in this repository (the repositories it reads are public, so no read token), in the same step
 - And no change reaches the live project's source before that approval
 - And the live project's variable `BOOK_EDITION_PREFIX` is set to `next` in the same step, so the live site reads the new edition's figures from the `next/` prefix of its store (R-DEPLOY-005); the figures were uploaded before, on the author's word
 
