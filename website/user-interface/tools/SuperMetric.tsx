@@ -128,7 +128,7 @@ const linkStyle: React.CSSProperties = { fontFamily: MONO, fontSize: '12px', col
 export default function SuperMetric() {
   const [patternId, setPatternId] = useState('worst');
   const [obj, setObj] = useState('VirtualMachine');
-  const [metricSel, setMetricSel] = useState('cpu|readyPct');
+  const [metricSel, setMetricSel] = useState('mem|usage_average');
   const [customKey, setCustomKey] = useState('');
   const [depth, setDepth] = useState(3);
   const [thr, setThr] = useState(1);
@@ -254,8 +254,8 @@ export default function SuperMetric() {
                   const on = mm.key === metricSel;
                   return (
                     <button key={mm.key} type="button" role="radio" aria-checked={on} onClick={() => setMetricSel(mm.key)} className={on ? undefined : 'h-tint-border50'} style={tile(on)}>
-                      <span style={{ fontSize: '14px', lineHeight: 1.3, color: on ? 'var(--ink)' : 'var(--ink3)' }}>{mm.label}</span>
-                      <span style={{ fontFamily: MONO, fontSize: '11.5px', color: on ? SYN.metric : 'var(--dim)', overflowWrap: 'anywhere' }}>{mm.key}</span>
+                      <span style={{ fontFamily: MONO, fontSize: '12.5px', lineHeight: 1.3, color: on ? SYN.metric : 'var(--ink3)', overflowWrap: 'anywhere' }}>{mm.key}</span>
+                      <span style={{ fontSize: '11.5px', color: 'var(--dim)', overflowWrap: 'anywhere' }}>named in {mm.files[0]}</span>
                     </button>
                   );
                 })}
