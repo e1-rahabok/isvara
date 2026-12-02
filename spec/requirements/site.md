@@ -54,17 +54,19 @@ Test scenarios:
 
 ### R-SITE-004 The manual explains how to take the product
 
-Why: a customer must be able to install without contacting the author (GOAL-3).
+Why: a customer must be able to install without contacting the author (GOAL-3), and must not be led to copy a repository whose licence does not yet exist without knowing it.
 
-Source: SCOPE-3 (customers take Agent E2, the VCF vCommunity Adapter and PCM with the workspace; the pak alone is the simplest deployment; copying privately, since a fork of a public repository is public).
+Source: SCOPE-3 (customers take Agent E2, the VCF vCommunity Adapter and PCM with the workspace; the pak alone is the simplest deployment; copying privately, since a fork of a public repository is public); CONSTRAINT-4 and R-VCENTER-014 (no licence file in release 1.0); QA of the manual build, 2026-12-02.
 
 - Given `/manual`
 - When it opens
 - Then it explains the two ways to deploy and how to copy each repository privately
 - And it links to each repository's own install steps and copies none of them
+- And it says, before the copy steps, that the repositories carry no licence in release 1.0, so the author's written permission is needed to copy one for use at a customer; the terms come with the customer's own deployment after release 1.0; and the way to ask is Write to us
 
 Test scenarios:
 - T-SITE-004a (anywhere, page test): the manual names both deployments and the private copy; every install link points to a repository's README or installation guide on GitHub.
+- T-SITE-004b (anywhere, page test, would fail if a customer could read the copy steps without learning that a licence is missing): the manual's text names the missing licence, the permission it needs and Write to us, and that statement comes before the first copy step on the page.
 
 ### R-SITE-005 Downloads stay; the books are no longer pages
 
