@@ -3,15 +3,15 @@
 import { useMemo, useState } from 'react';
 import { fmt } from '@/site-logic/calculators/format';
 import {
-  CLASSES, DEFAULTS, WORKSHEET, bindingLabel, capacitySeed, computeCapacity, consumptionBand, consumptionRows,
+  CATALOG_COMMIT, CLASSES, DEFAULTS, KNOWLEDGE, bindingLabel, capacityMarkdown, capacitySeed, computeCapacity, consumptionBand, consumptionRows, fitPerClass,
   type CapacityInput, type ConsKey,
 } from '@/site-logic/calculators/capacityPlanner';
-import { blobMeta } from '../frame/model';
+import Link from 'next/link';
 import { MONO } from '../frame/ui';
-import { Actions, AskIoButton, Cites, Columns, Instrument, Kicker, Note, NumberRow, OutRow, Panel, SliderRow, Stack, StatGrid, TONE, ToolScreen, Verdict, bandTone } from './kit';
+import { Actions, AskIoButton, Cites, CopyButton, PdfButton, Columns, Instrument, Kicker, Note, NumberRow, OutRow, Panel, Stack, StatGrid, TONE, ToolScreen, Verdict, bandTone } from './kit';
 
-// Tool 07 in the Signal design. Same maths as /tools/capacity-planner (site-logic/calculators/capacityPlanner, a
-// port of the guide's Capacity Planning worksheet), laid out as the dial is: how many VMs fit is the
+// Tool 07 in the Signal design. The maths is Agent E2’s planning calculator (site-logic/calculators/capacityPlanner); every
+// default is a row of Agent E2’s capacity catalog (R-TOOL-002). Laid out as the dial is: how many VMs fit is the
 // instrument, the host and the three classes of service drive it.
 const READS = [
   { label: 'Mixed workload: Gold, Silver, Bronze', href: '/read/part-1/capacity-management#capacity-model' },
@@ -35,10 +35,6 @@ const MODELS: { key: 'alloc' | 'res' | 'util'; desc: string }[] = [
 const dec = (x: number) => (Number.isFinite(x) ? x.toLocaleString('en-GB', { maximumFractionDigits: 2 }) : fmt.int(NaN));
 const pctOf = (x: number, scale: number) => `${Number.isFinite(x) ? Math.min(100, Math.max(0, (x / scale) * 100)) : 0}%`;
 
-const meta = blobMeta(WORKSHEET.slug);
-const fmtSize = (b: number) => (b >= 1048576 ? (b / 1048576).toFixed(1) + ' MB' : Math.round(b / 1024) + ' KB');
-const fmtDate = (d: string) => new Date(d).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
-const WORKSHEET_NOTE = [WORKSHEET.note, meta && fmtSize(meta.bytes), meta?.date && fmtDate(meta.date)].filter(Boolean).join(' · ');
 
 const btn: React.CSSProperties = { display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: '8px', padding: '12px 18px', borderRadius: '9px', fontSize: '14.5px', whiteSpace: 'nowrap' };
 
@@ -148,7 +144,7 @@ function Pair({ a, au, b, bu }: { a: string; au: string; b: string; bu: string }
 export default function CapacityPlanner() {
   const [inp, setInp] = useState<CapacityInput>(DEFAULTS);
   const set = <K extends keyof CapacityInput>(k: K) => (v: CapacityInput[K]) => setInp((s) => ({ ...s, [k]: v }));
-  const setAt = (k: 'cpuOC' | 'memOC' | 'counts', i: number) => (v: number) => setInp((s) => ({ ...s, [k]: s[k].map((x, j) => (j === i ? v : x)) }));
+  const setAt = (k: 'cpuOC' | 'memOC' | 'counts' | 'vcpu' | 'cpuRes' | 'memRes' | 'cpuPeak' | 'memPeak', i: number) => (v: number) => setInp((s) => ({ ...s, [k]: s[k].map((x, j) => (j === i ? v : x)) }));
   const m = useMemo(() => computeCapacity(inp), [inp]);
 
   const key = (m.bindingKey || null) as ConsKey | null;
@@ -157,8 +153,7 @@ export default function CapacityPlanner() {
   const word = key ? WORD[band] : 'no valid constraint';
   const limit = key ? bindingLabel(key) : '';
   const rows = consumptionRows(m);
-  const pubMax = Math.max(m.pub5yr, inp.privateCost, 1);
-  const savingsTone = m.savings > 0 ? 'green' : 'red';
+  const perClass = fitPerClass(inp);
 
   return (
     <ToolScreen
@@ -174,8 +169,8 @@ export default function CapacityPlanner() {
             </span>
           </div>
           <div style={{ display: 'flex', alignItems: 'baseline', gap: '10px', marginTop: '18px' }}>
-            <span style={{ fontSize: 'clamp(64px,8vw,104px)', fontWeight: 500, letterSpacing: '-.05em', lineHeight: 0.9, fontVariantNumeric: 'tabular-nums' }}>{fmt.num(m.fitMix, 1)}</span>
-            <span style={{ fontFamily: MONO, fontSize: '15px', color: 'var(--mute)' }}>VMs</span>
+            <span style={{ fontSize: 'clamp(64px,8vw,104px)', fontWeight: 500, letterSpacing: '-.05em', lineHeight: 0.9, fontVariantNumeric: 'tabular-nums' }}>{fmt.int(m.fitWhole)}</span>
+            <span style={{ fontFamily: MONO, fontSize: '15px', color: 'var(--mute)' }}>VMs ({fmt.num(m.fitMix, 2)} exact)</span>
           </div>
           <div style={{ marginTop: '10px', fontSize: '15px', lineHeight: 1.5, color: 'var(--ink3)' }}>
             {key ? <>of this mix fit before <b style={{ color: 'var(--ink)', fontWeight: 600 }}>{limit}</b>, the binding model, reaches 100%. You planned {fmt.int(m.totalVMs)}.</> : <>The inputs give no valid constraint: check for a zero capacity or overcommit.</>}
@@ -197,14 +192,15 @@ export default function CapacityPlanner() {
     >
       <Columns min={420}>
         <Panel title="ESXi host capacity" note="the provider">
-          <Note style={{ marginBottom: '6px', fontSize: '13.5px' }}>The physical host. Usable capacity removes hypervisor overhead; reservation is capped at base clock.</Note>
+          <Note style={{ marginBottom: '6px', fontSize: '13.5px' }}>The physical host. Usable capacity removes hypervisor overhead once; reservation is capped at base clock. Memory counts DRAM only, with no memory tiering.</Note>
           <NumberRow label="CPU cores" value={inp.cores} onChange={set('cores')} min={0} unit="cores" />
           <NumberRow label="CPU speed" value={inp.cpuSpeed} onChange={set('cpuSpeed')} min={0} step={0.1} unit="GHz" />
           <NumberRow label="Physical memory" value={inp.memoryGB} onChange={set('memoryGB')} min={0} unit="GB" />
           <NumberRow label="Hypervisor CPU overhead" hint="ESXi + vSAN + NSX" value={inp.hypCpu} onChange={set('hypCpu')} min={0} unit="threads" />
           <NumberRow label="System CPU reservation" value={inp.sysRes} onChange={set('sysRes')} min={0} unit="GHz" />
           <NumberRow label="Hypervisor memory overhead" value={inp.hypMem} onChange={set('hypMem')} min={0} unit="GB" />
-          <NumberRow label="Memory tiering" value={inp.memTier} onChange={set('memTier')} min={0} unit="GB" />
+          <NumberRow label="Hosts in the cluster" value={inp.hosts} onChange={set('hosts')} min={1} unit="hosts" />
+          <NumberRow label="Hosts kept for HA" value={inp.haHosts} onChange={set('haHosts')} min={0} unit="hosts" />
           <div style={{ marginTop: '18px' }}><Kicker>Usable after overhead</Kicker></div>
           <OutRow label="Threads (HT)" value={fmt.int(m.threads)} unit="threads" />
           <OutRow label="Usable CPU (utilisation)" value={fmt.int(m.usableCpuUtil)} unit="threads" strong />
@@ -213,16 +209,8 @@ export default function CapacityPlanner() {
         </Panel>
 
         <Panel title="VM sizing" note="the consumer">
-          <Note style={{ marginBottom: '6px', fontSize: '13.5px' }}>One representative VM per class. Gold is 4× Bronze, Silver 2×. Utilisation and reservation are set per class.</Note>
+          <Note style={{ marginBottom: '6px', fontSize: '13.5px' }}>One representative VM per class, the size Agent E2 plans with. Size, reservation and expected peak are set per class in the table below.</Note>
           <NumberRow label="GB RAM per vCPU" value={inp.ramPerVcpu} onChange={set('ramPerVcpu')} min={0} unit="GB" />
-          <NumberRow label="Bronze vCPU (base size)" value={inp.bronzeCpu} onChange={set('bronzeCpu')} min={0} unit="vCPU" />
-          <SliderRow label="CPU utilisation (together)" value={inp.cpuUtil * 100} display={fmt.num(inp.cpuUtil * 100, 0)} onChange={(v) => set('cpuUtil')(v / 100)} min={0} max={100} unit="%" />
-          <SliderRow label="Memory utilisation (together)" value={inp.memUtil * 100} display={fmt.num(inp.memUtil * 100, 0)} onChange={(v) => set('memUtil')(v / 100)} min={0} max={100} unit="%" />
-          <SliderRow label="Gold CPU reserved" value={inp.goldCpuRes * 100} display={fmt.num(inp.goldCpuRes * 100, 0)} onChange={(v) => set('goldCpuRes')(v / 100)} min={0} max={100} unit="%" />
-          <SliderRow label="Gold memory reserved" value={inp.goldMemRes * 100} display={fmt.num(inp.goldMemRes * 100, 0)} onChange={(v) => set('goldMemRes')(v / 100)} min={0} max={100} unit="%" />
-          <Note style={{ marginTop: '10px', fontSize: '12.5px', fontFamily: MONO, color: 'var(--dim)' }}>
-            Silver and Bronze halve each step: CPU {dec(inp.goldCpuRes * 100)} / {dec(inp.goldCpuRes * 50)} / {dec(inp.goldCpuRes * 25)}%, memory {dec(inp.goldMemRes * 100)} / {dec(inp.goldMemRes * 50)} / {dec(inp.goldMemRes * 25)}%
-          </Note>
           <div style={{ marginTop: '18px' }}><Kicker>One VM per class</Kicker></div>
           {CLASSES.map((c, i) => (
             <OutRow key={c} label={<span style={{ display: 'inline-flex', alignItems: 'center', gap: '9px' }}><Swatch i={i} />{c} VM</span>} value={`${fmt.int(m.configCpu[i])} vCPU · ${fmt.int(m.configMem[i])} GB`} />
@@ -234,7 +222,7 @@ export default function CapacityPlanner() {
         <Columns min={420}>
           <Stack>
             <Panel title="Classes of service" note="Gold · Silver · Bronze">
-              <Note style={{ marginBottom: '8px', fontSize: '13.5px' }}>Overcommit ratios per class. CPU and memory each have their own; Bronze is the densest. Set how many of each class run on this host.</Note>
+              <Note style={{ marginBottom: '8px', fontSize: '13.5px' }}>The defaults are Agent E2’s planning numbers for each class. CPU and memory each have their own overcommit; Bronze is the densest. Set how many of each class run on this host.</Note>
               {/* Scrolls inside its own box if a phone is narrower than the matrix. */}
               <div style={{ overflowX: 'auto' }}>
                 <div style={{ minWidth: '300px' }}>
@@ -253,6 +241,21 @@ export default function CapacityPlanner() {
                   <MatrixRow label="Memory overcommit" hint="vs DRAM">
                     {CLASSES.map((c, i) => <CellInput key={c} label={`${c} memory overcommit`} step={0.1} value={inp.memOC[i]} onChange={setAt('memOC', i)} />)}
                   </MatrixRow>
+                  <MatrixRow label="vCPU per VM" hint="planning size">
+                    {CLASSES.map((c, i) => <CellInput key={c} label={`${c} vCPU per VM`} value={inp.vcpu[i]} onChange={setAt('vcpu', i)} />)}
+                  </MatrixRow>
+                  <MatrixRow label="CPU reserved" hint="share of the VM">
+                    {CLASSES.map((c, i) => <CellInput key={c} label={`${c} CPU reservation`} step={0.025} value={inp.cpuRes[i]} onChange={setAt('cpuRes', i)} />)}
+                  </MatrixRow>
+                  <MatrixRow label="Memory reserved" hint="share of the VM">
+                    {CLASSES.map((c, i) => <CellInput key={c} label={`${c} memory reservation`} step={0.05} value={inp.memRes[i]} onChange={setAt('memRes', i)} />)}
+                  </MatrixRow>
+                  <MatrixRow label="CPU busy together" hint="expected peak">
+                    {CLASSES.map((c, i) => <CellInput key={c} label={`${c} CPU peak`} step={0.05} value={inp.cpuPeak[i]} onChange={setAt('cpuPeak', i)} />)}
+                  </MatrixRow>
+                  <MatrixRow label="Memory in use together" hint="expected peak">
+                    {CLASSES.map((c, i) => <CellInput key={c} label={`${c} memory peak`} step={0.05} value={inp.memPeak[i]} onChange={setAt('memPeak', i)} />)}
+                  </MatrixRow>
                   <MatrixRow label="Allocation capacity" hint="vCPU · GB">
                     {CLASSES.map((c, i) => <Pair key={c} a={fmt.int(m.allocCpu[i])} au="vCPU" b={fmt.int(m.allocMem[i])} bu="GB" />)}
                   </MatrixRow>
@@ -267,7 +270,7 @@ export default function CapacityPlanner() {
             </Panel>
             <StatGrid items={[
               { label: 'VMs in this mix', value: fmt.int(m.totalVMs), unit: 'VMs', sub: `${fmt.int(m.totalVcpu)} vCPU · ${fmt.int(m.totalVram)} GB vRAM` },
-              { label: 'Fits before 100%', value: fmt.num(m.fitMix, 1), unit: 'VMs', sub: 'this mix, scaled to full capacity' },
+              { label: 'Fits before 100%', value: fmt.int(m.fitWhole), unit: 'VMs', sub: `this mix scaled to full capacity (${fmt.num(m.fitMix, 2)} exact), rounded down` },
               { label: 'Binding constraint', value: fmt.pct(m.binding), tone, sub: key ? `${limit} is the limit` : 'inputs give no valid constraint' },
             ]} />
           </Stack>
@@ -295,8 +298,8 @@ export default function CapacityPlanner() {
             <div style={{ marginTop: '18px' }}>
               <Verdict tone={tone} title={key ? <>{limit} is the limit at {fmt.pct(m.binding)}: {word}.</> : <>The inputs give no valid constraint.</>}>
                 {!key ? 'A zero capacity or overcommit leaves a model undefined. Check the host and the class inputs.'
-                  : band === 'green' ? 'The binding model sits inside 90 to 110%, the band the worksheet aims for.'
-                  : band === 'amber' ? <>Every model is under 90%, so this host has room: about <b>{fmt.num(m.fitMix, 1)}</b> VMs of this mix fit before 100%.</>
+                  : band === 'green' ? 'The binding model sits inside 90 to 110%, the band to aim for.'
+                  : band === 'amber' ? <>Every model is under 90%, so this host has room: about <b>{fmt.int(m.fitWhole)}</b> VMs of this mix fit before 100%.</>
                   : 'The binding model is past 110%, so this mix does not fit: reduce the VM count or resize the classes.'}
               </Verdict>
             </div>
@@ -306,6 +309,8 @@ export default function CapacityPlanner() {
             <div style={{ marginTop: '18px' }}>
               <Actions>
                 <AskIoButton primary seed={capacitySeed(inp, m)} label="Ask iO about this plan" />
+                <CopyButton text={capacityMarkdown(inp, m)} />
+                <PdfButton get={() => ({ title: 'Capacity plan', subtitle: `${inp.cores} cores, ${inp.memoryGB} GB`, html: `<pre>${capacityMarkdown(inp, m).replace(/&/g, '&amp;').replace(/</g, '&lt;')}</pre>` })} label="Print report" />
               </Actions>
             </div>
           </Panel>
@@ -313,36 +318,10 @@ export default function CapacityPlanner() {
       </div>
 
       <div style={{ marginTop: '16px' }}>
-        <Panel title="Cost comparison" note="five years, per host">
-          <Note style={{ fontSize: '13.5px' }}>Public cloud has no class of service: every VM is priced the same. Private cloud cost is per host over five years.</Note>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(min(100%,340px),1fr))', gap: '8px clamp(24px,4vw,48px)', marginTop: '8px', alignItems: 'start' }}>
-            <div style={{ minWidth: 0 }}>
-              <NumberRow label="Public CPU price" hint="per vCPU per year" value={inp.pubCpu} onChange={set('pubCpu')} min={0} unit="$" />
-              <NumberRow label="Public RAM price" hint="per GB per year" value={inp.pubRam} onChange={set('pubRam')} min={0} unit="$" />
-              <NumberRow label="Private cost / host (5 yr)" value={inp.privateCost} onChange={set('privateCost')} min={0} step={1000} unit="$" />
-              <NumberRow label="Hosts per cluster" hint="including HA" value={inp.hosts} onChange={set('hosts')} min={0} unit="hosts" />
-            </div>
-            <div style={{ minWidth: 0, paddingTop: '12px' }}>
-              <Kicker>5-yr savings vs public</Kicker>
-              <div style={{ marginTop: '8px', fontSize: 'clamp(40px,4.4vw,56px)', fontWeight: 500, letterSpacing: '-.04em', lineHeight: 1, color: TONE[savingsTone], fontVariantNumeric: 'tabular-nums' }}>{fmt.money(m.savings)}</div>
-              <div style={{ marginTop: '6px', fontSize: '13px', color: 'var(--dim)' }}>private cloud vs public, per host</div>
-              <div style={{ display: 'grid', gap: '12px', marginTop: '20px' }}>
-                {([['Public cloud over 5 years', m.pub5yr, 'rgba(var(--line-rgb),.32)'], ['Private cloud over 5 years / host', inp.privateCost, 'var(--accent-fill)']] as const).map(([l, v, c]) => (
-                  <div key={l}>
-                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: '12px', fontSize: '13.5px', color: 'var(--ink3)' }}>
-                      <span>{l}</span><span style={{ fontFamily: MONO, fontSize: '13.5px', color: 'var(--ink)', whiteSpace: 'nowrap' }}>{fmt.money(v)}</span>
-                    </div>
-                    <div style={{ marginTop: '6px', height: '10px', borderRadius: '999px', background: 'rgba(var(--line-rgb),.07)' }}>
-                      <div style={{ width: pctOf(v, pubMax), height: '100%', borderRadius: '999px', background: c, transition: 'width .3s' }} />
-                    </div>
-                  </div>
-                ))}
-              </div>
-              <div style={{ marginTop: '12px' }}>
-                <OutRow label="Public cloud annual (this mix)" value={fmt.money(m.pubAnnual)} />
-                <OutRow label="Capacity reserved for HA (1 of hosts)" value={fmt.pct(m.haFrac)} />
-              </div>
-            </div>
+        <Panel title="If the host ran one class" note="how many fit, rounded down">
+          <Note style={{ fontSize: '13.5px' }}>The host is full at the lowest of six numbers. Each class has its own six: the allocation, reservation and utilisation models, each for CPU and memory.</Note>
+          <div style={{ marginTop: '10px' }}>
+            {perClass.map((c) => <OutRow key={c.name} label={`${c.name} VMs`} value={`${fmt.int(c.fit)} (${fmt.num(c.exact, 2)})`} unit={bindingLabel(c.key)} />)}
           </div>
         </Panel>
       </div>
@@ -350,15 +329,15 @@ export default function CapacityPlanner() {
       <div style={{ marginTop: '16px' }}>
         <Columns min={420}>
           <Panel title="In the guide" note="the book on capacity">
-            <Note>The book’s mixed-workload example puts utilisation, reservation, allocation and contention together across three classes of service, with a consistent 2x gap between Gold, Silver and Bronze. This planner is the spreadsheet that comes with it.</Note>
+            <Note>The book’s mixed-workload example puts utilisation, reservation, allocation and contention together across three classes of service, with a consistent 2x gap between Gold, Silver and Bronze. This planner follows the same model.</Note>
             <div style={{ marginTop: '16px' }}><Cites links={READS} label="Open the chapter" /></div>
           </Panel>
-          <Panel title="The worksheet" note={WORKSHEET_NOTE}>
-            <Note>Interactive version of the Capacity Planning worksheet from the guide. Defaults reproduce it; change any input to model your estate. As the book says, confirm the size of your ESXi host first.</Note>
+          <Panel title="Where the numbers come from" note="Agent E2">
+            <Note>Every overcommit, reservation, expected peak, VM size and overhead is a row of Agent E2’s capacity catalog (export at commit {CATALOG_COMMIT.slice(0, 7)}). Change any input to model your estate; Reset returns to Agent E2’s numbers.</Note>
             <div style={{ marginTop: '16px' }}>
               <Actions>
-                <a href={WORKSHEET.href} className="h-fill" style={{ ...btn, border: 0, background: 'var(--accent-fill)', color: '#0e1014', fontWeight: 600 }}>Download the worksheet</a>
-                <button type="button" onClick={() => setInp(DEFAULTS)} className="h-soft12" style={{ ...btn, border: 0, background: 'rgba(var(--line-rgb),.07)', fontWeight: 500 }}>Reset to the defaults</button>
+                <Link href={`/knowledge/${KNOWLEDGE.id}`} className="h-soft12" style={{ ...btn, background: 'rgba(var(--line-rgb),.07)', fontWeight: 500 }}>Open the knowledge file</Link>
+                <button type="button" onClick={() => setInp(DEFAULTS)} className="h-soft12" style={{ ...btn, border: 0, background: 'rgba(var(--line-rgb),.07)', fontWeight: 500 }}>Reset to Agent E2’s numbers</button>
               </Actions>
             </div>
           </Panel>
