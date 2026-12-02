@@ -4,7 +4,7 @@
 // (or MCP_URL=https://isvara.io/api/mcp npm run mcp:smoke against production).
 import { Client } from '@modelcontextprotocol/sdk/client/index.js';
 import { StreamableHTTPClientTransport } from '@modelcontextprotocol/sdk/client/streamableHttp.js';
-import { OFFERED, compare, forbiddenWord, namesOf } from '../site-logic/mcp/serverList.mjs';
+import { LIST, OFFERED, compare, forbiddenWord, namesOf } from '../site-logic/mcp/serverList.mjs';
 
 const url = new URL(process.env.MCP_URL || 'http://localhost:3000/api/mcp');
 const client = new Client({ name: 'isvara-smoke', version: '1.0.0' });
