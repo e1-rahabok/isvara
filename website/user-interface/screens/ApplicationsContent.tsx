@@ -64,7 +64,7 @@ export function ApplicationsContent({ pcmDemo, vcenter }: CardsProps) {
     {
       label: 'What it reads',
       pcm: 'VCF Operations, through the VCF vCommunity Adapter.',
-      vc: 'Sample data, and files from RVTools, a free tool that exports a vSphere inventory to a spreadsheet. You drop them into the browser.',
+      vc: 'Sample data, and files from RVTools, a free program that exports a vSphere inventory to a spreadsheet. You drop them into the browser.',
     },
     {
       label: 'How to get it',

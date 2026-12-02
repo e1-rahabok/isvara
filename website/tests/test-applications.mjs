@@ -54,8 +54,8 @@ expect(both.includes('href="https://pcm.example.test/"') && both.includes('href=
 const alone = render({ pcmDemo: null, vcenter: null })
 expect(!alone.includes('/applications/your-own-vcenter') && !/your own vcenter/i.test(text(alone).replace(/The vCenters it imitates/g, '')), '021a: with the vCenter copy absent the page names no Your own vCenter and links to none')
 expect(/The hosted copy is not open yet\./.test(text(alone)) && !alone.includes('data-pcm-demo'), '021a: with no PCM address the row says the copy is not open and shows no link')
-expect(cells.every((r) => !/\b(demo|tool|calculator|installer|zip)\b/i.test(r.join(' ').replace('RVTools, a free tool that exports', 'RVTools, a free program that exports'))), '021c: no sentence about an application names it a demo, tool, calculator, installer or zip')
-{ const seen = text(both); const first = (w) => seen.indexOf(w); expect(first('VMware Cloud Foundation (VCF)') >= 0 && first('VMware Cloud Foundation (VCF)') < first('VCF'), '021c: VCF is explained before its first use'); expect(first('RVTools, a free tool that exports a vSphere inventory to a spreadsheet') >= 0 && first('RVTools, a free tool') <= first('RVTools'), '021c: RVTools is explained where it first appears') }
+expect(cells.every((r) => !/\b(demo|tool|calculator|installer|zip)\b/i.test(r.join(' '))), '021c: no sentence about an application names it a demo, tool, calculator, installer or zip')
+{ const seen = text(both); const first = (w) => seen.indexOf(w); expect(first('VMware Cloud Foundation (VCF)') >= 0 && first('VMware Cloud Foundation (VCF)') < first('VCF'), '021c: VCF is explained before its first use'); expect(first('RVTools, a free program that exports a vSphere inventory to a spreadsheet') >= 0 && first('RVTools, a free program') <= first('RVTools'), '021c: RVTools is explained where it first appears') }
 expect(/PCM \(Private Cloud Manager\)/.test(text(both)), '021c: PCM comes with Private Cloud Manager on its first mention')
 
 const base = process.env.BASE_URL
