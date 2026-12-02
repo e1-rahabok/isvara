@@ -42,12 +42,12 @@ export default function Page() {
       <SitePage
         kicker="Manual"
         title="Taking the product"
-        intro="The product has three parts that work together: Agent E2, the VCF vCommunity Adapter and Private Cloud Manager, with the Private Cloud Workspace that holds the specification that binds them. Each part lives in its own repository on GitHub."
+        intro="The product has three parts that work together: Agent E2, the VCF vCommunity Adapter (an add-on for VMware Cloud Foundation, VCF, Operations) and Private Cloud Manager, with the Private Cloud Workspace that holds the specification that binds them. Each part lives in its own repository on GitHub."
       >
         <h2>The three parts</h2>
         <ul>
-          <li><b>Agent E2</b> holds the knowledge base and the agent that answers private cloud operations questions at Level 400. It runs as a service on a Linux VM.</li>
-          <li><b>The VCF vCommunity Adapter</b> is a management pack for VCF Operations. It computes the KPIs inside VCF Operations and publishes them under the key prefix <code>vCommunity|</code>. It is one file, a pak.</li>
+          <li><b>Agent E2</b> holds the knowledge base and the agent that answers private cloud operations questions in depth, for experienced administrators. It runs as a service on a Linux virtual machine (VM).</li>
+          <li><b>The VCF vCommunity Adapter</b> is a management pack for VCF Operations. It computes key performance indicators (KPIs) inside VCF Operations and publishes them under the key prefix <code>vCommunity|</code>. It is one file, a pak.</li>
           <li><b>PCM</b>, Private Cloud Manager, is a web application for operations roles. It asks Agent E2 to explain the scores it shows. The prototype runs on synthetic data and connects to neither vCenter nor VCF Operations.{PCM_DEMO_HREF && <> Its hosted copy is at <a href={PCM_DEMO_HREF} target="_blank" rel="noopener" data-pcm-demo>{PCM_DEMO_LABEL}</a>.</>}</li>
         </ul>
 
@@ -59,7 +59,7 @@ export default function Page() {
           <li><a href={ADAPTER_INSTALL} target="_blank" rel="noopener">Installation guide of the VCF vCommunity Adapter</a></li>
         </ul>
         <h3>The whole product</h3>
-        <p>Agent E2 and PCM run as two services on one Linux VM that has systemd and Python 3.9 or later. PCM listens inside the VM, and nginx ends HTTPS in front of it. Agent E2 listens on the loopback only, and PCM calls it there. The adapter is installed in VCF Operations as above.</p>
+        <p>Agent E2 and PCM run as two services on one Linux VM that has systemd, the Linux service manager, and Python 3.9 or later. PCM listens inside the VM, and nginx, a web server, serves it over HTTPS, which is encrypted web traffic. Agent E2 listens on the loopback only, and PCM calls it there. The adapter is installed in VCF Operations as above.</p>
         <ul>
           <li>PCM has no sign-in yet. Limit its port to your lab network with the VM&apos;s firewall before you open it.</li>
           <li>Agent E2 reaches a model through an AI gateway key kept in the VM&apos;s environment file. A site that cannot send data to a cloud model points Agent E2 at its own model server instead.</li>
@@ -68,7 +68,7 @@ export default function Page() {
         </ul>
 
         <h2>Install steps of each repository</h2>
-        <p>The steps stay in each repository, where they are tested with the code. The manual links to them and copies none.</p>
+        <p>The steps stay in each repository, where they are tested with the code. Follow the link for the part you install.</p>
         <div style={{ overflowX: 'auto' }}>
         <table>
           <thead><tr><th>Part</th><th>Repository</th><th>Install steps</th></tr></thead>
