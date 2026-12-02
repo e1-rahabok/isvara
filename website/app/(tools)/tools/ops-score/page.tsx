@@ -1,6 +1,6 @@
 import { Dial } from '@/user-interface/screens/Dial';
 
-// The dial is the design's own screen over site-logic/calculators/opsScore.ts (the one curve iO and the MCP server share).
+// The dial is the design's own screen over site-logic/calculators/opsScore.ts (the one curve Ask and the MCP server share).
 // Its title, description and canonical live in the sibling layout.tsx; the structured data is here.
 const SITE_URL = 'https://isvara.io';
 const appLd = {

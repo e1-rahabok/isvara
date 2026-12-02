@@ -136,6 +136,6 @@ export const slaPdf = (org: string, tiers: Tier[], slis: typeof DEFAULT_SLIS, co
   html: slaReportHtml(org, tiers, slis, compliance),
 });
 
-/** The question handed to iO from either layout (onTiers: the classes switched on). */
+/** The question handed to Ask from either layout (onTiers: the classes switched on). */
 export const slaSeed = (onTiers: Tier[], slis: typeof DEFAULT_SLIS) =>
   `Review this SLA draft for my private cloud: ${onTiers.map((t) => `${t.name} at ${t.price.toFixed(2)}x price, ${t.cpuOc} CPU overcommit, ${t.avail}% availability, ${t.perf}% performance`).join('; ')}; shared SLIs ${slis.map((s) => `${s.resource} ${s.limit}${s.unit}`).join(', ')}. What would the guide challenge or improve?`;

@@ -1,12 +1,12 @@
 // Names that stay in the browser. The health check registers the estate's own names here (clusters,
-// VMs, hosts, datastores, vCenters, datacenters, snapshots); every question to iO goes out with each
+// VMs, hosts, datastores, vCenters, datacenters, snapshots); every question to Agent E2 goes out with each
 // one swapped for a stand-in ("cluster-x01", "vm-x007"), so neither the model nor the question log
 // ever sees them, and every message is shown with the stand-ins swapped back. One book per page
 // session (it lives in AgentProvider), so a name keeps its stand-in for the whole thread. Pure.
 
 export type NameKind = 'cluster' | 'vm' | 'host' | 'datastore' | 'vcenter' | 'datacenter' | 'snapshot';
 const WIDTH: Record<NameKind, number> = { cluster: 2, vm: 3, host: 2, datastore: 2, vcenter: 1, datacenter: 1, snapshot: 2 };
-// A stand-in: never a real name's spelling in practice (the "x"), and what iO repeats verbatim.
+// A stand-in: never a real name's spelling in practice (the "x"), and what the assistant repeats verbatim.
 const STAND_IN = /(^|[^A-Za-z0-9_.-])((?:cluster|vm|host|datastore|vcenter|datacenter|snapshot)-x\d+)(?![A-Za-z0-9_-])/gi;
 // Default object names say nothing about an estate and are ordinary words in a question.
 const GENERIC = new Set(['cluster', 'datacenter', 'datastore', 'host', 'vm', 'vcenter', 'local', 'default', 'none', 'n/a']);

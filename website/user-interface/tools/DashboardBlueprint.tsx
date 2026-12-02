@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { COMMON_FILES, EXPORT_COMMIT, PERSONAS, blueprintMarkdown, blueprintPdf, blueprintSeed, fileView, parts, type Block, type Persona } from '@/site-logic/calculators/dashboardBlueprint';
 import { hrefFor } from '../frame/model';
 import { MONO } from '../frame/ui';
-import { Actions, AskIoButton, Columns, CopyButton, Instrument, Kicker, Note, Panel, PdfButton, ToolScreen } from './kit';
+import { Actions, AskButton, Columns, CopyButton, Instrument, Kicker, Note, Panel, PdfButton, ToolScreen } from './kit';
 
 // Tool 06 in the Signal design. The dashboards, rules and misreadings are Agent E2's dashboard files, shown as the export holds
 // them (R-TOOL-005); the tool keeps no dashboard text of its own (site-logic/calculators/dashboardBlueprint).
@@ -151,7 +151,7 @@ export default function DashboardBlueprint() {
         <Actions>
           <CopyButton primary text={md} label="Copy blueprint as Markdown" />
           <PdfButton get={() => blueprintPdf(p)} />
-          <AskIoButton seed={blueprintSeed(p)} label="Refine it with iO" />
+          <AskButton seed={blueprintSeed(p)} label="Ask about this" />
         </Actions>
         <Note style={{ marginTop: '10px', fontSize: '13px' }}>Numbers and text are Agent E2’s, from the export at commit {EXPORT_COMMIT.slice(0, 7)}.</Note>
       </div>

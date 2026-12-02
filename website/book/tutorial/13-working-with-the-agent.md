@@ -231,10 +231,10 @@ Some documents are mainly for people: the readme, the brief, the design, this tu
 
 **For people,** the rules began as the ones the author had worked out in the knowledge service's repository ([writing.md](https://github.com/e1-rahabok/agent-e2/blob/main/project/knowledge-rules/writing.md)), after fixing AI-written text there several times. In the second milestone of the [roadmap](../ROADMAP.md) they moved to this workspace's [writing rules](../writing/README.md), so every repository follows one copy. The rules:
 
-- plain sentences, with the fact itself rather than filler;
+- plain sentences that state the fact itself, without filler;
 - none of the phrases on a list of typical AI wording, each listed with its plain replacement, kept in one file in this workspace ([flagged-phrases.yaml](../writing/flagged-phrases.yaml));
 - no slogans, and no sentence that defines a thing by what it is not;
-- headings that name the topic, as in a reference book: "Stop conditions" rather than "When the agent must stop";
+- headings that name the topic, as in a reference book: "Stop conditions" in place of "When the agent must stop";
 - short table cells, with bullets instead when the text is long, because GitHub squeezes wide tables.
 
 A page a person reads inside the product follows, like a document on GitHub, the same rules and uses that reader's words: no internal ID, code name or unexplained abbreviation. The rule is in CLAUDE.md, and QA reads each such page as its reader.
