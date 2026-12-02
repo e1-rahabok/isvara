@@ -41,10 +41,14 @@ function Line({ text }: { text: string }) {
   );
 }
 
+const hasFile = (text: string) => parts(text).some((x) => x.file);
+
 function Blocks({ items }: { items: Block[] }) {
   return (
     <div>
       {items.map((b, i) => {
+        // An excerpt shows a line of the file as written. A line that names another file by its id is left out: the file is linked by its title in its own panel.
+        if (b.t === 'table' ? b.rows.some((r) => r.some(hasFile)) : hasFile(b.text)) return null;
         if (b.t === 'table') {
           return (
             <div key={i} style={{ overflowX: 'auto', margin: '10px 0' }}>
