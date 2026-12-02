@@ -54,7 +54,7 @@ The one list of every page of isvara.io: its address, who it is for, which miles
 | `/infographics/<id>` | Six drawings, drafts until reviewed. For: Reader. | parallel only, M4.5 | R-DIAGRAM-003 |
 | `/safety` | How the guard and the evals keep Ask safe. For: Leader. | planned, M5 | R-ASK-012 |
 | `/practice` | Practice: the page that leads to every round. For: Reader. | planned, M6 | R-PRACTICE-001 |
-| `/practice/quiz` | A quiz round on a path or crossing. For: Reader. | planned, M6 | R-PRACTICE-002 |
+| `/practice/quiz` | A quiz round on a path or crossing. For: Reader. | parallel only, M6 | R-PRACTICE-002 |
 | `/practice/mastery` | The mastery map. For: Reader. | planned, M6 | R-PRACTICE-004 |
 | `/practice/daily` | The daily question. For: Reader. | parallel only, M6 | R-PRACTICE-006 |
 | `/practice/week` | The quiz of the week. For: Reader. | planned, M6 | R-PRACTICE-008 |

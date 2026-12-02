@@ -81,6 +81,8 @@
     "upload-edition": "node scripts/upload-edition.mjs",
     "check:export": "node tests/check-export.mjs",
     "test:questions": "node tests/test-questions.mjs",
+    "test:round": "node tests/test-round.mjs",
+    "test:quiz-page": "node tests/test-quiz-page.mjs",
     "test:limits": "node tests/test-limits-compare.mjs",
     "check:notes": "node tests/check-notes.mjs",
     "test:note-pages": "node tests/test-note-pages.mjs",

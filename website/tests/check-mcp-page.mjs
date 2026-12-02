@@ -53,14 +53,14 @@ const planted = problems([...goodSrc, "server.registerTool(\n 'fixture_tool',"],
 expect(planted.length === 1 && planted[0].includes('fixture_tool'), 'T-MCP-013a: a fixture tool on the server and not on the page fails and is named');
 const gone = problems(goodSrc, [...good, { name: 'fixture_gone', kind: 'tool' }]);
 expect(gone.length === 1 && gone[0].includes('fixture_gone'), 'T-MCP-013a: a tool on the page and not on the server fails and is named');
-// T-MCP-010a: exam_key planted in the server and in the list at once still fails, and is named.
-const exam = problems([...goodSrc, "server.registerTool(\n 'exam_key',"], [...good, { name: 'exam_key', kind: 'tool' }]);
-expect(exam.length === 1 && exam[0].includes('exam_key') && exam[0].includes('exam'), 'T-MCP-010a: exam_key on the server and on the list fails and is named');
+// T-MCP-010a: quiz_key planted in the server and in the list at once still fails, and is named.
+const quizKey = problems([...goodSrc, "server.registerTool(\n 'quiz_key',"], [...good, { name: 'quiz_key', kind: 'tool' }]);
+expect(quizKey.length === 1 && quizKey[0].includes('quiz_key') && quizKey[0].includes('quiz'), 'T-MCP-010a: quiz_key on the server and on the list fails and is named');
 const tpl = problems([...goodSrc, "server.registerResource(\n 'q',\n new ResourceTemplate('isvara://quiz/{id}',"], [...good, { name: 'isvara://quiz/{id}', kind: 'template' }]);
 expect(tpl.length === 1 && tpl[0].includes('quiz'), 'T-MCP-010a: a resource template named quiz fails and is named');
 
-// T-MCP-010a: fixtures that carry an exam, a quiz or a score board fail; the table's own names pass.
-expect(['quiz_answer', 'get_score_board', 'exam_key', 'admin_digest', 'send_feedback', 'usage_counts'].every((n) => forbiddenWord(n)), 'the fixture names quiz_answer, get_score_board and exam_key are refused');
+// T-MCP-010a: fixtures that carry a quiz or a score board fail; the table's own names pass.
+expect(['quiz_answer', 'get_score_board', 'quiz_key', 'admin_digest', 'send_feedback', 'usage_counts'].every((n) => forbiddenWord(n)), 'the fixture names quiz_answer, get_score_board and quiz_key are refused');
 expect(LIST.every((e) => !forbiddenWord(e.name)), 'every name of the list is allowed');
 
 // The page draws its groups from the list, and every group of the list is drawn.
