@@ -22,7 +22,10 @@ export const dynamic = 'force-dynamic';
 export default function Daily() {
   const day = utcDay();
   const exp = readExport();
-  const rec = questionOfDay(dailyPool(exp.questions), day);
+  // DAILY_QUESTION_ID fixes the question for the page test, which must also ask a question with several right options. It is set nowhere else.
+  const pinned = process.env.DAILY_QUESTION_ID;
+  const pool = dailyPool(exp.questions);
+  const rec = (pinned && pool.find((r: { id: string }) => r.id === pinned)) || questionOfDay(pool, day);
   const q = parseQuestion(rec.text);
   const file = rec.knowledge[0]?.id as string | undefined;
   const title = file ? ((exp.records as Record<string, unknown>[]).find((r) => field(r, 'id') === file) as Record<string, unknown> | undefined) : undefined;

@@ -4,6 +4,7 @@
 //   T-PRACTICE-006b  (with BASE_URL, stub store) answer it: the result and the share show, a reload keeps the answer and counts it once
 //   T-PRACTICE-006d  (with BASE_URL) the tally takes an answer only for today's UTC day, and only a true or false
 // Run: node tests/test-daily-question.mjs      BASE_URL=http://localhost:3000 node tests/test-daily-question.mjs   (CHROME_PATH names a Chrome)
+import { spawn } from 'node:child_process'
 import { existsSync } from 'node:fs'
 import { readExport } from '../scripts/lib/export-reader.mjs'
 import { dailyPool, dayDate, questionOfDay, shareLine, utcDay } from '../site-logic/practice/dailyQuestion.mjs'
@@ -52,14 +53,10 @@ for (const r of pool) {
 expect(isRight(['A', 'C'], ['C', 'A']) && !isRight(['A', 'C'], ['A']) && !isRight(['A', 'C'], ['A', 'B', 'C']) && !isRight(['A'], []), '006c: a question counts right only on the exact set')
 
 // Pages and the tally of a running build.
-const base = process.env.BASE_URL
-if (base) {
-  const { chromium } = await import('playwright-core')
-  const exe = process.env.CHROME_PATH || process.env.CHROMIUM_PATH
-  const browser = await chromium.launch({ ...(exe ? { executablePath: exe } : { channel: 'chrome' }), args: ['--no-sandbox'] })
-  try {
+// The page for one question: `todays` is the record the page at `base` must show. `label` names the run in a failure.
+async function pageTest(browser, base, todays, label) {
+    const expect = (ok, what) => { if (!ok) problems.push(`${what} [${label}]`) }
     const today = utcDay()
-    const todays = questionOfDay(pool, today)
     const tq = parseQuestion(todays.text)
     // The stub store keeps the two counters of today, as the real one does.
     const store = { answered: 11, right: 7, posts: [] }
@@ -114,6 +111,26 @@ if (base) {
     expect(((await p2.textContent('[data-result]')) ?? '').startsWith('Right.'), '006b: exactly the right set says right')
     expect(flat((await p2.textContent('[data-share]')) ?? '').includes('8 of 13 visitors'), `006b: the right answer moves both counters (${await p2.textContent('[data-share]')})`)
     expect((await p2.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)) <= 0, '006b: no sideways scroll at 375 pixels')
+
+}
+
+const base = process.env.BASE_URL
+if (base) {
+  const { chromium } = await import('playwright-core')
+  const exe = process.env.CHROME_PATH || process.env.CHROMIUM_PATH
+  const browser = await chromium.launch({ ...(exe ? { executablePath: exe } : { channel: 'chrome' }), args: ['--no-sandbox'] })
+  try {
+    const today = utcDay()
+    await pageTest(browser, base, questionOfDay(pool, utcDay()), 'today')
+    // A second build serves a question with several right options, whatever the day's question is (the exact-match rule needs one every day).
+    const multi = pool.find((r) => r.correct > 1)
+    const port = 4600
+    const env = { ...process.env, DAILY_QUESTION_ID: multi.id, BOTID_DEVELOPMENT: '1' }
+    const srv = spawn('npx', ['next', 'start', '-p', String(port)], { env, stdio: 'ignore' })
+    try {
+      for (let i = 0; i < 60; i++) { if (await fetch(`http://127.0.0.1:${port}/robots.txt`).then((r) => r.ok).catch(() => false)) break; await new Promise((r) => setTimeout(r, 1000)) }
+      await pageTest(browser, `http://127.0.0.1:${port}`, multi, 'several right options')
+    } finally { srv.kill() }
 
     // T-PRACTICE-006d: the tally itself, with no stub.
     const post = (body) => fetch(`${base}/api/daily`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) })
