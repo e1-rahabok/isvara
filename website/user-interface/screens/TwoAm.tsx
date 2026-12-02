@@ -4,6 +4,7 @@ import React from 'react';
 import Link from 'next/link';
 import { INCIDENTS, type Counter, type Incident, type Opt } from '@/app/(practice)/2am/incidents';
 import { MONO } from '../frame/ui';
+import { citeHref } from '@/site-logic/practice/twoAmCites.mjs';
 
 // The 2am incident game in the Signal design, ported from the Claude Design file "Isvara 2am"
 // (the redesign of the live /2am). Same rules as the design: three incidents drawn at random per
@@ -18,27 +19,7 @@ const SERIF = 'var(--sig-serif),Georgia,serif';
 const SANS = 'var(--sig-sans),system-ui,sans-serif';
 const HANDLE_KEY = 'iops:2am:handle'; // shared with the live game
 
-// Each debrief citation names a concept; this is the chapter that covers it (checked by
-// `npm run check-links`). Unknown labels render as plain chips.
-const CITE_HREF: Record<string, string> = {
-  'Until you’ve defined good': '/read/exec-summary/what-does-good-look-like#what-does-good-look-like',
-  'Reading the storage counters': '/read/part-3/storage#storage',
-  'Disk latency and the 10 ms line': '/read/part-3/storage#storage',
-  'Sizing from measurement': '/read/part-1/capacity-management#capacity-management',
-  'CPU Ready and contention': '/read/part-3/cpu#contention-metrics',
-  'Utilisation vs usage': '/read/part-3/ms-windows#usage--utilization--time',
-  'Two realms: consumer and provider': '/read/part-1/performance-management#the-3-realms',
-  'Consumer vs provider realms': '/read/part-1/performance-management#the-3-realms',
-  'Snapshots are not backups': '/read/part-1/capacity-management#reclamation',
-  'Rules outlive reasons': '/read/part-1/configuration-management#configuration-management',
-  'Reading the network counters': '/read/part-3/network#network',
-  'Measure both ends': '/read/part-3/network#network',
-  'Averages and tails': '/read/part-3/network#network',
-  'HA and the blast radius': '/read/part-2/availability#vsphere-availability',
-  'Ballooning and reclaim': '/read/part-3/memory#memory',
-  'Contention is the only proof': '/read/part-1/performance--capacity#contention-vs-consumption',
-};
-const citeHref = (label: string) => CITE_HREF[label.replace(/^cited · /, '')];
+// Each debrief citation names a concept; site-logic/practice/twoAmCites.mjs names the section of the Book that explains it.
 
 // ---- pure helpers ------------------------------------------------------------------------------
 const toMin = (t: string) => { const p = t.split(':'); return +p[0] * 60 + +p[1]; };
@@ -674,7 +655,7 @@ export class TwoAm extends React.Component<Record<string, never>, State> {
                   {deb.cites.map((c) => {
                     const href = citeHref(c);
                     const chip: React.CSSProperties = { padding: '6px 12px', border: '1px solid rgba(var(--line-rgb),.16)', borderRadius: '999px', fontFamily: MONO, fontSize: '11.5px', color: 'var(--ink3)', whiteSpace: 'nowrap' };
-                    return href ? <Link key={c} href={href} className="h-accent" style={chip}>{c} →</Link> : <span key={c} style={chip}>{c}</span>;
+                    return href ? <Link key={c} href={href} data-cite className="h-accent" style={chip}>{c} →</Link> : <span key={c} style={chip}>{c}</span>;
                   })}
                 </div>
               </article>

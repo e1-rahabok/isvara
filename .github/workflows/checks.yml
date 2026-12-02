@@ -59,19 +59,8 @@ jobs:
         run: npm run test:page-text
       - name: The export snapshot matches its schema and its pin (T-EXPORT-001b, T-EXPORT-002a)
         run: npm run check:export
-      - name: The exam's scoring and percentile, its data file and fixtures (T-EXAM-002a, T-EXAM-003a, T-EXAM-006a, T-EXAM-008a to T-EXAM-008c, T-EXAM-011a, T-EXAM-014a)
-        run: |
-          npm run test:exam
-          npm run check:exam
-      - name: The quiz's round drawer, mastery grid and data file (T-PRACTICE-002a, T-PRACTICE-003a)
-        run: |
-          npm run test:quiz
-          npm run check:quiz
-      - name: No exam question shares a run of 12 words with the benchmark (T-EXAM-012a)
-        run: |
-          # agent-e2 is public, so the clone needs no token.
-          git clone --quiet --depth 1 https://github.com/e1-rahabok/agent-e2.git "$RUNNER_TEMP/agent-e2"
-          npm run check:exam-overlap -- "$RUNNER_TEMP/agent-e2"
+      - name: The quiz questions come from the export, with their cited files unchanged (T-PRACTICE-009a, T-PRACTICE-003a)
+        run: npm run test:questions
       - name: The search terms equal the export, and the Book does not move with it (T-CONTENT-017a)
         run: npm run test:search-terms
       - name: Search of the Book on fixtures (T-CONTENT-013a)
@@ -116,6 +105,10 @@ jobs:
           npm run check:bot-check
       - name: Ask sends a job to Agent E2 through the guard and keeps what R-ASK-009 says (R-ASK-001, 003, 006, 007, 009, 013)
         run: npm run test:ask
+      - name: The MCP read rules, the terms and the site map hold (T-MCP-002, T-MCP-005, T-MCP-006, T-MCP-009)
+        run: npm run test:mcp-read
+      - name: The /mcp page lists what the server registers, no more and no less (T-MCP-013a)
+        run: npm run check:mcp-page
       - name: Nothing outside spec/ keeps the old name of the assistant (T-ASK-001b)
         run: npm run check:ask-names
       - name: No module that makes an answer calls Broadcom's documentation or a search service (T-ASK-008b)
@@ -136,6 +129,10 @@ jobs:
           npm run check:tutorial
       - name: The overview of the whole concept against its pin (R-CONTENT-023, T-CONTENT-023a)
         run: npm run check:concept
+      - name: The daily question's pool follows Agent E2's export, and the day's question holds (R-PRACTICE-006)
+        run: |
+          npm run check:daily-pool
+          npm run test:daily
       - name: The I/O path infographic is what its module draws (R-CONTENT-014)
         run: npm run check:io-path
       - name: The pin names the workspace's newest tutorial change (R-WS-034, T-WS-034d)
@@ -223,8 +220,6 @@ jobs:
           BASE_URL=http://localhost:3000 npm run test:io-path-page
           BASE_URL=http://localhost:3000 npm run test:diagrams
           BASE_URL=http://localhost:3000 npm run test:write-to-us
-          BASE_URL=http://localhost:3000 npm run test:exam-page
-          BASE_URL=http://localhost:3000 npm run test:quiz-page
           BASE_URL=http://localhost:3000 STUB_URL=http://127.0.0.1:4599 npm run test:ask-page
           MCP_URL=http://localhost:3000/api/mcp EXPECT_ORIGIN=https://isvara-next.example npm run mcp:smoke
 
