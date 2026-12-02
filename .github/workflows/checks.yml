@@ -77,6 +77,8 @@ jobs:
         run: npm run test:limits
       - name: The refresh report on a fixture book (T-CONTENT-016a)
         run: npm run test:refresh-report
+      - name: A quiz round draws its questions as the specification says (T-PRACTICE-002a)
+        run: npm run test:round
       - name: Store writers stay inside their prefixes (T-DEPLOY-005i)
         run: npm run check:store-writes
       - name: Address builder (T-DEPLOY-005h)
@@ -220,6 +222,7 @@ jobs:
           BASE_URL=http://localhost:3000 npm run test:io-path-page
           BASE_URL=http://localhost:3000 npm run test:diagrams
           BASE_URL=http://localhost:3000 npm run test:write-to-us
+          BASE_URL=http://localhost:3000 npm run test:quiz-page
           BASE_URL=http://localhost:3000 STUB_URL=http://127.0.0.1:4599 npm run test:ask-page
           MCP_URL=http://localhost:3000/api/mcp EXPECT_ORIGIN=https://isvara-next.example npm run mcp:smoke
 
