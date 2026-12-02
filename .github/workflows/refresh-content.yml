@@ -58,7 +58,7 @@ jobs:
         run: |
           npm ci --no-audit --no-fund
           python -m pip install --upgrade pip
-          pip install pyyaml==6.0.2 pypandoc-binary python-docx
+          pip install pyyaml==6.0.2 pypandoc-binary==1.17 python-docx
 
       - name: Take the export of agent-e2's newest commit
         working-directory: isvara/website
