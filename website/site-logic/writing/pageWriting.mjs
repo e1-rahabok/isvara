@@ -44,25 +44,53 @@ const FORMS = [
   { rule: 'the form "not only X but Y"', re: /\bnot\s+only\b[^.!?\n]{1,160}\bbut\b[^.!?\n]*/gi },
 ]
 
+const NAMED = { nbsp: ' ', amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", rsquo: '’', lsquo: '‘' }
+/** Decodes the entities in one pass, so a decoded "&" never starts a second entity. */
 const decode = (s) =>
-  s.replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"')
-    .replace(/&#x27;|&#39;|&rsquo;/g, "'").replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(+n)).replace(/&#x([0-9a-f]+);/gi, (_, n) => String.fromCodePoint(parseInt(n, 16)))
+  s.replace(/&(?:#x([0-9a-f]+)|#(\d+)|([a-z]+));/gi, (all, hex, dec, name) => {
+    if (hex) return String.fromCodePoint(parseInt(hex, 16))
+    if (dec) return String.fromCodePoint(+dec)
+    return NAMED[name.toLowerCase()] ?? all
+  })
 
-/** The visible text of an HTML page, one block element for each line. Scripts, styles, templates and hidden parts are dropped. */
+const BLOCKS = new Set(['p', 'div', 'li', 'ul', 'ol', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'section', 'article', 'header', 'footer', 'nav', 'main', 'tr', 'td', 'th', 'table', 'figure', 'figcaption', 'details', 'summary', 'br', 'button', 'label', 'blockquote', 'pre', 'a'])
+const HIDDEN = new Set(['script', 'style', 'template', 'noscript'])
+
+/** Walks the markup once and returns the text between the tags, with a newline at each block tag. Hidden elements are skipped. */
+function textOf(html, { block = true } = {}) {
+  let out = ''
+  let hidden = null
+  let i = 0
+  while (i < html.length) {
+    const lt = html.indexOf('<', i)
+    if (lt === -1) { if (!hidden) out += html.slice(i); break }
+    if (!hidden) out += html.slice(i, lt)
+    if (html.startsWith('<!--', lt)) { const end = html.indexOf('-->', lt + 4); i = end === -1 ? html.length : end + 3; continue }
+    const gt = html.indexOf('>', lt)
+    if (gt === -1) break
+    const m = /^<(\/?)([a-z][a-z0-9-]*)/i.exec(html.slice(lt, gt + 1))
+    if (m) {
+      const name = m[2].toLowerCase()
+      if (hidden) { if (m[1] && name === hidden) hidden = null }
+      else if (!m[1] && HIDDEN.has(name)) hidden = name
+      else if (block && BLOCKS.has(name)) out += '\n'
+    }
+    i = gt + 1
+  }
+  return out
+}
+
+/** The visible text of an HTML page, one block element for each line. Scripts, styles and templates are dropped. */
 export function visibleText(html) {
-  const body = (/<body[\s\S]*<\/body>/i.exec(html) ?? [html])[0]
-  const noScripts = body.replace(/<(script|style|template|noscript)\b[\s\S]*?<\/\1>/gi, ' ').replace(/<!--[\s\S]*?-->/g, ' ')
-  const lines = noScripts
-    .replace(/<\/?(?:p|div|li|ul|ol|h[1-6]|section|article|header|footer|nav|main|tr|td|th|table|figure|figcaption|details|summary|br|button|label|blockquote|pre|a)\b[^>]*>/gi, '\n')
-    .replace(/<[^>]+>/g, '')
-  return decode(lines).split('\n').map((l) => l.replace(/\s+/g, ' ').trim()).filter(Boolean)
+  const at = html.search(/<body[\s>]/i)
+  return decode(textOf(at === -1 ? html : html.slice(at))).split('\n').map((l) => l.replace(/\s+/g, ' ').trim()).filter(Boolean)
 }
 
 /** The text of an SVG: each text element is one line. */
 export function svgText(svg) {
   const out = []
   for (const m of svg.matchAll(/<(text|tspan|title|desc)\b[^>]*>([\s\S]*?)<\/\1>/gi)) {
-    const t = decode(m[2].replace(/<[^>]+>/g, '')).replace(/\s+/g, ' ').trim()
+    const t = decode(textOf(m[2], { block: false })).replace(/\s+/g, ' ').trim()
     if (t) out.push(t)
   }
   return out
@@ -74,7 +102,7 @@ const LABELS = /^(Does|Sends|Reads)\b/
 export function templateLists(html) {
   const found = []
   for (const m of html.matchAll(/<(ul|ol)\b[^>]*>([\s\S]*?)<\/\1>/gi)) {
-    const items = [...m[2].matchAll(/<li\b[^>]*>([\s\S]*?)<\/li>/gi)].map((i) => decode(i[1].replace(/<[^>]+>/g, '')).replace(/\s+/g, ' ').trim())
+    const items = [...m[2].matchAll(/<li\b[^>]*>([\s\S]*?)<\/li>/gi)].map((i) => decode(textOf(i[1], { block: false })).replace(/\s+/g, ' ').trim())
     const labelled = items.filter((t) => LABELS.test(t))
     if (labelled.length >= 3) found.push(labelled.slice(0, 3).join(' | '))
   }
