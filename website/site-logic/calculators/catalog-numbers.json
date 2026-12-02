@@ -1,5 +1,5 @@
 {
- "commit": "b539eeaf27d209c37915df8561709b68e3a4ebfe",
+ "commit": "fb209f8f0120f86acfa292104f2f761f28617a8d",
  "file": "catalog/thresholds-capacity.yaml, section rules",
  "rows": {
   "planning-gold-cpu-overcommit": {
