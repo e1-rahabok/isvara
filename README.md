@@ -2,7 +2,7 @@
 
 Live at **https://isvara.io**.
 
-A reading site over the Book on running a private cloud, Private Cloud Management (5th edition: an Executive Summary and Parts 1 to 4), with tools, a health check and one agent, AskIO. It is the thinnest thing that works: the Book is read straight from context (load-and-ask), with no vector store and no multi-agent orchestration. Its rebuild on Agent E2 is planned in the workspace [roadmap](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/ROADMAP.md).
+A reading site over the Book on running a private cloud, Private Cloud Management (5th edition: an Executive Summary and Parts 1 to 4), with tools, a health check and one agent, Ask, which Agent E2 answers. The site keeps no vector store and no multi-agent orchestration of its own. Its rebuild on Agent E2 is planned in the workspace [roadmap](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/ROADMAP.md).
 
 ## Folders
 
@@ -87,7 +87,7 @@ for the latest detail. The rules live in `website/site-logic/answering/prompt.ts
 
 ## Related repositories
 
-- [agent-e2](https://github.com/e1-rahabok/agent-e2): Agent E2, the knowledge service that is to replace AskIO on this site.
+- [agent-e2](https://github.com/e1-rahabok/agent-e2): Agent E2, the knowledge service that answers Ask on this site.
 - [private-cloud-manager](https://github.com/e1-rahabok/private-cloud-manager): PCM, Private Cloud Manager, a web app for operations roles.
 - [PCM-Adapter](https://github.com/e1-rahabok/PCM-Adapter): the VCF vCommunity Adapter, a VCF Operations management pack.
 - [private-cloud-workspace](https://github.com/e1-rahabok/private-cloud-workspace): the contracts between these repositories, the specification that binds several of them, and the roadmap with its releases and milestones.
