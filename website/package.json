@@ -81,6 +81,7 @@
     "test:refresh-report": "node tests/test-refresh-report.mjs",
     "take-export": "node scripts/take-export.mjs",
     "refresh-report": "node scripts/refresh-report.mjs",
+    "prove:edition-flow": "node scripts/prove-edition-flow.mjs",
     "test:store-baseline": "node tests/store-baseline.mjs --selftest"
   },
   "dependencies": {
