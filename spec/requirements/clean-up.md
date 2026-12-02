@@ -62,7 +62,7 @@ Source: DESIGN-6 (the top level as a table of contents; a map only for a name a 
 - And no web address changes, and every check of the repository runs from `website/` as it ran from the top level
 - And the parallel site builds from `website/`: its Vercel project's Root Directory is set before the pull request merges, so the pull request's preview is the site that QA tests (R-DEPLOY-001)
 - And the live project and isvara.io do not change (R-DEPLOY-004, CONSTRAINT-10 in the workspace's [brief](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/brief.md))
-- And a change the original makes to a moved file, such as the weekly book refresh, still reaches the fork through the weekly merge (R-DEPLOY-003)
+- And a change the original makes to a moved file, such as the weekly book refresh, is taken over by hand into this repository with `take-export.mjs` (R-DEPLOY-003)
 - And no file in the five repositories names a path that the move removed: the rules files, the workflows, the workspace's tools and every document name the new one
 
 Test scenarios:

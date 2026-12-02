@@ -662,12 +662,12 @@ there was no `rehype-raw`.
 
 The deployment is DESIGN-29 in the workspace's [system design](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/design/system.md) and [spec/requirements/deployment.md](spec/requirements/deployment.md):
 
-- This repository, e1-rahabok/isvara, is a fork of agent-isv/isvara. A merge here never changes isvara.io.
+- This repository, e1-rahabok/isvara, is public and not a fork; agent-isv/isvara is the repository isvara.io is still built from. A merge here never changes isvara.io.
 - isvara.io is the Vercel project `isvara` in the team Agent ISV (`agent-isv`), built from `main` of agent-isv/isvara.
-- The fork's `main` is served by the project `isvara-next` in the same team, at `https://isvara-next.vercel.app`: the parallel site, live but not advertised. Each pull request of the fork gets a preview there.
+- This repository's `main` is served by the project `isvara-next` in the same team, at `https://isvara-next.vercel.app`: the parallel site, live but not advertised. Each pull request of this repository gets a preview there.
 - Only isvara.io is indexed: `website/site-logic/common/deployment.mjs` reads `VERCEL_ENV` and `VERCEL_PROJECT_PRODUCTION_URL`; every other deployment sends `X-Robots-Tag: noindex, nofollow` and a `robots.txt` that disallows `/`.
 - `isvara-next` holds none of the live project's stores or keys: its telemetry and 2am board run without a store, as in local development, its `ADMIN_KEY`, if the author sets one, is its own, and it reaches the AI Gateway with its own project's OIDC token. It reads figures and downloads from the live store's public base (`NEXT_PUBLIC_BOOK_MEDIA_BASE`) with no write token.
 - `isvara-next` and its previews need no sign-in: anyone with the address can open them, and no search engine indexes them.
-- The weekly book refresh runs only in agent-isv/isvara; [.github/workflows/sync-from-original.yml](.github/workflows/sync-from-original.yml) merges its `main` into the fork's every Monday and on demand.
-- The switch-over waits for the author's approval after a side-by-side comparison (CONSTRAINT-10, M7): a pull request from the fork's `main` into agent-isv/isvara's `main`. Rollback: Vercel's Instant Rollback, then a revert.
+- The weekly book refresh runs only where its gate names: agent-isv/isvara until the switch-over, e1-rahabok/isvara from it (R-DEPLOY-003, R-DEPLOY-004). Until then a changed book export reaches this repository through `website/scripts/take-export.mjs`.
+- The switch-over waits for the author's approval after a side-by-side comparison (CONSTRAINT-10, M7): the live project `isvara` is reconnected to e1-rahabok/isvara, branch `main`. Rollback: Vercel's Instant Rollback, then the Git source back to agent-isv/isvara.
 - Set any hard spend cap in the AI Gateway dashboard (Vercel has no platform-level spend cap).
