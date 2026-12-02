@@ -3,7 +3,7 @@ import type { Report } from './analyse';
 import { METRICS } from './counters';
 
 /** Every name in a report that could identify the estate, for the name book (site-logic/answering/aliases.ts) that
- *  keeps them out of what is sent to iO: from the RVTools inventory, the counters and a live
+ *  keeps them out of what is sent to Ask: from the RVTools inventory, the counters and a live
  *  result's summaries. Disk paths ("C:\", "/var") and OS names identify nothing and stay. */
 export function* estateNames(r: Report): Generator<[NameKind, string]> {
   const inv = r.inventory;
