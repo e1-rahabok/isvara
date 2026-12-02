@@ -39,7 +39,7 @@ try {
       const d = compare(have, want);
       if (d.missing.length || d.extra.length) throw new Error(`the server's ${what} differ from the list (R-MCP-012): missing ${d.missing.join(', ') || 'none'}; not on the list ${d.extra.join(', ') || 'none'}`);
     }
-    // T-MCP-010a: no name that would carry an exam, a quiz, a score board or the admin digest. Only the table's own four names hold "answer" or "score".
+    // T-MCP-010a: no name that would carry a quiz, a score board or the admin digest. Only the table's own four names hold "answer" or "score".
     for (const n of [...tools.tools.map((t) => t.name), ...resources.resources.map((r) => r.uri).filter((u) => !u.startsWith('isvara://book/')), ...prompts.prompts.map((p) => p.name)]) {
       const w = forbiddenWord(n);
       if (w) throw new Error(`${n} holds "${w}", a name the server keeps out (T-MCP-010a)`);
