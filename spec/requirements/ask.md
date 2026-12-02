@@ -34,7 +34,7 @@ Source: SCOPE-6 (no streaming, but the user always sees that Agent E2 is still w
 - And when the job fails, the screen shows its reason; when Agent E2 cannot be reached, it says that Agent E2 is unavailable
 
 Test scenarios:
-- T-ASK-002a (anywhere, page test): a stub job running 60 seconds is read at most 7 times; the stage shows in words; the answer shows at the end.
+- T-ASK-002a (anywhere, page test, to write): a stub job running 60 seconds is read at most 7 times; the stage shows in words; the answer shows at the end.
 - T-ASK-002b (anywhere, page test): the stub stops changing `updated_at`; "not responding" shows within 70 seconds.
 
 ### R-ASK-003 Screenshots and CSV files can be attached
