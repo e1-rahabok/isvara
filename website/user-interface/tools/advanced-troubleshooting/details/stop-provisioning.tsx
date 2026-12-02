@@ -51,7 +51,7 @@ const ANSWER: CSSProperties = {
 };
 
 function label(color: string): CSSProperties {
-  return { fontFamily: D, fontSize: 30, fontWeight: 600, color, flex: '0 0 110px' };
+  return { fontFamily: D, fontSize: 30, fontWeight: 600, color, flex: '0 0 110px', textTransform: 'uppercase' };
 }
 
 const PERCENTILE =
@@ -81,13 +81,13 @@ export default function StopProvisioningDetail() {
   return (
     <Panel style={{ padding: '32px 36px' }}>
       <div style={ROW}>
-        <div style={label(SEV.red)}>NO</div>
+        <div style={label(SEV.red)}>No</div>
         <div style={BODY}>
           Either Capacity or Performance is <span style={{ color: SEV.red }}>red</span>.
         </div>
       </div>
       <div style={ROW_NEXT}>
-        <div style={label(SEV.orange)}>CHECK</div>
+        <div style={label(SEV.orange)}>Check</div>
         <div style={BODY}>
           Both <span style={{ color: SEV.orange }}>orange</span> → go to Performance Risk. Prod:{' '}
           <span style={{ color: SEV.orange }}>orange</span> or{' '}
@@ -96,7 +96,7 @@ export default function StopProvisioningDetail() {
         </div>
       </div>
       <div style={ROW_NEXT}>
-        <div style={label(INK.accent)}>YES</div>
+        <div style={label(INK.accent)}>Yes</div>
         <div style={BODY}>Every other permutation.</div>
       </div>
 

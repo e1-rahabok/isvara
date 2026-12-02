@@ -52,10 +52,10 @@ export type Act = (typeof ACTS)[number];
 
 /** Ghost numerals painted behind the cards, one per region. */
 export const REGION_LABELS: { text: string; x: number; y: number }[] = [
-  { text: '01 · THE INCIDENT', x: 1400, y: 120 },
-  { text: '02 · AVAILABILITY', x: 1400, y: 1290 },
-  { text: '03 · PERFORMANCE', x: 1400, y: 2450 },
-  { text: '04 · THE OPERATING MODEL', x: 1400, y: 4980 },
+  { text: '01 · The incident', x: 1400, y: 120 },
+  { text: '02 · Availability', x: 1400, y: 1290 },
+  { text: '03 · Performance', x: 1400, y: 2450 },
+  { text: '04 · The operating model', x: 1400, y: 4980 },
 ];
 
 export type Beat = {
