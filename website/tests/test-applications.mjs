@@ -17,8 +17,29 @@ new Function('require', 'module', 'exports', out)((id) => require(id), mod, mod.
 const { renderToStaticMarkup } = require('react-dom/server')
 const React = require('react')
 const render = (props) => renderToStaticMarkup(React.createElement(mod.exports.ApplicationsContent, props))
-const strip = (s, re, to = '') => { let prev; do { prev = s; s = s.replace(re, to) } while (s !== prev); return s }
-const text = (html) => strip(strip(strip(html, /<script[\s\S]*?<\/script\s*>/gi), /<title[\s\S]*?<\/title\s*>/gi), /<[^>]+>/g, ' ').replace(/\s+/g, ' ')
+// Reads the visible text of a page: drops script and title elements, then every tag. A scan, not a regular expression, so no tag shape escapes it.
+const text = (html) => {
+  const low = html.toLowerCase()
+  let out = ''
+  let i = 0
+  while (i < html.length) {
+    if (html[i] === '<') {
+      const name = /^<\/?([a-z0-9]+)/.exec(low.slice(i, i + 20))?.[1]
+      if (low[i + 1] !== '/' && (name === 'script' || name === 'title')) {
+        const end = low.indexOf('</' + name, i)
+        i = end < 0 ? html.length : html.indexOf('>', end) + 1 || html.length
+        out += ' '
+        continue
+      }
+      const close = html.indexOf('>', i)
+      i = close < 0 ? html.length : close + 1
+      out += ' '
+      continue
+    }
+    out += html[i++]
+  }
+  return out.replace(/\s+/g, ' ')
+}
 
 const LABELS = ['What it is', 'Who it is for', 'Where it runs', 'What it reads', 'How to get it', 'Try it online']
 const both = render({ pcmDemo: 'https://pcm.example.test/', vcenter: { hosted: '/applications/your-own-vcenter', source: 'https://github.com/e1-rahabok/isvara/tree/main/fleet-console' } })
