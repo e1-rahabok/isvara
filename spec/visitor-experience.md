@@ -102,9 +102,11 @@ The pages a visitor is meant to arrive on, by where they come from. These are th
 |---|---|---|
 | A search engine | A page of the Book, a course or a tool | Answer the search, then lead to the next read |
 | The author's weekly post | What's New, this week's entry | List the week's changes, each a link |
-| A share card | The quiz of the week or a quiz round | Let the visitor answer at once; on a phone it opens the invitation, whose Copy link and Share let the visitor send it to a desktop |
+| A share card | The quiz of the week or a quiz round | Let the visitor answer at once |
 | A link to Ask in the author's posts or slides | `/ask` | Take a question with no other step |
 | A typed address or a bookmark | The home page | Offer Ask, search, the paths and this week |
+
+On a phone, a share card opens the invitation, whose Copy link and Share let the visitor send it to a desktop.
 
 - A page of the Book is the main door: search engines are the first measure of GOAL-6, and every chapter is one.
 - Every entry page works on a first visit: no sign-in, no tour, no step before its content.
