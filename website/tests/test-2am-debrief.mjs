@@ -87,7 +87,7 @@ const CLAIMS = {
   '2:38 ms': { tile: 'disk2' },
   '2:10 ms': { line: 'Disk Latency' },
   '9:10 ms': { line: 'Disk Latency' },
-  '3:100%': { note: 'a datastore at full: no catalog row' },
+  '3:100%': { note: 'the CPU reading of one guest in the story (a service using all of its 2 vCPU): no catalog row' },
   '4:9.2 GB': { tile: 'bal4' },
   '4:64 GB': { note: 'host memory of the story: no catalog row' },
   '4:71%': { note: 'host memory use of the story: no catalog row' },
@@ -95,7 +95,7 @@ const CLAIMS = {
   '6:85%': { note: 'the datastore capacity line: the catalog has no datastore row' },
   '7:92%': { tile: 'usage7' },
   '7:31%': { note: 'the cluster average of the story: no catalog row' },
-  '8:260 ms': { note: 'a failover time of the story: no catalog row' },
+  '8:260 ms': { note: 'the round-trip time of one remote session in the story: no catalog row' },
 }
 const seen = new Set()
 for (const i of INCIDENTS) {
