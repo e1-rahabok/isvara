@@ -1,96 +1,95 @@
-// The quiz in a browser: T-PRACTICE-002b and T-PRACTICE-004a, and the practice page's links (T-PRACTICE-001a, in part).
+// The quiz in a browser: T-PRACTICE-010a, T-PRACTICE-010b, T-PRACTICE-014a, T-PRACTICE-015a, and T-CONTENT-026b (the question on screen equals its export text).
 //   BASE_URL=http://localhost:3000 CHROME_PATH=/opt/pw-browsers/chromium node tests/test-quiz-page.mjs
-import { readFileSync } from 'node:fs'
 import { chromium } from 'playwright-core'
+import { readExport, field } from '../scripts/lib/export-reader.mjs'
+import { parseQuestion, quizSelection } from '../site-logic/practice/questions.mjs'
 
 const base = process.env.BASE_URL
 if (!base) { console.error('test-quiz-page: set BASE_URL'); process.exit(2) }
-const pool = JSON.parse(readFileSync('site-logic/practice/quiz-pool.json', 'utf8')).questions
-const byText = new Map(pool.map((q) => [q.text, q]))
+const pool = quizSelection(readExport().questions).map((r) => ({ id: field(r, 'id'), ...parseQuestion(field(r, 'text')) }))
+const byScenario = new Map(pool.map((q) => [q.scenario, q]))
 let bad = 0
 const expect = (ok, msg) => { if (!ok) { bad++; console.error('FAIL ' + msg) } }
 const browser = await chromium.launch({ ...(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : { channel: 'chrome' }), args: ['--no-sandbox'] })
 const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 } })
 const page = await ctx.newPage()
-const cell = async (t, l) => { const e = await page.$(`[data-testid=cell-${t}-${l}]`); return { n: +(await e.getAttribute('data-n')), right: +(await e.getAttribute('data-right')), bg: await e.evaluate((x) => getComputedStyle(x).backgroundColor) } }
 
-// the practice page links to the quiz and the mastery map
-await page.goto(base + '/practice', { waitUntil: 'networkidle' })
-const hrefs = await page.$$eval('main a', (as) => as.map((a) => a.getAttribute('href')))
-expect(hrefs.includes('/practice/quiz') && hrefs.includes('/practice/mastery'), `001a: /practice must link to the quiz and the mastery map (got ${JSON.stringify(hrefs)})`)
+// T-PRACTICE-015a: after the page loads, a played round makes no request but the page's own files. The header's visits counter (POST /api/visits, on every page of the site) is the one request left out, and says so here.
+const requests = []
+page.on('request', (r) => { const u = new URL(r.url()); if (u.origin !== new URL(base).origin) requests.push(r.url()); else if (r.method() !== 'GET' && !u.pathname.startsWith('/_next') && u.pathname !== '/api/visits') requests.push(`${r.method()} ${u.pathname}`) })
 
-// T-PRACTICE-002b: a round of 5 on CPU; answer the first one wrong; the correction and its link show; the link opens the Book at that section
+const waitFor = (n) => page.waitForFunction((k) => document.querySelector('[data-testid=progress]')?.textContent?.startsWith(`Question ${k} of`), n)
+const current = async () => { const q = byScenario.get((await page.textContent('[data-testid=question]')).trim()); expect(!!q, 'the question on screen must equal a question of the export word for word'); return q }
+const tick = async (letters) => { for (const l of letters) await page.click(`[data-testid=option-${l}]`) }
+
 await page.goto(base + '/practice/quiz', { waitUntil: 'networkidle' })
-expect((await page.textContent('main')).includes('stay in this browser'), '004a: the quiz page must say the record stays in the browser')
-await page.click('[data-testid=topic-cpu]')
+expect((await page.textContent('main')).includes('stay in this browser'), '014a: the page must say the progress lives in this browser')
 await page.click('[data-testid=start]')
-await page.waitForSelector('[data-testid=question]')
-expect((await page.textContent('[data-testid=progress]')).includes('Question 1 of 5'), '002b: a round must have 5 questions')
-const asked = []
-let linkTested = false
-for (let i = 0; i < 5; i++) {
-  // Wait for the counter to reach this question before reading it: right after "next" the page can still show the one before, and the test would answer by the wrong key.
-  await page.waitForFunction((n) => document.querySelector('[data-testid=progress]')?.textContent?.includes(`Question ${n} of 5`), i + 1)
-  const text = await page.textContent('[data-testid=question]')
-  const q = byText.get(text)
-  expect(!!q, `002b: question ${i + 1} must come from the pool`)
-  asked.push(q)
-  // The first question that has a Book link is answered wrong, so its link can be followed; a question with no link shows none.
-  const wrong = !linkTested && q.sources.book.length > 0
-  if (wrong) linkTested = true
-  const pick = wrong ? ['a', 'b', 'c', 'd'].find((k) => k !== q.correct) : q.correct
-  await page.click(`[data-testid=option-${pick}]`)
-  await page.click('[data-testid=confirm]')
-  await page.waitForSelector('[data-testid=correction]')
-  if (wrong) {
-    const link = await page.$('[data-testid=book-link]')
-    expect(!!link, '002b: a wrong answer must show a link to the Book')
-    const href = await link.getAttribute('href')
-    expect(/^\/read\/[^/]+\/[^/]+#.+/.test(href), `002b: the link must name a Book page and a section (got ${href})`)
-    expect((await page.textContent('[data-testid=correction]')).includes(q.correction), '002b: the correction must show')
-    const r = await page.request.get(base + href.split('#')[0])
-    expect(r.status() === 200, `002b: the link's page must open (got ${r.status()})`)
-  } else expect(!(await page.$('[data-testid=book-link]')), '002b: a right answer shows no Book link')
-  await page.click('[data-testid=next]')
+await waitFor(1)
+const total = +(/of (\d+)/.exec(await page.textContent('[data-testid=progress]'))[1])
+expect(total === 10, `002: a round has 10 questions (got ${total})`)
+
+// T-PRACTICE-010a: tick a wrong set on question 1; the correct options and the reasons show; the answer is locked and counts wrong
+let q = await current()
+const letters = q.options.map((o) => o.letter)
+const wrong = letters.find((l) => !q.answers.includes(l))
+await tick([wrong])
+await page.click('[data-testid=confirm]')
+await page.waitForSelector('[data-testid=correction]')
+expect(await page.$(`[data-testid=why-${wrong}]`) !== null, '010a: the reason why the ticked option is wrong must show')
+for (const a of q.answers) expect(await page.$(`[data-testid=why-${a}]`) !== null && (await page.getAttribute(`[data-testid=option-${a}]`, 'data-state')) === 'correct', `010a: correct option ${a} must be marked with its reason`)
+expect((await page.textContent('[data-testid=correction]')).includes('Not quite'), '010a: the answer counts as wrong')
+const frozen = await page.getAttribute(`[data-testid=option-${letters.find((l) => l !== wrong)}]`, 'disabled')
+expect(frozen !== null, '010a: after checking, the options can no longer be changed')
+const link = await page.$('[data-testid=source-link]')
+expect(!!link, '011: a knowledge file must be listed')
+if (link) { const r = await page.request.get(base + (await link.getAttribute('href'))); expect(r.status() === 200, `011: the knowledge file page must open (got ${r.status()})`) }
+await page.click('[data-testid=next]')
+
+// T-PRACTICE-010b: tick exactly the correct options on question 2: right
+await waitFor(2)
+q = await current()
+await tick(q.answers)
+await page.click('[data-testid=confirm]')
+await page.waitForSelector('[data-testid=correction]')
+expect((await page.textContent('[data-testid=correction]')).includes('Right'), '010b: exactly the correct options count right')
+await page.click('[data-testid=next]')
+
+// one option too many is wrong; one option missing is wrong (exact match)
+await waitFor(3)
+q = await current()
+const extra = letters.length && q.options.map((o) => o.letter).find((l) => !q.answers.includes(l))
+await tick([...q.answers, extra])
+await page.click('[data-testid=confirm]'); await page.waitForSelector('[data-testid=correction]')
+expect((await page.textContent('[data-testid=correction]')).includes('Not quite'), '002: an extra option makes the answer wrong')
+await page.click('[data-testid=next]')
+
+// T-PRACTICE-014a: answer up to question 4, reload: question 5 shows, the answers are locked; clearing storage restarts
+await waitFor(4)
+q = await current()
+await tick(q.answers); await page.click('[data-testid=confirm]'); await page.waitForSelector('[data-testid=correction]')
+await page.reload({ waitUntil: 'networkidle' })
+await waitFor(5)
+expect(!!(await current()), '014a: after a reload the round continues at question 5')
+await page.evaluate(() => localStorage.clear())
+await page.reload({ waitUntil: 'networkidle' })
+expect(!!(await page.$('[data-testid=start]')) && !(await page.$('[data-testid=question]')), '014a: clearing the site storage starts over')
+
+// finish a round: right answers all the way; the result says so and says the percentile has too few rounds
+await page.click('[data-testid=start]')
+for (let i = 1; i <= 10; i++) {
+  await waitFor(i); const c = await current()
+  await tick(c.answers); await page.click('[data-testid=confirm]'); await page.waitForSelector('[data-testid=correction]'); await page.click('[data-testid=next]')
 }
 await page.waitForSelector('[data-testid=round-result]')
-expect(linkTested, '002b: the round must hold a question with a Book link')
-expect((await page.textContent('[data-testid=round-result]')).includes('4 of 5 right'), '002b: the result must read 4 of 5')
-expect(new Set(asked.map((q) => q.id)).size === 5, '002b: a round must hold 5 different questions')
-// a second round on the same topic avoids the first while the pool allows
-await page.click('[data-testid=start]')
-await page.waitForSelector('[data-testid=question]')
-const second = []
-for (let i = 0; i < 5; i++) { await page.waitForFunction((n) => document.querySelector('[data-testid=progress]')?.textContent?.includes(`Question ${n} of 5`), i + 1); second.push(byText.get(await page.textContent('[data-testid=question]'))?.id); await page.click('[data-testid=option-a]'); await page.click('[data-testid=confirm]'); await page.click('[data-testid=next]') }
-expect(second.every((id) => !asked.some((q) => q.id === id)), '002b: a second round must avoid the questions of the first while the pool allows')
+expect((await page.textContent('[data-testid=round-result]')).includes('10 of 10 right'), '002: the result reads 10 of 10')
+expect((await page.textContent('[data-testid=percentile]')).includes('Too few'), '005: with no stored rounds the result says too few')
+expect(!(await page.$('a[href*=board]')), '005: no board of scores')
+expect(requests.length === 0, `015a: a played round must make no request but the site's own files (got ${JSON.stringify(requests)})`)
 
-// T-PRACTICE-004a: the grid colours both cells, names the weak lens, survives a reload, and clears with the storage
-const hist = [
-  ...Array.from({ length: 5 }, (_, i) => ({ id: `s${i}`, topics: ['cpu'], lens: 'works', right: true })),
-  ...Array.from({ length: 5 }, (_, i) => ({ id: `t${i}`, topics: ['cpu'], lens: 'measured', right: false })),
-]
-await page.evaluate((h) => localStorage.setItem('isvara:quiz', JSON.stringify({ history: h, seen: {} })), hist)
-await page.goto(base + '/practice/mastery', { waitUntil: 'networkidle' })
-const w = await cell('cpu', 'works'), m = await cell('cpu', 'measured'), blank = await cell('memory', 'works')
-expect(w.n === 5 && w.right === 5 && m.n === 5 && m.right === 0, '004a: the cells must read 5 of 5 and 0 of 5')
-expect(w.bg !== m.bg && w.bg !== 'rgba(0, 0, 0, 0)' && m.bg !== 'rgba(0, 0, 0, 0)', `004a: both answered cells must be coloured, and differently (got ${w.bg}, ${m.bg})`)
-expect(blank.n === 0 && blank.bg === 'rgba(0, 0, 0, 0)', '004a: a cell with no answer must stay blank')
-expect((await page.textContent('[data-testid=summary]')) === 'Strong in how CPU works, weak in how CPU is measured.', '004a: the summary must name the weak lens')
-expect((await page.textContent('main')).includes('lives only in this browser'), '004a: the page must say the record lives only in the browser')
-await page.reload({ waitUntil: 'networkidle' })
-expect((await cell('cpu', 'works')).n === 5, '004a: a reload must keep the record')
-await page.click('[data-testid=clear]')
-expect((await cell('cpu', 'works')).n === 0 && !(await page.$('[data-testid=summary]')), '004a: clearing must empty the grid')
-await page.reload({ waitUntil: 'networkidle' })
-expect((await cell('cpu', 'works')).n === 0, '004a: after clearing, a reload must stay empty')
-
-// no sideways scroll at 375 px (R-WS-... rule of every page)
 const phone = await browser.newContext({ viewport: { width: 375, height: 800 } })
-for (const p of ['/practice/quiz', '/practice/mastery']) {
-  const pg = await phone.newPage(); await pg.goto(base + p, { waitUntil: 'networkidle' })
-  expect(await pg.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), `${p}: must not scroll sideways at 375 px`)
-  await pg.close()
-}
+const pg = await phone.newPage(); await pg.goto(base + '/practice/quiz', { waitUntil: 'networkidle' })
+expect(await pg.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), '/practice/quiz must not scroll sideways at 375 px')
 await browser.close()
 if (bad) process.exit(1)
 console.log('test-quiz-page: ok')

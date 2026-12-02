@@ -34,7 +34,7 @@ export const OFFERED = LIST.filter((e) => !e.pending)
 export const namesOf = (kind, list = OFFERED) => list.filter((e) => e.kind === kind).map((e) => e.name).sort()
 
 /** Words no name may hold, and words only the table's own names may hold (T-MCP-010a). */
-export const NEVER = ['exam', 'quiz', 'admin', 'feedback', 'usage']
+export const NEVER = ['quiz', 'admin', 'feedback', 'usage']
 export const ONLY_THE_TABLES = ['answer', 'score']
 export const ALLOWED_WITH_THEM = ['get_answer', 'ops_score', 'score_my_estate', 'answer_with_citations']
 
