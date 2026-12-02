@@ -35,6 +35,7 @@
     "test:diagrams": "node tests/test-diagrams.mjs",
     "test:write-to-us": "node tests/test-write-to-us.mjs",
     "test:protection": "node tests/test-protection.mjs",
+    "test:health": "node tests/test-health.mjs",
     "check:bot-check": "node tests/check-bot-check.mjs",
     "check:csp": "node tests/check-csp.mjs",
     "test:csp-report": "node tests/test-csp-report.mjs",
