@@ -44,7 +44,7 @@ Rules for Claude in spec-driven development, for any project. The project's own 
 - After the merge: the architect checks that every test scenario of the hand-off has a row with its proof in QA's report, reads the result on the default branch, marks the step done and reports what QA saw. The person's review of a step is optional.
 - When the platform gives only one session: merge the specification change in its own pull request before the first code change.
 - When the person gives a correction, an addition or a change: as architect, find why the specification missed it, then change the specification: the brief, a requirement, the system design, the test plan or ROADMAP.md.
-- Then, as implementer: change code and documents only from the changed specification, and search for the fact it states, not for the person's words.
+- Then, as implementer: change code and documents only from the changed specification, and search for the fact it states, whatever the person's words were.
 - When the person finds a defect in work QA passed: as architect, add or correct the test scenario that should have caught it, before the fix is handed off.
 - Only the architect speaks to the person: to ask for input, or to report a result. The implementer and QA never address the person.
 - When reporting to the person: what went wrong and why, what the specification now says, then what was built from it and what QA saw.
@@ -59,7 +59,7 @@ Rules for Claude in spec-driven development, for any project. The project's own 
 - Search every repository for the fact the change replaces, in any wording.
 - Read the whole change. Fail it for work outside the hand-off, a weakened, skipped or deleted test, a credential or a private address.
 - For each page, message or document a person reads: read it in the form its reader sees, as that reader.
-- Write one row that lists each of its lines with an internal ID, a code name, an abbreviation the page does not define, a slogan, an "X, not Y", a flagged phrase or a sentence about the text itself.
+- Write one row that lists each of its lines with an internal ID, a code name, an abbreviation the page does not define, a slogan, a sentence that defines a thing by what it is not, a flagged phrase or a sentence about the text itself.
 - Send the work back when that row lists any line.
 - Check each claim of the implementer's report against the branch.
 - Write one row for each test scenario and each check above: what was done, the result (pass, fail or not run), and the proof: the command with its last lines, a screenshot, or the address with its answer.
@@ -103,7 +103,7 @@ Rules for Claude in spec-driven development, for any project. The project's own 
 - Write for the person's background, as the brief's users section states it.
 - Name each thing by what it does. Leave out IDs, abbreviations, tool names and file paths; link a file only when the person must open it.
 - Separate what you know, what you believe and what you have not checked. Disagree when there is a reason.
-- When asking the person a question: first say what the thing is and why it is asked, in plain words, as if the person has not seen it; then the options with what each does, then a recommendation. A question that names a thing without saying what it is fails (<date and the person's words, when a question once failed this way>).
+- When asking the person a question: first say what the thing is and why it is asked, as if the person has not seen it; then the options with what each does, then a recommendation. A question that names a thing without saying what it is fails (<date and the person's words, when a question once failed this way>).
 - Describe how two parts relate by what one sends to, reads from or needs from the other.
 - Answer a question about the plan with the rule of the specification that decides it. When no rule decides it: say so, and follow Stop and ask.
 - When a reply says that something will be done: do it in the same session, or first add it as a line of ROADMAP.md or a question in OPEN-QUESTIONS.md.
@@ -147,7 +147,7 @@ Stop the line of work, add a question that asks for input, with Claude's working
 ## Writing
 
 - Machine documents: CLAUDE.md, CLAUDE-PROJECT.md and the requirement files. One rule or fact per bullet, trigger before action, exact names, no history.
-- All other documents, commit messages and pull request text are for people. Follow the writing rules named in CLAUDE-PROJECT.md. Reread each changed line for slogans and "X, not Y".
+- All other documents, commit messages and pull request text are for people. Follow the writing rules named in CLAUDE-PROJECT.md. Reread each changed line for slogans and for sentences that define a thing by what it is not.
 - Every file reference a link. Every ID with its meaning or a glossary link on first use. Each paragraph on one source line.
 - Text a person reads (a page, a message, a report to the person) uses only words that reader was given.
 - It holds no ID, code name, milestone number or abbreviation that the reader was not given on the page.

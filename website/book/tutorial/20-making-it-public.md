@@ -28,8 +28,8 @@ Strangers read a public repository to judge the work, and anyone can fork it, op
 ## Capability parity before a switch-over
 
 - **The rule:** when a rebuilt site replaces a live one, the switch waits until a list of what the live site does today is covered by the rebuild or waived by the owner. A row that is partial or missing blocks the switch.
-- **Why:** the rebuild's requirements were written from the plan, not from what the live site does. A capability that nobody listed disappears at the switch with no one having decided it. The audit of this project found more than half of 31 rows partial or missing, among them an agent interface the site offered to outside tools.
-- **How the list is made:** from the live site itself, not from memory: each address in its sitemap, each tool and resource its agent interface offers, each response header, each setting of its hosting project, each workflow and each variable name has a row.
+- **Why:** the rebuild's requirements were written from the plan and never from what the live site does. A capability that nobody listed disappears at the switch with no one having decided it. The audit of this project found more than half of 31 rows partial or missing, among them an agent interface the site offered to outside tools.
+- **How the list is made:** from the live site itself and never from memory: each address in its sitemap, each tool and resource its agent interface offers, each response header, each setting of its hosting project, each workflow and each variable name has a row.
 - **A waiver** is the owner's own line with a date and a reason. A line that reads "proposed" or "open for the owner" is no waiver.
 - **Twice:** the list is made again from the live site just before the hand-off to QA, and again before the owner approves the switch, because the live site keeps changing.
 - **Prompt:** "List everything the live site does today, from its sitemap, its headers and its settings, and mark each row covered, partial, missing or waived."
