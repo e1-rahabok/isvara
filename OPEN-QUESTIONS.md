@@ -2,6 +2,17 @@
 
 Questions about isvara only, for the author (DESIGN-23 in the workspace's [system design](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/design/system.md)). A question that binds several repositories goes to the workspace's [OPEN-QUESTIONS.md](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/OPEN-QUESTIONS.md). IDs are `Q-ISVARA-n` (DESIGN-23). Write the reply after `Answer:`.
 
+## Open
+
+### Q-ISVARA-14 What happens to the questions already kept in the Blob store without an end date?
+
+Until M5 the admin digest wrote every visitor question as a file in the Blob store, and none expires. From M5 no new file is written, and the Ask log keeps a question for 30 days (R-ASK-009). The old files hold visitors' questions and answers.
+
+- **Working assumption:** the old files stay, and nobody reads them except the admin digest's older view. Nothing is deleted without your word.
+- **Needed from you:** yes to delete them once the new digest runs, no to keep them.
+
+Answer:
+
 ## Answered
 
 ### Q-ISVARA-13 Does the MCP tool that asks Agent E2 stay open to anyone?

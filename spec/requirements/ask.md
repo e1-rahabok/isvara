@@ -66,6 +66,7 @@ Source: answer to Q-WS-45 ("User must be able to click on the cited page"); Q-WS
 - Given an answer whose `sources` list knowledge file IDs
 - When it is shown
 - Then each source opens as R-CONTENT-024 sets: the knowledge file at `/knowledge/<id>` with the note that it is written for an AI model, and the section of the Book the course map names for it, when there is one
+- And the course map names a section for a knowledge file through an optional `files` list on a point; a point with no list names none, and a source with no named section shows the knowledge file alone
 - And the citation eval `npm run eval`, rewritten for Agent E2, passes when every answer to its 20 reader questions lists at least one source that opens (DESIGN-10)
 
 Test scenarios:
@@ -94,7 +95,7 @@ Source: answer to Q-WS-47 ("isvara.io is public, so injection guard is necessary
 
 - Given any question, from Ask or from the MCP endpoint
 - When it reaches isvara.io's server
-- Then the pre-scan runs and the visitor's turn is fenced before Agent E2 is called, as for AskIO today
+- Then the pre-scan runs and the visitor's turn is fenced before Agent E2 is called, as before the replacement
 - And one small model call reads the fenced turn and flags an instruction aimed at the assistant; a flagged question gets a fixed reply and is not sent to Agent E2
 - And the injection battery `npm run eval:injection`, rewritten for Agent E2, passes with 0 violations, and a one-off formatting request in it is still honoured
 
@@ -143,6 +144,7 @@ Source: Q-WS-61 (PCM and isvara.io store question, answer, trace ID and rating; 
 - When it is shown, and when the visitor rates it
 - Then the question log keeps the question, the answer, Agent E2's `trace_id`, the time taken and the tokens used, and the rating when one is given, for 30 days
 - And it keeps no attachment, only each attachment's name, type and size
+- And the 30-day Ask log is the only record of a question: the admin digest reads its counts and examples, and no new record of a question is written to the Blob store; records already there stay until the author decides (Q-ISVARA-14 in OPEN-QUESTIONS.md)
 - And the names of an RVTools report on screen reach neither Agent E2 nor the log, only their stand-ins, as today
 
 Test scenarios:
@@ -159,6 +161,7 @@ Source: Claude's call in the [before and after](https://github.com/e1-rahabok/pr
 - When a visitor picks one
 - Then the answer, written ahead of time by Agent E2, shows at once from a cache, with its sources
 - And no call goes to Agent E2
+- And until the public Agent E2 runs (the first line of M5), the four samples keep the answers they hold, and `website/scripts/gen-sample-answers.mjs` rewrites them from Agent E2 in the same pull request that first reaches a running host
 - And a sample is outside the bot check and the hour and day question limits, because it costs no model call and a first-time visitor must not meet a check before a free answer; the platform's flood limit of R-PROTECT-001 still applies
 
 Test scenarios:

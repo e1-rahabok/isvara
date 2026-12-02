@@ -148,7 +148,7 @@ export async function POST(req: Request) {
     // A sample is answered outside the bot check and the hour and day limits; any other question passes them first (R-ASK-010, R-PROTECT-002, 003).
     const step = await firstStep({
       question, turn, escalate: body.escalate === true, sampleAnswer,
-      guard: () => guardQuestion(req, { text: question, earlier: userMsgs.slice(0, -1).map(uiText), first: turn === 1, hidden: body.hp }),
+      guard: () => guardQuestion(req, { text: question, earlier: userMsgs.slice(0, -1).map(uiText), hidden: body.hp }),
     });
     if (step.kind === 'refused') return step.response;
     const cached = step.kind === 'sample' ? step.text : null;
