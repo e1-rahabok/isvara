@@ -95,7 +95,7 @@ Source: answer to Q-WS-47 ("isvara.io is public, so injection guard is necessary
 
 - Given any question, from Ask or from the MCP endpoint
 - When it reaches isvara.io's server
-- Then the pre-scan runs and the visitor's turn is fenced before Agent E2 is called, as for AskIO today
+- Then the pre-scan runs and the visitor's turn is fenced before Agent E2 is called, as before the replacement
 - And one small model call reads the fenced turn and flags an instruction aimed at the assistant; a flagged question gets a fixed reply and is not sent to Agent E2
 - And the injection battery `npm run eval:injection`, rewritten for Agent E2, passes with 0 violations, and a one-off formatting request in it is still honoured
 
@@ -161,7 +161,7 @@ Source: Claude's call in the [before and after](https://github.com/e1-rahabok/pr
 - When a visitor picks one
 - Then the answer, written ahead of time by Agent E2, shows at once from a cache, with its sources
 - And no call goes to Agent E2
-- And until the public Agent E2 runs (the first line of M5), the four samples keep the answers they hold, and `scripts/gen-sample-answers.mjs` rewrites them from Agent E2 in the same pull request that first reaches a running host
+- And until the public Agent E2 runs (the first line of M5), the four samples keep the answers they hold, and `website/scripts/gen-sample-answers.mjs` rewrites them from Agent E2 in the same pull request that first reaches a running host
 - And a sample is outside the bot check and the hour and day question limits, because it costs no model call and a first-time visitor must not meet a check before a free answer; the platform's flood limit of R-PROTECT-001 still applies
 
 Test scenarios:
