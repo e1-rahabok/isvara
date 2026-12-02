@@ -1,0 +1,53 @@
+[
+  {
+    "week": "2026-w49",
+    "from": "2026-11-30",
+    "to": "2026-12-06",
+    "title": "The Book as pages, and the notes beside it",
+    "summary": "The Executive Summary and the four Parts open as pages of the site, one chapter to a page, and the author's technical notes open beside them.",
+    "changes": [
+      {
+        "kind": "added",
+        "title": "The Book as pages",
+        "text": "The Executive Summary and Parts 1 to 4 open one chapter at a time, with the author's words as they stand in the Word files.",
+        "href": "/learn"
+      },
+      {
+        "kind": "added",
+        "title": "Technical notes",
+        "text": "Each technical note opens as a page and is linked from the section of the Book it deepens.",
+        "href": "/read/notes/vmware-vsphere-numa-architecture-and-sizing-guide"
+      },
+      {
+        "kind": "added",
+        "title": "The storage I/O path",
+        "text": "A drawing of the storage I/O path, from the guest to the array, with a link from each layer to the section of the Book that explains it.",
+        "href": "/infographics/io-path"
+      },
+      {
+        "kind": "added",
+        "title": "The whole concept",
+        "text": "One page that explains how Agent E2, the VCF vCommunity Adapter and Private Cloud Manager fit together.",
+        "href": "/concept"
+      },
+      {
+        "kind": "added",
+        "title": "How it is built",
+        "text": "The tutorial on specification-driven development, one chapter to a page, with the templates it uses.",
+        "href": "/how-its-built"
+      },
+      {
+        "kind": "site",
+        "title": "Write to us",
+        "text": "Feedback, corrections, additions, questions, compliments and stories reach the author by email or LinkedIn message.",
+        "href": "/team#write-to-us"
+      },
+      {
+        "kind": "site",
+        "title": "The manual",
+        "text": "A page that explains the two ways to deploy the product and how to copy each repository privately.",
+        "href": "/manual"
+      }
+    ]
+  }
+]

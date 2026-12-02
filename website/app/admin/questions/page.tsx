@@ -203,7 +203,7 @@ export default async function AdminQuestions({ searchParams }: { searchParams: P
   const toolRows = Object.keys(USAGE_NAMES).filter((t) => t !== 'mcp')
     .map((t) => ({ t, open: all(`${t}:open`), use: all(`${t}:use`), week: wk(`${t}:use`) }))
     .sort((a, b) => b.use - a.use || b.open - a.open);
-  const extra: Record<string, string> = usage ? { assess: `${all('assess:complete')} finished`, '2am': `${usage.plays2am} shifts played` } : {};
+  const extra: Record<string, string> = usage ? { '2am': `${usage.plays2am} shifts played` } : {};
   const MCP_TOOLS = ['ask_isvara', 'ops_score', 'health_check', 'fleet_view'];
   const href = (q: Record<string, string>) => ({ pathname: '/admin/questions', query: { key, ...q } });
 
