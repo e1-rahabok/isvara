@@ -47,8 +47,10 @@ const nextConfig = {
     return [
       // Security headers on every response. Only the site may frame its pages (it frames its own
       // Fleet Console at /fleet); no content sniffing; referrers stop at the origin cross-site; and the
-      // browser features the site never uses are switched off. Scripts and styles are deliberately
-      // not restricted: the design is inline-styled throughout.
+      // browser features the site never uses are switched off. The browser's script policy (R-PROTECT-009)
+      // goes out as Content-Security-Policy-Report-Only: scripts/csp-hashes.mjs writes it per built page into
+      // the routes manifest after the build, and middleware.ts sets it on the pages drawn per request. The
+      // frame rule below stays until the policy is enforced and replaces it with frame-ancestors 'none' (R-PROTECT-010).
       {
         source: '/:path*',
         headers: [
@@ -56,6 +58,7 @@ const nextConfig = {
           { key: 'X-Frame-Options', value: 'SAMEORIGIN' },
           { key: 'X-Content-Type-Options', value: 'nosniff' },
           { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
+          { key: 'Strict-Transport-Security', value: 'max-age=31536000' },
           { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()' },
         ],
       },
