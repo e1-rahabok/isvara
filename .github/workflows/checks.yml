@@ -103,6 +103,10 @@ jobs:
           npm run check:bot-check
       - name: Ask sends a job to Agent E2 through the guard and keeps what R-ASK-009 says (R-ASK-001, 003, 006, 007, 009, 013)
         run: npm run test:ask
+      - name: The MCP read rules, the terms and the site map hold (T-MCP-002, T-MCP-005, T-MCP-006, T-MCP-009)
+        run: npm run test:mcp-read
+      - name: The /mcp page lists what the server registers, no more and no less (T-MCP-013a)
+        run: npm run check:mcp-page
       - name: Nothing outside spec/ keeps the old name of the assistant (T-ASK-001b)
         run: npm run check:ask-names
       - name: No module that makes an answer calls Broadcom's documentation or a search service (T-ASK-008b)
