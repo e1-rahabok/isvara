@@ -39,7 +39,7 @@ Asked whether the live isvara.io may show the new edition of the books before th
 
 Answer: chose "Keep the live site as it is" when asked "Decide whether the live isvara.io takes the new books before the switch-over" (2026-11-30).
 
-- Follows: the new edition is converted in the fork and shown on the parallel site alone; its figures sit beside the old under the prefix `next/` of the one store, and no live figure is overwritten before the switch-over; its Word, PDF and archive files replace the old at their names, with no backup (the author, 2026-12-01: no second copy of the Word and PDF files; chose "Replace, no backup") (R-DEPLOY-005 in [deployment.md](spec/requirements/deployment.md)).
+- Follows: the new edition is converted in this repository and shown on the parallel site alone; its figures sit beside the old under the prefix `next/` of the one store, and no live figure is overwritten before the switch-over; its Word, PDF and archive files replace the old at their names, with no backup (the author, 2026-12-01: no second copy of the Word and PDF files; chose "Replace, no backup") (R-DEPLOY-005 in [deployment.md](spec/requirements/deployment.md)).
 - Checked on 2026-11-30: the five Word file addresses the live site's Monday conversion reads all answered "not found", while the PDF files beside them answered. The conversion cannot take a new edition from there today. Not known: why the Word files are missing; the live site's own repository is outside this session's reach.
 
 ### Q-ISVARA-9 Which source files join the Book
