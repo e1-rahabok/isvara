@@ -20,7 +20,7 @@ export async function run(j) {
     ['a page of the Book', '/read/part-3/cpu'],
     ['a note with an inline drawing', '/read/notes/vm-cpu-sizing-best-practices'],
     ['a course', '/learn/cpu'],
-    ['a tool', '/tools/ops-score'],
+    ['a tool', '/tools/failover-capacity'],
     ['the 2am game', '/2am'],
     ['the MCP page', '/mcp'],
     ['the download page', '/download'],
