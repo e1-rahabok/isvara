@@ -2,7 +2,7 @@
 // resource or prompt is registered and not on the list, or is on the list and not registered, and names it.
 import fs from 'node:fs';
 import path from 'node:path';
-import { LIST, OFFERED, compare } from '../site-logic/mcp/serverList.mjs';
+import { LIST, OFFERED, compare, forbiddenWord } from '../site-logic/mcp/serverList.mjs';
 
 /** The names registered in the source texts: tools, prompts, resources and resource templates. */
 export function registered(sources) {
@@ -45,6 +45,10 @@ const fixture = problems([...sources, "server.registerTool(\n 'fixture_tool',"],
 expect(fixture.length === 1 && fixture[0].includes('fixture_tool'), 'a fixture tool on the server and not on the page fails and is named');
 const gone = problems(sources, [...OFFERED, { name: 'fixture_gone', kind: 'tool' }]);
 expect(gone.length === 1 && gone[0].includes('fixture_gone'), 'a tool on the page and not on the server fails and is named');
+
+// T-MCP-010a: fixtures that carry an exam, a quiz or a score board fail; the table's own names pass.
+expect(['quiz_answer', 'get_score_board', 'exam_key', 'admin_digest', 'send_feedback', 'usage_counts'].every((n) => forbiddenWord(n)), 'the fixture names quiz_answer, get_score_board and exam_key are refused');
+expect(LIST.every((e) => !forbiddenWord(e.name)), 'every name of the list is allowed');
 
 // The page draws its groups from the list, and every group of the list is drawn.
 const page = fs.readFileSync(path.join(root, 'user-interface/screens/Mcp.tsx'), 'utf8');

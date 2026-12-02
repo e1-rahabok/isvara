@@ -33,8 +33,19 @@ export const OFFERED = LIST.filter((e) => !e.pending)
 /** The names of one kind, as the server lists them. */
 export const namesOf = (kind, list = OFFERED) => list.filter((e) => e.kind === kind).map((e) => e.name).sort()
 
-/** Names that a visitor's data or the admin digest would carry (T-MCP-010a), so no entry may hold one unless the table names it. */
-export const FORBIDDEN = ['exam', 'quiz', 'answer', 'score', 'admin', 'feedback', 'usage']
+/** Words no name may hold, and words only the table's own names may hold (T-MCP-010a). */
+export const NEVER = ['exam', 'quiz', 'admin', 'feedback', 'usage']
+export const ONLY_THE_TABLES = ['answer', 'score']
+export const ALLOWED_WITH_THEM = ['get_answer', 'ops_score', 'score_my_estate', 'answer_with_citations']
+
+/** The word that makes a tool, resource or prompt name one the server keeps out, or null (T-MCP-010a). */
+export function forbiddenWord(name) {
+  const n = String(name).toLowerCase()
+  const never = NEVER.find((w) => n.includes(w))
+  if (never) return never
+  if (ALLOWED_WITH_THEM.includes(n)) return null
+  return ONLY_THE_TABLES.find((w) => n.includes(w)) ?? null
+}
 
 /** What differs between two lists of names: what the server lacks and what the list lacks. */
 export function compare(offeredNames, expectedNames) {

@@ -4,7 +4,7 @@
 // (or MCP_URL=https://isvara.io/api/mcp npm run mcp:smoke against production).
 import { Client } from '@modelcontextprotocol/sdk/client/index.js';
 import { StreamableHTTPClientTransport } from '@modelcontextprotocol/sdk/client/streamableHttp.js';
-import { FORBIDDEN, LIST, OFFERED, compare, namesOf } from '../site-logic/mcp/serverList.mjs';
+import { OFFERED, compare, forbiddenWord, namesOf } from '../site-logic/mcp/serverList.mjs';
 
 const url = new URL(process.env.MCP_URL || 'http://localhost:3000/api/mcp');
 const client = new Client({ name: 'isvara-smoke', version: '1.0.0' });
@@ -39,10 +39,10 @@ try {
       const d = compare(have, want);
       if (d.missing.length || d.extra.length) throw new Error(`the server's ${what} differ from the list (R-MCP-012): missing ${d.missing.join(', ') || 'none'}; not on the list ${d.extra.join(', ') || 'none'}`);
     }
-    // T-MCP-010a: no name that would carry an exam, a quiz, a score board or the admin digest, but the names the list itself holds.
-    const allowed = new Set(LIST.map((e) => e.name));
+    // T-MCP-010a: no name that would carry an exam, a quiz, a score board or the admin digest. Only the table's own four names hold "answer" or "score".
     for (const n of [...tools.tools.map((t) => t.name), ...resources.resources.map((r) => r.uri).filter((u) => !u.startsWith('isvara://book/')), ...prompts.prompts.map((p) => p.name)]) {
-      if (!allowed.has(n) && FORBIDDEN.some((w) => n.toLowerCase().includes(w))) throw new Error(`${n} names something the server keeps out (T-MCP-010a)`);
+      const w = forbiddenWord(n);
+      if (w) throw new Error(`${n} holds "${w}", a name the server keeps out (T-MCP-010a)`);
     }
     // T-MCP-011a: every tool has an output schema, a description within its limit and a description on each input field.
     for (const t of tools.tools) {
