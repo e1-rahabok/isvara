@@ -306,10 +306,18 @@ Source: Q-WS-142; DESIGN-37 (the conversion runs in Agent E2).
 - And a page a course names that no longer exists fails the check and is listed
 - And the refresh reads no Word file and converts nothing: it reads the public agent-e2 and workspace with no token, and needs the store's write token only for the downloads archives
 - And the figures reach the media store from the author's laptop (R-DEPLOY-005), not from the refresh
+- And the proof of this flow, `npm run prove:edition-flow`, in its default mode builds Word files from the Book's text, and the Book it takes back from them keeps every page and every heading of the Book it started from: the list of pages (`book-pages.json`) is the same, no address of the Book is lost, and the headings are the same in number at each level from 1 to 7
+- And that copy keeps each figure: where the Book's text holds an image, the Word file holds a small real PNG image in its place, so that the word counts of the chapters match those of the Book and a chapter does not fall under the size at which the index splits it into pages (`THRESHOLD` of `website/scripts/gen-chapter-index.mjs`)
+- And a level-7 heading of the Book becomes a Word "Heading 7" in the copy, and comes back as a level-7 heading
+- And the proof never lowers `THRESHOLD` and never hides or lowers a warning of `check:book-map` to pass: it passes only when `check:book-map` prints 0 warnings
 
 Test scenarios:
 - T-CONTENT-016a (anywhere, automated by `npm run test:refresh-report`, a dry run of the refresh's report with a fixture book): one changed chapter is listed as changed; a course section whose heading the fixture removed fails and is named.
 - T-CONTENT-016b (anywhere, manual by QA after the merge, in agent-isv/isvara): the refresh run on demand opens a pull request, or reports nothing changed, and its log shows the export commit it took.
+- T-CONTENT-016c (anywhere, run by hand: `npm run prove:edition-flow` from `website/`, to write; would fail if the generated copy dropped a chapter): the page list the proof takes back from its generated Word files is the same as `website/book/book-pages.json`, page by page; a copy with one chapter under `THRESHOLD` that makes the index drop its split pages fails and names the missing pages.
+- T-CONTENT-016d (anywhere, run by hand: `npm run prove:edition-flow`, to write): `npm run check:book-map` run on the Book the proof takes back prints 0 warnings, and the proof fails and shows the count when it prints any (the 250 warnings and 5 broken links of the copy that dropped the pages performance, capacity, other-metrics and esxtop).
+- T-CONTENT-016e (anywhere, run by hand: `npm run prove:edition-flow`, to write): for each Part, the proof counts the headings of the Book and of the copy at each level from 1 to 7 and fails, naming the Part and the level, when the numbers differ; a copy that lost its level-7 headings fails at level 7.
+- T-CONTENT-016f (anywhere, run by hand: `npm run prove:edition-flow`, to write): the words of the chapter "Provider Objects" of Part 3 in the copy equal those of the Book (the 1,299 words that the stripped images took out included), counted as `website/scripts/gen-chapter-index.mjs` counts, and a copy that strips the images fails and shows both counts.
 
 ### R-CONTENT-017 Agent E2's export feeds search, numbers and the quiz's questions only
 
