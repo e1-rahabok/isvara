@@ -2,6 +2,7 @@
 
 import { TEAM, type Member } from '@/site-logic/common/team';
 import { MONO } from '../frame/ui';
+import { WriteToUsSection } from '../learn/WriteToUsSection';
 
 // The team, drawn as the design's full page. People and copy come from the site's Team modal, so
 // the two cannot drift; only the role hues are re-mapped onto this design's palette.
@@ -89,6 +90,7 @@ export function Team() {
           in <b style={{ color: 'var(--ink)', fontWeight: '600' }}><span style={{ color: 'var(--accent)' }}>{TEAM.map((m) => m.initial).join('')}</span>ara</b>.
         </p>
       </div>
+      <WriteToUsSection />
     </main>
   );
 }

@@ -234,6 +234,10 @@ function Header() {
             How it is built
             <span style={{ fontFamily: MONO, fontSize: '12px', color: 'var(--accent)' }}>→</span>
           </Link>
+          <Link href={WRITE_HREF} className="sig-btn" data-write-link style={{ display: 'flex', justifyContent: 'space-between', padding: '16px 0', border: '0', borderBottom: '1px solid rgba(var(--line-rgb),.08)', background: 'none', fontSize: '20px', fontWeight: '500', textAlign: 'left' }}>
+            Write to us
+            <span style={{ fontFamily: MONO, fontSize: '12px', color: 'var(--accent)' }}>→</span>
+          </Link>
           <Link href={PATH.download} className="sig-btn" style={{ marginTop: '18px', padding: '14px', border: '0', borderRadius: '8px', background: 'var(--accent-fill)', color: '#0e1014', textAlign: 'center', fontWeight: '600' }}>
             Download
           </Link>
@@ -258,6 +262,7 @@ function Fab() {
 // The tutorial is linked from the menu and the footer, never from the header (R-CONTENT-022, R-SITE-001).
 const TUTORIAL_HREF = '/how-its-built';
 const CONCEPT_HREF = '/concept';
+const WRITE_HREF = '/team#write-to-us';
 
 const FOOT: [keyof typeof PATH | `book:${string}`, string][] = [
   ['guide', 'Guide'], ['tools', 'Tools'], ['healthCheck', 'Health check'], ['2am', '2am'], ['mcp', 'MCP'], ['download', 'Download'], ['team', 'Team'],
@@ -282,6 +287,7 @@ function Footer() {
           )}
           <Link href={CONCEPT_HREF} className="sig-btn h-text-accent" style={link}>The whole concept</Link>
           <Link href={TUTORIAL_HREF} className="sig-btn h-text-accent" style={link}>How it is built</Link>
+          <Link href={WRITE_HREF} className="sig-btn h-text-accent" data-write-link style={link}>Write to us</Link>
           <button type="button" onClick={() => set({ stack: true })} className="h-text-accent" style={link}>Powered by</button>
         </nav>
         <span className="sig-foot-copy">© 2026 Isvara</span>
