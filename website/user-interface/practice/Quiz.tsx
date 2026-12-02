@@ -64,8 +64,10 @@ export function Quiz({ pool }: { pool: QuizQuestion[] }) {
     if (r.offer) { on = r.offer; r = drawRound(pool, on, { seen: rec.seen[roundKey(on)] ?? {} }); } // a crossing with fewer than 3 questions plays its topic's round
     const key = roundKey(on);
     const questions = r.questions ?? [];
-    const seen = { ...rec.seen, [key]: { ...(rec.seen[key] ?? {}) } };
-    for (const x of questions) seen[key][x.id] = (seen[key][x.id] ?? 0) + 1;
+    // a Map and a computed key in an object literal: no assignment to a property named by data (a topic comes from the address)
+    const counts = new Map(Object.entries(rec.seen[key] ?? {}));
+    for (const x of questions) counts.set(x.id, (counts.get(x.id) ?? 0) + 1);
+    const seen = { ...rec.seen, [key]: Object.fromEntries(counts) };
     setTicked([]);
     setLastChecked(null);
     commit({ round: questions.map((x) => x.id), on, answers: {}, seen, results: rec.results, reported: false });
