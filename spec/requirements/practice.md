@@ -119,10 +119,10 @@ Source: SCOPE-8 ("same look and feel"); answer to Q-WS-44; PRINCIPLE-8 (the quiz
 - Given the dark and the light theme, and a desktop screen
 - When `/practice/quiz` opens and a question is answered
 - Then the page uses the site's design in both themes
-- And on a screen 375 pixels wide `/practice/quiz` shows the invitation of R-SITE-008
+- And on a screen 375 pixels wide `/practice/quiz` and `/practice/week` (the quiz of the week, R-PRACTICE-008, a round of the quiz) show the invitation of R-SITE-008
 
 Test scenarios:
-- T-PRACTICE-013a (anywhere, automated by a page test with screenshots, to write): open `/practice/quiz` at desktop width in both themes and answer one question; at 375 pixels the invitation shows; the screenshots are kept for review.
+- T-PRACTICE-013a (anywhere, automated by a page test with screenshots, to write): open `/practice/quiz` at desktop width in both themes and answer one question; at 375 pixels the invitation shows, on `/practice/week` too; the screenshots are kept for review.
 
 ### R-PRACTICE-014 Progress stays in the reader's browser
 
