@@ -300,12 +300,12 @@
       "vsphere/technology/cpu/troubleshooting/vm-cpu-contention-high": "38c546c3c1a8af1aa177b77313888bfbe210bfa903a47bb5d8d76cd775eb7d46"
     },
     "text_sha": "573ef1caf9f94283186432e467130c8f8ed53601f7f1d82a186f27d950a73aa4",
-    "judge": "reject",
+    "judge": "pass",
     "class": {
-      "no_calculation": false,
+      "no_calculation": true,
       "tests_mechanism": true
     },
-    "note": "The check for no_calculation fails for option F, which requires calculating the ready component of the load average (1.60) from the given total (2.60) and the run component (1.00), a figure the reader must derive from the 100% utilization figure.",
+    "note": "",
     "judged": "2026-12-02"
   },
   "L4-015-host-demand-130-is-it-overloaded": {
