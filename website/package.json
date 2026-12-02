@@ -16,6 +16,8 @@
     "check:folders": "node tests/check-folder-map.mjs",
     "check:site-map": "node tests/check-site-map.mjs",
     "check:quotes": "node tests/check-quotes.mjs",
+    "gen:quotes": "node scripts/gen-quotes.mjs",
+    "test:quotes": "node tests/test-quote-week.mjs",
     "gen:daily-pool": "node scripts/gen-daily-pool.mjs",
     "check:daily-pool": "node scripts/gen-daily-pool.mjs --check",
     "test:daily": "node tests/test-daily-question.mjs",
