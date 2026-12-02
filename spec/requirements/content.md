@@ -419,14 +419,14 @@ Milestone: M4.
 - When the site is built
 - Then `/concept` shows that overview and the drawings, in the workspace's own words and with no rewrite by a model
 - And the drawings are the workspace's own SVG files, copied at the pin and never redrawn, each with the text that the workspace generates under it, so a reader without images has the same content
-- And it says, for each part, what it does, what it sends to another part and what it reads from one, in plain words a VMware administrator follows without programming knowledge
+- And it says, for each part, what it does, what it sends to another part and what it reads from one, in plain sentences a VMware administrator follows without programming knowledge: the part's section holds at least three sentences and no list items, uses the words "sends" and "reads", and names at least one other part
 - And it names the five parts: Agent E2, the VCF vCommunity Adapter, PCM, isvara.io and the workspace
 - And it links to the tutorial (`/how-its-built`), the manual and the PCM demo
 - And the footer and the menu hold "The whole concept", and the header does not (R-SITE-001)
-- And the build fails when the pinned overview lacks one of the five parts, or the site text differs from the pin
+- And the build fails when the pinned overview lacks one of the five parts, when a part's section is a list or lacks one of the words "sends" and "reads" or the name of another part, or when the site text differs from the pin
 
 Test scenarios:
-- T-CONTENT-023a (anywhere, automated by a check `website/tests/check-concept.mjs`, `npm run check:concept`, also against the built page): with a pin whose overview lacks the PCM, the check fails and names it; the real pin passes; a site page whose text differs from the pin fails.
+- T-CONTENT-023a (anywhere, automated by a check `website/tests/check-concept.mjs`, `npm run check:concept`, also against the built page): with a pin whose overview lacks the PCM, the check fails and names it; a pin whose section for a part is a list of labelled items fails and names the part; a pin whose section for a part lacks the word "reads", or names no other part, fails and names the part; the real pin passes; a site page whose text differs from the pin fails.
 - T-CONTENT-023b (anywhere, page test `website/tests/test-concept-page.mjs`, `npm run test:concept`, at 1,280 pixels; the manual's link waits for the manual, M7): open `/concept`; every drawing loads and has its text under it; the five part names appear; each link named above resolves on the site, apart from the PCM demo, which opens its own address.
 - T-CONTENT-023c (anywhere, the same page test at 375 pixels): the page is no wider than the screen.
 - T-CONTENT-023d (anywhere, the same page test): the footer and the menu hold "The whole concept" and the header does not.
