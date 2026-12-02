@@ -40,7 +40,7 @@ for (const f of ['/llms.txt', '/robots.txt']) { const { body } = await text(f); 
   await client.close()
 }
 
-const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH, args: ['--no-sandbox'] })
+const browser = await chromium.launch({ ...(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : { channel: 'chrome' }), args: ['--no-sandbox'] })
 const ctx = await browser.newContext()
 await ctx.addInitScript(() => { window.__mail = []; const c = HTMLAnchorElement.prototype.click; HTMLAnchorElement.prototype.click = function () { if (this.href.startsWith('mailto:')) { window.__mail.push(this.href); return } return c.call(this) } })
 const p = await ctx.newPage()
