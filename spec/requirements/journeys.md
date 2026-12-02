@@ -41,7 +41,7 @@ Source: SCOPE-9 (an expert to ask).
 - And Send stays off until the box is ticked
 
 Test scenarios:
-- T-JOURNEY-003a (anywhere, journey test `live-problem.journey.mjs`, to write): with the stub, Send is off before the tick and on after; the stage line shows; the answer holds two source links; the first opens a knowledge file view that answers 200.
+- T-JOURNEY-003a (anywhere, journey test `live-problem.journey.mjs`, written): with the stub, Send is off before the tick and on after; the stage line shows; the answer holds two source links; the first opens a knowledge file view that answers 200.
 - T-JOURNEY-003b (anywhere, the same test at 375 pixels wide): a typed question with one photo, the tick and the sources work on a phone; the CSV button is not shown (PRINCIPLE-8).
 
 ### R-JOURNEY-004 A returning visitor sees what changed
@@ -82,7 +82,7 @@ Source: SCOPE-11 (corrections from the vCommunity); R-WRITE-003 holds the email 
 - And nothing is sent to or stored by the site
 
 Test scenarios:
-- T-JOURNEY-006a (anywhere, journey test `correction.journey.mjs`, to write): page of the Book → "Report a mistake"; the `mailto:` link holds the subject "Correction: <page title>" and the page's address; the site's network log shows no request carrying the message.
+- T-JOURNEY-006a (anywhere, journey test `correction.journey.mjs`, written): page of the Book → "Report a mistake"; the `mailto:` link holds the subject "Correction: <page title>" and the page's address; the site's network log shows no request carrying the message.
 
 ### R-JOURNEY-007 An administrator answers a capacity question with a tool
 

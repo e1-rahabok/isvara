@@ -65,8 +65,8 @@ Source: DESIGN-12 (PNG, JPEG and CSV only, checked by content; image metadata re
 - And a model checks that each image is a screenshot of IT software; any other image is deleted unseen and the visitor is told
 
 Test scenarios:
-- T-PROTECT-004a (anywhere, automated by a unit test, to write): an executable named `chart.png` is refused; a JPEG with GPS metadata leaves without it.
-- T-PROTECT-004b (anywhere, automated by a unit test with a mock image check, to write): an image the mock calls "not a screenshot" is deleted and the visitor sees the reason.
+- T-PROTECT-004a (anywhere, automated by a unit test, written): an executable named `chart.png` is refused; a JPEG with GPS metadata leaves without it.
+- T-PROTECT-004b (anywhere, automated by a unit test with a mock image check, written): an image the mock calls "not a screenshot" is deleted and the visitor sees the reason.
 
 ### R-PROTECT-005 Model spending stops each day at a ceiling
 
@@ -80,7 +80,7 @@ Source: Q-WS-104 (US$50 a month for the gateway alone; the daily stop about US$1
 - And the weekly rewrites of R-CONTENT-017, which run in GitHub's workflow outside this ceiling, report their cost in their pull request; their monthly sum counts toward the US$50 a month watched after go-live
 
 Test scenarios:
-- T-PROTECT-005a (anywhere, automated by a unit test with a stub that reports usage, to write): with a price of US$1 per million tokens, answers and image checks that add up to 1.65 million tokens close Ask; the next question is refused with the reopening time.
+- T-PROTECT-005a (anywhere, automated by a unit test with a stub that reports usage, written): with a price of US$1 per million tokens, answers and image checks that add up to 1.65 million tokens close Ask; the next question is refused with the reopening time.
 
 ### R-PROTECT-006 Ask can be closed at once
 
@@ -94,7 +94,7 @@ Source: DESIGN-12 (one switch closes Ask without a redeploy).
 - And a status route answers open or closed and makes no model call, so a test or a monitor can read the switch
 
 Test scenarios:
-- T-PROTECT-006a (anywhere, automated by a unit test, to write): with the Ask switch off, the Ask API answers 503 with the closed message; with it on again, the next question is answered.
+- T-PROTECT-006a (anywhere, automated by a unit test, written): with the Ask switch off, the Ask API answers 503 with the closed message; with it on again, the next question is answered.
 
 ### R-PROTECT-007 Admin pages ask for a password, never a key in the address
 
@@ -110,7 +110,7 @@ Source: DESIGN-12 and DESIGN-24 (the security baseline); the review of the live 
 - And an admin page answers only over HTTPS and carries `Cache-Control: no-store` and `X-Robots-Tag: noindex`
 
 Test scenarios:
-- T-PROTECT-007a (anywhere, automated by a unit test of the admin guard, to write): no credentials, a wrong password and a right `?key=` with no credentials each give 401; the right password gives 200 with `no-store`.
+- T-PROTECT-007a (anywhere, automated by a unit test of the admin guard, written): no credentials, a wrong password and a right `?key=` with no credentials each give 401; the right password gives 200 with `no-store`.
 
 ### R-PROTECT-008 Links in an answer go only to known sites
 
@@ -126,7 +126,7 @@ Source: DESIGN-10 and DESIGN-24 (the security baseline).
 - And external links open in a new tab with `rel="noopener noreferrer"`
 
 Test scenarios:
-- T-PROTECT-008a (anywhere, page test, to write): a stub answer with one isvara.io link, one techdocs link and one link to another site shows two links and one plain address; a Markdown image from another site is not loaded.
+- T-PROTECT-008a (anywhere, page test, written): a stub answer with one isvara.io link, one techdocs link and one link to another site shows two links and one plain address; a Markdown image from another site is not loaded.
 
 ### R-PROTECT-009 The browser runs only the script isvara.io itself sends
 
@@ -149,12 +149,12 @@ Milestone: M5.
 Design choice: a nonce for the routes that are drawn per request (Ask, the admin pages); the hash of each inline script, computed by the build, for the static pages. Rejected: a nonce on every page, because it turns static pages into per-request pages and costs the speed of R-PERF-001; `unsafe-inline`, because it defeats the policy. The joining of data scripts is the build's, because hashing each of a long page's 530 scripts made a 29 KB header on the first build; inline drawings take a style hash on the same terms as a script. When the build cannot hash a script Next.js adds, the implementer stops and reports to the architect.
 
 Test scenarios:
-- T-PROTECT-009a (anywhere, automated by `website/tests/check-csp.mjs` against the built site, to write): every route of the site map answers with the policy's directives above, with the report-only header before enforcement and the enforcing header after; no `script-src` holds `unsafe-inline`.
-- T-PROTECT-009b (anywhere, journey test with the browser's `securitypolicyviolation` event recorded, to write): every journey passes with zero violations in report-only mode.
-- T-PROTECT-009c (anywhere, page test in enforcing mode, to write): a stub answer that holds `<script>window.pwned=1</script>` and an `onerror` image shows no running script and `window.pwned` stays undefined; one violation is reported.
-- T-PROTECT-009d (anywhere, automated by T-PERF-001a with the header on, to write): the Lighthouse budget still passes with the enforcing policy; a Book page's response is served from the cache, not drawn per request.
-- T-PROTECT-009e (anywhere, automated by a unit test of the report route, to write): a report with a query string and a page text in it is logged with neither.
-- T-PROTECT-009f (anywhere, automated by `website/tests/check-csp.mjs` against the built site, to write): for every route, the response holds exactly one of the two policy headers, its size is under 8 KB, and the longest Book page's header holds fewer script hashes than the page has inline scripts; a planted page with an inline `<style>` that the build did not hash shows one violation in a page test.
+- T-PROTECT-009a (anywhere, automated by `website/tests/check-csp.mjs` against the built site, written): every route of the site map answers with the policy's directives above, with the report-only header before enforcement and the enforcing header after; no `script-src` holds `unsafe-inline`.
+- T-PROTECT-009b (anywhere, journey test with the browser's `securitypolicyviolation` event recorded, written): every journey passes with zero violations in report-only mode.
+- T-PROTECT-009c (anywhere, page test in enforcing mode, written): a stub answer that holds `<script>window.pwned=1</script>` and an `onerror` image shows no running script and `window.pwned` stays undefined; one violation is reported.
+- T-PROTECT-009d (anywhere, automated by T-PERF-001a with the header on, written): the Lighthouse budget still passes with the enforcing policy; a Book page's response is served from the cache, not drawn per request.
+- T-PROTECT-009e (anywhere, automated by a unit test of the report route, written): a report with a query string and a page text in it is logged with neither.
+- T-PROTECT-009f (anywhere, automated by `website/tests/check-csp.mjs` against the built site, written): for every route, the response holds exactly one of the two policy headers, its size is under 8 KB, and the longest Book page's header holds fewer script hashes than the page has inline scripts; a planted page with an inline `<style>` that the build did not hash shows one violation in a page test.
 
 ### R-PROTECT-010 The headers and the measurement scripts of today stay
 
@@ -171,8 +171,8 @@ Milestone: M5.
 - And framing: R-PROTECT-009's `frame-ancestors 'none'` replaces today's `frame-ancestors 'self'` and `X-Frame-Options: SAMEORIGIN`, because the only page that frames another of the site's pages, the Fleet Console, is hidden (R-TOOL-007); `X-Frame-Options: DENY` goes with it, and the page of Your own vCenter is a page and not a frame
 
 Test scenarios:
-- T-PROTECT-010a (anywhere, automated by `website/tests/check-csp.mjs`, extended, to write): each route of the site map answers with the `Permissions-Policy` above and `X-Frame-Options: DENY`.
-- T-PROTECT-010b (anywhere, journey test with violations recorded, to write): on the production build, a visit loads both measurement scripts and records zero violations.
+- T-PROTECT-010a (anywhere, automated by `website/tests/check-csp.mjs`, extended, written): each route of the site map answers with the `Permissions-Policy` above and `X-Frame-Options: DENY`.
+- T-PROTECT-010b (anywhere, journey test with violations recorded, written): on the production build, a visit loads both measurement scripts and records zero violations.
 
 ### R-PROTECT-011 A security contact and a privacy sentence are published
 

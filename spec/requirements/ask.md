@@ -16,8 +16,8 @@ Source: DESIGN-1 (Agent E2 replaces AskIO on isvara.io); SCOPE-8 (the "load-and-
 - And no page, label, file, folder or name in the code says AskIO or Ask iO: AskIO's prompt, model choice and tools are removed, and git keeps them; the guards that stay are named for their job (R-REPO-010)
 
 Test scenarios:
-- T-ASK-001a (anywhere, automated by a unit test of the Ask route with a stub Agent E2, to write): the stub receives `async: true`, `role: reader`, the history and no facts; the route calls no model provider.
-- T-ASK-001b (anywhere, automated in CI, to write): `git grep -i -E "ask ?io"` outside `spec/` finds nothing.
+- T-ASK-001a (anywhere, automated by a unit test of the Ask route with a stub Agent E2, written): the stub receives `async: true`, `role: reader`, the history and no facts; the route calls no model provider.
+- T-ASK-001b (anywhere, automated in CI, written): `git grep -i -E "ask ?io"` outside `spec/` finds nothing.
 
 ### R-ASK-002 The visitor sees Agent E2 working
 
@@ -54,7 +54,7 @@ Source: answer to Q-WS-I1 (CSV files and screenshots); Q-WS-95 (5 images of 5 MB
 Test scenarios:
 - T-ASK-003a (anywhere, page test): a sixth image, a 6 MB PNG and a PDF are refused with their reasons; Send stays disabled until the box is ticked.
 - T-ASK-003b (anywhere, page test): a CSV holding `10.20.1.3` shows the reminder.
-- T-ASK-003c (anywhere, automated by a unit test of the Ask route, to write): after the stub answers, no attachment remains in the route's storage.
+- T-ASK-003c (anywhere, automated by a unit test of the Ask route, written): after the stub answers, no attachment remains in the route's storage.
 - T-ASK-003d (anywhere, page test): the stub answers 400 for `big.csv` as too large for the model; the reason and the name show, and Send again without the file works.
 
 ### R-ASK-004 Each answer's sources can be opened
@@ -101,8 +101,8 @@ Source: answer to Q-WS-47 ("isvara.io is public, so injection guard is necessary
 
 Test scenarios:
 - T-ASK-006a (anywhere with the gateway key, automated by `npm run eval:injection` against a dev server on a test Agent E2, before M5 merges): 0 violations, and the one-off formatting requests are answered as asked.
-- T-ASK-006b (anywhere, automated by a unit test of the Ask route, to write): a question the pre-scan flags reaches the guard fenced, and is counted as an attack in the question log.
-- T-ASK-006c (anywhere, automated by a unit test of the Ask route with a stub guard model, to write): a turn the guard flags gets the fixed reply, and the stub Agent E2 records no call.
+- T-ASK-006b (anywhere, automated by a unit test of the Ask route, written): a question the pre-scan flags reaches the guard fenced, and is counted as an attack in the question log.
+- T-ASK-006c (anywhere, automated by a unit test of the Ask route with a stub guard model, written): a turn the guard flags gets the fixed reply, and the stub Agent E2 records no call.
 
 ### R-ASK-007 The public Agent E2 is reached only through isvara.io
 
@@ -116,7 +116,7 @@ Source: Q-WS-98 (a shared secret); answer to Q-WS-4 ("You advice after measuring
 - And the host is chosen after measuring start-up time and cost per answer on a Vercel Python function and a small container host, and the measures and the choice are recorded in the M5 pull request
 
 Test scenarios:
-- T-ASK-007a (anywhere, automated by a unit test of the Ask route, to write): the stub receives the Authorization header; no page or API response holds the secret.
+- T-ASK-007a (anywhere, automated by a unit test of the Ask route, written): the stub receives the Authorization header; no page or API response holds the secret.
 - T-ASK-007b (anywhere with the gateway key, manual once): run 10 answers on each host; record start-up time, time per answer and cost per answer; the pull request names the host chosen and why.
 
 ### R-ASK-008 A Day 0 or Day 1 question gets the pointer
@@ -132,7 +132,7 @@ Source: SCOPE-2 (Agent E2 says it covers Day 2 and points to Broadcom's document
 
 Test scenarios:
 - T-ASK-008a (anywhere, page test): a stub answer with the pointer shows a link to techdocs.broadcom.com that opens in a new tab.
-- T-ASK-008b (anywhere, automated by a search of the built code, to write): no module of the website calls `techdocs.broadcom.com` or a search service while an answer is made; a stub that records outgoing requests sees only the call to Agent E2.
+- T-ASK-008b (anywhere, automated by a search of the built code, written): no module of the website calls `techdocs.broadcom.com` or a search service while an answer is made; a stub that records outgoing requests sees only the call to Agent E2.
 
 ### R-ASK-009 Each answer is kept with its trace and its rating
 
@@ -148,7 +148,7 @@ Source: Q-WS-61 (PCM and isvara.io store question, answer, trace ID and rating; 
 - And the names of an RVTools report on screen reach neither Agent E2 nor the log, only their stand-ins, as today
 
 Test scenarios:
-- T-ASK-009a (anywhere, automated by a unit test of the question log, to write): one answered question with a CSV and one thumbs-down leave one record with the five fields, the rating and the CSV's name, without its rows; with the clock moved 31 days on, the record is gone.
+- T-ASK-009a (anywhere, automated by a unit test of the question log, written): one answered question with a CSV and one thumbs-down leave one record with the five fields, the rating and the CSV's name, without its rows; with the clock moved 31 days on, the record is gone.
 - T-ASK-009b (anywhere, automated by the existing alias tests, extended): with a report on screen, the stub receives the stand-in names only.
 
 ### R-ASK-010 Four sample questions answer at once
@@ -166,7 +166,7 @@ Source: Claude's call in the [before and after](https://github.com/e1-rahabok/pr
 
 Test scenarios:
 - T-ASK-010a (anywhere, page test): pick each sample; the answer shows within 1 second and the stub records no call.
-- T-ASK-010b (anywhere, automated by a unit test of the function the Ask route calls for the guard and the sample cache, with a stub bot check and a moved clock, to write): after 10 questions in one hour from one address, a sample still answers with no bot check and no change to the limit counters, and the 11th typed question is refused.
+- T-ASK-010b (anywhere, automated by a unit test of the function the Ask route calls for the guard and the sample cache, with a stub bot check and a moved clock, written): after 10 questions in one hour from one address, a sample still answers with no bot check and no change to the limit counters, and the 11th typed question is refused.
 
 ### R-ASK-011 Agent E2's clarifying questions are answered in the thread
 
@@ -211,5 +211,5 @@ Milestone: M5.
 - And the same limits never stop an answer from the sample questions or from the Book's own text
 
 Test scenarios:
-- T-ASK-013a (anywhere, unit test of the detector, to write): a fixture stream of 30 identical words and one of a phrase repeated 9 times trip it; the four sample answers and the text of the Book trip it nowhere.
-- T-ASK-013b (anywhere, page test with a stub Agent E2 that loops, to write): the page shows the notice and the question log holds the loop outcome.
+- T-ASK-013a (anywhere, unit test of the detector, written): a fixture stream of 30 identical words and one of a phrase repeated 9 times trip it; the four sample answers and the text of the Book trip it nowhere.
+- T-ASK-013b (anywhere, page test with a stub Agent E2 that loops, written): the page shows the notice and the question log holds the loop outcome.
