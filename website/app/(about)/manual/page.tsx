@@ -54,13 +54,13 @@ export default function Page() {
 
         <h2>Two ways to deploy</h2>
         <h3>The pak alone</h3>
-        <p>This is the simplest deployment. Install <code>vCommunity_&lt;version&gt;.pak</code> in VCF Operations. The metrics, KPIs, properties, dashboards, reports and alerts then run in your own VCF Operations, with no Linux VM, no PCM and no Agent E2.</p>
+        <p>This is the simplest deployment. Install <code>vCommunity_&lt;version&gt;.pak</code> in VCF Operations. The metrics, KPIs, properties, dashboards, reports and alerts then run in your own VCF Operations, with no Linux VM, no Private Cloud Manager and no Agent E2.</p>
         <ul>
           <li>The pak is not signed by VMware or Broadcom, so VCF Operations needs unsigned pak installation switched on once.</li>
           <li><a href={ADAPTER_INSTALL} target="_blank" rel="noopener">Installation guide of the VCF vCommunity Adapter</a></li>
         </ul>
         <h3>The whole product</h3>
-        <p>Agent E2 and Private Cloud Manager run as two services on one Linux VM that has systemd, the Linux service manager, and Python 3.9 or later. Private Cloud Manager listens inside the VM, and nginx, a web server, serves it over HTTPS, which is encrypted web traffic. Agent E2 listens on the loopback only, and Private Cloud Manager calls it there. The adapter is installed in VCF Operations as above.</p>
+        <p>Agent E2 and Private Cloud Manager run as two services on one Linux VM that has systemd, the Linux service manager, and Python 3.9 or later. Private Cloud Manager listens inside the VM, and nginx, a web server, serves it over encrypted web traffic (HTTPS). Agent E2 listens on the loopback only, and Private Cloud Manager calls it there. The adapter is installed in VCF Operations as above.</p>
         <ul>
           <li>Private Cloud Manager has no sign-in yet. Limit its port to your lab network with the VM&apos;s firewall before you open it.</li>
           <li>Agent E2 reaches a model through an AI gateway key kept in the VM&apos;s environment file. A site that cannot send data to a cloud model points Agent E2 at its own model server instead.</li>

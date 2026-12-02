@@ -46,7 +46,7 @@ function BookRow({ p, open, lit, toggle }: { p: Part; open: boolean; lit: boolea
             <li key={pg.slug} style={{ breakInside: 'avoid' }}>
               <Link href={read(p.id, pg.slug)} className="h-text-accent" style={{ display: 'flex', gap: '12px', padding: '7px 0', fontSize: '15px', lineHeight: '1.4', color: 'var(--ink3)' }}>
                 <span style={{ flex: 'none', minWidth: '36px', fontFamily: MONO, fontSize: '12px', color: 'var(--dim)' }}>{pg.num}</span>
-                <span>{pg.title}</span>
+                <span {...(/ introduction$/.test(pg.title) ? {} : { 'data-source': 'book' })}>{pg.title}</span>
               </Link>
             </li>
           ))}

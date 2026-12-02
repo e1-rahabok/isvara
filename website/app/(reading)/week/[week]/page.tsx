@@ -43,7 +43,7 @@ export default async function Week({ params }: Props) {
       {q.strike && (
         <p style={{ margin: '0 0 10px', color: 'var(--mute)', fontSize: '17px', lineHeight: 1.5 }}>
           <span style={{ display: 'block', fontFamily: MONO, fontSize: '11.5px', color: 'var(--dim)', marginBottom: '4px' }}>The common belief it corrects</span>
-          <s data-source="book">“{q.strike}”</s>
+          <s>“{q.strike}”</s>
         </p>
       )}
       <h1 style={{ margin: '0 0 12px', fontSize: 'clamp(24px,3.4vw,36px)', lineHeight: 1.25, fontWeight: 600, color: 'var(--ink)' }}>

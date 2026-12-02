@@ -5,7 +5,6 @@ import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import { readExport, field } from '@/scripts/lib/export-reader.mjs';
 import { knowledgeView } from '@/site-logic/book-reading/knowledgeFile.mjs';
-import { MONO } from '@/user-interface/frame/ui';
 
 // A knowledge file of Agent E2, as the model reads it (R-CONTENT-024). Not for search engines: the Book is the text for people.
 export const dynamicParams = false;
@@ -38,7 +37,6 @@ export default async function Page({ params }: { params: Promise<{ id: string[] 
       <p data-knowledge-note style={{ margin: '0 0 24px', padding: '14px 16px', border: '1px solid rgba(var(--line-rgb),.18)', borderRadius: '10px', fontSize: '14.5px', lineHeight: 1.6, color: 'var(--mute)' }}>
         {v.note} <Link href="/learn" className="h-text-accent">Open the Book</Link>
       </p>
-      <div style={{ fontFamily: MONO, fontSize: '12px', color: 'var(--mute)' }}>{v.id}</div>
       <div className="sig-site prose sig-prose" data-source="knowledge">
         <h1>{v.title}</h1>
         {v.sections.map((s: { heading: string; text: string }, i: number) => (

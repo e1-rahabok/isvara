@@ -91,8 +91,8 @@ export default function StopProvisioningDetail() {
         <div style={BODY}>
           Both <span style={{ color: SEV.orange }}>orange</span> → go to Performance Risk. Prod:{' '}
           <span style={{ color: SEV.orange }}>orange</span> or{' '}
-          <span style={{ color: SEV.red }}>red</span> → NO. Non-prod:{' '}
-          <span style={{ color: SEV.red }}>red</span> → NO.
+          <span style={{ color: SEV.red }}>red</span> → no. Non-prod:{' '}
+          <span style={{ color: SEV.red }}>red</span> → no.
         </div>
       </div>
       <div style={ROW_NEXT}>

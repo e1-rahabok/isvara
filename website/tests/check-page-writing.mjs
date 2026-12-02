@@ -11,7 +11,7 @@ import path from 'node:path'
 import { tmpdir } from 'node:os'
 import { pathToFileURL } from 'node:url'
 import { createRequire } from 'node:module'
-import { authorStrings, checkHtml, knowledgeParts, knowledgeText, checkIncidents, checkSvg, parseLists, withoutScripts } from '../site-logic/writing/pageWriting.mjs'
+import { alnum, decode, authorStrings, svgText, checkHtml, knowledgeParts, knowledgeText, checkIncidents, checkSvg, parseLists, withoutScripts } from '../site-logic/writing/pageWriting.mjs'
 import { field, readExport } from '../scripts/lib/export-reader.mjs'
 
 const clone = process.argv.slice(2).find((a) => !a.startsWith('--')) ?? process.env.WORKSPACE_DIR ?? path.resolve('..', '..', 'private-cloud-workspace')
@@ -111,6 +111,18 @@ expect(checkHtml(page('<ul><li data-source="knowledge">Open sp5-framework second
 // T-WS-039l: an excerpt with a file ID and no mark fails; no excerpt with a link named by the title passes.
 expect(checkHtml(page('<ul><li>Open <a href="/knowledge/sp5-framework">sp5-framework</a> first.</li></ul>'), lists, [], [], [], ids).some((p) => /file ID/.test(p.rule)), 'an excerpt line with a file ID and no mark must fail')
 expect(checkHtml(page('<h3>The framework file</h3><p><a href="/knowledge/sp5-framework">Open the framework file</a></p>'), lists, [], [], [], ids).length === 0, 'no excerpt and a link named by the title passes')
+// T-WS-039m, T-WS-039n: daily-use terms, Book figures, file names, Book marks.
+expect(checkHtml(page('<p>Use the API and the MCP server.</p>'), lists).length === 0, 'API and MCP with no definition must pass')
+expect(checkHtml(page('<p>The ACME bank is a demo.</p>'), lists).some((p) => /ACME/.test(p.rule)), 'ACME with no definition must fail')
+expect(checkSvg('<svg><text>HBA</text><text>GAVG</text><text>VMFS</text></svg>', lists, 'public/infographics/io-path.svg').length === 0, 'a listed Book figure passes')
+expect(checkSvg('<svg><text>HBA</text><text>GAVG</text><text>VMFS</text></svg>', lists, 'public/other.svg').length > 0, 'the same text in a drawing not on the list fails')
+expect(checkHtml(page('<p>It runs on Agent E2.</p>'), lists).length === 0, 'Agent E2 passes')
+expect(checkHtml(page('<p>Read README.md first.</p>'), lists).length === 0, 'README.md passes')
+expect(checkHtml(page('<p>Read README first.</p>'), lists).some((p) => /README/.test(p.rule)), 'a bare README fails')
+const bt = alnum('Part 4, SDDC vs IaaS. MS Windows.')
+expect(checkHtml(page('<ul><li data-source="book">SDDC vs IaaS</li><li data-source="book">MS Windows</li></ul>'), lists, [], [], [], [], bt).length === 0, 'Book-marked chapter titles with undefined abbreviations pass')
+expect(checkHtml(page('<ul><li data-source="book">SDDC vs PaaS</li></ul>'), lists, [], [], [], [], bt).some((p) => /Book export/.test(p.rule)), 'a marked title with one word changed fails')
+expect(checkHtml(page('<p data-source="book">We use ZQX for the demo.</p>'), lists, [], [], [], [], bt).some((p) => /Book export/.test(p.rule)), 'a builder sentence with the Book mark fails')
 // T-WS-039f: the forms "X and not Y" and "X rather than Y".
 expect(checkHtml(page('<p>Think of a TV and not a monitor.</p>'), lists).some((p) => /X and not Y/.test(p.rule)), 'X and not Y must fail')
 expect(checkHtml(page('<p>Fix the cause rather than the symptom.</p>'), lists).some((p) => /rather than/.test(p.rule)), 'X rather than Y must fail')
@@ -137,13 +149,15 @@ const walk = (dir) => {
   }
 }
 walk('public')
-for (const f of svgs) report(f, checkSvg(readFileSync(f, 'utf8'), lists))
+for (const f of svgs) report(f, checkSvg(readFileSync(f, 'utf8'), lists, f))
 console.log(`read ${svgs.length} drawings under public/`)
 
 // T-WS-039e: the incident texts of the 2am game, read from their source data.
 let authorTexts = []
 const knowledgeRecs = readExport().records.map((r) => ({ title: field(r, 'title'), sections: field(r, 'sections') }))
 const knowledgeTexts = knowledgeRecs.map(knowledgeText)
+const strip = (md) => md.replace(/<(https?:\/\/[^>\s]+)>/g, ' $1 ').replace(/\\([<>])/g, (_, c) => (c === '<' ? '&lt;' : '&gt;')).replace(/\[\^[^\]]+\]/g, '').replace(/!\[[^\]]*\]\([^)]*\)/g, ' ').replace(/\[([^\]]*)\]\([^)]*\)/g, '$1').replace(/<[^>]+>/g, ' ').replace(/&[a-z#0-9]+;/gi, (e) => decode(e))
+const bookText = alnum(readdirSync('book/books').filter((f) => f.endsWith('.md')).map((f) => strip(readFileSync(path.join('book/books', f), 'utf8'))).join('\n') + '\n' + readdirSync('book/notes').filter((f) => f.endsWith('.md')).map((f) => strip(readFileSync(path.join('book/notes', f), 'utf8'))).join('\n') + '\n' + svgText(readFileSync('public/infographics/io-path.svg', 'utf8')).join('\n'))
 const fileIds = readExport().records.map((r) => String(field(r, 'id') ?? ''))
 const knowledgeLines = knowledgeRecs.flatMap(knowledgeParts)
 {
@@ -174,7 +188,7 @@ if (base) {
     const res = await fetch(new URL(p, base), { redirect: 'follow' })
     if (!res.ok || !(res.headers.get('content-type') ?? '').includes('text/html')) { if (res.status !== 404) console.log(`skipped ${p}: ${res.status}`); continue }
     const html = await res.text()
-    report(p, checkHtml(html, lists, authorTexts, knowledgeTexts, knowledgeLines, fileIds))
+    report(p, checkHtml(html, lists, authorTexts, knowledgeTexts, knowledgeLines, fileIds, bookText))
     for (const m of html.matchAll(/<a\b[^>]*\shref="([^"#?]*)/g)) {
       if (m[1].startsWith('/') && !m[1].startsWith('//')) queue.push(m[1])
     }

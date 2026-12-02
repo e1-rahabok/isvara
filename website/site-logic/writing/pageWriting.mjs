@@ -31,10 +31,12 @@ export function parseLists(yamlText) {
 
 /** The abbreviations of the lists: `page_abbreviations` (the Book's terms with the wording of their first use) and `allowed_abbreviations`. */
 export function parseAbbreviations(yamlText) {
-  const out = { terms: {}, allowed: [] }
+  const out = { terms: {}, allowed: [], figures: [] }
   const unq = (s) => { s = s.trim(); return /^'.*'$/.test(s) ? s.slice(1, -1).replaceAll("''", "'") : s }
   const a = /^allowed_abbreviations:\s*\[(.*)\]\s*$/m.exec(yamlText)
   if (a) out.allowed = a[1].split(',').map((x) => x.trim()).filter(Boolean)
+  const figs = /^book_figures:\s*\n((?:[ \t]+.*\n?)+)/m.exec(yamlText)
+  if (figs) for (const l of figs[1].split('\n')) { const m = /^\s+([^\s:#][^:]*):/.exec(l); if (m) out.figures.push(m[1].trim()) }
   let term = null
   let inBlock = false
   for (const raw of yamlText.split('\n')) {
@@ -181,6 +183,8 @@ export function checkAbbreviations(lines, abbreviations, { drawing = false } = {
     for (const m of t.matchAll(/(?<![\w-])[A-Z][A-Z0-9]+(?![\w-])/g)) {
       const ab = m[0]
       if (allowed.has(ab)) continue
+      // A token that ends in a file extension, such as README.md, is a file name.
+      if (/^\.[a-z][a-z0-9]{0,4}\b/.test(t.slice(m.index + ab.length))) continue
       // A name that holds a digit, such as E2, is a product name, not an abbreviation.
       if (/\d/.test(ab) && !abbreviations.terms[ab]) continue
       const term = abbreviations.terms[ab]
@@ -260,7 +264,7 @@ export function knowledgeParts(record) {
   return out
 }
 
-export function checkHtml(html, lists, authorTexts = [], knowledgeTexts = [], knowledgeLines = [], fileIds = []) {
+export function checkHtml(html, lists, authorTexts = [], knowledgeTexts = [], knowledgeLines = [], fileIds = [], bookText = null) {
   const marks = []
   const lines = visibleText(html, marks)
   const problems = [...checkLines(lines, lists), ...checkAbbreviations(lines, lists.abbreviations)]
@@ -279,6 +283,14 @@ export function checkHtml(html, lists, authorTexts = [], knowledgeTexts = [], kn
       if (!k || !(files.includes(k) || parts.has(k))) problems.push({ line: 0, rule: 'a data-source="knowledge" mark on text that is not the text, a line or a table cell of a knowledge file of the export', text: norm(mk.text).slice(0, 120) })
       continue
     }
+    if (mk.kind === 'book') {
+      // A book mark is honoured only for text that the Book's export holds (R-WS-039); a page that passes no Book text is read without this test.
+      // A marked block holds several paragraphs, table cells and footnote numbers: each line of it must be in the export.
+      const parts = decode(textOf(mk.text.replace(/<sup>\s*<a[^>]*data-footnote-ref[\s\S]*?<\/a>\s*<\/sup>/gi, '').replace(/<section[^>]*data-footnotes[\s\S]*?<\/section>/gi, ''))).split('\n').map((l) => alnum(l.replace(/\s+/g, ' ').trim())).filter((l) => l && !/^\d{1,3}$/.test(l))
+      const bad = parts.find((l) => !bookText?.includes(l))
+      if (bookText !== null && (!parts.length || bad !== undefined)) problems.push({ line: 0, rule: 'a data-source="book" mark on text that is not in the Book export', text: norm(mk.text).slice(0, 120) + (bad ? ' | line: ' + bad.slice(0, 80) : '') })
+      continue
+    }
     if (mk.kind !== 'author') continue
     const t = norm(mk.text)
     if (t && !known.some((a) => a.startsWith(t))) problems.push({ line: 0, rule: 'a data-source="author" mark on text that is not one of the author\'s own strings', text: t.slice(0, 120) })
@@ -291,7 +303,9 @@ export function checkHtml(html, lists, authorTexts = [], knowledgeTexts = [], kn
 }
 
 /** Everything the check reads of one SVG file. */
-export function checkSvg(svg, lists) {
+export function checkSvg(svg, lists, name = '') {
+  // A drawing listed in book_figures is the author's text from the Book (CONSTRAINT-11).
+  if (name && lists.abbreviations?.figures.includes(name.split('/').pop())) return []
   const lines = svgText(svg)
   return [...checkLines(lines, lists), ...checkAbbreviations(lines, lists.abbreviations, { drawing: true })]
 }

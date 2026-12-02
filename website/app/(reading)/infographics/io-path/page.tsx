@@ -41,7 +41,7 @@ export default function Page() {
         <ol>
           {LAYERS.map((l: { id: string; zone: string; title: string; detail: string; cites: { label: string; href: string }[] }) => (
             <li key={l.id} id={l.id}>
-              <strong>{l.title}</strong> ({l.zone}): {l.detail}.{' '}
+              <strong data-source="book">{l.title}</strong> ({l.zone}): <span data-source="book">{l.detail}</span>.{' '}
               {l.cites.map((c, i) => (
                 <span key={c.href}>{i > 0 && ', '}<Link href={c.href}>{c.label}</Link></span>
               ))}
@@ -57,7 +57,7 @@ export default function Page() {
         <h2>Words on this page</h2>
         <ul>
           {TERMS.map(([t, d]: string[]) => (
-            <li key={t}><strong>{t}</strong>{d.includes('; ') ? ` (${d.split('; ')[0]}): ${d.split('; ').slice(1).join('; ')}` : `: ${d}`}.</li>
+            <li key={t}><strong>{t}</strong>{d.includes('; ') ? ` stands for ${d.split('; ')[0]}: ${d.split('; ').slice(1).join('; ')}` : `: ${d}`}.</li>
           ))}
         </ul>
         <h2>In the Book</h2>
