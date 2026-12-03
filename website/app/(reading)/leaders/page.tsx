@@ -18,5 +18,7 @@ export const metadata: Metadata = {
 };
 
 export default function Page() {
-  return <Leaders rows={leaders as LeaderRow[]} weekHref={`/week/${quoteNow().id}`} />;
+  // A struck line is Claude's wording: it leaves the server only when the author has accepted it, so the page's source holds none before then.
+  const rows = (leaders as LeaderRow[]).map((r) => ({ ...r, strike: r.accepted === true ? r.strike : null }));
+  return <Leaders rows={rows} weekHref={`/week/${quoteNow().id}`} />;
 }

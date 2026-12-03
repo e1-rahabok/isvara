@@ -53,6 +53,13 @@ if (base) {
   }
   expect((html.match(/data-leader-row=/g) ?? []).length === 11, 'T-SITE-014a: the page does not hold eleven rows')
   expect(!/<s>/.test(html.split('data-leader-row="1"')[1] ?? ''), 'T-SITE-014b: a struck line shows although no row is accepted')
+  // The source holds no unaccepted struck line either: crawlers read the source (R-SITE-014).
+  for (const path of ['/leaders', '/', '/week/2026-w50']) {
+    const page = path === '/leaders' ? html : await (await fetch(new URL(path, base))).text()
+    for (const row of rows.filter((x) => x.strike && !x.accepted)) {
+      expect(!page.includes(esc(row.strike)) && !page.includes(row.strike), `T-SITE-014b: ${path} carries the unaccepted struck line "${row.strike}" in its source`)
+    }
+  }
   expect(!/<input|<textarea|<form/.test(html), 'R-SITE-014: the page has something to type')
   for (const row of rows.filter((x) => x.section)) {
     const p = await fetch(new URL(row.section.href.split('#')[0], base))
