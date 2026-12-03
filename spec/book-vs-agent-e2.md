@@ -1,4 +1,8 @@
-# Word books against Agent E2: differences to update
+# Differences and drawing items for E1
+
+This list has two parts. Part A is for E1 to update the Word books. Part B holds the open drawing items that E1 reviews as one set in the side-by-side review of the parallel site.
+
+## Part A: Word books against Agent E2
 
 This list is for E1 to update the Word books. It was checked on 2026-11-30 against the Word files saved 2026-11-29. Each row gives a short text to find with Find in Word.
 
@@ -83,3 +87,46 @@ How the list was made: from the answers E1 gave Agent E2 (questions recorded in 
 - Find in Word: `Screentime: 10 minutes`
 
 Not yet compared: the Part 1 capacity "10 equal chunks" passage (the string no longer appears in the new Word file), and the remaining entries of Agent E2's resolved questions. Say which parts matter first and I will compare them.
+
+## Part B: Drawing items for the side-by-side review
+
+E1, 2026-12-03: "Document as items to review for me as part of my manual side by side review. I'll review them as one integrated set as the big picture matters more than the details."
+
+These items were open questions. They are review items now: nothing blocks on them, and each drawing stays a draft until E1's review (R-DIAGRAM-004). Page links are on the parallel site, `https://isvara-next.vercel.app`. A page that is not built yet is marked.
+
+### B1. Text of six pillar boxes (was Q-ISVARA-19)
+
+- Page: [pillars](https://isvara-next.vercel.app/infographics/pillars) (the page shows the older drawing; the version drawn from the file is not built yet).
+- What to look at: Sustainability, Value and Buffer have tooltips that repeat the text of another box; Reservation, Configuration and Share have none. The page shows these six boxes drawn and linked with no short text, and invents none.
+  - Sustainability says "A subset of Configuration impacts Security.", the text of Security.
+  - Value says the text of Price ("Price can move independently of cost...").
+  - Buffer says the text of Utilization ("Utilization serves performance and capacity differently...").
+- Source: [Ops Management.drawio](https://github.com/e1-rahabok/agent-e2/blob/main/project/sources/Ops%20Management.drawio) in agent-e2. Search `Sustainability&lt;/span&gt;`, `Value&lt;/span&gt;` and `UserObject label="Buffer"` and read the `tooltip` on each; search `Reservation&lt;/span&gt;`, `Configuration&lt;/span&gt;` and `id="VADi6BlaQ6xHC-7cdahB-1"` for the boxes with no tooltip.
+- E1 gives: the short text of each of the six boxes, or "keep as in the file".
+
+### B2. Arrows without a tooltip
+
+- Page: [pillars](https://isvara-next.vercel.app/infographics/pillars) (the page shows the older drawing; the version drawn from the file is not built yet).
+- What to look at: 13 of the file's 32 arrows have a tooltip and 19 have none (counted from the file on 2026-12-03). The 19 carry no short text.
+- Source: the same file. Search `edge="1"`; an arrow with a tooltip is wrapped in a `UserObject` that has a `tooltip=`, an arrow without one is a bare `mxCell`.
+- E1 gives: the text for any of the 19 arrows that needs one, or "none needed".
+
+### B3. Consumer and provider view: boxes without a link
+
+- Page: [consumer-provider](https://isvara-next.vercel.app/infographics/consumer-provider).
+- What to look at: the boxes at the ends of the drawing (the leaf boxes) open no section of the Book. Each box should open its chapter (R-DIAGRAM-003).
+- Source: the original in E1's repository private-cloud-explained, [docs/cadence-map/index.html](https://github.com/e1-rahabok/private-cloud-explained/blob/main/docs/cadence-map/index.html), gallery entry "consumer and provider"; search `Consumer` (not checked: the repository is outside the session that wrote this list).
+- E1 gives: the Book section for each leaf box, or "leave plain".
+
+### B4. Drawings at 375 pixels
+
+- Pages: [sp5](https://isvara-next.vercel.app/infographics/sp5), [alert-flow](https://isvara-next.vercel.app/infographics/alert-flow), [proactive](https://isvara-next.vercel.app/infographics/proactive), [consumer-provider](https://isvara-next.vercel.app/infographics/consumer-provider), [cadence](https://isvara-next.vercel.app/infographics/cadence).
+- What to look at: on a phone-width screen the drawing sits in a frame that scrolls sideways inside itself, with a hint, and the list under it holds every box's text (R-DIAGRAM-001). The cadence map may stack its cards instead. Judge whether the frame is acceptable to read.
+- Source: R-DIAGRAM-001 in [diagrams.md](requirements/diagrams.md); search `375 pixels wide`.
+- E1 gives: acceptable, or what to change.
+
+### B5. Note: two finding flows
+
+- Page: [alert-flow](https://isvara-next.vercel.app/infographics/alert-flow).
+- E1 ruled on 2026-12-03 that both are valid: the original is more detailed, and Agent E2's is higher level on purpose. The page shows the original, so what reaches Notification differs from Agent E2's version. Nothing to decide; listed so the review reads them together.
+- Source: original `media/finding-flow.svg` in [private-cloud-explained](https://github.com/e1-rahabok/private-cloud-explained); Agent E2's [proactive-operations.md](https://github.com/e1-rahabok/agent-e2/blob/main/ai-knowledge/sp5-framework/concepts/proactive-operations.md), search `Notification`.

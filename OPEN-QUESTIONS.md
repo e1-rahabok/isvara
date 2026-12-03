@@ -13,6 +13,8 @@ Until M5 the admin digest wrote every visitor question as a file in the Blob sto
 
 Answer:
 
+## Answered
+
 ### Q-ISVARA-19 What text belongs to the boxes of the pillars drawing that lack a tooltip or repeat another's?
 
 What it is: your drawing file Ops Management.drawio (agent-e2, project/sources) gives most boxes a tooltip, which the parallel site shows as the box's short text. Three tooltips repeat the text of another box, which looks like a copy that was not changed, and three boxes (Reservation, Configuration, Share) and 19 of the 32 arrows have no tooltip. Why it is asked: a box that says something about another box would mislead the reader at the door of the Book.
@@ -25,9 +27,7 @@ What it is: your drawing file Ops Management.drawio (agent-e2, project/sources) 
 - **Working assumption:** these six boxes are drawn and linked with no short text until you give it, and the page does not invent any.
 - **Needed from you:** the short text of each of the six boxes, or "keep as in the file".
 
-Answer:
-
-## Answered
+Answer (2026-12-03): "Document as items to review for me as part of my manual side by side review. I'll review them as one integrated set as the big picture matters more than the details." The six boxes are item B1 of [spec/book-vs-agent-e2.md](spec/book-vs-agent-e2.md), Part B; they stay drawn with no short text until the review.
 
 ### Q-ISVARA-15 Which facts of the cadence map's original may change?
 
