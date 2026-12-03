@@ -25,23 +25,23 @@ const formulaText = `# VM CPU Ready as a percent
 - Ready percent = summation in milliseconds / (interval in milliseconds x number of vCPUs) x 100.
 - A VM is at risk of contention when its Ready percent is above 5%.
 `
-const calc = `# CPU Ready against the 5% line
+const calc = `# CPU Ready of two VMs
 ## Prompt
-- A VM has 4 vCPUs. In a 20-second chart interval its CPU Ready summation is 6,000 ms.
+- VM 1 has 2 vCPUs and VM 2 has 8 vCPUs. In the same 20-second chart interval, VM 1 shows a CPU Ready summation of 3,000 ms and VM 2 shows 9,000 ms.
 
 Which statement is correct?
 
-- A. The VM is above the 5% line, so it is at risk of contention.
-- B. The VM is below the 5% line, so it is not at risk of contention.
-- C. Ready percent cannot be compared with the 5% line for a VM with more than one vCPU.
+- A. VM 1 has the higher CPU Ready percent per vCPU.
+- B. VM 2 has the higher CPU Ready percent per vCPU.
+- C. Both VMs have the same CPU Ready percent per vCPU.
 
 ## Answers
 A
 
 ## Explanation
-- A is correct: 6,000 / (20,000 x 4) x 100 = 7.5%, which is above 5%.
-- B is wrong: 7.5% is above the line, not below it.
-- C is wrong: the formula divides by the number of vCPUs, so the comparison works.
+- A is correct: CPU Ready percent = summation / (interval x vCPUs) x 100, so VM 1 is above VM 2.
+- B is wrong: the larger summation of VM 2 is spread over four times as many vCPUs.
+- C is wrong: the two percents differ once each summation is divided by its own vCPU count.
 `
 // a question that only compares two figures it gives (R-PRACTICE-012): no value to work out, so it passes on the same files
 const compare = `# CPU Ready against Run
