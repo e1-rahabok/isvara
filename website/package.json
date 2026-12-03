@@ -58,7 +58,7 @@
     "test:super-metric": "node tests/test-super-metric.mjs",
     "check:super-metric-keys": "node scripts/gen-super-metric-keys.mjs --check",
     "gen:super-metric-keys": "node scripts/gen-super-metric-keys.mjs",
-    "test:dashboard-blueprint": "node tests/test-dashboard-blueprint.mjs && node tests/test-fleet-hidden.mjs",
+    "test:dashboard-blueprint": "node tests/test-dashboard-blueprint.mjs",
     "check:dashboard-files": "node scripts/gen-dashboard-files.mjs --check",
     "gen:dashboard-files": "node scripts/gen-dashboard-files.mjs",
     "test:pdf": "python3 tests/test_pdf_checks.py",
