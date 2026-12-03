@@ -103,7 +103,7 @@ export const ORIGINALS = {
       { name: 'Finding', label: ['Finding'], text: 'The source is logs, events, metrics and tasks. A positive finding goes to Insight. A negative finding goes to Issue.' },
       { name: 'Insight', label: ['Insight'], text: 'Not urgent. It requires a subject matter expert. An insight goes to the Daily Check.' },
       { name: 'Daily Check', label: ['Daily Check'], text: 'The start-of-day and end-of-day check, where the non-important issues and the insights are reviewed.' },
-      { name: 'Issue', label: ['Issue'], text: 'A symptom. All issues become Alerts; the important ones go on to the next step.' },
+      { name: 'Issue', label: ['Issue'], text: 'A symptom. Every issue goes to Insight. An urgent issue also becomes an Alert.' },
       { name: 'Alert', label: ['Alert'], text: 'The NOC team watches the alerts multiple times a day. A non-important issue goes to the Daily Check. An urgent issue becomes a Notification.' },
       { name: 'Notification', label: ['Notification'], text: 'Immediately pushed to mobile or email.' },
     ],
@@ -181,7 +181,8 @@ export function drawOriginal(d, links) {
   const icons = o.boxes.filter((b) => links[b.name]).map((b) => {
     // A small box keeps its words clear: the icon sits on its top right corner. A larger box holds it inside that corner.
     const small = b.h <= 40, r = small ? 8 : 10;
-    const cx = Math.min(small ? b.x + b.w : b.x + b.w - r - 4, o.width - r - 2), cy = small ? b.y : b.y + r + 4;
+    const edge = d.id === 'sp5' && b.h === 40 && b.y === 341;
+    const cx = Math.min(small ? b.x + b.w : b.x + b.w - r - 4, o.width - r - 2), cy = edge ? b.y + b.h / 2 : small ? b.y : b.y + r + 4;
     const label = (d.nodes.find((n) => n.name === b.name)?.label ?? [b.name]).join(' ');
     return `<a href="${esc(links[b.name])}" data-box="${esc(b.name)}" tabindex="0" aria-label="${esc(label)}: open its section of the Book" class="dg-icon"><circle cx="${cx}" cy="${cy}" r="${r}" fill="#FFFFFF" stroke="#0F7B8A" stroke-width="1.5"/><g transform="translate(${cx} ${cy}) scale(${r / 14}) translate(-12 -12)" fill="none" stroke="#0F7B8A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${BOOK_PATH}</g></a>`;
   });
