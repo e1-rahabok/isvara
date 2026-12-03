@@ -23,6 +23,8 @@ What it is: the original opens four information panels (best practice for a NOC 
 - **Working assumption:** panels ported with your text unchanged and a link to the Book; gallery as the second option.
 - **Needed from you:** your choice for the panels and for the gallery.
 
+Answer, gallery only (2026-12-03): "The gallery is for you to use in the book pages. It's not meant to go together as 1 set in a page by itself. It's part of The SP5 Framework. I supplied the page to override the book as it's in HTML format." The gallery's drawings are figures for Book pages of the SP5 framework, not a page of their own. The panels are still open.
+
 Answer:
 
 ### Q-ISVARA-17 Whose words does the proactive operations map use?
