@@ -13,7 +13,7 @@ export async function POST(req: Request) {
     return Response.json({ ok: false }, { status: 400 });
   }
   const { topic, score } = body;
-  if (typeof topic !== 'string' || !/^[a-z0-9+-]{1,60}$/.test(topic) || typeof score !== 'number' || !Number.isInteger(score) || score < 0 || score > ROUND) {
+  if (typeof topic !== 'string' || !/^[a-z0-9/-]{1,80}$/.test(topic) || typeof score !== 'number' || !Number.isInteger(score) || score < 0 || score > ROUND) {
     return Response.json({ ok: false }, { status: 400 });
   }
   const counts = await recordScore(topic, score);
