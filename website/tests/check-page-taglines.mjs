@@ -1,8 +1,8 @@
 // T-WS-039a (R-WS-039), the tagline rule: a short line of a page that counts two things in two groups, such as
 // "Six parts, one body of knowledge" or "The Book, one guide, three ways in", is a slogan, not a statement of a fact.
 // The line fails the build with its page and its text.
-//   node tests/check-page-copy.mjs                                  the fixtures only
-//   BASE_URL=http://localhost:3000 node tests/check-page-copy.mjs   the fixtures, then every route of /sitemap.xml
+//   node tests/check-page-taglines.mjs                                  the fixtures only
+//   BASE_URL=http://localhost:3000 node tests/check-page-taglines.mjs   the fixtures, then every route of /sitemap.xml
 // What the check reads: the visible text of each route, one line for each heading, paragraph, list item, link, button and cell.
 // What it skips: the routes of the Book's own text (/read/ and the courses under /learn/), whose words are the author's
 // (CONSTRAINT-11); script, style and drawing elements; a line of ten words or more, and a line with two sentences, which is prose.
@@ -51,7 +51,7 @@ function fixtures() {
 const fails = fixtures()
 if (fails.length) { console.error(fails.join('\n')); process.exit(1) }
 const base = process.env.BASE_URL
-if (!base) { console.log('check:page-copy: fixtures pass; no BASE_URL, the built pages are not checked'); process.exit(0) }
+if (!base) { console.log('check:page-taglines: fixtures pass; no BASE_URL, the built pages are not checked'); process.exit(0) }
 const sitemap = await (await fetch(`${base}/sitemap.xml`)).text()
 // The routes of the site map, and every route that a page of them links to: a page the site map leaves out is read too.
 const seen = new Set([...sitemap.matchAll(/<loc>https?:\/\/[^/<]+([^<]*)<\/loc>/g)].map((m) => m[1] || '/'))
@@ -74,4 +74,4 @@ while (queue.length && read < 400) {
   }
 }
 if (problems.length) { console.error(problems.join('\n')); process.exit(1) }
-console.log(`check:page-copy: ${read} routes read, no tagline`)
+console.log(`check:page-taglines: ${read} routes read, no tagline`)
