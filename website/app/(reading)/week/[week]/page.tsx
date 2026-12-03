@@ -75,6 +75,8 @@ export default async function Week({ params }: Props) {
         </figure>
       )}
 
+      <p style={{ margin: '0 0 28px', fontSize: '16px' }}><Link href="/leaders" style={{ color: 'var(--accent)', fontWeight: 600 }}>All the author’s SP5 corrections, on one page for leaders →</Link></p>
+
       <nav aria-labelledby="read-on">
         <h2 id="read-on" style={{ fontSize: '19px', margin: '0 0 12px', color: 'var(--ink)' }}>Read on in the Book</h2>
         <ul style={{ margin: 0, paddingLeft: '20px', lineHeight: 1.9, fontSize: '16px' }}>

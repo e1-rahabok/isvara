@@ -29,6 +29,7 @@ export function QuoteOfTheWeek({ items, initial }: { items: Item[]; initial: { i
         <span style={{ display: 'block', fontSize: 'clamp(19px,2.4vw,24px)', lineHeight: 1.35, fontWeight: 600 }}>“{q.quote}”</span>
         <span style={{ display: 'block', marginTop: '10px', fontSize: '14px', color: 'var(--mute)' }}>Open the page for this quote</span>
       </Link>
+      <p style={{ margin: '12px 0 0', fontSize: '14.5px' }}><Link href="/leaders" className="h-text-accent" style={{ color: 'var(--accent)', fontWeight: 600 }}>All the author’s SP5 corrections, for leaders →</Link></p>
     </section>
   );
 }

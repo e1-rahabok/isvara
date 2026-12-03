@@ -1,0 +1,61 @@
+// The page tests of /leaders (R-SITE-014): T-SITE-014a, T-SITE-014b.
+//   node tests/test-leaders.mjs                                   the data and the rows on fixtures, no server
+//   BASE_URL=http://localhost:3000 node tests/test-leaders.mjs    also the page of a running build
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { pathToFileURL } from 'node:url'
+import ts from 'typescript'
+import { createElement } from 'react'
+import { renderToStaticMarkup } from 'react-dom/server'
+
+const problems = []
+const expect = (ok, what) => { if (!ok) problems.push(what) }
+const rows = JSON.parse(readFileSync('book/leaders.json', 'utf8'))
+const index = JSON.parse(readFileSync('book/chapter-index.json', 'utf8'))
+
+// The data: eleven rows in the author's order, and each linked section exists in the Book. Rows without a section are listed.
+expect(rows.length === 11 && rows.every((r, i) => r.n === i + 1), 'T-SITE-014a: leaders.json does not hold eleven rows numbered in order')
+for (const r of rows) {
+  if (!r.section) continue
+  const [, , book, page, anchor] = /^\/read\/([^/]+)\/([^/#]+)#(.+)$/.exec(r.section.href) ? ['', '', ...r.section.href.match(/^\/read\/([^/]+)\/([^/#]+)#(.+)$/).slice(1)] : []
+  expect(index.some((e) => e.book === book && e.page === page && e.anchor === anchor), `T-SITE-014a: row ${r.n} links to ${r.section.href}, which is not a section of the Book`)
+}
+const none = rows.filter((r) => !r.section)
+console.log(`leaders: ${none.length} rows have no section and show no link: ${none.map((r) => r.n).join(', ')}`)
+
+// The rows render from the real component, on fixtures.
+const src = readFileSync('user-interface/screens/LeaderRows.tsx', 'utf8')
+const out = ts.transpileModule(src, { compilerOptions: { jsx: ts.JsxEmit.ReactJSX, module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022 } }).outputText
+mkdirSync('node_modules/.cache/test-leaders', { recursive: true })
+writeFileSync('node_modules/.cache/test-leaders/LeaderRows.mjs', out.replace("from 'next/link'", "from 'next/link.js'"))
+const { LeaderRows } = await import(pathToFileURL(process.cwd() + '/node_modules/.cache/test-leaders/LeaderRows.mjs').href)
+const fx = (accepted) => [{ n: 1, line: 'Fixture line one.', strike: 'Fixture mistake.', accepted, method: false, section: { title: 'Fixture section', href: '/read/part-1/x#y' } }, { n: 2, line: 'Fixture line two.', strike: null, accepted: false, method: true, section: null }]
+const no = renderToStaticMarkup(createElement(LeaderRows, { rows: fx(false) }))
+const yes = renderToStaticMarkup(createElement(LeaderRows, { rows: fx(true) }))
+expect(!/Fixture mistake/.test(no) && /Fixture line one/.test(no), 'T-SITE-014b: a row with accepted false shows its struck line')
+expect(/<s>Fixture mistake\.<\/s>/.test(yes), 'T-SITE-014b: a row with accepted true does not show its struck line')
+expect((yes.match(/href="\/read\//g) ?? []).length === 1 && /leaders-print/.test(yes), 'T-SITE-014b: the row with a section has no link, or lacks its printed address')
+
+const base = process.env.BASE_URL
+if (base) {
+  const r = await fetch(new URL('/leaders', base))
+  const html = await r.text()
+  expect(r.status === 200, `/leaders answered ${r.status}`)
+  const text = html.replace(/<script[\s\S]*?<\/script>/g, ' ').replace(/<style[\s\S]*?<\/style>/g, ' ').replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#x27;/g, "'").replace(/\s+/g, ' ')
+  let at = text.indexOf('From reactive to proactive, from alert-driven to insight-driven')
+  expect(at >= 0, 'T-SITE-014a: the page does not open with the answer')
+  for (const row of rows) {
+    const head = row.line.slice(0, 30).replace(/&/g, '&')
+    const i = text.indexOf(head, at)
+    expect(i >= at && i >= 0, `T-SITE-014a: row ${row.n} is missing or out of order`)
+    at = Math.max(at, i)
+  }
+  expect((html.match(/data-leader-row=/g) ?? []).length === 11, 'T-SITE-014a: the page does not hold eleven rows')
+  expect(!/<s>/.test(html.split('data-leader-row="1"')[1] ?? ''), 'T-SITE-014b: a struck line shows although no row is accepted')
+  expect(!/<input|<textarea|<form/.test(html), 'R-SITE-014: the page has something to type')
+  for (const row of rows.filter((x) => x.section)) {
+    const p = await fetch(new URL(row.section.href.split('#')[0], base))
+    expect(p.status === 200, `T-SITE-014a: row ${row.n}: ${row.section.href} answered ${p.status}`)
+  }
+}
+if (problems.length) { console.error(problems.join('\n')); process.exit(1) }
+console.log(`test:leaders: the rows hold${base ? ` and the page of ${base} reads as the scenarios say` : ' (no BASE_URL: the page is not read)'}`)

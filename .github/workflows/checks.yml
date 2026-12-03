@@ -219,6 +219,7 @@ jobs:
           BASE_URL=http://localhost:3000 npm run check:indexing
           BASE_URL=http://localhost:3000 npm run test:address-redirects
           BASE_URL=http://localhost:3000 npm run test:learn
+          BASE_URL=http://localhost:3000 npm run test:leaders
           npm run check:seo
           BASE_URL=http://localhost:3000 npm run check:security-txt
           BASE_URL=http://localhost:3000 npm run check:csp

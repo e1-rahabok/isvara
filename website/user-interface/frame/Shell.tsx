@@ -297,6 +297,7 @@ function Footer() {
           )}
           <Link href={CONCEPT_HREF} className="sig-btn h-text-accent" style={link}>The whole concept</Link>
           <Link href={TUTORIAL_HREF} className="sig-btn h-text-accent" style={link}>How it is built</Link>
+          <Link href="/leaders" className="sig-btn h-text-accent" style={link}>For leaders</Link>
           <Link href={WHATS_NEW_HREF} className="sig-btn h-text-accent" style={link}>What&apos;s New</Link>
           <Link href={MANUAL_HREF} className="sig-btn h-text-accent" style={link}>Manual</Link>
           <Link href={WRITE_HREF} className="sig-btn h-text-accent" data-write-link style={link}>Write to us</Link>
