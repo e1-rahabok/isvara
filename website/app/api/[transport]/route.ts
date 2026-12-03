@@ -100,7 +100,7 @@ const handler = createMcpHandler(
       {
         title: 'Ask Agent E2',
         description:
-          'Ask Agent E2, the operations advisor behind isvara.io, a question about running a VMware Cloud Foundation / vSphere ' +
+          'Ask Agent E2, the assistant that answers questions on isvara.io, a question about running a VMware Cloud Foundation / vSphere ' +
           'private cloud. Returns an answer with its sources as links to knowledge files. Use it for concepts, indicators, SLAs, ' +
           'dashboards, capacity and cost. A question on design, installation or upgrades gets a pointer to Broadcom\'s documentation. ' +
           'An answer can take minutes. To score VMs, do not ask here: follow isvara://thresholds and call health_check.',

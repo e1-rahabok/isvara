@@ -209,7 +209,7 @@ export default function CapacityPlanner() {
         </Panel>
 
         <Panel title="VM sizing" note="the consumer">
-          <Note style={{ marginBottom: '6px', fontSize: '13.5px' }}>One representative VM per class, the size Agent E2 plans with. Size, reservation and expected peak are set per class in the table below.</Note>
+          <Note style={{ marginBottom: '6px', fontSize: '13.5px' }}>One representative VM per class, the planning size. Size, reservation and expected peak are set per class in the table below.</Note>
           <NumberRow label="GB RAM per vCPU" value={inp.ramPerVcpu} onChange={set('ramPerVcpu')} min={0} unit="GB" />
           <div style={{ marginTop: '18px' }}><Kicker>One VM per class</Kicker></div>
           {CLASSES.map((c, i) => (
@@ -222,7 +222,7 @@ export default function CapacityPlanner() {
         <Columns min={420}>
           <Stack>
             <Panel title="Classes of service" note="Gold · Silver · Bronze">
-              <Note style={{ marginBottom: '8px', fontSize: '13.5px' }}>The defaults are Agent E2’s planning numbers for each class. CPU and memory each have their own overcommit; Bronze is the densest. Set how many of each class run on this host.</Note>
+              <Note style={{ marginBottom: '8px', fontSize: '13.5px' }}>The defaults are the planning numbers for each class. CPU and memory each have their own overcommit; Bronze is the densest. Set how many of each class run on this host.</Note>
               {/* Scrolls inside its own box if a phone is narrower than the matrix. */}
               <div style={{ overflowX: 'auto' }}>
                 <div style={{ minWidth: '300px' }}>
@@ -332,12 +332,12 @@ export default function CapacityPlanner() {
             <Note>The book’s mixed-workload example puts utilisation, reservation, allocation and contention together across three classes of service, with a consistent 2x gap between Gold, Silver and Bronze. This planner follows the same model.</Note>
             <div style={{ marginTop: '16px' }}><Cites links={READS} label="Open the chapter" /></div>
           </Panel>
-          <Panel title="Where the numbers come from" note="Agent E2">
-            <Note>Every overcommit, reservation, expected peak, VM size and overhead is a row of Agent E2’s capacity catalog (export at commit {CATALOG_COMMIT.slice(0, 7)}). Change any input to model your estate; Reset returns to Agent E2’s numbers.</Note>
+          <Panel title="Sources of the numbers" note="capacity catalog">
+            <Note>Every overcommit, reservation, expected peak, VM size and overhead is a row of the capacity catalog (export at commit {CATALOG_COMMIT.slice(0, 7)}). Change any input to model your estate; Reset returns to the catalog numbers.</Note>
             <div style={{ marginTop: '16px' }}>
               <Actions>
                 <Link href={`/knowledge/${KNOWLEDGE.id}`} className="h-soft12" style={{ ...btn, background: 'rgba(var(--line-rgb),.07)', fontWeight: 500 }}>Open the knowledge file</Link>
-                <button type="button" onClick={() => setInp(DEFAULTS)} className="h-soft12" style={{ ...btn, border: 0, background: 'rgba(var(--line-rgb),.07)', fontWeight: 500 }}>Reset to Agent E2’s numbers</button>
+                <button type="button" onClick={() => setInp(DEFAULTS)} className="h-soft12" style={{ ...btn, border: 0, background: 'rgba(var(--line-rgb),.07)', fontWeight: 500 }}>Reset to the catalog numbers</button>
               </Actions>
             </div>
           </Panel>

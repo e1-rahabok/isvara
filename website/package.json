@@ -27,6 +27,7 @@
     "directions": "node scripts/draw-directions.mjs",
     "check:directions": "node scripts/draw-directions.mjs --check",
     "check:concept": "node tests/check-concept.mjs",
+    "check:agent-labels": "node tests/check-agent-labels.mjs",
     "sync:concept": "node scripts/take-concept.mjs",
     "test:concept": "node tests/test-concept-page.mjs",
     "test:knowledge-page": "node tests/test-knowledge-page.mjs",
