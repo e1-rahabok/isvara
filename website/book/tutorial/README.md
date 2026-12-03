@@ -147,7 +147,7 @@ Then try it on your own work ([chapter 17](17-your-first-project.md)). The case 
 | [16. Case study log](16-case-study.md) | What actually happened in this project, mistakes included | 30 min |
 | [17. Your first project](17-your-first-project.md) | A week-long plan that runs the whole loop once, with QA, review and common mistakes | 20 min |
 | [18. Signs of failure](18-signs-of-failure.md) | How to tell the method is slipping, and what to do | 10 min |
-| [19. From three roles to many agents](19-from-two-agents-to-many.md) | Growing to many agents, each in one role | 15 min |
+| [19. From three roles to many agents](19-from-two-agents-to-many.md) | Adding agents, with one role for each | 15 min |
 | [20. Making it public](20-making-it-public.md) | The audit, the hygiene, the parity list, fork and deploy, alerts and spend | 15 min |
 
 The [templates](templates) folder has empty versions of each file, to start your own project.

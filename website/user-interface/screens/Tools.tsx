@@ -18,7 +18,7 @@ export function Tools() {
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(min(100%,440px),1fr))', gap: 'clamp(20px,4vw,64px)', alignItems: 'end' }}>
         <div>
           <div style={{ fontFamily: MONO, fontSize: '12px', letterSpacing: '.08em', textTransform: 'uppercase', color: 'var(--accent)' }}>The instruments</div>
-          <h1 style={{ margin: '16px 0 0', fontSize: 'clamp(48px,7vw,96px)', fontWeight: '500', letterSpacing: '-.05em', lineHeight: '.95' }}>Run it well.</h1>
+          <h1 style={{ margin: '16px 0 0', fontSize: 'clamp(48px,7vw,96px)', fontWeight: '500', letterSpacing: '-.05em', lineHeight: '.95' }}>Five tools for private cloud operations</h1>
         </div>
       </div>
 
