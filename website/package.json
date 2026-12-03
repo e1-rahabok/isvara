@@ -123,7 +123,8 @@
     "test:site-pages": "node tests/test-site-pages.mjs",
     "test:home": "node tests/test-home.mjs",
     "test:menu": "node tests/test-menu.mjs",
-    "test:applications": "node tests/test-applications.mjs"
+    "test:applications": "node tests/test-applications.mjs",
+    "test:leaders": "node tests/test-leaders.mjs"
   },
   "dependencies": {
     "@ai-sdk/openai-compatible": "^2.0.52",

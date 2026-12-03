@@ -9,7 +9,7 @@ import { cpSync, mkdtempSync, readFileSync, writeFileSync, readdirSync } from 'n
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { spawnSync } from 'node:child_process'
-import { currentWeek, entryOfAddress, WEEK_ONE_MONDAY } from '../site-logic/practice/quoteWeek.mjs'
+import { acceptedStrike, currentWeek, entryOfAddress, WEEK_ONE_MONDAY } from '../site-logic/practice/quoteWeek.mjs'
 
 const problems = []
 const expect = (ok, what) => { if (!ok) problems.push(what) }
@@ -17,6 +17,17 @@ const weeks = JSON.parse(readFileSync('book/quote-weeks.json', 'utf8'))
 const N = weeks.length
 const at = (iso) => new Date(iso)
 const entryOfIndex = (i) => currentWeek(new Date(Date.parse(`${WEEK_ONE_MONDAY}T00:00:00+08:00`) + i * 7 * 86400000 + 3600000), N).id
+
+// T-SITE-012c (strike): a struck line shows only when the author has accepted it, by the row of leaders.json with the same struck line.
+{
+  const rows = JSON.parse(readFileSync('book/leaders.json', 'utf8'))
+  const struck = weeks.find((w) => w.strike)
+  expect(!struck || rows.some((r) => r.accepted) || acceptedStrike(struck.strike, rows) === null, '012c: a struck line of the real data shows although the author has not accepted it')
+  expect(acceptedStrike('Fixture mistake.', [{ strike: 'Fixture mistake.', accepted: false }]) === null, '012c: an unaccepted fixture strike shows')
+  expect(acceptedStrike('Fixture mistake.', [{ strike: 'Fixture mistake.', accepted: true }]) === 'Fixture mistake.', '012c: an accepted fixture strike does not show')
+  expect(acceptedStrike('Fixture mistake.', [{ strike: 'Another.', accepted: true }]) === null, '012c: a strike with no row of its own shows')
+  expect(acceptedStrike(null, rows) === null, '012c: a quote with no strike shows one')
+}
 
 // T-SITE-013a. Singapore is UTC+8: Sunday 23:59 there is 15:59 UTC, and Monday 00:00 there is 16:00 UTC on the Sunday.
 const sundayBefore = currentWeek(at('2026-12-13T15:59:59Z'), N)
@@ -65,6 +76,15 @@ for (const w of weeks) {
 // T-SITE-012a: the pages of a running build.
 const base = process.env.BASE_URL
 if (base) {
+  // T-SITE-012c (strike): with no row accepted, neither the home page nor a week's page holds a struck line.
+  const rows = JSON.parse(readFileSync('book/leaders.json', 'utf8'))
+  if (!rows.some((r) => r.accepted)) {
+    for (const path of ['/', `/week/${w50.id}`, '/week/2026-w51']) {
+      const r = await fetch(new URL(path, base))
+      const html = await r.text()
+      expect(r.status === 200 && !/<s[ >]/.test(html), `012c: ${path} shows a struck line that the author has not accepted`)
+    }
+  }
   const { chromium } = await import('playwright-core')
   const exe = process.env.CHROME_PATH || process.env.CHROMIUM_PATH
   const browser = await chromium.launch({ ...(exe ? { executablePath: exe } : { channel: 'chrome' }), args: ['--no-sandbox'] })
@@ -93,7 +113,8 @@ if (base) {
         const ok = await page.$$eval('main img', (l, m) => l.length === 1 && l.every((i) => i.complete && (!m || i.naturalWidth > 0)), media)
         expect(ok, '012a: the figure is drawn')
       }
-      expect((await page.$$('main s')).length === (weeks[now.index].strike ? 1 : 0), '012a: the mistake is struck through, and a method shows no strike')
+      const leadersNow = JSON.parse(readFileSync('book/leaders.json', 'utf8'))
+      expect((await page.$$('main s')).length === (acceptedStrike(weeks[now.index].strike, leadersNow) ? 1 : 0), '012a: the mistake is struck through only when the author has accepted it, and a method shows no strike')
     }
     // T-SITE-012c: a week with a figure shows the figure of its quote's section; a week without one shows none and no empty frame.
     const books = readdirSync('book/books').map((f) => readFileSync(join('book/books', f), 'utf8')).join('\n')
