@@ -111,3 +111,32 @@ Test scenarios:
 - T-DIAGRAM-004a (anywhere, page test and sitemap check; would fail if an unreviewed drawing were indexed): each of the six real pages shows "Draft" and `noindex`; none is in the sitemap, `llms.txt` or search results; a fixture diagram with a `reviewed` date is indexed.
 - T-DIAGRAM-004c (anywhere, page test; would fail if a draft showed on isvara.io or in the Book of the live site): built as isvara.io (`VERCEL_ENV` production for `isvara`), the six addresses answer 404 and no page links them; built as the parallel site, a Book page that lists a diagram shows its link marked "Draft", and a fixture diagram with a `reviewed` date shows the link unmarked.
 - T-DIAGRAM-004b (anywhere, automated by `npm run check:book-map`, on fixture interview rounds; would fail if a date were set without the author's word): a `reviewed` date with no line of the author's word that names the diagram fails and names it; a line that names the diagram without saying it is reviewed (for example "the cadence map needs a second box") fails the same way; a line that names the diagram and says "reviewed" passes; with the rounds unreadable and a date set, the check fails and says so.
+
+### R-DIAGRAM-006 Five text-heavy pages show a drawing in place of prose
+
+Why: the site is mostly text and holds few infographics. A reader scans a drawing faster than a paragraph, and the product's own pages are the author's to design, not Book text, so a drawing can replace their prose.
+
+Source: E1, 2026-12-03: "The overall website is already full of text and not enough infographic."; E1, 2026-12-03: "No need. Vercel ranking is misleading. You decide as you're the architect. Update the spec so we're doing SDD"; R-DIAGRAM-001, R-DIAGRAM-004; DESIGN-7.
+
+Milestone: M4.
+
+The architect's choice of pages, by the amount of prose a reader meets before the point (word counts of the page code on 2026-12-03) and by the page's role in a first visit. No traffic figure decides it.
+
+| Page | Words | The drawing replaces |
+| --- | --- | --- |
+| Home | about 1,650 | the paragraphs on how the Book, the Workshop, the Adapter, Agent E2 and PCM fit: one product map whose boxes link to their pages |
+| Manual | about 850 | the two deployment paths in prose: one drawing of both, with the install guide as the link of each box |
+| Applications | about 770 | the lines under its existing drawing: they become the drawing's box labels |
+| MCP | about 1,640 | the description of tools, resources and section addresses: one flow from a client's call to the answer |
+| Leaders | about 320 | the outcome sentences: a few number tiles, each number from the export (R-CONTENT-001) |
+
+- Given each of the five pages
+- When a reader opens it
+- Then a drawing from the one component of R-DIAGRAM-001 comes before the prose it replaces, and that prose is removed, not kept beside the drawing
+- And every box opens a section or page that exists (R-DIAGRAM-002), and every number on it comes from the export (R-CONTENT-001)
+- And the drawing's text passes the page-writing check (R-WS-039) and names no one as the speaker (R-CONTENT-027)
+- And each drawing is a draft until the author reviews it (R-DIAGRAM-004)
+
+Test scenarios:
+- T-DIAGRAM-006a (anywhere, page test, to write): on each of the five pages, the first drawing precedes the first paragraph of the replaced topic and its text holds every box name of the table's row.
+- T-DIAGRAM-006b (anywhere, page test, to write): no replaced sentence remains on the page; the page's word count falls by at least the words of the sentences the table names.
