@@ -114,7 +114,7 @@ Test scenarios:
 
 Why: the quiz tests understanding of mechanisms, and arithmetic tests something else.
 
-Source: SCOPE-10 ("test depth of understanding, not calculation"); the author, 2026-12-03 (no model judge: Agent E2's questions are proven).
+Source: SCOPE-10 ("test depth of understanding, not calculation"); the author, 2026-12-03: "Why do we need the judge? What is the problem you are trying to solve? Agent E2  questions are proven" and "You already updated the spec that a judge is not needed. That's after release 1.".
 
 - Given the pool of R-PRACTICE-009, which holds only Agent E2's reviewed short questions
 - When QA reads every question of the pool once, before the pool is first published and again for each question that is new or changed
