@@ -6,7 +6,7 @@
 // Run: node tests/test-week-quiz.mjs
 import { buildPool } from '../site-logic/practice/quizPool.mjs'
 import { publishable } from '../site-logic/practice/quizData.mjs'
-import { weekAt, isoWeekOfInstant, mulberry32, parseWeekId, seedOfWeek, topicOfFile, topicProblems, weekQuestions } from '../site-logic/practice/weekQuiz.mjs'
+import { quotePageExists, weekAt, isoWeekOfInstant, mulberry32, parseWeekId, seedOfWeek, topicOfFile, topicProblems, weekQuestions } from '../site-logic/practice/weekQuiz.mjs'
 import { readFileSync } from 'node:fs'
 
 const problems = []
@@ -57,6 +57,11 @@ const topicsOf = JSON.parse(readFileSync('book/quote-weeks.json', 'utf8')).map((
 expect(weekAt(new Date('2026-12-03T00:00:00Z'), topicsOf).id === '2026-w49', '008a: on 2026-12-03 the page draws for 2026-W49')
 expect(weekAt(new Date('2026-12-06T15:59:00Z'), topicsOf).id === '2026-w49' && weekAt(new Date('2026-12-06T16:00:00Z'), topicsOf).id === '2026-w50', '008a: the draw changes at Monday 00:00 Singapore')
 expect(weekAt(new Date('2027-03-22T00:00:00Z'), topicsOf).topic === 'vsphere/technology/memory', '008a: the week of quote 16 (2027-W12) carries the Memory topic')
+
+for (const d of ['2026-12-03T00:00:00Z', '2026-12-07T00:00:00Z', '2027-03-22T00:00:00Z', '2027-12-30T00:00:00Z']) {
+  const at = weekAt(new Date(d), topicsOf)
+  expect(quotePageExists(at.quoteId, topicsOf.length), `008a: the quote link of ${d} (/week/${at.quoteId}) resolves`)
+}
 
 // 008f
 const poolTopics = [...new Set(pool.map((q) => q.topic))]

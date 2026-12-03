@@ -20,7 +20,7 @@ const primary: React.CSSProperties = { padding: '13px 22px', border: '0', border
 const keyOf = (id: string) => `isvara:week:${id}`;
 
 export function WeekQuiz({ pool, topics, quote }: { pool: QuizQuestion[]; topics: string[]; quote: { subject: string }[] }) {
-  const [week, setWeek] = useState<{ id: string; topic: string; index: number } | null>(null);
+  const [week, setWeek] = useState<{ id: string; topic: string; index: number; quoteId: string } | null>(null);
   const [answers, setAnswers] = useState<Answers>({});
   const [ticked, setTicked] = useState<string[]>([]);
   const [shown, setShown] = useState<string | null>(null);
@@ -28,8 +28,8 @@ export function WeekQuiz({ pool, topics, quote }: { pool: QuizQuestion[]; topics
   const [copied, setCopied] = useState(false);
 
   useEffect(() => {
-    const w = weekAt(new Date(), topics) as { id: string; index: number; topic: string };
-    setWeek({ id: w.id, topic: w.topic, index: w.index });
+    const w = weekAt(new Date(), topics) as { id: string; index: number; topic: string; quoteId: string };
+    setWeek({ id: w.id, topic: w.topic, index: w.index, quoteId: w.quoteId });
     try { const raw = window.localStorage.getItem(keyOf(w.id)); if (raw) setAnswers(JSON.parse(raw)); } catch {}
   }, [topics]);
 
@@ -122,7 +122,7 @@ export function WeekQuiz({ pool, topics, quote }: { pool: QuizQuestion[]; topics
                 <button type="button" data-testid="share-copy" style={{ ...primary, marginTop: '10px', padding: '9px 16px', fontSize: '14px' }} onClick={() => { try { navigator.clipboard.writeText(shareText); setCopied(true); } catch {} }}>{copied ? 'Copied' : 'Copy this result'}</button>
               </div>
             </div>
-            <p style={{ margin: '28px 0 0', fontSize: '13.5px', lineHeight: 1.6, color: 'var(--mute)' }}>Your answers stay in this browser and go when its data is cleared. <Link href={`/week/${week.id}`} style={{ color: 'var(--accent)' }}>Read this week&rsquo;s quote</Link>.</p>
+            <p style={{ margin: '28px 0 0', fontSize: '13.5px', lineHeight: 1.6, color: 'var(--mute)' }}>Your answers stay in this browser and go when its data is cleared. <Link href={`/week/${week.quoteId}`} style={{ color: 'var(--accent)' }}>Read this week&rsquo;s quote</Link>.</p>
           </>
         )}
       </main></div>
