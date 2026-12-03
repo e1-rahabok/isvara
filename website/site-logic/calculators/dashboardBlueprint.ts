@@ -110,4 +110,4 @@ export function blueprintPdf(p: Persona) {
   return { title: 'Dashboard Blueprint', subtitle: `${p.name} dashboard blueprint`, html: H.join('') };
 }
 
-export const blueprintSeed = (p: Persona) => `Help me design the dashboards for ${p.name} in my private cloud, following Agent E2's dashboard files. What should be on the first screen?`;
+export const blueprintSeed = (p: Persona) => `Help me design the dashboards for ${p.name} in my private cloud, following the dashboard files. What should be on the first screen?`;

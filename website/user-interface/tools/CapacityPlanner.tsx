@@ -337,7 +337,7 @@ export default function CapacityPlanner() {
             <div style={{ marginTop: '16px' }}>
               <Actions>
                 <Link href={`/knowledge/${KNOWLEDGE.id}`} className="h-soft12" style={{ ...btn, background: 'rgba(var(--line-rgb),.07)', fontWeight: 500 }}>Open the knowledge file</Link>
-                <button type="button" onClick={() => setInp(DEFAULTS)} className="h-soft12" style={{ ...btn, border: 0, background: 'rgba(var(--line-rgb),.07)', fontWeight: 500 }}>Reset to Agent E2’s numbers</button>
+                <button type="button" onClick={() => setInp(DEFAULTS)} className="h-soft12" style={{ ...btn, border: 0, background: 'rgba(var(--line-rgb),.07)', fontWeight: 500 }}>Reset to the catalog numbers</button>
               </Actions>
             </div>
           </Panel>

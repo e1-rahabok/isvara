@@ -518,5 +518,5 @@ Milestone: M4.
 - And the knowledge files, the Book's text and the author's quotes keep their own words (CONSTRAINT-11)
 
 Test scenarios:
-- T-CONTENT-027a (anywhere, automated by `npm run check:agent-labels`, `website/tests/check-agent-labels.mjs`): the code that makes the visible text of the site holds none of the phrases of `page_phrases` in the workspace's flagged-phrases.yaml that name Agent E2 as the speaker; a planted line "What Agent E2 says about X" fails with its file and line.
+- T-CONTENT-027a (anywhere, automated by `npm run check:agent-labels`, `website/tests/check-agent-labels.mjs`, run on the code and, with `--built`, on the text of the built pages): none of the phrases of the list `speaker_phrases` in the workspace's flagged-phrases.yaml, which the check reads from a clone of the workspace, is found; a planted line "What Agent E2 says about X" fails with its file and line, and so do the leftovers of 2026-12-03: "Reset to Agent E2's numbers", "which Agent E2's KPI scores", "the knowledge Agent E2 holds" and "grounded private-cloud advisor".
 - T-CONTENT-027b (anywhere, automated by the same script): the dashboard blueprint's second section is headed "Dashboards for" and the persona's name, for each persona.
