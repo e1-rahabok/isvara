@@ -100,6 +100,7 @@
     "check:diagrams": "node scripts/render-note-diagrams.mjs --check",
     "check:citations": "node tests/check-citations.mjs",
     "check:seo": "node tests/check-seo.mjs",
+    "check:security-txt": "node tests/check-security-txt.mjs",
     "test:page-frame": "node tests/test-page-frame.mjs",
     "test:search": "node tests/test-search.mjs",
     "check:bundle-size": "node tests/check-bundle-size.mjs",
