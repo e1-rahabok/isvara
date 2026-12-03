@@ -3,6 +3,7 @@
 // and the Book's own chapter names; every box opens a section of the Book through book/diagram-map.json (R-DIAGRAM-002).
 // Review times and pillar names come from facts.json, which `npm run check:diagram-facts` compares with Agent E2's export (R-DIAGRAM-003).
 import facts from './facts.json' with { type: 'json' };
+import { cadenceNodes } from './cadenceMap.mjs';
 
 export const SOURCE = 'Source: Private Cloud Management, 5th edition. Not an official Broadcom or VMware publication.';
 const W = 440;           // the width of every drawing: at 375 px it shows at 78%, so a 15-unit font reads at 11.7 px
@@ -63,27 +64,10 @@ export const DIAGRAMS = [
   {
     id: 'cadence',
     title: 'The cadence map',
-    description: 'Who reviews what, and when each team starts: the cadences Live, Daily, Weekly and Monthly, the teams under them and the surfaces they watch.',
-    cols: 4,
-    nodes: [
-      { name: 'Live', label: ['Live', 'always on'], row: 0, col: 0, tone: 'b', text: `Live, always on: the NOC wall. Teams: NOC and Help Desk. Day-to-day, the Live Screen is always on and covers the hours after the morning check.` },
-      { name: 'Daily', label: ['Daily', cadence.daily], row: 0, col: 1, tone: 'b', text: `Daily, about ${cadence.daily} when there is no problem: the morning health check. Teams: NOC and Help Desk, L2, Security and Compliance. A problem found makes the check longer, as long as that problem needs.` },
-      { name: 'Weekly', label: ['Weekly', cadence.weekly], row: 0, col: 2, tone: 'b', text: `Weekly, about ${cadence.weekly}: deeper analysis over a longer data range. Teams: Capacity and FinOps, L3 and Backup and DR.` },
-      { name: 'Monthly', label: ['Monthly', cadence.monthly], row: 0, col: 3, tone: 'b', text: `Monthly, about ${cadence.monthly}: overall performance analysis and baselining. Team: IT Leaders.` },
-      { name: 'NOC and Help Desk', label: ['NOC and', 'Help Desk'], row: 1, col: 0, span: 2, tone: 'f', text: 'Starts with the Live Screen and joins the daily check. It sends an alert to L2 and to Security.' },
-      { name: 'L2', label: ['L2'], row: 2, col: 1, tone: 'c', text: 'Starts at the daily check and takes the alerts the NOC sends.' },
-      { name: 'Security and Compliance', label: ['Security and', 'Compliance'], row: 3, col: 1, tone: 'c', text: 'Starts at the daily check and takes the alerts the NOC sends.' },
-      { name: 'Capacity and FinOps', label: ['Capacity', 'and FinOps'], row: 1, col: 2, tone: 'c', text: 'Starts at the weekly check.' },
-      { name: 'L3 and Backup and DR', label: ['L3, Backup', 'and DR'], row: 2, col: 2, tone: 'c', text: 'Starts at the weekly check.' },
-      { name: 'IT Leaders', label: ['IT Leaders'], row: 1, col: 3, tone: 'c', text: 'Starts at the monthly review.' },
-      { name: 'Live Screen', label: ['Live', 'Screen'], row: 4, col: 0, tone: 'd', text: 'A surface a team watches, at the Live cadence: real-time data, always on.' },
-      { name: 'AI Alerts', label: ['AI', 'Alerts'], row: 4, col: 1, tone: 'd', text: 'A surface a team watches, at the Daily cadence: alerts, the guard rails that catch what a person forgets.' },
-      { name: 'AI Dashboard', label: ['AI', 'Dashboard'], row: 4, col: 2, tone: 'd', text: 'A surface a team watches, at the Weekly cadence.' },
-      { name: 'Reports', label: ['Reports'], row: 4, col: 3, tone: 'd', text: 'A surface a team watches, at the Monthly cadence.' },
-    ],
-    arrows: [
-      { from: 'NOC and Help Desk', to: 'L2', tone: 'alert' }, { from: 'NOC and Help Desk', to: 'Security and Compliance', tone: 'alert', via: 'left' },
-    ],
+    description: 'Who reviews what, and when each team starts: the cadences Live, Daily, Weekly and Monthly, the teams under them and the surfaces they watch. The author\'s own page, with its four panels.',
+    html: true,
+    nodes: cadenceNodes(),
+    arrows: [],
   },
   {
     id: 'alert-flow',

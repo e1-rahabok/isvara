@@ -1,5 +1,6 @@
 import map from '@/book/diagram-map.json';
 import index from '@/book/chapter-index.json';
+import { drawCadence, CORRECTED } from './cadenceMap.mjs';
 import { DIAGRAMS, diagramOf, diagramTexts, drawDiagram, omitted } from './diagrams.mjs';
 import { diagramsOfPage, indexedDiagrams, isDraftDiagram, shownDiagrams } from './diagramRules.mjs';
 import { resolveSection, viewOfSection } from '../book-reading/bookMap.mjs';
@@ -25,7 +26,9 @@ export function diagramModel(id: string) {
     title: d.title as string,
     description: d.description as string,
     draft: isDraftDiagram(entry),
-    svg: drawDiagram(d, links) as string,
+    svg: d.html ? '' : (drawDiagram(d, links) as string),
+    html: d.html ? (drawCadence(links, Object.fromEntries(Object.entries(sections).map(([k, v]) => [k, v[0]?.heading]))) as string) : null,
+    corrected: d.html ? (CORRECTED as { what: string; why: string }[]) : [],
     texts: (diagramTexts(d, links) as { name: string; label: string; text: string }[]).map((t) => ({ ...t, sections: sections[t.name] ?? [] })),
     omitted: omitted(d, links) as string[],
   };
