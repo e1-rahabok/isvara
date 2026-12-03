@@ -9,6 +9,7 @@ import { SignalShell } from '@/user-interface/frame/Shell';
 import { builtLinks } from '@/site-logic/common/builtPages';
 import { Analytics } from '@vercel/analytics/next';
 import { SpeedInsights } from '@vercel/speed-insights/next';
+import { isLiveSite } from '@/site-logic/common/deployment.mjs';
 
 // The Signal design's type, served from isvara.io's own files (R-PERF-003): IBM Plex Sans for everything
 // and Plex Mono for labels and figures, as WOFF2 files of the Latin subset committed under
@@ -155,8 +156,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             </div>
           </AgentProvider>
         </ThemeProvider>
-        <Analytics />
-        <SpeedInsights />
+        {/* Vercel serves the two measurement files only to a project that switched them on: isvara.io. Elsewhere the file answers 404 (R-PROTECT-010). */}
+        {isLiveSite() && (
+          <>
+            <Analytics />
+            <SpeedInsights />
+          </>
+        )}
       </body>
     </html>
   );
