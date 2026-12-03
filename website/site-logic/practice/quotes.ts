@@ -15,6 +15,8 @@ export type Quote = {
   paragraphs: string[];
   figure: { src: string; alt: string } | null;
   links: { title: string; href: string }[];
+  topicFile: string; // the Agent E2 knowledge file that holds the quote's idea (R-PRACTICE-008)
+  topic: string; // a topic of the quiz pool, or `any`
 };
 // A struck line is Claude's wording of the mistake: it shows only once the author has accepted it in leaders.json (R-SITE-012, T-SITE-012c).
 export const QUOTES = (weeks as Quote[]).map((q) => ({ ...q, strike: acceptedStrike(q.strike, leaders) }));
