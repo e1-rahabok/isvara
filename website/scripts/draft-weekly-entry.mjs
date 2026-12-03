@@ -1,9 +1,9 @@
 // The weekly refresh's draft What's New entry (R-SITE-003):
-//   node scripts/draft-whats-new.mjs --changes pages.json [--today YYYY-MM-DD] [--dry-run] [--post post.md]
+//   node scripts/draft-weekly-entry.mjs --changes pages.json [--today YYYY-MM-DD] [--dry-run] [--post post.md]
 // pages.json: { added: [{title, href}], changed: [...], corrected: [...] }, written by refresh-report.mjs --pages.
 // Adds the entry to site-logic/weekly-changes/changes.json, or with --dry-run prints it and the post and writes nothing.
 import { readFileSync, writeFileSync } from 'node:fs'
-import { addEntry, draftEntry, postText } from './lib/whats-new-draft.mjs'
+import { addEntry, draftEntry, postText } from './lib/weekly-entry-draft.mjs'
 
 const arg = (n) => { const i = process.argv.indexOf(n); return i > 0 ? process.argv[i + 1] : undefined }
 const file = new URL('../site-logic/weekly-changes/changes.json', import.meta.url)

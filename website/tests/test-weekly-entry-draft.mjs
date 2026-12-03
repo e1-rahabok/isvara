@@ -1,20 +1,20 @@
 // T-SITE-003a (R-SITE-003): the weekly workflow's draft entry, by a dry run on a fixture.
-//   node tests/test-whats-new-draft.mjs
+//   node tests/test-weekly-entry-draft.mjs
 // With 1 added, 2 changed and 1 corrected page, the draft lists all four with the correction marked, the post names them,
 // and a second run of the same week writes one entry.
 import { execFileSync } from 'node:child_process'
 import { mkdtempSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { addEntry, draftEntry, isoWeek, postText } from '../scripts/lib/whats-new-draft.mjs'
+import { addEntry, draftEntry, isoWeek, postText } from '../scripts/lib/weekly-entry-draft.mjs'
 
 const problems = []
 const expect = (ok, name) => { if (!ok) problems.push(name) }
 
 const pages = {
-  added: [{ title: 'Added page', href: '/read/part-1/added' }],
-  changed: [{ title: 'Changed one', href: '/read/part-1/one' }, { title: 'Changed two', href: '/read/part-2/two' }],
-  corrected: [{ title: 'Corrected page', href: '/read/part-3/fixed' }],
+  added: [{ title: 'Added page', href: '/page-1-added' }],
+  changed: [{ title: 'Changed one', href: '/page-1-one' }, { title: 'Changed two', href: '/page-2-two' }],
+  corrected: [{ title: 'Corrected page', href: '/page-3-fixed' }],
 }
 const entry = draftEntry({ today: '2026-12-07', ...pages })
 expect(entry.week === '2026-w49' && entry.from === '2026-11-30' && entry.to === '2026-12-06', `the week is 2026-w49, Monday to Sunday (${entry.week} ${entry.from} ${entry.to})`)
@@ -38,8 +38,8 @@ expect(isoWeek('2026-12-06') === '2026-w49' && isoWeek('2027-01-03') === '2026-w
 // The script's dry run writes nothing and prints the entry and the post.
 const dir = mkdtempSync(join(tmpdir(), 'draft-'))
 writeFileSync(join(dir, 'pages.json'), JSON.stringify(pages))
-const out = execFileSync('node', ['scripts/draft-whats-new.mjs', '--changes', join(dir, 'pages.json'), '--today', '2026-12-07', '--dry-run'], { encoding: 'utf8' })
+const out = execFileSync('node', ['scripts/draft-weekly-entry.mjs', '--changes', join(dir, 'pages.json'), '--today', '2026-12-07', '--dry-run'], { encoding: 'utf8' })
 expect(out.includes('"kind": "corrected"') && out.includes('New this week on isvara.io'), 'the dry run prints the entry and the post')
 
 if (problems.length) { console.error(problems.map((p) => `FAIL ${p}`).join('\n')); process.exit(1) }
-console.log('test:whats-new-draft: the draft entry and its post pass')
+console.log('test:weekly-entry-draft: the draft entry and its post pass')

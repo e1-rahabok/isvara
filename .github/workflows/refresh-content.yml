@@ -110,7 +110,7 @@ jobs:
         working-directory: isvara/website
         run: |
           [ -f "$RUNNER_TEMP/pages.json" ] || echo '{}' > "$RUNNER_TEMP/pages.json"
-          node scripts/draft-whats-new.mjs --changes "$RUNNER_TEMP/pages.json" --post "$RUNNER_TEMP/post.md"
+          node scripts/draft-weekly-entry.mjs --changes "$RUNNER_TEMP/pages.json" --post "$RUNNER_TEMP/post.md"
           rm -f book/corrections.json
 
       # Downloads section: rebuild the Complete Pack + guide-only zip whenever their Blob sources

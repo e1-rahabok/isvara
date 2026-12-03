@@ -38,7 +38,7 @@ jobs:
       - name: RVTools engine regression test
         run: npm run test:rvtools
       - name: The weekly What's New draft (R-SITE-003)
-        run: npm run test:whats-new-draft
+        run: npm run test:weekly-entry-draft
       - name: PDF checks on fixtures (R-DEPLOY-005)
         run: |
           python3 -m pip install --quiet pdfplumber pypdfium2 pillow reportlab python-docx
