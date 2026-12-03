@@ -116,14 +116,15 @@ Why: the quiz tests understanding of mechanisms, and arithmetic tests something 
 
 Source: SCOPE-10 ("test depth of understanding, not calculation"); the author, 2026-12-03: "Why do we need the judge? What is the problem you are trying to solve? Agent E2  questions are proven" and "You already updated the spec that a judge is not needed. That's after release 1.".
 
-- Given the pool of R-PRACTICE-009, which holds only Agent E2's reviewed short questions
-- When QA reads every question of the pool once, before the pool is first published and again for each question that is new or changed
-- Then a question that needs a value worked out that the question does not give is listed, and Agent E2, which owns the question, is asked to correct it; until then it stays out of the pool through a list of left-out identifiers in the quiz data file
-- And no model decides it, and no verdict file is kept
+- Given the pool of R-PRACTICE-009, which is every short Agent E2 question that cites a file and has no attachment, about 36 today
+- When the quiz is built
+- Then every question of the pool is published, and no model, QA reading or hand-written list keeps a question out for arithmetic
+- And the left-out list the build prints and writes is generated from the free rules of R-PRACTICE-009 only (too long, cites no file, has an attachment), is output only, and is never read back as input
+- And the rule "no calculation" of SCOPE-10 is not enforced in release 1.0: it rests on Agent E2's review of its questions; a question found to need a computed value is corrected in Agent E2, which owns it, and the quiz takes the corrected text with the next export
 
 Test scenarios:
-- T-PRACTICE-012a (anywhere, QA's reading, to write): QA's report holds one row per question of the real pool saying whether answering needs arithmetic; a question marked yes is absent from the pool.
-- T-PRACTICE-012b (anywhere, automated by the quiz data check, to write): a fixture identifier on the left-out list is absent from the pool, and the check prints how many were left out.
+- T-PRACTICE-012a (anywhere, automated by the quiz data check, to write): the pool holds every short question of the export that cites a file and has no attachment, and the real pool is the 36 questions of today's export.
+- T-PRACTICE-012b (anywhere, automated by the quiz data check, to write): the generated left-out list holds exactly the questions the free rules of R-PRACTICE-009 exclude, each with its reason; deleting the list and building again gives the same pool.
 
 ### R-PRACTICE-013 The quiz keeps the site's look
 
