@@ -123,10 +123,10 @@ Source: SCOPE-9 (each page shows "last changed" and "corrected on").
 - Given the page index, which keeps a hash of each page's text from one refresh to the next
 - When a page's text changes in a weekly refresh
 - Then the page shows that date as "last changed"
-- And when the refresh's What's New entry marks the change a correction, the page also shows "corrected on" with the date
+- And when `website/book/corrections.json` has an entry for the page (R-SITE-003), the page also shows "corrected on" with the date
 
 Test scenarios:
-- T-CONTENT-008a (anywhere, automated by a unit test of the page index, `npm run test:page-frame`): with a fixture refresh that changes one page, only that page's date moves; marked a correction, it shows both dates.
+- T-CONTENT-008a (anywhere, automated by a unit test of the page index, `npm run test:page-frame`): with a fixture refresh that changes one page, only that page's date moves; with an entry in `corrections.json`, it shows both dates.
 
 ### R-CONTENT-025 A technical note is a page of the Book, at the section it deepens
 
