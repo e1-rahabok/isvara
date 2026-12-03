@@ -4,6 +4,17 @@ Questions about isvara only, for the author (DESIGN-23 in the workspace's [syste
 
 ## Open
 
+### Q-ISVARA-14 What happens to the questions already kept in the Blob store without an end date?
+
+Until M5 the admin digest wrote every visitor question as a file in the Blob store, and none expires. From M5 no new file is written, and the Ask log keeps a question for 30 days (R-ASK-009). The old files hold visitors' questions and answers.
+
+- **Working assumption:** the old files stay, and nobody reads them except the admin digest's older view. Nothing is deleted without your word.
+- **Needed from you:** yes to delete them once the new digest runs, no to keep them.
+
+Answer:
+
+## Answered
+
 ### Q-ISVARA-15 Which facts of the cadence map's original may change?
 
 What it is: the cadence map is your page `docs/cadence-map/index.html` in private-cloud-explained. The parallel site now keeps its layout (R-DIAGRAM-005). The original states two facts that Agent E2's knowledge states differently: the review time of Live ("5 sec" in the original; Agent E2 gives no figure) and of Monthly ("0.5 day" in the original; Agent E2 says about 1 day). Why it is asked: both are your own figures, and the specification changed them on 2026-11-30 without asking you which source wins for a figure you drew.
@@ -46,17 +57,6 @@ What it is: the original cadence map opens a panel from its info buttons and has
 - **Needed from you:** the choice.
 
 Answer (2026-12-03): "Agree". Every box links to its Book section, marked by a small icon (R-DIAGRAM-001, R-DIAGRAM-003).
-
-### Q-ISVARA-14 What happens to the questions already kept in the Blob store without an end date?
-
-Until M5 the admin digest wrote every visitor question as a file in the Blob store, and none expires. From M5 no new file is written, and the Ask log keeps a question for 30 days (R-ASK-009). The old files hold visitors' questions and answers.
-
-- **Working assumption:** the old files stay, and nobody reads them except the admin digest's older view. Nothing is deleted without your word.
-- **Needed from you:** yes to delete them once the new digest runs, no to keep them.
-
-Answer:
-
-## Answered
 
 ### Q-ISVARA-13 Does the MCP tool that asks Agent E2 stay open to anyone?
 
