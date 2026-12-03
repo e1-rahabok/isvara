@@ -100,9 +100,18 @@ jobs:
         working-directory: isvara/website
         run: |
           set +e
-          node scripts/refresh-report.mjs --before-ref origin/main > "$RUNNER_TEMP/report.txt"
+          node scripts/refresh-report.mjs --before-ref origin/main --pages "$RUNNER_TEMP/pages.json" > "$RUNNER_TEMP/report.txt"
           echo "status=$?" >> "$GITHUB_OUTPUT"
           cat "$RUNNER_TEMP/report.txt" >> "$GITHUB_STEP_SUMMARY"
+
+      # The draft entry of What's New and the short post for the author (R-SITE-003). The author marks a changed page as a
+      # correction by listing '<book>/<slug>' in website/book/corrections.json before the refresh; the list is emptied once used.
+      - name: Draft the What's New entry
+        working-directory: isvara/website
+        run: |
+          [ -f "$RUNNER_TEMP/pages.json" ] || echo '{}' > "$RUNNER_TEMP/pages.json"
+          node scripts/draft-whats-new.mjs --changes "$RUNNER_TEMP/pages.json" --post "$RUNNER_TEMP/post.md"
+          rm -f book/corrections.json
 
       # Downloads section: rebuild the Complete Pack + guide-only zip whenever their Blob sources
       # (Part PDFs, spreadsheets, Diagrams/, Reports/) changed since site-logic/common/downloads-version.json.
@@ -120,7 +129,7 @@ jobs:
         run: |
           git config user.name "Agent Isvara"
           git config user.email "agent.isvara@gmail.com"
-          git add website/book website/site-logic/common/downloads-version.json website/site-logic/common/pack-meta.json
+          git add website/book website/site-logic/weekly-changes/changes.json website/site-logic/common/downloads-version.json website/site-logic/common/pack-meta.json
           if git diff --cached --quiet; then
             echo "Nothing changed: no pull request."
             exit 0
@@ -133,6 +142,10 @@ jobs:
             echo "The weekly refresh took Agent E2's export, re-indexed the pages and checked every link."
             echo
             cat "$RUNNER_TEMP/report.txt"
+            echo
+            echo "## Post for LinkedIn, X, Reddit and VMUG channels, for the author to post"
+            echo
+            cat "$RUNNER_TEMP/post.md"
             if [ "${{ steps.report.outputs.status }}" != "0" ]; then
               echo
               echo "**The report found a vanished page or a lost course section: fix it before merging.**"

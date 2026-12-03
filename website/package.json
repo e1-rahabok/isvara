@@ -98,6 +98,7 @@
     "diagrams:notes": "node scripts/render-note-diagrams.mjs",
     "check:diagrams": "node scripts/render-note-diagrams.mjs --check",
     "check:citations": "node tests/check-citations.mjs",
+    "test:whats-new-draft": "node tests/test-whats-new-draft.mjs",
     "check:seo": "node tests/check-seo.mjs",
     "test:page-frame": "node tests/test-page-frame.mjs",
     "test:search": "node tests/test-search.mjs",
