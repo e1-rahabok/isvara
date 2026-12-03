@@ -171,7 +171,7 @@ export const ORIGINALS = {
 
 /** Gives each single-line word of a redrawn bitmap the width it has in the original, so that a font of another width does not push it out of its box. */
 const fitWords = (body, widths) => !widths ? body : body.replace(/<text ([^>]*)>([^<]*)<\/text>/g, (m, attrs, label) => {
-  const w = widths[label.replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>')];
+  const w = widths[label.replace(/&(amp|lt|gt);/g, (_, e) => ({ amp: '&', lt: '<', gt: '>' })[e])];
   return w && !/textLength/.test(attrs) ? `<text ${attrs} textLength="${w}" lengthAdjust="spacingAndGlyphs">${label}</text>` : m;
 });
 
