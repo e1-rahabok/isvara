@@ -209,16 +209,26 @@ Milestone: M6.
 
 Why: the site is designed for a weekly visit, and a short quiz on the week's correction is the fun reason to come back each week; the author: "the quote is deep and the quiz is fun".
 
-Source: SCOPE-9 (the quiz, with anonymous percentiles and a share card); the author, 2026-11-29 ([round 6](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/author-input/interview-round-6.md)); [design-directions.md](../design-directions.md), section The rhythm of a visit.
+Source: SCOPE-9 (the quiz, with anonymous percentiles and a share card); the author, 2026-11-29 ([round 6](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/author-input/interview-round-6.md)); [design-directions.md](../design-directions.md), section The rhythm of a visit. Claude's call (a design call, no author input needed): each week of [quote-of-the-week.md](../quote-of-the-week.md) names its quiz topic in a `Topic:` line, taken from the Agent E2 knowledge file whose idea the quote states; the five questions are drawn from the pool by a fixed seed from the ISO week, so no database, no random number and no visitor state decide them. Options rejected: a random draw on each visit (two visitors would see different quizzes and a shared score would mean nothing); a draw stored on a server (needs a store, which R-PRACTICE-015 keeps out of the quiz).
 
-- Given the quote of the week, chosen in the weekly workflow
+- Given the quote of the week, chosen in the weekly workflow, and its `Topic:` line in [quote-of-the-week.md](../quote-of-the-week.md) (R-SITE-013)
 - When a visitor opens the quiz of the week from the home page or `/practice/week`
-- Then they get five questions on that correction's topic, the same five for every visitor that ISO week, each an Agent E2 short Level 4 question (R-PRACTICE-009)
+- Then they get five questions, the same five for every visitor that ISO week and for every load of the page, each an Agent E2 short Level 4 question (R-PRACTICE-009)
+- And the five are chosen by this rule, with no random number and no clock besides the week:
+  - The week is the ISO week of the Singapore time of R-SITE-013, written as the ISO week-year and the week number, for example 2026 and 49.
+  - The seed is the integer ISO week-year times 100 plus the week number (202649 for 2026-W49), so the same week number of another year gives another draw, and a quote that comes round again after week 20 gets a new five.
+  - The candidates are the pool's questions of the week's topic (the first three segments of `main_knowledge`, R-PRACTICE-002), sorted by question id in ascending string order.
+  - When the week's `Topic:` is `any`, or the topic holds fewer than five questions, the candidates are the whole pool (36 questions today: CPU 14, Memory 8, esxtop 3, and 11 others), sorted the same way.
+  - The five are the first five of a partial Fisher-Yates shuffle of the candidates: for position i from 0 to 4, j is i plus the floor of r times (n minus i), with r the next number of the generator mulberry32 started on the seed, and the questions at i and j swap. The five show in that order.
 - And after the fifth answer they see their score, the right answers with their reasons, and a share card; the share of visitors who scored lower shows once 20 rounds exist (R-PRACTICE-005)
 - And the quiz needs no sign-in, and keeps no profile
 
 Test scenarios:
-- T-PRACTICE-008a (anywhere, automated by a unit test, to write): the five questions picked for 2026-W49 are the same in two runs, differ in 2026-W50, and all are short Level 4 questions of the export on the week's topic.
+- T-PRACTICE-008a (anywhere, automated by a unit test, to write): with the topic `vsphere/technology/cpu`, the five questions picked for 2026-W49 are the same in two runs, differ from the five of 2026-W50, and all are short Level 4 questions of the export whose topic is `vsphere/technology/cpu`.
+- T-PRACTICE-008c (anywhere, automated by a page test, to write): open `/practice/week` twice in the same week, and once as a second visitor with empty browser storage; the five questions and their order are the same in all three.
+- T-PRACTICE-008d (anywhere, automated by a unit test, to write): with the topic `any`, the five for 2026-W49 are drawn from the whole pool, and over the weeks 2026-W01 to 2026-W52 they come from at least three topics of the pool.
+- T-PRACTICE-008e (anywhere, automated by a unit test, to write): with the topic `vsphere/tools/esxtop`, which holds 3 questions, the five are drawn from the whole pool and equal the five of the topic `any` for the same week; with a topic of exactly five questions in a fixture pool, the five are those five.
+- T-PRACTICE-008f (anywhere, automated by `npm run check:quotes`, extended, to write): a fixture week with no `Topic:` line fails and names the week; a fixture week whose topic is neither `any` nor a topic of the pool (the first three segments of a `main_knowledge` id) fails and names the week; the real schedule passes.
 - T-PRACTICE-008b (anywhere, page test with a stub store): answer five; the score, the reasons and the share card show; with 20 stored rounds the percentile shows.
 - Note on T-PRACTICE-008: the test of the invitation at 375 pixels on `/practice/week` is T-PRACTICE-013a, and it is built together with the quiz of the week.
 

@@ -223,7 +223,7 @@ Milestone: M6.
 
 Test scenarios:
 - T-SITE-013a (anywhere, automated by a unit test, to write): with the clock set to Sunday 23:59 and Monday 00:00 in Singapore, the chosen entry changes at 00:00; with the clock a year ahead, the entry repeats from week 1.
-- T-SITE-013b (anywhere, automated by `npm run check:quotes`): each quote of the schedule is found, word for word, exactly once in the Book's Markdown, its search text is part of the quote, and every field is present; a changed word, a missing field or a week out of order fails.
+- T-SITE-013b (anywhere, automated by `npm run check:quotes`): each quote of the schedule is found, word for word, exactly once in the Book's Markdown, its search text is part of the quote, and every field, the `Topic:` line included, is present; a changed word, a missing field or a week out of order fails.
 - T-SITE-013c (anywhere, review of the check): change one word of a quote and the check fails; this shows the check compares the sentence with the book and not with its own copy.
 
 ### R-SITE-014 A page for leaders holds the author's SP5 corrections

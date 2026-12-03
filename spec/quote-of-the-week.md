@@ -10,6 +10,7 @@ The author's 20 quotes for the home page, one for each week after release. Each 
 - **Each quote** is one to three consecutive sentences with a clear meaning alone. The text, including the book's own spelling and grammar, is unchanged. The check `npm run check:quotes` reads each quote from the Book's Markdown (T-SITE-013b).
 - **The struck mistake** under a quote is Claude's wording of the belief it corrects, for the author's review, as for the eleven SP5 corrections in design-directions.md. A method shows no strike. The quote's text is the author's; the struck line is not.
 - **The search text** is a short run of words from the quote. In the Word book, press Ctrl+F and type it to find the sentence.
+- **The quiz topic** is a `Topic:` line, for the quiz of the week (R-PRACTICE-008). It is the first three segments of the Agent E2 knowledge file whose idea the quote states, as the pool names its topics (R-PRACTICE-002), or `any` when that file lies under no topic of the pool. A week with `any` draws its five questions from the whole pool. The quotes of weeks 15, 16 and 17 have topics (below); the rest are `any`, because their ideas are in the SP5 framework files or in a book chapter with no file, and the pool holds no question on them. No quote points to the esxtop file, so the three esxtop questions come only in `any` weeks.
 - **The linked pages** name sections of the Book. The build turns each into a link and fails when a section does not exist (R-CONTENT-024 in [content.md](requirements/content.md)).
 
 ## Schedule
@@ -39,6 +40,15 @@ Week 1 is the first Monday after release. The weekly change happens each Monday 
 | 19 | VM is not a physical server | Part 4 | VM is not just a physical server virtualized |
 | 20 | Culture slows virtualization | Part 4 | look at your organization's structure and culture |
 
+## Topic of each week
+
+The `Topic:` line of each week is the knowledge file's topic, or `any`. The quiz of the week draws five questions of that topic, or of the whole pool for `any` (R-PRACTICE-008). A file is named here only when its topic is in the pool.
+
+- **Week 15:** `vsphere/technology/cpu`. The file is vsphere/technology/cpu/metrics/virtual-motherboard/contention: contention, the queue, against utilization.
+- **Week 16:** `vsphere/technology/memory`. The file is vsphere/technology/memory/concepts/ballooning: balloon, compression and swap show past pressure.
+- **Week 17:** `vsphere/technology/cpu`. The file is vsphere/technology/cpu/decision-tree/oversized-vm-downsizing: a large VM, its overhead and the evidence to downsize.
+- **Weeks 1 to 14 and 18 to 20:** `any`. Their files lie under no topic of the pool: week 6 sp5-framework/concepts/performance-vs-capacity, week 19 vsphere/architecture/vm-vs-guest-os, weeks 2 and 3 sp5-framework/concepts/proactive-operations, week 5 sp5-framework/observability/triple-see-method.
+
 ## Week by week
 
 Each week has the quote, its source, a search text, the Book paragraphs and figure its page of detail shows, and its linked Book pages.
@@ -48,6 +58,7 @@ Each week has the quote, its source, a search text, the Book paragraphs and figu
 - **Quote:** “Correct means the SLA is measured on each paying VM, and not at the infrastructure level.”
 - **Source:** Part 1, Your Private Cloud, Overview, Complaint-based Operations, The Litmus Test.
 - **Search text:** measured on each paying VM
+- **Topic:** any
 - **Strike:** “Our SLA is cluster availability 99.95%.”
 - **Book paragraphs:** the paragraphs around the quote in Part 1, Your Private Cloud, Overview, Complaint-based Operations, The Litmus Test; the range is set when the updated books are converted (M4).
 - **Figure:** a figure of the Book in that section, its id set at M4; the infographic is pending, the author's own.
@@ -58,6 +69,7 @@ Each week has the quote, its source, a search text, the Book paragraphs and figu
 - **Quote:** “The main limitation of alert is bottom-up. It can’t show the complete picture. Alert is the tip of the iceberg.”
 - **Source:** Part 1, Your Private Cloud, SP5 Framework: Process, Proactive Operations, Day-to-day Operations.
 - **Search text:** tip of the iceberg
+- **Topic:** any
 - **Strike:** “No alert fired, so all is well.”
 - **Book paragraphs:** the paragraphs around the quote in Part 1, Your Private Cloud, SP5 Framework: Process, Proactive Operations, Day-to-day Operations; the range is set when the updated books are converted (M4).
 - **Figure:** a figure of the Book in that section, its id set at M4; the infographic is pending, the author's own.
@@ -68,6 +80,7 @@ Each week has the quote, its source, a search text, the Book paragraphs and figu
 - **Quote:** “Proactive means you’re acting before something happened which forces you to react. The moment you react, you’re reactive. Just because the business is not impacted does not make it proactive.”
 - **Source:** Part 1, Your Private Cloud, Purpose-Driven Architecture, Observability, Symptom | Alert | Insight.
 - **Search text:** The moment you react, you’re reactive
+- **Topic:** any
 - **Strike:** none (a method, no strike; the mistake it answers: “Monitoring means alerts.”)
 - **Book paragraphs:** the paragraphs around the quote in Part 1, Your Private Cloud, Purpose-Driven Architecture, Observability, Symptom | Alert | Insight; the range is set when the updated books are converted (M4).
 - **Figure:** a figure of the Book in that section, its id set at M4; the infographic is pending, the author's own.
@@ -78,6 +91,7 @@ Each week has the quote, its source, a search text, the Book paragraphs and figu
 - **Quote:** “Each operation is like a fingerprint. While there are commonalities, each customer runs their operations a little differently. Hence it’s not possible to design one dashboard that meet every customer’s operational needs.”
 - **Source:** Part 2, The Art of Dashboard, Implementation.
 - **Search text:** Each operation is like a fingerprint
+- **Topic:** any
 - **Strike:** “One dashboard for the whole team.”
 - **Book paragraphs:** the paragraphs around the quote in Part 2, The Art of Dashboard, Implementation; the range is set when the updated books are converted (M4).
 - **Figure:** a figure of the Book in that section, its id set at M4; the infographic is pending, the author's own.
@@ -88,6 +102,7 @@ Each week has the quote, its source, a search text, the Book paragraphs and figu
 - **Quote:** “There are 3 types of metrics you need to see and verify as 1 integrated set, before you make your final conclusion.”
 - **Source:** Part 3, The World of Metrics, Metric Mastery, Triple See Method.
 - **Search text:** 3 types of metrics you need to see
+- **Topic:** any
 - **Strike:** none (a method, no strike; the mistake it answers: “Start with utilization.”)
 - **Book paragraphs:** the paragraphs around the quote in Part 3, The World of Metrics, Metric Mastery, Triple See Method; the range is set when the updated books are converted (M4).
 - **Figure:** a figure of the Book in that section, its id set at M4; the infographic is pending, the author's own.
@@ -98,6 +113,7 @@ Each week has the quote, its source, a search text, the Book paragraphs and figu
 - **Quote:** “Utilization is not something you manage. It is just an input to what you actually care, which is capacity and performance.”
 - **Source:** Part 1, Your Private Cloud, Performance | Capacity, Utilization vs Demand.
 - **Search text:** Utilization is not something you manage
+- **Topic:** any
 - **Strike:** “Keep utilization at 80%.”
 - **Book paragraphs:** the paragraphs around the quote in Part 1, Your Private Cloud, Performance | Capacity, Utilization vs Demand; the range is set when the updated books are converted (M4).
 - **Figure:** a figure of the Book in that section, its id set at M4; the infographic is pending, the author's own.
@@ -108,6 +124,7 @@ Each week has the quote, its source, a search text, the Book paragraphs and figu
 - **Quote:** “Do not automate what you cannot operate. You’re speeding up the problem if your operations is not well governed.”
 - **Source:** Part 1, Your Private Cloud, Purpose-Driven Architecture, Automate | Operate.
 - **Search text:** Do not automate what you cannot operate
+- **Topic:** any
 - **Strike:** “Automate first, then operate.”
 - **Book paragraphs:** the paragraphs around the quote in Part 1, Your Private Cloud, Purpose-Driven Architecture, Automate | Operate; the range is set when the updated books are converted (M4).
 - **Figure:** a figure of the Book in that section, its id set at M4; the infographic is pending, the author's own.
@@ -118,6 +135,7 @@ Each week has the quote, its source, a search text, the Book paragraphs and figu
 - **Quote:** “The owner of the hands on the keyboard figuring out the root cause when there is a massive problem that no one knows why. That’s your real architect. The team who drew the architecture diagrams are not.”
 - **Source:** Part 1, Your Private Cloud, Purpose-Driven Architecture, Begin with The End in Mind, VCDX | VCMX.
 - **Search text:** That’s your real architect
+- **Topic:** any
 - **Strike:** “The architect is the team that drew the diagrams.”
 - **Book paragraphs:** the paragraphs around the quote in Part 1, Your Private Cloud, Purpose-Driven Architecture, Begin with The End in Mind, VCDX | VCMX; the range is set when the updated books are converted (M4).
 - **Figure:** a figure of the Book in that section, its id set at M4; the infographic is pending, the author's own.
@@ -128,6 +146,7 @@ Each week has the quote, its source, a search text, the Book paragraphs and figu
 - **Quote:** “Cloud computing is not about where you do computing, it’s about how you do computing.”
 - **Source:** Executive Summary, Introduction.
 - **Search text:** Cloud computing is not about where
+- **Topic:** any
 - **Strike:** “A private cloud is virtualisation on our own hardware.”
 - **Book paragraphs:** the paragraphs around the quote in Executive Summary, Introduction; the range is set when the updated books are converted (M4).
 - **Figure:** a figure of the Book in that section, its id set at M4; the infographic is pending, the author's own.
@@ -138,6 +157,7 @@ Each week has the quote, its source, a search text, the Book paragraphs and figu
 - **Quote:** “If there are no complaints, there are no problems. We call this “complaint-based operations”.”
 - **Source:** Executive Summary, Introduction, Do you need this whitepaper?.
 - **Search text:** complaint-based operations
+- **Topic:** any
 - **Strike:** none (no strike; the quote states the mistake, and the detail gives the correction)
 - **Book paragraphs:** the paragraphs around the quote in Executive Summary, Introduction, Do you need this whitepaper?; the range is set when the updated books are converted (M4).
 - **Figure:** a figure of the Book in that section, its id set at M4; the infographic is pending, the author's own.
@@ -148,6 +168,7 @@ Each week has the quote, its source, a search text, the Book paragraphs and figu
 - **Quote:** “The difference between an enterprise grade Cloud and non-enterprise grade Cloud is the SLA.”
 - **Source:** Part 1, Your Private Cloud, Service Level Agreement.
 - **Search text:** non-enterprise grade Cloud
+- **Topic:** any
 - **Strike:** none (a method, no strike)
 - **Book paragraphs:** the paragraphs around the quote in Part 1, Your Private Cloud, Service Level Agreement; the range is set when the updated books are converted (M4).
 - **Figure:** a figure of the Book in that section, its id set at M4; the infographic is pending, the author's own.
@@ -158,6 +179,7 @@ Each week has the quote, its source, a search text, the Book paragraphs and figu
 - **Quote:** “The primary components of Private Cloud are SLAs and Class of Service, hence it’s operations-centric, not automation-centric.”
 - **Source:** Part 1, Your Private Cloud, Overview, Complaint-based Operations, Common Mistakes.
 - **Search text:** operations-centric, not automation-centric
+- **Topic:** any
 - **Strike:** “A private cloud is a self-service portal.”
 - **Book paragraphs:** the paragraphs around the quote in Part 1, Your Private Cloud, Overview, Complaint-based Operations, Common Mistakes; the range is set when the updated books are converted (M4).
 - **Figure:** a figure of the Book in that section, its id set at M4; the infographic is pending, the author's own.
@@ -168,6 +190,7 @@ Each week has the quote, its source, a search text, the Book paragraphs and figu
 - **Quote:** “The SLA is a lagging indicator of service quality because it’s a counter of the average over the last month.”
 - **Source:** Executive Summary, Service Level Agreements, Anatomy of an SLA, SLA Leading Indicators.
 - **Search text:** The SLA is a lagging indicator
+- **Topic:** any
 - **Strike:** “We will see the SLA miss at month end, and then act.”
 - **Book paragraphs:** the paragraphs around the quote in Executive Summary, Service Level Agreements, Anatomy of an SLA, SLA Leading Indicators; the range is set when the updated books are converted (M4).
 - **Figure:** a figure of the Book in that section, its id set at M4; the infographic is pending, the author's own.
@@ -178,6 +201,7 @@ Each week has the quote, its source, a search text, the Book paragraphs and figu
 - **Quote:** “SLA is expressed in “nines”, such as 99.93 or 3 nines. It is never expressed in lower number such as 95% as that translates into 1 in 20 failure rates.”
 - **Source:** Part 1, Your Private Cloud, Service Level Agreement, Class of Service, Price/Performance.
 - **Search text:** 1 in 20 failure rates
+- **Topic:** any
 - **Strike:** “A 95% SLA is a high bar.”
 - **Book paragraphs:** the paragraphs around the quote in Part 1, Your Private Cloud, Service Level Agreement, Class of Service, Price/Performance; the range is set when the updated books are converted (M4).
 - **Figure:** a figure of the Book in that section, its id set at M4; the infographic is pending, the author's own.
@@ -188,6 +212,7 @@ Each week has the quote, its source, a search text, the Book paragraphs and figu
 - **Quote:** “High utilization does not compromise performance, so long as there is no queue or contention.”
 - **Source:** Part 1, Your Private Cloud, Performance | Capacity, Contention vs Consumption.
 - **Search text:** so long as there is no queue or contention
+- **Topic:** vsphere/technology/cpu
 - **Strike:** “High utilization means a performance problem.”
 - **Book paragraphs:** the paragraphs around the quote in Part 1, Your Private Cloud, Performance | Capacity, Contention vs Consumption; the range is set when the updated books are converted (M4).
 - **Figure:** a figure of the Book in that section, its id set at M4; the infographic is pending, the author's own.
@@ -198,6 +223,7 @@ Each week has the quote, its source, a search text, the Book paragraphs and figu
 - **Quote:** “Balloon, Compressed, Swapped. Notice they can exist even though utilization is not even 90%, indicating there was high pressure in the past. If you look at only utilization, you’d think you are safe!”
 - **Source:** Part 2, Performance, Compute Performance, Per-Cluster Analysis, Memory Metrics.
 - **Search text:** If you look at only utilization, you’d think you are safe
+- **Topic:** vsphere/technology/memory
 - **Strike:** “Memory is below 90%, so it is safe.”
 - **Book paragraphs:** the paragraphs around the quote in Part 2, Performance, Compute Performance, Per-Cluster Analysis, Memory Metrics; the range is set when the updated books are converted (M4).
 - **Figure:** a figure of the Book in that section, its id set at M4; the infographic is pending, the author's own.
@@ -208,6 +234,7 @@ Each week has the quote, its source, a search text, the Book paragraphs and figu
 - **Quote:** “More CPU, memory and disk do not translate into faster performance. In fact, it carries additional overhead.”
 - **Source:** Part 1, Capacity Management, Rightsizing, Oversized Guest OS, Cost of Oversized.
 - **Search text:** do not translate into faster performance
+- **Topic:** vsphere/technology/cpu
 - **Strike:** “A bigger VM is a safer VM.”
 - **Book paragraphs:** the paragraphs around the quote in Part 1, Capacity Management, Rightsizing, Oversized Guest OS, Cost of Oversized; the range is set when the updated books are converted (M4).
 - **Figure:** a figure of the Book in that section, its id set at M4; the infographic is pending, the author's own.
@@ -218,6 +245,7 @@ Each week has the quote, its source, a search text, the Book paragraphs and figu
 - **Quote:** “The color indicates usage. Low utilization is marked as gray, not green, as it represents waste.”
 - **Source:** Part 2, Capacity, Compute Capacity, Overall Analysis.
 - **Search text:** marked as gray, not green
+- **Topic:** any
 - **Strike:** “Low utilization is healthy, so show it green.”
 - **Book paragraphs:** the paragraphs around the quote in Part 2, Capacity, Compute Capacity, Overall Analysis; the range is set when the updated books are converted (M4).
 - **Figure:** a figure of the Book in that section, its id set at M4; the infographic is pending, the author's own.
@@ -228,6 +256,7 @@ Each week has the quote, its source, a search text, the Book paragraphs and figu
 - **Quote:** “VM is not just a physical server virtualized.”
 - **Source:** Part 4, SDDC vs IaaS, VM, it is not what you think!, Virtual Machine vs Physical Machine.
 - **Search text:** VM is not just a physical server virtualized
+- **Topic:** any
 - **Strike:** “A VM is a physical server in software.”
 - **Book paragraphs:** the paragraphs around the quote in Part 4, SDDC vs IaaS, VM, it is not what you think!, Virtual Machine vs Physical Machine; the range is set when the updated books are converted (M4).
 - **Figure:** a figure of the Book in that section, its id set at M4; the infographic is pending, the author's own.
@@ -238,6 +267,7 @@ Each week has the quote, its source, a search text, the Book paragraphs and figu
 - **Quote:** “In fact, if your virtualization journey is not fast enough, look at your organization's structure and culture.”
 - **Source:** Part 4, SDDC vs IaaS, VM, it is not what you think!, Journey into the Virtual World.
 - **Search text:** look at your organization's structure and culture
+- **Topic:** any
 - **Strike:** “Our virtualization is slow because of technology.”
 - **Book paragraphs:** the paragraphs around the quote in Part 4, SDDC vs IaaS, VM, it is not what you think!, Journey into the Virtual World; the range is set when the updated books are converted (M4).
 - **Figure:** a figure of the Book in that section, its id set at M4; the infographic is pending, the author's own.
@@ -248,9 +278,9 @@ Each week has the quote, its source, a search text, the Book paragraphs and figu
 This file is the one place that holds the quotes. Nothing scans the books for new sentences: a quote exists only when it has an entry here.
 
 1. Find the sentence in the Word book. Copy it word for word, with the book's own spelling and grammar.
-2. Add a `### Week N: <subject>` entry in the same shape as the others, with the fields Quote, Source, Search text, Strike, Book paragraphs, Figure and Linked Book pages. Book paragraphs and Figure only point to the author's text and figures in the Book; no display text is written by Claude (CONSTRAINT-11). The search text is a short run of words from the quote, for Ctrl+F in Word.
+2. Add a `### Week N: <subject>` entry in the same shape as the others, with the fields Quote, Source, Search text, Topic, Strike, Book paragraphs, Figure and Linked Book pages. Topic is `any` or the first three segments of a knowledge file (see Topic of each week). Book paragraphs and Figure only point to the author's text and figures in the Book; no display text is written by Claude (CONSTRAINT-11). The search text is a short run of words from the quote, for Ctrl+F in Word.
 3. Add the week's row to the schedule table.
-4. Run `npm run check:quotes`. It fails when a quote is not found exactly once in the books, when the search text is not part of the quote, when a field is missing, or when the weeks are out of order.
+4. Run `npm run check:quotes`. It fails when a quote is not found exactly once in the books, when the search text is not part of the quote, when a field is missing (a week with no Topic line included), when a topic is neither `any` nor a topic of the quiz pool, or when the weeks are out of order.
 5. A new quote that belongs earlier in the order takes its place, and every later week moves down by one. The last week then moves to the spare quotes.
 
 The check reads `website/book/books`, which holds the updated books of 2026-11-29 since the conversion of M4 step 1 (isvara#82). On 2026-12-01 all 20 quotes are found once there. The check is not yet among the checks GitHub runs on every change; it joins them in M6, with the page of detail for each week (T-SITE-013b).
