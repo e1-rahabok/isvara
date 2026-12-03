@@ -33,7 +33,9 @@
     "title": "What does “good” look like?",
     "href": "/read/exec-summary/what-does-good-look-like#what-does-good-look-like"
    }
-  ]
+  ],
+  "topicFile": "sp5-framework/concepts/iaas-business",
+  "topic": "any"
  },
  {
   "n": 2,
@@ -64,7 +66,9 @@
     "title": "Alert Close Cycle Design: Architectural Best Practices",
     "href": "/read/notes/alert-close-cycle-design-best-practices"
    }
-  ]
+  ],
+  "topicFile": "sp5-framework/concepts/proactive-operations",
+  "topic": "any"
  },
  {
   "n": 3,
@@ -99,7 +103,9 @@
     "title": "Proactive Operations",
     "href": "/read/part-2/proactive-operations#proactive-operations"
    }
-  ]
+  ],
+  "topicFile": "sp5-framework/outputs/alerts-and-insights",
+  "topic": "any"
  },
  {
   "n": 4,
@@ -128,7 +134,9 @@
     "title": "Role-based Contents",
     "href": "/read/part-2/role-based-contents#role-based-contents"
    }
-  ]
+  ],
+  "topicFile": "sp5-framework/outputs/dashboard-design",
+  "topic": "any"
  },
  {
   "n": 5,
@@ -155,7 +163,9 @@
     "title": "Performance | Capacity",
     "href": "/read/part-1/performance--capacity#performance--capacity"
    }
-  ]
+  ],
+  "topicFile": "sp5-framework/observability/triple-see-method",
+  "topic": "any"
  },
  {
   "n": 6,
@@ -190,7 +200,9 @@
     "title": "The World of Metrics",
     "href": "/read/part-3/the-world-of-metrics#the-world-of-metrics"
    }
-  ]
+  ],
+  "topicFile": "sp5-framework/concepts/performance-vs-capacity",
+  "topic": "any"
  },
  {
   "n": 7,
@@ -221,7 +233,9 @@
     "title": "SP5 Framework: Process",
     "href": "/read/part-1/sp5-framework-process#sp5-framework-process"
    }
-  ]
+  ],
+  "topicFile": "sp5-framework/concepts/purpose-driven-architecture",
+  "topic": "any"
  },
  {
   "n": 8,
@@ -251,7 +265,9 @@
     "title": "Rise of The Private Cloud Architect",
     "href": "/read/part-4/epilogue#rise-of-the-private-cloud-architect"
    }
-  ]
+  ],
+  "topicFile": "sp5-framework/concepts/purpose-driven-architecture",
+  "topic": "any"
  },
  {
   "n": 9,
@@ -280,7 +296,9 @@
     "title": "Overview",
     "href": "/read/part-1/your-private-cloud#overview"
    }
-  ]
+  ],
+  "topicFile": "sp5-framework/concepts/overview",
+  "topic": "any"
  },
  {
   "n": 10,
@@ -309,7 +327,9 @@
     "title": "What does “good” look like?",
     "href": "/read/exec-summary/what-does-good-look-like#what-does-good-look-like"
    }
-  ]
+  ],
+  "topicFile": "sp5-framework/concepts/iaas-business",
+  "topic": "any"
  },
  {
   "n": 11,
@@ -340,7 +360,9 @@
     "title": "Service Level Agreements",
     "href": "/read/exec-summary/service-level-agreements#service-level-agreements"
    }
-  ]
+  ],
+  "topicFile": "sp5-framework/concepts/sla-metrics",
+  "topic": "any"
  },
  {
   "n": 12,
@@ -369,7 +391,9 @@
     "title": "Class of Service",
     "href": "/read/part-1/service-level-agreement#class-of-service"
    }
-  ]
+  ],
+  "topicFile": "sp5-framework/concepts/iaas-business",
+  "topic": "any"
  },
  {
   "n": 13,
@@ -401,7 +425,9 @@
     "title": "Service Level Agreement",
     "href": "/read/part-1/service-level-agreement#service-level-agreement"
    }
-  ]
+  ],
+  "topicFile": "sp5-framework/concepts/sla-metrics",
+  "topic": "any"
  },
  {
   "n": 14,
@@ -430,7 +456,9 @@
     "title": "Key Performance Indicator",
     "href": "/read/part-1/performance-management#key-performance-indicator"
    }
-  ]
+  ],
+  "topicFile": "sp5-framework/concepts/class-of-service",
+  "topic": "any"
  },
  {
   "n": 15,
@@ -464,7 +492,9 @@
     "title": "Architecture",
     "href": "/read/part-3/cpu#architecture"
    }
-  ]
+  ],
+  "topicFile": "sp5-framework/concepts/performance-vs-capacity",
+  "topic": "any"
  },
  {
   "n": 16,
@@ -500,7 +530,9 @@
     "title": "Hypervisor Memory Management & SLAT Mechanics",
     "href": "/read/notes/hypervisor-memory-management-manual"
    }
-  ]
+  ],
+  "topicFile": "vsphere/technology/memory/concepts/ballooning",
+  "topic": "vsphere/technology/memory"
  },
  {
   "n": 17,
@@ -534,7 +566,9 @@
     "title": "VM CPU Sizing Best Practices",
     "href": "/read/notes/vm-cpu-sizing-best-practices"
    }
-  ]
+  ],
+  "topicFile": "sp5-framework/capacity/rightsizing",
+  "topic": "any"
  },
  {
   "n": 18,
@@ -566,7 +600,9 @@
     "title": "Capacity Management",
     "href": "/read/part-1/capacity-management#capacity-management"
    }
-  ]
+  ],
+  "topicFile": "sp5-framework/outputs/dashboard-colour",
+  "topic": "any"
  },
  {
   "n": 19,
@@ -596,7 +632,9 @@
     "title": "Metrics Nuances",
     "href": "/read/part-3/the-world-of-metrics#metrics-nuances"
    }
-  ]
+  ],
+  "topicFile": "vsphere/architecture/vm-vs-guest-os",
+  "topic": "any"
  },
  {
   "n": 20,
@@ -631,6 +669,8 @@
     "title": "SP5 Framework: People",
     "href": "/read/part-1/sp5-framework-people#sp5-framework-people"
    }
-  ]
+  ],
+  "topicFile": "sp5-framework/concepts/why-a-new-framework",
+  "topic": "any"
  }
 ]

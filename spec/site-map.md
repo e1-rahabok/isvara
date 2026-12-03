@@ -57,7 +57,7 @@ The one list of every page of isvara.io: its address, who it is for, which miles
 | `/practice/quiz` | A quiz round on a path or crossing. For: Reader. | parallel only, M6 | R-PRACTICE-002 |
 | `/practice/mastery` | The mastery map. For: Reader. | parallel only, M6 | R-PRACTICE-004 |
 | `/practice/daily` | The daily question. For: Reader. | parallel only, M6 | R-PRACTICE-006 |
-| `/practice/week` | The quiz of the week. For: Reader. | planned, M6 | R-PRACTICE-008 |
+| `/practice/week` | The quiz of the week. For: Reader. | parallel only, M6 | R-PRACTICE-008 |
 | `/week/<week>` | The quote of the week and its detail. For: Reader. | parallel only, M6 | R-SITE-012 |
 | `/leaders` | For leaders: the author's SP5 corrections on one page. For: Leader. | planned, M7 | R-SITE-014 |
 | `/whats-new` | What's New: one entry a week. For: Reader. | parallel only, M7 | R-SITE-003 |

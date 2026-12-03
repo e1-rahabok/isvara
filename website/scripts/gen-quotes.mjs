@@ -158,6 +158,8 @@ for (let i = 0; i < sections.length; i += 2) {
     paragraphs: paragraphsAround(bookId, line, sec.start, sec.end),
     figure: figureIn(bookId, line, sec.start, sec.end),
     links,
+    topicFile: field('Topic file').replace(/\s*\(.*$/, ''),
+    topic: field('Topic'),
   })
 }
 if (weeks.length !== 20) problems.push(`Expected 20 weeks, found ${weeks.length}`)
