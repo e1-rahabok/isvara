@@ -546,7 +546,56 @@
       "id": "pillars",
       "boxes": [
         {
-          "box": "Share",
+          "box": "Contention",
+          "sections": [
+            {
+              "book": "part-1",
+              "page": "performance-management",
+              "heading": "Performance Management"
+            }
+          ]
+        },
+        {
+          "box": "Performance",
+          "sections": [
+            {
+              "book": "part-1",
+              "page": "sp5-framework-pillars",
+              "heading": "Performance",
+              "under": [
+                "SP5 Framework: Pillars"
+              ]
+            }
+          ]
+        },
+        {
+          "box": "Availability",
+          "sections": [
+            {
+              "book": "part-1",
+              "page": "sp5-framework-pillars",
+              "heading": "Availability",
+              "under": [
+                "SP5 Framework: Pillars"
+              ]
+            }
+          ]
+        },
+        {
+          "box": "Compliance",
+          "sections": [
+            {
+              "book": "part-1",
+              "page": "sp5-framework-pillars",
+              "heading": "Compliance and Security",
+              "under": [
+                "SP5 Framework: Pillars"
+              ]
+            }
+          ]
+        },
+        {
+          "box": "Utilization",
           "sections": [
             {
               "book": "part-1",
@@ -572,113 +621,12 @@
           ]
         },
         {
-          "box": "Commitment",
-          "sections": [
-            {
-              "book": "part-1",
-              "page": "capacity-management",
-              "heading": "Capacity Model",
-              "under": [
-                "Capacity Management"
-              ]
-            }
-          ]
-        },
-        {
-          "box": "Utilization",
-          "sections": [
-            {
-              "book": "part-1",
-              "page": "capacity-management",
-              "heading": "Capacity Model",
-              "under": [
-                "Capacity Management"
-              ]
-            }
-          ]
-        },
-        {
-          "box": "Allocation",
-          "sections": [
-            {
-              "book": "part-1",
-              "page": "capacity-management",
-              "heading": "Capacity Model",
-              "under": [
-                "Capacity Management"
-              ]
-            }
-          ]
-        },
-        {
-          "box": "Contention",
-          "sections": [
-            {
-              "book": "part-1",
-              "page": "performance-management",
-              "heading": "Performance Management"
-            }
-          ]
-        },
-        {
-          "box": "Availability",
-          "sections": [
-            {
-              "book": "part-1",
-              "page": "sp5-framework-pillars",
-              "heading": "Availability",
-              "under": [
-                "SP5 Framework: Pillars"
-              ]
-            }
-          ]
-        },
-        {
-          "box": "Performance",
-          "sections": [
-            {
-              "book": "part-1",
-              "page": "sp5-framework-pillars",
-              "heading": "Performance",
-              "under": [
-                "SP5 Framework: Pillars"
-              ]
-            }
-          ]
-        },
-        {
           "box": "Capacity",
           "sections": [
             {
               "book": "part-1",
               "page": "sp5-framework-pillars",
               "heading": "Capacity",
-              "under": [
-                "SP5 Framework: Pillars"
-              ]
-            }
-          ]
-        },
-        {
-          "box": "Security",
-          "sections": [
-            {
-              "book": "part-1",
-              "page": "sp5-framework-pillars",
-              "heading": "Compliance and Security",
-              "under": [
-                "SP5 Framework: Pillars"
-              ]
-            }
-          ]
-        },
-        {
-          "box": "Value",
-          "sections": [
-            {
-              "book": "part-1",
-              "page": "sp5-framework-pillars",
-              "heading": "Cost and Price",
               "under": [
                 "SP5 Framework: Pillars"
               ]
@@ -699,6 +647,32 @@
           ]
         },
         {
+          "box": "Allocation",
+          "sections": [
+            {
+              "book": "part-1",
+              "page": "capacity-management",
+              "heading": "Capacity Model",
+              "under": [
+                "Capacity Management"
+              ]
+            }
+          ]
+        },
+        {
+          "box": "Commitment",
+          "sections": [
+            {
+              "book": "part-1",
+              "page": "capacity-management",
+              "heading": "Capacity Model",
+              "under": [
+                "Capacity Management"
+              ]
+            }
+          ]
+        },
+        {
           "box": "Price",
           "sections": [
             {
@@ -707,19 +681,6 @@
               "heading": "Price",
               "under": [
                 "Value Management"
-              ]
-            }
-          ]
-        },
-        {
-          "box": "Inventory",
-          "sections": [
-            {
-              "book": "part-1",
-              "page": "sp5-framework-pillars",
-              "heading": "Non-Pillars",
-              "under": [
-                "SP5 Framework: Pillars"
               ]
             }
           ]
@@ -738,12 +699,77 @@
           ]
         },
         {
+          "box": "Security",
+          "sections": [
+            {
+              "book": "part-1",
+              "page": "sp5-framework-pillars",
+              "heading": "Compliance and Security",
+              "under": [
+                "SP5 Framework: Pillars"
+              ]
+            }
+          ]
+        },
+        {
+          "box": "Inventory",
+          "sections": [
+            {
+              "book": "part-1",
+              "page": "sp5-framework-pillars",
+              "heading": "Non-Pillars",
+              "under": [
+                "SP5 Framework: Pillars"
+              ]
+            }
+          ]
+        },
+        {
           "box": "Sustainability",
           "sections": [
             {
               "book": "part-1",
               "page": "sp5-framework-pillars",
               "heading": "Non-Pillars",
+              "under": [
+                "SP5 Framework: Pillars"
+              ]
+            }
+          ]
+        },
+        {
+          "box": "Buffer",
+          "sections": [
+            {
+              "book": "part-1",
+              "page": "capacity-management",
+              "heading": "Capacity Model",
+              "under": [
+                "Capacity Management"
+              ]
+            }
+          ]
+        },
+        {
+          "box": "Share",
+          "sections": [
+            {
+              "book": "part-1",
+              "page": "capacity-management",
+              "heading": "Capacity Model",
+              "under": [
+                "Capacity Management"
+              ]
+            }
+          ]
+        },
+        {
+          "box": "Value",
+          "sections": [
+            {
+              "book": "part-1",
+              "page": "sp5-framework-pillars",
+              "heading": "Cost and Price",
               "under": [
                 "SP5 Framework: Pillars"
               ]

@@ -12,7 +12,7 @@ const expect = (ok, what) => { if (!ok) problems.push(what) }
 const SIX = ['sp5', 'proactive', 'cadence', 'alert-flow', 'pillars', 'consumer-provider']
 // The drawings rebuilt from their originals so far: each has tests/diagram-originals/<id>.json (R-DIAGRAM-005). The list grows as each is ported.
 const PORTED = ['cadence']
-const PORTED_SVG = ['sp5', 'alert-flow', 'proactive', 'consumer-provider']   // drawings ported as SVG at the original's positions (R-DIAGRAM-005)
+const PORTED_SVG = ['sp5', 'alert-flow', 'proactive', 'consumer-provider', 'pillars']   // drawings ported as SVG at the original's positions (R-DIAGRAM-005)
 const HTML = ['cadence']   // drawings whose original is a page in HTML, ported as HTML (R-DIAGRAM-005)
 
 // T-DIAGRAM-004a and T-DIAGRAM-004c on a fixture map: a draft is not indexed, a reviewed diagram is; isvara.io shows no draft.
@@ -42,7 +42,7 @@ const HTML = ['cadence']   // drawings whose original is a page in HTML, ported 
   const part = drawDiagram(d, fewer)
   expect(!part.includes('data-box="Strategy"') && part.includes('data-box="Policy"'), '002b: a box with no section is drawn, or a box with one is not')
   expect(!/data-link="Strategy\|/.test(part), '002b: an arrow of a box that is not drawn is drawn')
-  expect(DIAGRAMS.every((x) => x.nodes.every((n) => n.label.length && n.text.length > 20)), '001b: a box has no label or no text of its own')
+  expect(DIAGRAMS.every((x) => x.nodes.every((n) => n.label.length && (n.text.length > 20 || (x.id === 'pillars' && n.text === '')))), '001b: a box has no label or no text of its own (the pillars drawing keeps no text for a box whose tooltip the file lacks, R-DIAGRAM-005)')
   expect(SIX.every((id) => ids().includes(id)) && ids().length === 6, `003b: the diagrams are ${ids()}, wanted the six`)
   expect(!ids().some((id) => /finding-flow|alert-decision/.test(id)), '003c: a second drawing of the finding flow or the alert decision flow exists')
 }
@@ -102,8 +102,21 @@ if (base) {
       for (const w of ['10 minutes', '2 hours', '0.5 day']) expect(!cad.includes(w), `003a: the cadence drawing keeps "${w}", which Agent E2 corrects`)
       const boxNames = (html) => [...html.matchAll(/data-box="([^"]+)"/g)].map((m) => m[1])
       const pb = boxNames(pages.pillars.html), sb = boxNames(pages.sp5.html)
-      expect(pb.includes('Security') && pb.includes('Value') && sb.includes('Security') && sb.includes('Value'), '003a: the pillar boxes are not titled Security and Value')
-      expect(![...pb, ...sb].some((n) => /Compliance|Cost \+ Price/.test(n)), '003a: a pillar box is titled Compliance or Cost + Price')
+      expect(sb.includes('Security') && sb.includes('Value'), '003a: the SP5 pillar boxes are not titled Security and Value')
+      expect(![...pb, ...sb].some((n) => /Cost \+ Price/.test(n)), '003a: a box is titled Cost + Price')
+      {
+        // T-DIAGRAM-005d: the pillars drawing has the 18 boxes of the author's file, Share and Buffer apart, 7 grey and 11 yellow, with the file's tooltips.
+        const po = JSON.parse(readFileSync(new URL('./diagram-originals/pillars.json', import.meta.url), 'utf8'))
+        const want = po.elements.map((e) => e.label)
+        expect(want.length === 18 && po.elements.filter((e) => e.group === 'grey').length === 7 && po.elements.filter((e) => e.group === 'yellow').length === 11, '005d: pillars.json does not list 18 boxes, 7 grey and 11 yellow')
+        for (const n of want) expect(pb.includes(n), `005d: the pillars drawing lacks the box "${n}"`)
+        expect(new Set(pb).size === 18 && pb.every((n) => want.includes(n)), `005d: the pillars drawing has ${new Set(pb).size} boxes, wanted exactly the 18 of the file`)
+        const pt = text(pages.pillars.html)
+        for (const e of po.elements) if (e.tip) expect(pt.includes(e.tip.slice(0, 40)), `005d: the short text of "${e.label}" is missing`)
+        const arrows = (pages.pillars.html.match(/<g data-link="/g) ?? []).length
+        expect(arrows === 32, `005d: the pillars drawing has ${arrows} arrows, wanted 32`)
+        expect((pages.pillars.html.match(/data-tip="/g) ?? []).length === 13, '005d: 13 arrows have a tooltip in the file')
+      }
       expect(/Compliance/.test(text(pages.sp5.html)), '003a: Compliance is not in the description of Security')
       expect((await get('/infographics/finding-flow')).status === 404 && (await get('/infographics/alert-decision-flow')).status === 404, '003c: a second drawing of the finding flow or the alert decision flow exists')
 
@@ -182,9 +195,11 @@ if (base) {
               const lum = ([r, g, b]) => { const f = (v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4 }; return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b) }
               let min = 1e9, worst = 21
               for (const t of svg.querySelectorAll('a text')) {
-                const size = parseFloat(t.getAttribute('font-size')) * scale
+                const size = parseFloat(t.getAttribute('font-size') ?? getComputedStyle(t).fontSize) * scale
                 min = Math.min(min, size)
-                const bg = rgb(getComputedStyle(t.parentElement.querySelector('rect')).fill)
+                const box = t.closest('g')?.parentElement?.querySelector('rect') ?? t.parentElement.querySelector('rect')
+                if (!box) continue
+                const bg = rgb(getComputedStyle(box).fill)
                 const fg = rgb(getComputedStyle(t).fill)
                 const [a, b] = [lum(bg), lum(fg)].sort((x, y) => y - x)
                 worst = Math.min(worst, (a + 0.05) / (b + 0.05))
