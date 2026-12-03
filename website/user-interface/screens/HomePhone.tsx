@@ -11,9 +11,12 @@ const box: React.CSSProperties = { marginTop: '14px', padding: '18px 18px 20px',
 const label: React.CSSProperties = { fontFamily: MONO, fontSize: '12px', letterSpacing: '.08em', textTransform: 'uppercase', color: 'var(--accent)' };
 const btn: React.CSSProperties = { padding: '11px 18px', border: '1px solid rgba(var(--line-rgb),.25)', borderRadius: '9px', background: 'none', color: 'inherit', fontSize: '15px', cursor: 'pointer' };
 
+// Draft pages stay unlinked from the home page (T-CONTENT-014b).
+const DRAFT_PAGES = ['/infographics/io-path'];
+
 export function HomePhone({ entries }: { entries: Entry[] }) {
   const [copied, setCopied] = useState(false);
-  const recent = newestSince('0000-01-01', 3, entries);
+  const recent = newestSince('0000-01-01', 12, entries).filter((r) => !DRAFT_PAGES.includes(r.href)).slice(0, 3);
   const address = () => `${window.location.origin}/`;
   const copy = () => { try { navigator.clipboard.writeText(address()); setCopied(true); } catch { /* clipboard blocked */ } };
   const share = () => { try { if (navigator.share) navigator.share({ title: 'Isvara', url: address() }); else copy(); } catch { /* sharing cancelled */ } };
