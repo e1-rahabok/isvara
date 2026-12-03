@@ -70,4 +70,10 @@ How the list was made: from the answers E1 gave Agent E2 (questions recorded in 
 - Find in Word: `Compliance Management`
 
 
+### 12. Part 2, Live NOC Screens table, time to analyze
+
+- Word book: the table column headed "Live NOC Screens" (the Book's own words) says "Time spent to analyze: 10 seconds".
+- Agent E2: the review time of the live screen on the network operations center wall is about 5 seconds (E1's ruling of 2026-12-03; Agent E2's proactive-operations file, lines 48 and 61). The cadence drawing on isvara.io keeps 5 seconds. The Book's table is not edited here: E1 corrects the Word book in the final upload.
+- Find in Word: `Time spent to analyze: 10 seconds`
+
 Not yet compared: the Part 1 capacity "10 equal chunks" passage (the string no longer appears in the new Word file), and the remaining entries of Agent E2's resolved questions. Say which parts matter first and I will compare them.
