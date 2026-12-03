@@ -15,7 +15,7 @@ Answer:
 
 ### Q-ISVARA-19 What text belongs to the boxes of the pillars drawing that lack a tooltip or repeat another's?
 
-What it is: your drawing file Ops Management.drawio (agent-e2, project/sources) gives each box a tooltip, which the parallel site shows as the box's short text. Three tooltips repeat the text of another box, which looks like a copy that was not changed, and three boxes (Reservation, Configuration, Share) and 19 of the 32 arrows have no tooltip. Why it is asked: a box that says something about another box would mislead the reader at the door of the Book.
+What it is: your drawing file Ops Management.drawio (agent-e2, project/sources) gives most boxes a tooltip, which the parallel site shows as the box's short text. Three tooltips repeat the text of another box, which looks like a copy that was not changed, and three boxes (Reservation, Configuration, Share) and 19 of the 32 arrows have no tooltip. Why it is asked: a box that says something about another box would mislead the reader at the door of the Book.
 
 - Sustainability says "A subset of Configuration impacts Security.", the text of Security.
 - Value says "Price can move independently of cost. It has concept such as discount and progressive pricing. Use Price to discourage large unused VM.", the text of Price.
