@@ -1,5 +1,6 @@
 import weeks from '@/book/quote-weeks.json';
-import { currentWeek, entryOfAddress } from './quoteWeek.mjs';
+import leaders from '@/book/leaders.json';
+import { acceptedStrike, currentWeek, entryOfAddress } from './quoteWeek.mjs';
 
 // The 20 quotes of the schedule, read from the Book by scripts/gen-quotes.mjs (R-SITE-012, R-SITE-013).
 export type Quote = {
@@ -15,7 +16,8 @@ export type Quote = {
   figure: { src: string; alt: string } | null;
   links: { title: string; href: string }[];
 };
-export const QUOTES = weeks as Quote[];
+// A struck line is Claude's wording of the mistake: it shows only once the author has accepted it in leaders.json (R-SITE-012, T-SITE-012c).
+export const QUOTES = (weeks as Quote[]).map((q) => ({ ...q, strike: acceptedStrike(q.strike, leaders) }));
 
 /** The quote that shows at an instant, with its week's address. */
 export function quoteNow(now: Date = new Date()) {

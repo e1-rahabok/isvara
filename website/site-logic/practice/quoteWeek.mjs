@@ -57,3 +57,9 @@ export function entryOfAddress(id, count, weekOne = WEEK_ONE_MONDAY) {
   if (since < 0) return null
   return { index: since % count, id: weekId(monday), monday: isoOfDay(monday) }
 }
+
+/** The struck line of a quote, only when the author has accepted it: a row of leaders.json with the same struck line and accepted true (R-SITE-012, T-SITE-012c). */
+export function acceptedStrike(strike, rows) {
+  if (!strike) return null
+  return rows.some((r) => r.strike === strike && r.accepted === true) ? strike : null
+}
