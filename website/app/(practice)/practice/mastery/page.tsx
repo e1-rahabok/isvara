@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { Mastery } from '@/user-interface/practice/Mastery';
-import { buildPool, readData } from '@/site-logic/practice/quizPool.mjs';
+import { buildPool } from '@/site-logic/practice/quizPool.mjs';
 import { publishable } from '@/site-logic/practice/quizData.mjs';
 import { OG_IMAGE } from '@/site-logic/common/seo';
 
@@ -16,6 +16,6 @@ export const metadata: Metadata = {
 };
 
 export default function Page() {
-  const pool = publishable(buildPool(), readData()).map((q: { id: string; topic: string; lens: string | null }) => ({ id: q.id, topic: q.topic, lens: q.lens }));
+  const pool = publishable(buildPool()).map((q: { id: string; topic: string; lens: string | null }) => ({ id: q.id, topic: q.topic, lens: q.lens }));
   return <Mastery pool={pool} />;
 }

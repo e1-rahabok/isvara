@@ -3,7 +3,7 @@
 import { chromium } from 'playwright-core'
 import { readExport, field } from '../scripts/lib/export-reader.mjs'
 import { parseQuestion, quizSelection } from '../site-logic/practice/questions.mjs'
-import { buildPool, readData } from '../site-logic/practice/quizPool.mjs'
+import { buildPool } from '../site-logic/practice/quizPool.mjs'
 import { publishable } from '../site-logic/practice/quizData.mjs'
 
 const base = process.env.BASE_URL
@@ -55,7 +55,7 @@ expect((await page.textContent('.desktop-only main')).includes('stay in this bro
 await page.click('[data-testid=start]')
 await waitFor(1)
 const total = +(/of (\d+)/.exec(await page.textContent('[data-testid=progress]'))[1])
-const cpuCount = publishable(buildPool(), readData()).filter((x) => x.topic === 'vsphere/technology/cpu').length
+const cpuCount = publishable(buildPool()).filter((x) => x.topic === 'vsphere/technology/cpu').length
 expect(total === Math.min(10, cpuCount), `002: a round has 10 questions, or all of the topic's when it holds fewer (got ${total}, the topic holds ${cpuCount})`)
 
 // T-PRACTICE-010a: tick a wrong set on question 1; the correct options and the reasons show; the answer is locked and counts wrong
@@ -132,7 +132,7 @@ expect(!(await page.$('[data-testid=desktop-invitation]:not([hidden])')) || !(aw
 // T-PRACTICE-002b (chooser): the topics show with their question counts; a topic under 3 questions offers no round; the counts are the pool's own
 {
   const per = {}
-  for (const q of publishable(buildPool(), readData())) per[q.topic] = (per[q.topic] ?? 0) + 1
+  for (const q of publishable(buildPool())) per[q.topic] = (per[q.topic] ?? 0) + 1
   await page.evaluate(() => localStorage.clear()); await page.reload({ waitUntil: 'networkidle' })
   for (const [t, n] of Object.entries(per)) {
     const box = await page.$(`[data-testid="topic-${t}"]`)
@@ -147,7 +147,7 @@ expect(!(await page.$('[data-testid=desktop-invitation]:not([hidden])')) || !(aw
 {
   const cpu = '[data-testid="topic-vsphere/technology/cpu"]'
   // the CPU round holds up to 10 published CPU questions; the how-it-works ones are answered right, the others wrong
-  const published = publishable(buildPool(), readData()).filter((x) => x.topic === 'vsphere/technology/cpu')
+  const published = publishable(buildPool()).filter((x) => x.topic === 'vsphere/technology/cpu')
   const lensOfId = new Map(published.map((x) => [x.id, x.lens]))
   const want = {}
   await page.goto(base + '/practice/quiz', { waitUntil: 'networkidle' })

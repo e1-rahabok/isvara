@@ -36,12 +36,11 @@ export function checkFingerprints(pool, known, data) {
       if (kept[k.id] !== known.get(k.id)) problems.push(`${q.id}: the file ${k.id} changed since the question was checked`)
     }
   }
-  for (const id of data.left_out ?? []) if (!pool.some((q) => q.id === id)) problems.push(`${id}: on the left-out list but not in the pool`)
   return { problems }
 }
 
-/** The pool without the questions on the left-out list (R-PRACTICE-012): the ones QA found to need a value worked out and Agent E2 has been asked to correct. */
-export const publishable = (pool, data) => pool.filter((q) => !(data.left_out ?? []).includes(q.id))
+/** The published pool (R-PRACTICE-012): every question of the pool. No model, reading or hand-written list keeps a question out for arithmetic in release 1.0. */
+export const publishable = (pool) => pool
 
 /** R-PRACTICE-002c and R-PRACTICE-004c: the number of questions per topic, per lens, and per topic-and-lens cell; the topics the name table lacks; the topics with no round. */
 export function counts(pool) {
@@ -59,14 +58,24 @@ export function counts(pool) {
   }
 }
 
-/** How many export questions are left out of the pool, and why (R-PRACTICE-009b). `all`: every export question; `selected`: ids of the pool before the judge. */
-export function leftOut(all, selected) {
+/**
+ * R-PRACTICE-012: the generated left-out list, output only and never read back: every export question the free rules of R-PRACTICE-009 keep out of the pool, with its reason.
+ * `all`: every export question; `selected`: ids of the pool.
+ */
+export function leftOutList(all, selected) {
   const inPool = new Set(selected)
+  return all.filter((e) => !inPool.has(e.id)).map((e) => ({
+    id: e.id,
+    reason: e.cites_no_file ? 'cites no knowledge file' : e.attachments > 0 ? 'has an attachment' : 'is not short',
+  })).sort((a, b) => a.id.localeCompare(b.id))
+}
+
+/** How many export questions are left out of the pool, and why (R-PRACTICE-009b). */
+export function leftOut(all, selected) {
   const out = { notShort: 0, citesNoFile: 0, attachment: 0 }
-  for (const e of all) {
-    if (inPool.has(e.id)) continue
-    if (e.cites_no_file) out.citesNoFile++
-    else if (e.attachments > 0) out.attachment++
+  for (const e of leftOutList(all, selected)) {
+    if (e.reason === 'cites no knowledge file') out.citesNoFile++
+    else if (e.reason === 'has an attachment') out.attachment++
     else out.notShort++
   }
   return out

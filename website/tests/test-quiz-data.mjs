@@ -1,6 +1,6 @@
 // The quiz data check on fixtures (T-PRACTICE-003a, 009a, 002c, 004c, 009b): npm run test:quiz-data
 import assert from 'node:assert/strict'
-import { checkAgainstExport, checkFingerprints, publishable, counts, leftOut } from '../site-logic/practice/quizData.mjs'
+import { checkAgainstExport, checkFingerprints, publishable, counts, leftOut, leftOutList } from '../site-logic/practice/quizData.mjs'
 
 const exp = (id, over = {}) => ({ id, text: `text of ${id}`, attachments: 0, cites_no_file: false, scenario_words: 40, longest_option_words: 12, ...over })
 const exported = new Map([exp('a'), exp('att', { attachments: 1 }), exp('long', { scenario_words: 140 }), exp('nofile', { cites_no_file: true })].map((e) => [e.id, e]))
@@ -19,17 +19,22 @@ assert.deepEqual(checkAgainstExport([{ id: 'w', text: 'written', fresh: { date: 
 // T-PRACTICE-003a: a changed fingerprint fails and names the question; a missing file fails; a question with no fingerprints recorded fails; unchanged files pass
 const q = (id, ...files) => ({ id, text: `body ${id}`, topic: 't', lens: null, knowledge: files.map((f) => ({ id: f })) })
 const known = new Map([['f1', 'x1'], ['f2', 'x2']])
-const data = { fingerprints: { q1: { f1: 'x1' }, q2: { f2: 'x2' } }, left_out: ['q2'] }
+const data = { fingerprints: { q1: { f1: 'x1' }, q2: { f2: 'x2' } } }
 assert.deepEqual(checkFingerprints([q('q1', 'f1'), q('q2', 'f2')], known, data).problems, [])
 assert.match(checkFingerprints([q('q1', 'f1')], new Map([['f1', 'changed']]), data).problems[0], /^q1: the file f1 changed/)
 assert.match(checkFingerprints([q('q1', 'f1')], new Map(), data).problems[0], /^q1: the file f1 no longer exists/)
 assert.match(checkFingerprints([q('q9', 'f1')], known, data).problems[0], /^q9: no fingerprints recorded/)
 
-assert.match(checkFingerprints([q('q1', 'f1')], known, { fingerprints: data.fingerprints, left_out: ['nope'] }).problems[0], /^nope: on the left-out list but not in the pool/)
 
-// T-PRACTICE-012b: a question on the left-out list is absent from the pool; no model and no verdict file take part
-assert.deepEqual(publishable([q('q1', 'f1'), q('q2', 'f2')], data).map((x) => x.id), ['q1'])
-assert.deepEqual(publishable([q('q1', 'f1')], { fingerprints: {} }).map((x) => x.id), ['q1'])
+// T-PRACTICE-012a and 012b: every question of the pool is published; the generated left-out list holds exactly what the free rules exclude, each with its reason
+assert.deepEqual(publishable([q('q1', 'f1'), q('q2', 'f2')]).map((x) => x.id), ['q1', 'q2'])
+{
+  const all = [exp('a'), exp('att', { attachments: 1 }), exp('long', { scenario_words: 140 }), exp('nofile', { cites_no_file: true })]
+  assert.deepEqual(leftOutList(all, ['a']), [
+    { id: 'att', reason: 'has an attachment' }, { id: 'long', reason: 'is not short' }, { id: 'nofile', reason: 'cites no knowledge file' },
+  ])
+  assert.deepEqual(leftOutList(all, ['a']), leftOutList(all, ['a'])) // the same input gives the same list
+}
 
 // T-PRACTICE-002c and 004c: counts per topic, lens and cell; a topic below 3 has no round; the topics the name table lacks
 {
