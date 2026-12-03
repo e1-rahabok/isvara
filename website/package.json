@@ -106,6 +106,7 @@
     "check:citations": "node tests/check-citations.mjs",
     "test:weekly-entry-draft": "node tests/test-weekly-entry-draft.mjs",
     "check:seo": "node tests/check-seo.mjs",
+    "check:page-taglines": "node tests/check-page-taglines.mjs",
     "check:security-txt": "node tests/check-security-txt.mjs",
     "test:page-frame": "node tests/test-page-frame.mjs",
     "test:search": "node tests/test-search.mjs",

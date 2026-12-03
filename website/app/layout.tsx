@@ -40,10 +40,10 @@ const MEDIA_BASE = process.env.NEXT_PUBLIC_BOOK_MEDIA_BASE ?? '';
 // Kept to 25-160 characters: search engines truncate longer meta descriptions and flag them
 // (Bing Webmaster "Meta Description too long"). Same bound applies to every page description.
 const SITE_DESC =
-  'A grounded reading site and co-pilot for running a private cloud on VMware Cloud Foundation and vSphere: read the guide, ask, score your operations.';
+  'A Book on running a private cloud on VMware Cloud Foundation and vSphere, with an assistant that answers from it and tools that score your operations.';
 // The site tagline: the page <title> default and the og:title (which X also uses) shown alongside
 // the opengraph-image social card (app/opengraph-image.png).
-const TAGLINE = 'Isvara: your agentic assistant for private cloud management';
+const TAGLINE = 'Isvara: a field guide and assistant for running a private cloud';
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),

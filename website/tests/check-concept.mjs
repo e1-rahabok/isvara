@@ -12,7 +12,8 @@ const problems = []
 const expect = (ok, name) => { if (!ok) problems.push(name) }
 
 // Fixtures: an overview that is whole passes; one without a part fails and names it.
-const section = (name) => `### ${name}\n\n- Does: x\n- Sends: y\n- Reads: z\n`
+const OTHER = { 'Agent E2': 'PCM', 'The VCF vCommunity Adapter': 'Agent E2', 'Private Cloud Manager (PCM)': 'Agent E2', 'isvara.io': 'Agent E2', 'The Private Cloud Workspace': 'Agent E2' }
+const section = (name) => `### ${name}\n\nIt does one thing here. It sends values to ${OTHER[name]}. It reads numbers from the lab.\n`
 const whole = ['Agent E2', 'The VCF vCommunity Adapter', 'Private Cloud Manager (PCM)', 'isvara.io', 'The Private Cloud Workspace'].map(section).join('\n')
   + '\n![A drawing](../images/parts.svg)\n\n<details>\n<summary>Text of the diagram</summary>\n\nx\n\n</details>\n'
 const svgs = { 'parts.svg': '<svg/>' }
@@ -20,7 +21,10 @@ expect(checkOverview(whole, svgs).length === 0, 'fixture: a whole overview passe
 const noPcm = whole.replaceAll('Private Cloud Manager (PCM)', 'Something else').replaceAll('PCM', 'x')
 const lacking = checkOverview(noPcm, svgs)
 expect(lacking.some((p) => /PCM/.test(p)), 'fixture: an overview without the PCM fails and names it')
-expect(checkOverview(whole.replace('- Sends: y', '- x'), svgs).some((p) => /Sends:/.test(p)), 'fixture: a part without what it sends fails')
+expect(checkOverview(whole.replace('It sends values to', 'It gives values to'), svgs).some((p) => /"sends"/.test(p)), 'fixture: a part without the word sends fails')
+expect(checkOverview(whole.replace(' It reads numbers from the lab.', '\n- It reads numbers.'), svgs).some((p) => /list item/.test(p)), 'fixture: a part with a list item fails')
+expect(checkOverview(whole.replace('It sends values to PCM.', 'It sends values.'), svgs).some((p) => /no other part/.test(p)), 'fixture: a part that names no other part fails')
+expect(checkOverview(whole.replace('It does one thing here. ', ''), svgs).some((p) => /fewer than three/.test(p)), 'fixture: a part with two sentences fails')
 expect(checkOverview(whole, {}).some((p) => /not in the pin/.test(p)), 'fixture: a drawing that is not in the pin fails')
 expect(checkOverview(whole.replace(/<details>[\s\S]*<\/details>/, ''), svgs).some((p) => /no text under it/.test(p)), 'fixture: a drawing without its text fails')
 expect(checkConcept({ pin: { a: '1' }, site: { a: '2' } }).length === 1, 'fixture: a copy that differs fails')

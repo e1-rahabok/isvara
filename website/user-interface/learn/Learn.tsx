@@ -33,7 +33,7 @@ export function Learn({ m }: { m: LearnModel }) {
     <main style={wrap}>
       <Trail items={[{ name: 'The Book' }]} />
       <div style={{ ...kicker, marginTop: '28px' }}>Read</div>
-      <h1 style={h1}>The Book, in its order, or from three starts.</h1>
+      <h1 style={h1}>The Book, by order or by starting point</h1>
       <p style={{ margin: '14px 0 0', maxWidth: '64ch', fontSize: '17px', lineHeight: '1.55', color: 'var(--ink3)' }}>
         The Book is read in its order, with the SP5 Framework, the IT business strategy supported by five components: Policy, Pillars, Process, People, Platform first. The technical part is entered from an object, a technology or an operation, and each start branches into the other two. Every route opens the same pages of the Book.
       </p>

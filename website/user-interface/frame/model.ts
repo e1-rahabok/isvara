@@ -130,14 +130,14 @@ export const readTime = (words: number) => {
 // ---- Tools -------------------------------------------------------------------------------------
 type ToolRow = [n: string, kicker: string, name: string, desc: string, cta: string, slug: string];
 export const TOOL_GROUPS: { name: string; short: string; color: string; tools: ToolRow[] }[] = [
-  { name: 'Measure & operate', short: 'Put a name on the metric, then run by the right screen.', color: 'var(--accent)', tools: [
+  { name: 'Metrics and dashboards', short: 'Build the super metric, then the dashboards, alerts and reports that show it.', color: 'var(--accent)', tools: [
     ['01', 'The formula', 'Super Metric Builder', 'Copy the exact VCF Operations super-metric syntax.', 'Compose a super metric', 'super-metric'],
     ['02', 'The screens', 'Dashboard Blueprint', 'The dashboards, alerts and reports for each persona.', 'Design the dashboards', 'dashboard-blueprint']] },
-  { name: 'Plan & prove', short: 'Size it, and survive a host loss.', color: 'var(--green)', tools: [
+  { name: 'Capacity and failover', short: 'Size the classes of service, then check the capacity left after a host fails.', color: 'var(--green)', tools: [
     ['03', 'Capacity', 'Capacity Planner', 'Size Gold, Silver and Bronze classes on your hosts.', 'Open the Planner', 'capacity-planner'],
-    ['04', 'Resilience', 'Failover Capacity', 'What is left when hosts fail.', 'Model a host loss', 'failover-capacity']] },
-  { name: 'Diagnose & prevent', short: 'The finite list of checks when it is slow anyway.', color: 'var(--orange)', tools: [
-    ['05', 'The method', 'Advanced Troubleshooting', 'The five checks any slowness reduces to.', 'Walk the map', 'advanced-troubleshooting']] },
+    ['04', 'Resilience', 'Failover Capacity', 'The capacity left after hosts fail.', 'Model a host loss', 'failover-capacity']] },
+  { name: 'Troubleshooting', short: 'The checks to run when a service is slow.', color: 'var(--orange)', tools: [
+    ['05', 'The method', 'Advanced Troubleshooting', 'The five checks to run for any slowness.', 'Walk the map', 'advanced-troubleshooting']] },
 ];
 export const TOOL_OUT: Record<string, [string, string]> = {
   '01': ['Super-metric syntax', 'guide + docs'], '02': ['Dashboard set', 'guide + docs'], '03': ['Capacity plan', 'guide'],

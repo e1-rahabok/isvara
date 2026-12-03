@@ -35,6 +35,39 @@ export function partSections(text) {
   return out
 }
 
+/** The spellings that name each part, for the check that a section names another part (R-CONTENT-023). */
+const SPELLINGS = [
+  ['Agent E2'],
+  ['VCF vCommunity Adapter', 'the adapter'],
+  ['Private Cloud Manager', 'PCM'],
+  ['isvara.io', 'Isvara'],
+  ['Private Cloud Workspace', 'the workspace'],
+]
+
+/** The sentences of a section: backticked text, link addresses and file names are removed, a run of three words or more that ends at . ? or ! counts. */
+export function sentencesOf(section) {
+  const clean = section
+    .replace(/`[^`]*`/g, ' ')
+    .replace(/\]\([^)]*\)/g, ']')
+    .replace(/\b[\w-]+\.(?:md|svg|json|mjs|ts|tsx|py|yaml|png)\b/g, ' ')
+    .replace(/\b(e|i)\.(g|e)\./gi, '$1$2')
+    .replace(/\s+/g, ' ')
+  return clean.split(/(?<=[.?!])(?:\s|$)/).filter((x) => x.trim().split(' ').length >= 3 && /[.?!]$/.test(x.trim()))
+}
+
+/** A part's section is prose: at least three sentences, no list item, the words "sends" and "reads", and the name of another part. */
+export function checkSection(part, section) {
+  const problems = []
+  const body = section.replace(/<details>[\s\S]*?<\/details>/g, '').replace(/!\[[^\]]*\]\([^)]*\)/g, '')
+  if (/^[ \t]*(?:[-*+]|\d+[.)]|\|)/m.test(body)) problems.push(`the section of ${part.name} holds a list item`)
+  if (sentencesOf(body).length < 3) problems.push(`the section of ${part.name} has fewer than three sentences`)
+  for (const w of ['sends', 'reads']) if (!new RegExp(`\\b${w}\\b`, 'i').test(body)) problems.push(`the section of ${part.name} lacks the word "${w}"`)
+  const own = SPELLINGS.find((sp) => sp.some((x) => part.words.includes(x)))
+  const others = SPELLINGS.filter((sp) => sp !== own).flat()
+  if (!others.some((x) => body.toLowerCase().includes(x.toLowerCase()))) problems.push(`the section of ${part.name} names no other part`)
+  return problems
+}
+
 /**
  * T-CONTENT-023a. Returns the problems, empty when the overview is whole.
  *   text    the overview's Markdown
@@ -50,9 +83,7 @@ export function checkOverview(text, svgs) {
   for (const p of PARTS) {
     const at = names.find((n) => p.words.some((w) => n.includes(w)))
     if (!at) { problems.push(`the overview has no section for ${p.name}`); continue }
-    for (const label of ['Does:', 'Sends:', 'Reads:']) {
-      if (!sections[at].includes(label)) problems.push(`the section of ${p.name} lacks "${label}"`)
-    }
+    problems.push(...checkSection(p, sections[at]))
   }
   const drawings = drawingsOf(text)
   if (!drawings.length) problems.push('the overview shows no drawing')

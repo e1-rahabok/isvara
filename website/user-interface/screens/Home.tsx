@@ -82,7 +82,7 @@ export function Home({ starts, parts, entries, applications, quote, built }: Hom
           A Book on VMware Cloud Foundation and vSphere operations, written for administrators, with Agent E2 to answer questions from it.
         </p>
         <p data-home-answer-line className="home-intro" style={{ margin: '12px 0 0', maxWidth: '62ch', fontSize: 'clamp(16px,1.4vw,18px)', lineHeight: '1.6', color: 'var(--ink)' }}>
-          Operations still run on complaints, alerts and firefighting. There is an answer: from reactive to proactive, from alert-driven to insight-driven.
+          Most teams learn of a problem from a user complaint or an alert. The Book moves operations to a service level agreement measured on each virtual machine, so the team sees the problem first.
         </p>
         <div className="home-hero" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(min(100%,360px),1fr))', gap: '14px', marginTop: '28px' }}>
           <button type="button" onClick={openPalette} data-home-search className="h-line28" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '12px', padding: '16px 18px', border: '1px solid rgba(var(--line-rgb),.16)', borderRadius: '12px', background: 'var(--panel)', fontSize: '16px', color: 'var(--mute)', textAlign: 'left' }}>
@@ -120,8 +120,8 @@ export function Home({ starts, parts, entries, applications, quote, built }: Hom
           )}
                     <div className="hg-paths" data-home-paths style={box}>
             <div style={label}>Read</div>
-            <h2 style={h2}>The Book, one guide, three ways in</h2>
-            <p style={body}>The Executive Summary and four Parts, in order or from the object, the technology or the operation you work on.</p>
+            <h2 style={h2}>The Book</h2>
+            <p style={body}>The Executive Summary and four Parts. Read them in order, or start from the object, the technology or the operation you work on.</p>
             <div style={{ marginTop: '18px' }}>
               <div style={row}>
                 <span style={rowLabel}>In order</span>
@@ -174,14 +174,14 @@ export function Home({ starts, parts, entries, applications, quote, built }: Hom
             <div style={{ marginTop: '16px' }}><ApplicationCards {...applications} /></div>
           </div>
                     <div className="hg-6" data-home-picture style={box}>
-            <div style={label}>The big picture</div>
-            <h2 style={h2}>Six parts, one body of knowledge</h2>
-            <p style={body}>The Book, the Workshop, isvara.io, Agent E2, the VCF vCommunity Adapter and PCM (Private Cloud Manager) all draw on the same knowledge files.</p>
-            <Link href="/concept" className="h-text-accent" style={{ display: 'inline-block', marginTop: '14px', fontSize: '15px', fontWeight: '500', color: 'var(--accent)' }}>How the parts fit</Link>
+            <div style={label}>The parts</div>
+            <h2 style={h2}>Parts of the product</h2>
+            <p style={body}>Agent E2 holds the knowledge from the Book. isvara.io, PCM (Private Cloud Manager) and the VCF vCommunity Adapter read it, so all three give the same numbers.</p>
+            <Link href="/concept" className="h-text-accent" style={{ display: 'inline-block', marginTop: '14px', fontSize: '15px', fontWeight: '500', color: 'var(--accent)' }}>The whole concept</Link>
           </div>
           {visit?.kind === 'first' && (
             <div data-home-first className="hg-4" style={{ ...box, alignSelf: 'start' }}>
-              <span style={{ fontSize: '16px', lineHeight: '1.5' }}>Isvara is a Book and an expert agent for private cloud operations. Three ways in:</span>
+              <span style={{ fontSize: '16px', lineHeight: '1.5' }}>Isvara is a Book on running a private cloud, and Agent E2 answers questions from it. Start with:</span>
               <span style={{ display: 'flex', gap: '18px', fontWeight: '500', marginTop: '10px' }}>
                 <button type="button" onClick={openPalette} className="h-text-accent" style={{ padding: '0', border: '0', background: 'none', font: 'inherit', color: 'var(--accent)' }}>Search</button>
                 <Link href="/ask" className="h-text-accent" style={{ color: 'var(--accent)' }}>Ask</Link>
@@ -211,8 +211,8 @@ export function Home({ starts, parts, entries, applications, quote, built }: Hom
           </div>
                     <div className="hg-4" data-home-built style={box}>
             <div style={label}>How it is built</div>
-            <h2 style={h2}>The whole product, built with specifications</h2>
-            <p style={body}>A tutorial on spec-driven development with an AI agent, one chapter to a page, with the templates it uses.</p>
+            <h2 style={h2}>Tutorial on spec-driven development</h2>
+            <p style={body}>How Isvara, Agent E2 and PCM were built with an AI agent. Each chapter is one page, and the templates are included.</p>
             <Link href="/how-its-built" className="h-text-accent" style={{ display: 'inline-block', marginTop: '14px', fontSize: '15px', fontWeight: '500', color: 'var(--accent)' }}>Read the tutorial</Link>
           </div>
         </div>
