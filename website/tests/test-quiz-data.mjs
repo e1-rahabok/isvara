@@ -25,6 +25,8 @@ assert.match(checkFingerprints([q('q1', 'f1')], new Map([['f1', 'changed']]), da
 assert.match(checkFingerprints([q('q1', 'f1')], new Map(), data).problems[0], /^q1: the file f1 no longer exists/)
 assert.match(checkFingerprints([q('q9', 'f1')], known, data).problems[0], /^q9: no fingerprints recorded/)
 
+assert.match(checkFingerprints([q('q1', 'f1')], known, { fingerprints: data.fingerprints, left_out: ['nope'] }).problems[0], /^nope: on the left-out list but not in the pool/)
+
 // T-PRACTICE-012b: a question on the left-out list is absent from the pool; no model and no verdict file take part
 assert.deepEqual(publishable([q('q1', 'f1'), q('q2', 'f2')], data).map((x) => x.id), ['q1'])
 assert.deepEqual(publishable([q('q1', 'f1')], { fingerprints: {} }).map((x) => x.id), ['q1'])

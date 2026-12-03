@@ -1,0 +1,28 @@
+{
+  "left_out": [
+    {
+      "id": "L4-014-memory-tiering-candidate",
+      "reason": "QA's reading of the pool (PR 82): answering needs a value that the question does not give; Agent E2 is asked to correct it"
+    },
+    {
+      "id": "L4-011-guest-queue-invisible",
+      "reason": "QA's reading of the pool (PR 82): answering needs a value that the question does not give; Agent E2 is asked to correct it"
+    },
+    {
+      "id": "L4-004-likely-vcpu-speed-on-a-busy-hyper-threaded-cluster",
+      "reason": "QA's reading of the pool (PR 82): answering needs a value that the question does not give; Agent E2 is asked to correct it"
+    },
+    {
+      "id": "L4-150-latency-sensitivity-high-with-hyperthreading",
+      "reason": "QA's reading of the pool (PR 82): answering needs a value that the question does not give; Agent E2 is asked to correct it"
+    },
+    {
+      "id": "L4-075-ha-performance-degradation-warning",
+      "reason": "QA's reading of the pool (PR 82): answering needs a value that the question does not give; Agent E2 is asked to correct it"
+    },
+    {
+      "id": "L4-018-dropped-packets-95-percent-spike",
+      "reason": "QA's reading of the pool (PR 82): answering needs a value that the question does not give; Agent E2 is asked to correct it"
+    }
+  ]
+}

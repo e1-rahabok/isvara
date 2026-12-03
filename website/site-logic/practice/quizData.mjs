@@ -36,6 +36,7 @@ export function checkFingerprints(pool, known, data) {
       if (kept[k.id] !== known.get(k.id)) problems.push(`${q.id}: the file ${k.id} changed since the question was checked`)
     }
   }
+  for (const id of data.left_out ?? []) if (!pool.some((q) => q.id === id)) problems.push(`${id}: on the left-out list but not in the pool`)
   return { problems }
 }
 

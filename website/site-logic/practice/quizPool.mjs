@@ -6,10 +6,19 @@ import { parseQuestion, quizSelection } from './questions.mjs'
 import { place } from './topics.mjs'
 
 export const DATA_FILE = 'book/quiz-data.json'
+export const LEFT_OUT_FILE = 'book/quiz-left-out.json'
 
-/** The quiz data file kept in the repository (R-PRACTICE-003, R-PRACTICE-012): { fingerprints: { question id: { file id: fingerprint } }, left_out: [question id] }. An absent file is an empty one. */
-export function readData(file = DATA_FILE) {
-  try { return JSON.parse(readFileSync(file, 'utf8')) } catch (e) { if (e.code === 'ENOENT') return { fingerprints: {}, left_out: [] }; throw e }
+const readJson = (file, empty) => { try { return JSON.parse(readFileSync(file, 'utf8')) } catch (e) { if (e.code === 'ENOENT') return empty; throw e } }
+
+/**
+ * The quiz data (R-PRACTICE-003, R-PRACTICE-012) from two files, so a hand edit and a generated file never share one:
+ * `book/quiz-data.json` is written by `npm run pin:quiz` and holds { fingerprints: { question id: { file id: fingerprint } } };
+ * `book/quiz-left-out.json` is edited by hand and holds { left_out: [{ id, reason }] }, the questions QA found to need a value worked out.
+ * Returns { fingerprints, left_out: [id], reasons: { id: reason } }. An absent file is an empty one.
+ */
+export function readData(file = DATA_FILE, leftOutFile = LEFT_OUT_FILE) {
+  const gen = readJson(file, { fingerprints: {} }), list = readJson(leftOutFile, { left_out: [] }).left_out ?? []
+  return { fingerprints: gen.fingerprints ?? {}, left_out: list.map((e) => e.id), reasons: Object.fromEntries(list.map((e) => [e.id, e.reason ?? ''])) }
 }
 
 /** Every question of the export, as the checks read it. */
