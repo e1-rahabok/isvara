@@ -76,7 +76,7 @@ function FilePanel({ id }: { id: string }) {
   const v = fileView(id);
   return (
     <article style={{ minWidth: 0, padding: 'clamp(18px,2.4vw,24px)', border: `1px solid ${hair}`, borderRadius: '18px', background: 'var(--panel)' }}>
-      <Kicker>Agent E2 file</Kicker>
+      <Kicker>Knowledge file</Kicker>
       <h3 style={{ margin: '10px 0 0', fontSize: '21px', fontWeight: 500, letterSpacing: '-.02em', lineHeight: 1.25 }}>{v.title}</h3>
       <div style={{ marginTop: '4px' }}>
         <Link href={`/knowledge/${id}`} className="h-text-accent" style={{ fontFamily: MONO, fontSize: '12px', color: 'var(--accent)', overflowWrap: 'anywhere' }}>{id}</Link>
@@ -100,7 +100,7 @@ export default function DashboardBlueprint() {
     <ToolScreen
       no="06" name="Dashboard Blueprint"
       title="Design for who is looking."
-      lede="Pick who the screen is for, and read what Agent E2 knows about their dashboards."
+      lede="Pick who the screen is for, and read the dashboards, widgets and rules for that audience."
       aside={
         <Instrument>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: '12px' }}>
@@ -109,7 +109,7 @@ export default function DashboardBlueprint() {
           </div>
           <div style={{ marginTop: '14px', fontSize: 'clamp(30px,3.4vw,40px)', fontWeight: 500, letterSpacing: '-.035em', lineHeight: 1.05 }}>{p.name}</div>
           <Note style={{ marginTop: '12px', fontSize: '13.5px' }}>
-            {p.files.length ? `${p.files.length} Agent E2 file${p.files.length > 1 ? 's' : ''}, each one linked to its page.` : 'Agent E2 holds no dashboard file for this audience yet. The Book describes it.'}
+            {p.files.length ? `${p.files.length} knowledge file${p.files.length > 1 ? 's' : ''}, each one linked to its page.` : 'No dashboard file covers this audience yet. The Book describes it.'}
           </Note>
           {p.book && <div style={{ marginTop: '14px' }}><ReadLink href={p.book.href}>{p.book.label}</ReadLink></div>}
         </Instrument>
@@ -133,14 +133,14 @@ export default function DashboardBlueprint() {
       </div>
 
       <div style={{ marginTop: 'clamp(40px,5vw,64px)' }}>
-        <Head kicker="02 · The set" title={<>What Agent E2 says about {p.name}.</>} />
+        <Head kicker="02 · The set" title={<>Dashboards for {p.name}</>} />
         {p.files.length ? (
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(min(100%,420px),1fr))', gap: '14px' }}>
             {p.files.map((id) => <FilePanel key={id} id={id} />)}
           </div>
         ) : (
-          <Panel title="Not yet in Agent E2" note="migration">
-            <Note>The Book describes the migration from an old platform to a new one. Agent E2 holds no dashboard file for it yet, so this blueprint lists no dashboards for it. Every other persona reads its dashboards from Agent E2’s files.</Note>
+          <Panel title="Not yet covered" note="migration">
+            <Note>The Book describes the migration from an old platform to a new one. No dashboard file covers it yet, so this blueprint lists no dashboards for it. Every other audience lists the dashboards of its knowledge files.</Note>
             {p.book && <div style={{ marginTop: '14px' }}><ReadLink href={p.book.href}>{p.book.label}</ReadLink></div>}
           </Panel>
         )}
@@ -153,7 +153,7 @@ export default function DashboardBlueprint() {
           <PdfButton get={() => blueprintPdf(p)} />
           <AskButton seed={blueprintSeed(p)} label="Ask about this" />
         </Actions>
-        <Note style={{ marginTop: '10px', fontSize: '13px' }}>Numbers and text are Agent E2’s, from the export at commit {EXPORT_COMMIT.slice(0, 7)}.</Note>
+        <Note style={{ marginTop: '10px', fontSize: '13px' }}>Numbers and text come from the knowledge export at commit {EXPORT_COMMIT.slice(0, 7)}.</Note>
       </div>
 
       <div style={{ marginTop: 'clamp(40px,5vw,64px)' }}>

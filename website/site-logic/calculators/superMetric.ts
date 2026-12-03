@@ -27,11 +27,11 @@ export type Pattern = {
 export const PATTERNS: Pattern[] = [
   {
     id: 'worst', name: 'Worst in the population', fn: 'max', dim: 'depth', needsWhere: false,
-    reads: (m, p) => `The single worst (highest) ${m} among all ${p} in the population. This is the depth of the problem: the worst VM, which Agent E2's KPI scores as the depth of a cluster.`,
+    reads: (m, p) => `The single worst (highest) ${m} among all ${p} in the population. This is the depth of the problem: the worst VM, which the cluster KPI scores as its depth.`,
   },
   {
     id: 'average', name: 'Average across the population', fn: 'avg', dim: 'breadth', needsWhere: false,
-    reads: (m, p) => `The average ${m} across all ${p}. Good for a total or a trend. For the breadth of a KPI the average reacts too late: Agent E2 reads the 90th percentile of the VMs instead.`,
+    reads: (m, p) => `The average ${m} across all ${p}. Good for a total or a trend. For the breadth of a KPI the average reacts too late: the 90th percentile of the VMs is read instead.`,
   },
   {
     id: 'sum', name: 'Sum across the population', fn: 'sum', dim: 'total', needsWhere: false,

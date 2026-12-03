@@ -193,6 +193,19 @@ jobs:
           npm run check:no-question-blob -- --built
       - name: The built /concept page shows the pinned overview (R-CONTENT-023)
         run: npm run check:concept -- --built
+      - name: No page code or built page presents Agent E2 or an advisor as the speaker (R-CONTENT-027, T-CONTENT-027a)
+        env:
+          BRANCH: ${{ github.head_ref || github.ref_name }}
+        run: |
+          # The workspace is public. Take its branch with this branch's name when it has one, else its main (R-WS-024).
+          clone="$RUNNER_TEMP/workspace-labels"
+          git clone --quiet https://github.com/e1-rahabok/private-cloud-workspace.git "$clone"
+          ref=origin/main
+          status=0
+          git -C "$clone" ls-remote --exit-code --heads origin "$BRANCH" > /dev/null || status=$?
+          if [ "$status" = 0 ]; then ref="origin/$BRANCH"; elif [ "$status" != 2 ]; then echo "cannot look up the branch $BRANCH of the workspace"; exit 1; fi
+          echo "workspace ref: $ref"
+          npm run check:agent-labels -- "$clone" "$ref" --built
       - name: The build passes with the network cut (T-PERF-003d)
         env:
           NEXT_PUBLIC_WRITE_TO_EMAIL: fixture@example.test

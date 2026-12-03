@@ -70,6 +70,7 @@ Source: DESIGN-2; Claude's call in the [before and after](https://github.com/e1-
 - When a reader picks a persona
 - Then its dashboards, widgets and rules come from Agent E2's `sp5-framework/outputs` files in the export, each cited as R-CONTENT-024 sets
 - And the tool holds no dashboard text of its own
+- And the heading of a persona's set reads "Dashboards for" and the persona's name, and no label of the tool names Agent E2 as the speaker (R-CONTENT-027; E1, 2026-12-03)
 - And the persona is named Migration Project and covers only the migration the Book describes, old platform to new platform; public cloud to private cloud and Nutanix to VMware come after release 1.0
 
 Test scenarios:
