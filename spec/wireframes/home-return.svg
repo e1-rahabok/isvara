@@ -24,7 +24,7 @@
 <text x="652.0" y="242.0" font-size="10.5" fill="#333">Click: the detail  ·  For leaders →</text>
 <rect x="644.0" y="318.7" width="256.0" height="128.0" rx="5" fill="#dcdcdc" stroke="#5c5c5c" stroke-width="1.2"/>
 <text x="652.0" y="335.7" font-size="12" font-weight="bold" fill="#222">Quiz of the week</text>
-<text x="652.0" y="350.7" font-size="10.5" fill="#333">Five questions on the quote</text>
+<text x="652.0" y="350.7" font-size="10.5" fill="#333">Five questions for the week</text>
 <text x="652.0" y="365.7" font-size="10.5" fill="#333">Your last score</text>
 <rect x="100.0" y="457.3" width="392.0" height="80.0" rx="5" fill="#f3f3f3" stroke="#8a8a8a" stroke-width="1.2"/>
 <text x="108.0" y="474.3" font-size="12" font-weight="bold" fill="#222">Two applications</text>
