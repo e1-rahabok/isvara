@@ -40,11 +40,13 @@ if (base) {
   const r = await fetch(new URL('/leaders', base))
   const html = await r.text()
   expect(r.status === 200, `/leaders answered ${r.status}`)
-  const text = html.replace(/<script[\s\S]*?<\/script>/g, ' ').replace(/<style[\s\S]*?<\/style>/g, ' ').replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#x27;/g, "'").replace(/\s+/g, ' ')
+  // React escapes the text of a row; the same escape is applied to the author's line, so the order is read in the HTML as served.
+  const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#x27;')
+  const text = html
   let at = text.indexOf('From reactive to proactive, from alert-driven to insight-driven')
   expect(at >= 0, 'T-SITE-014a: the page does not open with the answer')
   for (const row of rows) {
-    const head = row.line.slice(0, 30).replace(/&/g, '&')
+    const head = esc(row.line.slice(0, 30))
     const i = text.indexOf(head, at)
     expect(i >= at && i >= 0, `T-SITE-014a: row ${row.n} is missing or out of order`)
     at = Math.max(at, i)
