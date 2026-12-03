@@ -1,6 +1,6 @@
 {
   "repo": "e1-rahabok/private-cloud-workspace",
-  "commit": "e1b67d42aa2de16647f115ec5610aa1bf3bef6d8",
+  "commit": "dff141c0235835423712ffc147a7e46f906884c5",
   "files": {
     "tutorial/01-why-small-chats-fail.md": "01a4e1cf830ad89fac56436fffa24a2ece3f1883ae20cc64e6658e9ea1a6bc07",
     "tutorial/02-the-method.md": "a5a74e0cb5dec9d49a399eea7e8137e05f00e03454b0c396be6a13d3342f12c5",
@@ -26,7 +26,7 @@
     "tutorial/teaching-guide.md": "0aa5ddbb36868935da3881037a5de6a8b07525f86ffccf4c1cbed61247a64a0c",
     "tutorial/templates/BRIEF.md": "0fe880a1af9c20e4d577051c0c5b98eb6d80a6c1a0867506d645d2a5a0c98032",
     "tutorial/templates/CLAUDE-PROJECT.md": "54a28b9c4d41808af00a255aca51f79a1c0d0b03dffab76cb9400df658979978",
-    "tutorial/templates/CLAUDE.md": "6aba6b4b60e8dc99b5fd80ae263fbb5d618253fdeb881506a30f12e74dab0225",
+    "tutorial/templates/CLAUDE.md": "d4729a9b6db8d84e789359ed806608f4d65df38f8944ac9a030c8be770a2f49a",
     "tutorial/templates/DESIGN.md": "980fb1072b0e4ace1708a9d6e95586d66b1f6e9099e69e0fbb61594bd3ba4d75",
     "tutorial/templates/GLOSSARY.md": "de0712dbf90c91b89952be72ff08aa35dc5d4c189f6ae1674c80863ccbf53669",
     "tutorial/templates/OPEN-QUESTIONS.md": "ce22278010266233a7f462bb1cea58f1bb7f5e56ae91b569c39b961fb32182e1",
