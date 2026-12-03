@@ -140,6 +140,9 @@ body:has(.sig){background:#0e1014}
 @media (min-width:1300px){.sig-hdr-narrow{display:none!important}}
 /* The design's narrow header (logo, search, visits, theme, menu) overflows a phone by ~100px; like
    the site header, the visits pill drops out on small screens, as do keyboard hints a phone lacks. */
+/* The menu: the tablet list from 768 pixels, the phone list below (visitor-experience.md, section On a phone). */
+@media (max-width:767.98px){.m-tab{display:none!important}}
+@media (min-width:768px){.m-phone{display:none!important}}
 @media (max-width:559.98px){.sig-hide-phone{display:none!important}}
 @media (max-width:699.98px){.sig-map-wide{display:none!important}}
 @media (min-width:700px){.sig-map-compact{display:none!important}}

@@ -10,19 +10,23 @@ import { jumpIndex } from '@/site-logic/book-reading/jumpIndex';
 import { useShortcutLabel } from '@/site-logic/common/useShortcutLabel';
 import type { SearchResult } from '@/site-logic/book-reading/search';
 import { REGEX_EXAMPLES } from '@/site-logic/book-reading/searchIndex.mjs';
-import { PARTS, PATH, QUESTIONS, TOOL_GROUPS, hrefFor, toolTarget, type Page } from './model';
+import { PARTS, PATH, QUESTIONS, TOOL_GROUPS, toolTarget } from './model';
 import { PCM_DEMO_HREF, PCM_DEMO_LABEL } from '@/site-logic/common/pcmDemo';
 import { STACK } from './stack';
+import { MAIN, MORE, PHONE_DESKTOP, PHONE_SET, footerRows, isOn, type Entry } from './menus';
+import type { BuiltLinks } from '@/site-logic/common/builtPages';
+import { invitationFor } from '@/site-logic/common/invitations.mjs';
+import { DesktopInvitation } from './DesktopInvitation';
 import { SigProvider, useSig } from './store';
 import { MONO, SANS } from './ui';
 
 /** The site chrome around every route: header, footer, palette and the Ask button. Rendered
  *  once by app/layout.tsx, so its state persists across screens. Everything that navigates is a
  *  real link (next/link), so crawlers can follow the header and footer. */
-export function SignalShell({ children }: { children: React.ReactNode }) {
+export function SignalShell({ children, built }: { children: React.ReactNode; built: BuiltLinks }) {
   return (
     <SigProvider>
-      <Shell>{children}</Shell>
+      <Shell built={built}>{children}</Shell>
     </SigProvider>
   );
 }
@@ -98,8 +102,9 @@ function useModalFocus(ref: React.RefObject<HTMLElement | null>) {
   }, [ref]);
 }
 
-function Shell({ children }: { children: React.ReactNode }) {
+function Shell({ children, built }: { children: React.ReactNode; built: BuiltLinks }) {
   const { S, page } = useSig();
+  const invitation = invitationFor(usePathname());
   useTopOnNewPage();
   useToolUsage();
   // Not on the Ask screen (it is the composer), nor over the home hero (it has its own ask box).
@@ -108,10 +113,16 @@ function Shell({ children }: { children: React.ReactNode }) {
   return (
     <>
       <Header />
-      {children}
+      {invitation ? (
+        // A page built for the desktop: below 768 pixels the visitor sees the invitation alone, and the page's own layout is hidden, never squeezed down (R-SITE-008).
+        <>
+          <DesktopInvitation key={invitation.path} name={invitation.name} what={invitation.what} shot={invitation.shot} path={invitation.path} whatsNew={built.whatsNew} />
+          <div className="desktop-only">{children}</div>
+        </>
+      ) : children}
       {showFab && <Fab />}
       {/* Fleet Console fills the screen under the header; a footer below it would let the page scroll. */}
-      {page !== 'fleet' && <Footer />}
+      {page !== 'fleet' && <Footer built={built} />}
       {S.palette && <Palette />}
       {S.stack && <Stack />}
     </>
@@ -126,14 +137,23 @@ const Mark = ({ size }: { size: number }) => (
   </svg>
 );
 
-// The nav. Sub-screens light their parent tab: a tool or the dial lights Tools, a chapter or the
-// guide map lights Guide, and so on. (The design called the first tab "Guide map" and pointed it at
-// the map; it is the way into the book itself, so it opens the guide, and the map is one click on.)
-const NAV: [keyof typeof PATH, string][] = [['guide', 'Guide'], ['applications', 'Applications'], ['tools', 'Tools'], ['healthCheck', 'Health check'], ['2am', '2am'], ['mcp', 'MCP'], ['team', 'Team']];
-const ALIAS: Partial<Record<Page, Page>> = { tool: 'tools', read: 'guide', map: 'guide', fleet: 'healthCheck' };
+// The entries are in menus.ts. A sub-page lights its parent entry: a tool or the health check lights Tools, a chapter lights Read, and so on.
+
+const menuLink: React.CSSProperties = { display: 'flex', justifyContent: 'space-between', padding: '16px 0', border: '0', borderBottom: '1px solid rgba(var(--line-rgb),.08)', background: 'none', fontSize: '20px', fontWeight: '500', textAlign: 'left' };
+const arrow: React.CSSProperties = { fontFamily: MONO, fontSize: '12px', color: 'var(--accent)' };
+
+function PhoneLink({ e, pathname }: { e: Entry; pathname: string | null }) {
+  return (
+    <Link href={e.href} aria-current={isOn(e, pathname) ? 'page' : undefined} data-write-link={e.label === 'Write to us' ? true : undefined} className="sig-btn" style={menuLink}>
+      {e.label}
+      <span style={arrow}>→</span>
+    </Link>
+  );
+}
 
 function Header() {
-  const { S, page, set, openPalette } = useSig();
+  const { S, set, openPalette } = useSig();
+  const pathname = usePathname();
   const { theme, setTheme } = useTheme();
   const sc = useShortcutLabel();
   const [visits, setVisits] = useState<number | null>(null);
@@ -148,11 +168,7 @@ function Header() {
   const themeLabel = dark ? 'Switch to light theme' : 'Switch to dark theme';
   const toggleTheme = () => setTheme(dark ? 'light' : 'dark');
   const toggleMenu = () => set((s) => ({ menu: !s.menu }));
-  const item = ([p, label]: [keyof typeof PATH, string]) => {
-    const on = page === p || ALIAS[page] === p;
-    return { label, href: PATH[p], active: on, inactive: !on };
-  };
-  const nav = NAV.map(item);
+  const nav = MAIN.map((e) => ({ label: e.label, href: e.href, active: isOn(e, pathname), inactive: !isOn(e, pathname) }));
   const visitsPill = (pad: string) => (
     <span title="Total visits to Isvara" className="sig-hide-phone" style={{ display: 'inline-flex', alignItems: 'center', gap: '7px', height: '40px', padding: pad, boxSizing: 'border-box', border: '1px solid rgba(var(--line-rgb),.14)', borderRadius: '7px', fontFamily: MONO, fontSize: '12px', whiteSpace: 'nowrap', flex: 'none' }}>
       <span style={{ width: '7px', height: '7px', borderRadius: '50%', background: 'var(--accent)', animation: 'isv-pulse 2.4s infinite' }} />
@@ -195,9 +211,6 @@ function Header() {
             <span style={{ padding: '2px 6px', border: '1px solid rgba(var(--line-rgb),.14)', borderRadius: '4px', fontSize: '11px', color: 'var(--ink3)', whiteSpace: 'nowrap' }}>{sc('K')}</span>
           </button>
           {themeBtn}
-          <Link href={PATH.download} className="sig-btn h-fill" style={{ padding: '9px 16px', border: '0', borderRadius: '7px', background: 'var(--accent-fill)', color: '#0e1014', fontSize: '14px', fontWeight: '600', whiteSpace: 'nowrap' }}>
-            Download
-          </Link>
           {visitsPill('0 12px')}
         </div>
         <div className="sig-hdr-narrow" style={{ display: 'contents' }}>
@@ -213,42 +226,32 @@ function Header() {
         </div>
       </div>
       {S.menu && (
-        <nav className="sig-hdr-narrow" style={{ display: 'flex', flexDirection: 'column', padding: '8px clamp(18px,4vw,56px) 20px', borderTop: '1px solid rgba(var(--line-rgb),.08)' }}>
-          {nav.map((n) => (
-            <Link key={n.label} href={n.href} aria-current={n.active ? 'page' : undefined} className="sig-btn" style={{ display: 'flex', justifyContent: 'space-between', padding: '16px 0', border: '0', borderBottom: '1px solid rgba(var(--line-rgb),.08)', background: 'none', fontSize: '20px', fontWeight: '500', textAlign: 'left' }}>
-              {n.label}
-              <span style={{ fontFamily: MONO, fontSize: '12px', color: 'var(--accent)' }}>→</span>
-            </Link>
-          ))}
-          {PCM_DEMO_HREF && (
-            <a href={PCM_DEMO_HREF} target="_blank" rel="noopener" className="sig-btn" data-pcm-demo style={{ display: 'flex', justifyContent: 'space-between', padding: '16px 0', border: '0', borderBottom: '1px solid rgba(var(--line-rgb),.08)', background: 'none', fontSize: '20px', fontWeight: '500', textAlign: 'left' }}>
-              {PCM_DEMO_LABEL}
-              <span style={{ fontFamily: MONO, fontSize: '12px', color: 'var(--accent)' }}>↗</span>
-            </a>
-          )}
-          <Link href={CONCEPT_HREF} className="sig-btn" style={{ display: 'flex', justifyContent: 'space-between', padding: '16px 0', border: '0', borderBottom: '1px solid rgba(var(--line-rgb),.08)', background: 'none', fontSize: '20px', fontWeight: '500', textAlign: 'left' }}>
-            The whole concept
-            <span style={{ fontFamily: MONO, fontSize: '12px', color: 'var(--accent)' }}>→</span>
-          </Link>
-          <Link href={TUTORIAL_HREF} className="sig-btn" style={{ display: 'flex', justifyContent: 'space-between', padding: '16px 0', border: '0', borderBottom: '1px solid rgba(var(--line-rgb),.08)', background: 'none', fontSize: '20px', fontWeight: '500', textAlign: 'left' }}>
-            How it is built
-            <span style={{ fontFamily: MONO, fontSize: '12px', color: 'var(--accent)' }}>→</span>
-          </Link>
-          <Link href={WHATS_NEW_HREF} className="sig-btn" style={{ display: 'flex', justifyContent: 'space-between', padding: '16px 0', border: '0', borderBottom: '1px solid rgba(var(--line-rgb),.08)', background: 'none', fontSize: '20px', fontWeight: '500', textAlign: 'left' }}>
-            What&apos;s New
-            <span style={{ fontFamily: MONO, fontSize: '12px', color: 'var(--accent)' }}>→</span>
-          </Link>
-          <Link href={MANUAL_HREF} className="sig-btn" style={{ display: 'flex', justifyContent: 'space-between', padding: '16px 0', border: '0', borderBottom: '1px solid rgba(var(--line-rgb),.08)', background: 'none', fontSize: '20px', fontWeight: '500', textAlign: 'left' }}>
-            Manual
-            <span style={{ fontFamily: MONO, fontSize: '12px', color: 'var(--accent)' }}>→</span>
-          </Link>
-          <Link href={WRITE_HREF} className="sig-btn" data-write-link style={{ display: 'flex', justifyContent: 'space-between', padding: '16px 0', border: '0', borderBottom: '1px solid rgba(var(--line-rgb),.08)', background: 'none', fontSize: '20px', fontWeight: '500', textAlign: 'left' }}>
-            Write to us
-            <span style={{ fontFamily: MONO, fontSize: '12px', color: 'var(--accent)' }}>→</span>
-          </Link>
-          <Link href={PATH.download} className="sig-btn" style={{ marginTop: '18px', padding: '14px', border: '0', borderRadius: '8px', background: 'var(--accent-fill)', color: '#0e1014', textAlign: 'center', fontWeight: '600' }}>
-            Download
-          </Link>
+        <nav className="sig-hdr-narrow" aria-label="Menu" style={{ display: 'flex', flexDirection: 'column', padding: '8px clamp(18px,4vw,56px) 20px', borderTop: '1px solid rgba(var(--line-rgb),.08)' }}>
+          <div className="m-tab" style={{ display: 'flex', flexDirection: 'column' }}>
+            {nav.map((n) => (
+              <Link key={n.label} href={n.href} aria-current={n.active ? 'page' : undefined} className="sig-btn" style={menuLink}>
+                {n.label}
+                <span style={arrow}>→</span>
+              </Link>
+            ))}
+            {MORE.map((e) => (
+              <Link key={e.label} href={e.href} className="sig-btn" data-write-link={e.label === 'Write to us' ? true : undefined} style={menuLink}>
+                {e.label}
+                <span style={arrow}>→</span>
+              </Link>
+            ))}
+            {PCM_DEMO_HREF && (
+              <a href={PCM_DEMO_HREF} target="_blank" rel="noopener" className="sig-btn" data-pcm-demo style={menuLink}>
+                {PCM_DEMO_LABEL}
+                <span style={arrow}>↗</span>
+              </a>
+            )}
+          </div>
+          <div className="m-phone" style={{ display: 'flex', flexDirection: 'column' }}>
+            {PHONE_SET.map((e) => <PhoneLink key={e.label} e={e} pathname={pathname} />)}
+            <span style={{ margin: '22px 0 0', fontFamily: MONO, fontSize: '12px', letterSpacing: '.08em', textTransform: 'uppercase', color: 'var(--mute)' }}>Best on a desktop</span>
+            {PHONE_DESKTOP.map((e) => <PhoneLink key={e.label} e={e} pathname={pathname} />)}
+          </div>
         </nav>
       )}
     </header>
@@ -267,20 +270,14 @@ function Fab() {
   );
 }
 
-// The tutorial is linked from the menu and the footer, never from the header (R-CONTENT-022, R-SITE-001).
-const TUTORIAL_HREF = '/how-its-built';
-const CONCEPT_HREF = '/concept';
-const WRITE_HREF = '/team#write-to-us';
-const WHATS_NEW_HREF = '/whats-new';
-const MANUAL_HREF = '/manual';
-
-const FOOT: [keyof typeof PATH | `book:${string}`, string][] = [
-  ['guide', 'Guide'], ['applications', 'Applications'], ['tools', 'Tools'], ['healthCheck', 'Health check'], ['2am', '2am'], ['mcp', 'MCP'], ['download', 'Download'], ['team', 'Team'],
-];
-
-function Footer() {
+function Footer({ built }: { built: BuiltLinks }) {
   const { set } = useSig();
   const link: React.CSSProperties = { padding: '0', border: '0', background: 'none', font: 'inherit', color: 'var(--ink3)' };
+  const [first, second] = footerRows(built);
+  const cut = second.findIndex((e) => e.label === 'Downloads');
+  const one = (e: Entry) => (
+    <Link key={e.label} href={e.href} className="sig-btn h-text-accent" data-write-link={e.label === 'Write to us' ? true : undefined} style={link}>{e.label}</Link>
+  );
   return (
     <footer style={{ borderTop: '1px solid rgba(var(--line-rgb),.08)' }}>
       <div className="sig-foot" style={{ maxWidth: '1360px', margin: '0 auto', padding: '28px clamp(18px,4vw,56px)', fontFamily: MONO, fontSize: '12px', color: 'var(--mute2)' }}>
@@ -289,17 +286,12 @@ function Footer() {
           Isvara
         </span>
         <nav style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: '12px 18px', whiteSpace: 'nowrap' }}>
-          {FOOT.map(([to, label]) => (
-            <Link key={to} href={hrefFor(to)} className="sig-btn h-text-accent" style={link}>{label}</Link>
-          ))}
+          {first.map(one)}
+          {second.slice(0, cut).map(one)}
           {PCM_DEMO_HREF && (
             <a href={PCM_DEMO_HREF} target="_blank" rel="noopener" className="sig-btn h-text-accent" data-pcm-demo style={link}>{PCM_DEMO_LABEL}</a>
           )}
-          <Link href={CONCEPT_HREF} className="sig-btn h-text-accent" style={link}>The whole concept</Link>
-          <Link href={TUTORIAL_HREF} className="sig-btn h-text-accent" style={link}>How it is built</Link>
-          <Link href={WHATS_NEW_HREF} className="sig-btn h-text-accent" style={link}>What&apos;s New</Link>
-          <Link href={MANUAL_HREF} className="sig-btn h-text-accent" style={link}>Manual</Link>
-          <Link href={WRITE_HREF} className="sig-btn h-text-accent" data-write-link style={link}>Write to us</Link>
+          {second.slice(cut).map(one)}
           <button type="button" onClick={() => set({ stack: true })} className="h-text-accent" style={link}>Powered by</button>
         </nav>
         <span className="sig-foot-copy">© 2026 Isvara</span>

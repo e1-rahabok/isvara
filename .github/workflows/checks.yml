@@ -228,6 +228,7 @@ jobs:
           BASE_URL=http://localhost:3000 npm run test:diagrams
           BASE_URL=http://localhost:3000 npm run test:write-to-us
           BASE_URL=http://localhost:3000 npm run test:quiz-page
+          BASE_URL=http://localhost:3000 npm run test:menu
           BASE_URL=http://localhost:3000 STUB_URL=http://127.0.0.1:4599 npm run test:ask-page
           MCP_URL=http://localhost:3000/api/mcp EXPECT_ORIGIN=https://isvara-next.example npm run mcp:smoke
 
