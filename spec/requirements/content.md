@@ -45,7 +45,7 @@ Test scenarios:
 
 Why: the author's text is the Book; a rewrite would make it a different book.
 
-Source: Q-WS-142; the converter's cell-fidelity rules in [CLAUDE-PROJECT.md](../../CLAUDE-PROJECT.md), section Content.
+Source: Q-WS-142; the converter's cell-fidelity rules in [CLAUDE-ARCHITECTURE.md](../../CLAUDE-ARCHITECTURE.md), section Content.
 
 - Given a chapter of the Word book
 - When its page is built
