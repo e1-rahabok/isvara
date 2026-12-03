@@ -92,12 +92,12 @@ Not yet compared: the Part 1 capacity "10 equal chunks" passage (the string no l
 
 E1, 2026-12-03: "Document as items to review for me as part of my manual side by side review. I'll review them as one integrated set as the big picture matters more than the details."
 
-These items were open questions. They are review items now: nothing blocks on them, and each drawing stays a draft until E1's review (R-DIAGRAM-004). Page links are on the parallel site, `https://isvara-next.vercel.app`. A page that is not built yet is marked.
+These items were open questions. They are review items now: nothing blocks on them, and each drawing stays a draft until E1's review (R-DIAGRAM-004). Page links are on the parallel site, `https://isvara-next.vercel.app`.
 
 ### B1. Text of six pillar boxes (was Q-ISVARA-19)
 
-- Page: [pillars](https://isvara-next.vercel.app/infographics/pillars) (the page shows the older drawing; the version drawn from the file is not built yet).
-- What to look at: Sustainability, Value and Buffer have tooltips that repeat the text of another box; Reservation, Configuration and Share have none. The page shows these six boxes drawn and linked with no short text, and invents none.
+- Page: [pillars](https://isvara-next.vercel.app/infographics/pillars) (drawn from the file).
+- What to look at: Sustainability, Value and Buffer have tooltips that repeat the text of another box; Reservation, Configuration and Share have none. The page draws these six boxes and links them with no short text, and invents none.
   - Sustainability says "A subset of Configuration impacts Security.", the text of Security.
   - Value says the text of Price ("Price can move independently of cost...").
   - Buffer says the text of Utilization ("Utilization serves performance and capacity differently...").
@@ -106,7 +106,7 @@ These items were open questions. They are review items now: nothing blocks on th
 
 ### B2. Arrows without a tooltip
 
-- Page: [pillars](https://isvara-next.vercel.app/infographics/pillars) (the page shows the older drawing; the version drawn from the file is not built yet).
+- Page: [pillars](https://isvara-next.vercel.app/infographics/pillars) (drawn from the file).
 - What to look at: 13 of the file's 32 arrows have a tooltip and 19 have none (counted from the file on 2026-12-03). The 19 carry no short text.
 - Source: the same file. Search `edge="1"`; an arrow with a tooltip is wrapped in a `UserObject` that has a `tooltip=`, an arrow without one is a bare `mxCell`.
 - E1 gives: the text for any of the 19 arrows that needs one, or "none needed".
