@@ -1,6 +1,6 @@
 {
   "repo": "e1-rahabok/private-cloud-workspace",
-  "commit": "219f8e9aaf1197e44bc90c69b9d8b935ead6886a",
+  "commit": "e1b67d42aa2de16647f115ec5610aa1bf3bef6d8",
   "files": {
     "tutorial/01-why-small-chats-fail.md": "01a4e1cf830ad89fac56436fffa24a2ece3f1883ae20cc64e6658e9ea1a6bc07",
     "tutorial/02-the-method.md": "a5a74e0cb5dec9d49a399eea7e8137e05f00e03454b0c396be6a13d3342f12c5",
@@ -14,7 +14,7 @@
     "tutorial/10-test-plan-and-traceability.md": "c5a66475bc289a7c611aa56e1ee5095e27698af97117301189bd91c66677157b",
     "tutorial/11-checks.md": "20f20c3ebf7040de6b89093a629c88eb19e1f44eb99f07992552dfd2d4510f6c",
     "tutorial/12-slices-and-sessions.md": "f45ef6c0846fa97cfd931fee91fa0bc718e52a76a6aab18e3d5b868c32d4f881",
-    "tutorial/13-working-with-the-agent.md": "453cbaf83bc44b8bf205e75f6d58181dd83ee4733fca3ebc1952c5558ac3ca24",
+    "tutorial/13-working-with-the-agent.md": "ae50c520cd3997b7e56fddd4ff1829a7dba0c8814b0ad10eb4b17cd313ad37a2",
     "tutorial/14-names-and-vocabulary.md": "d976d72bab83de92330db0d33894af5a76bc21ecc76ece23086e26e5d1f7d503",
     "tutorial/15-trust-in-ai-written-content.md": "a65840e2f7d0df7b6c41f6666dcc07929234753ce0ea20affaf65ebe28a10ea6",
     "tutorial/16-case-study.md": "1bfa6f16e4a5aa9d70a91bc3f05fa366f03394363075788eb97a325c97184c50",
@@ -26,7 +26,7 @@
     "tutorial/teaching-guide.md": "0aa5ddbb36868935da3881037a5de6a8b07525f86ffccf4c1cbed61247a64a0c",
     "tutorial/templates/BRIEF.md": "0fe880a1af9c20e4d577051c0c5b98eb6d80a6c1a0867506d645d2a5a0c98032",
     "tutorial/templates/CLAUDE-PROJECT.md": "54a28b9c4d41808af00a255aca51f79a1c0d0b03dffab76cb9400df658979978",
-    "tutorial/templates/CLAUDE.md": "1e54186267163bdd9c391369175df4a1b4b1db1fd554c3994505dd6e9337cb8d",
+    "tutorial/templates/CLAUDE.md": "6aba6b4b60e8dc99b5fd80ae263fbb5d618253fdeb881506a30f12e74dab0225",
     "tutorial/templates/DESIGN.md": "980fb1072b0e4ace1708a9d6e95586d66b1f6e9099e69e0fbb61594bd3ba4d75",
     "tutorial/templates/GLOSSARY.md": "de0712dbf90c91b89952be72ff08aa35dc5d4c189f6ae1674c80863ccbf53669",
     "tutorial/templates/OPEN-QUESTIONS.md": "ce22278010266233a7f462bb1cea58f1bb7f5e56ae91b569c39b961fb32182e1",
