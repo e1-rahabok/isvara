@@ -13,6 +13,19 @@ Until M5 the admin digest wrote every visitor question as a file in the Blob sto
 
 Answer:
 
+### Q-ISVARA-19 What text belongs to the Sustainability, Value and Buffer boxes of the pillars drawing?
+
+What it is: your drawing file Ops Management.drawio (agent-e2, project/sources) gives each box a tooltip, which the parallel site shows as the box's short text. Three tooltips repeat the text of another box, which looks like a copy that was not changed. Why it is asked: a box that says something about another box would mislead the reader at the door of the Book.
+
+- Sustainability says "A subset of Configuration impacts Security.", the text of Security.
+- Value says "Price can move independently of cost. It has concept such as discount and progressive pricing. Use Price to discourage large unused VM.", the text of Price.
+- Buffer says "Utilization serves performance and capacity differently. ... measured against usable capacity (after HA and buffer)", the text of Utilization.
+- Files and text to search: [Ops Management.drawio](https://github.com/e1-rahabok/agent-e2/blob/main/project/sources/Ops%20Management.drawio), search `Sustainability&lt;/span&gt;`, `Value&lt;/span&gt;` and `UserObject label="Buffer"`, and read the `tooltip` on each line.
+- **Working assumption:** the three boxes are drawn and linked with no short text until you give it, and the page does not invent any.
+- **Needed from you:** the short text of each of the three boxes, or "keep as in the file".
+
+Answer:
+
 ## Answered
 
 ### Q-ISVARA-15 Which facts of the cadence map's original may change?
