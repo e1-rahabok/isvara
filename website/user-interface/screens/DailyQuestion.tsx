@@ -18,7 +18,7 @@ const remembered = (day: number): string[] | null => {
   }
 };
 
-/** Text of Agent E2's question as written: lines that start with a dash are list items, the rest are paragraphs. */
+/** Text of Agent E2's question as written: lines that start with a dash are list items, a fenced block (three backticks) is a code block, the rest are paragraphs. */
 function Lines({ text, size }: { text: string; size: string }) {
   const out: React.ReactNode[] = [];
   let items: string[] = [];
@@ -26,7 +26,22 @@ function Lines({ text, size }: { text: string; size: string }) {
     if (items.length) out.push(<ul key={`u${out.length}`} style={{ margin: '0 0 12px', paddingLeft: '22px', fontSize: size, lineHeight: 1.6, color: 'var(--ink2)' }}>{items.map((t, i) => <li key={i}>{t}</li>)}</ul>);
     items = [];
   };
+  let code: string[] | null = null;
   for (const line of text.split(/\r?\n/)) {
+    if (/^\s*```/.test(line)) {
+      if (code === null) {
+        flush();
+        code = [];
+      } else {
+        out.push(<pre key={`c${out.length}`} data-code style={{ margin: '0 0 12px', padding: '12px 14px', overflowX: 'auto', maxWidth: '100%', borderRadius: '8px', border: '1px solid rgba(var(--line-rgb),.18)', background: 'var(--panel)', fontFamily: MONO, fontSize: '13px', lineHeight: 1.5, color: 'var(--ink)', whiteSpace: 'pre' }} tabIndex={0}><code>{code.join('\n')}</code></pre>);
+        code = null;
+      }
+      continue;
+    }
+    if (code !== null) {
+      code.push(line);
+      continue;
+    }
     const m = /^\s*[-*]\s+(.*\S)\s*$/.exec(line);
     if (m) items.push(m[1]);
     else {
@@ -34,6 +49,7 @@ function Lines({ text, size }: { text: string; size: string }) {
       if (line.trim()) out.push(<p key={`p${out.length}`} style={{ margin: '0 0 12px', fontSize: size, lineHeight: 1.6, color: 'var(--ink)' }}>{line.trim()}</p>);
     }
   }
+  if (code !== null) out.push(<pre key={`c${out.length}`} data-code style={{ margin: '0 0 12px', padding: '12px 14px', overflowX: 'auto', maxWidth: '100%', fontFamily: MONO, fontSize: '13px', lineHeight: 1.5, color: 'var(--ink)', whiteSpace: 'pre' }}><code>{code.join('\n')}</code></pre>);
   flush();
   return <>{out}</>;
 }
