@@ -20,6 +20,8 @@ const nextConfig = {
   outputFileTracingIncludes: {
     // These functions read the book Markdown from book/** at runtime.
     '/api/search': ['./book/**/*'],
+    // The daily question is drawn per request from Agent E2's export (R-PRACTICE-006), so the function carries the export's files.
+    '/practice/daily': ['./book/export/**/*'],
     '/api/download/capacity-planning-stage': ['./book/notes/*.xlsx'],
     '/api/[transport]': ['./book/**/*', '../spec/site-map.md'], // the MCP server (ask_isvara, book resources, the site map tool)
   },
