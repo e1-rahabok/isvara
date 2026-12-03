@@ -7,6 +7,7 @@ Questions about isvara only, for the author (DESIGN-23 in the workspace's [syste
 Work only the author can do. Each is a task, not a question.
 
 - Name the Book section for three lines of the page for leaders (R-SITE-014): "Is it up? Is it fast? Is it safe?", "You walk from where you stand", and "Performance & Capacity". Until then the page shows each line with no link, and the data check prints them.
+- Review during the side-by-side comparison: two design calls Claude made on 2026-12-03. A changed page is "Updated" by itself and "Correction" only on your word (R-SITE-003). A struck mistake, which Claude drafted, shows only after you accept it, on the page for leaders, the week pages and the home page (R-SITE-012, R-SITE-014).
 
 ## Open
 
