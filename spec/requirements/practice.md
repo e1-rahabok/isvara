@@ -57,6 +57,7 @@ Source: SCOPE-10; the author, 2026-12-02 ("pick Level 400 but short, as human ca
 - Given the quiz pool and the daily question's source
 - When the site is built
 - Then every question in them names the identifier of one short Level 4 question of Agent E2's export, and its scenario, question, options, correct options and explanation equal that question's text word for word
+- And a question with a screenshot, chart or table, which the export counts as an attachment, is never in the pool in release 1.0: showing it and the export step that carries its images are after release 1.0 (the author, 2026-12-03: "If yes defer screenshot question to after release 1. Focus on delivering the new isvara site for my manual side by side comparison. I need to see the whole thing first. Details can follow later")
 - And a question written for the site, an edited copy of one, an identifier missing from the export, a question that is not short or a question that has an attachment fails the build and is named
 - And a question the author wants written fresh comes from the author's word and is marked so in the data file with the date of that word
 
@@ -68,18 +69,16 @@ Test scenarios:
 
 Why: a question written from a file that has changed may now be wrong (DESIGN-2).
 
-Source: Q-WS-112 (fingerprints; the build stops when a cited file changes; a judge rechecks; the questions are no longer written from misconception lines but taken from Agent E2: R-PRACTICE-009); DESIGN-2.
+Source: Q-WS-112 (fingerprints; the build stops when a cited file changes; the author's word of 2026-12-03 drops the model judge; the questions are no longer written from misconception lines but taken from Agent E2: R-PRACTICE-009); DESIGN-2.
 
 - Given each quiz question, with the knowledge files its `knowledge:` list names in Agent E2 and their fingerprints from the export
 - When the site is built with a newer export
 - Then the build fails when a cited file changed or no longer exists, and names the question and the file
 - And the build passes again only after the question has been checked against the new file and its fingerprints updated, and the author approves only the questions that changed (Q-WS-112)
-- And a judge model has confirmed that the marked option is right by the files, each other option wrong, and that the reasoning makes no claim the files do not support
-- And a question the judge rejects is not published, and the check prints how many were left out (R-PRACTICE-009)
+- And no model judge runs in release 1.0: it moves after release 1.0 (the author, 2026-12-03: "Move after release 1. I've been saying this again and again. Why you keep ignoring the spec? Always update the spec."; the workspace's ROADMAP.md, section After release 1.0), and no release 1.0 gate reads it. Meanwhile Agent E2's reviewed questions are the proof that the marked option is right, and the fingerprints are the proof that it is still right by the files
 
 Test scenarios:
 - T-PRACTICE-003a (anywhere, automated by the quiz data check, to write): a fixture with a changed fingerprint fails and names the question; a fixture with a missing file fails; a fixture with every cited file unchanged passes.
-- T-PRACTICE-003b (anywhere with the gateway key, automated by the judge battery, to write): a fixture question whose marked option contradicts its file is rejected; a fixture question whose reasoning states what its file does not say is rejected; the pool passes.
 
 ### R-PRACTICE-010 The reasoning is shown after each answer, and the answer is then locked
 
@@ -116,21 +115,17 @@ Test scenarios:
 
 Why: the quiz tests understanding of mechanisms, and arithmetic tests something else.
 
-Source: SCOPE-10 ("test depth of understanding, not calculation").
+Source: SCOPE-10 ("test depth of understanding, not calculation"); the author, 2026-12-03: "Why do we need the judge? What is the problem you are trying to solve? Agent E2  questions are proven" and "You already updated the spec that a judge is not needed. That's after release 1.".
 
-- Given a question of the pool
-- When the judge checks it
-- Then answering it needs no arithmetic: the judge rejects a question that needs a value worked out that the question does not give, and accepts one that reads or compares figures the question gives
-- And it asks about how something works, or about a reading that misleads, as its knowledge files explain it
-- And a question the judge rejects is not published (R-PRACTICE-003)
-- And each verdict of the judge is kept in the file `website/book/quiz-checks.json`, and the judge runs again on a question only when the question has no verdict, or a fingerprint of a knowledge file it cites has changed, or the question's text has changed (R-PRACTICE-003)
-- And a question the judge rejected leaves the pool until a later check passes it
+- Given the pool of R-PRACTICE-009, which is every short Agent E2 question that cites a file and has no attachment, about 36 today
+- When the quiz is built
+- Then every question of the pool is published, and no model, QA reading or hand-written list keeps a question out for arithmetic
+- And the left-out list the build prints and writes is generated from the free rules of R-PRACTICE-009 only (too long, cites no file, has an attachment), is output only, and is never read back as input
+- And the rule "no calculation" of SCOPE-10 is not enforced in release 1.0: it rests on Agent E2's review of its questions; a question found to need a computed value is corrected in Agent E2, which owns it, and the quiz takes the corrected text with the next export
 
 Test scenarios:
-- T-PRACTICE-012a (anywhere with the gateway key, automated by the judge battery, to write): each question of the pool is classed as answerable without calculation and as testing a mechanism or a misleading reading; a fixture question that asks for a computed value is rejected, and a fixture question that compares two figures it gives passes.
-- T-PRACTICE-012b (anywhere, automated by a unit test of the quiz data check with a stub judge, to write): after a run, every question of the pool has its verdict in `website/book/quiz-checks.json`.
-- T-PRACTICE-012c (anywhere, same unit test, to write): with unchanged fingerprints and unchanged text, a second run does not call the judge for a question that has a verdict; a question with no verdict, one with a changed fingerprint and one with changed text each call it once.
-- T-PRACTICE-012d (anywhere, same unit test, to write): a question the stub judge rejects is absent from the pool the quiz draws from, and the check prints how many were left out.
+- T-PRACTICE-012a (anywhere, automated by the quiz data check, to write): the pool holds every short question of the export that cites a file and has no attachment, and the real pool is the 36 questions of today's export.
+- T-PRACTICE-012b (anywhere, automated by the quiz data check, to write): the generated left-out list holds exactly the questions the free rules of R-PRACTICE-009 exclude, each with its reason; deleting the list and building again gives the same pool.
 
 ### R-PRACTICE-013 The quiz keeps the site's look
 

@@ -1,10 +1,10 @@
-// T-DIAGRAM-003d (R-DIAGRAM-003): the review times of the cadence drawing and the pillar names of the pillar drawing, stored in
+// T-DIAGRAM-003d (R-DIAGRAM-003): the review times (Live, Daily, Weekly, Monthly) of the cadence drawing and the pillar names of the pillar drawing, stored in
 // site-logic/infographics/facts.json, equal Agent E2's knowledge in the export at the pinned commit.
 //   node tests/check-diagram-facts.mjs     the real facts against the export, then a planted wrong time, which must fail
 import { readFileSync } from 'node:fs'
 import { readExport, field } from '../scripts/lib/export-reader.mjs'
 
-const TIMES = { daily: /daily check[^\n]*?\babout\s+(\d+)\s+(\w+)/i, weekly: /weekly check[^\n]*?\babout\s+(\d+)\s+(\w+)/i, monthly: /monthly review[^\n]*?\babout\s+(\d+)\s+(\w+)/i }
+const TIMES = { live: /noc live screen[^\n]*?\babout\s+(\d+)\s+(\w+)/i, daily: /daily check[^\n]*?\babout\s+(\d+)\s+(\w+)/i, weekly: /weekly check[^\n]*?\babout\s+(\d+)\s+(\w+)/i, monthly: /monthly review[^\n]*?\babout\s+(\d+)\s+(\w+)/i }
 
 /** What the export says: the three review times and the five pillars, or the problems that stop it being read. */
 export function factsOfExport(records) {
@@ -33,7 +33,7 @@ export function factsOfExport(records) {
 export function differences(facts, found) {
   const out = [...found.problems]
   const norm = (t = '') => t.trim().toLowerCase().replace(/s$/, '')
-  for (const k of ['daily', 'weekly', 'monthly']) {
+  for (const k of ['live', 'daily', 'weekly', 'monthly']) {
     if (norm(facts.cadence?.[k]) !== norm(found.times[k])) out.push(`the cadence drawing: ${k} is "${facts.cadence?.[k]}" in facts.json, Agent E2 says "${found.times[k]}"`)
   }
   if (JSON.stringify(facts.pillars) !== JSON.stringify(found.pillars)) out.push(`the pillar drawing: the pillars are ${JSON.stringify(facts.pillars)} in facts.json, Agent E2 says ${JSON.stringify(found.pillars)}`)
@@ -43,6 +43,12 @@ export function differences(facts, found) {
 const facts = JSON.parse(readFileSync(new URL('../site-logic/infographics/facts.json', import.meta.url), 'utf8'))
 const found = factsOfExport(readExport().records)
 const problems = differences(facts, found)
+
+// A planted wrong Live time, as the original drawing had it before Agent E2 corrected it, must fail too.
+const wrongLive = differences({ ...facts, cadence: { ...facts.cadence, live: '10 seconds' } }, found)
+if (!wrongLive.some((p) => p.includes('cadence drawing') && p.includes('live') && p.includes('10 seconds'))) problems.push(`a planted live time of 10 seconds does not fail and name the drawing (got ${JSON.stringify(wrongLive)})`)
+const wrongMonthly = differences({ ...facts, cadence: { ...facts.cadence, monthly: '0.5 day' } }, found)
+if (!wrongMonthly.some((p) => p.includes('cadence drawing') && p.includes('monthly') && p.includes('0.5 day'))) problems.push(`a planted monthly time of 0.5 day does not fail and name the drawing (got ${JSON.stringify(wrongMonthly)})`)
 
 // A planted wrong time and a planted wrong pillar must fail, and name the drawing and the value.
 const wrongTime = differences({ ...facts, cadence: { ...facts.cadence, weekly: '2 hours' } }, found)

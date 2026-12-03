@@ -152,7 +152,7 @@ Prompt to check it: "List every rule or fact in your memory and project instruct
 
 ## Replies to the person
 
-The person is the expert in the field, and may not be a software developer. The rules for a reply are in CLAUDE.md, section Replies to the author, and each has a reason from this project.
+The person is the expert in the field, and may not be a software developer. The rules for a reply are in [method/replies-and-questions.md](../method/replies-and-questions.md), section Replies to the author, and each has a reason from this project.
 
 - **Short bullets, in the manner of a tool report.** No thanks, greetings, praise or apologies. The person skims.
 - **Approval only before a step.** Approval is permission to start. A review is asked only of finished work, and finished work is never called approved.

@@ -45,7 +45,7 @@ Test scenarios:
 
 Why: the author's text is the Book; a rewrite would make it a different book.
 
-Source: Q-WS-142; the converter's cell-fidelity rules in [CLAUDE-PROJECT.md](../../CLAUDE-PROJECT.md), section Content.
+Source: Q-WS-142; the converter's cell-fidelity rules in [CLAUDE-ARCHITECTURE.md](../../CLAUDE-ARCHITECTURE.md), section Content.
 
 - Given a chapter of the Word book
 - When its page is built
@@ -318,6 +318,7 @@ Test scenarios:
 - T-CONTENT-016d (anywhere, run by hand: `npm run prove:edition-flow`, to write): `npm run check:book-map` run on the Book the proof takes back prints 0 warnings, and the proof fails and shows the count when it prints any (the 250 warnings and 5 broken links of the copy that dropped the pages performance, capacity, other-metrics and esxtop).
 - T-CONTENT-016e (anywhere, run by hand: `npm run prove:edition-flow`, to write): for each Part, the proof counts the headings of the Book and of the copy at each level from 1 to 7 and fails, naming the Part and the level, when the numbers differ; a copy that lost its level-7 headings fails at level 7.
 - T-CONTENT-016f (anywhere, run by hand: `npm run prove:edition-flow`, to write): the words of the chapter "Provider Objects" of Part 3 in the copy equal those of the Book (the 1,299 words that the stripped images took out included), in two counts, each shown on failure: the equality test counts as `website/scripts/gen-chapter-index.mjs` counts after the attributes of `tr`, `td` and `th` are removed from both texts, because the two converters write different cell markup that carries no text (67 words in this chapter: 21,630 in both after removal); the threshold test uses the raw count the index uses to split pages, and the copy must be at or above `THRESHOLD` whenever the Book is, so that both split alike (22,220 in the Book and 22,287 in the copy, both above 22,000); a copy that strips the images fails and shows both counts.
+- T-CONTENT-016g (anywhere, run by hand after release 1.0: `npm run prove:edition-flow -- --before <folder> --after <folder>` over the five real Word files of two editions, every check strict; the author, 2026-12-03: "Do after Release 1.0"): the chain passes on real files, and the report names exactly the pages that changed between the two editions. No release 1.0 gate reads this scenario.
 
 ### R-CONTENT-017 Agent E2's export feeds search, numbers and the quiz's questions only
 

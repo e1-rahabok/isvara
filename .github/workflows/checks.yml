@@ -78,7 +78,14 @@ jobs:
       - name: The refresh report on a fixture book (T-CONTENT-016a)
         run: npm run test:refresh-report
       - name: A quiz round draws its questions as the specification says (T-PRACTICE-002a)
-        run: npm run test:round
+        run: |
+          npm run test:round
+          npm run test:topics
+          npm run test:mastery
+      - name: The quiz data check on fixtures, and on the real pool with its fingerprints and left-out list (T-PRACTICE-003a, 009a, 012b, 002c, 004c)
+        run: |
+          npm run test:quiz-data
+          npm run check:quiz
       - name: Store writers stay inside their prefixes (T-DEPLOY-005i)
         run: npm run check:store-writes
       - name: Address builder (T-DEPLOY-005h)

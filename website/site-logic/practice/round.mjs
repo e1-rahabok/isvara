@@ -1,13 +1,12 @@
 // A quiz round (R-PRACTICE-002): plain functions shared by the page and the tests. No React, no network, no clock; the draw takes its own random source.
-// A question of the pool carries `topics`, the topics of the knowledge files it cites. How a file maps to a topic is not written in the specification yet,
-// so the pool the page builds carries no topic, and a round is drawn from the whole pool.
+// A question of the pool carries `topic` (the first three segments of its main knowledge id) and `lens` (from the same id, or null); see topics.mjs.
 
 export const ROUND = 10
 /** A topic or a crossing offers rounds when it holds at least this many questions (R-PRACTICE-002). */
 export const MIN_TOPIC = 3
 
-/** The questions tagged with every one of the topics; no topic means the whole pool. */
-export const poolFor = (pool, topics) => pool.filter((q) => topics.every((t) => (q.topics ?? []).includes(t)))
+/** The questions of a topic, and of a lens of it when `lens` is given: a crossing. */
+export const poolFor = (pool, { topic, lens } = {}) => pool.filter((q) => (!topic || q.topic === topic) && (!lens || q.lens === lens))
 
 function shuffle(list, random) {
   const a = [...list]
@@ -15,14 +14,17 @@ function shuffle(list, random) {
   return a
 }
 
+/** Whether a topic, or a topic and lens together, holds enough questions for a round of its own. */
+export const offersRound = (pool, on) => poolFor(pool, on).length >= MIN_TOPIC
+
 /**
- * A round of up to 10 questions on one topic or a crossing. `seen` maps a question id to how many times it was asked before in rounds of this topic; the draw takes
- * the questions asked least often first, so a second round avoids the first while the pool allows. A pool smaller than the round gives all of it. A crossing whose
- * topics share fewer than 3 questions has no round of its own: the answer is { offer: topics }, the rounds of its topics.
+ * A round of up to 10 questions on a topic, or on a crossing of a topic and a lens. `seen` maps a question id to how many times it was asked before in rounds of this
+ * topic; the draw takes the questions asked least often first, so a second round avoids the first while the pool allows. A pool smaller than the round gives all of it.
+ * A crossing with fewer than 3 questions has no round of its own: the answer is { offer: { topic } }, the round of its topic.
  */
-export function drawRound(pool, topics, { seen = {}, size = ROUND, random = Math.random } = {}) {
-  const from = poolFor(pool, topics)
-  if (topics.length > 1 && from.length < MIN_TOPIC) return { offer: topics }
+export function drawRound(pool, on, { seen = {}, size = ROUND, random = Math.random } = {}) {
+  if (on.lens && !offersRound(pool, on)) return { offer: { topic: on.topic } }
+  const from = poolFor(pool, on)
   const byCount = new Map()
   for (const q of from) { const n = seen[q.id] ?? 0; byCount.set(n, [...(byCount.get(n) ?? []), q]) }
   const picked = []
@@ -32,8 +34,8 @@ export function drawRound(pool, topics, { seen = {}, size = ROUND, random = Math
   return { questions: picked }
 }
 
-/** The key a round's seen-counts are kept under: the same for the same topics in any order. */
-export const roundKey = (topics) => [...topics].sort().join('+') || 'all'
+/** The key a round's seen-counts are kept under. */
+export const roundKey = ({ topic, lens } = {}) => [topic, lens].filter(Boolean).join('+') || 'all'
 
 /** Rounds needed before a result says how it compares (R-PRACTICE-005). */
 export const MIN_ROUNDS = 20

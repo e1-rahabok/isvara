@@ -3,6 +3,8 @@
 import { chromium } from 'playwright-core'
 import { readExport, field } from '../scripts/lib/export-reader.mjs'
 import { parseQuestion, quizSelection } from '../site-logic/practice/questions.mjs'
+import { buildPool } from '../site-logic/practice/quizPool.mjs'
+import { publishable } from '../site-logic/practice/quizData.mjs'
 
 const base = process.env.BASE_URL
 if (!base) { console.error('test-quiz-page: set BASE_URL'); process.exit(2) }
@@ -53,7 +55,8 @@ expect((await page.textContent('.desktop-only main')).includes('stay in this bro
 await page.click('[data-testid=start]')
 await waitFor(1)
 const total = +(/of (\d+)/.exec(await page.textContent('[data-testid=progress]'))[1])
-expect(total === 10, `002: a round has 10 questions (got ${total})`)
+const cpuCount = publishable(buildPool()).filter((x) => x.topic === 'vsphere/technology/cpu').length
+expect(total === Math.min(10, cpuCount), `002: a round has 10 questions, or all of the topic's when it holds fewer (got ${total}, the topic holds ${cpuCount})`)
 
 // T-PRACTICE-010a: tick a wrong set on question 1; the correct options and the reasons show; the answer is locked and counts wrong
 let q = await current()
@@ -103,15 +106,15 @@ expect(!!(await page.$('[data-testid=start]')) && !(await page.$('[data-testid=q
 
 // finish a round: right answers all the way; the result says so and says the percentile has too few rounds
 await page.click('[data-testid=start]')
-for (let i = 1; i <= 10; i++) {
+for (let i = 1; i <= total; i++) {
   await waitFor(i); const c = await current()
   await tick(c.answers); await page.click('[data-testid=confirm]'); await page.waitForSelector('[data-testid=correction]'); await page.click('[data-testid=next]')
 }
 await page.waitForSelector('[data-testid=round-result]')
-expect((await page.textContent('[data-testid=round-result]')).includes('10 of 10 right'), '002: the result reads 10 of 10')
+expect((await page.textContent('[data-testid=round-result]')).includes(`${total} of ${total} right`), '002: the result reads all right')
 expect((await page.textContent('[data-testid=percentile]')).includes('Too few'), '005: with no stored rounds the result says too few')
-expect(records.length === 1 && Object.keys(records[0]).sort().join() === 'score,topic' && records[0].score === 10, `015a: exactly one score record with the topic and the score and nothing else (got ${JSON.stringify(records)})`)
-expect((await page.textContent('[data-testid=share-card]')).includes('10 of 10'), '005: the share card shows the score')
+expect(records.length === 1 && Object.keys(records[0]).sort().join() === 'score,topic' && records[0].score === total && records[0].topic === 'vsphere/technology/cpu', `015a: exactly one score record with the topic and the score and nothing else (got ${JSON.stringify(records)})`)
+expect((await page.textContent('[data-testid=share-card]')).includes(`${total} of ${total}`), '005: the share card shows the score')
 expect(!(await page.$('a[href*=board]')), '005: no board of scores')
 expect(requests.length === 0, `015a, 015b: a played round must make no request but the score record and the visits counter (got ${JSON.stringify(requests)})`)
 
@@ -120,11 +123,83 @@ stubbed = STUB
 await page.evaluate(() => localStorage.clear())
 await page.reload({ waitUntil: 'networkidle' })
 await page.click('[data-testid=start]')
-for (let i = 1; i <= 10; i++) { await waitFor(i); const c = await current(); await tick(c.answers); await page.click('[data-testid=confirm]'); await page.waitForSelector('[data-testid=correction]'); await page.click('[data-testid=next]') }
+for (let i = 1; i <= total; i++) { await waitFor(i); const c = await current(); await tick(c.answers); await page.click('[data-testid=confirm]'); await page.waitForSelector('[data-testid=correction]'); await page.click('[data-testid=next]') }
 await page.waitForSelector('[data-testid=round-result]')
 await page.waitForFunction(() => document.querySelector('[data-testid=percentile]')?.textContent?.includes('40%'))
 expect((await page.textContent('[data-testid=share-card]')).includes('40%'), '005b: the share card shows the percentile')
 expect(!(await page.$('[data-testid=desktop-invitation]:not([hidden])')) || !(await page.isVisible('[data-testid=desktop-invitation]')), '008b: no invitation at 1,280 px')
+
+// T-PRACTICE-002b (chooser): the topics show with their question counts; a topic under 3 questions offers no round; the counts are the pool's own
+{
+  const per = {}
+  for (const q of publishable(buildPool())) per[q.topic] = (per[q.topic] ?? 0) + 1
+  await page.evaluate(() => localStorage.clear()); await page.reload({ waitUntil: 'networkidle' })
+  for (const [t, n] of Object.entries(per)) {
+    const box = await page.$(`[data-testid="topic-${t}"]`)
+    expect(n >= 3 ? !!box : !box, `002b: topic ${t} (${n} questions) must ${n >= 3 ? '' : 'not '}offer a round`)
+    if (box && n >= 3) expect((await box.textContent()).includes(`${n} questions`), `002b: topic ${t} must show its ${n} questions`)
+  }
+  expect(!!(await page.$('[data-testid=small-topics]')), '002b: the topics with fewer than 3 questions are listed as having no round')
+}
+
+// T-PRACTICE-004a: answer the 5 CPU questions on how it works right and the 5 on how it is measured wrong; the mastery map colours both cells and names the weak lens;
+// a reload keeps it; clearing the storage clears it
+{
+  const cpu = '[data-testid="topic-vsphere/technology/cpu"]'
+  // the CPU round holds up to 10 published CPU questions; the how-it-works ones are answered right, the others wrong
+  const published = publishable(buildPool()).filter((x) => x.topic === 'vsphere/technology/cpu')
+  const lensOfId = new Map(published.map((x) => [x.id, x.lens]))
+  const want = {}
+  await page.goto(base + '/practice/quiz', { waitUntil: 'networkidle' })
+  await page.click(`${cpu} [data-testid=start]`)
+  const n = +(/of (\d+)/.exec(await page.textContent('[data-testid=progress]'))[1])
+  expect(n === Math.min(10, published.length), `004a: the CPU round holds ${Math.min(10, published.length)} of the ${published.length} published CPU questions (got ${n})`)
+  for (let i = 1; i <= n; i++) {
+    await waitFor(i); const c = await current()
+    const lens = lensOfId.get(c.id) ?? null
+    const right = lens === 'works'
+    if (lens) { want[lens] = want[lens] ?? { answered: 0, right: 0 }; want[lens].answered++; if (right) want[lens].right++ }
+    await tick(right ? c.answers : [c.options.map((o) => o.letter).find((l) => !c.answers.includes(l))])
+    await page.click('[data-testid=confirm]'); await page.waitForSelector('[data-testid=correction]'); await page.click('[data-testid=next]')
+  }
+  await page.waitForSelector('[data-testid=round-result]')
+  await page.goto(base + '/practice/mastery', { waitUntil: 'networkidle' })
+  const row = '[data-testid="row-vsphere/technology/cpu"]'
+  for (const l of ['measured', 'works', 'fails', 'managed']) {
+    const w = want[l] ?? { answered: 0, right: 0 }
+    expect((await page.getAttribute(`${row} [data-testid=cell-${l}]`, 'data-answered')) === String(w.answered) && (await page.getAttribute(`${row} [data-testid=cell-${l}]`, 'data-right')) === String(w.right), `004a: the ${l} cell shows ${w.right} right of ${w.answered}`)
+  }
+  const say = async () => (await page.textContent('[data-testid=sentence]')).trim()
+  expect((await say()) === 'Strong in how CPU works, weak in how CPU is measured.', `004a: the page names the weak lens (got ${await say()})`)
+  await page.reload({ waitUntil: 'networkidle' })
+  expect((await say()).startsWith('Strong in how CPU works'), '004a: a reload keeps the map')
+  expect((await page.textContent('main')).includes('only in this browser'), '004a: the page says the record lives only in the browser')
+  await page.evaluate(() => localStorage.clear()); await page.reload({ waitUntil: 'networkidle' })
+  expect(!(await say()).startsWith('Strong'), '004a: clearing the site storage clears the map')
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), '004a: the map has no sideways scroll at 1,280 px')
+}
+
+// T-PRACTICE-013a (desktop part): the quiz in both themes, with one question answered; the screenshots are kept in SHOTS_DIR for review, and the two themes differ
+{
+  const { mkdirSync } = await import('node:fs'); const { tmpdir } = await import('node:os')
+  const dir = process.env.SHOTS_DIR || `${tmpdir()}/quiz-shots`; mkdirSync(dir, { recursive: true })
+  const bg = {}
+  for (const theme of ['dark', 'light']) {
+    await page.goto(base + '/practice/quiz', { waitUntil: 'networkidle' })
+    await page.evaluate((t) => { localStorage.clear(); localStorage.setItem('iops:theme', t) }, theme)
+    await page.reload({ waitUntil: 'networkidle' })
+    await page.screenshot({ path: `${dir}/quiz-${theme}-topics.png` })
+    await page.click('[data-testid=start]'); await waitFor(1)
+    const c = await current(); await tick(c.answers); await page.click('[data-testid=confirm]'); await page.waitForSelector('[data-testid=correction]')
+    await page.screenshot({ path: `${dir}/quiz-${theme}-answered.png` })
+    bg[theme] = await page.evaluate(() => getComputedStyle(document.body).backgroundColor)
+    await page.goto(base + '/practice/mastery', { waitUntil: 'networkidle' })
+    await page.screenshot({ path: `${dir}/mastery-${theme}.png` })
+  }
+  expect(bg.dark !== bg.light, `013a: the two themes must differ (got ${JSON.stringify(bg)})`)
+  console.log(`screenshots in ${dir}`)
+  await page.evaluate(() => localStorage.clear())
+}
 
 // T-PRACTICE-013a (part): at 375 px the invitation shows alone, with Copy link of the page's own address
 const phone = await browser.newContext({ viewport: { width: 375, height: 800 }, permissions: ['clipboard-read', 'clipboard-write'] })
@@ -135,6 +210,10 @@ await pg.click('[data-testid=invite-copy]')
 expect((await pg.evaluate(() => navigator.clipboard.readText())) === base + '/practice/quiz', '008a: Copy link copies the page\'s own address')
 const links = await pg.$$eval('[data-testid=desktop-invitation] a', (as) => as.map((a) => a.getAttribute('href')))
 expect(links.length >= 3, '008a: the invitation links to the phone set')
+{
+  const m = await phone.newPage(); await m.goto(base + '/practice/mastery', { waitUntil: 'networkidle' })
+  expect(await m.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), '/practice/mastery must not scroll sideways at 375 px')
+}
 await browser.close()
 if (bad) process.exit(1)
 console.log('test-quiz-page: ok')
