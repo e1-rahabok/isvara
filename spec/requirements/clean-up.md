@@ -53,7 +53,7 @@ Source: DESIGN-6 (the top level as a table of contents; a map only for a name a 
 - Given the repository's tree
 - When a reader who knows private cloud operations, and neither Next.js nor software development, opens the repository's front page
 - Then the top level holds three folders: `spec/`, the plan; `website/`, everything isvara.io is built from and tested with; and `fleet-console/`, the Fleet Console, a standalone application that the website hosts a copy of at one address
-- And beside them the top level holds only files that a tool or a reader looks for there: `README.md`, `CLAUDE.md`, `CLAUDE-PROJECT.md`, `OPEN-QUESTIONS.md`, `SECURITY.md`, `CONTRIBUTING.md`, `THIRD-PARTY-NOTICES.md` (R-WS-032), `style-baseline.yaml`, `.github/` and `.gitignore`
+- And beside them the top level holds only files that a tool or a reader looks for there: `README.md`, `CLAUDE.md`, `CLAUDE-PROJECT.md`, `CLAUDE-ARCHITECTURE.md`, `OPEN-QUESTIONS.md`, `SECURITY.md`, `CONTRIBUTING.md`, `THIRD-PARTY-NOTICES.md` (R-WS-032), `style-baseline.yaml`, `.github/` and `.gitignore`
 - And `website/` is the Next.js project, with seven folders: `app/` and `public/`, whose names Next.js fixes; `user-interface/`; `site-logic/`; `book/`, the Book's text and the indexes made from it, today's `content/`; `tests/`, today's `answer-tests/` with the test and check programs of today's `scripts/`; and `scripts/`, the programs a person or a workflow runs to make or publish something
 - And the project's settings files, `DESIGN.md` and `MCP.md` sit in `website/`, beside what they describe
 - And a file of today's `content/` that is no part of the Book, such as the stored sample answers and the state of the downloads, sits beside the code that reads it
