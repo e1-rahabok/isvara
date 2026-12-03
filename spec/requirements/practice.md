@@ -74,7 +74,7 @@ Source: Q-WS-112 (fingerprints; the build stops when a cited file changes; the a
 - When the site is built with a newer export
 - Then the build fails when a cited file changed or no longer exists, and names the question and the file
 - And the build passes again only after the question has been checked against the new file and its fingerprints updated, and the author approves only the questions that changed (Q-WS-112)
-- And no model judge runs: Agent E2's reviewed questions are the proof that the marked option is right, and the fingerprints are the proof that it is still right by the files
+- And no model judge runs in release 1.0: it moves after release 1.0 (the author, 2026-12-03: "Move after release 1. I've been saying this again and again. Why you keep ignoring the spec? Always update the spec."; the workspace's ROADMAP.md, section After release 1.0), and no release 1.0 gate reads it. Meanwhile Agent E2's reviewed questions are the proof that the marked option is right, and the fingerprints are the proof that it is still right by the files
 
 Test scenarios:
 - T-PRACTICE-003a (anywhere, automated by the quiz data check, to write): a fixture with a changed fingerprint fails and names the question; a fixture with a missing file fails; a fixture with every cited file unchanged passes.
