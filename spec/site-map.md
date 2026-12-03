@@ -53,11 +53,11 @@ The one list of every page of isvara.io: its address, who it is for, which miles
 | `/infographics/io-path` | The storage I/O path as a drawing, with links to the Book. For: Reader. | parallel only, M4 | R-CONTENT-014 |
 | `/infographics/<id>` | Six drawings, drafts until reviewed. For: Reader. | parallel only, M4.5 | R-DIAGRAM-003 |
 | `/safety` | How the guard and the evals keep Ask safe. For: Leader. | planned, M5 | R-ASK-012 |
-| `/practice` | Practice: the page that leads to every round. For: Reader. | planned, M6 | R-PRACTICE-001 |
+| `/practice` | Practice: the page that leads to every round. For: Reader. | parallel only, M6 | R-PRACTICE-001 |
 | `/practice/quiz` | A quiz round on a path or crossing. For: Reader. | parallel only, M6 | R-PRACTICE-002 |
 | `/practice/mastery` | The mastery map. For: Reader. | parallel only, M6 | R-PRACTICE-004 |
 | `/practice/daily` | The daily question. For: Reader. | parallel only, M6 | R-PRACTICE-006 |
-| `/practice/week` | The quiz of the week. For: Reader. | planned, M6 | R-PRACTICE-008 |
+| `/practice/week` | The quiz of the week. For: Reader. | parallel only, M6 | R-PRACTICE-008 |
 | `/week/<week>` | The quote of the week and its detail. For: Reader. | parallel only, M6 | R-SITE-012 |
 | `/leaders` | For leaders: the author's SP5 corrections on one page. For: Leader. | planned, M7 | R-SITE-014 |
 | `/whats-new` | What's New: one entry a week. For: Reader. | parallel only, M7 | R-SITE-003 |
