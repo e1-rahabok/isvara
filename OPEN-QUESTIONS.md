@@ -12,7 +12,7 @@ What it is: the cadence map is your page `docs/cadence-map/index.html` in privat
 - **Working assumption:** Agent E2's figures, as R-DIAGRAM-003 says today.
 - **Needed from you:** the figure to draw for each.
 
-Answer:
+Answer (2026-12-03): "Live is 5 second. Monthly is 1 day. Update Agent E2 as appropriate. Ensure knowledge is sync". The cadence map shows Live 5 seconds and Monthly 1 day; Agent E2 states the Live time (R-DIAGRAM-003).
 
 ### Q-ISVARA-16 What happens to the cadence map's information panels and its Technical details gallery?
 
@@ -25,7 +25,7 @@ What it is: the original opens four information panels (best practice for a NOC 
 
 Answer, gallery only (2026-12-03): "The gallery is for you to use in the book pages. It's not meant to go together as 1 set in a page by itself. It's part of The SP5 Framework. I supplied the page to override the book as it's in HTML format." The gallery's drawings are figures for Book pages of the SP5 framework, not a page of their own. The panels are still open.
 
-Answer:
+Answer (2026-12-03): "You can port and link, but ensure you follow the original. Do not create ugly diagram." The four panels are ported with the author's text and look and linked to the Book (R-DIAGRAM-005).
 
 ### Q-ISVARA-17 Whose words does the proactive operations map use?
 
@@ -35,7 +35,7 @@ What it is: the original image (media/proactive-operations.png) shows the reacti
 - **Working assumption:** your original words and layout, with Agent E2's cadences shown on the cadence map only.
 - **Needed from you:** the choice.
 
-Answer:
+Answer (2026-12-03): "Mine". The proactive operations map keeps the author's words and layout (R-DIAGRAM-003, R-DIAGRAM-005).
 
 ### Q-ISVARA-18 How does each drawing behave when a visitor taps a box?
 
@@ -45,7 +45,7 @@ What it is: the original cadence map opens a panel from its info buttons and has
 - **Working assumption:** the first option, with the link marked by a small icon so the layout stays yours.
 - **Needed from you:** the choice.
 
-Answer:
+Answer (2026-12-03): "Agree". Every box links to its Book section, marked by a small icon (R-DIAGRAM-001, R-DIAGRAM-003).
 
 ### Q-ISVARA-14 What happens to the questions already kept in the Blob store without an end date?
 
