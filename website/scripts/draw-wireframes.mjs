@@ -30,9 +30,9 @@ const PAGES = [
     id: 'home-first-visit', title: 'Home, first visit', address: '/', screen: DESKTOP, h: 900,
     parts: [
       HEADER,
-      { c: 1, w: 12, y: 84, h: 80, kind: 'input', t: 'Search and Ask', l: ['Search box: the Book, figures, metrics, misreadings  ·  Ask box: "Ask Agent E2 about your environment"  [Ask]'] },
+      { c: 1, w: 12, y: 84, h: 80, kind: 'input', t: 'Search and Ask, under the title and one sentence on the Book\'s approach (most teams learn of a problem from a user complaint or an alert; the Book moves operations to a service level agreement measured on each virtual machine)', l: ['Search box: the Book, figures, metrics, misreadings  ·  Ask box: "Ask Agent E2 about your environment"  [Ask]'] },
       { c: 1, w: 8, y: 180, h: 400, t: 'The Book', l: ['In order: Executive Summary · Part 1 · Part 2 · Part 3 · Part 4', 'The SP5 framework, in order', 'From an object: Guest OS · VM · ESXi · Cluster · Datastore', 'From a technology: CPU · Memory · Storage · Network', 'From an operation: Performance · Capacity · Availability · Configuration'] },
-      { c: 9, w: 4, y: 180, h: 192, kind: 'input', t: 'Why this Book, then the quote of the week', l: ['Most teams learn of a problem from a user complaint or an alert; the Book moves operations to a service level agreement measured on each virtual machine', 'This week: one of the author\'s lines, a mistake struck above it', 'Click: the detail  ·  For leaders →'] },
+      { c: 9, w: 4, y: 180, h: 192, kind: 'input', t: 'Quote of the week', l: ['One of the author\'s lines, a mistake struck above it', 'Click: the detail', 'CIO brief: the eleven corrections on one page →'] },
       { c: 9, w: 4, y: 388, h: 192, kind: 'input', t: 'Quiz of the week', l: ['Five questions for the week', 'A score to share'] },
       { c: 1, w: 6, y: 596, h: 120, t: 'Two applications', l: ['PCM (Private Cloud Manager): the KPIs of a lab, explained by Agent E2', 'Your own vCenter: a rebuilt vCenter, sample data', 'Each: Runs in your private cloud · Try the hosted copy · How to get it', 'Your own vCenter shows once its hosted copy is live'] },
       { c: 7, w: 6, y: 596, h: 120, t: 'Parts of the product', l: ['Agent E2 holds the knowledge from the Book', 'isvara.io · PCM · VCF vCommunity Adapter read it. The whole concept →'] },
@@ -48,7 +48,7 @@ const PAGES = [
       { c: 1, w: 12, y: 84, h: 80, kind: 'input', t: 'Search and Ask', l: ['Search box  ·  Ask box, with "Continue your last thread" when one is kept'] },
       { c: 1, w: 8, y: 180, h: 112, kind: 'when', t: 'Continue reading (return visit only)', l: ['The last page of the Book read, at its section'] },
       { c: 1, w: 8, y: 308, h: 272, t: 'The Book', l: ['In order · The SP5 framework · From an object · a technology · an operation'] },
-      { c: 9, w: 4, y: 180, h: 192, kind: 'input', t: 'Why this Book, then the quote of the week', l: ['Most teams learn of a problem from a user complaint or an alert; the Book moves operations to a service level agreement measured on each virtual machine', 'This week: one of the author\'s lines, a mistake struck above it', 'Click: the detail  ·  For leaders →'] },
+      { c: 9, w: 4, y: 180, h: 192, kind: 'input', t: 'Quote of the week', l: ['One of the author\'s lines, a mistake struck above it', 'Click: the detail', 'CIO brief: the eleven corrections on one page →'] },
       { c: 9, w: 4, y: 388, h: 192, kind: 'input', t: 'Quiz of the week', l: ['Five questions for the week', 'Your last score'] },
       { c: 1, w: 6, y: 596, h: 120, t: 'Two applications', l: ['PCM · Your own vCenter (once its hosted copy is live) · Runs in your private cloud'] },
       { c: 7, w: 6, y: 596, h: 120, t: 'Parts of the product', l: ['Agent E2 holds the knowledge; the other parts read it. The whole concept →'] },
@@ -86,7 +86,7 @@ const PAGES = [
     ],
   },
   {
-    id: 'leaders', title: 'For leaders', address: '/leaders', screen: DESKTOP, h: 900,
+    id: 'leaders', title: 'CIO brief', address: '/leaders', screen: DESKTOP, h: 900,
     parts: [
       HEADER,
       { c: 1, w: 12, y: 84, h: 80, t: 'The answer', l: ['From reactive to proactive, from alert-driven to insight-driven', 'The author\'s SP5 corrections, on one page'] },

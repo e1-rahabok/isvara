@@ -81,6 +81,9 @@ export function Home({ starts, parts, entries, applications, quote, built }: Hom
         <p className="home-intro" style={{ margin: '16px 0 0', maxWidth: '62ch', fontSize: 'clamp(16px,1.4vw,18px)', lineHeight: '1.6', color: 'var(--mute)' }}>
           A Book on VMware Cloud Foundation and vSphere operations, written for administrators, with Agent E2 to answer questions from it.
         </p>
+        <p data-home-answer-line className="home-intro" style={{ margin: '12px 0 0', maxWidth: '62ch', fontSize: 'clamp(16px,1.4vw,18px)', lineHeight: '1.6', color: 'var(--ink)' }}>
+          Most teams learn of a problem from a user complaint or an alert. The Book moves operations to a service level agreement measured on each virtual machine, so the team sees the problem first.
+        </p>
         <div className="home-hero" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(min(100%,360px),1fr))', gap: '14px', marginTop: '28px' }}>
           <button type="button" onClick={openPalette} data-home-search className="h-line28" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '12px', padding: '16px 18px', border: '1px solid rgba(var(--line-rgb),.16)', borderRadius: '12px', background: 'var(--panel)', fontSize: '16px', color: 'var(--mute)', textAlign: 'left' }}>
             <span>Search the Book, figures, metrics and misreadings</span>
@@ -150,14 +153,10 @@ export function Home({ starts, parts, entries, applications, quote, built }: Hom
           </div>
           </div>
           <div className="hg-4 hg-stack">
-            <div data-home-answer style={box}>
-              <div style={label}>Why this Book</div>
-              <p style={{ margin: '12px 0 0', fontSize: 'clamp(18px,1.8vw,22px)', lineHeight: '1.45', letterSpacing: '-.01em' }}>
-                Most teams learn of a problem from a user complaint or an alert. The Book moves operations to a service level agreement measured on each virtual machine, so the team sees the problem first.
-              </p>
-              <div data-home-quote style={{ marginTop: '18px', paddingTop: '16px', borderTop: '1px solid rgba(var(--line-rgb),.1)' }}>{quote}</div>
+            <div data-home-answer className="stretch-card" style={box}>
+              <div data-home-quote>{quote}</div>
               {built.leaders && (
-                <Link href="/leaders" data-home-leaders className="h-text-accent" style={{ display: 'inline-block', marginTop: '14px', fontSize: '15px', fontWeight: '500', color: 'var(--accent)' }}>For leaders</Link>
+                <Link href="/leaders" data-home-leaders className="h-text-accent above" style={{ display: 'inline-block', marginTop: '14px', fontSize: '15px', fontWeight: '500', color: 'var(--accent)' }}>CIO brief: the eleven corrections on one page</Link>
               )}
             </div>
             {built.practiceWeek && (

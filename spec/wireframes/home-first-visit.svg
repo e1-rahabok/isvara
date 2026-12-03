@@ -9,7 +9,7 @@
 <text x="28.0" y="77.0" font-size="12" font-weight="bold" fill="#222">Header</text>
 <text x="28.0" y="92.0" font-size="10.5" fill="#333">isvara · Read · Ask · Applications · Practice · Tools · How it's built · Download · About us · Search ⌘K · theme</text>
 <rect x="100.0" y="116.0" width="800.0" height="53.3" rx="5" fill="#dcdcdc" stroke="#5c5c5c" stroke-width="1.2"/>
-<text x="108.0" y="133.0" font-size="12" font-weight="bold" fill="#222">Search and Ask</text>
+<text x="108.0" y="133.0" font-size="12" font-weight="bold" fill="#222">Search and Ask, under the title and one sentence on the Book's approach (most teams learn of a problem from a user complaint or an alert; the Book moves operations to a service level agreement measured on each virtual machine)</text>
 <text x="108.0" y="148.0" font-size="10.5" fill="#333">Search box: the Book, figures, metrics, misreadings  ·  Ask box: "Ask Agent E2 about your environment"  [Ask]</text>
 <rect x="100.0" y="180.0" width="528.0" height="266.7" rx="5" fill="#f3f3f3" stroke="#8a8a8a" stroke-width="1.2"/>
 <text x="108.0" y="197.0" font-size="12" font-weight="bold" fill="#222">The Book</text>
@@ -19,10 +19,10 @@
 <text x="108.0" y="257.0" font-size="10.5" fill="#333">From a technology: CPU · Memory · Storage · Network</text>
 <text x="108.0" y="272.0" font-size="10.5" fill="#333">From an operation: Performance · Capacity · Availability · Configuration</text>
 <rect x="644.0" y="180.0" width="256.0" height="128.0" rx="5" fill="#dcdcdc" stroke="#5c5c5c" stroke-width="1.2"/>
-<text x="652.0" y="197.0" font-size="12" font-weight="bold" fill="#222">Why this Book, then the quote of the week</text>
-<text x="652.0" y="212.0" font-size="10.5" fill="#333">Most teams learn of a problem from a user complaint or an alert; the Book moves operations to a service level agreement measured on each virtual machine</text>
-<text x="652.0" y="227.0" font-size="10.5" fill="#333">This week: one of the author's lines, a mistake struck above it</text>
-<text x="652.0" y="242.0" font-size="10.5" fill="#333">Click: the detail  ·  For leaders →</text>
+<text x="652.0" y="197.0" font-size="12" font-weight="bold" fill="#222">Quote of the week</text>
+<text x="652.0" y="212.0" font-size="10.5" fill="#333">One of the author's lines, a mistake struck above it</text>
+<text x="652.0" y="227.0" font-size="10.5" fill="#333">Click: the detail</text>
+<text x="652.0" y="242.0" font-size="10.5" fill="#333">CIO brief: the eleven corrections on one page →</text>
 <rect x="644.0" y="318.7" width="256.0" height="128.0" rx="5" fill="#dcdcdc" stroke="#5c5c5c" stroke-width="1.2"/>
 <text x="652.0" y="335.7" font-size="12" font-weight="bold" fill="#222">Quiz of the week</text>
 <text x="652.0" y="350.7" font-size="10.5" fill="#333">Five questions for the week</text>

@@ -24,7 +24,7 @@ export const TUTORIAL: Entry = { label: 'How it is built', href: '/how-its-built
 export const MCP: Entry = { label: 'MCP', href: '/mcp', on: ['/mcp'] };
 export const DOWNLOADS: Entry = { label: 'Downloads', href: '/download', on: ['/download'] };
 export const TEAM: Entry = { label: 'Team', href: '/team', on: ['/team'] };
-export const LEADERS: Entry = { label: 'For leaders', href: '/leaders', on: ['/leaders'] };
+export const LEADERS: Entry = { label: 'CIO brief', href: '/leaders', on: ['/leaders'] };
 export const SAFETY: Entry = { label: 'How Ask is kept safe', href: '/safety', on: ['/safety'] };
 
 /** From 768 to 1,300 pixels, after the main entries. The two pages of the tutorial and the downloads are the main entries already. */
