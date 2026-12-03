@@ -30,7 +30,7 @@ The author, 2026-11-29, reviewing the whole experience: "A VMware Admin comes to
 |---|---|---|---|
 | Search | One box over the Book, figures, glossary, misreadings and metric names (R-CONTENT-013) | M4 | "Can it return image": yes, figures are results |
 | Ask | Agent E2 answers, with sources (R-ASK-001) | M5 | Agent E2 |
-| Read | The Book: one guide, in its order, as the SP5 framework, or from three starts (R-CONTENT-009) | M4 | The main content; one coherent guide |
+| Read | The Book, in its order, as the SP5 framework, or from three starts (R-CONTENT-009) | M4 | The main content, read as one book |
 | Demo PCM | A link to PCM's public demo (R-SITE-011) | M3.5 | Shown on the home page |
 | Demo Your own vCenter | A rebuilt vCenter on sample data (R-VCENTER-001) | M9 | Shown on the home page |
 | The big picture | The six parts and how they fit (R-CONTENT-023) | M4 | Shown on the home page |
@@ -191,14 +191,14 @@ The home page is one address for everyone. A first visit and a return differ onl
 
 1. **Header** (full width): isvara · Read · Ask · Applications · Practice · Tools · How it's built · Download · About us · Search ⌘K · theme
 2. **Search and Ask** (columns 1 to 12 of 12, to use): Search box: the Book, figures, metrics, misreadings  ·  Ask box: "Ask Agent E2 about your environment"  [Ask]
-3. **Read: the Book, one guide** (columns 1 to 8 of 12): In order: Executive Summary · Part 1 · Part 2 · Part 3 · Part 4; The SP5 framework, in order; From an object: Guest OS · VM · ESXi · Cluster · Datastore; From a technology: CPU · Memory · Storage · Network; From an operation: Performance · Capacity · Availability · Configuration
-4. **The answer, then the quote of the week** (columns 9 to 12 of 12, to use): From reactive to proactive, from alert-driven to insight-driven; This week: one of the author's lines, a mistake struck above it; Click: the detail  ·  For leaders →
+3. **The Book** (columns 1 to 8 of 12): In order: Executive Summary · Part 1 · Part 2 · Part 3 · Part 4; The SP5 framework, in order; From an object: Guest OS · VM · ESXi · Cluster · Datastore; From a technology: CPU · Memory · Storage · Network; From an operation: Performance · Capacity · Availability · Configuration
+4. **Why this Book, then the quote of the week** (columns 9 to 12 of 12, to use): Most teams learn of a problem from a user complaint or an alert; the Book moves operations to a service level agreement measured on each virtual machine; This week: one of the author's lines, a mistake struck above it; Click: the detail  ·  For leaders →
 5. **Quiz of the week** (columns 9 to 12 of 12, to use): Five questions for the week; A score to share
 6. **Two applications** (columns 1 to 6 of 12): PCM (Private Cloud Manager): the KPIs of a lab, explained by Agent E2; Your own vCenter: a rebuilt vCenter, sample data; Each: Runs in your private cloud · Try the hosted copy · How to get it; Your own vCenter shows once its hosted copy is live
-7. **The big picture** (columns 7 to 12 of 12): Six parts, one knowledge: Book · Workshop · isvara.io; Agent E2 · Adapter · PCM. How they fit →
-8. **What isvara.io is (first visit only)** (columns 1 to 4 of 12, only in that case): One line, and three doors:; Search · Ask · Read
+7. **Parts of the product** (columns 7 to 12 of 12): Agent E2 holds the knowledge from the Book; isvara.io · PCM · VCF vCommunity Adapter read it. The whole concept →
+8. **What isvara.io is (first visit only)** (columns 1 to 4 of 12, only in that case): One line on what isvara.io is, then:; Search · Ask · Read
 9. **Download** (columns 5 to 8 of 12): The book and its files
-10. **How it's built** (columns 9 to 12 of 12): The whole product, built; with spec-driven development
+10. **How it's built** (columns 9 to 12 of 12): Tutorial on spec-driven development; with an AI agent
 
 </details>
 <!-- end wireframe home-first-visit -->
@@ -211,11 +211,11 @@ The home page is one address for everyone. A first visit and a return differ onl
 1. **Header** (full width): isvara · Read · Ask · Applications · Practice · Tools · How it's built · Download · About us · Search ⌘K · theme
 2. **Search and Ask** (columns 1 to 12 of 12, to use): Search box  ·  Ask box, with "Continue your last thread" when one is kept
 3. **Continue reading (return visit only)** (columns 1 to 8 of 12, only in that case): The last page of the Book read, at its section
-4. **The answer, then the quote of the week** (columns 9 to 12 of 12, to use): From reactive to proactive, from alert-driven to insight-driven; This week: one of the author's lines, a mistake struck above it; Click: the detail  ·  For leaders →
-5. **Read: the Book, one guide** (columns 1 to 8 of 12): In order · The SP5 framework · From an object · a technology · an operation
+4. **Why this Book, then the quote of the week** (columns 9 to 12 of 12, to use): Most teams learn of a problem from a user complaint or an alert; the Book moves operations to a service level agreement measured on each virtual machine; This week: one of the author's lines, a mistake struck above it; Click: the detail  ·  For leaders →
+5. **The Book** (columns 1 to 8 of 12): In order · The SP5 framework · From an object · a technology · an operation
 6. **Quiz of the week** (columns 9 to 12 of 12, to use): Five questions for the week; Your last score
 7. **Two applications** (columns 1 to 6 of 12): PCM · Your own vCenter (once its hosted copy is live) · Runs in your private cloud
-8. **The big picture** (columns 7 to 12 of 12): Six parts, one knowledge. How they fit →
+8. **Parts of the product** (columns 7 to 12 of 12): Agent E2 holds the knowledge; the other parts read it. The whole concept →
 9. **Since your last visit (return visit only)** (columns 1 to 4 of 12, only in that case): The three newest changes, a correction marked; Opens What's New →
 10. **Download** (columns 5 to 8 of 12): The book and its files
 11. **How it's built** (columns 9 to 12 of 12): The tutorial
@@ -333,7 +333,7 @@ The page a CIO reads in three minutes ([design-directions.md](design-directions.
 <details><summary>The parts, top to bottom</summary>
 
 1. **Header** (full width): isvara · Read · Ask · Applications · Practice · Tools · How it's built · Download · About us · Search ⌘K · theme
-2. **Title** (columns 1 to 12 of 12): Practice · five ways to test what you know
+2. **Title** (columns 1 to 12 of 12): Practice · quizzes and a game on private cloud operations
 3. **Quiz** (columns 1 to 4 of 12, to use): A path or a crossing; 10 questions; Start a round
 4. **Mastery map** (columns 5 to 8 of 12, to use): Paths × lenses, filled as you prove each part; Open
 5. **Today's question** (columns 9 to 12 of 12, to use): One question for everyone; Answer

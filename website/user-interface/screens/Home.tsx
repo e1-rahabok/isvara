@@ -117,8 +117,8 @@ export function Home({ starts, parts, entries, applications, quote, built }: Hom
           )}
                     <div className="hg-paths" data-home-paths style={box}>
             <div style={label}>Read</div>
-            <h2 style={h2}>The Book, one guide, three ways in</h2>
-            <p style={body}>The Executive Summary and four Parts, in order or from the object, the technology or the operation you work on.</p>
+            <h2 style={h2}>The Book</h2>
+            <p style={body}>The Executive Summary and four Parts. Read them in order, or start from the object, the technology or the operation you work on.</p>
             <div style={{ marginTop: '18px' }}>
               <div style={row}>
                 <span style={rowLabel}>In order</span>
@@ -151,9 +151,9 @@ export function Home({ starts, parts, entries, applications, quote, built }: Hom
           </div>
           <div className="hg-4 hg-stack">
             <div data-home-answer style={box}>
-              <div style={label}>The answer</div>
+              <div style={label}>Why this Book</div>
               <p style={{ margin: '12px 0 0', fontSize: 'clamp(18px,1.8vw,22px)', lineHeight: '1.45', letterSpacing: '-.01em' }}>
-                Operations still run on complaints, alerts and firefighting. There is an answer: from reactive to proactive, from alert-driven to insight-driven.
+                Most teams learn of a problem from a user complaint or an alert. The Book moves operations to a service level agreement measured on each virtual machine, so the team sees the problem first.
               </p>
               <div data-home-quote style={{ marginTop: '18px', paddingTop: '16px', borderTop: '1px solid rgba(var(--line-rgb),.1)' }}>{quote}</div>
               {built.leaders && (
@@ -175,14 +175,14 @@ export function Home({ starts, parts, entries, applications, quote, built }: Hom
             <div style={{ marginTop: '16px' }}><ApplicationCards {...applications} /></div>
           </div>
                     <div className="hg-6" data-home-picture style={box}>
-            <div style={label}>The big picture</div>
-            <h2 style={h2}>Six parts, one body of knowledge</h2>
-            <p style={body}>The Book, the Workshop, isvara.io, Agent E2, the VCF vCommunity Adapter and PCM (Private Cloud Manager) all draw on the knowledge Agent E2 holds.</p>
-            <Link href="/concept" className="h-text-accent" style={{ display: 'inline-block', marginTop: '14px', fontSize: '15px', fontWeight: '500', color: 'var(--accent)' }}>How the parts fit</Link>
+            <div style={label}>The parts</div>
+            <h2 style={h2}>Parts of the product</h2>
+            <p style={body}>Agent E2 holds the knowledge from the Book. isvara.io, PCM (Private Cloud Manager) and the VCF vCommunity Adapter read it, so all three give the same numbers.</p>
+            <Link href="/concept" className="h-text-accent" style={{ display: 'inline-block', marginTop: '14px', fontSize: '15px', fontWeight: '500', color: 'var(--accent)' }}>The whole concept</Link>
           </div>
           {visit?.kind === 'first' && (
             <div data-home-first className="hg-4" style={{ ...box, alignSelf: 'start' }}>
-              <span style={{ fontSize: '16px', lineHeight: '1.5' }}>Isvara is a Book and an expert agent for private cloud operations. Three ways in:</span>
+              <span style={{ fontSize: '16px', lineHeight: '1.5' }}>Isvara is a Book on running a private cloud, and Agent E2 answers questions from it. Start with:</span>
               <span style={{ display: 'flex', gap: '18px', fontWeight: '500', marginTop: '10px' }}>
                 <button type="button" onClick={openPalette} className="h-text-accent" style={{ padding: '0', border: '0', background: 'none', font: 'inherit', color: 'var(--accent)' }}>Search</button>
                 <Link href="/ask" className="h-text-accent" style={{ color: 'var(--accent)' }}>Ask</Link>
@@ -212,8 +212,8 @@ export function Home({ starts, parts, entries, applications, quote, built }: Hom
           </div>
                     <div className="hg-4" data-home-built style={box}>
             <div style={label}>How it is built</div>
-            <h2 style={h2}>The whole product, built with specifications</h2>
-            <p style={body}>A tutorial on spec-driven development with an AI agent, one chapter to a page, with the templates it uses.</p>
+            <h2 style={h2}>Tutorial on spec-driven development</h2>
+            <p style={body}>How Isvara, Agent E2 and PCM were built with an AI agent. Each chapter is one page, and the templates are included.</p>
             <Link href="/how-its-built" className="h-text-accent" style={{ display: 'inline-block', marginTop: '14px', fontSize: '15px', fontWeight: '500', color: 'var(--accent)' }}>Read the tutorial</Link>
           </div>
         </div>

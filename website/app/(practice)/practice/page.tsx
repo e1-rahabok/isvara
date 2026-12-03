@@ -3,8 +3,8 @@ import Link from 'next/link';
 import { MONO } from '@/user-interface/frame/ui';
 import { OG_IMAGE } from '@/site-logic/common/seo';
 
-const TITLE = 'Practice: five ways to test what you know';
-const DESC = 'A quiz round, the quiz of the week, the mastery map, the daily question and the 2am game: five ways to test what you know about running a private cloud.';
+const TITLE = 'Practice: quizzes and a game';
+const DESC = 'A quiz round, the quiz of the week, the mastery map, the daily question and the 2am game, to test what you know about running a private cloud.';
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -20,14 +20,14 @@ const TILES: { href: string; name: string; text: string; action: string }[] = [
   { href: '/practice/mastery', name: 'Mastery map', text: 'Topics against the four lenses, filled in as you answer. Shows the lens to study next.', action: 'Open the map' },
   { href: '/practice/daily', name: "Today's question", text: 'One question for every visitor each day, with the share who got it right.', action: 'Answer' },
   { href: '/practice/week', name: 'Quiz of the week', text: 'Five questions on the quote of the week, the same for everyone, with a score to share.', action: 'Play' },
-  { href: '/2am', name: '2am game', text: 'Three incidents, one night.', action: 'Play' },
+  { href: '/2am', name: '2am game', text: 'Work three incident tickets as the engineer on call.', action: 'Play' },
 ];
 
 export default function Page() {
   return (
     <main style={{ maxWidth: '1360px', margin: '0 auto', padding: 'clamp(40px,6vw,88px) clamp(18px,4vw,56px) clamp(64px,8vw,104px)' }}>
       <div style={{ fontFamily: MONO, fontSize: '12px', letterSpacing: '.08em', textTransform: 'uppercase', color: 'var(--accent)' }}>Practice</div>
-      <h1 style={{ margin: '16px 0 0', fontSize: 'clamp(40px,6vw,80px)', fontWeight: 500, letterSpacing: '-.05em', lineHeight: 0.98 }}>Five ways to test what you know.</h1>
+      <h1 style={{ margin: '16px 0 0', fontSize: 'clamp(40px,6vw,80px)', fontWeight: 500, letterSpacing: '-.05em', lineHeight: 0.98 }}>Quizzes and a game on private cloud operations</h1>
       <p style={{ maxWidth: '62ch', marginTop: '18px', fontSize: '17px', lineHeight: 1.6, color: 'var(--mute)' }}>
         Every question comes from Agent E2&rsquo;s reviewed set. Your answers stay in this browser.
       </p>
