@@ -95,7 +95,7 @@ export const DIAGRAMS = [
   {
     id: 'pillars',
     title: 'How the pillars relate',
-    description: `The five pillars (${P.join(', ')}), what sits under them, and the six drivers that feed them. Pick a box to light its links.`,
+    description: `The five pillars (${P.join(', ')}), what feeds them and what sits under them, as the author drew them. Pick a box to light its arrows.`,
     cols: 6,
     nodes: [
       { name: 'Share', label: ['Share'], row: 0, col: 0, span: 2, tone: 'd', text: 'Share leads to contention, the quality of service. Reservation in the planning stage becomes share in the running stage.' },

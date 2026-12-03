@@ -4,6 +4,7 @@
 // original's own pixels (985 wide). What differs from an original is listed in `corrected`, each with its reason.
 import { SP5_BODY, FINDING_FLOW_BODY } from './originalSvgs.mjs';
 import { WIDTHS } from './originalWidths.mjs';
+import { PILLARS_SIZE, PILLARS_BOXES, PILLARS_BODY } from './pillarsBody.mjs';
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const FONT = "'Segoe UI', Helvetica, Arial, sans-serif";
@@ -87,6 +88,37 @@ export const ORIGINALS = {
     ],
     corrected: [
       { what: 'The fourth pillar is named "Security"', why: 'The original names it "Compliance". The author, 2026-12-03: the pillars are Availability, Performance, Security, Capacity and Value, in the drawings, the quiz and all text. Compliance belongs to the description of Security.' },
+      ICONS, NARROW,
+    ],
+  },
+  pillars: {
+    width: PILLARS_SIZE[0], height: PILLARS_SIZE[1], font: FONT, body: PILLARS_BODY, pboxes: true,
+    source: 'project/sources/Ops Management.drawio in e1-rahabok/agent-e2 (the author\'s file, 2026-12-03)',
+    boxes: PILLARS_BOXES.map(({ name, x, y, w, h }) => ({ name, x, y, w, h })),
+    nodes: PILLARS_BOXES.map((b) => ({ name: b.name, label: [b.name], text: b.tip })),
+    map: {
+      Contention: { book: 'part-1', page: 'performance-management', heading: 'Performance Management' },
+      Performance: { book: 'part-1', page: 'sp5-framework-pillars', heading: 'Performance', under: ['SP5 Framework: Pillars'] },
+      Availability: { book: 'part-1', page: 'sp5-framework-pillars', heading: 'Availability', under: ['SP5 Framework: Pillars'] },
+      Compliance: { book: 'part-1', page: 'sp5-framework-pillars', heading: 'Compliance and Security', under: ['SP5 Framework: Pillars'] },
+      Utilization: { book: 'part-1', page: 'capacity-management', heading: 'Capacity Model', under: ['Capacity Management'] },
+      Reservation: { book: 'part-1', page: 'capacity-management', heading: 'Capacity Model', under: ['Capacity Management'] },
+      Capacity: { book: 'part-1', page: 'sp5-framework-pillars', heading: 'Capacity', under: ['SP5 Framework: Pillars'] },
+      Cost: { book: 'part-1', page: 'value-management', heading: 'Cost', under: ['Value Management'] },
+      Allocation: { book: 'part-1', page: 'capacity-management', heading: 'Capacity Model', under: ['Capacity Management'] },
+      Commitment: { book: 'part-1', page: 'capacity-management', heading: 'Capacity Model', under: ['Capacity Management'] },
+      Price: { book: 'part-1', page: 'value-management', heading: 'Price', under: ['Value Management'] },
+      Configuration: { book: 'part-1', page: 'sp5-framework-pillars', heading: 'Non-Pillars', under: ['SP5 Framework: Pillars'] },
+      Security: { book: 'part-1', page: 'sp5-framework-pillars', heading: 'Compliance and Security', under: ['SP5 Framework: Pillars'] },
+      Inventory: { book: 'part-1', page: 'sp5-framework-pillars', heading: 'Non-Pillars', under: ['SP5 Framework: Pillars'] },
+      Sustainability: { book: 'part-1', page: 'sp5-framework-pillars', heading: 'Non-Pillars', under: ['SP5 Framework: Pillars'] },
+      Buffer: { book: 'part-1', page: 'capacity-management', heading: 'Capacity Model', under: ['Capacity Management'] },
+      Share: { book: 'part-1', page: 'capacity-management', heading: 'Capacity Model', under: ['Capacity Management'] },
+      Value: { book: 'part-1', page: 'sp5-framework-pillars', heading: 'Cost and Price', under: ['SP5 Framework: Pillars'] },
+    },
+    corrected: [
+      { what: 'The drawing is drawn from the author\'s file Ops Management.drawio', why: 'The file replaces the earlier picture of the pillars, which lacked Share. Its boxes, colour groups and arrows are the file\'s, in the file\'s positions.' },
+      { what: 'A box lights its arrows when it is picked', why: 'Eighteen boxes and 32 arrows cross each other. Lighting the arrows of one box lets the reader follow them. The arrows keep their routes.' },
       ICONS, NARROW,
     ],
   },
@@ -175,6 +207,11 @@ const fitWords = (body, widths) => !widths ? body : body.replace(/<text ([^>]*)>
   return w && !/textLength/.test(attrs) ? `<text ${attrs} textLength="${w}" lengthAdjust="spacingAndGlyphs">${label}</text>` : m;
 });
 
+/** The pillars drawing: each box of the file, between its markers, becomes a link to its section of the Book, so a pick on the box lights its arrows. */
+const pboxLinks = (body, links, d) => body.replace(/<!--pbox:([^>]*?)-->([\s\S]*?)<!--\/pbox-->/g, (m, name, inner) => links[name]
+  ? `<a href="${esc(links[name])}" data-box="${esc(name)}" tabindex="0" aria-label="${esc(name)}: open its section of the Book" class="dg-pbox">${inner}</a>`
+  : inner);
+
 /** The drawing of an original, as one SVG: its markup as the original has it, then a book icon at the corner of each linked box. */
 export function drawOriginal(d, links) {
   const o = ORIGINALS[d.id];
@@ -188,7 +225,7 @@ export function drawOriginal(d, links) {
   });
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${o.width} ${o.height}" width="${o.width}" height="${o.height}" role="group" aria-label="${esc(d.title)}" font-family="${esc(o.font)}" class="dg dg-original" data-diagram="${esc(d.id)}" data-original="${o.width}">
 <rect x="0" y="0" width="${o.width}" height="${o.height}" fill="#FFFFFF"/>
-${fitWords(o.body, WIDTHS[d.id])}
+${o.pboxes ? pboxLinks(o.body, links, d) : fitWords(o.body, WIDTHS[d.id])}
 ${icons.join('\n')}
 </svg>
 `;
