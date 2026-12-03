@@ -39,15 +39,15 @@ export function draftEntry({ today, added = [], changed = [], corrected = [], si
     week: isoWeek(to),
     from,
     to,
-    title: parts.length ? `Draft: ${parts.join(', ')}` : 'Draft: no change to the Book',
-    summary: parts.length ? `Pages of the Book this week: ${parts.join(', ')}. The author reviews this draft before it is posted.` : 'No page of the Book changed this week.',
+    title: parts.length ? parts.join(', ') : 'Changes to the site',
+    summary: parts.length ? `Pages of the Book this week: ${parts.join(', ')}.` : 'What changed on the site this week.',
     changes,
   }
 }
 
-/** The list with the entry added; an entry of the same week is replaced, so a second run of one week writes one entry. */
+/** The list with the entry added. An entry of the same week stays as it is, so a hand-written entry is never overwritten and a second run writes nothing. */
 export function addEntry(list, entry) {
-  return [entry, ...list.filter((e) => e.week !== entry.week)]
+  return list.some((e) => e.week === entry.week) ? list : [entry, ...list]
 }
 
 /** The short post for LinkedIn, X, Reddit and VMUG channels, for the author to post. `base` is the site's address. */

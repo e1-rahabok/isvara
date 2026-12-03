@@ -3,7 +3,7 @@
 // With 1 added, 2 changed and 1 corrected page, the draft lists all four with the correction marked, the post names them,
 // and a second run of the same week writes one entry.
 import { execFileSync } from 'node:child_process'
-import { mkdtempSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdtempSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { addEntry, draftEntry, isoWeek, postText } from '../scripts/lib/weekly-entry-draft.mjs'
@@ -28,18 +28,29 @@ expect(['Added page', 'Changed one', 'Changed two', 'Correction: Corrected page'
 const both = draftEntry({ today: '2026-12-07', changed: [pages.corrected[0]], corrected: pages.corrected })
 expect(both.changes.length === 1 && both.changes[0].kind === 'corrected', 'a corrected page is listed once')
 expect(draftEntry({ today: '2026-12-07' }).changes.length === 0, 'a week with no change lists none')
-// A second run of the same week writes one entry; another week keeps its own.
-const other = { ...entry, week: '2026-w48' }
-const list = addEntry(addEntry([other], entry), entry)
-expect(list.length === 2 && list[0].week === '2026-w49', 'a second run of one week writes one entry')
+// An entry of the same week is never overwritten; another week keeps its own.
+const written = { ...entry, title: 'By hand' }
+expect(addEntry([written], entry)[0].title === 'By hand' && addEntry([written], entry).length === 1, 'an entry of the week written by hand stays')
+expect(addEntry([{ ...entry, week: '2026-w48' }], entry).length === 2, 'another week gets its own entry')
+// No draft marker reaches the published text.
+expect(![entry.title, entry.summary, ...entry.changes.map((c) => c.text)].some((t) => /draft/i.test(t)), 'no draft marker in the entry text')
+// The site's own changes are listed.
+const withSite = draftEntry({ today: '2026-12-07', site: [{ title: 'A site change', text: 'The header changed.', href: '/manual' }] })
+expect(withSite.changes.length === 1 && withSite.changes[0].kind === 'site', 'the site changes are listed')
 // ISO weeks across a year end.
 expect(isoWeek('2026-12-06') === '2026-w49' && isoWeek('2027-01-03') === '2026-w53' && isoWeek('2027-01-04') === '2027-w01', 'week numbers follow ISO 8601')
 
 // The script's dry run writes nothing and prints the entry and the post.
 const dir = mkdtempSync(join(tmpdir(), 'draft-'))
 writeFileSync(join(dir, 'pages.json'), JSON.stringify(pages))
-const out = execFileSync('node', ['scripts/draft-weekly-entry.mjs', '--changes', join(dir, 'pages.json'), '--today', '2026-12-07', '--dry-run'], { encoding: 'utf8' })
+const out = execFileSync('node', ['scripts/draft-weekly-entry.mjs', '--changes', join(dir, 'pages.json'), '--today', '2026-12-21', '--dry-run'], { encoding: 'utf8' })
 expect(out.includes('"kind": "corrected"') && out.includes('New this week on isvara.io'), 'the dry run prints the entry and the post')
+writeFileSync(join(dir, 'none.json'), '{}')
+const none = execFileSync('node', ['scripts/draft-weekly-entry.mjs', '--changes', join(dir, 'none.json'), '--today', '2026-12-07', '--post', join(dir, 'post.md')], { encoding: 'utf8' })
+expect(none.includes('nothing changed') && !existsSync(join(dir, 'post.md')), 'a week with no change writes no entry and no post')
+// A week that already has an entry (2026-w49, written by hand) is left alone.
+const held = execFileSync('node', ['scripts/draft-weekly-entry.mjs', '--changes', join(dir, 'pages.json'), '--today', '2026-12-07', '--post', join(dir, 'post2.md')], { encoding: 'utf8' })
+expect(held.includes('already has an entry') && !existsSync(join(dir, 'post2.md')), 'an existing entry of the week is left as it is')
 
 if (problems.length) { console.error(problems.map((p) => `FAIL ${p}`).join('\n')); process.exit(1) }
 console.log('test:weekly-entry-draft: the draft entry and its post pass')
