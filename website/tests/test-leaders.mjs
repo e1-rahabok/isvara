@@ -28,7 +28,7 @@ const out = ts.transpileModule(src, { compilerOptions: { jsx: ts.JsxEmit.ReactJS
 mkdirSync('node_modules/.cache/test-leaders', { recursive: true })
 writeFileSync('node_modules/.cache/test-leaders/LeaderRows.mjs', out.replace("from 'next/link'", "from 'next/link.js'"))
 const { LeaderRows } = await import(pathToFileURL(process.cwd() + '/node_modules/.cache/test-leaders/LeaderRows.mjs').href)
-const fx = (accepted) => [{ n: 1, line: 'Fixture line one.', strike: 'Fixture mistake.', accepted, method: false, section: { title: 'Fixture section', href: '/read/part-1/x#y' } }, { n: 2, line: 'Fixture line two.', strike: null, accepted: false, method: true, section: null }]
+const fx = (accepted) => [{ n: 1, line: 'Fixture line one.', strike: 'Fixture mistake.', accepted, method: false, section: { title: 'Fixture section', href: '/read/part-1/your-private-cloud#complaint-based-operations' } }, { n: 2, line: 'Fixture line two.', strike: null, accepted: false, method: true, section: null }]
 const no = renderToStaticMarkup(createElement(LeaderRows, { rows: fx(false) }))
 const yes = renderToStaticMarkup(createElement(LeaderRows, { rows: fx(true) }))
 expect(!/Fixture mistake/.test(no) && /Fixture line one/.test(no), 'T-SITE-014b: a row with accepted false shows its struck line')
