@@ -96,8 +96,8 @@ try {
   await d.goto(base + '/', { waitUntil: 'networkidle' })
   await d.click('header nav a:text-is("Practice")')
   await d.waitForURL('**/practice')
-  const rounds = await texts(d, '[data-practice-rounds] a')
-  const wantRounds = ['/practice/quiz', ...(built('/practice/week') ? ['/practice/week'] : []), '/practice/mastery', '/practice/daily', '/2am']
+  const rounds = (await texts(d, 'main:not([data-testid="desktop-invitation"]) a')).filter(([, h]) => /^\/(practice\/|2am)/.test(h))
+  const wantRounds = ['/practice/quiz', '/practice/mastery', '/practice/daily', '/practice/week', '/2am']
   expect(rounds.map(([, h]) => h).join() === wantRounds.join(), `001a (practice): the rounds (${rounds.map(([, h]) => h).join()})`)
   for (const [, h] of rounds) expect((await d.request.get(base + h)).status() === 200, `001a (practice): ${h} resolves`)
   await d.close()

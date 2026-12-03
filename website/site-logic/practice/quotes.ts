@@ -14,6 +14,8 @@ export type Quote = {
   paragraphs: string[];
   figure: { src: string; alt: string } | null;
   links: { title: string; href: string }[];
+  topicFile: string; // the Agent E2 knowledge file that holds the quote's idea (R-PRACTICE-008)
+  topic: string; // a topic of the quiz pool, or `any`
 };
 export const QUOTES = weeks as Quote[];
 

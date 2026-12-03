@@ -1,11 +1,10 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { OG_IMAGE } from '@/site-logic/common/seo';
-import { pageBuilt } from '@/site-logic/common/builtPages';
 import { MONO } from '@/user-interface/frame/ui';
+import { OG_IMAGE } from '@/site-logic/common/seo';
 
-const TITLE = 'Practice: quiz, daily question and the 2am game';
-const DESC = 'Every way to practise running a private cloud: the quiz, the quiz of the week, the mastery map, the daily question and the 2am game.';
+const TITLE = 'Practice: five ways to test what you know';
+const DESC = 'A quiz round, the quiz of the week, the mastery map, the daily question and the 2am game: five ways to test what you know about running a private cloud.';
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -15,29 +14,29 @@ export const metadata: Metadata = {
   twitter: { card: 'summary_large_image', title: `${TITLE} · Isvara`, description: DESC },
 };
 
-// Practice has one page (R-PRACTICE-001): it leads to the quiz, the quiz of the week, the mastery map, the daily question and the 2am game.
-// The quiz of the week is built by another piece of work; its card shows once its page is in the build, so no link leads to a page that is not there.
-const ROUNDS: { href: string; name: string; text: string; built: () => boolean }[] = [
-  { href: '/practice/quiz', name: 'Quiz', text: 'A round of ten questions on a topic or a lens. You tick every option that applies, then read why each is right or wrong.', built: () => true },
-  { href: '/practice/week', name: 'Quiz of the week', text: 'Five questions on the quote of the week, the same five for every visitor that week, with a score to share.', built: () => pageBuilt('/practice/week') },
-  { href: '/practice/mastery', name: 'Mastery map', text: 'Your quiz answers by topic and by lens, so you see which part to study next.', built: () => true },
-  { href: '/practice/daily', name: 'Daily question', text: 'One question a day, the same for every visitor, with the share of visitors who got it right.', built: () => true },
-  { href: '/2am', name: 'The 2am game', text: 'Three private cloud incidents and a pager. Find each cause in as few reads as you can.', built: () => true },
+// The five parts of the Practice wireframe, in its order (R-PRACTICE-001, spec/visitor-experience.md section Practice).
+const TILES: { href: string; name: string; text: string; action: string }[] = [
+  { href: '/practice/quiz', name: 'Quiz', text: 'Pick a topic, or a topic and a lens. A round has 10 questions.', action: 'Start a round' },
+  { href: '/practice/mastery', name: 'Mastery map', text: 'Topics against the four lenses, filled in as you answer. Shows the lens to study next.', action: 'Open the map' },
+  { href: '/practice/daily', name: "Today's question", text: 'One question for every visitor each day, with the share who got it right.', action: 'Answer' },
+  { href: '/practice/week', name: 'Quiz of the week', text: 'Five questions on the quote of the week, the same for everyone, with a score to share.', action: 'Play' },
+  { href: '/2am', name: '2am game', text: 'Three incidents, one night.', action: 'Play' },
 ];
 
 export default function Page() {
-  const rounds = ROUNDS.filter((r) => r.built());
   return (
-    <main style={{ maxWidth: '1000px', margin: '0 auto', padding: 'clamp(36px,5vw,64px) clamp(18px,4vw,40px) clamp(64px,8vw,104px)' }}>
-      <h1 style={{ margin: 0, fontSize: 'clamp(34px,4.5vw,56px)', fontWeight: 500, letterSpacing: '-.03em' }}>Practice</h1>
-      <p style={{ margin: '14px 0 0', maxWidth: '62ch', fontSize: '17px', lineHeight: 1.6, color: 'var(--mute)' }}>
-        Test what you know about running a private cloud. Your answers stay in this browser.
+    <main style={{ maxWidth: '1360px', margin: '0 auto', padding: 'clamp(40px,6vw,88px) clamp(18px,4vw,56px) clamp(64px,8vw,104px)' }}>
+      <div style={{ fontFamily: MONO, fontSize: '12px', letterSpacing: '.08em', textTransform: 'uppercase', color: 'var(--accent)' }}>Practice</div>
+      <h1 style={{ margin: '16px 0 0', fontSize: 'clamp(40px,6vw,80px)', fontWeight: 500, letterSpacing: '-.05em', lineHeight: 0.98 }}>Five ways to test what you know.</h1>
+      <p style={{ maxWidth: '62ch', marginTop: '18px', fontSize: '17px', lineHeight: 1.6, color: 'var(--mute)' }}>
+        Every question comes from Agent E2&rsquo;s reviewed set. Your answers stay in this browser.
       </p>
-      <div data-practice-rounds style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(min(100%,290px),1fr))', gap: '14px', marginTop: '28px' }}>
-        {rounds.map((r) => (
-          <Link key={r.href} href={r.href} className="h-tint-border60" style={{ display: 'block', padding: '22px 24px 24px', border: '1px solid rgba(var(--line-rgb),.12)', borderRadius: '16px', background: 'var(--panel)', color: 'var(--ink)' }}>
-            <span style={{ display: 'block', fontFamily: MONO, fontSize: '12px', letterSpacing: '.08em', textTransform: 'uppercase', color: 'var(--accent)' }}>{r.name}</span>
-            <span style={{ display: 'block', marginTop: '10px', fontSize: '15.5px', lineHeight: 1.55, color: 'var(--mute)' }}>{r.text}</span>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill,minmax(min(100%,300px),1fr))', gap: '14px', marginTop: '36px' }}>
+        {TILES.map((t) => (
+          <Link key={t.href} href={t.href} className="sig-btn h-card-var" style={{ display: 'flex', flexDirection: 'column', minHeight: '210px', padding: '22px', border: '1px solid rgba(var(--line-rgb),.12)', borderRadius: '16px', background: 'var(--panel)', textAlign: 'left' }}>
+            <span style={{ fontSize: '21px', fontWeight: 500, letterSpacing: '-.02em' }}>{t.name}</span>
+            <span style={{ marginTop: '10px', fontSize: '14.5px', lineHeight: 1.55, color: 'var(--mute)' }}>{t.text}</span>
+            <span style={{ marginTop: 'auto', paddingTop: '20px', fontFamily: MONO, fontSize: '12px', color: 'var(--accent)' }}>{t.action} →</span>
           </Link>
         ))}
       </div>

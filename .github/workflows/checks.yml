@@ -142,6 +142,10 @@ jobs:
         run: npm run check:concept
       - name: The daily question is one of Agent E2's short Level 4 questions, and the day's question holds (R-PRACTICE-006, R-PRACTICE-009)
         run: npm run test:daily
+      - name: The quiz of the week's draw and the topic of each week (R-PRACTICE-008, T-PRACTICE-008a, 008d to 008f)
+        run: |
+          npm run test:week-quiz
+          npm run check:quotes
       - name: The I/O path infographic is what its module draws (R-CONTENT-014)
         run: npm run check:io-path
       - name: The pin names the workspace's newest tutorial change (R-WS-034, T-WS-034d)
@@ -232,6 +236,8 @@ jobs:
           BASE_URL=http://localhost:3000 npm run test:write-to-us
           BASE_URL=http://localhost:3000 npm run test:quiz-page
           BASE_URL=http://localhost:3000 npm run test:menu
+          BASE_URL=http://localhost:3000 npm run test:week-page
+          BASE_URL=http://localhost:3000 npm run test:practice-page
           BASE_URL=http://localhost:3000 STUB_URL=http://127.0.0.1:4599 npm run test:ask-page
           MCP_URL=http://localhost:3000/api/mcp EXPECT_ORIGIN=https://isvara-next.example npm run mcp:smoke
 
