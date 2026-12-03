@@ -392,3 +392,5 @@ The author's reason fits on one line: "The best documentation is No Documentatio
 - Teach each rule of the rules file in a chapter. A tutorial and a rules file written by the same agent drift apart, and a check that compares their headings finds the drift on the first run.
 - Keep every copy of the tutorial pinned to the newest commit that changed it. A copy that is merely equal to its own pin can be months behind.
 - A learner's plan has to run the whole loop once, including the step where QA fails a build. A plan that stops at the specification teaches half of the method.
+- Fix the type of a fault, beyond the strings found. The 2026-12-02 fix of generated wording on pages removed the lines the author quoted; the same fault came back on 2026-12-03 as lines that count two groups of things ("Six parts, one body of knowledge"). A rule that names only the found text catches nothing new.
+- Build the check before the pages it checks. The page-writing check was specified and left to write; the pages shipped with no code reading their text, and every QA report passed on layout and links alone.
