@@ -469,7 +469,7 @@ Test scenarios:
 
 Why: a reader follows a citation to learn, and the Book is the text written for people; Agent E2's knowledge files are written for a model.
 
-Source: Q-WS-142; answer to Q-WS-45 ("User must be able to click on the cited page... Tell him the source is not designed for human, but for LLM").
+Source: Q-WS-142; answer to Q-WS-45 ("User must be able to click on the cited page... Tell him the source is not designed for human, but for LLM"); for the quote clause, the workspace's R-WS-039 Source line: CONSTRAINT-11, the author's 2026-11-29 ruling on the 2am incident text and the architect's ruling of 2026-12-02. No message of the author about quotes in general is recorded, so the clause is a design call by the architect, listed for the author's review.
 
 - Given a citation in a tool or a quiz question, the 2am game, the health check, a week's quote or an Ask answer
 - When the reader follows it
