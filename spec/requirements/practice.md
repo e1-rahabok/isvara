@@ -57,6 +57,7 @@ Source: SCOPE-10; the author, 2026-12-02 ("pick Level 400 but short, as human ca
 - Given the quiz pool and the daily question's source
 - When the site is built
 - Then every question in them names the identifier of one short Level 4 question of Agent E2's export, and its scenario, question, options, correct options and explanation equal that question's text word for word
+- And a question with a screenshot, chart or table, which the export counts as an attachment, is never in the pool in release 1.0: showing it and the export step that carries its images are after release 1.0 (the author, 2026-12-03: "If yes defer screenshot question to after release 1. Focus on delivering the new isvara site for my manual side by side comparison. I need to see the whole thing first. Details can follow later")
 - And a question written for the site, an edited copy of one, an identifier missing from the export, a question that is not short or a question that has an attachment fails the build and is named
 - And a question the author wants written fresh comes from the author's word and is marked so in the data file with the date of that word
 
