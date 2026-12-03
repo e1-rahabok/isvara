@@ -153,10 +153,10 @@ export function Home({ starts, parts, entries, applications, quote, built }: Hom
           </div>
           </div>
           <div className="hg-4 hg-stack">
-            <div data-home-answer style={box}>
+            <div data-home-answer className="stretch-card" style={box}>
               <div data-home-quote>{quote}</div>
               {built.leaders && (
-                <Link href="/leaders" data-home-leaders className="h-text-accent" style={{ display: 'inline-block', marginTop: '14px', fontSize: '15px', fontWeight: '500', color: 'var(--accent)' }}>CIO brief: the eleven corrections on one page</Link>
+                <Link href="/leaders" data-home-leaders className="h-text-accent above" style={{ display: 'inline-block', marginTop: '14px', fontSize: '15px', fontWeight: '500', color: 'var(--accent)' }}>CIO brief: the eleven corrections on one page</Link>
               )}
             </div>
             {built.practiceWeek && (

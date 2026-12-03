@@ -57,6 +57,22 @@ try {
   const aa = boxes.find((b) => b.s === '[data-home-answer]')
   const qq = (await page.locator('[data-home-quiz]').count()) ? await page.locator('[data-home-quiz]').first().boundingBox() : null
   if (qq) expect(Math.abs(qq.x - aa.x) < 1 && qq.y >= aa.y + aa.height - 1, '002a: the quiz of the week stands under the answer, in the same column')
+  // T-SITE-002c: the whole box of the quote is one link; the CIO brief link above it keeps its own address (own browser context, so the visit record of the tests below stays as it is)
+  const cq = await browser.newContext({ viewport: { width: 1440, height: 900 } })
+  const pq = await cq.newPage()
+  await pq.goto(base + '/', { waitUntil: 'networkidle' })
+  const boxq = await pq.locator('[data-home-answer]').boundingBox()
+  const href = await pq.locator('[data-quote-of-the-week]').first().getAttribute('href')
+  await pq.mouse.click(boxq.x + 5, boxq.y + boxq.height - 5)
+  await pq.waitForURL(`**${href}`, { timeout: 10000 }).catch(() => {})
+  expect(new URL(pq.url()).pathname === href, `002c: a click on the padding of the quote's box opens the quote's page (${pq.url()})`)
+  await pq.goto(base + '/', { waitUntil: 'networkidle' })
+  if (built('leaders')) {
+    await pq.locator('[data-home-leaders]').click()
+    await pq.waitForURL('**/leaders', { timeout: 10000 }).catch(() => {})
+    expect(new URL(pq.url()).pathname === '/leaders', `002c: the CIO brief link opens /leaders (${pq.url()})`)
+  }
+  await cq.close()
   expect(await page.locator('[data-home-phone]').isVisible() === false, '008a: the phone parts do not show at 1,440 pixels')
   expect(await page.locator('[data-home-thread]').count() === 0, '009a: a first visit shows no "Continue your last thread"')
 
