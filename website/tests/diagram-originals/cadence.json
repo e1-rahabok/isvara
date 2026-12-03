@@ -1,0 +1,363 @@
+{
+ "id": "cadence",
+ "original": "https://github.com/e1-rahabok/private-cloud-explained/blob/main/docs/cadence-map/index.html",
+ "note": "Positions are shares of the drawing's width and height, in percent, read from the original at a 1,280 pixel canvas with the gallery below it left out. 'nth' counts elements of the same kind and label in reading order. A panel is measured open, by x and width only.",
+ "canvasWidth": 1280,
+ "canvasHeight": 1004,
+ "elements": [
+  {
+   "kind": "heading",
+   "label": "Private Cloud Management",
+   "nth": 0,
+   "x": 4.375,
+   "y": 3.984,
+   "w": 91.25,
+   "h": 3.586
+  },
+  {
+   "kind": "timeline",
+   "label": "Cadence with Standard Operating Procedure",
+   "nth": 0,
+   "x": 18.281,
+   "y": 18.327,
+   "w": 77.344,
+   "h": 2.191
+  },
+  {
+   "kind": "cadence",
+   "label": "Live",
+   "nth": 0,
+   "x": 18.281,
+   "y": 21.116,
+   "w": 16.661,
+   "h": 9.96
+  },
+  {
+   "kind": "cadence",
+   "label": "Daily",
+   "nth": 0,
+   "x": 35.568,
+   "y": 21.116,
+   "w": 19.602,
+   "h": 9.96
+  },
+  {
+   "kind": "cadence",
+   "label": "Weekly",
+   "nth": 0,
+   "x": 55.795,
+   "y": 21.116,
+   "w": 19.602,
+   "h": 9.96
+  },
+  {
+   "kind": "cadence",
+   "label": "Monthly",
+   "nth": 0,
+   "x": 76.022,
+   "y": 21.116,
+   "w": 19.603,
+   "h": 9.96
+  },
+  {
+   "kind": "row",
+   "label": "Live Screen",
+   "nth": 0,
+   "x": 4.375,
+   "y": 31.873,
+   "w": 13.281,
+   "h": 6.574
+  },
+  {
+   "kind": "row",
+   "label": "Alerts",
+   "nth": 0,
+   "x": 4.375,
+   "y": 39.243,
+   "w": 13.281,
+   "h": 6.574
+  },
+  {
+   "kind": "row",
+   "label": "Dashboard",
+   "nth": 0,
+   "x": 4.375,
+   "y": 46.614,
+   "w": 13.281,
+   "h": 38.247
+  },
+  {
+   "kind": "row",
+   "label": "Reports",
+   "nth": 0,
+   "x": 4.375,
+   "y": 85.657,
+   "w": 13.281,
+   "h": 6.574
+  },
+  {
+   "kind": "team",
+   "label": "NOC + Help Desk",
+   "nth": 0,
+   "x": 18.984,
+   "y": 32.968,
+   "w": 15.255,
+   "h": 4.382
+  },
+  {
+   "kind": "team",
+   "label": "NOC + Help Desk",
+   "nth": 1,
+   "x": 18.984,
+   "y": 40.339,
+   "w": 15.255,
+   "h": 4.382
+  },
+  {
+   "kind": "team",
+   "label": "NOC + Help Desk",
+   "nth": 2,
+   "x": 27.187,
+   "y": 47.41,
+   "w": 14.063,
+   "h": 4.382
+  },
+  {
+   "kind": "team",
+   "label": "L2 Team (Platform, Storage, Network, Kubernetes, AI, QA)",
+   "nth": 0,
+   "x": 43.125,
+   "y": 52.789,
+   "w": 51.874,
+   "h": 4.382
+  },
+  {
+   "kind": "team",
+   "label": "Security + Compliance Team",
+   "nth": 0,
+   "x": 43.125,
+   "y": 58.167,
+   "w": 51.874,
+   "h": 4.382
+  },
+  {
+   "kind": "team",
+   "label": "Capacity + FinOps Team",
+   "nth": 0,
+   "x": 61.041,
+   "y": 63.546,
+   "w": 33.958,
+   "h": 4.382
+  },
+  {
+   "kind": "team",
+   "label": "L3 Team (Engineering)",
+   "nth": 0,
+   "x": 61.041,
+   "y": 68.924,
+   "w": 33.958,
+   "h": 4.382
+  },
+  {
+   "kind": "team",
+   "label": "Backup + DR Team",
+   "nth": 0,
+   "x": 61.041,
+   "y": 74.303,
+   "w": 33.958,
+   "h": 4.382
+  },
+  {
+   "kind": "team",
+   "label": "IT Leaders",
+   "nth": 0,
+   "x": 78.958,
+   "y": 79.681,
+   "w": 16.041,
+   "h": 4.382
+  },
+  {
+   "kind": "team",
+   "label": "IT Leaders",
+   "nth": 1,
+   "x": 56.498,
+   "y": 86.753,
+   "w": 38.424,
+   "h": 4.382
+  },
+  {
+   "kind": "band",
+   "label": "Dashboard band",
+   "nth": 0,
+   "x": 18.281,
+   "y": 46.614,
+   "w": 77.344,
+   "h": 38.247
+  },
+  {
+   "kind": "cell",
+   "label": "cell 1",
+   "nth": 0,
+   "x": 18.281,
+   "y": 31.873,
+   "w": 16.661,
+   "h": 6.574
+  },
+  {
+   "kind": "cell",
+   "label": "cell 2",
+   "nth": 0,
+   "x": 35.568,
+   "y": 31.873,
+   "w": 19.602,
+   "h": 6.574
+  },
+  {
+   "kind": "cell",
+   "label": "cell 3",
+   "nth": 0,
+   "x": 55.795,
+   "y": 31.873,
+   "w": 19.602,
+   "h": 6.574
+  },
+  {
+   "kind": "cell",
+   "label": "cell 4",
+   "nth": 0,
+   "x": 76.022,
+   "y": 31.873,
+   "w": 19.603,
+   "h": 6.574
+  },
+  {
+   "kind": "cell",
+   "label": "cell 5",
+   "nth": 0,
+   "x": 18.281,
+   "y": 39.243,
+   "w": 16.661,
+   "h": 6.574
+  },
+  {
+   "kind": "cell",
+   "label": "cell 6",
+   "nth": 0,
+   "x": 35.568,
+   "y": 39.243,
+   "w": 19.602,
+   "h": 6.574
+  },
+  {
+   "kind": "cell",
+   "label": "cell 7",
+   "nth": 0,
+   "x": 55.795,
+   "y": 39.243,
+   "w": 19.602,
+   "h": 6.574
+  },
+  {
+   "kind": "cell",
+   "label": "cell 8",
+   "nth": 0,
+   "x": 76.022,
+   "y": 39.243,
+   "w": 19.603,
+   "h": 6.574
+  },
+  {
+   "kind": "cell",
+   "label": "cell 9",
+   "nth": 0,
+   "x": 18.281,
+   "y": 85.657,
+   "w": 16.661,
+   "h": 6.574
+  },
+  {
+   "kind": "cell",
+   "label": "cell 10",
+   "nth": 0,
+   "x": 35.568,
+   "y": 85.657,
+   "w": 19.602,
+   "h": 6.574
+  },
+  {
+   "kind": "cell",
+   "label": "cell 11",
+   "nth": 0,
+   "x": 55.795,
+   "y": 85.657,
+   "w": 39.83,
+   "h": 6.574
+  },
+  {
+   "kind": "alert arrow",
+   "label": "alert arrow 1",
+   "nth": 0,
+   "x": 26.612,
+   "y": 44.721,
+   "w": 16.357,
+   "h": 10.259
+  },
+  {
+   "kind": "alert arrow",
+   "label": "alert arrow 2",
+   "nth": 0,
+   "x": 26.612,
+   "y": 44.721,
+   "w": 16.357,
+   "h": 15.637
+  },
+  {
+   "kind": "bracket",
+   "label": "VCF Operations",
+   "nth": 0,
+   "x": 3.281,
+   "y": 31.873,
+   "w": 0.234,
+   "h": 60.359
+  },
+  {
+   "kind": "footer",
+   "label": "Source",
+   "nth": 0,
+   "x": 4.375,
+   "y": 93.227,
+   "w": 91.25,
+   "h": 2.789
+  }
+ ],
+ "panels": [
+  {
+   "kind": "panel",
+   "label": "Best practice for a NOC screen",
+   "id": "live-panel",
+   "x": 4.375,
+   "w": 91.25
+  },
+  {
+   "kind": "panel",
+   "label": "Why 3 colors?",
+   "id": "alert-panel",
+   "x": 4.375,
+   "w": 91.25
+  },
+  {
+   "kind": "panel",
+   "label": "Design Best Practices",
+   "id": "dash-panel",
+   "x": 4.375,
+   "w": 91.25
+  },
+  {
+   "kind": "panel",
+   "label": "Where a report beats a dashboard",
+   "id": "rep-panel",
+   "x": 4.375,
+   "w": 91.25
+  }
+ ]
+}

@@ -1,5 +1,5 @@
 {
- "agent_e2_commit": "552054fd5ca874fec7e1aa1100dd82e9097a6412",
+ "agent_e2_commit": "8bbdab9c22a7b176a973553a14f7da3e8eae9e49",
  "schema_sha256": "96f87758da1145ebc03d55147affe6dd41282f7535e089bdb66b92fd6e7cd9d9",
  "files": {
   "book/books-version.json": "c09e9127b1eb5eece2e42a70345735094d3bca6c713c218a1e685d6cf799a172",
@@ -19,14 +19,14 @@
   "book/notes/vmware_esxi_memory_architecture.md": "28688fcaa392a83eb2e9dd8bd7c74f83ae68698598fb0e9aa8b57ac04e540fb8",
   "book/notes/vmware_vsphere_numa_architecture_and_sizing_guide.md": "40df5224857adb73675bc9d7402c2586ab16c1e5457e03fb823c167559f68a5a",
   "book/notes/windows_disk_queue_architecture_i_o_data_path.md": "60eac5faaeca465436f4ac3097b50613a3a676e62a38dfd49b235990140bfa2e",
-  "book/export/manifest.json": "90b21dfe933ccf5debd48a7628b4a4c0f6e413b9056a5db7c68ce2e86008d8f6",
-  "book/export/ai-knowledge/records.json": "4f487485e747d5f732c3f445381992c0508b761f1215fef19e80c049b6a94ca7",
+  "book/export/manifest.json": "846370877479a5adced3875eefad6da062e5231af8d29efbd901e338a3ff1126",
+  "book/export/ai-knowledge/records.json": "d35d121ef0e4e305a0d9bd93939bcd56ea4bbd3c227f478a557601b51c95eb0e",
   "book/export/ai-knowledge/catalog.json": "216fc409430ebaba67d4ac7cb66829a796c4758a5407b05916388d8083e5f137",
   "book/export/ai-knowledge/glossary.json": "92671158e459c896806dee44b8ebddc3696a515e02884388fd6d6ad1759213e1",
   "book/export/ai-knowledge/user-terms.json": "ad6d785a189f23c2647a4275281215eed9d5462e042611eb523619cf2586d451",
   "book/export/human-knowledge/records.json": "6fdcd0599dec3d0d7c74d88567f491df0d45a6a1e5c558607702c8933bcab958",
   "book/export/questions/records.json": "f203389406ce4761fe2b3a21aef87f37e8f262832fc2572b4a1a60ef51070bfd",
   "book/export/knowledge_export_schema.json": "96f87758da1145ebc03d55147affe6dd41282f7535e089bdb66b92fd6e7cd9d9",
-  "book/search-terms.json": "b2d56ce9fa920df6ad7e0dce30388d6d6fab8a795fa0d450f63c4ff0241487fd"
+  "book/search-terms.json": "6ebdb7522bdac857107e837b84fd13427bbb249ea61299ef75d916d8fa06ffcf"
  }
 }
