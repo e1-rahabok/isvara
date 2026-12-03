@@ -165,8 +165,10 @@ Source: SCOPE-9 (the three learning paths as navigation); the [knowledge model](
 - And a topic of a start opens at `/learn/<topic>`, and offers the topics of the other two paths that the course map lists with it
 - And every route opens the same pages of the Book at `/read/<book>/<page>`
 - And the site's frame shows no Level 100 to 400 label and no count of pages; the author's own words on a page stay as written
+- And the SP5 framework opens at `/learn/sp5-framework`: its steps in the order of the course map's `framework` list, each step with the Book's own text of its sections, as a course lesson shows it, and the way to open each section in the Book; it is read in its order and is not a course, so it has no lessons, no check yourself and no count
 
 Test scenarios:
+- T-CONTENT-009e (anywhere, page test): `/learn/sp5-framework` shows the seven steps of the real map's `framework` list in that order, the Executive Summary first; each section the list names holds the Book's text (at least one block of it) and a link to `/read/<book>/<page>` at its heading; the page holds no "lesson" heading and no "Level 100" to "Level 400"; `/learn` links to it.
 - T-CONTENT-009d (anywhere, automated by the check of the course map and of `website/scripts/refresh-report.mjs`): a fixture with two sections of one heading, a map entry without `under` fails and names both sections, and one with `under` resolves to the section under that list of parents; the real map's two "Imbalance" entries carry `under`, and the refresh report names the section each entry resolves to.
 - T-CONTENT-009a (anywhere, automated by a check of the course map, to write): every section a course or a point of the grid names exists in the chapter index, or, for a heading of level 5 or deeper, in the Book's Markdown (T-CONTENT-011e); a fixture point naming a missing section fails and names it; a fixture map with no `courses` array, one with a section lacking `heading`, and one that is not JSON each fail and name the file (`website/scripts/refresh-report.mjs` included).
 - T-CONTENT-009b (anywhere, page test): open `/learn`, then CPU; the first lesson of its course links to `/read/part-3/cpu#architecture`.
@@ -186,7 +188,7 @@ Source: DESIGN-3; the author, 2026-11-29; the four lenses of the [knowledge mode
 - And a course page is one page; its weight is bounded by R-PERF-001's limits on `/learn/cpu`, and the figures of every lesson after the first load as they come into view (`loading="lazy"`); a course that cannot meet the limits is split by lesson, each lesson at `/learn/<topic>/lessons/<n>`, an address no topic or point takes
 - And the course states its size as its number of lessons, check yourself counted: the CPU course says "six lessons"; a lesson that is only a gap still counts
 - And a lesson the Book does not cover says so and offers "Know this area? Write to us" (R-WRITE-003)
-- And until R-CONTENT-025 is built, a technical note shows as its title in text; the practice link of the last lesson shows once R-PRACTICE-001 is built; and the page `/learn/sp5-framework` is listed as planned, because the SP5 framework is read in its order and is not a course
+- And until R-CONTENT-025 is built, a technical note shows as its title in text; the practice link of the last lesson shows once R-PRACTICE-001 is built; and the SP5 framework is not a course: it is read in its order at `/learn/sp5-framework` (R-CONTENT-009)
 
 Test scenarios:
 - T-CONTENT-010a (anywhere, page test on a fixture course map): the CPU course says "six lessons" and shows its six lessons in that order, each with its line and its sections; the page test renders a fixture course map in which one lesson has no section, and that lesson shows the gap and the email button. The fixture view proves the gap and the button, so the real course is never edited to show them.
