@@ -1,5 +1,5 @@
 // The page tests of /learn (R-CONTENT-009 to R-CONTENT-012, R-CONTENT-018):
-//   T-CONTENT-009b, T-CONTENT-009c, T-CONTENT-010a, T-CONTENT-010b, T-CONTENT-010c, T-CONTENT-011a, T-CONTENT-011b, T-CONTENT-011c, T-CONTENT-012a, T-CONTENT-018a.
+//   T-CONTENT-009b, T-CONTENT-009c, T-CONTENT-009e, T-CONTENT-010a, T-CONTENT-010b, T-CONTENT-010c, T-CONTENT-011a, T-CONTENT-011b, T-CONTENT-011c, T-CONTENT-012a, T-CONTENT-018a.
 //   node tests/test-learn.mjs                                   the rules on fixture maps, and the real map's points, no server
 //   BASE_URL=http://localhost:3000 node tests/test-learn.mjs    also the pages of a running build, as a reader gets them
 // The fixture maps are small and written here; the pages are read as HTML from the server, never from the source.
@@ -164,6 +164,20 @@ if (base) {
   for (const [path, html] of [['/learn', learn.html], ['/learn/cpu', cpu.html], ...(await Promise.all(pointPages.map(async (p) => [p, (await get(p)).html])))]) {
     expect(!/Level\s*[1-4]00/i.test(text(withoutBookText(html))), `T-CONTENT-009c: ${path} holds a Level 100 to 400 label outside the Book's own text`)
   }
+  // T-CONTENT-009e: /learn/sp5-framework shows the steps of the real map's framework list in order, each section with the Book's text and its link.
+  expect(hrefs(learn.html, '/learn/').includes('/learn/sp5-framework'), 'T-CONTENT-009e: /learn has no link to /learn/sp5-framework')
+  const sp5 = await get('/learn/sp5-framework')
+  expect(sp5.status === 200, `T-CONTENT-009e: /learn/sp5-framework answered ${sp5.status}`)
+  const steps = real.framework.map((f, i) => sp5.html.split(`id="step-${i + 1}"`)[1]?.split(`id="step-${i + 2}"`)[0] ?? '')
+  const missStep = inReadingOrder(text(sp5.html), real.framework.map((f) => f.line))
+  expect(missStep === null, `T-CONTENT-009e: the steps are not in the order of the map at "${missStep}"`)
+  expect(real.framework.length === 7 && steps.every((s) => s.length > 0), 'T-CONTENT-009e: a step of the map has no block on the page')
+  real.framework.forEach((f, i) => {
+    expect((steps[i].match(/data-book-text/g) ?? []).length >= f.sections.length, `T-CONTENT-009e: step ${i + 1} (${f.line}) shows fewer blocks of the Book's text than it has sections`)
+    for (const s of f.sections) expect(hrefs(steps[i], '/read/').some((h) => h.startsWith(`/read/${s.book}/${s.page}#`)), `T-CONTENT-009e: step ${i + 1} has no link to ${s.book}/${s.page} (${s.heading})`)
+  })
+  expect(!/Lesson|Check yourself/i.test(text(withoutBookText(sp5.html))), 'T-CONTENT-009e: /learn/sp5-framework shows a lesson or a check yourself')
+  expect(!/Level\s*[1-4]00/i.test(text(withoutBookText(sp5.html))), 'T-CONTENT-009e: /learn/sp5-framework holds a Level 100 to 400 label outside the Book\'s own text')
   // T-CONTENT-011a: /learn/cpu, then vm, then performance; the address follows the route; a reload shows the same sections.
   expect(hrefs(cpu.html, '/learn/cpu/').includes('/learn/cpu/vm'), 'T-CONTENT-011a: /learn/cpu does not offer VM')
   const cv = await get('/learn/cpu/vm')

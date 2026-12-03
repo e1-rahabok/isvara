@@ -41,16 +41,20 @@ Test scenarios:
 
 Why: readers return when they see what changed, and the weekly post spreads the word.
 
-Source: SCOPE-9 (a weekly summary of what changed, corrections marked); answer to Q-WS-16 (Claude drafts; the author posts).
+Source: SCOPE-9 (a weekly summary of what changed, corrections marked); answer to Q-WS-16 (Claude drafts; the author posts); design decision of 2026-12-03 (Claude decides, rule 8): a changed page is "Updated" by itself, and "Correction" only on the author's word in the project chat, because only the author knows a change fixed a mistake and a wrong "Correction" claims it for the author.
 
 - Given the weekly workflow of [R-CONTENT-017](content.md#r-content-017-only-changed-files-are-rewritten-each-week)
 - When it runs
-- Then it adds a draft entry to `/whats-new` in its pull request: the pages of the Book added, changed and corrected that week, and the site's own changes
-- And a corrected page is marked as a correction, and its "corrected on" date follows ([R-CONTENT-008](content.md#r-content-008-a-page-says-when-it-changed))
+- Then it compares the new export with the pinned one and adds a draft entry to `/whats-new` in its pull request: the pages of the Book added, the site's own changes, and every changed page listed as "Updated" with its date, with no person involved
+- And a page is called a "Correction" only on the author's word in the project chat (the page and what was wrong); the architect thread then writes the entry into `website/book/corrections.json` in a pull request. An entry holds the page, the date, one plain sentence for the reader and the reference of the author's message; the file is `[]` until then, and `website/scripts/update-page-dates.mjs` reads its pages as the list of corrections
+- And a changed page with an entry shows as "Correction" with its sentence, and its "corrected on" date follows ([R-CONTENT-008](content.md#r-content-008-a-page-says-when-it-changed)); one without an entry shows as "Updated"
+- And the refresh's pull request report names the changed pages that have no entry in `corrections.json`
 - And the pull request holds a short post for LinkedIn, X, Reddit and VMUG channels, for the author to post
 
 Test scenarios:
-- T-SITE-003a (anywhere, automated by a dry run of the workflow script, to write): with 1 added, 2 changed and 1 corrected file, the draft entry lists all four with the correction marked, and the post is in the pull request body.
+- T-SITE-003a (anywhere, automated by a dry run of the workflow script, to write): with 1 added, 2 changed and 1 changed page that has an entry, the draft entry lists all four, the two changed pages without an entry as "Updated" and the one with an entry as "Correction" with its sentence, and the post is in the pull request body.
+- T-SITE-003b (anywhere, automated by the same dry run, to write): the pull request report names each changed page that has no entry in `corrections.json`.
+- T-SITE-003c (anywhere, automated by a data check, to write): an entry of `corrections.json` that names a page that does not exist, or that lacks the page, the date, the sentence or the message reference, fails the check.
 
 ### R-SITE-004 The manual explains how to take the product
 
@@ -200,11 +204,12 @@ Milestone: M6.
 - Then `/week/<year>-w<week>` opens, with the quote, the Book's paragraphs around it, one figure from the Book, links to the sections of the Book it rests on (R-CONTENT-024) and a link to the page for leaders (R-SITE-014)
 - And every text on the page is the author's, from the Book (CONSTRAINT-11); an infographic waits for the author's own (design-directions.md, section Ideas kept for later)
 - And each week's page keeps its address for good, like a What's New entry
-- And a quote that corrects a mistake shows the mistake struck through above it; a quote that states a method shows no strike
+- And a quote that corrects a mistake shows the mistake struck through above it only when the author has accepted that struck line (`strike` accepted, as in R-SITE-014's `leaders.json` row of the same correction); until then the quote shows alone. A quote that states a method shows no strike. The home page's quote follows the same rule
 
 Test scenarios:
 - T-SITE-012a (anywhere, page test with a fixture week): click the quote on the home page; the week's page shows the quote, the text, one figure and at least one link to a section of the Book that resolves.
 - T-SITE-012b (anywhere, automated by a unit test, to write): last week's address still opens last week's quote after the next week's build.
+- T-SITE-012c (anywhere, page test): a week whose struck line is not accepted shows no struck line on the week's page or on the home page; the same week accepted shows it.
 
 ### R-SITE-013 The quote changes every Monday at 00:00 Singapore time
 
@@ -223,28 +228,30 @@ Milestone: M6.
 
 Test scenarios:
 - T-SITE-013a (anywhere, automated by a unit test, to write): with the clock set to Sunday 23:59 and Monday 00:00 in Singapore, the chosen entry changes at 00:00; with the clock a year ahead, the entry repeats from week 1.
-- T-SITE-013b (anywhere, automated by `npm run check:quotes`): each quote of the schedule is found, word for word, exactly once in the Book's Markdown, its search text is part of the quote, and every field is present; a changed word, a missing field or a week out of order fails.
+- T-SITE-013b (anywhere, automated by `npm run check:quotes`): each quote of the schedule is found, word for word, exactly once in the Book's Markdown, its search text is part of the quote, and every field, the `Topic:` line included, is present; a changed word, a missing field or a week out of order fails.
 - T-SITE-013c (anywhere, review of the check): change one word of a quote and the check fails; this shows the check compares the sentence with the book and not with its own copy.
 
 ### R-SITE-014 A page for leaders holds the author's SP5 corrections
 
 Why: a CIO decides in three minutes whether the site is credible and whether their teams read their private cloud correctly; the author's corrections are what no other site holds, and the CIO should leave with hope that there is an answer (the author, 2026-11-28, Q-ISVARA-4).
 
-Source: the workspace's brief, section Users (the CIO a first visit must impress) and CONSTRAINT-11 (only the author's text); answer to Q-ISVARA-4; [design-directions.md](../design-directions.md), sections A CIO's first three minutes and The SP5 corrections, from the author; the author, 2026-11-30 (where is the section for a CIO).
+Source: the workspace's brief, section Users (the CIO a first visit must impress) and CONSTRAINT-11 (only the author's text); answer to Q-ISVARA-4; [design-directions.md](../design-directions.md), sections A CIO's first three minutes and The SP5 corrections, from the author; the author, 2026-11-30 (where is the section for a CIO); design decision of 2026-12-03 (Claude decides, rule 8): a struck line was drafted by Claude, so it shows only after the author accepts it, and no section is invented for a line the Book does not cover (CONSTRAINT-11).
 
 Milestone: M7.
 
-- Given the author's eleven SP5 corrections in design-directions.md, each with its struck mistake as the author accepted it
+- Given the data file `website/book/leaders.json`, one row for each of the author's eleven SP5 corrections in design-directions.md, in the author's order: `{"n", "line", "strike", "accepted", "method", "section": {"title", "href"} | null}`
+- And `line` is the author's line word for word; `strike` is the struck mistake, which Claude drafted, and is null for a method; `accepted` is false until the author says so in the project chat, and the architect thread then sets it to true in a pull request (the author never edits the file)
 - When a visitor opens `/leaders`, from the home page's quote or the footer
 - Then the page opens with the author's answer, from reactive to proactive, from alert-driven to insight-driven
-- And it lists the eleven corrections in the author's order, the SLA first: the struck mistake (none for a method), the author's line word for word, and a link to its section of the Book
-- And a correction whose struck line the author has not accepted shows the author's line only
+- And it lists the eleven lines in the author's order, the SLA first: the author's line word for word, and above it the struck mistake only on a row whose `accepted` is true
+- And a row with a `section` shows a link that opens that section of the Book; a row without one shows the line with no link
 - And the page has nothing to type and no test; it prints on paper with every link written out, and "Send to my team" copies its address
-- And no text on it is written by AI, apart from the struck lines the author accepted
+- And no text on it is written by AI: a struck line, which Claude drafted, never shows before the author accepts it
+- And the data check prints every row without a section; three have none today: "Is it up? Is it fast? Is it safe?", "You walk from where you stand" and "Performance & Capacity" (the yin and yang). They are on the author-action list of [OPEN-QUESTIONS.md](../../OPEN-QUESTIONS.md) as "name the Book section for these three lines". No section is invented for them
 
 Test scenarios:
-- T-SITE-014a (anywhere, page test with the corrections file): `/leaders` shows the answer, then eleven rows in the author's order; each row's link opens a section of the Book that exists.
-- T-SITE-014b (anywhere, page test): a fixture correction marked not accepted shows no struck line; a printed copy of the page, in the browser's print preview, shows every link's address.
+- T-SITE-014a (anywhere, page test with `leaders.json`): `/leaders` shows the answer, then eleven rows in the author's order; each linked row opens a section of the Book that exists; a row without a section has no link and is listed by the check.
+- T-SITE-014b (anywhere, page test): a fixture row with `accepted` false shows no struck line, and the same row with `accepted` true shows it; a printed copy of the page, in the browser's print preview, shows every link's address.
 
 ### R-SITE-015 One file lists every page, and a check keeps it true
 

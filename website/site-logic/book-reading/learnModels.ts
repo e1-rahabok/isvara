@@ -5,6 +5,7 @@ import { sp5Door } from '@/site-logic/infographics/diagramData';
 import { pageTitle } from './bookPages';
 import type { CourseModel } from '@/user-interface/learn/Course';
 import type { LearnModel } from '@/user-interface/learn/Learn';
+import type { FrameworkModel } from '@/user-interface/learn/Framework';
 import type { PointModel } from '@/user-interface/learn/Point';
 import type { PathsModel } from '@/user-interface/learn/PathsNav';
 
@@ -36,6 +37,15 @@ export function learnModel(): LearnModel {
       first: viewData.pages[b.id]?.[0]?.slug,
       chapters: (viewData.pages[b.id] ?? []).map((p) => ({ slug: p.slug, title: pageTitle(p.title) })),
     })),
+  };
+}
+
+/** The SP5 framework in its order (R-CONTENT-009): the course map's `framework` list, step by step. */
+export function frameworkModel(): FrameworkModel {
+  const v = (s: object) => viewOfSection(viewData, s);
+  return {
+    diagram: sp5Door(),
+    steps: (bookMap.framework ?? []).map((f, i) => ({ n: i + 1, line: f.line, sections: f.sections.map(v) })),
   };
 }
 
@@ -102,6 +112,7 @@ export const canonicalRoute = (route: string[]) => canonical(bookMap, route);
 
 /** The addresses to list in the sitemap: each reviewed course, and each point at its canonical address. */
 export const learnAddresses = (): string[] => [
+  '/learn/sp5-framework',
   ...(visibleCourses(bookMap) as { id: string }[]).map((c) => c.id).map((t) => `/learn/${t}`),
   // A point built only from draft courses is a draft: noindex and not listed (R-CONTENT-012).
   ...(bookMap.points ?? []).filter((p) => !isDraftPoint(bookMap, p)).map((p) => addressOf(canonical(bookMap, p.topics))),

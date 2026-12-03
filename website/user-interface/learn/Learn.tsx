@@ -35,11 +35,14 @@ export function Learn({ m }: { m: LearnModel }) {
       <div style={{ ...kicker, marginTop: '28px' }}>Read</div>
       <h1 style={h1}>The Book, in its order, or from three starts.</h1>
       <p style={{ margin: '14px 0 0', maxWidth: '64ch', fontSize: '17px', lineHeight: '1.55', color: 'var(--ink3)' }}>
-        The SP5 framework is read in its order. The technical part is entered from an object, a technology or an operation, and each start branches into the other two. Every route opens the same pages of the Book.
+        The Book is read in its order, with the SP5 Framework, the IT business strategy supported by five components: Policy, Pillars, Process, People, Platform first. The technical part is entered from an object, a technology or an operation, and each start branches into the other two. Every route opens the same pages of the Book.
       </p>
 
       <section id="framework" aria-labelledby="framework-h" style={{ marginTop: 'clamp(40px,5vw,64px)', scrollMarginTop: '96px' }}>
         <h2 id="framework-h" style={h2}>The SP5 framework, in order</h2>
+        <p style={{ margin: '10px 0 0', fontSize: '14.5px' }}>
+          <Link href="/learn/sp5-framework" className="h-text-accent" style={{ color: 'var(--accent)', fontWeight: '600' }}>Read it in order, with the Book’s text</Link>
+        </p>
         {m.diagram && (
           <p data-diagram-door style={{ margin: '10px 0 0', fontSize: '14.5px' }}>
             <Link href={m.diagram.href} className="h-text-accent" style={{ color: 'var(--accent)', fontWeight: '600' }}>See it drawn</Link>{m.diagram.draft ? ' (Draft)' : ''}
