@@ -44,18 +44,18 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
       {m.html ? <CadenceMap html={m.html} /> : null}
       {m.corrected.length > 0 && (
         <div data-corrected className="sig-site prose sig-prose">
-          <h2>What differs from the author&apos;s original</h2>
+          <h2 style={{ fontSize: '24px' }}>What differs from the author&apos;s original</h2>
           <ul>{m.corrected.map((c) => <li key={c.what}><strong>{c.what}.</strong> {c.why}</li>)}</ul>
         </div>
       )}
       {!m.html && <Diagram svg={m.svg} boxes={m.texts.map((t) => ({ name: t.name, label: t.label, text: t.text, href: t.sections[0]?.href ?? '' }))} />}
       {m.omitted.length > 0 && <p data-omitted style={{ margin: '12px 0 0', fontSize: '14px', color: 'var(--mute)' }}>The drawing stops where the Book has no section: {m.omitted.join(', ')} {m.omitted.length > 1 ? 'are' : 'is'} not drawn.</p>}
       <div className="sig-site prose sig-prose" data-diagram-text>
-        <h2>The text of every box</h2>
+        <h2 style={{ fontSize: '24px' }}>The text of every box</h2>
         <ul>
           {m.texts.map((t) => (
             <li key={t.name}>
-              <strong>{t.label}.</strong> {t.text}{' '}
+              <strong>{t.label}.</strong> {t.text} Book section:{' '}
               {t.sections.map((s, i) => (
                 <span key={s.href}>{i > 0 && ', '}<Link href={s.href}>{s.heading}</Link></span>
               ))}

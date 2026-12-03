@@ -108,8 +108,8 @@ export const TEAMS = [
 
 /** What differs from the author's page, each with its reason (R-DIAGRAM-005). Shown on the drawing's page. */
 export const CORRECTED = [
-  { what: `The Monthly review time reads "${T.monthly}"`, why: 'The original card says "0.5 day". Agent E2 says the monthly review takes about 1 day, the author confirmed it on 2026-12-03, and Agent E2 wins over the original.' },
-  { what: `The Live and Daily review times read "${T.live}" and "${T.daily}"`, why: 'The original card says "5 sec" and "5 min". The values are the same and are written in full, as Agent E2 writes them.' },
+  { what: `The Monthly review time reads "${T.monthly}"`, why: 'The original card shows half a day. Agent E2, the knowledge base that answers questions on this site, says the monthly review takes about 1 day. The author confirmed it on 2026-12-03, and the knowledge base wins over the original.' },
+  { what: `The Live and Daily review times read "${T.live}" and "${T.daily}"`, why: 'The original card says "5 sec" and "5 min". The values are the same and are written in full, as the knowledge base writes them.' },
   { what: 'A small book icon sits on the corner of every box', why: 'It opens the section of the Book that the box is about. It takes no room in the layout.' },
   { what: 'The word "Source" at the foot links to the Book of this site', why: 'The original links to isvara.io, which is this site once the author has switched over.' },
   { what: 'The alert panel draws its decision flow and its colour legend as SVG', why: 'The original holds them as two bitmaps. This site draws no bitmap in a diagram; the words, shapes and colours are the same.' },
@@ -128,19 +128,19 @@ const ICONS = {
 };
 
 // The two pictures of the alert panel, redrawn as SVG at the positions of the original's bitmaps (999 by 393 and 496 by 168).
-const MARK = (id, c) => `<marker id="cm-ah-${id}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M0 0L10 5L0 10z" fill="${c}"/></marker>`;
+const MARK = (id, c) => `<marker id="cm-ah-${id}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto"><path d="M0 0L10 5L0 10z" fill="${c}"/></marker>`;
 const DECISION_FLOW = `<svg class="alert-flow-img" viewBox="0 0 999 393" role="img" aria-label="Alert decision flow: urgent, act now, importance" xmlns="http://www.w3.org/2000/svg">
 <defs>${MARK('k', '#000000')}${MARK('o', '#FF8C00')}${MARK('r', '#FF0000')}${MARK('y', '#FFC000')}${MARK('yy', '#FFFF00')}</defs>
 <rect x="10" y="85" width="158" height="93" fill="#D9D9D9"/>
 <g font-size="19" fill="#595959" text-anchor="middle"><text x="89" y="118">Something</text><text x="89" y="138">happened or</text><text x="89" y="158">changed</text></g>
 <g font-size="15.5" fill="#1F2A44"><text x="5" y="198">Above is about an object. It</text><text x="5" y="220">may have its metric crossed</text><text x="5" y="242">a threshold, its</text><text x="5" y="264">configuration changed, or its</text><text x="5" y="286">state changed.</text></g>
 <circle cx="168" cy="131" r="5.5" fill="#000000"/><path d="M168 131H266" stroke="#000000" stroke-width="3" marker-end="url(#cm-ah-k)"/>
-<path d="M268 131L350 76L432 131L350 186z" fill="#D9D9D9"/>
+<path d="M268 131L350 76L432 131L350 186z" fill="#FFFFFF" stroke="#A6A6A6" stroke-width="2"/>
 <text x="350" y="138" font-size="19" fill="#595959" text-anchor="middle">Urgent?</text>
 <g font-size="15.5" fill="#000000"><text x="270" y="164">Do you need to act on</text><text x="270" y="184">it today?</text></g>
 <circle cx="440" cy="131" r="5.5" fill="#FF8C00"/><path d="M440 131H522" stroke="#FF8C00" stroke-width="3" marker-end="url(#cm-ah-o)"/>
 <text x="446" y="122" font-size="15.5" font-weight="700" fill="#000000">Yes.</text><text x="446" y="153" font-size="15.5" font-weight="700" fill="#000000">Buzz me now</text>
-<path d="M528 131L612 80L697 131L612 182z" fill="#D9D9D9"/>
+<path d="M528 131L612 80L697 131L612 182z" fill="#FFFFFF" stroke="#A6A6A6" stroke-width="2"/>
 <g font-size="19" fill="#595959" text-anchor="middle"><text x="612" y="112">ACK.</text><text x="612" y="133">When do I</text><text x="612" y="154">act on it?</text></g>
 <g font-size="15.5" fill="#1F2A44"><text x="530" y="200">The wider the impact,</text><text x="530" y="221">the higher the</text><text x="530" y="242">importance.</text></g>
 <circle cx="697" cy="131" r="5.5" fill="#FF8C00"/>
@@ -155,7 +155,7 @@ const DECISION_FLOW = `<svg class="alert-flow-img" viewBox="0 0 999 393" role="i
 </svg>`;
 const LEGEND = `<svg class="alert-legend-img" viewBox="0 0 496 168" role="img" aria-label="Colour legend: red, orange, yellow, green" xmlns="http://www.w3.org/2000/svg">
 <rect x="5" y="5" width="48" height="39" fill="#FF0000"/><rect x="5" y="45" width="48" height="39" fill="#FFC000"/><rect x="5" y="85" width="48" height="39" fill="#FFFF00"/><rect x="5" y="125" width="48" height="39" fill="#92D050"/>
-<g font-size="22" fill="#000000"><text x="62" y="32">Review it today (the sooner the better)</text><text x="62" y="72">Review it today</text><text x="62" y="112">Review it tomorrow (could be a false positive)</text><text x="62" y="152">Great!</text></g>
+<g font-size="18" fill="#000000"><text x="62" y="31">Review it today (the sooner the better)</text><text x="62" y="71">Review it today</text><text x="62" y="111">Review it tomorrow (could be a false positive)</text><text x="62" y="151">Great!</text></g>
 </svg>`;
 
 const rowsHtml = (p) => p.rows.map((r) => {
@@ -176,10 +176,10 @@ export function cadenceNodes() {
   const teamsAt = (row) => TEAMS.filter((t) => t.rows.includes(row)).map((t) => `${t.label}, from the ${t.startsIn?.[row] ?? t.starts} cadence`);
   const panelText = (p) => [p.intro, ...p.rows.map((r) => (Array.isArray(r) ? `${r[0]}: ${r.slice(1).join(' ')}` : `${r.label}: ${r.text.join(' ')}`))].filter(Boolean).join(' ');
   return [
-    ...CADENCES.map((c) => ({ name: c.name, label: [c.name, c.time], text: `${c.name}, review time ${c.time}. ${c.pop}` })),
-    ...ROWS.map((r) => ({ name: r.name, label: [r.name], text: `${r.name}, a surface the teams watch. Teams on it: ${teamsAt(r.name).join('; ')}.` })),
-    ...TEAMS.map((t) => ({ name: t.node, label: [t.label], text: `${t.label}. Starts at the ${t.starts} cadence${t.startsIn ? ` (on the Reports row, at the ${Object.values(t.startsIn)[0]} cadence)` : ''}. ${[...new Set(t.pop)].join(' ')}` })),
-    ...Object.values(PANELS).map((p) => ({ name: p.node, label: [p.title], text: `${p.title}. ${panelText(p)}` })),
+    ...CADENCES.map((c) => ({ name: c.name, label: [c.name, c.time], text: `Review time ${c.time}. ${c.pop}` })),
+    ...ROWS.map((r) => ({ name: r.name, label: [r.name], text: `A surface the teams watch. Teams on it: ${teamsAt(r.name).join('; ')}.` })),
+    ...TEAMS.map((t) => ({ name: t.node, label: [t.label], text: `${t.startsIn ? `Starts at the ${t.starts} cadence on the Dashboard row and at the ${Object.values(t.startsIn)[0]} cadence on the Reports row.` : `Starts at the ${t.starts} cadence.`} ${[...new Set(t.pop)].join(' ')}` })),
+    ...Object.values(PANELS).map((p) => ({ name: p.node, label: [p.title], text: panelText(p) })),
   ];
 }
 
