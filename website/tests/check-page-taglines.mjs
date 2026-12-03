@@ -11,14 +11,33 @@ const COUNT = '(?:one|two|three|four|five|six|seven|eight|nine|ten)'
 const TAGLINE = new RegExp(`\\b${COUNT} [a-z-]+(?: [a-z-]+){0,2}, ${COUNT} [a-z-]+`, 'i')
 const BOOK_ROUTE = /^\/(read|learn)\/./
 
-/** Lines of visible text: one for each element that holds text. */
+const BLOCK = new Set(['h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'p', 'li', 'div', 'section', 'button', 'a', 'span', 'label', 'td', 'th', 'summary', 'title', 'main', 'nav', 'header', 'footer'])
+const SKIP = ['script', 'style', 'svg']
+const ENTITIES = { '&amp;': '&', '&lt;': '<', '&gt;': '>', '&quot;': '"', '&#x27;': "'", '&#39;': "'", '&rsquo;': "'", '&apos;': "'" }
+
+/** Lines of visible text: one for each element that holds text. The page is read by scanning, never by pattern-cleaning. */
 export function linesOf(html) {
-  const body = html
-    .replace(/<(script|style|svg)\b[\s\S]*?<\/\1>/gi, ' ')
-    .replace(/<\/?(h[1-6]|p|li|div|section|button|a|span|label|td|th|summary|title|main|nav|header|footer)\b[^>]*>/gi, '\n')
-    .replace(/<[^>]+>/g, '')
-  const text = body.replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#x27;|&#39;|&rsquo;|&apos;/g, "'")
-  return text.split('\n').map((l) => l.replace(/\s+/g, ' ').trim()).filter(Boolean)
+  const lines = []
+  let line = ''
+  const flush = () => { const t = line.replace(/\s+/g, ' ').trim(); if (t) lines.push(t); line = '' }
+  let i = 0
+  while (i < html.length) {
+    if (html[i] !== '<') { line += html[i++]; continue }
+    const end = html.indexOf('>', i)
+    if (end < 0) break
+    const tag = html.slice(i + 1, end).replace(/^\//, '').split(/[\s/]/)[0].toLowerCase()
+    const closing = html[i + 1] === '/'
+    i = end + 1
+    if (!closing && SKIP.includes(tag)) {
+      const close = html.toLowerCase().indexOf(`</${tag}`, i)
+      const after = close < 0 ? -1 : html.indexOf('>', close)
+      i = after < 0 ? html.length : after + 1
+      continue
+    }
+    if (BLOCK.has(tag)) flush()
+  }
+  flush()
+  return lines.map((l) => l.replace(/&(?:amp|lt|gt|quot|apos|rsquo|#x27|#39);/g, (e) => ENTITIES[e]))
 }
 
 /** Problems of one page: { path, html }. */
