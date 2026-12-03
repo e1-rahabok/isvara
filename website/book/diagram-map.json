@@ -261,13 +261,65 @@
           "sections": [
             {
               "book": "part-2",
-              "page": "capacity",
-              "heading": "Capacity"
+              "page": "proactive-operations",
+              "heading": "System Engagement",
+              "under": [
+                "Proactive Operations"
+              ]
             }
           ]
         },
         {
           "box": "Monthly",
+          "sections": [
+            {
+              "book": "part-2",
+              "page": "proactive-operations",
+              "heading": "System Engagement",
+              "under": [
+                "Proactive Operations"
+              ]
+            }
+          ]
+        },
+        {
+          "box": "Live Screen",
+          "sections": [
+            {
+              "book": "part-2",
+              "page": "proactive-operations",
+              "heading": "Live Screen",
+              "under": [
+                "Proactive Operations"
+              ]
+            }
+          ]
+        },
+        {
+          "box": "Alerts",
+          "sections": [
+            {
+              "book": "part-2",
+              "page": "proactive-operations",
+              "heading": "Alert",
+              "under": [
+                "Proactive Operations"
+              ]
+            }
+          ]
+        },
+        {
+          "box": "Dashboard",
+          "sections": [
+            {
+              "book": "part-2",
+              "page": "the-art-of-dashboard",
+              "heading": "The Art of Dashboard"
+            }
+          ]
+        },
+        {
+          "box": "Reports",
           "sections": [
             {
               "book": "part-2",
@@ -290,27 +342,27 @@
           ]
         },
         {
-          "box": "L2",
+          "box": "L2 Team",
           "sections": [
             {
-              "book": "part-2",
-              "page": "role-based-contents",
-              "heading": "Role-based Contents"
+              "book": "part-1",
+              "page": "sp5-framework-people",
+              "heading": "Day to Day Roles"
             }
           ]
         },
         {
-          "box": "Security and Compliance",
+          "box": "Security and Compliance Team",
           "sections": [
             {
-              "book": "part-2",
-              "page": "role-based-contents",
-              "heading": "Role-based Contents"
+              "book": "part-1",
+              "page": "sp5-framework-pillars",
+              "heading": "Compliance and Security"
             }
           ]
         },
         {
-          "box": "Capacity and FinOps",
+          "box": "Capacity and FinOps Team",
           "sections": [
             {
               "book": "part-1",
@@ -320,12 +372,22 @@
           ]
         },
         {
-          "box": "L3 and Backup and DR",
+          "box": "L3 Team",
           "sections": [
             {
-              "book": "part-2",
-              "page": "role-based-contents",
-              "heading": "Role-based Contents"
+              "book": "part-1",
+              "page": "sp5-framework-people",
+              "heading": "Other Roles"
+            }
+          ]
+        },
+        {
+          "box": "Backup and DR Team",
+          "sections": [
+            {
+              "book": "part-1",
+              "page": "sp5-framework-people",
+              "heading": "Other Roles"
             }
           ]
         },
@@ -343,7 +405,7 @@
           ]
         },
         {
-          "box": "Live Screen",
+          "box": "Best practice for a NOC screen",
           "sections": [
             {
               "book": "part-2",
@@ -356,7 +418,7 @@
           ]
         },
         {
-          "box": "AI Alerts",
+          "box": "Why 3 colors?",
           "sections": [
             {
               "book": "part-2",
@@ -369,17 +431,17 @@
           ]
         },
         {
-          "box": "AI Dashboard",
+          "box": "Design Best Practices",
           "sections": [
             {
               "book": "part-2",
               "page": "the-art-of-dashboard",
-              "heading": "The Art of Dashboard"
+              "heading": "Design Methodology"
             }
           ]
         },
         {
-          "box": "Reports",
+          "box": "Where a report beats a dashboard",
           "sections": [
             {
               "book": "part-2",

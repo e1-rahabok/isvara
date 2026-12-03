@@ -1,14 +1,18 @@
 // The page tests of the diagrams (R-DIAGRAM-001 to R-DIAGRAM-004), and their rules on fixtures:
-//   T-DIAGRAM-001a, 001b, 001c, 002b, 003a, 003b, 003c, 004a, 004c.
+//   T-DIAGRAM-001a, 001b, 001c, 002b, 003a, 003b, 003c, 004a, 004c, and, for the drawings ported so far (PORTED), 005a and 005c.
 //   node tests/test-diagrams.mjs                                the rules on fixtures, no server
 //   BASE_URL=http://localhost:3000 node tests/test-diagrams.mjs  also the pages of a running build, in Chromium (CHROME_PATH names a Chrome)
 //   BASE_URL=... LIVE=1 node tests/test-diagrams.mjs             a build made as isvara.io: the six addresses answer 404 and no page links them
+import { readFileSync } from 'node:fs'
 import { DIAGRAMS, drawDiagram, ids } from '../site-logic/infographics/diagrams.mjs'
 import { diagramsOfPage, indexedDiagrams, isDraftDiagram, shownDiagrams } from '../site-logic/infographics/diagramRules.mjs'
 
 const problems = []
 const expect = (ok, what) => { if (!ok) problems.push(what) }
 const SIX = ['sp5', 'proactive', 'cadence', 'alert-flow', 'pillars', 'consumer-provider']
+// The drawings rebuilt from their originals so far: each has tests/diagram-originals/<id>.json (R-DIAGRAM-005). The list grows as each is ported.
+const PORTED = ['cadence']
+const HTML = ['cadence']   // drawings whose original is a page in HTML, ported as HTML (R-DIAGRAM-005)
 
 // T-DIAGRAM-004a and T-DIAGRAM-004c on a fixture map: a draft is not indexed, a reviewed diagram is; isvara.io shows no draft.
 {
@@ -67,8 +71,9 @@ if (base) {
         const d = DIAGRAMS.find((x) => x.id === id)
         expect(status === 200, `003b: /infographics/${id} answers ${status}`)
         const t = text(html)
-        expect((html.match(/data-box="/g) ?? []).length === d.nodes.length, `002b: /infographics/${id} draws ${(html.match(/data-box="/g) ?? []).length} boxes, wanted ${d.nodes.length}, none without a section`)
-        expect(/<svg[^>]*data-diagram=/.test(html) && !/<img[^>]*infographics/.test(html), `003b: /infographics/${id} shows no inline drawing`)
+        const drawn = new Set([...html.matchAll(/data-box="([^"]+)"/g)].map((m) => m[1].replace(/&amp;/g, '&'))).size
+        expect(drawn === d.nodes.length, `002b: /infographics/${id} draws ${drawn} boxes, wanted ${d.nodes.length}, none without a section`)
+        expect((HTML.includes(id) ? /data-cadence-canvas/.test(html) : /<svg[^>]*data-diagram=/.test(html)) && !/<img[^>]*infographics/.test(html), `003b: /infographics/${id} shows no inline drawing`)
         const list = html.split('data-diagram-text')[1] ?? ''
         for (const n of d.nodes) expect(text(list).includes(n.text.slice(0, 60)), `001b: the list under /infographics/${id} lacks the text of the box "${n.name}"`)
         expect(/Source: Private Cloud Management, 5th edition/.test(t) && /Not an official Broadcom or VMware publication/.test(t), `003b: /infographics/${id} lacks its source note or its not-official note`)
@@ -86,8 +91,13 @@ if (base) {
       expect(pages.sp5.html.match(/href="\/read\/part-1\/[^"]+"[^>]*data-box/g)?.length === DIAGRAMS[0].nodes.length, '003b: not every box of the SP5 drawing opens a chapter of Part 1')
 
       // T-DIAGRAM-003a: the figures Agent E2 corrects, and the pillar names.
-      const cad = text(pages.cadence.html)
-      for (const w of ['5 minutes', '1 hour', '1 day']) expect(cad.includes(w), `003a: the cadence drawing lacks "${w}"`)
+      // The review times are the four cards and the lines of the list for the four cadences. The author's panels hold other figures in their own
+      // words ("Think 1 minute, not 10 minutes" in the NOC screen panel), and the corrections list quotes the original's "0.5 day": none of that is a review time.
+      const cards = [...pages.cadence.html.matchAll(/<span class="val">(?:<svg[\s\S]*?<\/svg>)?([^<]+)<\/span>/g)].map((m) => m[1])
+      const cadList = text((pages.cadence.html.split('data-diagram-text')[1] ?? '').split('The text of every box')[1] ?? '')
+      const cad = `${cards.join(' ')} ${(cadList.match(/(Live|Daily|Weekly|Monthly), review time [^.]*\./g) ?? []).join(' ')}`
+      expect(cards.length === 4, `003a: the cadence drawing has ${cards.length} review times on its cards, wanted 4`)
+      for (const w of ['5 seconds', '5 minutes', '1 hour', '1 day']) expect(cad.includes(w), `003a: the cadence drawing lacks "${w}"`)
       for (const w of ['10 minutes', '2 hours', '0.5 day']) expect(!cad.includes(w), `003a: the cadence drawing keeps "${w}", which Agent E2 corrects`)
       const boxNames = (html) => [...html.matchAll(/data-box="([^"]+)"/g)].map((m) => m[1])
       const pb = boxNames(pages.pillars.html), sb = boxNames(pages.sp5.html)
@@ -150,6 +160,20 @@ if (base) {
           await p.addInitScript((t) => { try { localStorage.setItem('iops:theme', t) } catch { /* no storage */ } }, theme)
           for (const id of SIX) {
             await p.goto(`${base}/infographics/${id}`, { waitUntil: 'load' })
+            if (HTML.includes(id)) {
+              // The HTML port: no sideways scroll; at 375 pixels the stacked view shows, with its text at 11 pixels or more.
+              const h = await p.evaluate(() => {
+                const stack = document.querySelector('[data-cadence-stack]'), fit = document.querySelector('[data-cadence-fit]')
+                const shown = (e) => e && getComputedStyle(e).display !== 'none'
+                let min = 1e9
+                for (const e of document.querySelectorAll(shown(stack) ? '[data-cadence-stack] *' : '[data-cadence-fit] [data-cadence-canvas] .cadence h2, [data-cadence-fit] .tag')) { if (e.children.length === 0 && e.textContent.trim()) min = Math.min(min, parseFloat(getComputedStyle(e).fontSize)) }
+                return { wide: document.documentElement.scrollWidth - innerWidth, stacked: shown(stack), scaled: shown(fit), min }
+              })
+              expect(h.wide <= 1, `001c: /infographics/${id} at ${width} px in the ${theme} theme is ${h.wide} px wider than the screen`)
+              expect(width < 720 ? h.stacked && !h.scaled : h.scaled && !h.stacked, `001c: /infographics/${id} at ${width} px shows the ${h.stacked ? 'stacked view' : 'canvas'}, wanted the ${width < 720 ? 'stacked view' : 'canvas'}`)
+              if (width < 720) expect(h.min >= 11, `001c: /infographics/${id} at ${width} px draws text of ${h.min} px, wanted 11 or more`)
+              continue
+            }
             const m = await p.evaluate(() => {
               const svg = document.querySelector('svg[data-diagram]')
               const scale = svg.getScreenCTM().a
@@ -172,6 +196,77 @@ if (base) {
           }
           await ctx.close()
         }
+      }
+
+      // T-DIAGRAM-005a and 005c: each ported drawing against the positions read from its original, as shares of the drawing, in a real browser at 1,300 and 1,000 pixels.
+      for (const id of PORTED) {
+        const orig = JSON.parse(readFileSync(new URL(`./diagram-originals/${id}.json`, import.meta.url), 'utf8'))
+        expect(Array.isArray(orig.elements) && orig.elements.length > 0, `005a: tests/diagram-originals/${id}.json lists no element`)
+        for (const width of [1300, 1000]) {
+          const ctx = await browser.newContext({ viewport: { width, height: 1000 } })
+          const p = await ctx.newPage()
+          await p.goto(`${base}/infographics/${id}`, { waitUntil: 'networkidle' })
+          await p.waitForTimeout(500)
+          const got = await p.evaluate((elements) => {
+            const canvas = document.querySelector('[data-cadence-canvas]'), c = canvas.getBoundingClientRect()
+            const own = (e) => [...e.childNodes].filter((n) => n.nodeType === 3).map((n) => n.textContent).join('').trim()
+            const all = (sel, f) => [...canvas.querySelectorAll(sel)].map((e) => ({ label: f(e), e }))
+            const sets = {
+              heading: all('header h1', (e) => e.textContent.trim()), timeline: all('.tl-track', () => 'Cadence with Standard Operating Procedure'),
+              cadence: all('.cadence', (e) => e.querySelector('h2').textContent), row: all('.rowlabel', (e) => e.textContent.replace(/\s+/g, ' ').trim()),
+              team: all('.tag', own), band: all('.dash', () => 'Dashboard band'), cell: all('.grid > .cell', (e, i) => ''),
+              'alert arrow': all('#esc path', () => ''), bracket: all('#vcf .vcf-line', () => 'VCF Operations'), footer: all('footer', () => 'Source'),
+            }
+            sets.cell.forEach((x, i) => { x.label = `cell ${i + 1}` }); sets['alert arrow'].forEach((x, i) => { x.label = `alert arrow ${i + 1}` })
+            const out = [], seen = {}
+            for (const o of elements) {
+              const found = (sets[o.kind] ?? []).filter((x) => x.label === o.label)
+              const x = found[o.nth]
+              if (!x) { out.push({ ...o, missing: true }); continue }
+              const r = x.e.getBoundingClientRect()
+              out.push({ ...o, got: { x: (r.left - c.left) / c.width * 100, y: (r.top - c.top) / c.height * 100, w: r.width / c.width * 100, h: r.height / c.height * 100 } })
+            }
+            const extra = Object.entries(sets).filter(([k]) => ['cadence', 'row', 'team', 'cell', 'alert arrow'].includes(k)).map(([k, v]) => [k, v.length, elements.filter((o) => o.kind === k).length]).filter(([, a, b]) => a !== b)
+            return { out, extra, height: c.height / c.width * 1280 }
+          }, orig.elements)
+          for (const o of got.out) {
+            if (o.missing) { expect(false, `005a: ${id} at ${width} px lacks the ${o.kind} "${o.label}"`); continue }
+            for (const k of ['x', 'y', 'w', 'h']) expect(Math.abs(o.got[k] - o[k]) <= 3, `005a: ${id} at ${width} px, the ${o.kind} "${o.label}" is at ${k} ${o.got[k].toFixed(1)}% of the drawing, the original at ${o[k]}%`)
+          }
+          for (const [k, a, b] of got.extra) expect(false, `005a: ${id} at ${width} px draws ${a} ${k} elements, the original ${b}: one is invented or missing`)
+          await ctx.close()
+        }
+        // The panels open from the row buttons, at the original's x and width, and each is linked to the Book.
+        const ctx = await browser.newContext({ viewport: { width: 1300, height: 1000 } })
+        const p = await ctx.newPage()
+        await p.goto(`${base}/infographics/${id}`, { waitUntil: 'networkidle' })
+        for (const pn of orig.panels) {
+          await p.locator(`.rep-btn[aria-controls="${pn.id}"]`).click()
+          const r = await p.evaluate((pid) => { const e = document.getElementById(pid), c = document.querySelector('[data-cadence-canvas]').getBoundingClientRect(), b = e.getBoundingClientRect(); return { x: (b.left - c.left) / c.width * 100, w: b.width / c.width * 100, shown: getComputedStyle(e).display !== 'none', head: e.querySelector('.rep-head')?.textContent, book: !!e.querySelector('a.cm-more[href^="/read/"]') } }, pn.id)
+          expect(r.shown && r.head === pn.label, `005c: the panel "${pn.label}" does not open from its row button`)
+          expect(Math.abs(r.x - pn.x) <= 3 && Math.abs(r.w - pn.w) <= 3, `005c: the panel "${pn.label}" is at x ${r.x.toFixed(1)}%, width ${r.w.toFixed(1)}%, the original at ${pn.x}% and ${pn.w}%`)
+          expect(r.book, `005c: the panel "${pn.label}" has no link to the Book`)
+          await p.locator(`.rep-btn[aria-controls="${pn.id}"]`).click()
+        }
+        await p.keyboard.press('Escape')
+        // 005c: four cards with their times, four rows, seven teams under the cadence where each starts, two alert arrows, a link on every box.
+        const c = await p.evaluate(() => {
+          const cv = document.querySelector('[data-cadence-canvas]')
+          const lab = (e) => [...e.childNodes].filter((n) => n.nodeType === 3).map((n) => n.textContent).join('').trim()
+          const cards = [...cv.querySelectorAll('.cadence')].map((e) => ({ name: e.querySelector('h2').textContent, x: e.getBoundingClientRect().left, time: e.querySelector('.val').textContent.trim() }))
+          const teams = [...cv.querySelectorAll('.tag')].map((e) => ({ label: lab(e), x: e.getBoundingClientRect().left, linked: !!e.querySelector('a.cm-book[href^="/read/"]') }))
+          return { cards, teams, rows: [...cv.querySelectorAll('.rowlabel')].map((e) => ({ t: e.textContent.replace(/\s+/g, ' ').trim(), linked: !!e.querySelector('a.cm-book[href^="/read/"]') })), arrows: cv.querySelectorAll('#esc path').length, panels: cv.querySelectorAll('.rep-panel').length, cardsLinked: [...cv.querySelectorAll('.cadence')].every((e) => e.querySelector('a.cm-book[href^="/read/"]')) }
+        })
+        expect(c.cards.map((x) => `${x.name} ${x.time}`).join() === 'Live 5 seconds,Daily 5 minutes,Weekly 1 hour,Monthly 1 day', `005c: the cards read ${c.cards.map((x) => `${x.name} ${x.time}`).join()}`)
+        expect(c.rows.map((x) => x.t).join() === 'Live Screen,Alerts,Dashboard,Reports' && c.rows.every((x) => x.linked), `005c: the four row labels, each linked, read ${JSON.stringify(c.rows)}`)
+        expect(c.arrows === 2 && c.panels === 4 && c.cardsLinked, `005c: ${c.arrows} alert arrows, ${c.panels} panels, cards linked ${c.cardsLinked}; wanted 2, 4 and true`)
+        const starts = { 'NOC + Help Desk': 'Live', 'L2 Team (Platform, Storage, Network, Kubernetes, AI, QA)': 'Daily', 'Security + Compliance Team': 'Daily', 'Capacity + FinOps Team': 'Weekly', 'L3 Team (Engineering)': 'Weekly', 'Backup + DR Team': 'Weekly', 'IT Leaders': 'Monthly' }
+        const colX = Object.fromEntries(c.cards.map((x) => [x.name, x.x]))
+        const dashTeams = c.teams.slice(2, 9)   // the Dashboard band: NOC, L2, Security, Capacity, L3, Backup and DR, IT Leaders
+        expect(new Set(c.teams.map((t) => t.label)).size === 7 && c.teams.length === 10, `005c: ${c.teams.length} team bars with ${new Set(c.teams.map((t) => t.label)).size} names, wanted 10 and 7`)
+        for (const t of dashTeams) { const col = starts[t.label]; expect(col && t.x >= colX[col] - 1 && t.x < colX[col] + 260 + (t.label === 'NOC + Help Desk' ? 0 : 0), `005c: the bar "${t.label}" starts at x ${Math.round(t.x)}, not under the cadence ${col} (x ${Math.round(colX[col])})`) }
+        expect(c.teams.every((t) => t.linked), '005c: a team bar has no link to the Book')
+        await ctx.close()
       }
 
       // T-DIAGRAM-004c on the parallel site: a Book page that lists a diagram links it, marked Draft; /learn links the SP5 drawing.
