@@ -17,7 +17,7 @@ const records = readExport().questions
 const pool = dailyPool(records)
 const day = (iso) => utcDay(new Date(`${iso}T12:00:00Z`))
 const flat = (t) => t.replace(/\s+/g, ' ').trim()
-const lines = (t) => t.split(/\r?\n/).filter((l) => !/^\s*```/.test(l)).map((l) => flat(l.replace(/^\s*[-*]\s+/, ''))).filter(Boolean)
+const lines = (t) => t.split(/\r?\n/).filter((l) => !/^\s*```/.test(l)).map((l) => flat(l.replace(/^\s*[-*]\s+/, '').replace(/`/g, ''))).filter(Boolean)
 
 // T-PRACTICE-006a
 const a = questionOfDay(pool, day('2026-12-01'))
@@ -77,7 +77,7 @@ async function pageTest(browser, base, todays, label) {
     await page.goto(`${base}/practice/daily`, { waitUntil: 'networkidle' })
     const text = flat((await page.textContent('main')) ?? '')
     expect(lines(tq.scenario).every((l) => text.includes(l)), '006b: the page shows the scenario and the question word for word')
-    expect(tq.options.every((o) => text.includes(flat(o.text))), '006b: the page shows every option word for word')
+    expect(tq.options.every((o) => text.includes(flat(o.text.replace(/`/g, "")))), '006b: the page shows every option word for word')
     expect((await page.$$('[data-option]')).length === tq.options.length, `006b: ${tq.options.length} options`)
     expect(!(await page.$('[data-result]')), '006b: no result before an answer')
     expect(await page.$eval('[data-check]', (el) => el.disabled), '006b: nothing can be checked before an option is ticked')

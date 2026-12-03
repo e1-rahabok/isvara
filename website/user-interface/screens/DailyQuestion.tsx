@@ -5,6 +5,7 @@ import { useEffect, useState } from 'react';
 import { shareLine } from '@/site-logic/practice/dailyQuestion.mjs';
 import { isRight } from '@/site-logic/practice/questions.mjs';
 import { MONO } from '../frame/ui';
+import { Inline, Lines } from '../practice/QuestionText';
 
 type Q = { id: string; scenario: string; options: { letter: string; text: string }[]; answers: string[]; explanation: string; file: string | null; fileTitle: string | null };
 type Counts = { answered: number; right: number };
@@ -18,41 +19,6 @@ const remembered = (day: number): string[] | null => {
   }
 };
 
-/** Text of Agent E2's question as written: lines that start with a dash are list items, a fenced block (three backticks) is a code block, the rest are paragraphs. */
-function Lines({ text, size }: { text: string; size: string }) {
-  const out: React.ReactNode[] = [];
-  let items: string[] = [];
-  const flush = () => {
-    if (items.length) out.push(<ul key={`u${out.length}`} style={{ margin: '0 0 12px', paddingLeft: '22px', fontSize: size, lineHeight: 1.6, color: 'var(--ink2)' }}>{items.map((t, i) => <li key={i}>{t}</li>)}</ul>);
-    items = [];
-  };
-  let code: string[] | null = null;
-  for (const line of text.split(/\r?\n/)) {
-    if (/^\s*```/.test(line)) {
-      if (code === null) {
-        flush();
-        code = [];
-      } else {
-        out.push(<pre key={`c${out.length}`} data-code style={{ margin: '0 0 12px', padding: '12px 14px', overflowX: 'auto', maxWidth: '100%', borderRadius: '8px', border: '1px solid rgba(var(--line-rgb),.18)', background: 'var(--panel)', fontFamily: MONO, fontSize: '13px', lineHeight: 1.5, color: 'var(--ink)', whiteSpace: 'pre' }} tabIndex={0}><code>{code.join('\n')}</code></pre>);
-        code = null;
-      }
-      continue;
-    }
-    if (code !== null) {
-      code.push(line);
-      continue;
-    }
-    const m = /^\s*[-*]\s+(.*\S)\s*$/.exec(line);
-    if (m) items.push(m[1]);
-    else {
-      flush();
-      if (line.trim()) out.push(<p key={`p${out.length}`} style={{ margin: '0 0 12px', fontSize: size, lineHeight: 1.6, color: 'var(--ink)' }}>{line.trim()}</p>);
-    }
-  }
-  if (code !== null) out.push(<pre key={`c${out.length}`} data-code style={{ margin: '0 0 12px', padding: '12px 14px', overflowX: 'auto', maxWidth: '100%', fontFamily: MONO, fontSize: '13px', lineHeight: 1.5, color: 'var(--ink)', whiteSpace: 'pre' }}><code>{code.join('\n')}</code></pre>);
-  flush();
-  return <>{out}</>;
-}
 
 /** One question for everyone on a UTC day (R-PRACTICE-006), one of Agent E2's questions with every option that is right to be ticked (R-PRACTICE-009).
  *  It counts right only when the ticked options are exactly the right ones. The answer stays in this browser, so a reload shows the result and counts it once. */
@@ -117,7 +83,7 @@ export function DailyQuestion({ day, date, q }: { day: number; date: string; q: 
               style={{ textAlign: 'left', padding: '14px 16px', borderRadius: '10px', border: `1px solid ${mark === 'transparent' ? 'rgba(var(--line-rgb),.18)' : mark}`, background: 'var(--panel)', color: 'var(--ink)', fontSize: '16px', lineHeight: 1.5, cursor: done ? 'default' : 'pointer' }}
             >
               <b style={{ fontFamily: MONO, marginRight: '10px' }}>{isOn ? '☑' : '☐'} {o.letter}.</b>
-              {o.text}
+              <Inline text={o.text} />
             </button>
           );
         })}

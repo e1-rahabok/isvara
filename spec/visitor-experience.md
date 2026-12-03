@@ -171,7 +171,7 @@ The header is the top band of every desktop wireframe below.
 - **Desktop, 1,300 pixels and wider:** isvara, then Read, Ask, Applications, Practice, Tools, How it's built, Download and About us, then Search (⌘K) and the theme switch. Read opens the three paths at `/learn`; Applications opens `/applications` (R-SITE-021) and lists PCM and, from the day its hosted copy is live, Your own vCenter (R-VCENTER-013).
 - **768 to 1,300 pixels:** isvara, Search and Menu. The menu holds Read, Ask, Applications, Practice, Tools, How it's built, Download, About us, then What's New, Write to us, Manual, The whole concept, How it is built, Try the PCM demo, Downloads, MCP and Team, then the theme switch.
 - **Below 768 pixels:** the phone menu of section On a phone.
-- **Footer, on every page:** Read · Ask · Practice · Tools · What's New; For leaders · Write to us · Manual · The whole concept · How it is built · Try the PCM demo · Downloads · MCP · Team · How Ask is kept safe
+- **Footer, on every page:** Read · Ask · Practice · Tools · What's New; CIO brief · Write to us · Manual · The whole concept · How it is built · Try the PCM demo · Downloads · MCP · Team · How Ask is kept safe
 - The header holds the three ways a visitor solves a problem (search, Ask, Read), then what they may not know is there (R-SITE-001). Every entry is a link.
 - ⌘K opens search from any page; ⌘I and the floating "Ask" button open Ask from any page, naming the page of the Book when the visitor is on one (R-ASK-005).
 
@@ -190,9 +190,9 @@ The home page is one address for everyone. A first visit and a return differ onl
 <details><summary>The parts, top to bottom</summary>
 
 1. **Header** (full width): isvara · Read · Ask · Applications · Practice · Tools · How it's built · Download · About us · Search ⌘K · theme
-2. **Search and Ask** (columns 1 to 12 of 12, to use): Search box: the Book, figures, metrics, misreadings  ·  Ask box: "Ask Agent E2 about your environment"  [Ask]
+2. **Search and Ask, under the title and the author's answer (from reactive to proactive, from alert-driven to insight-driven)** (columns 1 to 12 of 12, to use): Search box: the Book, figures, metrics, misreadings  ·  Ask box: "Ask Agent E2 about your environment"  [Ask]
 3. **Read: the Book, one guide** (columns 1 to 8 of 12): In order: Executive Summary · Part 1 · Part 2 · Part 3 · Part 4; The SP5 framework, in order; From an object: Guest OS · VM · ESXi · Cluster · Datastore; From a technology: CPU · Memory · Storage · Network; From an operation: Performance · Capacity · Availability · Configuration
-4. **The answer, then the quote of the week** (columns 9 to 12 of 12, to use): From reactive to proactive, from alert-driven to insight-driven; This week: one of the author's lines, a mistake struck above it; Click: the detail  ·  For leaders →
+4. **Quote of the week** (columns 9 to 12 of 12, to use): One of the author's lines, a mistake struck above it; Click: the detail; CIO brief: the eleven corrections on one page →
 5. **Quiz of the week** (columns 9 to 12 of 12, to use): Five questions for the week; A score to share
 6. **Two applications** (columns 1 to 6 of 12): PCM (Private Cloud Manager): the KPIs of a lab, explained by Agent E2; Your own vCenter: a rebuilt vCenter, sample data; Each: Runs in your private cloud · Try the hosted copy · How to get it; Your own vCenter shows once its hosted copy is live
 7. **The big picture** (columns 7 to 12 of 12): Six parts, one knowledge: Book · Workshop · isvara.io; Agent E2 · Adapter · PCM. How they fit →
@@ -211,7 +211,7 @@ The home page is one address for everyone. A first visit and a return differ onl
 1. **Header** (full width): isvara · Read · Ask · Applications · Practice · Tools · How it's built · Download · About us · Search ⌘K · theme
 2. **Search and Ask** (columns 1 to 12 of 12, to use): Search box  ·  Ask box, with "Continue your last thread" when one is kept
 3. **Continue reading (return visit only)** (columns 1 to 8 of 12, only in that case): The last page of the Book read, at its section
-4. **The answer, then the quote of the week** (columns 9 to 12 of 12, to use): From reactive to proactive, from alert-driven to insight-driven; This week: one of the author's lines, a mistake struck above it; Click: the detail  ·  For leaders →
+4. **Quote of the week** (columns 9 to 12 of 12, to use): One of the author's lines, a mistake struck above it; Click: the detail; CIO brief: the eleven corrections on one page →
 5. **Read: the Book, one guide** (columns 1 to 8 of 12): In order · The SP5 framework · From an object · a technology · an operation
 6. **Quiz of the week** (columns 9 to 12 of 12, to use): Five questions for the week; Your last score
 7. **Two applications** (columns 1 to 6 of 12): PCM · Your own vCenter (once its hosted copy is live) · Runs in your private cloud
@@ -263,12 +263,12 @@ The home page is one address for everyone. A first visit and a return differ onl
 </details>
 <!-- end wireframe topic -->
 
-### For leaders
+### CIO brief
 
 The page a CIO reads in three minutes ([design-directions.md](design-directions.md), section A CIO's first three minutes). It holds the author's SP5 corrections, each the author's own line with the mistake it corrects struck above it, and nothing to type or test. The struck lines are drafted by Claude and shown once the author has accepted them (CONSTRAINT-11 in the workspace's [brief](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/brief.md)).
 
 <!-- wireframe leaders: generated by website/scripts/draw-wireframes.mjs, do not edit -->
-![For leaders, desktop](wireframes/leaders.svg)
+![CIO brief, desktop](wireframes/leaders.svg)
 
 <details><summary>The parts, top to bottom</summary>
 
@@ -408,7 +408,7 @@ J7 A capacity question
    Tools > Capacity planner > a cluster entered > the result > its citation
    ends on: the cited section of the Book
 J8 A leader's three minutes
-   home > the answer and the quote of the week > the quote's page > For leaders > print, or copy the link for the team
+   home > the quote of the week > the quote's page > CIO brief > print, or copy the link for the team
    ends on: the page for leaders, with every correction one click from its page of the Book
 ```
 

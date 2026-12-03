@@ -3,7 +3,7 @@
 // The parts that exist are checked in the wireframe's order: search and Ask, the three paths, the answer, the two applications,
 // the big picture, Download and How it is built. The quote of the week, the quiz of the week and the page for leaders belong to other
 // requirements (R-SITE-012, R-PRACTICE-008, R-SITE-014): here only that the quote stands in the answer's box, and that the quiz of the week and
-// For leaders show exactly when their pages are built. The phone's home page (R-SITE-008, T-SITE-008a) is checked at 375 pixels at the end.
+// CIO brief show exactly when their pages are built. The phone's home page (R-SITE-008, T-SITE-008a) is checked at 375 pixels at the end.
 import { existsSync } from 'node:fs'
 
 const base = process.env.BASE_URL
@@ -49,14 +49,30 @@ try {
   const live = existsSync(new URL('../public/applications/your-own-vcenter/index.html', import.meta.url))
   expect(cards.join() === (live ? 'pcm,your-own-vcenter' : 'pcm'), `002a: the application cards are ${live ? 'PCM then Your own vCenter' : 'PCM alone'} (${cards.join()})`)
   expect((await page.textContent('[data-home-applications]')).split('Runs in your private cloud').length - 1 === cards.length, '002a: each card says where it runs')
-  // The answer, then the quote of the week in the same box (R-SITE-002); the quiz of the week under it, and For leaders, only once their pages are built.
+  // The answer, then the quote of the week in the same box (R-SITE-002); the quiz of the week under it, and CIO brief, only once their pages are built.
   expect(await page.locator('[data-home-answer] [data-quote-of-the-week]').count() === 1, '002a: the quote of the week stands inside the answer box')
   expect(/^\/week\/\d{4}-w\d{2}$/.test(await page.locator('[data-quote-of-the-week]').first().getAttribute('href')), '002a: the quote opens its week')
   expect(await page.locator('[data-home-quiz]').count() === (built('practice/week') ? 1 : 0), '002a: the quiz of the week shows exactly when /practice/week is built')
-  expect(await page.locator('[data-home-leaders]').count() === (built('leaders') ? 1 : 0), '002a: For leaders shows exactly when /leaders is built')
+  expect(await page.locator('[data-home-leaders]').count() === (built('leaders') ? 1 : 0), '002a: CIO brief shows exactly when /leaders is built')
   const aa = boxes.find((b) => b.s === '[data-home-answer]')
   const qq = (await page.locator('[data-home-quiz]').count()) ? await page.locator('[data-home-quiz]').first().boundingBox() : null
   if (qq) expect(Math.abs(qq.x - aa.x) < 1 && qq.y >= aa.y + aa.height - 1, '002a: the quiz of the week stands under the answer, in the same column')
+  // T-SITE-002c: the whole box of the quote is one link; the CIO brief link above it keeps its own address (own browser context, so the visit record of the tests below stays as it is)
+  const cq = await browser.newContext({ viewport: { width: 1440, height: 900 } })
+  const pq = await cq.newPage()
+  await pq.goto(base + '/', { waitUntil: 'networkidle' })
+  const boxq = await pq.locator('[data-home-answer]').boundingBox()
+  const href = await pq.locator('[data-quote-of-the-week]').first().getAttribute('href')
+  await pq.mouse.click(boxq.x + 5, boxq.y + boxq.height - 5)
+  await pq.waitForURL(`**${href}`, { timeout: 10000 }).catch(() => {})
+  expect(new URL(pq.url()).pathname === href, `002c: a click on the padding of the quote's box opens the quote's page (${pq.url()})`)
+  await pq.goto(base + '/', { waitUntil: 'networkidle' })
+  if (built('leaders')) {
+    await pq.locator('[data-home-leaders]').click()
+    await pq.waitForURL('**/leaders', { timeout: 10000 }).catch(() => {})
+    expect(new URL(pq.url()).pathname === '/leaders', `002c: the CIO brief link opens /leaders (${pq.url()})`)
+  }
+  await cq.close()
   expect(await page.locator('[data-home-phone]').isVisible() === false, '008a: the phone parts do not show at 1,440 pixels')
   expect(await page.locator('[data-home-thread]').count() === 0, '009a: a first visit shows no "Continue your last thread"')
 

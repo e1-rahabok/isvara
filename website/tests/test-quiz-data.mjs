@@ -1,5 +1,6 @@
 // The quiz data check on fixtures (T-PRACTICE-003a, 009a, 002c, 004c, 009b): npm run test:quiz-data
 import assert from 'node:assert/strict'
+import { buildPool } from '../site-logic/practice/quizPool.mjs'
 import { checkAgainstExport, checkFingerprints, publishable, counts, leftOut, leftOutList } from '../site-logic/practice/quizData.mjs'
 
 const exp = (id, over = {}) => ({ id, text: `text of ${id}`, attachments: 0, cites_no_file: false, scenario_words: 40, longest_option_words: 12, ...over })
@@ -52,3 +53,20 @@ assert.deepEqual(publishable([q('q1', 'f1'), q('q2', 'f2')]).map((x) => x.id), [
 assert.deepEqual(leftOut([exp('a'), exp('att', { attachments: 1 }), exp('long', { scenario_words: 140 }), exp('nofile', { cites_no_file: true })], ['a']), { notShort: 1, citesNoFile: 1, attachment: 1 })
 
 console.log('test-quiz-data: ok')
+
+// T-PRACTICE-013b: no question of the real pool keeps a fence mark the screen cannot draw. A fenced block in the scenario opens and closes (an even number of fence lines); no option and no explanation holds a fence mark; a single backtick pairs up in every option.
+{
+  const bad = []
+  let fenced = 0
+  for (const x of publishable(buildPool())) {
+    const fences = (x.scenario.match(/^\s*```/gm) ?? []).length
+    if (fences % 2) bad.push(`${x.id}: a fenced block in the scenario never closes`)
+    if (fences) fenced++
+    if (x.scenario.replace(/^\s*```.*$/gm, '').includes('```')) bad.push(`${x.id}: a fence mark sits inside a line of the scenario`)
+    if (x.options.some((o) => o.text.includes('```'))) bad.push(`${x.id}: an option holds a fence mark`)
+    if (x.explanation.includes('```')) bad.push(`${x.id}: the explanation holds a fence mark`)
+    if (x.options.some((o) => (o.text.match(/`/g) ?? []).length % 2)) bad.push(`${x.id}: an option has a single backtick that never closes`)
+  }
+  assert.deepEqual(bad, [], 'T-PRACTICE-013b: ' + bad.join('; '))
+  console.log(`T-PRACTICE-013b: the real pool holds ${fenced} question(s) with a fenced block, and none keeps a fence mark the screen cannot draw`)
+}

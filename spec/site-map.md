@@ -59,7 +59,7 @@ The one list of every page of isvara.io: its address, who it is for, which miles
 | `/practice/daily` | The daily question. For: Reader. | parallel only, M6 | R-PRACTICE-006 |
 | `/practice/week` | The quiz of the week. For: Reader. | parallel only, M6 | R-PRACTICE-008 |
 | `/week/<week>` | The quote of the week and its detail. For: Reader. | parallel only, M6 | R-SITE-012 |
-| `/leaders` | For leaders: the author’s SP5 corrections on one page. For: Leader. | parallel only, M7 | R-SITE-014 |
+| `/leaders` | CIO brief: the author’s SP5 corrections on one page. For: Leader. | parallel only, M7 | R-SITE-014 |
 | `/whats-new` | What's New: one entry a week. For: Reader. | parallel only, M7 | R-SITE-003 |
 | `/whats-new/<week>` | One week of What's New, an address never reused. For: Reader. | parallel only, M7 | R-SITE-003 |
 | `/applications` | PCM and Your own vCenter, compared. For: Practitioner. | parallel only, M7 | R-SITE-021 |
@@ -117,7 +117,7 @@ The same pages as the tables, by how a visitor moves down from the home page.
 ├── /applications                   The two on-premises applications
 │   └── /applications/your-own-vcenter   added in M9
 ├── /week/<week>                    The quote of the week and its detail
-├── /leaders                        For leaders
+├── /leaders                        CIO brief
 ├── /whats-new                      What's New
 ├── /concept                        The whole product as one design
 ├── /infographics/io-path           The storage I/O path as a drawing

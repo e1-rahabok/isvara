@@ -21,6 +21,8 @@ async function fiveOf(page) {
   const out = []
   for (let i = 0; i < 5; i++) {
     out.push(await page.textContent('[data-testid="question"]'))
+    expect(!/```/.test(await page.textContent('main')), '013b: no fence mark shows on the page')
+    expect(await page.$$eval('[data-testid="question"] pre', (l) => l.every((el) => /mono/i.test(getComputedStyle(el).fontFamily) && getComputedStyle(el).whiteSpace === 'pre')), '013b: a code block of the question is monospace and keeps its spaces')
     await page.click('[data-testid="option-A"]')
     await page.click('[data-testid="confirm"]')
     await page.waitForSelector('[data-testid="correction"]')

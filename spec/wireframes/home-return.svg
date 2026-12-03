@@ -18,10 +18,10 @@
 <text x="108.0" y="282.3" font-size="12" font-weight="bold" fill="#222">Read: the Book, one guide</text>
 <text x="108.0" y="297.3" font-size="10.5" fill="#333">In order · The SP5 framework · From an object · a technology · an operation</text>
 <rect x="644.0" y="180.0" width="256.0" height="128.0" rx="5" fill="#dcdcdc" stroke="#5c5c5c" stroke-width="1.2"/>
-<text x="652.0" y="197.0" font-size="12" font-weight="bold" fill="#222">The answer, then the quote of the week</text>
-<text x="652.0" y="212.0" font-size="10.5" fill="#333">From reactive to proactive, from alert-driven to insight-driven</text>
-<text x="652.0" y="227.0" font-size="10.5" fill="#333">This week: one of the author's lines, a mistake struck above it</text>
-<text x="652.0" y="242.0" font-size="10.5" fill="#333">Click: the detail  ·  For leaders →</text>
+<text x="652.0" y="197.0" font-size="12" font-weight="bold" fill="#222">Quote of the week</text>
+<text x="652.0" y="212.0" font-size="10.5" fill="#333">One of the author's lines, a mistake struck above it</text>
+<text x="652.0" y="227.0" font-size="10.5" fill="#333">Click: the detail</text>
+<text x="652.0" y="242.0" font-size="10.5" fill="#333">CIO brief: the eleven corrections on one page →</text>
 <rect x="644.0" y="318.7" width="256.0" height="128.0" rx="5" fill="#dcdcdc" stroke="#5c5c5c" stroke-width="1.2"/>
 <text x="652.0" y="335.7" font-size="12" font-weight="bold" fill="#222">Quiz of the week</text>
 <text x="652.0" y="350.7" font-size="10.5" fill="#333">Five questions for the week</text>
