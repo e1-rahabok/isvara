@@ -96,7 +96,7 @@ These items were open questions. They are review items now: nothing blocks on th
 
 ### B1. Text of six pillar boxes (was Q-ISVARA-19)
 
-- Page: [pillars](https://isvara-next.vercel.app/infographics/pillars) (not built yet).
+- Page: [pillars](https://isvara-next.vercel.app/infographics/pillars) (the page shows the older drawing; the version drawn from the file is not built yet).
 - What to look at: Sustainability, Value and Buffer have tooltips that repeat the text of another box; Reservation, Configuration and Share have none. The page shows these six boxes drawn and linked with no short text, and invents none.
   - Sustainability says "A subset of Configuration impacts Security.", the text of Security.
   - Value says the text of Price ("Price can move independently of cost...").
@@ -106,7 +106,7 @@ These items were open questions. They are review items now: nothing blocks on th
 
 ### B2. Arrows without a tooltip
 
-- Page: [pillars](https://isvara-next.vercel.app/infographics/pillars) (not built yet).
+- Page: [pillars](https://isvara-next.vercel.app/infographics/pillars) (the page shows the older drawing; the version drawn from the file is not built yet).
 - What to look at: 13 of the file's 32 arrows have a tooltip and 19 have none (counted from the file on 2026-12-03). The 19 carry no short text.
 - Source: the same file. Search `edge="1"`; an arrow with a tooltip is wrapped in a `UserObject` that has a `tooltip=`, an arrow without one is a bare `mxCell`.
 - E1 gives: the text for any of the 19 arrows that needs one, or "none needed".
@@ -115,7 +115,7 @@ These items were open questions. They are review items now: nothing blocks on th
 
 - Page: [consumer-provider](https://isvara-next.vercel.app/infographics/consumer-provider).
 - What to look at: the boxes at the ends of the drawing (the leaf boxes) open no section of the Book. Each box should open its chapter (R-DIAGRAM-003).
-- Source: the original in E1's repository private-cloud-explained, [docs/cadence-map/index.html](https://github.com/e1-rahabok/private-cloud-explained/blob/main/docs/cadence-map/index.html), gallery entry "consumer and provider"; search `Consumer`.
+- Source: the original in E1's repository private-cloud-explained, [docs/cadence-map/index.html](https://github.com/e1-rahabok/private-cloud-explained/blob/main/docs/cadence-map/index.html), gallery entry "consumer and provider"; search `Consumer` (not checked: the repository is outside the session that wrote this list).
 - E1 gives: the Book section for each leaf box, or "leave plain".
 
 ### B4. Drawings at 375 pixels
