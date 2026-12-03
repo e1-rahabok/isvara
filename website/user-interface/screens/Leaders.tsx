@@ -8,8 +8,8 @@ import { LeaderRows, type LeaderRow } from './LeaderRows';
 export function Leaders({ rows, weekHref }: { rows: LeaderRow[]; weekHref: string }) {
   return (
     <main style={{ maxWidth: '1100px', margin: '0 auto', padding: 'clamp(36px,5vw,64px) clamp(16px,4vw,56px) clamp(64px,8vw,104px)' }}>
-      <Trail items={[{ name: 'Home', href: '/' }, { name: 'For leaders' }]} />
-      <div style={{ ...kicker, marginTop: '28px' }}>For leaders</div>
+      <Trail items={[{ name: 'Home', href: '/' }, { name: 'CIO brief' }]} />
+      <div style={{ ...kicker, marginTop: '28px' }}>CIO brief</div>
       <h1 style={h1}>From reactive to proactive, from alert-driven to insight-driven.</h1>
       <p style={{ margin: '14px 0 0', maxWidth: '64ch', fontSize: '17px', lineHeight: '1.55', color: 'var(--ink3)' }}>
         The author’s SP5 corrections, on one page. Each is a line to take to the team.

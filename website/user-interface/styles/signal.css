@@ -210,6 +210,10 @@ body:has(.sig){background:#0e1014}
 .sig .h-fill:hover{background:var(--accent-hover)!important}
 .sig .h-accent-ink:hover{border-color:var(--accent)!important;color:var(--ink)!important}
 .sig .h-text-accent:hover{color:var(--accent)!important}
+/* A stretched link: the whole card is the link of the block that holds it; a second link in the card sits above it. */
+.sig .stretch-card{position:relative}
+.sig .stretch-card [data-quote-of-the-week]::after{content:'';position:absolute;inset:0;border-radius:inherit}
+.sig .stretch-card .above{position:relative;z-index:1}
 .sig .h-tint10:hover{background:color-mix(in oklch, var(--accent-fill) 10%, transparent)!important}
 .sig .h-card:hover{transform:translateY(-3px)!important;border-color:color-mix(in oklch, var(--accent-fill) 50%, transparent)!important;box-shadow:0 30px 60px -36px rgba(var(--shadow-rgb),calc(.8 * var(--shadow-k)))!important}
 .sig .h-soft12:hover{background:rgba(var(--line-rgb),.12)!important}

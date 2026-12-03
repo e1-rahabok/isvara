@@ -13,7 +13,7 @@ export function LeaderActions() {
     <div data-leader-actions className="leaders-screen" style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: '14px' }}>
       <button type="button" className="sig-btn h-soft12" style={btn} onClick={() => window.print()}>Print this page</button>
       <button type="button" className="sig-btn h-soft12" style={btn} onClick={copy}>{copied ? 'Copied' : 'Send to my team: copy the link'}</button>
-      <WriteToUs subject="For leaders: the SP5 corrections" section="For leaders" />
+      <WriteToUs subject="CIO brief: the SP5 corrections" section="CIO brief" />
     </div>
   );
 }
