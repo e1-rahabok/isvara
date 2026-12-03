@@ -82,7 +82,7 @@ jobs:
           npm run test:round
           npm run test:topics
           npm run test:mastery
-      - name: The quiz data check on fixtures, and on the real pool with its judge verdicts (T-PRACTICE-003a, 009a, 002c, 004c)
+      - name: The quiz data check on fixtures, and on the real pool with its fingerprints and left-out list (T-PRACTICE-003a, 009a, 012b, 002c, 004c)
         run: |
           npm run test:quiz-data
           npm run check:quiz

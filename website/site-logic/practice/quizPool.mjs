@@ -5,11 +5,11 @@ import { readExport, field } from '../../scripts/lib/export-reader.mjs'
 import { parseQuestion, quizSelection } from './questions.mjs'
 import { place } from './topics.mjs'
 
-export const CHECKS_FILE = 'book/quiz-checks.json'
+export const DATA_FILE = 'book/quiz-data.json'
 
-/** The judge verdicts kept in the repository: question id -> { fingerprints, judge, note, judged }. An absent file is no verdicts. */
-export function readChecks(file = CHECKS_FILE) {
-  try { return JSON.parse(readFileSync(file, 'utf8')) } catch (e) { if (e.code === 'ENOENT') return {}; throw e }
+/** The quiz data file kept in the repository (R-PRACTICE-003, R-PRACTICE-012): { fingerprints: { question id: { file id: fingerprint } }, left_out: [question id] }. An absent file is an empty one. */
+export function readData(file = DATA_FILE) {
+  try { return JSON.parse(readFileSync(file, 'utf8')) } catch (e) { if (e.code === 'ENOENT') return { fingerprints: {}, left_out: [] }; throw e }
 }
 
 /** Every question of the export, as the checks read it. */
@@ -20,7 +20,7 @@ export function exportedQuestions(ex = readExport()) {
   }))
 }
 
-/** The pool before the judge: the short questions with a cited file, no attachment and a main knowledge id, each with its topic and lens. */
+/** The pool before the left-out list: the short questions with a cited file, no attachment and a main knowledge id, each with its topic and lens. */
 export function buildPool(ex = readExport()) {
   const titles = new Map(ex.records.map((r) => [field(r, 'id'), field(r, 'title')]))
   const pool = []
@@ -37,7 +37,5 @@ export function buildPool(ex = readExport()) {
   return pool
 }
 
-/** The fingerprint of every knowledge file in the export, and its text for the judge. */
-export function knowledgeFiles(ex = readExport()) {
-  return new Map(ex.records.map((r) => [field(r, 'id'), { fingerprint: field(r, 'fingerprint'), text: field(r, 'sections').map((s) => s.text).join('\n\n') }]))
-}
+/** The fingerprint of every knowledge file in the export: file id -> fingerprint. */
+export const knowledgeFingerprints = (ex = readExport()) => new Map(ex.records.map((r) => [field(r, 'id'), field(r, 'fingerprint')]))
