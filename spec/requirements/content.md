@@ -506,7 +506,7 @@ Test scenarios:
 
 Why: Agent E2 is the assistant that answers a visitor's question, and nothing else. A heading such as "What Agent E2 says about the NOC" presents it as an adviser that volunteers opinions, and a visitor reads for the content, not for who holds it. The pattern came from R-TOOL-005, whose dashboard blueprint cited its source as the speaker, and spread to the planner's source panel and to labels that name Agent E2 as the owner of a file.
 
-Source: E1, 2026-12-03: "The site has many instances of 'What Agent E2 says about '. Agent E2 is just an AI Agent. It answers questions, that's all. It is not an influencer or guru that gives unsolicited advice. Even if it does, visitors don't care. What they care is the content."; R-TOOL-005; the workspace's writing rules, which allow no heading that opens with What or Where.
+Source: DESIGN-7; E1, 2026-12-03: "The site has many instances of 'What Agent E2 says about '. Agent E2 is just an AI Agent. It answers questions, that's all. It is not an influencer or guru that gives unsolicited advice. Even if it does, visitors don't care. What they care is the content."; R-TOOL-005; the workspace's writing rules, which allow no heading that opens with What or Where.
 
 Milestone: M4.
 
