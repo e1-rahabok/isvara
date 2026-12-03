@@ -5,6 +5,8 @@ import { useEffect, useState } from 'react';
 import { useShortcutLabel } from '@/site-logic/common/useShortcutLabel';
 import { newestSince, type Entry, type Recent } from '@/site-logic/weekly-changes/whatsNew';
 import { useSig } from '../frame/store';
+import { useAgent } from '@/user-interface/ask/AgentProvider';
+import { HomePhone } from './HomePhone';
 import { MONO } from '../frame/ui';
 import { ContinueReading } from '../reader/ContinueReading';
 import { ApplicationCards, type CardsProps } from './ApplicationCards';
@@ -20,6 +22,10 @@ export type HomeProps = {
   /** What's New's entries, for "Since your last visit". */
   entries: Entry[];
   applications: CardsProps;
+  /** The quote of the week, drawn inside the answer's box. */
+  quote: React.ReactNode;
+  /** The pages that other pieces of work build: a link shows only once its page is in the build. */
+  built: { practiceWeek: boolean; leaders: boolean };
 };
 
 const HINT = 'Ask about VCF, vSphere, vSAN or capacity';
@@ -37,8 +43,9 @@ const section: React.CSSProperties = { maxWidth: '1360px', margin: '0 auto', pad
 
 type Visit = { kind: 'first' } | { kind: 'return'; since: string; recent: Recent[] };
 
-export function Home({ starts, parts, entries, applications }: HomeProps) {
+export function Home({ starts, parts, entries, applications, quote, built }: HomeProps) {
   const { S, set, ask, go, busy, heroAskRef, openPalette } = useSig();
+  const { turns } = useAgent();
   const sc = useShortcutLabel();
   const [visit, setVisit] = useState<Visit | null>(null);
 
@@ -70,16 +77,16 @@ export function Home({ starts, parts, entries, applications }: HomeProps) {
   return (
     <main>
       <section style={{ ...section, paddingTop: 'clamp(32px,5vw,72px)' }}>
-        <h1 style={{ margin: '0', fontSize: 'clamp(34px,4.6vw,60px)', fontWeight: '500', letterSpacing: '-.04em', lineHeight: '1.04', textWrap: 'balance', maxWidth: '18ch' }}>Isvara, a field guide to running a private cloud</h1>
-        <p style={{ margin: '16px 0 0', maxWidth: '62ch', fontSize: 'clamp(16px,1.4vw,18px)', lineHeight: '1.6', color: 'var(--mute)' }}>
+        <h1 className="home-intro" style={{ margin: '0', fontSize: 'clamp(34px,4.6vw,60px)', fontWeight: '500', letterSpacing: '-.04em', lineHeight: '1.04', textWrap: 'balance', maxWidth: '18ch' }}>Isvara, a field guide to running a private cloud</h1>
+        <p className="home-intro" style={{ margin: '16px 0 0', maxWidth: '62ch', fontSize: 'clamp(16px,1.4vw,18px)', lineHeight: '1.6', color: 'var(--mute)' }}>
           A Book on VMware Cloud Foundation and vSphere operations, written for administrators, with Agent E2 to answer questions from it.
         </p>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(min(100%,360px),1fr))', gap: '14px', marginTop: '28px' }}>
+        <div className="home-hero" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(min(100%,360px),1fr))', gap: '14px', marginTop: '28px' }}>
           <button type="button" onClick={openPalette} data-home-search className="h-line28" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '12px', padding: '16px 18px', border: '1px solid rgba(var(--line-rgb),.16)', borderRadius: '12px', background: 'var(--panel)', fontSize: '16px', color: 'var(--mute)', textAlign: 'left' }}>
             <span>Search the Book, figures, metrics and misreadings</span>
             <span className="sig-hide-phone" style={{ fontFamily: MONO, fontSize: '11.5px', padding: '3px 7px', border: '1px solid rgba(var(--line-rgb),.16)', borderRadius: '4px', whiteSpace: 'nowrap' }}>{sc('K')}</span>
           </button>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '8px', padding: '6px 6px 6px 16px', border: '1px solid color-mix(in oklch, var(--accent-fill) 60%, transparent)', borderRadius: '12px', background: 'var(--panel)' }}>
+          <div className="home-ask" style={{ display: 'flex', alignItems: 'center', gap: '8px', padding: '6px 6px 6px 16px', border: '1px solid color-mix(in oklch, var(--accent-fill) 60%, transparent)', borderRadius: '12px', background: 'var(--panel)' }}>
             <input
               ref={heroAskRef}
               value={S.draft}
@@ -92,24 +99,23 @@ export function Home({ starts, parts, entries, applications }: HomeProps) {
             <button type="button" onClick={submit} disabled={busy} className="h-fill" style={{ padding: '11px 20px', border: '0', borderRadius: '8px', background: 'var(--accent-fill)', color: '#0e1014', fontSize: '15px', fontWeight: '600' }}>Ask</button>
           </div>
         </div>
+        {visit?.kind === 'return' && turns.length > 0 && (
+          <Link href="/ask" data-home-thread className="h-text-accent" style={{ display: 'inline-block', marginTop: '12px', fontSize: '15px', fontWeight: '500', color: 'var(--accent)' }}>Continue your last thread</Link>
+        )}
       </section>
 
-      <section style={section} aria-label="The Book, the applications and the rest">
+      {/* Below 768 pixels the home page is the phone set: the Ask box and search above, then this week, today's question and the invitation (R-SITE-008). */}
+      <HomePhone entries={entries} />
+
+      <section className="desktop-only" style={section} aria-label="The Book, the applications and the rest">
         <div className="home-grid">
+          <div className="hg-8 hg-stack">
           {visit?.kind === 'return' && (
-            <div data-home-return className="hg-8 hg-continue">
+            <div data-home-return className="hg-continue">
               <ContinueReading />
             </div>
           )}
-          {visit?.kind === 'return' && (
-          <div className="hg-4 hg-answer-return" data-home-answer style={box}>
-            <div style={label}>The answer</div>
-            <p style={{ margin: '12px 0 0', fontSize: 'clamp(18px,1.8vw,22px)', lineHeight: '1.45', letterSpacing: '-.01em' }}>
-              Operations still run on complaints, alerts and firefighting. There is an answer: from reactive to proactive, from alert-driven to insight-driven.
-            </p>
-          </div>
-          )}
-                    <div className="hg-8 hg-paths" data-home-paths style={box}>
+                    <div className="hg-paths" data-home-paths style={box}>
             <div style={label}>Read</div>
             <h2 style={h2}>The Book, one guide, three ways in</h2>
             <p style={body}>The Executive Summary and four Parts, in order or from the object, the technology or the operation you work on.</p>
@@ -142,14 +148,27 @@ export function Home({ starts, parts, entries, applications }: HomeProps) {
             </div>
             <Link href="/learn" className="h-fill" style={{ display: 'inline-block', marginTop: '20px', padding: '12px 20px', borderRadius: '9px', background: 'var(--accent-fill)', color: '#0e1014', fontSize: '15px', fontWeight: '600' }}>Open the Book</Link>
           </div>
-          {visit?.kind !== 'return' && (
-          <div className="hg-4" data-home-answer style={box}>
-            <div style={label}>The answer</div>
-            <p style={{ margin: '12px 0 0', fontSize: 'clamp(18px,1.8vw,22px)', lineHeight: '1.45', letterSpacing: '-.01em' }}>
-              Operations still run on complaints, alerts and firefighting. There is an answer: from reactive to proactive, from alert-driven to insight-driven.
-            </p>
           </div>
-          )}
+          <div className="hg-4 hg-stack">
+            <div data-home-answer style={box}>
+              <div style={label}>The answer</div>
+              <p style={{ margin: '12px 0 0', fontSize: 'clamp(18px,1.8vw,22px)', lineHeight: '1.45', letterSpacing: '-.01em' }}>
+                Operations still run on complaints, alerts and firefighting. There is an answer: from reactive to proactive, from alert-driven to insight-driven.
+              </p>
+              <div data-home-quote style={{ marginTop: '18px', paddingTop: '16px', borderTop: '1px solid rgba(var(--line-rgb),.1)' }}>{quote}</div>
+              {built.leaders && (
+                <Link href="/leaders" data-home-leaders className="h-text-accent" style={{ display: 'inline-block', marginTop: '14px', fontSize: '15px', fontWeight: '500', color: 'var(--accent)' }}>For leaders</Link>
+              )}
+            </div>
+            {built.practiceWeek && (
+              <div data-home-quiz style={box}>
+                <div style={label}>Quiz of the week</div>
+                <h2 style={h2}>Five questions on this week&apos;s quote</h2>
+                <p style={body}>The same five for every visitor this week. You get your score, the reasons, and a card to share.</p>
+                <Link href="/practice/week" className="h-fill" style={{ display: 'inline-block', marginTop: '16px', padding: '12px 20px', borderRadius: '9px', background: 'var(--accent-fill)', color: '#0e1014', fontSize: '15px', fontWeight: '600' }}>Take the quiz</Link>
+              </div>
+            )}
+          </div>
                     <div className="hg-6" data-home-applications>
             <div style={label}>Applications</div>
             <h2 style={h2}>{applications.vcenter ? 'Two applications for your private cloud' : 'An application for your private cloud'}</h2>

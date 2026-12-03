@@ -208,6 +208,8 @@ jobs:
         run: npm run test:lighthouse
       - name: The journey runner fails a broken link and a console error (T-JOURNEY-010b, T-JOURNEY-010c)
         run: npm run test:journeys
+      - name: Both measurement scripts are rendered for isvara.io only (T-PROTECT-010d)
+        run: npm run check:measurement-scripts
       - name: Only isvara.io is indexed, and links open on their own deployment (R-DEPLOY-002, R-DEPLOY-003)
         env:
           VERCEL_ENV: production
@@ -236,6 +238,8 @@ jobs:
           BASE_URL=http://localhost:3000 npm run test:diagrams
           BASE_URL=http://localhost:3000 npm run test:write-to-us
           BASE_URL=http://localhost:3000 npm run test:quiz-page
+          BASE_URL=http://localhost:3000 npm run test:menu
+          BASE_URL=http://localhost:3000 npm run test:home
           BASE_URL=http://localhost:3000 npm run test:week-page
           BASE_URL=http://localhost:3000 npm run test:practice-page
           BASE_URL=http://localhost:3000 STUB_URL=http://127.0.0.1:4599 npm run test:ask-page

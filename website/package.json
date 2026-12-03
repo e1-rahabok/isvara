@@ -80,6 +80,7 @@
     "test:mcp-read": "node tests/test-mcp-read.mjs && node tests/test-mcp-terms.mjs",
     "check:mcp-page": "node tests/check-mcp-page.mjs",
     "check:indexing": "node tests/check-indexing.mjs",
+    "check:measurement-scripts": "node tests/check-measurement-scripts.mjs",
     "check:store-writes": "node tests/check-store-writes.mjs",
     "test:store-address": "node tests/test-store-address.mjs",
     "test:edition-upload": "node tests/test-edition-upload.mjs",
@@ -121,6 +122,7 @@
     "test:store-baseline": "node tests/store-baseline.mjs --selftest",
     "test:site-pages": "node tests/test-site-pages.mjs",
     "test:home": "node tests/test-home.mjs",
+    "test:menu": "node tests/test-menu.mjs",
     "test:applications": "node tests/test-applications.mjs",
     "test:leaders": "node tests/test-leaders.mjs"
   },

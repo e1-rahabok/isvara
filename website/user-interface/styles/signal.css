@@ -140,6 +140,9 @@ body:has(.sig){background:#0e1014}
 @media (min-width:1300px){.sig-hdr-narrow{display:none!important}}
 /* The design's narrow header (logo, search, visits, theme, menu) overflows a phone by ~100px; like
    the site header, the visits pill drops out on small screens, as do keyboard hints a phone lacks. */
+/* The menu: the tablet list from 768 pixels, the phone list below (visitor-experience.md, section On a phone). */
+@media (max-width:767.98px){.m-tab{display:none!important}}
+@media (min-width:768px){.m-phone{display:none!important}}
 @media (max-width:559.98px){.sig-hide-phone{display:none!important}}
 @media (max-width:699.98px){.sig-map-wide{display:none!important}}
 @media (min-width:700px){.sig-map-compact{display:none!important}}
@@ -247,7 +250,13 @@ body:has(.sig){background:#0e1014}
 .sig .home-pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,3vw,48px);align-items:start}
 .sig .home-trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 .sig .home-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(18px,2.4vw,36px);align-items:start}
-.sig .hg-8{grid-column:span 8}.sig .hg-6{grid-column:span 6}.sig .hg-4{grid-column:span 4}.sig .hg-continue:empty{display:none}.sig .hg-continue{grid-column:1 / span 8;grid-row:1}.sig .hg-answer-return{grid-column:9 / span 4;grid-row:1 / span 2}.sig .hg-continue:empty~.hg-answer-return{grid-row:1}.sig .hg-dl{grid-column:5 / span 4}
+.sig .hg-8{grid-column:span 8}.sig .hg-6{grid-column:span 6}.sig .hg-4{grid-column:span 4}.sig .hg-dl{grid-column:5 / span 4}
+/* The two columns of the home page's first row: the Book on the left (with "Continue reading" above it on a return), the answer, the quote and the quiz of the week on the right. */
+.sig .hg-stack{display:flex;flex-direction:column;gap:clamp(18px,2.4vw,36px);min-width:0}.sig .hg-stack>.hg-continue:empty{display:none}
 .sig .home-grid>[data-home-since],.sig .home-grid>[data-home-first]{grid-column:1 / span 4}
 .sig .home-grid>[data-home-built]{grid-column:9 / span 4}
 @media (max-width:900px){.sig .home-grid>*{grid-column:1 / -1!important;grid-row:auto!important}.sig .home-main,.sig .home-pair,.sig .home-trio{grid-template-columns:minmax(0,1fr)}}
+
+/* The phone's home page (R-SITE-008): the Ask box first, then search; this week, today's question and the invitation. Below 768 pixels only. */
+.home-phone{display:none}
+@media (max-width:767.98px){.home-phone{display:block}.sig .home-intro{display:none}.sig .home-hero{display:flex;flex-direction:column}.sig .home-ask{order:-1}}

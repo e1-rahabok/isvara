@@ -167,12 +167,13 @@ Milestone: M5.
 - Given every page of the site
 - When it is sent
 - Then it carries `Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()`
-- And the page loads Vercel Web Analytics and Speed Insights from isvara.io's own origin (`/_vercel/insights/script.js` and `/_vercel/speed-insights/script.js`) on isvara.io only, and the policy of R-PROTECT-009 reports no violation for them
+- And the page loads Vercel Web Analytics and Speed Insights from isvara.io's own origin (`/_vercel/insights/script.js` and `/_vercel/speed-insights/script.js`) on isvara.io only, and the policy of R-PROTECT-009 reports no violation for them; any other deployment, the parallel site included, asks for neither, because a Vercel project that has not switched the measurement on answers 404 for the file
 - And framing: R-PROTECT-009's `frame-ancestors 'none'` replaces today's `frame-ancestors 'self'` and `X-Frame-Options: SAMEORIGIN`, because the only page that frames another of the site's pages, the Fleet Console, is hidden (R-TOOL-007); `X-Frame-Options: DENY` goes with it, and the page of Your own vCenter is a page and not a frame
 
 Test scenarios:
 - T-PROTECT-010a (anywhere, automated by `website/tests/check-csp.mjs`, extended, to write): each route of the site map answers with the `Permissions-Policy` above and `X-Frame-Options: DENY`.
-- T-PROTECT-010b (anywhere, journey test with violations recorded, to write): on the production build, a visit loads both measurement scripts and records zero violations.
+- T-PROTECT-010b (anywhere, journey test with violations recorded, to write): on isvara.io, a visit loads both measurement scripts and records zero violations; on any other address, a visit asks for neither and records no failed request.
+- T-PROTECT-010d (anywhere, automated by `website/tests/check-measurement-scripts.mjs` and the fixture of `website/tests/test-journeys.mjs`): the layout renders both measurement scripts for the live site only, and the journey runner fails a page that references a script file that answers 404.
 
 ### R-PROTECT-011 A security contact and a privacy sentence are published
 

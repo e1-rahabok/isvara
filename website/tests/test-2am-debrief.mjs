@@ -135,7 +135,7 @@ if (base) {
       await page.click('button:has-text("Take the pager")').catch(() => page.keyboard.press('Enter'))
       for (let step = 0; step < 3; step++) {
         await page.waitForSelector('button.h-tile', { timeout: 15000 })
-        const heading = ((await page.textContent('main')) ?? '')
+        const heading = ((await page.textContent('main:not([data-testid="desktop-invitation"])')) ?? '')
         const incident = INCIDENTS.find((i) => heading.includes(i.h1))
         if (!incident) { expect(false, '007c: an incident was shown that the bank does not hold'); break }
         await page.click('button.h-tile')
