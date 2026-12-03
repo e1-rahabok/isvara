@@ -23,6 +23,14 @@ try {
   const hrefs = Object.fromEntries(await visible(wide, 'header nav a'))
   expect(hrefs.Read === '/learn' && hrefs.Ask === '/ask' && hrefs.Applications === '/applications' && hrefs.Practice === '/practice' && hrefs.Tools === '/tools' && hrefs["How it's built"] === '/how-its-built' && hrefs.Download === '/download' && hrefs['About us'] === '/team', '001a: each entry opens its page')
   expect(await wide.locator('header button:visible').count() >= 2, '001a: the header keeps search and the theme switch')
+  // No sideways scroll at 1,300 pixels, where the wide header first shows, and at 1,340.
+  for (const w of [1300, 1340]) {
+    await wide.setViewportSize({ width: w, height: 900 })
+    await wide.goto(base + '/', { waitUntil: 'networkidle' })
+    const over = await wide.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)
+    expect(over <= 0, `001a: no sideways scroll at ${w} pixels (${over} px)`)
+  }
+  await wide.setViewportSize({ width: 1440, height: 900 })
   // T-SITE-001a, at 1,000 pixels: the menu holds them all, then the rest.
   const mid = await browser.newPage({ viewport: { width: 1000, height: 800 } })
   await mid.goto(base + '/', { waitUntil: 'networkidle' })

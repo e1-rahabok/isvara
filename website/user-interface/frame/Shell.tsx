@@ -194,12 +194,12 @@ function Header() {
             {nav.map((n) => (
               <Fragment key={n.label}>
                 {n.active && (
-                  <Link href={n.href} aria-current="page" className="sig-btn" style={{ padding: '8px 12px', border: '0', borderRadius: '6px', background: 'rgba(var(--line-rgb),.08)', fontFamily: MONO, fontSize: '12px', letterSpacing: '.08em', textTransform: 'uppercase', color: 'var(--ink)', whiteSpace: 'nowrap' }}>
+                  <Link href={n.href} aria-current="page" className="sig-btn" style={{ padding: '8px 10px', border: '0', borderRadius: '6px', background: 'rgba(var(--line-rgb),.08)', fontFamily: MONO, fontSize: '12px', letterSpacing: '.08em', textTransform: 'uppercase', color: 'var(--ink)', whiteSpace: 'nowrap' }}>
                     {n.label}
                   </Link>
                 )}
                 {n.inactive && (
-                  <Link href={n.href} className="sig-btn h-nav" style={{ padding: '8px 12px', border: '0', borderRadius: '6px', background: 'none', fontFamily: MONO, fontSize: '12px', letterSpacing: '.08em', textTransform: 'uppercase', color: 'var(--mute)', whiteSpace: 'nowrap' }}>
+                  <Link href={n.href} className="sig-btn h-nav" style={{ padding: '8px 10px', border: '0', borderRadius: '6px', background: 'none', fontFamily: MONO, fontSize: '12px', letterSpacing: '.08em', textTransform: 'uppercase', color: 'var(--mute)', whiteSpace: 'nowrap' }}>
                     {n.label}
                   </Link>
                 )}
