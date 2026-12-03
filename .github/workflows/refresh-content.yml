@@ -74,7 +74,10 @@ jobs:
 
       - name: Date the pages whose text changed (R-CONTENT-008)
         working-directory: isvara/website
-        run: node scripts/update-page-dates.mjs
+        run: |
+          corrections=""
+          if [ -f book/corrections.json ]; then corrections=$(node -e "console.log(JSON.parse(require('fs').readFileSync('book/corrections.json','utf8')).join(','))"); fi
+          node scripts/update-page-dates.mjs ${corrections:+--correction="$corrections"}
 
       - name: Check the snapshot and every link
         working-directory: isvara/website
@@ -100,9 +103,19 @@ jobs:
         working-directory: isvara/website
         run: |
           set +e
-          node scripts/refresh-report.mjs --before-ref origin/main > "$RUNNER_TEMP/report.txt"
+          node scripts/refresh-report.mjs --before-ref origin/main --pages "$RUNNER_TEMP/pages.json" > "$RUNNER_TEMP/report.txt"
           echo "status=$?" >> "$GITHUB_OUTPUT"
           cat "$RUNNER_TEMP/report.txt" >> "$GITHUB_STEP_SUMMARY"
+
+      # The draft entry of What's New and the short post for the author (R-SITE-003). A page listed in book/corrections.json is a
+      # correction, and the list is emptied once used. The site's own changes come from site-logic/weekly-changes/site-changes.json,
+      # written by hand and emptied once used. A week with no change, or a week that already has an entry, gets no entry and no post.
+      - name: Draft the What's New entry
+        working-directory: isvara/website
+        run: |
+          [ -f "$RUNNER_TEMP/pages.json" ] || echo '{}' > "$RUNNER_TEMP/pages.json"
+          node scripts/draft-weekly-entry.mjs --changes "$RUNNER_TEMP/pages.json" --site site-logic/weekly-changes/site-changes.json --post "$RUNNER_TEMP/post.md"
+          rm -f book/corrections.json site-logic/weekly-changes/site-changes.json
 
       # Downloads section: rebuild the Complete Pack + guide-only zip whenever their Blob sources
       # (Part PDFs, spreadsheets, Diagrams/, Reports/) changed since site-logic/common/downloads-version.json.
@@ -120,7 +133,7 @@ jobs:
         run: |
           git config user.name "Agent Isvara"
           git config user.email "agent.isvara@gmail.com"
-          git add website/book website/site-logic/common/downloads-version.json website/site-logic/common/pack-meta.json
+          git add website/book website/site-logic/weekly-changes website/site-logic/common/downloads-version.json website/site-logic/common/pack-meta.json
           if git diff --cached --quiet; then
             echo "Nothing changed: no pull request."
             exit 0
@@ -133,6 +146,12 @@ jobs:
             echo "The weekly refresh took Agent E2's export, re-indexed the pages and checked every link."
             echo
             cat "$RUNNER_TEMP/report.txt"
+            if [ -f "$RUNNER_TEMP/post.md" ]; then
+              echo
+              echo "## Draft entry of What's New and post for LinkedIn, X, Reddit and VMUG channels, for the author to post"
+              echo
+              cat "$RUNNER_TEMP/post.md"
+            fi
             if [ "${{ steps.report.outputs.status }}" != "0" ]; then
               echo
               echo "**The report found a vanished page or a lost course section: fix it before merging.**"

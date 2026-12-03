@@ -89,6 +89,9 @@ export function Team() {
           ))}{' '}
           in <b style={{ color: 'var(--ink)', fontWeight: '600' }}><span style={{ color: 'var(--accent)' }}>{TEAM.map((m) => m.initial).join('')}</span>ara</b>.
         </p>
+        <p data-privacy style={{ margin: '0' }}>
+          This site sets no cookie, and its visitor counter keeps one count for each country and one total, and no address or identifier of a visitor.
+        </p>
       </div>
       <WriteToUsSection />
     </main>
