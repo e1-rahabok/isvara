@@ -31,7 +31,7 @@ export function Framework({ m }: { m: FrameworkModel }) {
         <div style={{ ...kicker, marginTop: '28px' }}>Read in order</div>
         <h1 style={h1}>The SP5 framework, in its order.</h1>
         <p style={{ margin: '14px 0 0', maxWidth: '62ch', fontSize: '17px', lineHeight: '1.55', color: 'var(--ink3)' }}>
-          The Book’s own text, from the Executive Summary to the private cloud architect. The framework is the frame the technical part works inside, so read it first, one step after the other.
+          The Book’s own text of the SP5 Framework, the IT business strategy supported by five components: Policy, Pillars, Process, People, Platform, from the Executive Summary to the private cloud architect. The framework is the frame the technical part works inside, so read it first, one step after the other.
         </p>
         {m.diagram && (
           <p data-diagram-door style={{ margin: '12px 0 0', fontSize: '14.5px' }}>
