@@ -11,6 +11,11 @@ async function hash(text: string) {
 }
 
 export async function middleware(request: NextRequest) {
+  // The Fleet Console is hidden until its checks come from the catalog (R-TOOL-007): the page and its static files answer 404.
+  const { pathname } = request.nextUrl;
+  if (pathname === '/fleet' || pathname.startsWith('/fleet/') || pathname === '/fleet-console' || pathname.startsWith('/fleet-console/')) {
+    return NextResponse.rewrite(new URL('/not-found-fleet-hidden', request.url), { status: 404 });
+  }
   const nonce = btoa(crypto.randomUUID());
   // The layout's pre-paint theme script carries no nonce; its text is fixed, so its hash is named.
   const value = policy({ nonce, scripts: [await hash(noFlash)] });
@@ -22,4 +27,4 @@ export async function middleware(request: NextRequest) {
   return response;
 }
 
-export const config = { matcher: ['/admin/:path*'] };
+export const config = { matcher: ['/admin/:path*', '/fleet', '/fleet/:path*', '/fleet-console', '/fleet-console/:path*'] };
