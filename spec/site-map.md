@@ -43,7 +43,7 @@ The one list of every page of isvara.io: its address, who it is for, which miles
 | Address | Page and who it is for | Status, built in | Requirements |
 |---|---|---|---|---|---|
 | `/learn` | The Book in its order, the SP5 framework and three starts. For: Reader. | parallel only, M4 | R-CONTENT-009 |
-| `/learn/sp5-framework` | The framework, in its order. For: Reader. | planned, M4 | R-CONTENT-009 |
+| `/learn/sp5-framework` | The framework, in its order. For: Reader. | parallel only, M4 | R-CONTENT-009 |
 | `/learn/<topic>` | A start and its course; the topics are listed below. For: Reader. | parallel only, M4 | R-CONTENT-010 |
 | `/learn/<topic>/<point>` | A point of the grid, reached by any route of two or three topics. For: Reader. | parallel only, M4 | R-CONTENT-011 |
 | `/learn/<topic>/lessons/<n>` | A lesson of a course split for page weight. For: Reader. | planned, M4 | R-CONTENT-010 |
