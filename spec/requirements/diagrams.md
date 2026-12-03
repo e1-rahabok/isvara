@@ -10,9 +10,9 @@ Source: SCOPE-9 (infographics are a core feature of release 1.0); DESIGN-29 (the
 
 Milestone: M4.5.
 
-- Given a diagram described as data: a title, its boxes with their places, its arrows, and for each box a short text and a link to a section of the Book
+- Given a diagram described as data: a title, its boxes with their places taken from the author's original (R-DIAGRAM-005), its arrows, and for each box a short text and a link to a section of the Book
 - When the page of a diagram opens
-- Then it draws the boxes and arrows as inline SVG, with every word of the drawing as SVG text, no bitmap and no font from another host
+- Then it draws the boxes and arrows as inline SVG, with every word of the drawing as SVG text, no bitmap and no font from another host; a drawing whose original is a page in HTML is ported as HTML instead (R-DIAGRAM-005), with no bitmap and no font from another host
 - And a box opens its section of the Book by a link, on click, tap and Enter, and shows a visible focus on Tab
 - And hover is never the only way: a tap on a phone, or Enter on a focused box, shows the box's short text under the drawing
 - And the same text of every box is also written under the drawing as a list, so search, Agent E2 and a reader without scripts read it
@@ -56,7 +56,7 @@ Milestone: M4.5.
 - When each is built, at `/infographics/<id>`
 - Then the SP5 framework (`sp5`) shows Strategy, Policy, People and Process, the five pillars, Inventory and Configuration, and the Platform; each box opens its chapter of Part 1; it is also the front door of "the SP5 framework, in order" on `/learn`
 - And the proactive operations map (`proactive`) shows the reactive path beside the proactive streams, as Agent E2 states them: a complaint or alert goes to the manual process (Down, Slow, Breached) and straight to remediation; the NOC live screen (always on), the Daily, the Weekly and the Monthly check go to a human expert, who decides the remediation; each stream opens its chapter of Part 2 or the Executive Summary
-- And the cadence map (`cadence`) shows the rows Live Screen, AI Alerts, AI Dashboard and Reports against the cadences Live (always on, with no time figure, because Agent E2 gives none), Daily (about 5 minutes), Weekly (about 1 hour) and Monthly (about 1 day), with the teams and when each starts; at 375 pixels the matrix may be shown as lists of cadences, teams and surfaces, and the text list under the drawing holds each surface with its cadence; a cadence opens its panel and its section of Part 2; the day-to-day, daily and weekly views are panels of it, not separate drawings
+- And the cadence map (`cadence`) is the author's HTML page ported (R-DIAGRAM-005): the timeline arrow with the cadences Live, Daily, Weekly and Monthly as coloured cards, each with its review time (Live always on, with no time figure, because Agent E2 gives none; Daily about 5 minutes; Weekly about 1 hour; Monthly about 1 day); the rows Live Screen, Alerts, Dashboard and Reports; the team bars placed under the cadence where each team starts (NOC and Help Desk, L2, Security and Compliance, Capacity and FinOps, L3, Backup and DR, IT Leaders); the red dashed alert arrows from the NOC to L2 and to Security; the information panels of the four rows and of the cadences; and the Technical details gallery of the author's other drawings; each cadence opens its section of Part 2; at 375 pixels the page may stack the cadences, and the text list under the drawing holds each surface with its cadence; the day-to-day, daily and weekly views are panels of it, not separate drawings
 - And the finding and alert flow (`alert-flow`) merges the finding flow and the alert decision flow: finding, insight or issue, alert, urgent or not, importance, notification, Daily Health Check; each stage opens its section of Part 2, Alert
 - And the pillar relations (`pillars`) show the five pillars with Cost, Price, Sustainability, Inventory and Configuration as nodes under them, and the six drivers; a node lights its links and opens its chapter; the pillars are named Security and Value, with Compliance in the description of Security
 - And the consumer and provider view (`consumer-provider`) shows the tenant portal, IaaS management, private cloud operations, cloud platform management, security operations and virtualization; each box opens its chapter of Part 4 or Part 1
@@ -68,6 +68,26 @@ Test scenarios:
 - T-DIAGRAM-003b (anywhere, page test): each of the six pages exists at its address, shows its drawing, its list of box texts, its source note and its not-official note; the SP5 drawing's boxes open Part 1 chapters.
 - T-DIAGRAM-003c (anywhere, page test): the finding and alert flow shows one drawing for the finding flow and the alert decision flow, and no second drawing of either exists.
 - T-DIAGRAM-003d (anywhere, automated by `npm run check:diagram-facts`; would fail if a review time drifted): the review times (Daily, Weekly, Monthly) of the cadence drawing and the pillar names of the pillar drawing are stored in `website/site-logic/infographics/facts.json`; the check reads Agent E2's export at the commit `website/book/export-pin.json` names, takes the times from `sp5-framework/concepts/proactive-operations.md` and the pillar names from `sp5-framework/concepts/overview.md`, and fails and names the drawing and the value when `facts.json` differs; a planted wrong time fails.
+
+### R-DIAGRAM-005 Each drawing keeps the layout of the author's original
+
+Why: the author drew these six drawings, knows them by their shape, and found the cadence map rebuilt as a different diagram, although it was already HTML (the author, 2026-12-03: "you butchered the cadence map. It was ALREADY in HTML, why did you need to redesign it?"). A door the author does not recognise is not the author's drawing.
+
+Source: SCOPE-9; CONSTRAINT-11; the author, 2026-12-03; the workspace's CLAUDE-PROJECT.md, section Conversions; the originals in the author's repository [private-cloud-explained](https://github.com/e1-rahabok/private-cloud-explained): `docs/cadence-map/index.html` (the cadence map, and the gallery that holds the proactive operations, consumer and provider, SP5, pillar and day-to-day drawings), `media/sp5-framework.svg`, `media/finding-flow.svg`, `media/pillar-of-operations.png`, `media/proactive-operations.png`.
+
+Milestone: M4.5.
+
+- Given a drawing of R-DIAGRAM-003 and its original in the author's repository
+- When the drawing is built
+- Then each element of the original (box, band, arrow, colour group, label, panel) is present at the original's relative position, with the original's grouping and reading order
+- And a drawing whose original is HTML (the cadence map) is ported as HTML with the original's panels and gallery; a drawing whose original is a bitmap or an SVG is redrawn as SVG at the original's positions
+- And the only differences are the facts that R-DIAGRAM-003 names as corrected, each listed on the drawing's page with its reason, and the link of each box to the Book
+- And no element is invented: a box, arrow or group the original does not hold is not drawn
+
+Test scenarios:
+- T-DIAGRAM-005a (anywhere, page test; would fail if a drawing were redesigned): for each of the six drawings, `website/tests/diagram-originals/<id>.json` lists the original's elements with their label and their position as a share of the drawing's width and height, read from the original; the page test finds each label in the built page and fails and names the drawing and the element when its position differs by more than 3 percentage points, when it is missing, or when the page draws a box or arrow that the list lacks and the corrected-facts list does not name.
+- T-DIAGRAM-005b (anywhere, QA by hand, recorded in QA's report): QA opens each original and the built drawing side by side in a real browser at 1,300 pixels and at 375 pixels, with screenshots of both, and fails the build for an element that moved, vanished or was invented, or a colour group that changed.
+- T-DIAGRAM-005c (anywhere, page test): the cadence map's page holds the four cadence cards with their review times, the four row labels, the seven team bars under their cadences, the two alert arrows, the information panels and the Technical details gallery.
 
 ### R-DIAGRAM-004 Diagrams are drafts until the author reviews them
 
