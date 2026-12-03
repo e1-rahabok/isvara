@@ -60,10 +60,8 @@ const REVIEW_TITLE: Record<ReviewKind, string> = { 'powered-off': 'Powered-off V
 
 const sizeLine = (c: ClusterReport) => (c.vms || c.hosts ? `${c.hosts} hosts · ${c.vms} VMs` : `${c.readings} VMs · counters only`);
 
-export function HealthCheckReport({ report: r, source: from, onReset, onAdd, onTemplate, onFleet }: {
+export function HealthCheckReport({ report: r, source: from, onReset, onAdd, onTemplate }: {
   report: Report; source: string; onReset: () => void; onAdd: (files: File[]) => void; onTemplate: () => void;
-  /** Open the same workbooks in Fleet Console; absent when the report has none (counters only). */
-  onFleet?: () => void;
 }) {
   const { S, set, ask, busy, showRoute } = useSig();
   // The estate's names never reach Ask: registered as soon as a report shows (the guide map can ask
@@ -156,7 +154,6 @@ export function HealthCheckReport({ report: r, source: from, onReset, onAdd, onT
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px', marginTop: '24px' }}>
             <button type="button" onClick={() => top && askFinding(top)} disabled={busy || !top} className="h-fill" style={{ ...btn, border: 0, background: 'var(--accent-fill)', color: '#0e1014', fontWeight: 600 }}>Ask where to start</button>
             <button type="button" onClick={onReset} style={{ ...btn, border: 0, background: 'rgba(var(--line-rgb),.07)' }}>Check another export</button>
-            {onFleet && <button type="button" onClick={onFleet} title="Every vCenter in a vSphere-style console, with these checks on each cluster" className="h-accent" style={outline}>Open in Fleet Console</button>}
           </div>
           <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'baseline', gap: '6px 16px', marginTop: '16px', fontSize: '13.5px' }}>
             <span style={{ fontFamily: MONO, fontSize: '11.5px', color: 'var(--dim)' }}>Download</span>
