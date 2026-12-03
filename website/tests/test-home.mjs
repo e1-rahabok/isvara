@@ -2,17 +2,19 @@
 //   BASE_URL=http://localhost:3000 node tests/test-home.mjs     (CHROME_PATH names a Chrome for Playwright)
 // The parts that exist are checked in the wireframe's order: search and Ask, the three paths, the answer, the two applications,
 // the big picture, Download and How it is built. The quote of the week, the quiz of the week and the page for leaders belong to other
-// requirements (R-SITE-012, R-PRACTICE-008, R-SITE-014) and are not checked here.
+// requirements (R-SITE-012, R-PRACTICE-008, R-SITE-014): here only that the quote stands in the answer's box, and that the quiz of the week and
+// For leaders show exactly when their pages are built. The phone's home page (R-SITE-008, T-SITE-008a) is checked at 375 pixels at the end.
 import { existsSync } from 'node:fs'
 
 const base = process.env.BASE_URL
 if (!base) { console.log('test:home: no BASE_URL; nothing run'); process.exit(0) }
+const built = (a) => existsSync(new URL(`../app/${a.replace(/^\//, '')}/page.tsx`, import.meta.url)) || ['(practice)', '(reading)', '(about)', '(asking)', '(tools)'].some((g) => existsSync(new URL(`../app/${g}/${a.replace(/^\//, '')}/page.tsx`, import.meta.url)))
 const problems = []
 const expect = (ok, name) => { if (!ok) problems.push(name) }
 const { chromium } = await import('playwright-core')
 const exe = process.env.CHROME_PATH || process.env.CHROMIUM_PATH
 const browser = await chromium.launch({ ...(exe ? { executablePath: exe } : { channel: 'chrome' }), args: ['--no-sandbox'] })
-const SEL = ['[data-home-search]', '[data-home-paths]', '[data-home-answer]', '[data-home-applications]', '[data-home-picture]', '[data-home-first]', '[data-home-download]', '[data-home-built]']
+const SEL = ['[data-home-search]', '[data-home-paths]', '[data-home-answer]', '[data-home-quote]', '[data-home-applications]', '[data-home-picture]', '[data-home-first]', '[data-home-download]', '[data-home-built]']
 try {
   // T-SITE-002a, at 1,440 pixels, as a first visit.
   const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } })
@@ -47,6 +49,16 @@ try {
   const live = existsSync(new URL('../public/applications/your-own-vcenter/index.html', import.meta.url))
   expect(cards.join() === (live ? 'pcm,your-own-vcenter' : 'pcm'), `002a: the application cards are ${live ? 'PCM then Your own vCenter' : 'PCM alone'} (${cards.join()})`)
   expect((await page.textContent('[data-home-applications]')).split('Runs in your private cloud').length - 1 === cards.length, '002a: each card says where it runs')
+  // The answer, then the quote of the week in the same box (R-SITE-002); the quiz of the week under it, and For leaders, only once their pages are built.
+  expect(await page.locator('[data-home-answer] [data-quote-of-the-week]').count() === 1, '002a: the quote of the week stands inside the answer box')
+  expect(/^\/week\/\d{4}-w\d{2}$/.test(await page.locator('[data-quote-of-the-week]').first().getAttribute('href')), '002a: the quote opens its week')
+  expect(await page.locator('[data-home-quiz]').count() === (built('practice/week') ? 1 : 0), '002a: the quiz of the week shows exactly when /practice/week is built')
+  expect(await page.locator('[data-home-leaders]').count() === (built('leaders') ? 1 : 0), '002a: For leaders shows exactly when /leaders is built')
+  const aa = boxes.find((b) => b.s === '[data-home-answer]')
+  const qq = (await page.locator('[data-home-quiz]').count()) ? await page.locator('[data-home-quiz]').first().boundingBox() : null
+  if (qq) expect(Math.abs(qq.x - aa.x) < 1 && qq.y >= aa.y + aa.height - 1, '002a: the quiz of the week stands under the answer, in the same column')
+  expect(await page.locator('[data-home-phone]').isVisible() === false, '008a: the phone parts do not show at 1,440 pixels')
+  expect(await page.locator('[data-home-thread]').count() === 0, '009a: a first visit shows no "Continue your last thread"')
 
   // T-SITE-009a, first visit: the welcome strip, no "Since your last visit", today's date written.
   expect(await page.locator('[data-home-first]').count() === 1, '009a: a fresh browser sees the welcome strip')
@@ -92,13 +104,21 @@ try {
   await blocked.close()
   expect(errors.length === 0, `no console error on the home page (${errors.join(' | ')})`)
 
-  // At 375 pixels the page is no wider than the screen and the cards stack.
-  const phone = await browser.newPage({ viewport: { width: 375, height: 800 } })
+  // T-SITE-008a, at 375 pixels: the phone's home page. The Ask box first, then search, this week, today's question and the invitation; nothing of the desktop layout.
+  const phone = await browser.newPage({ viewport: { width: 375, height: 800 }, hasTouch: true, isMobile: true })
   await phone.goto(base + '/', { waitUntil: 'networkidle' })
   const over = await phone.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)
   expect(over <= 0, `at 375 pixels the page is no wider than the screen (${over} px over)`)
-  const xs = await phone.$$eval('[data-app]', (l) => l.map((e) => Math.round(e.getBoundingClientRect().left)))
-  expect(new Set(xs).size <= 1, `at 375 pixels the cards stack (${xs.join()})`)
+  const yOf = async (sel) => ((await phone.locator(sel).first().isVisible()) ? (await phone.locator(sel).first().boundingBox()).y : -1)
+  const order = [await yOf('.home-ask'), await yOf('[data-home-search]'), await yOf('[data-home-week]'), await yOf('[data-home-today]'), await yOf('[data-home-invitation]')]
+  expect(order.every((y, i) => y > 0 && (i === 0 || y > order[i - 1])), `008a: at 375 pixels the Ask box, search, this week, today's question and the invitation show in that order (${order.join(' ')})`)
+  for (const gone of ['[data-home-paths]', '[data-home-applications]', '[data-home-picture]', '[data-home-download]', '[data-home-built]', '[data-home-answer]']) expect(!(await phone.locator(gone).first().isVisible()), `008a: ${gone} does not show at 375 pixels`)
+  const hp = await phone.$$eval('[data-home-phone] a', (l) => l.map((a) => a.getAttribute('href')))
+  expect(hp.includes('/practice/daily') && hp.includes('/whats-new'), `008a: the phone parts link to today's question and What's New (${hp.join()})`)
+  for (const h of hp) expect((await phone.request.get(base + h)).status() === 200, `008a: ${h} resolves`)
+  expect((await phone.textContent('[data-home-invitation]')).includes('built for a desktop'), '008a: the invitation says what is built for a desktop')
+  const week = await phone.$$eval('[data-home-week] li', (l) => l.length)
+  expect(week >= 1 && week <= 3, `008a: this week holds at most three titles (${week})`)
 } finally {
   await browser.close()
 }
