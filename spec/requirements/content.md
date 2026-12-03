@@ -501,3 +501,22 @@ Test scenarios:
 - T-CONTENT-024n (anywhere, automated in CI by `website/tests/check-author-input-pin.mjs`, to write; the workspace's T-WS-039r): every file hash in `website/book/author-input/pin.json` equals the hash of that file at the pinned commit, and the pinned commit is the newest that changed the workspace's `spec/author-input/`; a copy behind `main`, or a hand-edited file, fails.
 - T-CONTENT-024l (anywhere, automated by the same test, to write; the workspace's T-WS-039p): a planted page that shows a real knowledge-file path of the pinned export outside an element marked `data-source="knowledge"` fails with the rule "file ID".
 - T-CONTENT-024m (anywhere, automated by the same test, to write; the workspace's T-WS-039q): a planted page that uses the word "glossary" in a sentence, with no file ID of the export, passes.
+
+### R-CONTENT-027 A page states its content and does not present Agent E2 as the speaker
+
+Why: Agent E2 is the assistant that answers a visitor's question, and nothing else. A heading such as "What Agent E2 says about the NOC" presents it as an adviser that volunteers opinions, and a visitor reads for the content, not for who holds it. The pattern came from R-TOOL-005, whose dashboard blueprint cited its source as the speaker, and spread to the planner's source panel and to labels that name Agent E2 as the owner of a file.
+
+Source: E1, 2026-12-03: "The site has many instances of 'What Agent E2 says about '. Agent E2 is just an AI Agent. It answers questions, that's all. It is not an influencer or guru that gives unsolicited advice. Even if it does, visitors don't care. What they care is the content."; R-TOOL-005; the workspace's writing rules, which allow no heading that opens with What or Where.
+
+Milestone: M4.
+
+- Given every page and every tool of the site, and the text of its exports and descriptions
+- When the page shows content that comes from a knowledge file or the catalog
+- Then the heading names the topic ("Dashboards for the NOC"), and no heading, label, lede or note says that Agent E2 says, thinks, knows, recommends, advises or suggests
+- And a source is shown as a link to the knowledge file, titled by the file (R-CONTENT-024), and not as a speaker
+- And Agent E2 is named where it answers a visitor's question: the Ask page, its status lines and its errors, the tool name "Ask Agent E2" and the sentence that says what the product is
+- And the knowledge files, the Book's text and the author's quotes keep their own words (CONSTRAINT-11)
+
+Test scenarios:
+- T-CONTENT-027a (anywhere, automated by `npm run check:agent-labels`, `website/tests/check-agent-labels.mjs`): the code that makes the visible text of the site holds none of the phrases of `page_phrases` in the workspace's flagged-phrases.yaml that name Agent E2 as the speaker; a planted line "What Agent E2 says about X" fails with its file and line.
+- T-CONTENT-027b (anywhere, automated by the same script): the dashboard blueprint's second section is headed "Dashboards for" and the persona's name, for each persona.

@@ -75,8 +75,8 @@ export function fileView(id: string): FileView {
 const plain = (b: Block): string => (b.t === 'table' ? b.rows.map((r) => `| ${r.join(' | ')} |`).join('\n') : b.t === 'li' ? `${'  '.repeat(b.depth)}- ${b.text}` : b.text);
 
 export function blueprintMarkdown(p: Persona): string {
-  const L: string[] = [`# Dashboard blueprint: ${p.name}`, '', `> From Agent E2's dashboard files (export at commit ${EXPORT_COMMIT.slice(0, 7)}).`];
-  if (!p.files.length) L.push('', 'Agent E2 holds no dashboard file for this audience yet.');
+  const L: string[] = [`# Dashboard blueprint: ${p.name}`, '', `> From the dashboard files (export at commit ${EXPORT_COMMIT.slice(0, 7)}).`];
+  if (!p.files.length) L.push('', 'No dashboard file covers this audience yet.');
   for (const id of [...p.files, ...COMMON_FILES]) {
     const v = fileView(id);
     L.push('', `## ${v.title}`, `Source: ${id}`);
@@ -90,8 +90,8 @@ export function blueprintMarkdown(p: Persona): string {
 }
 
 export function blueprintPdf(p: Persona) {
-  const H: string[] = [`<h1>Dashboard blueprint: ${esc(p.name)}</h1>`, `<p><em>From Agent E2's dashboard files (export at commit ${esc(EXPORT_COMMIT.slice(0, 7))}).</em></p>`];
-  if (!p.files.length) H.push('<p>Agent E2 holds no dashboard file for this audience yet.</p>');
+  const H: string[] = [`<h1>Dashboard blueprint: ${esc(p.name)}</h1>`, `<p><em>From the dashboard files (export at commit ${esc(EXPORT_COMMIT.slice(0, 7))}).</em></p>`];
+  if (!p.files.length) H.push('<p>No dashboard file covers this audience yet.</p>');
   for (const id of [...p.files, ...COMMON_FILES]) {
     const v = fileView(id);
     H.push(`<h2>${esc(v.title)}</h2>`);

@@ -119,7 +119,7 @@ export function Mcp() {
           Only <code style={pathCode}>ask_isvara</code> calls a model, and it is the only one that can take minutes. Every other entry reads the Book or does plain maths, at no model cost. The server keeps only how many times each tool was called, and nothing a caller sends.
         </p>
         <p style={{ ...body, maxWidth: '720px' }}>
-          Agent E2 is the advisor behind this site. Its knowledge is a set of notes, called knowledge files, that are written for an AI model to read. A section ID is the address of a section of the Book without the site name, such as <code style={pathCode}>part-3/cpu#cpu-vs-vcpu</code>. An input marked optional can be left out.
+          Agent E2 answers the questions asked on this site. Its knowledge is a set of notes, called knowledge files, that are written for an AI model to read. A section ID is the address of a section of the Book without the site name, such as <code style={pathCode}>part-3/cpu#cpu-vs-vcpu</code>. An input marked optional can be left out.
         </p>
         {GROUPS.map((g) => (
           <div key={g} style={{ marginTop: '32px' }}>

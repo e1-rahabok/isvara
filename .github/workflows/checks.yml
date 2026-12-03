@@ -140,6 +140,8 @@ jobs:
           npm run check:tutorial
       - name: The overview of the whole concept against its pin (R-CONTENT-023, T-CONTENT-023a)
         run: npm run check:concept
+      - name: No page names Agent E2 as the speaker of its content (R-CONTENT-027, T-CONTENT-027a)
+        run: npm run check:agent-labels
       - name: The daily question is one of Agent E2's short Level 4 questions, and the day's question holds (R-PRACTICE-006, R-PRACTICE-009)
         run: npm run test:daily
       - name: The quiz of the week's draw and the topic of each week (R-PRACTICE-008, T-PRACTICE-008a, 008d to 008f)
