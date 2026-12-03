@@ -62,7 +62,8 @@ try {
   expect(foot.includes("What's New|/whats-new") && foot.includes('Manual|/manual'), "003b: the footer holds What's New and Manual")
 
   await page.goto(`${base}/manual`, { waitUntil: 'networkidle' })
-  const m = (await page.textContent('main')).toLowerCase()
+  // The manual's own main part: below 768 pixels the page shows an invitation (R-SITE-008) in a main part of its own.
+  const m = (await page.textContent('main:not([data-testid="desktop-invitation"])')).toLowerCase()
   expect(m.includes('the pak alone') && m.includes('the whole product'), '004a: both ways to deploy are named')
   const lic = m.indexOf('no licence'), step = m.indexOf('git clone --bare')
   expect(lic >= 0 && m.includes("author's written permission") && m.includes('write to us') && step > lic, '004b: the missing licence, the permission and Write to us come before the first copy step')

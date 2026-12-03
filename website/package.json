@@ -121,6 +121,7 @@
     "test:store-baseline": "node tests/store-baseline.mjs --selftest",
     "test:site-pages": "node tests/test-site-pages.mjs",
     "test:home": "node tests/test-home.mjs",
+    "test:menu": "node tests/test-menu.mjs",
     "test:applications": "node tests/test-applications.mjs"
   },
   "dependencies": {

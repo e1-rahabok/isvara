@@ -7,7 +7,6 @@ import { topicName, lensPhrase, LENSES } from '@/site-logic/practice/topics.mjs'
 import { reasonsByLetter } from '@/site-logic/practice/explain.mjs';
 import { isRight } from '@/site-logic/practice/questions.mjs';
 import { MONO } from '../frame/ui';
-import { DesktopInvitation } from '../frame/DesktopInvitation';
 import { readQuiz, writeQuiz, type QuizRecord, type RoundOn, EMPTY_QUIZ } from './quizStore';
 
 // The quiz (R-PRACTICE-002, 010, 011, 014, 015): a round of questions from Agent E2's short Level 4 set, every option that applies ticked, counted right only on the exact set.
@@ -103,7 +102,6 @@ export function Quiz({ pool }: { pool: QuizQuestion[] }) {
   const shareText = `I got ${right} of ${round.length} right on the Isvara quiz${onName ? ` on ${onName}` : ''}.${pct !== null ? ` That is higher than ${pct}% of the rounds played.` : ''}`;
   return (
     <>
-      <DesktopInvitation name="The quiz" what="Rounds of ten multiple-choice questions on running a private cloud. You tick every option that applies, then read why each is right or wrong." shot="/practice-quiz-shot.png" path="/practice/quiz" />
       <div className="desktop-only"><main style={{ maxWidth: '860px', margin: '0 auto', padding: 'clamp(36px,5vw,64px) clamp(18px,4vw,40px) clamp(64px,8vw,104px)' }}>
       {!current || (finished && !lastChecked) ? (
         <>

@@ -8,7 +8,6 @@ import { reasonsByLetter } from '@/site-logic/practice/explain.mjs';
 import { isRight } from '@/site-logic/practice/questions.mjs';
 import { percentileLine } from '@/site-logic/practice/round.mjs';
 import { MONO } from '../frame/ui';
-import { DesktopInvitation } from '../frame/DesktopInvitation';
 import type { QuizQuestion } from './Quiz';
 
 // The quiz of the week (R-PRACTICE-008): five questions chosen from the week alone, so every visitor and every load gets the same five in the same order.
@@ -65,7 +64,6 @@ export function WeekQuiz({ pool, topics, quote }: { pool: QuizQuestion[]; topics
 
   return (
     <>
-      <DesktopInvitation name="The quiz of the week" what="Five multiple-choice questions, the same for every visitor this week. You tick every option that applies, then read why each is right or wrong." shot="/practice-quiz-shot.png" path="/practice/week" />
       <div className="desktop-only"><main style={{ maxWidth: '860px', margin: '0 auto', padding: 'clamp(36px,5vw,64px) clamp(18px,4vw,40px) clamp(64px,8vw,104px)' }}>
         {current ? (
           <>
