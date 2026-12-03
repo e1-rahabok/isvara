@@ -4,6 +4,7 @@
 // Review times and pillar names come from facts.json, which `npm run check:diagram-facts` compares with Agent E2's export (R-DIAGRAM-003).
 import facts from './facts.json' with { type: 'json' };
 import { cadenceNodes } from './cadenceMap.mjs';
+import { ORIGINALS, drawOriginal } from './originals.mjs';
 
 export const SOURCE = 'Source: Private Cloud Management, 5th edition. Not an official Broadcom or VMware publication.';
 const W = 440;           // the width of every drawing: at 375 px it shows at 78%, so a 15-unit font reads at 11.7 px
@@ -26,7 +27,7 @@ export const DIAGRAMS = [
       { name: 'Process', label: ['Process'], row: 1, col: 4, span: 2, tone: 'b', text: 'The process runs Day 2, then Day 0, then Day 1, on the same timeline as policy and people.' },
       { name: 'Availability', label: ['Availability'], row: 2, col: 0, span: 2, tone: 'c', text: `${P[0]}: a unit of management with its own discipline. Each extra nine shrinks the margin of error tenfold.` },
       { name: 'Performance', label: ['Performance'], row: 2, col: 2, span: 2, tone: 'c', text: `${P[1]}: the most important pillar in day-to-day operations.` },
-      { name: 'Security', label: ['Security'], row: 2, col: 4, span: 2, tone: 'c', text: `${P[2]}: operational, proactive and dynamic. Compliance belongs to the description of Security, not to its name.` },
+      { name: 'Security', label: ['Security'], row: 2, col: 4, span: 2, tone: 'c', text: `${P[2]}: operational, proactive and dynamic. Compliance is part of what Security covers.` },
       { name: 'Capacity', label: ['Capacity'], row: 3, col: 0, span: 3, tone: 'c', text: `${P[3]}: is there enough supply for the demand to come, in two stages (planning, running) and two horizons (short term, long term).` },
       { name: 'Value', label: ['Value'], row: 3, col: 3, span: 3, tone: 'c', text: `${P[4]}: cost and price, which allocation, reservation, commitment and share justify.` },
       { name: 'Inventory and Configuration', label: ['Inventory and Configuration'], row: 4, col: 0, span: 6, tone: 'd', text: 'Not pillars: they sit under all five, and the pillars feed them.' },
@@ -41,7 +42,7 @@ export const DIAGRAMS = [
   {
     id: 'proactive',
     title: 'Reactive and proactive operations',
-    description: 'The reactive path beside the four proactive streams. A complaint or alert goes to the manual process and straight to remediation; the Live Screen, Daily, Weekly and Monthly checks go to a human expert, who decides the remediation.',
+    description: 'The reactive path beside the proactive path, in the author\'s words: a complaint or an alert goes through the manual process to remediation; the automated process, insight, modelling and the monthly baselining go to a human expert, who decides the remediation.',
     cols: 6,
     nodes: [
       { name: 'Complaint or alert', label: ['Reactive:', 'complaint or alert'], row: 0, col: 0, span: 3, tone: 'f', text: 'Reactive operations start from a complaint or an alert, at random times, day and night.' },
@@ -72,7 +73,7 @@ export const DIAGRAMS = [
   {
     id: 'alert-flow',
     title: 'From a finding to an alert',
-    description: 'One drawing of how a finding becomes an alert: finding, insight or issue, alert, urgent or not, importance, notification, and the Daily Health Check.',
+    description: 'How a finding becomes an alert, in the author\'s drawing: finding, insight, issue, alert, notification and the daily check.',
     cols: 6,
     nodes: [
       { name: 'Finding', label: ['Finding'], row: 0, col: 0, span: 6, tone: 'a', text: 'What monitoring turns up: a symptom, a deviation, a change.' },
@@ -128,9 +129,9 @@ export const DIAGRAMS = [
     description: 'Tenants consume IaaS through a portal; the provider runs IaaS management, private cloud operations, the cloud platform, security operations and virtualization.',
     cols: 6,
     nodes: [
-      { name: 'Tenant portal', label: ['Tenant portal', 'The consumer side'], row: 0, col: 0, span: 6, tone: 'a', text: 'Tenants consume and pay for IaaS through a self-service portal and API: KPI and SLA reports, inventory, projects, troubleshooting, security, team and bill.' },
+      { name: 'Tenant portal', label: ['Tenant portal', 'The consumer side'], row: 0, col: 0, span: 6, tone: 'a', text: 'Tenants consume and pay for IaaS through a self-service portal and API: SLA Monitoring, inventory, projects, troubleshooting, security, team and bill.' },
       { name: 'IaaS management', label: ['IaaS management'], row: 1, col: 0, span: 6, tone: 'b', text: 'The services above the platform (Kubernetes, database, desktop, private AI, VM), each managed by its persona: SRE, DBA, the VDI team.' },
-      { name: 'Private cloud operations', label: ['Private cloud', 'operations'], row: 2, col: 0, span: 4, tone: 'c', text: 'Day-to-day running (NOC live screen, alerts, tasks, events, health check, KPI), operations management and inventory management.' },
+      { name: 'Private cloud operations', label: ['Private cloud', 'operations'], row: 2, col: 0, span: 4, tone: 'c', text: 'Day-to-day running (NOC live screen, alerts, tasks, events, health check, SLA), operations management and inventory management.' },
       { name: 'Security operations', label: ['Security', 'operations'], row: 2, col: 4, span: 2, tone: 'c', text: 'Threat, compliance, audit and events.' },
       { name: 'Cloud platform management', label: ['Cloud platform management'], row: 3, col: 0, span: 6, tone: 'd', text: 'VCF as a Broadcom product: identity (users, roles, single sign-on) and platform (licenses, certificates, life cycle, appliances).' },
       { name: 'Virtualization', label: ['Virtualization', 'Servers, storage and network'], row: 4, col: 0, span: 6, tone: 'e', text: 'The virtualization manager over servers, storage and network, integrated with hardware management: top-of-rack switches, racks, backup, arrays.' },
@@ -143,6 +144,15 @@ export const DIAGRAMS = [
     ],
   },
 ];
+
+// The drawings ported from their originals at the original's positions (originals.mjs): their boxes and words are the original's.
+for (const d of DIAGRAMS) {
+  const o = ORIGINALS[d.id];
+  if (!o) continue;
+  d.original = true;
+  d.corrected = o.corrected;
+  if (o.nodes) { d.nodes = o.nodes; d.arrows = []; }
+}
 
 export const ids = () => DIAGRAMS.map((d) => d.id);
 export const diagramOf = (id) => DIAGRAMS.find((d) => d.id === id);
@@ -194,6 +204,7 @@ function arrowPath(a, A, B) {
  * neither is an arrow to it. Every word is SVG text. Colours are the site's variables, so both themes follow.
  */
 export function drawDiagram(d, links) {
+  if (d.original) return drawOriginal(d, links);
   const drawn = d.nodes.filter((n) => links[n.name]);
   const { boxes, height } = layout(d, drawn);
   const out = [];
@@ -216,7 +227,7 @@ export function drawDiagram(d, links) {
 
 /** The text of every drawn box, for the list under the drawing and for the checks. */
 export const diagramTexts = (d, links = Object.fromEntries(d.nodes.map((n) => [n.name, true]))) =>
-  d.nodes.filter((n) => links[n.name]).map((n) => ({ name: n.name, label: n.label.join(' '), text: n.text }));
+  d.nodes.filter((n) => links[n.name]).map((n) => ({ name: n.name, label: n.label.reduce((a, t) => a + (/^[A-Z]/.test(t) ? '. ' : ' ') + t), text: n.text }));
 
 /** The boxes with no section: they are left out of the drawing, and the page says where it stops. */
 export const omitted = (d, links) => d.nodes.filter((n) => !links[n.name]).map((n) => n.name);
