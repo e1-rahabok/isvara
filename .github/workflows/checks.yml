@@ -220,6 +220,7 @@ jobs:
           BASE_URL=http://localhost:3000 npm run test:address-redirects
           BASE_URL=http://localhost:3000 npm run test:learn
           npm run check:seo
+          BASE_URL=http://localhost:3000 npm run check:security-txt
           BASE_URL=http://localhost:3000 npm run check:csp
           BASE_URL=http://localhost:3000 npm run test:page-frame
           BASE_URL=http://localhost:3000 npm run test:note-pages
