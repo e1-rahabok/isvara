@@ -1,6 +1,6 @@
 // The quiz of the week (R-PRACTICE-008): five questions chosen by a fixed rule from the week alone. No random number, no clock besides the week, no store.
 // The week is the ISO week of the Singapore time of R-SITE-013; the seed is its ISO week-year times 100 plus its week number.
-import { isoWeekOf, singaporeDay } from './quoteWeek.mjs'
+import { currentWeek, isoWeekOf, singaporeDay } from './quoteWeek.mjs'
 import { topicOf } from './topics.mjs'
 
 /** How many questions the quiz of the week asks. */
@@ -73,4 +73,11 @@ export function topicProblems(weeks, poolTopics) {
     if (w.topic && w.topic !== topicOfFile(w.topicFile, poolTopics)) out.push(`Week ${w.n}: Topic ${w.topic} does not follow from the Topic file ${w.topicFile} (expected ${topicOfFile(w.topicFile, poolTopics)})`)
   }
   return out
+}
+
+/** The week the page draws for at an instant: the ISO week of the Singapore time seeds the draw (R-PRACTICE-008); the topic is the one of the quote that shows (R-SITE-013). `topics` holds the Topic of each week of the schedule. */
+export function weekAt(date, topics) {
+  const week = isoWeekOfInstant(date)
+  const quote = currentWeek(date, topics.length)
+  return { week, id: `${week.year}-w${String(week.week).padStart(2, '0')}`, index: quote.index, topic: topics[quote.index] }
 }

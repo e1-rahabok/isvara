@@ -2,8 +2,7 @@
 
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
-import { currentWeek } from '@/site-logic/practice/quoteWeek.mjs';
-import { weekQuestions, parseWeekId } from '@/site-logic/practice/weekQuiz.mjs';
+import { weekQuestions, weekAt, parseWeekId } from '@/site-logic/practice/weekQuiz.mjs';
 import { topicName } from '@/site-logic/practice/topics.mjs';
 import { reasonsByLetter } from '@/site-logic/practice/explain.mjs';
 import { isRight } from '@/site-logic/practice/questions.mjs';
@@ -29,8 +28,8 @@ export function WeekQuiz({ pool, topics, quote }: { pool: QuizQuestion[]; topics
   const [copied, setCopied] = useState(false);
 
   useEffect(() => {
-    const w = currentWeek(new Date(), topics.length) as { index: number; id: string };
-    setWeek({ id: w.id, topic: topics[w.index], index: w.index });
+    const w = weekAt(new Date(), topics) as { id: string; index: number; topic: string };
+    setWeek({ id: w.id, topic: w.topic, index: w.index });
     try { const raw = window.localStorage.getItem(keyOf(w.id)); if (raw) setAnswers(JSON.parse(raw)); } catch {}
   }, [topics]);
 
