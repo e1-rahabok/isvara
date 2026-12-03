@@ -19,6 +19,7 @@
     "gen:quotes": "node scripts/gen-quotes.mjs",
     "test:quotes": "node tests/test-quote-week.mjs",
     "test:fleet-hidden": "node tests/test-fleet-hidden.mjs",
+    "test:practice-page": "node tests/test-practice-page.mjs",
     "test:daily": "node tests/test-daily-question.mjs",
     "test:2am-debrief": "node tests/test-2am-debrief.mjs",
     "wireframes": "node scripts/draw-wireframes.mjs",
