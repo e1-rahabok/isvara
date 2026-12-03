@@ -2,6 +2,12 @@
 
 Questions about isvara only, for the author (DESIGN-23 in the workspace's [system design](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/design/system.md)). A question that binds several repositories goes to the workspace's [OPEN-QUESTIONS.md](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/OPEN-QUESTIONS.md). IDs are `Q-ISVARA-n` (DESIGN-23). Write the reply after `Answer:`.
 
+## Author actions
+
+Work only the author can do. Each is a task, not a question.
+
+- Name the Book section for three lines of the page for leaders (R-SITE-014): "Is it up? Is it fast? Is it safe?", "You walk from where you stand", and "Performance & Capacity". Until then the page shows each line with no link, and the data check prints them.
+
 ## Open
 
 ### Q-ISVARA-14 What happens to the questions already kept in the Blob store without an end date?

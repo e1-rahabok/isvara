@@ -45,12 +45,16 @@ Source: SCOPE-9 (a weekly summary of what changed, corrections marked); answer t
 
 - Given the weekly workflow of [R-CONTENT-017](content.md#r-content-017-only-changed-files-are-rewritten-each-week)
 - When it runs
-- Then it adds a draft entry to `/whats-new` in its pull request: the pages of the Book added, changed and corrected that week, and the site's own changes
-- And a corrected page is marked as a correction, and its "corrected on" date follows ([R-CONTENT-008](content.md#r-content-008-a-page-says-when-it-changed))
+- Then it compares the new export with the pinned one and adds a draft entry to `/whats-new` in its pull request: the pages of the Book added, the site's own changes, and every changed page listed as "Updated" with its date, with no person involved
+- And a page is called a "Correction" only on the author's word in the project chat (the page and what was wrong); the architect thread then writes the entry into `website/book/corrections.json` in a pull request. An entry holds the page, the date, one plain sentence for the reader and the reference of the author's message; the file is `[]` until then
+- And a changed page with an entry shows as "Correction" with its sentence, and its "corrected on" date follows ([R-CONTENT-008](content.md#r-content-008-a-page-says-when-it-changed)); one without an entry shows as "Updated"
+- And the refresh's pull request report names the changed pages that have no entry in `corrections.json`
 - And the pull request holds a short post for LinkedIn, X, Reddit and VMUG channels, for the author to post
 
 Test scenarios:
-- T-SITE-003a (anywhere, automated by a dry run of the workflow script, to write): with 1 added, 2 changed and 1 corrected file, the draft entry lists all four with the correction marked, and the post is in the pull request body.
+- T-SITE-003a (anywhere, automated by a dry run of the workflow script, to write): with 1 added, 2 changed and 1 changed page that has an entry, the draft entry lists all four, the two changed pages without an entry as "Updated" and the one with an entry as "Correction" with its sentence, and the post is in the pull request body.
+- T-SITE-003b (anywhere, automated by the same dry run, to write): the pull request report names each changed page that has no entry in `corrections.json`.
+- T-SITE-003c (anywhere, automated by a data check, to write): an entry of `corrections.json` that names a page that does not exist fails the check.
 
 ### R-SITE-004 The manual explains how to take the product
 
@@ -234,17 +238,19 @@ Source: the workspace's brief, section Users (the CIO a first visit must impress
 
 Milestone: M7.
 
-- Given the author's eleven SP5 corrections in design-directions.md, each with its struck mistake as the author accepted it
+- Given the data file `website/book/leaders.json`, one row for each of the author's eleven SP5 corrections in design-directions.md, in the author's order: `{"n", "line", "strike", "accepted", "method", "section": {"title", "href"} | null}`
+- And `line` is the author's line word for word; `strike` is the struck mistake, which Claude drafted, and is null for a method; `accepted` is false until the author says so in the project chat, and the architect thread then sets it to true in a pull request (the author never edits the file)
 - When a visitor opens `/leaders`, from the home page's quote or the footer
 - Then the page opens with the author's answer, from reactive to proactive, from alert-driven to insight-driven
-- And it lists the eleven corrections in the author's order, the SLA first: the struck mistake (none for a method), the author's line word for word, and a link to its section of the Book
-- And a correction whose struck line the author has not accepted shows the author's line only
+- And it lists the eleven lines in the author's order, the SLA first: the author's line word for word, and above it the struck mistake only on a row whose `accepted` is true
+- And a row with a `section` shows a link that opens that section of the Book; a row without one shows the line with no link
 - And the page has nothing to type and no test; it prints on paper with every link written out, and "Send to my team" copies its address
-- And no text on it is written by AI, apart from the struck lines the author accepted
+- And no text on it is written by AI: a struck line, which Claude drafted, never shows before the author accepts it
+- And the data check prints every row without a section; three have none today: "Is it up? Is it fast? Is it safe?", "You walk from where you stand" and "Performance & Capacity" (the yin and yang). They are on the author-action list of [OPEN-QUESTIONS.md](../../OPEN-QUESTIONS.md) as "name the Book section for these three lines". No section is invented for them
 
 Test scenarios:
-- T-SITE-014a (anywhere, page test with the corrections file): `/leaders` shows the answer, then eleven rows in the author's order; each row's link opens a section of the Book that exists.
-- T-SITE-014b (anywhere, page test): a fixture correction marked not accepted shows no struck line; a printed copy of the page, in the browser's print preview, shows every link's address.
+- T-SITE-014a (anywhere, page test with `leaders.json`): `/leaders` shows the answer, then eleven rows in the author's order; each linked row opens a section of the Book that exists; a row without a section has no link and is listed by the check.
+- T-SITE-014b (anywhere, page test): a fixture row with `accepted` false shows no struck line, and the same row with `accepted` true shows it; a printed copy of the page, in the browser's print preview, shows every link's address.
 
 ### R-SITE-015 One file lists every page, and a check keeps it true
 
