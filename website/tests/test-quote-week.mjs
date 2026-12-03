@@ -81,7 +81,7 @@ if (base) {
   if (!rows.some((r) => r.accepted)) {
     for (const path of ['/', `/week/${w50.id}`, '/week/2026-w51']) {
       const r = await fetch(new URL(path, base))
-      const html = (await r.text()).replace(/<script[\s\S]*?<\/script>/g, '')
+      const html = await r.text()
       expect(r.status === 200 && !/<s[ >]/.test(html), `012c: ${path} shows a struck line that the author has not accepted`)
     }
   }
