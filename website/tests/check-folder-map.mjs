@@ -12,7 +12,7 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const TOP_FOLDERS = ['spec', 'website', 'fleet-console'];
-const TOP_FILES = ['README.md', 'CLAUDE.md', 'CLAUDE-PROJECT.md', 'OPEN-QUESTIONS.md', 'SECURITY.md', 'CONTRIBUTING.md', 'THIRD-PARTY-NOTICES.md', 'style-baseline.yaml', '.gitignore'];
+const TOP_FILES = ['README.md', 'CLAUDE.md', 'CLAUDE-PROJECT.md', 'CLAUDE-ARCHITECTURE.md', 'OPEN-QUESTIONS.md', 'SECURITY.md', 'CONTRIBUTING.md', 'THIRD-PARTY-NOTICES.md', 'style-baseline.yaml', '.gitignore'];
 const WEBSITE_FOLDERS = ['app', 'public', 'user-interface', 'site-logic', 'book', 'tests', 'scripts'];
 // Parts that are gone or going: Ask, which Agent E2 replaces (DESIGN-1), and Homelabs (R-REPO-011).
 // A folder named after one stops being true, so the name is refused.
