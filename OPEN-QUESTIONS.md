@@ -15,6 +15,49 @@ Answer:
 
 ## Answered
 
+### Q-ISVARA-15 Which facts of the cadence map's original may change?
+
+What it is: the cadence map is your page `docs/cadence-map/index.html` in private-cloud-explained. The parallel site now keeps its layout (R-DIAGRAM-005). The original states two facts that Agent E2's knowledge states differently: the review time of Live ("5 sec" in the original; Agent E2 gives no figure) and of Monthly ("0.5 day" in the original; Agent E2 says about 1 day). Why it is asked: both are your own figures, and the specification changed them on 2026-11-30 without asking you which source wins for a figure you drew.
+
+- **Options:** keep your figures, 5 sec and 0.5 day; use Agent E2's, Live with no figure and Monthly 1 day; keep yours and add a visible note where Agent E2 differs.
+- **Working assumption:** Agent E2's figures, as R-DIAGRAM-003 says today.
+- **Needed from you:** the figure to draw for each.
+
+Answer (2026-12-03): "Live is 5 second. Monthly is 1 day. Update Agent E2 as appropriate. Ensure knowledge is sync". The cadence map shows Live 5 seconds and Monthly 1 day; Agent E2 states the Live time (R-DIAGRAM-003).
+
+### Q-ISVARA-16 What happens to the cadence map's information panels and its Technical details gallery?
+
+What it is: the original opens four information panels (best practice for a NOC screen, how to handle an alert, how to design a dashboard, where a report beats a dashboard) and holds a gallery of nine drawings (consumer and provider, SP5 framework, pillars of operations, basic terminology, health, observability, proactive operations, daily and weekly cadence, day-to-day operations). Why it is asked: R-DIAGRAM-001 forbids bitmaps, and six of the nine gallery drawings are bitmaps. The Book text stays the author's own.
+
+- **Panels, options:** port all four with your text unchanged; port them, each linked to its section of the Book; leave them out.
+- **Gallery, options:** redraw every gallery drawing as text-bearing SVG at its original positions (large); show each original image full size with its text under it, and redraw only the six drawings of M4.5; leave the gallery out.
+- **Working assumption:** panels ported with your text unchanged and a link to the Book; gallery as the second option.
+- **Needed from you:** your choice for the panels and for the gallery.
+
+Answer, gallery only (2026-12-03): "The gallery is for you to use in the book pages. It's not meant to go together as 1 set in a page by itself. It's part of The SP5 Framework. I supplied the page to override the book as it's in HTML format." The gallery's drawings are figures for Book pages of the SP5 framework, not a page of their own. The panels are still open.
+
+Answer (2026-12-03): "You can port and link, but ensure you follow the original. Do not create ugly diagram." The four panels are ported with the author's text and look and linked to the Book (R-DIAGRAM-005).
+
+### Q-ISVARA-17 Whose words does the proactive operations map use?
+
+What it is: the original image (media/proactive-operations.png) shows the reactive path as four questions (Configuration, Availability, Known bugs, Consumption issue?) and the proactive side as four streams (Automated Process, Insight, Modelling, Monthly Performance Baselining), both ending at a Human Expert and Remediation. R-DIAGRAM-003 instead names Live Screen, Daily, Weekly and Monthly as the streams and Down, Slow, Breached on the reactive path, from Agent E2. Why it is asked: the two differ in content, not only in layout; one of them is what the CIO sees first.
+
+- **Options:** your original words and layout; Agent E2's words in your layout; your original and a second drawing for Agent E2's cadences.
+- **Working assumption:** your original words and layout, with Agent E2's cadences shown on the cadence map only.
+- **Needed from you:** the choice.
+
+Answer (2026-12-03): "Mine". The proactive operations map keeps the author's words and layout (R-DIAGRAM-003, R-DIAGRAM-005).
+
+### Q-ISVARA-18 How does each drawing behave when a visitor taps a box?
+
+What it is: the original cadence map opens a panel from its info buttons and has no links to the Book; the SVG drawings have no interaction. The proposal you agreed to adds a link from every box to a section of the Book and a short text under the drawing. Why it is asked: a link on every box changes how your drawings look and work; it was never shown to you drawn on your layout.
+
+- **Options:** every box links to its Book section and shows its short text on tap; only the boxes that have a clear section link, the others stay plain; no links, the Book list sits under the drawing.
+- **Working assumption:** the first option, with the link marked by a small icon so the layout stays yours.
+- **Needed from you:** the choice.
+
+Answer (2026-12-03): "Agree". Every box links to its Book section, marked by a small icon (R-DIAGRAM-001, R-DIAGRAM-003).
+
 ### Q-ISVARA-13 Does the MCP tool that asks Agent E2 stay open to anyone?
 
 The MCP server's tool `ask_isvara` spends the same model budget as a visitor's question, and an MCP client cannot pass the bot check that protects Ask (R-MCP-007 in [mcp.md](spec/requirements/mcp.md)). The read tools cost no model and stay open.
