@@ -193,7 +193,7 @@ The home page is one address for everyone. A first visit and a return differ onl
 2. **Search and Ask** (columns 1 to 12 of 12, to use): Search box: the Book, figures, metrics, misreadings  ·  Ask box: "Ask Agent E2 about your environment"  [Ask]
 3. **Read: the Book, one guide** (columns 1 to 8 of 12): In order: Executive Summary · Part 1 · Part 2 · Part 3 · Part 4; The SP5 framework, in order; From an object: Guest OS · VM · ESXi · Cluster · Datastore; From a technology: CPU · Memory · Storage · Network; From an operation: Performance · Capacity · Availability · Configuration
 4. **The answer, then the quote of the week** (columns 9 to 12 of 12, to use): From reactive to proactive, from alert-driven to insight-driven; This week: one of the author's lines, a mistake struck above it; Click: the detail  ·  For leaders →
-5. **Quiz of the week** (columns 9 to 12 of 12, to use): Five questions on the quote; A score to share
+5. **Quiz of the week** (columns 9 to 12 of 12, to use): Five questions for the week; A score to share
 6. **Two applications** (columns 1 to 6 of 12): PCM (Private Cloud Manager): the KPIs of a lab, explained by Agent E2; Your own vCenter: a rebuilt vCenter, sample data; Each: Runs in your private cloud · Try the hosted copy · How to get it; Your own vCenter shows once its hosted copy is live
 7. **The big picture** (columns 7 to 12 of 12): Six parts, one knowledge: Book · Workshop · isvara.io; Agent E2 · Adapter · PCM. How they fit →
 8. **What isvara.io is (first visit only)** (columns 1 to 4 of 12, only in that case): One line, and three doors:; Search · Ask · Read
@@ -213,7 +213,7 @@ The home page is one address for everyone. A first visit and a return differ onl
 3. **Continue reading (return visit only)** (columns 1 to 8 of 12, only in that case): The last page of the Book read, at its section
 4. **The answer, then the quote of the week** (columns 9 to 12 of 12, to use): From reactive to proactive, from alert-driven to insight-driven; This week: one of the author's lines, a mistake struck above it; Click: the detail  ·  For leaders →
 5. **Read: the Book, one guide** (columns 1 to 8 of 12): In order · The SP5 framework · From an object · a technology · an operation
-6. **Quiz of the week** (columns 9 to 12 of 12, to use): Five questions on the quote; Your last score
+6. **Quiz of the week** (columns 9 to 12 of 12, to use): Five questions for the week; Your last score
 7. **Two applications** (columns 1 to 6 of 12): PCM · Your own vCenter (once its hosted copy is live) · Runs in your private cloud
 8. **The big picture** (columns 7 to 12 of 12): Six parts, one knowledge. How they fit →
 9. **Since your last visit (return visit only)** (columns 1 to 4 of 12, only in that case): The three newest changes, a correction marked; Opens What's New →
@@ -337,7 +337,7 @@ The page a CIO reads in three minutes ([design-directions.md](design-directions.
 3. **Quiz** (columns 1 to 4 of 12, to use): A path or a crossing; 10 questions; Start a round
 4. **Mastery map** (columns 5 to 8 of 12, to use): Paths × lenses, filled as you prove each part; Open
 5. **Today's question** (columns 9 to 12 of 12, to use): One question for everyone; Answer
-6. **Quiz of the week** (columns 1 to 6 of 12, to use): Five questions on the quote; Play
+6. **Quiz of the week** (columns 1 to 6 of 12, to use): Five questions for the week; Play
 7. **2am game** (columns 7 to 12 of 12, to use): Three incidents; Play
 
 </details>
