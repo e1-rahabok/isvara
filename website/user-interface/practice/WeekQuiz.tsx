@@ -9,6 +9,7 @@ import { isRight } from '@/site-logic/practice/questions.mjs';
 import { percentileLine } from '@/site-logic/practice/round.mjs';
 import { MONO } from '../frame/ui';
 import type { QuizQuestion } from './Quiz';
+import { Inline, Lines } from './QuestionText';
 
 // The quiz of the week (R-PRACTICE-008): five questions chosen from the week alone, so every visitor and every load gets the same five in the same order.
 // The week and its topic come from the quote schedule (R-SITE-013); the draw is a pure function of the ISO week (site-logic/practice/weekQuiz.mjs).
@@ -71,7 +72,7 @@ export function WeekQuiz({ pool, topics, quote }: { pool: QuizQuestion[]; topics
               <span>Quiz of the week · {scope}</span>
               <span data-testid="progress">Question {qs.indexOf(current) + 1} of {qs.length}</span>
             </div>
-            <h1 style={{ margin: 'clamp(24px,3vw,36px) 0 0', fontSize: 'clamp(19px,2.2vw,24px)', fontWeight: 500, lineHeight: 1.4, whiteSpace: 'pre-wrap' }} data-testid="question">{current.scenario}</h1>
+            <div data-testid="question" style={{ margin: 'clamp(24px,3vw,36px) 0 0' }}><Lines text={current.scenario} size="clamp(19px,2.2vw,24px)" /></div>
             <p style={{ margin: '10px 0 0', fontSize: '14px', color: 'var(--mute)' }}>Tick every option that applies.</p>
             <div role="group" aria-label="Options" style={{ display: 'grid', gap: '10px', marginTop: '16px' }}>
               {current.options.map((o) => {
@@ -81,7 +82,7 @@ export function WeekQuiz({ pool, topics, quote }: { pool: QuizQuestion[]; topics
                 return (
                   <button key={o.letter} type="button" role="checkbox" aria-checked={sel} data-testid={`option-${o.letter}`} disabled={!!locked} onClick={() => toggle(o.letter)}
                     style={{ textAlign: 'left', padding: '15px 18px', borderRadius: '12px', border: `1px solid ${mark}`, background: locked && correct ? 'rgba(126,224,195,.10)' : locked && sel ? 'rgba(229,96,90,.10)' : 'var(--panel)', color: 'inherit', fontSize: '16px', lineHeight: 1.5, cursor: locked ? 'default' : 'pointer' }}>
-                    <span style={{ fontFamily: MONO, marginRight: '10px', color: 'var(--mute)' }}>{o.letter}</span>{o.text}
+                    <span style={{ fontFamily: MONO, marginRight: '10px', color: 'var(--mute)' }}>{o.letter}</span><Inline text={o.text} />
                   </button>
                 );
               })}
@@ -134,7 +135,7 @@ function Reasons({ q, ticked }: { q: QuizQuestion; ticked: string[] }) {
   return (
     <ul style={{ margin: '12px 0 0', paddingLeft: '20px', lineHeight: 1.6 }}>
       {shownFor.map((o) => (
-        <li key={o.letter} data-testid={`why-${o.letter}`}><strong>{o.letter} is {q.answers.includes(o.letter) ? 'correct' : 'wrong'}.</strong> {why[o.letter] ?? ''}</li>
+        <li key={o.letter} data-testid={`why-${o.letter}`}><strong>{o.letter} is {q.answers.includes(o.letter) ? 'correct' : 'wrong'}.</strong> <Inline text={why[o.letter] ?? ''} /></li>
       ))}
     </ul>
   );

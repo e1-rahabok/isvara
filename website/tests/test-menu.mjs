@@ -41,7 +41,7 @@ try {
   // The footer.
   const foot = (await texts(wide, 'footer a')).map(([t]) => t)
   expect(['Read', 'Ask', 'Practice', 'Tools', "What's New", 'Write to us', 'Manual', 'The whole concept', 'How it is built', 'Downloads', 'MCP', 'Team'].every((t) => foot.includes(t)), `001a: the footer holds its links (${foot.join('|')})`)
-  expect(foot.includes('For leaders') === built('leaders') && foot.includes('How Ask is kept safe') === built('safety'), '001a: For leaders and How Ask is kept safe show only once their pages are built')
+  expect(foot.includes('CIO brief') === built('leaders') && foot.includes('How Ask is kept safe') === built('safety'), '001a: CIO brief and How Ask is kept safe show only once their pages are built')
   // The header lights the entry of the page: a tool lights Tools.
   await wide.goto(base + '/tools/capacity-planner', { waitUntil: 'domcontentloaded' })
   expect(await wide.locator('header nav a[aria-current="page"]').textContent() === 'Tools', '001a: a tool lights Tools')

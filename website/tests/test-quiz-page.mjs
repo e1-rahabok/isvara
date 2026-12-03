@@ -9,7 +9,10 @@ import { publishable } from '../site-logic/practice/quizData.mjs'
 const base = process.env.BASE_URL
 if (!base) { console.error('test-quiz-page: set BASE_URL'); process.exit(2) }
 const pool = quizSelection(readExport().questions).map((r) => ({ id: field(r, 'id'), ...parseQuestion(field(r, 'text')) }))
-const byScenario = new Map(pool.map((q) => [q.scenario, q]))
+// The screen drops the fence lines, the single backticks and the dash of a list item (R-PRACTICE-013), so the comparison does the same.
+const shown = (t) => t.replace(/^\s*```.*$/gm, ' ').replace(/`/g, '').replace(/^\s*[-*]\s+/gm, '').replace(/\s+/g, ' ').trim()
+const byScenario = new Map(pool.map((q) => [shown(q.scenario), q]))
+let fencedSeen = 0
 let bad = 0
 const expect = (ok, msg) => { if (!ok) { bad++; console.error('FAIL ' + msg) } }
 const browser = await chromium.launch({ ...(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : { channel: 'chrome' }), args: ['--no-sandbox'] })
@@ -43,7 +46,15 @@ await page.route('**/*', async (route) => {
 })
 
 const waitFor = (n) => page.waitForFunction((k) => document.querySelector('[data-testid=progress]')?.textContent?.startsWith(`Question ${k} of`), n)
-const current = async () => { const q = byScenario.get((await page.textContent('[data-testid=question]')).trim()); expect(!!q, 'the question on screen must equal a question of the export word for word'); return q }
+const current = async () => { const q = byScenario.get(shown(await page.innerText('[data-testid=question]'))); expect(!!q, 'the question on screen must equal a question of the export word for word')
+  // T-PRACTICE-013b: a fenced block shows as monospace code with no fence marks, and the page stays inside its width
+  expect(!/```/.test(await page.textContent('main')), '013b: no fence mark shows on the page')
+  if (q && /^\s*```/m.test(q.scenario)) {
+    const block = await page.$eval('[data-testid=question] pre', (el) => ({ ff: getComputedStyle(el).fontFamily, ws: getComputedStyle(el).whiteSpace, text: el.textContent }))
+    expect(/mono/i.test(block.ff) && block.ws === 'pre', `013b: the code block is monospace and keeps its spaces (${block.ff}, ${block.ws})`)
+    fencedSeen++
+  }
+  return q }
 const tick = async (letters) => { for (const l of letters) await page.click(`[data-testid=option-${l}]`) }
 
 await page.goto(base + '/practice/quiz', { waitUntil: 'networkidle' })
@@ -215,5 +226,6 @@ expect(links.length >= 3, '008a: the invitation links to the phone set')
   expect(await m.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), '/practice/mastery must not scroll sideways at 375 px')
 }
 await browser.close()
+console.log(`013b: ${fencedSeen} question(s) with a fenced block seen in this run`)
 if (bad) process.exit(1)
 console.log('test-quiz-page: ok')

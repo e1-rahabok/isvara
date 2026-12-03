@@ -137,9 +137,12 @@ Source: SCOPE-8 ("same look and feel"); answer to Q-WS-44; PRINCIPLE-8 (the quiz
 - When `/practice/quiz` opens and a question is answered
 - Then the page uses the site's design in both themes
 - And on a screen 375 pixels wide `/practice/quiz` and `/practice/week` (the quiz of the week, R-PRACTICE-008, a round of the quiz) show the invitation of R-SITE-008
+- And a question shows as Agent E2 wrote it, on `/practice/quiz`, `/practice/week` and `/practice/daily`: a fenced block (three backticks), such as an esxtop table, shows as a code block in a monospace font with its spaces kept and no fence marks, scrolling inside its own box when it is wide; a word between single backticks shows in monospace with no backtick marks; a line that starts with a dash shows as a list item
+- And the question's options and the reasons after the answer follow the same rule
 
 Test scenarios:
 - T-PRACTICE-013a (anywhere, automated by a page test with screenshots, to write): open `/practice/quiz` at desktop width in both themes and answer one question; at 375 pixels the invitation shows, on `/practice/week` too; the screenshots are kept for review.
+- T-PRACTICE-013b (anywhere, automated by a page test with the question pinned, and by a unit check of the pool): the pool holds questions with a fenced block (12 of the export's 167 today); on `/practice/quiz` and `/practice/week` such a question shows its block as monospace with `white-space: pre`, holds its lines as written, shows no three-backtick mark anywhere on the page and keeps the page inside a 375-pixel screen; a unit check lists every pool question whose text still holds a fence mark after the screen's rule is applied, and the list is empty. The daily question's test is T-PRACTICE-006e, which this one extends to the two other pages.
 
 ### R-PRACTICE-014 Progress stays in the reader's browser
 

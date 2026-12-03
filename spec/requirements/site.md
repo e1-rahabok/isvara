@@ -28,7 +28,7 @@ Source: SCOPE-9 (the home page: the three paths, Ask, search, this week's change
 
 - Given the home page
 - When it opens
-- Then it shows the search box and the Ask box, the three paths to read, the author's answer (from reactive to proactive, from alert-driven to insight-driven) above the quote of the week (R-SITE-012) with a link to the page for leaders (R-SITE-014), the quiz of the week (R-PRACTICE-008), the two applications (R-SITE-021), the big picture, Download and How it's built
+- Then it shows the search box and the Ask box, the three paths to read, the author's answer (from reactive to proactive, from alert-driven to insight-driven) as a line under the title, and the quote of the week (R-SITE-012) in a box of its own, titled by itself, with a link titled "CIO brief: the eleven corrections on one page" to the page for CIOs (R-SITE-014), the quiz of the week (R-PRACTICE-008), the two applications (R-SITE-021), the big picture, Download and How it's built
 - And the three paths take the most space on the screen, as the main content
 - And the parts come in the order of the home page's wireframes in [visitor-experience.md](../visitor-experience.md)
 - And each wireframe in [visitor-experience.md](../visitor-experience.md) is drawn by [website/scripts/draw-wireframes.mjs](../../website/scripts/draw-wireframes.mjs) from the same list of parts that is written as text under it

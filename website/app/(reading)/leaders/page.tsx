@@ -5,8 +5,8 @@ import leaders from '@/book/leaders.json';
 import { quoteNow } from '@/site-logic/practice/quotes';
 import { OG_IMAGE } from '@/site-logic/common/seo';
 
-// For leaders (R-SITE-014): the author's SP5 corrections on one page, from website/book/leaders.json.
-const TITLE = 'For leaders: from reactive to proactive';
+// CIO brief (R-SITE-014): the author's SP5 corrections on one page, from website/book/leaders.json.
+const TITLE = 'CIO brief: from reactive to proactive';
 const DESC = 'The author’s eleven SP5 corrections on one page, each with the Book section behind it where the Book has one: from reactive to proactive, from alert-driven to insight-driven.';
 
 export const metadata: Metadata = {
