@@ -9,6 +9,7 @@ export type BoxText = { name: string; label: string; text: string; href: string 
 const HINT = 'Pick a box to read what it is. A click, a tap or Enter opens its section of the Book.';
 
 export function Diagram({ svg, boxes }: { svg: string; boxes: BoxText[] }) {
+  const original = Number(svg.match(/data-original="(\d+)"/)?.[1] ?? 0);
   const router = useRouter();
   const ref = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState<string | null>(null);
@@ -29,6 +30,11 @@ export function Diagram({ svg, boxes }: { svg: string; boxes: BoxText[] }) {
     <div className="dg-wrap">
       <style>{`
         .dg-wrap svg{display:block;width:100%;height:auto;max-width:560px;margin:0 auto}
+        .dg-wrap .dg-original-frame{overflow-x:auto}
+        .dg-wrap svg.dg-original{max-width:none;margin:0;min-width:var(--w)}
+        .dg-icon{cursor:pointer;outline:none}
+        .dg-icon:hover circle,.dg-icon:focus circle{stroke-width:4;fill:#E4F2F4}
+        .dg-icon:focus-visible circle{stroke:var(--accent)}
         .dg-box{cursor:pointer;outline:none}
         .dg-box:hover rect,.dg-box:focus-visible rect{stroke-width:3.2;fill:var(--panel)}
         .dg-box:focus rect,.dg-box:focus-visible rect{stroke:var(--accent);stroke-width:4}
@@ -37,6 +43,8 @@ export function Diagram({ svg, boxes }: { svg: string; boxes: BoxText[] }) {
       `}</style>
       <div
         ref={ref}
+        className={original ? 'dg-original-frame' : undefined}
+        style={original ? ({ '--w': `${original}px`, background: '#fff', borderRadius: '10px', border: '1px solid rgba(var(--line-rgb),.18)' } as React.CSSProperties) : undefined}
         dangerouslySetInnerHTML={html}
         onPointerOver={(e) => { const n = nameOf(e.target); if (n) setActive(n); }}
         onPointerDown={(e) => { const n = nameOf(e.target); if (n) setActive(n); }}

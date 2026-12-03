@@ -12,6 +12,7 @@ const expect = (ok, what) => { if (!ok) problems.push(what) }
 const SIX = ['sp5', 'proactive', 'cadence', 'alert-flow', 'pillars', 'consumer-provider']
 // The drawings rebuilt from their originals so far: each has tests/diagram-originals/<id>.json (R-DIAGRAM-005). The list grows as each is ported.
 const PORTED = ['cadence']
+const PORTED_SVG = ['sp5', 'alert-flow', 'proactive', 'consumer-provider']   // drawings ported as SVG at the original's positions (R-DIAGRAM-005)
 const HTML = ['cadence']   // drawings whose original is a page in HTML, ported as HTML (R-DIAGRAM-005)
 
 // T-DIAGRAM-004a and T-DIAGRAM-004c on a fixture map: a draft is not indexed, a reviewed diagram is; isvara.io shows no draft.
@@ -131,7 +132,7 @@ if (base) {
         await p.goto(`${base}/infographics/alert-flow`, { waitUntil: 'networkidle' })
         await p.locator(`[data-box="${first.name}"]`).focus()
         expect((await p.textContent('[data-detail]'))?.includes(first.text.slice(0, 40)), '001a: focus on a box does not show its short text')
-        const ring = await p.locator(`[data-box="${first.name}"] rect`).evaluate((r) => getComputedStyle(r).strokeWidth)
+        const ring = await p.locator(`[data-box="${first.name}"] rect, [data-box="${first.name}"] circle`).evaluate((r) => getComputedStyle(r).strokeWidth)
         expect(parseFloat(ring) >= 3.5, `001a: focus shows no ring on the box (stroke ${ring})`)
         await p.keyboard.press('Enter')
         await p.waitForURL(want, { timeout: 10000 }).catch(() => {})
@@ -267,6 +268,33 @@ if (base) {
         for (const t of dashTeams) { const col = starts[t.label]; expect(col && t.x >= colX[col] - 1 && t.x < colX[col] + 260 + (t.label === 'NOC + Help Desk' ? 0 : 0), `005c: the bar "${t.label}" starts at x ${Math.round(t.x)}, not under the cadence ${col} (x ${Math.round(colX[col])})`) }
         expect(c.teams.every((t) => t.linked), '005c: a team bar has no link to the Book')
         await ctx.close()
+      }
+
+      // T-DIAGRAM-005a for the drawings ported as SVG: every word of the original is in the page, at the original's position as a share of the drawing, at 1,300 and 1,000 pixels.
+      for (const id of PORTED_SVG) {
+        const orig = JSON.parse(readFileSync(new URL(`./diagram-originals/${id}.json`, import.meta.url), 'utf8'))
+        expect(Array.isArray(orig.elements) && orig.elements.length > 0, `005a: tests/diagram-originals/${id}.json lists no element`)
+        for (const width of [1300, 1000]) {
+          const ctx = await browser.newContext({ viewport: { width, height: 1000 } })
+          const p = await ctx.newPage()
+          await p.goto(`${base}/infographics/${id}`, { waitUntil: 'networkidle' })
+          const got = await p.evaluate((elements) => {
+            const svg = document.querySelector('svg[data-diagram]'), c = svg.getBoundingClientRect()
+            const texts = [...svg.querySelectorAll('text')].map((t) => ({ label: t.textContent.replace(/\s+/g, ' ').trim(), r: t.getBoundingClientRect() }))
+            return elements.map((o) => {
+              const x = texts.filter((t) => t.label === o.label)[o.nth]
+              if (!x) return { ...o, missing: true }
+              return { ...o, got: { x: (x.r.left - c.left) / c.width * 100, y: (x.r.top - c.top) / c.height * 100, w: x.r.width / c.width * 100, h: x.r.height / c.height * 100 } }
+            })
+          }, orig.elements)
+          for (const o of got) {
+            if (o.missing) { expect(false, `005a: ${id} at ${width} px lacks the words "${o.label}"`); continue }
+            // The centre of the words, within 3 percentage points: the letter widths of the fonts differ a little, the positions do not.
+            const dx = (o.got.x + o.got.w / 2) - (o.x + o.w / 2), dy = (o.got.y + o.got.h / 2) - (o.y + o.h / 2)
+            expect(Math.abs(dx) <= 3 && Math.abs(dy) <= 3, `005a: ${id} at ${width} px, the words "${o.label}" are ${dx.toFixed(1)} and ${dy.toFixed(1)} points from the original's position`)
+          }
+          await ctx.close()
+        }
       }
 
       // T-DIAGRAM-004c on the parallel site: a Book page that lists a diagram links it, marked Draft; /learn links the SP5 drawing.

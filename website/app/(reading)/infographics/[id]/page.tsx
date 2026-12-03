@@ -34,7 +34,7 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
   if (!m) notFound();
   const kicker: React.CSSProperties = { fontFamily: MONO, fontSize: '12px', letterSpacing: '.08em', textTransform: 'uppercase', color: 'var(--mute)' };
   return (
-    <main style={{ maxWidth: m.html ? '1344px' : '760px', margin: '0 auto', padding: 'clamp(28px,4vw,56px) clamp(16px,4vw,56px) clamp(64px,8vw,104px)' }}>
+    <main style={{ maxWidth: m.html || m.original ? '1344px' : '760px', margin: '0 auto', padding: 'clamp(28px,4vw,56px) clamp(16px,4vw,56px) clamp(64px,8vw,104px)' }}>
       <div style={kicker}>Infographic</div>
       <h1 style={{ margin: '8px 0 12px' }}>{m.title}</h1>
       <p style={{ margin: '0 0 20px', color: 'var(--mute)', lineHeight: 1.6 }}>{m.description}</p>
@@ -42,13 +42,13 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
         <p data-draft style={{ margin: '0 0 20px', padding: '12px 14px', border: '1px solid rgba(var(--line-rgb),.18)', borderRadius: '10px', fontSize: '14px' }}>Draft: the author has not reviewed this diagram yet.</p>
       )}
       {m.html ? <CadenceMap html={m.html} /> : null}
+      {!m.html && <Diagram svg={m.svg} boxes={m.texts.map((t) => ({ name: t.name, label: t.label, text: t.text, href: t.sections[0]?.href ?? '' }))} />}
       {m.corrected.length > 0 && (
         <div data-corrected className="sig-site prose sig-prose">
           <h2 style={{ fontSize: '24px' }}>What differs from the author&apos;s original</h2>
           <ul>{m.corrected.map((c) => <li key={c.what}><strong>{c.what}.</strong> {c.why}</li>)}</ul>
         </div>
       )}
-      {!m.html && <Diagram svg={m.svg} boxes={m.texts.map((t) => ({ name: t.name, label: t.label, text: t.text, href: t.sections[0]?.href ?? '' }))} />}
       {m.omitted.length > 0 && <p data-omitted style={{ margin: '12px 0 0', fontSize: '14px', color: 'var(--mute)' }}>The drawing stops where the Book has no section: {m.omitted.join(', ')} {m.omitted.length > 1 ? 'are' : 'is'} not drawn.</p>}
       <div className="sig-site prose sig-prose" data-diagram-text>
         <h2 style={{ fontSize: '24px' }}>The text of every box</h2>

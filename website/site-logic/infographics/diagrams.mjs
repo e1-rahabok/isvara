@@ -4,6 +4,7 @@
 // Review times and pillar names come from facts.json, which `npm run check:diagram-facts` compares with Agent E2's export (R-DIAGRAM-003).
 import facts from './facts.json' with { type: 'json' };
 import { cadenceNodes } from './cadenceMap.mjs';
+import { ORIGINALS, drawOriginal } from './originals.mjs';
 
 export const SOURCE = 'Source: Private Cloud Management, 5th edition. Not an official Broadcom or VMware publication.';
 const W = 440;           // the width of every drawing: at 375 px it shows at 78%, so a 15-unit font reads at 11.7 px
@@ -41,7 +42,7 @@ export const DIAGRAMS = [
   {
     id: 'proactive',
     title: 'Reactive and proactive operations',
-    description: 'The reactive path beside the four proactive streams. A complaint or alert goes to the manual process and straight to remediation; the Live Screen, Daily, Weekly and Monthly checks go to a human expert, who decides the remediation.',
+    description: 'The reactive path beside the proactive path, in the author\'s words: a complaint or an alert goes through the manual process to remediation; the automated process, insight, modelling and the monthly baselining go to a human expert, who decides the remediation.',
     cols: 6,
     nodes: [
       { name: 'Complaint or alert', label: ['Reactive:', 'complaint or alert'], row: 0, col: 0, span: 3, tone: 'f', text: 'Reactive operations start from a complaint or an alert, at random times, day and night.' },
@@ -72,7 +73,7 @@ export const DIAGRAMS = [
   {
     id: 'alert-flow',
     title: 'From a finding to an alert',
-    description: 'One drawing of how a finding becomes an alert: finding, insight or issue, alert, urgent or not, importance, notification, and the Daily Health Check.',
+    description: 'How a finding becomes an alert, in the author\'s drawing: finding, insight, issue, alert, notification and the daily check.',
     cols: 6,
     nodes: [
       { name: 'Finding', label: ['Finding'], row: 0, col: 0, span: 6, tone: 'a', text: 'What monitoring turns up: a symptom, a deviation, a change.' },
@@ -144,6 +145,15 @@ export const DIAGRAMS = [
   },
 ];
 
+// The drawings ported from their originals at the original's positions (originals.mjs): their boxes and words are the original's.
+for (const d of DIAGRAMS) {
+  const o = ORIGINALS[d.id];
+  if (!o) continue;
+  d.original = true;
+  d.corrected = o.corrected;
+  if (o.nodes) { d.nodes = o.nodes; d.arrows = []; }
+}
+
 export const ids = () => DIAGRAMS.map((d) => d.id);
 export const diagramOf = (id) => DIAGRAMS.find((d) => d.id === id);
 
@@ -194,6 +204,7 @@ function arrowPath(a, A, B) {
  * neither is an arrow to it. Every word is SVG text. Colours are the site's variables, so both themes follow.
  */
 export function drawDiagram(d, links) {
+  if (d.original) return drawOriginal(d, links);
   const drawn = d.nodes.filter((n) => links[n.name]);
   const { boxes, height } = layout(d, drawn);
   const out = [];

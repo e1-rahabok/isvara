@@ -1,0 +1,234 @@
+{
+ "id": "alert-flow",
+ "original": "media/finding-flow.svg",
+ "canvasWidth": 1080,
+ "canvasHeight": 360,
+ "note": "Positions are shares of the drawing's width and height, in percent. 'text' elements are the words of the drawing, found by their text and their order (nth). Read from the original: for an SVG original, the bounding boxes of its text rendered in Chromium; for a bitmap original, the bounding box of the dark pixels around each word of the redrawn text.",
+ "elements": [
+  {
+   "kind": "text",
+   "label": "positive findings",
+   "nth": 0,
+   "x": 28.67,
+   "y": 15.278,
+   "w": 9.339,
+   "h": 4.444
+  },
+  {
+   "kind": "text",
+   "label": "negative findings",
+   "nth": 0,
+   "x": 13.634,
+   "y": 48.889,
+   "w": 9.78,
+   "h": 4.444
+  },
+  {
+   "kind": "text",
+   "label": "All issues",
+   "nth": 0,
+   "x": 41.947,
+   "y": 48.889,
+   "w": 5.376,
+   "h": 4.444
+  },
+  {
+   "kind": "text",
+   "label": "Important",
+   "nth": 0,
+   "x": 47.255,
+   "y": 64.167,
+   "w": 5.489,
+   "h": 4.444
+  },
+  {
+   "kind": "text",
+   "label": "issues",
+   "nth": 0,
+   "x": 48.194,
+   "y": 68.611,
+   "w": 3.624,
+   "h": 4.444
+  },
+  {
+   "kind": "text",
+   "label": "Urgent",
+   "nth": 0,
+   "x": 73.989,
+   "y": 64.167,
+   "w": 3.874,
+   "h": 4.444
+  },
+  {
+   "kind": "text",
+   "label": "issue",
+   "nth": 0,
+   "x": 74.438,
+   "y": 68.611,
+   "w": 2.976,
+   "h": 4.444
+  },
+  {
+   "kind": "text",
+   "label": "Non-important issue",
+   "nth": 0,
+   "x": 76.297,
+   "y": 48.889,
+   "w": 11.665,
+   "h": 4.444
+  },
+  {
+   "kind": "text",
+   "label": "Finding",
+   "nth": 0,
+   "x": 7.744,
+   "y": 13.611,
+   "w": 6.735,
+   "h": 6.667
+  },
+  {
+   "kind": "text",
+   "label": "Source: logs, events,",
+   "nth": 0,
+   "x": 5.163,
+   "y": 22.5,
+   "w": 11.895,
+   "h": 4.444
+  },
+  {
+   "kind": "text",
+   "label": "metrics, tasks",
+   "nth": 0,
+   "x": 7.146,
+   "y": 27.5,
+   "w": 7.941,
+   "h": 4.444
+  },
+  {
+   "kind": "text",
+   "label": "Insight",
+   "nth": 0,
+   "x": 59.856,
+   "y": 13.611,
+   "w": 6.214,
+   "h": 6.667
+  },
+  {
+   "kind": "text",
+   "label": "Not urgent.",
+   "nth": 0,
+   "x": 59.763,
+   "y": 22.5,
+   "w": 6.399,
+   "h": 4.444
+  },
+  {
+   "kind": "text",
+   "label": "Requires SME",
+   "nth": 0,
+   "x": 59.017,
+   "y": 27.5,
+   "w": 7.892,
+   "h": 4.444
+  },
+  {
+   "kind": "text",
+   "label": "Daily Check",
+   "nth": 0,
+   "x": 83.5,
+   "y": 13.611,
+   "w": 10.815,
+   "h": 6.667
+  },
+  {
+   "kind": "text",
+   "label": "Start of Day +",
+   "nth": 0,
+   "x": 84.941,
+   "y": 22.5,
+   "w": 7.896,
+   "h": 4.444
+  },
+  {
+   "kind": "text",
+   "label": "End of Day",
+   "nth": 0,
+   "x": 85.779,
+   "y": 27.5,
+   "w": 6.22,
+   "h": 4.444
+  },
+  {
+   "kind": "text",
+   "label": "Issue",
+   "nth": 0,
+   "x": 34.612,
+   "y": 66.389,
+   "w": 4.858,
+   "h": 6.667
+  },
+  {
+   "kind": "text",
+   "label": "Symptom",
+   "nth": 0,
+   "x": 34.13,
+   "y": 78.056,
+   "w": 5.815,
+   "h": 4.722
+  },
+  {
+   "kind": "text",
+   "label": "Alert",
+   "nth": 0,
+   "x": 60.735,
+   "y": 66.389,
+   "w": 4.456,
+   "h": 6.667
+  },
+  {
+   "kind": "text",
+   "label": "NOC Team watch",
+   "nth": 0,
+   "x": 57.986,
+   "y": 75.833,
+   "w": 9.954,
+   "h": 4.444
+  },
+  {
+   "kind": "text",
+   "label": "multiple times daily",
+   "nth": 0,
+   "x": 57.501,
+   "y": 80.833,
+   "w": 10.924,
+   "h": 4.444
+  },
+  {
+   "kind": "text",
+   "label": "Notification",
+   "nth": 0,
+   "x": 83.572,
+   "y": 66.389,
+   "w": 10.634,
+   "h": 6.667
+  },
+  {
+   "kind": "text",
+   "label": "Immediately pushed",
+   "nth": 0,
+   "x": 83.154,
+   "y": 75.833,
+   "w": 11.47,
+   "h": 4.444
+  },
+  {
+   "kind": "text",
+   "label": "to mobile or email",
+   "nth": 0,
+   "x": 83.835,
+   "y": 80.833,
+   "w": 10.109,
+   "h": 4.444
+  }
+ ]
+}

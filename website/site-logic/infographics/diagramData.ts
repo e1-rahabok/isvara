@@ -28,7 +28,8 @@ export function diagramModel(id: string) {
     draft: isDraftDiagram(entry),
     svg: d.html ? '' : (drawDiagram(d, links) as string),
     html: d.html ? (drawCadence(links, Object.fromEntries(Object.entries(sections).map(([k, v]) => [k, v[0]?.heading]))) as string) : null,
-    corrected: d.html ? (CORRECTED as { what: string; why: string }[]) : [],
+    corrected: d.html ? (CORRECTED as { what: string; why: string }[]) : (((d as { corrected?: { what: string; why: string }[] }).corrected ?? [])),
+    original: !!(d as { original?: boolean }).original,
     texts: (diagramTexts(d, links) as { name: string; label: string; text: string }[]).map((t) => ({ ...t, sections: sections[t.name] ?? [] })),
     omitted: omitted(d, links) as string[],
   };

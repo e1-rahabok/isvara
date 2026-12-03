@@ -137,7 +137,7 @@
       "id": "proactive",
       "boxes": [
         {
-          "box": "Complaint or alert",
+          "box": "Complaint",
           "sections": [
             {
               "book": "part-2",
@@ -150,7 +150,20 @@
           ]
         },
         {
-          "box": "Manual process",
+          "box": "Alert",
+          "sections": [
+            {
+              "book": "part-2",
+              "page": "proactive-operations",
+              "heading": "Alert",
+              "under": [
+                "Proactive Operations"
+              ]
+            }
+          ]
+        },
+        {
+          "box": "Manual Process by Operations Team",
           "sections": [
             {
               "book": "part-2",
@@ -160,20 +173,7 @@
           ]
         },
         {
-          "box": "Live Screen",
-          "sections": [
-            {
-              "book": "part-2",
-              "page": "proactive-operations",
-              "heading": "Live Screen",
-              "under": [
-                "Proactive Operations"
-              ]
-            }
-          ]
-        },
-        {
-          "box": "Daily check",
+          "box": "Automated Process",
           "sections": [
             {
               "book": "part-2",
@@ -186,27 +186,37 @@
           ]
         },
         {
-          "box": "Weekly check",
+          "box": "Insight",
           "sections": [
             {
               "book": "part-2",
-              "page": "capacity",
-              "heading": "Capacity"
+              "page": "proactive-operations",
+              "heading": "Proactive Operations"
             }
           ]
         },
         {
-          "box": "Monthly review",
+          "box": "Modelling",
           "sections": [
             {
               "book": "part-2",
-              "page": "reports",
-              "heading": "Reports"
+              "page": "proactive-operations",
+              "heading": "Proactive Operations"
             }
           ]
         },
         {
-          "box": "Human expert",
+          "box": "Monthly Performance Baselining",
+          "sections": [
+            {
+              "book": "part-1",
+              "page": "performance-management",
+              "heading": "Baseline Profiling"
+            }
+          ]
+        },
+        {
+          "box": "Human Expert",
           "sections": [
             {
               "book": "part-2",
@@ -469,7 +479,30 @@
           ]
         },
         {
-          "box": "Insight or issue",
+          "box": "Insight",
+          "sections": [
+            {
+              "book": "part-2",
+              "page": "proactive-operations",
+              "heading": "Proactive Operations"
+            }
+          ]
+        },
+        {
+          "box": "Daily Check",
+          "sections": [
+            {
+              "book": "part-2",
+              "page": "proactive-operations",
+              "heading": "Daily Health Check",
+              "under": [
+                "Proactive Operations"
+              ]
+            }
+          ]
+        },
+        {
+          "box": "Issue",
           "sections": [
             {
               "book": "part-2",
@@ -495,77 +528,12 @@
           ]
         },
         {
-          "box": "Urgent or not",
-          "sections": [
-            {
-              "book": "part-2",
-              "page": "proactive-operations",
-              "heading": "Alert",
-              "under": [
-                "Proactive Operations"
-              ]
-            }
-          ]
-        },
-        {
-          "box": "High importance",
-          "sections": [
-            {
-              "book": "part-2",
-              "page": "proactive-operations",
-              "heading": "Alert",
-              "under": [
-                "Proactive Operations"
-              ]
-            }
-          ]
-        },
-        {
-          "box": "Medium importance",
-          "sections": [
-            {
-              "book": "part-2",
-              "page": "proactive-operations",
-              "heading": "Alert",
-              "under": [
-                "Proactive Operations"
-              ]
-            }
-          ]
-        },
-        {
-          "box": "Low importance",
-          "sections": [
-            {
-              "book": "part-2",
-              "page": "proactive-operations",
-              "heading": "Alert",
-              "under": [
-                "Proactive Operations"
-              ]
-            }
-          ]
-        },
-        {
           "box": "Notification",
           "sections": [
             {
               "book": "part-2",
               "page": "proactive-operations",
               "heading": "Alert",
-              "under": [
-                "Proactive Operations"
-              ]
-            }
-          ]
-        },
-        {
-          "box": "Daily Health Check",
-          "sections": [
-            {
-              "book": "part-2",
-              "page": "proactive-operations",
-              "heading": "Daily Health Check",
               "under": [
                 "Proactive Operations"
               ]
