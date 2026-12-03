@@ -2,6 +2,7 @@
 //   T-PRACTICE-006a  the question of a UTC day is the same in two runs and differs on the next day
 //   T-PRACTICE-006c  the pool is Agent E2's short Level 4 questions from the export, no copy is kept, and a question counts right only on the exact set
 //   T-PRACTICE-006b  (with BASE_URL, stub store) answer it: the result and the share show, a reload keeps the answer and counts it once
+//   T-PRACTICE-006e  (with BASE_URL) a fenced block of the question shows as a code block: monospace, spaces kept, no fence marks, no sideways scroll at 375 pixels
 //   T-PRACTICE-006d  (with BASE_URL) the tally takes an answer only for today's UTC day, and only a true or false
 // Run: node tests/test-daily-question.mjs      BASE_URL=http://localhost:3000 node tests/test-daily-question.mjs   (CHROME_PATH names a Chrome)
 import { spawn } from 'node:child_process'
@@ -16,7 +17,7 @@ const records = readExport().questions
 const pool = dailyPool(records)
 const day = (iso) => utcDay(new Date(`${iso}T12:00:00Z`))
 const flat = (t) => t.replace(/\s+/g, ' ').trim()
-const lines = (t) => t.split(/\r?\n/).map((l) => flat(l.replace(/^\s*[-*]\s+/, ''))).filter(Boolean)
+const lines = (t) => t.split(/\r?\n/).filter((l) => !/^\s*```/.test(l)).map((l) => flat(l.replace(/^\s*[-*]\s+/, ''))).filter(Boolean)
 
 // T-PRACTICE-006a
 const a = questionOfDay(pool, day('2026-12-01'))
@@ -99,6 +100,15 @@ async function pageTest(browser, base, todays, label) {
     await page.reload({ waitUntil: 'networkidle' })
     expect(!!(await page.$('[data-result]')) && store.posts.length === 1, '006b: a reload keeps the answer and counts it once')
     expect(await page.$$eval('[data-option]', (l) => l.every((el) => el.disabled)), '006b: the options stay closed after an answer')
+    const fenced = /^\s*```/m.test(tq.scenario)
+    expect(!/```/.test(text), '006e: no fence marks show on the page')
+    if (fenced) {
+      const block = await page.$eval('[data-scenario] pre', (el) => ({ ff: getComputedStyle(el).fontFamily, ws: getComputedStyle(el).whiteSpace, text: el.textContent }))
+      expect(/mono/i.test(block.ff), `006e: the code block is monospace (${block.ff})`)
+      expect(block.ws === 'pre', `006e: the code block keeps its whitespace (${block.ws})`)
+      const want = tq.scenario.split(/\r?\n/).slice(1 + tq.scenario.split(/\r?\n/).findIndex((l) => /^\s*```/.test(l))).filter((l) => !/^\s*```/.test(l))
+      expect(block.text.split('\n')[0] === want[0] && block.text.split('\n').length >= 2, '006e: the code block holds its lines as written')
+    }
     const wide = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)
     expect(wide <= 0, '006b: no sideways scroll at 1,280 pixels')
     // A new visitor with exactly the right set: the right count moves too.
@@ -112,6 +122,7 @@ async function pageTest(browser, base, todays, label) {
     expect(((await p2.textContent('[data-result]')) ?? '').startsWith('Right.'), '006b: exactly the right set says right')
     expect(flat((await p2.textContent('[data-share]')) ?? '').includes('8 of 13 visitors'), `006b: the right answer moves both counters (${await p2.textContent('[data-share]')})`)
     expect((await p2.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)) <= 0, '006b: no sideways scroll at 375 pixels')
+    expect(!fenced || (await p2.$eval('[data-scenario] pre', (el) => el.getBoundingClientRect().right <= 375)), '006e: the code block stays inside the 375 pixel screen')
 
 }
 
@@ -132,6 +143,14 @@ if (base) {
       for (let i = 0; i < 60; i++) { if (await fetch(`http://127.0.0.1:${port}/robots.txt`).then((r) => r.ok).catch(() => false)) break; await new Promise((r) => setTimeout(r, 1000)) }
       await pageTest(browser, `http://127.0.0.1:${port}`, multi, 'several right options')
     } finally { srv.kill() }
+    // A third build serves a question with a fenced block, so T-PRACTICE-006e runs whatever the day's question is.
+    const fencedQ = pool.find((r) => /^\s*```/m.test(parseQuestion(r.text).scenario))
+    expect(!!fencedQ, '006e: the pool holds a question with a fenced block')
+    const srv2 = spawn('npx', ['next', 'start', '-p', String(port + 1)], { env: { ...env, DAILY_QUESTION_ID: fencedQ.id }, stdio: 'ignore' })
+    try {
+      for (let i = 0; i < 60; i++) { if (await fetch(`http://127.0.0.1:${port + 1}/robots.txt`).then((r) => r.ok).catch(() => false)) break; await new Promise((r) => setTimeout(r, 1000)) }
+      await pageTest(browser, `http://127.0.0.1:${port + 1}`, fencedQ, 'fenced block')
+    } finally { srv2.kill() }
 
     // T-PRACTICE-006d: the tally itself, with no stub.
     const post = (body) => fetch(`${base}/api/daily`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) })
