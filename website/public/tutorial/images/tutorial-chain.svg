@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="250" viewBox="0 0 1000 250" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#555555"/></marker></defs>
+<rect width="1000" height="250" fill="#ffffff"/>
+<text x="20" y="26" font-size="16" font-weight="bold" fill="#222" text-anchor="start">The chain from your input to the code</text>
+<rect x="20" y="40" width="14" height="14" rx="3" fill="#e6f4e4" stroke="#2e7d32" stroke-width="1.4"/>
+<text x="40" y="52" font-size="11.5" font-weight="normal" fill="#333" text-anchor="start">Your input</text>
+<rect x="125.0" y="40" width="14" height="14" rx="3" fill="#efe9f8" stroke="#5e35b1" stroke-width="1.4"/>
+<text x="145.0" y="52" font-size="11.5" font-weight="normal" fill="#333" text-anchor="start">Written together</text>
+<rect x="267.8" y="40" width="14" height="14" rx="3" fill="#e4edfa" stroke="#1f5fae" stroke-width="1.4"/>
+<text x="287.8" y="52" font-size="11.5" font-weight="normal" fill="#333" text-anchor="start">The architect decides</text>
+<rect x="442.1" y="40" width="14" height="14" rx="3" fill="#ffffff" stroke="#888888" stroke-width="1.4"/>
+<text x="462.1" y="52" font-size="11.5" font-weight="normal" fill="#333" text-anchor="start">Code</text>
+<rect x="20" y="100" width="160" height="84" rx="6" fill="#e6f4e4" stroke="#2e7d32" stroke-width="1.4"/>
+<text x="30" y="119" font-size="13" font-weight="bold" fill="#173a16" text-anchor="start">Your input</text>
+<text x="30" y="138" font-size="11.5" font-weight="normal" fill="#173a16" text-anchor="start">Answers to questions,</text>
+<text x="30" y="153" font-size="11.5" font-weight="normal" fill="#173a16" text-anchor="start">recorded as given</text>
+<rect x="210" y="100" width="160" height="84" rx="6" fill="#e6f4e4" stroke="#2e7d32" stroke-width="1.4"/>
+<text x="220" y="119" font-size="13" font-weight="bold" fill="#173a16" text-anchor="start">Brief</text>
+<text x="220" y="138" font-size="11.5" font-weight="normal" fill="#173a16" text-anchor="start">Goals, scope, principles,</text>
+<text x="220" y="153" font-size="11.5" font-weight="normal" fill="#173a16" text-anchor="start">constraints, assumptions,</text>
+<text x="220" y="168" font-size="11.5" font-weight="normal" fill="#173a16" text-anchor="start">risks, dependencies</text>
+<rect x="400" y="100" width="160" height="84" rx="6" fill="#efe9f8" stroke="#5e35b1" stroke-width="1.4"/>
+<text x="410" y="119" font-size="13" font-weight="bold" fill="#2a1650" text-anchor="start">Requirements</text>
+<text x="410" y="138" font-size="11.5" font-weight="normal" fill="#2a1650" text-anchor="start">Why, source, given,</text>
+<text x="410" y="153" font-size="11.5" font-weight="normal" fill="#2a1650" text-anchor="start">when, then;</text>
+<text x="410" y="168" font-size="11.5" font-weight="normal" fill="#2a1650" text-anchor="start">test scenarios</text>
+<rect x="620" y="60" width="160" height="84" rx="6" fill="#e4edfa" stroke="#1f5fae" stroke-width="1.4"/>
+<text x="630" y="79" font-size="13" font-weight="bold" fill="#0d2a4d" text-anchor="start">Design</text>
+<text x="630" y="98" font-size="11.5" font-weight="normal" fill="#0d2a4d" text-anchor="start">How, and why: choices</text>
+<text x="630" y="113" font-size="11.5" font-weight="normal" fill="#0d2a4d" text-anchor="start">with rejected options;</text>
+<text x="630" y="128" font-size="11.5" font-weight="normal" fill="#0d2a4d" text-anchor="start">contracts between parts</text>
+<rect x="620" y="150" width="160" height="84" rx="6" fill="#efe9f8" stroke="#5e35b1" stroke-width="1.4"/>
+<text x="630" y="169" font-size="13" font-weight="bold" fill="#2a1650" text-anchor="start">Test plan</text>
+<text x="630" y="188" font-size="11.5" font-weight="normal" fill="#2a1650" text-anchor="start">Levels, environments,</text>
+<text x="630" y="203" font-size="11.5" font-weight="normal" fill="#2a1650" text-anchor="start">data, pass rules,</text>
+<text x="630" y="218" font-size="11.5" font-weight="normal" fill="#2a1650" text-anchor="start">traceability</text>
+<rect x="830" y="105" width="150" height="84" rx="6" fill="#ffffff" stroke="#888888" stroke-width="1.4"/>
+<text x="840" y="124" font-size="13" font-weight="bold" fill="#333333" text-anchor="start">Tests and code</text>
+<text x="840" y="143" font-size="11.5" font-weight="normal" fill="#333333" text-anchor="start">Generated from the</text>
+<text x="840" y="158" font-size="11.5" font-weight="normal" fill="#333333" text-anchor="start">specification</text>
+<path d="M 180 142 L 210 142" fill="none" stroke="#555555" stroke-width="1.5" marker-end="url(#ah)"/>
+<path d="M 370 142 L 400 142" fill="none" stroke="#555555" stroke-width="1.5" marker-end="url(#ah)"/>
+<path d="M 560 125 L 590 125 L 590 102 L 620 102" fill="none" stroke="#555555" stroke-width="1.5" marker-end="url(#ah)"/>
+<path d="M 560 160 L 590 160 L 590 192 L 620 192" fill="none" stroke="#555555" stroke-width="1.5" marker-end="url(#ah)"/>
+<path d="M 780 102 L 805 102 L 805 130 L 830 130" fill="none" stroke="#555555" stroke-width="1.5" marker-end="url(#ah)"/>
+<path d="M 780 192 L 805 192 L 805 165 L 830 165" fill="none" stroke="#555555" stroke-width="1.5" marker-end="url(#ah)"/>
+</svg>

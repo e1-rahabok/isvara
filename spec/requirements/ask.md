@@ -80,7 +80,7 @@ Why: the page the reader has open is the most likely context of the question.
 Source: Q-WS-97 (an optional `page` field); [R-E2-022](https://github.com/e1-rahabok/agent-e2/blob/main/project/requirements/answer-service.md).
 
 - Given a reader on a page of the Book, or text selected in it
-- When the reader asks from there (the Ask button, ⌘I or select-to-ask)
+- When the reader asks from there (the header's Ask entry, ⌘I, the Ask action of a page of the Book or select-to-ask)
 - Then the question carries the chapter and section titles as its context, and the selected text as a quote
 - And the call leaves out `page`, which names a knowledge file, since no knowledge file stands behind a page of the Book
 

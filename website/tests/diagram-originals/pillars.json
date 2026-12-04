@@ -1,0 +1,207 @@
+{
+ "id": "pillars",
+ "original": "project/sources/Ops Management.drawio in e1-rahabok/agent-e2 (commit 5a0826f)",
+ "canvasWidth": 951,
+ "canvasHeight": 666,
+ "note": "Positions are shares of the drawing's width and height, in percent: the centre of each box of the author's file, read from its geometry. Each element names its colour group (grey 7, yellow 11) and the file's tooltip, or null when the file has none.",
+ "elements": [
+  {
+   "kind": "text",
+   "label": "Contention",
+   "nth": 0,
+   "x": 20.58,
+   "y": 26.15,
+   "w": 1,
+   "h": 1,
+   "group": "grey",
+   "tip": "There are 2 types of counters that impact performance and capacity. Contention is the primary counter for performance, while utilization is the primary counter for capacity."
+  },
+  {
+   "kind": "text",
+   "label": "Performance",
+   "nth": 0,
+   "x": 20.58,
+   "y": 45.67,
+   "w": 1,
+   "h": 1,
+   "group": "yellow",
+   "tip": "Performance is more time sensitive and important than capacity. Manage performance first, capacity second."
+  },
+  {
+   "kind": "text",
+   "label": "Availability",
+   "nth": 0,
+   "x": 20.58,
+   "y": 66.69,
+   "w": 1,
+   "h": 1,
+   "group": "yellow",
+   "tip": "2 types of availability: unplanned and planned downtime. As a result there are 2 metrics: Operational Availability (%) and Actual Availability (%)"
+  },
+  {
+   "kind": "text",
+   "label": "Compliance",
+   "nth": 0,
+   "x": 29,
+   "y": 87.71,
+   "w": 1,
+   "h": 1,
+   "group": "yellow",
+   "tip": "Compliance is measured against both internal and industry standard."
+  },
+  {
+   "kind": "text",
+   "label": "Utilization",
+   "nth": 0,
+   "x": 52.13,
+   "y": 26.15,
+   "w": 1,
+   "h": 1,
+   "group": "grey",
+   "tip": "Utilization serves performance and capacity differently. For performance, looks at actual and real utilization. For capacity, it is measured against usable capacity (after HA and buffer)"
+  },
+  {
+   "kind": "text",
+   "label": "Reservation",
+   "nth": 0,
+   "x": 52.13,
+   "y": 8.13,
+   "w": 1,
+   "h": 1,
+   "group": "grey",
+   "tip": null
+  },
+  {
+   "kind": "text",
+   "label": "Capacity",
+   "nth": 0,
+   "x": 52.13,
+   "y": 45.67,
+   "w": 1,
+   "h": 1,
+   "group": "yellow",
+   "tip": "Capacity management is about maximizing utilization, without compromising performance. It also considers latent workload and future demand"
+  },
+  {
+   "kind": "text",
+   "label": "Cost",
+   "nth": 0,
+   "x": 83.67,
+   "y": 45.67,
+   "w": 1,
+   "h": 1,
+   "group": "yellow",
+   "tip": "Cost go hand in hand with capacity. The higher the utilization of the IaaS, the lower the cost per VM. Cost is separate to capacity as it can be optimized without reducing capacity"
+  },
+  {
+   "kind": "text",
+   "label": "Allocation",
+   "nth": 0,
+   "x": 83.67,
+   "y": 26.15,
+   "w": 1,
+   "h": 1,
+   "group": "grey",
+   "tip": "Key metric: overcommit ratio. Allocation complements demand as newly provisioned VM tend to be idle (which can be months)"
+  },
+  {
+   "kind": "text",
+   "label": "Commitment",
+   "nth": 0,
+   "x": 83.67,
+   "y": 8.13,
+   "w": 1,
+   "h": 1,
+   "group": "grey",
+   "tip": "This means approved projects. Future load cannot be detected by demand model, as they do not exist. Use Allocation model to complement the demand model."
+  },
+  {
+   "kind": "text",
+   "label": "Price",
+   "nth": 0,
+   "x": 83.67,
+   "y": 66.69,
+   "w": 1,
+   "h": 1,
+   "group": "yellow",
+   "tip": "Price can move independently of cost. It has concept such as discount and progressive pricing. Use Price to discourage large unused VM."
+  },
+  {
+   "kind": "text",
+   "label": "Configuration",
+   "nth": 0,
+   "x": 52.13,
+   "y": 66.69,
+   "w": 1,
+   "h": 1,
+   "group": "yellow",
+   "tip": null
+  },
+  {
+   "kind": "text",
+   "label": "Security",
+   "nth": 0,
+   "x": 44.77,
+   "y": 87.71,
+   "w": 1,
+   "h": 1,
+   "group": "yellow",
+   "tip": "A subset of Configuration impacts Security."
+  },
+  {
+   "kind": "text",
+   "label": "Inventory",
+   "nth": 0,
+   "x": 75.26,
+   "y": 87.71,
+   "w": 1,
+   "h": 1,
+   "group": "yellow",
+   "tip": "Inventory is related, but not identical to configuration. Inventory is what you have. Configuration is properties of what you have."
+  },
+  {
+   "kind": "text",
+   "label": "Sustainability",
+   "nth": 0,
+   "x": 59.49,
+   "y": 87.71,
+   "w": 1,
+   "h": 1,
+   "group": "yellow",
+   "tip": "A subset of Configuration impacts Security."
+  },
+  {
+   "kind": "text",
+   "label": "Buffer",
+   "nth": 0,
+   "x": 67.9,
+   "y": 26.15,
+   "w": 1,
+   "h": 1,
+   "group": "grey",
+   "tip": "Utilization serves performance and capacity differently. For performance, looks at actual and real utilization. For capacity, it is measured against usable capacity (after HA and buffer)"
+  },
+  {
+   "kind": "text",
+   "label": "Share",
+   "nth": 0,
+   "x": 5.86,
+   "y": 26.15,
+   "w": 1,
+   "h": 1,
+   "group": "grey",
+   "tip": null
+  },
+  {
+   "kind": "text",
+   "label": "Value",
+   "nth": 0,
+   "x": 92.09,
+   "y": 87.71,
+   "w": 1,
+   "h": 1,
+   "group": "yellow",
+   "tip": "Price can move independently of cost. It has concept such as discount and progressive pricing. Use Price to discourage large unused VM."
+  }
+ ]
+}

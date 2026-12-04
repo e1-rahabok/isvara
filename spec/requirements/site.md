@@ -1,6 +1,6 @@
 # Requirements: isvara.io switched over
 
-What the rebuilt site needs around its pages before it replaces the old one, and how each part is tested: the header and home page, What's New, the manual, downloads, the MCP endpoint and the switch from the preview. Written from the [before and after](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/design/isvara-before-and-after.md). The header, the menu and each page's wireframe are in [visitor-experience.md](../visitor-experience.md); a page test checks a page's parts in its wireframe's order. Every requirement here but R-SITE-011, which belongs to M3.5 with the public PCM demo, and R-SITE-018, which belongs to M6, belongs to milestone M7 in the workspace's [ROADMAP.md](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/ROADMAP.md). IDs are explained in the [glossary](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/glossary.md); tests named "page test" are Playwright tests in `tests/`, to write.
+What the rebuilt site needs around its pages before it replaces the old one, and how each part is tested: the header and home page, What's New, the manual, downloads, the MCP endpoint and the switch from the preview. Written from the [before and after](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/design/isvara-before-and-after.md). The header, the menu and each page's wireframe are in [visitor-experience.md](../visitor-experience.md); a page test checks a page's parts in its wireframe's order. Every requirement here but R-SITE-011, which belongs to M3.5 with the public PCM demo, R-SITE-018, which belongs to M6, and R-SITE-022, which belongs to M4, belongs to milestone M7 in the workspace's [ROADMAP.md](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/ROADMAP.md). IDs are explained in the [glossary](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/glossary.md); tests named "page test" are Playwright tests in `tests/`, to write.
 
 ### R-SITE-001 The header carries the reasons to come back
 
@@ -28,29 +28,35 @@ Source: SCOPE-9 (the home page: the three paths, Ask, search, this week's change
 
 - Given the home page
 - When it opens
-- Then it shows the search box and the Ask box, the three paths to read, the author's answer (from reactive to proactive, from alert-driven to insight-driven) above the quote of the week (R-SITE-012) with a link to the page for leaders (R-SITE-014), the quiz of the week (R-PRACTICE-008), the two applications (R-SITE-021), the big picture, Download and How it's built
+- Then it shows the search box and the Ask box, the three paths to read, the author's answer (from reactive to proactive, from alert-driven to insight-driven) as a line under the title, and the quote of the week (R-SITE-012) in a box of its own, titled by itself, with a link titled "CIO brief: the eleven corrections on one page" to the page for CIOs (R-SITE-014), the quiz of the week (R-PRACTICE-008), the two applications (R-SITE-021), the big picture, Download and How it's built
+- And the whole box of the quote of the week is one link to the quote's page (R-SITE-012), with the "CIO brief" link above it as a second link
 - And the three paths take the most space on the screen, as the main content
 - And the parts come in the order of the home page's wireframes in [visitor-experience.md](../visitor-experience.md)
 - And each wireframe in [visitor-experience.md](../visitor-experience.md) is drawn by [website/scripts/draw-wireframes.mjs](../../website/scripts/draw-wireframes.mjs) from the same list of parts that is written as text under it
 
 Test scenarios:
 - T-SITE-002a (anywhere, page test): each part of the home wireframes shows, in the wireframe's order, and its links resolve; at 1,440 pixels the three paths are the widest and tallest part.
+- T-SITE-002c (anywhere, page test): a click on the padding of the quote's box, outside its text, opens the quote's page; a click on the CIO brief link opens `/leaders`.
 - T-SITE-002b (anywhere, automated by `npm run check:wireframes` in CI): every wireframe and the text under it match the list of parts; an edited SVG or text block fails.
 
 ### R-SITE-003 What's New lists each week's changes
 
 Why: readers return when they see what changed, and the weekly post spreads the word.
 
-Source: SCOPE-9 (a weekly summary of what changed, corrections marked); answer to Q-WS-16 (Claude drafts; the author posts).
+Source: SCOPE-9 (a weekly summary of what changed, corrections marked); answer to Q-WS-16 (Claude drafts; the author posts); design decision of 2026-12-03 (Claude decides, rule 8): a changed page is "Updated" by itself, and "Correction" only on the author's word in the project chat, because only the author knows a change fixed a mistake and a wrong "Correction" claims it for the author.
 
 - Given the weekly workflow of [R-CONTENT-017](content.md#r-content-017-only-changed-files-are-rewritten-each-week)
 - When it runs
-- Then it adds a draft entry to `/whats-new` in its pull request: the pages of the Book added, changed and corrected that week, and the site's own changes
-- And a corrected page is marked as a correction, and its "corrected on" date follows ([R-CONTENT-008](content.md#r-content-008-a-page-says-when-it-changed))
+- Then it compares the new export with the pinned one and adds a draft entry to `/whats-new` in its pull request: the pages of the Book added, the site's own changes, and every changed page listed as "Updated" with its date, with no person involved
+- And a page is called a "Correction" only on the author's word in the project chat (the page and what was wrong); the architect thread then writes the entry into `website/book/corrections.json` in a pull request. An entry holds the page, the date, one plain sentence for the reader and the reference of the author's message; the file is `[]` until then, and `website/scripts/update-page-dates.mjs` reads its pages as the list of corrections
+- And a changed page with an entry shows as "Correction" with its sentence, and its "corrected on" date follows ([R-CONTENT-008](content.md#r-content-008-a-page-says-when-it-changed)); one without an entry shows as "Updated"
+- And the refresh's pull request report names the changed pages that have no entry in `corrections.json`
 - And the pull request holds a short post for LinkedIn, X, Reddit and VMUG channels, for the author to post
 
 Test scenarios:
-- T-SITE-003a (anywhere, automated by a dry run of the workflow script, to write): with 1 added, 2 changed and 1 corrected file, the draft entry lists all four with the correction marked, and the post is in the pull request body.
+- T-SITE-003a (anywhere, automated by a dry run of the workflow script, to write): with 1 added, 2 changed and 1 changed page that has an entry, the draft entry lists all four, the two changed pages without an entry as "Updated" and the one with an entry as "Correction" with its sentence, and the post is in the pull request body.
+- T-SITE-003b (anywhere, automated by the same dry run, to write): the pull request report names each changed page that has no entry in `corrections.json`.
+- T-SITE-003c (anywhere, automated by a data check, to write): an entry of `corrections.json` that names a page that does not exist, or that lacks the page, the date, the sentence or the message reference, fails the check.
 
 ### R-SITE-004 The manual explains how to take the product
 
@@ -94,12 +100,12 @@ Source: SCOPE-9; answer to Q-WS-52 (the MCP endpoint, in the before and after); 
 - Given the MCP server at `/api/mcp`
 - When a client lists its tools and resources
 - Then the tools, resources and prompts are the ones of [mcp.md](mcp.md): the read tools for the Book, its notes, figures, courses, the site map and Agent E2's terms; `ask_isvara` and `get_answer`, through Ask's path, guard and limits ([R-ASK-006](ask.md#r-ask-006-the-injection-guard-sits-before-agent-e2), R-MCP-007); `health_check`; the resources and the two prompts of its table
-- And `ops_score` went in M6 (R-TOOL-001); `fleet_view` is not offered while the Fleet Console is hidden (R-TOOL-007)
+- And `ops_score` stays in release 1.0 and goes after it (R-TOOL-001); `fleet_view` is not offered while the Fleet Console is hidden (R-TOOL-007)
 - And a client that calls `ops_score` or `fleet_view` once it is removed or hidden gets an answer that names the tool as removed and points to `ask_isvara` (CAP-02)
 
 Test scenarios:
 - T-SITE-006a (anywhere, automated by `npm run mcp:smoke`, extended as R-MCP-012 says): the tool list is exactly the list of mcp.md; the resources are the ones of that table, among them the Book's outline and the catalog of the export; `ask_isvara` reaches a stub Agent E2 through the guard.
-- T-SITE-006b (anywhere, automated by `npm run mcp:smoke`, extended, to write): the resource list holds `isvara://index` and `isvara://thresholds`; a call to `ops_score`, after M6, returns an answer that holds the word "removed" and names `ask_isvara`.
+- T-SITE-006b (anywhere, automated by `npm run mcp:smoke`, extended, to write): the resource list holds `isvara://index` and `isvara://thresholds`; a call to `fleet_view`, while the Fleet Console is hidden, returns an answer that holds the word "removed" and names `ask_isvara`.
 
 ### R-SITE-007 The new site replaces the old one in one switch
 
@@ -123,15 +129,16 @@ Why: isvara.io is built for the desktop, and on a phone it offers only what suit
 Source: PRINCIPLE-8 (answer to Q-ISVARA-3: "Optimize for desktop not mobile"); the design in [visitor-experience.md](../visitor-experience.md), section On a phone.
 
 - Given a screen narrower than 768 pixels
-- When a page of the phone set opens (home, a page of the Book, a tutorial chapter, the whole concept, `/learn` and a course, Ask, today's question, a quiz round, What's New, search)
+- When a page of the phone set opens (home, a page of the Book, a tutorial chapter, the whole concept, `/learn` and a course, Ask, today's question, What's New, search)
 - Then it shows the parts listed for it in the section On a phone, in one column, with no sideways scrolling
-- And when any other page opens, it shows only the invitation: what the page does, a screenshot, Copy link and Share, and links to the phone set
+- And when any other page opens, the quiz round included, it shows only the invitation: what the page does, a screenshot, Copy link and Share, and links to the pages of the phone set that exist, so no What's New link shows until its page exists (R-SITE-003)
 - And the phone menu holds Learn, Ask, Today's question and What's New, then the desktop pages under "Best on a desktop"
 - And Ask on a phone takes a typed question and a photo, with no CSV file
 
 Test scenarios:
 - T-SITE-008a (anywhere, page test at 375 pixels, to write): each page of the phone set shows its listed parts and is no wider than the screen; each other page in the [site map](../site-map.md) shows the invitation and nothing of its desktop layout; Copy link copies the page's own address.
 - T-SITE-008b (anywhere, the same test at 1,280 pixels): no page shows the invitation.
+- T-SITE-008c (anywhere, page test at 375 pixels, to write): a quiz round opens as the invitation; every link of the invitation resolves to a page; on a build without a What's New page the invitation holds no What's New link, and on a build with it the link appears and opens that page.
 
 ### R-SITE-009 A returning visitor is recognised by their own browser
 
@@ -199,11 +206,12 @@ Milestone: M6.
 - Then `/week/<year>-w<week>` opens, with the quote, the Book's paragraphs around it, one figure from the Book, links to the sections of the Book it rests on (R-CONTENT-024) and a link to the page for leaders (R-SITE-014)
 - And every text on the page is the author's, from the Book (CONSTRAINT-11); an infographic waits for the author's own (design-directions.md, section Ideas kept for later)
 - And each week's page keeps its address for good, like a What's New entry
-- And a quote that corrects a mistake shows the mistake struck through above it; a quote that states a method shows no strike
+- And a quote that corrects a mistake shows the mistake struck through above it only when the author has accepted that struck line (`strike` accepted, as in R-SITE-014's `leaders.json` row of the same correction); until then the quote shows alone. A quote that states a method shows no strike. The home page's quote follows the same rule
 
 Test scenarios:
 - T-SITE-012a (anywhere, page test with a fixture week): click the quote on the home page; the week's page shows the quote, the text, one figure and at least one link to a section of the Book that resolves.
 - T-SITE-012b (anywhere, automated by a unit test, to write): last week's address still opens last week's quote after the next week's build.
+- T-SITE-012c (anywhere, page test): a week whose struck line is not accepted shows no struck line on the week's page or on the home page; the same week accepted shows it.
 
 ### R-SITE-013 The quote changes every Monday at 00:00 Singapore time
 
@@ -222,28 +230,30 @@ Milestone: M6.
 
 Test scenarios:
 - T-SITE-013a (anywhere, automated by a unit test, to write): with the clock set to Sunday 23:59 and Monday 00:00 in Singapore, the chosen entry changes at 00:00; with the clock a year ahead, the entry repeats from week 1.
-- T-SITE-013b (anywhere, automated by `npm run check:quotes`): each quote of the schedule is found, word for word, exactly once in the Book's Markdown, its search text is part of the quote, and every field is present; a changed word, a missing field or a week out of order fails.
+- T-SITE-013b (anywhere, automated by `npm run check:quotes`): each quote of the schedule is found, word for word, exactly once in the Book's Markdown, its search text is part of the quote, and every field, the `Topic:` line included, is present; a changed word, a missing field or a week out of order fails.
 - T-SITE-013c (anywhere, review of the check): change one word of a quote and the check fails; this shows the check compares the sentence with the book and not with its own copy.
 
 ### R-SITE-014 A page for leaders holds the author's SP5 corrections
 
 Why: a CIO decides in three minutes whether the site is credible and whether their teams read their private cloud correctly; the author's corrections are what no other site holds, and the CIO should leave with hope that there is an answer (the author, 2026-11-28, Q-ISVARA-4).
 
-Source: the workspace's brief, section Users (the CIO a first visit must impress) and CONSTRAINT-11 (only the author's text); answer to Q-ISVARA-4; [design-directions.md](../design-directions.md), sections A CIO's first three minutes and The SP5 corrections, from the author; the author, 2026-11-30 (where is the section for a CIO).
+Source: the workspace's brief, section Users (the CIO a first visit must impress) and CONSTRAINT-11 (only the author's text); answer to Q-ISVARA-4; [design-directions.md](../design-directions.md), sections A CIO's first three minutes and The SP5 corrections, from the author; the author, 2026-11-30 (where is the section for a CIO); design decision of 2026-12-03 (Claude decides, rule 8): a struck line was drafted by Claude, so it shows only after the author accepts it, and no section is invented for a line the Book does not cover (CONSTRAINT-11).
 
 Milestone: M7.
 
-- Given the author's eleven SP5 corrections in design-directions.md, each with its struck mistake as the author accepted it
+- Given the data file `website/book/leaders.json`, one row for each of the author's eleven SP5 corrections in design-directions.md, in the author's order: `{"n", "line", "strike", "accepted", "method", "section": {"title", "href"} | null}`
+- And `line` is the author's line word for word; `strike` is the struck mistake, which Claude drafted, and is null for a method; `accepted` is false until the author says so in the project chat, and the architect thread then sets it to true in a pull request (the author never edits the file)
 - When a visitor opens `/leaders`, from the home page's quote or the footer
 - Then the page opens with the author's answer, from reactive to proactive, from alert-driven to insight-driven
-- And it lists the eleven corrections in the author's order, the SLA first: the struck mistake (none for a method), the author's line word for word, and a link to its section of the Book
-- And a correction whose struck line the author has not accepted shows the author's line only
+- And it lists the eleven lines in the author's order, the SLA first: the author's line word for word, and above it the struck mistake only on a row whose `accepted` is true
+- And a row with a `section` shows a link that opens that section of the Book; a row without one shows the line with no link
 - And the page has nothing to type and no test; it prints on paper with every link written out, and "Send to my team" copies its address
-- And no text on it is written by AI, apart from the struck lines the author accepted
+- And no text on it is written by AI: a struck line, which Claude drafted, never shows before the author accepts it
+- And the data check prints every row without a section; three have none today: "Is it up? Is it fast? Is it safe?", "You walk from where you stand" and "Performance & Capacity" (the yin and yang). They are on the author-action list of [OPEN-QUESTIONS.md](../../OPEN-QUESTIONS.md) as "name the Book section for these three lines". No section is invented for them
 
 Test scenarios:
-- T-SITE-014a (anywhere, page test with the corrections file): `/leaders` shows the answer, then eleven rows in the author's order; each row's link opens a section of the Book that exists.
-- T-SITE-014b (anywhere, page test): a fixture correction marked not accepted shows no struck line; a printed copy of the page, in the browser's print preview, shows every link's address.
+- T-SITE-014a (anywhere, page test with `leaders.json`): `/leaders` shows the answer, then eleven rows in the author's order; each linked row opens a section of the Book that exists; a row without a section has no link and is listed by the check.
+- T-SITE-014b (anywhere, page test): a fixture row with `accepted` false shows no struck line, and the same row with `accepted` true shows it; a printed copy of the page, in the browser's print preview, shows every link's address.
 
 ### R-SITE-015 One file lists every page, and a check keeps it true
 
@@ -311,13 +321,13 @@ Source: SCOPE-9; the author, 2026-12-01 (project chat message cmsg_01X3UxyLa4XBD
 
 Milestone: M6.
 
-- Given a score, a health check or a kept tool that grades an estate, on screen
+- Given a score, a health check or a kept tool that shows a score, a band or a verdict on numbers the visitor entered or dropped (the operations score, the cluster KPI, the maturity check and the failover capacity, whose verdict says protected or not), on screen
 - When it is shown, downloaded as a workbook, a CSV or a PDF, or returned by the MCP tool `health_check`
 - Then it holds the line "Isvara's reading of the guide. It is no official Broadcom or VMware assessment.", from the one source `website/site-logic/common/notOfficial.ts`
 - And no page, structured data or answer calls the guide Broadcom's
 
 Test scenarios:
-- T-SITE-018a (anywhere, page test and unit test of the MCP answer, to write): the health check's page, its three downloads and the MCP answer hold the line word for word; a search of the built pages, the downloads and the MCP answer for "reading of the guide, not an official" finds none, and a search of the built pages for "the Broadcom guide" finds none.
+- T-SITE-018a (anywhere, page test and unit test of the MCP answer, to write): the health check's page, its three downloads and the MCP answer hold the line word for word; the page, the Markdown and the print report of the failover capacity hold it too; a search of the built pages, the downloads and the MCP answer for "reading of the guide, not an official" finds none, and a search of the built pages for "the Broadcom guide" finds none.
 
 ### R-SITE-019 An unknown address shows a page that leads home
 
@@ -380,3 +390,21 @@ Test scenarios:
 - T-SITE-021b (anywhere, page test at 1,440 by 900 and at 375 by 667 pixels): the home page shows two cards of equal size in the order PCM, Your own vCenter, each with its name, its sentence, "Runs in your private cloud" and its two links; at 1,440 by 900 both cards are at least half inside the window; at 375 pixels they stack with no sideways scroll.
 - T-SITE-021c (anywhere, automated by a search of the built pages): the two names are written exactly as above on every page that names them; no page names either application with the words "demo" (outside the hosted copy's link text), "tool", "calculator", "installer", "download" or "zip" in a sentence about the application itself; the Tools index and the Downloads page hold neither application.
 - T-SITE-021d (anywhere, manual, by a fresh reader, to write, would fail if the Why were not met): five people who have never seen isvara.io open the home page for 10 seconds and are asked how many applications it offers, what each does and where it runs; at least four of five answer "two", name PCM and Your own vCenter, and say "in my own private cloud" or the like.
+
+### R-SITE-022 Ask has no floating button
+
+Why: the header already holds Ask on every page (R-SITE-001), so a second Ask button that follows the reader down the page repeats it and covers the content under it, such as a card on the tutorial contents page at 1,280 pixels.
+
+Source: the author, 2026-12-04, in the project chat: "Why do we need that floating  “Ask E2” small widget? The ask agent E2 feature is already accessible from the top menu. Why does it have to be floating on every single page?"; GOAL-4 (a site that is easy to navigate); R-ASK-005.
+
+Milestone: M4.
+
+- Given any page of the site, at any width
+- When the visitor scrolls or leaves the top of the page
+- Then no Ask button stays fixed on the screen, and nothing floats over the content
+- And Ask stays reachable as R-ASK-005 sets: the header entry (R-SITE-001), ⌘I, select-to-ask, and the Ask action in the right column of a page of the Book
+- And on the compact menu of a phone (R-SITE-008) the Ask entry stays
+
+Test scenarios:
+- T-SITE-022a (anywhere, page test in Chromium at 1,280 by 800 and 375 by 667 pixels): on `/`, `/learn`, a page of the Book and the tutorial contents page, after scrolling to the bottom, no visible element with the text "Ask" has `position: fixed`, and the header is the one place that holds Ask; the header's Ask link opens `/ask`; ⌘I opens `/ask`.
+- T-SITE-022b (anywhere, page test at 1,280 by 800 pixels): on the tutorial contents page no element sits over a card: every card's text is the top element at its centre point.

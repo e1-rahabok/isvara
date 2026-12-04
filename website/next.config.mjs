@@ -20,8 +20,10 @@ const nextConfig = {
   outputFileTracingIncludes: {
     // These functions read the book Markdown from book/** at runtime.
     '/api/search': ['./book/**/*'],
+    // The daily question is drawn per request from Agent E2's export (R-PRACTICE-006), so the function carries the book folder, which holds the export.
+    '/practice/daily': ['./book/**/*'],
     '/api/download/capacity-planning-stage': ['./book/notes/*.xlsx'],
-    '/api/[transport]': ['./book/**/*'], // the MCP server (ask_isvara + book resources)
+    '/api/[transport]': ['./book/**/*', '../spec/site-map.md'], // the MCP server (ask_isvara, book resources, the site map tool)
   },
   // The Signal redesign was previewed under /prototype before it became the site. Links shared
   // from that preview land on the same screen at its real URL.
@@ -43,6 +45,10 @@ const nextConfig = {
       // The health check was at /estate (R-REPO-010). A browser keeps the #live= fragment of an
       // MCP link across the redirect, so links that health_check handed out still open their report.
       { source: '/estate', destination: '/health-check', permanent: true },
+      // The tools that left (R-TOOL-001): each old address leads to the tools page.
+      ...['ops-score', 'cost-calculator', 'sla-builder', 'cluster-kpi', 'maturity'].map((slug) => ({ source: `/tools/${slug}`, destination: '/tools', permanent: true })),
+      { source: '/assess', destination: '/tools', permanent: true },
+      { source: '/result', destination: '/tools', permanent: true },
     ];
   },
   async headers() {

@@ -51,6 +51,13 @@ with the refreshed `website/book`; merging it redeploys the site. The figures ar
 `website/scripts/upload-media-to-blob.mjs`. The action needs the secret `BLOB_READ_WRITE_TOKEN`
 (the second for the downloads archives only), and optionally the variable `NEXT_PUBLIC_BOOK_MEDIA_BASE`.
 
+To prove the whole chain on a changed Word book without waiting for Monday, run **`npm run prove:edition-flow`** from `website/`,
+with agent-e2 and private-cloud-workspace cloned beside this repository. It needs Python 3.13, the `pandoc` command (the script builds the Word files with it), and agent-e2's Python packages: install them with `pip install -r ../../agent-e2/requirements.txt`, which pins `pypandoc-binary==1.17` (the Word-to-Markdown converter of agent-e2, with its own Pandoc inside), `pyyaml==6.0.4`, `requests==2.34.2` and `python-docx==1.2.0`. It works in a scratch copy and changes nothing here.
+It fetches the Word files from a folder, converts them with agent-e2's tools, takes the export, re-indexes, checks and prints
+the refresh report. With no arguments it builds the Word files from the Book's text and changes one sentence of the CPU
+chapter. With **`-- --before <folder> --after <folder>`** it reads two folders of the five real Word files, the edition
+before and the edition after, and then every check is strict.
+
 ## Testing Ask
 
 Ask sends each question to Agent E2 as a job, after the guard. The guard, the two batteries of questions and the tests that run in every pull request are explained in [`website/tests/README.md`](website/tests/README.md). Without an Agent E2 of its own, a developer runs the tests against the stub, `npm run test:ask` and `npm run test:ask-page` from `website/`.

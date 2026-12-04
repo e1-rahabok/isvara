@@ -14,6 +14,7 @@ const pages = {
   '/next': '<h1>next</h1>',
   '/policy': '<h1>policy</h1><script>window.pwned=1</script>',
   '/style': '<h1>style</h1><svg><style>.a{fill:red}</style></svg>',
+  '/lost-script': '<h1>lost</h1><script src="/gone.js"></script>',
   '/noisy': '<h1>noisy</h1><script>console.error("planted error")</script>',
 }
 const server = createServer((req, res) => {
@@ -35,6 +36,7 @@ try {
     { id: 'no-address', run: async (j) => { await j.step('open', () => j.open('/')); await j.step('follow a link with no address', () => j.follow(j.page.locator('#nowhere'))) } },
     { id: 'policy-violation', run: async (j) => { await j.step('open the page with an unallowed script', () => j.open('/policy')) } },
     { id: 'style-violation', run: async (j) => { await j.step('open the page with an unhashed style', () => j.open('/style')) } },
+    { id: 'lost-script', run: async (j) => { await j.step('open the page that names a missing script', () => j.open('/lost-script')) } },
     { id: 'console-error', run: async (j) => { await j.step('open the noisy page', () => j.open('/noisy')) } },
   ]
   const { results } = await runJourneys({ base, journeys, widths: [1000], outDir: out, browser })
@@ -47,6 +49,8 @@ try {
   expect(n && !n.ok && /goes nowhere/.test(n.reason), `010b: a link with no address does not fail: ${n && describe(n)}`)
   const c = by['console-error']
   expect(c && !c.ok && c.page === '/noisy' && /planted error/.test(c.reason), `010c: a planted console error does not fail the run and name the page: ${c && describe(c)}`)
+  const ls = by['lost-script']
+  expect(ls && !ls.ok && ls.page === '/gone.js' && /404/.test(ls.reason), `010d: a page that names a missing script file does not fail the run: ${ls && describe(ls)}`)
   const v = by['policy-violation']
   expect(v && !v.ok && v.page === '/policy' && /script policy violation: script-src-elem/.test(v.reason), `009b: a script the policy does not allow does not fail the run: ${v && describe(v)}`)
   const st = by['style-violation']

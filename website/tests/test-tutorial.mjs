@@ -1,5 +1,6 @@
 // Tests T-CONTENT-022a: the check of the site's copy of the tutorial against its pin, with planted breaks, and the
 // rule for the links of a chapter. No framework. Exit 1 on any failure. Run: npm run test:tutorial
+import { missingChapters, SPECIFY, LOOP } from '../site-logic/tutorial/method.mjs';
 import { checkPin, checkTutorial, resolveHref, resolveImage, chapterSlug, orderChapters } from '../site-logic/tutorial/tutorial.mjs';
 
 let failed = 0;
@@ -52,5 +53,15 @@ check('a folder the site lacks leads to the workspace tree', resolveHref('../too
 check('an outside link is kept', resolveHref('https://example.org/x', from, ctx) === 'https://example.org/x');
 check('an anchor is kept', resolveHref('#top', from, ctx) === '#top');
 check('an image is served by the site', resolveImage('../images/tutorial-steps.svg', from) === '/tutorial/images/tutorial-steps.svg');
+
+
+// T-CONTENT-022e: every step of the contents page's drawing opens a chapter that exists.
+{
+  const slugs = ['start-here', '01-why-small-chats-fail', '02-the-method', '03-map', '04-goals-and-scope', '05-the-interview', '06-constraints-assumptions-risks-dependencies', '07-requirements-and-acceptance', '08-design', '10-test-plan-and-traceability', '11-checks', '12-slices-and-sessions', '13-working-with-the-agent', '17-your-first-project', '18-signs-of-failure'];
+  check('the steps of the contents page all open a chapter: passes', missingChapters(slugs).length === 0);
+  const lacking = missingChapters(slugs.filter((s) => s !== '08-design'));
+  check('a step whose chapter is missing: fails and names it', lacking.length === 1 && lacking[0] === '08-design');
+  check('the drawing has seven steps to write the specification and seven for each piece of work', SPECIFY.length === 7 && LOOP.length === 7);
+}
 
 process.exit(failed ? 1 : 0);

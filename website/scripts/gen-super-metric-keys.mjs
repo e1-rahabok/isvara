@@ -19,8 +19,14 @@ export function metricKeys(exp) {
       }
     }
   }
+  const titles = {}
+  for (const r of exp.records) {
+    const id = field(r, 'id')
+    if ([...found.values()].some((ids) => ids.has(id))) titles[id] = field(r, 'title')
+  }
   return {
     commit: field(exp.manifest, 'commit'),
+    titles,
     keys: [...found].sort(([a], [b]) => a.localeCompare(b)).map(([key, ids]) => ({ key, files: [...ids].sort() })),
   }
 }

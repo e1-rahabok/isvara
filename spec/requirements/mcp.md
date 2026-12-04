@@ -18,10 +18,10 @@ One list of what the server offers. The smoke test of R-MCP-012 and the page of 
 | `read_section` | tool | none | R-MCP-004 |
 | `list_courses`, `read_course`, `site_map` | tools | none | R-MCP-005 |
 | `lookup_term`, `read_knowledge` | tools | none | R-MCP-006 |
-| `ask_isvara`, `get_answer` | tools | `ask_isvara` only | R-MCP-007 |
+| `ask_isvara`, `get_answer` | tools | `ask_isvara` only | R-MCP-007; built with R-MCP-008's limits in one build after the first build of this file's other requirements has merged, and until then the list marks `get_answer` pending |
 | `health_check` | tool | none | kept as it is (R-MCP-012) |
 | `fleet_view` | tool | none | kept as it is; while the Fleet Console is hidden (R-TOOL-007) a call answers that it is removed and names `ask_isvara` (R-SITE-006) |
-| `ops_score` | tool | none | kept as it is until M6 removes it (R-TOOL-001); after that a call answers that it is removed and names `ask_isvara` (R-SITE-006) |
+| `ops_score` | tool | none | kept as it is in release 1.0; it goes after release 1.0 with the health check's use of the score modules (R-TOOL-001, R-TOOL-006), and after that a call answers that it is removed and names `ask_isvara` (R-SITE-006) |
 | `isvara://index` | resource | none | R-MCP-004: the Book's sections, without the chapters R-CONTENT-002 leaves out |
 | `isvara://thresholds` | resource | none | kept as it is |
 | `isvara://edition` | resource | none | R-MCP-005 |
@@ -78,7 +78,7 @@ Test scenarios:
 
 Why: an agent that wants one fact would otherwise download a Part or ask the model, so a reader's agent needs the same search the reader has, and its answer must cite the Book so the agent's own answer can be checked.
 
-Source: SCOPE-9; the author, 2026-12-01 ([round 7](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/author-input/interview-round-7.md#the-richer-mcp-server): "redesign the MCP so that it is richer and providing greater functionality"); R-CONTENT-013 (the search over the Book, figures, glossary, misreadings and metric names); R-CONTENT-017 (the export feeds search and numbers only); R-CONTENT-024 (every citation opens the Book where it can); the author, 2026-11-29 ("Can it return image, not just text?").
+Source: SCOPE-9; the author, 2026-12-01 ([round 7](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/author-input/interview-round-7.md#the-richer-mcp-server): "redesign the MCP so that it is richer and providing greater functionality"); R-CONTENT-013 (the search over the Book, figures, glossary, misreadings and metric names); R-CONTENT-017 (the export feeds search, numbers and the quiz's questions only); R-CONTENT-024 (every citation opens the Book where it can); the author, 2026-11-29 ("Can it return image, not just text?").
 
 - Given the search index of R-CONTENT-013, built with the site
 - When an agent calls `search_book` with `query`, and optionally `kind` (section, note, figure, term, misreading, metric) and `regex` (default off)
@@ -131,7 +131,7 @@ Test scenarios:
 
 Why: the glossary, the misreadings, the metric names and the catalog's limits are what Agent E2 knows best, and an agent that reads them directly gets the same words and numbers a visitor's Ask answer rests on.
 
-Source: the author, 2026-12-01 ([round 7](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/author-input/interview-round-7.md#the-richer-mcp-server): "redesign the MCP so that it is richer and providing greater functionality"); R-CONTENT-017 (the export feeds search and numbers); R-CONTENT-024 (the knowledge file at `/knowledge/<id>`, with its note); R-EXPORT-002 (isvara.io reads only what the schema names); DESIGN-2 (isvara.io holds no knowledge of its own).
+Source: the author, 2026-12-01 ([round 7](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/author-input/interview-round-7.md#the-richer-mcp-server): "redesign the MCP so that it is richer and providing greater functionality"); R-CONTENT-017 (the export feeds search, numbers and the quiz's questions); R-CONTENT-024 (the knowledge file at `/knowledge/<id>`, with its note); R-EXPORT-002 (isvara.io reads only what the schema names); DESIGN-2 (isvara.io holds no knowledge of its own).
 
 - Given Agent E2's export at the pinned commit
 - When an agent calls `lookup_term` with a word, or `read_knowledge` with a knowledge file ID
@@ -171,6 +171,7 @@ Test scenarios:
 - T-MCP-007e (anywhere, automated by a unit test with a stub job that stays running, to write): `ask_isvara` returns a handle after 55 seconds; `get_answer` called twice within 10 seconds reads the stub once.
 - T-MCP-007h (anywhere, automated by a unit test with a network guard and a stub Agent E2, to write): a call to `ask_isvara` makes no outbound request but the one to the stub, and the route holds no reference to `searchTechDocs` or `TINYFISH_API_KEY`.
 - T-MCP-007g (anywhere, automated by a unit test, to write): a question of 5,000 characters and one of 2 letters get the fixed reply and the stub records no call; `get_answer` with a handle asked by another address answers that the handle is unknown.
+- T-MCP-007h (anywhere, automated by the smoke test, to write): while the list marks `get_answer` pending, the server's `tools/list` holds no `get_answer`, and `ask_isvara` stays as it is; when the pending mark goes, `get_answer` appears and the limits of R-MCP-008 answer.
 - T-MCP-007f (anywhere, automated by `npm run eval:injection`, extended with a mode that sends each case through the MCP tool, to write): 0 violations, and the one-off formatting requests are answered as asked.
 
 ### R-MCP-008 Read tools cost no model and are limited per address
@@ -210,20 +211,20 @@ Test scenarios:
 
 ### R-MCP-010 What stays out
 
-Why: the exam and the quiz measure a reader and lose their meaning when an agent holds the answers, the admin digest holds what visitors asked, and a page that is not yet public must not be advertised.
+Why: the quiz measures a reader and loses its meaning when an agent holds the answers, the admin digest holds what visitors asked, and a page that is not yet public must not be advertised.
 
-Source: R-EXAM-007 (the exam is kept in isvara.io); R-EXAM-005 (the answer is shown after the reader answers); R-PROTECT-007 (admin pages); R-WRITE-004; R-TOOL-007 (the Fleet Console is hidden); CONSTRAINT-10; SCOPE-9.
+Source: R-PRACTICE-010 (the answer is shown after the reader answers); R-PROTECT-007 (admin pages); R-WRITE-004; R-TOOL-007 (the Fleet Console is hidden); CONSTRAINT-10; SCOPE-9.
 
 - Given the MCP server
 - When its tools, resources and prompts are listed
-- Then none holds an exam question or answer, a quiz key, a daily question's answer, a score board, a percentile, the question log, a vote, the usage counts or any other part of the admin digest
+- Then none holds a quiz question or answer, a quiz key, a daily question's answer, a score board, a percentile, the question log, a vote, the usage counts or any other part of the admin digest
 - And none offers a write: no feedback, no message to the author, no submission of a correction
 - And no tool returns the site's code, its settings or its deployment details
 - And the tools of the Tools page keep out until a requirement names them: the capacity planner, the failover calculator and the super metric builder read their numbers from the catalog (R-TOOL-002 to R-TOOL-005), and a tool is offered only when the page's own module serves it and its answer names the catalog row
 
 Test scenarios:
-- T-MCP-010a (anywhere, automated by a smoke test, to write): the lists of tools, resources and prompts hold no name from a fixed list (exam, quiz, answer, score, admin, feedback, usage); a call to `search_book` for the text of an exam question of the fixture returns no exam data.
-- T-MCP-010b (anywhere, automated by the build, to write): no file of the MCP route imports the exam data file, the question log's reader or the admin digest's module.
+- T-MCP-010a (anywhere, automated by a smoke test, to write): the lists of tools, resources and prompts hold no name that contains quiz, admin, feedback or usage, and the only names that contain answer or score are the ones of the table above (`ask_isvara`'s sibling `get_answer`, `ops_score`, `score_my_estate`, `answer_with_citations`), so a fixture tool named `quiz_answer`, `get_score_board` or `quiz_key` fails and the table's own names pass; a call to `search_book` for the text of a quiz question of the fixture returns no quiz data.
+- T-MCP-010b (anywhere, automated by the build, to write): no file of the MCP route imports the quiz data file, the question log's reader or the admin digest's module.
 
 ### R-MCP-011 Each tool describes itself, and two prompts package the workflows
 

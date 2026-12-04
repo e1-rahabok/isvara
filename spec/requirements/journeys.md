@@ -119,11 +119,11 @@ Source: the workspace's brief, section Users; answer to Q-ISVARA-4; CONSTRAINT-1
 Milestone: M7.
 
 - Given the home page of the rebuilt site
-- When a visitor clicks the quote of the week, then "For leaders" on the quote's page, then "Send to my team"
+- When a visitor clicks the quote of the week, then "CIO brief" on the quote's page, then "Send to my team"
 - Then they reach `/leaders` in three clicks, with no box to type into on the way, and the copied address opens the same page
 
 Test scenarios:
-- T-JOURNEY-009a (anywhere, journey test, to write): from `/`, the quote, its week page, then For leaders; the walk takes three clicks, no input is filled, and the copied address opens `/leaders`.
+- T-JOURNEY-009a (anywhere, journey test, to write): from `/`, the quote, its week page, then CIO brief; the walk takes three clicks, no input is filled, and the copied address opens `/leaders`.
 
 
 ### R-JOURNEY-010 Every pull request's preview is walked by the journey tests

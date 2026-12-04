@@ -1,5 +1,6 @@
 {
   "cadence": {
+    "live": "5 seconds",
     "daily": "5 minutes",
     "weekly": "1 hour",
     "monthly": "1 day"

@@ -1,8 +1,5 @@
 import { createMcpHandler } from 'mcp-handler';
-import { ResourceTemplate } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { z } from 'zod';
-import fs from 'node:fs';
-import path from 'node:path';
 import zlib from 'node:zlib';
 import booksManifest from '@/book/books.json';
 import { chapterList } from '@/site-logic/book-reading/chapterIndex';
@@ -17,6 +14,10 @@ import { after } from 'next/server';
 import { recordUse } from '@/site-logic/telemetry/usageLog';
 import { NOT_OFFICIAL } from '@/site-logic/common/notOfficial';
 import { ownOrigin } from '@/site-logic/common/deployment.mjs';
+import { registerPrompts } from '@/site-logic/mcp/registerPrompts';
+import { registerReadTools } from '@/site-logic/mcp/registerReadTools';
+import { registerLearnTools } from '@/site-logic/mcp/registerLearnTools';
+import { registerTermTools } from '@/site-logic/mcp/registerTermTools';
 
 // Isvara's Model Context Protocol server. It exposes the site's grounded advisor and its pure
 // instruments to any MCP client (claude.ai connectors, Claude Desktop, Claude Code, other agents),
@@ -38,19 +39,6 @@ import { ownOrigin } from '@/site-logic/common/deployment.mjs';
 
 export const runtime = 'nodejs';
 export const maxDuration = 300;
-
-type Book = { id: string; title: string; altitude: string; byline: string; file: string; words: number };
-const BOOKS = booksManifest as Book[];
-
-function readBook(id: string): string | null {
-  const b = BOOKS.find((x) => x.id === id);
-  if (!b) return null;
-  try {
-    return fs.readFileSync(path.join(process.cwd(), b.file), 'utf-8');
-  } catch {
-    return null;
-  }
-}
 
 // Links the tools hand out open on this deployment, so a link from the parallel site opens the
 // parallel site (R-DEPLOY-003).
@@ -112,15 +100,10 @@ const handler = createMcpHandler(
       {
         title: 'Ask Agent E2',
         description:
-          'Ask Agent E2, the operations advisor behind isvara.io, a question about running a VMware Cloud Foundation / vSphere ' +
-          'private cloud. Answers come from its knowledge base and list their sources as links to the knowledge files at ' +
-          'https://isvara.io/knowledge/. Use for concepts, SLIs and thresholds, the operations score, SLAs, dashboards, ' +
-          'capacity, cost, and any vSphere metric. A question on design, installation or upgrades gets a pointer to Broadcom\'s ' +
-          'documentation, not steps. An answer can take minutes. ' +
-          // An agent asked this tool how to score VMs and took "the worst value in the window" from the guide's
-          // daily triage list; the scoring method lives in the thresholds resource, stated once, with chapters.
-          'To score VMs against the indicators (which value, which period), follow the method in the isvara://thresholds ' +
-          'resource (the 99th percentile of 5-minute averages over a month) and use health_check, rather than asking here.',
+          'Ask Agent E2, the assistant that answers questions on isvara.io, a question about running a VMware Cloud Foundation / vSphere ' +
+          'private cloud. Returns an answer with its sources as links to knowledge files. Use it for concepts, indicators, SLAs, ' +
+          'dashboards, capacity and cost. A question on design, installation or upgrades gets a pointer to Broadcom\'s documentation. ' +
+          'An answer can take minutes. To score VMs, do not ask here: follow isvara://thresholds and call health_check.',
         inputSchema: {
           question: z.string().min(1).describe('The operations question to answer.'),
           chapter: z
@@ -128,12 +111,14 @@ const handler = createMcpHandler(
             .optional()
             .describe('Optional reading-context hint (a book/section title) to prefer sections from.'),
         },
+        outputSchema: { answer: z.string().describe('The answer, with its sources as links.') },
       },
       async ({ question, chapter }) => {
         counted('ask_isvara');
         // The same guard and the same Agent E2 as the Ask page (R-ASK-006, R-ASK-013).
         const text = await askForTool({ question, chapter }, { ...askDeps, origin: ownOrigin() });
-        return { content: [{ type: 'text', text: text || 'No answer was produced. Please rephrase the question.' }] };
+        const answer = text || 'No answer was produced. Please rephrase the question.';
+        return { content: [{ type: 'text', text: answer }], structuredContent: { answer } };
       },
     );
 
@@ -156,6 +141,7 @@ const handler = createMcpHandler(
           // since the curve only clamps at the top end.
           value: z.number().min(0).describe('The measured value, in the metric’s unit; never negative.'),
         },
+        outputSchema: { score: z.number(), band: z.string(), threshold: z.number(), unit: z.string(), breached: z.boolean() },
       },
       async ({ metric, value }) => {
         counted('ops_score');
@@ -164,7 +150,7 @@ const handler = createMcpHandler(
           `${r.note}\n` +
           `Score: ${r.score}/100 (${r.band} band). Threshold: ${r.threshold}${r.unit}. Breached: ${r.breach ? 'yes' : 'no'}.\n` +
           `${NOT_OFFICIAL} Say so when you pass the score on.`;
-        return { content: [{ type: 'text', text }] };
+        return { content: [{ type: 'text', text }], structuredContent: { score: r.score, band: String(r.band), threshold: Number(r.threshold), unit: String(r.unit), breached: Boolean(r.breach) } };
       },
     );
 
@@ -203,6 +189,7 @@ const handler = createMcpHandler(
           period: z.string().max(80).optional().describe('What the readings cover, e.g. "last 30 days".'),
           source: z.string().max(80).optional().describe('Where the counters came from. Defaults to "VCF Operations".'),
         },
+        outputSchema: { report: z.string().describe('The result as text.'), link: z.string().nullable().describe('The link that opens the full report, or null.') },
       },
       async ({ vms, period, source }) => {
         counted('health_check');
@@ -243,7 +230,8 @@ const handler = createMcpHandler(
           'Isvara stores nothing: the link carries this summary in its fragment, which the browser never sends to the server.',
           `${NOT_OFFICIAL} Say so when you pass these scores on.`,
         ];
-        return { content: [{ type: 'text', text: lines.join('\n') }] };
+        const report = lines.join('\n');
+        return { content: [{ type: 'text', text: report }], structuredContent: { report, link: report.match(/https?:\/\/\S+#(?:live|fleet)=\S+/)?.[0] ?? null } };
       },
     );
 
@@ -273,7 +261,7 @@ const handler = createMcpHandler(
             name: z.string().min(1).max(200), ...where,
             ha_enabled: z.boolean().optional(), admission_control: z.boolean().optional(), failover_level: z.number().min(0).optional(),
             drs_enabled: z.boolean().optional(), drs_behaviour: z.string().max(40).optional().describe('e.g. fullyAutomated, partiallyAutomated, manual.'),
-          })).max(FLEET_LIMITS.clusters).optional(),
+          })).max(FLEET_LIMITS.clusters).optional().describe('The clusters, with their HA and DRS settings where known.'),
           hosts: z.array(z.object({
             name: z.string().min(1).max(200), ...where, cluster: z.string().max(200).optional(),
             cpu_model: z.string().max(200).optional(), cpu_mhz: z.number().min(0).optional(), sockets: z.number().min(0).optional(),
@@ -281,7 +269,7 @@ const handler = createMcpHandler(
             memory_gb: z.number().min(0).optional(), cpu_usage_pct: z.number().min(0).optional(), memory_usage_pct: z.number().min(0).optional(),
             esxi_version: z.string().max(40).optional().describe('e.g. 8.0.3'), esxi_build: z.string().max(40).optional(),
             vendor: z.string().max(200).optional(), model: z.string().max(200).optional(), maintenance: z.boolean().optional(),
-          })).max(FLEET_LIMITS.hosts).optional(),
+          })).max(FLEET_LIMITS.hosts).optional().describe('The ESXi hosts, with their cluster, cores, memory and version where known.'),
           vms: z.array(z.object({
             name: z.string().min(1).max(200), ...where, cluster: z.string().max(200).optional(), host: z.string().max(200).optional(),
             powered_on: z.boolean().optional(), template: z.boolean().optional(), vcpus: z.number().min(0).optional(),
@@ -294,10 +282,11 @@ const handler = createMcpHandler(
             name: z.string().min(1).max(200), ...where, cluster: z.string().max(200).optional(), type: z.string().max(40).optional(),
             capacity_gb: z.number().min(0).optional(), free_gb: z.number().min(0).optional(), provisioned_gb: z.number().min(0).optional(),
             hosts: z.array(z.string().max(200)).max(200).optional(),
-          })).max(FLEET_LIMITS.datastores).optional(),
+          })).max(FLEET_LIMITS.datastores).optional().describe('The datastores, with their capacity and free space where known.'),
           period: z.string().max(80).optional().describe('What the counters cover, e.g. "last 30 days".'),
           source: z.string().max(80).optional().describe('Where the data came from. Defaults to "VCF Operations".'),
         },
+        outputSchema: { report: z.string().describe('The result as text.'), link: z.string().nullable().describe('The link that opens the full report, or null.') },
       },
       async (args) => {
         counted('fleet_view');
@@ -325,7 +314,8 @@ const handler = createMcpHandler(
           'Isvara stores nothing: the link carries the data in its fragment, which the browser never sends to the server.',
           `${NOT_OFFICIAL} Say so when you pass these scores on.`,
         ];
-        return { content: [{ type: 'text', text: lines.join('\n') }] };
+        const report = lines.join('\n');
+        return { content: [{ type: 'text', text: report }], structuredContent: { report, link: report.match(/https?:\/\/\S+#(?:live|fleet)=\S+/)?.[0] ?? null } };
       },
     );
 
@@ -335,7 +325,7 @@ const handler = createMcpHandler(
       'isvara://index',
       {
         title: 'Isvara chapter index',
-        description: 'Every cite-able chapter of the Book (the Executive Summary and Parts 1 to 4), each with its /read deep-link.',
+        description: 'Every cite-able chapter of the Book (the Executive Summary and Parts 1 to 4), each with its section ID and a link to the section.',
         mimeType: 'text/plain',
       },
       async (uri) => ({ contents: [{ uri: uri.href, text: chapterList() }] }),
@@ -355,32 +345,11 @@ const handler = createMcpHandler(
       }),
     );
 
-    // ---- Resource: the source Markdown of a book, by id ------------------------------------------
-    server.registerResource(
-      'book',
-      new ResourceTemplate('isvara://book/{id}', {
-        list: async () => ({
-          resources: BOOKS.map((b) => ({
-            uri: `isvara://book/${b.id}`,
-            name: `${b.title} (${b.altitude})`,
-            description: `${b.byline}. ~${b.words.toLocaleString('en-GB')} words.`,
-            mimeType: 'text/markdown',
-          })),
-        }),
-      }),
-      {
-        title: 'Book source (Markdown)',
-        description: 'The full Markdown of one book. Ids: ' + BOOKS.map((b) => b.id).join(', ') + '.',
-        mimeType: 'text/markdown',
-      },
-      async (uri, { id }) => {
-        const md = readBook(String(id));
-        if (md == null) {
-          return { contents: [{ uri: uri.href, text: `Unknown book id "${String(id)}". Valid ids: ${BOOKS.map((b) => b.id).join(', ')}.` }] };
-        }
-        return { contents: [{ uri: uri.href, mimeType: 'text/markdown', text: md }] };
-      },
-    );
+    // ---- The read tools and the outline of a Part (R-MCP-002 to R-MCP-004) ----------------------
+    registerReadTools(server);
+    registerLearnTools(server);
+    registerTermTools(server);
+    registerPrompts(server);
   },
   {
     serverInfo: { name: 'isvara', version: '1.0.0' },

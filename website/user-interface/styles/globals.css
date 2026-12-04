@@ -293,3 +293,6 @@ input[type=number]::-webkit-outer-spin-button,input[type=number]::-webkit-inner-
 .note-text .katex-display{display:block;overflow-x:auto;max-width:100%;padding:4px 0}
 .note-text span.katex:has(math[display="block"]){display:block;overflow-x:auto;max-width:100%;padding:4px 0}
 .note-text span.katex{display:inline-block;max-width:100%;overflow-x:auto;vertical-align:middle}
+/* A page built for the desktop shows its invitation instead below 768 pixels (R-SITE-008). */
+.desktop-invite{display:none}
+@media (max-width:767px){.desktop-invite{display:block}.desktop-only{display:none}}

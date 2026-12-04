@@ -7,6 +7,7 @@
 // The metric keys come from Agent E2's files; any other key can be typed, and the product metric reference lists them all.
 
 import keyFile from './super-metric-keys.json';
+const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
 export type Obj = { key: string; plural: string };
 export const OBJECTS: Obj[] = [
@@ -26,11 +27,11 @@ export type Pattern = {
 export const PATTERNS: Pattern[] = [
   {
     id: 'worst', name: 'Worst in the population', fn: 'max', dim: 'depth', needsWhere: false,
-    reads: (m, p) => `The single worst (highest) ${m} among all ${p} in the population. This is the depth of the problem: the worst VM, which Agent E2's KPI scores as the depth of a cluster.`,
+    reads: (m, p) => `The single worst (highest) ${m} among all ${p} in the population. This is the depth of the problem: the worst VM, which the cluster KPI scores as its depth.`,
   },
   {
     id: 'average', name: 'Average across the population', fn: 'avg', dim: 'breadth', needsWhere: false,
-    reads: (m, p) => `The average ${m} across all ${p}. Good for a total or a trend. For the breadth of a KPI the average reacts too late: Agent E2 reads the 90th percentile of the VMs instead.`,
+    reads: (m, p) => `The average ${m} across all ${p}. Good for a total or a trend. For the breadth of a KPI the average reacts too late: the 90th percentile of the VMs is read instead.`,
   },
   {
     id: 'sum', name: 'Sum across the population', fn: 'sum', dim: 'total', needsWhere: false,
@@ -102,3 +103,31 @@ export const METRIC_REFERENCE = TECHDOCS[3];
 
 export const TECHDOCS_NOTE =
   'VCF Operations 9.1 documentation, each page verified. A super metric can loop across children with avg / sum / max / min / count; it cannot iterate or look back in time, so it computes the present value only.';
+
+
+/** The knowledge files that name the selected key: each is a page of the site (R-TOOL-003). A key typed by hand has none. */
+export function metricCitations(metricSel: string): { label: string; href: string }[] {
+  const m = METRICS.find((x) => x.key === metricSel);
+  return (m?.files ?? []).map((f) => ({ label: (keyFile.titles as Record<string, string>)[f] ?? f, href: `/knowledge/${f}` }));
+}
+
+/** The result as Markdown, for a document or a ticket. */
+export function superMetricMarkdown(code: string, patternName: string, metricLabel: string, objectPlural: string, cites: { label: string; href: string }[]): string {
+  const L = [`# Super metric: ${patternName}`, '', `Metric: ${metricLabel}. Objects: ${objectPlural}.`, '', '```', code, '```', ''];
+  if (cites.length) L.push('Knowledge behind the metric key:', ...cites.map((c) => `- [${c.label}](https://isvara.io${c.href})`), '');
+  L.push('Paste it into a VCF Operations super metric: https://isvara.io/tools/super-metric');
+  return L.join('\n');
+}
+
+/** The result as a printable report: the same content as the Markdown. */
+export function superMetricPdf(code: string, patternName: string, metricLabel: string, objectPlural: string, cites: { label: string; href: string }[]) {
+  const H = [
+    `<h1>Super metric: ${esc(patternName)}</h1>`,
+    `<p>Metric: ${esc(metricLabel)}. Objects: ${esc(objectPlural)}.</p>`,
+    '<h2>The formula</h2>',
+    `<p><code>${esc(code)}</code></p>`,
+  ];
+  if (cites.length) H.push('<h2>Knowledge behind the metric key</h2>', `<ul>${cites.map((c) => `<li><a href="https://isvara.io${esc(c.href)}">${esc(c.label)}</a></li>`).join('')}</ul>`);
+  H.push('<h2>Build it in VCF Operations (official docs)</h2>', `<ul>${TECHDOCS.slice(0, 3).map((t) => `<li><a href="${esc(t.url)}">${esc(t.label)}</a></li>`).join('')}</ul>`);
+  return { title: 'Super Metric Builder', subtitle: `${patternName}, ${metricLabel}`, html: H.join('') };
+}

@@ -15,7 +15,7 @@ const text = async (p) => { const r = await fetch(base + p); return { status: r.
 const map = (await text('/sitemap.xml')).body
 const paths = [...map.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => new URL(m[1]).pathname)
 expect(paths.length > 20, `sitemap lists ${paths.length} pages`)
-const FORMS_OK = /^\/(ask|search|assess|result|2am|tools|health-check|quiz|exam|daily|your-own-vcenter)(\/|$)/
+const FORMS_OK = /^\/(ask|search|assess|result|2am|tools|health-check|quiz|daily|your-own-vcenter)(\/|$)/
 const pages = []
 for (let i = 0; i < paths.length; i += 8) await Promise.all(paths.slice(i, i + 8).map(async (p) => { const r = await text(p); pages.push({ p, ...r }) }))
 for (const { p, status, body } of pages) {

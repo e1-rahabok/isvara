@@ -45,7 +45,7 @@ Test scenarios:
 
 Why: the author's text is the Book; a rewrite would make it a different book.
 
-Source: Q-WS-142; the converter's cell-fidelity rules in [CLAUDE-PROJECT.md](../../CLAUDE-PROJECT.md), section Content.
+Source: Q-WS-142; the converter's cell-fidelity rules in [CLAUDE-ARCHITECTURE.md](../../CLAUDE-ARCHITECTURE.md), section Content.
 
 - Given a chapter of the Word book
 - When its page is built
@@ -123,10 +123,10 @@ Source: SCOPE-9 (each page shows "last changed" and "corrected on").
 - Given the page index, which keeps a hash of each page's text from one refresh to the next
 - When a page's text changes in a weekly refresh
 - Then the page shows that date as "last changed"
-- And when the refresh's What's New entry marks the change a correction, the page also shows "corrected on" with the date
+- And when `website/book/corrections.json` has an entry for the page (R-SITE-003), the page also shows "corrected on" with the date
 
 Test scenarios:
-- T-CONTENT-008a (anywhere, automated by a unit test of the page index, `npm run test:page-frame`): with a fixture refresh that changes one page, only that page's date moves; marked a correction, it shows both dates.
+- T-CONTENT-008a (anywhere, automated by a unit test of the page index, `npm run test:page-frame`): with a fixture refresh that changes one page, only that page's date moves; with an entry in `corrections.json`, it shows both dates.
 
 ### R-CONTENT-025 A technical note is a page of the Book, at the section it deepens
 
@@ -165,8 +165,10 @@ Source: SCOPE-9 (the three learning paths as navigation); the [knowledge model](
 - And a topic of a start opens at `/learn/<topic>`, and offers the topics of the other two paths that the course map lists with it
 - And every route opens the same pages of the Book at `/read/<book>/<page>`
 - And the site's frame shows no Level 100 to 400 label and no count of pages; the author's own words on a page stay as written
+- And the SP5 framework opens at `/learn/sp5-framework`: its steps in the order of the course map's `framework` list, each step with the Book's own text of its sections, as a course lesson shows it, and the way to open each section in the Book; it is read in its order and is not a course, so it has no lessons, no check yourself and no count
 
 Test scenarios:
+- T-CONTENT-009e (anywhere, page test): `/learn/sp5-framework` shows the seven steps of the real map's `framework` list in that order, the Executive Summary first; each section the list names holds the Book's text (at least one block of it) and a link to `/read/<book>/<page>` at its heading; the page holds no "lesson" heading and no "Level 100" to "Level 400"; `/learn` links to it.
 - T-CONTENT-009d (anywhere, automated by the check of the course map and of `website/scripts/refresh-report.mjs`): a fixture with two sections of one heading, a map entry without `under` fails and names both sections, and one with `under` resolves to the section under that list of parents; the real map's two "Imbalance" entries carry `under`, and the refresh report names the section each entry resolves to.
 - T-CONTENT-009a (anywhere, automated by a check of the course map, to write): every section a course or a point of the grid names exists in the chapter index, or, for a heading of level 5 or deeper, in the Book's Markdown (T-CONTENT-011e); a fixture point naming a missing section fails and names it; a fixture map with no `courses` array, one with a section lacking `heading`, and one that is not JSON each fail and name the file (`website/scripts/refresh-report.mjs` included).
 - T-CONTENT-009b (anywhere, page test): open `/learn`, then CPU; the first lesson of its course links to `/read/part-3/cpu#architecture`.
@@ -186,7 +188,7 @@ Source: DESIGN-3; the author, 2026-11-29; the four lenses of the [knowledge mode
 - And a course page is one page; its weight is bounded by R-PERF-001's limits on `/learn/cpu`, and the figures of every lesson after the first load as they come into view (`loading="lazy"`); a course that cannot meet the limits is split by lesson, each lesson at `/learn/<topic>/lessons/<n>`, an address no topic or point takes
 - And the course states its size as its number of lessons, check yourself counted: the CPU course says "six lessons"; a lesson that is only a gap still counts
 - And a lesson the Book does not cover says so and offers "Know this area? Write to us" (R-WRITE-003)
-- And until R-CONTENT-025 is built, a technical note shows as its title in text; the practice link of the last lesson shows once R-PRACTICE-001 is built; and the page `/learn/sp5-framework` is listed as planned, because the SP5 framework is read in its order and is not a course
+- And until R-CONTENT-025 is built, a technical note shows as its title in text; the practice link of the last lesson shows once R-PRACTICE-001 is built; and the SP5 framework is not a course: it is read in its order at `/learn/sp5-framework` (R-CONTENT-009)
 
 Test scenarios:
 - T-CONTENT-010a (anywhere, page test on a fixture course map): the CPU course says "six lessons" and shows its six lessons in that order, each with its line and its sections; the page test renders a fixture course map in which one lesson has no section, and that lesson shows the gap and the email button. The fixture view proves the gap and the button, so the real course is never edited to show them.
@@ -306,24 +308,52 @@ Source: Q-WS-142; DESIGN-37 (the conversion runs in Agent E2).
 - And a page a course names that no longer exists fails the check and is listed
 - And the refresh reads no Word file and converts nothing: it reads the public agent-e2 and workspace with no token, and needs the store's write token only for the downloads archives
 - And the figures reach the media store from the author's laptop (R-DEPLOY-005), not from the refresh
+- And the proof of this flow, `npm run prove:edition-flow`, in its default mode builds Word files from the Book's text, and the Book it takes back from them keeps every page and every heading of the Book it started from: the list of pages (`book-pages.json`) is the same, no address of the Book is lost, and the headings are the same in number at each level from 1 to 7
+- And that copy keeps each figure: where the Book's text holds an image, the Word file holds a small real PNG image in its place, so that the word counts of the chapters match those of the Book (counted without the attributes of table rows and cells, T-CONTENT-016f) and a chapter does not fall under the size at which the index splits it into pages (`THRESHOLD` of `website/scripts/gen-chapter-index.mjs`)
+- And a level-7 heading of the Book becomes a Word "Heading 7" in the copy, and comes back as a level-7 heading
+- And the proof never lowers `THRESHOLD` and never hides or lowers a warning of `check:book-map` to pass: it passes only when `check:book-map` prints 0 warnings
 
 Test scenarios:
 - T-CONTENT-016a (anywhere, automated by `npm run test:refresh-report`, a dry run of the refresh's report with a fixture book): one changed chapter is listed as changed; a course section whose heading the fixture removed fails and is named.
 - T-CONTENT-016b (anywhere, manual by QA after the merge, in agent-isv/isvara): the refresh run on demand opens a pull request, or reports nothing changed, and its log shows the export commit it took.
+- T-CONTENT-016c (anywhere, run by hand: `npm run prove:edition-flow` from `website/`, to write; would fail if the generated copy dropped a chapter): the page list the proof takes back from its generated Word files is the same as `website/book/book-pages.json`, page by page; a copy with one chapter under `THRESHOLD` that makes the index drop its split pages fails and names the missing pages.
+- T-CONTENT-016d (anywhere, run by hand: `npm run prove:edition-flow`, to write): `npm run check:book-map` run on the Book the proof takes back prints 0 warnings, and the proof fails and shows the count when it prints any (the 250 warnings and 5 broken links of the copy that dropped the pages performance, capacity, other-metrics and esxtop).
+- T-CONTENT-016e (anywhere, run by hand: `npm run prove:edition-flow`, to write): for each Part, the proof counts the headings of the Book and of the copy at each level from 1 to 7 and fails, naming the Part and the level, when the numbers differ; a copy that lost its level-7 headings fails at level 7.
+- T-CONTENT-016f (anywhere, run by hand: `npm run prove:edition-flow`, to write): the words of the chapter "Provider Objects" of Part 3 in the copy equal those of the Book (the 1,299 words that the stripped images took out included), in two counts, each shown on failure: the equality test counts as `website/scripts/gen-chapter-index.mjs` counts after the attributes of `tr`, `td` and `th` are removed from both texts, because the two converters write different cell markup that carries no text (67 words in this chapter: 21,630 in both after removal); the threshold test uses the raw count the index uses to split pages, and the copy must be at or above `THRESHOLD` whenever the Book is, so that both split alike (22,220 in the Book and 22,287 in the copy, both above 22,000); a copy that strips the images fails and shows both counts.
+- T-CONTENT-016g (anywhere, run by hand after release 1.0: `npm run prove:edition-flow -- --before <folder> --after <folder>` over the five real Word files of two editions, every check strict; the author, 2026-12-03: "Do after Release 1.0"): the chain passes on real files, and the report names exactly the pages that changed between the two editions. No release 1.0 gate reads this scenario.
 
-### R-CONTENT-017 Agent E2's export feeds search and numbers only
+### R-CONTENT-017 Agent E2's export feeds search, numbers and the quiz's questions only
 
-Why: the Book is the author's text, and Agent E2's knowledge reaches readers through Ask, search's terms and the tools' numbers.
+Why: the Book is the author's text, and Agent E2's knowledge reaches readers through Ask, search's terms, the tools' numbers and the quiz's questions (R-CONTENT-026).
 
-Source: Q-WS-142; DESIGN-3; contract C4.
+Source: Q-WS-142; DESIGN-3; contract C4; R-E2-036 in agent-e2's [knowledge-export.md](https://github.com/e1-rahabok/agent-e2/blob/main/project/requirements/knowledge-export.md) (the quiz questions).
 
 - Given the agent-e2 commit isvara.io pins
 - When the site is built
-- Then the glossary, the misreadings, the metric names, the `user-terms` rows and the catalog numbers come from Agent E2's export at that commit
+- Then the glossary, the misreadings, the metric names, the `user-terms` rows, the catalog numbers and the questions of the quiz come from Agent E2's export at that commit
 - And no page of the Book is written from the export
 
 Test scenarios:
-- T-CONTENT-017a (anywhere, automated by a unit test of the build, to write): the search index's glossary entries equal the export's at the pinned commit; the Book's pages are unchanged when the pin moves.
+- T-CONTENT-017a (anywhere, automated by a unit test of the build, written in `website/tests/test-search-terms.mjs`, run by `npm run test:search-terms`): the search index's glossary entries equal the export's at the pinned commit; the Book's pages are unchanged when the pin moves.
+
+### R-CONTENT-026 The export step carries Agent E2's questions to the quiz
+
+Why: the quiz questions must be Agent E2's words, taken from its export, and a question's topic and lens must come from one recorded file, not from a guess.
+
+Source: SCOPE-10; R-E2-036 in agent-e2's [knowledge-export.md](https://github.com/e1-rahabok/agent-e2/blob/main/project/requirements/knowledge-export.md); contract C4; the author, 2026-12-02 ("pick Level 400 but short"; "1 set of fun quiz"; "Derive from file"); R-CONTENT-017.
+
+- Given the agent-e2 commit isvara.io pins
+- When the export step runs
+- Then it copies the question files of Agent E2's export (R-E2-036), each file's text unchanged, and the question records, each with its identifier, the knowledge files it lists with their fingerprints, and its counts, into the export folder under `website/book/export`
+- And the quiz reads its questions from there and from nowhere else
+- And `check:export` fails, and names the question, when a question file differs from its question record's identifier or text in the export, or a question file has no question record
+- And every question record carries `main_knowledge`, an id that is in its knowledge files; the quiz takes its topic and lens from it (R-PRACTICE-002, R-PRACTICE-004)
+- And `check:export` fails, and names the question, when a question record has no `main_knowledge` or its `main_knowledge` is not in its knowledge list
+
+Test scenarios:
+- T-CONTENT-026a (anywhere, automated by `check:export`, to write): change one word of a question file in the export folder; `check:export` fails and names the question; the unchanged folder passes.
+- T-CONTENT-026x (anywhere, automated by `check:export`, to write): a fixture record without `main_knowledge`, and a fixture whose `main_knowledge` is not in its knowledge list, each fail `check:export` and name the question; the real export passes.
+- T-CONTENT-026b (anywhere, page test, to write): the quiz shows a question whose scenario, question, options and explanation are identical to its question file in the export folder.
 
 ### R-CONTENT-018 Every course is built on the parallel site and read there once, side by side
 
@@ -389,13 +419,13 @@ Test scenarios:
 
 Why: visitors who trust the knowledge ask how it is made, and the method that built Isvara, Agent E2, the VCF vCommunity Adapter and PCM is itself knowledge the author wants to give away (GOAL-2, GOAL-6). A reader with no programming background must be able to follow it alone. The tutorial needs nothing of the new site, so it comes first, on the parallel site, in its current look.
 
-Source: the author, 2026-11-29 ("it seems to me it is independent and it can be done earlier. What Isfara needs to do is just to have a link to it, and so it can be done first"); the author, 2026-11-28 ("The tutorial on the spec-driven development will be part of Isvara. It is a link that tells visitors how Isvara is built. In fact, how the whole set, Isvara, Agent E2, PCM, everything is built. It's a tutorial that they can read on their own"); DESIGN-4 (one master for each fact); PRINCIPLE-8 (desktop first).
+Source: the author, 2026-11-29 ("it seems to me it is independent and it can be done earlier. What Isfara needs to do is just to have a link to it, and so it can be done first"); the author, 2026-11-28 ("The tutorial on the spec-driven development will be part of Isvara. It is a link that tells visitors how Isvara is built. In fact, how the whole set, Isvara, Agent E2, PCM, everything is built. It's a tutorial that they can read on their own"); DESIGN-4 (one master for each fact); PRINCIPLE-8 (desktop first); the author, 2026-12-04 ([record](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/author-input/interview-round-8.md), section The tutorial: pictures, no project history, plain language): "The list of 20 steps are duplicated on the home page. I think the home page should be infographic, instead of yet another list."; R-WS-042 in the workspace's [workspace.md](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/requirements/workspace.md).
 
 Milestone: M3.6.
 
 - Given the tutorial in the workspace repository (`tutorial/`), at the commit isvara pins
 - When the parallel site is built (DESIGN-29); the live isvara.io gets the pages at the switch-over (M7)
-- Then `/how-its-built` lists the chapters in order, each at `/how-its-built/<chapter>`, with the previous and next chapter linked at its end
+- Then `/how-its-built` shows the method as one infographic whose steps each link to their chapter, and holds no list of the chapters; each chapter is at `/how-its-built/<chapter>`, with the previous and next chapter linked at its end, and the contents beside it lists the chapters in order
 - And a reader finishes any chapter on the site, with no sign-in and no jump to GitHub for its text, images or the templates it names
 - And the footer and the menu link to `/how-its-built`, and the header does not (R-SITE-001)
 - And the text of each chapter is the workspace's, shown unchanged: no rewrite by a model, no second copy kept by hand
@@ -404,9 +434,10 @@ Milestone: M3.6.
 
 Test scenarios:
 - T-CONTENT-022a (anywhere, automated by a check `website/tests/check-tutorial.mjs`, to write: the check runs on the real pin in CI, the fixture does not exist): with a fixture of 3 chapters and a site of 2, the check fails and names the missing one; the real pin and site pass; a page whose text differs from its chapter fails.
-- T-CONTENT-022b (anywhere, page test at 1,280 pixels): open `/how-its-built`; it lists every chapter in order; follow "next" from the first chapter to the last; every image on each page loads; no link on a chapter page leaves the site except the ones the chapter itself names.
+- T-CONTENT-022b (anywhere, page test at 1,280 pixels): open `/how-its-built`; the contents beside it lists every chapter in order; follow "next" from the first chapter to the last; every image on each page loads; no link on a chapter page leaves the site except the ones the chapter itself names.
 - T-CONTENT-022c (anywhere, page test at 375 pixels): a chapter is no wider than the screen and its contents list opens.
 - T-CONTENT-022d (anywhere, page test): the footer and the menu hold "How it is built" and the header does not.
+- T-CONTENT-022e (anywhere, page test at 1,280 and 375 pixels, to write: the tutorial's contents page is built in the pull request that names this scenario): `/how-its-built` holds the infographic with one link from each step to a chapter that opens, holds no ordered list of the chapters in its main text, and is no wider than the screen at 375 pixels.
 
 ### R-CONTENT-023 One page explains the whole concept
 
@@ -441,14 +472,52 @@ Test scenarios:
 
 Why: a reader follows a citation to learn, and the Book is the text written for people; Agent E2's knowledge files are written for a model.
 
-Source: Q-WS-142; answer to Q-WS-45 ("User must be able to click on the cited page... Tell him the source is not designed for human, but for LLM").
+Source: Q-WS-142; answer to Q-WS-45 ("User must be able to click on the cited page... Tell him the source is not designed for human, but for LLM"); for the quote clause, the workspace's R-WS-039 Source line: CONSTRAINT-11, the author's 2026-11-29 ruling on the 2am incident text and the architect's ruling of 2026-12-02. No message of the author about quotes in general is recorded, so the clause is a design call by the architect, listed for the author's review.
 
-- Given a citation in a tool, a quiz or exam question, the 2am game, the health check, a week's quote or an Ask answer
+- Given a citation in a tool or a quiz question, the 2am game, the health check, a week's quote or an Ask answer
 - When the reader follows it
 - Then it opens the section of the Book that explains the point, named with the question, tool or check when it is written
 - And when no section of the Book covers the point, it opens the knowledge file at `/knowledge/<id>`, as Agent E2 reads it, with the note that it is written for an AI model
 - And an Ask answer's sources, which are knowledge file IDs, open `/knowledge/<id>` and, where the course map names a section for that file, that section too
+- And an excerpt of a knowledge file that another page shows unchanged, such as a tool page showing lines of Agent E2's dashboard files, carries the mark `data-source="knowledge"` too, and the page-writing check (R-WS-039) honours it when the element's text equals one line or one table cell of a knowledge file in the pinned export. The rendering code sets the mark on each excerpt, as it does for whole files, and the author never does; the page's own sentences never carry it. A marked element that matches no line and no cell fails, and so does a builder sentence that carries the mark. The reason: excerpts are Agent E2's words shown unchanged, and dropping them would remove the tool's evidence
+
+- And a file ID is recognised by matching the IDs and the paths of the knowledge files of the pinned export; a file ID such as `sp5-framework` is never link text or visible text outside an element marked `data-source="knowledge"` (R-WS-039): a link to a knowledge file is named by the file's title. An ID inside a kept excerpt stays as Agent E2 wrote it, and the equality rule above does not loosen. A page picks excerpt lines that hold no file ID, and where a file has no such line the page drops the excerpt and links the file by its title. The check matches only the IDs and paths that the build reads from the pinned export, never a word: a bare word such as "glossary" is not a file ID
+
+- And the page-writing check (R-WS-039) also fails a node tag of a drawing (n1 to n6) in visible text, and an abbreviation with no definition on its page: the first use of "SP5" reads "the SP5 Framework, the IT business strategy supported by five components: Policy, Pillars, Process, People, Platform" (after the Book's words, part 1), and a later use says "SP5 Framework". Any other abbreviation is defined on the page at its first use, except two classes. Daily-use terms are the list `allowed_abbreviations` in the workspace's `flagged-phrases.yaml`: VM, HA, CPU, DRS, vCenter, ESXi, vSphere, VCF, RAM, SLA, KPI, AI, API, OS, ID, IT, US, PDF, CSV, URL, HTML, JSON, SVG, HTTP, IP, DNS, VPN, GB, MB, KB, SQL, GPU, UI, NUMA, DRAM, SSD, NOC, CIO and MCP (the header label leads to a page that defines MCP); SP5 is not on it. Book figures are the drawings taken from the Book, such as `io-path.svg` with HBA, SSD, GAVG, KAVG and VMFS: their text is the author's own, out of scope like the Book (CONSTRAINT-11), and the list `book_figures` in the same file names each by file name, with its reason; the check skips a listed file's text only. A token that ends in a file extension, such as README.md, is a file name and is not an abbreviation; a bare README is. The mark `data-source="book"` also covers lists whose text comes from the Book, such as the chapter titles in /learn and /guide ("SDDC vs IaaS", "MS Windows"): the check skips their abbreviations only when the element's text equals the Book's export text, the mark is set by rendering code only, and an altered text or a builder sentence with the mark fails. A name with a digit, such as Agent E2, is not an abbreviation, and a standalone drawing relies on its page's text for the first use. The project's own terms (PCM, CI, ACME, README, QA) are defined on each page that uses them and are listed nowhere; where a reader page needs QA only for a project process, it says it in plain words. The header buttons are written "Search" and "Menu" in title case
+
+- And the author's quotes stay verbatim: a quote the page shows is out of scope for the abbreviation rule, like Book text (the workspace's R-WS-039). The rendering code marks the quote block with `data-source="quote"`, and the check honours the mark only when the element's text equals a whole quoted passage, word for word, of a file of `website/book/author-input/`: the text after "> " of a blockquote line, or the text inside quote marks, without the prefix of the line that names the author and the date. The mark is set by rendering code only, never by the author of the page text. A marked element whose text equals no such passage fails. `website/book/author-input/` is a pinned copy of the workspace's `spec/author-input/`, taken by `website/scripts/take-author-input.mjs` (`npm run sync:author-input`) and never edited by hand; its `pin.json` names the workspace commit and the hash of each file, and `npm run check:author-input-pin` fails when a hash differs from the file at the pinned commit or when the pinned commit is not the newest that changed the folder
 
 Test scenarios:
-- T-CONTENT-024a (anywhere, automated by `npm run check-links`, extended): every citation of the tools, the quiz, the exam and the game resolves to a section of the Book or to a knowledge file in the export; a fixture citation to neither fails.
+- T-CONTENT-024a (anywhere, automated by `npm run check-links`, extended): every citation of the tools, the quiz and the game resolves to a section of the Book or to a knowledge file in the export; a fixture citation to neither fails.
 - T-CONTENT-024b (anywhere, page test): `/knowledge/<id>` of a fixture file shows its text and the note.
+- T-CONTENT-024c (anywhere, automated by `website/tests/check-page-writing.mjs`, to write; the workspace's T-WS-039g): the text of a knowledge file that `/knowledge/<id>` shows is out of scope of the page-writing check (R-WS-039), as the author's text written for an AI model. The code that renders it wraps it in an element with `data-source="knowledge"`, set by the rendering code, for whole files and for excerpts alike, and never by the author of a text. A fixture page whose file text holds "X, not Y" passes; the same text outside a marked element fails; a marked element whose text differs from the file's text in the pinned export fails; the page's note and frame, with a planted "R-WS-006", fail.
+- T-CONTENT-024d (anywhere, automated by `website/tests/check-page-writing.mjs`, to write; the workspace's T-WS-039h): on a fixture tool page, a marked element whose text equals one line of a fixture knowledge file and holds "X, not Y" passes; a marked element whose text equals one table cell of that file passes; the same line with one word changed fails; a builder sentence of the page that carries the mark and is in no knowledge file fails; the same sentence without the mark fails with its rule.
+- T-CONTENT-024e (anywhere, automated by `website/tests/check-page-writing.mjs`, to write; the workspace's T-WS-039k): a planted link whose text is a bare file ID such as `sp5-framework` fails with the rule "file ID"; the same link with the file's title as text passes; the same ID inside a marked element whose text equals a line of the file in the pinned export passes.
+- T-CONTENT-024f (anywhere, automated by the same test, to write; the workspace's T-WS-039l): on a fixture tool page, an unmarked excerpt whose line holds a file ID fails; a page that drops the excerpt of a file with no line free of IDs and links the file by its title passes.
+- T-CONTENT-024g (anywhere, automated by the same test, to write; the workspace's T-WS-039i): a planted page with the node tag "n3" in a drawing label fails with the rule "node tag"; the label written as the part's name passes.
+- T-CONTENT-024h (anywhere, automated by the same test, to write; the workspace's T-WS-039j): a planted page that uses "SP5" with no definition fails; a page with the first-use wording above and later uses "SP5 Framework" passes; a use before the first-use wording fails; a planted abbreviation in no list and defined nowhere on its page fails; "VM" and "vCenter" with no definition pass.
+- T-CONTENT-024i (anywhere, automated by the same test, to write; the workspace's T-WS-039m): a planted page that uses "API" and "MCP" with no definition passes; a planted page that uses "ACME" with no definition fails; a drawing listed in `book_figures` whose text holds "HBA", "GAVG" and "VMFS" passes, and the same text in an unlisted drawing fails; a page that uses "Agent E2" passes.
+- T-CONTENT-024j (anywhere, automated by the same test, to write; the workspace's T-WS-039n): "README.md" passes and a bare "README" fails; a Book-marked list equal to the Book's export passes with its abbreviations undefined; the same list with one word changed fails; a builder sentence with the mark fails.
+- T-CONTENT-024k (anywhere, automated by the same test, to write; the workspace's T-WS-039o): a quote equal to a whole quoted passage of a file of `website/book/author-input/`, marked `data-source="quote"`, passes with its abbreviations as written; the same quote with one word changed and the mark fails; the quote with the author-and-date prefix fails; an undefined abbreviation in a builder sentence outside a marked quote fails as before.
+- T-CONTENT-024n (anywhere, automated in CI by `website/tests/check-author-input-pin.mjs`, to write; the workspace's T-WS-039r): every file hash in `website/book/author-input/pin.json` equals the hash of that file at the pinned commit, and the pinned commit is the newest that changed the workspace's `spec/author-input/`; a copy behind `main`, or a hand-edited file, fails.
+- T-CONTENT-024l (anywhere, automated by the same test, to write; the workspace's T-WS-039p): a planted page that shows a real knowledge-file path of the pinned export outside an element marked `data-source="knowledge"` fails with the rule "file ID".
+- T-CONTENT-024m (anywhere, automated by the same test, to write; the workspace's T-WS-039q): a planted page that uses the word "glossary" in a sentence, with no file ID of the export, passes.
+
+### R-CONTENT-027 A page states its content and does not present Agent E2 as the speaker
+
+Why: Agent E2 is the assistant that answers a visitor's question, and nothing else. A heading such as "What Agent E2 says about the NOC" presents it as an adviser that volunteers opinions, and a visitor reads for the content, not for who holds it. The pattern came from R-TOOL-005, whose dashboard blueprint cited its source as the speaker, and spread to the planner's source panel and to labels that name Agent E2 as the owner of a file.
+
+Source: DESIGN-7; E1, 2026-12-03: "The site has many instances of 'What Agent E2 says about '. Agent E2 is just an AI Agent. It answers questions, that's all. It is not an influencer or guru that gives unsolicited advice. Even if it does, visitors don't care. What they care is the content."; R-TOOL-005; the workspace's writing rules, which allow no heading that opens with What or Where.
+
+Milestone: M4.
+
+- Given every page and every tool of the site, and the text of its exports and descriptions
+- When the page shows content that comes from a knowledge file or the catalog
+- Then the heading names the topic ("Dashboards for the NOC"), and no heading, label, lede or note says that Agent E2 says, thinks, knows, recommends, advises or suggests
+- And a source is shown as a link to the knowledge file, titled by the file (R-CONTENT-024), and not as a speaker
+- And Agent E2 is named where it answers a visitor's question: the Ask page, its status lines and its errors, the tool name "Ask Agent E2" and the sentence that says what the product is
+- And the knowledge files, the Book's text and the author's quotes keep their own words (CONSTRAINT-11)
+
+Test scenarios:
+- T-CONTENT-027a (anywhere, automated by `npm run check:agent-labels`, `website/tests/check-agent-labels.mjs`, run on the code and, with `--built`, on the text of the built pages): none of the phrases of the list `speaker_phrases` in the workspace's flagged-phrases.yaml, which the check reads from a clone of the workspace, is found; a planted line "What Agent E2 says about X" fails with its file and line, and so do the leftovers of 2026-12-03: "Reset to Agent E2's numbers", "which Agent E2's KPI scores", "the knowledge Agent E2 holds" and "grounded private-cloud advisor".
+- T-CONTENT-027b (anywhere, automated by the same script): the dashboard blueprint's second section is headed "Dashboards for" and the persona's name, for each persona.

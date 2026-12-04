@@ -6,8 +6,10 @@ import { ThemeProvider } from '@/user-interface/frame/ThemeProvider';
 import { noFlash } from '@/site-logic/common/noFlash';
 import { AgentProvider } from '@/user-interface/ask/AgentProvider';
 import { SignalShell } from '@/user-interface/frame/Shell';
+import { builtLinks } from '@/site-logic/common/builtPages';
 import { Analytics } from '@vercel/analytics/next';
 import { SpeedInsights } from '@vercel/speed-insights/next';
+import { isLiveSite } from '@/site-logic/common/deployment.mjs';
 
 // The Signal design's type, served from isvara.io's own files (R-PERF-003): IBM Plex Sans for everything
 // and Plex Mono for labels and figures, as WOFF2 files of the Latin subset committed under
@@ -38,10 +40,10 @@ const MEDIA_BASE = process.env.NEXT_PUBLIC_BOOK_MEDIA_BASE ?? '';
 // Kept to 25-160 characters: search engines truncate longer meta descriptions and flag them
 // (Bing Webmaster "Meta Description too long"). Same bound applies to every page description.
 const SITE_DESC =
-  'A grounded reading site and co-pilot for running a private cloud on VMware Cloud Foundation and vSphere: read the guide, ask, score your operations.';
+  'A Book on running a private cloud on VMware Cloud Foundation and vSphere, with an assistant that answers from it and tools that score your operations.';
 // The site tagline: the page <title> default and the og:title (which X also uses) shown alongside
 // the opengraph-image social card (app/opengraph-image.png).
-const TAGLINE = 'Isvara: your agentic assistant for private cloud management';
+const TAGLINE = 'Isvara: a field guide and assistant for running a private cloud';
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -148,14 +150,19 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <ThemeProvider>
           <AgentProvider>
             {/* The whole site is the Signal design: its tokens are scoped to .sig, and the shell draws the
-                header, footer, palette (Cmd/Ctrl K) and the Ask button around every route. */}
+                header, footer, palette (Cmd/Ctrl K) around every route. */}
             <div className={`sig ${plexSans.variable} ${plexMono.variable}`}>
-              <SignalShell>{children}</SignalShell>
+              <SignalShell built={builtLinks()}>{children}</SignalShell>
             </div>
           </AgentProvider>
         </ThemeProvider>
-        <Analytics />
-        <SpeedInsights />
+        {/* Vercel serves the two measurement files only to a project that switched them on: isvara.io. Elsewhere the file answers 404 (R-PROTECT-010). */}
+        {isLiveSite() && (
+          <>
+            <Analytics />
+            <SpeedInsights />
+          </>
+        )}
       </body>
     </html>
   );

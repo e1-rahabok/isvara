@@ -37,6 +37,8 @@ jobs:
         run: npm run typecheck
       - name: RVTools engine regression test
         run: npm run test:rvtools
+      - name: The weekly What's New draft (R-SITE-003)
+        run: npm run test:weekly-entry-draft
       - name: PDF checks on fixtures (R-DEPLOY-005)
         run: |
           python3 -m pip install --quiet pdfplumber pypdfium2 pillow reportlab python-docx
@@ -59,6 +61,8 @@ jobs:
         run: npm run test:page-text
       - name: The export snapshot matches its schema and its pin (T-EXPORT-001b, T-EXPORT-002a)
         run: npm run check:export
+      - name: The quiz questions come from the export, with their cited files unchanged (T-PRACTICE-009a, T-PRACTICE-003a)
+        run: npm run test:questions
       - name: The search terms equal the export, and the Book does not move with it (T-CONTENT-017a)
         run: npm run test:search-terms
       - name: Search of the Book on fixtures (T-CONTENT-013a)
@@ -75,6 +79,15 @@ jobs:
         run: npm run test:limits
       - name: The refresh report on a fixture book (T-CONTENT-016a)
         run: npm run test:refresh-report
+      - name: A quiz round draws its questions as the specification says (T-PRACTICE-002a)
+        run: |
+          npm run test:round
+          npm run test:topics
+          npm run test:mastery
+      - name: The quiz data check on fixtures, and on the real pool with its fingerprints and left-out list (T-PRACTICE-003a, 009a, 012b, 002c, 004c)
+        run: |
+          npm run test:quiz-data
+          npm run check:quiz
       - name: Store writers stay inside their prefixes (T-DEPLOY-005i)
         run: npm run check:store-writes
       - name: Address builder (T-DEPLOY-005h)
@@ -103,6 +116,10 @@ jobs:
           npm run check:bot-check
       - name: Ask sends a job to Agent E2 through the guard and keeps what R-ASK-009 says (R-ASK-001, 003, 006, 007, 009, 013)
         run: npm run test:ask
+      - name: The MCP read rules, the terms and the site map hold (T-MCP-002, T-MCP-005, T-MCP-006, T-MCP-009)
+        run: npm run test:mcp-read
+      - name: The /mcp page lists what the server registers, no more and no less (T-MCP-013a)
+        run: npm run check:mcp-page
       - name: Nothing outside spec/ keeps the old name of the assistant (T-ASK-001b)
         run: npm run check:ask-names
       - name: No module that makes an answer calls Broadcom's documentation or a search service (T-ASK-008b)
@@ -123,6 +140,12 @@ jobs:
           npm run check:tutorial
       - name: The overview of the whole concept against its pin (R-CONTENT-023, T-CONTENT-023a)
         run: npm run check:concept
+      - name: The daily question is one of Agent E2's short Level 4 questions, and the day's question holds (R-PRACTICE-006, R-PRACTICE-009)
+        run: npm run test:daily
+      - name: The quiz of the week's draw and the topic of each week (R-PRACTICE-008, T-PRACTICE-008a, 008d to 008f)
+        run: |
+          npm run test:week-quiz
+          npm run check:quotes
       - name: The I/O path infographic is what its module draws (R-CONTENT-014)
         run: npm run check:io-path
       - name: The pin names the workspace's newest tutorial change (R-WS-034, T-WS-034d)
@@ -170,6 +193,19 @@ jobs:
           npm run check:no-question-blob -- --built
       - name: The built /concept page shows the pinned overview (R-CONTENT-023)
         run: npm run check:concept -- --built
+      - name: No page code or built page presents Agent E2 or an advisor as the speaker (R-CONTENT-027, T-CONTENT-027a)
+        env:
+          BRANCH: ${{ github.head_ref || github.ref_name }}
+        run: |
+          # The workspace is public. Take its branch with this branch's name when it has one, else its main (R-WS-024).
+          clone="$RUNNER_TEMP/workspace-labels"
+          git clone --quiet https://github.com/e1-rahabok/private-cloud-workspace.git "$clone"
+          ref=origin/main
+          status=0
+          git -C "$clone" ls-remote --exit-code --heads origin "$BRANCH" > /dev/null || status=$?
+          if [ "$status" = 0 ]; then ref="origin/$BRANCH"; elif [ "$status" != 2 ]; then echo "cannot look up the branch $BRANCH of the workspace"; exit 1; fi
+          echo "workspace ref: $ref"
+          npm run check:agent-labels -- "$clone" "$ref" --built
       - name: The build passes with the network cut (T-PERF-003d)
         env:
           NEXT_PUBLIC_WRITE_TO_EMAIL: fixture@example.test
@@ -185,6 +221,8 @@ jobs:
         run: npm run test:lighthouse
       - name: The journey runner fails a broken link and a console error (T-JOURNEY-010b, T-JOURNEY-010c)
         run: npm run test:journeys
+      - name: Both measurement scripts are rendered for isvara.io only (T-PROTECT-010d)
+        run: npm run check:measurement-scripts
       - name: Only isvara.io is indexed, and links open on their own deployment (R-DEPLOY-002, R-DEPLOY-003)
         env:
           VERCEL_ENV: production
@@ -193,6 +231,7 @@ jobs:
           AGENT_E2_URL: http://127.0.0.1:4599
           AGENT_E2_SECRET: stub-secret
           GUARD_MODEL_BASE_URL: http://127.0.0.1:4599/v1
+          BRANCH: ${{ github.head_ref || github.ref_name }}
         run: |
           node tests/stub-agent-e2.mjs 4599 > /tmp/stub.log 2>&1 &
           npx next start -p 3000 > /tmp/next.log 2>&1 &
@@ -200,16 +239,29 @@ jobs:
           BASE_URL=http://localhost:3000 npm run check:indexing
           BASE_URL=http://localhost:3000 npm run test:address-redirects
           BASE_URL=http://localhost:3000 npm run test:learn
+          BASE_URL=http://localhost:3000 npm run test:leaders
           npm run check:seo
+          # The phrase lists are the workspace's: its branch with this branch's name when it has one, else its main (R-WS-024).
+          clone="$RUNNER_TEMP/workspace"
+          if git -C "$clone" ls-remote --exit-code --heads origin "$BRANCH" > /dev/null; then git -C "$clone" fetch --quiet origin "$BRANCH" && git -C "$clone" checkout --quiet FETCH_HEAD; fi
+          BASE_URL=http://localhost:3000 WORKSPACE_DIR="$clone" npm run check:page-taglines
+          BASE_URL=http://localhost:3000 npm run check:security-txt
           BASE_URL=http://localhost:3000 npm run check:csp
           BASE_URL=http://localhost:3000 npm run test:page-frame
           BASE_URL=http://localhost:3000 npm run test:note-pages
           BASE_URL=http://localhost:3000 npm run test:search
           BASE_URL=http://localhost:3000 npm run test:concept
+          BASE_URL=http://localhost:3000 npm run test:tutorial-contents
+          BASE_URL=http://localhost:3000 npm run test:no-floating-ask
           BASE_URL=http://localhost:3000 npm run test:knowledge-page
           BASE_URL=http://localhost:3000 npm run test:io-path-page
           BASE_URL=http://localhost:3000 npm run test:diagrams
           BASE_URL=http://localhost:3000 npm run test:write-to-us
+          BASE_URL=http://localhost:3000 npm run test:quiz-page
+          BASE_URL=http://localhost:3000 npm run test:menu
+          BASE_URL=http://localhost:3000 npm run test:home
+          BASE_URL=http://localhost:3000 npm run test:week-page
+          BASE_URL=http://localhost:3000 npm run test:practice-page
           BASE_URL=http://localhost:3000 STUB_URL=http://127.0.0.1:4599 npm run test:ask-page
           MCP_URL=http://localhost:3000/api/mcp EXPECT_ORIGIN=https://isvara-next.example npm run mcp:smoke
 

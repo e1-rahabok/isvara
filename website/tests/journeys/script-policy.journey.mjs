@@ -6,21 +6,21 @@ export const id = 'script-policy'
 
 export async function run(j) {
   const { page } = j
-  // The measurement scripts are Vercel's own files, served at /_vercel/ on a Vercel deployment only. Away from one, a stub stands in so
-  // the page still asks for them from its own origin and the policy is judged on that request (T-PROTECT-010b).
+  // The measurement scripts are Vercel's own files, served at /_vercel/ for isvara.io only (R-PROTECT-010). Any other address asks for
+  // neither, and a request for one that answers 404 fails the run (T-PROTECT-010b).
+  const live = ['isvara.io', 'www.isvara.io'].includes(new URL(j.base).hostname)
   const local = ['localhost', '127.0.0.1'].includes(new URL(j.base).hostname)
   const asked = new Set()
   page.on('request', (r) => { const m = /\/_vercel\/(insights|speed-insights)\/script\.js/.exec(r.url()); if (m && new URL(r.url()).origin === new URL(j.base).origin) asked.add(m[1]) })
   // The Book's figures are in the media store, not in a local build: a one-pixel image stands in locally, from the page's own origin.
   const PIXEL = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR4nGNgYGD4DwABBAEAHwZQkQAAAABJRU5ErkJggg==', 'base64')
   if (local) await page.route('**/book-media/**', (route) => route.fulfill({ status: 200, contentType: 'image/png', body: PIXEL }))
-  if (local) await page.route('**/_vercel/**', (route) => route.fulfill({ status: 200, contentType: 'text/javascript', body: '/* stub */' }))
   for (const [name, path] of [
     ['home', '/'],
     ['a page of the Book', '/read/part-3/cpu'],
     ['a note with an inline drawing', '/read/notes/vm-cpu-sizing-best-practices'],
     ['a course', '/learn/cpu'],
-    ['a tool', '/tools/ops-score'],
+    ['a tool', '/tools/failover-capacity'],
     ['the 2am game', '/2am'],
     ['the MCP page', '/mcp'],
     ['the download page', '/download'],
@@ -30,8 +30,9 @@ export async function run(j) {
       await page.waitForTimeout(300)
     })
   }
-  await j.step('the page asked for both measurement scripts from its own origin', async () => {
-    if (!asked.has('insights') || !asked.has('speed-insights')) throw new Error(`the page asked for: ${[...asked].join(', ') || 'neither'}`)
+  await j.step(live ? 'the page asked for both measurement scripts from its own origin' : 'the page asked for neither measurement script', async () => {
+    const got = [...asked].sort().join(', ') || 'neither'
+    if (live ? !(asked.has('insights') && asked.has('speed-insights')) : asked.size) throw new Error(`the page asked for: ${got}`)
   })
   await j.step('the health check reads its sample estate', async () => {
     await j.open('/health-check')

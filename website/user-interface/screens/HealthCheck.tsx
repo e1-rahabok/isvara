@@ -1,7 +1,6 @@
 'use client';
 
 import Link from 'next/link';
-import { useRouter } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 import { analyse, type Report } from '@/site-logic/health-check/analyse';
 import { TEMPLATE } from '@/site-logic/health-check/counters';
@@ -104,15 +103,6 @@ export function HealthCheck() {
     a.click();
     setTimeout(() => URL.revokeObjectURL(a.href), 2000);
   }
-  // Fleet Console, with the same workbooks (or the sample's): handed over in memory, never uploaded.
-  const router = useRouter();
-  const sample = S.source === 'sample estate';
-  const canFleet = sample || S.estateFiles.length > 0;
-  async function openFleet() {
-    set({ fleetFiles: sample ? [await sampleBook()] : S.estateFiles });
-    track('estate', 'fleet');
-    router.push('/fleet');
-  }
   const template = () => {
     const a = document.createElement('a');
     a.href = URL.createObjectURL(new Blob([TEMPLATE], { type: 'text/csv' }));
@@ -136,7 +126,7 @@ export function HealthCheck() {
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(min(100%,440px),1fr))', gap: 'clamp(24px,4vw,64px)', alignItems: 'end' }}>
             <div>
               <div style={kicker}>Health check</div>
-              <h1 style={{ margin: '16px 0 0', fontSize: 'clamp(44px,6vw,84px)', fontWeight: '500', letterSpacing: '-.045em', lineHeight: '.98', textWrap: 'balance' }}>Score every cluster you run.</h1>
+              <h1 style={{ margin: '16px 0 0', fontSize: 'clamp(44px,6vw,84px)', fontWeight: '500', letterSpacing: '-.045em', lineHeight: '.98', textWrap: 'balance' }}>Cluster scores from an RVTools export</h1>
             </div>
             <p style={{ margin: '0', maxWidth: '560px', fontSize: 'clamp(16px,1.4vw,18px)', lineHeight: '1.6', color: 'var(--mute)', textWrap: 'pretty' }}>
               Bring an RVTools export, and the four contention counters from VCF Operations if you have them.
@@ -182,8 +172,6 @@ export function HealthCheck() {
           <p style={{ margin: '14px 0 0', fontFamily: MONO, fontSize: '12px', lineHeight: '1.6', color: 'var(--mute)' }}>
             No agent? Drop a CSV of the four counters with the export.{' '}
             <button type="button" onClick={template} className="h-text-accent" style={{ padding: 0, border: 0, background: 'none', font: 'inherit', color: 'var(--accent)' }}>Get the template ↓</button>
-            <br />
-            Several vCenters? <Link href="/fleet" className="sig-btn h-text-accent" style={{ display: 'inline', color: 'var(--accent)' }}>Open Fleet Console →</Link>
           </p>
         </>
       )}
@@ -234,7 +222,6 @@ export function HealthCheck() {
             onReset={reset}
             onAdd={(files) => readFile(files, R)}
             onTemplate={template}
-            onFleet={canFleet ? openFleet : undefined}
           />
         </>
       )}
