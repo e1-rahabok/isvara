@@ -12,7 +12,7 @@ Rules written in a chat are forgotten when the chat ends. Put them where every n
 
 **3. Memory, for your corrections.** Some tools keep a memory between sessions. Use it for what you corrected and why, with the date and your words. Keep rules out of it: a rule in memory has no review and no history, and two copies of a rule drift apart (section Place of rules and facts).
 
-**4. Three kinds of session.** The architect is the session you talk to. The implementer is a second session that the architect starts. QA is a third, started when the build is ready. You never talk to the implementer or to QA.
+**4. Three kinds of session.** The architect is the session you talk to. The implementer is a second session that the architect starts. Quality assurance (QA) is a third, started when the build is ready. You never talk to the implementer or to QA.
 
 ![Three sessions: the person gives input to the architect session, which writes and merges the specification and gives the hand-off to the implementer session, which builds the code and tests and asks QA; the QA session tests the build and sends its verdict to the architect and the implementer](../images/tutorial-sessions.svg)
 
@@ -141,7 +141,7 @@ A wrong fact in a file usually means the specification does not hold the right o
 - **As implementer,** it changes code and documents only from the changed specification. It searches the files for the fact the specification now states, in any wording. A search for your own words finds the sentence you pointed to and misses the others.
 - **In its report,** it speaks as the architect: what went wrong and why, what the specification now says, then what was built from it. The implementer never addresses you.
 
-A failure of this rule looks like this. You point at a sentence that says the inventory comes from RVTools files. The agent fixes that sentence. You find a second one in the same file. The agent searches for "RVTools" and fixes what it finds. The cause is a gap in the specification: no item says where the inventory comes from. The right correction adds the fact to the brief as a dependency. It adds a requirement that a fresh reviewer reads every README against the specification. Then it searches the files for the fact, which finds the statements the keyword search missed, such as "the exported sheet".
+A failure of this rule looks like this. You point at a sentence that says the inventory comes from RVTools files. The agent fixes that sentence. You find a second one in the same file. The agent searches for "RVTools" and fixes what it finds. The cause is a gap in the specification: no item says where the inventory comes from. The right correction adds the fact to the brief as a dependency. It adds a requirement that a fresh reviewer reads every README.md file against the specification. Then it searches the files for the fact, which finds the statements the keyword search missed, such as "the exported sheet".
 
 If the agent jumps to the code, send it back: "Stay in the method. Why did the specification miss this, and what does it say now?"
 

@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-Mandatory core of spec-driven development, for any project. Every rule is one line and names what checks it. The project's own rules are in [CLAUDE-PROJECT.md](CLAUDE-PROJECT.md), loaded with this file. Task files in the [method folder](https://github.com/e1-rahabok/private-cloud-workspace/tree/main/method) of the workspace are read only when the task matches the list at the end.
+Spec-driven development, not iterative prompting. The project's own rules are in [CLAUDE-PROJECT.md](CLAUDE-PROJECT.md), loaded with this file. Task files in the [method folder](https://github.com/e1-rahabok/private-cloud-workspace/tree/main/method) of the workspace are read only when the task matches the list at the end.
 
 @CLAUDE-PROJECT.md
 
@@ -21,7 +21,7 @@ Mandatory core of spec-driven development, for any project. Every rule is one li
 13. Never weaken, skip or delete a test or a check. A failure is a bug or a question. Checked by: QA reads the whole change.
 14. One branch and one pull request for each change, with the attribution lines and one `Roadmap:` line. Merge when checks pass. Checked by: the roadmap ledger and the checks of the pull request.
 15. Never commit or print a credential or a private address. Checked by: the secret check and the address check.
-16. Wait for the author before changing the lab or deleting data. Never delete a branch that is ahead of main. Checked by: the author.
+16. Wait for the author before changing the lab or deleting data. Open a pull request for every branch you push and close it when the work ends unmerged: the cleanup deletes the branch. Checked by: the author; the branch cleanup run.
 17. Spend under US$10 only after naming the need. Wait for the author's go at US$10 or more. Report what was spent. Checked by: the author.
 18. Use no model Fable 5.2. Use Opus 5.5 only with the author's word. Checked by: the author.
 19. Text a person reads has plain words, no internal ID, code name or undefined abbreviation, no slogan, no "X, not Y". Checked by: the style check; a QA row.
