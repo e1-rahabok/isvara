@@ -56,6 +56,8 @@ jobs:
       - name: The course map names only sections the Book has (T-CONTENT-009a)
         run: npm run check:book-map
       - name: Chapter and section numbers follow the heading hierarchy of the Word book (T-CONTENT-028a, T-CONTENT-028b)
+        env:
+          NEXT_PUBLIC_BOOK_MEDIA_BASE: ${{ vars.NEXT_PUBLIC_BOOK_MEDIA_BASE }}
         run: npm run check:book-numbers
       - name: Old addresses redirect (T-CONTENT-015a, T-CONTENT-015c)
         run: npm run test:address-redirects
