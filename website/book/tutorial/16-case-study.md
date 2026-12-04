@@ -86,6 +86,14 @@ Four connected repositories make one product. A knowledge service answers like a
 - **What the audit found.** The copy on the parallel site was pinned to an older commit. Three chapters still counted the sessions as a pair after the method moved to three roles. The rules template lacked seven sections of the live rules file. Newer rules were not taught. The first-project plan had no QA step.
 - **The fix.** Three checks and a plan. One check requires the template's headings to equal the rules file's. One requires that no chapter counts the sessions as a pair. One requires the site's pin to name the newest tutorial commit. The plan is a first project that runs the loop once with QA ([chapter 17](17-your-first-project.md)).
 
+## Day nine: the tutorial rewritten
+
+- **The question.** The author read the tutorial on the parallel site and wrote that it lacked pictures, repeated its list of steps on the contents page, held material that was no tutorial, and still read as generated text.
+- **What the review found.** Chapters held project history, one project's numbers and stories stood in for examples, and most chapters had no drawing. The contents page listed the chapters that the sidebar already listed.
+- **The fix.** One invented example for every chapter, 16 new drawings, a contents page that shows the method as one picture, and a check on the new text: history outside this chapter, sentence length and a list of filler phrases ([chapter 17](17-your-first-project.md)).
+- **Found by QA, not by the checks.** The first QA read of the rewrite found 15 defects that no script could see: project stories in different words, a role mix-up between two chapters, a rules template that was the project's own file, and slogans. A check catches a pattern; a reader catches a habit.
+- **Caught late by the site.** The site's own tagline check flagged one box of the method drawing after the text was merged. The text of a drawing is text, and every text check applies to it.
+
 ## Lessons by chapter
 
 | Chapter | Lesson |
@@ -100,3 +108,5 @@ Four connected repositories make one product. A knowledge service answers like a
 | 13 | The strongest model at high effort made every mistake in this log |
 | 14 | A name that needs explaining costs every session |
 | 18 | A short question from you brings the agent back to the method |
+| 2 | A picture of the method on the contents page replaces a second list of chapters |
+| 17 | A separate reader finds habits that a script cannot, such as stories in other words |
