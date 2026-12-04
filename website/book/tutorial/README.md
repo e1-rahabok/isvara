@@ -71,7 +71,7 @@ The picture shows the method. The list below gives the order in which to read th
 <details>
 <summary>Text of the diagram, for readers that cannot see it</summary>
 
-Colour key: green = The person; blue = Architect; grey = Implementer; orange = QA; purple = Person and architect together.
+Colour key: green = The person; blue = Architect; grey = Implementer; orange = QA (quality assurance); purple = Person and architect together.
 
 Boxes, nested as drawn:
 - **1 Map** (Architect): What exists today; architect drafts, you correct
@@ -85,7 +85,7 @@ Boxes, nested as drawn:
 - **Architect** (Architect): Changes the specification first
 - **Hand-offs** (Architect): The implementer and QA each get a written hand-off
 - **Build** (Implementer): The implementer builds on a branch
-- **QA** (QA): Runs every test; proof in each row
+- **QA** (QA (quality assurance)): Runs every test; proof in each row
 - **Merge** (Implementer): After QA passes, when checks pass
 - **Report** (Architect): The architect says what QA saw
 
