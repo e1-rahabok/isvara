@@ -67,7 +67,7 @@ Each slice runs in three sessions, one for each role of [chapter 13](13-working-
 **The implementer:**
 
 6. Starts from its hand-off, builds on a branch, runs every check with the changed branches in place, and runs each repository's own tests.
-7. Lists each test scenario with its result and proof in the pull request, and asks for QA.
+7. Lists each test scenario with its result and proof in the pull request, and asks for quality assurance (QA).
 
 **QA** runs every scenario itself and reports. After QA passes, the implementer merges.
 
