@@ -249,11 +249,12 @@ Milestone: M7.
 - And a row with a `section` shows a link that opens that section of the Book; a row without one shows the line with no link
 - And the page has nothing to type and no test; it prints on paper with every link written out, and "Send to my team" copies its address
 - And no text on it is written by AI: a struck line, which Claude drafted, never shows before the author accepts it
+- And the rule holds for `/leaders` only: the home page and the pages of the weeks show a wrong line without the author's acceptance, because the author asked for that on 2026-12-04 (R-SITE-012). A test of R-SITE-014 never scans the home page or a week page for an unaccepted struck line
 - And the data check prints every row without a section; three have none today: "Is it up? Is it fast? Is it safe?", "You walk from where you stand" and "Performance & Capacity" (the yin and yang). They are on the author-action list of [OPEN-QUESTIONS.md](../../OPEN-QUESTIONS.md) as "name the Book section for these three lines". No section is invented for them
 
 Test scenarios:
 - T-SITE-014a (anywhere, page test with `leaders.json`): `/leaders` shows the answer, then eleven rows in the author's order; each linked row opens a section of the Book that exists; a row without a section has no link and is listed by the check.
-- T-SITE-014b (anywhere, page test): a fixture row with `accepted` false shows no struck line, and the same row with `accepted` true shows it; a printed copy of the page, in the browser's print preview, shows every link's address.
+- T-SITE-014b (anywhere, page test; it reads `/leaders` only, never `/` or a week page, which T-SITE-012c covers): a fixture row with `accepted` false shows no struck line, and the same row with `accepted` true shows it; a printed copy of the page, in the browser's print preview, shows every link's address.
 
 ### R-SITE-015 One file lists every page, and a check keeps it true
 
