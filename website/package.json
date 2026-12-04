@@ -31,6 +31,7 @@
     "sync:concept": "node scripts/take-concept.mjs",
     "test:concept": "node tests/test-concept-page.mjs",
     "test:tutorial-contents": "node tests/test-tutorial-contents.mjs",
+    "test:no-floating-ask": "node tests/test-no-floating-ask.mjs",
     "test:knowledge-page": "node tests/test-knowledge-page.mjs",
     "test:io-path-page": "node tests/test-io-path-page.mjs",
     "check:io-path": "node scripts/draw-io-path.mjs --check",
