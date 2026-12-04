@@ -419,13 +419,13 @@ Test scenarios:
 
 Why: visitors who trust the knowledge ask how it is made, and the method that built Isvara, Agent E2, the VCF vCommunity Adapter and PCM is itself knowledge the author wants to give away (GOAL-2, GOAL-6). A reader with no programming background must be able to follow it alone. The tutorial needs nothing of the new site, so it comes first, on the parallel site, in its current look.
 
-Source: the author, 2026-11-29 ("it seems to me it is independent and it can be done earlier. What Isfara needs to do is just to have a link to it, and so it can be done first"); the author, 2026-11-28 ("The tutorial on the spec-driven development will be part of Isvara. It is a link that tells visitors how Isvara is built. In fact, how the whole set, Isvara, Agent E2, PCM, everything is built. It's a tutorial that they can read on their own"); DESIGN-4 (one master for each fact); PRINCIPLE-8 (desktop first).
+Source: the author, 2026-11-29 ("it seems to me it is independent and it can be done earlier. What Isfara needs to do is just to have a link to it, and so it can be done first"); the author, 2026-11-28 ("The tutorial on the spec-driven development will be part of Isvara. It is a link that tells visitors how Isvara is built. In fact, how the whole set, Isvara, Agent E2, PCM, everything is built. It's a tutorial that they can read on their own"); DESIGN-4 (one master for each fact); PRINCIPLE-8 (desktop first); the author, 2026-12-04 ([record](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/author-input/interview-round-8.md), section The tutorial: pictures, no project history, plain language): "The list of 20 steps are duplicated on the home page. I think the home page should be infographic, instead of yet another list."; R-WS-042 in the workspace's [workspace.md](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/requirements/workspace.md).
 
 Milestone: M3.6.
 
 - Given the tutorial in the workspace repository (`tutorial/`), at the commit isvara pins
 - When the parallel site is built (DESIGN-29); the live isvara.io gets the pages at the switch-over (M7)
-- Then `/how-its-built` lists the chapters in order, each at `/how-its-built/<chapter>`, with the previous and next chapter linked at its end
+- Then `/how-its-built` shows the method as one infographic whose steps each link to their chapter, and holds no list of the chapters; each chapter is at `/how-its-built/<chapter>`, with the previous and next chapter linked at its end, and the contents beside it lists the chapters in order
 - And a reader finishes any chapter on the site, with no sign-in and no jump to GitHub for its text, images or the templates it names
 - And the footer and the menu link to `/how-its-built`, and the header does not (R-SITE-001)
 - And the text of each chapter is the workspace's, shown unchanged: no rewrite by a model, no second copy kept by hand
@@ -434,9 +434,10 @@ Milestone: M3.6.
 
 Test scenarios:
 - T-CONTENT-022a (anywhere, automated by a check `website/tests/check-tutorial.mjs`, to write: the check runs on the real pin in CI, the fixture does not exist): with a fixture of 3 chapters and a site of 2, the check fails and names the missing one; the real pin and site pass; a page whose text differs from its chapter fails.
-- T-CONTENT-022b (anywhere, page test at 1,280 pixels): open `/how-its-built`; it lists every chapter in order; follow "next" from the first chapter to the last; every image on each page loads; no link on a chapter page leaves the site except the ones the chapter itself names.
+- T-CONTENT-022b (anywhere, page test at 1,280 pixels): open `/how-its-built`; the contents beside it lists every chapter in order; follow "next" from the first chapter to the last; every image on each page loads; no link on a chapter page leaves the site except the ones the chapter itself names.
 - T-CONTENT-022c (anywhere, page test at 375 pixels): a chapter is no wider than the screen and its contents list opens.
 - T-CONTENT-022d (anywhere, page test): the footer and the menu hold "How it is built" and the header does not.
+- T-CONTENT-022e (anywhere, page test at 1,280 and 375 pixels, to write: the tutorial's contents page is built in the pull request that names this scenario): `/how-its-built` holds the infographic with one link from each step to a chapter that opens, holds no ordered list of the chapters in its main text, and is no wider than the screen at 375 pixels.
 
 ### R-CONTENT-023 One page explains the whole concept
 

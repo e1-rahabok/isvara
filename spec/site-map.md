@@ -32,7 +32,7 @@ The one list of every page of isvara.io: its address, who it is for, which miles
 | `/download` | Downloads, and one zip of the Office files (the zip after release 1.0). For: Reader. | live, M7 | R-SITE-005, R-DEPLOY-007 |
 | `/mcp` | The page that documents the MCP server. For: Practitioner. | live, M7 | R-SITE-006, R-MCP-013 |
 | `/team` | About us; it also says how to write to the author. For: Every visitor. | live, M5 | R-WRITE-002 |
-| `/how-its-built` | The tutorial on spec-driven development: its contents list. For: Reader. | parallel only, M3.6 | R-CONTENT-022 |
+| `/how-its-built` | The method as an infographic; each step links to its chapter. For: Reader. | parallel only, M3.6 | R-CONTENT-022 |
 | `/how-its-built/<chapter>` | One chapter of the tutorial. For: Reader. | parallel only, M3.6 | R-CONTENT-022 |
 | `/how-its-built/templates` | The tutorial's templates: the list. For: Reader. | parallel only, M3.6 | R-CONTENT-022 |
 | `/how-its-built/templates/<name>` | One template of the tutorial. For: Reader. | parallel only, M3.6 | R-CONTENT-022 |
@@ -81,7 +81,7 @@ The one list of every page of isvara.io: its address, who it is for, which miles
 
 - **Try the PCM demo** is a link in the footer, in the Applications menu and on `/applications`. It opens PCM's public demo at its own address, in a new tab. The parallel site shows the link from M3.5 (R-SITE-011). It is no page of isvara.io.
 - **Applications** is a header entry that opens `/applications`, the page of the two on-premises applications. Its menu lists PCM and, from the day its hosted copy is live, Your own vCenter (R-SITE-001, R-SITE-021, R-VCENTER-013).
-- **Search** (⌘K) and the Ask button are on every page. They open no address of their own, and search uses the address `/api/search`, which the check leaves out because it serves no page.
+- **Search** (⌘K) and Ask, both in the header, are on every page. They open no address of their own, and search uses the address `/api/search`, which the check leaves out because it serves no page.
 
 ## Addresses that leave
 

@@ -2,57 +2,88 @@
 
 ## Purpose
 
-A check is a short script that reads two sides of a seam and fails when they disagree. It runs on every pull request, once a day, and whenever someone asks. The checks in this project are in [contract-checks](../contract-checks) and [tools](../tools), and each can be read in a few minutes.
+A check is a short script that reads two sides of a seam and fails when they disagree. It runs on every pull request, once a day and whenever someone asks. A good check can be read in a few minutes.
+
+![A check reads both sides of a seam](../images/tutorial-check.svg)
+
+<details>
+<summary>Text of the diagram, for readers that cannot see it</summary>
+
+Colour key: blue = A side of the seam; orange = The check; green = Result.
+
+Boxes, nested as drawn:
+- **Export script** (A side of the seam): Its column list
+- **Pass** (Result): The lists are equal
+- **Check script** (The check): Reads both lists, compares them, runs on every change
+- **Dashboard** (A side of the seam): Its expected columns
+- **Fail**: Names the column that differs
+- **Prove it can fail**: Rename one column on a copy of the script, run the check, expect Fail, restore the copy.
+
+Arrows (from, to, label):
+- Export script --> Check script
+- Dashboard --> Check script
+- Check script --> Pass
+- Check script --> Fail
+
+Arrows: `-->` solid, `..>` dashed.
+
+</details>
 
 ## Two kinds
 
-The first kind compares definitions. [contract-checks/kpi_definitions.py](../contract-checks/kpi_definitions.py) reads the performance definitions in the knowledge service's catalog and in the management pack's code, and compares them row by row, 49 sub-metrics in all: it finds each row by its key, then compares the name, the five limits, one flag and the interval, and also the score bands and the closure levels. It connects to nothing and runs in about a second.
+The first kind compares definitions. It reads the column list in the export script and the expected columns in the dashboard, and compares them name by name. It connects to nothing and runs in about a second.
 
-The second kind exercises the real thing. [contract-checks/agent_e2_api.py](../contract-checks/agent_e2_api.py) starts the actual knowledge service with its model switched off, then calls each endpoint using the web app's own client code and checks every field the web app reads. It takes about eight seconds. Because it uses the real code on both sides, it catches a change that a comparison of documents would miss.
+The second kind exercises the real thing. It starts the real export against a fake vCenter, loads the CSV with the dashboard's own loader, and checks every field the dashboard reads. It takes seconds. Because it uses the real code on both sides, it catches a change that a comparison of documents misses.
 
 Use the second kind where it is cheap enough. Documentation can say one thing while the code has already moved on.
 
-## Make sure a check can fail
+## Prove that a check can fail
 
-After writing a check, break something on purpose and run it. In this project a limit in the catalog was changed from 200 to 250, and the first check failed and named the row. A field in the service's response was renamed, and the second check failed and named the field. Then the changes were undone. It takes ten minutes, and without it you do not know whether the check works at all.
+After you write a check, break something on purpose and run it. Change a limit from 200 to 250 and the first check should fail and name the row. Rename a column and the second should fail and name the column. Then undo the changes. It takes ten minutes, and without it you do not know whether the check works.
 
-Plant the break on a copy of the file and restore it from the copy. In this project the agent once planned to undo a planted break with `git checkout` on the roadmap, which would also have thrown away its own edits that were not yet committed. The session's permission check refused the command.
+Plant the break on a copy of the file and restore it from the copy. Do not undo a planted break with a command that also discards your uncommitted edits.
 
-A look by hand needs the same proof as a check. When a lookup answers "not found", ask the same place for a thing you know is there. In this project five files of the live site's storage answered "not found". The agent first reported the storage as not checked, because a refused request gives the same answer. A request for a file beside them answered, and only then was "the five files are missing" a fact to report.
+A look by hand needs the same proof. When a lookup answers "not found", ask the same place for something you know is there. A refused request gives the same answer as a missing file, so "not found" alone proves nothing.
 
 ## Known gaps
 
-A new check often finds real problems that cannot all be fixed at once. The first check here found 11 sub-metrics whose names differed between the two repositories, although their limits agreed. Letting the check fail every day until all 11 were fixed would have taught everyone to ignore it. Removing it would have let the gaps grow.
+A new check often finds real problems that cannot all be fixed at once. Letting it fail every day until they are fixed teaches everyone to ignore it. Removing it lets the gaps grow.
 
-Instead the 11 were listed in the check as known gaps. They were reported, but they did not fail the run. Any new gap did fail, and so did a listed gap that had since been fixed, until someone removed it from the list. The list could only get shorter, and in the second milestone of the [roadmap](../ROADMAP.md) it reached zero. Each known gap had an open question that named who decides the fix. The last one, the Cluster Risk closure level, closed when the author answered it: release 1.0 applies one level to every cluster ([the decision log of the time](https://github.com/e1-rahabok/private-cloud-workspace/blob/8677e71/DECISIONS.md#wd-044-one-cluster-risk-closure-level-in-release-10) recorded it).
+List the existing gaps in the check as known gaps:
+
+- They are reported but do not fail the run.
+- A new gap fails the run.
+- A listed gap that has been fixed also fails the run, until someone removes it from the list. The list can only get shorter.
+- Each known gap has an open question that names who decides the fix.
 
 ## Checks on the specification itself
 
-The same idea applies to the documents. One script fails when a requirement has no source or no test scenario, or a scenario belongs to no requirement. Another fails when a file reference is not a clickable link, or when a diagram's text no longer matches its picture. A third checks the writing of every document meant for people against the author's writing rules ([tools](../tools); [chapter 13](13-working-with-the-agent.md)).
+The same idea applies to the documents:
 
-The plan itself is checked too. When the roadmap was rebuilt, a count showed that 26 of the 32 requirements of the live demo belonged to no milestone and two belonged to two. Nobody had noticed, because each milestone read well on its own. The review tool now fails when a requirement sits in no milestone or in two, and when a test that needs the lab sits in a milestone that does not run there; the milestone gate fails when two milestones own one file, or when the milestone numbers do not run in order from 1.
+- One script fails when a requirement has no source or no test scenario, or a scenario belongs to no requirement.
+- Another fails when a file reference is not a clickable link, or when a diagram's text no longer matches its picture.
+- A third checks the writing of every document meant for people against your writing rules ([chapter 13](13-working-with-the-agent.md)).
+- The plan is checked too. A count can show requirements that belong to no milestone, or to two. A check should fail both, and fail a test that needs the lab in a milestone that does not run there.
 
-A check covers only what it reads. The link check opens relative links; a link to another repository by its full GitHub address is never followed. During the restructure, bulk rewrites of paths broke links twice with every check green: once because a group in a regular expression had been renumbered, once because a pattern missed a "/". After the move, one requirement in PCM-Adapter still pointed at the workspace's deleted SYSTEM.md by its full address, until a later commit repointed it. After a bulk rewrite, search every clone for the old path.
+A check covers only what it reads. A link check that opens relative links never follows a link to another repository by its full address. After a bulk rewrite of paths, search every clone for the old path.
 
 ## Checks across repositories
 
-A change that spans repositories can deadlock its own checks. In this project one change to a contract touched two repositories. Each pull request failed only because the other had not merged, since each repository's checks used only its own branch. The rules forbid merging on a failing check and loosening a check, so the pair could not land.
+A change that spans repositories can deadlock its own checks. Each pull request fails only because the other has not merged, since each repository's checks read only its own branch. The rules forbid merging on a failing check and loosening a check, so the pair cannot land.
+
+The way through is the same-branch rule:
 
 - **The rule:** a repository's checks take each other repository at the branch with the same name as the pull request's branch, and at its main when there is none. The run prints the ref it used for each repository.
 - **A pick that cannot be made fails the run.** A branch lookup that fails for a network or permission reason is never read as "no such branch". A same-named branch that does not contain its repository's current main fails, and says to merge main into it.
-- **No check is loosened** and none exits 0 for a missing part, to let a change that spans repositories pass. The way through is one branch name in each repository.
+- **No check is loosened,** and none exits 0 for a missing part, to let a change that spans repositories pass.
 - **A shared workflow merges first,** in a pull request of its own, because every repository reads it at main.
 - **Prompt:** "Which repositories does this change touch? Use one branch name in each and link the pull requests."
 
-## Folders of the checks
-
-Name the folder for what only it holds. This workspace first kept its checks in `checks/` and its other scripts in [`tools/`](../tools), and [`tools/`](../tools) soon held checks too. A fresh reader, given only the folder names, could not tell the two apart. The checks of contracts between repositories now live in [contract-checks](../contract-checks), with their planted breaks, and every other check, of names, lab addresses, secrets, workflows, words, links or the specification, lives in [tools](../tools).
-
 ## Places they run
 
-- Locally, with one command: `uv run contract-checks/run_all.py`.
-- In GitHub Actions, on every push and pull request to this repository, once a day, and on demand.
-- On every pull request in each of the other repositories, through one shared workflow each of them calls, so a break is caught before it merges, with no wait for the next morning.
+- Locally, with one command.
+- In the hosted checks, on every push and pull request, once a day and on demand.
+- On every pull request of every other repository, through one shared workflow they all call, so a break is caught before it merges.
 
 ## Rules for the agent
 
@@ -62,4 +93,4 @@ Name the folder for what only it holds. This workspace first kept its checks in 
 
 ## Exercise
 
-Pick one seam from chapter 9's exercise. Write a script that reads both sides and compares one thing. Break one side on purpose. Did the script fail?
+Pick the seam from the exercise of [chapter 9](09-seams-and-owners.md). Write a script that reads both sides and compares one thing. Break one side on purpose. Did the script fail?
