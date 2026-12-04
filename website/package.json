@@ -131,7 +131,7 @@
   "dependencies": {
     "@ai-sdk/openai-compatible": "^2.0.52",
     "@ai-sdk/react": "^3.0.0",
-    "@modelcontextprotocol/sdk": "^1.32.1",
+    "@modelcontextprotocol/sdk": "^1.32.2",
     "@vercel/analytics": "^2.0.1",
     "@vercel/blob": "^2.5.0",
     "@vercel/oidc": "^3.8.10",
