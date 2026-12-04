@@ -49,20 +49,6 @@ export function Home({ starts, parts, entries, applications, quote, built }: Hom
   const sc = useShortcutLabel();
   const [visit, setVisit] = useState<Visit | null>(null);
 
-  // The floating Ask button appears once the Ask box has scrolled out of view.
-  useEffect(() => {
-    const check = () => {
-      const el = heroAskRef.current;
-      let off = true;
-      if (el) { const r = el.getBoundingClientRect(); off = r.bottom < 0 || r.top > window.innerHeight; }
-      set({ heroOff: off });
-    };
-    check();
-    window.addEventListener('scroll', check, { passive: true });
-    window.addEventListener('resize', check);
-    return () => { window.removeEventListener('scroll', check); window.removeEventListener('resize', check); };
-  }, [heroAskRef, set]);
-
   // First visit or return, read from the browser's own storage; today's date is written after the page has been read.
   useEffect(() => {
     let last: string | null = null;
