@@ -25,6 +25,7 @@ export function readExport(dir = EXPORT_DIR, schemaPath = `${dir}/knowledge_expo
     glossary: read('ai-knowledge/glossary.json').entries,
     userTerms: read('ai-knowledge/user-terms.json').rows,
     humanRecords: read('human-knowledge/records.json').records,
+    questions: read('questions/records.json').records,
   }
 }
 

@@ -10,10 +10,10 @@
 <text x="28.0" y="92.0" font-size="10.5" fill="#333">isvara · Read · Ask · Applications · Practice · Tools · How it's built · Download · About us · Search ⌘K · theme</text>
 <rect x="100.0" y="124.0" width="800.0" height="40.0" rx="5" fill="#f3f3f3" stroke="#8a8a8a" stroke-width="1.2"/>
 <text x="108.0" y="141.0" font-size="12" font-weight="bold" fill="#222">Title</text>
-<text x="108.0" y="156.0" font-size="10.5" fill="#333">Practice · six ways to test what you know</text>
+<text x="108.0" y="156.0" font-size="10.5" fill="#333">Practice · quizzes and a game on private cloud operations</text>
 <rect x="100.0" y="180.0" width="256.0" height="133.3" rx="5" fill="#dcdcdc" stroke="#5c5c5c" stroke-width="1.2"/>
 <text x="108.0" y="197.0" font-size="12" font-weight="bold" fill="#222">Quiz</text>
-<text x="108.0" y="212.0" font-size="10.5" fill="#333">A path or a crossing; 5 questions</text>
+<text x="108.0" y="212.0" font-size="10.5" fill="#333">A path or a crossing; 10 questions</text>
 <text x="108.0" y="227.0" font-size="10.5" fill="#333">Start a round</text>
 <rect x="372.0" y="180.0" width="256.0" height="133.3" rx="5" fill="#dcdcdc" stroke="#5c5c5c" stroke-width="1.2"/>
 <text x="380.0" y="197.0" font-size="12" font-weight="bold" fill="#222">Mastery map</text>
@@ -24,9 +24,9 @@
 <text x="652.0" y="212.0" font-size="10.5" fill="#333">One question for everyone</text>
 <text x="652.0" y="227.0" font-size="10.5" fill="#333">Answer</text>
 <rect x="100.0" y="329.3" width="392.0" height="133.3" rx="5" fill="#dcdcdc" stroke="#5c5c5c" stroke-width="1.2"/>
-<text x="108.0" y="346.3" font-size="12" font-weight="bold" fill="#222">Exam</text>
-<text x="108.0" y="361.3" font-size="10.5" fill="#333">10 very hard questions, +3 / −1</text>
-<text x="108.0" y="376.3" font-size="10.5" fill="#333">Take the exam</text>
+<text x="108.0" y="346.3" font-size="12" font-weight="bold" fill="#222">Quiz of the week</text>
+<text x="108.0" y="361.3" font-size="10.5" fill="#333">Five questions for the week</text>
+<text x="108.0" y="376.3" font-size="10.5" fill="#333">Play</text>
 <rect x="508.0" y="329.3" width="392.0" height="133.3" rx="5" fill="#dcdcdc" stroke="#5c5c5c" stroke-width="1.2"/>
 <text x="516.0" y="346.3" font-size="12" font-weight="bold" fill="#222">2am game</text>
 <text x="516.0" y="361.3" font-size="10.5" fill="#333">Three incidents</text>

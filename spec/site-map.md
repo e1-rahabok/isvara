@@ -26,20 +26,13 @@ The one list of every page of isvara.io: its address, who it is for, which miles
 | `/tools/dashboard-blueprint` | Dashboard blueprint. For: Practitioner. | live, M6 | R-TOOL-005 |
 | `/tools/failover-capacity` | Failover capacity. For: Practitioner. | live, M6 | R-TOOL-003 |
 | `/tools/advanced-troubleshooting` | The Advanced Troubleshooting talk as an explorable canvas. For: Reader. | live, M6 | R-TOOL-003 |
-| `/tools/ops-score` | Operations Score. M6 removes it and redirects it to `/tools`. For: Practitioner. | live, M6 | R-TOOL-001 |
-| `/tools/cost-calculator` | Cost calculator. M6 removes it and redirects it to `/tools`. For: Practitioner. | live, M6 | R-TOOL-001 |
-| `/tools/sla-builder` | SLA builder. M6 removes it and redirects it to `/tools`. For: Practitioner. | live, M6 | R-TOOL-001 |
-| `/tools/cluster-kpi` | Cluster KPI. M6 removes it and redirects it to `/tools`. For: Practitioner. | live, M6 | R-TOOL-001 |
-| `/tools/maturity` | Maturity. M6 removes it and redirects it to `/tools`. For: Practitioner. | live, M6 | R-TOOL-001 |
-| `/assess` | The self-assessment. M6 removes it and redirects it to `/tools`. For: Reader. | live, M6 | R-TOOL-001 |
-| `/result` | The self-assessment's result card. M6 redirects it. For: Reader. | live, M6 | R-TOOL-001 |
 | `/health-check` | The RVTools health check; it stays as it is in release 1.0. For: Practitioner. | live, after release 1.0 | R-TOOL-006 |
 | `/fleet` | The Fleet Console, framed; see the notes below. For: Practitioner. | live, M6 | R-TOOL-007 |
 | `/2am` | The 2am game; it stays as it is in release 1.0. For: Reader. | live, after release 1.0 | R-PRACTICE-007 |
-| `/download` | Downloads, and one zip of the Office files. For: Reader. | live, M7 | R-SITE-005, R-DEPLOY-007 |
+| `/download` | Downloads, and one zip of the Office files (the zip after release 1.0). For: Reader. | live, M7 | R-SITE-005, R-DEPLOY-007 |
 | `/mcp` | The page that documents the MCP server. For: Practitioner. | live, M7 | R-SITE-006, R-MCP-013 |
 | `/team` | About us; it also says how to write to the author. For: Every visitor. | live, M5 | R-WRITE-002 |
-| `/how-its-built` | The tutorial on spec-driven development: its contents list. For: Reader. | parallel only, M3.6 | R-CONTENT-022 |
+| `/how-its-built` | The method as an infographic; each step links to its chapter. For: Reader. | parallel only, M3.6 | R-CONTENT-022 |
 | `/how-its-built/<chapter>` | One chapter of the tutorial. For: Reader. | parallel only, M3.6 | R-CONTENT-022 |
 | `/how-its-built/templates` | The tutorial's templates: the list. For: Reader. | parallel only, M3.6 | R-CONTENT-022 |
 | `/how-its-built/templates/<name>` | One template of the tutorial. For: Reader. | parallel only, M3.6 | R-CONTENT-022 |
@@ -50,7 +43,7 @@ The one list of every page of isvara.io: its address, who it is for, which miles
 | Address | Page and who it is for | Status, built in | Requirements |
 |---|---|---|---|---|---|
 | `/learn` | The Book in its order, the SP5 framework and three starts. For: Reader. | parallel only, M4 | R-CONTENT-009 |
-| `/learn/sp5-framework` | The framework, in its order. For: Reader. | planned, M4 | R-CONTENT-009 |
+| `/learn/sp5-framework` | The framework, in its order. For: Reader. | parallel only, M4 | R-CONTENT-009 |
 | `/learn/<topic>` | A start and its course; the topics are listed below. For: Reader. | parallel only, M4 | R-CONTENT-010 |
 | `/learn/<topic>/<point>` | A point of the grid, reached by any route of two or three topics. For: Reader. | parallel only, M4 | R-CONTENT-011 |
 | `/learn/<topic>/lessons/<n>` | A lesson of a course split for page weight. For: Reader. | planned, M4 | R-CONTENT-010 |
@@ -60,18 +53,17 @@ The one list of every page of isvara.io: its address, who it is for, which miles
 | `/infographics/io-path` | The storage I/O path as a drawing, with links to the Book. For: Reader. | parallel only, M4 | R-CONTENT-014 |
 | `/infographics/<id>` | Six drawings, drafts until reviewed. For: Reader. | parallel only, M4.5 | R-DIAGRAM-003 |
 | `/safety` | How the guard and the evals keep Ask safe. For: Leader. | planned, M5 | R-ASK-012 |
-| `/practice` | Practice: the page that leads to every round. For: Reader. | planned, M6 | R-PRACTICE-001 |
-| `/practice/quiz` | A quiz round on a path or crossing. For: Reader. | planned, M6 | R-PRACTICE-002 |
-| `/practice/mastery` | The mastery map. For: Reader. | planned, M6 | R-PRACTICE-004 |
-| `/practice/daily` | The daily question. For: Reader. | planned, M6 | R-PRACTICE-006 |
-| `/practice/week` | The quiz of the week. For: Reader. | planned, M6 | R-PRACTICE-008 |
-| `/exam` | The exam of ten questions. For: Reader. | planned, M6 | R-EXAM-001 |
-| `/week/<week>` | The quote of the week and its detail. For: Reader. | planned, M6 | R-SITE-012 |
-| `/leaders` | For leaders: the author's SP5 corrections on one page. For: Leader. | planned, M7 | R-SITE-014 |
-| `/whats-new` | What's New: one entry a week. For: Reader. | planned, M7 | R-SITE-003 |
-| `/whats-new/<week>` | One week of What's New, an address never reused. For: Reader. | planned, M7 | R-SITE-003 |
-| `/applications` | PCM and Your own vCenter, compared. For: Practitioner. | planned, M7 | R-SITE-021 |
-| `/manual` | How to take the product and copy it privately. For: Practitioner. | planned, M7 | R-SITE-004 |
+| `/practice` | Practice: the page that leads to every round. For: Reader. | parallel only, M6 | R-PRACTICE-001 |
+| `/practice/quiz` | A quiz round on a path or crossing. For: Reader. | parallel only, M6 | R-PRACTICE-002 |
+| `/practice/mastery` | The mastery map. For: Reader. | parallel only, M6 | R-PRACTICE-004 |
+| `/practice/daily` | The daily question. For: Reader. | parallel only, M6 | R-PRACTICE-006 |
+| `/practice/week` | The quiz of the week. For: Reader. | parallel only, M6 | R-PRACTICE-008 |
+| `/week/<week>` | The quote of the week and its detail. For: Reader. | parallel only, M6 | R-SITE-012 |
+| `/leaders` | CIO brief: the author’s SP5 corrections on one page. For: Leader. | parallel only, M7 | R-SITE-014 |
+| `/whats-new` | What's New: one entry a week. For: Reader. | parallel only, M7 | R-SITE-003 |
+| `/whats-new/<week>` | One week of What's New, an address never reused. For: Reader. | parallel only, M7 | R-SITE-003 |
+| `/applications` | PCM and Your own vCenter, compared. For: Practitioner. | parallel only, M7 | R-SITE-021 |
+| `/manual` | How to take the product and copy it privately. For: Practitioner. | parallel only, M7 | R-SITE-004 |
 | `/applications/your-own-vcenter` | Your own vCenter, a standalone app (hosted copy). For: Practitioner. | planned, M9 | R-VCENTER-001 |
 
 ## Notes on single rows
@@ -89,7 +81,7 @@ The one list of every page of isvara.io: its address, who it is for, which miles
 
 - **Try the PCM demo** is a link in the footer, in the Applications menu and on `/applications`. It opens PCM's public demo at its own address, in a new tab. The parallel site shows the link from M3.5 (R-SITE-011). It is no page of isvara.io.
 - **Applications** is a header entry that opens `/applications`, the page of the two on-premises applications. Its menu lists PCM and, from the day its hosted copy is live, Your own vCenter (R-SITE-001, R-SITE-021, R-VCENTER-013).
-- **Search** (⌘K) and the Ask button are on every page. They open no address of their own, and search uses the address `/api/search`, which the check leaves out because it serves no page.
+- **Search** (⌘K) and Ask, both in the header, are on every page. They open no address of their own, and search uses the address `/api/search`, which the check leaves out because it serves no page.
 
 ## Addresses that leave
 
@@ -117,7 +109,6 @@ The same pages as the tables, by how a visitor moves down from the home page.
 ├── /ask                            Ask Agent E2
 ├── /practice                       Practice
 │   ├── /practice/quiz  /practice/mastery  /practice/daily  /practice/week
-│   ├── /exam
 │   └── /2am
 ├── /tools                          The tools index
 │   ├── /tools/capacity-planner  /tools/failover-capacity  /tools/super-metric
@@ -126,7 +117,7 @@ The same pages as the tables, by how a visitor moves down from the home page.
 ├── /applications                   The two on-premises applications
 │   └── /applications/your-own-vcenter   added in M9
 ├── /week/<week>                    The quote of the week and its detail
-├── /leaders                        For leaders
+├── /leaders                        CIO brief
 ├── /whats-new                      What's New
 ├── /concept                        The whole product as one design
 ├── /infographics/io-path           The storage I/O path as a drawing

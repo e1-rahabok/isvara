@@ -1,0 +1,114 @@
+[
+  {
+    "n": 1,
+    "line": "\"SLA is not measured on infrastructure\". A vSphere cluster running 1000 VM does not have 1 SLA. It has 1000 SLA.",
+    "strike": "Our SLA is cluster availability 99.95%.",
+    "accepted": false,
+    "method": false,
+    "section": {
+      "title": "Complaint-based Operations",
+      "href": "/read/part-1/your-private-cloud#complaint-based-operations"
+    }
+  },
+  {
+    "n": 2,
+    "line": "\"Is it up? Is it fast? Is it safe?\" The 3 major quantification of the present health. Quantify each. 0 - 100%.",
+    "strike": null,
+    "accepted": false,
+    "method": true,
+    "section": null
+  },
+  {
+    "n": 3,
+    "line": "\"Insight & Alert\". Leading indicators and lagging indicators. Proactive and reactive. Master when to use which one.",
+    "strike": null,
+    "accepted": false,
+    "method": true,
+    "section": {
+      "title": "Observability",
+      "href": "/read/part-1/purpose-driven-architecture#observability"
+    }
+  },
+  {
+    "n": 4,
+    "line": "\"Dashboard is personal + situational\". Each person has a role. The role has questions to answer. Daily, weekly, monthly. There is a dashboard for each cadence.",
+    "strike": "One dashboard for the whole team.",
+    "accepted": false,
+    "method": false,
+    "section": {
+      "title": "Implementation",
+      "href": "/read/part-2/the-art-of-dashboard#implementation"
+    }
+  },
+  {
+    "n": 5,
+    "line": "\"Alert is a guard rail. It's the last, not the first\". Use live streaming screen + proactive daily check to gain insight and prevent alert in the first place.",
+    "strike": "No alert fired, so all is well.",
+    "accepted": false,
+    "method": false,
+    "section": {
+      "title": "Proactive Operations",
+      "href": "/read/part-1/sp5-framework-process#proactive-operations"
+    }
+  },
+  {
+    "n": 6,
+    "line": "The Triple See method of observability. See Contention first, then Consumption, and then Context.",
+    "strike": null,
+    "accepted": false,
+    "method": true,
+    "section": {
+      "title": "Triple See Method",
+      "href": "/read/part-3/the-world-of-metrics#triple-see-method"
+    }
+  },
+  {
+    "n": 7,
+    "line": "\"You walk from where you stand\". Implement KPI and achieve proactive operations. Then socialize SLA.",
+    "strike": "Agree the SLA first.",
+    "accepted": false,
+    "method": false,
+    "section": null
+  },
+  {
+    "n": 8,
+    "line": "\"Do not manage utilization\". It is not something you can control. What you manage is performance and capacity.",
+    "strike": "Keep utilization at 80%.",
+    "accepted": false,
+    "method": false,
+    "section": {
+      "title": "Utilization vs Demand",
+      "href": "/read/part-1/performance--capacity#utilization-vs-demand"
+    }
+  },
+  {
+    "n": 9,
+    "line": "\"Performance & Capacity\". Speed and Space. Quality and Quantity. The Yin and Yang of private cloud operations.",
+    "strike": null,
+    "accepted": false,
+    "method": true,
+    "section": null
+  },
+  {
+    "n": 10,
+    "line": "\"Do not automate what you cannot operate.\" You're just speeding up problems. Master operations by quantifying performance. 0 - 100%. Green, yellow, orange, red. Simple 25% per band.",
+    "strike": "Automate first, then operate.",
+    "accepted": false,
+    "method": false,
+    "section": {
+      "title": "Automate | Operate",
+      "href": "/read/part-1/purpose-driven-architecture#automate--operate"
+    }
+  },
+  {
+    "n": 11,
+    "line": "\"Who is the real architect of an IT system?\" The owner of the hands on the keyboard figuring out the root cause when there is a massive problem that no one knows why. That's your real architect. The team who drew the architecture diagrams are not.",
+    "strike": "The architect is the team that drew the diagrams.",
+    "accepted": false,
+    "method": false,
+    "section": {
+      "title": "Begin with The End in Mind",
+      "href": "/read/part-1/purpose-driven-architecture#begin-with-the-end-in-mind"
+    }
+  }
+]

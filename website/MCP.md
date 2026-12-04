@@ -11,9 +11,14 @@ router, and the ops-score maths.
 
 ## Tools
 
-- **`ask_isvara(question, chapter?)`** — the grounded operations advisor (iO). Answers are grounded in
-  the Isvara private-cloud field guide and cite `/read/...` sections that resolve at isvara.io. Same
-  public, AI-Gateway-capped exposure as the site chat (authless by design).
+- **`search_book(query, kind?, regex?)`** — the site's own search over the Book's sections, technical notes, figures,
+  glossary, misreadings and metric names. At most 10 results with a snippet of at most 300 characters, each with its
+  section ID and address, and the number of the rest. No model.
+- **`read_section(id, next?)`** — one section (`part-3/cpu#cpu-vs-vcpu`), note (`notes/<note>`) or figure
+  (`<section ID>/figure-<n>`) as the Book has it, in parts of at most 24,000 characters; `next` continues. No model.
+- **`ask_isvara(question, chapter?)`** — Agent E2, the operations advisor. The question passes the injection guard, goes
+  to Agent E2 as a job and is read every few seconds until it ends. The answer lists its sources as links to the knowledge
+  files at isvara.io/knowledge/. An answer can take minutes. Same public exposure as the Ask page (authless by design).
 - **`ops_score(metric, value)`** — the four-band 0-100 operations score for one measured SLI
   (`cpu_ready` %, `mem_latency` %, `disk_latency` ms, `dropped_packets` count). Pure maths, no model cost.
 - **`health_check(vms, period?, source?)`** — the health check's live input ("VCF Operations · MCP,
@@ -38,10 +43,16 @@ router, and the ops-score maths.
 
 ## Resources
 
-- **`isvara://index`** — every cite-able chapter of the Book (the Executive Summary and Parts 1 to 4), each with its `/read` deep-link.
+- **`isvara://index`** — every cite-able chapter of the Book (the Executive Summary and Parts 1 to 4), each with its section ID and a link to the section.
 - **`isvara://thresholds`** — the SLI thresholds and how the 0-100 score is derived.
-- **`isvara://book/{id}`** — the source Markdown of a book. Ids: `exec-summary`, `part-1`, `part-2`,
+- **`isvara://book/{id}`** — the outline of a Part (each section's ID, title and word count; read the text with `read_section`). Ids: `exec-summary`, `part-1`, `part-2`,
   `part-3`, `part-4`.
+- **`isvara://edition`**, **`isvara://catalog`** and **`isvara://catalog/{page}`** — the edition this site was built from, and the catalog rows of Agent E2, 40 to a page.
+
+## Prompts
+
+- **`score_my_estate(period?)`** — steps for an agent: read the four counters from VCF Operations the way `isvara://thresholds` states, then call `health_check`.
+- **`answer_with_citations(question)`** — steps for an agent: search the Book, read the sections, then answer with the address of each section used.
 
 ## Adding it
 
@@ -62,10 +73,11 @@ URL `https://isvara.io/api/mcp`.
 
 ```bash
 npm run dev            # serves /api/mcp locally
-npm run mcp:smoke      # MCP client handshake test (tools, resources, ops_score, health_check, fleet_view, resource reads)
+npm run mcp:smoke      # MCP client handshake test: compares the server with its list (tools, resources, prompts), then calls each one
+npm run check:mcp-page # the /mcp page lists what the server registers, no more and no less
 ```
 
-`ask_isvara` needs `AI_GATEWAY_API_KEY` to answer; the smoke test skips it, so it runs without a key.
+`ask_isvara` needs `AGENT_E2_URL` and `AGENT_E2_SECRET` (Agent E2) and the AI Gateway for its guard model to answer; the smoke test skips it, so it runs without them.
 
 ## Scope
 
