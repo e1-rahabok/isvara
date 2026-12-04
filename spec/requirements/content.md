@@ -526,7 +526,7 @@ Test scenarios:
 
 Why: the old isvara.io took a section for a chapter and showed many chapters where the Word book has few. A reader who is told "Part 1, Chapter 2" must find Performance Management there, and the numbers on the site must match the Word book the reader may also hold.
 
-Source: E1, 2026-12-04: "You did not update the headings properly. The old isvara.io got the hierarchy wrong. It treats subchapter as a chapter, so it ended up with many chapters. Performance is Part 1 Chapter 2, not 1.9. See Part 3 is also wrong. Are you able to fix? Use the MS word files as the authority and fix."; R-CONTENT-002; [book-numbering.md](../book-numbering.md), which holds the outline of every Part, the numbers today and the differences.
+Source: E1, 2026-12-04: "You did not update the headings properly. The old isvara.io got the hierarchy wrong. It treats subchapter as a chapter, so it ended up with many chapters. Performance is Part 1 Chapter 2, not 1.9. See Part 3 is also wrong. Are you able to fix? Use the MS word files as the authority and fix."; DESIGN-3; CONSTRAINT-11; R-CONTENT-002; [book-numbering.md](../book-numbering.md), which holds the outline of every Part, the numbers today and the differences.
 
 Milestone: M4.
 
