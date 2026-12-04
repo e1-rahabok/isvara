@@ -31,14 +31,14 @@ Arrows: `-->` solid, `..>` dashed.
 - **Why:** you cannot take a public repository back. Copies, forks and caches stay out there. A secret, or a document you may not redistribute, stays readable in the history.
 - **Rows:** secrets, personal data, third-party material, licence, security policy, branch protection, scanning, workflows, documentation and code quality. Read each on the full history as well as on the main branch.
 - **A repository that is public already:** list each failed row in the roadmap with its fix.
-- **Enforced by:** a QA row for each repository, and a search of the full history for secrets and personal data.
+- **Enforced by:** a quality assurance (QA) row for each repository, and a search of the full history for secrets and personal data.
 - **Prompt:** "Audit this repository before it goes public. Search its whole history for secrets, personal data and files we may not redistribute, and write one row per check."
 
 ## The hygiene of a public repository
 
 Strangers read a public repository to judge the work. Anyone can fork it, open a pull request or run its workflows.
 
-- **Documentation:** a README that says what the repository is, how to run it and where the specification is.
+- **Documentation:** a README.md file that says what the repository is, how to run it and where the specification is.
 - **A security policy file** that says how to report a vulnerability privately. Turn on GitHub's private reporting, or name another private way until you do.
 - **A licence file,** or an open question that records your pending decision. A repository with no licence can be read and forked on GitHub, and nobody has the right to reuse it elsewhere.
 - **A third-party notices file** that lists each item you ship that someone else owns, with its owner, its licence and where it is used.

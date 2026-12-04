@@ -18,7 +18,7 @@ How every requirement is proven: the levels of testing, where each runs, the dat
 
 | Environment | What runs there | Who can reach it |
 |---|---|---|
-| Anywhere | Every scenario marked "anywhere", with fakes | Any machine and the CI |
+| Anywhere | Every scenario marked "anywhere", with fakes | Any machine and continuous integration (CI) |
 | <lab> | Every scenario marked "lab" | <who, and how> |
 
 - Before the milestone that runs in <lab>: report each lab scenario as not run, list it in the pull request, and go on. Never report it as passed.
@@ -42,7 +42,7 @@ A repository with tests in a special environment keeps this section, or its own 
 | <n>. End to end | <the whole demo or user path, step by step> | | Go on |
 
 - A step whose condition fails stops the run; every later scenario is reported as not run.
-- Each scenario prints its ID, PASS, FAIL or NOT RUN, and a short detail. The run fails when any scenario failed or did not run.
+- Each scenario prints its ID and its result, pass, fail or not run, and a short detail. The run fails when any scenario failed or did not run.
 - Safety: <read-only calls, the account used, where its credential lives; nothing printed or saved>.
 
 ## Oracle
@@ -60,6 +60,6 @@ A repository with tests in a special environment keeps this section, or its own 
 
 ## Traceability
 
-- Chain: GOAL or CONSTRAINT, then R-, then DESIGN-, then T-, then the test code, then the result.
+- Chain: goal or constraint, then the requirement (R-), the design choice (DESIGN-), the test scenario (T-), the test code, then the result.
 - Checked by: <script>: <which links>.
 - Not yet checked: <links, and the milestone that adds a check>.
