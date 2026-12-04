@@ -24,7 +24,12 @@ export function QuoteOfTheWeek({ items, initial }: { items: Item[]; initial: { i
   return (
     <Link href={`/week/${now.id}`} className="sig-btn" data-quote-of-the-week style={{ display: 'block', textAlign: 'left', textDecoration: 'none', color: 'var(--ink)' }}>
       <span style={{ display: 'block', fontFamily: MONO, fontSize: '12px', letterSpacing: '.08em', textTransform: 'uppercase', color: 'var(--accent)', marginBottom: '10px' }}>Quote of the week</span>
-      {q.strike && <s style={{ display: 'block', color: 'var(--mute)', fontSize: '15px', marginBottom: '6px' }}>“{q.strike}”</s>}
+      {q.strike && (
+        <>
+          <s style={{ display: 'block', color: 'var(--mute)', fontSize: '15px', marginBottom: '6px' }}>“{q.strike}”</s>
+          <span data-wrong-label style={{ display: 'block', fontFamily: MONO, fontSize: '12px', fontWeight: 700, letterSpacing: '.08em', textTransform: 'uppercase', color: 'var(--accent)', marginBottom: '6px' }}>Wrong</span>
+        </>
+      )}
       <span style={{ display: 'block', fontSize: 'clamp(18px,1.7vw,21px)', lineHeight: 1.4, fontWeight: 600 }}>“{q.quote}”</span>
       <span style={{ display: 'block', marginTop: '10px', fontSize: '14px', color: 'var(--mute)' }}>Open the page for this quote</span>
     </Link>
