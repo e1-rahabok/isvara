@@ -94,6 +94,14 @@ Four connected repositories make one product. A knowledge service answers like a
 - **Found by QA, not by the checks.** The first QA read of the rewrite found 15 defects that no script could see: project stories in different words, a role mix-up between two chapters, a rules template that was the project's own file, and slogans. A check catches a pattern; a reader catches a habit.
 - **Caught late by the site.** The site's own tagline check flagged one box of the method drawing after the text was merged. The text of a drawing is text, and every text check applies to it.
 
+## Day ten: the headings in five Word files
+
+- **The question.** The author said the Book keeps changing and that a small file of only its headings would save every session time, and asked what the agent should do to know about it.
+- **What the agent did first.** It found no such file, took the author's words as a description of a generated JSON file, and specified one. Three rounds of review fixed the details of a design that the author's own files already answered.
+- **What the author showed.** A screenshot: five small Word files in a folder of the media store. The agent fetched them, read their heading styles and found that the numbers matched the new outline.
+- **The fix.** The five files became the authority, the generated file was dropped, and a rule in two project files tells every session to read them first.
+- **Lesson.** Look for the thing the author describes before specifying one, and open the real files before writing their format into a requirement.
+
 ## Lessons by chapter
 
 | Chapter | Lesson |
@@ -110,3 +118,4 @@ Four connected repositories make one product. A knowledge service answers like a
 | 18 | A short question from you brings the agent back to the method |
 | 2 | A picture of the method on the contents page replaces a second list of chapters |
 | 17 | A separate reader finds habits a script cannot, such as project stories told in different words |
+| 7 | Open the author's real files before writing their format into a requirement |
