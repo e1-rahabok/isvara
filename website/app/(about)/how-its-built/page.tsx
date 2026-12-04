@@ -51,7 +51,7 @@ export default function HowItsBuilt() {
   return (
     <div className="sig-site prose sig-prose">
       <h1>How it is built</h1>
-      <p>A tutorial on spec-driven development with an AI agent. You write down what the system is and must do. The agent builds from those files, and a separate session tests the build before it merges. Open a step to read its chapter.</p>
+      <p>A tutorial on spec-driven development with an AI agent. You write down what the system is and must do. The agent builds from those files, and a separate quality assurance (QA) session tests the build before it merges. Open a step to read its chapter.</p>
       <p><Link href={`${BASE}/start-here`} className="h-text-accent" style={{ textDecoration: "underline" }}>Start here</Link> for the steps in the order a first project takes them.</p>
 
       <div style={kicker}>First, write the specification</div>
