@@ -81,7 +81,7 @@ The one list of every page of isvara.io: its address, who it is for, which miles
 
 - **Try the PCM demo** is a link in the footer, in the Applications menu and on `/applications`. It opens PCM's public demo at its own address, in a new tab. The parallel site shows the link from M3.5 (R-SITE-011). It is no page of isvara.io.
 - **Applications** is a header entry that opens `/applications`, the page of the two on-premises applications. Its menu lists PCM and, from the day its hosted copy is live, Your own vCenter (R-SITE-001, R-SITE-021, R-VCENTER-013).
-- **Search** (⌘K) and the Ask button are on every page. They open no address of their own, and search uses the address `/api/search`, which the check leaves out because it serves no page.
+- **Search** (⌘K) and Ask, both in the header, are on every page. They open no address of their own, and search uses the address `/api/search`, which the check leaves out because it serves no page.
 
 ## Addresses that leave
 
