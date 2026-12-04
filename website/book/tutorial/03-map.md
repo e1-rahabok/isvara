@@ -56,7 +56,7 @@ The last point matters. An agent that works only on GitHub cannot run a test tha
 
 - Writing the map from memory instead of from a survey of the code.
 - Describing the plan as if it were the present.
-- Leaving TODO lines. Fill them in, or turn them into questions for the interview.
+- Leaving unfinished lines marked "to do". Fill them in, or turn them into questions for the interview.
 
 ## Exercise
 
