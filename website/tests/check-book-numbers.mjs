@@ -5,6 +5,7 @@
 // outline of the Word books in tests/fixtures/book-outline-word.json. It fails and names the page, or the heading, whose number differs.
 import fs from 'node:fs'
 import { buildBook } from '../scripts/lib/book-pages.mjs'
+import { checkToc, compareToc, headingsOfDocx, makeDocx, outlineOfHeadings, stripPartChapter, TOC_FILES } from './lib/toc-docx.mjs'
 
 const clean = (s) => s.replace(/­/g, '').replace(/\s+/g, ' ').trim()
 
@@ -66,7 +67,7 @@ export function problemsOfBook(id, markdown, built, firstChapter = 1) {
   return problems
 }
 
-export function main() {
+export async function main() {
   const problems = []
   const books = JSON.parse(fs.readFileSync('book/books.json', 'utf8'))
   const pagesJson = JSON.parse(fs.readFileSync('book/book-pages.json', 'utf8'))
@@ -98,6 +99,16 @@ export function main() {
   }
   console.log(`the Book: ${count} differences between the numbers shown and the heading depth`)
 
+  // T-CONTENT-029a: the author's table-of-contents Word files in the media store against the outline of the site.
+  const toc = await checkToc((process.env.NEXT_PUBLIC_BOOK_MEDIA_BASE ?? '').trim(), outlineJson)
+  if (toc.status === 'checked') {
+    problems.push(...toc.problems)
+    console.log(`the table-of-contents files: ${toc.problems.length} differences from the outline of the site`)
+  } else {
+    console.log(`the table-of-contents files: not checked (${toc.reason})`)
+  }
+  problems.push(...(await tocFixtureProblems(outlineJson)))
+
   // T-CONTENT-028b: fixtures.
   const words = (n) => Array.from({ length: n }, (_, i) => `w${i}`).join(' ')
   const fixture = ['# PART 9', '', 'Intro.', '', '## Alpha', '', 'Alpha text.', '', '### A1', '', 'A1 text.', '', '## Beta', '', '### B1', '', words(30), '', '### B2', '', words(30), '', '## Gamma', '', 'Gamma text.', '', '#### Deep', '', 'Deep text.'].join('\n')
@@ -123,4 +134,53 @@ export function main() {
   console.log('book numbers check passes')
 }
 
-if (process.argv[1] && import.meta.url === new URL(process.argv[1], 'file:').href) main()
+/** T-CONTENT-029b, T-CONTENT-029c, T-CONTENT-029d: the reader and the comparison on files made here. */
+export async function tocFixtureProblems(outlineJson) {
+  const problems = []
+  const H = (level, title) => ({ level, title })
+  const site = [
+    { num: '1', title: 'Alpha', sections: [{ num: '1.1', title: 'A1' }] },
+    { num: '2', title: 'Beta', sections: [] },
+  ]
+  const file = [H(1, 'PART 9'), H(2, 'Alpha'), H(3, 'A1'), H(4, 'Deeper'), H(2, 'Beta')]
+  const fromFile = (heads) => outlineOfHeadings(headingsOfDocx(makeDocx(heads)))
+  // The same headings compare equal; a soft hyphen and a doubled "Part n Chapter k" in front do not count.
+  if (compareToc('fx', fromFile([H(1, 'PART 9'), H(2, 'Part 9 Chapter 1 Part 9 Chapter 1 Al­pha'), H(3, 'A1'), H(2, 'Beta')]), site).length) problems.push('table of contents: the doubled "Part n Chapter k" words or a soft hyphen made equal titles differ')
+  if (stripPartChapter('Part 3 Chapter 6 Part 3 Chapter 6 Cluster') !== 'Cluster') problems.push('table of contents: the doubled "Part n Chapter k" words were not removed')
+  if (compareToc('fx', fromFile(file), site).length) problems.push('table of contents: a file that equals the site reports differences')
+  // A heading right under a chapter, two levels down, is its section 1.1 (Executive Summary).
+  const es = fromFile([H(2, 'Introduction'), H(4, 'Do you need this?'), H(2, 'Next')])
+  if (es[0].sections[0]?.num !== '1.1' || es[0].sections[0]?.title !== 'Do you need this?') problems.push('table of contents: a heading two levels below a chapter is not its section 1.1')
+  // Planted differences fail and name the book and the heading (T-CONTENT-029b).
+  const planted = compareToc('fx', fromFile([H(1, 'PART 9'), H(2, 'Alpha changed'), H(3, 'A1'), H(2, 'Beta')]), site)
+  if (!planted.some((m) => m.startsWith('fx:') && m.includes('Alpha changed'))) problems.push(`table of contents: a changed chapter title was not reported with its book and title (got ${JSON.stringify(planted)})`)
+  const plantedSection = compareToc('fx', fromFile([H(2, 'Alpha'), H(3, 'A1'), H(3, 'A2'), H(2, 'Beta')]), site)
+  if (!plantedSection.length) problems.push('table of contents: an added section was not reported')
+  // The site may leave out chapters before its first one (Part 4); not the other books.
+  if (compareToc('fx', fromFile([H(2, 'One'), H(2, 'Alpha'), H(3, 'A1'), H(2, 'Beta')]), [{ num: '2', title: 'Alpha', sections: [{ num: '2.1', title: 'A1' }] }, { num: '3', title: 'Beta', sections: [] }]).length) problems.push('table of contents: the chapters before the first on the site were compared')
+  // T-CONTENT-029d: five fixture files, one planted difference; unreachable files give "not checked", never a pass.
+  const outline = {}
+  const docs = {}
+  const names = Object.fromEntries(Object.entries(TOC_FILES).map(([id, n]) => [encodeURIComponent(n), id]))
+  for (const id of Object.keys(TOC_FILES)) {
+    outline[id] = site
+    docs[id] = makeDocx(file)
+  }
+  const get = (docsOf) => async (url) => {
+    const id = names[url.split('/downloads/toc/')[1]]
+    if (!id || !docsOf[id]) throw new Error('HTTP 404')
+    return docsOf[id]
+  }
+  const ok = await checkToc('https://media.example', outline, get(docs))
+  if (ok.status !== 'checked' || ok.problems.length) problems.push(`table of contents: five equal fixture files gave ${ok.status} with ${JSON.stringify(ok.problems)}`)
+  const bad = await checkToc('https://media.example', outline, get({ ...docs, 'part-3': makeDocx([H(2, 'Alpha'), H(3, 'A1'), H(2, 'Gamma')]) }))
+  if (bad.status !== 'checked' || !bad.problems.some((m) => m.startsWith('part-3:') && m.includes('Gamma'))) problems.push(`table of contents: a planted difference in the file of Part 3 was not reported (got ${JSON.stringify(bad)})`)
+  const missing = await checkToc('https://media.example', outline, get({ ...docs, 'part-2': undefined }))
+  if (missing.status !== 'not checked' || missing.problems.length) problems.push(`table of contents: an unreachable file gave ${missing.status}, wanted "not checked"`)
+  const noBase = await checkToc('', outline, get(docs))
+  if (noBase.status !== 'not checked') problems.push('table of contents: no media base gave a pass, wanted "not checked"')
+  void outlineJson
+  return problems
+}
+
+if (process.argv[1] && import.meta.url === new URL(process.argv[1], 'file:').href) await main()

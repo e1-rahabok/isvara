@@ -567,6 +567,7 @@ Milestone: M4.
 - And no second table of contents is generated or published by the repository
 
 Test scenarios:
-- T-CONTENT-029a (anywhere, automated by `npm run check:book-numbers`, which exists once isvara#135 (R-CONTENT-028) merges; to extend): the check reads the five files and `website/book/book-outline.json`, and on the Book it reports 0 differences.
+- T-CONTENT-029a (anywhere, automated by `npm run check:book-numbers`, `website/tests/check-book-numbers.mjs` with `website/tests/lib/toc-docx.mjs`): the check reads the five files and `website/book/book-outline.json`, and on the Book it reports 0 differences.
 - T-CONTENT-029b (anywhere, same script, fixture): a fixture file with one changed chapter title fails and names the book and the title; a fixture whose files cannot be reached reports "not checked" and does not report 0 differences.
 - T-CONTENT-029c (anywhere, same script): the files give Part 1 five chapters and Part 3 eight, with Performance Management as Part 1 chapter 2 and Provider Objects as Part 3 chapter 7, Part 4's chapters 3 and 4 as SDDC vs IaaS and Epilogue, and the Executive Summary's five chapters; a title with the doubled "Part n Chapter k" words in front compares equal to the title without them.
+- T-CONTENT-029d (anywhere, same script, five fixture files made in the test): five files equal to the site's outline report 0 differences; a planted chapter title in the file of Part 3 fails and names `part-3` and the title; a file that cannot be reached, or no media base, gives "not checked". The words "Part n Chapter k" sit in a text box inside the heading in the files, so the reader leaves text boxes out and still removes the words when they lead a title.
