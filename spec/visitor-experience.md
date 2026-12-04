@@ -173,7 +173,7 @@ The header is the top band of every desktop wireframe below.
 - **Below 768 pixels:** the phone menu of section On a phone.
 - **Footer, on every page:** Read · Ask · Practice · Tools · What's New; CIO brief · Write to us · Manual · The whole concept · How it is built · Try the PCM demo · Downloads · MCP · Team · How Ask is kept safe
 - The header holds the three ways a visitor solves a problem (search, Ask, Read), then what they may not know is there (R-SITE-001). Every entry is a link.
-- ⌘K opens search from any page; ⌘I and the floating "Ask" button open Ask from any page, naming the page of the Book when the visitor is on one (R-ASK-005).
+- ⌘K opens search from any page; ⌘I and the header's Ask entry open Ask from any page, naming the page of the Book when the visitor is on one (R-ASK-005). No Ask button floats over a page (R-SITE-022).
 
 
 ## Pages

@@ -2,98 +2,170 @@
 
 ## Slices
 
-Build in thin slices. A slice goes end to end through every part it touches but covers only a narrow case, for example one cluster and one score. After each slice the whole system still works and every check passes.
+Build in thin slices. A slice goes through every part it touches but covers only a narrow case, such as one VM and one column. After each slice the whole system still works and every check passes.
 
-Order the slices by how much is unknown, and start with the most. In this project, connecting the web app to the live lab held the most unknowns: the API had never been called against a live instance, the metric keys had never been read for real, and nobody knew whether the web app's server could reach the lab at all. Whatever that slice teaches changes the later ones. Extending the same pattern to more scores has few unknowns, so it comes after.
+![A thin slice against one part at a time](../images/tutorial-slices.svg)
 
-Where the work can run limits the order too. The lab sits behind a VPN that only the author's laptop reaches, and the agent's cloud sessions cannot. Spread over three milestones, the lab tests would have held each of them open until the author had time for a lab session. The author chose to gather every lab test into the live demo's milestone and put it last, accepting that its unknowns surface later. Its first slice is still one cluster and one score.
+<details>
+<summary>Text of the diagram, for readers that cannot see it</summary>
 
-Finishing one repository before starting the next sounds tidy, but it pushes every problem between repositories to the end, where it is most expensive to fix.
+Colour key: green = Built; white = Not built yet.
+
+Boxes, nested as drawn:
+- **memory** (Built)
+- **memory** (Not built yet)
+- **memory** (Not built yet)
+- **memory** (Built)
+- **memory** (Built)
+- **memory** (Built)
+- **cpu** (Built)
+- **cpu** (Not built yet)
+- **cpu** (Not built yet)
+- **cpu** (Not built yet)
+- **cpu** (Not built yet)
+- **cpu** (Not built yet)
+- **datastore** (Built)
+- **datastore** (Not built yet)
+- **datastore** (Not built yet)
+- **datastore** (Not built yet)
+- **datastore** (Not built yet)
+- **datastore** (Not built yet)
+
+Notes on the diagram:
+- One part at a time
+- A thin slice
+- Script
+- CSV
+- Dashboard
+- Script
+- CSV
+- Dashboard
+- A slice goes end to end across every part but covers one narrow case. After each slice the whole system works and every check passes.
+
+Arrows: `-->` solid, `..>` dashed.
+
+</details>
+
+Order the slices by how much is unknown, and start with the most unknown. Connecting the dashboard to the real vCenter holds the most unknowns: nobody has called the API for real, read the real metric keys, or checked that the page's server can reach the lab. What that slice teaches changes the later ones. Extending the same pattern to more columns has few unknowns, so it comes after.
+
+Where the work can run limits the order too. If the lab sits behind a VPN that only your laptop reaches, the agent's cloud sessions cannot test against it. Gather every lab test into one late milestone, so the others do not wait for a lab session.
+
+Finishing one repository before starting the next sounds tidy, but it pushes every problem between repositories to the end, where it costs the most.
 
 ## Sessions
 
-Give each slice one long session, with no splitting into many small ones. Each session follows the same shape:
+Each slice runs in three sessions, one for each role of [chapter 13](13-working-with-the-agent.md). Each session follows the same shape.
 
-1. The agent reads the map, the contracts, the roadmap and the requirements, and the working rules of each repository the slice touches.
-2. It names the milestone and the requirement IDs it is working on. If the request belongs to none, it says so before starting.
-3. It lists anything the requirements leave open, and the person answers. Questions that can wait go into the open questions file.
-4. It builds, runs every check with the changed branches in place, and runs each repository's own tests.
-5. When the specification leaves open something only the person can supply, it writes a question that asks for that input, with the assumption it works on meanwhile, and stops that line of work.
-6. At the end it marks the finished requirements in the roadmap with their pull request, and writes corrections back into the brief, the requirements and the design.
-7. It adds the session's lessons to the case log and to the chapter of the method each belongs to. In this project the agent forgot this until the author asked, so it is now a written rule.
-8. When work remains, it writes a prompt the person can paste into the next session: the files to read, the scope already settled, the tasks, and how to report.
+**The architect, before the build:**
 
-Before asking the person to review a milestone, the agent checks that every other item of it is done. In this project the agent once asked for the review of the second milestone while four items of the first were open, any of which could still change the second.
+1. Reads the map, the contracts, the roadmap, the requirements and the working rules of each repository the slice touches.
+2. Names the milestone and the requirements the slice serves. If the request belongs to none, says so before starting.
+3. Lists anything the requirements leave open. You answer the questions that block the slice; the others go into the open questions file.
+4. When the specification leaves open something only you can supply, writes a question that asks for that input, with the assumption it works on meanwhile, and stops that line of work.
+5. Changes the specification, merges that change, and writes the two hand-offs.
+
+**The implementer:**
+
+6. Starts from its hand-off, builds on a branch, runs every check with the changed branches in place, and runs each repository's own tests.
+7. Lists each test scenario with its result and proof in the pull request, and asks for QA.
+
+**QA** runs every scenario itself and reports. After QA passes, the implementer merges.
+
+**The architect, after the merge:**
+
+8. Marks the finished requirements in the roadmap with their pull request, links QA's report, and writes corrections back into the brief, the requirements and the design.
+9. Adds the lessons of the slice to the project's own log, and to the rules file when a lesson is a rule.
+10. When work remains, writes a prompt you can paste into the next session: the files to read, the scope already settled, the tasks, and how to report.
+
+Before the architect asks you to review a milestone, it checks that every other item of the milestone is done. An open item can still change what you review.
 
 ## Order of work
 
 - **One milestone at a time.** Work only on the earliest milestone that is not done. A request that belongs to a later one is listed in one line as parked, and nothing in it is started.
-- **A suggestion gets a reply first.** Unless the person says "do it" or "decide", the agent answers a suggestion with strengths, weaknesses, gaps and a recommendation, and changes a file only after the person agrees.
-- **A milestone is done when the person has reviewed it,** from its review page, and the agent writes `: done` on its heading only then.
-- **Every approved ask gets a milestone heading** in the roadmap, with its status in the heading, before any work starts.
+- **A suggestion gets a reply first.** Unless you say "do it" or "decide", the agent answers a suggestion with strengths, weaknesses, gaps and a recommendation, and changes a file only after you agree.
+- **A milestone is done when you have reviewed it,** from its review page. The agent writes `: done` on its heading only then.
+- **Every approved ask gets a milestone heading** in the roadmap before any work starts.
 
 ## Milestone states
 
-A milestone has four states, written at the end of its heading in the roadmap: not started, in progress, in review and done. The state exists because work finishes before the person has time to review it.
+![The four states of a milestone](../images/tutorial-states.svg)
+
+<details>
+<summary>Text of the diagram, for readers that cannot see it</summary>
+
+Colour key: white = Not started; orange = In progress; blue = In review; green = Done.
+
+Boxes, nested as drawn:
+- **Not started** (Not started): Nothing built; work waits its turn
+- **In progress** (In progress): The open one: the first that is neither in review nor done
+- **In review** (In review): Finished; waits for the person. The next one may open
+- **Done** (Done): The person reviewed it; the heading says so
+
+Arrows (from, to, label):
+- Not started --> In progress: starts
+- In progress --> In review: finishes
+- In review --> Done: reviewed
+
+Arrows: `-->` solid, `..>` dashed.
+
+</details>
+
+A milestone has four states, written at the end of its heading: not started, in progress, in review and done. The fourth state exists because work finishes before you have time to review it.
 
 - **In progress:** the open milestone, the first one that is neither in review nor done. The status check, the roadmap drawing and the review page all read it.
-- **In review:** the work is finished and the person has not yet reviewed it. The next milestone may open on the person's word while this one waits. A milestone in review has no unticked line, except a line that carries the person's word that it waits, with the reason.
-- **Done:** the person has reviewed it.
-- **Why a fourth state:** in this project the author started a milestone while the one before waited for review. The check, the drawing, its text and the review page all took the first milestone not done as the only open one, so they said the new milestone had not started while nine merged pull requests said it had. The person's word and the tools disagreed, and the person found it from the drawing.
+- **In review:** the work is finished and you have not yet reviewed it. The next milestone may open on your word while this one waits. A milestone in review has no unticked line, except a line that carries your word that it waits, with the reason.
+- **Done:** you reviewed it.
+- **Why four states:** if a tool takes the first milestone that is not done as the only open one, it says a new milestone has not started while merged pull requests say it has. Your word and the tools then disagree.
 - **Prompt:** "Which milestone is open, which are in review, and does the roadmap drawing show the same?"
 
 ## Ledger of merged pull requests
 
-The roadmap is also the ledger: each pull request that merges is named in it, by repository and number, on the line of the work it did. Two rules keep it complete.
+The roadmap is also the ledger: each pull request that merges is named in it, by repository and number, on the line of the work it did. Four rules keep it complete.
 
 - **A pull request names its line.** Its description holds one line, `Roadmap: M3, <the start of a work line>`, where M3 is the third milestone, or `Roadmap: none, <a reason>`. A check fails the pull request when the line is missing or names a line that does not exist, so a build cannot start before its line is written.
 - **A daily check reads the merges.** Every pull request merged more than 24 hours ago is named in the roadmap or carries `Roadmap: none` with its reason.
-- **A tick needs proof.** A line is ticked only with a link to QA's report, or with the words that it changes the specification alone. A line ticked while its own pull request listed a test as not run is the failure this stops.
-- **Why:** the rule "the architect updates the roadmap after each merge" has no trigger in a project that runs one thread for each step, so it failed, and the author found nine unrecorded merges from a drawing. A rule the agent must remember is a check waiting to be written.
+- **A tick needs proof.** A line is ticked only with a link to QA's report, or with the words that it changes the specification alone.
+- **Why:** the rule "the architect updates the roadmap after each merge" has no trigger when each step runs in its own session, so it fails. Write such a rule as a check.
 
 ## Tests still to write
 
-A milestone cannot go to review while a test scenario of its requirements still reads "to write" or "to extend". A requirement with no test yet passes the traceability check, because a scenario exists in words, and the build can pass QA with nothing checking that requirement. A check lists every such scenario, by milestone, in each run, and fails a milestone in review or done that has one. A scenario that the test plan allows to stay unrun, such as a lab test before the lab milestone, reads "not run before <milestone>" and is not on the list.
+A milestone cannot go to review while a test scenario of its requirements still reads "to write". A requirement with no test yet passes the traceability check, because a scenario exists in words, and the build can pass QA with nothing checking that requirement. A check lists every such scenario, by milestone, in each run, and fails a milestone in review or done that has one. A scenario the test plan allows to stay unrun, such as a lab test before the lab milestone, reads "not run before <milestone>" and is not on the list.
 
 ## Best-practice review
 
-At the start of each milestone, and before a repository or a site is made public or switched over, the architect reads a list of areas that a professional team already has, against the repositories, the platforms and the lab.
+At the start of each milestone, and before a repository or a site is made public or switched over, the architect reads a list of areas that a professional team already has against the repositories, the platforms and the lab.
 
 - **The areas:** source control, supply chain, secrets, web security, AI features, applications on premises, data protection, reliability, cost, performance, release process and documentation.
-- **The output:** each gap, with its severity, written into the list, and the requirement or roadmap line that covers it. A gap that costs money or opens access goes to the person in the same session, with its context, options and a recommendation.
-- **Why:** on 2026-12-01 the author found that branch protection, security policies and update settings were missing, and that nobody had named them. Every earlier check had answered a request. Nobody owned the question of what a professional team already has, and the author had asked it each time: "What else do you miss?"
+- **The output:** each gap, with its severity, written into the list, and the requirement or roadmap line that covers it. A gap that costs money or opens access goes to you in the same session, with its context, options and a recommendation.
+- **Why:** every earlier check answered a request. Nobody owned the question of what a professional team has that you do not.
 - **A new area:** when a gap shows that the list lacks an area, add the area.
 - **Prompt:** "Read the best-practice list against our repositories and write each gap with its severity. What did we not think of?"
 
 ## Stop conditions
 
-These go into [CLAUDE.md](../CLAUDE.md), so every session follows them:
+Put these into the rules file so every session follows them:
 
 - the specification does not decide something, or two documents disagree;
 - a requirement cannot be tested as written;
 - a fix would change a contract's shape or reverse a design choice or requirement;
-- a test needs the lab and the lab cannot be reached, in which case it says so and never reports the test as passed;
+- a test needs the lab and the lab cannot be reached: the session says so and never reports the test as passed;
 - the work would delete data or change a live system.
 
 ## Git
 
 - One branch and one pull request per change, per repository.
-- A change across repositories uses the same branch name in each, and the pull requests link to each other. [Chapter 11](11-checks.md), section Checks across repositories, says why that rule needs a check.
+- A change across repositories uses the same branch name in each, and the pull requests link to each other ([chapter 11](11-checks.md), section Checks across repositories).
 - Merge in order of ownership: the owner of a contract first, then the parts that depend on it.
+- Merge only when the checks have reported and passed, and for a build only after QA has passed it ([chapter 13](13-working-with-the-agent.md)). Wait until the checks actually report: a command that waits for them can return before they have started.
 
-Merge only when the checks have reported and passed, and for a build only after QA has passed it ([chapter 13](13-working-with-the-agent.md)). Who merges depends on the stage of the project. Early on, while most changes are scope and documentation, the agent merges its own pull requests once the checks pass, and warns the person when a change is major: a contract's shape changes, a design choice or requirement is reversed, files are deleted, or several repositories change together. Waiting for a review of every documentation change would cost more than it saves. Once the product has users, routine work still merges on passing checks, and a change to a contract's shape waits for a person's review.
+Who merges depends on the stage of the project. Early on, most changes are scope and documentation. The agent merges its own pull requests once the checks pass, and warns you when a change is major. A change is major when a contract's shape changes, a design choice or requirement is reversed, files are deleted, or several repositories change together. Once the product has users, routine work still merges on passing checks, and a change to a contract's shape waits for a person's review. The checks make the early rule safe. Without them, merging unreviewed work is a gamble.
 
-The checks are what make the early rule safe. Without them, merging unreviewed work is a gamble. With them, the person can read the warnings and the roadmap instead of every change.
+Further habits:
 
-A conversation that settles several questions in a row produces several pull requests that touch the same files, such as the roadmap. Opened side by side, they conflict. Build each one on top of the one before it instead. Merging the last one then merges the whole stack.
-
-What a requirement cites goes in before the requirement. The specification check refuses a requirement whose source names an ID that does not exist yet, and each repository's CI reads those IDs from the parent's main branch. So when the author answered six questions on one day, the parent recorded the answers in a pull request of its own and merged it first. Then each child repository's pull request could cite them.
-
-A check that runs in one repository only sets the order too. The check that every repository holds the same [CLAUDE.md](../CLAUDE.md) runs in the workspace's CI and compares the workspace's copy with each child's main branch. When the method changed on 2026-11-28, the new CLAUDE.md went into the four children first, where nothing compares it, and into the workspace last, whose pull request then found all five copies equal. In the other order, the workspace's pull request would have failed until every child had caught up.
-
-Branches pile up. A branch whose commits main already holds only adds to what a reviewer must look at, and a branch ahead of main holds commits found nowhere else. In this project each repository runs a branch cleanup inside GitHub: it deletes every branch that is not ahead of main, keeps the others with the reason, and names each deleted branch with its last commit so it can be made again. The agent's cloud sessions cannot delete a branch, so before the cleanup this work fell to the person.
-
-One more lesson from this project: wait for the checks to actually report before merging. Once, the command that waits for them returned before the checks had even started, and the merge went through unchecked. The checks passed afterwards, but that was luck.
+- A conversation that settles several questions produces several pull requests that touch the same files. Build each one on top of the one before it, so merging the last merges the stack.
+- What a requirement cites goes in before the requirement. Record your answers in a pull request of its own and merge it first, so the requirements that cite them pass the check.
+- A check that runs in one repository only sets the order too. If the check that every repository holds the same rules file runs in the parent, update the children first and the parent last.
+- Branches pile up. A branch whose commits main already holds only adds noise, and a branch ahead of main holds commits found nowhere else. Run a branch cleanup that deletes the first kind, keeps the second with the reason, and names each deleted branch with its last commit.
 
 ## Exercise
 

@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="330" viewBox="0 0 960 330" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#555555"/></marker></defs>
+<rect width="960" height="330" fill="#ffffff"/>
+<text x="20" y="26" font-size="16" font-weight="bold" fill="#222" text-anchor="start">A check reads both sides of a seam</text>
+<rect x="20" y="40" width="14" height="14" rx="3" fill="#e4edfa" stroke="#1f5fae" stroke-width="1.4"/>
+<text x="40" y="52" font-size="11.5" font-weight="normal" fill="#333" text-anchor="start">A side of the seam</text>
+<rect x="175.39999999999998" y="40" width="14" height="14" rx="3" fill="#fdebd3" stroke="#c25e00" stroke-width="1.4"/>
+<text x="195.39999999999998" y="52" font-size="11.5" font-weight="normal" fill="#333" text-anchor="start">The check</text>
+<rect x="274.09999999999997" y="40" width="14" height="14" rx="3" fill="#e6f4e4" stroke="#2e7d32" stroke-width="1.4"/>
+<text x="294.09999999999997" y="52" font-size="11.5" font-weight="normal" fill="#333" text-anchor="start">Result</text>
+<rect x="20" y="80" width="250" height="56" rx="6" fill="#e4edfa" stroke="#1f5fae" stroke-width="1.4"/>
+<text x="30" y="99" font-size="13" font-weight="bold" fill="#0d2a4d" text-anchor="start">Export script</text>
+<text x="30" y="118" font-size="11.5" font-weight="normal" fill="#0d2a4d" text-anchor="start">Its column list</text>
+<rect x="20" y="160" width="250" height="56" rx="6" fill="#e4edfa" stroke="#1f5fae" stroke-width="1.4"/>
+<text x="30" y="179" font-size="13" font-weight="bold" fill="#0d2a4d" text-anchor="start">Dashboard</text>
+<text x="30" y="198" font-size="11.5" font-weight="normal" fill="#0d2a4d" text-anchor="start">Its expected columns</text>
+<rect x="360" y="100" width="200" height="88" rx="6" fill="#fdebd3" stroke="#c25e00" stroke-width="1.4"/>
+<text x="370" y="119" font-size="13" font-weight="bold" fill="#4a2400" text-anchor="start">Check script</text>
+<text x="370" y="138" font-size="11.5" font-weight="normal" fill="#4a2400" text-anchor="start">Reads both lists,</text>
+<text x="370" y="153" font-size="11.5" font-weight="normal" fill="#4a2400" text-anchor="start">compares them,</text>
+<text x="370" y="168" font-size="11.5" font-weight="normal" fill="#4a2400" text-anchor="start">runs on every change</text>
+<rect x="660" y="80" width="280" height="56" rx="6" fill="#e6f4e4" stroke="#2e7d32" stroke-width="1.4"/>
+<text x="670" y="99" font-size="13" font-weight="bold" fill="#173a16" text-anchor="start">Pass</text>
+<text x="670" y="118" font-size="11.5" font-weight="normal" fill="#173a16" text-anchor="start">The lists are equal</text>
+<rect x="660" y="160" width="280" height="56" rx="6" fill="#ffffff" stroke="#888888" stroke-width="1.4"/>
+<text x="670" y="179" font-size="13" font-weight="bold" fill="#333333" text-anchor="start">Fail</text>
+<text x="670" y="198" font-size="11.5" font-weight="normal" fill="#333333" text-anchor="start">Names the column that differs</text>
+<path d="M 270 108 L 330 108 L 330 130 L 360 130" fill="none" stroke="#555555" stroke-width="1.5" marker-end="url(#ah)"/>
+<path d="M 270 188 L 330 188 L 330 160 L 360 160" fill="none" stroke="#555555" stroke-width="1.5" marker-end="url(#ah)"/>
+<path d="M 560 125 L 610 125 L 610 108 L 660 108" fill="none" stroke="#555555" stroke-width="1.5" marker-end="url(#ah)"/>
+<path d="M 560 165 L 610 165 L 610 188 L 660 188" fill="none" stroke="#555555" stroke-width="1.5" marker-end="url(#ah)"/>
+<rect x="20" y="250" width="920" height="56" rx="6" fill="#f2f2f2" stroke="#666666" stroke-width="1.4"/>
+<text x="30" y="269" font-size="13" font-weight="bold" fill="#222222" text-anchor="start">Prove it can fail</text>
+<text x="30" y="288" font-size="11.5" font-weight="normal" fill="#222222" text-anchor="start">Rename one column on a copy of the script, run the check, expect Fail, restore the copy.</text>
+</svg>

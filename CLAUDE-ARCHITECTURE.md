@@ -135,7 +135,7 @@ the same path without the prefix.
   route groups by the visitor's reason (`(reading)`, `(asking)`, `(practice)`, `(tools)`, `(about)`),
   which change no address. A new folder at either level needs a requirement that names it first.
 - **`website/user-interface/`** holds the design: `frame/` (`Shell.tsx`: header with the
-  nav, visits pill, theme toggle and Download; footer; the ⌘K palette; the Ask button; the
+  nav, visits pill, theme toggle and Download; footer; the ⌘K palette; the
   "Powered by" overlay over `stack.tsx`; `store.tsx` (`SigProvider`/`useSig`: one state object for
   the design, which persists across routes because the shell does); `model.ts` (routes, the four
   SLIs, Parts, `TOOL_GROUPS`, the map, the sample estate, `hrefFor`); `ui.tsx`; `ThemeProvider.tsx`),
@@ -158,7 +158,7 @@ the same path without the prefix.
   thread. Hand-offs land in the Ask screen's composer (`set({ draft }); go('ask', true)`) or send
   at once (`ask(text, chapter)`); an `open(seed)` from older code is bridged to the same. **Chapter
   grounding:** a chapter page registers itself with `setChapter` (`reader/ReaderSession.tsx`), it
-  survives the move to `/ask` (where ⌘I, the Ask button and select-to-ask lead), and the store
+  survives the move to `/ask` (where ⌘I, the header's Ask and select-to-ask lead), and the store
   clears it on any other route.
 - **Ask screen** (`screens/Ask.tsx` + `Answer.tsx`): Markdown answers with numbered `/read` cite
   chips, the ops-score pill for `tool-computeOpsScore` parts, a tool status line, copy, edit and
