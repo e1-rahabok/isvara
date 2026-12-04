@@ -395,7 +395,7 @@ Test scenarios:
 
 Why: the header already holds Ask on every page (R-SITE-001), so a second Ask button that follows the reader down the page repeats it and covers the content under it, such as a card on the tutorial contents page at 1,280 pixels.
 
-Source: the author, 2026-12-04, in the project chat: "Why do we need that floating  "Ask E2" small widget? The ask agent E2 feature is already accessible from the top menu. Why does it have to be floating on every single page?"; R-ASK-005.
+Source: the author, 2026-12-04, in the project chat: "Why do we need that floating  “Ask E2” small widget? The ask agent E2 feature is already accessible from the top menu. Why does it have to be floating on every single page?"; GOAL-4 (a site that is easy to navigate); R-ASK-005.
 
 Milestone: M4.
 
