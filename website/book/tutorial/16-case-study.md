@@ -109,4 +109,4 @@ Four connected repositories make one product. A knowledge service answers like a
 | 14 | A name that needs explaining costs every session |
 | 18 | A short question from you brings the agent back to the method |
 | 2 | A picture of the method on the contents page replaces a second list of chapters |
-| 17 | A separate reader finds habits that a script cannot, such as stories in other words |
+| 17 | A separate reader finds habits a script cannot, such as project stories told in different words |
