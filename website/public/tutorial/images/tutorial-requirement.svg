@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="400" viewBox="0 0 960 400" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#555555"/></marker></defs>
+<rect width="960" height="400" fill="#ffffff"/>
+<text x="20" y="26" font-size="16" font-weight="bold" fill="#222" text-anchor="start">The parts of a requirement</text>
+<rect x="20" y="60" width="400" height="60" rx="6" fill="#e4edfa" stroke="#1f5fae" stroke-width="1.4"/>
+<text x="30" y="79" font-size="13" font-weight="bold" fill="#0d2a4d" text-anchor="start">Memory is exported in GB</text>
+<text x="30" y="98" font-size="11.5" font-weight="normal" fill="#0d2a4d" text-anchor="start">The title names a behaviour</text>
+<rect x="520" y="60" width="420" height="60" rx="6" fill="#fdebd3" stroke="#c25e00" stroke-width="1.4"/>
+<text x="530" y="79" font-size="13" font-weight="bold" fill="#4a2400" text-anchor="start">One behaviour, named by what a user sees</text>
+<path d="M 520 90 L 420 90" fill="none" stroke="#555555" stroke-width="1.5" marker-end="url(#ah)"/>
+<rect x="20" y="128" width="400" height="60" rx="6" fill="#ffffff" stroke="#888888" stroke-width="1.4"/>
+<text x="30" y="147" font-size="13" font-weight="bold" fill="#333333" text-anchor="start">Why</text>
+<text x="30" y="166" font-size="11.5" font-weight="normal" fill="#333333" text-anchor="start">A total in MB would read</text>
+<text x="30" y="181" font-size="11.5" font-weight="normal" fill="#333333" text-anchor="start">1,024 times too large</text>
+<rect x="520" y="128" width="420" height="60" rx="6" fill="#fdebd3" stroke="#c25e00" stroke-width="1.4"/>
+<text x="530" y="147" font-size="13" font-weight="bold" fill="#4a2400" text-anchor="start">What goes wrong for a user without it</text>
+<path d="M 520 158 L 420 158" fill="none" stroke="#555555" stroke-width="1.5" marker-end="url(#ah)"/>
+<rect x="20" y="196" width="400" height="60" rx="6" fill="#ffffff" stroke="#888888" stroke-width="1.4"/>
+<text x="30" y="215" font-size="13" font-weight="bold" fill="#333333" text-anchor="start">Source</text>
+<text x="30" y="234" font-size="11.5" font-weight="normal" fill="#333333" text-anchor="start">The person's answer to question 2</text>
+<rect x="520" y="196" width="420" height="60" rx="6" fill="#fdebd3" stroke="#c25e00" stroke-width="1.4"/>
+<text x="530" y="215" font-size="13" font-weight="bold" fill="#4a2400" text-anchor="start">The input it rests on; none means invented</text>
+<path d="M 520 226 L 420 226" fill="none" stroke="#555555" stroke-width="1.5" marker-end="url(#ah)"/>
+<rect x="20" y="264" width="400" height="60" rx="6" fill="#ffffff" stroke="#888888" stroke-width="1.4"/>
+<text x="30" y="283" font-size="13" font-weight="bold" fill="#333333" text-anchor="start">Given, When, Then</text>
+<text x="30" y="302" font-size="11.5" font-weight="normal" fill="#333333" text-anchor="start">A VM of 8,192 MB gives memory_gb 8</text>
+<rect x="520" y="264" width="420" height="60" rx="6" fill="#fdebd3" stroke="#c25e00" stroke-width="1.4"/>
+<text x="530" y="283" font-size="13" font-weight="bold" fill="#4a2400" text-anchor="start">Observable, with a number where one exists</text>
+<path d="M 520 294 L 420 294" fill="none" stroke="#555555" stroke-width="1.5" marker-end="url(#ah)"/>
+<rect x="20" y="332" width="400" height="60" rx="6" fill="#ffffff" stroke="#888888" stroke-width="1.4"/>
+<text x="30" y="351" font-size="13" font-weight="bold" fill="#333333" text-anchor="start">Test scenarios</text>
+<text x="30" y="370" font-size="11.5" font-weight="normal" fill="#333333" text-anchor="start">Where it runs, the data, the result</text>
+<rect x="520" y="332" width="420" height="60" rx="6" fill="#fdebd3" stroke="#c25e00" stroke-width="1.4"/>
+<text x="530" y="351" font-size="13" font-weight="bold" fill="#4a2400" text-anchor="start">At least one fails if the Why is unmet</text>
+<path d="M 520 362 L 420 362" fill="none" stroke="#555555" stroke-width="1.5" marker-end="url(#ah)"/>
+</svg>

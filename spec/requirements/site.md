@@ -1,6 +1,6 @@
 # Requirements: isvara.io switched over
 
-What the rebuilt site needs around its pages before it replaces the old one, and how each part is tested: the header and home page, What's New, the manual, downloads, the MCP endpoint and the switch from the preview. Written from the [before and after](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/design/isvara-before-and-after.md). The header, the menu and each page's wireframe are in [visitor-experience.md](../visitor-experience.md); a page test checks a page's parts in its wireframe's order. Every requirement here but R-SITE-011, which belongs to M3.5 with the public PCM demo, and R-SITE-018, which belongs to M6, belongs to milestone M7 in the workspace's [ROADMAP.md](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/ROADMAP.md). IDs are explained in the [glossary](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/glossary.md); tests named "page test" are Playwright tests in `tests/`, to write.
+What the rebuilt site needs around its pages before it replaces the old one, and how each part is tested: the header and home page, What's New, the manual, downloads, the MCP endpoint and the switch from the preview. Written from the [before and after](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/design/isvara-before-and-after.md). The header, the menu and each page's wireframe are in [visitor-experience.md](../visitor-experience.md); a page test checks a page's parts in its wireframe's order. Every requirement here but R-SITE-011, which belongs to M3.5 with the public PCM demo, R-SITE-018, which belongs to M6, and R-SITE-022, which belongs to M4, belongs to milestone M7 in the workspace's [ROADMAP.md](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/ROADMAP.md). IDs are explained in the [glossary](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/glossary.md); tests named "page test" are Playwright tests in `tests/`, to write.
 
 ### R-SITE-001 The header carries the reasons to come back
 
@@ -390,3 +390,21 @@ Test scenarios:
 - T-SITE-021b (anywhere, page test at 1,440 by 900 and at 375 by 667 pixels): the home page shows two cards of equal size in the order PCM, Your own vCenter, each with its name, its sentence, "Runs in your private cloud" and its two links; at 1,440 by 900 both cards are at least half inside the window; at 375 pixels they stack with no sideways scroll.
 - T-SITE-021c (anywhere, automated by a search of the built pages): the two names are written exactly as above on every page that names them; no page names either application with the words "demo" (outside the hosted copy's link text), "tool", "calculator", "installer", "download" or "zip" in a sentence about the application itself; the Tools index and the Downloads page hold neither application.
 - T-SITE-021d (anywhere, manual, by a fresh reader, to write, would fail if the Why were not met): five people who have never seen isvara.io open the home page for 10 seconds and are asked how many applications it offers, what each does and where it runs; at least four of five answer "two", name PCM and Your own vCenter, and say "in my own private cloud" or the like.
+
+### R-SITE-022 Ask has no floating button
+
+Why: the header already holds Ask on every page (R-SITE-001), so a second Ask button that follows the reader down the page repeats it and covers the content under it, such as a card on the tutorial contents page at 1,280 pixels.
+
+Source: the author, 2026-12-04, in the project chat: "Why do we need that floating  “Ask E2” small widget? The ask agent E2 feature is already accessible from the top menu. Why does it have to be floating on every single page?"; GOAL-4 (a site that is easy to navigate); R-ASK-005.
+
+Milestone: M4.
+
+- Given any page of the site, at any width
+- When the visitor scrolls or leaves the top of the page
+- Then no Ask button stays fixed on the screen, and nothing floats over the content
+- And Ask stays reachable as R-ASK-005 sets: the header entry (R-SITE-001), ⌘I, select-to-ask, and the Ask action in the right column of a page of the Book
+- And on the compact menu of a phone (R-SITE-008) the Ask entry stays
+
+Test scenarios:
+- T-SITE-022a (anywhere, page test in Chromium at 1,280 by 800 and 375 by 667 pixels): on `/`, `/learn`, a page of the Book and the tutorial contents page, after scrolling to the bottom, no visible element with the text "Ask" has `position: fixed`, and the header is the one place that holds Ask; the header's Ask link opens `/ask`; ⌘I opens `/ask`.
+- T-SITE-022b (anywhere, page test at 1,280 by 800 pixels): on the tutorial contents page no element sits over a card: every card's text is the top element at its centre point.

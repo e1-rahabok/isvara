@@ -1,14 +1,16 @@
 # Spec-driven development with an AI agent
 
-If you're not familiar with SDD, read this https://github.com/github/spec-kit/blob/main/README.md#spec-driven-development. This tutorial shows how to build and maintain a system of several connected applications when an AI coding agent writes most of the code. It is based on a real project: four GitHub repositories that together make one product, built by one person working with Claude over several months. Every file the tutorial mentions is in this repository, so you can read the real thing alongside the explanation.
+This tutorial shows how to build and maintain a system of several connected parts when an AI coding agent writes most of the code. You write down what the system is and must do, in files. The agent reads them at the start of every session and builds from them. Scripts check that the parts still agree.
+
+If the term is new, the [spec-kit overview](https://github.com/github/spec-kit/blob/main/README.md#spec-driven-development) is a short introduction.
 
 ## Readers
 
 - VMware administrators and architects who use an AI agent for small tasks, such as a PowerCLI script, and want it to carry larger work. No programming background is assumed.
 - Other domain experts who own the requirements but are not full-time developers.
-- Teachers and presenters. The [teaching guide](teaching-guide.md) has a plan for a workshop or a series of video calls.
+- Teachers and presenters. The [teaching guide](teaching-guide.md) has a plan for a workshop or a series of calls.
 
-The examples come from a VMware project. If you know VMware, the table below links each step to work you already do. If you don't, skip the table; the method does not depend on it.
+The examples use VMware work. If you know VMware, the table below links each step to work you already do. If you do not, skip the table; the method does not depend on it.
 
 ## The method in VMware terms
 
@@ -30,84 +32,82 @@ The examples come from a VMware project. If you know VMware, the table below lin
 | Stop conditions | Change rules: stop and escalate when the plan does not cover it |
 | The case log | Post-incident reviews, written so the next team learns |
 
-The roles match too. The customer brings the requirements, the constraints and the knowledge of the business; the architect writes the design and justifies each decision. In this method the person is the customer and the domain expert, and the agent is the architect.
+The roles match too. The customer brings the requirements, the constraints and the knowledge of the business. The architect writes the design and justifies each decision. In this method you are the customer and the domain expert, and the agent is the architect.
 
 The difference is upkeep. A design document is written once and goes stale. Here the agent reads the files at the start of every session, and scripts check them on every change, so they stay true.
 
-## Two ways to work with an AI agent
+## Prompting and specifying
 
-### Iterative prompting
+Prompting is how most people start. You describe a change in a chat, the agent makes it, and you ask for the next one. What the system is lives in your head and in the code, and each new chat starts by reading the code again. That is a good way to find out what you want. It stops working when the prototype becomes the product and the parts multiply ([chapter 1](01-why-small-chats-fail.md)).
 
-This is how most people start, and how this project was built for its first few months. You describe what you want in a chat. The agent does it. You look at the result and ask for the next change. Each conversation is short and covers one task. What the system is, and why it is the way it is, lives in your head and in the code. At the start of each conversation the agent works it out again by reading the code.
+Specifying means writing down what the system is and must do before you ask for the build, and keeping those notes as files. They are:
 
-### Spec-driven development
+- a brief: goals, scope, principles, constraints, assumptions, risks and dependencies;
+- requirements, each with its reason, acceptance criteria and test scenarios;
+- a design: the parts, the interfaces between them, who owns each shared fact, and each choice with the options it rejected;
+- a test plan that traces each goal to the test that proves it;
+- the questions still open, each asking you for input.
 
-Here you write down what the system is and what it must do before you ask the agent to build it, and you keep those notes as files in the repository. In this project the files are:
+You give the input: goals, scope, users, domain knowledge, constraints and reasons. The agent decides the rest and writes each decision where it takes effect. When it meets a gap, it asks you for the input it lacks, and the answer goes into the files.
 
-- a brief: the goals, the scope and the principles, and the constraints, assumptions, risks and dependencies;
-- requirements written so that each one can be tested, each with its reason, its acceptance criteria and its test scenarios;
-- a design: the parts, the interfaces between them, which part owns each shared fact, and each design choice with its reasons and the options it rejected;
-- a test plan, with a chain of IDs from each goal to the test that proves it;
-- the questions still open, each asking the person for input.
-
-The person supplies the input: goals, scope, users, domain knowledge, constraints and reasons. The agent decides the rest, writes each decision where it takes effect, and shows its reasoning. It reads these files at the start of every session and builds against them. Scripts check automatically that the parts still agree with each other. When the agent meets something the files do not cover, it asks for the input it lacks, and the answer goes into the files.
-
-### Comparison
-
-| | Iterative prompting | Spec-driven development |
+| | Prompting | Spec-driven development |
 |---|---|---|
-| Getting started | Immediate | Days of writing, and of answering the agent's questions |
-| Each change | Small and fast | Slower; the spec may need updating first |
-| Where knowledge about the system lives | In your head, and scattered across old chats | In files that every session reads |
-| A gap in your instructions | The agent fills it with a plausible guess, usually without saying so | The agent turns it into a question for you |
-| Interfaces between parts | Checked only if someone remembers to | Checked by scripts on every change |
-| Knowing that work is finished | The agent says it is | Its test scenarios pass |
-| Changing direction | Easy: ask for something else | The spec changes first, which costs time but leaves a record |
-| Typical failure | Drift: copies of the same fact diverge, and old features break quietly | Specs go stale or grow too detailed, and you spend time answering questions |
-| Suits | Prototypes, one-off scripts, small self-contained work, exploring an idea | Several connected parts, a system that must last, work spread over many sessions or many people |
+| Getting started | Immediate | Days of writing and answering |
+| Each change | Small and fast | Slower; the spec may change first |
+| Where the system is described | In your head and old chats | In files every session reads |
+| A gap in your instructions | A silent guess | A question to you |
+| Interfaces between parts | Checked if someone remembers | Checked by scripts on every change |
+| Knowing the work is finished | The agent says so | Its test scenarios pass |
+| Suits | A script or a prototype | Several connected parts |
 
-### Choosing between them
+Specifying has costs: it takes your time, a wrong spec is built faithfully, specs need upkeep, and the agent slips back to building first. [Chapter 1](01-why-small-chats-fail.md) lists them, and [chapter 18](18-signs-of-failure.md) shows how to catch the slip.
 
-The two are not exclusive. Prototyping by prompting is a good way to find out what you want. The trouble starts when the prototype becomes the product and the number of parts grows, because every conversation then has to rediscover what the others decided. In this project that point came when four repositories began to depend on each other: a threshold changed in one place and kept its old value in another, and a test passed while the feature it tested was broken in the next repository.
+## Reading order
 
-Spec-driven development has real costs, and the tutorial does not hide them:
+The picture shows the method. The list below gives the order in which to read the chapters the first time.
 
-- **It costs the person time.** In this project the first round of questions had 61 items and the second 66. Most could be answered with "Agree", but someone has to read them.
-- **A wrong spec is built faithfully.** The agent will implement a mistaken requirement as carefully as a correct one. The spec needs the same scrutiny as code.
-- **Specs need upkeep.** A spec that no longer matches the system is worse than none, so the checks and the habit of writing corrections back matter as much as the first draft.
-- **The agent slips back.** Even after writing the method down, the agent in this project twice went back to building first and asking afterwards, and for weeks it treated the person's answers as decisions to execute. [Chapter 16](16-case-study.md) shows each time. The person has to hold the line.
-
-## Steps in order
-
-Read the chapters in this order the first time. Each step is the practice for any project; this project and isvara.io appear only as examples.
-
-![The nine steps in order: what a specification is, set up the agent, input and decisions, write the specification, approve then review, one milestone at a time, need before cost, scripts hold the rules, signs of failure](../images/tutorial-steps.svg)
+![The method on one page: seven steps that write the specification, then seven steps that repeat for each piece of work, with failed tests going back to the build](../images/tutorial-steps.svg)
 
 <details>
 <summary>Text of the diagram, for readers that cannot see it</summary>
 
-Colour key: green = Led by the person; orange = Person and architect together; blue = Led by the architect; white = Background.
+Colour key: green = The person; blue = Architect; grey = Implementer; orange = QA; purple = Person and architect together.
 
 Boxes, nested as drawn:
-- **1 What a specification is** (Background): The files that say what to build and why
-- **2 Set up the agent** (Led by the person): Rules file, instructions, memory, three sessions
-- **3 Input and decisions** (Person and architect together): The person gives input; the architect decides
-- **4 Write the specification** (Person and architect together): Map, goals, requirements, design, test plan
-- **5 Approve, then review** (Led by the person): Approval before a step; the architect reviews it
-- **6 One milestone at a time** (Led by the architect): The earliest open one, in small slices
-- **7 Need before cost** (Person and architect together): What a step serves first, then what it costs
-- **8 Scripts hold the rules** (Led by the architect): A check fails when a rule is broken
-- **9 Signs of failure** (Led by the person): Ask the question that brings the method back
+- **1 Map** (Architect): What exists today; architect drafts, you correct
+- **2 Goals, scope** (The person): Outcomes, users, what is out
+- **3 Interview** (Person and architect together): The architect asks; you answer
+- **4 Conditions** (Person and architect together): Constraints, assumptions, risks, dependencies
+- **5 Requirements** (Person and architect together): What each part must do, and how it is accepted
+- **6 Design** (Architect): How the parts do it, and why this way
+- **7 Test plan** (Person and architect together): How each is proven, and where
+- **Your input** (The person): A goal, an answer, a correction
+- **Architect** (Architect): Changes the specification first
+- **Hand-offs** (Architect): The implementer and QA each get a written hand-off
+- **Build** (Implementer): The implementer builds on a branch
+- **QA** (QA): Runs every test; proof in each row
+- **Merge** (Implementer): After QA passes, when checks pass
+- **Report** (Architect): The architect says what QA saw
 
 Arrows (from, to, label):
-- 1 What a specification is --> 2 Set up the agent
-- 2 Set up the agent --> 3 Input and decisions
-- 3 Input and decisions --> 4 Write the specification
-- 4 Write the specification --> 5 Approve, then review
-- 6 One milestone at a time --> 7 Need before cost
-- 7 Need before cost --> 8 Scripts hold the rules
-- 8 Scripts hold the rules --> 9 Signs of failure
-- 5 Approve, then review --> 6 One milestone at a time
+- 1 Map --> 2 Goals, scope
+- 2 Goals, scope --> 3 Interview
+- 3 Interview --> 4 Conditions
+- 4 Conditions --> 5 Requirements
+- 5 Requirements --> 6 Design
+- 6 Design --> 7 Test plan
+- Your input --> Architect
+- Architect --> Hand-offs
+- Hand-offs --> Build
+- Build --> QA
+- QA --> Merge
+- Merge --> Report
+- QA --> Build: a failed test goes back
+- Report --> Your input: a correction or an answer starts the next loop
+
+Notes on the diagram:
+- Write the specification, and keep it true
+- Repeat for each piece of work
 
 Arrows: `-->` solid, `..>` dashed.
 
@@ -123,50 +123,8 @@ Arrows: `-->` solid, `..>` dashed.
 8. **Let scripts hold the rules.** A rule only the agent remembers slips; a check that fails does not, also across repositories ([chapter 11](11-checks.md)).
 9. **Watch for the signs that the method is failing,** and ask the question that brings it back ([chapter 18](18-signs-of-failure.md)).
 
-Then try it on your own work ([chapter 17](17-your-first-project.md)). The case log ([chapter 16](16-case-study.md)) shows each step in one real project. Once the steps hold, add agents one role at a time ([chapter 19](19-from-two-agents-to-many.md)). Before a repository or a site goes public, read [chapter 20](20-making-it-public.md).
+Then try it on your own work ([chapter 17](17-your-first-project.md)). The case log ([chapter 16](16-case-study.md)) shows how the method was learned, day by day. Once the steps hold, add agents one role at a time ([chapter 19](19-from-two-agents-to-many.md)). Before a repository or a site goes public, read [chapter 20](20-making-it-public.md).
 
 ## Chapters
 
-| Chapter | What it covers | Time |
-|---|---|---|
-| [1. The limits of small chats](01-why-small-chats-fail.md) | What goes wrong when a growing system is built one prompt at a time | 10 min |
-| [2. The method](02-the-method.md) | The nine steps, who leads each, and one home for each reason | 15 min |
-| [3. The map](03-map.md) | Describing what exists today | 15 min |
-| [4. Goals and scope](04-goals-and-scope.md) | What the product must achieve, for whom, and what is out | 15 min |
-| [5. The interview](05-the-interview.md) | Asking the person for input before building | 15 min |
-| [6. Constraints, assumptions, risks and dependencies](06-constraints-assumptions-risks-dependencies.md) | The conditions the work happens under, each handled its own way | 20 min |
-| [7. Requirements and acceptance criteria](07-requirements-and-acceptance.md) | Writing what "done" means, with its reason, so it can be checked | 20 min |
-| [8. Design](08-design.md) | How the parts meet the requirements, and what a visitor sees | 30 min |
-| [9. Seams and owners](09-seams-and-owners.md) | Where the parts meet, and which copy of a shared fact is the real one | 20 min |
-| [10. Test plan and traceability](10-test-plan-and-traceability.md) | Levels, environments, journeys, lab run order, oracle, traceability | 20 min |
-| [11. Checks](11-checks.md) | Scripts that prove the parts still agree | 20 min |
-| [12. Slices and sessions](12-slices-and-sessions.md) | The order of work, and how each working session runs | 15 min |
-| [13. Working with the agent](13-working-with-the-agent.md) | Input and decisions; the agent as architect, then implementer; models and effort | 20 min |
-| [14. Names and vocabulary](14-names-and-vocabulary.md) | Names, IDs and folders the agent can guess | 15 min |
-| [15. Trust in AI-written content](15-trust-in-ai-written-content.md) | Keeping published material credible when an AI writes it | 15 min |
-| [16. Case study log](16-case-study.md) | What actually happened in this project, mistakes included | 30 min |
-| [17. Your first project](17-your-first-project.md) | A week-long plan that runs the whole loop once, with QA, review and common mistakes | 20 min |
-| [18. Signs of failure](18-signs-of-failure.md) | How to tell the method is slipping, and what to do | 10 min |
-| [19. From three roles to many agents](19-from-two-agents-to-many.md) | Adding agents, with one role for each | 15 min |
-| [20. Making it public](20-making-it-public.md) | The audit, the hygiene, the parity list, fork and deploy, alerts and spend | 15 min |
-
-The [templates](templates) folder has empty versions of each file, to start your own project.
-
-## The files in this repository
-
-Each is a working example of what the method produces:
-
-| File | What it is | Chapter |
-|---|---|---|
-| [spec/README.md](../spec/README.md) | The specification's own map: its files, IDs and who writes what | 2 |
-| [spec/design/system.md](../spec/design/system.md) | The system's parts, contracts, quality attributes and design choices | 3, 8, 9 |
-| [spec/brief.md](../spec/brief.md) | Goals, scope, principles, constraints, assumptions, risks, dependencies | 4, 6 |
-| [OPEN-QUESTIONS.md](../OPEN-QUESTIONS.md) and [spec/author-input](../spec/author-input/interview-round-1.md) | The input still needed, and the interview rounds with the author's answers | 5 |
-| [spec/requirements](../spec/requirements) | Requirements with acceptance criteria and test scenarios | 7 |
-| [spec/test-plan.md](../spec/test-plan.md) | The test plan and the traceability chain | 10 |
-| [contract-checks](../contract-checks) and [tools](../tools) | The scripts that check contracts, requirements and documents | 11 |
-| [ROADMAP.md](../ROADMAP.md) | The milestones and their order | 12 |
-| [CLAUDE.md](../CLAUDE.md) and [CLAUDE-PROJECT.md](../CLAUDE-PROJECT.md) | How the agent is told to work, and this project's own rules | 13 |
-| [spec/design/public-readiness.md](../spec/design/public-readiness.md), [capability-parity.md](../spec/design/capability-parity.md) and [best-practice-review.md](../spec/design/best-practice-review.md) | The audit, the parity list and the best-practice list | 12, 20 |
-| [spec/glossary.md](../spec/glossary.md) | Every ID and term, with its meaning | 14 |
-| [DECISIONS.md](https://github.com/e1-rahabok/private-cloud-workspace/blob/8677e71/DECISIONS.md), as it was | The decision log the specification replaced | 2 |
+Each step above links to its chapters. Chapter 20 covers making a repository public, and chapter 16 is a history of how the method was learned. The [templates](templates) folder has an empty version of each file, to start your own project.

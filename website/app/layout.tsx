@@ -150,7 +150,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <ThemeProvider>
           <AgentProvider>
             {/* The whole site is the Signal design: its tokens are scoped to .sig, and the shell draws the
-                header, footer, palette (Cmd/Ctrl K) and the Ask button around every route. */}
+                header, footer, palette (Cmd/Ctrl K) around every route. */}
             <div className={`sig ${plexSans.variable} ${plexMono.variable}`}>
               <SignalShell built={builtLinks()}>{children}</SignalShell>
             </div>

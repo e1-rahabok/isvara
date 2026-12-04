@@ -8,7 +8,7 @@ import { MONO } from '../frame/ui';
 // the article to view it full size; click the image to toggle natural-size zoom (the box scrolls),
 // Escape, the Close button or the backdrop closes it. Wired by event delegation, so the
 // server-rendered <img>s need no client props. Drawn in this design's tokens, so it follows both
-// themes; it sits above the header and the Ask button (z 40) and below the ⌘K palette and the
+// themes; it sits above the header (z 40) and below the ⌘K palette and the
 // "Powered by" overlay (z 60), and stands down on Escape while either of those is open above it.
 export function ReaderLightbox() {
   const [img, setImg] = useState<{ src: string; alt: string } | null>(null);
