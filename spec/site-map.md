@@ -2,6 +2,8 @@
 
 The one list of every page of isvara.io: its address, who it is for, which milestone builds it, and whether it exists today. It is the source of truth for the pages. [visitor-experience.md](visitor-experience.md) draws each page and its menus and journeys, and the requirements in [`requirements/`](requirements) say what each page must do. A check, [`check-site-map.mjs`](../website/tests/check-site-map.mjs), fails when this list and the pages on disk disagree (R-SITE-015). IDs are explained in the workspace's [glossary](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/glossary.md); milestones are in the workspace's [ROADMAP.md](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/ROADMAP.md).
 
+What each page does, in one short file per page, is in [pages/](pages), with its coverage table.
+
 ## Reading the tables
 
 - **Status, built in** holds the status, a comma and the milestone. Status has three values. `live`: the page exists on disk and is served today by isvara.io and by the parallel site. `parallel only`: the page exists on disk and only the parallel site shows it, until the switch-over (M7). `planned`: no page exists yet.

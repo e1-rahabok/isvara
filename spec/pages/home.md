@@ -1,0 +1,41 @@
+# Home
+
+- Address: `/`
+- For: Every visitor
+
+## Purpose
+
+Sends a visitor to the one thing they came for: search the Book, ask a question, read, practise or try a tool.
+
+## Sections, in order
+
+1. Header with the menu (Read, Ask, Applications, Practice, Tools, How it is built, Download, About us), search and the theme switch.
+2. One title, one sentence on the Book's approach, a search box and an Ask box.
+3. This week: the Book as pages, technical notes, the whole concept, What's New, and today's question.
+4. The Book: in its order, the SP5 framework, and the three starts (object, technology, operation).
+5. Quote of the week, with the mistake it corrects struck above it, and a link to the CIO brief.
+6. Quiz of the week.
+7. Two applications: PCM and Your own vCenter, each with a hosted copy and how to get it.
+8. Parts of the product, with a link to the whole concept.
+9. Download and How it is built.
+10. Footer with the longer list of links.
+
+## Actions of the visitor
+
+- Search and Ask from the first screen.
+- Open any of the three starts, the SP5 framework or the Book in order.
+- Open the quote's page, take the quiz of the week or answer today's question.
+- A returning visitor also sees "Continue reading" and "Since your last visit"; a first visit sees one line on what the site is.
+
+## Source of the content
+
+The Book and its starts from the Book files; the quote and quiz from the weekly schedule; search and numbers from Agent E2's export; the rest is fixed text.
+
+## Notes
+
+On a phone the page shows a shorter set with an invitation to the desktop.
+
+## More detail
+
+- [Wireframes of the first visit and a return](../visitor-experience.md)
+- [Home requirements](../requirements/site.md)
