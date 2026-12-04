@@ -7,6 +7,7 @@
 import books from '@/book/books.json';
 import blobVersions from '@/site-logic/common/downloads-version.json';
 import { pagesForBook, type BookPage } from '@/site-logic/book-reading/bookPages';
+import { outlineForBook } from '@/site-logic/book-reading/bookOutline';
 import { THRESHOLDS, scoreFor, type Metric } from '@/site-logic/calculators/opsScore';
 import type { Report } from '@/site-logic/health-check/analyse';
 
@@ -103,7 +104,8 @@ export function bandLimits(m: Metric): string[] {
 
 // ---- The guide ---------------------------------------------------------------------------------
 type BookRow = { id: string; title: string; altitude: string; byline: string; words: number };
-export type Part = BookRow & { n: string; name: string; desc: string; pages: BookPage[]; first: string };
+/** `pages` are the pages the Book is cut into, for length; `chapters` counts its chapters by the heading hierarchy (R-CONTENT-028). */
+export type Part = BookRow & { n: string; name: string; desc: string; pages: BookPage[]; chapters: number; first: string };
 const PART_DESC: Record<string, string> = {
   'exec-summary': 'The whole idea in one sitting, for IT leaders.',
   'part-1': 'The pillars of IT operations management, and a paradigm that corrects decade-old ‘best practice’.',
@@ -115,13 +117,13 @@ export const PARTS: Part[] = (books as BookRow[]).map((b, i) => {
   const pages = pagesForBook(b.id);
   return {
     ...b, n: '0' + i, name: b.id === 'exec-summary' ? b.title : b.altitude, desc: PART_DESC[b.id] ?? '',
-    pages, first: `/read/${b.id}/${pages[0]?.slug ?? ''}`,
+    pages, chapters: outlineForBook(b.id).length, first: `/read/${b.id}/${pages[0]?.slug ?? ''}`,
   };
 });
 export const partById = (id: string) => PARTS.find((p) => p.id === id) ?? PARTS[1];
 /** Parts 1-4 (the Executive Summary is the way in, not a Part). */
 export const NUMBERED = PARTS.filter((p) => p.id !== 'exec-summary');
-export const CHAPTERS = NUMBERED.reduce((a, p) => a + p.pages.length, 0);
+export const CHAPTERS = NUMBERED.reduce((a, p) => a + p.chapters, 0);
 export const readTime = (words: number) => {
   const min = words / 240;
   return min < 90 ? `about ${Math.round(min)} min` : `about ${(min / 60).toFixed(1)} h`;
@@ -153,10 +155,10 @@ export const TOOL_SLUGS = TOOL_GROUPS.flatMap((g) => g.tools.map((t) => t[5]));
 export type MapNode = { l: string; x: number; y: number; part?: string; d: string; to: Target };
 export const MAP_NODES: Record<string, MapNode> = {
   exec: { l: 'Executive Summary', x: 500, y: 60, part: '00', d: 'The whole idea in one sitting, for IT leaders.', to: 'book:exec-summary' },
-  p1: { l: 'Concepts', x: 230, y: 210, part: '01', d: `The pillars of IT operations management, and a paradigm that corrects decade-old ‘best practice’. ${partById('part-1').pages.length} chapters.`, to: 'book:part-1' },
-  p2: { l: 'Consumption', x: 790, y: 210, part: '02', d: `Dashboards, alerts and reports that put the concepts to work, for each persona. ${partById('part-2').pages.length} chapters.`, to: 'book:part-2' },
-  p3: { l: 'Counters', x: 500, y: 450, part: '03', d: `The reference: the metrics behind the dashboards, reports and alerts. ${partById('part-3').pages.length} chapters.`, to: 'book:part-3' },
-  p4: { l: 'Miscellaneous', x: 880, y: 420, part: '04', d: `Super metrics, automation and terminology: building your own metrics and views. ${partById('part-4').pages.length} chapters.`, to: 'book:part-4' },
+  p1: { l: 'Concepts', x: 230, y: 210, part: '01', d: `The pillars of IT operations management, and a paradigm that corrects decade-old ‘best practice’. ${partById('part-1').chapters} chapters.`, to: 'book:part-1' },
+  p2: { l: 'Consumption', x: 790, y: 210, part: '02', d: `Dashboards, alerts and reports that put the concepts to work, for each persona. ${partById('part-2').chapters} chapters.`, to: 'book:part-2' },
+  p3: { l: 'Counters', x: 500, y: 450, part: '03', d: `The reference: the metrics behind the dashboards, reports and alerts. ${partById('part-3').chapters} chapters.`, to: 'book:part-3' },
+  p4: { l: 'Miscellaneous', x: 880, y: 420, part: '04', d: `Super metrics, automation and terminology: building your own metrics and views. ${partById('part-4').chapters} chapters.`, to: 'book:part-4' },
   good: { l: 'Defining good', x: 95, y: 90, d: 'Until you’ve defined good, every complaint is a crisis.', to: '/read/exec-summary/what-does-good-look-like#what-does-good-look-like' },
   sli: { l: 'Service-level indicators', x: 330, y: 110, d: 'One agreed threshold per resource, set with the tenant before anything goes wrong.', to: '/read/part-1/service-level-agreement#service-level-agreement' },
   contention: { l: 'Contention', x: 300, y: 340, d: 'Contention is proof of slowness: the time a VM waits for a resource it asked for.', to: '/read/part-1/performance--capacity#contention-vs-consumption' },
@@ -235,7 +237,7 @@ export const DIAL_QUESTIONS: [string, number][] = [
 export const DIAL = (() => {
   const P = (a: number, r: number) => { const t = (a * Math.PI) / 180; return [200 + r * Math.cos(t), 200 + r * Math.sin(t)]; };
   const f = (n: number) => n.toFixed(2);
-  const chs = NUMBERED.map((p) => p.pages.length);
+  const chs = NUMBERED.map((p) => p.chapters);
   const total = chs.reduce((a, b) => a + b, 0);
   const gap = 4, avail = 270 - gap * 3;
   let cur = 135;

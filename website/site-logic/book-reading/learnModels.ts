@@ -3,6 +3,7 @@ import { isLiveSite } from '@/site-logic/common/deployment.mjs';
 import { bookMap, noteTitle, viewData } from './learnData';
 import { sp5Door } from '@/site-logic/infographics/diagramData';
 import { pageTitle } from './bookPages';
+import { addressOfEntry, outlineForBook } from './bookOutline';
 import type { CourseModel } from '@/user-interface/learn/Course';
 import type { LearnModel } from '@/user-interface/learn/Learn';
 import type { FrameworkModel } from '@/user-interface/learn/Framework';
@@ -35,7 +36,14 @@ export function learnModel(): LearnModel {
       id: b.id,
       name: b.id === 'exec-summary' ? b.title : `${b.title}: ${b.altitude}`,
       first: viewData.pages[b.id]?.[0]?.slug,
-      chapters: (viewData.pages[b.id] ?? []).map((p) => ({ slug: p.slug, title: pageTitle(p.title) })),
+      // The Part's introduction (it has no number), then the chapters by their numbers, each with its sections (R-CONTENT-028).
+      intro: (viewData.pages[b.id] ?? []).filter((p) => !(p as { num?: string }).num).map((p) => ({ slug: p.slug, title: pageTitle(p.title) })),
+      chapters: outlineForBook(b.id).map((c) => ({
+        num: c.num,
+        title: c.title,
+        href: addressOfEntry(b.id, c),
+        sections: c.sections.map((x) => ({ num: x.num, title: x.title, href: addressOfEntry(b.id, x) })),
+      })),
     })),
   };
 }

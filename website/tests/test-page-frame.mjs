@@ -70,9 +70,9 @@ if (base) {
     // T-CONTENT-006a in the browser.
     await page.goto(`${base}/read/part-3/cpu`)
     const crumbs = (await page.textContent('article > div:first-child')) ?? ''
-    expect(/The Book\s*\/\s*Part 3[^/]*\/\s*CPU/.test(crumbs), '006a: the trail shows the Book, the Part and the chapter')
+    expect(/The Book\s*\/\s*Part 3[^/]*\/\s*2 · CPU/.test(crumbs), '006a: the trail shows the Book, the Part and the numbered chapter')
     const adj = (await page.textContent('article')) ?? ''
-    expect(/← Previous\s*The World of Metrics/.test(adj) && /Next →\s*Memory/.test(adj), '006a: the previous page is The World of Metrics and the next is Memory')
+    expect(/← Previous\s*1 · The World of Metrics/.test(adj) && /Next →\s*3 · Memory/.test(adj), '006a: the previous page is 1 The World of Metrics and the next is 3 Memory')
     expect((await page.textContent('[data-courses]'))?.includes('CPU course'), '006a: the CPU course is among the courses of the page')
     expect(await page.$('[data-course-trail]') === null, '006a: opened directly, the page shows no lesson')
     await page.goto(`${base}/learn/cpu`)
@@ -81,6 +81,38 @@ if (base) {
     await page.waitForSelector('[data-course-trail]')
     const trail = (await page.textContent('[data-course-trail]')) ?? ''
     expect(/CPU course, lesson 1/.test(trail) && /Next lesson/.test(trail), `006a: opened from the CPU course's lesson 1, the page shows the lesson and "Next lesson" (got "${trail}")`)
+
+    // T-CONTENT-028c: the sidebar shows the chapters of the open Part, and the sections under the open chapter.
+    const sidebar = async (path) => {
+      await page.goto(`${base}${path}`)
+      return page.$$eval('nav.sig-reader-nav a[data-num]', (els) => els.map((e) => ({ num: e.dataset.num, text: (e.textContent ?? '').trim(), current: e.getAttribute('aria-current') === 'page' })))
+    }
+    const s1 = await sidebar('/read/part-1/performance-management')
+    const top1 = s1.filter((x) => !x.num.includes('.')).map((x) => x.num).join()
+    expect(top1 === '1,2,3,4,5', `028c: the sidebar of Part 1 shows chapters 1,2,3,4,5 (got ${top1})`)
+    expect(s1.some((x) => x.text === '2 · Performance Management' && x.current), '028c: the sidebar shows "2 · Performance Management" as the open page')
+    expect(s1.filter((x) => x.num.startsWith('2.')).map((x) => x.num).join() === '2.1,2.2,2.3,2.4,2.5', '028c: chapter 2 shows its five sections 2.1 to 2.5 under it')
+    expect(!s1.some((x) => /^1\.\d/.test(x.num)), '028c: only the open chapter lists its sections')
+    const s3 = await sidebar('/read/part-3/provider-objects')
+    const top3 = s3.filter((x) => !x.num.includes('.')).map((x) => x.num).join()
+    expect(top3 === '1,2,3,4,5,6,7,8', `028c: the sidebar of Part 3 shows 8 chapters (got ${top3})`)
+    const sec7 = s3.filter((x) => x.num.startsWith('7.')).map((x) => `${x.num} ${x.text.replace(/^[\d.]+ · /, '')}`).join('|')
+    expect(sec7 === '7.1 Overview|7.2 Performance|7.3 Capacity|7.4 Other Metrics|7.5 esxtop', `028c: chapter 7 of Part 3 shows its five sections (got ${sec7})`)
+    const s4 = await sidebar('/read/part-4/sddc-vs-iaas')
+    expect(s4.filter((x) => !x.num.includes('.')).map((x) => x.num).join() === '3,4', '028c: Part 4 keeps the Word numbers 3 and 4')
+    const s2 = await sidebar('/read/part-2/performance')
+    expect(s2.filter((x) => !x.num.includes('.')).map((x) => x.num).join() === '1,2,3,4,5,6,7,8,9,10' && s2.filter((x) => x.num.startsWith('4.')).length === 9, '028c: Part 2 shows chapters 1 to 10, with the nine sections of chapter 4 under Performance')
+
+    // T-CONTENT-028d: the panel of the Book's home page lists the chapters of each Part, and the sections one level in.
+    await page.goto(`${base}/learn`)
+    const panel = async (id) => page.$$eval(`#book details:nth-of-type(${id}) li[data-chapter]`, (els) => els.map((e) => ({ num: e.getAttribute('data-chapter'), title: (e.querySelector('a')?.textContent ?? '').trim(), sections: [...e.querySelectorAll('li[data-section]')].map((x) => (x.textContent ?? '').trim()) })))
+    const p1 = await panel(2)
+    const p3 = await panel(4)
+    expect(p1.length === 5, `028d: the panel lists 5 chapters under Part 1 (got ${p1.length})`)
+    expect(p3.length === 8, `028d: the panel lists 8 chapters under Part 3 (got ${p3.length})`)
+    const withPerformance = p3.filter((c) => c.sections.some((x) => /^\d+\.\d+ Performance$/.test(x)))
+    expect(withPerformance.length === 1 && withPerformance[0].title.includes('Provider Objects'), `028d: "Performance" is a section under Provider Objects of Part 3 and under no other chapter (got ${withPerformance.map((c) => c.title).join()})`)
+    expect(!p3.some((c) => /^(Performance|Capacity|Other Metrics|esxtop)$/.test(c.title.replace(/^[\d.]+\s*/, ''))), '028d: no section of Provider Objects stands beside a chapter')
 
     // T-CONTENT-007a.
     await page.goto(`${base}/read/part-1/capacity-management`)
