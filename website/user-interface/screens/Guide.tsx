@@ -1,6 +1,8 @@
 'use client';
 
 import Link from 'next/link';
+import { Fragment } from 'react';
+import { addressOfEntry, outlineForBook } from '@/site-logic/book-reading/bookOutline';
 import { useShortcutLabel } from '@/site-logic/common/useShortcutLabel';
 import { DIAL_QUESTIONS, NUMBERED, PARTS, partById, readTime, hrefFor } from '../frame/model';
 import { useSig } from '../frame/store';
@@ -40,13 +42,18 @@ export function Guide({ book }: { book: string }) {
                 <Link href={guide(p.id)} aria-current={current ? 'page' : undefined} className="sig-btn h-text-accent" style={{ display: 'flex', width: '100%', gap: '12px', alignItems: 'baseline', padding: '0', border: '0', background: 'none', fontSize: '14.5px', textAlign: 'left' }}>
                   <span style={{ fontFamily: MONO, fontSize: '11.5px', color: numbered ? 'var(--dim)' : 'var(--accent)' }}>{p.n}</span>
                   <span style={{ flex: '1', color: current ? 'var(--ink)' : 'var(--ink3)' }}>{p.name}</span>
-                  <span style={{ fontFamily: MONO, fontSize: '11px', color: 'var(--dim)' }}>{numbered ? p.pages.length : ''}</span>
+                  <span style={{ fontFamily: MONO, fontSize: '11px', color: 'var(--dim)' }}>{numbered ? p.chapters : ''}</span>
                 </Link>
                 {current && (
                   <div style={{ display: 'flex', flexDirection: 'column', gap: '2px', margin: '10px 0 0 28px', fontSize: '13.5px' }}>
-                    {p.pages.map((pg) => (
-                      <Link key={pg.slug} href={read(p.id, pg.slug)} className="h-text-accent" style={{ padding: '6px 10px', paddingLeft: pg.level >= 3 ? '20px' : '10px', borderRadius: '6px', color: 'var(--ink3)' }}>
-                        {pg.num} · {pg.title}
+                    {p.pages.filter((pg) => !pg.num).map((pg) => (
+                      <Link key={pg.slug} href={read(p.id, pg.slug)} className="h-text-accent" style={{ padding: '6px 10px', borderRadius: '6px', color: 'var(--ink3)' }}>
+                        {pg.title}
+                      </Link>
+                    ))}
+                    {outlineForBook(p.id).map((c) => (
+                      <Link key={c.num} href={addressOfEntry(p.id, c)} className="h-text-accent" style={{ padding: '6px 10px', borderRadius: '6px', color: 'var(--ink3)' }}>
+                        {c.num} · {c.title}
                       </Link>
                     ))}
                   </div>
@@ -71,18 +78,34 @@ export function Guide({ book }: { book: string }) {
           <div style={{ margin: '36px 0', padding: '24px 26px', borderRadius: '12px', background: 'var(--panel2)', border: '1px solid rgba(var(--line-rgb),.1)' }}>
             <div style={{ fontFamily: MONO, fontSize: '12px', color: 'var(--accent)' }}>Start here</div>
             <p style={{ margin: '10px 0 0', fontSize: '20px', lineHeight: '1.5', color: 'var(--ink)' }}>
-              {part.pages.length} {part.pages.length === 1 ? 'chapter' : 'chapters'}, {readTime(part.words)}. Read them in order, or jump to any of them below.
+              {part.chapters} {part.chapters === 1 ? 'chapter' : 'chapters'}, {readTime(part.words)}. Read them in order, or jump to any of them below.
             </p>
             <Link href={hrefFor(part.first)} className="sig-btn h-fill" style={{ marginTop: '16px', padding: '11px 18px', border: '0', borderRadius: '8px', background: 'var(--accent-fill)', color: '#0e1014', fontSize: '14.5px', fontWeight: '600' }}>Start reading →</Link>
           </div>
           <h2 id="sig-chapters" style={h2}>Chapters</h2>
           <div style={{ display: 'flex', flexDirection: 'column', marginTop: '16px', borderTop: '1px solid rgba(var(--line-rgb),.14)' }}>
-            {part.pages.map((pg) => (
+            {part.pages.filter((pg) => !pg.num).map((pg) => (
               <Link key={pg.slug} href={hrefFor(read(part.id, pg.slug))} className="sig-btn h-panel" style={{ display: 'grid', gridTemplateColumns: '48px minmax(0,1fr) auto', gap: '16px', alignItems: 'center', padding: '14px 6px', border: '0', borderBottom: '1px solid rgba(var(--line-rgb),.1)', background: 'none', textAlign: 'left' }}>
-                <span style={{ fontFamily: MONO, fontSize: '12.5px', color: 'var(--accent)' }}>{pg.num}</span>
-                <span style={{ minWidth: '0', fontSize: '16.5px', fontWeight: '500', paddingLeft: pg.level >= 3 ? '14px' : '0' }}>{pg.title}</span>
+                <span style={{ fontFamily: MONO, fontSize: '12.5px', color: 'var(--accent)' }}></span>
+                <span style={{ minWidth: '0', fontSize: '16.5px', fontWeight: '500', paddingLeft: '0' }}>{pg.title}</span>
                 <span style={{ fontFamily: MONO, fontSize: '12px', color: 'var(--ink3)', whiteSpace: 'nowrap' }}>Read →</span>
               </Link>
+            ))}
+            {outlineForBook(part.id).map((c) => (
+              <Fragment key={c.num}>
+              <Link key={c.num} href={hrefFor(addressOfEntry(part.id, c))} className="sig-btn h-panel" style={{ display: 'grid', gridTemplateColumns: '48px minmax(0,1fr) auto', gap: '16px', alignItems: 'center', padding: '14px 6px', border: '0', borderBottom: '1px solid rgba(var(--line-rgb),.1)', background: 'none', textAlign: 'left' }}>
+                <span style={{ fontFamily: MONO, fontSize: '12.5px', color: 'var(--accent)' }}>{c.num}</span>
+                <span style={{ minWidth: '0', fontSize: '16.5px', fontWeight: '500', paddingLeft: '0' }}>{c.title}</span>
+                <span style={{ fontFamily: MONO, fontSize: '12px', color: 'var(--ink3)', whiteSpace: 'nowrap' }}>Read →</span>
+              </Link>
+                {c.sections.map((sec) => (
+              <Link key={sec.num} href={hrefFor(addressOfEntry(part.id, sec))} className="sig-btn h-panel" style={{ display: 'grid', gridTemplateColumns: '48px minmax(0,1fr) auto', gap: '16px', alignItems: 'center', padding: '9px 6px', border: '0', borderBottom: '1px solid rgba(var(--line-rgb),.1)', background: 'none', textAlign: 'left' }}>
+                <span style={{ fontFamily: MONO, fontSize: '12.5px', color: 'var(--accent)' }}>{sec.num}</span>
+                <span style={{ minWidth: '0', fontSize: '15px', fontWeight: '400', paddingLeft: '14px' }}>{sec.title}</span>
+                <span style={{ fontFamily: MONO, fontSize: '12px', color: 'var(--ink3)', whiteSpace: 'nowrap' }}>Read →</span>
+              </Link>
+                ))}
+              </Fragment>
             ))}
           </div>
           {questions.length > 0 && (

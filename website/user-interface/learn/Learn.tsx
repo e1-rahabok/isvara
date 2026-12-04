@@ -10,7 +10,7 @@ export type LearnModel = {
   starts: { id: string; name: string; topics: { id: string; name: string; href: string | null; draft?: boolean }[] }[];
   readFirst: SectionView[];
   tools: SectionView[];
-  books: { id: string; name: string; first: string; chapters: { slug: string; title: string }[] }[];
+  books: { id: string; name: string; first: string; intro: { slug: string; title: string }[]; chapters: { num: string; title: string; href: string; sections: { num: string; title: string; href: string }[] }[] }[];
 };
 
 const link: React.CSSProperties = { color: 'var(--ink3)' };
@@ -96,9 +96,23 @@ export function Learn({ m }: { m: LearnModel }) {
             <details key={b.id} style={{ borderBottom: '1px solid rgba(var(--line-rgb),.1)', padding: '14px 0' }}>
               <summary style={{ cursor: 'pointer', fontSize: '17px', fontWeight: '500' }}>{b.name}</summary>
               <ol style={{ listStyle: 'none', margin: '12px 0 0', padding: '0', columns: '3 240px', columnGap: '32px' }}>
-                {b.chapters.map((c) => (
-                  <li key={c.slug} style={{ breakInside: 'avoid', padding: '5px 0', fontSize: '15px' }}>
+                {b.intro.map((c) => (
+                  <li key={c.slug} data-intro style={{ breakInside: 'avoid', padding: '5px 0', fontSize: '15px' }}>
                     <Link href={`/read/${b.id}/${c.slug}`} className="h-text-accent" style={link}>{c.title}</Link>
+                  </li>
+                ))}
+                {b.chapters.map((c) => (
+                  <li key={c.num} data-chapter={c.num} style={{ breakInside: 'avoid', padding: '5px 0', fontSize: '15px' }}>
+                    <Link href={c.href} className="h-text-accent" style={{ ...link, fontWeight: '500' }}>{c.num} {c.title}</Link>
+                    {c.sections.length > 0 && (
+                      <ol style={{ listStyle: 'none', margin: '4px 0 6px', padding: '0 0 0 18px', fontSize: '14px' }}>
+                        {c.sections.map((x) => (
+                          <li key={x.num} data-section={x.num} style={{ padding: '2px 0' }}>
+                            <Link href={x.href} className="h-text-accent" style={link}>{x.num} {x.title}</Link>
+                          </li>
+                        ))}
+                      </ol>
+                    )}
                   </li>
                 ))}
               </ol>

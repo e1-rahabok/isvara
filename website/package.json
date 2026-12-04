@@ -68,6 +68,7 @@
     "test:pdf": "python3 tests/test_pdf_checks.py",
     "check:book-moves": "node tests/check-book-moves.mjs",
     "check:book-map": "node tests/check-book-map.mjs",
+    "check:book-numbers": "node tests/check-book-numbers.mjs",
     "test:learn": "node tests/test-learn.mjs",
     "test:address-redirects": "node tests/test-address-redirects.mjs",
     "check:page-sources": "node tests/check-page-sources.mjs",

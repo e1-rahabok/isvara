@@ -10,7 +10,7 @@ Rules, tools and paths of isvara, the repository of isvara.io. Loaded with [CLAU
 - Requirements of this repository: [`spec/requirements/`](spec/requirements) (DESIGN-4); designs in [`spec/`](spec). Each requirement belongs to the workspace milestone that ROADMAP.md names.
 - Questions inside this repository: [OPEN-QUESTIONS.md](OPEN-QUESTIONS.md), IDs Q-ISVARA-n (DESIGN-23).
 - Before each commit: run and pass `npm run lint`, `npm run typecheck` and `npm run build`, from `website/` ([CLAUDE-ARCHITECTURE.md](CLAUDE-ARCHITECTURE.md), section Commands).
-- On every pull request: [.github/workflows/checks.yml](.github/workflows/checks.yml) runs, in `website/`, `npm run lint`, `typecheck`, `test:rvtools`, `check-links`, `check:page-sources`, `test:page-text`, `test:search`, `test:page-frame`, `check:store-writes`, `check:folders`, `check:site-map`, `check:wireframes`, `check:fonts`, `test:offline-build` and `build`, then `check:indexing`, `check:seo`, `mcp:smoke` and the page tests against the built site; also `test:limits` and `check:concept`.
+- On every pull request: [.github/workflows/checks.yml](.github/workflows/checks.yml) runs, in `website/`, `npm run lint`, `typecheck`, `test:rvtools`, `check-links`, `check:page-sources`, `check:book-numbers`, `test:page-text`, `test:search`, `test:page-frame`, `check:store-writes`, `check:folders`, `check:site-map`, `check:wireframes`, `check:fonts`, `test:offline-build` and `build`, then `check:indexing`, `check:seo`, `mcp:smoke` and the page tests against the built site; also `test:limits` and `check:concept`.
 
 ## What this is
 

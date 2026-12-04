@@ -1,0 +1,626 @@
+{
+  "exec-summary": [
+    {
+      "num": "1",
+      "title": "Introduction",
+      "sections": [
+        {
+          "num": "1.1",
+          "title": "Do you need this whitepaper?"
+        }
+      ]
+    },
+    {
+      "num": "2",
+      "title": "What does “good” look like?",
+      "sections": []
+    },
+    {
+      "num": "3",
+      "title": "Service Level Agreements",
+      "sections": [
+        {
+          "num": "3.1",
+          "title": "Anatomy of an SLA"
+        },
+        {
+          "num": "3.2",
+          "title": "Availability SLA"
+        },
+        {
+          "num": "3.3",
+          "title": "Performance SLA"
+        }
+      ]
+    },
+    {
+      "num": "4",
+      "title": "Operations Management",
+      "sections": [
+        {
+          "num": "4.1",
+          "title": "Performance Management"
+        },
+        {
+          "num": "4.2",
+          "title": "Capacity Management"
+        },
+        {
+          "num": "4.3",
+          "title": "Cost & Price Management"
+        }
+      ]
+    },
+    {
+      "num": "5",
+      "title": "Next Steps",
+      "sections": []
+    }
+  ],
+  "part-1": [
+    {
+      "num": "1",
+      "title": "Your Private Cloud",
+      "sections": [
+        {
+          "num": "1.1",
+          "title": "Overview"
+        },
+        {
+          "num": "1.2",
+          "title": "Purpose-Driven Architecture"
+        },
+        {
+          "num": "1.3",
+          "title": "Service Level Agreement"
+        },
+        {
+          "num": "1.4",
+          "title": "SP5 Framework"
+        },
+        {
+          "num": "1.5",
+          "title": "SP5 Framework: Pillars"
+        },
+        {
+          "num": "1.6",
+          "title": "SP5 Framework: People"
+        },
+        {
+          "num": "1.7",
+          "title": "SP5 Framework: Process"
+        },
+        {
+          "num": "1.8",
+          "title": "Performance | Capacity"
+        }
+      ]
+    },
+    {
+      "num": "2",
+      "title": "Performance Management",
+      "sections": [
+        {
+          "num": "2.1",
+          "title": "A Day in the Life of a Cloud Admin"
+        },
+        {
+          "num": "2.2",
+          "title": "The 3 Realms"
+        },
+        {
+          "num": "2.3",
+          "title": "Key Performance Indicator"
+        },
+        {
+          "num": "2.4",
+          "title": "Baseline Profiling"
+        },
+        {
+          "num": "2.5",
+          "title": "Noisy Neighbor"
+        }
+      ]
+    },
+    {
+      "num": "3",
+      "title": "Capacity Management",
+      "sections": [
+        {
+          "num": "3.1",
+          "title": "Overview"
+        },
+        {
+          "num": "3.2",
+          "title": "Capacity Model"
+        },
+        {
+          "num": "3.3",
+          "title": "Reclamation"
+        },
+        {
+          "num": "3.4",
+          "title": "Rightsizing"
+        },
+        {
+          "num": "3.5",
+          "title": "Migration"
+        }
+      ]
+    },
+    {
+      "num": "4",
+      "title": "Configuration Management",
+      "sections": [
+        {
+          "num": "4.1",
+          "title": "Approach"
+        },
+        {
+          "num": "4.2",
+          "title": "Review List"
+        }
+      ]
+    },
+    {
+      "num": "5",
+      "title": "Value Management",
+      "sections": [
+        {
+          "num": "5.1",
+          "title": "Cost versus Price"
+        },
+        {
+          "num": "5.2",
+          "title": "Cost | Capacity"
+        },
+        {
+          "num": "5.3",
+          "title": "Cost"
+        },
+        {
+          "num": "5.4",
+          "title": "Price"
+        },
+        {
+          "num": "5.5",
+          "title": "Private Cloud | Public Cloud"
+        }
+      ]
+    }
+  ],
+  "part-2": [
+    {
+      "num": "1",
+      "title": "Proactive Operations",
+      "sections": [
+        {
+          "num": "1.1",
+          "title": "System Engagement"
+        },
+        {
+          "num": "1.2",
+          "title": "Live Screen"
+        },
+        {
+          "num": "1.3",
+          "title": "Daily Health Check"
+        },
+        {
+          "num": "1.4",
+          "title": "Business Applications"
+        },
+        {
+          "num": "1.5",
+          "title": "Alert"
+        }
+      ]
+    },
+    {
+      "num": "2",
+      "title": "The Art of Dashboard",
+      "sections": [
+        {
+          "num": "2.1",
+          "title": "Design Consideration"
+        },
+        {
+          "num": "2.2",
+          "title": "Widgets"
+        },
+        {
+          "num": "2.3",
+          "title": "Implementation"
+        }
+      ]
+    },
+    {
+      "num": "3",
+      "title": "Inventory",
+      "sections": [
+        {
+          "num": "3.1",
+          "title": "Overall Design"
+        },
+        {
+          "num": "3.2",
+          "title": "VM Inventory"
+        },
+        {
+          "num": "3.3",
+          "title": "vSphere Inventory"
+        }
+      ]
+    },
+    {
+      "num": "4",
+      "title": "Performance",
+      "sections": [
+        {
+          "num": "4.1",
+          "title": "Overall Design"
+        },
+        {
+          "num": "4.2",
+          "title": "IaaS Performance Profiling"
+        },
+        {
+          "num": "4.3",
+          "title": "Guest OS Performance Profiling"
+        },
+        {
+          "num": "4.4",
+          "title": "VM Performance"
+        },
+        {
+          "num": "4.5",
+          "title": "Heavy Hitters VM"
+        },
+        {
+          "num": "4.6",
+          "title": "Compute Performance"
+        },
+        {
+          "num": "4.7",
+          "title": "Storage Performance"
+        },
+        {
+          "num": "4.8",
+          "title": "vSAN Performance"
+        },
+        {
+          "num": "4.9",
+          "title": "Network Performance"
+        }
+      ]
+    },
+    {
+      "num": "5",
+      "title": "Capacity",
+      "sections": [
+        {
+          "num": "5.1",
+          "title": "Overall Design"
+        },
+        {
+          "num": "5.2",
+          "title": "Compute Capacity"
+        },
+        {
+          "num": "5.3",
+          "title": "Datastore Capacity"
+        },
+        {
+          "num": "5.4",
+          "title": "­vSAN Capacity"
+        },
+        {
+          "num": "5.5",
+          "title": "VM Capacity"
+        },
+        {
+          "num": "5.6",
+          "title": "Reclamation"
+        },
+        {
+          "num": "5.7",
+          "title": "Rightsizing"
+        }
+      ]
+    },
+    {
+      "num": "6",
+      "title": "Configuration",
+      "sections": [
+        {
+          "num": "6.1",
+          "title": "Overall Design"
+        },
+        {
+          "num": "6.2",
+          "title": "Resource Management"
+        },
+        {
+          "num": "6.3",
+          "title": "Consumer Dashboards"
+        },
+        {
+          "num": "6.4",
+          "title": "ESXi Configuration"
+        },
+        {
+          "num": "6.5",
+          "title": "Cluster Configuration"
+        },
+        {
+          "num": "6.6",
+          "title": "Network Configuration"
+        },
+        {
+          "num": "6.7",
+          "title": "Storage Configuration"
+        }
+      ]
+    },
+    {
+      "num": "7",
+      "title": "Availability",
+      "sections": [
+        {
+          "num": "7.1",
+          "title": "VM Availability"
+        },
+        {
+          "num": "7.2",
+          "title": "vSphere Availability"
+        }
+      ]
+    },
+    {
+      "num": "8",
+      "title": "Role-based Contents",
+      "sections": [
+        {
+          "num": "8.1",
+          "title": "IT Leadership Team"
+        },
+        {
+          "num": "8.2",
+          "title": "Level 1 Team"
+        },
+        {
+          "num": "8.3",
+          "title": "Storage Team"
+        },
+        {
+          "num": "8.4",
+          "title": "Network Team"
+        },
+        {
+          "num": "8.5",
+          "title": "Migration Team"
+        }
+      ]
+    },
+    {
+      "num": "9",
+      "title": "Logs Analysis",
+      "sections": [
+        {
+          "num": "9.1",
+          "title": "vSphere"
+        },
+        {
+          "num": "9.2",
+          "title": "Aria Operations"
+        }
+      ]
+    },
+    {
+      "num": "10",
+      "title": "Reports",
+      "sections": [
+        {
+          "num": "10.1",
+          "title": "Report | Dashboard"
+        },
+        {
+          "num": "10.2",
+          "title": "Target Audience"
+        },
+        {
+          "num": "10.3",
+          "title": "Technical Considerations"
+        },
+        {
+          "num": "10.4",
+          "title": "Functional Considerations"
+        }
+      ]
+    }
+  ],
+  "part-3": [
+    {
+      "num": "1",
+      "title": "The World of Metrics",
+      "sections": [
+        {
+          "num": "1.1",
+          "title": "Metrics Nuances"
+        },
+        {
+          "num": "1.2",
+          "title": "Metric Mastery"
+        },
+        {
+          "num": "1.3",
+          "title": "Modeling"
+        }
+      ]
+    },
+    {
+      "num": "2",
+      "title": "CPU",
+      "sections": [
+        {
+          "num": "2.1",
+          "title": "Architecture"
+        },
+        {
+          "num": "2.2",
+          "title": "VM"
+        },
+        {
+          "num": "2.3",
+          "title": "ESXi"
+        }
+      ]
+    },
+    {
+      "num": "3",
+      "title": "Memory",
+      "sections": [
+        {
+          "num": "3.1",
+          "title": "Architecture"
+        },
+        {
+          "num": "3.2",
+          "title": "VM"
+        },
+        {
+          "num": "3.3",
+          "title": "ESXi"
+        }
+      ]
+    },
+    {
+      "num": "4",
+      "title": "Storage",
+      "sections": [
+        {
+          "num": "4.1",
+          "title": "Architecture"
+        },
+        {
+          "num": "4.2",
+          "title": "VM"
+        },
+        {
+          "num": "4.3",
+          "title": "ESXi"
+        }
+      ]
+    },
+    {
+      "num": "5",
+      "title": "Network",
+      "sections": [
+        {
+          "num": "5.1",
+          "title": "Architecture"
+        },
+        {
+          "num": "5.2",
+          "title": "VM"
+        },
+        {
+          "num": "5.3",
+          "title": "ESXi"
+        }
+      ]
+    },
+    {
+      "num": "6",
+      "title": "Consumer Objects",
+      "sections": [
+        {
+          "num": "6.1",
+          "title": "Performance: Guest OS & VM"
+        },
+        {
+          "num": "6.2",
+          "title": "Capacity: Guest OS and VM"
+        }
+      ]
+    },
+    {
+      "num": "7",
+      "title": "Provider Objects",
+      "sections": [
+        {
+          "num": "7.1",
+          "title": "Overview"
+        },
+        {
+          "num": "7.2",
+          "title": "Performance"
+        },
+        {
+          "num": "7.3",
+          "title": "Capacity"
+        },
+        {
+          "num": "7.4",
+          "title": "Other Metrics"
+        },
+        {
+          "num": "7.5",
+          "title": "esxtop"
+        }
+      ]
+    },
+    {
+      "num": "8",
+      "title": "MS Windows",
+      "sections": [
+        {
+          "num": "8.1",
+          "title": "Introduction"
+        },
+        {
+          "num": "8.2",
+          "title": "CPU"
+        },
+        {
+          "num": "8.3",
+          "title": "Memory"
+        },
+        {
+          "num": "8.4",
+          "title": "Storage"
+        }
+      ]
+    }
+  ],
+  "part-4": [
+    {
+      "num": "3",
+      "title": "SDDC vs IaaS",
+      "sections": [
+        {
+          "num": "3.1",
+          "title": "VM, it is not what you think!"
+        },
+        {
+          "num": "3.2",
+          "title": "SDDC vs HDDC"
+        }
+      ]
+    },
+    {
+      "num": "4",
+      "title": "Epilogue",
+      "sections": [
+        {
+          "num": "4.1",
+          "title": "Rise of The Private Cloud Architect"
+        },
+        {
+          "num": "4.2",
+          "title": "History of The Books"
+        }
+      ]
+    }
+  ]
+}

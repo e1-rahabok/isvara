@@ -7,6 +7,7 @@ import { useTheme } from '@/user-interface/frame/ThemeProvider';
 import { recordVisit } from '@/site-logic/telemetry/visits';
 import { track, usageTool } from '@/site-logic/telemetry/usage';
 import { jumpIndex } from '@/site-logic/book-reading/jumpIndex';
+import { numberOfHref } from '@/site-logic/book-reading/bookOutline';
 import { useShortcutLabel } from '@/site-logic/common/useShortcutLabel';
 import type { SearchResult } from '@/site-logic/book-reading/search';
 import { REGEX_EXAMPLES } from '@/site-logic/book-reading/searchIndex.mjs';
@@ -288,8 +289,7 @@ const KIND: Record<string, string> = { section: 'Text', glossary: 'Term', figure
 type Item = { kind: string; label: string; run: () => void };
 /** One palette row: a quick match (`Item`), a full-text passage from /api/search, or "ask". */
 type Row = Item & { key: string; hit?: SearchResult };
-const PAGE_NUM = new Map<string, string>(PARTS.flatMap((p) => p.pages.map((pg) => [`/read/${p.id}/${pg.slug}`, pg.num])));
-const numOf = (href: string) => PAGE_NUM.get(href.split('#')[0]);
+const numOf = (href: string) => numberOfHref(href);
 
 const escapeRe = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 // Mark each occurrence of a query term (terms are lowercased; split keeps the matched pieces).
@@ -360,9 +360,9 @@ function Palette() {
     ];
     const q = S.q.trim().toLowerCase();
     if (!q) return all.slice(0, 12);
-    // Prefix the chapter number: Part 3 has two "Memory" chapters (3.3 and 3.17), among others.
+    // Prefix the number of the chapter or section: Part 3 has a "Memory" chapter (3) and a "Memory" section in other chapters.
     const chapters = jumpIndex.map((e) => {
-      const num = PAGE_NUM.get(e.href.split('#')[0]);
+      const num = numberOfHref(e.href);
       return { kind: 'Read', label: `${num ? num + ' ' : ''}${e.title} · ${e.bookTitle}`, run: close(() => follow(e.href)) };
     });
     return [...all, ...chapters].filter((i) => i.label.toLowerCase().includes(q)).slice(0, 40);

@@ -90,8 +90,8 @@ export function fidelity(s, site = join(s, 'website')) {
     for (let L = 1; L <= 7; L++) assert.equal(y[L], x[L], `${id}: the Book has ${x[L]} heading(s) at level ${L}, the copy ${y[L]}`)
   }
   // T-CONTENT-016f: the words of Part 3's chapter Provider Objects, counted as gen-chapter-index.mjs counts (\S+ runs), in two counts.
-  const THRESHOLD = Number(/const THRESHOLD = (\d+)/.exec(readFileSync('scripts/gen-chapter-index.mjs', 'utf8'))?.[1])
-  assert.ok(THRESHOLD > 0, 'THRESHOLD not found in gen-chapter-index.mjs')
+  const THRESHOLD = Number(/const THRESHOLD = (\d+)/.exec(readFileSync('scripts/lib/book-pages.mjs', 'utf8'))?.[1])
+  assert.ok(THRESHOLD > 0, 'THRESHOLD not found in scripts/lib/book-pages.mjs')
   const chapter = (f, bare) => { const t = readFileSync(f, 'utf8'); const i = t.search(/^## Provider Objects\s*$/m), j = t.search(/^## MS Windows\s*$/m); let c = t.slice(i, j); if (bare) c = c.replace(/<(tr|td|th)\b[^>]*>/gi, '<$1>'); return (c.match(/\S+/g) ?? []).length }
   const f1 = join(own, 'books/part-3.md'), f2 = join(copy, 'books/part-3.md')
   const [r1, r2, e1, e2] = [chapter(f1), chapter(f2), chapter(f1, true), chapter(f2, true)]

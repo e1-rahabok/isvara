@@ -11,13 +11,15 @@ export type Chapter = {
   anchor: string;
   page: string; // the page slug this heading lives on
   href: string; // /read/<book>/<page>#<anchor>
+  num?: string; // the heading's number, when it is a chapter or a section
 };
 
 export type Page = {
   slug: string;
   title: string;
   level: number;
-  num: string; // display number, e.g. "1" or "2.3"
+  num: string; // the number of the page's own heading: a chapter "2", a section "2.3", "" for a Part's introduction (R-CONTENT-028)
+  chapter: string; // the chapter the page sits in
   startLine: number;
   endLine: number;
 };
