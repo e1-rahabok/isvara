@@ -25,6 +25,10 @@ try {
     }
     const lists = await page.$$eval('article ol', (l) => l.length)
     expect(lists === 0, `022e at ${width}: the main text holds no ordered list of chapters (${lists} found)`)
+    // The first QA on the page, in the text a reader sees, sits inside its definition (the workspace's tutorial rule on abbreviations).
+    const text = await page.$eval('article', (el) => el.innerText)
+    const first = text.search(/\bQA\b/)
+    expect(first >= 0 && /quality assurance \(QA\)|QA \(quality assurance\)/.test(text.slice(Math.max(0, first - 20), first + 25)), `022e at ${width}: the first QA on the page is defined where it first appears`)
     const wide = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)
     expect(wide <= 0, `022e at ${width}: the page is no wider than the screen (${wide} px over)`)
     await page.close()
