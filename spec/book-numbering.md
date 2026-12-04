@@ -2,9 +2,9 @@
 
 The number of each chapter and section of the Book, taken from the author's Word books, and where the site's numbers differ today. Requirement: R-CONTENT-028 in [content.md](requirements/content.md). The author's words: [round 8](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/author-input/interview-round-8.md#the-chapters-of-the-book).
 
-## The headings file
+## The outline file
 
-The outline of the Book, and its numbers, are in one small file, `website/public/book-headings.json`, served at `/book-headings.json` (R-CONTENT-029). It is the authority for heading hierarchy and numbering after the Word books. A thread that touches a heading of the Book reads it before any Word file or PDF. The check of R-CONTENT-028 compares the site with it. Until the build writes it, the outline below is the reference.
+The outline of the Book, and its numbers, are in one small file, `website/book/book-outline.json`, served at `/book-outline.json` (R-CONTENT-029). It is the authority for heading hierarchy and numbering after the Word books. A thread that touches a heading of the Book reads it before any Word file or PDF. The check of R-CONTENT-028 compares the site with it. While it is not published, the outline below is the reference.
 
 ## Numbering in the Word book
 
