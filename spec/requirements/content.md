@@ -552,14 +552,14 @@ Test scenarios:
 
 Why: the Word books keep changing. A session that needs the Book's chapters and numbers should not open a Word file or a PDF, which is slow and, in a cloud session, often not readable. One small file with only the headings answers it.
 
-Source: E1, 2026-12-04: "The books will keep on changing in the future. To make it easier for your, you can assume vercel will have 1 small file that only has the headings. So it's tiny table of contents files. You can use it to save your time in the future. What should you do so you're aware of this facility?"; DESIGN-3; R-CONTENT-028; [book-numbering.md](../book-numbering.md). Checked on 2026-12-04: no such file exists. `website/book/chapter-index.json` (about 120 KB) holds headings at three levels without the Word numbers, and is not published.
+Source: E1, 2026-12-04: "The books will keep on changing in the future. To make it easier for your, you can assume vercel will have 1 small file that only has the headings. So it's tiny table of contents files. You can use it to save your time in the future. What should you do so you're aware of this facility?"; DESIGN-3; R-CONTENT-028; [book-numbering.md](../book-numbering.md). Checked on 2026-12-04: no published file exists. `website/book/chapter-index.json` (118,646 bytes) holds headings without the Word numbers. The outline of R-CONTENT-028, `website/book/book-outline.json` (isvara#135, about 22 KB), holds the numbers but is not served.
 
 Milestone: M4.
 
 - Given the Markdown of the Book that the weekly refresh makes from the Word books
 - When the index is regenerated (`npm run reindex`)
-- Then `website/public/book-headings.json` is written, and the site serves it at `/book-headings.json` (today `https://isvara-next.vercel.app/book-headings.json`, after the switch-over `https://isvara.io/book-headings.json`)
-- And it holds only the outline, in Word order: for each Part, its title; for each chapter, its number in the Part and its title; for each section, its number in the chapter, its title and the address of its page with the anchor; plus the edition and the commit of the text it was made from
+- Then the generator that writes `website/book/book-outline.json` (R-CONTENT-028) also writes `website/public/book-headings.json`: the same outline, published, with the edition, the commit of the text and the date of the Word files added. It is one outline in two places, never a second generator. The site serves it at `/book-headings.json` (today `https://isvara-next.vercel.app/book-headings.json`, after the switch-over `https://isvara.io/book-headings.json`)
+- And it holds only the outline, in Word order: for each Part, its title; for each chapter, its number in the Part and its title; for each section, its number in the chapter, its title and the address of its page with the anchor; plus the edition, the commit of the text and the date of the Word files it was derived from
 - And the numbers follow R-CONTENT-028 (the heading depth), and a page cut for length never changes one
 - And it holds no body text and stays under 30 KB
 - And a book that changes is a change to this file in the same pull request, so the file never lags the Markdown
@@ -567,7 +567,7 @@ Milestone: M4.
 - And the build fails when the file differs from a fresh run of the generator, or when a number shown on the site differs from the file
 
 Test scenarios:
-- T-CONTENT-029a (anywhere, automated by `npm run check:book-numbers`, to extend): the check regenerates the outline from `website/book/books/` and fails, naming the Part and the heading, when `website/public/book-headings.json` differs from it; on the Book it reports 0 differences.
+- T-CONTENT-029a (anywhere, automated by `npm run check:book-numbers`, which exists once isvara#135 (R-CONTENT-028) merges; to extend): the check regenerates the outline from `website/book/books/` and fails, naming the Part and the heading, when `website/public/book-headings.json` differs from it; on the Book it reports 0 differences.
 - T-CONTENT-029b (anywhere, same script, fixture): a fixture with a changed chapter title and an unchanged file fails and names the title; a fixture Part whose chapter 2 is cut into two pages lists one chapter 2 with its sections.
 - T-CONTENT-029c (anywhere, same script): the numbers on the built pages and in the sidebar equal the numbers of the file, and the file lists Performance Management as Part 1 chapter 2 and Provider Objects as Part 3 chapter 7 with sections 7.1 to 7.5.
 - T-CONTENT-029d (anywhere, page test, `BASE_URL=... npm run test:page-frame`): `/book-headings.json` answers 200 with JSON, under 30 KB, and holds the five books.
