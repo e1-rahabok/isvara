@@ -406,5 +406,5 @@ Milestone: M4.
 - And on the compact menu of a phone (R-SITE-008) the Ask entry stays
 
 Test scenarios:
-- T-SITE-022a (anywhere, page test in Chromium at 1,280 by 800 and 375 by 667 pixels, to write): on `/`, `/learn`, a page of the Book and the tutorial contents page, after scrolling to the bottom, no visible element with the text "Ask" has `position: fixed`, and the header is the one place that holds Ask; the header's Ask link opens `/ask`; ⌘I opens `/ask`.
-- T-SITE-022b (anywhere, page test at 1,280 by 800 pixels, to write): on the tutorial contents page no element sits over a card: every card's text is the top element at its centre point.
+- T-SITE-022a (anywhere, page test in Chromium at 1,280 by 800 and 375 by 667 pixels): on `/`, `/learn`, a page of the Book and the tutorial contents page, after scrolling to the bottom, no visible element with the text "Ask" has `position: fixed`, and the header is the one place that holds Ask; the header's Ask link opens `/ask`; ⌘I opens `/ask`.
+- T-SITE-022b (anywhere, page test at 1,280 by 800 pixels): on the tutorial contents page no element sits over a card: every card's text is the top element at its centre point.
