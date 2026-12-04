@@ -36,7 +36,7 @@ The method slips back into prompt and fix without anyone deciding it should. Eac
 
 - **Sign:** the architect says the work is done, and you are the first to open it the way a user would.
 - **Question:** "Who tested this, in which session, and where is the proof?"
-- **Rule:** every change has a test at the level where its user meets it, such as a page test in a real browser ([chapter 10](10-test-plan-and-traceability.md)). A QA session tests every build before it merges and shows a proof for each test ([chapter 13](13-working-with-the-agent.md), section Setting up the agent).
+- **Rule:** every change has a test at the level where its user meets it, such as a page test in a real browser ([chapter 10](10-test-plan-and-traceability.md)). A quality assurance (QA) session tests every build before it merges and shows a proof for each test ([chapter 13](13-working-with-the-agent.md), section Setting up the agent).
 
 ## Replies you cannot read
 
