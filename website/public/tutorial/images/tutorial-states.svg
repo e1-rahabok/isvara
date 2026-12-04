@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="220" viewBox="0 0 1000 220" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#555555"/></marker></defs>
+<rect width="1000" height="220" fill="#ffffff"/>
+<text x="20" y="26" font-size="16" font-weight="bold" fill="#222" text-anchor="start">The four states of a milestone</text>
+<rect x="20" y="40" width="14" height="14" rx="3" fill="#ffffff" stroke="#888888" stroke-width="1.4"/>
+<text x="40" y="52" font-size="11.5" font-weight="normal" fill="#333" text-anchor="start">Not started</text>
+<rect x="131.3" y="40" width="14" height="14" rx="3" fill="#fdebd3" stroke="#c25e00" stroke-width="1.4"/>
+<text x="151.3" y="52" font-size="11.5" font-weight="normal" fill="#333" text-anchor="start">In progress</text>
+<rect x="242.60000000000002" y="40" width="14" height="14" rx="3" fill="#e4edfa" stroke="#1f5fae" stroke-width="1.4"/>
+<text x="262.6" y="52" font-size="11.5" font-weight="normal" fill="#333" text-anchor="start">In review</text>
+<rect x="341.3" y="40" width="14" height="14" rx="3" fill="#e6f4e4" stroke="#2e7d32" stroke-width="1.4"/>
+<text x="361.3" y="52" font-size="11.5" font-weight="normal" fill="#333" text-anchor="start">Done</text>
+<rect x="20" y="80" width="180" height="84" rx="6" fill="#ffffff" stroke="#888888" stroke-width="1.4"/>
+<text x="30" y="99" font-size="13" font-weight="bold" fill="#333333" text-anchor="start">Not started</text>
+<text x="30" y="118" font-size="11.5" font-weight="normal" fill="#333333" text-anchor="start">Nothing built;</text>
+<text x="30" y="133" font-size="11.5" font-weight="normal" fill="#333333" text-anchor="start">work waits its turn</text>
+<rect x="280" y="80" width="180" height="84" rx="6" fill="#fdebd3" stroke="#c25e00" stroke-width="1.4"/>
+<text x="290" y="99" font-size="13" font-weight="bold" fill="#4a2400" text-anchor="start">In progress</text>
+<text x="290" y="118" font-size="11.5" font-weight="normal" fill="#4a2400" text-anchor="start">The open one: the</text>
+<text x="290" y="133" font-size="11.5" font-weight="normal" fill="#4a2400" text-anchor="start">first that is neither</text>
+<text x="290" y="148" font-size="11.5" font-weight="normal" fill="#4a2400" text-anchor="start">in review nor done</text>
+<rect x="540" y="80" width="180" height="84" rx="6" fill="#e4edfa" stroke="#1f5fae" stroke-width="1.4"/>
+<text x="550" y="99" font-size="13" font-weight="bold" fill="#0d2a4d" text-anchor="start">In review</text>
+<text x="550" y="118" font-size="11.5" font-weight="normal" fill="#0d2a4d" text-anchor="start">Finished; waits for</text>
+<text x="550" y="133" font-size="11.5" font-weight="normal" fill="#0d2a4d" text-anchor="start">the person. The next</text>
+<text x="550" y="148" font-size="11.5" font-weight="normal" fill="#0d2a4d" text-anchor="start">one may open</text>
+<rect x="800" y="80" width="180" height="84" rx="6" fill="#e6f4e4" stroke="#2e7d32" stroke-width="1.4"/>
+<text x="810" y="99" font-size="13" font-weight="bold" fill="#173a16" text-anchor="start">Done</text>
+<text x="810" y="118" font-size="11.5" font-weight="normal" fill="#173a16" text-anchor="start">The person reviewed</text>
+<text x="810" y="133" font-size="11.5" font-weight="normal" fill="#173a16" text-anchor="start">it; the heading says so</text>
+<path d="M 200 122 L 280 122" fill="none" stroke="#555555" stroke-width="1.5" marker-end="url(#ah)"/>
+<rect x="218" y="99" width="45" height="15" fill="#ffffff" opacity="0.92"/>
+<text x="240" y="110" font-size="10.5" font-weight="normal" fill="#555555" text-anchor="middle">starts</text>
+<path d="M 460 122 L 540 122" fill="none" stroke="#555555" stroke-width="1.5" marker-end="url(#ah)"/>
+<rect x="472" y="99" width="57" height="15" fill="#ffffff" opacity="0.92"/>
+<text x="500" y="110" font-size="10.5" font-weight="normal" fill="#555555" text-anchor="middle">finishes</text>
+<path d="M 720 122 L 800 122" fill="none" stroke="#555555" stroke-width="1.5" marker-end="url(#ah)"/>
+<rect x="732" y="99" width="57" height="15" fill="#ffffff" opacity="0.92"/>
+<text x="760" y="110" font-size="10.5" font-weight="normal" fill="#555555" text-anchor="middle">reviewed</text>
+</svg>

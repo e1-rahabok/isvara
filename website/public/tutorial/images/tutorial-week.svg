@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="330" viewBox="0 0 1000 330" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#555555"/></marker></defs>
+<rect width="1000" height="330" fill="#ffffff"/>
+<text x="20" y="26" font-size="16" font-weight="bold" fill="#222" text-anchor="start">The first project in seven days</text>
+<rect x="20" y="40" width="14" height="14" rx="3" fill="#e6f4e4" stroke="#2e7d32" stroke-width="1.4"/>
+<text x="40" y="52" font-size="11.5" font-weight="normal" fill="#333" text-anchor="start">You lead</text>
+<rect x="112.4" y="40" width="14" height="14" rx="3" fill="#e4edfa" stroke="#1f5fae" stroke-width="1.4"/>
+<text x="132.4" y="52" font-size="11.5" font-weight="normal" fill="#333" text-anchor="start">Architect leads</text>
+<rect x="248.9" y="40" width="14" height="14" rx="3" fill="#efe9f8" stroke="#5e35b1" stroke-width="1.4"/>
+<text x="268.9" y="52" font-size="11.5" font-weight="normal" fill="#333" text-anchor="start">Together</text>
+<rect x="341.3" y="40" width="14" height="14" rx="3" fill="#f2f2f2" stroke="#666666" stroke-width="1.4"/>
+<text x="361.3" y="52" font-size="11.5" font-weight="normal" fill="#333" text-anchor="start">Implementer and QA</text>
+<rect x="20" y="80" width="128" height="70" rx="6" fill="#e6f4e4" stroke="#2e7d32" stroke-width="1.4"/>
+<text x="30" y="99" font-size="13" font-weight="bold" fill="#173a16" text-anchor="start">Day 1</text>
+<text x="30" y="118" font-size="11.5" font-weight="normal" fill="#173a16" text-anchor="start">Set up the agent</text>
+<text x="30" y="133" font-size="11.5" font-weight="normal" fill="#173a16" text-anchor="start">Map and brief</text>
+<rect x="160" y="80" width="128" height="70" rx="6" fill="#efe9f8" stroke="#5e35b1" stroke-width="1.4"/>
+<text x="170" y="99" font-size="13" font-weight="bold" fill="#2a1650" text-anchor="start">Day 2</text>
+<text x="170" y="118" font-size="11.5" font-weight="normal" fill="#2a1650" text-anchor="start">Interview</text>
+<text x="170" y="133" font-size="11.5" font-weight="normal" fill="#2a1650" text-anchor="start">Conditions</text>
+<rect x="300" y="80" width="128" height="70" rx="6" fill="#e4edfa" stroke="#1f5fae" stroke-width="1.4"/>
+<text x="310" y="99" font-size="13" font-weight="bold" fill="#0d2a4d" text-anchor="start">Day 3</text>
+<text x="310" y="118" font-size="11.5" font-weight="normal" fill="#0d2a4d" text-anchor="start">Three requirements,</text>
+<text x="310" y="133" font-size="11.5" font-weight="normal" fill="#0d2a4d" text-anchor="start">one worked in full</text>
+<rect x="440" y="80" width="128" height="70" rx="6" fill="#e4edfa" stroke="#1f5fae" stroke-width="1.4"/>
+<text x="450" y="99" font-size="13" font-weight="bold" fill="#0d2a4d" text-anchor="start">Day 4</text>
+<text x="450" y="118" font-size="11.5" font-weight="normal" fill="#0d2a4d" text-anchor="start">Design, test plan,</text>
+<text x="450" y="133" font-size="11.5" font-weight="normal" fill="#0d2a4d" text-anchor="start">first check</text>
+<rect x="580" y="80" width="128" height="70" rx="6" fill="#e4edfa" stroke="#1f5fae" stroke-width="1.4"/>
+<text x="590" y="99" font-size="13" font-weight="bold" fill="#0d2a4d" text-anchor="start">Day 5</text>
+<text x="590" y="118" font-size="11.5" font-weight="normal" fill="#0d2a4d" text-anchor="start">Roadmap, merge,</text>
+<text x="590" y="133" font-size="11.5" font-weight="normal" fill="#0d2a4d" text-anchor="start">hand-offs</text>
+<rect x="720" y="80" width="128" height="70" rx="6" fill="#f2f2f2" stroke="#666666" stroke-width="1.4"/>
+<text x="730" y="99" font-size="13" font-weight="bold" fill="#222222" text-anchor="start">Day 6</text>
+<text x="730" y="118" font-size="11.5" font-weight="normal" fill="#222222" text-anchor="start">Build, QA, merge,</text>
+<text x="730" y="133" font-size="11.5" font-weight="normal" fill="#222222" text-anchor="start">the report</text>
+<rect x="860" y="80" width="128" height="70" rx="6" fill="#e6f4e4" stroke="#2e7d32" stroke-width="1.4"/>
+<text x="870" y="99" font-size="13" font-weight="bold" fill="#173a16" text-anchor="start">Day 7</text>
+<text x="870" y="118" font-size="11.5" font-weight="normal" fill="#173a16" text-anchor="start">One correction</text>
+<text x="870" y="133" font-size="11.5" font-weight="normal" fill="#173a16" text-anchor="start">through the spec</text>
+<path d="M 148 115 L 160 115" fill="none" stroke="#555555" stroke-width="1.5" marker-end="url(#ah)"/>
+<path d="M 288 115 L 300 115" fill="none" stroke="#555555" stroke-width="1.5" marker-end="url(#ah)"/>
+<path d="M 428 115 L 440 115" fill="none" stroke="#555555" stroke-width="1.5" marker-end="url(#ah)"/>
+<path d="M 568 115 L 580 115" fill="none" stroke="#555555" stroke-width="1.5" marker-end="url(#ah)"/>
+<path d="M 708 115 L 720 115" fill="none" stroke="#555555" stroke-width="1.5" marker-end="url(#ah)"/>
+<path d="M 848 115 L 860 115" fill="none" stroke="#555555" stroke-width="1.5" marker-end="url(#ah)"/>
+<rect x="20" y="200" width="920" height="70" rx="6" fill="#ffffff" stroke="#888888" stroke-width="1.4"/>
+<text x="30" y="219" font-size="13" font-weight="bold" fill="#333333" text-anchor="start">The loop of day 6 and day 7</text>
+<text x="30" y="238" font-size="11.5" font-weight="normal" fill="#333333" text-anchor="start">Your input or a correction, the specification changes first, the hand-offs go out, the build, QA's report,</text>
+<text x="30" y="253" font-size="11.5" font-weight="normal" fill="#333333" text-anchor="start">a failed test goes back to the implementer, the merge after QA passes, and the architect's report to you.</text>
+</svg>
