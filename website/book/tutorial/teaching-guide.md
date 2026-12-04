@@ -16,7 +16,7 @@ For anyone using this tutorial in a workshop or a course.
 10. Write a test plan with levels, environments and data, and trace one requirement from its goal to its test.
 11. Write a check for one seam and show that it fails when something breaks.
 12. Name files, folders, IDs and terms so a new session can guess what they hold.
-13. Start a first project of their own with one seam, and run its whole loop once, with QA.
+13. Start a first project of their own with one seam, and run the full loop once, with QA.
 14. Review an agent's pull request without reading code, and audit a repository before it is public.
 
 ## Format: two days, or six sessions of 90 minutes
@@ -26,7 +26,7 @@ For anyone using this tutorial in a workshop or a course.
 3. **Requirements and design** (chapters 7 to 9). Turn a vague goal into requirements with reasons and acceptance criteria. The agent writes two design options for one of them; participants judge its reasons and pick out the constraint that decides. Draw the seams and name their owners.
 4. **Test plan and checks** (chapters 10 and 11). Write a test plan for the sample, trace one requirement from goal to test, write a small check, and break something on purpose.
 5. **Running the work** (chapters 12 to 14). Run one slice with an agent, following the session shape. Give the agent a suggestion and see whether it argues or obeys. Show the agent only a folder tree and count its wrong guesses. Review the result in a fresh session.
-6. **Trust, the case study and a first project** (chapters 15 to 17). Walk through one day of the case log. Each participant picks a first project with one seam and writes its brief before the session ends.
+6. **Trust, the case log and a first project** (chapters 15 to 17). Read one day of the case log together. Each participant picks a first project with one seam and writes its brief before the session ends.
 7. **Review, public release and the first loop** (chapters 17, 18 and 20), an optional seventh session. Participants review a sample pull request with the review table of chapter 17, then audit a sample repository against the list of chapter 20.
 
 ## Video calls
@@ -41,26 +41,26 @@ For a series of video calls, one call per session above:
 
 ## Materials
 
-- This repository and its [contract-checks](../contract-checks) and [tools](../tools) as the worked example.
+- The workspace repository and its [contract-checks](../contract-checks) and [tools](../tools) as the worked example.
 - The [templates](templates) for participants' own projects.
 - Any small project with two parts that share something, such as a web app and its API, or a script and the file format it reads. Two repositories of a few dozen files each are enough.
 
 ## Discussion questions
 
-- When is iterative prompting the better choice? Where exactly does it stop being enough?
-- The agent's first survey was wrong in four places. Was that a failure of the agent or of the documentation?
-- The author said where the knowledge belongs; the agent designed the master copy and its check. Where is the line between the expert's input and the architect's decision?
-- The decision log entry on PCM's live demo holds five kinds of statement in one paragraph ([chapter 2](02-the-method.md)). Sort them. What happens to each kind when it sits in a decision log?
-- One question asked the author to choose one of three designs for a security guard. Which input did the choice really need, and who should have made it?
-- Agent E2 and isvara.io answered questions about the same books with opposite designs. Which constraint decided each one?
-- A check found 11 known gaps on its first run. Fail every build until they are fixed, or record them as known? What can go wrong with each?
-- The author found a wrong fact about the books' source in a README, and the agent fixed the sentence. What did that fix leave wrong, and what would the architect's step have found first?
-- PCM's oracle reads VCF Operations with its own calls and shares no code with PCM. What would a shared reader hide? Name an oracle for a product of your own.
-- The agent turned a suggestion into a decision within an hour. What in the working rules, and what in the way answers were recorded, let it happen?
-- The strongest model available made every mistake in the case study. What does that say about choosing models?
-- A calculator with no AI in it can still be wrong. How would you prove a calculator is right?
-- In the case study the plan grew to 43 requirements the author never meant to include, each with a good source. How would you have caught it earlier?
-- The agent chose a product's name when asked to, and the author reversed it. Which inputs should a person keep giving even when delegating?
+- When is prompting the better choice? Where exactly does it stop being enough?
+- An agent describes your system and gets four things wrong. Is that a failure of the agent or of the documentation?
+- An expert says where a shared fact belongs, and the agent designs the master copy and its check. Where is the line between the expert's input and the architect's decision?
+- One paragraph of a decision log holds an outcome, a limit, a behaviour, a design choice and a way of proving it. Sort them into the files of [chapter 2](02-the-method.md). What happens to each kind when it stays in a log?
+- A question asks you to choose one of three designs for a security guard. Which input did the choice need, and who should have made it?
+- Two products answer questions about the same books with opposite designs. Which constraint could decide each one?
+- A new check finds eleven known gaps on its first run. Do you fail every build until they are fixed, or record them as known? What can go wrong with each?
+- A README states a wrong fact and the agent fixes that sentence. What did the fix leave wrong, and what would the architect's step have found first?
+- An oracle reads the system under test with its own calls and shares no code with it. What would a shared reader hide? Name an oracle for a product of your own.
+- An agent turns your suggestion into a decision within an hour. What in the working rules, and in the way answers are recorded, lets that happen?
+- The strongest model available can make every mistake in [chapter 18](18-signs-of-failure.md). What does that say about choosing models?
+- A calculator with no AI in it can still be wrong. How would you prove a calculator right?
+- A plan grows to dozens of requirements you never meant to include, each with a good source. How would you catch it earlier?
+- An agent chooses a product's name when asked to, and you reverse it. Which inputs should you keep giving even when you delegate?
 - Which of the VMware tasks in the README's table do you already do well? Which step of the method would be easiest for you?
 
 ## Assessment
@@ -78,7 +78,7 @@ For a project of their own, each participant hands in:
 
 ## Notes for the teacher
 
-- The subject matter of the case study does not matter. Point participants at the shape of the files and away from their content.
+- The subject matter of the worked examples does not matter. Point participants at the shape of the files and away from their content.
 - The most common mistake is describing the plan as if it already existed. Look for it in every map.
 - The second is a check that cannot fail. Always ask to see it fail.
 - The third is an interview full of questions the agent could have answered. Ask participants to cut those first.

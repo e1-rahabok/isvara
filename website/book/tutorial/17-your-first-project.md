@@ -1,6 +1,37 @@
 # 17. Your first project
 
-A plan for a VMware administrator who has read this tutorial and wants to run the whole method once on their own work. It takes about a week of evenings. The plan runs the loop from end to end: your input, the architect's specification change, the hand-offs, the build, QA's report, the merge and the architect's report. The example is invented for this chapter; swap in your own.
+You have read the method. Now run it once on your own work. Plan a week of evenings.
+
+![The first project in seven days](../images/tutorial-week.svg)
+
+<details>
+<summary>Text of the diagram, for readers that cannot see it</summary>
+
+Colour key: green = You lead; blue = Architect leads; grey = Implementer and QA.
+
+Boxes, nested as drawn:
+- **Day 1** (You lead): Set up the agent Map and brief
+- **Day 2**: Interview Conditions
+- **Day 3** (Architect leads): Three requirements, one worked in full
+- **Day 4** (Architect leads): Design, test plan, first check
+- **Day 5** (Architect leads): Roadmap, merge, hand-offs
+- **Day 6** (Implementer and QA): Build, QA, merge, the report
+- **Day 7** (You lead): One correction through the spec
+- **The loop of day 6 and day 7**: Your input or a correction, the specification changes first, the hand-offs go out, the build, QA's report, a failed test goes back to the implementer, the merge after QA passes, and the architect's report to you.
+
+Arrows (from, to, label):
+- Day 1 --> Day 2
+- Day 2 --> Day 3
+- Day 3 --> Day 4
+- Day 4 --> Day 5
+- Day 5 --> Day 6
+- Day 6 --> Day 7
+
+Arrows: `-->` solid, `..>` dashed.
+
+</details>
+
+In one week you go through every step: your input, the specification, the hand-offs, the build, QA's report, the merge and one correction. The example below is invented. Use your own work in its place.
 
 ## Tools
 
@@ -18,7 +49,7 @@ Pick something small that has two parts sharing one thing. Two parts are enough 
 | A capacity report script | The threshold sheet it reads | Each threshold's name and value |
 | An alert definition in VCF Operations | The runbook the on-call engineer follows | The alert's name and what triggers it |
 
-The rest of this chapter uses the first row: an inventory script and the dashboard that reads its CSV.
+The rest of this chapter uses the first row: an inventory script and the dashboard that reads its CSV file.
 
 ## The week at a glance
 
@@ -70,7 +101,7 @@ The empty template is in [templates/REQUIREMENTS.md](templates/REQUIREMENTS.md).
 > - First test (anywhere, automated by a test against a fake vCenter): the fake holds one VM of 8,192 MB; the script's CSV has `memory_gb` 8.
 > - Second test (anywhere, automated by a page test): the dashboard loads that CSV; its total memory reads 8 GB. The test fails when the script writes MB, because the dashboard then reads 8,192 GB. This is the scenario that fails if the Why is not met.
 
-- Read the pair against the questions of [chapter 7](07-requirements-and-acceptance.md): does the reason say what goes wrong for a user, and does one scenario fail when the reason is unmet? A check that only compares the CSV with the script's own description proves that the two agree.
+- Read the pair against the questions of [chapter 7](07-requirements-and-acceptance.md): does the reason say what goes wrong for a user, and does one scenario fail when the reason is unmet? A test that compares the CSV with the script's own description only proves that the two agree with each other.
 - Add every new ID to GLOSSARY.md with its meaning.
 
 ## Day 4: design, test plan and check
@@ -100,7 +131,7 @@ The empty template is in [templates/REQUIREMENTS.md](templates/REQUIREMENTS.md).
 - Tell the architect something you know from the field and the specification does not: "A template is not a VM and must never appear in the CSV."
 - The architect asks itself why the specification missed it, adds the requirement with its reason and its source, merges the change, and writes new hand-offs. The implementer then searches the files for the fact the requirement states and ignores your words.
 - Prompt if it jumps to the code: "Stay in the method. Why did the specification miss this, and what does it say now?"
-- Add the lessons of the week to a short case log, as [chapter 16](16-case-study.md) does for this project.
+- Write the lessons of the week in a short case log, as [chapter 16](16-case-study.md) does.
 
 ## Reviewing an agent's pull request
 
@@ -153,27 +184,24 @@ In the order they appear, each with the prompt that corrects it.
 13. **A check is weakened to pass.** "Restore the check. A failure is a bug to fix or a question for me."
 14. **An administrator credential reaches the agent.** Revoke it, and give the agent a read-only account on a non-production system.
 
-## Worked examples in public repositories
+## Worked examples
 
-Each repository below was built with this method. Open the file named for the step, and compare it with your own.
+Each repository below was built with this method. Open the file for the step you are on and compare it with yours.
 
 | Step | Where to look | Repository |
 |---|---|---|
-| Brief and goals | [spec/brief.md](../spec/brief.md) | This workspace |
-| Interview | [OPEN-QUESTIONS.md](../OPEN-QUESTIONS.md), [spec/author-input](../spec/author-input) | This workspace |
-| Requirement with Why and tests | [spec/requirements/workspace.md](../spec/requirements/workspace.md) | This workspace |
-| Design choices | [spec/design/system.md](../spec/design/system.md) | This workspace |
-| Test plan | [spec/test-plan.md](../spec/test-plan.md) | This workspace |
-| Roadmap and its ledger | [ROADMAP.md](../ROADMAP.md) | This workspace |
-| Rules for the agent | [CLAUDE.md](../CLAUDE.md), [CLAUDE-PROJECT.md](../CLAUDE-PROJECT.md) | This workspace |
-| QA's report | [a comment on a pull request](https://github.com/e1-rahabok/private-cloud-workspace/pull/162#issuecomment-7281200385) | This workspace |
-| A check that fails a change | [tools/](../tools) | This workspace |
+| Brief and goals | [spec/brief.md](../spec/brief.md) | private-cloud-workspace |
+| Interview | [OPEN-QUESTIONS.md](../OPEN-QUESTIONS.md), [spec/author-input](../spec/author-input) | private-cloud-workspace |
+| Requirement with Why and tests | [spec/requirements/workspace.md](../spec/requirements/workspace.md) | private-cloud-workspace |
+| Design choices | [spec/design/system.md](../spec/design/system.md) | private-cloud-workspace |
+| Test plan | [spec/test-plan.md](../spec/test-plan.md) | private-cloud-workspace |
+| Roadmap and its ledger | [ROADMAP.md](../ROADMAP.md) | private-cloud-workspace |
+| Rules for the agent | [CLAUDE.md](../CLAUDE.md), [CLAUDE-PROJECT.md](../CLAUDE-PROJECT.md) | private-cloud-workspace |
+| A check that fails a change | [tools/](../tools) | private-cloud-workspace |
 | Requirements of one part | [project/requirements](https://github.com/e1-rahabok/agent-e2/tree/main/project/requirements) | [agent-e2](https://github.com/e1-rahabok/agent-e2) |
-| Requirements and a test plan of an adapter | [spec/requirements](https://github.com/e1-rahabok/PCM-Adapter/tree/main/spec/requirements) | [PCM-Adapter](https://github.com/e1-rahabok/PCM-Adapter) |
+| Requirements of an adapter | [spec/requirements](https://github.com/e1-rahabok/PCM-Adapter/tree/main/spec/requirements) | [PCM-Adapter](https://github.com/e1-rahabok/PCM-Adapter) |
 | A specification beside generated code | [pcm](https://github.com/e1-rahabok/private-cloud-manager/tree/main/pcm) | [private-cloud-manager](https://github.com/e1-rahabok/private-cloud-manager) |
 | A website with its own requirements | [spec/requirements](https://github.com/e1-rahabok/isvara/tree/main/spec/requirements) | [isvara](https://github.com/e1-rahabok/isvara) |
-
-The isvara repository also holds Your own vCenter, in its fleet-console folder: a standalone tool built by this method, which reads RVTools exports. It opens to the public after its audit passes ([chapter 20](20-making-it-public.md)).
 
 ## Signs that it works
 
@@ -189,7 +217,7 @@ The isvara repository also holds Your own vCenter, in its fleet-console folder: 
 - Your answers stay in the chat. Move them into the files.
 - The plan grows past what you meant. Ask what each item is for ([chapter 13](13-working-with-the-agent.md)).
 - The agent asks you to choose between designs. Ask it for the reasons and the choice instead, and give it the input it is missing.
-- Nobody tested the build but its author. Start QA from the hand-off.
+- Nobody tested the build but the session that wrote it. Start QA from the hand-off.
 
 ## Exercise
 

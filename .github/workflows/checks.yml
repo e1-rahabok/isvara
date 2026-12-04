@@ -251,6 +251,7 @@ jobs:
           BASE_URL=http://localhost:3000 npm run test:note-pages
           BASE_URL=http://localhost:3000 npm run test:search
           BASE_URL=http://localhost:3000 npm run test:concept
+          BASE_URL=http://localhost:3000 npm run test:tutorial-contents
           BASE_URL=http://localhost:3000 npm run test:knowledge-page
           BASE_URL=http://localhost:3000 npm run test:io-path-page
           BASE_URL=http://localhost:3000 npm run test:diagrams

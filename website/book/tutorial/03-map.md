@@ -2,36 +2,61 @@
 
 ## Purpose
 
-Before any work, write down what the system is today: its parts, where each runs, what talks to what, and how each is built and tested. One page is enough. In this project the map is the first part of the design, [spec/design/system.md](../spec/design/system.md). The brief, [spec/brief.md](../spec/brief.md), says why each part exists, who it is for and what is in scope ([chapter 4](04-goals-and-scope.md)). The agent writes the map from a survey of the code, and the person corrects it.
+Before any work, write down what the system is today: its parts, where each runs, what talks to what, and how each is built and tested. One page is enough. The agent writes it from a survey of the code, and you correct it.
+
+![A sample map: the inventory export](../images/tutorial-map.svg)
+
+<details>
+<summary>Text of the diagram, for readers that cannot see it</summary>
+
+Colour key: green = Exists today; white = Planned, dashed; orange = Tested only in the lab.
+
+Boxes, nested as drawn:
+- **vCenter** (Tested only in the lab): The lab's, read-only account
+- **Export script** (Exists today): Writes the inventory Test: a fake vCenter
+- **inventory.csv** (Exists today): The file the two parts share
+- **Dashboard** (Exists today): Reads the file; test: a page test
+- **Written beside the map**: Where each part runs and how it is built and tested, each marked anywhere or needs the lab. The scope says the alert mail is out of the first release.
+- **Alert mail** (Planned, dashed): Mails when memory is nearly full
+
+Arrows (from, to, label):
+- vCenter --> Export script: reads
+- Export script --> inventory.csv: writes
+- inventory.csv --> Dashboard: reads
+- Dashboard ..> Alert mail: planned
+
+Arrows: `-->` solid, `..>` dashed.
+
+</details>
 
 ## Keep today apart from tomorrow
 
-The most useful thing a map does is separate what exists now from what is planned. Documents that mix the two mislead the agent. It reads "the model runs locally", finds code that calls a cloud model, and then either "fixes" the code or stops trusting the document.
+The most useful thing a map does is separate what exists from what is planned. A document that mixes the two misleads the agent. It reads "alerts are mailed", finds no code that mails anything, and either invents the code or stops trusting the document.
 
-This project has two futures. In the first, the product is a demo in the author's lab and the knowledge service calls a cloud model. In the second, a customer installs everything on their own hardware with a local model. Several documents described the second as if it were already true. One line on the map, saying the first is in scope and the second is not, stopped a whole class of wrong turns.
+Mark every statement as present or planned. Put the plan on its own line and say whether it is in scope. One line saying "the alert mail is planned and out of the first release" stops a whole class of wrong turns.
 
 ## Building the map with the agent
 
-Ask the agent to read the repositories and describe the system in its own words, before you give it your description. Its account will be partly wrong, and the wrong parts point straight at the gaps in your documentation. In this project the first survey got four things wrong, each because a document was out of date or missing ([chapter 16](16-case-study.md) lists them).
+Ask the agent to read the repositories and describe the system in its own words, before you give it your description. Its account will be partly wrong. Each wrong part points at a gap in your documentation: a file that is out of date, or a fact that was never written.
 
 Correct the documents as well as the conversation. Otherwise the next session makes the same mistake.
 
-## Contents of the map
+## Contents
 
-- A table of the parts: repository, what it is, where it runs, what it talks to.
+- A table of the parts: what each is, where it runs, what it talks to.
 - Where each kind of thing comes from: data, definitions, content.
-- The modes the system runs in, if there are several. Here: demo data, and a live lab.
-- Which parts of the plan exist now and which are still to come. The scope itself is in the brief.
-- The environments: hosts, how they are reached, and where secrets are kept (never the secrets themselves).
+- The modes the system runs in, when there are several, such as sample data and a live lab.
+- What exists now and what is planned. The scope itself is in the brief ([chapter 4](04-goals-and-scope.md)).
+- The environments: hosts, how they are reached, and where secrets are kept. Never the secrets themselves.
 - How to build and test each part, marked "runs anywhere" or "needs the lab".
 
-That last point matters more than it seems. An agent that only works on GitHub cannot run a test that needs a lab behind a VPN. If the map does not say so, the agent either skips the test quietly or reports that it passed.
+The last point matters. An agent that works only on GitHub cannot run a test that needs a lab behind a VPN. If the map does not say so, the agent skips the test quietly or reports that it passed.
 
 ## Common mistakes
 
 - Writing the map from memory instead of from a survey of the code.
 - Describing the plan as if it were the present.
-- Leaving "TODO" lines in it. Either fill them in or turn them into questions for the interview.
+- Leaving TODO lines. Fill them in, or turn them into questions for the interview.
 
 ## Exercise
 

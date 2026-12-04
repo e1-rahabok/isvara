@@ -2,67 +2,60 @@
 
 ## Names and the agent
 
-Every session reads your files with no memory of the last one. A name that needs explaining costs every reader, every time, and an agent that guesses a name wrong builds on the wrong guess. The author's rule for this project: "The best documentation is No Documentation." A name that explains itself needs no page about it.
+Every session reads your files with no memory of the last one. A name that needs explaining costs every reader, every time, and an agent that guesses a name wrong builds on the wrong guess. A name that explains itself needs no page about it.
 
-A VMware administrator already knows this from naming conventions. A VM called `sg1-prd-sql-03` tells you the site, the environment, the role and the instance at 2 a.m., without a spreadsheet. Files, folders, IDs and terms in a project deserve the same care, because the agent reads them all day.
+You already know this from naming conventions. A VM called `sg1-prd-sql-03` tells you the site, the environment, the role and the instance at 2 a.m., without a spreadsheet. Files, folders, IDs and terms deserve the same care, because the agent reads them all day.
 
 ## One word per concept
 
-In this project "stage 1" and "release 1.0" named the same scope, and "stage" also named a step inside Agent E2's answer pipeline. Three meanings shared two words. The fix:
+Two words for one thing, or one word for two things, both make the agent guess. If "stage 1" and "release 1.0" name the same scope, and "stage" also names a step in a pipeline, three meanings share two words. Fix it:
 
-- **Release 1.0** is the goal; **milestones** M1, M2 and onward are its steps.
-- The other meaning of "stage", inside Agent E2, keeps its word, because it is a different concept.
-- The [glossary](../spec/glossary.md) maps the old words to the new ones, so old notes can still be read.
+- Pick one word for the scope and use it everywhere.
+- Let the other meaning keep its word, because it is a different concept.
+- Map the old words to the new ones in the glossary, so old notes can still be read.
 
-Before adding a new term, check that it overlaps with no existing one. Two words for one thing, or one word for two things, both make the agent guess.
+Before adding a term, check that it overlaps with no existing one.
 
 ## IDs a reader can guess
 
-Workspace decisions were numbered with a bare "W". Nobody could guess what the letter stood for, and it sat next to PCM's own decisions, which start with "D". The prefix became "WD", for "workspace decision": 208 references in 26 files, renamed in one change. Other IDs in this project follow the same pattern:
+Make an ID say what it names. A bare letter that nobody can decode, sitting next to another series that starts with a different letter, makes readers guess. Name the kind in the prefix:
 
-| Kind | Means | Example |
+| Kind | Means | Form |
 |---|---|---|
-| Goal | An outcome the product must bring about, in the brief | Goal 3, "Value without the author" |
-| Constraint | A limit the design must accept, in the brief | Constraint 6, "The lab is reached only from the author's laptop" |
-| Risk | What could go wrong, and who acts on it | Risk 2, "No licence gives no right to copy" |
-| Design choice | A design choice, with its reason and rejected options | Design choice 17, "Missing data never shown as a value" |
-| Question | A question for the author; the letters before the number name the repository it belongs to | Question 120 of the workspace, "Where the nested ESXi hosts run" |
-| Requirement | A requirement; the letters before the number name the repository, here the VCF vCommunity Adapter | Requirement 18 of the adapter, "No value from a partial read" |
-| Test scenario | A test of one requirement; a letter tells its tests apart | The first test of that requirement |
+| Goal | An outcome the product must bring about | GOAL-n |
+| Constraint | A limit the design must accept | CONSTRAINT-n |
+| Risk | What could go wrong, and who acts on it | RISK-n |
+| Design choice | A choice with its reason and rejected options | DESIGN-n |
+| Question | A question for you; letters name the repository | Q-repository-n |
+| Requirement | A requirement; letters name the repository | R-repository-n |
+| Test scenario | A test of one requirement | T-repository-n and a letter |
 
-The brief also uses SCOPE-, PRINCIPLE-, ASSUMPTION- and DEPENDENCY-, each named for the kind of statement it holds ([chapter 6](06-constraints-assumptions-risks-dependencies.md)). The WD- prefix retired with the decision log. Its outcomes now live in these IDs, and the [glossary](../spec/glossary.md) keeps a row for WD- that points to the brief and the system design, so old notes can still be read.
+Put the owner in the ID. Question 120 of the parent repository and question 120 of a child repository read differently when each carries its repository's letters.
 
-Retiring an ID is a rename in which one old name can become two new ones. One decision held both the contributions queue of isvara.io and the protection of the public site, so each requirement that cited it moved to one of two new design choices, by what the requirement was about. A search and replace cannot make that choice; each citing file needs its own look.
+Retiring an ID is a rename in which one old name can become two new ones. A search and replace cannot make that choice. Each file that cites the old ID needs its own look. Keep a glossary row for the old prefix that points to its new home.
 
 ## Numbers in the order of work
 
-Milestones added later got the next free numbers, M8 to M10, but had to be built before M3. The roadmap then read M2, M8, M9, M10, M3, and every reader had to work out the real order. They were renumbered so the numbers give the sequence.
+Number milestones in the order of work. A milestone added later between two takes a half number, such as M3.5, so no other number changes. Do not number a milestone that comes before the first: work that prepares the agent is done before the milestones and is not one of them. The first milestone is called Milestone 1, and the gate fails when the numbers do not run M1, M2, M3 in order.
 
-Numbers change again when scope changes. When a milestone was removed from release 1.0 later, the numbers jumped from M3 to M5. The renumbering waited until the scope had settled, so it was done once.
-
-A milestone inserted before the first one got the numbers M0 and then M-1. The author's reply: "A project first milestone is called Milestone 1." Work that prepares the agent is done before the milestones and is not one of them; the milestones start at M1, and the milestone gate fails when the numbers do not run M1, M2, M3 in order. M-1 also clashed with PCM's demo story M-1.
+When scope changes, renumber once, after the scope has settled.
 
 ## Folder and file names
 
-- **No version, milestone or status words.** `pcm_proto`, `v5`, `new`, `old` and `final` all stop being true. Git keeps the history.
-- **No bare IDs in a name.** `l2_story_m5.py` names its demo story by its ID, M-5. A reader took the ID for the fifth milestone.
-- **Group by what one task needs.** PCM's files were grouped by phase: specifications, design, code, deployment. One workspace of the app was spread over six folders, so every session had to collect it. They are now grouped by workspace, and one folder holds the whole context of a task.
-- **Use full words.** `executive` reads better than `exec`, and `agent-e2` better than `e2`.
+- **No version, milestone or status words.** `prototype`, `v5`, `new`, `old` and `final` all stop being true. Git keeps the history.
+- **No bare IDs in a name.** A reader takes `story_m5.py` for the fifth milestone when M-5 is the ID of a demo story.
+- **Group by what one task needs.** If files are grouped by phase, with specifications in one folder and code in another, one workspace of the app spreads over six folders and every session must collect it. Group by workspace, so one folder holds the whole context of a task.
+- **Use full words.** `executive` reads better than `exec`.
 
 ## Renaming everywhere
 
-- When a name or number stops being true, rename it in every file. Never add a note that explains the exception, because each note is one more thing every session must read and remember. Renaming across many files is safe only with checks: here, scripts fail on a broken link or a requirement that cites an ID that does not exist ([chapter 11](11-checks.md)).
+When a name or number stops being true, rename it in every file. Never add a note that explains the exception, because each note is one more thing every session must read. Renaming across many files is safe only with checks: scripts that fail on a broken link or a requirement that cites an ID that does not exist ([chapter 11](11-checks.md)).
 
-A planned check goes further: a fresh session sees only the folder tree and guesses what each folder holds. Every wrong guess is a name to fix.
+A further check: show a fresh session only the folder tree and ask what each folder holds. Every wrong guess is a name to fix.
 
 ## Names that belong to people
 
-Some names carry identity, and only the person can choose them:
-
-- The product is **Private Cloud Manager**. The author's books keep **Private Cloud Management**, the name of the discipline: the concepts, the framework and the practice. The software implements what the book teaches.
-- The management pack keeps the name **VCF vCommunity Adapter** and the metric prefix `vCommunity|`. The agent had chosen "PCM" for both when the author delegated the naming. The author reversed it: the pack is a vCommunity project of vExperts and VMUG members, and the name shows a grassroots effort.
-
-The agent can propose names that are short, guessable and free of overlap. Whether a name says the right thing about who made it, and for whom, is the person's call.
+Some names carry identity, and only you can choose them. A name says who a project belongs to and for whom. The agent proposes names that are short, guessable and free of overlap, and you decide whether a name says the right thing about who made the work.
 
 ## Exercise
 

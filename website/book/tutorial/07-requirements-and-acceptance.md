@@ -2,65 +2,99 @@
 
 ## From a goal to something checkable
 
-"Connect the web app to the live system" is a direction. An agent cannot tell when it has finished, so it stops when the work looks finished. A requirement turns a piece of a goal into a statement someone can check. Its acceptance criteria say what must be observably true for it to count as met, and its test scenarios say exactly how that is shown.
+"Export the inventory" is a direction. An agent cannot tell when it has finished, so it stops when the work looks finished. A requirement turns a piece of a goal into a statement someone can check. Its acceptance criteria say what must be observably true for it to count as met. Its test scenarios say exactly how that is shown.
 
-## Two kinds of requirement
+## Two kinds
 
-- **Functional requirements** say what the product does: "a stale value shows 'No data'".
-- **Quality requirements** say how well it does it: how fast, how safe, how much it may cost, how long it may be down. They are written with numbers where a number exists, such as "the page shows its first result within 2 seconds", and the design meets them ([chapter 8](08-design.md)).
+- **Functional requirements** say what the product does: "a stale figure shows No data".
+- **Quality requirements** say how well it does it: how fast, how safe, how much it may cost, how long it may be down. Write them with numbers where a number exists: "the dashboard shows its first figure within 2 seconds".
 
-Quality requirements are the ones most often left out, because nobody asks for them until they fail. In this project the author's answer on the knowledge service's speed became one: "Time is less of a concern, as even minutes are better than human. Accuracy matters more. Streaming is not needed. If it's going to take minutes, how to inform user Agent E2 is not hung or dead?" The requirement that followed says an answer may take minutes, and the user always sees that Agent E2 is still working. The author's closing question is the input that shaped the design of the progress display ([chapter 8](08-design.md)).
+Quality requirements are the ones most often left out, because nobody asks for them until they fail. Ask for them. When the person says "time matters less than accuracy, even minutes are fine, but show that it is still working", that is a quality requirement and it shapes the design.
 
 ## The format
 
-Each requirement has an ID, a short title, its reason, its source, the behaviour written as Given, When, Then, and one or more test scenarios. Here is one from this project, slightly shortened, in the form of the workspace's [requirement format](../spec/requirements/README.md):
+![The parts of a requirement](../images/tutorial-requirement.svg)
 
-> **A stale value shows "No data" at once**
+<details>
+<summary>Text of the diagram, for readers that cannot see it</summary>
+
+
+Boxes, nested as drawn:
+- **Memory is exported in GB**: The title names a behaviour
+- **One behaviour, named by what a user sees**
+- **Why**: A total in MB would read 1,024 times too large
+- **What goes wrong for a user without it**
+- **Source**: The person's answer to question 2
+- **The input it rests on; none means invented**
+- **Given, When, Then**: A VM of 8,192 MB gives memory_gb 8
+- **Observable, with a number where one exists**
+- **Test scenarios**: Where it runs, the data, the result
+- **At least one fails if the Why is unmet**
+
+Arrows (from, to, label):
+- One behaviour, named by what a user sees --> Memory is exported in GB
+- What goes wrong for a user without it --> Why
+- The input it rests on; none means invented --> Source
+- Observable, with a number where one exists --> Given, When, Then
+- At least one fails if the Why is unmet --> Test scenarios
+
+Arrows: `-->` solid, `..>` dashed.
+
+</details>
+
+Each requirement has an ID, a short title, its reason, its source, the behaviour as Given, When, Then, and one or more test scenarios. This one belongs to the inventory export:
+
+> **Memory is exported in GB**
 >
-> Why: a stale value looks like a current one, and the audience acts on it (the design choice that missing data is never shown as a value).
+> Why: the dashboard sums memory in GB, and a figure in MB would show a total 1,024 times too large to the on-call team.
 >
-> Source: the author's answer to a question ("No need to wait 15 minutes"); the scope in the brief; a second answer (10 minutes for a value).
+> Source: the person's answer to the second question ("capacity is read in GB").
 >
-> - Given the VCF vCommunity Adapter collects every 5 minutes
-> - When the newest sample of a metric is more than 10 minutes old (one cycle plus a margin of one cycle) when PCM reads it
-> - Then the current value shows "No data" in grey, with the time of the newest sample
-> - And it is never shown as 0 or coloured green
+> - Given a vCenter that holds a VM with 8,192 MB of memory
+> - When the script exports the inventory
+> - Then the row of that VM has `memory_gb` equal to 8
+> - And the column holds a number with no unit text
 >
 > Test scenarios:
-> - Test 1 (anywhere, automated by a unit test of PCM's live pages): a fake API returns samples ending 9 minutes ago for one cluster and 11 minutes ago for another. The first shows its value; the second shows "No data".
-> - Test 2 (lab, automated by the lab test script): a powered-off lab VM, for which no new samples arrive. Its page shows "No data" with the time of the last sample.
+> - First test (anywhere, automated, a fake vCenter): the fake holds one VM of 8,192 MB; the CSV has `memory_gb` 8.
+> - Second test (anywhere, automated, a page test): the dashboard loads that CSV and its total memory reads 8 GB. The test fails when the script writes MB, because the dashboard then reads 8,192 GB.
 
-A few things to notice:
+Points to notice:
 
-- **The Why and Source lines.** The Why line gives the reason in one sentence, so a reader can judge the requirement without opening anything else. The Why line here also names the design choice it applies. The Source line points at the input: the author's answer to a question, the scope line of the live demo, and a second question, where the agent set the limit at 10 minutes at the author's request. A source can also be a goal, a constraint or a principle. A Why line written long after the answer is easy to invent: 170 requirements in the child repositories gained theirs in one pass during the restructure. A reason written that way should cite the input it rests on, or say that it is the agent's reading, so the person can tell the two apart. A requirement with no source is the agent's invention, and it gets questioned. A script fails the build if a source is missing or points at nothing ([tools/spec_check.py](../tools/spec_check.py)).
-- **The reason, beside the requirement.** When the restructure began on 2026-11-28, 157 of the 202 requirements in this project cited a numbered decision in their source, and the reason sat in the decision log. A reader had to open a second file to learn why. The method puts the reason next to what it shaped. When one reason serves many requirements, it lives once, in the principle or constraint they all cite ([chapter 2](02-the-method.md)).
-- **Failure cases are explicit.** What happens when data is missing, late or wrong is where agents guess most, so those cases get their own requirements.
-- **The numbers are pinned.** "Stale" is defined as more than 10 minutes old; a test can measure that, and "too old" it could not. The number is the agent's design, derived from the author's input and from a constraint, the 5-minute cycle. Where a number is not yet known, the requirement says so and names the assumption it uses meanwhile.
+- **The Why line** gives the reason in one sentence, so a reader can judge the requirement without opening anything else.
+- **The Source line** points at the input: an answer, a goal, a constraint or a principle. A requirement with no source is the agent's invention, and you should question it. A script can fail the build when a source is missing or points at nothing.
+- **A Why written long after the answer** is easy to invent. Cite the input it rests on, or say that it is the agent's reading, so you can tell the two apart.
+- **Failure cases are explicit.** What happens when data is missing, late or wrong is where agents guess most, so give those cases their own requirements.
+- **Numbers are pinned.** "Stale" means more than 10 minutes old. A test can measure that, and "too old" it could not. Where a number is not yet known, the requirement says so and names the assumption it uses meanwhile.
 
 ## Acceptance criteria
 
-The Then and And lines are the acceptance criteria. Each one can be observed and has two outcomes, met or not met, with no adjective left to judge: "shows 'No data' in grey" can be checked, where "handles stale data gracefully" cannot. A requirement whose criteria cannot be observed cannot be accepted, only liked.
+The Then and And lines are the acceptance criteria. Each one can be observed and has two outcomes, met or not met. "Shows No data in grey" can be checked. "Handles stale data gracefully" cannot. A requirement whose criteria cannot be observed can be liked but not accepted.
 
-A test scenario is narrower than its criteria. It fixes the data, the steps and the expected result, and it says where it runs. One requirement usually needs more than one scenario: here, a boundary pair at 9 and 11 minutes that runs anywhere with a fake, and a lab scenario for what a fake cannot prove. [Chapter 10](10-test-plan-and-traceability.md) shows how the scenarios of every requirement fit into one test plan.
+A test scenario is narrower than its criteria. It fixes the data, the steps and the expected result, and it says where it runs. One requirement usually needs more than one scenario. The example has a unit test with a fake and a page test. [Chapter 10](10-test-plan-and-traceability.md) shows how the scenarios of every requirement fit into one test plan.
 
-The acceptance criteria are written together. The agent drafts them from the input; the person adds the cases the field knows and a draft misses, such as the powered-off VM above.
+Write the criteria together. The agent drafts them from your input. You add the cases the field knows and a draft misses, such as a VM that is powered off.
+
+## One scenario must fail if the Why fails
+
+A check that compares the output with the script's own description proves only that the two agree. Write at least one scenario that would fail if the reason were not met. In the example, the second test does that: the dashboard reads the CSV the way a user's total would.
 
 ## Writing guidance
 
 - Start from what a user sees. "The tab shows the last 24 hours" can be checked. "Integrate the API" cannot.
-- Say what must not change: existing behaviour that stays, defaults that stay defaults.
+- Say what must not change: existing behaviour and defaults that stay.
 - Keep each requirement to one behaviour. A requirement with five "and"s is usually three requirements.
-- Write the reason in the person's words where they gave one, and in one plain sentence where the agent derived it.
-- Let the agent draft and the person review. Reading a requirement takes a minute; untangling code built from a misunderstood goal takes hours.
+- Write the reason in your words where you gave one, and in one plain sentence where the agent derived it.
+- Let the agent draft and you review. Reading a requirement takes a minute. Untangling code built from a misunderstood goal takes hours.
 
 ## Review on one page
 
-A person cannot review forty requirements spread over four files. In this project a script builds one review page per milestone. The first version listed one line per requirement, with its ID, a few words and a count of its tests. The author could not review it: each line gave no context, the page was written for the agent, and the test counts meant nothing to a domain expert. The page now says, in the person's words, what the milestone set out to do and why, what changes, what the person confirms, what the agent built and owns, what was left out on purpose and what could go wrong, and says in one line that the agent tested it. A requirement that rests on the person's own answer lands under what the person confirms, with their words quoted; one that rests only on a design choice is listed for information. The script builds it from the roadmap, the requirements and the brief, removes every ID, and a check fails a page that carries one, so the page stays current and readable.
+You cannot review forty requirements spread over four files. Have a script build one review page per milestone from the roadmap and the requirements. Write it for you, not for the agent: what the milestone set out to do and why, what changes for you, the facts you confirm, quoted in your words, what was left out on purpose and what could go wrong. Remove every ID, and let a check fail a page that carries one.
 
 ## Definition of done
 
-A milestone's definition of done is its list of requirement IDs. It is finished when every scenario of every listed requirement passes, or when the person has agreed in writing that a scenario stays manual. In this project the milestones in [ROADMAP.md](../ROADMAP.md) list their requirements and what they depend on.
+A milestone's definition of done is its list of requirements. It is finished when every scenario of every listed requirement passes, or when you have agreed in writing that a scenario stays manual.
 
 ## Exercise
 
-Take one goal from your backlog. Write two requirements for it in Given, When, Then form, one of them about a failure case and one with a number in it. Give each a source and a reason, and one scenario that runs anywhere. Ask someone who knows the system which line they disagree with.
+Take one goal from your backlog. Write two requirements for it in Given, When, Then form: one about a failure case, one with a number in it. Give each a source and a reason, and one scenario that runs anywhere. Ask someone who knows the system which line they disagree with.

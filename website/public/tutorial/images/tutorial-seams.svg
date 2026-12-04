@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="400" viewBox="0 0 960 400" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#555555"/></marker></defs>
+<rect width="960" height="400" fill="#ffffff"/>
+<text x="20" y="26" font-size="16" font-weight="bold" fill="#222" text-anchor="start">Parts, seams and owners</text>
+<rect x="20" y="40" width="14" height="14" rx="3" fill="#e4edfa" stroke="#1f5fae" stroke-width="1.4"/>
+<text x="40" y="52" font-size="11.5" font-weight="normal" fill="#333" text-anchor="start">A part</text>
+<rect x="99.8" y="40" width="14" height="14" rx="3" fill="#fdebd3" stroke="#c25e00" stroke-width="1.4"/>
+<text x="119.8" y="52" font-size="11.5" font-weight="normal" fill="#333" text-anchor="start">A contract at a seam</text>
+<rect x="20" y="80" width="200" height="60" rx="6" fill="#e4edfa" stroke="#1f5fae" stroke-width="1.4"/>
+<text x="30" y="99" font-size="13" font-weight="bold" fill="#0d2a4d" text-anchor="start">Export script</text>
+<text x="30" y="118" font-size="11.5" font-weight="normal" fill="#0d2a4d" text-anchor="start">Owns the column list</text>
+<rect x="380" y="80" width="200" height="60" rx="6" fill="#e4edfa" stroke="#1f5fae" stroke-width="1.4"/>
+<text x="390" y="99" font-size="13" font-weight="bold" fill="#0d2a4d" text-anchor="start">Dashboard</text>
+<text x="390" y="118" font-size="11.5" font-weight="normal" fill="#0d2a4d" text-anchor="start">Reads the columns,</text>
+<text x="390" y="133" font-size="11.5" font-weight="normal" fill="#0d2a4d" text-anchor="start">applies the limits</text>
+<rect x="740" y="80" width="200" height="60" rx="6" fill="#e4edfa" stroke="#1f5fae" stroke-width="1.4"/>
+<text x="750" y="99" font-size="13" font-weight="bold" fill="#0d2a4d" text-anchor="start">Limits sheet</text>
+<text x="750" y="118" font-size="11.5" font-weight="normal" fill="#0d2a4d" text-anchor="start">Owns each limit's</text>
+<text x="750" y="133" font-size="11.5" font-weight="normal" fill="#0d2a4d" text-anchor="start">name and value</text>
+<path d="M 220 110 L 380 110" fill="none" stroke="#555555" stroke-width="1.5" marker-end="url(#ah)"/>
+<rect x="250" y="92" width="100" height="15" fill="#ffffff" opacity="0.92"/>
+<text x="300" y="103" font-size="10.5" font-weight="normal" fill="#555555" text-anchor="middle">seam 1: the CSV</text>
+<path d="M 740 110 L 580 110" fill="none" stroke="#555555" stroke-width="1.5" marker-end="url(#ah)"/>
+<rect x="601" y="92" width="118" height="15" fill="#ffffff" opacity="0.92"/>
+<text x="660" y="103" font-size="10.5" font-weight="normal" fill="#555555" text-anchor="middle">seam 2: the limits</text>
+<rect x="20" y="200" width="430" height="128" rx="6" fill="#fdebd3" stroke="#c25e00" stroke-width="1.4"/>
+<text x="30" y="219" font-size="13" font-weight="bold" fill="#4a2400" text-anchor="start">Contract of seam 1</text>
+<text x="30" y="238" font-size="11.5" font-weight="normal" fill="#4a2400" text-anchor="start">Owner: the export script</text>
+<text x="30" y="253" font-size="11.5" font-weight="normal" fill="#4a2400" text-anchor="start">Consumer: the dashboard</text>
+<text x="30" y="268" font-size="11.5" font-weight="normal" fill="#4a2400" text-anchor="start">Shape: the column list in the design</text>
+<text x="30" y="283" font-size="11.5" font-weight="normal" fill="#4a2400" text-anchor="start">Check: the two column lists are equal</text>
+<text x="30" y="298" font-size="11.5" font-weight="normal" fill="#4a2400" text-anchor="start">Status: running</text>
+<rect x="500" y="200" width="440" height="128" rx="6" fill="#fdebd3" stroke="#c25e00" stroke-width="1.4"/>
+<text x="510" y="219" font-size="13" font-weight="bold" fill="#4a2400" text-anchor="start">Contract of seam 2</text>
+<text x="510" y="238" font-size="11.5" font-weight="normal" fill="#4a2400" text-anchor="start">Owner: the limits sheet</text>
+<text x="510" y="253" font-size="11.5" font-weight="normal" fill="#4a2400" text-anchor="start">Consumers: the dashboard and the alert rules</text>
+<text x="510" y="268" font-size="11.5" font-weight="normal" fill="#4a2400" text-anchor="start">Shape: names and values in the sheet</text>
+<text x="510" y="283" font-size="11.5" font-weight="normal" fill="#4a2400" text-anchor="start">Check: each copy equals the sheet</text>
+<text x="510" y="298" font-size="11.5" font-weight="normal" fill="#4a2400" text-anchor="start">Status: planned for the next slice</text>
+<text x="20" y="360" font-size="11.5" font-weight="normal" fill="#555" text-anchor="start">A line between two parts with no owner is a decision not yet made. A listed field that no consumer fills is a promise nobody tests.</text>
+</svg>

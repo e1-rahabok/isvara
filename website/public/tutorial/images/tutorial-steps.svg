@@ -1,57 +1,95 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="300" viewBox="0 0 1060 300" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="400" viewBox="0 0 1000 400" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">
 <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#555555"/></marker></defs>
-<rect width="1060" height="300" fill="#ffffff"/>
-<text x="20" y="26" font-size="16" font-weight="bold" fill="#222" text-anchor="start">Spec-driven development: the steps in order</text>
+<rect width="1000" height="400" fill="#ffffff"/>
+<text x="20" y="26" font-size="16" font-weight="bold" fill="#222" text-anchor="start">The method: write the specification once, then repeat the loop</text>
 <rect x="20" y="40" width="14" height="14" rx="3" fill="#e6f4e4" stroke="#2e7d32" stroke-width="1.4"/>
-<text x="40" y="52" font-size="11.5" font-weight="normal" fill="#333" text-anchor="start">Led by the person</text>
-<rect x="169.1" y="40" width="14" height="14" rx="3" fill="#fdebd3" stroke="#c25e00" stroke-width="1.4"/>
-<text x="189.1" y="52" font-size="11.5" font-weight="normal" fill="#333" text-anchor="start">Person and architect together</text>
-<rect x="393.79999999999995" y="40" width="14" height="14" rx="3" fill="#e4edfa" stroke="#1f5fae" stroke-width="1.4"/>
-<text x="413.79999999999995" y="52" font-size="11.5" font-weight="normal" fill="#333" text-anchor="start">Led by the architect</text>
-<rect x="561.8" y="40" width="14" height="14" rx="3" fill="#ffffff" stroke="#888888" stroke-width="1.4"/>
-<text x="581.8" y="52" font-size="11.5" font-weight="normal" fill="#333" text-anchor="start">Background</text>
-<rect x="20" y="70" width="190" height="80" rx="6" fill="#ffffff" stroke="#888888" stroke-width="1.4"/>
-<text x="30" y="89" font-size="13" font-weight="bold" fill="#333333" text-anchor="start">1 What a specification is</text>
-<text x="30" y="108" font-size="11.5" font-weight="normal" fill="#333333" text-anchor="start">The files that say what</text>
-<text x="30" y="123" font-size="11.5" font-weight="normal" fill="#333333" text-anchor="start">to build and why</text>
-<rect x="230" y="70" width="190" height="80" rx="6" fill="#e6f4e4" stroke="#2e7d32" stroke-width="1.4"/>
-<text x="240" y="89" font-size="13" font-weight="bold" fill="#173a16" text-anchor="start">2 Set up the agent</text>
-<text x="240" y="108" font-size="11.5" font-weight="normal" fill="#173a16" text-anchor="start">Rules file, instructions,</text>
-<text x="240" y="123" font-size="11.5" font-weight="normal" fill="#173a16" text-anchor="start">memory, three sessions</text>
-<rect x="440" y="70" width="190" height="80" rx="6" fill="#fdebd3" stroke="#c25e00" stroke-width="1.4"/>
-<text x="450" y="89" font-size="13" font-weight="bold" fill="#4a2400" text-anchor="start">3 Input and decisions</text>
-<text x="450" y="108" font-size="11.5" font-weight="normal" fill="#4a2400" text-anchor="start">The person gives input;</text>
-<text x="450" y="123" font-size="11.5" font-weight="normal" fill="#4a2400" text-anchor="start">the architect decides</text>
-<rect x="650" y="70" width="190" height="80" rx="6" fill="#fdebd3" stroke="#c25e00" stroke-width="1.4"/>
-<text x="660" y="89" font-size="13" font-weight="bold" fill="#4a2400" text-anchor="start">4 Write the specification</text>
-<text x="660" y="108" font-size="11.5" font-weight="normal" fill="#4a2400" text-anchor="start">Map, goals, requirements,</text>
-<text x="660" y="123" font-size="11.5" font-weight="normal" fill="#4a2400" text-anchor="start">design, test plan</text>
-<rect x="860" y="70" width="190" height="80" rx="6" fill="#e6f4e4" stroke="#2e7d32" stroke-width="1.4"/>
-<text x="870" y="89" font-size="13" font-weight="bold" fill="#173a16" text-anchor="start">5 Approve, then review</text>
-<text x="870" y="108" font-size="11.5" font-weight="normal" fill="#173a16" text-anchor="start">Approval before a step;</text>
-<text x="870" y="123" font-size="11.5" font-weight="normal" fill="#173a16" text-anchor="start">the architect reviews it</text>
-<rect x="20" y="200" width="190" height="80" rx="6" fill="#e4edfa" stroke="#1f5fae" stroke-width="1.4"/>
-<text x="30" y="219" font-size="13" font-weight="bold" fill="#0d2a4d" text-anchor="start">6 One milestone at a time</text>
-<text x="30" y="238" font-size="11.5" font-weight="normal" fill="#0d2a4d" text-anchor="start">The earliest open one,</text>
-<text x="30" y="253" font-size="11.5" font-weight="normal" fill="#0d2a4d" text-anchor="start">in small slices</text>
-<rect x="230" y="200" width="190" height="80" rx="6" fill="#fdebd3" stroke="#c25e00" stroke-width="1.4"/>
-<text x="240" y="219" font-size="13" font-weight="bold" fill="#4a2400" text-anchor="start">7 Need before cost</text>
-<text x="240" y="238" font-size="11.5" font-weight="normal" fill="#4a2400" text-anchor="start">What a step serves first,</text>
-<text x="240" y="253" font-size="11.5" font-weight="normal" fill="#4a2400" text-anchor="start">then what it costs</text>
-<rect x="440" y="200" width="190" height="80" rx="6" fill="#e4edfa" stroke="#1f5fae" stroke-width="1.4"/>
-<text x="450" y="219" font-size="13" font-weight="bold" fill="#0d2a4d" text-anchor="start">8 Scripts hold the rules</text>
-<text x="450" y="238" font-size="11.5" font-weight="normal" fill="#0d2a4d" text-anchor="start">A check fails when</text>
-<text x="450" y="253" font-size="11.5" font-weight="normal" fill="#0d2a4d" text-anchor="start">a rule is broken</text>
-<rect x="650" y="200" width="190" height="80" rx="6" fill="#e6f4e4" stroke="#2e7d32" stroke-width="1.4"/>
-<text x="660" y="219" font-size="13" font-weight="bold" fill="#173a16" text-anchor="start">9 Signs of failure</text>
-<text x="660" y="238" font-size="11.5" font-weight="normal" fill="#173a16" text-anchor="start">Ask the question that</text>
-<text x="660" y="253" font-size="11.5" font-weight="normal" fill="#173a16" text-anchor="start">brings the method back</text>
-<path d="M 210 110 L 230 110" fill="none" stroke="#555555" stroke-width="1.5" marker-end="url(#ah)"/>
-<path d="M 420 110 L 440 110" fill="none" stroke="#555555" stroke-width="1.5" marker-end="url(#ah)"/>
-<path d="M 630 110 L 650 110" fill="none" stroke="#555555" stroke-width="1.5" marker-end="url(#ah)"/>
-<path d="M 840 110 L 860 110" fill="none" stroke="#555555" stroke-width="1.5" marker-end="url(#ah)"/>
-<path d="M 210 240 L 230 240" fill="none" stroke="#555555" stroke-width="1.5" marker-end="url(#ah)"/>
-<path d="M 420 240 L 440 240" fill="none" stroke="#555555" stroke-width="1.5" marker-end="url(#ah)"/>
-<path d="M 630 240 L 650 240" fill="none" stroke="#555555" stroke-width="1.5" marker-end="url(#ah)"/>
-<path d="M 955 150 L 955 175 L 115 175 L 115 200" fill="none" stroke="#555555" stroke-width="1.5" marker-end="url(#ah)"/>
+<text x="40" y="52" font-size="11.5" font-weight="normal" fill="#333" text-anchor="start">The person</text>
+<rect x="125.0" y="40" width="14" height="14" rx="3" fill="#e4edfa" stroke="#1f5fae" stroke-width="1.4"/>
+<text x="145.0" y="52" font-size="11.5" font-weight="normal" fill="#333" text-anchor="start">Architect</text>
+<rect x="223.7" y="40" width="14" height="14" rx="3" fill="#f2f2f2" stroke="#666666" stroke-width="1.4"/>
+<text x="243.7" y="52" font-size="11.5" font-weight="normal" fill="#333" text-anchor="start">Implementer</text>
+<rect x="335.0" y="40" width="14" height="14" rx="3" fill="#fdebd3" stroke="#c25e00" stroke-width="1.4"/>
+<text x="355.0" y="52" font-size="11.5" font-weight="normal" fill="#333" text-anchor="start">QA</text>
+<rect x="389.6" y="40" width="14" height="14" rx="3" fill="#efe9f8" stroke="#5e35b1" stroke-width="1.4"/>
+<text x="409.6" y="52" font-size="11.5" font-weight="normal" fill="#333" text-anchor="start">Person and architect together</text>
+<text x="20" y="84" font-size="13" font-weight="bold" fill="#333" text-anchor="start">Write the specification, and keep it true</text>
+<rect x="20" y="94" width="128" height="84" rx="6" fill="#e4edfa" stroke="#1f5fae" stroke-width="1.4"/>
+<text x="30" y="113" font-size="13" font-weight="bold" fill="#0d2a4d" text-anchor="start">3 Map</text>
+<text x="30" y="132" font-size="11.5" font-weight="normal" fill="#0d2a4d" text-anchor="start">What exists today;</text>
+<text x="30" y="147" font-size="11.5" font-weight="normal" fill="#0d2a4d" text-anchor="start">architect drafts,</text>
+<text x="30" y="162" font-size="11.5" font-weight="normal" fill="#0d2a4d" text-anchor="start">you correct</text>
+<rect x="160" y="94" width="128" height="84" rx="6" fill="#e6f4e4" stroke="#2e7d32" stroke-width="1.4"/>
+<text x="170" y="113" font-size="13" font-weight="bold" fill="#173a16" text-anchor="start">4 Goals, scope</text>
+<text x="170" y="132" font-size="11.5" font-weight="normal" fill="#173a16" text-anchor="start">Outcomes, users,</text>
+<text x="170" y="147" font-size="11.5" font-weight="normal" fill="#173a16" text-anchor="start">what is out</text>
+<rect x="300" y="94" width="128" height="84" rx="6" fill="#efe9f8" stroke="#5e35b1" stroke-width="1.4"/>
+<text x="310" y="113" font-size="13" font-weight="bold" fill="#2a1650" text-anchor="start">5 Interview</text>
+<text x="310" y="132" font-size="11.5" font-weight="normal" fill="#2a1650" text-anchor="start">The architect asks;</text>
+<text x="310" y="147" font-size="11.5" font-weight="normal" fill="#2a1650" text-anchor="start">you answer</text>
+<rect x="440" y="94" width="128" height="84" rx="6" fill="#efe9f8" stroke="#5e35b1" stroke-width="1.4"/>
+<text x="450" y="113" font-size="13" font-weight="bold" fill="#2a1650" text-anchor="start">6 Conditions</text>
+<text x="450" y="132" font-size="11.5" font-weight="normal" fill="#2a1650" text-anchor="start">Constraints,</text>
+<text x="450" y="147" font-size="11.5" font-weight="normal" fill="#2a1650" text-anchor="start">assumptions, risks,</text>
+<text x="450" y="162" font-size="11.5" font-weight="normal" fill="#2a1650" text-anchor="start">dependencies</text>
+<rect x="580" y="94" width="128" height="84" rx="6" fill="#efe9f8" stroke="#5e35b1" stroke-width="1.4"/>
+<text x="590" y="113" font-size="13" font-weight="bold" fill="#2a1650" text-anchor="start">7 Requirements</text>
+<text x="590" y="132" font-size="11.5" font-weight="normal" fill="#2a1650" text-anchor="start">What each part</text>
+<text x="590" y="147" font-size="11.5" font-weight="normal" fill="#2a1650" text-anchor="start">must do, and how</text>
+<text x="590" y="162" font-size="11.5" font-weight="normal" fill="#2a1650" text-anchor="start">it is accepted</text>
+<rect x="720" y="94" width="128" height="84" rx="6" fill="#e4edfa" stroke="#1f5fae" stroke-width="1.4"/>
+<text x="730" y="113" font-size="13" font-weight="bold" fill="#0d2a4d" text-anchor="start">8 Design</text>
+<text x="730" y="132" font-size="11.5" font-weight="normal" fill="#0d2a4d" text-anchor="start">How the parts do it,</text>
+<text x="730" y="147" font-size="11.5" font-weight="normal" fill="#0d2a4d" text-anchor="start">and why this way</text>
+<rect x="860" y="94" width="128" height="84" rx="6" fill="#efe9f8" stroke="#5e35b1" stroke-width="1.4"/>
+<text x="870" y="113" font-size="13" font-weight="bold" fill="#2a1650" text-anchor="start">10 Test plan</text>
+<text x="870" y="132" font-size="11.5" font-weight="normal" fill="#2a1650" text-anchor="start">How each is proven,</text>
+<text x="870" y="147" font-size="11.5" font-weight="normal" fill="#2a1650" text-anchor="start">and where</text>
+<path d="M 148 136 L 160 136" fill="none" stroke="#555555" stroke-width="1.5" marker-end="url(#ah)"/>
+<path d="M 288 136 L 300 136" fill="none" stroke="#555555" stroke-width="1.5" marker-end="url(#ah)"/>
+<path d="M 428 136 L 440 136" fill="none" stroke="#555555" stroke-width="1.5" marker-end="url(#ah)"/>
+<path d="M 568 136 L 580 136" fill="none" stroke="#555555" stroke-width="1.5" marker-end="url(#ah)"/>
+<path d="M 708 136 L 720 136" fill="none" stroke="#555555" stroke-width="1.5" marker-end="url(#ah)"/>
+<path d="M 848 136 L 860 136" fill="none" stroke="#555555" stroke-width="1.5" marker-end="url(#ah)"/>
+<text x="20" y="224" font-size="13" font-weight="bold" fill="#333" text-anchor="start">Repeat for each piece of work</text>
+<rect x="20" y="234" width="128" height="84" rx="6" fill="#e6f4e4" stroke="#2e7d32" stroke-width="1.4"/>
+<text x="30" y="253" font-size="13" font-weight="bold" fill="#173a16" text-anchor="start">Your input</text>
+<text x="30" y="272" font-size="11.5" font-weight="normal" fill="#173a16" text-anchor="start">A goal, an answer,</text>
+<text x="30" y="287" font-size="11.5" font-weight="normal" fill="#173a16" text-anchor="start">a correction</text>
+<rect x="160" y="234" width="128" height="84" rx="6" fill="#e4edfa" stroke="#1f5fae" stroke-width="1.4"/>
+<text x="170" y="253" font-size="13" font-weight="bold" fill="#0d2a4d" text-anchor="start">Architect</text>
+<text x="170" y="272" font-size="11.5" font-weight="normal" fill="#0d2a4d" text-anchor="start">Changes the</text>
+<text x="170" y="287" font-size="11.5" font-weight="normal" fill="#0d2a4d" text-anchor="start">specification first</text>
+<rect x="300" y="234" width="128" height="84" rx="6" fill="#e4edfa" stroke="#1f5fae" stroke-width="1.4"/>
+<text x="310" y="253" font-size="13" font-weight="bold" fill="#0d2a4d" text-anchor="start">Hand-offs</text>
+<text x="310" y="272" font-size="11.5" font-weight="normal" fill="#0d2a4d" text-anchor="start">One for the</text>
+<text x="310" y="287" font-size="11.5" font-weight="normal" fill="#0d2a4d" text-anchor="start">implementer, one</text>
+<text x="310" y="302" font-size="11.5" font-weight="normal" fill="#0d2a4d" text-anchor="start">for QA</text>
+<rect x="440" y="234" width="128" height="84" rx="6" fill="#f2f2f2" stroke="#666666" stroke-width="1.4"/>
+<text x="450" y="253" font-size="13" font-weight="bold" fill="#222222" text-anchor="start">Build</text>
+<text x="450" y="272" font-size="11.5" font-weight="normal" fill="#222222" text-anchor="start">The implementer</text>
+<text x="450" y="287" font-size="11.5" font-weight="normal" fill="#222222" text-anchor="start">builds on a branch</text>
+<rect x="580" y="234" width="128" height="84" rx="6" fill="#fdebd3" stroke="#c25e00" stroke-width="1.4"/>
+<text x="590" y="253" font-size="13" font-weight="bold" fill="#4a2400" text-anchor="start">QA</text>
+<text x="590" y="272" font-size="11.5" font-weight="normal" fill="#4a2400" text-anchor="start">Runs every test;</text>
+<text x="590" y="287" font-size="11.5" font-weight="normal" fill="#4a2400" text-anchor="start">proof in each row</text>
+<rect x="720" y="234" width="128" height="84" rx="6" fill="#f2f2f2" stroke="#666666" stroke-width="1.4"/>
+<text x="730" y="253" font-size="13" font-weight="bold" fill="#222222" text-anchor="start">Merge</text>
+<text x="730" y="272" font-size="11.5" font-weight="normal" fill="#222222" text-anchor="start">After QA passes,</text>
+<text x="730" y="287" font-size="11.5" font-weight="normal" fill="#222222" text-anchor="start">when checks pass</text>
+<rect x="860" y="234" width="128" height="84" rx="6" fill="#e4edfa" stroke="#1f5fae" stroke-width="1.4"/>
+<text x="870" y="253" font-size="13" font-weight="bold" fill="#0d2a4d" text-anchor="start">Report</text>
+<text x="870" y="272" font-size="11.5" font-weight="normal" fill="#0d2a4d" text-anchor="start">The architect says</text>
+<text x="870" y="287" font-size="11.5" font-weight="normal" fill="#0d2a4d" text-anchor="start">what QA saw</text>
+<path d="M 148 276 L 160 276" fill="none" stroke="#555555" stroke-width="1.5" marker-end="url(#ah)"/>
+<path d="M 288 276 L 300 276" fill="none" stroke="#555555" stroke-width="1.5" marker-end="url(#ah)"/>
+<path d="M 428 276 L 440 276" fill="none" stroke="#555555" stroke-width="1.5" marker-end="url(#ah)"/>
+<path d="M 568 276 L 580 276" fill="none" stroke="#555555" stroke-width="1.5" marker-end="url(#ah)"/>
+<path d="M 708 276 L 720 276" fill="none" stroke="#555555" stroke-width="1.5" marker-end="url(#ah)"/>
+<path d="M 848 276 L 860 276" fill="none" stroke="#555555" stroke-width="1.5" marker-end="url(#ah)"/>
+<path d="M 644 318 L 644 342 L 504 342 L 504 318" fill="none" stroke="#555555" stroke-width="1.5" marker-end="url(#ah)"/>
+<rect x="490" y="346" width="148" height="15" fill="#ffffff" opacity="0.92"/>
+<text x="564" y="357" font-size="10.5" font-weight="normal" fill="#555555" text-anchor="middle">a failed test goes back</text>
+<path d="M 924 318 L 924 372 L 84 372 L 84 318" fill="none" stroke="#555555" stroke-width="1.5" marker-end="url(#ah)"/>
+<rect x="356" y="377" width="289" height="15" fill="#ffffff" opacity="0.92"/>
+<text x="500" y="388" font-size="10.5" font-weight="normal" fill="#555555" text-anchor="middle">a correction or an answer starts the next loop</text>
 </svg>
