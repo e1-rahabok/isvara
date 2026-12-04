@@ -33,7 +33,7 @@ jobs:
           BASE_URL: ${{ github.event.deployment_status.environment_url }}
           JOURNEY_OUT: journeys-out
         run: node tests/journeys/runner.mjs
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: failure()
         with:
           name: journey-traces
