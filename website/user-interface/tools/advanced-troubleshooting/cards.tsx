@@ -94,7 +94,7 @@ export const CARDS: Record<Exclude<NodeId, 'premise'>, CardDef> = {
   performance: {
     kicker: 'Deep dive', kickerColor: SEV.orange, border: 'rgba(var(--at-orange-rgb, 255,166,77),.34)',
     title: 'The Five Checks', titleSize: 58,
-    lede: 'Any slowness reduces to five checks. No more.',
+    lede: 'Any slowness reduces to five checks.',
     footer: chips([{ t: 'Contention', c: accentChip }, 'Consumption', 'Configuration', 'Availability', 'Bugs']),
   },
   'performance-metrics': {

@@ -119,11 +119,11 @@ Source: the workspace's brief, section Users; answer to Q-ISVARA-4; CONSTRAINT-1
 Milestone: M7.
 
 - Given the home page of the rebuilt site
-- When a visitor clicks the quote of the week, then "For leaders" on the quote's page, then "Send to my team"
+- When a visitor clicks the quote of the week, then "CIO brief" on the quote's page, then "Send to my team"
 - Then they reach `/leaders` in three clicks, with no box to type into on the way, and the copied address opens the same page
 
 Test scenarios:
-- T-JOURNEY-009a (anywhere, journey test, to write): from `/`, the quote, its week page, then For leaders; the walk takes three clicks, no input is filled, and the copied address opens `/leaders`.
+- T-JOURNEY-009a (anywhere, journey test, to write): from `/`, the quote, its week page, then CIO brief; the walk takes three clicks, no input is filled, and the copied address opens `/leaders`.
 
 
 ### R-JOURNEY-010 Every pull request's preview is walked by the journey tests
@@ -132,9 +132,9 @@ Why: a page test checks one page, and a visitor leaves a site whose pages stop l
 
 Source: DESIGN-8 (every requirement has a test that runs); the author, 2026-11-30 (write the review's gaps into the specification); the workspace's [test plan](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/test-plan.md), which runs journey tests on every pull request of isvara from M4; Claude's call on Playwright (the tool of the page tests) and on two widths.
 
-Milestone: M4.
+Milestone: after release 1.0 (the author, 2026-12-02).
 
-- Given a pull request of this repository, from M4
+- Given a pull request of this repository, after release 1.0
 - When its Vercel preview is ready
 - Then a workflow runs every journey test of this file that its milestone has built, in `website/tests/journeys/`, against the preview, at 1,000 and at 375 pixels wide
 - And a journey fails when a page answers 4xx or 5xx on isvara.io's own address, when the browser console holds an error, or when a step's link goes nowhere
@@ -142,6 +142,6 @@ Milestone: M4.
 - And the workflow reports its result as a check of the pull request, so that a branch protection rule can require it; the author's choice to set that rule on GitHub is deferred until after release 1.0, and until then the architect merges only on a green run
 
 Test scenarios:
-- T-JOURNEY-010a (anywhere, automated by `.github/workflows/journeys.yml` on the preview, to write): the journeys of R-JOURNEY-001 and R-JOURNEY-002 pass at both widths on a pull request of M4.
+- T-JOURNEY-010a (anywhere, automated by `.github/workflows/journeys.yml` on the preview, to write): the journeys of R-JOURNEY-001 and R-JOURNEY-002 pass at both widths on a pull request after release 1.0.
 - T-JOURNEY-010b (anywhere, automated by a unit test of the runner's fixture site with a planted broken link, to write): the run fails, names the journey and the step, and keeps its trace.
 - T-JOURNEY-010c (anywhere, automated by a unit test of the same runner with a planted console error, to write): the run fails and names the page.

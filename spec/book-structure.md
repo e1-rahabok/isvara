@@ -8,7 +8,7 @@ How the Book on isvara.io is organised, for the author's review before any page 
 - **The technical notes:** the ten notes and the spreadsheet of agent-e2's [human-knowledge/notes](https://github.com/e1-rahabok/agent-e2/tree/main/human-knowledge/notes) folder, which the author named on 2026-11-30 ([round 6](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/author-input/interview-round-6.md#the-updated-books-and-the-folder-of-notes)). Each one and its place: section Technical notes below.
 - **Left out:** Part 4, Super Metrics and Automation, 2 whole chapters. The downloaded Word book keeps them.
 - **The site's own text:** the Markdown in [`website/book/books`](../website/book/books) was converted from older files of Parts 1 to 4. The structure before 2026-11-30 was mapped from it, and named chapters these books no longer have, such as Terminology in Part 4.
-- **Where the Book is built:** on the parallel site alone. The live isvara.io keeps the edition it shows until the switch-over (the author, 2026-11-30). The five Word files are converted in the fork, and the new edition's Word, PDF and archive files replace the old at their names in the one store, with its figures beside the old under `next/` (R-DEPLOY-005 in [deployment.md](requirements/deployment.md)).
+- **Where the Book is built:** on the parallel site alone. The live isvara.io keeps the edition it shows until the switch-over (the author, 2026-11-30). The five Word files are converted in this repository, and the new edition's Word, PDF and archive files replace the old at their names in the one store, with its figures beside the old under `next/` (R-DEPLOY-005 in [deployment.md](requirements/deployment.md)).
 
 ## Steps of review
 

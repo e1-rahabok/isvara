@@ -60,13 +60,11 @@ const REVIEW_TITLE: Record<ReviewKind, string> = { 'powered-off': 'Powered-off V
 
 const sizeLine = (c: ClusterReport) => (c.vms || c.hosts ? `${c.hosts} hosts · ${c.vms} VMs` : `${c.readings} VMs · counters only`);
 
-export function HealthCheckReport({ report: r, source: from, onReset, onAdd, onTemplate, onFleet }: {
+export function HealthCheckReport({ report: r, source: from, onReset, onAdd, onTemplate }: {
   report: Report; source: string; onReset: () => void; onAdd: (files: File[]) => void; onTemplate: () => void;
-  /** Open the same workbooks in Fleet Console; absent when the report has none (counters only). */
-  onFleet?: () => void;
 }) {
   const { S, set, ask, busy, showRoute } = useSig();
-  // The estate's names never reach iO: registered as soon as a report shows (the guide map can ask
+  // The estate's names never reach Ask: registered as soon as a report shows (the guide map can ask
   // about its clusters too), they go out as stand-ins and come back as the names on this page.
   const { addNames } = useAgent();
   useEffect(() => { addNames(estateNames(r)); }, [r, addNames]);
@@ -154,9 +152,8 @@ export function HealthCheckReport({ report: r, source: from, onReset, onAdd, onT
           <h1 style={{ margin: '16px 0 0', fontSize: 'clamp(40px,5.4vw,72px)', fontWeight: 500, letterSpacing: '-.045em', lineHeight: 1, textWrap: 'balance' }}>{headline}</h1>
           <p style={{ margin: '16px 0 0', maxWidth: '580px', fontSize: '16.5px', lineHeight: 1.6, color: 'var(--mute)', textWrap: 'pretty' }}>{summary}</p>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px', marginTop: '24px' }}>
-            <button type="button" onClick={() => top && askFinding(top)} disabled={busy || !top} className="h-fill" style={{ ...btn, border: 0, background: 'var(--accent-fill)', color: '#0e1014', fontWeight: 600 }}>Ask iO where to start</button>
+            <button type="button" onClick={() => top && askFinding(top)} disabled={busy || !top} className="h-fill" style={{ ...btn, border: 0, background: 'var(--accent-fill)', color: '#0e1014', fontWeight: 600 }}>Ask where to start</button>
             <button type="button" onClick={onReset} style={{ ...btn, border: 0, background: 'rgba(var(--line-rgb),.07)' }}>Check another export</button>
-            {onFleet && <button type="button" onClick={onFleet} title="Every vCenter in a vSphere-style console, with these checks on each cluster" className="h-accent" style={outline}>Open in Fleet Console</button>}
           </div>
           <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'baseline', gap: '6px 16px', marginTop: '16px', fontSize: '13.5px' }}>
             <span style={{ fontFamily: MONO, fontSize: '11.5px', color: 'var(--dim)' }}>Download</span>
@@ -301,7 +298,7 @@ export function HealthCheckReport({ report: r, source: from, onReset, onAdd, onT
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px', marginTop: '18px' }}>
             {sel.worst && sel.worst.score != null && sel.worst.score < 75 && (
               <button type="button" onClick={() => ask(`In ${sel.name} (from ${source(sel.worst!.lens)}), the worst check is: ${sel.worst!.title}. ${sel.worst!.detail} Where do I start, according to the guide?`)} disabled={busy} className="h-fill" style={{ ...btn, flex: '1 1 180px', border: 0, background: 'var(--accent-fill)', color: '#0e1014', fontWeight: 600 }}>
-                Ask iO about {sel.name}
+                Ask about {sel.name}
               </button>
             )}
             {sel.signals.length > 0 && (
@@ -328,7 +325,7 @@ export function HealthCheckReport({ report: r, source: from, onReset, onAdd, onT
                 <Link href={f.cite.href} className="sig-btn h-text-accent" style={{ marginTop: '8px', textAlign: 'left', fontFamily: MONO, fontSize: '11.5px', color: 'var(--accent)' }}>{f.cite.label} →</Link>
               </span>
               <span style={{ fontFamily: MONO, fontSize: '13px', color, whiteSpace: 'nowrap' }}>{f.score}/100 · {b}</span>
-              <button type="button" onClick={() => askFinding(f)} disabled={busy} style={{ ...btn, padding: '9px 14px', fontSize: '13.5px', border: 0, background: 'rgba(var(--line-rgb),.07)' }}>Ask iO</button>
+              <button type="button" onClick={() => askFinding(f)} disabled={busy} style={{ ...btn, padding: '9px 14px', fontSize: '13.5px', border: 0, background: 'rgba(var(--line-rgb),.07)' }}>Ask</button>
             </div>
           );
         })}

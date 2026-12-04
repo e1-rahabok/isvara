@@ -85,7 +85,15 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   plant('an external font', fx.replace('<defs>', '<defs><style>@font-face{font-family:x;src:url(https://fonts.gstatic.com/x.woff2)}</style>'), 'outside the drawing');
   plant('a script', fx.replace('</svg>', '<script>1</script></svg>'), '<script>');
   plant('a link to another host', fx.replace('href="/read', 'href="https://example.com/read'), 'another host');
-  for (const d of DIAGRAMS) {
+  const { drawCadence } = await import('../site-logic/infographics/cadenceMap.mjs');
+  // A diagram whose original is a page in HTML is ported as HTML (R-DIAGRAM-005): no script, bitmap, frame or outside file in it.
+  const htmlProblems = (html) => [/<script\b/i.test(html) && 'holds a <script>', /<(img|image|iframe|foreignObject)\b/i.test(html) && 'holds an <img>, <image>, <iframe> or <foreignObject>', /data:image|@font-face|fonts\.g/i.test(html) && 'loads a bitmap or a font from outside the drawing'].filter(Boolean);
+  const cad = drawCadence(Object.fromEntries(DIAGRAMS.find((x) => x.html).nodes.map((n) => [n.name, PLANTED])));
+  if (htmlProblems(cad).length) { bad++; console.error(`diagram cadence (HTML): ${htmlProblems(cad).join(' | ')}`); }
+  for (const [name, plant] of [['an image', '<img src="/x.png">'], ['a script', '<script>1</script>'], ['a bitmap in a style', '<i style="background:url(data:image/png;base64,AA)"></i>']]) {
+    if (!htmlProblems(cad + plant).length) { bad++; console.error(`fixture "HTML with ${name}": no problem found`); }
+  }
+  for (const d of DIAGRAMS.filter((x) => !x.html)) {
     const svg = drawDiagram(d, Object.fromEntries(d.nodes.map((n) => [n.name, PLANTED])));
     const p = diagramProblems(svg);
     if (p.length) { bad++; console.error(`diagram ${d.id}:\n  ${p.slice(0, 5).join('\n  ')}`); }

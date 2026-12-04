@@ -1,0 +1,528 @@
+{
+  "left_out": [
+    {
+      "id": "L4-003-esxi-true-utilization-from-usage-core-utilization-and-utilization",
+      "reason": "has an attachment"
+    },
+    {
+      "id": "L4-008-vm-vs-guest-os-metrics",
+      "reason": "is not short"
+    },
+    {
+      "id": "L4-016-cpu-contention-vs-latency",
+      "reason": "is not short"
+    },
+    {
+      "id": "L4-017-firewall-vm-receive-drops",
+      "reason": "is not short"
+    },
+    {
+      "id": "L4-019-high-latency-at-low-iops",
+      "reason": "is not short"
+    },
+    {
+      "id": "L4-021-esxtop-ready-from-a-limit",
+      "reason": "is not short"
+    },
+    {
+      "id": "L4-022-esxtop-numa-remote-memory",
+      "reason": "is not short"
+    },
+    {
+      "id": "L4-025-vcenter-adapter-highest-latency",
+      "reason": "has an attachment"
+    },
+    {
+      "id": "L4-026-vcenter-resource-pool-tree-invalid",
+      "reason": "is not short"
+    },
+    {
+      "id": "L4-027-memory-reclaim-from-40-vms",
+      "reason": "has an attachment"
+    },
+    {
+      "id": "L4-028-datastores-running-out-of-space",
+      "reason": "has an attachment"
+    },
+    {
+      "id": "L4-029-storage-adapter-latency-percentiles",
+      "reason": "has an attachment"
+    },
+    {
+      "id": "L4-030-which-vm-first-for-network-drops",
+      "reason": "has an attachment"
+    },
+    {
+      "id": "L4-031-vm-footprint-for-migration",
+      "reason": "has an attachment"
+    },
+    {
+      "id": "L4-032-iscsi-network-vs-storage-bytes",
+      "reason": "has an attachment"
+    },
+    {
+      "id": "L4-033-power-on-fails-at-low-usage",
+      "reason": "has an attachment"
+    },
+    {
+      "id": "L4-034-esxtop-batch-device-queue-full",
+      "reason": "has an attachment"
+    },
+    {
+      "id": "L4-035-bad-packets-which-host",
+      "reason": "has an attachment"
+    },
+    {
+      "id": "L4-036-disk-latency-peak-vs-average",
+      "reason": "has an attachment"
+    },
+    {
+      "id": "L4-037-erp-slow-after-change-window",
+      "reason": "is not short"
+    },
+    {
+      "id": "L4-038-how-many-silver-vms-fit-at-planning",
+      "reason": "is not short"
+    },
+    {
+      "id": "L4-039-used-vm-vs-vcpu-instance",
+      "reason": "is not short"
+    },
+    {
+      "id": "L4-040-low-average-high-disparity",
+      "reason": "has an attachment"
+    },
+    {
+      "id": "L4-041-demand-up-usage-down",
+      "reason": "has an attachment"
+    },
+    {
+      "id": "L4-042-limit-demand-equals-usage",
+      "reason": "has an attachment"
+    },
+    {
+      "id": "L4-043-run-above-used-more-vcpus",
+      "reason": "has an attachment"
+    },
+    {
+      "id": "L4-044-same-ready-quiet-vs-busy-vm",
+      "reason": "has an attachment"
+    },
+    {
+      "id": "L4-045-other-wait-after-backup",
+      "reason": "is not short"
+    },
+    {
+      "id": "L4-046-swap-wait-in-cpu-states",
+      "reason": "has an attachment"
+    },
+    {
+      "id": "L4-049-vnuma-after-move-to-older-host",
+      "reason": "is not short"
+    },
+    {
+      "id": "L4-050-host-ready-average-hides-one-vm",
+      "reason": "has an attachment"
+    },
+    {
+      "id": "L4-051-memory-limit-swap-and-compress",
+      "reason": "has an attachment"
+    },
+    {
+      "id": "L4-052-does-a-limit-cause-ballooning",
+      "reason": "has an attachment"
+    },
+    {
+      "id": "L4-053-swap-target-vs-swapped",
+      "reason": "has an attachment"
+    },
+    {
+      "id": "L4-055-sharing-jumps-as-free-memory-falls",
+      "reason": "is not short"
+    },
+    {
+      "id": "L4-056-which-vm-waits-on-the-nvme-tier",
+      "reason": "has an attachment"
+    },
+    {
+      "id": "L4-058-adding-vgpu-vms-to-an-overcommitted-cluster",
+      "reason": "is not short"
+    },
+    {
+      "id": "L4-059-fully-reserved-vm-will-not-power-on",
+      "reason": "is not short"
+    },
+    {
+      "id": "L4-061-large-reads-at-high-latency",
+      "reason": "is not short"
+    },
+    {
+      "id": "L4-062-protect-a-database-from-a-noisy-vm",
+      "reason": "is not short"
+    },
+    {
+      "id": "L4-063-datastore-average-hides-one-vm",
+      "reason": "has an attachment"
+    },
+    {
+      "id": "L4-065-array-iops-above-datastore-iops",
+      "reason": "has an attachment"
+    },
+    {
+      "id": "L4-066-receive-processing-on-one-vcpu",
+      "reason": "is not short"
+    },
+    {
+      "id": "L4-067-network-io-control-during-mass-vmotion",
+      "reason": "is not short"
+    },
+    {
+      "id": "L4-068-broadcast-storm-across-hosts",
+      "reason": "has an attachment"
+    },
+    {
+      "id": "L4-069-uplink-load-vs-sum-of-vm-traffic",
+      "reason": "has an attachment"
+    },
+    {
+      "id": "L4-071-capacity-forecast-averages-hide-month-end",
+      "reason": "has an attachment"
+    },
+    {
+      "id": "L4-072-cpu-usage-dropped-after-downsize",
+      "reason": "has an attachment"
+    },
+    {
+      "id": "L4-073-dpm-morning-ready",
+      "reason": "is not short"
+    },
+    {
+      "id": "L4-074-monday-web-slow-pool-limit",
+      "reason": "has an attachment"
+    },
+    {
+      "id": "L4-076-linux-load-average-tasks-waiting-on-io",
+      "reason": "has an attachment"
+    },
+    {
+      "id": "L4-077-windows-processor-queue-with-idle-vcpus",
+      "reason": "is not short"
+    },
+    {
+      "id": "L4-079-windows-free-low-standby-high",
+      "reason": "has an attachment"
+    },
+    {
+      "id": "L4-080-guest-paging-with-no-vm-swap",
+      "reason": "has an attachment"
+    },
+    {
+      "id": "L4-083-tcp-retransmits-with-no-vsphere-drops",
+      "reason": "is not short"
+    },
+    {
+      "id": "L4-086-alert-wait-cycles-symptom-and-alert-level",
+      "reason": "is not short"
+    },
+    {
+      "id": "L4-087-getting-2-second-esx-top-data",
+      "reason": "is not short"
+    },
+    {
+      "id": "L4-088-ha-slot-policy-one-large-reservation",
+      "reason": "is not short"
+    },
+    {
+      "id": "L4-089-memory-limit-balloons-on-an-idle-host",
+      "reason": "is not short"
+    },
+    {
+      "id": "L4-090-full-reservations-stop-drs-migrations",
+      "reason": "is not short"
+    },
+    {
+      "id": "L4-092-dense-mode-below-the-cpu-threshold",
+      "reason": "is not short"
+    },
+    {
+      "id": "L4-093-swap-file-space-at-power-on",
+      "reason": "is not short"
+    },
+    {
+      "id": "L4-094-host-local-swap-and-vmotion",
+      "reason": "is not short"
+    },
+    {
+      "id": "L4-095-over-allocated-memory-and-overhead",
+      "reason": "is not short"
+    },
+    {
+      "id": "L4-096-storage-drs-full-datastore-in-a-healthy-cluster",
+      "reason": "is not short"
+    },
+    {
+      "id": "L4-099-population-alert-value-type-for-a-host",
+      "reason": "is not short"
+    },
+    {
+      "id": "L4-100-ha-failover-percentage-uneven-hosts",
+      "reason": "is not short"
+    },
+    {
+      "id": "L4-102-resource-pool-alert-nested-pool",
+      "reason": "is not short"
+    },
+    {
+      "id": "L4-103-resource-pool-alert-microbursts-and-the-5-minute-average",
+      "reason": "is not short"
+    },
+    {
+      "id": "L4-104-datastore-latency-alert-from-vm-latency",
+      "reason": "is not short"
+    },
+    {
+      "id": "L4-105-datastore-space-alert-fired-what-next",
+      "reason": "is not short"
+    },
+    {
+      "id": "L4-106-distributed-switch-alert-request",
+      "reason": "is not short"
+    },
+    {
+      "id": "L4-107-port-group-drops-received-or-transmitted",
+      "reason": "is not short"
+    },
+    {
+      "id": "L4-108-port-group-drops-tcp-and-udp-red-only",
+      "reason": "is not short"
+    },
+    {
+      "id": "L4-109-vm-cpu-alert-activity-gate-in-ghz",
+      "reason": "is not short"
+    },
+    {
+      "id": "L4-110-vm-night-job-health-check-findings",
+      "reason": "is not short"
+    },
+    {
+      "id": "L4-111-host-health-check-which-host-opens-a-flow",
+      "reason": "is not short"
+    },
+    {
+      "id": "L4-112-busy-healthy-hosts-and-one-host-failure",
+      "reason": "is not short"
+    },
+    {
+      "id": "L4-113-cluster-percentile-hides-one-hot-host",
+      "reason": "is not short"
+    },
+    {
+      "id": "L4-114-cluster-take-12-reserved-vms",
+      "reason": "is not short"
+    },
+    {
+      "id": "L4-115-nine-day-old-20-second-peak",
+      "reason": "is not short"
+    },
+    {
+      "id": "L4-116-same-vm-two-tools-two-numbers",
+      "reason": "is not short"
+    },
+    {
+      "id": "L4-117-windows-disk-queue-of-300-with-low-virtual-disk-latency",
+      "reason": "is not short"
+    },
+    {
+      "id": "L4-118-linux-two-disks-same-queue-and-utilization",
+      "reason": "is not short"
+    },
+    {
+      "id": "L4-119-two-queue-limits-on-one-virtual-disk",
+      "reason": "is not short"
+    },
+    {
+      "id": "L4-120-esxi-cpu-demand-differs-between-tools",
+      "reason": "has an attachment"
+    },
+    {
+      "id": "L4-122-task-manager-full-vcenter-ready-high",
+      "reason": "has an attachment"
+    },
+    {
+      "id": "L4-123-month-chart-vs-vcf-operations-batch",
+      "reason": "has an attachment"
+    },
+    {
+      "id": "L4-124-usage-near-100-net-run-lower",
+      "reason": "has an attachment"
+    },
+    {
+      "id": "L4-125-wide-vm-ready-co-stop-few-cpus-busy",
+      "reason": "has an attachment"
+    },
+    {
+      "id": "L4-126-host-usage-above-100-alert",
+      "reason": "has an attachment"
+    },
+    {
+      "id": "L4-127-esxtop-load-average-above-three",
+      "reason": "is not short"
+    },
+    {
+      "id": "L4-128-one-thread-saturated-host-under-15",
+      "reason": "has an attachment"
+    },
+    {
+      "id": "L4-129-linux-st-zero-vcenter-ready-high",
+      "reason": "has an attachment"
+    },
+    {
+      "id": "L4-130-windows-in-use-falls-consumed-stays",
+      "reason": "has an attachment"
+    },
+    {
+      "id": "L4-131-vm-balloon-flat-for-days",
+      "reason": "has an attachment"
+    },
+    {
+      "id": "L4-132-vm-memory-usage-differs-between-tools",
+      "reason": "has an attachment"
+    },
+    {
+      "id": "L4-133-vm-memory-usage-dips-for-half-an-hour",
+      "reason": "has an attachment"
+    },
+    {
+      "id": "L4-134-guest-memory-four-weeks-across-a-downsize",
+      "reason": "has an attachment"
+    },
+    {
+      "id": "L4-135-small-packets-telemetry-vm",
+      "reason": "has an attachment"
+    },
+    {
+      "id": "L4-136-windows-disk-time-above-1000-percent",
+      "reason": "has an attachment"
+    },
+    {
+      "id": "L4-137-peak-transmit-drop-percent-one-cycle",
+      "reason": "has an attachment"
+    },
+    {
+      "id": "L4-138-one-slow-disk-behind-low-vm-latency",
+      "reason": "has an attachment"
+    },
+    {
+      "id": "L4-139-slow-scan-under-an-iops-limit",
+      "reason": "has an attachment"
+    },
+    {
+      "id": "L4-140-vm-storage-charts-do-not-match",
+      "reason": "has an attachment"
+    },
+    {
+      "id": "L4-141-cluster-cpu-above-90-request-for-hosts",
+      "reason": "has an attachment"
+    },
+    {
+      "id": "L4-142-two-sockets-in-windows-one-numa-node",
+      "reason": "is not short"
+    },
+    {
+      "id": "L4-143-cluster-at-70-one-host-near-100",
+      "reason": "has an attachment"
+    },
+    {
+      "id": "L4-144-five-minute-job-shows-as-two-half-points",
+      "reason": "has an attachment"
+    },
+    {
+      "id": "L4-145-vm-memory-chart-flat-after-reservation-change",
+      "reason": "has an attachment"
+    },
+    {
+      "id": "L4-146-side-channel-aware-scheduler-after-l1tf-audit",
+      "reason": "is not short"
+    },
+    {
+      "id": "L4-147-vm-cpu-usage-sum-above-host-usage",
+      "reason": "is not short"
+    },
+    {
+      "id": "L4-148-epyc-nps4-on-a-mixed-size-cluster",
+      "reason": "is not short"
+    },
+    {
+      "id": "L4-149-fewer-cycles-on-a-new-cpu-generation",
+      "reason": "is not short"
+    },
+    {
+      "id": "L4-151-balloons-that-do-not-empty",
+      "reason": "is not short"
+    },
+    {
+      "id": "L4-152-host-granted-above-physical-memory",
+      "reason": "is not short"
+    },
+    {
+      "id": "L4-153-compressed-memory-and-the-consumed-drop",
+      "reason": "is not short"
+    },
+    {
+      "id": "L4-154-powercli-memory-report-of-a-sql-vm",
+      "reason": "is not short"
+    },
+    {
+      "id": "L4-155-memory-demand-far-below-consumed",
+      "reason": "is not short"
+    },
+    {
+      "id": "L4-156-batch-vm-pages-under-a-memory-limit",
+      "reason": "is not short"
+    },
+    {
+      "id": "L4-157-ha-admission-green-on-a-tiered-cluster",
+      "reason": "is not short"
+    },
+    {
+      "id": "L4-158-direct-device-access-for-packet-heavy-vms",
+      "reason": "is not short"
+    },
+    {
+      "id": "L4-159-backup-repository-receives-on-one-uplink",
+      "reason": "is not short"
+    },
+    {
+      "id": "L4-160-template-datastore-never-returns-space-to-the-array",
+      "reason": "is not short"
+    },
+    {
+      "id": "L4-161-datastore-virtual-disk-below-the-vm-sum",
+      "reason": "is not short"
+    },
+    {
+      "id": "L4-162-highest-disk-latency-above-every-device",
+      "reason": "is not short"
+    },
+    {
+      "id": "L4-163-shared-disk-iops-drop-to-zero-on-one-node",
+      "reason": "is not short"
+    },
+    {
+      "id": "L4-164-patching-a-host-with-pinned-vms",
+      "reason": "is not short"
+    },
+    {
+      "id": "L4-165-drs-default-threshold-and-incompatible-vms",
+      "reason": "is not short"
+    },
+    {
+      "id": "L4-166-esxtop-ready-against-the-vm-performance-dashboard",
+      "reason": "is not short"
+    },
+    {
+      "id": "L4-167-guest-os-run-queue-alert-on-a-16-vcpu-vm",
+      "reason": "is not short"
+    }
+  ]
+}

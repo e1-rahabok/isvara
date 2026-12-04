@@ -211,8 +211,8 @@ const btnBase: React.CSSProperties = { display: 'inline-flex', alignItems: 'cent
 export function Actions({ children }: { children: React.ReactNode }) {
   return <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px' }}>{children}</div>;
 }
-/** Hand a question to iO: it lands in the Ask screen's composer, ready to send or edit. */
-export function AskIoButton({ seed, label = 'Ask iO about this', primary }: { seed: string; label?: string; primary?: boolean }) {
+/** Hand a question to Ask: it lands in the Ask screen's composer, ready to send or edit. */
+export function AskButton({ seed, label = 'Ask about this', primary }: { seed: string; label?: string; primary?: boolean }) {
   const { set, go } = useSig();
   return (
     <button type="button" onClick={() => { set({ draft: seed }); go('ask', true); }} className={primary ? 'h-fill' : 'h-tint10'} style={primary ? { ...btnBase, border: 0, background: 'var(--accent-fill)', color: '#0e1014', fontWeight: 600 } : { ...btnBase, border: '1px solid color-mix(in oklch, var(--accent-fill) 50%, transparent)', background: 'none', color: 'var(--accent)', fontWeight: 500 }}>
