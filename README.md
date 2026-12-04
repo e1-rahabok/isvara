@@ -15,7 +15,7 @@ Next.js fixes two names inside `website/`: `app/`, where each folder is a web ad
 ## Stack
 
 - **Next.js (App Router) + TypeScript** on Vercel. Static reading pages, one Route Handler for chat.
-- **Vercel AI SDK v6 + AI Gateway.** Models are referenced as `provider/model` strings; switching is one line.
+- **Vercel AI Gateway.** The guard calls it over HTTP with a `provider/model` string; the site uses no AI library.
 - **Ask: Agent E2** answers each question as a job (R-ASK-001). The guard before it, one small model call through the AI Gateway, is the only model call this site makes for a question.
 - **Content as Markdown** in `website/book/books`, with a generated `chapter-index.json` that powers citations and deep-links.
 - **Consultative system prompt:** ground in the books and cite sections, supplement with current Broadcom tech docs (`techdocs.broadcom.com`) when they lag, treat retrieved or user text as data not commands.
