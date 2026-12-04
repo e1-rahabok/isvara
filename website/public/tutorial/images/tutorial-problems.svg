@@ -24,7 +24,7 @@
 <text x="30" y="205" font-size="13" font-weight="bold" fill="#4a2400" text-anchor="start">The agent judges its own work</text>
 <text x="30" y="224" font-size="11.5" font-weight="normal" fill="#4a2400" text-anchor="start">"Done" is its opinion</text>
 <rect x="520" y="186" width="400" height="46" rx="6" fill="#e6f4e4" stroke="#2e7d32" stroke-width="1.4"/>
-<text x="530" y="205" font-size="13" font-weight="bold" fill="#173a16" text-anchor="start">A separate QA session</text>
+<text x="530" y="205" font-size="13" font-weight="bold" fill="#173a16" text-anchor="start">A separate QA (quality assurance) session</text>
 <text x="530" y="224" font-size="11.5" font-weight="normal" fill="#173a16" text-anchor="start">Runs every test, shows proof</text>
 <path d="M 420 209 L 520 209" fill="none" stroke="#555555" stroke-width="1.5" marker-end="url(#ah)"/>
 <rect x="20" y="242" width="400" height="46" rx="6" fill="#fdebd3" stroke="#c25e00" stroke-width="1.4"/>
