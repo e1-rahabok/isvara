@@ -115,7 +115,7 @@ if (base) {
         await ctx.close()
       }
     }
-    console.log('019a: the invitation of R-SITE-008 at 375 px is not run: R-SITE-008 is not built yet (M7)')
+    console.log('019a: the invitation of R-SITE-008 at 375 px is tested by tests/test-menu.mjs')
   } finally {
     await browser.close()
   }

@@ -1,6 +1,6 @@
 # Requirements: writing to isvara.io
 
-How a visitor writes to isvara.io, and how each part is tested. Every way to write is an email or a LinkedIn message; the site has no form for it, stores nothing a visitor writes and needs no queue. Written from DESIGN-11 in the workspace's [system design](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/design/system.md). Every requirement here belongs to milestone M5 in the workspace's [ROADMAP.md](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/ROADMAP.md). IDs are explained in the [glossary](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/glossary.md); tests named "page test" are Playwright tests in `tests/`, to write.
+How a visitor writes to isvara.io, and how each part is tested. Every way to write is an email or a LinkedIn message; the site has no form for it, stores nothing a visitor writes and needs no queue. Written from DESIGN-11 in the workspace's [system design](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/design/system.md). R-WRITE-001 to R-WRITE-004 belong to milestone M5, and R-WRITE-005 to milestone M7 (it needs the What's New page of R-SITE-003), in the workspace's [ROADMAP.md](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/ROADMAP.md). IDs are explained in the [glossary](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/glossary.md); tests named "page test" are Playwright tests in `tests/`, to write.
 
 ### R-WRITE-001 Every message reaches the author by email or LinkedIn
 
@@ -55,11 +55,11 @@ Source: the author, 2026-11-29 ("I worry about spam."); the author, 2026-11-30 (
 - Given the email address iwan.ang@gmail.com, the author's public email, set as a setting of the deployment, and the LinkedIn profile https://www.linkedin.com/in/e1ang/ (the author's profile, already in the team page)
 - When a page is built
 - Then no page's HTML, sitemap, `llms.txt` or MCP answer holds the email address, whole or as a `mailto:` link
-- And the browser puts the address together only when the visitor clicks an email button
+- And the address is in no HTML the server sends; the page's script may hold it and opens the `mailto:` link only when the visitor clicks an email button (a collector that runs scripts is outside the reason above)
 - And the site's source holds the address only as that setting's value, so it can be replaced by changing one setting when spam grows
 
 Test scenarios:
-- T-WRITE-004a (anywhere, page test on a build with a fixture address): the built HTML of every page in the sitemap, `llms.txt` and `robots.txt` holds neither the fixture address nor `mailto:`; clicking the email button on `/team` opens a `mailto:` link with the fixture address.
+- T-WRITE-004a (anywhere, page test on a build with a fixture address): the built HTML of every page in the sitemap, `llms.txt` and `robots.txt` holds neither the fixture address nor `mailto:`; the answers of the MCP server's `isvara://index` resource, its tool list and its `ops_score` tool hold neither either (no model call); clicking the email button on `/team` opens a `mailto:` link with the fixture address.
 
 ### R-WRITE-005 Credit is given on request, and a reader's question reaches the site only as reviewed knowledge
 

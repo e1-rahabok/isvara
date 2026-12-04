@@ -17,8 +17,8 @@
 <text x="40.8" y="304.2" font-size="12" font-weight="bold" fill="#222">This week</text>
 <text x="40.8" y="319.2" font-size="10.5" fill="#333">The three newest titles</text>
 <rect x="32.8" y="396.0" width="286.4" height="120.0" rx="5" fill="#dcdcdc" stroke="#5c5c5c" stroke-width="1.2"/>
-<text x="40.8" y="413.0" font-size="12" font-weight="bold" fill="#222">Quiz of the week</text>
-<text x="40.8" y="428.0" font-size="10.5" fill="#333">Five questions, one per screen</text>
+<text x="40.8" y="413.0" font-size="12" font-weight="bold" fill="#222">Today's question</text>
+<text x="40.8" y="428.0" font-size="10.5" fill="#333">One question, one screen</text>
 <rect x="32.8" y="528.8" width="286.4" height="104.0" rx="5" fill="#f3f3f3" stroke="#8a8a8a" stroke-width="1.2"/>
 <text x="40.8" y="545.8" font-size="12" font-weight="bold" fill="#222">The invitation</text>
 <text x="40.8" y="560.8" font-size="10.5" fill="#333">Tools, Practice and the health check</text>

@@ -31,7 +31,7 @@ const ld = {
       applicationCategory: 'DeveloperApplication',
       operatingSystem: 'Web',
       description:
-        'A Model Context Protocol server exposing Isvara’s grounded private-cloud advisor (ask_isvara), the operations score (ops_score) and the estate health check on live VCF Operations counters (health_check), plus the field guide as resources, over Streamable HTTP at /api/mcp.',
+        'A Model Context Protocol server exposing Isvara’s private-cloud question answering (ask_isvara), the operations score (ops_score) and the estate health check on live VCF Operations counters (health_check), plus the field guide as resources, over Streamable HTTP at /api/mcp.',
       isPartOf: { '@id': `${SITE_URL}/#website` },
       isAccessibleForFree: true,
       offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },

@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="300" viewBox="0 0 1000 300" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#555555"/></marker></defs>
+<rect width="1000" height="300" fill="#ffffff"/>
+<text x="20" y="26" font-size="16" font-weight="bold" fill="#222" text-anchor="start">Sorting a statement about the work</text>
+<rect x="20" y="70" width="195" height="84" rx="6" fill="#e4edfa" stroke="#1f5fae" stroke-width="1.4"/>
+<text x="30" y="89" font-size="13" font-weight="bold" fill="#0d2a4d" text-anchor="start">Set from outside the design?</text>
+<text x="30" y="108" font-size="11.5" font-weight="normal" fill="#0d2a4d" text-anchor="start">A limit the design</text>
+<text x="30" y="123" font-size="11.5" font-weight="normal" fill="#0d2a4d" text-anchor="start">must accept</text>
+<rect x="20" y="200" width="195" height="70" rx="6" fill="#ffffff" stroke="#888888" stroke-width="1.4"/>
+<text x="30" y="219" font-size="13" font-weight="bold" fill="#333333" text-anchor="start">Constraint</text>
+<text x="30" y="238" font-size="11.5" font-weight="normal" fill="#333333" text-anchor="start">Design around it;</text>
+<text x="30" y="253" font-size="11.5" font-weight="normal" fill="#333333" text-anchor="start">write its reason</text>
+<path d="M 117 154 L 117 200" fill="none" stroke="#555555" stroke-width="1.5" marker-end="url(#ah)"/>
+<rect x="98" y="172" width="38" height="15" fill="#ffffff" opacity="0.92"/>
+<text x="117" y="183" font-size="10.5" font-weight="normal" fill="#555555" text-anchor="middle">if so</text>
+<path d="M 215 112 L 270 112" fill="none" stroke="#555555" stroke-width="1.5" marker-end="url(#ah)"/>
+<rect x="220" y="89" width="45" height="15" fill="#ffffff" opacity="0.92"/>
+<text x="242" y="100" font-size="10.5" font-weight="normal" fill="#555555" text-anchor="middle">if not</text>
+<rect x="270" y="70" width="195" height="84" rx="6" fill="#e4edfa" stroke="#1f5fae" stroke-width="1.4"/>
+<text x="280" y="89" font-size="13" font-weight="bold" fill="#0d2a4d" text-anchor="start">Believed but unchecked?</text>
+<text x="280" y="108" font-size="11.5" font-weight="normal" fill="#0d2a4d" text-anchor="start">Someone assumes it</text>
+<text x="280" y="123" font-size="11.5" font-weight="normal" fill="#0d2a4d" text-anchor="start">is true</text>
+<rect x="270" y="200" width="195" height="70" rx="6" fill="#ffffff" stroke="#888888" stroke-width="1.4"/>
+<text x="280" y="219" font-size="13" font-weight="bold" fill="#333333" text-anchor="start">Assumption</text>
+<text x="280" y="238" font-size="11.5" font-weight="normal" fill="#333333" text-anchor="start">Check it, and limit</text>
+<text x="280" y="253" font-size="11.5" font-weight="normal" fill="#333333" text-anchor="start">the damage if false</text>
+<path d="M 367 154 L 367 200" fill="none" stroke="#555555" stroke-width="1.5" marker-end="url(#ah)"/>
+<rect x="348" y="172" width="38" height="15" fill="#ffffff" opacity="0.92"/>
+<text x="367" y="183" font-size="10.5" font-weight="normal" fill="#555555" text-anchor="middle">if so</text>
+<path d="M 465 112 L 520 112" fill="none" stroke="#555555" stroke-width="1.5" marker-end="url(#ah)"/>
+<rect x="470" y="89" width="45" height="15" fill="#ffffff" opacity="0.92"/>
+<text x="492" y="100" font-size="10.5" font-weight="normal" fill="#555555" text-anchor="middle">if not</text>
+<rect x="520" y="70" width="195" height="84" rx="6" fill="#e4edfa" stroke="#1f5fae" stroke-width="1.4"/>
+<text x="530" y="89" font-size="13" font-weight="bold" fill="#0d2a4d" text-anchor="start">Uncertain and harmful?</text>
+<text x="530" y="108" font-size="11.5" font-weight="normal" fill="#0d2a4d" text-anchor="start">An event that could hit</text>
+<text x="530" y="123" font-size="11.5" font-weight="normal" fill="#0d2a4d" text-anchor="start">a goal</text>
+<rect x="520" y="200" width="195" height="70" rx="6" fill="#ffffff" stroke="#888888" stroke-width="1.4"/>
+<text x="530" y="219" font-size="13" font-weight="bold" fill="#333333" text-anchor="start">Risk</text>
+<text x="530" y="238" font-size="11.5" font-weight="normal" fill="#333333" text-anchor="start">A response and an</text>
+<text x="530" y="253" font-size="11.5" font-weight="normal" fill="#333333" text-anchor="start">owner</text>
+<path d="M 617 154 L 617 200" fill="none" stroke="#555555" stroke-width="1.5" marker-end="url(#ah)"/>
+<rect x="598" y="172" width="38" height="15" fill="#ffffff" opacity="0.92"/>
+<text x="617" y="183" font-size="10.5" font-weight="normal" fill="#555555" text-anchor="middle">if so</text>
+<path d="M 715 112 L 770 112" fill="none" stroke="#555555" stroke-width="1.5" marker-end="url(#ah)"/>
+<rect x="720" y="89" width="45" height="15" fill="#ffffff" opacity="0.92"/>
+<text x="742" y="100" font-size="10.5" font-weight="normal" fill="#555555" text-anchor="middle">if not</text>
+<rect x="770" y="70" width="195" height="84" rx="6" fill="#e4edfa" stroke="#1f5fae" stroke-width="1.4"/>
+<text x="780" y="89" font-size="13" font-weight="bold" fill="#0d2a4d" text-anchor="start">Needed from someone else?</text>
+<text x="780" y="108" font-size="11.5" font-weight="normal" fill="#0d2a4d" text-anchor="start">Something to wait for</text>
+<rect x="770" y="200" width="195" height="70" rx="6" fill="#ffffff" stroke="#888888" stroke-width="1.4"/>
+<text x="780" y="219" font-size="13" font-weight="bold" fill="#333333" text-anchor="start">Dependency</text>
+<text x="780" y="238" font-size="11.5" font-weight="normal" fill="#333333" text-anchor="start">A date or a trigger,</text>
+<text x="780" y="253" font-size="11.5" font-weight="normal" fill="#333333" text-anchor="start">and work meanwhile</text>
+<path d="M 867 154 L 867 200" fill="none" stroke="#555555" stroke-width="1.5" marker-end="url(#ah)"/>
+<rect x="848" y="172" width="38" height="15" fill="#ffffff" opacity="0.92"/>
+<text x="867" y="183" font-size="10.5" font-weight="normal" fill="#555555" text-anchor="middle">if so</text>
+</svg>

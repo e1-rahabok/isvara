@@ -8,6 +8,9 @@ const learnBuilt = ['app', ...readdirSync('app').filter((d) => /^\(.*\)$/.test(d
 );
 const bookMoves = JSON.parse(readFileSync('book/book-moves.json', 'utf8'));
 
+// The page tests turn BotID's browser script off (it cannot load outside Vercel); a build on Vercel never may.
+if (process.env.NEXT_PUBLIC_BOTID_OFF === '1' && process.env.VERCEL) throw new Error('NEXT_PUBLIC_BOTID_OFF is for the page tests and must not be set on Vercel.');
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   // Ship the books' Markdown with the chat function (it reads book/** at runtime).
@@ -16,10 +19,11 @@ const nextConfig = {
   // bundle). Works in local dev as-is; in production the PDFs live in Vercel Blob under downloads/.
   outputFileTracingIncludes: {
     // These functions read the book Markdown from book/** at runtime.
-    '/api/chat': ['./book/**/*'],
     '/api/search': ['./book/**/*'],
+    // The daily question is drawn per request from Agent E2's export (R-PRACTICE-006), so the function carries the book folder, which holds the export.
+    '/practice/daily': ['./book/**/*'],
     '/api/download/capacity-planning-stage': ['./book/notes/*.xlsx'],
-    '/api/[transport]': ['./book/**/*'], // the MCP server (ask_isvara + book resources)
+    '/api/[transport]': ['./book/**/*', '../spec/site-map.md'], // the MCP server (ask_isvara, book resources, the site map tool)
   },
   // The Signal redesign was previewed under /prototype before it became the site. Links shared
   // from that preview land on the same screen at its real URL.
@@ -41,21 +45,27 @@ const nextConfig = {
       // The health check was at /estate (R-REPO-010). A browser keeps the #live= fragment of an
       // MCP link across the redirect, so links that health_check handed out still open their report.
       { source: '/estate', destination: '/health-check', permanent: true },
+      // The tools that left (R-TOOL-001): each old address leads to the tools page.
+      ...['ops-score', 'cost-calculator', 'sla-builder', 'cluster-kpi', 'maturity'].map((slug) => ({ source: `/tools/${slug}`, destination: '/tools', permanent: true })),
+      { source: '/assess', destination: '/tools', permanent: true },
+      { source: '/result', destination: '/tools', permanent: true },
     ];
   },
   async headers() {
     return [
       // Security headers on every response. Only the site may frame its pages (it frames its own
       // Fleet Console at /fleet); no content sniffing; referrers stop at the origin cross-site; and the
-      // browser features the site never uses are switched off. Scripts and styles are deliberately
-      // not restricted: the design is inline-styled throughout.
+      // browser features the site never uses are switched off. The browser's script policy (R-PROTECT-009)
+      // goes out as Content-Security-Policy-Report-Only: scripts/csp-hashes.mjs writes it per built page into
+      // the routes manifest after the build, and middleware.ts sets it on the pages drawn per request. The
+      // frame rule below stays until the policy is enforced and replaces it with frame-ancestors 'none' (R-PROTECT-010).
       {
         source: '/:path*',
         headers: [
-          { key: 'Content-Security-Policy', value: "frame-ancestors 'self'; base-uri 'self'; object-src 'none'; form-action 'self'" },
           { key: 'X-Frame-Options', value: 'SAMEORIGIN' },
           { key: 'X-Content-Type-Options', value: 'nosniff' },
           { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
+          { key: 'Strict-Transport-Security', value: 'max-age=31536000' },
           { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()' },
         ],
       },

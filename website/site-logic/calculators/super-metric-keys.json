@@ -1,0 +1,119 @@
+{
+ "commit": "8bbdab9c22a7b176a973553a14f7da3e8eae9e49",
+ "titles": {
+  "guest-os/cpu/metrics/run-queue": "Guest OS CPU Run Queue",
+  "vsphere/architecture/overhead": "Overhead",
+  "vsphere/object-types/cluster/models/cluster-consumption": "Cluster Consumption (%)",
+  "vsphere/object-types/vm/vm-performance": "VM Performance (%)",
+  "vsphere/technology/memory/concepts/memory-limit": "Memory limit",
+  "vsphere/technology/memory/metrics/host/utilization": "ESXi Memory Utilization (VCF Operations)",
+  "vsphere/technology/memory/metrics/virtual-motherboard/usage": "VM Memory Usage",
+  "vsphere/technology/memory/metrics/virtual-motherboard/utilization": "VM Memory Utilization (VCF Operations)"
+ },
+ "keys": [
+  {
+   "key": "cpu|capacity_provisioned",
+   "files": [
+    "vsphere/object-types/cluster/models/cluster-consumption"
+   ]
+  },
+  {
+   "key": "cpu|demand|usableCapacity",
+   "files": [
+    "vsphere/object-types/cluster/models/cluster-consumption"
+   ]
+  },
+  {
+   "key": "cpu|utilization_average",
+   "files": [
+    "vsphere/object-types/cluster/models/cluster-consumption"
+   ]
+  },
+  {
+   "key": "guest|20_sec_peak_cpu_queue",
+   "files": [
+    "guest-os/cpu/metrics/run-queue"
+   ]
+  },
+  {
+   "key": "guest|used_memory",
+   "files": [
+    "vsphere/object-types/vm/vm-performance"
+   ]
+  },
+  {
+   "key": "mem|compressed_average",
+   "files": [
+    "vsphere/object-types/cluster/models/cluster-consumption"
+   ]
+  },
+  {
+   "key": "mem|consumed_average",
+   "files": [
+    "vsphere/object-types/cluster/models/cluster-consumption"
+   ]
+  },
+  {
+   "key": "mem|demand|usableCapacity",
+   "files": [
+    "vsphere/object-types/cluster/models/cluster-consumption"
+   ]
+  },
+  {
+   "key": "mem|effective_limit",
+   "files": [
+    "vsphere/technology/memory/concepts/memory-limit"
+   ]
+  },
+  {
+   "key": "mem|guest_provisioned",
+   "files": [
+    "vsphere/technology/memory/metrics/virtual-motherboard/usage"
+   ]
+  },
+  {
+   "key": "mem|host_provisioned",
+   "files": [
+    "vsphere/object-types/cluster/models/cluster-consumption"
+   ]
+  },
+  {
+   "key": "mem|host_systemUsage",
+   "files": [
+    "vsphere/architecture/overhead",
+    "vsphere/technology/memory/metrics/host/utilization"
+   ]
+  },
+  {
+   "key": "mem|swapout_average",
+   "files": [
+    "vsphere/object-types/cluster/models/cluster-consumption"
+   ]
+  },
+  {
+   "key": "mem|total_need",
+   "files": [
+    "vsphere/technology/memory/metrics/host/utilization"
+   ]
+  },
+  {
+   "key": "mem|usage_average",
+   "files": [
+    "vsphere/technology/memory/metrics/virtual-motherboard/usage"
+   ]
+  },
+  {
+   "key": "mem|vmmemctl_average",
+   "files": [
+    "vsphere/object-types/cluster/models/cluster-consumption"
+   ]
+  },
+  {
+   "key": "mem|vmMemoryDemand",
+   "files": [
+    "vsphere/technology/memory/metrics/virtual-motherboard/usage",
+    "vsphere/technology/memory/metrics/virtual-motherboard/utilization"
+   ]
+  }
+ ]
+}

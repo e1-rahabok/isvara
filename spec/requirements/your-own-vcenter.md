@@ -126,7 +126,7 @@ Why: isvara.io is visible to the world, and a page added without a side-by-side 
 Source: CONSTRAINT-10; DESIGN-29 (the parallel site, then the pull request into the original); the author, 2026-11-29 (the parallel-site process applies).
 
 - Given a change that adds or alters the application
-- When it merges into the fork's `main`
+- When it merges into `main`
 - Then the hosted copy shows on the parallel site `isvara-next.vercel.app` and in the pull request's preview, not indexed (R-DEPLOY-002)
 - And the pull request that carries it into the original repository, which the live site builds, waits for the author's go after the author has looked at the hosted copy on the parallel site
 - And the live site's sitemap and `llms.txt` list the page only from that merge

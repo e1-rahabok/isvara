@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="300" viewBox="0 0 960 300" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#555555"/></marker></defs>
+<rect width="960" height="300" fill="#ffffff"/>
+<text x="20" y="26" font-size="16" font-weight="bold" fill="#222" text-anchor="start">Two risks of AI-written content</text>
+<rect x="20" y="40" width="14" height="14" rx="3" fill="#fdebd3" stroke="#c25e00" stroke-width="1.4"/>
+<text x="40" y="52" font-size="11.5" font-weight="normal" fill="#333" text-anchor="start">Risk</text>
+<rect x="87.2" y="40" width="14" height="14" rx="3" fill="#e6f4e4" stroke="#2e7d32" stroke-width="1.4"/>
+<text x="107.2" y="52" font-size="11.5" font-weight="normal" fill="#333" text-anchor="start">Measure</text>
+<rect x="20" y="80" width="430" height="56" rx="6" fill="#fdebd3" stroke="#c25e00" stroke-width="1.4"/>
+<text x="30" y="99" font-size="13" font-weight="bold" fill="#4a2400" text-anchor="start">The source is wrong</text>
+<text x="30" y="118" font-size="11.5" font-weight="normal" fill="#4a2400" text-anchor="start">A fact in your notes is false</text>
+<rect x="510" y="80" width="430" height="56" rx="6" fill="#fdebd3" stroke="#c25e00" stroke-width="1.4"/>
+<text x="520" y="99" font-size="13" font-weight="bold" fill="#4a2400" text-anchor="start">The derivation is wrong</text>
+<text x="520" y="118" font-size="11.5" font-weight="normal" fill="#4a2400" text-anchor="start">A correct fact is changed on its way into a page or a summary</text>
+<rect x="20" y="170" width="430" height="100" rx="6" fill="#e6f4e4" stroke="#2e7d32" stroke-width="1.4"/>
+<text x="30" y="189" font-size="13" font-weight="bold" fill="#173a16" text-anchor="start">Measures</text>
+<text x="30" y="208" font-size="11.5" font-weight="normal" fill="#173a16" text-anchor="start">Expert review of the exposed pages</text>
+<text x="30" y="223" font-size="11.5" font-weight="normal" fill="#173a16" text-anchor="start">Citations to vendor documents</text>
+<text x="30" y="238" font-size="11.5" font-weight="normal" fill="#173a16" text-anchor="start">Reader reports, with evidence</text>
+<rect x="510" y="170" width="430" height="100" rx="6" fill="#e6f4e4" stroke="#2e7d32" stroke-width="1.4"/>
+<text x="520" y="189" font-size="13" font-weight="bold" fill="#173a16" text-anchor="start">Measures</text>
+<text x="520" y="208" font-size="11.5" font-weight="normal" fill="#173a16" text-anchor="start">Test each rewrite against its source file</text>
+<text x="520" y="223" font-size="11.5" font-weight="normal" fill="#173a16" text-anchor="start">Numbers in one list, checked by script</text>
+<text x="520" y="238" font-size="11.5" font-weight="normal" fill="#173a16" text-anchor="start">Examples every build must reproduce</text>
+<path d="M 235 136 L 235 170" fill="none" stroke="#555555" stroke-width="1.5" marker-end="url(#ah)"/>
+<path d="M 725 136 L 725 170" fill="none" stroke="#555555" stroke-width="1.5" marker-end="url(#ah)"/>
+</svg>

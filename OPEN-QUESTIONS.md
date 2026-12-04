@@ -2,7 +2,82 @@
 
 Questions about isvara only, for the author (DESIGN-23 in the workspace's [system design](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/design/system.md)). A question that binds several repositories goes to the workspace's [OPEN-QUESTIONS.md](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/OPEN-QUESTIONS.md). IDs are `Q-ISVARA-n` (DESIGN-23). Write the reply after `Answer:`.
 
+## Author actions
+
+Work only the author can do. Each is a task, not a question.
+
+- Name the Book section for three lines of the page for leaders (R-SITE-014): "Is it up? Is it fast? Is it safe?", "You walk from where you stand", and "Performance & Capacity". Until then the page shows each line with no link, and the data check prints them.
+- Review during the side-by-side comparison: two design calls Claude made on 2026-12-03. A changed page is "Updated" by itself and "Correction" only on your word (R-SITE-003). A struck mistake, which Claude drafted, shows only after you accept it, on the page for leaders, the week pages and the home page (R-SITE-012, R-SITE-014).
+
+## Open
+
+### Q-ISVARA-14 What happens to the questions already kept in the Blob store without an end date?
+
+Until M5 the admin digest wrote every visitor question as a file in the Blob store, and none expires. From M5 no new file is written, and the Ask log keeps a question for 30 days (R-ASK-009). The old files hold visitors' questions and answers.
+
+- **Working assumption:** the old files stay, and nobody reads them except the admin digest's older view. Nothing is deleted without your word.
+- **Needed from you:** yes to delete them once the new digest runs, no to keep them.
+
+Answer:
+
 ## Answered
+
+### Q-ISVARA-19 What text belongs to the boxes of the pillars drawing that lack a tooltip or repeat another's?
+
+What it is: your drawing file Ops Management.drawio (agent-e2, project/sources) gives most boxes a tooltip, which the parallel site shows as the box's short text. Three tooltips repeat the text of another box, which looks like a copy that was not changed, and three boxes (Reservation, Configuration, Share) and 19 of the 32 arrows have no tooltip. Why it is asked: a box that says something about another box would mislead the reader at the door of the Book.
+
+- Sustainability says "A subset of Configuration impacts Security.", the text of Security.
+- Value says "Price can move independently of cost. It has concept such as discount and progressive pricing. Use Price to discourage large unused VM.", the text of Price.
+- Buffer says "Utilization serves performance and capacity differently. ... measured against usable capacity (after HA and buffer)", the text of Utilization.
+- Reservation, Configuration and Share have no tooltip. The 19 arrows without one are left without text unless you give it.
+- Files and text to search: [Ops Management.drawio](https://github.com/e1-rahabok/agent-e2/blob/main/project/sources/Ops%20Management.drawio), search `Sustainability&lt;/span&gt;`, `Value&lt;/span&gt;` and `UserObject label="Buffer"` and read the `tooltip` on each line; search `Reservation&lt;/span&gt;`, `Configuration&lt;/span&gt;` and `id="VADi6BlaQ6xHC-7cdahB-1"` to see boxes with no tooltip.
+- **Working assumption:** these six boxes are drawn and linked with no short text until you give it, and the page does not invent any.
+- **Needed from you:** the short text of each of the six boxes, or "keep as in the file".
+
+Answer (2026-12-03): "Document as items to review for me as part of my manual side by side review. I'll review them as one integrated set as the big picture matters more than the details." The six boxes are item B1 of [spec/book-vs-agent-e2.md](spec/book-vs-agent-e2.md), Part B; they stay drawn with no short text until the review.
+
+### Q-ISVARA-15 Which facts of the cadence map's original may change?
+
+What it is: the cadence map is your page `docs/cadence-map/index.html` in private-cloud-explained. The parallel site now keeps its layout (R-DIAGRAM-005). The original states two facts that Agent E2's knowledge states differently: the review time of Live ("5 sec" in the original; Agent E2 gives no figure) and of Monthly ("0.5 day" in the original; Agent E2 says about 1 day). Why it is asked: both are your own figures, and the specification changed them on 2026-11-30 without asking you which source wins for a figure you drew.
+
+- **Options:** keep your figures, 5 sec and 0.5 day; use Agent E2's, Live with no figure and Monthly 1 day; keep yours and add a visible note where Agent E2 differs.
+- **Working assumption:** Agent E2's figures, as R-DIAGRAM-003 says today.
+- **Needed from you:** the figure to draw for each.
+
+Answer (2026-12-03): "Live is 5 second. Monthly is 1 day. Update Agent E2 as appropriate. Ensure knowledge is sync". The cadence map shows Live 5 seconds and Monthly 1 day; Agent E2 states the Live time (R-DIAGRAM-003).
+
+### Q-ISVARA-16 What happens to the cadence map's information panels and its Technical details gallery?
+
+What it is: the original opens four information panels (best practice for a NOC screen, how to handle an alert, how to design a dashboard, where a report beats a dashboard) and holds a gallery of nine drawings (consumer and provider, SP5 framework, pillars of operations, basic terminology, health, observability, proactive operations, daily and weekly cadence, day-to-day operations). Why it is asked: R-DIAGRAM-001 forbids bitmaps, and six of the nine gallery drawings are bitmaps. The Book text stays the author's own.
+
+- **Panels, options:** port all four with your text unchanged; port them, each linked to its section of the Book; leave them out.
+- **Gallery, options:** redraw every gallery drawing as text-bearing SVG at its original positions (large); show each original image full size with its text under it, and redraw only the six drawings of M4.5; leave the gallery out.
+- **Working assumption:** panels ported with your text unchanged and a link to the Book; gallery as the second option.
+- **Needed from you:** your choice for the panels and for the gallery.
+
+Answer, gallery only (2026-12-03): "The gallery is for you to use in the book pages. It's not meant to go together as 1 set in a page by itself. It's part of The SP5 Framework. I supplied the page to override the book as it's in HTML format." The gallery's drawings are figures for Book pages of the SP5 framework, not a page of their own. The panels are still open.
+
+Answer (2026-12-03): "You can port and link, but ensure you follow the original. Do not create ugly diagram." The four panels are ported with the author's text and look and linked to the Book (R-DIAGRAM-005).
+
+### Q-ISVARA-17 Whose words does the proactive operations map use?
+
+What it is: the original image (media/proactive-operations.png) shows the reactive path as four questions (Configuration, Availability, Known bugs, Consumption issue?) and the proactive side as four streams (Automated Process, Insight, Modelling, Monthly Performance Baselining), both ending at a Human Expert and Remediation. R-DIAGRAM-003 instead names Live Screen, Daily, Weekly and Monthly as the streams and Down, Slow, Breached on the reactive path, from Agent E2. Why it is asked: the two differ in content, not only in layout; one of them is what the CIO sees first.
+
+- **Options:** your original words and layout; Agent E2's words in your layout; your original and a second drawing for Agent E2's cadences.
+- **Working assumption:** your original words and layout, with Agent E2's cadences shown on the cadence map only.
+- **Needed from you:** the choice.
+
+Answer (2026-12-03): "Mine". The proactive operations map keeps the author's words and layout (R-DIAGRAM-003, R-DIAGRAM-005).
+
+### Q-ISVARA-18 How does each drawing behave when a visitor taps a box?
+
+What it is: the original cadence map opens a panel from its info buttons and has no links to the Book; the SVG drawings have no interaction. The proposal you agreed to adds a link from every box to a section of the Book and a short text under the drawing. Why it is asked: a link on every box changes how your drawings look and work; it was never shown to you drawn on your layout.
+
+- **Options:** every box links to its Book section and shows its short text on tap; only the boxes that have a clear section link, the others stay plain; no links, the Book list sits under the drawing.
+- **Working assumption:** the first option, with the link marked by a small icon so the layout stays yours.
+- **Needed from you:** the choice.
+
+Answer (2026-12-03): "Agree". Every box links to its Book section, marked by a small icon (R-DIAGRAM-001, R-DIAGRAM-003).
 
 ### Q-ISVARA-13 Does the MCP tool that asks Agent E2 stay open to anyone?
 
@@ -39,7 +114,7 @@ Asked whether the live isvara.io may show the new edition of the books before th
 
 Answer: chose "Keep the live site as it is" when asked "Decide whether the live isvara.io takes the new books before the switch-over" (2026-11-30).
 
-- Follows: the new edition is converted in the fork and shown on the parallel site alone; its figures sit beside the old under the prefix `next/` of the one store, and no live figure is overwritten before the switch-over; its Word, PDF and archive files replace the old at their names, with no backup (the author, 2026-12-01: no second copy of the Word and PDF files; chose "Replace, no backup") (R-DEPLOY-005 in [deployment.md](spec/requirements/deployment.md)).
+- Follows: the new edition is converted in this repository and shown on the parallel site alone; its figures sit beside the old under the prefix `next/` of the one store, and no live figure is overwritten before the switch-over; its Word, PDF and archive files replace the old at their names, with no backup (the author, 2026-12-01: no second copy of the Word and PDF files; chose "Replace, no backup") (R-DEPLOY-005 in [deployment.md](spec/requirements/deployment.md)).
 - Checked on 2026-11-30: the five Word file addresses the live site's Monday conversion reads all answered "not found", while the PDF files beside them answered. The conversion cannot take a new edition from there today. Not known: why the Word files are missing; the live site's own repository is outside this session's reach.
 
 ### Q-ISVARA-9 Which source files join the Book
@@ -116,4 +191,4 @@ On 2026-12-01 QA found that four of the five Word files in the project files fol
 
 Answer: "The files I gave you in the project is the latest. The ones in Vercel is older version" (2026-12-01). Yes: the files in the project files folder `book` are the edition to ship. The parallel site's `main` still holds the older edition's fingerprints; the build of M4 step 1 (isvara PR 82) already holds the folder's fingerprints, so no reconversion step is added.
 
-Answer, Part 1 only (2026-12-01): "Use newer file. Anyway the delta is minor." Part 1's Word file in the store, saved 2026-11-30 (revision 35), is the edition's; the project folder's copy (revision 33) is older. The Book was converted from the older copy, so Part 1 is converted again in a fork step with take-export.mjs (R-DEPLOY-005); the other four files stand as answered.
+Answer, Part 1 only (2026-12-01): "Use newer file. Anyway the delta is minor." Part 1's Word file in the store, saved 2026-11-30 (revision 35), is the edition's; the project folder's copy (revision 33) is older. The Book was converted from the older copy, so Part 1 is converted again in a step of this repository with take-export.mjs (R-DEPLOY-005); the other four files stand as answered.

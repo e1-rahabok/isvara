@@ -2,12 +2,12 @@
 // from the layout (user-interface/tools) and free of React, so the maths can be reused (an MCP tool, a
 // test) without dragging the UI along.
 //
-// Every function, metric key and pattern below is drawn verbatim from part-4's Super Metrics chapter
-// (the ONLY place the book shows ${...} syntax). The generated formulas use straight ASCII quotes and
+// The syntax of the generated formulas is drawn from part-4's Super Metrics chapter (the ONLY place the book shows ${...} syntax). The generated formulas use straight ASCII quotes and
 // the explicit where=($value > N) form (the book's Where Clause example), so they paste and run.
-// Metric keys offered here are the ones the book actually names; others (co-stop, contention, disk
-// latency, dropped packets) are NOT in this chapter, so the tool lets you type any key rather than
-// invent one, and points to the product metric reference.
+// The metric keys come from Agent E2's files; any other key can be typed, and the product metric reference lists them all.
+
+import keyFile from './super-metric-keys.json';
+const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
 export type Obj = { key: string; plural: string };
 export const OBJECTS: Obj[] = [
@@ -21,46 +21,35 @@ export type Pattern = {
   fn: 'max' | 'min' | 'avg' | 'sum' | 'count';
   dim: 'depth' | 'breadth' | 'total';
   needsWhere: boolean;
-  isPct: boolean;
   reads: (metric: string, plural: string, thr: number) => string;
 };
 
 export const PATTERNS: Pattern[] = [
   {
-    id: 'worst', name: 'Worst in the population', fn: 'max', dim: 'depth', needsWhere: false, isPct: false,
-    reads: (m, p) => `The single worst (highest) ${m} among all ${p} in the population. This is the depth of the problem, the exact pattern the cluster KPI uses for its "worst VM" signals.`,
+    id: 'worst', name: 'Worst in the population', fn: 'max', dim: 'depth', needsWhere: false,
+    reads: (m, p) => `The single worst (highest) ${m} among all ${p} in the population. This is the depth of the problem: the worst VM, which the cluster KPI scores as its depth.`,
   },
   {
-    id: 'average', name: 'Average across the population', fn: 'avg', dim: 'breadth', needsWhere: false, isPct: false,
-    reads: (m, p) => `The average ${m} across all ${p}. This is the breadth: the cluster KPI scores the average, not the worst.`,
+    id: 'average', name: 'Average across the population', fn: 'avg', dim: 'breadth', needsWhere: false,
+    reads: (m, p) => `The average ${m} across all ${p}. Good for a total or a trend. For the breadth of a KPI the average reacts too late: the 90th percentile of the VMs is read instead.`,
   },
   {
-    id: 'sum', name: 'Sum across the population', fn: 'sum', dim: 'total', needsWhere: false, isPct: false,
+    id: 'sum', name: 'Sum across the population', fn: 'sum', dim: 'total', needsWhere: false,
     reads: (m, p) => `The total ${m} summed across all ${p}.`,
   },
   {
-    id: 'count', name: 'Count above a threshold', fn: 'count', dim: 'breadth', needsWhere: true, isPct: false,
+    id: 'count', name: 'Count above a threshold', fn: 'count', dim: 'breadth', needsWhere: true,
     reads: (m, p, t) => `How many ${p} have ${m} above ${t}. The where clause filters the population; specify the raw value (${t}, not ${t}% or a fraction).`,
-  },
-  {
-    id: 'pct', name: 'Percentage above a threshold', fn: 'count', dim: 'breadth', needsWhere: true, isPct: true,
-    reads: (m, p, t) => `The percentage of running ${p} whose ${m} is above ${t}. Breadth as a share of the population: count the offenders, divide by the running count, multiply by 100.`,
   },
 ];
 
-export type Metric = { key: string; label: string };
+export type Metric = { key: string; label: string; files: string[] };
 export const CUSTOM = '__custom__';
 /** What the formula shows while the custom key field is still empty. */
 export const CUSTOM_PLACEHOLDER = 'metricGroup|metricKey';
-// Metric keys the book names, each with the example it appears in.
-export const METRICS: Metric[] = [
-  { key: 'cpu|readyPct', label: 'CPU Ready (%)' },
-  { key: 'mem|balloonPct', label: 'Memory Balloon (%)' },
-  { key: 'cpu|usage_average', label: 'CPU Usage (avg %)' },
-  { key: 'mem|usage_average', label: 'Memory Usage (avg %)' },
-  { key: 'cpu|iowaitAvg', label: 'CPU IO Wait (avg %)' },
-  { key: 'cpu|corecount_provisioned', label: 'Provisioned vCPUs' },
-];
+// The keys Agent E2's knowledge files name (R-TOOL-004), cut from the export by scripts/gen-super-metric-keys.mjs. The tool
+// holds no key of its own; a key no file names can still be typed.
+export const METRICS: Metric[] = keyFile.keys.map((k) => ({ key: k.key, label: k.key.replace(/\|/g, ' | ').replace(/_/g, ' '), files: k.files }));
 
 /** The metric selection resolved: the key that goes in the formula, its label for the reading, and
  *  where the book uses it (null for a custom key, which the book does not name). */
@@ -71,13 +60,13 @@ export function resolveMetric(metricSel: string, customKey: string): { key: stri
 }
 
 export type Preset = { name: string; note: string; pattern: string; obj: string; key: string; depth: number; thr: number };
-// These reproduce the book's own worked examples exactly.
+// Worked examples built only from keys of METRICS, each tied to the knowledge file that names its key. They carry no threshold:
+// a threshold is the reader's to set.
 export const PRESETS: Preset[] = [
-  { name: 'Worst VM CPU Ready', note: 'Example 1: max CPU Ready among VMs', pattern: 'worst', obj: 'VirtualMachine', key: 'cpu|readyPct', depth: 3, thr: 1 },
-  { name: '% of VMs, CPU Ready > 1%', note: 'Where Clause: the breadth super metric', pattern: 'pct', obj: 'VirtualMachine', key: 'cpu|readyPct', depth: 8, thr: 1 },
-  { name: 'Average CPU Usage', note: 'Example 2: avg across a custom group', pattern: 'average', obj: 'VirtualMachine', key: 'cpu|usage_average', depth: 3, thr: 0 },
-  { name: 'Worst Memory Balloon', note: 'Example 1: max Balloon among VMs', pattern: 'worst', obj: 'VirtualMachine', key: 'mem|balloonPct', depth: 3, thr: 0 },
-  { name: 'Sum of provisioned vCPUs', note: 'Example 2: sum at depth 1', pattern: 'sum', obj: 'VirtualMachine', key: 'cpu|corecount_provisioned', depth: 1, thr: 0 },
+  { name: 'Worst VM memory usage', note: 'max across VMs, key named in the memory usage file', pattern: 'worst', obj: 'VirtualMachine', key: 'mem|usage_average', depth: 3, thr: 0 },
+  { name: 'Worst VM peak vCPU queue', note: 'max across VMs, guest run queue', pattern: 'worst', obj: 'VirtualMachine', key: 'guest|20_sec_peak_cpu_queue', depth: 3, thr: 0 },
+  { name: 'Total VM memory demand', note: 'sum across VMs, the capacity reading of a VM', pattern: 'sum', obj: 'VirtualMachine', key: 'mem|vmMemoryDemand', depth: 3, thr: 0 },
+  { name: 'Average VM memory usage', note: 'average across VMs: a trend, not a KPI breadth', pattern: 'average', obj: 'VirtualMachine', key: 'mem|usage_average', depth: 3, thr: 0 },
 ];
 
 /** The inventory ladder the depth hint draws: Group to VM is depth 3. */
@@ -87,11 +76,10 @@ export const HIER = ['Group', 'Cluster', 'ESXi Host', 'VM'];
 export function codeString(p: Pattern, obj: string, key: string, depth: number, thr: number): string {
   const where = p.needsWhere ? ', where=($value > ' + thr + ')' : '';
   const ref = '${adaptertype=VMWARE, objecttype=' + obj + ', metric=' + key + ', depth=' + depth + where + '}';
-  if (p.isPct) return 'count( ' + ref + ' )\n/ ${this, metric=summary|running_vms}\n* 100';
   return p.fn + '( ' + ref + ' )';
 }
 
-/** The question handed to iO with the formula. */
+/** The question handed to Ask with the formula. */
 export const superMetricSeed = (code: string) =>
   `Explain and, if needed, correct this VCF Operations super metric, and tell me how to enable it as a KPI:\n\n${code}`;
 
@@ -115,3 +103,31 @@ export const METRIC_REFERENCE = TECHDOCS[3];
 
 export const TECHDOCS_NOTE =
   'VCF Operations 9.1 documentation, each page verified. A super metric can loop across children with avg / sum / max / min / count; it cannot iterate or look back in time, so it computes the present value only.';
+
+
+/** The knowledge files that name the selected key: each is a page of the site (R-TOOL-003). A key typed by hand has none. */
+export function metricCitations(metricSel: string): { label: string; href: string }[] {
+  const m = METRICS.find((x) => x.key === metricSel);
+  return (m?.files ?? []).map((f) => ({ label: (keyFile.titles as Record<string, string>)[f] ?? f, href: `/knowledge/${f}` }));
+}
+
+/** The result as Markdown, for a document or a ticket. */
+export function superMetricMarkdown(code: string, patternName: string, metricLabel: string, objectPlural: string, cites: { label: string; href: string }[]): string {
+  const L = [`# Super metric: ${patternName}`, '', `Metric: ${metricLabel}. Objects: ${objectPlural}.`, '', '```', code, '```', ''];
+  if (cites.length) L.push('Knowledge behind the metric key:', ...cites.map((c) => `- [${c.label}](https://isvara.io${c.href})`), '');
+  L.push('Paste it into a VCF Operations super metric: https://isvara.io/tools/super-metric');
+  return L.join('\n');
+}
+
+/** The result as a printable report: the same content as the Markdown. */
+export function superMetricPdf(code: string, patternName: string, metricLabel: string, objectPlural: string, cites: { label: string; href: string }[]) {
+  const H = [
+    `<h1>Super metric: ${esc(patternName)}</h1>`,
+    `<p>Metric: ${esc(metricLabel)}. Objects: ${esc(objectPlural)}.</p>`,
+    '<h2>The formula</h2>',
+    `<p><code>${esc(code)}</code></p>`,
+  ];
+  if (cites.length) H.push('<h2>Knowledge behind the metric key</h2>', `<ul>${cites.map((c) => `<li><a href="https://isvara.io${esc(c.href)}">${esc(c.label)}</a></li>`).join('')}</ul>`);
+  H.push('<h2>Build it in VCF Operations (official docs)</h2>', `<ul>${TECHDOCS.slice(0, 3).map((t) => `<li><a href="${esc(t.url)}">${esc(t.label)}</a></li>`).join('')}</ul>`);
+  return { title: 'Super Metric Builder', subtitle: `${patternName}, ${metricLabel}`, html: H.join('') };
+}
