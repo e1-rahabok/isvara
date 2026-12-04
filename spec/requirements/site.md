@@ -206,12 +206,12 @@ Milestone: M6.
 - Then `/week/<year>-w<week>` opens, with the quote, the Book's paragraphs around it, one figure from the Book, links to the sections of the Book it rests on (R-CONTENT-024) and a link to the page for leaders (R-SITE-014)
 - And every text on the page is the author's, from the Book (CONSTRAINT-11); an infographic waits for the author's own (design-directions.md, section Ideas kept for later)
 - And each week's page keeps its address for good, like a What's New entry
-- And a quote that corrects a mistake shows the mistake struck through above it only when the author has accepted that struck line (`strike` accepted, as in R-SITE-014's `leaders.json` row of the same correction); until then the quote shows alone. A quote that states a method shows no strike. The home page's quote follows the same rule
+- And a quote that corrects a mistake opens with the mistake: first the wrong line, struck through, in quotation marks, then the word "Wrong" as a label, then the correction, which is the quote itself. The author asked for this order on 2026-12-04 and so accepted the wrong lines of the schedule for this page and the home page; R-SITE-014's own rule for `leaders.json` is unchanged. The wrong lines are Claude's wording and the page says so under the label "Wrong": "The common belief this quote corrects". A quote that states a method has no wrong line, shows no label and no strike, and opens with the quote as before. The home page's quote follows the same order
 
 Test scenarios:
 - T-SITE-012a (anywhere, page test with a fixture week): click the quote on the home page; the week's page shows the quote, the text, one figure and at least one link to a section of the Book that resolves.
 - T-SITE-012b (anywhere, automated by a unit test, to write): last week's address still opens last week's quote after the next week's build.
-- T-SITE-012c (anywhere, page test): a week whose struck line is not accepted shows no struck line on the week's page or on the home page; the same week accepted shows it.
+- T-SITE-012c (anywhere, page test, rewritten on the author's ruling of 2026-12-04): on the page of every week of the schedule that has a strike line, the wrong line, struck through, comes first, the label "Wrong" comes after it, and the quote comes after the label, in that order in the page's text and in its markup; the home page's box follows the same order for the current week; a week with no strike line shows no label, no strike and the quote first; each of the 20 weeks passes.
 
 ### R-SITE-013 The quote changes every Monday at 00:00 Singapore time
 
