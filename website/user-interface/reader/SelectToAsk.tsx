@@ -65,7 +65,7 @@ export function ReaderSelectToAsk({ pageTitle }: { pageTitle: string }) {
         set({ draft: `Explain this passage from ${pageTitle}: "${quote}"` });
         go('ask', true);
       }}
-      aria-label="Ask iO about the selected passage"
+      aria-label="Ask about the selected passage"
       className="h-fill"
       style={{
         position: 'fixed', left: `${pos.x}px`, top: `${pos.y}px`, translate: '-50% 0', zIndex: 45, // translate, not transform: isv-rise animates transform
@@ -75,7 +75,7 @@ export function ReaderSelectToAsk({ pageTitle }: { pageTitle: string }) {
         boxShadow: '0 14px 30px -14px rgba(var(--shadow-rgb),calc(.9 * var(--shadow-k)))', animation: 'isv-rise .18s ease both',
       }}
     >
-      <span style={{ width: '22px', height: '22px', borderRadius: '50%', background: 'rgba(14,16,20,.14)', display: 'grid', placeItems: 'center', fontFamily: MONO, fontSize: '9.5px', fontWeight: '600' }}>iO</span>
+      <span style={{ width: '22px', height: '22px', borderRadius: '50%', background: 'rgba(14,16,20,.14)', display: 'grid', placeItems: 'center', fontFamily: MONO, fontSize: '9.5px', fontWeight: '600' }}>›</span>
       Ask about this
     </button>
   );

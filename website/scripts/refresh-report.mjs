@@ -2,7 +2,7 @@
 // Compares the Book as it stood at the ref with the Book in the working tree (after take-export and reindex). Exit 1 when a page
 // vanished with no entry in book/book-moves.json or a course names a section the Book no longer has.
 import { execFileSync } from 'node:child_process'
-import { existsSync, readFileSync, readdirSync } from 'node:fs'
+import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs'
 import { formatReport, failed, reportRefresh } from './lib/refresh-report.mjs'
 import { compareLimits, formatDifference, limitRows, noteTexts } from './lib/limits-compare.mjs'
 import { pageTexts } from './lib/refresh-report.mjs'
@@ -35,6 +35,21 @@ const report = reportRefresh({
   placedNotes: (read('book/book-notes.json') ?? []).map((n) => n.file?.split('/').pop()),
 })
 console.log(formatReport(report))
+// --pages <file>: the pages that were added or changed, and the pages the author marked as corrected in book/corrections.json
+// (a list of '<book>/<slug>'), for the draft What's New entry (R-SITE-003).
+const pagesOut = process.argv.indexOf('--pages')
+if (pagesOut > 0) {
+  const before = pageTexts(state(show)), now = pageTexts(afterState)
+  const titles = Object.fromEntries(Object.entries(afterState.pages).flatMap(([b, l]) => l.map((p) => [`${b}/${p.slug}`, p.title])))
+  const item = (k) => ({ title: titles[k] ?? k, href: `/read/${k}` })
+  const marked = new Set(read('book/corrections.json') ?? [])
+  const keys = [...now.keys()].filter((k) => before.get(k) !== now.get(k))
+  writeFileSync(process.argv[pagesOut + 1], JSON.stringify({
+    added: keys.filter((k) => !before.has(k)).map(item),
+    changed: keys.filter((k) => before.has(k) && !marked.has(k)).map(item),
+    corrected: keys.filter((k) => before.has(k) && marked.has(k)).map(item),
+  }, null, 2))
+}
 if (mapProblems.length) console.error(`\nThe course map fails:\n  - ${mapProblems.join('\n  - ')}`)
 if (diagramProblems.length) console.error(`\nThe diagram map fails:\n  - ${diagramProblems.join('\n  - ')}`)
 process.exit(failed(report) || mapProblems.length || diagramProblems.length ? 1 : 0)

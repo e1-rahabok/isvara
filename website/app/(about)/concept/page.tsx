@@ -5,7 +5,7 @@ import { OG_IMAGE } from '@/site-logic/common/seo';
 import { ConceptText } from '@/user-interface/reader/ConceptText';
 
 const TITLE = 'The whole concept';
-const DESC = 'How Isvara, Agent E2, the VCF vCommunity Adapter, Private Cloud Manager and the Private Cloud Workspace fit together as one design, in plain words.';
+const DESC = 'How Isvara, Agent E2, the VCF vCommunity Adapter, Private Cloud Manager and the Private Cloud Workspace fit together as one design.';
 
 export const metadata: Metadata = {
   title: TITLE,

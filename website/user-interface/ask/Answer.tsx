@@ -6,10 +6,10 @@ import remarkGfm from 'remark-gfm';
 import { citesOf, hrefFor } from '../frame/model';
 import { MONO } from '../frame/ui';
 
-// One iO answer, rendered from the real Markdown the chat route streams. Each /read/... citation
+// One answer, rendered from the Markdown Agent E2 wrote. Each /read/... citation
 // keeps its link text and gains the design's numbered chip, numbered like the source pills under
-// the answer (citesOf). External links (searchTechDocs citations to techdocs.broadcom.com and the
-// like) open in a new tab, as they did in the site's old panel. Code-split (react-markdown +
+// the answer (citesOf). Any external link in the text
+// opens in a new tab. Code-split (react-markdown +
 // remark-gfm) like components/Markdown.tsx, and memo'd so finished answers are not re-parsed per
 // stream chunk.
 

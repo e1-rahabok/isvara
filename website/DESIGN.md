@@ -146,7 +146,7 @@ Motion is communication, budgeted and purposeful.
    score, a citation to the exact chapter href, and a defensible next move). It opens by
    referring to the control the reader just moved.
 4. **The live co-pilot.** The docked rail and command bar shown actually answering and citing
-   the source via the real `/api/chat`, never a static screenshot.
+   the source via the real `/api/ask`, never a static screenshot.
 
 Spend boldness in these. The estate-as-living-system is the one real risk the page takes; keep
 everything else quiet, and resist piling on further effects (cursor-tilt 3D, ambient particles),

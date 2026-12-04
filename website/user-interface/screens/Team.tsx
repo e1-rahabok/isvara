@@ -2,6 +2,7 @@
 
 import { TEAM, type Member } from '@/site-logic/common/team';
 import { MONO } from '../frame/ui';
+import { WriteToUsSection } from '../learn/WriteToUsSection';
 
 // The team, drawn as the design's full page. People and copy come from the site's Team modal, so
 // the two cannot drift; only the role hues are re-mapped onto this design's palette.
@@ -66,15 +67,14 @@ export function Team() {
       </div>
       <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '12px 20px', marginTop: '22px', fontFamily: MONO, fontSize: '12px', letterSpacing: '.12em', textTransform: 'uppercase', color: 'var(--dim)' }}>
         <span style={{ fontSize: '16px', color: 'var(--accent)' }}>↻</span>
-        <span style={{ color: 'var(--ink3)' }}>Create → Build → Challenge</span>
-        <span>then repeat, every iteration</span>
+        <span style={{ color: 'var(--ink3)' }}>Each round of work has three steps: create, build, challenge.</span>
       </div>
       <div style={{ display: 'flex', flexDirection: 'column', gap: '14px', marginTop: 'clamp(36px,5vw,56px)', fontSize: 'clamp(16px,1.4vw,19px)', lineHeight: '1.65', color: 'var(--mute)', textWrap: 'pretty' }}>
         <p style={{ margin: '0' }}>
-          Isvara is built by three people, each bringing a different strength to the table. Iwan brings deep technical expertise and drives the book’s content, Samir is the architect and builder behind the entire platform, from its design and development to its AI capabilities and user experience, while Vincent challenges assumptions, tests features, and helps ensure everything works as intended.
+          Isvara is built by three people. Iwan writes the content of the book. Samir designs and builds the platform, including its AI features and its screens. Vincent challenges assumptions and tests each feature.
         </p>
         <p style={{ margin: '0' }}>
-          Even the name has a story behind it -{' '}
+          The name comes from the team:{' '}
           {TEAM.map((m, i) => (
             <span key={m.idx}>
               <span style={{ color: 'var(--accent)' }}>{m.initial}</span>{m.name}{i < TEAM.length - 1 ? ', ' : '.'}
@@ -88,7 +88,11 @@ export function Team() {
           ))}{' '}
           in <b style={{ color: 'var(--ink)', fontWeight: '600' }}><span style={{ color: 'var(--accent)' }}>{TEAM.map((m) => m.initial).join('')}</span>ara</b>.
         </p>
+        <p data-privacy style={{ margin: '0' }}>
+          This site sets no cookie, and its visitor counter keeps one count for each country and one total, and no address or identifier of a visitor.
+        </p>
       </div>
+      <WriteToUsSection />
     </main>
   );
 }
