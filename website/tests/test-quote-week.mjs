@@ -2,14 +2,15 @@
 //   T-SITE-013a  the quote changes at Monday 00:00 in Singapore, and the schedule starts again after the last entry
 //   T-SITE-013c  a changed word of a quote makes check:quotes fail, so the check reads the Book and not its own copy
 //   T-SITE-012b  a week's address keeps its quote after later weeks, and a year with a 53rd week still counts
-//   T-SITE-012c  (with BASE_URL) every week with a figure shows it, and every week without one shows none and no empty frame
+//   T-SITE-012c  (with BASE_URL) the wrong line comes first, then the label "Wrong", then the quote, on each of the 20 weeks and in the home box; a week with no wrong line shows the quote alone
+//   T-SITE-012a  (figure, with BASE_URL) every week with a figure shows it, and every week without one shows none and no empty frame
 //   T-SITE-012a  (with BASE_URL) the home page's quote opens the week's page, with the quote, the text, a figure and Book links that resolve
 // Run: node tests/test-quote-week.mjs     BASE_URL=http://localhost:3000 node tests/test-quote-week.mjs   (CHROME_PATH names a Chrome)
 import { cpSync, mkdtempSync, readFileSync, writeFileSync, readdirSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { spawnSync } from 'node:child_process'
-import { acceptedStrike, currentWeek, entryOfAddress, WEEK_ONE_MONDAY } from '../site-logic/practice/quoteWeek.mjs'
+import { currentWeek, entryOfAddress, WEEK_ONE_MONDAY } from '../site-logic/practice/quoteWeek.mjs'
 
 const problems = []
 const expect = (ok, what) => { if (!ok) problems.push(what) }
@@ -17,17 +18,6 @@ const weeks = JSON.parse(readFileSync('book/quote-weeks.json', 'utf8'))
 const N = weeks.length
 const at = (iso) => new Date(iso)
 const entryOfIndex = (i) => currentWeek(new Date(Date.parse(`${WEEK_ONE_MONDAY}T00:00:00+08:00`) + i * 7 * 86400000 + 3600000), N).id
-
-// T-SITE-012c (strike): a struck line shows only when the author has accepted it, by the row of leaders.json with the same struck line.
-{
-  const rows = JSON.parse(readFileSync('book/leaders.json', 'utf8'))
-  const struck = weeks.find((w) => w.strike)
-  expect(!struck || rows.some((r) => r.accepted) || acceptedStrike(struck.strike, rows) === null, '012c: a struck line of the real data shows although the author has not accepted it')
-  expect(acceptedStrike('Fixture mistake.', [{ strike: 'Fixture mistake.', accepted: false }]) === null, '012c: an unaccepted fixture strike shows')
-  expect(acceptedStrike('Fixture mistake.', [{ strike: 'Fixture mistake.', accepted: true }]) === 'Fixture mistake.', '012c: an accepted fixture strike does not show')
-  expect(acceptedStrike('Fixture mistake.', [{ strike: 'Another.', accepted: true }]) === null, '012c: a strike with no row of its own shows')
-  expect(acceptedStrike(null, rows) === null, '012c: a quote with no strike shows one')
-}
 
 // T-SITE-013a. Singapore is UTC+8: Sunday 23:59 there is 15:59 UTC, and Monday 00:00 there is 16:00 UTC on the Sunday.
 const sundayBefore = currentWeek(at('2026-12-13T15:59:59Z'), N)
@@ -76,15 +66,6 @@ for (const w of weeks) {
 // T-SITE-012a: the pages of a running build.
 const base = process.env.BASE_URL
 if (base) {
-  // T-SITE-012c (strike): with no row accepted, neither the home page nor a week's page holds a struck line.
-  const rows = JSON.parse(readFileSync('book/leaders.json', 'utf8'))
-  if (!rows.some((r) => r.accepted)) {
-    for (const path of ['/', `/week/${w50.id}`, '/week/2026-w51']) {
-      const r = await fetch(new URL(path, base))
-      const html = await r.text()
-      expect(r.status === 200 && !/<s[ >]/.test(html), `012c: ${path} shows a struck line that the author has not accepted`)
-    }
-  }
   const { chromium } = await import('playwright-core')
   const exe = process.env.CHROME_PATH || process.env.CHROMIUM_PATH
   const browser = await chromium.launch({ ...(exe ? { executablePath: exe } : { channel: 'chrome' }), args: ['--no-sandbox'] })
@@ -97,6 +78,19 @@ if (base) {
       const shown = (await link.textContent()) ?? ''
       const now = currentWeek(new Date(), N)
       expect(shown.includes(weeks[now.index].quote), `012a: the home page shows this week's quote (week ${now.index + 1})`)
+      // T-SITE-012c: the home box follows the same order as the week's page.
+      const box = await link.evaluate((el) => ({
+        text: el.textContent.replace(/\s+/g, ' '),
+        struck: el.querySelector('s')?.textContent ?? null,
+        label: !!el.querySelector('[data-wrong-label]'),
+      }))
+      const cur = weeks[now.index]
+      if (cur.strike) {
+        const i1 = box.text.indexOf(cur.strike), i2 = box.text.indexOf('Wrong'), i3 = box.text.indexOf(cur.quote)
+        expect(box.struck === `“${cur.strike}”` && box.label && i1 >= 0 && i1 < i2 && i2 < i3, `012c: the home box shows the wrong line, then "Wrong", then the quote (week ${now.index + 1})`)
+      } else {
+        expect(box.struck === null && !box.label && !/Wrong/.test(box.text), `012c: the home box of a week with no wrong line shows the quote alone (week ${now.index + 1})`)
+      }
       await link.click()
       await page.waitForURL(/\/week\/\d{4}-w\d{2}$/)
       const body = (await page.textContent('main')) ?? ''
@@ -113,21 +107,40 @@ if (base) {
         const ok = await page.$$eval('main img', (l, m) => l.length === 1 && l.every((i) => i.complete && (!m || i.naturalWidth > 0)), media)
         expect(ok, '012a: the figure is drawn')
       }
-      const leadersNow = JSON.parse(readFileSync('book/leaders.json', 'utf8'))
-      expect((await page.$$('main s')).length === (acceptedStrike(weeks[now.index].strike, leadersNow) ? 1 : 0), '012a: the mistake is struck through only when the author has accepted it, and a method shows no strike')
     }
-    // T-SITE-012c: a week with a figure shows the figure of its quote's section; a week without one shows none and no empty frame.
+    // T-SITE-012a (figure): a week with a figure shows the figure of its quote's section; a week without one shows none and no empty frame.
     const books = readdirSync('book/books').map((f) => readFileSync(join('book/books', f), 'utf8')).join('\n')
     for (let i = 0; i < N; i++) {
       const id = entryOfIndex(i)
       await page.goto(`${base}/week/${id}`, { waitUntil: 'networkidle' })
+      // T-SITE-012c: the order of the wrong line, the label and the quote, in the text and in the markup.
+      const order = await page.evaluate(() => {
+        const main = document.querySelector('main')
+        const s = main.querySelector('s'), label = main.querySelector('[data-wrong-label]'), h1 = main.querySelector('h1')
+        const before = (a, b) => !!(a && b && (a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING))
+        return {
+          s: s ? s.textContent : null,
+          label: label ? label.textContent : null,
+          caption: main.querySelector('[data-wrong-line]')?.textContent ?? '',
+          text: main.textContent.replace(/\s+/g, ' '),
+          sBeforeLabel: before(s, label),
+          labelBeforeQuote: before(label, h1),
+          strikes: main.querySelectorAll('s').length,
+        }
+      })
+      if (weeks[i].strike) {
+        const t = order.text, i1 = t.indexOf(weeks[i].strike), i2 = t.indexOf('Wrong'), i3 = t.indexOf(weeks[i].quote)
+        expect(order.strikes === 1 && order.s === `“${weeks[i].strike}”` && order.label === 'Wrong' && order.sBeforeLabel && order.labelBeforeQuote && i1 >= 0 && i1 < i2 && i2 < i3 && order.caption.includes('The common belief this quote corrects'), `012c: week ${i + 1} shows the wrong line, then "Wrong", then the quote (${JSON.stringify({ i1, i2, i3 })})`)
+      } else {
+        expect(order.strikes === 0 && order.label === null && !/Wrong/.test(order.text) && !/common belief/.test(order.text), `012c: week ${i + 1} has no wrong line and shows the quote alone`)
+      }
       const imgs = await page.$$eval('main img', (l) => l.map((x) => x.getAttribute('src')))
       const frames = (await page.$$('main figure')).length
       if (weeks[i].figure) {
-        expect(books.includes(weeks[i].figure.src), `012c: week ${i + 1}: the figure ${weeks[i].figure.src} is in the Book`)
-        expect(imgs.length === 1 && imgs[0].endsWith(weeks[i].figure.src) && frames === 1, `012c: week ${i + 1} shows its one figure (${JSON.stringify(imgs)})`)
+        expect(books.includes(weeks[i].figure.src), `012a: week ${i + 1}: the figure ${weeks[i].figure.src} is in the Book`)
+        expect(imgs.length === 1 && imgs[0].endsWith(weeks[i].figure.src) && frames === 1, `012a: week ${i + 1} shows its one figure (${JSON.stringify(imgs)})`)
       } else {
-        expect(imgs.length === 0 && frames === 0, `012c: week ${i + 1} has no figure in the Book and shows none, with no empty frame (${imgs.length} images, ${frames} frames)`)
+        expect(imgs.length === 0 && frames === 0, `012a: week ${i + 1} has no figure in the Book and shows none, with no empty frame (${imgs.length} images, ${frames} frames)`)
       }
     }
     const first = await page.request.get(`${base}/week/${w50.id}`)
