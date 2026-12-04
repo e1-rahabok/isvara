@@ -16,7 +16,7 @@ For anyone using this tutorial in a workshop or a course.
 10. Write a test plan with levels, environments and data, and trace one requirement from its goal to its test.
 11. Write a check for one seam and show that it fails when something breaks.
 12. Name files, folders, IDs and terms so a new session can guess what they hold.
-13. Start a first project of their own with one seam, and run the full loop once, with QA.
+13. Start a first project of their own with one seam, and run the full loop once, with quality assurance (QA).
 14. Review an agent's pull request without reading code, and audit a repository before it is public.
 
 ## Format: two days, or six sessions of 90 minutes
@@ -54,14 +54,14 @@ For a series of video calls, one call per session above:
 - A question asks you to choose one of three designs for how to protect a page. Which input did the choice need, and who should have made it?
 - Two teams solve the same problem with opposite designs. Which constraint could decide each one?
 - A new check finds a long list of known gaps on its first run. Do you fail every build until they are fixed, or record them as known? What can go wrong with each?
-- A README states a wrong fact and the agent fixes that sentence. What did the fix leave wrong, and what would the architect's step have found first?
+- A README.md file states a wrong fact and the agent fixes that sentence. What did the fix leave wrong, and what would the architect's step have found first?
 - An oracle reads the system under test with its own calls and shares no code with it. What would a shared reader hide? Name an oracle for a product of your own.
 - An agent turns your suggestion into a decision within an hour. What in the working rules, and in the way answers are recorded, lets that happen?
 - The strongest model available can make every mistake in [chapter 18](18-signs-of-failure.md). What does that say about choosing models?
 - A calculator with no AI in it can still be wrong. How would you prove a calculator right?
 - A plan grows to dozens of requirements you never meant to include, each with a good source. How would you catch it earlier?
 - An agent chooses a product's name when asked to, and you reverse it. Which inputs should you keep giving even when you delegate?
-- Which of the VMware tasks in the README's table do you already do well? Which step of the method would be easiest for you?
+- Which of the VMware tasks in the table of README.md do you already do well? Which step of the method would be easiest for you?
 
 ## Assessment
 

@@ -4,8 +4,8 @@ Each milestone is a thin slice across the parts, ordered by how much is unknown,
 
 ## M1 Specification and checks
 
-- [ ] BRIEF, DESIGN, TEST-PLAN, GLOSSARY, ROADMAP, OPEN-QUESTIONS and CLAUDE.md exist and are merged, with the requirements of the first slice.
-- [ ] Every running contract check passes in CI, and each one was proven to fail on a planted break.
+- [ ] BRIEF.md, DESIGN.md, TEST-PLAN.md, GLOSSARY.md, ROADMAP.md, OPEN-QUESTIONS.md and CLAUDE.md exist and are merged, with the requirements of the first slice.
+- [ ] Every running contract check passes in continuous integration (CI), and each one was proven to fail on a planted break.
 
 ## M2 <the slice with the most unknowns>
 
