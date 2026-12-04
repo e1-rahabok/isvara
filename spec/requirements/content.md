@@ -521,3 +521,28 @@ Milestone: M4.
 Test scenarios:
 - T-CONTENT-027a (anywhere, automated by `npm run check:agent-labels`, `website/tests/check-agent-labels.mjs`, run on the code and, with `--built`, on the text of the built pages): none of the phrases of the list `speaker_phrases` in the workspace's flagged-phrases.yaml, which the check reads from a clone of the workspace, is found; a planted line "What Agent E2 says about X" fails with its file and line, and so do the leftovers of 2026-12-03: "Reset to Agent E2's numbers", "which Agent E2's KPI scores", "the knowledge Agent E2 holds" and "grounded private-cloud advisor".
 - T-CONTENT-027b (anywhere, automated by the same script): the dashboard blueprint's second section is headed "Dashboards for" and the persona's name, for each persona.
+
+### R-CONTENT-028 Chapter and section numbers follow the Word book
+
+Why: the old isvara.io took a section for a chapter and showed many chapters where the Word book has few. A reader who is told "Part 1, Chapter 2" must find Performance Management there, and the numbers on the site must match the Word book the reader may also hold.
+
+Source: E1, 2026-12-04: "You did not update the headings properly. The old isvara.io got the hierarchy wrong. It treats subchapter as a chapter, so it ended up with many chapters. Performance is Part 1 Chapter 2, not 1.9. See Part 3 is also wrong. Are you able to fix? Use the MS word files as the authority and fix."; R-CONTENT-002; [book-numbering.md](../book-numbering.md), which holds the outline of every Part, the numbers today and the differences.
+
+Milestone: M4.
+
+- Given the five Word books, whose heading styles set the hierarchy (in a Part, Heading 2 is a chapter and Heading 3 a section; in the Executive Summary, Heading 1 is a chapter and Heading 2 a section), and the Markdown that the converter makes from them
+- When the site is built
+- Then a chapter is numbered by its place among the chapters of its Part, from 1, and a section by its chapter and its place in it, such as 2.3 for the third section of chapter 2
+- And Part 4 keeps the Word numbers of its two chapters, SDDC vs IaaS 3 and Epilogue 4, because Super Metrics (1) and Automation (2) have no page (R-CONTENT-002)
+- And the numbers come from the heading depth in the Markdown, and a page cut for length never changes a number
+- And the sidebar lists the chapters of the open Part, and under the open chapter its sections, each with its number
+- And the panel "The Book, in its own order" lists the chapters of each Part with their numbers, and each chapter's sections under it, one level in; no section stands beside a chapter
+- And the title of a page, its trail, the previous and next links and the search results show the same numbers
+- And a heading that sits more than one level below its parent in the Markdown counts as one level below it, so "Do you need this whitepaper?", which sits two levels below Introduction in the Executive Summary, is its section 1.1
+- And the build fails when a number shown differs from the number the heading depth gives
+
+Test scenarios:
+- T-CONTENT-028a (anywhere, automated by `npm run check:book-numbers`, `website/tests/check-book-numbers.mjs`, to write): the check reads `website/book/books/` and the numbers of the built pages and fails, naming the page, when a number differs from the one its heading depth gives; on the Book it reports 0 differences, where today it would report the 41 of [book-numbering.md](../book-numbering.md).
+- T-CONTENT-028b (anywhere, automated by the same script, run on a fixture Part): a fixture Part with three chapters, the second cut into two pages, numbers its chapters 1, 2 and 3 and its sections of chapter 2 as 2.1 and 2.2; a fixture that numbers the second page as chapter 3 fails and names it; a fixture heading two levels below its chapter is numbered as the chapter's next section.
+- T-CONTENT-028c (anywhere, page test, `BASE_URL=... npm run test:page-frame`): the sidebar of `/read/part-1/performance-management` shows "2 Performance Management" as the open chapter, with its five sections numbered 2.1 to 2.5 under it, and shows chapters 1, 3, 4 and 5; the sidebar of `/read/part-3/provider-objects` shows chapter 7 with sections 7.1 Overview to 7.5 esxtop, and the Part has 8 chapters, not 12 entries.
+- T-CONTENT-028d (anywhere, page test, same command): the panel on the Book's home page lists 5 chapters under Part 1 and 8 under Part 3, and "Performance" appears under Provider Objects of Part 3 and under no other heading of that Part's chapters.
