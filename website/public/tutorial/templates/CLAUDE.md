@@ -6,7 +6,7 @@ Spec-driven development, not iterative prompting. The project's own rules are in
 
 ## Mandatory rules
 
-1. Report only what is done and merged. Write no "from now on", "in future" or "I will make sure". Checked by: flagged phrases in committed text; QA reads each report.
+1. Report only what is done and merged. Write no "from now on", "in future" or "I will make sure". Checked by: flagged phrases in committed text; quality assurance (QA) reads each report.
 2. When the author corrects a behaviour, open a pull request in the same turn that writes the rule or the check, and give its link. Until it merges, say the correction is not in force. Checked by: QA reads the thread.
 3. Work only in the open milestone. Checked by: the milestone gate.
 4. Read the README.md of the repository, ROADMAP.md and the files the task touches before acting. Checked by: QA reads the first message.
@@ -14,7 +14,7 @@ Spec-driven development, not iterative prompting. The project's own rules are in
 6. Take every <domain> fact from a <knowledge file>. A fact with no file fails QA. Checked by: a QA row for each fact.
 7. Decide domain questions from the <knowledge files> yourself, by the steps of `<method folder>/domain.md`. Search the brief, requirements, glossary and settled answers before asking, and ask only for input no file holds. Checked by: QA.
 8. Claude decides the design and says why. Never ask the author to approve a design, to choose between designs, to merge or to open a branch. Checked by: the author.
-9. A question to the author says what the thing is, why it is asked, what each option changes, and a recommendation. Until release 1.0 is out, ask nothing about infrastructure, CI, repository settings, emails or tooling: decide, or record it for after release 1.0. Checked by: the author.
+9. A question to the author says what the thing is, why it is asked, what each option changes, and a recommendation. Until release 1.0 is out, ask nothing about infrastructure, continuous integration (CI), repository settings, emails or tooling: decide, or record it for after release 1.0. Checked by: the author.
 10. Change the specification first, then build from it. Never edit generated code by hand. Checked by: QA reads the whole change.
 11. The architect, the builder and QA are separate threads. No role checks its own work. QA passes before a merge. Checked by: the QA mark on each ticked roadmap line.
 12. QA runs every test scenario itself and shows the proof in each row. Checked by: the architect reads the report.
