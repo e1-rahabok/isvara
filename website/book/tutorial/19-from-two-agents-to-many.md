@@ -4,7 +4,7 @@ Some teams run many agents at once: some plan, some build, some review, some tes
 
 A report of "a thousand agents" gives a direction and no recipe. What makes many agents work is the same specification, checks and limits that the earlier chapters build.
 
-![Many agents around one specification: the person talks only to the architect; the architect hands slices to implementers and the specification to a specification reviewer; QA and a security reviewer check each build; the release agent merges only when every check passes](../images/tutorial-agents.svg)
+![Many agents around one specification: the person talks only to the architect; the architect hands slices to implementers and the specification to a specification reviewer; quality assurance (QA) and a security reviewer check each build; the release agent merges only when every check passes](../images/tutorial-agents.svg)
 
 <details>
 <summary>Text of the diagram, for readers that cannot see it</summary>
