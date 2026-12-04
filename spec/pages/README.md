@@ -21,8 +21,8 @@ Before this folder, a page had a wireframe in [visitor-experience.md](../visitor
 | A knowledge file | `/knowledge/<id>` | [knowledge-file.md](knowledge-file.md) | Rules only, no page spec |
 | CIO brief | `/leaders` | [leaders.md](leaders.md) | Wireframe, site rules |
 | Quote of the week | `/week/<week>` | [week.md](week.md) | Rules only, no page spec |
-| Page of weekly changes | `/whats-new` | [whats-new.md](whats-new.md) | Text, site rules |
-| One week of What's New | `/whats-new/<week>` | [whats-new-week.md](whats-new-week.md) | Rules only, no page spec |
+| Page of weekly changes | `/whats-new` | [weekly-changes.md](weekly-changes.md) | Text, site rules |
+| One week of What's New | `/whats-new/<week>` | [weekly-changes-entry.md](weekly-changes-entry.md) | Rules only, no page spec |
 | The whole concept | `/concept` | [concept.md](concept.md) | Rules only, no page spec |
 | Infographic: the I/O path | `/infographics/io-path` | [infographic-io-path.md](infographic-io-path.md) | Rules only, no page spec |
 | Infographics: five more drawings | `/infographics/<id>` | [infographic-other.md](infographic-other.md) | Rules only, no page spec |
