@@ -8,9 +8,10 @@ import GithubSlugger from 'github-slugger';
 
 export const THRESHOLD = 22000; // words; a top section larger than this is sub-split at its next-level headings
 
+const stripTags = (s) => { let t = s; for (let prev = ''; prev !== t;) { prev = t; t = t.replace(/<[^<>]*>/g, ''); } return t; }; // repeated, so "<<b>script>" leaves no tag
+
 export function headingText(raw) {
-  return raw
-    .replace(/<[^>]+>/g, '')
+  return stripTags(raw)
     .replace(/!\[[^\]]*\]\([^)]*\)/g, '')
     .replace(/\[([^\]]*)\]\([^)]*\)/g, '$1')
     .replace(/[*_`~]/g, '')
