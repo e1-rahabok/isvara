@@ -83,7 +83,7 @@ Boxes, nested as drawn:
 - **7 Test plan** (Person and architect together): How each is proven, and where
 - **Your input** (The person): A goal, an answer, a correction
 - **Architect** (Architect): Changes the specification first
-- **Hand-offs** (Architect): One for the implementer, one for QA
+- **Hand-offs** (Architect): The implementer and QA each get a written hand-off
 - **Build** (Implementer): The implementer builds on a branch
 - **QA** (QA): Runs every test; proof in each row
 - **Merge** (Implementer): After QA passes, when checks pass

@@ -1,6 +1,6 @@
 {
   "repo": "e1-rahabok/private-cloud-workspace",
-  "commit": "a2fbc8323b6cdea4dead4a49b72e658fcf3a4bd4",
+  "commit": "ee756715c04b77ee8b70e4e93d9e8035e6ee72ec",
   "files": {
     "tutorial/01-why-small-chats-fail.md": "e747cd07330fb68f43e7a89ea53a8f6f5e59b32f814c61095a4c4c9153e2c302",
     "tutorial/02-the-method.md": "1bb75ee56c2852af60a691b7d023f201611e1ee2de2914640fd4ec6ca7a3e635",
@@ -22,7 +22,7 @@
     "tutorial/18-signs-of-failure.md": "a73521d97887be890a3260c67274eb5e39d710d1645898ca2035ba080096e9f3",
     "tutorial/19-from-two-agents-to-many.md": "9537b16f56aa8d5cd98d823e4d5b7606619e5c467b78f150eaeacbf6e2fc2a55",
     "tutorial/20-making-it-public.md": "98c041bfcacb778a8386f12640f335885cb9867740acb25e325de6f5e637669a",
-    "tutorial/README.md": "8f247c309513860835b1fb507fd42bf77d6679f444272b9382f7dbe950fb0ec9",
+    "tutorial/README.md": "8a83eaa91a9d6c9b3ed7e96e0094e2c977a3a177c3cab6b21e34e65aede3f39c",
     "tutorial/teaching-guide.md": "7c3cf5c858d505411b8f2e232f7a98280e567bf01b4d6ac23d0477c31679e98f",
     "tutorial/templates/BRIEF.md": "0fe880a1af9c20e4d577051c0c5b98eb6d80a6c1a0867506d645d2a5a0c98032",
     "tutorial/templates/CLAUDE-PROJECT.md": "54a28b9c4d41808af00a255aca51f79a1c0d0b03dffab76cb9400df658979978",
@@ -52,7 +52,7 @@
     "images/tutorial-sessions.svg": "ba56e727275ecb95fc19702a509b31332fb01c6f2f3b8fcdd889597962125e24",
     "images/tutorial-slices.svg": "b58fa26be3ff416791e60a115f158b2665aa50247efddc7cca7a4325ba936cfd",
     "images/tutorial-states.svg": "e28325b091b0f0281fda33ca37045d5809dee0534d9403d9554302e7642dd0f4",
-    "images/tutorial-steps.svg": "7a833cc39c3be95d6e0b0b40cb9e4eb71a979775c0910aaac6096ce28a1c2cfd",
+    "images/tutorial-steps.svg": "8d712f8372e36f8cd31b2b3f4197fd5858886993e7a129ab3ff20232bc700ec6",
     "images/tutorial-week.svg": "ac0b99d8c08d1e22441d88d1fc2aac89116ec108d0ecee4ead4b4c588eb72f5c"
   }
 }

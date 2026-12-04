@@ -24,7 +24,7 @@ export const SPECIFY = [
 export const LOOP = [
   { name: 'Your input', ask: 'A goal, an answer or a correction', lead: 'you', slug: '13-working-with-the-agent' },
   { name: 'Specification changes', ask: 'The files change first, never the code', lead: 'architect', slug: '12-slices-and-sessions' },
-  { name: 'Hand-offs', ask: 'One for the implementer, one for QA', lead: 'architect', slug: '13-working-with-the-agent' },
+  { name: 'Hand-offs', ask: 'The implementer and QA each get a written hand-off', lead: 'architect', slug: '13-working-with-the-agent' },
   { name: 'Build', ask: 'On a branch, from the specification only', lead: 'implementer', slug: '12-slices-and-sessions' },
   { name: 'QA', ask: 'Runs every test and shows the proof', lead: 'qa', slug: '13-working-with-the-agent' },
   { name: 'Merge', ask: 'After QA passes and the checks pass', lead: 'implementer', slug: '11-checks' },
