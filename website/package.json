@@ -136,7 +136,7 @@
     "@vercel/blob": "^2.5.0",
     "@vercel/oidc": "^3.8.10",
     "@vercel/speed-insights": "^2.0.0",
-    "ai": "^6.0.0",
+    "ai": "^7.0.186",
     "botid": "^1.5.14",
     "katex": "^0.16.11",
     "mcp-handler": "^1.1.0",
