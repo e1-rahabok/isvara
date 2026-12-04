@@ -19,7 +19,7 @@ Boxes, nested as drawn:
 - **Gaps are filled silently** (Problem): Guesses get built upon
 - **An interview first** (What fixes it): Questions before the build
 - **The agent judges its own work** (Problem): "Done" is its opinion
-- **A separate QA session** (What fixes it): Runs every test, shows proof
+- **A separate QA (quality assurance) session** (What fixes it): Runs every test, shows proof
 - **Facts get copied** (Problem): Copies drift apart
 - **One master copy** (What fixes it): The rest are checked against it
 - **Nobody tests where parts meet** (Problem): Each side passes alone
@@ -28,7 +28,7 @@ Boxes, nested as drawn:
 Arrows (from, to, label):
 - Each chat starts empty --> Rules and facts in files
 - Gaps are filled silently --> An interview first
-- The agent judges its own work --> A separate QA session
+- The agent judges its own work --> A separate QA (quality assurance) session
 - Facts get copied --> One master copy
 - Nobody tests where parts meet --> A check on every seam
 

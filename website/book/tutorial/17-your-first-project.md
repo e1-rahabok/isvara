@@ -7,7 +7,7 @@ You have read the method. Now run it once on your own work. Plan a week of eveni
 <details>
 <summary>Text of the diagram, for readers that cannot see it</summary>
 
-Colour key: green = You lead; blue = Architect leads; purple = Together; grey = Implementer and QA.
+Colour key: green = You lead; blue = Architect leads; purple = Together; grey = Implementer and QA (quality assurance).
 
 Boxes, nested as drawn:
 - **Day 1** (You lead): Set up the agent Map and brief
@@ -15,7 +15,7 @@ Boxes, nested as drawn:
 - **Day 3** (Architect leads): Three requirements, one worked in full
 - **Day 4** (Architect leads): Design, test plan, first check
 - **Day 5** (Architect leads): Roadmap, merge, hand-offs
-- **Day 6** (Implementer and QA): Build, QA, merge, the report
+- **Day 6** (Implementer and QA (quality assurance)): Build, QA, merge, the report
 - **Day 7** (You lead): One correction through the spec
 - **The loop of day 6 and day 7**: Your input or a correction, the specification changes first, the hand-offs go out, the build, QA's report, a failed test goes back to the implementer, the merge after QA passes, and the architect's report to you.
 

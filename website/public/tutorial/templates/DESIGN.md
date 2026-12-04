@@ -4,8 +4,8 @@ How the parts meet the requirements within the constraints, and why this way. Th
 
 ## Context
 
-- Goals: <GOAL IDs from BRIEF.md>
-- Constraints: <CONSTRAINT IDs>
+- Goals: <goal IDs from BRIEF.md>
+- Constraints: <constraint IDs>
 - Requirements: <the requirement files>
 
 ## Structure
@@ -63,13 +63,13 @@ A contract changes in three steps, and the checks pass after each: the owner add
 
 | Attribute | Target | Mechanisms |
 |---|---|---|
-| Security | <requirement ID, or the threat to block> | <DESIGN IDs> |
+| Security | <requirement ID, or the threat to block> | <design IDs> |
 | Scalability | <the size to reach, in numbers> | |
 | Performance | <requirement ID with its number> | |
 | Reliability | <what must never look healthy when it is not> | |
 | Maintainability | <where each definition lives> | |
 | Testability | <the data with known answers> | |
-| Cost | <the budget, CONSTRAINT ID> | |
+| Cost | <the budget, constraint ID> | |
 
 ## Choices
 
@@ -80,7 +80,7 @@ A contract changes in three steps, and the checks pass after each: the owner add
 - Choice: <the option taken>
 - Reasons: <why it wins, and why each other option loses>
 - Consequences: <what it costs, and what it rules out>
-- Serves: <GOAL, CONSTRAINT and R- IDs>
+- Serves: <goal, constraint and requirement IDs>
 - Proven by: <T- IDs or a check>
 
 ## Deferred
