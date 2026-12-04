@@ -4,7 +4,7 @@ The number of each chapter and section of the Book, taken from the author's Word
 
 ## The outline file
 
-The outline of the Book, and its numbers, are in one small file, `website/book/book-outline.json`, served at `/book-outline.json` (R-CONTENT-029). It is the authority for heading hierarchy and numbering after the Word books. A thread that touches a heading of the Book reads it before any Word file or PDF. The check of R-CONTENT-028 compares the site with it. While it is not published, the outline below is the reference.
+The outline of the Book, and its numbers, are in one small file, `website/public/book-outline.json`, served at `/book-outline.json` (R-CONTENT-029). It is the authority for heading hierarchy and numbering after the Word books. A thread that touches a heading of the Book reads it before any Word file or PDF. The check of R-CONTENT-028 compares the site with it. While it is not published, the outline below is the reference.
 
 ## Numbering in the Word book
 
