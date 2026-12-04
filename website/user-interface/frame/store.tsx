@@ -24,7 +24,6 @@ export type State = {
   dq: number;
   dp: boolean;
   dpUntil: number;
-  heroOff: boolean;
   ar: Partial<Record<Metric, number>>;
   ap: Record<string, number>;
   step: 1 | 2;
@@ -52,7 +51,7 @@ export type State = {
   node: string | null;
   dlTab: string;
   toolStage: number | null;
-  /** Thumbs cast on iO answers, by message id: one vote per answer. Kept here rather than in the
+  /** Thumbs cast on Ask answers, by message id: one vote per answer. Kept here rather than in the
    *  Ask screen because the thread outlives that screen (it is the shared AgentProvider thread), so
    *  leaving /ask and coming back must not offer a second vote on the same answer. */
   votes: Record<string, 'up' | 'down'>;
@@ -60,7 +59,7 @@ export type State = {
 
 const INITIAL: State = {
   metric: 'disk_latency', values: {}, draft: '', focusAsk: false, palette: false, stack: false, q: '', menu: false, copied: null,
-  dq: 0, dp: false, dpUntil: 0, heroOff: false,
+  dq: 0, dp: false, dpUntil: 0,
   ar: {}, ap: {}, step: 1, rv: 1,
   estate: 'none', prog: 0, selC: null, report: null, stage: '', clusters: CLUSTERS, source: null, estateFiles: [], fleetFiles: null,
   route: null, rs: 99, node: null,
@@ -101,8 +100,7 @@ export function SigProvider({ children }: { children: React.ReactNode }) {
   const page = pageOf(pathname);
   const agent = useAgent();
   const [S, setS] = useState<State>(INITIAL);
-  // A patch that changes nothing keeps the same state object, so it costs no re-render (the hero's
-  // scroll listener patches heroOff on every scroll event).
+  // A patch that changes nothing keeps the same state object, so it costs no re-render.
   const set = useCallback((p: Patch) => setS((s) => {
     const patch = typeof p === 'function' ? p(s) : p;
     const changed = (Object.keys(patch) as (keyof State)[]).some((k) => !Object.is(patch[k], s[k]));
@@ -140,7 +138,7 @@ export function SigProvider({ children }: { children: React.ReactNode }) {
   const { ask: agentAsk, busy, isOpen, seed, close, setChapter } = agent;
 
   // Chapter grounding: a chapter page registers itself with setChapter (reader/ReaderSession), and
-  // it stays registered on the Ask screen, where ⌘I, the Ask iO button and select-to-ask lead.
+  // it stays registered on the Ask screen, where ⌘I, the header's Ask and select-to-ask lead.
   // Anywhere else the question is no longer about that chapter, so drop it.
   useEffect(() => {
     if (page !== 'read' && page !== 'ask') setChapter(undefined);
@@ -153,8 +151,8 @@ export function SigProvider({ children }: { children: React.ReactNode }) {
     if (pageOf(window.location.pathname) !== 'ask') router.push(PATH.ask);
   }, [agentAsk, busy, set, router]);
 
-  // Site components hand off to iO by opening the ⌘I modal with a seeded question. Inside the
-  // prototype that modal stays hidden (see AskIoModal); its seed lands in the Ask screen instead.
+  // Site components hand off to Ask by opening the ⌘I modal with a seeded question. Inside the
+  // prototype that modal stays hidden (see AskModal); its seed lands in the Ask screen instead.
   useEffect(() => {
     if (!isOpen) return;
     const s = seed;
@@ -229,7 +227,7 @@ export function SigProvider({ children }: { children: React.ReactNode }) {
     return () => clearInterval(id);
   }, [page]);
 
-  // ⌘K / Ctrl K opens the palette, ⌘I / Ctrl I asks iO, Escape closes overlays. Extra modifiers
+  // ⌘K / Ctrl K opens the palette, ⌘I / Ctrl I asks Ask, Escape closes overlays. Extra modifiers
   // bail (Ctrl+Shift+I is devtools), matching the site header these replace on this route.
   useEffect(() => {
     function onKey(e: KeyboardEvent) {

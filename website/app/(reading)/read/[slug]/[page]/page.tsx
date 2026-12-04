@@ -17,6 +17,7 @@ import { ReaderActions } from '@/user-interface/screens/ReaderActions';
 import { HashResolver } from '@/user-interface/reader/HashResolver';
 import { ChapterNav } from '@/user-interface/reader/ChapterNav';
 import { ReaderLightbox } from '@/user-interface/reader/Lightbox';
+import { WriteButtons } from '@/user-interface/learn/WriteButtons';
 import { ReaderOutline } from '@/user-interface/reader/Outline';
 import { ReaderSelectToAsk } from '@/user-interface/reader/SelectToAsk';
 import { ReaderSession } from '@/user-interface/reader/ReaderSession';
@@ -27,14 +28,12 @@ import { courseModel, courseTopics } from '@/site-logic/book-reading/learnModels
 import { diagramsForPage } from '@/site-logic/infographics/diagramData';
 import { coursesOfPage, linkTargets, linkTitles } from '@/site-logic/book-reading/pageFrame.mjs';
 import { OG_IMAGE } from '@/site-logic/common/seo';
-import type { Metric } from '@/site-logic/calculators/opsScore';
 
 /** The chapters of the four counters, where the reader can score a reading of that counter. */
-const COUNTER_PAGES: Record<string, Metric> = { 'part-3/cpu': 'cpu_ready', 'part-3/memory': 'mem_latency', 'part-3/storage': 'disk_latency', 'part-3/network': 'dropped_packets' };
 
 // A chapter page of the guide: one Markdown slice of a book (site-logic/book-reading/chapterMarkdown, the same tables
 // and figures everywhere), set in the Signal three-column reading layout. Every page is prerendered;
-// the client parts live in user-interface/reader (chapter grounding for iO + continue-reading, the
+// the client parts live in user-interface/reader (chapter grounding for Ask + continue-reading, the
 // figure lightbox, select-to-ask, and the outline's scroll-spy).
 type Book = { id: string; title: string; altitude: string; byline: string; file: string };
 
@@ -63,7 +62,7 @@ const DESCRIPTIONS: Record<string, string> = {
 // in place of the bare "Part N", and the description is built from the chapter's own sub-section
 // headings — unique per chapter and keyword-rich — falling back to the crafted per-Part summary when
 // a page has no sub-sections (the Part landing pages). This is head/JSON-LD metadata ONLY: the reader
-// UI, sidebar, in-page anchors and iO citations use pg.title and the page/anchor slugs directly, so
+// UI, sidebar, in-page anchors and Ask citations use pg.title and the page/anchor slugs directly, so
 // tuning these strings changes nothing a reader interacts with.
 const PART_TOPIC: Record<string, string> = {
   'exec-summary': 'private cloud operations',
@@ -135,7 +134,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string;
   if (idx === -1) notFound();
   const pg = pages[idx];
   const outline = sectionsForPage(slug, page).map((o) => ({ anchor: o.anchor, title: o.title, level: o.level }));
-  // iO's grounding hint for this page, in the same form the old reader registered.
+  // Ask's grounding hint for this page, in the same form the old reader registered.
   const chapter = `${book.title} — ${pg.title} (${book.altitude})`;
 
   // Previous and next: the adjacent pages, then the adjacent books at a book's ends.
@@ -259,6 +258,9 @@ export default async function Page({ params }: { params: Promise<{ slug: string;
           <span>/</span>
           <span style={{ color: 'var(--ink)' }}>{pg.title}</span>
         </div>
+        <p data-report-mistake style={{ margin: '8px 0 0', fontFamily: MONO, fontSize: '12.5px', color: 'var(--mute)' }}>
+          <WriteButtons subject={`Correction: ${pg.title}`} section={`${label(book)}, ${pg.title}`} label="Report a mistake" quiet />
+        </p>
         <CourseTrail uses={uses} lessons={courseLessons} />
         {uses.length > 0 && (
           <p data-courses style={{ margin: '8px 0 0', fontFamily: MONO, fontSize: '12.5px', color: 'var(--mute)' }}>
@@ -309,7 +311,6 @@ export default async function Page({ params }: { params: Promise<{ slug: string;
         <ReaderActions
           question={`What are the key points of "${pg.title}" in ${book.title}, and how do I apply them?`}
           chapter={chapter}
-          metric={COUNTER_PAGES[`${slug}/${page}`]}
         />
       </aside>
     </main>

@@ -1,0 +1,468 @@
+{
+ "id": "consumer-provider",
+ "original": "the first drawing of the gallery in docs/cadence-map/index.html",
+ "canvasWidth": 985,
+ "canvasHeight": 542,
+ "note": "Positions are shares of the drawing's width and height, in percent. 'text' elements are the words of the drawing, found by their text and their order (nth). Read from the original: for an SVG original, the bounding boxes of its text rendered in Chromium; for a bitmap original, the bounding box of the dark pixels around each word of the redrawn text.",
+ "elements": [
+  {
+   "kind": "text",
+   "label": "capabilities.",
+   "nth": 0,
+   "x": 0.812,
+   "y": 28.782,
+   "w": 7.411,
+   "h": 3.69
+  },
+  {
+   "kind": "text",
+   "label": "rack, backup and physical array.",
+   "nth": 0,
+   "x": 0.812,
+   "y": 89.299,
+   "w": 15.838,
+   "h": 3.875
+  },
+  {
+   "kind": "text",
+   "label": "Tenant's Portal",
+   "nth": 0,
+   "x": 23.553,
+   "y": 4.797,
+   "w": 7.005,
+   "h": 1.476
+  },
+  {
+   "kind": "text",
+   "label": "SLA Monitoring",
+   "nth": 0,
+   "x": 32.792,
+   "y": 9.225,
+   "w": 5.99,
+   "h": 1.476
+  },
+  {
+   "kind": "text",
+   "label": "Inventory",
+   "nth": 0,
+   "x": 43.249,
+   "y": 9.225,
+   "w": 3.655,
+   "h": 1.476
+  },
+  {
+   "kind": "text",
+   "label": "Project",
+   "nth": 0,
+   "x": 52.995,
+   "y": 9.225,
+   "w": 2.64,
+   "h": 1.476
+  },
+  {
+   "kind": "text",
+   "label": "Troubleshooting",
+   "nth": 0,
+   "x": 60.406,
+   "y": 9.041,
+   "w": 6.396,
+   "h": 1.661
+  },
+  {
+   "kind": "text",
+   "label": "Security",
+   "nth": 0,
+   "x": 71.371,
+   "y": 9.225,
+   "w": 3.046,
+   "h": 1.476
+  },
+  {
+   "kind": "text",
+   "label": "Team",
+   "nth": 0,
+   "x": 81.117,
+   "y": 9.225,
+   "w": 2.132,
+   "h": 1.107
+  },
+  {
+   "kind": "text",
+   "label": "Bill",
+   "nth": 0,
+   "x": 90.863,
+   "y": 9.041,
+   "w": 1.117,
+   "h": 1.292
+  },
+  {
+   "kind": "text",
+   "label": "IaaS Management",
+   "nth": 0,
+   "x": 23.756,
+   "y": 20.849,
+   "w": 11.98,
+   "h": 3.506
+  },
+  {
+   "kind": "text",
+   "label": "Kubernetes",
+   "nth": 0,
+   "x": 35.431,
+   "y": 27.675,
+   "w": 4.365,
+   "h": 1.292
+  },
+  {
+   "kind": "text",
+   "label": "Database",
+   "nth": 0,
+   "x": 47.919,
+   "y": 27.675,
+   "w": 3.553,
+   "h": 1.292
+  },
+  {
+   "kind": "text",
+   "label": "Desktop",
+   "nth": 0,
+   "x": 60.203,
+   "y": 27.675,
+   "w": 3.147,
+   "h": 1.476
+  },
+  {
+   "kind": "text",
+   "label": "Private AI",
+   "nth": 0,
+   "x": 71.98,
+   "y": 27.675,
+   "w": 3.655,
+   "h": 1.292
+  },
+  {
+   "kind": "text",
+   "label": "Virtual Machine",
+   "nth": 0,
+   "x": 82.843,
+   "y": 27.86,
+   "w": 6.091,
+   "h": 1.107
+  },
+  {
+   "kind": "text",
+   "label": "Private Cloud Operations",
+   "nth": 0,
+   "x": 23.858,
+   "y": 35.978,
+   "w": 16.244,
+   "h": 3.321
+  },
+  {
+   "kind": "text",
+   "label": "troubleshooting.",
+   "nth": 0,
+   "x": 23.858,
+   "y": 38.93,
+   "w": 9.543,
+   "h": 2.952
+  },
+  {
+   "kind": "text",
+   "label": "Day-to-Day Running",
+   "nth": 0,
+   "x": 24.467,
+   "y": 45.203,
+   "w": 12.893,
+   "h": 1.845
+  },
+  {
+   "kind": "text",
+   "label": "Ops Management",
+   "nth": 0,
+   "x": 36.041,
+   "y": 45.387,
+   "w": 7.919,
+   "h": 1.661
+  },
+  {
+   "kind": "text",
+   "label": "NOC (Live!)",
+   "nth": 0,
+   "x": 26.802,
+   "y": 50.0,
+   "w": 4.264,
+   "h": 1.476
+  },
+  {
+   "kind": "text",
+   "label": "Alert | Symptom",
+   "nth": 0,
+   "x": 25.685,
+   "y": 54.982,
+   "w": 6.497,
+   "h": 1.661
+  },
+  {
+   "kind": "text",
+   "label": "Tasks",
+   "nth": 0,
+   "x": 27.919,
+   "y": 60.148,
+   "w": 2.03,
+   "h": 1.292
+  },
+  {
+   "kind": "text",
+   "label": "Events",
+   "nth": 0,
+   "x": 27.716,
+   "y": 65.129,
+   "w": 2.538,
+   "h": 1.292
+  },
+  {
+   "kind": "text",
+   "label": "Health Check",
+   "nth": 0,
+   "x": 26.497,
+   "y": 70.295,
+   "w": 4.975,
+   "h": 1.107
+  },
+  {
+   "kind": "text",
+   "label": "SLA",
+   "nth": 0,
+   "x": 28.325,
+   "y": 75.646,
+   "w": 1.32,
+   "h": 1.107
+  },
+  {
+   "kind": "text",
+   "label": "Availability",
+   "nth": 0,
+   "x": 38.477,
+   "y": 50.0,
+   "w": 4.264,
+   "h": 1.476
+  },
+  {
+   "kind": "text",
+   "label": "Capacity",
+   "nth": 0,
+   "x": 38.985,
+   "y": 55.166,
+   "w": 3.249,
+   "h": 1.476
+  },
+  {
+   "kind": "text",
+   "label": "Performance",
+   "nth": 0,
+   "x": 38.173,
+   "y": 60.148,
+   "w": 4.975,
+   "h": 1.292
+  },
+  {
+   "kind": "text",
+   "label": "Cost | Price",
+   "nth": 0,
+   "x": 38.173,
+   "y": 65.129,
+   "w": 4.873,
+   "h": 1.661
+  },
+  {
+   "kind": "text",
+   "label": "Configuration",
+   "nth": 0,
+   "x": 37.868,
+   "y": 70.111,
+   "w": 5.279,
+   "h": 1.661
+  },
+  {
+   "kind": "text",
+   "label": "Sustainability",
+   "nth": 0,
+   "x": 37.97,
+   "y": 75.461,
+   "w": 5.178,
+   "h": 1.661
+  },
+  {
+   "kind": "text",
+   "label": "Inventory",
+   "nth": 1,
+   "x": 50.66,
+   "y": 50.185,
+   "w": 3.655,
+   "h": 1.292
+  },
+  {
+   "kind": "text",
+   "label": "Tag",
+   "nth": 0,
+   "x": 51.777,
+   "y": 55.166,
+   "w": 1.32,
+   "h": 1.476
+  },
+  {
+   "kind": "text",
+   "label": "Group",
+   "nth": 0,
+   "x": 51.269,
+   "y": 60.148,
+   "w": 2.335,
+   "h": 1.476
+  },
+  {
+   "kind": "text",
+   "label": "Folder",
+   "nth": 0,
+   "x": 51.269,
+   "y": 65.129,
+   "w": 2.437,
+   "h": 1.292
+  },
+  {
+   "kind": "text",
+   "label": "Cloud Platform Management",
+   "nth": 0,
+   "x": 62.538,
+   "y": 35.793,
+   "w": 18.376,
+   "h": 3.506
+  },
+  {
+   "kind": "text",
+   "label": "Identity",
+   "nth": 0,
+   "x": 63.046,
+   "y": 45.203,
+   "w": 3.452,
+   "h": 1.845
+  },
+  {
+   "kind": "text",
+   "label": "Platform",
+   "nth": 0,
+   "x": 73.807,
+   "y": 45.203,
+   "w": 3.756,
+   "h": 1.476
+  },
+  {
+   "kind": "text",
+   "label": "User",
+   "nth": 0,
+   "x": 66.701,
+   "y": 50.185,
+   "w": 1.726,
+   "h": 1.107
+  },
+  {
+   "kind": "text",
+   "label": "Password",
+   "nth": 0,
+   "x": 65.685,
+   "y": 54.982,
+   "w": 3.655,
+   "h": 1.292
+  },
+  {
+   "kind": "text",
+   "label": "Role",
+   "nth": 0,
+   "x": 66.701,
+   "y": 59.963,
+   "w": 1.624,
+   "h": 1.292
+  },
+  {
+   "kind": "text",
+   "label": "Single Sign-On",
+   "nth": 0,
+   "x": 64.772,
+   "y": 65.129,
+   "w": 5.584,
+   "h": 1.661
+  },
+  {
+   "kind": "text",
+   "label": "License",
+   "nth": 0,
+   "x": 76.954,
+   "y": 50.0,
+   "w": 2.741,
+   "h": 1.292
+  },
+  {
+   "kind": "text",
+   "label": "Certificates",
+   "nth": 0,
+   "x": 76.142,
+   "y": 54.982,
+   "w": 4.365,
+   "h": 1.292
+  },
+  {
+   "kind": "text",
+   "label": "Lifecycle",
+   "nth": 0,
+   "x": 76.954,
+   "y": 59.963,
+   "w": 2.843,
+   "h": 1.661
+  },
+  {
+   "kind": "text",
+   "label": "Appliance",
+   "nth": 0,
+   "x": 76.447,
+   "y": 65.129,
+   "w": 3.756,
+   "h": 1.476
+  },
+  {
+   "kind": "text",
+   "label": "Threat",
+   "nth": 0,
+   "x": 91.269,
+   "y": 50.0,
+   "w": 2.437,
+   "h": 1.292
+  },
+  {
+   "kind": "text",
+   "label": "Compliance",
+   "nth": 0,
+   "x": 90.152,
+   "y": 55.166,
+   "w": 4.569,
+   "h": 1.292
+  },
+  {
+   "kind": "text",
+   "label": "Audit",
+   "nth": 0,
+   "x": 91.472,
+   "y": 60.148,
+   "w": 2.03,
+   "h": 1.107
+  },
+  {
+   "kind": "text",
+   "label": "Events",
+   "nth": 1,
+   "x": 91.269,
+   "y": 65.129,
+   "w": 2.437,
+   "h": 1.292
+  }
+ ]
+}

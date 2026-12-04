@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="330" viewBox="0 0 960 330" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#555555"/></marker></defs>
+<rect width="960" height="330" fill="#ffffff"/>
+<text x="20" y="26" font-size="16" font-weight="bold" fill="#222" text-anchor="start">A sample map: the inventory export</text>
+<rect x="20" y="40" width="14" height="14" rx="3" fill="#e6f4e4" stroke="#2e7d32" stroke-width="1.4"/>
+<text x="40" y="52" font-size="11.5" font-weight="normal" fill="#333" text-anchor="start">Exists today</text>
+<rect x="137.6" y="40" width="14" height="14" rx="3" fill="#ffffff" stroke="#888888" stroke-width="1.4"/>
+<text x="157.6" y="52" font-size="11.5" font-weight="normal" fill="#333" text-anchor="start">Planned, dashed</text>
+<rect x="274.1" y="40" width="14" height="14" rx="3" fill="#fdebd3" stroke="#c25e00" stroke-width="1.4"/>
+<text x="294.1" y="52" font-size="11.5" font-weight="normal" fill="#333" text-anchor="start">Tested only in the lab</text>
+<rect x="20" y="90" width="190" height="70" rx="6" fill="#fdebd3" stroke="#c25e00" stroke-width="1.4"/>
+<text x="30" y="109" font-size="13" font-weight="bold" fill="#4a2400" text-anchor="start">vCenter</text>
+<text x="30" y="128" font-size="11.5" font-weight="normal" fill="#4a2400" text-anchor="start">The lab's, read-only</text>
+<text x="30" y="143" font-size="11.5" font-weight="normal" fill="#4a2400" text-anchor="start">account</text>
+<rect x="270" y="90" width="190" height="70" rx="6" fill="#e6f4e4" stroke="#2e7d32" stroke-width="1.4"/>
+<text x="280" y="109" font-size="13" font-weight="bold" fill="#173a16" text-anchor="start">Export script</text>
+<text x="280" y="128" font-size="11.5" font-weight="normal" fill="#173a16" text-anchor="start">Writes the inventory</text>
+<text x="280" y="143" font-size="11.5" font-weight="normal" fill="#173a16" text-anchor="start">Test: a fake vCenter</text>
+<rect x="520" y="90" width="190" height="70" rx="6" fill="#e6f4e4" stroke="#2e7d32" stroke-width="1.4"/>
+<text x="530" y="109" font-size="13" font-weight="bold" fill="#173a16" text-anchor="start">inventory.csv</text>
+<text x="530" y="128" font-size="11.5" font-weight="normal" fill="#173a16" text-anchor="start">The file the two</text>
+<text x="530" y="143" font-size="11.5" font-weight="normal" fill="#173a16" text-anchor="start">parts share</text>
+<rect x="770" y="90" width="170" height="70" rx="6" fill="#e6f4e4" stroke="#2e7d32" stroke-width="1.4"/>
+<text x="780" y="109" font-size="13" font-weight="bold" fill="#173a16" text-anchor="start">Dashboard</text>
+<text x="780" y="128" font-size="11.5" font-weight="normal" fill="#173a16" text-anchor="start">Reads the file;</text>
+<text x="780" y="143" font-size="11.5" font-weight="normal" fill="#173a16" text-anchor="start">test: a page test</text>
+<rect x="770" y="220" width="170" height="70" rx="6" fill="#ffffff" stroke="#888888" stroke-width="1.4" stroke-dasharray="6 4"/>
+<text x="780" y="239" font-size="13" font-weight="bold" fill="#333333" text-anchor="start">Alert mail</text>
+<text x="780" y="258" font-size="11.5" font-weight="normal" fill="#333333" text-anchor="start">Mails when memory</text>
+<text x="780" y="273" font-size="11.5" font-weight="normal" fill="#333333" text-anchor="start">is nearly full</text>
+<path d="M 210 125 L 270 125" fill="none" stroke="#555555" stroke-width="1.5" marker-end="url(#ah)"/>
+<rect x="221" y="107" width="38" height="15" fill="#ffffff" opacity="0.92"/>
+<text x="240" y="118" font-size="10.5" font-weight="normal" fill="#555555" text-anchor="middle">reads</text>
+<path d="M 460 125 L 520 125" fill="none" stroke="#555555" stroke-width="1.5" marker-end="url(#ah)"/>
+<rect x="468" y="107" width="45" height="15" fill="#ffffff" opacity="0.92"/>
+<text x="490" y="118" font-size="10.5" font-weight="normal" fill="#555555" text-anchor="middle">writes</text>
+<path d="M 710 125 L 770 125" fill="none" stroke="#555555" stroke-width="1.5" marker-end="url(#ah)"/>
+<rect x="721" y="107" width="38" height="15" fill="#ffffff" opacity="0.92"/>
+<text x="740" y="118" font-size="10.5" font-weight="normal" fill="#555555" text-anchor="middle">reads</text>
+<path d="M 855 160 L 855 220" fill="none" stroke="#555555" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#ah)"/>
+<rect x="830" y="184" width="51" height="15" fill="#ffffff" opacity="0.92"/>
+<text x="855" y="195" font-size="10.5" font-weight="normal" fill="#555555" text-anchor="middle">planned</text>
+<rect x="20" y="220" width="690" height="70" rx="6" fill="#f2f2f2" stroke="#666666" stroke-width="1.4"/>
+<text x="30" y="239" font-size="13" font-weight="bold" fill="#222222" text-anchor="start">Written beside the map</text>
+<text x="30" y="258" font-size="11.5" font-weight="normal" fill="#222222" text-anchor="start">Where each part runs and how it is built and tested, each marked anywhere or needs the lab.</text>
+<text x="30" y="273" font-size="11.5" font-weight="normal" fill="#222222" text-anchor="start">The scope says the alert mail is out of the first release.</text>
+</svg>

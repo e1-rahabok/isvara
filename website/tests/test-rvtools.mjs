@@ -389,7 +389,7 @@ ok(disk(analyseMod.analyse(parseInventory(anonymisedTables(swapInv)))) === disk(
 const ctrOnly = analyseMod.analyse(parseInventory(sampleMod.sampleTables()), { readings: [{ vm: 'x', cluster: 'dr-site', host: '', cpu_ready: 1, mem_latency: 0, disk_latency: 1, dropped_packets: 0 }] });
 ok(ctrOnly.clusters.find((c) => c.name === 'dr-site').checks.find((k) => k.id === 'snapshots').score == null, 'a cluster known only from the counters gets no snapshot verdict');
 
-console.log('\nnames stay in the browser (what Ask iO sends)');
+console.log('\nnames stay in the browser (what Ask sends)');
 const nb = nameBook();
 const named = analyseMod.analyse(parseInventory(sampleMod.sampleTables()), { readings: sampleMod.sampleReadings() });
 nb.add(estateNames(named));

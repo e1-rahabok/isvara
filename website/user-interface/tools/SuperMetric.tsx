@@ -1,14 +1,12 @@
 'use client';
 
 import { Fragment, useEffect, useMemo, useRef, useState } from 'react';
-import Link from 'next/link';
 import {
   CUSTOM, CUSTOM_PLACEHOLDER, HIER, METRICS, METRIC_REFERENCE, OBJECTS, PATTERNS, PRESETS, SOURCES, TECHDOCS, TECHDOCS_NOTE,
-  codeString, resolveMetric, superMetricSeed, type Pattern, type Preset,
+  codeString, metricCitations, resolveMetric, superMetricMarkdown, superMetricPdf, superMetricSeed, type Pattern, type Preset,
 } from '@/site-logic/calculators/superMetric';
-import { hrefFor } from '../frame/model';
 import { MONO } from '../frame/ui';
-import { Actions, AskIoButton, Columns, CopyButton, Docs, Instrument, Kicker, Note, NumberRow, Panel, Segmented, Stack, ToolScreen } from './kit';
+import { Actions, AskButton, Cites, Columns, CopyButton, Docs, PdfButton, Instrument, Kicker, Note, NumberRow, Panel, Segmented, Stack, ToolScreen } from './kit';
 
 // Tool 05 in the Signal design. Same data and the same generator as /tools/super-metric
 // (site-logic/calculators/superMetric): the formula is the instrument, the builder below composes it.
@@ -117,7 +115,7 @@ function Ladder() {
   );
 }
 
-const SHORT: Record<string, string> = { worst: 'worst', average: 'average', sum: 'total', count: 'above N', pct: '% above N' };
+const SHORT: Record<string, string> = { worst: 'worst', average: 'average', sum: 'total', count: 'above N' };
 const MEASURES: { dim: Pattern['dim']; sub: string }[] = [
   { dim: 'depth', sub: 'the worst one' },
   { dim: 'breadth', sub: 'how widespread' },
@@ -128,7 +126,7 @@ const linkStyle: React.CSSProperties = { fontFamily: MONO, fontSize: '12px', col
 export default function SuperMetric() {
   const [patternId, setPatternId] = useState('worst');
   const [obj, setObj] = useState('VirtualMachine');
-  const [metricSel, setMetricSel] = useState('cpu|readyPct');
+  const [metricSel, setMetricSel] = useState('mem|usage_average');
   const [customKey, setCustomKey] = useState('');
   const [depth, setDepth] = useState(3);
   const [thr, setThr] = useState(1);
@@ -182,7 +180,7 @@ export default function SuperMetric() {
           <div style={{ marginTop: '18px' }}>
             <Actions>
               <CopyButton primary text={code} label="Copy the formula" />
-              <AskIoButton seed={seed} label="Check it with iO" />
+              <AskButton seed={seed} label="Ask about this" />
             </Actions>
           </div>
           <div style={{ marginTop: '18px', paddingTop: '14px', borderTop: '1px solid rgba(var(--line-rgb),.08)', fontFamily: MONO, fontSize: '11.5px', lineHeight: 1.5, color: activePreset ? 'var(--ink3)' : 'var(--dim)' }}>
@@ -254,8 +252,8 @@ export default function SuperMetric() {
                   const on = mm.key === metricSel;
                   return (
                     <button key={mm.key} type="button" role="radio" aria-checked={on} onClick={() => setMetricSel(mm.key)} className={on ? undefined : 'h-tint-border50'} style={tile(on)}>
-                      <span style={{ fontSize: '14px', lineHeight: 1.3, color: on ? 'var(--ink)' : 'var(--ink3)' }}>{mm.label}</span>
-                      <span style={{ fontFamily: MONO, fontSize: '11.5px', color: on ? SYN.metric : 'var(--dim)', overflowWrap: 'anywhere' }}>{mm.key}</span>
+                      <span style={{ fontFamily: MONO, fontSize: '12.5px', lineHeight: 1.3, color: on ? SYN.metric : 'var(--ink3)', overflowWrap: 'anywhere' }}>{mm.key}</span>
+                      <span style={{ fontSize: '11.5px', color: 'var(--dim)', overflowWrap: 'anywhere' }}>named in {mm.files[0]}</span>
                     </button>
                   );
                 })}
@@ -294,9 +292,7 @@ export default function SuperMetric() {
               ) : (
                 <Note style={{ fontSize: '13.5px' }}>
                   This pattern reads every one of the {objDef.plural} in the population, so it carries no where clause. To filter by a threshold, switch to{' '}
-                  <button type="button" onClick={() => setPatternId('count')} className="h-ink" style={{ padding: 0, border: 0, background: 'none', fontFamily: MONO, fontSize: '12.5px', color: 'var(--accent)' }}>count()</button>
-                  {' '}or{' '}
-                  <button type="button" onClick={() => setPatternId('pct')} className="h-ink" style={{ padding: 0, border: 0, background: 'none', fontFamily: MONO, fontSize: '12.5px', color: 'var(--accent)' }}>% above N</button>.
+                  <button type="button" onClick={() => setPatternId('count')} className="h-ink" style={{ padding: 0, border: 0, background: 'none', fontFamily: MONO, fontSize: '12.5px', color: 'var(--accent)' }}>count()</button>.
                 </Note>
               )}
             </Step>
@@ -318,9 +314,12 @@ export default function SuperMetric() {
               <p style={{ margin: '18px 0 0', fontSize: '16px', lineHeight: 1.6, color: 'var(--ink3)', textWrap: 'pretty' }}>{pattern.reads(metricLabel, objDef.plural, thr)}</p>
               <div style={{ marginTop: '20px' }}>
                 <Actions>
-                  <AskIoButton primary seed={seed} label="Check it with iO" />
+                  <AskButton primary seed={seed} label="Ask about this" />
                   <CopyButton text={code} label="Copy the formula" />
+                  <CopyButton text={superMetricMarkdown(code, pattern.name, metricLabel, objDef.plural, metricCitations(metricSel))} label="Copy as Markdown" />
+                  <PdfButton get={() => superMetricPdf(code, pattern.name, metricLabel, objDef.plural, metricCitations(metricSel))} label="Print the result" />
                 </Actions>
+                {metricCitations(metricSel).length > 0 && <div style={{ marginTop: '16px' }}><Cites links={metricCitations(metricSel)} label="Knowledge behind this metric" /></div>}
               </div>
             </Panel>
 
@@ -331,7 +330,6 @@ export default function SuperMetric() {
                   <li key={x.h}><a href={x.h} target="_blank" rel="noopener noreferrer" className="h-ink" style={linkStyle}>{x.t}</a>, by {x.by}, {x.where}</li>
                 ))}
               </ul>
-              <Link href={hrefFor('/tools/cluster-kpi')} className="h-ink" style={{ ...linkStyle, display: 'inline-block', marginTop: '16px' }}>See these signals combined: the Cluster KPI →</Link>
             </Panel>
 
             <Docs links={TECHDOCS} note={TECHDOCS_NOTE} />

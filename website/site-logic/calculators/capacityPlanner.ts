@@ -1,15 +1,20 @@
-// Capacity Planner: the pure maths behind /tools/capacity-planner. Kept apart from the layout
-// (user-interface/tools) and free of React, so the maths can be reused (an MCP tool, a test) without
-// dragging the UI along. A faithful port of the guide's "Capacity Planning worksheet.xlsx": the
-// defaults reproduce the workbook's cached values, so do not change a formula without re-checking
-// it against the spreadsheet.
+// Capacity Planner: the pure maths behind /tools/capacity-planner (R-TOOL-002). It follows Agent E2's planning calculator
+// (agent-e2, harness/capacity_calculator.py; method in sp5-framework/capacity/class-of-service-planning). The module holds
+// no ratio, size or overhead of its own: every default is a row of Agent E2's capacity catalog, read through
+// catalog-numbers.json (scripts/gen-tool-numbers.mjs) or through the rows a caller hands in.
+import catalogNumbers from './catalog-numbers.json';
 
 export const CLASSES = ['Gold', 'Silver', 'Bronze'];
+const KEYS = ['gold', 'silver', 'bronze'] as const;
 
-/** The worksheet itself, offered as a download (served by app/api/download/[slug]). */
-export const WORKSHEET = { slug: 'capacity-planner', href: '/api/download/capacity-planner', name: 'Capacity Planning worksheet', note: 'XLSX' };
+/** A row of the catalog as the tools read it. */
+export type CatalogRow = { value: number; unit?: string; kb?: string };
+export type CatalogRows = Record<string, CatalogRow>;
 
-/** Planned consumption in the worksheet's three-way band: 90 to 110% is the target. */
+/** The knowledge file the planner rests on, linked from the page. */
+export const KNOWLEDGE = { id: 'sp5-framework/capacity/class-of-service-planning', title: 'Class of service planning (Agent E2)' };
+
+/** Planned consumption in the three-way band: 90 to 110% is the target. */
 export function consumptionBand(c: number): 'green' | 'amber' | 'red' {
   if (!Number.isFinite(c)) return 'red'; // NaN/Infinity (e.g. a zero overcommit) is never healthy
   if (c > 1.1) return 'red';
@@ -18,121 +23,135 @@ export function consumptionBand(c: number): 'green' | 'amber' | 'red' {
 }
 
 export type CapacityInput = {
-  // Provider: the ESXi host
-  cores: number; cpuSpeed: number; memoryGB: number; hypCpu: number; sysRes: number; hypMem: number; memTier: number;
-  /** Per class, Gold / Silver / Bronze. */
-  cpuOC: number[]; memOC: number[];
-  // Consumer: VM sizing
-  ramPerVcpu: number; bronzeCpu: number; cpuUtil: number; memUtil: number; goldCpuRes: number; goldMemRes: number;
-  /** VM mix: how many of each class on this host. */
+  // The ESXi host
+  cores: number; cpuSpeed: number; memoryGB: number; hypCpu: number; sysRes: number; hypMem: number;
+  /** Hosts in the cluster and how many of them are kept for HA. */
+  hosts: number; haHosts: number;
+  /** GB of memory per vCPU in a planning VM. */
+  ramPerVcpu: number;
+  // Per class, Gold / Silver / Bronze
+  cpuOC: number[]; memOC: number[]; vcpu: number[]; cpuRes: number[]; memRes: number[]; cpuPeak: number[]; memPeak: number[];
+  /** VM mix: how many of each class. */
   counts: number[];
-  // Cost
-  pubCpu: number; pubRam: number; privateCost: number; hosts: number;
 };
 
-/** The worksheet's default values. */
-export const DEFAULTS: CapacityInput = {
-  cores: 64, cpuSpeed: 2.5, memoryGB: 768, hypCpu: 14, sysRes: 10, hypMem: 64, memTier: 0,
-  cpuOC: [1, 2, 3], memOC: [1, 1.2, 1.4],
-  ramPerVcpu: 4, bronzeCpu: 4, cpuUtil: 0.5, memUtil: 0.85, goldCpuRes: 0.5, goldMemRes: 1,
-  counts: [6, 4, 2],
-  pubCpu: 171, pubRam: 43, privateCost: 165000, hosts: 10,
-};
+function row(rows: CatalogRows, id: string): number {
+  const r = rows[id];
+  if (!r || !Number.isFinite(r.value)) throw new Error(`the catalog has no row ${id}`);
+  return r.value;
+}
+
+/** The defaults of the planner from the catalog's rows `planning-*`. */
+export function planningDefaults(rows: CatalogRows): CapacityInput {
+  const per = (p: string) => KEYS.map((k) => row(rows, `planning-${k}-${p}`));
+  return {
+    cores: 64, cpuSpeed: 2.5, memoryGB: 768, // the example host the rows name ("a 64-core host", "a 768 GB host")
+    hypCpu: row(rows, 'planning-hypervisor-threads'), hypMem: row(rows, 'planning-hypervisor-memory-gb'),
+    sysRes: row(rows, 'planning-system-reservation-ghz'),
+    hosts: 1, haHosts: 0,
+    ramPerVcpu: row(rows, 'planning-gb-per-vcpu'),
+    cpuOC: per('cpu-overcommit'), memOC: per('memory-overcommit'), vcpu: per('vcpu'),
+    cpuRes: per('cpu-reservation'), memRes: per('memory-reservation'),
+    cpuPeak: per('cpu-concurrent-peak'), memPeak: per('memory-concurrent-peak'),
+    counts: [6, 4, 2],
+  };
+}
+
+/** The catalog rows as cut from the export at the pinned commit. */
+export const CATALOG_ROWS: CatalogRows = catalogNumbers.rows;
+export const CATALOG_COMMIT: string = catalogNumbers.commit;
+export const DEFAULTS: CapacityInput = planningDefaults(CATALOG_ROWS);
 
 export type ConsKey = 'allocCpu' | 'allocMem' | 'resCpu' | 'resMem' | 'utilCpu' | 'utilMem';
+const MODEL_KEYS: ConsKey[] = ['allocCpu', 'allocMem', 'resCpu', 'resMem', 'utilCpu', 'utilMem'];
 
-export function computeCapacity({
-  cores, cpuSpeed, memoryGB, hypCpu, sysRes, hypMem, memTier, cpuOC, memOC,
-  ramPerVcpu, bronzeCpu, cpuUtil, memUtil, goldCpuRes, goldMemRes, counts, pubCpu, pubRam, privateCost, hosts,
-}: CapacityInput) {
-  const threads = cores * 2;
-  const usableCpuUtil = threads - hypCpu; // 114
-  const maxCpuRes = cpuSpeed * cores - sysRes; // 150
-  const dram = memoryGB - hypMem; // 704
-  const usableMem = dram + memTier; // 704
-  const bronzeCpuOC = cpuOC[2];
-  const bronzeMemOC = memOC[2];
-  const allocCpu = cpuOC.map((o) => o * usableCpuUtil); // [114,228,342]
-  const allocMem = memOC.map((o) => dram * o + memTier); // [704,844.8,985.6]
-  const cpuMult = cpuOC.map((o) => bronzeCpuOC / o); // [3,1.5,1]
-  const memMult = memOC.map((o) => bronzeMemOC / o); // [1.4,1.167,1]
+/** What one ESXi host offers after the hypervisor takes its share. HA is not taken off here: it is applied to the cluster. */
+function supply(i: CapacityInput) {
+  const threads = i.cores * 2;
+  return { threads, cpuThreads: threads - i.hypCpu, reservableGhz: i.cores * i.cpuSpeed - i.sysRes, dram: i.memoryGB - i.hypMem };
+}
 
-  const configCpu = [bronzeCpu * 4, bronzeCpu * 2, bronzeCpu]; // [16,8,4]
-  const configMem = configCpu.map((c) => c * ramPerVcpu); // [64,32,16]
-  const cpuResPct = [goldCpuRes, goldCpuRes / 2, goldCpuRes / 4]; // [.5,.25,.125]
-  const memResPct = [goldMemRes, goldMemRes / 2, goldMemRes / 4]; // [1,.5,.25]
-  const resCpu = configCpu.map((c, i) => c * cpuResPct[i] * cpuSpeed); // [20,5,1.25]
-  const resMem = configMem.map((c, i) => c * memResPct[i]); // [64,16,4]
-  const utilCpuSz = configCpu.map((c) => c * cpuUtil);
-  const utilMemSz = configMem.map((c) => c * memUtil);
+export function computeCapacity(i: CapacityInput) {
+  const s = supply(i);
+  const mem = i.vcpu.map((v) => v * i.ramPerVcpu);
+  const carrying = i.hosts - i.haHosts;
+  const bOC = i.cpuOC[2];
+  const bMem = i.memOC[2];
 
-  const totalVMs = counts.reduce((a, b) => a + b, 0);
-  const totalVcpu = counts.reduce((a, c, i) => a + c * configCpu[i], 0);
-  const totalVram = counts.reduce((a, c, i) => a + c * configMem[i], 0);
+  // Per class: what one VM asks of each model.
+  const allocCpu = i.cpuOC.map((o) => o * s.cpuThreads); // vCPU the host sells in this class
+  const allocMem = i.memOC.map((o) => s.dram * o);
+  const resCpu = i.vcpu.map((c, k) => c * i.cpuRes[k] * i.cpuSpeed); // GHz reserved per VM
+  const resMem = mem.map((m, k) => m * i.memRes[k]);
+  const utilCpuSz = i.vcpu.map((c, k) => c * i.cpuPeak[k]);
+  const utilMemSz = mem.map((m, k) => m * i.memPeak[k]);
 
-  const sum = (f: (i: number) => number) => counts.reduce((a, _c, i) => a + f(i), 0);
-  // Each model's per-class term and its capacity. `cons` sums the terms exactly as the worksheet
-  // does; `parts` splits the same terms by class for the stacked bars.
-  const term: Record<ConsKey, (i: number) => number> = {
-    allocCpu: (i) => counts[i] * configCpu[i] * cpuMult[i],
-    allocMem: (i) => counts[i] * configMem[i] * memMult[i],
-    resCpu: (i) => counts[i] * resCpu[i],
-    resMem: (i) => counts[i] * resMem[i],
-    utilCpu: (i) => counts[i] * configCpu[i] * cpuUtil,
-    utilMem: (i) => counts[i] * configMem[i] * memUtil,
+  const sum = (f: (k: number) => number) => i.counts.reduce((a, _c, k) => a + f(k), 0);
+  const cap = { allocCpu: bOC * s.cpuThreads * carrying, allocMem: s.dram * bMem * carrying, resCpu: s.reservableGhz * carrying, resMem: s.dram * carrying, utilCpu: s.cpuThreads * carrying, utilMem: s.dram * carrying };
+  // Mixed classes are compared in the allocation model by dividing each class's demand by its overcommit and scaling to Bronze.
+  const term: Record<ConsKey, (k: number) => number> = {
+    allocCpu: (k) => i.counts[k] * i.vcpu[k] * bOC / i.cpuOC[k],
+    allocMem: (k) => i.counts[k] * mem[k] * bMem / i.memOC[k],
+    resCpu: (k) => i.counts[k] * resCpu[k],
+    resMem: (k) => i.counts[k] * resMem[k],
+    utilCpu: (k) => i.counts[k] * utilCpuSz[k],
+    utilMem: (k) => i.counts[k] * utilMemSz[k],
   };
-  const capacity: Record<ConsKey, number> = {
-    allocCpu: usableCpuUtil * bronzeCpuOC,
-    allocMem: dram * bronzeMemOC + memTier,
-    resCpu: maxCpuRes,
-    resMem: usableMem,
-    utilCpu: usableCpuUtil,
-    utilMem: usableMem,
-  };
-  /** The fixed load each model adds on top of the VMs (the utilisation model counts the hypervisor). */
-  const overhead: Record<ConsKey, number> = { allocCpu: 0, allocMem: 0, resCpu: 0, resMem: 0, utilCpu: hypCpu, utilMem: hypMem };
-  const cons: Record<ConsKey, number> = {
-    allocCpu: sum(term.allocCpu) / capacity.allocCpu,
-    allocMem: sum(term.allocMem) / capacity.allocMem,
-    resCpu: sum(term.resCpu) / capacity.resCpu,
-    resMem: sum(term.resMem) / capacity.resMem,
-    utilCpu: (sum(term.utilCpu) + hypCpu) / capacity.utilCpu,
-    utilMem: (sum(term.utilMem) + hypMem) / capacity.utilMem,
-  };
-  const parts = Object.fromEntries(
-    (Object.keys(term) as ConsKey[]).map((k) => [k, { classes: counts.map((_c, i) => term[k](i) / capacity[k]), overhead: overhead[k] / capacity[k] }]),
-  ) as Record<ConsKey, { classes: number[]; overhead: number }>;
+  const cons = Object.fromEntries(MODEL_KEYS.map((m) => [m, sum(term[m]) / cap[m]])) as Record<ConsKey, number>;
+  const parts = Object.fromEntries(MODEL_KEYS.map((m) => [m, { classes: i.counts.map((_c, k) => term[m](k) / cap[m]), overhead: 0 }])) as Record<ConsKey, { classes: number[]; overhead: number }>;
   const binding = Math.max(...Object.values(cons));
   const bindingKey = (Object.entries(cons).find(([, v]) => v === binding) || ['', 0])[0];
 
-  // Cost comparison (5-year)
-  const pubAnnual = counts.reduce((a, c, i) => a + c * (configCpu[i] * pubCpu + configMem[i] * pubRam), 0);
-  const pub5yr = pubAnnual * 5;
-  // Excel ROUNDDOWN(x,-3) truncates toward zero (Math.trunc), not toward -Infinity.
-  const savings = Math.trunc((pub5yr - privateCost) / 1000) * 1000;
+  const totalVMs = i.counts.reduce((a, b) => a + b, 0);
+  const fitMix = binding > 0 ? totalVMs / binding : 0;
 
   return {
-    threads, usableCpuUtil, maxCpuRes, usableMem, allocCpu, allocMem, configCpu, configMem,
-    resCpu, resMem, utilCpuSz, utilMemSz, totalVMs, totalVcpu, totalVram, cons, parts, binding, bindingKey,
-    pubAnnual, pub5yr, savings, fitMix: binding > 0 ? totalVMs / binding : 0,
-    /** Capacity reserved for HA: one host of the cluster. */
-    haFrac: hosts > 0 ? 1 / hosts : NaN,
+    threads: s.threads, usableCpuUtil: s.cpuThreads, maxCpuRes: s.reservableGhz, usableMem: s.dram,
+    allocCpu, allocMem, configCpu: i.vcpu, configMem: mem, resCpu, resMem, utilCpuSz, utilMemSz,
+    totalVMs, totalVcpu: i.counts.reduce((a, c, k) => a + c * i.vcpu[k], 0), totalVram: i.counts.reduce((a, c, k) => a + c * mem[k], 0),
+    cons, parts, binding, bindingKey, fitMix,
+    /** VMs of this mix that fit, rounded down: a VM is whole. */
+    fitWhole: Math.floor(fitMix + 1e-9),
   };
 }
 
 export type CapacityResult = ReturnType<typeof computeCapacity>;
 
+/** How many VMs of one class fit on one host: the six numbers and the one that binds. */
+export function fitPerClass(i: CapacityInput) {
+  const s = supply(i);
+  return CLASSES.map((name, k) => {
+    const mem = i.vcpu[k] * i.ramPerVcpu;
+    const six: Record<ConsKey, number> = {
+      allocCpu: i.cpuOC[k] * s.cpuThreads / i.vcpu[k],
+      allocMem: s.dram * i.memOC[k] / mem,
+      resCpu: s.reservableGhz / (i.vcpu[k] * i.cpuRes[k] * i.cpuSpeed),
+      resMem: s.dram / (mem * i.memRes[k]),
+      utilCpu: s.cpuThreads / (i.vcpu[k] * i.cpuPeak[k]),
+      utilMem: s.dram / (mem * i.memPeak[k]),
+    };
+    const key = MODEL_KEYS.reduce((a, m) => (six[m] < six[a] ? m : a), MODEL_KEYS[0]);
+    return { name, six, key, exact: six[key], fit: Math.floor(six[key] + 1e-9) };
+  });
+}
+
 /** 'allocCpu' -> 'Allocation CPU', 'resMem' -> 'Reservation memory'. */
 export const bindingLabel = (key: string) =>
   key.replace('alloc', 'Allocation ').replace('res', 'Reservation ').replace('util', 'Utilisation ').replace('Cpu', 'CPU').replace('Mem', 'memory');
 
-/** The six planned-consumption numbers, as the worksheet lays them out. */
+/** The six planned-consumption numbers. */
 export const consumptionRows = (m: CapacityResult): { label: string; cpu: number; mem: number }[] => [
   { label: 'Allocation', cpu: m.cons.allocCpu, mem: m.cons.allocMem },
   { label: 'Reservation', cpu: m.cons.resCpu, mem: m.cons.resMem },
   { label: 'Utilisation', cpu: m.cons.utilCpu, mem: m.cons.utilMem },
 ];
 
-/** The question handed to iO. */
+/** The question handed to Ask. */
 export const capacitySeed = (inp: CapacityInput, m: CapacityResult) =>
   `My ESXi host has ${inp.cores} cores at ${inp.cpuSpeed} GHz and ${inp.memoryGB} GB of RAM. A mix of ${inp.counts[0]} Gold, ${inp.counts[1]} Silver and ${inp.counts[2]} Bronze VMs plans ${Math.round(m.cons.allocCpu * 100)}% / ${Math.round(m.cons.allocMem * 100)}% CPU / memory on the allocation model, ${Math.round(m.cons.resCpu * 100)}% / ${Math.round(m.cons.resMem * 100)}% on reservation and ${Math.round(m.cons.utilCpu * 100)}% / ${Math.round(m.cons.utilMem * 100)}% on utilisation${m.bindingKey ? `, so ${bindingLabel(m.bindingKey)} is the binding constraint` : ''}. Is this a good balance between cost and performance, and what should I change?`;
+
+/** The result as Markdown, for "Copy as Markdown" (R-TOOL-009). */
+export function capacityMarkdown(inp: CapacityInput, m: CapacityResult): string {
+  const rows = consumptionRows(m).map((r) => `| ${r.label} | ${(r.cpu * 100).toFixed(1)}% | ${(r.mem * 100).toFixed(1)}% |`).join('\n');
+  return `# Capacity plan\n\nHost: ${inp.cores} cores at ${inp.cpuSpeed} GHz, ${inp.memoryGB} GB. Mix: ${inp.counts[0]} Gold, ${inp.counts[1]} Silver, ${inp.counts[2]} Bronze.\n\n| Model | CPU | Memory |\n|---|---|---|\n${rows}\n\nBinding: ${m.bindingKey ? bindingLabel(m.bindingKey) : 'none'} at ${(m.binding * 100).toFixed(1)}%. About ${m.fitMix.toFixed(2)} VMs of this mix fit before 100% (${m.fitWhole} whole).\n\nNumbers: Agent E2 capacity catalog at commit ${CATALOG_COMMIT.slice(0, 7)}. Source: ${KNOWLEDGE.id}.\n`;
+}

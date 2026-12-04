@@ -1,0 +1,189 @@
+{
+ "id": "proactive",
+ "original": "media/proactive-operations.png",
+ "canvasWidth": 985,
+ "canvasHeight": 428,
+ "note": "Positions are shares of the drawing's width and height, in percent. 'text' elements are the words of the drawing, found by their text and their order (nth). Read from the original: for an SVG original, the bounding boxes of its text rendered in Chromium; for a bitmap original, the bounding box of the dark pixels around each word of the redrawn text.",
+ "elements": [
+  {
+   "kind": "text",
+   "label": "Reactive",
+   "nth": 0,
+   "x": 1.726,
+   "y": 18.458,
+   "w": 6.599,
+   "h": 2.804
+  },
+  {
+   "kind": "text",
+   "label": "Proactive",
+   "nth": 0,
+   "x": 1.421,
+   "y": 67.757,
+   "w": 7.208,
+   "h": 2.804
+  },
+  {
+   "kind": "text",
+   "label": "Manual Process by Operations Team",
+   "nth": 0,
+   "x": 32.69,
+   "y": 5.374,
+   "w": 28.325,
+   "h": 3.738
+  },
+  {
+   "kind": "text",
+   "label": "Complaint",
+   "nth": 0,
+   "x": 13.401,
+   "y": 13.785,
+   "w": 8.122,
+   "h": 3.037
+  },
+  {
+   "kind": "text",
+   "label": "Alert",
+   "nth": 0,
+   "x": 15.127,
+   "y": 25.234,
+   "w": 2.843,
+   "h": 2.57
+  },
+  {
+   "kind": "text",
+   "label": "Configuration",
+   "nth": 0,
+   "x": 27.513,
+   "y": 18.224,
+   "w": 6.904,
+   "h": 4.439
+  },
+  {
+   "kind": "text",
+   "label": "Issue?",
+   "nth": 0,
+   "x": 27.513,
+   "y": 18.925,
+   "w": 6.802,
+   "h": 4.673
+  },
+  {
+   "kind": "text",
+   "label": "Availability",
+   "nth": 0,
+   "x": 42.335,
+   "y": 18.224,
+   "w": 5.888,
+   "h": 4.439
+  },
+  {
+   "kind": "text",
+   "label": "Issue?",
+   "nth": 1,
+   "x": 42.335,
+   "y": 18.925,
+   "w": 5.888,
+   "h": 4.907
+  },
+  {
+   "kind": "text",
+   "label": "Known",
+   "nth": 0,
+   "x": 57.766,
+   "y": 18.224,
+   "w": 3.655,
+   "h": 4.439
+  },
+  {
+   "kind": "text",
+   "label": "Consumption",
+   "nth": 0,
+   "x": 70.558,
+   "y": 18.224,
+   "w": 6.802,
+   "h": 4.439
+  },
+  {
+   "kind": "text",
+   "label": "Issue?",
+   "nth": 2,
+   "x": 70.558,
+   "y": 18.925,
+   "w": 6.802,
+   "h": 4.673
+  },
+  {
+   "kind": "text",
+   "label": "Automated Process",
+   "nth": 0,
+   "x": 32.386,
+   "y": 42.056,
+   "w": 15.33,
+   "h": 3.037
+  },
+  {
+   "kind": "text",
+   "label": "Insight",
+   "nth": 0,
+   "x": 37.462,
+   "y": 57.477,
+   "w": 5.279,
+   "h": 3.505
+  },
+  {
+   "kind": "text",
+   "label": "Modelling",
+   "nth": 0,
+   "x": 36.345,
+   "y": 72.664,
+   "w": 7.513,
+   "h": 3.505
+  },
+  {
+   "kind": "text",
+   "label": "Monthly Performance Baselining",
+   "nth": 0,
+   "x": 27.411,
+   "y": 87.617,
+   "w": 25.279,
+   "h": 3.738
+  },
+  {
+   "kind": "text",
+   "label": "Human",
+   "nth": 0,
+   "x": 76.041,
+   "y": 66.121,
+   "w": 4.365,
+   "h": 5.14
+  },
+  {
+   "kind": "text",
+   "label": "Remediation",
+   "nth": 0,
+   "x": 87.614,
+   "y": 44.159,
+   "w": 9.848,
+   "h": 2.336
+  },
+  {
+   "kind": "text",
+   "label": "vMotion VM",
+   "nth": 0,
+   "x": 88.223,
+   "y": 54.673,
+   "w": 8.223,
+   "h": 4.907
+  },
+  {
+   "kind": "text",
+   "label": "Restart Pod",
+   "nth": 0,
+   "x": 88.325,
+   "y": 58.411,
+   "w": 7.919,
+   "h": 4.907
+  }
+ ]
+}

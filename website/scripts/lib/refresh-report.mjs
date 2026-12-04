@@ -13,6 +13,17 @@ export function pageTexts(state) {
   return out
 }
 
+/** The text of a heading line without its inline HTML tags (a scan, not a pattern: nothing is left half-stripped). */
+function dropTags(s) {
+  let out = '', depth = 0
+  for (const c of s) {
+    if (c === '<') depth++
+    else if (c === '>' && depth > 0) depth--
+    else if (depth === 0) out += c
+  }
+  return out
+}
+
 /** Heading lines of a book's Markdown, as the reader shows them (the text after the hashes, without emphasis marks). */
 export function headingsOf(text) {
   const out = new Set()
@@ -21,7 +32,7 @@ export function headingsOf(text) {
     if (/^\s*(```|~~~)/.test(line)) { fenced = !fenced; continue }
     if (fenced) continue
     const m = /^#{1,6}\s+(.+?)\s*$/.exec(line)
-    if (m) out.add(m[1].replace(/<[^>]+>/g, '').replace(/[*_`~]/g, '').replace(/\s+/g, ' ').trim())
+    if (m) out.add(dropTags(m[1].replace(/\\([|\\])/g, '$1')).replace(/[*_`~]/g, '').replace(/\s+/g, ' ').trim())
   }
   return out
 }

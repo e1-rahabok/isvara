@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="330" viewBox="0 0 960 330" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#555555"/></marker></defs>
+<rect width="960" height="330" fill="#ffffff"/>
+<text x="20" y="26" font-size="16" font-weight="bold" fill="#222" text-anchor="start">Where the rules live</text>
+<rect x="20" y="40" width="14" height="14" rx="3" fill="#e4edfa" stroke="#1f5fae" stroke-width="1.4"/>
+<text x="40" y="52" font-size="11.5" font-weight="normal" fill="#333" text-anchor="start">Holds every rule</text>
+<rect x="162.8" y="40" width="14" height="14" rx="3" fill="#f2f2f2" stroke="#666666" stroke-width="1.4"/>
+<text x="182.8" y="52" font-size="11.5" font-weight="normal" fill="#333" text-anchor="start">Holds pointers only</text>
+<rect x="324.5" y="40" width="14" height="14" rx="3" fill="#ffffff" stroke="#888888" stroke-width="1.4"/>
+<text x="344.5" y="52" font-size="11.5" font-weight="normal" fill="#333" text-anchor="start">A new session</text>
+<rect x="20" y="90" width="420" height="96" rx="6" fill="#e4edfa" stroke="#1f5fae" stroke-width="1.4"/>
+<text x="30" y="109" font-size="13" font-weight="bold" fill="#0d2a4d" text-anchor="start">Repository files</text>
+<text x="30" y="128" font-size="11.5" font-weight="normal" fill="#0d2a4d" text-anchor="start">The rules file and the project rules file</text>
+<text x="30" y="143" font-size="11.5" font-weight="normal" fill="#0d2a4d" text-anchor="start">The specification: brief, requirements, design</text>
+<text x="30" y="158" font-size="11.5" font-weight="normal" fill="#0d2a4d" text-anchor="start">Reviewed, versioned, checked by scripts</text>
+<rect x="520" y="90" width="420" height="96" rx="6" fill="#f2f2f2" stroke="#666666" stroke-width="1.4"/>
+<text x="530" y="109" font-size="13" font-weight="bold" fill="#222222" text-anchor="start">Platform memory and project instructions</text>
+<text x="530" y="128" font-size="11.5" font-weight="normal" fill="#222222" text-anchor="start">Where the rules are</text>
+<text x="530" y="143" font-size="11.5" font-weight="normal" fill="#222222" text-anchor="start">The person's standing permissions, in their words</text>
+<text x="530" y="158" font-size="11.5" font-weight="normal" fill="#222222" text-anchor="start">Where things are stored in the platform</text>
+<path d="M 520 138 L 440 138" fill="none" stroke="#555555" stroke-width="1.5" marker-end="url(#ah)"/>
+<rect x="449" y="120" width="63" height="15" fill="#ffffff" opacity="0.92"/>
+<text x="480" y="131" font-size="10.5" font-weight="normal" fill="#555555" text-anchor="middle">points to</text>
+<rect x="20" y="230" width="420" height="64" rx="6" fill="#ffffff" stroke="#888888" stroke-width="1.4"/>
+<text x="30" y="249" font-size="13" font-weight="bold" fill="#333333" text-anchor="start">A new session</text>
+<text x="30" y="268" font-size="11.5" font-weight="normal" fill="#333333" text-anchor="start">Reads the rules file first,</text>
+<text x="30" y="283" font-size="11.5" font-weight="normal" fill="#333333" text-anchor="start">then the specification</text>
+<path d="M 230 186 L 230 230" fill="none" stroke="#555555" stroke-width="1.5" marker-end="url(#ah)"/>
+<rect x="196" y="202" width="69" height="15" fill="#ffffff" opacity="0.92"/>
+<text x="230" y="213" font-size="10.5" font-weight="normal" fill="#555555" text-anchor="middle">read first</text>
+<text x="520" y="250" font-size="11.5" font-weight="normal" fill="#555" text-anchor="start">If memory and a file differ, the file wins. A rule the platform offers to</text>
+<text x="520" y="266" font-size="11.5" font-weight="normal" fill="#555" text-anchor="start">remember goes into the file, and memory keeps a pointer.</text>
+</svg>
