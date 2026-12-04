@@ -539,6 +539,7 @@ Milestone: M4.
 - And the panel "The Book, in its own order" lists the chapters of each Part with their numbers, and each chapter's sections under it, one level in; no section stands beside a chapter
 - And the title of a page, its trail, the previous and next links and the search results show the same numbers
 - And a heading that sits more than one level below its parent in the Markdown counts as one level below it, so "Do you need this whitepaper?", which sits two levels below Introduction in the Executive Summary, is its section 1.1
+- And no address changes: an address holds the names of the Book and the page (`/read/part-3/cpu`), never a number, so no redirect is needed (R-CONTENT-015)
 - And the build fails when a number shown differs from the number the heading depth gives
 
 Test scenarios:
