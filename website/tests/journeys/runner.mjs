@@ -1,6 +1,7 @@
 // The journey runner (R-JOURNEY-010): walks each journey on a site at each width and fails it on
 //   - a page that answers 4xx or 5xx on the site's own address,
 //   - an error in the browser console (or an uncaught error of the page),
+//   - a violation of the script policy (R-PROTECT-009, T-PROTECT-009b), enforced or report-only: the browser's securitypolicyviolation event
 //   - a step whose link goes nowhere (no address, or an address that answers 4xx or 5xx).
 // A failing journey keeps its Playwright trace and a screenshot in outDir; a passing one keeps none.
 //
@@ -31,13 +32,18 @@ export async function runJourneys({ base, journeys, widths = WIDTHS, outDir, bro
     for (const width of widths) {
       const context = await browser.newContext({ viewport: { width, height: width > 500 ? 900 : 800 } })
       await context.tracing.start({ screenshots: true, snapshots: true })
+      // Each violation of the page's policy, reported or enforced, is logged by the page under a marker and fails the journey.
+      await context.addInitScript(() => {
+        document.addEventListener('securitypolicyviolation', (e) => console.log(`__csp__ ${e.effectiveDirective} ${String(e.blockedURI).split('?')[0]}`))
+      })
       const page = await context.newPage()
       const state = { step: '(start)', problems: [] }
       page.on('response', (r) => {
         if (new URL(r.url()).origin === own && r.status() >= 400) state.problems.push({ kind: 'status', page: r.url(), text: `${r.status()} on ${new URL(r.url()).pathname}`, step: state.step })
       })
       page.on('console', (m) => {
-        if (m.type() === 'error') state.problems.push({ kind: 'console', page: page.url(), text: `console error: ${m.text().slice(0, 200)}`, step: state.step })
+        if (m.text().startsWith('__csp__ ')) state.problems.push({ kind: 'csp', page: page.url(), text: `script policy violation: ${m.text().slice(8, 200)}`, step: state.step })
+        else if (m.type() === 'error') state.problems.push({ kind: 'console', page: page.url(), text: `console error: ${m.text().slice(0, 200)}`, step: state.step })
       })
       page.on('pageerror', (e) => state.problems.push({ kind: 'console', page: page.url(), text: `page error: ${String(e.message).slice(0, 200)}`, step: state.step }))
       const j = {

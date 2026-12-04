@@ -58,7 +58,7 @@ export function limitMessage(r, now = Date.now()) {
 }
 
 /**
- * The bot check of a first question: the hidden field must be empty and the platform's check (Vercel BotID, DEPENDENCY-4)
+ * The bot check of a question, the first or any later one: the hidden field must be empty and the platform's check (Vercel BotID, DEPENDENCY-4)
  * must call the request a person's. `verify()` answers true for a person; the route hands in BotID's server check.
  */
 export async function checkBot({ hidden }, verify) {
@@ -76,11 +76,12 @@ export function addressOf(req) {
 }
 
 /**
- * The route's use of the checks above: a Response to send back, or null when the question may go on. A first
- * question passes the bot check (`deps.verify`, Vercel BotID in the route); the filter and the limits always run.
+ * The route's use of the checks above: a Response to send back, or null when the question may go on. Every turn
+ * passes the bot check (`deps.verify`, Vercel BotID in the route), whatever history the body holds, a forged assistant
+ * message included (R-PROTECT-002); the filter and the limits run on every turn too.
  */
 export async function guardQuestion(req, q, deps = {}) {
-  if (q.first && deps.verify) {
+  if (deps.verify) {
     const r = await checkBot({ hidden: q.hidden }, deps.verify);
     if (!r.ok) return Response.json({ error: 'The check that you are not a bot did not pass. Reload the page and ask again.' }, { status: 403 });
   }

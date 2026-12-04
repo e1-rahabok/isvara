@@ -12,12 +12,12 @@ export default function NotFound() {
         This page isn’t in the guide.
       </h1>
       <p style={{ margin: '22px 0 0', maxWidth: '560px', fontSize: 'clamp(16px,1.4vw,18px)', lineHeight: 1.6, color: 'var(--mute)', textWrap: 'pretty' }}>
-        The link may be old, or the chapter may have moved when the books were refreshed. Start from the map, or ask iO for what you were after.
+        The link may be old, or the chapter may have moved when the books were refreshed. Start from the map, or ask for what you were after.
       </p>
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px', marginTop: '32px' }}>
         <Link href="/" className="h-fill" style={{ ...btn, background: 'var(--accent-fill)', color: '#0e1014', fontWeight: 600 }}>Back to Isvara</Link>
         <Link href="/map" className="h-accent" style={{ ...btn, border: '1px solid rgba(var(--line-rgb),.2)' }}>Open the guide map</Link>
-        <Link href="/ask" className="h-accent" style={{ ...btn, border: '1px solid rgba(var(--line-rgb),.2)' }}>Ask iO</Link>
+        <Link href="/ask" className="h-accent" style={{ ...btn, border: '1px solid rgba(var(--line-rgb),.2)' }}>Ask</Link>
       </div>
     </main>
   );
