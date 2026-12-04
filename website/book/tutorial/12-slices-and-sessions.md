@@ -2,7 +2,7 @@
 
 ## Slices
 
-Build in thin slices. A slice goes end to end through every part it touches but covers only a narrow case, such as one VM and one column. After each slice the whole system still works and every check passes.
+Build in thin slices. A slice goes through every part it touches but covers only a narrow case, such as one VM and one column. After each slice the whole system still works and every check passes.
 
 ![A thin slice against one part at a time](../images/tutorial-slices.svg)
 
@@ -54,18 +54,30 @@ Finishing one repository before starting the next sounds tidy, but it pushes eve
 
 ## Sessions
 
-Give each slice one long session. Each session follows the same shape:
+Each slice runs in three sessions, one for each role of [chapter 13](13-working-with-the-agent.md). Each session follows the same shape.
 
-1. The agent reads the map, the contracts, the roadmap, the requirements and the working rules of each repository the slice touches.
-2. It names the milestone and the requirements it is working on. If the request belongs to none, it says so before starting.
-3. It lists anything the requirements leave open, and you answer. Questions that can wait go into the open questions file.
-4. It builds, runs every check with the changed branches in place, and runs each repository's own tests.
-5. When the specification leaves open something only you can supply, it writes a question that asks for that input, with the assumption it works on meanwhile, and stops that line of work.
-6. At the end it marks the finished requirements in the roadmap with their pull request, and writes corrections back into the brief, the requirements and the design.
-7. It adds the lessons of the session to the case log and to the chapter of the method each belongs to.
-8. When work remains, it writes a prompt you can paste into the next session: the files to read, the scope already settled, the tasks, and how to report.
+**The architect, before the build:**
 
-Before it asks you to review a milestone, the agent checks that every other item of the milestone is done. An open item can still change what you review.
+1. Reads the map, the contracts, the roadmap, the requirements and the working rules of each repository the slice touches.
+2. Names the milestone and the requirements the slice serves. If the request belongs to none, says so before starting.
+3. Lists anything the requirements leave open. You answer the questions that block the slice; the others go into the open questions file.
+4. When the specification leaves open something only you can supply, writes a question that asks for that input, with the assumption it works on meanwhile, and stops that line of work.
+5. Changes the specification, merges that change, and writes the two hand-offs.
+
+**The implementer:**
+
+6. Starts from its hand-off, builds on a branch, runs every check with the changed branches in place, and runs each repository's own tests.
+7. Lists each test scenario with its result and proof in the pull request, and asks for QA.
+
+**QA** runs every scenario itself and reports. After QA passes, the implementer merges.
+
+**The architect, after the merge:**
+
+8. Marks the finished requirements in the roadmap with their pull request, links QA's report, and writes corrections back into the brief, the requirements and the design.
+9. Adds the lessons of the slice to the project's own log, and to the rules file when a lesson is a rule.
+10. When work remains, writes a prompt you can paste into the next session: the files to read, the scope already settled, the tasks, and how to report.
+
+Before the architect asks you to review a milestone, it checks that every other item of the milestone is done. An open item can still change what you review.
 
 ## Order of work
 
@@ -113,7 +125,7 @@ The roadmap is also the ledger: each pull request that merges is named in it, by
 - **A pull request names its line.** Its description holds one line, `Roadmap: M3, <the start of a work line>`, where M3 is the third milestone, or `Roadmap: none, <a reason>`. A check fails the pull request when the line is missing or names a line that does not exist, so a build cannot start before its line is written.
 - **A daily check reads the merges.** Every pull request merged more than 24 hours ago is named in the roadmap or carries `Roadmap: none` with its reason.
 - **A tick needs proof.** A line is ticked only with a link to QA's report, or with the words that it changes the specification alone.
-- **Why:** the rule "the architect updates the roadmap after each merge" has no trigger when each step runs in its own thread, so it fails. A rule the agent must remember is a check waiting to be written.
+- **Why:** the rule "the architect updates the roadmap after each merge" has no trigger when each step runs in its own session, so it fails. Write such a rule as a check.
 
 ## Tests still to write
 
@@ -125,7 +137,7 @@ At the start of each milestone, and before a repository or a site is made public
 
 - **The areas:** source control, supply chain, secrets, web security, AI features, applications on premises, data protection, reliability, cost, performance, release process and documentation.
 - **The output:** each gap, with its severity, written into the list, and the requirement or roadmap line that covers it. A gap that costs money or opens access goes to you in the same session, with its context, options and a recommendation.
-- **Why:** every earlier check answered a request. Nobody owned the question of what a professional team already has.
+- **Why:** every earlier check answered a request. Nobody owned the question of what a professional team has that you do not.
 - **A new area:** when a gap shows that the list lacks an area, add the area.
 - **Prompt:** "Read the best-practice list against our repositories and write each gap with its severity. What did we not think of?"
 

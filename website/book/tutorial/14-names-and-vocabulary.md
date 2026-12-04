@@ -8,7 +8,7 @@ You already know this from naming conventions. A VM called `sg1-prd-sql-03` tell
 
 ## One word per concept
 
-Two words for one thing, or one word for two things, both make the agent guess. If "stage 1" and "release 1.0" name the same scope, and "stage" also names a step in a pipeline, three meanings share two words. Fix it:
+Two words for one thing, or one word for two things, both make the agent guess. If "phase 1" and "first release" name the same scope, and "phase" also names a step in a pipeline, three meanings share two words. Fix it:
 
 - Pick one word for the scope and use it everywhere.
 - Let the other meaning keep its word, because it is a different concept.
@@ -30,7 +30,7 @@ Make an ID say what it names. A bare letter that nobody can decode, sitting next
 | Requirement | A requirement; letters name the repository | R-repository-n |
 | Test scenario | A test of one requirement | T-repository-n and a letter |
 
-Put the owner in the ID. Question 120 of the parent repository and question 120 of a child repository read differently when each carries its repository's letters.
+Put the owner in the ID. Question 12 of the parent repository and question 12 of a child repository read differently when each carries its repository's letters.
 
 Retiring an ID is a rename in which one old name can become two new ones. A search and replace cannot make that choice. Each file that cites the old ID needs its own look. Keep a glossary row for the old prefix that points to its new home.
 
@@ -43,7 +43,7 @@ When scope changes, renumber once, after the scope has settled.
 ## Folder and file names
 
 - **No version, milestone or status words.** `prototype`, `v5`, `new`, `old` and `final` all stop being true. Git keeps the history.
-- **No bare IDs in a name.** A reader takes `story_m5.py` for the fifth milestone when M-5 is the ID of a demo story.
+- **No bare IDs in a name.** A reader takes `demo_m5.py` for the fifth milestone when M-5 is the ID of a demo scenario.
 - **Group by what one task needs.** If files are grouped by phase, with specifications in one folder and code in another, one workspace of the app spreads over six folders and every session must collect it. Group by workspace, so one folder holds the whole context of a task.
 - **Use full words.** `executive` reads better than `exec`.
 
@@ -52,10 +52,6 @@ When scope changes, renumber once, after the scope has settled.
 When a name or number stops being true, rename it in every file. Never add a note that explains the exception, because each note is one more thing every session must read. Renaming across many files is safe only with checks: scripts that fail on a broken link or a requirement that cites an ID that does not exist ([chapter 11](11-checks.md)).
 
 A further check: show a fresh session only the folder tree and ask what each folder holds. Every wrong guess is a name to fix.
-
-## Names that belong to people
-
-Some names carry identity, and only you can choose them. A name says who a project belongs to and for whom. The agent proposes names that are short, guessable and free of overlap, and you decide whether a name says the right thing about who made the work.
 
 ## Exercise
 

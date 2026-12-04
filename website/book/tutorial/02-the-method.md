@@ -40,14 +40,14 @@ A correction follows the same order. A fact you correct goes into the specificat
 <details>
 <summary>Text of the diagram, for readers that cannot see it</summary>
 
-Colour key: green = Given by the person; blue = Decided by the architect; white = The file it goes in.
+Colour key: green = Given by the person; blue = Decided by the architect; purple = Person and architect together; white = The file it goes in.
 
 Boxes, nested as drawn:
 - **An outcome** (Given by the person): the product must bring about
 - **A limit from outside** (Given by the person): budget, platform, policy, law
-- **A behaviour**: a user can see and check
+- **A behaviour** (Person and architect together): a user can see and check
 - **How the parts do it** (Decided by the architect): and why this way, against the other options
-- **How it is proven**: levels, data, where it runs
+- **How it is proven** (Person and architect together): levels, data, where it runs
 - **Brief** (The file it goes in): Goals and scope, principles, constraints, assumptions, risks, dependencies
 - **Requirements** (The file it goes in): Why, source, given, when, then, tests
 - **Design** (The file it goes in): Structure, contracts, choices and reasons
@@ -91,4 +91,4 @@ Building a piece of work always teaches something: an assumption that was wrong,
 - When a fact appears in more than one place, one copy is the master. The others are generated from it or checked against it.
 - Every place where two parts depend on each other gets a script that fails when they stop agreeing.
 - You give input. The agent decides and writes each decision with its reason where it takes effect.
-- Work is built in thin slices, each going end to end, starting with the slice that has the most unknowns.
+- Work is built in thin slices, each going through every part it touches, starting with the slice that has the most unknowns.

@@ -16,7 +16,7 @@ Boxes, nested as drawn:
 - **Dashboard** (A part): Reads the columns, applies the limits
 - **Limits sheet** (A part): Owns each limit's name and value
 - **Contract of seam 1** (A contract at a seam): Owner: the export script Consumer: the dashboard Shape: the column list in the design Check: the two column lists are equal Status: running
-- **Contract of seam 2** (A contract at a seam): Owner: the limits sheet Consumers: the dashboard and the alert rules Shape: names and values in the sheet Check: each copy equals the sheet Status: planned for the next slice
+- **Contract of seam 2** (A contract at a seam): Owner: the limits sheet Consumers: the dashboard, later the alert mail Shape: names and values in the sheet Check: each copy equals the sheet Status: planned for the next slice
 
 Arrows (from, to, label):
 - Export script --> Dashboard: seam 1: the CSV
@@ -39,7 +39,7 @@ List every seam as a contract with these fields:
 | Check | The script that proves both sides agree |
 | Status | Running, planned (with its milestone), or none (with the reason) |
 
-In the inventory export the first seam is the CSV: the script owns the column list and the dashboard reads it. The second is the limits sheet: it owns the name and value of each limit, and both the dashboard and the alert rules read it.
+In the inventory export the first seam is the CSV: the script owns the column list and the dashboard reads it. The second is the limits sheet: it owns the name and value of each limit, and the dashboard reads it. The alert mail, planned for later, will read it too.
 
 Two kinds of seam are easy to miss:
 
@@ -52,9 +52,9 @@ When a fact exists in more than one place, decide which copy is the master. The 
 
 Once a master is chosen, check it first when two copies disagree. A new design document lists "configuration" where the limits sheet says "value". The agent proposes changing the sheet to match. The sheet is the master, so the newer document is the copy that drifted.
 
-## The parent repository's territory
+## Seams across repositories
 
-When several repositories make one product, one parent repository specifies the seams and nothing inside the parts. It says that two sides are equal and names the check that compares them. It does not restate a formula, which belongs to the part that owns the knowledge, and it does not hold the code that applies the formula, which belongs to the part that runs it.
+Skip this section until your product spans several repositories. Then one repository, the parent, specifies the seams and nothing inside the parts. It says that two sides are equal and names the check that compares them. It does not restate a formula, which belongs to the part that owns the knowledge, and it does not hold the code that applies the formula, which belongs to the part that runs it.
 
 ## Changing a seam safely
 
@@ -68,9 +68,9 @@ The checks pass after every step, so a change in one repository never breaks ano
 
 Two traps:
 
-- **A field that no consumer fills is a promise nobody tests.** If the contract lists a `production` flag and no caller sends it, every cluster is judged the same way. When a contract lists a field, check that some consumer sends it.
+- **A field that no consumer fills is a promise nobody tests.** If the contract lists an `include_powered_off` flag and no consumer ever sends it, the script always uses its default. When a contract lists a field, check that some consumer sends it.
 - **A document's layout is a contract once a tool reads it.** If a check finds IDs by reading the rows of a table, changing the table breaks the check. Use the same three steps.
 
 ## Exercise
 
-Draw your system's parts as boxes, and a line wherever two parts depend on each other. Name the owner of each line. A line without an owner is a decision you have not made yet.
+Draw your system's parts as boxes, and a line wherever two parts depend on each other. Name the owner of each line. Where you cannot name one, decide who owns it before the build.

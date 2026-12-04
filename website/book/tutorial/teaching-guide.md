@@ -51,9 +51,9 @@ For a series of video calls, one call per session above:
 - An agent describes your system and gets four things wrong. Is that a failure of the agent or of the documentation?
 - An expert says where a shared fact belongs, and the agent designs the master copy and its check. Where is the line between the expert's input and the architect's decision?
 - One paragraph of a decision log holds an outcome, a limit, a behaviour, a design choice and a way of proving it. Sort them into the files of [chapter 2](02-the-method.md). What happens to each kind when it stays in a log?
-- A question asks you to choose one of three designs for a security guard. Which input did the choice need, and who should have made it?
-- Two products answer questions about the same books with opposite designs. Which constraint could decide each one?
-- A new check finds eleven known gaps on its first run. Do you fail every build until they are fixed, or record them as known? What can go wrong with each?
+- A question asks you to choose one of three designs for how to protect a page. Which input did the choice need, and who should have made it?
+- Two teams solve the same problem with opposite designs. Which constraint could decide each one?
+- A new check finds a long list of known gaps on its first run. Do you fail every build until they are fixed, or record them as known? What can go wrong with each?
 - A README states a wrong fact and the agent fixes that sentence. What did the fix leave wrong, and what would the architect's step have found first?
 - An oracle reads the system under test with its own calls and shares no code with it. What would a shared reader hide? Name an oracle for a product of your own.
 - An agent turns your suggestion into a decision within an hour. What in the working rules, and in the way answers are recorded, lets that happen?

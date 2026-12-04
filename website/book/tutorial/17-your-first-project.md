@@ -7,11 +7,11 @@ You have read the method. Now run it once on your own work. Plan a week of eveni
 <details>
 <summary>Text of the diagram, for readers that cannot see it</summary>
 
-Colour key: green = You lead; blue = Architect leads; grey = Implementer and QA.
+Colour key: green = You lead; blue = Architect leads; purple = Together; grey = Implementer and QA.
 
 Boxes, nested as drawn:
 - **Day 1** (You lead): Set up the agent Map and brief
-- **Day 2**: Interview Conditions
+- **Day 2** (Together): Interview Conditions
 - **Day 3** (Architect leads): Three requirements, one worked in full
 - **Day 4** (Architect leads): Design, test plan, first check
 - **Day 5** (Architect leads): Roadmap, merge, hand-offs
@@ -86,7 +86,7 @@ The rest of this chapter uses the first row: an inventory script and the dashboa
 
 The empty template is in [templates/REQUIREMENTS.md](templates/REQUIREMENTS.md). Here is the first requirement of the invented project, filled in:
 
-> ### Memory is exported in GB
+> ### REQ-1 Memory is exported in GB
 >
 > Why: the dashboard's capacity chart sums memory in GB, and a figure in MB would show a total 1,024 times too large to the on-call team.
 >
@@ -98,11 +98,11 @@ The empty template is in [templates/REQUIREMENTS.md](templates/REQUIREMENTS.md).
 > - And the column holds a number with no unit text
 >
 > Test scenarios:
-> - First test (anywhere, automated by a test against a fake vCenter): the fake holds one VM of 8,192 MB; the script's CSV has `memory_gb` 8.
-> - Second test (anywhere, automated by a page test): the dashboard loads that CSV; its total memory reads 8 GB. The test fails when the script writes MB, because the dashboard then reads 8,192 GB. This is the scenario that fails if the Why is not met.
+> - TEST-1a (anywhere, automated by a test against a fake vCenter): the fake holds one VM of 8,192 MB; the script's CSV has `memory_gb` 8.
+> - TEST-1b (anywhere, automated by a page test): the dashboard loads that CSV; its total memory reads 8 GB. The test fails when the script writes MB, because the dashboard then reads 8,192 GB. This is the scenario that fails if the Why is not met.
 
 - Read the pair against the questions of [chapter 7](07-requirements-and-acceptance.md): does the reason say what goes wrong for a user, and does one scenario fail when the reason is unmet? A test that compares the CSV with the script's own description only proves that the two agree with each other.
-- Add every new ID to GLOSSARY.md with its meaning.
+- Number each requirement and each test scenario (REQ-1, TEST-1a) and add every ID to GLOSSARY.md with its meaning ([chapter 14](14-names-and-vocabulary.md)).
 
 ## Day 4: design, test plan and check
 
@@ -113,9 +113,9 @@ The empty template is in [templates/REQUIREMENTS.md](templates/REQUIREMENTS.md).
 
 ## Day 5: roadmap, specification merge and hand-offs
 
-- Prompt: "Write ROADMAP.md with a first milestone: one vCenter, three columns, end to end, with a line for each of the three requirements. Mark the first milestone in progress."
+- Prompt: "Write ROADMAP.md with a first milestone: one vCenter and three columns, from the script to the dashboard, with a line for each of the three requirements. Mark the first milestone in progress."
 - Open a pull request that holds only the specification: brief, requirements, design, test plan and roadmap. Its description holds the line `Roadmap: M1, <the start of its line>`, where M1 is the first milestone. Ask the agent to merge it.
-- Prompt: "The specification is merged. Write the hand-off for the implementer and the hand-off for QA, as chapter 13 shows: requirement IDs, test scenario IDs, the specification commit, the checks to pass, and how to report."
+- Prompt: "The specification is merged. Write the hand-off for the implementer and the hand-off for QA, as chapter 13 shows: requirement IDs such as REQ-1, test scenario IDs such as TEST-1a, the specification commit, the checks to pass, and how to report."
 - Open two new sessions and paste one hand-off into each. You talk to neither again; they report to the architect.
 
 ## Day 6: build, QA, merge and report
@@ -128,7 +128,7 @@ The empty template is in [templates/REQUIREMENTS.md](templates/REQUIREMENTS.md).
 
 ## Day 7: a correction through the specification
 
-- Tell the architect something you know from the field and the specification does not: "A template is not a VM and must never appear in the CSV."
+- Tell the architect something you know from the field and the specification does not: "A VM whose name starts with zz- is retired and must never appear in the CSV."
 - The architect asks itself why the specification missed it, adds the requirement with its reason and its source, merges the change, and writes new hand-offs. The implementer then searches the files for the fact the requirement states and ignores your words.
 - Prompt if it jumps to the code: "Stay in the method. Why did the specification miss this, and what does it say now?"
 - Write the lessons of the week in a short case log, as [chapter 16](16-case-study.md) does.
@@ -212,12 +212,7 @@ Each repository below was built with this method. Open the file for the step you
 
 ## Signs that it slips
 
-- The agent builds before the questions are answered. Ask it: "Is the interview done?"
-- A file and the code disagree, and nobody noticed. Add a check.
-- Your answers stay in the chat. Move them into the files.
-- The plan grows past what you meant. Ask what each item is for ([chapter 13](13-working-with-the-agent.md)).
-- The agent asks you to choose between designs. Ask it for the reasons and the choice instead, and give it the input it is missing.
-- Nobody tested the build but the session that wrote it. Start QA from the hand-off.
+The signs and the questions that bring the method back are in [chapter 18](18-signs-of-failure.md). Read it before the second week.
 
 ## Exercise
 

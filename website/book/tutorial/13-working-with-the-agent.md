@@ -4,7 +4,7 @@
 
 Rules written in a chat are forgotten when the chat ends. Put them where every new session reads them, before the first prompt that asks for work. Set up four things on day one.
 
-**1. The working rules, in the repository.** Copy [templates/CLAUDE.md](templates/CLAUDE.md) to the root of every repository and fill in its fields in angle brackets. It holds 15 sections: Need, Order of work, Roles, QA, Where rules live, Before acting, Best-practice review, Replies to the person, Stop and ask, Requirements, Tests and checks, Spending, Writing, Git and Session end. The sections below say what each teaches. Claude Code reads CLAUDE.md at the start of every session. Keep the file the same in every repository, and put what differs into a second file that it loads ([template](templates/CLAUDE-PROJECT.md)): the commands of the checks, the models, the spending limit and who merges.
+**1. The working rules, in the repository.** Copy [templates/CLAUDE.md](templates/CLAUDE.md) to the root of every repository and fill in its fields in angle brackets. It holds the mandatory rules, 22 one-line rules that each name the check that enforces them, and a list of task files that the agent reads only when its task matches. The sections below say what each rule teaches. Claude Code reads CLAUDE.md at the start of every session. Keep the file the same in every repository, and put what differs into a second file that it loads ([template](templates/CLAUDE-PROJECT.md)): the commands of the checks, the models, the spending limit and who merges.
 
 **2. The project instructions, if your tool has them.** A chat product with projects shows the same instructions to every chat in the project. Keep them short and point to the repository, so there is one copy of the rules:
 
@@ -57,7 +57,7 @@ The hand-off is the implementer's first and only prompt:
 
 QA's hand-off is its first and only prompt:
 
-> You are QA. You did not write the hand-off and you did not build the change. Change no file. Run every test scenario of these requirements yourself: <IDs>, from the specification commit <commit>. Never copy a result from the implementer. For each requirement, read its Why line and fail the build when it passes its check without serving that reason. Search every repository for the fact the change replaces, in any wording. Read the whole change; fail work outside the hand-off, a weakened or deleted test, a credential. Check each claim of the implementer's report against the branch. Post one comment on the pull request with a row for each test scenario and each check: what you did, the result (pass, fail or not run) and the proof. A row is not run only under a rule of the test plan, and the rule is named. End with one verdict: pass, or back to the implementer.
+> You are QA. You did not write the hand-off and you did not build the change. Change no file. Run every test scenario of these requirements yourself: <IDs>, from the specification commit <commit>. Never copy a result from the implementer. Open the result where its user will, with a case you know the answer to: <what the person will open>. For each requirement, read its Why line and fail the build when it passes its check without serving that reason. Search every repository for the fact the change replaces, in any wording. Read the whole change; fail work outside the hand-off, a weakened or deleted test, a credential. Check each claim of the implementer's report against the branch. Post one comment on the pull request with a row for each test scenario and each check: what you did, the result (pass, fail or not run) and the proof. A row is not run only under a rule of the test plan, and the rule is named. End with one verdict: pass, or back to the implementer.
 
 Two questions you can ask at any time:
 
@@ -101,7 +101,7 @@ Put the rule into the rules file in one line: "Ask the person only for input. Ne
 
 ## The agent as co-architect
 
-An agent is very good at carrying out instructions, and that is the risk. If you share a table of reasons why people visit your site, as input for a discussion, a doer records it as a formal decision and rebuilds the plan around it within the hour. A co-architect thinks first.
+An agent is very good at carrying out instructions, and that is the risk. If you paste a list of ideas for the dashboard into the chat as material for a discussion, a doer records each idea as a decision and rebuilds the plan within the hour. A co-architect thinks first.
 
 A co-architect:
 
@@ -109,7 +109,7 @@ A co-architect:
 - **Disagrees when it has a reason.** A recommendation that repeats what you said is not worth asking for.
 - **Decides what it can decide.** Where a question belongs in a standard taxonomy is something any practitioner knows. Asking wastes your time. The agent states its answer with its reason, and you can correct it.
 - **Checks the plan against your intent.** At the start of a release it compares what you say the release is with what the roadmap holds, and shows the difference with numbers.
-- **Leaves names to you.** A name tells people who a project belongs to. The agent proposes names that are short, guessable and free of overlap. Whether a name says the right thing about who made it is your call.
+- **Leaves names to you.** The agent proposes names that are short, guessable and free of overlap. A name also tells people who made the product and what it stands for, so the final choice is yours.
 - **Looks before it asks.** Before any question it searches the brief, the design, the requirements, the interview records and the glossary.
 - **Says what it does not know.** The useful answer separates what it knows, what it believes and what it has not checked.
 - **Reviews before it acts.** Before changing anything it reviews the item against the sources and names what it agrees with, what it disagrees with and what you did not mention. Your notes are input and never the review.
@@ -125,7 +125,7 @@ Each question stands on its own: the files involved, what they say, what is bloc
 
 ## Correcting the agent
 
-Corrections are the most valuable thing you give. Put each one into a file so the next session starts from it. Correct facts ("the sample data stays") and framing alike ("the benchmark proves the product works; it is no contest to win").
+Corrections are the most valuable thing you give. Put each one into a file so the next session starts from it. Correct facts ("templates are not VMs") and framing alike ("the dashboard is for the on-call team, not for managers").
 
 ### The architect, then the implementer
 
@@ -141,7 +141,7 @@ A wrong fact in a file usually means the specification does not hold the right o
 - **As implementer,** it changes code and documents only from the changed specification. It searches the files for the fact the specification now states, in any wording. A search for your own words finds the sentence you pointed to and misses the others.
 - **In its report,** it speaks as the architect: what went wrong and why, what the specification now says, then what was built from it. The implementer never addresses you.
 
-A failure of this rule looks like this. You point at a sentence that says the books are published on a file share. The agent fixes that sentence. You find a second one in the same file. The agent searches for "file share" and fixes what it finds. The cause is a gap in the specification: no item says where the books come from. The right correction adds the fact to the brief as a dependency. It adds a requirement that a fresh reviewer reads every README against the specification. Then it searches the files for the fact, which finds the statements the keyword search missed.
+A failure of this rule looks like this. You point at a sentence that says the inventory comes from RVTools files. The agent fixes that sentence. You find a second one in the same file. The agent searches for "RVTools" and fixes what it finds. The cause is a gap in the specification: no item says where the inventory comes from. The right correction adds the fact to the brief as a dependency. It adds a requirement that a fresh reviewer reads every README against the specification. Then it searches the files for the fact, which finds the statements the keyword search missed, such as "the exported sheet".
 
 If the agent jumps to the code, send it back: "Stay in the method. Why did the specification miss this, and what does it say now?"
 
@@ -256,7 +256,7 @@ Money is input, as scope is: you set each budget and give the go for each spend.
 
 Use the strongest model and a high reasoning effort where a mistake spreads: surveying the system, writing the map and the requirements, and reviewing finished work against the requirements. A cheaper, faster model is fine for work that is already fully specified.
 
-A stronger model does not cure the problems of this chapter. Skipping the interview and treating a suggestion as a decision both happen on the strongest model at high effort. The rules in the files and your questions prevent them, and a bigger model does not.
+A stronger model does not cure the problems of this chapter. Skipping the interview and treating a suggestion as a decision both happen on the strongest model at high effort. The rules in the files and your questions prevent them.
 
 Effort is a setting someone has to be able to see. Put work that needs depth where its setting is visible.
 
@@ -285,7 +285,7 @@ Two rules apply to both kinds, and a script enforces them:
 - Every file reference is a clickable link: relative inside the repository, a full address for another repository.
 - Every diagram is an SVG drawn by a script, with its text generated from the SVG and placed underneath in a folded block. People see the picture and a model reads the text. The check fails if the two no longer match. Do not draw with text characters, which break on narrow screens and are hard for a model to read.
 
-A convention the agent knows about is not one it follows. Only a script makes it stick.
+An agent that has read a convention may still break it under pressure. A script that fails the change holds it.
 
 ## A fresh reviewer
 

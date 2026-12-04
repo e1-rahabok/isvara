@@ -33,7 +33,7 @@
 <rect x="500" y="200" width="440" height="128" rx="6" fill="#fdebd3" stroke="#c25e00" stroke-width="1.4"/>
 <text x="510" y="219" font-size="13" font-weight="bold" fill="#4a2400" text-anchor="start">Contract of seam 2</text>
 <text x="510" y="238" font-size="11.5" font-weight="normal" fill="#4a2400" text-anchor="start">Owner: the limits sheet</text>
-<text x="510" y="253" font-size="11.5" font-weight="normal" fill="#4a2400" text-anchor="start">Consumers: the dashboard and the alert rules</text>
+<text x="510" y="253" font-size="11.5" font-weight="normal" fill="#4a2400" text-anchor="start">Consumers: the dashboard, later the alert mail</text>
 <text x="510" y="268" font-size="11.5" font-weight="normal" fill="#4a2400" text-anchor="start">Shape: names and values in the sheet</text>
 <text x="510" y="283" font-size="11.5" font-weight="normal" fill="#4a2400" text-anchor="start">Check: each copy equals the sheet</text>
 <text x="510" y="298" font-size="11.5" font-weight="normal" fill="#4a2400" text-anchor="start">Status: planned for the next slice</text>

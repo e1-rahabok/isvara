@@ -40,7 +40,7 @@ Arrows: `-->` solid, `..>` dashed.
 
 **Gaps are filled silently.** You ask for an inventory export. The agent decides on its own that powered-off VMs are skipped. The next twenty steps build on that guess, and nobody knows it was one.
 
-**The agent judges its own work.** Without a test, "done" is an opinion. A mistake comes back in the same confident tone as a success.
+**The agent judges its own work.** Without a test, "done" is only what the agent says. A mistake comes back in the same confident tone as a success.
 
 **Facts get copied.** The same memory limit sits in the export script, in the dashboard and in a sheet. Different chats edit different copies, and the copies drift apart.
 
@@ -69,7 +69,7 @@ Spec-driven development has costs:
 
 - **It takes your time.** The agent asks questions, and someone has to read them.
 - **A wrong spec is built faithfully.** The agent implements a mistaken requirement as carefully as a correct one. Read the spec as you would read code.
-- **Specs need upkeep.** A spec that no longer matches the system is worse than none. The checks of [chapter 11](11-checks.md) and the habit of writing corrections back keep it true.
+- **Specs need upkeep.** A spec that no longer matches the system misleads every session that reads it. The checks of [chapter 11](11-checks.md) and the habit of writing corrections back keep it true.
 - **The agent slips back.** Even with the method written down, it drifts back to building first and asking later. [Chapter 18](18-signs-of-failure.md) lists the signs and the question that brings it back.
 
 ## Exercise

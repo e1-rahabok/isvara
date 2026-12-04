@@ -79,10 +79,6 @@ The way through is the same-branch rule:
 - **A shared workflow merges first,** in a pull request of its own, because every repository reads it at main.
 - **Prompt:** "Which repositories does this change touch? Use one branch name in each and link the pull requests."
 
-## Folders of the checks
-
-Name each folder for what only it holds. A folder called `checks` that also holds general scripts, beside a folder called `tools` that holds checks, confuses a fresh reader. Put the checks of contracts between repositories in one folder, with their planted breaks, and every other check in another.
-
 ## Places they run
 
 - Locally, with one command.

@@ -50,29 +50,29 @@ Strangers read a public repository to judge the work. Anyone can fork it, open a
 
 ## Capability parity before a switch-over
 
-- **Rule:** when a rebuilt site replaces a live one, the switch waits until the rebuild covers every row of a list of what the live site does today, or you waive the row. A row that is partial or missing blocks the switch.
-- **Why:** the rebuild's requirements come from the plan, not from what the live site does. A capability that nobody listed disappears at the switch, and nobody decided that. A first list of a live site often shows many rows partial or missing, such as an interface that outside tools use.
-- **How to make the list:** from the live site itself, never from memory. Give a row to each address in its sitemap, each tool and resource of its agent interface, each response header, each setting of its hosting project, each workflow and each variable name.
-- **A waiver** is your own line with a date and a reason. A line that reads "proposed" or "open for the owner" is no waiver.
-- **Make the list twice:** once just before the hand-off to QA, and once before you approve the switch, because the live site keeps changing.
-- **Prompt:** "List everything the live site does today, from its sitemap, its headers and its settings, and mark each row covered, partial, missing or waived."
+- **Rule:** when a rebuilt service replaces a live one, the switch waits until the rebuild covers every row of a list of what the live one does today, or you waive the row.
+- **Why:** the rebuild's requirements come from the plan, not from what the live service does. A capability that nobody listed disappears at the switch, and nobody decided that.
+- **How to make the list:** from the live service itself, never from memory. If the old dashboard also exported a PDF and sent a mail on a stale figure, the plan never mentioned either.
+- **A waiver** is your own line with a date and a reason. "Proposed" is no waiver.
+- **Make the list twice:** before the hand-off to QA and before you approve the switch, because the live service keeps changing.
+- **Prompt:** "List everything the live dashboard does today, from its pages, its settings and its scheduled jobs, and mark each row covered, partial, missing or waived."
+
+## Test copy and rollback
+
+- **Work on a copy.** Serve the rebuilt dashboard on a test host with its own settings and its own read-only key. The live one changes only at the switch.
+- **Keep the copy out of search results.** Tell search engines not to index it.
+- **Plan the way back.** Before the switch, write how to restore the old version, and try it once.
 
 ## Fork and deploy
 
-A public repository lets someone else run a copy.
-
-- **The live site changes only at the switch-over.** Work happens in a fork that is served as a parallel site on its own hosting project, with a preview for each pull request. The parallel site is live but not advertised, and it tells search engines not to index it.
-- **Its own keys and stores.** The parallel site holds none of the live site's stores or keys. Its telemetry runs without a store, as in local development, and it reaches the model gateway with its own key.
-- **A fork follows the original.** A workflow merges the original's main into the fork every week, so the switch-over is a pull request with no surprise.
-- **A reader's own copy:** a reader forks the public repository, connects the fork to a hosting project of their own, and sets their own keys. Nothing in the fork needs your secrets to build.
-- **Rollback:** the hosting platform's instant rollback, then a revert.
-- **The switch-over waits** for the parity list and for your go, after a side-by-side comparison.
+- **A reader's own copy:** a reader forks the public repository, connects the fork to a host of their own, and sets their own keys. Nothing in the fork needs your secrets to build.
+- **A fork follows the original.** A scheduled job merges the original's main into the fork, so the switch is a pull request with no surprise.
 
 ## Alerts and spend
 
-- **Someone is told when a public service stops or overspends.** A service that fails its health address for five minutes, a model feature that closes at its daily ceiling and a kill switch that is turned on each send an email that names the service and the reason. A recovery sends one more. The checks run from outside the hosting platform, every five minutes, on an address that makes no model call.
-- **Each key has a monthly budget** and an alert at 50% and at 80% of it. A key with no reset and no alert can spend its whole budget before anyone looks. The budget and the alerts are what bound a leaked or looping key.
-- **Settings are written down.** The hosting platform holds settings, variables, domains and firewall rules that the repository does not. A recovery record lists them for each project, by the names of the variables and never their values. Make a scratch project from the record once, to find what it lacks.
+- **Someone is told when a public service stops.** A check from outside the host calls its health address every five minutes and sends a mail that names the service when it fails, and another when it recovers.
+- **Each key has a budget.** A key with no limit and no alert can spend its whole budget before anyone looks. Set a monthly limit and an alert at 50% and at 80% of it.
+- **Settings are written down.** The host holds settings, variables and domains that the repository does not. Record them by name, never by value, and rebuild a scratch copy from the record once to find what it lacks.
 
 ## Exercise
 

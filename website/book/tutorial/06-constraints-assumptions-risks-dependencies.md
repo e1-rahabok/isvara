@@ -50,7 +50,7 @@ Examples for the inventory export:
 
 - **The lab is reachable only from your laptop.** Cloud sessions cannot reach it, so every test that needs the lab goes into one late milestone.
 - **The vCenter account is read-only.** The export never writes. Write the reason beside it: it is a shared lab. A session that knows the reason can judge an edge case, such as a read that also writes a log entry.
-- **A model budget of a fixed amount a month.** Every design that calls a model is measured against it. A limit that is only checked before a run is a forecast; count the money while the run goes.
+- **No new software licence may be bought.** Finance approved no budget for the quarter. Every design choice that needs a paid tool is measured against this limit, and the reason tells the agent that a free tool of the same quality is welcome.
 
 ## Assumptions
 
@@ -66,10 +66,10 @@ Handle it by writing it down, planning when it is checked, and designing so that
 
 Assumptions hide in several places:
 
-- **In the code.** The sample data holds 13 months of history and the lab holds a few days. Nothing says so, and the charts rely on it.
+- **In the code.** The sample file holds a year of data and the lab holds a few days. Nothing says so, and the charts rely on it.
 - **Inside a requirement.** "Verify on the lab that the read-only account can read the inventory." Mark it so the lab session tests it.
 - **About users.** "A 10-second wait is acceptable." Your field experience is the evidence; write your words as the status.
-- **About cost.** "A question costs about a cent." Unconfirmed, with the measurement named.
+- **About size.** "The inventory never holds more than 5,000 VMs." Unconfirmed, with the measurement named.
 
 ## Risks
 
@@ -78,7 +78,7 @@ Write a risk as a cause, an event and an effect, with how likely it is and how m
 A shorter form works: each risk names its effect, what reduces it and who acts. For the export:
 
 - **The dashboard shows a wrong figure that looks right.** Reduced by a check on the column list and a worked example every build must reproduce. The agent acts.
-- **The repository has no licence.** Others can view it but not copy it. Reduced by choosing a licence before the first outside reader. You act, because it is a legal question.
+- **The export script is lost with one laptop.** Reduced by keeping it in a repository with a copy elsewhere. You act, because only you decide where it lives.
 
 The agent keeps the list open and reviews it at the start of each milestone. You add what the field has taught.
 
@@ -89,8 +89,8 @@ A dependency is anything the work needs that someone else delivers. Writing it d
 - **Services:** the vCenter, the hosting, the checks, the vendor's documentation. Name who provides each and which milestone needs it.
 - **Other repositories:** the owner of a contract changes first and its consumers follow, so pull requests merge in order of ownership ([chapter 12](12-slices-and-sessions.md)).
 - **People:** your answers, your review of each milestone, a lab session. If an answer will come later, leave the question open with a trigger: ask again when the milestone that needs it starts.
-- **Upstream releases:** when knowledge follows a vendor release, a new release is a dependency with work attached.
-- **Files a person keeps.** A spreadsheet or a book whose master is on someone's computer. The project holds a copy, and the copy ages. Compare it with the owner's file before planning from it, and write down which file it was drawn from.
+- **Vendor releases:** a new vSphere release can change what the API returns, so it is a dependency with work attached.
+- **Files a person keeps.** A threshold sheet whose master is on someone's computer. The project holds a copy, and the copy ages. Compare it with the owner's file before planning from it, and write down which file it was drawn from.
 
 ## Division of work
 

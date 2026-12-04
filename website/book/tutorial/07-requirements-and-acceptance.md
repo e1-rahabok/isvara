@@ -9,7 +9,7 @@
 - **Functional requirements** say what the product does: "a stale figure shows No data".
 - **Quality requirements** say how well it does it: how fast, how safe, how much it may cost, how long it may be down. Write them with numbers where a number exists: "the dashboard shows its first figure within 2 seconds".
 
-Quality requirements are the ones most often left out, because nobody asks for them until they fail. Ask for them. When the person says "time matters less than accuracy, even minutes are fine, but show that it is still working", that is a quality requirement and it shapes the design.
+Quality requirements are the ones most often left out, because nobody asks for them until they fail. Ask for them. When the person says "a figure may be a few hours old, but the page must show when it was read", that is a quality requirement and it shapes the design.
 
 ## The format
 
@@ -56,8 +56,8 @@ Each requirement has an ID, a short title, its reason, its source, the behaviour
 > - And the column holds a number with no unit text
 >
 > Test scenarios:
-> - First test (anywhere, automated, a fake vCenter): the fake holds one VM of 8,192 MB; the CSV has `memory_gb` 8.
-> - Second test (anywhere, automated, a page test): the dashboard loads that CSV and its total memory reads 8 GB. The test fails when the script writes MB, because the dashboard then reads 8,192 GB.
+> - TEST-1a (anywhere, automated, a fake vCenter): the fake holds one VM of 8,192 MB; the CSV has `memory_gb` 8.
+> - TEST-1b (anywhere, automated, a page test): the dashboard loads that CSV and its total memory reads 8 GB. The test fails when the script writes MB, because the dashboard then reads 8,192 GB.
 
 Points to notice:
 
@@ -89,7 +89,7 @@ A check that compares the output with the script's own description proves only t
 
 ## Review on one page
 
-You cannot review forty requirements spread over four files. Have a script build one review page per milestone from the roadmap and the requirements. Write it for you, not for the agent: what the milestone set out to do and why, what changes for you, the facts you confirm, quoted in your words, what was left out on purpose and what could go wrong. Remove every ID, and let a check fail a page that carries one.
+You cannot review forty requirements spread over four files. Have a script build one review page per milestone from the roadmap and the requirements. Write it for yourself as the reader: what the milestone set out to do and why, what changes for you, the facts you confirm, quoted in your words, what was left out on purpose and what could go wrong. Remove every ID, and let a check fail a page that carries one.
 
 ## Definition of done
 

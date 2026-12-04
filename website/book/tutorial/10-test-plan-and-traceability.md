@@ -72,11 +72,11 @@ A part with many lab scenarios needs a plan of its own. Scenarios spread over ma
 - **A run order.** Each step has a condition. If it fails, the run stops and every later scenario is reported as not run. Check the list of metric keys before any figure, because a missing key would fail every figure after it.
 - **Safety.** Every lab call only reads, with the read-only account. No credential is printed or saved in a screenshot.
 - **A pass rule.** One line per scenario, PASS, FAIL or NOT RUN. The run fails when any scenario failed or did not run.
-- **The product end to end.** Every page can pass alone while the walk through them fails: a step that leads nowhere, or a number that changes between two steps.
+- **The whole journey.** Every screen can pass alone while the walk through them fails: a step that leads nowhere, or a number that changes between two steps.
 
 ## The oracle
 
-A lab test that checks a value needs a second source for the value the product should show. That source is the oracle. A common one is a reference script that reads the raw samples with its own calls and computes each figure itself.
+A lab test that checks a value needs a second source for the value the product should show. That source is the oracle. A common one is a reference script that reads the vCenter with its own calls and computes each figure itself.
 
 - **It shares no code with the product's reader.** A bug in a shared reader puts the same wrong value on both sides, and the comparison passes.
 - **It is tested itself.** An oracle with a bug passes a wrong product, so run it on a fixed series with values computed by hand.

@@ -10,7 +10,7 @@ Requirements say what the product must do. The design says how the parts do it w
 - **Structure:** the parts, where each runs, and what data flows between them ([chapter 3](03-map.md)).
 - **Contracts:** where the parts meet and who owns each shape ([chapter 9](09-seams-and-owners.md)).
 - **Quality attributes:** security, scalability, performance, reliability, maintainability, testability and cost, each with a target and the mechanisms that meet it.
-- **Visitor experience:** for a product with pages, the site map, the menus, a rough mock of each page and the journeys through them.
+- **Screens:** for a product with screens, a rough mock of each screen and the journeys through them.
 - **Choices:** each significant choice, with the options it rejected and the reasons.
 - **Risks and deferrals:** what the design depends on that is not yet known, and which choices wait for it.
 
@@ -34,7 +34,7 @@ For the inventory export, the choice of file format reads like this:
 - **Consequences:** every column is text until read, so the column list and the units become a contract with a check ([chapter 9](09-seams-and-owners.md)).
 - **Serves:** the goal of figures under a day old, and the constraint of a read-only account.
 
-The same problem can have opposite right answers under different constraints. Put a whole reference book into every request to a large model, or retrieve the few relevant pages for a small one: each design is right for its model, its budget and its cache. Written reasons let you revisit the choice the day a constraint moves. A choice without reasons gets defended or copied.
+The same problem can have opposite right answers under different constraints. If the dashboard had to work offline for a month, the file would be a better choice than a live call. If the on-call team wanted live figures, a live call would win. Written reasons let you revisit the choice the day a constraint moves. A choice without reasons gets defended or copied.
 
 ## Quality attributes
 
@@ -44,28 +44,28 @@ A quality attribute starts as a quality requirement with a target ([chapter 7](0
 |---|---|---|
 | Security | What is worth protecting, from whom? | Read-only account; no secret in a file |
 | Scalability | How big can it grow? | Size with numbers first, then pick |
-| Performance | What is the target? | The caller polls a job and the page counts time up |
+| Performance | What is the target? | The page shows a progress bar while a slow read runs |
 | Reliability | What happens when a part fails? | A figure carries its age; no value from a partial read |
 | Maintainability | Where does a change start? | One definition for each limit, in one place |
 | Testability | Can the expected figure be known in advance? | Sample data with known answers |
-| Cost | Where does the money go? | A model only where judgement is needed |
+| Cost | Where does the money go? | A free tool wherever it does the job |
 
 Details for the attributes that surprise people:
 
-- **Security starts with a threat model:** what is worth protecting, who might attack it, where they could get in. Each mechanism names the threat it blocks. Check the whole design against a published baseline as well, such as OWASP for the application and for model features, and read the dependency list: most of a web page's code is its dependencies.
+- **Security starts with a threat model:** what is worth protecting, who might attack it, where they could get in. Each mechanism names the threat it blocks. Check the whole design against a published security baseline as well, and read the dependency list: most of a web page's code is its dependencies.
 - **Size before you choose.** A fleet of 100,000 VMs with 20 metrics each, sampled every 5 minutes, makes about 576 million points a day. That number decides what to store and what to fetch on demand. Do the arithmetic before you pick a database.
-- **Reliability means every number carries its age.** A figure that is stale shows grey. A circuit breaker stops calling a source that keeps failing, so one slow source does not slow every screen. The most dangerous screen is a green one that is blind.
-- **Cost means spending a model call only where judgement is needed.** Code does the scoring and the counting, and the model explains.
+- **Reliability means every number carries its age.** A figure that is stale shows grey. A screen that stays green after its source has stopped is the most misleading kind, so the dashboard must show when it last read the file.
+- **Cost means knowing where the money goes.** The export runs on a laptop and the dashboard on free hosting, so the design adds no running cost.
 
-## The visitor's view
+## The screens
 
-Requirements written feature by feature can each be right while nobody can say what the product will be. For a product with pages, add a design document of its own. It holds who visits and why, a site map, the header and menu, a rough mock of each page and a few journeys. A journey runs from the page where a visitor arrives to the page where they get what they came for. The mocks are text and rough on purpose: boxes and the order of their contents, with no colours. Each journey then becomes a requirement with a test that walks it ([chapter 10](10-test-plan-and-traceability.md)).
+Requirements written feature by feature can each be right while nobody can say what the product will be. For a product with screens, add a design of its own. It holds who uses them and why, a rough mock of each screen and a few journeys. A journey runs from the screen where a user starts to the screen that gives the answer. For the dashboard: open it, see the total memory, filter by cluster, find one VM. The mocks are text and rough on purpose: boxes and the order of their contents, with no colours. Each journey then becomes a requirement with a test that walks it ([chapter 10](10-test-plan-and-traceability.md)).
 
 The look is design like any other part. It needs an audience and a reason, written in the brief, or nobody can tell whether it works.
 
 ## Choices made late on purpose
 
-Some choices are better made once the facts exist. Defer the database until a check on the real system shows the data volumes. Record what the choice waits for and the rule it will follow, such as "boring, proven, easy to generate and to run". Written this way the deferral is itself a decision: it names the fact it waits for.
+Some choices are better made once the facts exist. Defer the choice of a database until a check on the real system shows the data volumes. Record what the choice waits for and the rule it will follow, such as "boring, proven, easy to generate and to run". Written this way the deferral is itself a decision: it names the fact it waits for.
 
 ## The home of a design choice
 

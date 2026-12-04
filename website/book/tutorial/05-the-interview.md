@@ -58,7 +58,7 @@ Only the first pile reaches you. An interview full of questions the agent could 
 
 Do not ask you to approve a recommendation. A question that offers options and a recommended answer gets "Agree" most of the time, and the agent then treats every "Agree" as an order. Ask for knowledge instead.
 
-An example. The agent asks when a figure counts as stale and recommends 15 minutes. You answer with a rule and its reason: "If the data is stale, say no data. No need to wait." The rule is your input. The agent turns it into a number and a design.
+An example. The agent asks when a figure counts as stale and recommends 15 minutes. You answer with a rule and its reason: "If a figure is older than a day, show it greyed out with its date." The rule is your input. The agent turns it into a number and a design.
 
 ## Parts of a good question
 

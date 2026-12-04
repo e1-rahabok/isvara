@@ -62,11 +62,11 @@ You give the input: goals, scope, users, domain knowledge, constraints and reaso
 
 Specifying has costs: it takes your time, a wrong spec is built faithfully, specs need upkeep, and the agent slips back to building first. [Chapter 1](01-why-small-chats-fail.md) lists them, and [chapter 18](18-signs-of-failure.md) shows how to catch the slip.
 
-## Steps in order
+## Reading order
 
-Read the chapters in this order the first time.
+The picture shows the method. The list below gives the order in which to read the chapters the first time.
 
-![The nine steps in order: what a specification is, set up the agent, input and decisions, write the specification, approve then review, one milestone at a time, need before cost, scripts hold the rules, signs of failure](../images/tutorial-steps.svg)
+![The method on one page: seven steps that write the specification, then seven steps that repeat for each piece of work, with failed tests going back to the build](../images/tutorial-steps.svg)
 
 <details>
 <summary>Text of the diagram, for readers that cannot see it</summary>
@@ -74,13 +74,13 @@ Read the chapters in this order the first time.
 Colour key: green = The person; blue = Architect; grey = Implementer; orange = QA; purple = Person and architect together.
 
 Boxes, nested as drawn:
-- **3 Map** (Architect): What exists today; architect drafts, you correct
-- **4 Goals, scope** (The person): Outcomes, users, what is out
-- **5 Interview** (Person and architect together): The architect asks; you answer
-- **6 Conditions** (Person and architect together): Constraints, assumptions, risks, dependencies
-- **7 Requirements** (Person and architect together): What each part must do, and how it is accepted
-- **8 Design** (Architect): How the parts do it, and why this way
-- **10 Test plan** (Person and architect together): How each is proven, and where
+- **1 Map** (Architect): What exists today; architect drafts, you correct
+- **2 Goals, scope** (The person): Outcomes, users, what is out
+- **3 Interview** (Person and architect together): The architect asks; you answer
+- **4 Conditions** (Person and architect together): Constraints, assumptions, risks, dependencies
+- **5 Requirements** (Person and architect together): What each part must do, and how it is accepted
+- **6 Design** (Architect): How the parts do it, and why this way
+- **7 Test plan** (Person and architect together): How each is proven, and where
 - **Your input** (The person): A goal, an answer, a correction
 - **Architect** (Architect): Changes the specification first
 - **Hand-offs** (Architect): One for the implementer, one for QA
@@ -90,12 +90,12 @@ Boxes, nested as drawn:
 - **Report** (Architect): The architect says what QA saw
 
 Arrows (from, to, label):
-- 3 Map --> 4 Goals, scope
-- 4 Goals, scope --> 5 Interview
-- 5 Interview --> 6 Conditions
-- 6 Conditions --> 7 Requirements
-- 7 Requirements --> 8 Design
-- 8 Design --> 10 Test plan
+- 1 Map --> 2 Goals, scope
+- 2 Goals, scope --> 3 Interview
+- 3 Interview --> 4 Conditions
+- 4 Conditions --> 5 Requirements
+- 5 Requirements --> 6 Design
+- 6 Design --> 7 Test plan
 - Your input --> Architect
 - Architect --> Hand-offs
 - Hand-offs --> Build
