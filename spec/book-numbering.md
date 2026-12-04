@@ -2,7 +2,7 @@
 
 The number of each chapter and section of the Book, taken from the author's Word books, and where the site's numbers differ today. Requirement: R-CONTENT-028 in [content.md](requirements/content.md). The author's words: [round 8](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/author-input/interview-round-8.md#the-chapters-of-the-book).
 
-## How the Word book numbers
+## Numbering in the Word book
 
 - Each Word book has the heading styles of Word. In a Part, Heading 1 is the Part, Heading 2 a chapter and Heading 3 a section. The Executive Summary has no Part heading: Heading 1 is a chapter and Heading 2 a section.
 - A chapter is numbered by its place among the chapters of its Part, from 1 (the Part's own text says: "the chapter numbers within each part restart at 1"). A section is numbered by its chapter and its place in it, as 1.1, 1.2.
@@ -130,14 +130,14 @@ One line for each chapter, with its sections.
 
 A difference is one row of the sidebar with a wrong number, one entry of the panel at the wrong level, or one heading the converter puts at the wrong depth.
 
-| Part | Sidebar rows with a wrong number | Panel entries at the wrong level | Headings at the wrong depth | Total |
-|---|---|---|---|---|
-| Executive Summary | 0 | 0 | 1 | 1 |
-| Part 1, Concepts | 5 | 7 | 0 | 12 |
-| Part 2, Consumption | 10 | 0 | 0 | 10 |
-| Part 3, Counters | 12 | 4 | 0 | 16 |
-| Part 4, Miscellaneous | 2 | 0 | 0 | 2 |
-| All | 29 | 11 | 1 | 41 |
+Each line gives the sidebar rows with a wrong number, the panel entries at the wrong level, the headings at the wrong depth, and the total.
+
+- Executive Summary: 0, 0, 1; total 1.
+- Part 1, Concepts: 5, 7, 0; total 12.
+- Part 2, Consumption: 10, 0, 0; total 10.
+- Part 3, Counters: 12, 4, 0; total 16.
+- Part 4, Miscellaneous: 2, 0, 0; total 2.
+- All Parts: 29, 11, 1; total 41.
 
 - Executive Summary: the heading "Do you need this whitepaper?" is a section of Introduction in the Word book (Heading 2) and sits two levels below it in the Markdown, so counting by `#` marks would make it a subsection of a section that does not exist. A heading more than one level below its parent counts as one level below it.
 - Part 1: Your Private Cloud shows 1.1 and is chapter 1; Performance Management 1.9 is chapter 2; Capacity Management 1.10 is chapter 3; Configuration Management 1.11 is chapter 4; Value Management 1.12 is chapter 5. The panel lists Purpose-Driven Architecture, Service Level Agreement, SP5 Framework, SP5 Framework: Pillars, SP5 Framework: People, SP5 Framework: Process and Performance | Capacity beside the chapters. They are sections 1.2 to 1.8 of chapter 1.
@@ -155,7 +155,7 @@ Part 3, sidebar today: 3 Part 3 introduction; 3.1 The World of Metrics; 3.2 CPU;
 
 Part 3, after: Part 3 introduction; 1 The World of Metrics (1.1 Metrics Nuances, 1.2 Metric Mastery, 1.3 Modeling); 2 CPU (2.1 Architecture, 2.2 VM, 2.3 ESXi); 3 Memory (3.1 Architecture, 3.2 VM, 3.3 ESXi); 4 Storage (4.1 Architecture, 4.2 VM, 4.3 ESXi); 5 Network (5.1 Architecture, 5.2 VM, 5.3 ESXi); 6 Consumer Objects (6.1 Performance: Guest OS & VM, 6.2 Capacity: Guest OS and VM); 7 Provider Objects (7.1 Overview, 7.2 Performance, 7.3 Capacity, 7.4 Other Metrics, 7.5 esxtop); 8 MS Windows (8.1 Introduction, 8.2 CPU, 8.3 Memory, 8.4 Storage).
 
-## What the sidebar and the panel show
+## The sidebar and the panel
 
 - The sidebar lists the chapters of the open Part with their numbers. The open chapter lists its sections under it, each with its number, whether the section has a page of its own or sits on the chapter's page. A section that sits on the chapter's page links to its anchor. Page cuts for length (the page splitter's 22,000-word limit) stay, and a page never changes a number.
 - The panel "The Book, in its own order" lists each Part's chapters with their numbers and, under each chapter, its sections one level in. It no longer lists a section beside a chapter.
