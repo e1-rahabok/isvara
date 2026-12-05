@@ -32,7 +32,7 @@ jobs:
         env:
           NEXT_PUBLIC_WRITE_TO_EMAIL: fixture@example.test
           NEXT_PUBLIC_BOTID_OFF: '1'
-          NEXT_PUBLIC_BOOK_MEDIA_BASE: ${{ vars.NEXT_PUBLIC_BOOK_MEDIA_BASE }}
+          NEXT_PUBLIC_BOOK_MEDIA_BASE: ${{ vars.NEXT_PUBLIC_BOOK_MEDIA_BASE || 'https://ttec5gsjlf4hv2hr.public.blob.vercel-storage.com' }}
         run: npm run build
       - name: Three runs of each page
         env:
