@@ -2,17 +2,14 @@ import type { Metadata } from 'next';
 import { Fragment } from 'react';
 import Link from '@/user-interface/frame/PageLink';
 import { notFound } from 'next/navigation';
-import ReactMarkdown from 'react-markdown';
-import remarkGfm from 'remark-gfm';
-import rehypeRaw from 'rehype-raw';
-import rehypeSlug from 'rehype-slug';
 import books from '@/book/books.json';
 import bookIndex from '@/book/chapter-index.json';
 import edition from '@/book/edition.json';
 import pageDates from '@/book/page-dates.json';
 import { pagesForBook, sectionsForPage } from '@/site-logic/book-reading/chapterIndex';
 import { addressOfEntry, numbered, outlineForBook } from '@/site-logic/book-reading/bookOutline';
-import { chapterComponents, pageMarkdown } from '@/site-logic/book-reading/chapterMarkdown';
+import { pageMarkdown } from '@/site-logic/book-reading/chapterMarkdown';
+import { markdownHtml } from '@/site-logic/book-reading/markdownHtml';
 import { PARTS } from '@/user-interface/frame/model';
 import { MONO } from '@/user-interface/frame/ui';
 import { ReaderActions } from '@/user-interface/screens/ReaderActions';
@@ -301,11 +298,10 @@ export default async function Page({ params }: { params: Promise<{ slug: string;
             Last changed {fmtDate(dates.changed)}{dates.corrected ? ` · Corrected on ${fmtDate(dates.corrected)}` : ''}
           </p>
         )}
-        <div className="sig-site prose sig-prose">
-          <ReactMarkdown remarkPlugins={[remarkGfm]} rehypePlugins={[rehypeRaw, rehypeSlug]} components={chapterComponents({ notes: notesOfPage(slug, page) })}>
-            {linkTitles(pageMarkdown(book.file, pg), TARGETS, [pg.title, ...outline.map((o) => o.title)])}
-          </ReactMarkdown>
-        </div>
+        <div
+          className="sig-site prose sig-prose"
+          dangerouslySetInnerHTML={{ __html: markdownHtml(linkTitles(pageMarkdown(book.file, pg), TARGETS, [pg.title, ...outline.map((o) => o.title)]), { notes: notesOfPage(slug, page), slugs: true }) }}
+        />
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(min(100%,240px),1fr))', gap: '12px', marginTop: '56px' }}>
           {prev ? (
             <Link href={prev.href} className="h-line30" style={adjCard}>
