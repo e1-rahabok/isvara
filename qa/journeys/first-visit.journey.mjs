@@ -6,7 +6,7 @@ export async function run(j) {
   await j.step('open the CPU page by its address', () => j.open('/read/part-3/cpu'))
   await j.step('the trail names the Book, the Part and the chapter', async () => {
     const crumbs = (await page.textContent('article > div:first-child')) ?? ''
-    if (!/The Book\s*\/\s*Part 3[^/]*\/\s*CPU/.test(crumbs)) throw new Error(`the trail reads "${crumbs.trim().slice(0, 80)}"`)
+    if (!/The Book\s*\/\s*Part 3[^/]*\/\s*(\d+\s*·\s*)?CPU/.test(crumbs)) throw new Error(`the trail reads "${crumbs.trim().slice(0, 80)}"`)
   })
   await j.step('the page reads in one column (no sideways scroll)', async () => {
     const wide = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)
