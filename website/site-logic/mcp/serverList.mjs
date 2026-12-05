@@ -1,4 +1,4 @@
-// The one list of what the MCP server offers (the table of spec/requirements/mcp.md, section The list). The smoke test
+// The one list of what the MCP server offers (the table of requirements/mcp.md, section The list). The smoke test
 // (R-MCP-012) and the page's check (R-MCP-013) compare themselves with it, and the page draws its groups from it.
 // `pending` names the requirement that builds an entry that the server does not offer yet.
 

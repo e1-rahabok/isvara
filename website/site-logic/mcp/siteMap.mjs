@@ -1,4 +1,4 @@
-// The site map as an agent reads it (R-MCP-005): the rows of spec/site-map.md that exist on this deployment. Pure, so a test runs on a fixture map.
+// The site map as an agent reads it (R-MCP-005): the rows of requirements/site-map.md that exist on this deployment. Pure, so a test runs on a fixture map.
 
 /** A page's name for a reader: milestone names M4, M7 or M3.6 become plain words. */
 export function plain(name) {

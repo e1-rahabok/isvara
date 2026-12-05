@@ -1,4 +1,4 @@
-// Builds book/quote-weeks.json from spec/quote-of-the-week.md and the Book's Markdown (R-SITE-012).
+// Builds book/quote-weeks.json from requirements/quote-of-the-week.md and the Book's Markdown (R-SITE-012).
 // For each of the 20 weeks it keeps: the quote, the struck mistake, the Book paragraphs around the quote,
 // the first figure of the section, the section's address, and the linked Book pages with their own titles.
 // No display text is written here: every sentence comes from the Book, and the struck line from the spec.
@@ -8,7 +8,7 @@ import { readFileSync, writeFileSync, existsSync, readdirSync } from 'node:fs'
 import { join } from 'node:path'
 
 const OUT = 'book/quote-weeks.json'
-const spec = readFileSync('../spec/quote-of-the-week.md', 'utf8')
+const spec = readFileSync('../requirements/quote-of-the-week.md', 'utf8')
 const index = JSON.parse(readFileSync('book/chapter-index.json', 'utf8'))
 const pages = JSON.parse(readFileSync('book/book-pages.json', 'utf8'))
 const books = JSON.parse(readFileSync('book/books.json', 'utf8'))

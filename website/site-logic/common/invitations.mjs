@@ -1,5 +1,5 @@
 // The pages a phone shows as one invitation to the desktop (R-SITE-008, PRINCIPLE-8): what the page does, a screenshot taken from the page itself,
-// Copy link and Share. The list follows the section On a phone of spec/visitor-experience.md: the tools and the health check, the quiz and its
+// Copy link and Share. The list follows the section On a phone of design/visitor-experience.md: the tools and the health check, the quiz and its
 // rounds, the mastery map, the 2am game, the manual and the downloads. Practice is the page that leads to those rounds.
 // A page of the phone set (the Book, Ask, today's question, What's New) is not here.
 /** @typedef {{ path: string; name: string; what: string; shot: string }} Invitation */

@@ -1,7 +1,7 @@
 // Regenerate book/chapter-index.json, book/book-pages.json and book/book-outline.json from the book Markdown.
 //
 // The rules are in scripts/lib/book-pages.mjs: how a book is cut into pages (for length only), and how each chapter and section is
-// numbered (from the heading hierarchy, never from a count of pages: R-CONTENT-028, spec/book-numbering.md).
+// numbered (from the heading hierarchy, never from a count of pages: R-CONTENT-028, requirements/book-numbering.md).
 // Run: node scripts/gen-chapter-index.mjs
 import fs from 'node:fs';
 import { buildBook } from './lib/book-pages.mjs';

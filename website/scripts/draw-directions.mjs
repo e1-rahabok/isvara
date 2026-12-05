@@ -1,10 +1,10 @@
-// Draws the rough sketches of spec/design-directions.md from one list of parts per sketch, and writes the
+// Draws the rough sketches of design/design-directions.md from one list of parts per sketch, and writes the
 // same parts as text under each image, in the style of website/scripts/draw-wireframes.mjs: grey boxes on the real
 // screen grid. A sketch adds two things a wireframe does not need: a thick outline on the part that carries
 // the direction's big idea, and marks drawn inside a part (lines, dots, cells, struck text), each with the
 // words that describe it. Edit SKETCHES below, never an SVG or a generated text block.
 //
-//   node website/scripts/draw-directions.mjs          redraw spec/directions/*.svg and the text blocks
+//   node website/scripts/draw-directions.mjs          redraw design/directions/*.svg and the text blocks
 //   node website/scripts/draw-directions.mjs --check  exit 1 if an image or a text block is out of date (CI)
 //
 // A sketch is a desktop screen 1,440 pixels wide with a 12-column grid inside a 1,200 pixel content width.
@@ -15,8 +15,8 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
-const DOC = join(ROOT, 'spec', 'design-directions.md');
-const OUT = join(ROOT, 'spec', 'directions');
+const DOC = join(ROOT, 'design', 'design-directions.md');
+const OUT = join(ROOT, 'design', 'directions');
 
 const S = { w: 1440, cols: 12, content: 1200, gap: 24, k: 2 / 3 };
 const MARGIN = (S.w - S.content) / 2;
@@ -318,9 +318,9 @@ const stale = [];
 if (!existsSync(OUT)) mkdirSync(OUT, { recursive: true });
 for (const sk of SKETCHES) {
   const file = join(OUT, `${sk.id}.svg`), body = svg(sk);
-  if (!existsSync(file) || readFileSync(file, 'utf8') !== body) { stale.push(`spec/directions/${sk.id}.svg`); if (!check) writeFileSync(file, body); }
+  if (!existsSync(file) || readFileSync(file, 'utf8') !== body) { stale.push(`design/directions/${sk.id}.svg`); if (!check) writeFileSync(file, body); }
   const re = new RegExp(`<!-- direction sketch ${sk.id}:[\\s\\S]*?<!-- end direction sketch ${sk.id} -->`);
-  if (!re.test(doc)) { console.error(`spec/design-directions.md has no block for sketch ${sk.id}`); process.exit(1); }
+  if (!re.test(doc)) { console.error(`design/design-directions.md has no block for sketch ${sk.id}`); process.exit(1); }
   const next = doc.replace(re, textBlock(sk));
   if (next !== doc) { stale.push(`text of ${sk.id}`); doc = next; }
 }

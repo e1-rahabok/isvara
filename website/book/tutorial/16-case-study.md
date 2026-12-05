@@ -109,6 +109,13 @@ Four connected repositories make one product. A knowledge service answers like a
 - **The fix.** One line in the requirements method names the page spec, and isvara's site-map check fails when a page on disk has no spec file with the four headings and its address.
 - **Lesson.** A rule that says "specification first" needs a named unit of specification and a check that finds a thing built without one.
 
+## Day twelve: the documents of isvara move
+
+- **The question.** The author asked for isvara's folders to follow the order of the work: requirements, architecture, design, build, QA. The first of three pull requests moves the documents.
+- **What the record shows.** 369 links in four repositories named the moved files. A first pass with one search and replace also rewrote the author's quoted words, a frozen test fixture and the tutorial copy that isvara pins by hash.
+- **The fix.** A script resolved each Markdown link against the old tree, mapped it through the list of moves and wrote it relative to the new place, and a second script did the same for GitHub addresses. Each run was compared with the broken links on `main`, and the files the script must leave alone were listed first: the author's quotes, fixtures and pinned copies.
+- **Lesson.** A move of files needs a link check that compares the broken links before and after, and a list of the texts that a rewrite must not touch.
+
 ## Lessons by chapter
 
 | Chapter | Lesson |
@@ -127,3 +134,4 @@ Four connected repositories make one product. A knowledge service answers like a
 | 17 | A separate reader finds habits a script cannot, such as project stories told in different words |
 | 7 | Open the author's real files before writing their format into a requirement |
 | 7 | Name the unit of specification, and fail the build when a built thing has none |
+| 9 | Compare broken links with `main` before and after a move of files |

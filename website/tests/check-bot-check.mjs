@@ -1,8 +1,8 @@
-// T-PROTECT-002c: the only bot check is Vercel BotID. No other provider and no secret of ours appears outside spec/, and the Ask
+// T-PROTECT-002c: the only bot check is Vercel BotID. No other provider and no secret of ours appears outside the specification files, and the Ask
 // route reaches BotID's server check.
 import { execFileSync } from 'node:child_process'
 import { readFileSync } from 'node:fs'
-const out = (() => { try { return execFileSync('git', ['grep', '-n', '-i', '-E', 'turnstile|recaptcha|hcaptcha|BOT_CHECK', '--', '..', ':!../spec', ':!tests/check-bot-check.mjs', ':!package-lock.json', ':!../package-lock.json'], { encoding: 'utf8' }) } catch { return '' } })()
+const out = (() => { try { return execFileSync('git', ['grep', '-n', '-i', '-E', 'turnstile|recaptcha|hcaptcha|BOT_CHECK', '--', '..', ':!../requirements', ':!../design/design-directions.md', ':!../design/directions', ':!../design/visitor-experience.md', ':!../design/wireframes', ':!tests/check-bot-check.mjs', ':!package-lock.json', ':!../package-lock.json'], { encoding: 'utf8' }) } catch { return '' } })()
 let bad = 0
 if (out.trim()) { bad++; console.error('FAIL 002c: another bot check or a bot-check secret is named:\n' + out) }
 const guard = readFileSync(new URL('../site-logic/answering/askGuard.ts', import.meta.url), 'utf8')

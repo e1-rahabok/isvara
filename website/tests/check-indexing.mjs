@@ -1,4 +1,4 @@
-// Only isvara.io itself is indexed (R-DEPLOY-002, T-DEPLOY-002a in spec/requirements/deployment.md).
+// Only isvara.io itself is indexed (R-DEPLOY-002, T-DEPLOY-002a in requirements/deployment.md).
 // 1. The rule: isIndexed() is true for the live project's production deployment only.
 // 2. The headers: next.config.mjs adds X-Robots-Tag on every other deployment, and not on the live one.
 // 3. With BASE_URL, the built site as CI serves it (no Vercel variables): robots.txt turns every

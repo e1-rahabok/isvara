@@ -1,7 +1,7 @@
 import outlines from '@/book/book-outline.json';
 import { pagesForBook, pageTitle } from './bookPages';
 
-// The chapters of each book with their sections, numbered by the heading hierarchy of the Book (R-CONTENT-028, spec/book-numbering.md).
+// The chapters of each book with their sections, numbered by the heading hierarchy of the Book (R-CONTENT-028, requirements/book-numbering.md).
 // Slim and client-safe, like bookPages.ts. A chapter is numbered by its place in its Part, a section by its chapter and its place in it.
 export type OutlineSection = { num: string; title: string; page: string; anchor: string };
 export type OutlineChapter = OutlineSection & { sections: OutlineSection[] };

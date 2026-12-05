@@ -23,7 +23,7 @@ const nextConfig = {
     // The daily question is drawn per request from Agent E2's export (R-PRACTICE-006), so the function carries the book folder, which holds the export.
     '/practice/daily': ['./book/**/*'],
     '/api/download/capacity-planning-stage': ['./book/notes/*.xlsx'],
-    '/api/[transport]': ['./book/**/*', '../spec/site-map.md'], // the MCP server (ask_isvara, book resources, the site map tool)
+    '/api/[transport]': ['./book/**/*', '../requirements/site-map.md'], // the MCP server (ask_isvara, book resources, the site map tool)
   },
   // The Signal redesign was previewed under /prototype before it became the site. Links shared
   // from that preview land on the same screen at its real URL.

@@ -4,7 +4,7 @@
 // edition) answers 308 to its value, the page that holds the text now, or the Part's opening page
 // when the Book no longer holds the chapter. A browser keeps the #section across a redirect.
 // guideRedirects: /guide, /guide/<book> and /map answer 308 to /learn once /learn exists. Before
-// that the site map keeps them live (spec/site-map.md), so nothing redirects to a missing page.
+// that the site map keeps them live (requirements/site-map.md), so nothing redirects to a missing page.
 
 export function bookMoveRedirects(moves) {
   return Object.entries(moves).map(([from, to]) => ({

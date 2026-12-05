@@ -1,5 +1,5 @@
 // R-PERF-002, T-PERF-002a and T-PERF-002b: the first load of a page of the Book is small. Reads the build output (.next): for each page of
-// spec/site-map.md that the build made as HTML, the scripts the page tags load at first (those a modern browser fetches, so not
+// requirements/site-map.md that the build made as HTML, the scripts the page tags load at first (those a modern browser fetches, so not
 // `nomodule`) and its stylesheets, compressed as a server sends them; a page over its limit fails the check and names the page and the file.
 //   node tests/check-bundle-size.mjs            the real build
 //   node tests/check-bundle-size.mjs --fixtures the check on a planted 400 kB script (T-PERF-002b), which must fail
@@ -99,7 +99,7 @@ function planted() {
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  const siteMap = readFileSync(new URL('../../spec/site-map.md', import.meta.url), 'utf8');
+  const siteMap = readFileSync(new URL('../../requirements/site-map.md', import.meta.url), 'utf8');
   if (process.argv.includes('--fixtures')) {
     const dir = planted();
     try {

@@ -6,9 +6,15 @@ A reading site over the Book on running a private cloud, Private Cloud Managemen
 
 ## Folders
 
-The top level holds three folders: [`spec/`](spec), the plan (requirements, the visitor experience, the design directions); [`website/`](website), everything isvara.io is built from and tested with, where `book/` is the Book's text and the method tutorial, `site-logic/` the code behind the pages, `user-interface/` what a visitor sees, `tests/` the tests and checks, and `scripts/` the programs run by hand; and [`fleet-console/`](fleet-console), a separate browser app that the website serves at `/fleet`.
+The folders follow the order of the work, each one read by the next (R-REPO-014 in [clean-up.md](requirements/clean-up.md)):
 
-The pages of isvara.io, with who each is for, the milestone that builds it and whether it exists, are listed in [`spec/site-map.md`](spec/site-map.md); `npm run check:site-map` keeps that list true. The menus, the wireframes and the journeys are in [`spec/visitor-experience.md`](spec/visitor-experience.md).
+- [`requirements/`](requirements): what the site must do, with the page specifications, the site map, the structure of the Book and the review of the tools.
+- [`architecture/`](architecture): how it is put together, starting with the [MCP server](architecture/MCP.md).
+- [`design/`](design): how it looks and behaves for a visitor: [`DESIGN.md`](design/DESIGN.md), the design directions, the visitor experience and the wireframes.
+- Build, today in [`website/`](website) and [`fleet-console/`](fleet-console): the Next.js code behind isvara.io, where `book/` is the Book's text and the method tutorial, `site-logic/` the code behind the pages, `user-interface/` what a visitor sees and `scripts/` the programs run by hand; and a separate browser app that the website serves at `/fleet`.
+- QA, today in `website/tests/`: the tests and checks that prove the build meets the requirements.
+
+The pages of isvara.io, with who each is for, the milestone that builds it and whether it exists, are listed in [`requirements/site-map.md`](requirements/site-map.md); `npm run check:site-map` keeps that list true. The menus, the wireframes and the journeys are in [`design/visitor-experience.md`](design/visitor-experience.md).
 
 Next.js fixes two names inside `website/`: `app/`, where each folder is a web address (a name in brackets groups addresses by the visitor's reason to come and is left out of the address, so `app/(tools)/health-check/` serves `/health-check`), and `public/`, whose files are served as they are.
 

@@ -14,7 +14,7 @@ export const metadata: Metadata = {
   twitter: { card: 'summary_large_image', title: `${TITLE} · Isvara`, description: DESC },
 };
 
-// The five parts of the Practice wireframe, in its order (R-PRACTICE-001, spec/visitor-experience.md section Practice).
+// The five parts of the Practice wireframe, in its order (R-PRACTICE-001, design/visitor-experience.md section Practice).
 const TILES: { href: string; name: string; text: string; action: string }[] = [
   { href: '/practice/quiz', name: 'Quiz', text: 'Pick a topic, or a topic and a lens. A round has 10 questions.', action: 'Start a round' },
   { href: '/practice/mastery', name: 'Mastery map', text: 'Topics against the four lenses, filled in as you answer. Shows the lens to study next.', action: 'Open the map' },
