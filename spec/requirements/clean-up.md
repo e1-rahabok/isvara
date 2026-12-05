@@ -46,6 +46,8 @@ Test scenarios:
 
 Milestone: M3.5.
 
+Status: replaced by R-REPO-014 once the third pull request of its move plan merges. Until then it holds for the folders that have not moved, and its check, T-REPO-013b, follows each move.
+
 Why: the author opens the repository and meets eleven folders at the top, two of them named by the framework, beside a README table of all 32 folders. A reader who must open a map to read the tree has documentation where a name would do, and the M2 check passed whatever the names were: it compared the map with the disk.
 
 Source: DESIGN-6 (the top level as a table of contents; a map only for a name a framework fixes); DESIGN-29 (the Vercel projects build from `website/`); the author, 2026-11-30, in [round 6](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/author-input/interview-round-6.md#the-author-as-the-tester-and-rules-kept-in-memory): "I notice you did not redesign isvara top level folder structure so it's self explanatory. It does not meet your design spec where you minimize documentation."; the author, 2026-11-28: "Design the folder properly. Maybe you need additional layer of folder hierarchy?"
@@ -73,3 +75,39 @@ Test scenarios:
 - T-REPO-013e (anywhere, manual by QA, in a scratch clone): a commit on top of the original's `main` that changes one line of a book's Markdown file merges into the moved tree with no conflict, and the line arrives in `website/book/`; after the merge of the pull request, the sync workflow run on demand ends without an error.
 - T-REPO-013f (anywhere, manual by QA, a search of the five repositories): no rules file, workflow, tool or document names a path the move removed.
 - T-REPO-013g (anywhere, manual by QA through the Vercel connector, before and after the merge): the live project's Root Directory and its latest production deployment are the same before and after, and `https://isvara.io/` answers 200.
+
+### R-REPO-014 The top level follows the order of the work
+
+Milestone: M4.
+
+Why: the author, 2026-12-05, asked for the folders of the website's development to reflect professional software development, in five areas where it shows two. Today `spec/` mixes requirements, page specifications, design and the author's review lists, and no file says in what order they are read. `website/` holds code and the tests together, and `fleet-console/` sits at the top level though it is a second application.
+
+Source: the author, 2026-12-05, in [round 8](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/author-input/interview-round-8.md#the-website-folders-follow-the-order-of-professional-software-development): "Shouldn't be Requirements --> Architecture --> Design --> Build --> QA? This means 5 top level folders, not 2." and "You're the website application architect. You know the best practice of web application development. Review and improve as you deem appropriate. You have my full approval."; DESIGN-6 (the top level as a table of contents); DESIGN-29 (the Vercel projects build from one Root Directory).
+
+- Given the repository's tree
+- When a reader opens the repository's front page
+- Then the top level holds five folders, in the order of the work: `requirements/`, what the site must do; `architecture/`, how it is put together; `design/`, how it looks and behaves for a visitor; `build/`, the code; `qa/`, the tests and checks that prove the build meets the requirements
+- And each folder holds only what the next one reads or proves: design reads requirements and architecture, build reads all three, qa reads all four
+- And `requirements/` holds the requirement files, the page specifications in `pages/`, the site map, the structure and numbering of the Book, the quote of the week and the review of the tools
+- And `architecture/` holds the description of the MCP server and the architecture text of CLAUDE-ARCHITECTURE.md; the system design that binds all repositories stays in the workspace
+- And `design/` holds `DESIGN.md`, the design directions with their drawings, the visitor experience and the wireframes
+- And `build/` holds two projects: `website/`, the Next.js project and the project's Vercel Root Directory, and `your-own-vcenter/`, the standalone application that today is `fleet-console/`
+- And `website/` keeps the files that Next.js looks for at its root (`app/`, `public/`, `middleware.ts`, `next.config.mjs`, `package.json`, `tsconfig.json`), `user-interface/`, `site-logic/`, `book/` and `scripts/`, so a deviation from the five areas inside `build/` is only what the framework fixes
+- And a check that the build runs (for example the export check in `npm run build`) stays in `build/website/scripts/`, because the Vercel build reads the Root Directory only
+- And `qa/` holds the test and check programs, the journeys, the fixtures and the reports of QA
+- And beside the five folders the top level holds only files that a tool or a reader looks for there: `README.md`, `CLAUDE.md`, `CLAUDE-PROJECT.md`, `CLAUDE-ARCHITECTURE.md`, `OPEN-QUESTIONS.md`, `SECURITY.md`, `CONTRIBUTING.md`, `THIRD-PARTY-NOTICES.md`, `style-baseline.yaml`, `.github/` and `.gitignore`
+- And [README.md](../../README.md) says in five lines what the five folders hold and in which order they are read, and has no table of folders
+- And no web address changes, no import breaks, and every check of the repository runs as before from its new place
+- And every file in the five repositories that names a path the move removed names the new path: the rules files, the workflows, the workspace's tools and every link in every document
+- And the move is made in three pull requests of moves only, each with QA's report: the documents first (`spec/` to `requirements/`, `design/` and `architecture/`), the tests second (`website/tests/` to `qa/`), the website and the application third (`website/` to `build/website/` and `fleet-console/` to `build/your-own-vcenter/`)
+- And before the third pull request merges, the Root Directory of the parallel site's Vercel project is set to `build/website`, so that the pull request's preview is the site that QA tests (R-DEPLOY-001)
+- And the live project and isvara.io do not change (R-DEPLOY-004, CONSTRAINT-10 in the workspace's [brief](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/brief.md))
+- And `website/public/fleet-console/`, the old copy that R-TOOL-007 removes, moves with `website/` and is not deleted by this move
+
+Test scenarios:
+- T-REPO-014a (anywhere, manual by QA with a fresh reader that is told it knows private cloud operations and neither Next.js nor software development): given the tree three levels deep and the README's five lines, the reader writes what each top-level folder holds and says where six things are: what a page must do, the colours and wireframes, the Next.js pages, the calculations behind the calculators, the tests, and the programs run by hand. Expect every top-level folder guessed right and all six answers right; every wrong guess renamed in the same pull request, or answered by the README when a name is fixed by Next.js.
+- T-REPO-014b (anywhere, automated by `check:folders` in CI): the top level holds exactly the five folders and the files above; `build/` holds exactly `website/` and `your-own-vcenter/`; `website/` holds exactly the folders and files Next.js and this requirement name; the README holds no table of folders. A folder added at any of these levels fails until this requirement names it.
+- T-REPO-014c (anywhere, manual by QA): every pull request of the move passes the whole list of checks of `checks.yml` that passed on `main` before it, and QA shows the list with both results. No check is weakened, skipped or deleted.
+- T-REPO-014d (anywhere, manual by QA): a script finds every Markdown link and every path in the five repositories that points into isvara and shows that none points at a path the move removed; the parallel site's preview opens the home page, one Book page, `/learn`, `/tools`, `/applications/your-own-vcenter/` and `/api/mcp`, and the same addresses open on `main` before the move.
+- T-REPO-014e (lab-free, manual by QA, third pull request only): before the merge, the preview of the pull request builds with the Root Directory `build/website`, and after the merge `https://isvara-next.vercel.app` serves the same pages as before.
+
