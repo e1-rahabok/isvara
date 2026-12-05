@@ -82,13 +82,16 @@ if (base) {
       // T-SITE-012c: the home box follows the same order as the week's page.
       const box = await link.evaluate((el) => ({
         text: el.textContent.replace(/\s+/g, ' '),
-        struck: el.querySelector('s')?.textContent ?? null,
+        struck: el.querySelector('[data-wrong-line]')?.textContent ?? null,
+        red: (() => { const w = el.querySelector('[data-wrong-line]'); return w ? getComputedStyle(w).color : null })(),
+        hasStrike: !!el.querySelector('s') || (el.querySelector('[data-wrong-line]') ? getComputedStyle(el.querySelector('[data-wrong-line]')).textDecorationLine.includes('line-through') : false),
         label: !!el.querySelector('[data-wrong-label]'),
       }))
       const cur = weeks[now.index]
+      const isRed = (c) => { const m = /rgba?\((\d+), (\d+), (\d+)/.exec(c ?? ''); return !!m && +m[1] >= 190 && +m[2] <= 110 && +m[3] <= 110 }
       if (cur.strike) {
         const i1 = box.text.indexOf(cur.strike), i2 = box.text.indexOf('Wrong'), i3 = box.text.indexOf(cur.quote)
-        expect(box.struck === `“${cur.strike}”` && box.label && i1 >= 0 && i1 < i2 && i2 < i3, `012c: the home box shows the wrong line, then "Wrong", then the quote (week ${now.index + 1})`)
+        expect(box.struck === `“${cur.strike}”` && box.label && !box.hasStrike && isRed(box.red) && i1 >= 0 && i1 < i2 && i2 < i3, `012c: the home box shows the wrong line in red with no strike, then "Wrong", then the quote (week ${now.index + 1})`)
       } else {
         expect(box.struck === null && !box.label && !/Wrong/.test(box.text), `012c: the home box of a week with no wrong line shows the quote alone (week ${now.index + 1})`)
       }

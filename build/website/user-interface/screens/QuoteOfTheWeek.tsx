@@ -26,7 +26,7 @@ export function QuoteOfTheWeek({ items, initial }: { items: Item[]; initial: { i
       <span style={{ display: 'block', fontFamily: MONO, fontSize: '12px', letterSpacing: '.08em', textTransform: 'uppercase', color: 'var(--accent)', marginBottom: '10px' }}>Quote of the week</span>
       {q.strike && (
         <>
-          <s style={{ display: 'block', color: 'var(--mute)', fontSize: '15px', marginBottom: '6px' }}>“{q.strike}”</s>
+          <span data-wrong-line style={{ display: 'block', color: 'var(--red)', fontSize: '15px', marginBottom: '6px' }}>“{q.strike}”</span>
           <span data-wrong-label style={{ display: 'block', fontFamily: MONO, fontSize: '12px', fontWeight: 700, letterSpacing: '.08em', textTransform: 'uppercase', color: 'var(--accent)', marginBottom: '6px' }}>Wrong</span>
         </>
       )}

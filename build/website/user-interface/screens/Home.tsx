@@ -63,6 +63,8 @@ export function Home({ starts, parts, entries, applications, quote, built }: Hom
   return (
     <main>
       <section style={{ ...section, paddingTop: 'clamp(32px,5vw,72px)' }}>
+        <div className="home-top">
+        <div className="home-top-main">
         <h1 className="home-intro" style={{ margin: '0', fontSize: 'clamp(34px,4.6vw,60px)', fontWeight: '500', letterSpacing: '-.04em', lineHeight: '1.04', textWrap: 'balance', maxWidth: '18ch' }}>Isvara, a field guide to running a private cloud</h1>
         <p className="home-intro" style={{ margin: '16px 0 0', maxWidth: '62ch', fontSize: 'clamp(16px,1.4vw,18px)', lineHeight: '1.6', color: 'var(--mute)' }}>
           A Book on VMware Cloud Foundation and vSphere operations, written for administrators, with Agent E2 to answer questions from it.
@@ -91,6 +93,14 @@ export function Home({ starts, parts, entries, applications, quote, built }: Hom
         {visit?.kind === 'return' && turns.length > 0 && (
           <Link href="/ask" data-home-thread className="h-text-accent" style={{ display: 'inline-block', marginTop: '12px', fontSize: '15px', fontWeight: '500', color: 'var(--accent)' }}>Continue your last thread</Link>
         )}
+        </div>
+        <div className="home-top-side desktop-only" data-home-picture style={box}>
+          <div style={label}>The Big Picture</div>
+          <h2 style={h2}>Parts of the product</h2>
+          <p style={body}>Agent E2 holds the knowledge from the Book. isvara.io, PCM (Private Cloud Manager) and the VCF vCommunity Adapter read it, so all three give the same numbers.</p>
+          <Link href="/concept" className="h-text-accent" style={{ display: 'inline-block', marginTop: '14px', fontSize: '15px', fontWeight: '500', color: 'var(--accent)' }}>The whole concept</Link>
+        </div>
+        </div>
       </section>
 
       {/* Below 768 pixels the home page is the phone set: the Ask box and search above, then this week, today's question and the invitation (R-SITE-008). */}
@@ -98,6 +108,29 @@ export function Home({ starts, parts, entries, applications, quote, built }: Hom
 
       <section className="desktop-only" style={section} aria-label="The Book, the applications and the rest">
         <div className="home-grid">
+                    <div className="hg-7" data-home-applications>
+            <div style={label}>Applications</div>
+            <h2 style={h2}>{applications.vcenter ? 'Two applications for your private cloud' : 'An application for your private cloud'}</h2>
+            <div style={{ marginTop: '16px' }}><ApplicationCards {...applications} /></div>
+          </div>
+          <div className="hg-5 hg-stack">
+            <div data-home-answer className="stretch-card" style={box}>
+              <div data-home-quote>{quote}</div>
+              {built.leaders && (
+                <Link href="/leaders" data-home-leaders className="h-text-accent above" style={{ display: 'inline-block', marginTop: '14px', fontSize: '15px', fontWeight: '500', color: 'var(--accent)' }}>CIO brief: the eleven corrections on one page</Link>
+              )}
+            </div>
+          </div>
+          <div className="hg-4 hg-stack">
+            {built.practiceWeek && (
+              <div data-home-quiz style={box}>
+                <div style={label}>Quiz of the week</div>
+                <h2 style={h2}>Five questions on this week&apos;s quote</h2>
+                <p style={body}>The same five for every visitor this week. You get your score, the reasons, and a card to share.</p>
+                <Link href="/practice/week" className="h-fill" style={{ display: 'inline-block', marginTop: '16px', padding: '12px 20px', borderRadius: '9px', background: 'var(--accent-fill)', color: '#0e1014', fontSize: '15px', fontWeight: '600' }}>Take the quiz</Link>
+              </div>
+            )}
+          </div>
           <div className="hg-8 hg-stack">
           {visit?.kind === 'return' && (
             <div data-home-return className="hg-continue">
@@ -137,33 +170,6 @@ export function Home({ starts, parts, entries, applications, quote, built }: Hom
             </div>
             <Link href="/learn" className="h-fill" style={{ display: 'inline-block', marginTop: '20px', padding: '12px 20px', borderRadius: '9px', background: 'var(--accent-fill)', color: '#0e1014', fontSize: '15px', fontWeight: '600' }}>Open the Book</Link>
           </div>
-          </div>
-          <div className="hg-4 hg-stack">
-            <div data-home-answer className="stretch-card" style={box}>
-              <div data-home-quote>{quote}</div>
-              {built.leaders && (
-                <Link href="/leaders" data-home-leaders className="h-text-accent above" style={{ display: 'inline-block', marginTop: '14px', fontSize: '15px', fontWeight: '500', color: 'var(--accent)' }}>CIO brief: the eleven corrections on one page</Link>
-              )}
-            </div>
-            {built.practiceWeek && (
-              <div data-home-quiz style={box}>
-                <div style={label}>Quiz of the week</div>
-                <h2 style={h2}>Five questions on this week&apos;s quote</h2>
-                <p style={body}>The same five for every visitor this week. You get your score, the reasons, and a card to share.</p>
-                <Link href="/practice/week" className="h-fill" style={{ display: 'inline-block', marginTop: '16px', padding: '12px 20px', borderRadius: '9px', background: 'var(--accent-fill)', color: '#0e1014', fontSize: '15px', fontWeight: '600' }}>Take the quiz</Link>
-              </div>
-            )}
-          </div>
-                    <div className="hg-6" data-home-applications>
-            <div style={label}>Applications</div>
-            <h2 style={h2}>{applications.vcenter ? 'Two applications for your private cloud' : 'An application for your private cloud'}</h2>
-            <div style={{ marginTop: '16px' }}><ApplicationCards {...applications} /></div>
-          </div>
-                    <div className="hg-6" data-home-picture style={box}>
-            <div style={label}>The parts</div>
-            <h2 style={h2}>Parts of the product</h2>
-            <p style={body}>Agent E2 holds the knowledge from the Book. isvara.io, PCM (Private Cloud Manager) and the VCF vCommunity Adapter read it, so all three give the same numbers.</p>
-            <Link href="/concept" className="h-text-accent" style={{ display: 'inline-block', marginTop: '14px', fontSize: '15px', fontWeight: '500', color: 'var(--accent)' }}>The whole concept</Link>
           </div>
           {visit?.kind === 'first' && (
             <div data-home-first className="hg-4" style={{ ...box, alignSelf: 'start' }}>
