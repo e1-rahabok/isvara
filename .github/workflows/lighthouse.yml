@@ -1,33 +1,49 @@
 name: lighthouse
 
-# R-PERF-001 (T-PERF-001a): three pages of the preview inside the Core Web Vitals limits, on Lighthouse's mobile profile, three runs each,
+# R-PERF-001 (T-PERF-001a): three pages of the site built and served by this run inside the Core Web Vitals limits, on Lighthouse's mobile profile, three runs each,
 # the median judged by qa/lighthouse-assert.mjs. The reports are kept as files of the run. The Ask page joins in M5, the home page in M7.
 on:
-  deployment_status:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
 
 permissions:
   contents: read
 
 jobs:
   lighthouse:
-    # A Vercel preview that is ready; the production deployment of isvara.io is not walked here.
-    if: github.event.deployment_status.state == 'success' && github.event.deployment.environment != 'Production'
     runs-on: ubuntu-latest
     timeout-minutes: 25
     defaults:
       run:
         working-directory: build/website
     env:
-      PREVIEW: ${{ github.event.deployment_status.environment_url }}
+      PREVIEW: http://localhost:3000
     steps:
       - uses: actions/checkout@v7
-        with:
-          ref: ${{ github.event.deployment.sha }}
       - uses: actions/setup-node@v6
         with:
           node-version: "22"
+          cache: npm
+          cache-dependency-path: build/website/package-lock.json
+      - run: npm ci --no-audit --no-fund
+      - name: Build the site
+        env:
+          NEXT_PUBLIC_WRITE_TO_EMAIL: fixture@example.test
+          NEXT_PUBLIC_BOTID_OFF: '1'
+          NEXT_PUBLIC_BOOK_MEDIA_BASE: ${{ vars.NEXT_PUBLIC_BOOK_MEDIA_BASE }}
+        run: npm run build
       - name: Three runs of each page
+        env:
+          BOTID_DEVELOPMENT: '1'
+          AGENT_E2_URL: http://127.0.0.1:4599
+          AGENT_E2_SECRET: stub-secret
+          GUARD_MODEL_BASE_URL: http://127.0.0.1:4599/v1
         run: |
+          node ../../qa/stub-agent-e2.mjs 4599 > /tmp/stub.log 2>&1 &
+          npx next start -p 3000 > /tmp/next.log 2>&1 &
+          for i in $(seq 1 60); do curl -fs -o /dev/null http://localhost:3000/robots.txt && break; sleep 1; done
           mkdir -p ../../lighthouse-reports
           for page in "read-part-3-cpu:/read/part-3/cpu" "learn-cpu:/learn/cpu" "learn:/learn"; do
             name="${page%%:*}"; path="${page#*:}"

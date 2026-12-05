@@ -1,17 +1,20 @@
 name: journeys
 
-# R-JOURNEY-010 (T-JOURNEY-010a): every journey of qa/journeys/ walks the preview of the pull request, at 1,000 and at 375 pixels
-# wide. A journey fails on a 4xx or 5xx of the site's own address, a console error or a link that goes nowhere; a failing one keeps its
-# Playwright trace and a screenshot as files of the run, a passing one keeps none.
+# R-JOURNEY-010 (T-JOURNEY-010a): every journey of qa/journeys/ walks the site built and served by this run, at 1,000 and at 375 pixels
+# wide. Vercel posts a commit status for a preview, not a deployment event, so a workflow that waits for the event never ran; this one
+# runs on the pull request and on main. A journey fails on a 4xx or 5xx of the site's own address, a console error or a link that goes
+# nowhere; a failing one keeps its Playwright trace and a screenshot as files of the run, a passing one keeps none.
 on:
-  deployment_status:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
 
 permissions:
   contents: read
 
 jobs:
   journeys:
-    if: github.event.deployment_status.state == 'success' && github.event.deployment.environment != 'Production'
     runs-on: ubuntu-latest
     timeout-minutes: 25
     defaults:
@@ -19,8 +22,6 @@ jobs:
         working-directory: build/website
     steps:
       - uses: actions/checkout@v7
-        with:
-          ref: ${{ github.event.deployment.sha }}
       - uses: actions/setup-node@v6
         with:
           node-version: "22"
@@ -28,11 +29,25 @@ jobs:
           cache-dependency-path: build/website/package-lock.json
       - run: npm ci --no-audit --no-fund
       - run: npx playwright-core install --with-deps chromium
-      - name: Walk the preview
+      - name: Build the site
         env:
-          BASE_URL: ${{ github.event.deployment_status.environment_url }}
+          NEXT_PUBLIC_WRITE_TO_EMAIL: fixture@example.test
+          NEXT_PUBLIC_BOTID_OFF: '1'
+          NEXT_PUBLIC_BOOK_MEDIA_BASE: ${{ vars.NEXT_PUBLIC_BOOK_MEDIA_BASE }}
+        run: npm run build
+      - name: Walk the site
+        env:
+          BOTID_DEVELOPMENT: '1'
+          AGENT_E2_URL: http://127.0.0.1:4599
+          AGENT_E2_SECRET: stub-secret
+          GUARD_MODEL_BASE_URL: http://127.0.0.1:4599/v1
+          BASE_URL: http://localhost:3000
           JOURNEY_OUT: journeys-out
-        run: node ../../qa/journeys/runner.mjs
+        run: |
+          node ../../qa/stub-agent-e2.mjs 4599 > /tmp/stub.log 2>&1 &
+          npx next start -p 3000 > /tmp/next.log 2>&1 &
+          for i in $(seq 1 60); do curl -fs -o /dev/null http://localhost:3000/robots.txt && break; sleep 1; done
+          node ../../qa/journeys/runner.mjs
       - uses: actions/upload-artifact@v7
         if: failure()
         with:
