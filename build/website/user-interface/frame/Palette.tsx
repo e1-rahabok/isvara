@@ -63,8 +63,10 @@ function useFullText(query: string, regex: boolean) {
 }
 
 export function Palette() {
-  const { S, set, go, follow, ask, paletteRef } = useSig();
-  const query = S.q.trim();
+  const { set, go, follow, ask, paletteRef } = useSig();
+  // The query is the palette's own state: kept in the shared store, every key pressed drew the header, the footer and the rest of the shell again.
+  const [q, setQ] = useState('');
+  const query = q.trim();
   const [regex, setRegex] = useState(false);
   const { hits, searching } = useFullText(query, regex);
   const listRef = useRef<HTMLDivElement>(null);
@@ -86,15 +88,15 @@ export function Palette() {
       ...TOOL_GROUPS.flatMap((g) => g.tools).map((t) => ({ kind: 'Tool ' + t[0], label: t[2], run: close(() => follow(toolTarget(t[5]))) })),
       ...QUESTIONS.map((q) => ({ kind: 'Ask', label: q, run: close(() => ask(q)) })),
     ];
-    const q = S.q.trim().toLowerCase();
-    if (!q) return all.slice(0, 12);
+    const needle = q.trim().toLowerCase();
+    if (!needle) return all.slice(0, 12);
     // Prefix the number of the chapter or section: Part 3 has a "Memory" chapter (3) and a "Memory" section in other chapters.
     const chapters = jumpIndex.map((e) => {
       const num = numberOfHref(e.href);
       return { kind: 'Read', label: `${num ? num + ' ' : ''}${e.title} · ${e.bookTitle}`, run: close(() => follow(e.href)) };
     });
-    return [...all, ...chapters].filter((i) => i.label.toLowerCase().includes(q)).slice(0, 40);
-  }, [S.q, set, go, follow, ask]);
+    return [...all, ...chapters].filter((i) => i.label.toLowerCase().includes(needle)).slice(0, 40);
+  }, [q, set, go, follow, ask]);
 
   // The rows, in three runs: the quick matches above (pages, Parts, tools, questions, chapter
   // titles), then the full-text passages, then "ask" with the query. With no quick match the ask
@@ -114,9 +116,9 @@ export function Palette() {
   // The highlighted row, by key so passages arriving below it cannot move it. A new query starts
   // again at the top.
   const [sel, setSel] = useState({ q: '', key: '' });
-  const found = sel.q === S.q ? rows.findIndex((r) => r.key === sel.key) : -1;
+  const found = sel.q === q ? rows.findIndex((r) => r.key === sel.key) : -1;
   const active = rows.length ? Math.max(found, 0) : -1;
-  const pick = (i: number) => setSel({ q: S.q, key: rows[i]?.key ?? '' });
+  const pick = (i: number) => setSel({ q, key: rows[i]?.key ?? '' });
 
   // Keep the highlighted row in view as the arrows move it (and back at the top on a new query).
   useEffect(() => {
@@ -131,7 +133,7 @@ export function Palette() {
     } else if (e.key === 'Enter') {
       e.preventDefault();
       if (rows[active]) rows[active].run();
-      else { set({ palette: false }); ask(S.q); }
+      else { set({ palette: false }); ask(q); }
     }
   };
 
@@ -165,11 +167,11 @@ export function Palette() {
 
   const textNote = searching ? 'searching…' : text.length ? `${text.length} ${text.length === 1 ? 'passage' : 'passages'}` : 'no passages match';
   return (
-    <div onClick={() => set({ palette: false })} style={{ position: 'fixed', inset: '0', zIndex: '60', display: 'flex', justifyContent: 'center', alignItems: 'flex-start', padding: 'min(14vh,120px) 16px 16px', background: 'rgba(6,7,9,.66)', backdropFilter: 'blur(4px)' }}>
+    <div onClick={() => set({ palette: false })} style={{ position: 'fixed', inset: '0', zIndex: '60', display: 'flex', justifyContent: 'center', alignItems: 'flex-start', padding: 'min(14vh,120px) 16px 16px', background: 'rgba(6,7,9,.66)' }}>
       <div ref={boxRef} role="dialog" aria-modal="true" aria-label="Search" onClick={(e) => e.stopPropagation()} style={{ width: 'min(640px,100%)', border: '1px solid rgba(var(--line-rgb),.14)', borderRadius: '14px', background: 'var(--panel2)', boxShadow: '0 40px 100px rgba(var(--shadow-rgb),calc(.6 * var(--shadow-k)))', overflow: 'hidden', animation: 'isv-rise .2s ease both' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '12px', padding: '16px 18px', borderBottom: '1px solid rgba(var(--line-rgb),.08)' }}>
           <span style={{ fontFamily: MONO, color: 'var(--accent)' }}>›</span>
-          <input ref={paletteRef} value={S.q} onChange={(e) => set({ q: e.target.value })} onKeyDown={onKey} placeholder="Search pages, tools and the full text of the guide" aria-label="Search pages, tools and the full text of the guide" spellCheck={false} autoComplete="off" style={{ flex: '1', minWidth: '0', border: '0', outline: '0', background: 'none', fontSize: '17px' }} />
+          <input ref={paletteRef} value={q} onChange={(e) => setQ(e.target.value)} onKeyDown={onKey} placeholder="Search pages, tools and the full text of the guide" aria-label="Search pages, tools and the full text of the guide" spellCheck={false} autoComplete="off" style={{ flex: '1', minWidth: '0', border: '0', outline: '0', background: 'none', fontSize: '17px' }} />
           <label style={{ display: 'flex', alignItems: 'center', gap: '6px', fontFamily: MONO, fontSize: '11px', color: 'var(--mute)', cursor: 'pointer' }}>
             <input type="checkbox" checked={regex} onChange={(e) => setRegex(e.target.checked)} aria-label="Regular expression" />
             <span>.*</span>
