@@ -46,6 +46,15 @@ If the product uses a model, add an evaluation level: a graded set of questions 
 
 Write down which test each kind of change needs, with its cost and who starts it. A change to the code around a model needs no test of the model. A change to what the model reads does. Test each change when it is made, because one run at the end cannot tell which change moved a result. A test that spends your money starts on your go, or under a standing limit you named.
 
+## Two tests that drive a browser
+
+Two terms from web teams appear in the page and journey levels.
+
+- **A journey test** is a script that drives a real browser through a visitor's path. It opens the home page, clicks a chapter, types a search and checks what appears. It is a post-change smoke test: after a patch you power on a VM, ping it, log in and open the application, because each part can pass alone while the path fails. Write each journey from the design ([chapter 8](08-design.md)), one test for each.
+- **Lighthouse** is a free tool from Google that gives a page a score. It loads a page and scores speed, accessibility, web practice and search readiness. A requirement sets limits, and the check fails when a page crosses one. Two common limits are the largest content painted within 2.5 seconds, and no more than 0.2 seconds when the page freezes and ignores clicks. It is a threshold alert on a datastore's latency, applied to a page.
+
+Both are scripts, so they run on every change in the hosted checks ([chapter 11](11-checks.md)).
+
 ## Environments
 
 Every scenario says where it runs: "anywhere", on any machine with fakes, or "lab", on the real system.

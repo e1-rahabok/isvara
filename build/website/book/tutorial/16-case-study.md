@@ -116,6 +116,13 @@ Four connected repositories make one product. A knowledge service answers like a
 - **The fix.** A script resolved each Markdown link against the old tree, mapped it through the list of moves and wrote it relative to the new place, and a second script did the same for GitHub addresses. Each run was compared with the broken links on `main`, and the files the script must leave alone were listed first: the author's quotes, fixtures and pinned copies.
 - **Lesson.** A move of files needs a link check that compares the broken links before and after, and a list of the texts that a rewrite must not touch.
 
+## Day thirteen: words the reports used
+
+- **The question.** The author asked that the tutorial teach the software practice an agent's reports name, because an administrator is no application developer.
+- **What the record shows.** Reports used journeys, Lighthouse, continuous integration, scanners and previews, and the tutorial explained none of them. Even "branch" and "pull request" had no explanation.
+- **The fix.** Each term went into the chapter that holds its topic, with one analogy from infrastructure work, and a check fails when a term goes missing.
+- **Lesson.** Read the reports as a reader who does not know the field, and list each word that no chapter explains.
+
 ## Lessons by chapter
 
 | Chapter | Lesson |
@@ -135,3 +142,4 @@ Four connected repositories make one product. A knowledge service answers like a
 | 7 | Open the author's real files before writing their format into a requirement |
 | 7 | Name the unit of specification, and fail the build when a built thing has none |
 | 9 | Compare broken links with `main` before and after a move of files |
+| 11 | A word the agent's reports use and no chapter explains is a gap in the tutorial |

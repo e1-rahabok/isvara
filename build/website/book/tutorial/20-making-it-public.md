@@ -63,6 +63,12 @@ Strangers read a public repository to judge the work. Anyone can fork it, open a
 - **Keep the copy out of search results.** Tell search engines not to index it.
 - **Plan the way back.** Before the switch, write how to restore the old version, and try it once.
 
+## Preview copies and the root directory
+
+- **A preview deployment:** for each pull request the host builds a temporary copy of the site at its own address. You click through the changed pages before the merge, as on a test cluster that exists for one change and is deleted after it.
+- **Mark previews as not for search,** like the test copy above, and keep their keys apart from the live ones.
+- **The root directory:** when a repository holds several projects in folders, the host must know which folder to build. That setting is the root directory. If it names the wrong folder, the build fails or deploys the wrong project, so write it down with the other settings.
+
 ## Fork and deploy
 
 - **A reader's own copy:** a reader forks the public repository, connects the fork to a host of their own, and sets their own keys. Nothing in the fork needs your secrets to build.
