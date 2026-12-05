@@ -3,13 +3,13 @@ import { Fragment } from 'react';
 import Link from '@/user-interface/frame/PageLink';
 import { notFound } from 'next/navigation';
 import books from '@/book/books.json';
-import bookIndex from '@/book/chapter-index.json';
 import edition from '@/book/edition.json';
 import pageDates from '@/book/page-dates.json';
 import { pagesForBook, sectionsForPage } from '@/site-logic/book-reading/chapterIndex';
 import { addressOfEntry, numbered, outlineForBook } from '@/site-logic/book-reading/bookOutline';
-import { pageMarkdown } from '@/site-logic/book-reading/chapterMarkdown';
-import { markdownHtml } from '@/site-logic/book-reading/markdownHtml';
+import { bookPageHtml } from '@/site-logic/book-reading/bookPageHtml';
+import { keepBookText } from '@/site-logic/book-reading/bookTextRegistry';
+import { BookText } from '@/user-interface/reader/BookText';
 import { PARTS } from '@/user-interface/frame/model';
 import { MONO } from '@/user-interface/frame/ui';
 import { ReaderActions } from '@/user-interface/screens/ReaderActions';
@@ -20,12 +20,12 @@ import { WriteButtons } from '@/user-interface/learn/WriteButtons';
 import { ReaderOutline } from '@/user-interface/reader/Outline';
 import { ReaderSelectToAsk } from '@/user-interface/reader/SelectToAsk';
 import { ReaderSession } from '@/user-interface/reader/ReaderSession';
-import { noteEntries, notesOfPage } from '@/site-logic/book-reading/notesData';
+import { noteEntries } from '@/site-logic/book-reading/notesData';
 import { noteHref } from '@/site-logic/book-reading/notes.mjs';
 import { CourseTrail } from '@/user-interface/reader/CourseTrail';
 import { courseModel, courseTopics } from '@/site-logic/book-reading/learnModels';
 import { diagramsForPage } from '@/site-logic/infographics/diagramData';
-import { coursesOfPage, linkTargets, linkTitles } from '@/site-logic/book-reading/pageFrame.mjs';
+import { coursesOfPage } from '@/site-logic/book-reading/pageFrame.mjs';
 import { OG_IMAGE } from '@/site-logic/common/seo';
 
 /** The chapters of the four counters, where the reader can score a reading of that counter. */
@@ -117,7 +117,6 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   };
 }
 
-const TARGETS = linkTargets(bookIndex as { title: string; href: string; level: number }[]);
 const fmtDate = (iso: string) => new Date(`${iso}T00:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 const read = (book: string, page: string) => `/read/${book}/${page}`;
 const label = (b: { id: string; title: string; altitude: string }) => (b.id === 'exec-summary' ? b.title : `${b.title} · ${b.altitude}`);
@@ -133,6 +132,8 @@ export default async function Page({ params }: { params: Promise<{ slug: string;
   if (idx === -1) notFound();
   const pg = pages[idx];
   const chapters = outlineForBook(slug);
+  const textId = `book-text-${slug}-${page}`;
+  keepBookText(textId, bookPageHtml(slug, page, book.file, pg));
   const outline = sectionsForPage(slug, page).map((o) => ({ anchor: o.anchor, title: o.title, level: o.level }));
   // Ask's grounding hint for this page, in the same form the old reader registered.
   const chapter = `${book.title} — ${pg.title} (${book.altitude})`;
@@ -298,10 +299,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string;
             Last changed {fmtDate(dates.changed)}{dates.corrected ? ` · Corrected on ${fmtDate(dates.corrected)}` : ''}
           </p>
         )}
-        <div
-          className="sig-site prose sig-prose"
-          dangerouslySetInnerHTML={{ __html: markdownHtml(linkTitles(pageMarkdown(book.file, pg), TARGETS, [pg.title, ...outline.map((o) => o.title)]), { notes: notesOfPage(slug, page), slugs: true }) }}
-        />
+        <BookText id={textId} className="sig-site prose sig-prose" />
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(min(100%,240px),1fr))', gap: '12px', marginTop: '56px' }}>
           {prev ? (
             <Link href={prev.href} className="h-line30" style={adjCard}>

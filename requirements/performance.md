@@ -15,10 +15,12 @@ Milestone: M4.
 - Then LCP is at most 2.5 seconds and CLS is at most 0.1 on each page
 - And Total Blocking Time, the lab's stand-in for INP, is at most 200 milliseconds on each page
 - And a pull request that breaks a limit fails its check, and the failure names the page and the measure
+- And a Book page paints its text before its scripts load: the build holds the page's async scripts, and one small inline script releases them after the first frame, in their written order (`build/website/site-logic/common/deferScripts.mjs`, applied by `scripts/csp-hashes.mjs`); the lab's estimate counts a script that starts before the text's paint, and the two came within ten milliseconds of each other, which moved the Book page between 2.1 and 3.0 seconds on the runner (measured 2026-12-05; with the scripts held it measures 1.5 to 1.8 seconds locally)
 
 Test scenarios:
 - T-PERF-001a (anywhere, automated by `.github/workflows/lighthouse.yml` on the site built and served by the run): the three pages pass; the run's report is attached to the pull request.
 - T-PERF-001b (anywhere, automated by a unit test of the Lighthouse assertion file against a stored report, to write): a report with LCP of 4 seconds, one with CLS of 0.3 and one with a blocking time of 600 milliseconds each fail the assertion; the report of a good run passes.
+- T-PERF-001d (anywhere, automated by `qa/test-defer-scripts.mjs`): a page with async scripts has them held and released by one loader that the script policy can hash; a noModule script, a page with no async script and a second run stay as they were.
 - T-PERF-001c (anywhere, journey test, to write): on the preview, type a query in the ⌘K search box and open a result; the interaction's delay, read with the browser's event timing, is at most 200 milliseconds at the 75th percentile of ten tries.
 
 ### R-PERF-002 The first load of a Book page is small, and Ask's is too from M5
@@ -34,10 +36,12 @@ Milestone: M4.
 - Then the script it loads at first is at most 170 kB compressed, and the stylesheet at most 50 kB compressed
 - And the Markdown answer renderer, the spreadsheet reader for attached CSV files (from M5) and the chart code load only when an answer, an attachment or a chart is on the screen
 - And the size is checked by the build, which fails when a page passes its limit
+- And a Book page's text is sent once: in the page's HTML, and not a second time in the data the framework adds for rebuilding the page, which on `/read/part-3/cpu` was 247 kB of 448 kB and 19 kB of 68 kB compressed (measured 2026-12-05; removing it lowered the lab's LCP by about 0.25 s); a visitor who reaches a Book page by a link inside the site gets the page by a full load, because the text then comes only from the HTML
 
 Test scenarios:
 - T-PERF-002a (anywhere, automated by `qa/check-bundle-size.mjs` on the build output, to write): every page in the site map is under its limit; the report lists the five largest scripts of each page.
 - T-PERF-002b (anywhere, automated by a unit test of the same check with a planted 400 kB script, to write): the check exits 1 and names the page and the file.
+- T-PERF-002d (anywhere, automated by `qa/check-book-text-once.mjs` on the built site): the HTML of `/read/part-3/cpu` holds the text of the page once: the id of its first figure appears twice in the file (the figure's `id` and its address) and not four times.
 - T-PERF-002c (anywhere, journey test, to write; its Ask part from M5): on the preview, the first load of a Book page makes no request for the spreadsheet reader; from M5, opening the Ask page makes none either, and attaching a CSV file makes one.
 
 ### R-PERF-003 Web fonts are few, small and served by isvara.io
