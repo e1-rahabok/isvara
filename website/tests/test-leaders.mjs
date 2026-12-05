@@ -35,6 +35,10 @@ expect(!/Fixture mistake/.test(no) && /Fixture line one/.test(no), 'T-SITE-014b:
 expect(/<s>Fixture mistake\.<\/s>/.test(yes), 'T-SITE-014b: a row with accepted true does not show its struck line')
 expect((yes.match(/href="\/read\//g) ?? []).length === 1 && /leaders-print/.test(yes), 'T-SITE-014b: the row with a section has no link, or lacks its printed address')
 
+// No address as text: the markup, with tags, styles and attribute values removed, holds no path of the Book, shown or printed (R-SITE-014).
+const visible = (html) => html.replace(/<(style|script)[\s\S]*?<\/\1>/g, '').replace(/<[^>]*>/g, ' ')
+expect(!/\/read\/|\/learn\/|https?:\/\//.test(visible(yes)) && /Fixture section/.test(visible(yes)), 'T-SITE-014b: a row shows a path or an address as text, or lacks its section title')
+
 const base = process.env.BASE_URL
 if (base) {
   const r = await fetch(new URL('/leaders', base))
@@ -57,6 +61,7 @@ if (base) {
   for (const row of rows.filter((x) => x.strike && !x.accepted)) {
     expect(!html.includes(esc(row.strike)) && !html.includes(row.strike), `T-SITE-014b: /leaders carries the unaccepted struck line "${row.strike}" in its source`)
   }
+  expect(!/\/read\/|\/learn\/|https?:\/\//.test(visible(html)), 'T-SITE-014b: /leaders shows a path or an address as text')
   expect(!/<input|<textarea|<form/.test(html), 'R-SITE-014: the page has something to type')
   for (const row of rows.filter((x) => x.section)) {
     const p = await fetch(new URL(row.section.href.split('#')[0], base))
