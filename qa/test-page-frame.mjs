@@ -77,7 +77,7 @@ if (base) {
     expect((await page.textContent('[data-courses]'))?.includes('CPU course'), '006a: the CPU course is among the courses of the page')
     expect(await page.$('[data-course-trail]') === null, '006a: opened directly, the page shows no lesson')
     await page.goto(`${base}/learn/cpu`)
-    await page.locator('#lesson-1 a[href^="/read/"]:visible').first().click()
+    await page.locator('#lesson-1 a[href="/read/part-3/cpu#architecture"]').first().click()
     await page.waitForURL(/\/read\//)
     await page.waitForSelector('[data-course-trail]')
     const trail = (await page.textContent('[data-course-trail]')) ?? ''

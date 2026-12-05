@@ -29,6 +29,7 @@ const plexMono = localFont({
   src: [{ path: '../public/fonts/ibm-plex-mono/ibm-plex-mono-latin-400-normal.woff2', weight: '400', style: 'normal' }],
   variable: '--sig-mono',
   display: 'swap',
+  preload: false, // short labels and figures: the file loads when the page asks for it, not ahead of the first text (R-PERF-001)
 });
 
 const SITE_URL = 'https://isvara.io';

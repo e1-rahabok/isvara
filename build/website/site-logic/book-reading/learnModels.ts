@@ -121,7 +121,7 @@ export const canonicalRoute = (route: string[]) => canonical(bookMap, route);
 /** The addresses to list in the sitemap: each reviewed course, and each point at its canonical address. */
 export const learnAddresses = (): string[] => [
   '/learn/sp5-framework',
-  ...(visibleCourses(bookMap) as { id: string }[]).map((c) => c.id).map((t) => `/learn/${t}`),
+  ...(visibleCourses(bookMap) as { id: string }[]).map((c) => c.id).flatMap((t) => [`/learn/${t}`, ...(courseModel(t)?.lessons ?? []).map((l) => `/learn/${t}/lessons/${l.n}`)]),
   // A point built only from draft courses is a draft: noindex and not listed (R-CONTENT-012).
   ...(bookMap.points ?? []).filter((p) => !isDraftPoint(bookMap, p)).map((p) => addressOf(canonical(bookMap, p.topics))),
 ];

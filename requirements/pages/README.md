@@ -15,6 +15,7 @@ Before this folder, a page had a wireframe in [visitor-experience.md](../../desi
 | The Book: start page | `/learn` | [learn.md](learn.md) | Wireframe, content rules |
 | The SP5 framework, in order | `/learn/sp5-framework` | [learn-sp5-framework.md](learn-sp5-framework.md) | Rules only, no page spec |
 | A course on one topic | `/learn/<topic>` | [learn-topic.md](learn-topic.md) | Wireframe, content rules |
+| A lesson of a course | `/learn/<topic>/lessons/<n>` | [learn-lesson.md](learn-lesson.md) | Wireframe, content rules |
 | A point of the grid | `/learn/<topic>/<point>` | [learn-point.md](learn-point.md) | Rules only, no page spec |
 | A page of the Book | `/read/<book>/<page>` | [read-page.md](read-page.md) | Wireframe, content rules |
 | A technical note | `/read/notes/<note>` | [read-notes.md](read-notes.md) | Rules only, no page spec |
@@ -56,4 +57,4 @@ Before this folder, a page had a wireframe in [visitor-experience.md](../../desi
 - Each address named here, in backticks, needs no spec: the check reads this list. Only a redirect or a file that is not a page belongs here.
 - Addresses that redirect: `/guide`, `/guide/<book>` and `/read/<book>` go to the pages that replace them.
 - Not pages: the files under `/api`, `/health`, `/llms.txt` and `/.well-known/security.txt`.
-- Planned, with no page yet: `/safety`, `/applications/your-own-vcenter` and `/learn/<topic>/lessons/<n>`. Each gets a file when its page is built.
+- Planned, with no page yet: `/safety` and `/applications/your-own-vcenter`. Each gets a file when its page is built.

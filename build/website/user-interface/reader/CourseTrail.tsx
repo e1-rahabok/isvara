@@ -15,8 +15,10 @@ export function CourseTrail({ uses, lessons }: { uses: Use[]; lessons: Lessons }
   useEffect(() => {
     let from = '';
     try {
-      const ref = new URL(document.referrer);
-      if (ref.origin === location.origin) from = ref.pathname.match(/^\/learn\/([^/]+)\/?$/)?.[1] ?? '';
+      if (document.referrer) {
+        const ref = new URL(document.referrer);
+        if (ref.origin === location.origin) from = ref.pathname.match(/^\/learn\/([^/]+)(?:\/lessons\/\d+)?\/?$/)?.[1] ?? '';
+      }
       if (from) sessionStorage.setItem('isv:course', from);
       else from = sessionStorage.getItem('isv:course') ?? '';
     } catch { /* no referrer or no storage: no trail */ }
@@ -25,8 +27,8 @@ export function CourseTrail({ uses, lessons }: { uses: Use[]; lessons: Lessons }
   if (!at) return null;
   return (
     <p data-course-trail style={{ margin: '14px 0 0', fontFamily: MONO, fontSize: '12.5px', color: 'var(--mute)' }}>
-      <Link href={`/learn/${at.id}#lesson-${at.lesson.n}`} className="h-text-accent">{at.name} course, lesson {at.lesson.n}: {at.lesson.title}</Link>
-      {at.next && <> · <Link href={`/learn/${at.id}#lesson-${at.next.n}`} className="h-text-accent" style={{ color: 'var(--accent)' }}>Next lesson →</Link></>}
+      <Link href={`/learn/${at.id}/lessons/${at.lesson.n}`} className="h-text-accent">{at.name} course, lesson {at.lesson.n}: {at.lesson.title}</Link>
+      {at.next && <> · <Link href={`/learn/${at.id}/lessons/${at.next.n}`} className="h-text-accent" style={{ color: 'var(--accent)' }}>Next lesson →</Link></>}
     </p>
   );
 }

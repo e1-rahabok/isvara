@@ -1,5 +1,5 @@
 // The page tests of /learn (R-CONTENT-009 to R-CONTENT-012, R-CONTENT-018):
-//   T-CONTENT-009b, T-CONTENT-009c, T-CONTENT-009e, T-CONTENT-010a, T-CONTENT-010b, T-CONTENT-010c, T-CONTENT-011a, T-CONTENT-011b, T-CONTENT-011c, T-CONTENT-012a, T-CONTENT-018a.
+//   T-CONTENT-009b, T-CONTENT-009c, T-CONTENT-009e, T-CONTENT-010a, T-CONTENT-010b, T-CONTENT-010c, T-CONTENT-010d, T-CONTENT-011a, T-CONTENT-011b, T-CONTENT-011c, T-CONTENT-012a, T-CONTENT-018a.
 //   node ../../qa/test-learn.mjs                                   the rules on fixture maps, and the real map's points, no server
 //   BASE_URL=http://localhost:3000 node ../../qa/test-learn.mjs    also the pages of a running build, as a reader gets them
 // The fixture maps are small and written here; the pages are read as HTML from the server, never from the source.
@@ -203,21 +203,38 @@ if (base) {
   expect(/A gap/.test(lt2) && /Know this area\? Write to us/.test(lt2), 'T-CONTENT-010a: /learn/cpu shows no gap with "Know this area? Write to us"')
   // R-CONTENT-003, R-CONTENT-010: a lesson holds the Book's own text of its sections, not only their headings.
   const bookWords = (html) => { const bare = html.replace(/<script[\s\S]*?<\/script>/g, ''); return { blocks: [...bare.matchAll(/data-book-text/g)].length, chars: bare.length - withoutBookText(bare).length } }
-  // T-CONTENT-010b: the lessons that name sections are read from the real map, never from a fixed list. Every built course is read.
+  // T-CONTENT-010b: the lessons that name sections are read from the real map, never from a fixed list. Every built course is read; the text
+  // is on the lesson's own page, and the course page holds none of it.
   const pageOf = { cpu }
   for (const c of real.courses.filter((c) => c.id !== 'cpu')) pageOf[c.id] = await get(`/learn/${c.id}`)
+  const lessonPage = {}
   for (const course of real.courses) {
-    const html = pageOf[course.id].html
+    expect(bookWords(pageOf[course.id].html).blocks === 0, `T-CONTENT-010b: the course page /learn/${course.id} holds the Book's text, which belongs on the lesson pages`)
     const asked = []
-    course.lessons.forEach((l, i) => {
-      if (!l.sections || l.sections.length === 0) return
+    for (const [i, l] of course.lessons.entries()) {
       const n = i + 1
+      const r = await get(`/learn/${course.id}/lessons/${n}`)
+      lessonPage[`${course.id}/${n}`] = r
+      expect(r.status === 200, `T-CONTENT-010d: /learn/${course.id}/lessons/${n} answered ${r.status}`)
+      if (!l.sections || l.sections.length === 0) continue
       asked.push(n)
-      const part = html.split(`id="lesson-${n}"`)[1]?.split(`id="lesson-${n + 1}"`)[0] ?? ''
-      const w = bookWords(part)
+      const w = bookWords(r.html)
       expect(w.blocks > 0 && w.chars > 1500, `T-CONTENT-010b: lesson ${n} of /learn/${course.id} holds ${w.blocks} blocks of the Book's text and ${w.chars} characters of it, wanted the sections' text`)
-    })
+    }
     expect(asked.length === course.lessons.filter((l) => l.sections && l.sections.length > 0).length && asked.length >= 3, `T-CONTENT-010b: the test read ${asked.length} lessons of the ${course.id} course of the map`)
+  }
+  // T-CONTENT-010d: the lessons of the CPU course are linked in order, and a lesson that is not there is a 404.
+  {
+    const n = real.courses.find((c) => c.id === 'cpu').lessons.length
+    for (let i = 1; i <= n; i++) {
+      const h = hrefs(lessonPage[`cpu/${i}`].html, '/learn/cpu/lessons/')
+      expect(i === n || h.includes(`/learn/cpu/lessons/${i + 1}`), `T-CONTENT-010d: lesson ${i} of the CPU course does not link the next lesson`)
+      expect(i === 1 || h.includes(`/learn/cpu/lessons/${i - 1}`), `T-CONTENT-010d: lesson ${i} of the CPU course does not link the previous lesson`)
+      expect(hrefs(cpu.html, '/learn/cpu/lessons/').includes(`/learn/cpu/lessons/${i}`) || !real.courses.find((c) => c.id === 'cpu').lessons[i - 1].sections?.length, `T-CONTENT-010d: /learn/cpu does not link lesson ${i}`)
+    }
+    expect((await get(`/learn/cpu/lessons/${n + 1}`)).status === 404 && (await get('/learn/cpu/lessons/0')).status === 404, 'T-CONTENT-010d: a lesson that is not in the course opens')
+    const sitemap = await (await fetch(new URL('/sitemap.xml', base))).text()
+    expect(sitemap.includes('/learn/cpu/lessons/1</loc>'), 'T-CONTENT-010d: the lesson pages are not in the sitemap')
   }
   // T-CONTENT-012b: a built course the author has not reviewed shows as a draft, with no review date, no drafted line and no index entry.
   for (const c of real.courses.filter((c) => !c.reviewed)) {
@@ -276,10 +293,13 @@ if (base) {
   }
   // T-CONTENT-010c (the page's own markup): every figure after the first lesson's is lazy.
   {
-    const afterFirst = cpu.html.split('id="lesson-2"')[1] ?? ''
-    const imgs = [...afterFirst.matchAll(/<img\b[^>]*>/g)].map((m) => m[0])
-    const notLazy = imgs.filter((t) => !/loading="lazy"/.test(t))
-    expect(imgs.length > 0 && notLazy.length === 0, `T-CONTENT-010c: ${notLazy.length} of ${imgs.length} figures after the first lesson are not loading="lazy"`)
+    let all = 0, notLazy = 0
+    for (const key of Object.keys(lessonPage).filter((k) => k.startsWith('cpu/'))) {
+      const imgs = [...lessonPage[key].html.matchAll(/<img\b[^>]*>/g)].map((m) => m[0]).slice(1)
+      all += imgs.length
+      notLazy += imgs.filter((t) => !/loading="lazy"/.test(t)).length
+    }
+    expect(all > 0 && notLazy === 0, `T-CONTENT-010c: ${notLazy} of ${all} figures after the first one of a lesson page are not loading="lazy"`)
   }
   // T-CONTENT-010c in a browser: a first load, the network recorded; no figure below the first screen is requested before a scroll.
   // Chrome loads a lazy figure that is within its own distance of the screen (up to 2,500 px), so that distance is the "first screen" margin.
@@ -291,11 +311,11 @@ if (base) {
       const page = await browser.newPage({ viewport: { width: 1280, height: 800 } })
       const asked = []
       page.on('request', (r) => { if (/\/book-media\//.test(r.url())) asked.push(r.url()) })
-      await page.goto(new URL('/learn/cpu', base).href, { waitUntil: 'load' })
+      await page.goto(new URL('/learn/cpu/lessons/3', base).href, { waitUntil: 'load' })
       await page.waitForTimeout(2500)
       const places = await page.evaluate(() => [...document.images].map((i) => ({ src: i.currentSrc || i.src, top: i.getBoundingClientRect().top + window.scrollY })))
       const far = places.filter((f) => asked.includes(f.src) && f.top > 800 + 2500)
-      expect(places.length > 400, `T-CONTENT-010c: the page holds ${places.length} figures, the course shows many more`)
+      expect(places.length > 100, `T-CONTENT-010c: the lesson page holds ${places.length} figures, the lesson shows many more`)
       expect(far.length === 0 && asked.length < places.length / 4, `T-CONTENT-010c: ${asked.length} of ${places.length} figures were requested before a scroll, ${far.length} of them below the first screen`)
     } finally { await browser.close() }
   }

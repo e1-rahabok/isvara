@@ -48,7 +48,7 @@ What each page does, in one short file per page, is in [pages/](pages), with its
 | `/learn/sp5-framework` | The framework, in its order. For: Reader. | parallel only, M4 | R-CONTENT-009 |
 | `/learn/<topic>` | A start and its course; the topics are listed below. For: Reader. | parallel only, M4 | R-CONTENT-010 |
 | `/learn/<topic>/<point>` | A point of the grid, reached by any route of two or three topics. For: Reader. | parallel only, M4 | R-CONTENT-011 |
-| `/learn/<topic>/lessons/<n>` | A lesson of a course split for page weight. For: Reader. | planned, M4 | R-CONTENT-010 |
+| `/learn/<topic>/lessons/<n>` | One lesson of a course, with the Book's text of its sections. For: Reader. | parallel only, M4 | R-CONTENT-010 |
 | `/read/notes/<note>` | A technical note, linked from the section it deepens. For: Reader. | parallel only, M4 | R-CONTENT-025 |
 | `/knowledge/<id>` | A knowledge file as the model reads it, opened from a citation. For: Reader. | parallel only, M4 | R-CONTENT-024 |
 | `/concept` | The whole product explained as one design. For: Leader. | parallel only, M4 | R-CONTENT-023 |

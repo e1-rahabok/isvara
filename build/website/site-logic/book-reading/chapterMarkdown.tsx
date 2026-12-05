@@ -48,8 +48,8 @@ export function pageMarkdown(file: string, pg: { startLine: number; endLine: num
 
 /** Components for one page's render. Book figures live in public/book-media/<book>/ (or the Blob
  *  base in production). Each figure's box is reserved from its source inch dimensions (×96 -> px)
- *  so images streaming in do not shift layout (CLS); the first figure loads eagerly + high priority
- *  as the likely LCP element, the rest stay lazy (`lazyAll`: a page of many sections, such as a course, loads every figure lazily). `mapHref` lets a host re-point internal links. */
+ *  so images streaming in do not shift layout (CLS); the first figure loads eagerly, at the browser's own priority
+ *  (a text block is the page's largest paint, and a figure of 200 kB at high priority delays it, R-PERF-001), the rest stay lazy (`lazyAll`: a page of many sections, such as a course, loads every figure lazily). `mapHref` lets a host re-point internal links. */
 export type SectionNotes = Record<string, { id: string; title: string; kind: string; href: string }[]>;
 
 export function chapterComponents(opts: { mapHref?: (href: string) => string; lazyAll?: boolean; notes?: SectionNotes } = {}): Components {
@@ -101,7 +101,6 @@ export function chapterComponents(opts: { mapHref?: (href: string) => string; la
           height={height}
           loading={eager ? 'eager' : 'lazy'}
           decoding="async"
-          fetchPriority={eager ? 'high' : undefined}
         />
       );
     },

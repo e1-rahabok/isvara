@@ -30,5 +30,5 @@ export default async function Page({ params }: { params: Promise<{ topic: string
   const { topic } = await params;
   const c = courseModel(topic);
   if (!c) notFound();
-  return <Course c={c} />;
+  return <Course c={c} topic={topic} />;
 }
