@@ -1,4 +1,4 @@
-// The course map's check, shared by tests/check-book-map.mjs and scripts/refresh-report.mjs (T-CONTENT-009a, R-CONTENT-016):
+// The course map's check, shared by qa/check-book-map.mjs and scripts/refresh-report.mjs (T-CONTENT-009a, R-CONTENT-016):
 // a map that is missing, is not JSON or has no `courses` array fails and names the file; a section the Book lacks fails and names it.
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs'
 import { checkBookMap } from '../../site-logic/book-reading/bookMap.mjs'

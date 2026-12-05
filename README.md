@@ -6,16 +6,22 @@ A reading site over the Book on running a private cloud, Private Cloud Managemen
 
 ## Folders
 
-The top level holds three folders: [`spec/`](spec), the plan (requirements, the visitor experience, the design directions); [`website/`](website), everything isvara.io is built from and tested with, where `book/` is the Book's text and the method tutorial, `site-logic/` the code behind the pages, `user-interface/` what a visitor sees, `tests/` the tests and checks, and `scripts/` the programs run by hand; and [`fleet-console/`](fleet-console), a separate browser app that the website serves at `/fleet`.
+The folders follow the order of the work, each one read by the next (R-REPO-014 in [clean-up.md](requirements/clean-up.md)):
 
-The pages of isvara.io, with who each is for, the milestone that builds it and whether it exists, are listed in [`spec/site-map.md`](spec/site-map.md); `npm run check:site-map` keeps that list true. The menus, the wireframes and the journeys are in [`spec/visitor-experience.md`](spec/visitor-experience.md).
+- [`requirements/`](requirements): what the site must do, with the page specifications, the site map, the structure of the Book and the review of the tools.
+- [`architecture/`](architecture): how it is put together, starting with the [MCP server](architecture/MCP.md).
+- [`design/`](design): how it looks and behaves for a visitor: [`DESIGN.md`](design/DESIGN.md), the design directions, the visitor experience and the wireframes.
+- Build, today in [`website/`](website) and [`fleet-console/`](fleet-console): the Next.js code behind isvara.io, where `book/` is the Book's text and the method tutorial, `site-logic/` the code behind the pages, `user-interface/` what a visitor sees and `scripts/` the programs run by hand; and a separate browser app that the website serves at `/fleet`.
+- QA, in [`qa/`](qa): the tests and checks that prove the build meets the requirements.
+
+The pages of isvara.io, with who each is for, the milestone that builds it and whether it exists, are listed in [`requirements/site-map.md`](requirements/site-map.md); `npm run check:site-map` keeps that list true. The menus, the wireframes and the journeys are in [`design/visitor-experience.md`](design/visitor-experience.md).
 
 Next.js fixes two names inside `website/`: `app/`, where each folder is a web address (a name in brackets groups addresses by the visitor's reason to come and is left out of the address, so `app/(tools)/health-check/` serves `/health-check`), and `public/`, whose files are served as they are.
 
 ## Stack
 
 - **Next.js (App Router) + TypeScript** on Vercel. Static reading pages, one Route Handler for chat.
-- **Vercel AI SDK v6 + AI Gateway.** Models are referenced as `provider/model` strings; switching is one line.
+- **Vercel AI Gateway.** The guard calls it over HTTP with a `provider/model` string; the site uses no AI library.
 - **Ask: Agent E2** answers each question as a job (R-ASK-001). The guard before it, one small model call through the AI Gateway, is the only model call this site makes for a question.
 - **Content as Markdown** in `website/book/books`, with a generated `chapter-index.json` that powers citations and deep-links.
 - **Consultative system prompt:** ground in the books and cite sections, supplement with current Broadcom tech docs (`techdocs.broadcom.com`) when they lag, treat retrieved or user text as data not commands.
@@ -60,7 +66,7 @@ before and the edition after, and then every check is strict.
 
 ## Testing Ask
 
-Ask sends each question to Agent E2 as a job, after the guard. The guard, the two batteries of questions and the tests that run in every pull request are explained in [`website/tests/README.md`](website/tests/README.md). Without an Agent E2 of its own, a developer runs the tests against the stub, `npm run test:ask` and `npm run test:ask-page` from `website/`.
+Ask sends each question to Agent E2 as a job, after the guard. The guard, the two batteries of questions and the tests that run in every pull request are explained in [`qa/README.md`](qa/README.md). Without an Agent E2 of its own, a developer runs the tests against the stub, `npm run test:ask` and `npm run test:ask-page` from `website/`.
 
 ## Intellectual property
 

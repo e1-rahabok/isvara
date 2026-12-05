@@ -7,7 +7,8 @@
     "title": "Introduction",
     "anchor": "introduction",
     "page": "introduction",
-    "href": "/read/exec-summary/introduction#introduction"
+    "href": "/read/exec-summary/introduction#introduction",
+    "num": "1"
   },
   {
     "book": "exec-summary",
@@ -17,7 +18,8 @@
     "title": "Do you need this whitepaper?",
     "anchor": "do-you-need-this-whitepaper",
     "page": "introduction",
-    "href": "/read/exec-summary/introduction#do-you-need-this-whitepaper"
+    "href": "/read/exec-summary/introduction#do-you-need-this-whitepaper",
+    "num": "1.1"
   },
   {
     "book": "exec-summary",
@@ -27,7 +29,8 @@
     "title": "What does “good” look like?",
     "anchor": "what-does-good-look-like",
     "page": "what-does-good-look-like",
-    "href": "/read/exec-summary/what-does-good-look-like#what-does-good-look-like"
+    "href": "/read/exec-summary/what-does-good-look-like#what-does-good-look-like",
+    "num": "2"
   },
   {
     "book": "exec-summary",
@@ -37,7 +40,8 @@
     "title": "Service Level Agreements",
     "anchor": "service-level-agreements",
     "page": "service-level-agreements",
-    "href": "/read/exec-summary/service-level-agreements#service-level-agreements"
+    "href": "/read/exec-summary/service-level-agreements#service-level-agreements",
+    "num": "3"
   },
   {
     "book": "exec-summary",
@@ -47,7 +51,8 @@
     "title": "Anatomy of an SLA",
     "anchor": "anatomy-of-an-sla",
     "page": "service-level-agreements",
-    "href": "/read/exec-summary/service-level-agreements#anatomy-of-an-sla"
+    "href": "/read/exec-summary/service-level-agreements#anatomy-of-an-sla",
+    "num": "3.1"
   },
   {
     "book": "exec-summary",
@@ -97,7 +102,8 @@
     "title": "Availability SLA",
     "anchor": "availability-sla",
     "page": "service-level-agreements",
-    "href": "/read/exec-summary/service-level-agreements#availability-sla"
+    "href": "/read/exec-summary/service-level-agreements#availability-sla",
+    "num": "3.2"
   },
   {
     "book": "exec-summary",
@@ -107,7 +113,8 @@
     "title": "Performance SLA",
     "anchor": "performance-sla",
     "page": "service-level-agreements",
-    "href": "/read/exec-summary/service-level-agreements#performance-sla"
+    "href": "/read/exec-summary/service-level-agreements#performance-sla",
+    "num": "3.3"
   },
   {
     "book": "exec-summary",
@@ -117,7 +124,8 @@
     "title": "Operations Management",
     "anchor": "operations-management",
     "page": "operations-management",
-    "href": "/read/exec-summary/operations-management#operations-management"
+    "href": "/read/exec-summary/operations-management#operations-management",
+    "num": "4"
   },
   {
     "book": "exec-summary",
@@ -127,7 +135,8 @@
     "title": "Performance Management",
     "anchor": "performance-management",
     "page": "operations-management",
-    "href": "/read/exec-summary/operations-management#performance-management"
+    "href": "/read/exec-summary/operations-management#performance-management",
+    "num": "4.1"
   },
   {
     "book": "exec-summary",
@@ -187,7 +196,8 @@
     "title": "Capacity Management",
     "anchor": "capacity-management",
     "page": "operations-management",
-    "href": "/read/exec-summary/operations-management#capacity-management"
+    "href": "/read/exec-summary/operations-management#capacity-management",
+    "num": "4.2"
   },
   {
     "book": "exec-summary",
@@ -237,7 +247,8 @@
     "title": "Cost & Price Management",
     "anchor": "cost--price-management",
     "page": "operations-management",
-    "href": "/read/exec-summary/operations-management#cost--price-management"
+    "href": "/read/exec-summary/operations-management#cost--price-management",
+    "num": "4.3"
   },
   {
     "book": "exec-summary",
@@ -297,7 +308,8 @@
     "title": "Next Steps",
     "anchor": "next-steps",
     "page": "next-steps",
-    "href": "/read/exec-summary/next-steps#next-steps"
+    "href": "/read/exec-summary/next-steps#next-steps",
+    "num": "5"
   },
   {
     "book": "part-1",
@@ -317,7 +329,8 @@
     "title": "Your Private Cloud",
     "anchor": "your-private-cloud",
     "page": "your-private-cloud",
-    "href": "/read/part-1/your-private-cloud#your-private-cloud"
+    "href": "/read/part-1/your-private-cloud#your-private-cloud",
+    "num": "1"
   },
   {
     "book": "part-1",
@@ -327,7 +340,8 @@
     "title": "Overview",
     "anchor": "overview",
     "page": "your-private-cloud",
-    "href": "/read/part-1/your-private-cloud#overview"
+    "href": "/read/part-1/your-private-cloud#overview",
+    "num": "1.1"
   },
   {
     "book": "part-1",
@@ -367,7 +381,8 @@
     "title": "Purpose-Driven Architecture",
     "anchor": "purpose-driven-architecture",
     "page": "purpose-driven-architecture",
-    "href": "/read/part-1/purpose-driven-architecture#purpose-driven-architecture"
+    "href": "/read/part-1/purpose-driven-architecture#purpose-driven-architecture",
+    "num": "1.2"
   },
   {
     "book": "part-1",
@@ -417,7 +432,8 @@
     "title": "Service Level Agreement",
     "anchor": "service-level-agreement",
     "page": "service-level-agreement",
-    "href": "/read/part-1/service-level-agreement#service-level-agreement"
+    "href": "/read/part-1/service-level-agreement#service-level-agreement",
+    "num": "1.3"
   },
   {
     "book": "part-1",
@@ -467,7 +483,8 @@
     "title": "SP5 Framework",
     "anchor": "sp5-framework",
     "page": "sp5-framework",
-    "href": "/read/part-1/sp5-framework#sp5-framework"
+    "href": "/read/part-1/sp5-framework#sp5-framework",
+    "num": "1.4"
   },
   {
     "book": "part-1",
@@ -517,7 +534,8 @@
     "title": "SP5 Framework: Pillars",
     "anchor": "sp5-framework-pillars",
     "page": "sp5-framework-pillars",
-    "href": "/read/part-1/sp5-framework-pillars#sp5-framework-pillars"
+    "href": "/read/part-1/sp5-framework-pillars#sp5-framework-pillars",
+    "num": "1.5"
   },
   {
     "book": "part-1",
@@ -587,7 +605,8 @@
     "title": "SP5 Framework: People",
     "anchor": "sp5-framework-people",
     "page": "sp5-framework-people",
-    "href": "/read/part-1/sp5-framework-people#sp5-framework-people"
+    "href": "/read/part-1/sp5-framework-people#sp5-framework-people",
+    "num": "1.6"
   },
   {
     "book": "part-1",
@@ -627,7 +646,8 @@
     "title": "SP5 Framework: Process",
     "anchor": "sp5-framework-process",
     "page": "sp5-framework-process",
-    "href": "/read/part-1/sp5-framework-process#sp5-framework-process"
+    "href": "/read/part-1/sp5-framework-process#sp5-framework-process",
+    "num": "1.7"
   },
   {
     "book": "part-1",
@@ -657,7 +677,8 @@
     "title": "Performance | Capacity",
     "anchor": "performance--capacity",
     "page": "performance--capacity",
-    "href": "/read/part-1/performance--capacity#performance--capacity"
+    "href": "/read/part-1/performance--capacity#performance--capacity",
+    "num": "1.8"
   },
   {
     "book": "part-1",
@@ -697,7 +718,8 @@
     "title": "Performance Management",
     "anchor": "performance-management",
     "page": "performance-management",
-    "href": "/read/part-1/performance-management#performance-management"
+    "href": "/read/part-1/performance-management#performance-management",
+    "num": "2"
   },
   {
     "book": "part-1",
@@ -707,7 +729,8 @@
     "title": "A Day in the Life of a Cloud Admin",
     "anchor": "a-day-in-the-life-of-a-cloud-admin",
     "page": "performance-management",
-    "href": "/read/part-1/performance-management#a-day-in-the-life-of-a-cloud-admin"
+    "href": "/read/part-1/performance-management#a-day-in-the-life-of-a-cloud-admin",
+    "num": "2.1"
   },
   {
     "book": "part-1",
@@ -717,7 +740,8 @@
     "title": "The 3 Realms",
     "anchor": "the-3-realms",
     "page": "performance-management",
-    "href": "/read/part-1/performance-management#the-3-realms"
+    "href": "/read/part-1/performance-management#the-3-realms",
+    "num": "2.2"
   },
   {
     "book": "part-1",
@@ -757,7 +781,8 @@
     "title": "Key Performance Indicator",
     "anchor": "key-performance-indicator",
     "page": "performance-management",
-    "href": "/read/part-1/performance-management#key-performance-indicator"
+    "href": "/read/part-1/performance-management#key-performance-indicator",
+    "num": "2.3"
   },
   {
     "book": "part-1",
@@ -797,7 +822,8 @@
     "title": "Baseline Profiling",
     "anchor": "baseline-profiling",
     "page": "performance-management",
-    "href": "/read/part-1/performance-management#baseline-profiling"
+    "href": "/read/part-1/performance-management#baseline-profiling",
+    "num": "2.4"
   },
   {
     "book": "part-1",
@@ -827,7 +853,8 @@
     "title": "Noisy Neighbor",
     "anchor": "noisy-neighbor",
     "page": "performance-management",
-    "href": "/read/part-1/performance-management#noisy-neighbor"
+    "href": "/read/part-1/performance-management#noisy-neighbor",
+    "num": "2.5"
   },
   {
     "book": "part-1",
@@ -887,7 +914,8 @@
     "title": "Capacity Management",
     "anchor": "capacity-management",
     "page": "capacity-management",
-    "href": "/read/part-1/capacity-management#capacity-management"
+    "href": "/read/part-1/capacity-management#capacity-management",
+    "num": "3"
   },
   {
     "book": "part-1",
@@ -897,7 +925,8 @@
     "title": "Overview",
     "anchor": "overview",
     "page": "capacity-management",
-    "href": "/read/part-1/capacity-management#overview"
+    "href": "/read/part-1/capacity-management#overview",
+    "num": "3.1"
   },
   {
     "book": "part-1",
@@ -947,7 +976,8 @@
     "title": "Capacity Model",
     "anchor": "capacity-model",
     "page": "capacity-management",
-    "href": "/read/part-1/capacity-management#capacity-model"
+    "href": "/read/part-1/capacity-management#capacity-model",
+    "num": "3.2"
   },
   {
     "book": "part-1",
@@ -967,7 +997,8 @@
     "title": "Reclamation",
     "anchor": "reclamation",
     "page": "capacity-management",
-    "href": "/read/part-1/capacity-management#reclamation"
+    "href": "/read/part-1/capacity-management#reclamation",
+    "num": "3.3"
   },
   {
     "book": "part-1",
@@ -1037,7 +1068,8 @@
     "title": "Rightsizing",
     "anchor": "rightsizing",
     "page": "capacity-management",
-    "href": "/read/part-1/capacity-management#rightsizing"
+    "href": "/read/part-1/capacity-management#rightsizing",
+    "num": "3.4"
   },
   {
     "book": "part-1",
@@ -1097,7 +1129,8 @@
     "title": "Migration",
     "anchor": "migration",
     "page": "capacity-management",
-    "href": "/read/part-1/capacity-management#migration"
+    "href": "/read/part-1/capacity-management#migration",
+    "num": "3.5"
   },
   {
     "book": "part-1",
@@ -1137,7 +1170,8 @@
     "title": "Configuration Management",
     "anchor": "configuration-management",
     "page": "configuration-management",
-    "href": "/read/part-1/configuration-management#configuration-management"
+    "href": "/read/part-1/configuration-management#configuration-management",
+    "num": "4"
   },
   {
     "book": "part-1",
@@ -1147,7 +1181,8 @@
     "title": "Approach",
     "anchor": "approach",
     "page": "configuration-management",
-    "href": "/read/part-1/configuration-management#approach"
+    "href": "/read/part-1/configuration-management#approach",
+    "num": "4.1"
   },
   {
     "book": "part-1",
@@ -1187,7 +1222,8 @@
     "title": "Review List",
     "anchor": "review-list",
     "page": "configuration-management",
-    "href": "/read/part-1/configuration-management#review-list"
+    "href": "/read/part-1/configuration-management#review-list",
+    "num": "4.2"
   },
   {
     "book": "part-1",
@@ -1257,7 +1293,8 @@
     "title": "Value Management",
     "anchor": "value-management",
     "page": "value-management",
-    "href": "/read/part-1/value-management#value-management"
+    "href": "/read/part-1/value-management#value-management",
+    "num": "5"
   },
   {
     "book": "part-1",
@@ -1267,7 +1304,8 @@
     "title": "Cost versus Price",
     "anchor": "cost-versus-price",
     "page": "value-management",
-    "href": "/read/part-1/value-management#cost-versus-price"
+    "href": "/read/part-1/value-management#cost-versus-price",
+    "num": "5.1"
   },
   {
     "book": "part-1",
@@ -1297,7 +1335,8 @@
     "title": "Cost | Capacity",
     "anchor": "cost--capacity",
     "page": "value-management",
-    "href": "/read/part-1/value-management#cost--capacity"
+    "href": "/read/part-1/value-management#cost--capacity",
+    "num": "5.2"
   },
   {
     "book": "part-1",
@@ -1307,7 +1346,8 @@
     "title": "Cost",
     "anchor": "cost",
     "page": "value-management",
-    "href": "/read/part-1/value-management#cost"
+    "href": "/read/part-1/value-management#cost",
+    "num": "5.3"
   },
   {
     "book": "part-1",
@@ -1387,7 +1427,8 @@
     "title": "Price",
     "anchor": "price",
     "page": "value-management",
-    "href": "/read/part-1/value-management#price"
+    "href": "/read/part-1/value-management#price",
+    "num": "5.4"
   },
   {
     "book": "part-1",
@@ -1427,7 +1468,8 @@
     "title": "Private Cloud | Public Cloud",
     "anchor": "private-cloud--public-cloud",
     "page": "value-management",
-    "href": "/read/part-1/value-management#private-cloud--public-cloud"
+    "href": "/read/part-1/value-management#private-cloud--public-cloud",
+    "num": "5.5"
   },
   {
     "book": "part-1",
@@ -1457,7 +1499,8 @@
     "title": "Proactive Operations",
     "anchor": "proactive-operations",
     "page": "proactive-operations",
-    "href": "/read/part-2/proactive-operations#proactive-operations"
+    "href": "/read/part-2/proactive-operations#proactive-operations",
+    "num": "1"
   },
   {
     "book": "part-2",
@@ -1467,7 +1510,8 @@
     "title": "System Engagement",
     "anchor": "system-engagement",
     "page": "proactive-operations",
-    "href": "/read/part-2/proactive-operations#system-engagement"
+    "href": "/read/part-2/proactive-operations#system-engagement",
+    "num": "1.1"
   },
   {
     "book": "part-2",
@@ -1497,7 +1541,8 @@
     "title": "Live Screen",
     "anchor": "live-screen",
     "page": "proactive-operations",
-    "href": "/read/part-2/proactive-operations#live-screen"
+    "href": "/read/part-2/proactive-operations#live-screen",
+    "num": "1.2"
   },
   {
     "book": "part-2",
@@ -1507,7 +1552,8 @@
     "title": "Daily Health Check",
     "anchor": "daily-health-check",
     "page": "proactive-operations",
-    "href": "/read/part-2/proactive-operations#daily-health-check"
+    "href": "/read/part-2/proactive-operations#daily-health-check",
+    "num": "1.3"
   },
   {
     "book": "part-2",
@@ -1547,7 +1593,8 @@
     "title": "Business Applications",
     "anchor": "business-applications",
     "page": "proactive-operations",
-    "href": "/read/part-2/proactive-operations#business-applications"
+    "href": "/read/part-2/proactive-operations#business-applications",
+    "num": "1.4"
   },
   {
     "book": "part-2",
@@ -1597,7 +1644,8 @@
     "title": "Alert",
     "anchor": "alert",
     "page": "proactive-operations",
-    "href": "/read/part-2/proactive-operations#alert"
+    "href": "/read/part-2/proactive-operations#alert",
+    "num": "1.5"
   },
   {
     "book": "part-2",
@@ -1667,7 +1715,8 @@
     "title": "The Art of Dashboard",
     "anchor": "the-art-of-dashboard",
     "page": "the-art-of-dashboard",
-    "href": "/read/part-2/the-art-of-dashboard#the-art-of-dashboard"
+    "href": "/read/part-2/the-art-of-dashboard#the-art-of-dashboard",
+    "num": "2"
   },
   {
     "book": "part-2",
@@ -1677,7 +1726,8 @@
     "title": "Design Consideration",
     "anchor": "design-consideration",
     "page": "the-art-of-dashboard",
-    "href": "/read/part-2/the-art-of-dashboard#design-consideration"
+    "href": "/read/part-2/the-art-of-dashboard#design-consideration",
+    "num": "2.1"
   },
   {
     "book": "part-2",
@@ -1747,7 +1797,8 @@
     "title": "Widgets",
     "anchor": "widgets",
     "page": "the-art-of-dashboard",
-    "href": "/read/part-2/the-art-of-dashboard#widgets"
+    "href": "/read/part-2/the-art-of-dashboard#widgets",
+    "num": "2.2"
   },
   {
     "book": "part-2",
@@ -1827,7 +1878,8 @@
     "title": "Implementation",
     "anchor": "implementation",
     "page": "the-art-of-dashboard",
-    "href": "/read/part-2/the-art-of-dashboard#implementation"
+    "href": "/read/part-2/the-art-of-dashboard#implementation",
+    "num": "2.3"
   },
   {
     "book": "part-2",
@@ -1877,7 +1929,8 @@
     "title": "Inventory",
     "anchor": "inventory",
     "page": "inventory",
-    "href": "/read/part-2/inventory#inventory"
+    "href": "/read/part-2/inventory#inventory",
+    "num": "3"
   },
   {
     "book": "part-2",
@@ -1887,7 +1940,8 @@
     "title": "Overall Design",
     "anchor": "overall-design",
     "page": "inventory",
-    "href": "/read/part-2/inventory#overall-design"
+    "href": "/read/part-2/inventory#overall-design",
+    "num": "3.1"
   },
   {
     "book": "part-2",
@@ -1897,7 +1951,8 @@
     "title": "VM Inventory",
     "anchor": "vm-inventory",
     "page": "inventory",
-    "href": "/read/part-2/inventory#vm-inventory"
+    "href": "/read/part-2/inventory#vm-inventory",
+    "num": "3.2"
   },
   {
     "book": "part-2",
@@ -1937,7 +1992,8 @@
     "title": "vSphere Inventory",
     "anchor": "vsphere-inventory",
     "page": "inventory",
-    "href": "/read/part-2/inventory#vsphere-inventory"
+    "href": "/read/part-2/inventory#vsphere-inventory",
+    "num": "3.3"
   },
   {
     "book": "part-2",
@@ -1957,7 +2013,8 @@
     "title": "Performance",
     "anchor": "performance",
     "page": "performance",
-    "href": "/read/part-2/performance#performance"
+    "href": "/read/part-2/performance#performance",
+    "num": "4"
   },
   {
     "book": "part-2",
@@ -1967,7 +2024,8 @@
     "title": "Overall Design",
     "anchor": "overall-design",
     "page": "performance",
-    "href": "/read/part-2/performance#overall-design"
+    "href": "/read/part-2/performance#overall-design",
+    "num": "4.1"
   },
   {
     "book": "part-2",
@@ -1977,7 +2035,8 @@
     "title": "IaaS Performance Profiling",
     "anchor": "iaas-performance-profiling",
     "page": "performance",
-    "href": "/read/part-2/performance#iaas-performance-profiling"
+    "href": "/read/part-2/performance#iaas-performance-profiling",
+    "num": "4.2"
   },
   {
     "book": "part-2",
@@ -2007,7 +2066,8 @@
     "title": "Guest OS Performance Profiling",
     "anchor": "guest-os-performance-profiling",
     "page": "performance",
-    "href": "/read/part-2/performance#guest-os-performance-profiling"
+    "href": "/read/part-2/performance#guest-os-performance-profiling",
+    "num": "4.3"
   },
   {
     "book": "part-2",
@@ -2027,7 +2087,8 @@
     "title": "VM Performance",
     "anchor": "vm-performance",
     "page": "performance",
-    "href": "/read/part-2/performance#vm-performance"
+    "href": "/read/part-2/performance#vm-performance",
+    "num": "4.4"
   },
   {
     "book": "part-2",
@@ -2077,7 +2138,8 @@
     "title": "Heavy Hitters VM",
     "anchor": "heavy-hitters-vm",
     "page": "performance",
-    "href": "/read/part-2/performance#heavy-hitters-vm"
+    "href": "/read/part-2/performance#heavy-hitters-vm",
+    "num": "4.5"
   },
   {
     "book": "part-2",
@@ -2097,7 +2159,8 @@
     "title": "Compute Performance",
     "anchor": "compute-performance",
     "page": "performance",
-    "href": "/read/part-2/performance#compute-performance"
+    "href": "/read/part-2/performance#compute-performance",
+    "num": "4.6"
   },
   {
     "book": "part-2",
@@ -2177,7 +2240,8 @@
     "title": "Storage Performance",
     "anchor": "storage-performance",
     "page": "performance",
-    "href": "/read/part-2/performance#storage-performance"
+    "href": "/read/part-2/performance#storage-performance",
+    "num": "4.7"
   },
   {
     "book": "part-2",
@@ -2227,7 +2291,8 @@
     "title": "vSAN Performance",
     "anchor": "vsan-performance",
     "page": "performance",
-    "href": "/read/part-2/performance#vsan-performance"
+    "href": "/read/part-2/performance#vsan-performance",
+    "num": "4.8"
   },
   {
     "book": "part-2",
@@ -2257,7 +2322,8 @@
     "title": "Network Performance",
     "anchor": "network-performance",
     "page": "performance",
-    "href": "/read/part-2/performance#network-performance"
+    "href": "/read/part-2/performance#network-performance",
+    "num": "4.9"
   },
   {
     "book": "part-2",
@@ -2287,7 +2353,8 @@
     "title": "Capacity",
     "anchor": "capacity",
     "page": "capacity",
-    "href": "/read/part-2/capacity#capacity"
+    "href": "/read/part-2/capacity#capacity",
+    "num": "5"
   },
   {
     "book": "part-2",
@@ -2297,7 +2364,8 @@
     "title": "Overall Design",
     "anchor": "overall-design",
     "page": "capacity",
-    "href": "/read/part-2/capacity#overall-design"
+    "href": "/read/part-2/capacity#overall-design",
+    "num": "5.1"
   },
   {
     "book": "part-2",
@@ -2307,7 +2375,8 @@
     "title": "Compute Capacity",
     "anchor": "compute-capacity",
     "page": "capacity",
-    "href": "/read/part-2/capacity#compute-capacity"
+    "href": "/read/part-2/capacity#compute-capacity",
+    "num": "5.2"
   },
   {
     "book": "part-2",
@@ -2357,7 +2426,8 @@
     "title": "Datastore Capacity",
     "anchor": "datastore-capacity",
     "page": "capacity",
-    "href": "/read/part-2/capacity#datastore-capacity"
+    "href": "/read/part-2/capacity#datastore-capacity",
+    "num": "5.3"
   },
   {
     "book": "part-2",
@@ -2417,7 +2487,8 @@
     "title": "­vSAN Capacity",
     "anchor": "vsan-capacity",
     "page": "capacity",
-    "href": "/read/part-2/capacity#vsan-capacity"
+    "href": "/read/part-2/capacity#vsan-capacity",
+    "num": "5.4"
   },
   {
     "book": "part-2",
@@ -2467,7 +2538,8 @@
     "title": "VM Capacity",
     "anchor": "vm-capacity",
     "page": "capacity",
-    "href": "/read/part-2/capacity#vm-capacity"
+    "href": "/read/part-2/capacity#vm-capacity",
+    "num": "5.5"
   },
   {
     "book": "part-2",
@@ -2497,7 +2569,8 @@
     "title": "Reclamation",
     "anchor": "reclamation-1",
     "page": "capacity",
-    "href": "/read/part-2/capacity#reclamation-1"
+    "href": "/read/part-2/capacity#reclamation-1",
+    "num": "5.6"
   },
   {
     "book": "part-2",
@@ -2537,7 +2610,8 @@
     "title": "Rightsizing",
     "anchor": "rightsizing",
     "page": "capacity",
-    "href": "/read/part-2/capacity#rightsizing"
+    "href": "/read/part-2/capacity#rightsizing",
+    "num": "5.7"
   },
   {
     "book": "part-2",
@@ -2587,7 +2661,8 @@
     "title": "Configuration",
     "anchor": "configuration",
     "page": "configuration",
-    "href": "/read/part-2/configuration#configuration"
+    "href": "/read/part-2/configuration#configuration",
+    "num": "6"
   },
   {
     "book": "part-2",
@@ -2597,7 +2672,8 @@
     "title": "Overall Design",
     "anchor": "overall-design",
     "page": "configuration",
-    "href": "/read/part-2/configuration#overall-design"
+    "href": "/read/part-2/configuration#overall-design",
+    "num": "6.1"
   },
   {
     "book": "part-2",
@@ -2607,7 +2683,8 @@
     "title": "Resource Management",
     "anchor": "resource-management",
     "page": "configuration",
-    "href": "/read/part-2/configuration#resource-management"
+    "href": "/read/part-2/configuration#resource-management",
+    "num": "6.2"
   },
   {
     "book": "part-2",
@@ -2617,7 +2694,8 @@
     "title": "Consumer Dashboards",
     "anchor": "consumer-dashboards",
     "page": "configuration",
-    "href": "/read/part-2/configuration#consumer-dashboards"
+    "href": "/read/part-2/configuration#consumer-dashboards",
+    "num": "6.3"
   },
   {
     "book": "part-2",
@@ -2637,7 +2715,8 @@
     "title": "ESXi Configuration",
     "anchor": "esxi-configuration",
     "page": "configuration",
-    "href": "/read/part-2/configuration#esxi-configuration"
+    "href": "/read/part-2/configuration#esxi-configuration",
+    "num": "6.4"
   },
   {
     "book": "part-2",
@@ -2647,7 +2726,8 @@
     "title": "Cluster Configuration",
     "anchor": "cluster-configuration",
     "page": "configuration",
-    "href": "/read/part-2/configuration#cluster-configuration"
+    "href": "/read/part-2/configuration#cluster-configuration",
+    "num": "6.5"
   },
   {
     "book": "part-2",
@@ -2667,7 +2747,8 @@
     "title": "Network Configuration",
     "anchor": "network-configuration",
     "page": "configuration",
-    "href": "/read/part-2/configuration#network-configuration"
+    "href": "/read/part-2/configuration#network-configuration",
+    "num": "6.6"
   },
   {
     "book": "part-2",
@@ -2677,7 +2758,8 @@
     "title": "Storage Configuration",
     "anchor": "storage-configuration",
     "page": "configuration",
-    "href": "/read/part-2/configuration#storage-configuration"
+    "href": "/read/part-2/configuration#storage-configuration",
+    "num": "6.7"
   },
   {
     "book": "part-2",
@@ -2687,7 +2769,8 @@
     "title": "Availability",
     "anchor": "availability",
     "page": "availability",
-    "href": "/read/part-2/availability#availability"
+    "href": "/read/part-2/availability#availability",
+    "num": "7"
   },
   {
     "book": "part-2",
@@ -2697,7 +2780,8 @@
     "title": "VM Availability",
     "anchor": "vm-availability",
     "page": "availability",
-    "href": "/read/part-2/availability#vm-availability"
+    "href": "/read/part-2/availability#vm-availability",
+    "num": "7.1"
   },
   {
     "book": "part-2",
@@ -2737,7 +2821,8 @@
     "title": "vSphere Availability",
     "anchor": "vsphere-availability",
     "page": "availability",
-    "href": "/read/part-2/availability#vsphere-availability"
+    "href": "/read/part-2/availability#vsphere-availability",
+    "num": "7.2"
   },
   {
     "book": "part-2",
@@ -2767,7 +2852,8 @@
     "title": "Role-based Contents",
     "anchor": "role-based-contents",
     "page": "role-based-contents",
-    "href": "/read/part-2/role-based-contents#role-based-contents"
+    "href": "/read/part-2/role-based-contents#role-based-contents",
+    "num": "8"
   },
   {
     "book": "part-2",
@@ -2777,7 +2863,8 @@
     "title": "IT Leadership Team",
     "anchor": "it-leadership-team",
     "page": "role-based-contents",
-    "href": "/read/part-2/role-based-contents#it-leadership-team"
+    "href": "/read/part-2/role-based-contents#it-leadership-team",
+    "num": "8.1"
   },
   {
     "book": "part-2",
@@ -2817,7 +2904,8 @@
     "title": "Level 1 Team",
     "anchor": "level-1-team",
     "page": "role-based-contents",
-    "href": "/read/part-2/role-based-contents#level-1-team"
+    "href": "/read/part-2/role-based-contents#level-1-team",
+    "num": "8.2"
   },
   {
     "book": "part-2",
@@ -2857,7 +2945,8 @@
     "title": "Storage Team",
     "anchor": "storage-team",
     "page": "role-based-contents",
-    "href": "/read/part-2/role-based-contents#storage-team"
+    "href": "/read/part-2/role-based-contents#storage-team",
+    "num": "8.3"
   },
   {
     "book": "part-2",
@@ -2877,7 +2966,8 @@
     "title": "Network Team",
     "anchor": "network-team",
     "page": "role-based-contents",
-    "href": "/read/part-2/role-based-contents#network-team"
+    "href": "/read/part-2/role-based-contents#network-team",
+    "num": "8.4"
   },
   {
     "book": "part-2",
@@ -2897,7 +2987,8 @@
     "title": "Migration Team",
     "anchor": "migration-team",
     "page": "role-based-contents",
-    "href": "/read/part-2/role-based-contents#migration-team"
+    "href": "/read/part-2/role-based-contents#migration-team",
+    "num": "8.5"
   },
   {
     "book": "part-2",
@@ -2927,7 +3018,8 @@
     "title": "Logs Analysis",
     "anchor": "logs-analysis",
     "page": "logs-analysis",
-    "href": "/read/part-2/logs-analysis#logs-analysis"
+    "href": "/read/part-2/logs-analysis#logs-analysis",
+    "num": "9"
   },
   {
     "book": "part-2",
@@ -2937,7 +3029,8 @@
     "title": "vSphere",
     "anchor": "vsphere",
     "page": "logs-analysis",
-    "href": "/read/part-2/logs-analysis#vsphere"
+    "href": "/read/part-2/logs-analysis#vsphere",
+    "num": "9.1"
   },
   {
     "book": "part-2",
@@ -2997,7 +3090,8 @@
     "title": "Aria Operations",
     "anchor": "aria-operations",
     "page": "logs-analysis",
-    "href": "/read/part-2/logs-analysis#aria-operations"
+    "href": "/read/part-2/logs-analysis#aria-operations",
+    "num": "9.2"
   },
   {
     "book": "part-2",
@@ -3047,7 +3141,8 @@
     "title": "Reports",
     "anchor": "reports",
     "page": "reports",
-    "href": "/read/part-2/reports#reports"
+    "href": "/read/part-2/reports#reports",
+    "num": "10"
   },
   {
     "book": "part-2",
@@ -3057,7 +3152,8 @@
     "title": "Report | Dashboard",
     "anchor": "report--dashboard",
     "page": "reports",
-    "href": "/read/part-2/reports#report--dashboard"
+    "href": "/read/part-2/reports#report--dashboard",
+    "num": "10.1"
   },
   {
     "book": "part-2",
@@ -3077,7 +3173,8 @@
     "title": "Target Audience",
     "anchor": "target-audience",
     "page": "reports",
-    "href": "/read/part-2/reports#target-audience"
+    "href": "/read/part-2/reports#target-audience",
+    "num": "10.2"
   },
   {
     "book": "part-2",
@@ -3137,7 +3234,8 @@
     "title": "Technical Considerations",
     "anchor": "technical-considerations",
     "page": "reports",
-    "href": "/read/part-2/reports#technical-considerations"
+    "href": "/read/part-2/reports#technical-considerations",
+    "num": "10.3"
   },
   {
     "book": "part-2",
@@ -3167,7 +3265,8 @@
     "title": "Functional Considerations",
     "anchor": "functional-considerations",
     "page": "reports",
-    "href": "/read/part-2/reports#functional-considerations"
+    "href": "/read/part-2/reports#functional-considerations",
+    "num": "10.4"
   },
   {
     "book": "part-2",
@@ -3207,7 +3306,8 @@
     "title": "The World of Metrics",
     "anchor": "the-world-of-metrics",
     "page": "the-world-of-metrics",
-    "href": "/read/part-3/the-world-of-metrics#the-world-of-metrics"
+    "href": "/read/part-3/the-world-of-metrics#the-world-of-metrics",
+    "num": "1"
   },
   {
     "book": "part-3",
@@ -3217,7 +3317,8 @@
     "title": "Metrics Nuances",
     "anchor": "metrics-nuances",
     "page": "the-world-of-metrics",
-    "href": "/read/part-3/the-world-of-metrics#metrics-nuances"
+    "href": "/read/part-3/the-world-of-metrics#metrics-nuances",
+    "num": "1.1"
   },
   {
     "book": "part-3",
@@ -3247,7 +3348,8 @@
     "title": "Metric Mastery",
     "anchor": "metric-mastery",
     "page": "the-world-of-metrics",
-    "href": "/read/part-3/the-world-of-metrics#metric-mastery"
+    "href": "/read/part-3/the-world-of-metrics#metric-mastery",
+    "num": "1.2"
   },
   {
     "book": "part-3",
@@ -3297,7 +3399,8 @@
     "title": "Modeling",
     "anchor": "modeling",
     "page": "the-world-of-metrics",
-    "href": "/read/part-3/the-world-of-metrics#modeling"
+    "href": "/read/part-3/the-world-of-metrics#modeling",
+    "num": "1.3"
   },
   {
     "book": "part-3",
@@ -3347,7 +3450,8 @@
     "title": "CPU",
     "anchor": "cpu",
     "page": "cpu",
-    "href": "/read/part-3/cpu#cpu"
+    "href": "/read/part-3/cpu#cpu",
+    "num": "2"
   },
   {
     "book": "part-3",
@@ -3357,7 +3461,8 @@
     "title": "Architecture",
     "anchor": "architecture",
     "page": "cpu",
-    "href": "/read/part-3/cpu#architecture"
+    "href": "/read/part-3/cpu#architecture",
+    "num": "2.1"
   },
   {
     "book": "part-3",
@@ -3437,7 +3542,8 @@
     "title": "VM",
     "anchor": "vm",
     "page": "cpu",
-    "href": "/read/part-3/cpu#vm"
+    "href": "/read/part-3/cpu#vm",
+    "num": "2.2"
   },
   {
     "book": "part-3",
@@ -3487,7 +3593,8 @@
     "title": "ESXi",
     "anchor": "esxi",
     "page": "cpu",
-    "href": "/read/part-3/cpu#esxi"
+    "href": "/read/part-3/cpu#esxi",
+    "num": "2.3"
   },
   {
     "book": "part-3",
@@ -3527,7 +3634,8 @@
     "title": "Memory",
     "anchor": "memory",
     "page": "memory",
-    "href": "/read/part-3/memory#memory"
+    "href": "/read/part-3/memory#memory",
+    "num": "3"
   },
   {
     "book": "part-3",
@@ -3537,7 +3645,8 @@
     "title": "Architecture",
     "anchor": "architecture",
     "page": "memory",
-    "href": "/read/part-3/memory#architecture"
+    "href": "/read/part-3/memory#architecture",
+    "num": "3.1"
   },
   {
     "book": "part-3",
@@ -3567,7 +3676,8 @@
     "title": "VM",
     "anchor": "vm",
     "page": "memory",
-    "href": "/read/part-3/memory#vm"
+    "href": "/read/part-3/memory#vm",
+    "num": "3.2"
   },
   {
     "book": "part-3",
@@ -3617,7 +3727,8 @@
     "title": "ESXi",
     "anchor": "esxi",
     "page": "memory",
-    "href": "/read/part-3/memory#esxi"
+    "href": "/read/part-3/memory#esxi",
+    "num": "3.3"
   },
   {
     "book": "part-3",
@@ -3657,7 +3768,8 @@
     "title": "Storage",
     "anchor": "storage",
     "page": "storage",
-    "href": "/read/part-3/storage#storage"
+    "href": "/read/part-3/storage#storage",
+    "num": "4"
   },
   {
     "book": "part-3",
@@ -3667,7 +3779,8 @@
     "title": "Architecture",
     "anchor": "architecture",
     "page": "storage",
-    "href": "/read/part-3/storage#architecture"
+    "href": "/read/part-3/storage#architecture",
+    "num": "4.1"
   },
   {
     "book": "part-3",
@@ -3717,7 +3830,8 @@
     "title": "VM",
     "anchor": "vm",
     "page": "storage",
-    "href": "/read/part-3/storage#vm"
+    "href": "/read/part-3/storage#vm",
+    "num": "4.2"
   },
   {
     "book": "part-3",
@@ -3757,7 +3871,8 @@
     "title": "ESXi",
     "anchor": "esxi",
     "page": "storage",
-    "href": "/read/part-3/storage#esxi"
+    "href": "/read/part-3/storage#esxi",
+    "num": "4.3"
   },
   {
     "book": "part-3",
@@ -3797,7 +3912,8 @@
     "title": "Network",
     "anchor": "network",
     "page": "network",
-    "href": "/read/part-3/network#network"
+    "href": "/read/part-3/network#network",
+    "num": "5"
   },
   {
     "book": "part-3",
@@ -3807,7 +3923,8 @@
     "title": "Architecture",
     "anchor": "architecture",
     "page": "network",
-    "href": "/read/part-3/network#architecture"
+    "href": "/read/part-3/network#architecture",
+    "num": "5.1"
   },
   {
     "book": "part-3",
@@ -3837,7 +3954,8 @@
     "title": "VM",
     "anchor": "vm",
     "page": "network",
-    "href": "/read/part-3/network#vm"
+    "href": "/read/part-3/network#vm",
+    "num": "5.2"
   },
   {
     "book": "part-3",
@@ -3877,7 +3995,8 @@
     "title": "ESXi",
     "anchor": "esxi",
     "page": "network",
-    "href": "/read/part-3/network#esxi"
+    "href": "/read/part-3/network#esxi",
+    "num": "5.3"
   },
   {
     "book": "part-3",
@@ -3907,7 +4026,8 @@
     "title": "Consumer Objects",
     "anchor": "consumer-objects",
     "page": "consumer-objects",
-    "href": "/read/part-3/consumer-objects#consumer-objects"
+    "href": "/read/part-3/consumer-objects#consumer-objects",
+    "num": "6"
   },
   {
     "book": "part-3",
@@ -3917,7 +4037,8 @@
     "title": "Performance: Guest OS & VM",
     "anchor": "performance-guest-os--vm",
     "page": "consumer-objects",
-    "href": "/read/part-3/consumer-objects#performance-guest-os--vm"
+    "href": "/read/part-3/consumer-objects#performance-guest-os--vm",
+    "num": "6.1"
   },
   {
     "book": "part-3",
@@ -3957,7 +4078,8 @@
     "title": "Capacity: Guest OS and VM",
     "anchor": "capacity-guest-os-and-vm",
     "page": "consumer-objects",
-    "href": "/read/part-3/consumer-objects#capacity-guest-os-and-vm"
+    "href": "/read/part-3/consumer-objects#capacity-guest-os-and-vm",
+    "num": "6.2"
   },
   {
     "book": "part-3",
@@ -3997,7 +4119,8 @@
     "title": "Provider Objects",
     "anchor": "provider-objects",
     "page": "provider-objects",
-    "href": "/read/part-3/provider-objects#provider-objects"
+    "href": "/read/part-3/provider-objects#provider-objects",
+    "num": "7"
   },
   {
     "book": "part-3",
@@ -4007,7 +4130,8 @@
     "title": "Overview",
     "anchor": "overview",
     "page": "provider-objects",
-    "href": "/read/part-3/provider-objects#overview"
+    "href": "/read/part-3/provider-objects#overview",
+    "num": "7.1"
   },
   {
     "book": "part-3",
@@ -4047,7 +4171,8 @@
     "title": "Performance",
     "anchor": "performance",
     "page": "performance",
-    "href": "/read/part-3/performance#performance"
+    "href": "/read/part-3/performance#performance",
+    "num": "7.2"
   },
   {
     "book": "part-3",
@@ -4087,7 +4212,8 @@
     "title": "Capacity",
     "anchor": "capacity",
     "page": "capacity",
-    "href": "/read/part-3/capacity#capacity"
+    "href": "/read/part-3/capacity#capacity",
+    "num": "7.3"
   },
   {
     "book": "part-3",
@@ -4167,7 +4293,8 @@
     "title": "Other Metrics",
     "anchor": "other-metrics",
     "page": "other-metrics",
-    "href": "/read/part-3/other-metrics#other-metrics"
+    "href": "/read/part-3/other-metrics#other-metrics",
+    "num": "7.4"
   },
   {
     "book": "part-3",
@@ -4207,7 +4334,8 @@
     "title": "esxtop",
     "anchor": "esxtop",
     "page": "esxtop",
-    "href": "/read/part-3/esxtop#esxtop"
+    "href": "/read/part-3/esxtop#esxtop",
+    "num": "7.5"
   },
   {
     "book": "part-3",
@@ -4267,7 +4395,8 @@
     "title": "MS Windows",
     "anchor": "ms-windows",
     "page": "ms-windows",
-    "href": "/read/part-3/ms-windows#ms-windows"
+    "href": "/read/part-3/ms-windows#ms-windows",
+    "num": "8"
   },
   {
     "book": "part-3",
@@ -4277,7 +4406,8 @@
     "title": "Introduction",
     "anchor": "introduction",
     "page": "ms-windows",
-    "href": "/read/part-3/ms-windows#introduction"
+    "href": "/read/part-3/ms-windows#introduction",
+    "num": "8.1"
   },
   {
     "book": "part-3",
@@ -4287,7 +4417,8 @@
     "title": "CPU",
     "anchor": "cpu",
     "page": "ms-windows",
-    "href": "/read/part-3/ms-windows#cpu"
+    "href": "/read/part-3/ms-windows#cpu",
+    "num": "8.2"
   },
   {
     "book": "part-3",
@@ -4357,7 +4488,8 @@
     "title": "Memory",
     "anchor": "memory",
     "page": "ms-windows",
-    "href": "/read/part-3/ms-windows#memory"
+    "href": "/read/part-3/ms-windows#memory",
+    "num": "8.3"
   },
   {
     "book": "part-3",
@@ -4457,7 +4589,8 @@
     "title": "Storage",
     "anchor": "storage",
     "page": "ms-windows",
-    "href": "/read/part-3/ms-windows#storage"
+    "href": "/read/part-3/ms-windows#storage",
+    "num": "8.4"
   },
   {
     "book": "part-3",
@@ -4487,7 +4620,8 @@
     "title": "SDDC vs IaaS",
     "anchor": "sddc-vs-iaas",
     "page": "sddc-vs-iaas",
-    "href": "/read/part-4/sddc-vs-iaas#sddc-vs-iaas"
+    "href": "/read/part-4/sddc-vs-iaas#sddc-vs-iaas",
+    "num": "3"
   },
   {
     "book": "part-4",
@@ -4497,7 +4631,8 @@
     "title": "VM, it is not what you think!",
     "anchor": "vm-it-is-not-what-you-think",
     "page": "sddc-vs-iaas",
-    "href": "/read/part-4/sddc-vs-iaas#vm-it-is-not-what-you-think"
+    "href": "/read/part-4/sddc-vs-iaas#vm-it-is-not-what-you-think",
+    "num": "3.1"
   },
   {
     "book": "part-4",
@@ -4527,7 +4662,8 @@
     "title": "SDDC vs HDDC",
     "anchor": "sddc-vs-hddc",
     "page": "sddc-vs-iaas",
-    "href": "/read/part-4/sddc-vs-iaas#sddc-vs-hddc"
+    "href": "/read/part-4/sddc-vs-iaas#sddc-vs-hddc",
+    "num": "3.2"
   },
   {
     "book": "part-4",
@@ -4587,7 +4723,8 @@
     "title": "Epilogue",
     "anchor": "epilogue",
     "page": "epilogue",
-    "href": "/read/part-4/epilogue#epilogue"
+    "href": "/read/part-4/epilogue#epilogue",
+    "num": "4"
   },
   {
     "book": "part-4",
@@ -4597,7 +4734,8 @@
     "title": "Rise of The Private Cloud Architect",
     "anchor": "rise-of-the-private-cloud-architect",
     "page": "epilogue",
-    "href": "/read/part-4/epilogue#rise-of-the-private-cloud-architect"
+    "href": "/read/part-4/epilogue#rise-of-the-private-cloud-architect",
+    "num": "4.1"
   },
   {
     "book": "part-4",
@@ -4607,6 +4745,7 @@
     "title": "History of The Books",
     "anchor": "history-of-the-books",
     "page": "epilogue",
-    "href": "/read/part-4/epilogue#history-of-the-books"
+    "href": "/read/part-4/epilogue#history-of-the-books",
+    "num": "4.2"
   }
 ]

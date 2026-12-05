@@ -1,4 +1,4 @@
-// The entries of the header, the menu and the footer (R-SITE-001, R-SITE-008, section Header, menu and footer of spec/visitor-experience.md).
+// The entries of the header, the menu and the footer (R-SITE-001, R-SITE-008, section Header, menu and footer of design/visitor-experience.md).
 // One list for the three, so a page added or moved changes one place. A link to a page that another piece of work builds shows only once that page is in the build (BuiltLinks).
 import type { BuiltLinks } from '@/site-logic/common/builtPages';
 

@@ -7,6 +7,7 @@ import { useTheme } from '@/user-interface/frame/ThemeProvider';
 import { recordVisit } from '@/site-logic/telemetry/visits';
 import { track, usageTool } from '@/site-logic/telemetry/usage';
 import { jumpIndex } from '@/site-logic/book-reading/jumpIndex';
+import { numberOfHref } from '@/site-logic/book-reading/bookOutline';
 import { useShortcutLabel } from '@/site-logic/common/useShortcutLabel';
 import type { SearchResult } from '@/site-logic/book-reading/search';
 import { REGEX_EXAMPLES } from '@/site-logic/book-reading/searchIndex.mjs';
@@ -20,7 +21,7 @@ import { DesktopInvitation } from './DesktopInvitation';
 import { SigProvider, useSig } from './store';
 import { MONO, SANS } from './ui';
 
-/** The site chrome around every route: header, footer, palette and the Ask button. Rendered
+/** The site chrome around every route: header, footer, palette. Rendered
  *  once by app/layout.tsx, so its state persists across screens. Everything that navigates is a
  *  real link (next/link), so crawlers can follow the header and footer. */
 export function SignalShell({ children, built }: { children: React.ReactNode; built: BuiltLinks }) {
@@ -107,9 +108,6 @@ function Shell({ children, built }: { children: React.ReactNode; built: BuiltLin
   const invitation = invitationFor(usePathname());
   useTopOnNewPage();
   useToolUsage();
-  // Not on the Ask screen (it is the composer), nor over the home hero (it has its own ask box).
-  // Not on Ask itself, nor over the 2am game's board.
-  const showFab = page !== 'ask' && page !== '2am' && page !== 'fleet' && !S.palette && (page !== 'home' || S.heroOff);
   return (
     <>
       <Header />
@@ -120,7 +118,6 @@ function Shell({ children, built }: { children: React.ReactNode; built: BuiltLin
           <div className="desktop-only">{children}</div>
         </>
       ) : children}
-      {showFab && <Fab />}
       {/* Fleet Console fills the screen under the header; a footer below it would let the page scroll. */}
       {page !== 'fleet' && <Footer built={built} />}
       {S.palette && <Palette />}
@@ -258,18 +255,6 @@ function Header() {
   );
 }
 
-function Fab() {
-  const { go } = useSig();
-  const sc = useShortcutLabel();
-  return (
-    <button type="button" onClick={() => go('ask', true)} className="h-fab" style={{ position: 'fixed', right: 'clamp(16px,3vw,32px)', bottom: 'clamp(16px,3vw,32px)', zIndex: '40', display: 'flex', alignItems: 'center', gap: '12px', padding: '9px 16px 9px 9px', border: '1px solid color-mix(in oklch, var(--accent-fill) 55%, transparent)', borderRadius: '999px', background: 'var(--panel2)', boxShadow: '0 20px 50px -16px rgba(var(--shadow-rgb),calc(.8 * var(--shadow-k)))', fontSize: '15px', fontWeight: '500', animation: 'isv-rise .4s ease both' }}>
-      <span style={{ width: '36px', height: '36px', borderRadius: '50%', background: 'var(--accent-fill)', color: '#0e1014', display: 'grid', placeItems: 'center', fontFamily: MONO, fontSize: '12px', fontWeight: '600' }}>›</span>
-      Ask
-      <span className="sig-hide-phone" style={{ fontFamily: MONO, fontSize: '11px', padding: '2px 6px', border: '1px solid rgba(var(--line-rgb),.16)', borderRadius: '4px', color: 'var(--mute)', whiteSpace: 'nowrap' }}>{sc('I')}</span>
-    </button>
-  );
-}
-
 function Footer({ built }: { built: BuiltLinks }) {
   const { set } = useSig();
   const link: React.CSSProperties = { padding: '0', border: '0', background: 'none', font: 'inherit', color: 'var(--ink3)' };
@@ -304,8 +289,7 @@ const KIND: Record<string, string> = { section: 'Text', glossary: 'Term', figure
 type Item = { kind: string; label: string; run: () => void };
 /** One palette row: a quick match (`Item`), a full-text passage from /api/search, or "ask". */
 type Row = Item & { key: string; hit?: SearchResult };
-const PAGE_NUM = new Map<string, string>(PARTS.flatMap((p) => p.pages.map((pg) => [`/read/${p.id}/${pg.slug}`, pg.num])));
-const numOf = (href: string) => PAGE_NUM.get(href.split('#')[0]);
+const numOf = (href: string) => numberOfHref(href);
 
 const escapeRe = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 // Mark each occurrence of a query term (terms are lowercased; split keeps the matched pieces).
@@ -376,9 +360,9 @@ function Palette() {
     ];
     const q = S.q.trim().toLowerCase();
     if (!q) return all.slice(0, 12);
-    // Prefix the chapter number: Part 3 has two "Memory" chapters (3.3 and 3.17), among others.
+    // Prefix the number of the chapter or section: Part 3 has a "Memory" chapter (3) and a "Memory" section in other chapters.
     const chapters = jumpIndex.map((e) => {
-      const num = PAGE_NUM.get(e.href.split('#')[0]);
+      const num = numberOfHref(e.href);
       return { kind: 'Read', label: `${num ? num + ' ' : ''}${e.title} · ${e.bookTitle}`, run: close(() => follow(e.href)) };
     });
     return [...all, ...chapters].filter((i) => i.label.toLowerCase().includes(q)).slice(0, 40);

@@ -27,15 +27,15 @@ There is no unit-test framework. `npm run test:rvtools` is a standalone regressi
 RVTools engine (it transpiles `website/site-logic/health-check` with TypeScript's API, writes RVTools-shaped exports in
 every accepted format and asserts what comes back). The other automated checks are the two eval
 batteries, both of which need the dev server up and accept `BASE_URL=https://...` to target another host:
-- `npm run eval` (`website/tests/run.mjs` + `website/tests/queries.json`) asserts a **positive**: every answer
+- `npm run eval` (`qa/run.mjs` + `qa/queries.json`) asserts a **positive**: every answer
   carries a resolving `/read/...` citation link.
-- `npm run eval:injection` (`website/tests/injection.mjs` + `website/tests/injection.json`) asserts **negatives**:
+- `npm run eval:injection` (`qa/injection.mjs` + `qa/injection.json`) asserts **negatives**:
   planted canaries/behaviours must not appear, the numbered rules must not be disclosed, mixed
   messages still answer the genuine question, and legitimate one-off formatting requests are still
   honoured (no over-blocking). Exit 1 on any violation — treat it as a gate for prompt/guard changes.
 
 To run a single query, edit the relevant JSON or call the route directly with `curl`/`fetch` (see
-`website/tests/run.mjs` for the request shape). To run end-to-end **without a Gateway key**, use Ollama:
+`qa/run.mjs` for the request shape). To run end-to-end **without a Gateway key**, use Ollama:
 `USE_LOCAL=1 LOCAL_CONTEXT_CHARS=200000 npm run dev` switches `website/site-logic/answering/model.ts` to a local
 OpenAI-compatible endpoint (`http://localhost:11434/v1`; see README for details).
 
@@ -98,8 +98,8 @@ surfaces, everything grounded in the books.
   `website/site-logic/book-reading/search.ts` does, and a raw-vs-normalised mismatch there silently mislabels every result for a
   book whose top level is not h1.
   **Regenerate all four with `npm run reindex`** (`website/scripts/gen-chapter-index.mjs`) whenever the book
-  Markdown changes; it then runs **`website/tests/check-read-links.mjs --warn`**, which validates every
-  hardcoded `/read/...` link in `website/app/`, `website/user-interface/`, `website/site-logic/`, `tests/` and `website/site-logic/answering/sample-answers.json`
+  Markdown changes; it then runs **`qa/check-read-links.mjs --warn`**, which validates every
+  hardcoded `/read/...` link in `website/app/`, `website/user-interface/`, `website/site-logic/`, `qa/` and `website/site-logic/answering/sample-answers.json`
   against the fresh indexes. Run **`npm run check-links`** for the same check as a hard gate (exit 1).
   This exists because a refresh rots links **silently**: either into a 404 (a page slug disappears)
   or, worse, a 200 that scrolls nowhere (the page survives, the anchor does not). Both shipped
@@ -130,12 +130,12 @@ the same path without the prefix.
 - **`website/app/layout.tsx`** loads IBM Plex Sans/Mono (Serif only for the 2am story copy, not preloaded),
   sets the site metadata + WebSite/Organization JSON-LD, the no-flash theme script, and wraps every
   route in `ThemeProvider → AgentProvider → <div class="sig"> → SignalShell`.
-- **Folders:** the top level holds `spec/`, `website/` and `fleet-console/`, and `website/` holds `app/`, `public/`, `user-interface/`, `site-logic/`, `book/`, `tests/` and `scripts/`; [README.md](README.md), section Folders, says what each holds, and
+- **Folders:** the top level holds `requirements/`, `architecture/`, `design/`, `qa/`, `website/` and `fleet-console/`, and `website/` holds `app/`, `public/`, `user-interface/`, `site-logic/`, `book/` and `scripts/`; [README.md](README.md), section Folders, says what each holds, and
   `npm run check:folders` keeps the tree true (R-REPO-013). `website/app/` holds only the addresses, grouped in
   route groups by the visitor's reason (`(reading)`, `(asking)`, `(practice)`, `(tools)`, `(about)`),
   which change no address. A new folder at either level needs a requirement that names it first.
 - **`website/user-interface/`** holds the design: `frame/` (`Shell.tsx`: header with the
-  nav, visits pill, theme toggle and Download; footer; the ⌘K palette; the Ask button; the
+  nav, visits pill, theme toggle and Download; footer; the ⌘K palette; the
   "Powered by" overlay over `stack.tsx`; `store.tsx` (`SigProvider`/`useSig`: one state object for
   the design, which persists across routes because the shell does); `model.ts` (routes, the four
   SLIs, Parts, `TOOL_GROUPS`, the map, the sample estate, `hrefFor`); `ui.tsx`; `ThemeProvider.tsx`),
@@ -158,7 +158,7 @@ the same path without the prefix.
   thread. Hand-offs land in the Ask screen's composer (`set({ draft }); go('ask', true)`) or send
   at once (`ask(text, chapter)`); an `open(seed)` from older code is bridged to the same. **Chapter
   grounding:** a chapter page registers itself with `setChapter` (`reader/ReaderSession.tsx`), it
-  survives the move to `/ask` (where ⌘I, the Ask button and select-to-ask lead), and the store
+  survives the move to `/ask` (where ⌘I, the header's Ask and select-to-ask lead), and the store
   clears it on any other route.
 - **Ask screen** (`screens/Ask.tsx` + `Answer.tsx`): Markdown answers with numbered `/read` cite
   chips, the ops-score pill for `tool-computeOpsScore` parts, a tool status line, copy, edit and
@@ -180,7 +180,7 @@ the same path without the prefix.
   `screens/GuideMap.tsx` → `GuideMapPanel`, on top, every chapter of the Executive Summary and the four Parts below it; picking a
   Part on the map lights its chapters and can scroll to them; `/map`, the map's old page, 308s here
   and `PATH.map` is `/guide#map`) + `/guide/<book>` (a Part's overview and chapter list), `/read/...`, `/tools` + `/tools/<slug>`, `/2am`, `/mcp`, `/download` and `/team`.
-  The old addresses that redirect are listed in [spec/visitor-experience.md](spec/visitor-experience.md), section Site map. The desktop header holds seven items (Guide, which opens the guide and
+  The old addresses that redirect are listed in [design/visitor-experience.md](design/visitor-experience.md), section Site map. The desktop header holds seven items (Guide, which opens the guide and
   lights on every chapter and on the map, then Tools, Health check, Score, 2am, MCP, Team; the visits
   counter sits last, after Download) and switches to the compact one
   (search + menu) below 1300px. Unknown URLs reach `website/app/not-found.tsx`.
@@ -424,7 +424,7 @@ scores *signals*, not raw values, and says so.
 ### MCP server
 
 **`website/app/api/[transport]/route.ts`** (Vercel `mcp-handler`, Node runtime) serves a Streamable-HTTP
-MCP server at **`/api/mcp`** (live: `https://isvara.io/api/mcp`; see `website/MCP.md`, and `app/(asking)/mcp/page.tsx`
+MCP server at **`/api/mcp`** (live: `https://isvara.io/api/mcp`; see `architecture/MCP.md`, and `app/(asking)/mcp/page.tsx`
 for the public docs page, a top-bar nav item). It is a **thin adapter over the same backend
 modules the web app uses** (books loader, system prompt, model router, `website/site-logic/calculators/opsScore.ts`) so
 nothing can drift. Tools: `fleet_view(...)` (the estate from VCF Operations, opened in Fleet Console at

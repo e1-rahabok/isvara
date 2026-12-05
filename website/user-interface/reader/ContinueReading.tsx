@@ -1,5 +1,6 @@
 'use client';
 
+import { numbered } from '@/site-logic/book-reading/bookOutline';
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { loadResume, requestResume } from '@/site-logic/book-reading/resume';
@@ -20,7 +21,7 @@ export function ContinueReading() {
     const [book, slug] = e.href.slice('/read/'.length).split(/[/#?]/);
     const pg = PARTS.find((p) => p.id === book)?.pages.find((x) => x.slug === slug);
     if (!pg) return;
-    setEntry({ href: e.href, title: `${pg.num} · ${pg.title}`, pct: Math.round(e.frac * 100) });
+    setEntry({ href: e.href, title: numbered(pg.num, pg.title), pct: Math.round(e.frac * 100) });
   }, []);
   if (!entry) return null;
 

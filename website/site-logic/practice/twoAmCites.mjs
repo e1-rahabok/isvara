@@ -1,5 +1,5 @@
 // The 2am game's debrief citations (R-PRACTICE-007, R-CONTENT-024): each names a concept, and each concept opens the section of
-// the Book that explains it. tests/test-2am-debrief.mjs checks that every label the incidents cite is here, and that every
+// the Book that explains it. qa/test-2am-debrief.mjs checks that every label the incidents cite is here, and that every
 // address is a section of the Book, so a citation never renders as a plain chip.
 
 export const CITE_HREF = {

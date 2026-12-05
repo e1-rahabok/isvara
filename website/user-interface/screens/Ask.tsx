@@ -143,7 +143,7 @@ export function Ask() {
   const [confirmed, setConfirmed] = useState(false);
   const [problem, setProblem] = useState('');
 
-  // Arriving from ⌘I, the FAB or a calculator's hand-off: put the cursor in the composer.
+  // Arriving from ⌘I, the header or a calculator's hand-off: put the cursor in the composer.
   useEffect(() => {
     if (!S.focusAsk) return;
     askRef.current?.focus();

@@ -1,5 +1,5 @@
 // The pure part of What's New (R-SITE-003): ordering, lookup and the newest changes since a date.
-// A plain module so tests/test-site-pages.mjs imports it with no transpile; whatsNew.ts adds the types and the data.
+// A plain module so qa/test-site-pages.mjs imports it with no transpile; whatsNew.ts adds the types and the data.
 
 /** Every entry, newest week first. */
 export function sortEntries(list) {

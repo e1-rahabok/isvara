@@ -1,5 +1,5 @@
 # Convert the five Word books to PDF with LibreOffice (headless) and check each PDF against its Word file.
-# R-DEPLOY-005 in spec/requirements/deployment.md; the author supplies no PDF file.
+# R-DEPLOY-005 in requirements/deployment.md; the author supplies no PDF file.
 #
 #   python3 scripts/make-pdfs.py [--only part-3] [--books Books] [--check-only]
 #

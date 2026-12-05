@@ -8,7 +8,7 @@ import { resolveHref, resolveImage } from '@/site-logic/tutorial/tutorial.mjs';
 /** One tutorial file, shown as it was written (R-CONTENT-022). Its links are resolved from the file's own
  *  place in the workspace: another chapter or template stays on the site, a file the site does not carry
  *  leads to the workspace at the pinned commit. `sha` is the SHA-256 of the text, declared on the page so
- *  tests/check-tutorial.mjs can compare the built page with the pin. */
+ *  qa/check-tutorial.mjs can compare the built page with the pin. */
 export function TutorialText({ file, text, sha, chapters, templates, commit }: { file: string; text: string; sha: string; chapters: string[]; templates: string[]; commit: string }) {
   const ctx = { chapters, templates, commit };
   return (

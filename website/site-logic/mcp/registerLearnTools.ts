@@ -26,7 +26,7 @@ const drafts = () => !isLiveSite();
 const courses = () => (shownCourses(bookMap, { drafts: drafts() }) as { id: string; reviewed?: string }[]).map((c) => ({ topic: c.id, name: topicName(bookMap, c.id) as string, reviewed: Boolean(c.reviewed) }));
 
 function siteMapText(): string | null {
-  for (const p of [path.join(process.cwd(), '..', 'spec', 'site-map.md'), path.join(process.cwd(), 'spec', 'site-map.md')]) {
+  for (const p of [path.join(process.cwd(), '..', 'requirements', 'site-map.md'), path.join(process.cwd(), 'requirements', 'site-map.md')]) {
     try { return fs.readFileSync(p, 'utf-8'); } catch { /* try the next place */ }
   }
   return null;

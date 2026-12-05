@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { Fragment } from 'react';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import ReactMarkdown from 'react-markdown';
@@ -10,6 +11,7 @@ import bookIndex from '@/book/chapter-index.json';
 import edition from '@/book/edition.json';
 import pageDates from '@/book/page-dates.json';
 import { pagesForBook, sectionsForPage } from '@/site-logic/book-reading/chapterIndex';
+import { addressOfEntry, numbered, outlineForBook } from '@/site-logic/book-reading/bookOutline';
 import { chapterComponents, pageMarkdown } from '@/site-logic/book-reading/chapterMarkdown';
 import { PARTS } from '@/user-interface/frame/model';
 import { MONO } from '@/user-interface/frame/ui';
@@ -133,6 +135,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string;
   const idx = pages.findIndex((p) => p.slug === page);
   if (idx === -1) notFound();
   const pg = pages[idx];
+  const chapters = outlineForBook(slug);
   const outline = sectionsForPage(slug, page).map((o) => ({ anchor: o.anchor, title: o.title, level: o.level }));
   // Ask's grounding hint for this page, in the same form the old reader registered.
   const chapter = `${book.title} — ${pg.title} (${book.altitude})`;
@@ -140,12 +143,12 @@ export default async function Page({ params }: { params: Promise<{ slug: string;
   // Previous and next: the adjacent pages, then the adjacent books at a book's ends.
   type Adj = { href: string; title: string; kicker: string } | null;
   let prev: Adj = null, next: Adj = null;
-  if (idx > 0) prev = { href: read(slug, pages[idx - 1].slug), title: pages[idx - 1].title, kicker: '← Previous' };
+  if (idx > 0) prev = { href: read(slug, pages[idx - 1].slug), title: numbered(pages[idx - 1].num, pages[idx - 1].title), kicker: '← Previous' };
   else if (bIdx > 0) {
     const pb = bookList[bIdx - 1], pp = pagesForBook(pb.id);
     if (pp.length) prev = { href: read(pb.id, pp[pp.length - 1].slug), title: label(pb), kicker: '← Previous' };
   }
-  if (idx < pages.length - 1) next = { href: read(slug, pages[idx + 1].slug), title: pages[idx + 1].title, kicker: 'Next →' };
+  if (idx < pages.length - 1) next = { href: read(slug, pages[idx + 1].slug), title: numbered(pages[idx + 1].num, pages[idx + 1].title), kicker: 'Next →' };
   else if (bIdx < bookList.length - 1) {
     const nb = bookList[bIdx + 1], np = pagesForBook(nb.id);
     if (np.length) next = { href: read(nb.id, np[0].slug), title: label(nb), kicker: 'Next →' };
@@ -210,7 +213,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string;
     <ReaderSelectToAsk pageTitle={pg.title} />
     <main style={{ display: 'flex', flexWrap: 'wrap', gap: 'clamp(28px,4vw,64px)', maxWidth: '1360px', margin: '0 auto', padding: 'clamp(28px,4vw,56px) clamp(18px,4vw,56px) clamp(64px,8vw,104px)', alignItems: 'flex-start' }}>
       <nav aria-label="The guide" className="sig-reader-nav" style={{ flex: '0 1 260px', minWidth: 'min(100%,220px)', position: 'sticky', top: '96px', maxHeight: 'calc(100vh - 120px)', overflowY: 'auto' }}>
-        <ChapterNav here={`${label(book)} · ${pg.num} ${pg.title}`}>
+        <ChapterNav here={`${label(book)} · ${numbered(pg.num, pg.title)}`}>
         <div style={kicker}>The guide</div>
         <div style={{ display: 'flex', flexDirection: 'column', marginTop: '14px', borderTop: '1px solid rgba(var(--line-rgb),.1)' }}>
           {PARTS.map((p) => {
@@ -220,16 +223,33 @@ export default async function Page({ params }: { params: Promise<{ slug: string;
                 <Link href={current ? read(p.id, pages[0].slug) : `/guide/${p.id}`} className="h-text-accent" style={{ display: 'flex', gap: '12px', alignItems: 'baseline', fontSize: '14.5px', color: current ? 'var(--ink)' : 'var(--ink3)' }}>
                   <span style={{ fontFamily: MONO, fontSize: '11.5px', color: p.id === 'exec-summary' ? 'var(--accent)' : 'var(--dim)' }}>{p.n}</span>
                   <span style={{ flex: '1' }}>{p.name}</span>
-                  <span style={{ fontFamily: MONO, fontSize: '11px', color: 'var(--dim)' }}>{p.id === 'exec-summary' ? '' : p.pages.length}</span>
+                  <span style={{ fontFamily: MONO, fontSize: '11px', color: 'var(--dim)' }}>{p.id === 'exec-summary' ? '' : p.chapters}</span>
                 </Link>
                 {current && (
                   <div style={{ display: 'flex', flexDirection: 'column', gap: '2px', margin: '10px 0 0 28px', fontSize: '13.5px' }}>
-                    {pages.map((x) => {
+                    {pages.filter((x) => !x.num).map((x) => {
                       const on = x.slug === page;
                       return (
-                        <Link key={x.slug} href={read(slug, x.slug)} aria-current={on ? 'page' : undefined} className={on ? undefined : 'h-text-accent'} style={{ padding: '6px 10px', paddingLeft: x.level >= 3 ? '20px' : '10px', borderRadius: '6px', background: on ? 'color-mix(in oklch, var(--accent-fill) 10%, transparent)' : 'none', color: on ? 'var(--accent)' : 'var(--mute2)' }}>
-                          {x.num} · {x.title}
+                        <Link key={x.slug} href={read(slug, x.slug)} aria-current={on ? 'page' : undefined} className={on ? undefined : 'h-text-accent'} style={{ padding: '6px 10px', borderRadius: '6px', background: on ? 'color-mix(in oklch, var(--accent-fill) 10%, transparent)' : 'none', color: on ? 'var(--accent)' : 'var(--mute2)' }}>
+                          {x.title}
                         </Link>
+                      );
+                    })}
+                    {chapters.map((c) => {
+                      const open = c.num === pg.chapter;
+                      const row = (e: { num: string; title: string; page: string; anchor: string }, deep: boolean) => {
+                        const on = e.num === pg.num && e.page === page;
+                        return (
+                          <Link key={e.num} href={addressOfEntry(slug, e)} aria-current={on ? 'page' : undefined} data-num={e.num} className={on ? undefined : 'h-text-accent'} style={{ padding: '6px 10px', paddingLeft: deep ? '24px' : '10px', borderRadius: '6px', background: on ? 'color-mix(in oklch, var(--accent-fill) 10%, transparent)' : 'none', color: on ? 'var(--accent)' : open ? 'var(--ink3)' : 'var(--mute2)' }}>
+                            {numbered(e.num, e.title)}
+                          </Link>
+                        );
+                      };
+                      return (
+                        <Fragment key={c.num}>
+                          {row(c, false)}
+                          {open && c.sections.map((sec) => row(sec, true))}
+                        </Fragment>
                       );
                     })}
                   </div>
@@ -256,7 +276,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string;
           <span>/</span>
           <Link href={read(slug, pages[0].slug)} className="h-text-accent" style={{ color: 'var(--mute)' }}>{label(book)}</Link>
           <span>/</span>
-          <span style={{ color: 'var(--ink)' }}>{pg.title}</span>
+          <span style={{ color: 'var(--ink)' }}>{numbered(pg.num, pg.title)}</span>
         </div>
         <p data-report-mistake style={{ margin: '8px 0 0', fontFamily: MONO, fontSize: '12.5px', color: 'var(--mute)' }}>
           <WriteButtons subject={`Correction: ${pg.title}`} section={`${label(book)}, ${pg.title}`} label="Report a mistake" quiet />

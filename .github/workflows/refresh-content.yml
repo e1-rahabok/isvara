@@ -30,20 +30,20 @@ jobs:
     if: github.repository == 'agent-isv/isvara'
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           path: isvara
           fetch-depth: 0
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           repository: e1-rahabok/agent-e2
           path: agent-e2
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           repository: e1-rahabok/private-cloud-workspace
           path: private-cloud-workspace
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v6
         with:
           node-version: '22'
           cache: npm

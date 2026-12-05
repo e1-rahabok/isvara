@@ -12,7 +12,6 @@ The direct dependencies of [`website/package.json`](website/package.json):
 | --- | --- | --- | --- |
 | `next` | Vercel | MIT | the site's framework |
 | `react`, `react-dom` | Meta | MIT | the page components |
-| `ai`, `@ai-sdk/react`, `@ai-sdk/openai-compatible` | Vercel | Apache-2.0 | the Ask chat and its model calls |
 | `@modelcontextprotocol/sdk` | Anthropic and contributors | MIT | the MCP server |
 | `mcp-handler` | Vercel | Apache-2.0 | the MCP route |
 | `@vercel/analytics`, `@vercel/speed-insights` | Vercel | MIT, Apache-2.0 | page-view and speed counts |

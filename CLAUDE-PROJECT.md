@@ -7,10 +7,11 @@ Rules, tools and paths of isvara, the repository of isvara.io. Loaded with [CLAU
 
 - Roadmap, open questions and the specification that binds several repositories: the workspace's [ROADMAP.md](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/ROADMAP.md), [OPEN-QUESTIONS.md](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/OPEN-QUESTIONS.md), [brief](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/brief.md) (goals, scope, constraints, risks) and [system design](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/design/system.md) (contracts and design choices).
 - Open milestone: the first heading of the workspace's [ROADMAP.md](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/ROADMAP.md) that ends with neither ": done" nor ": in review". A milestone in review waits for the author, and the next may open on the author's word.
-- Requirements of this repository: [`spec/requirements/`](spec/requirements) (DESIGN-4); designs in [`spec/`](spec). Each requirement belongs to the workspace milestone that ROADMAP.md names.
+- Requirements of this repository: [`requirements/`](requirements) (DESIGN-4); designs in [`design/`](design) and [`architecture/`](architecture). Each requirement belongs to the workspace milestone that ROADMAP.md names.
 - Questions inside this repository: [OPEN-QUESTIONS.md](OPEN-QUESTIONS.md), IDs Q-ISVARA-n (DESIGN-23).
+- The Book's outline: before any full Word file or PDF, read the author's five table-of-contents Word files, `downloads/toc/` of the media store, when a task touches a heading, a number or the order of the Book (R-CONTENT-029). They are the authority for heading hierarchy and numbering. If they cannot be reached, read the Markdown headings in `website/book/books/` on `main`, or the PDF bookmarks, and say so.
 - Before each commit: run and pass `npm run lint`, `npm run typecheck` and `npm run build`, from `website/` ([CLAUDE-ARCHITECTURE.md](CLAUDE-ARCHITECTURE.md), section Commands).
-- On every pull request: [.github/workflows/checks.yml](.github/workflows/checks.yml) runs, in `website/`, `npm run lint`, `typecheck`, `test:rvtools`, `check-links`, `check:page-sources`, `test:page-text`, `test:search`, `test:page-frame`, `check:store-writes`, `check:folders`, `check:site-map`, `check:wireframes`, `check:fonts`, `test:offline-build` and `build`, then `check:indexing`, `check:seo`, `mcp:smoke` and the page tests against the built site; also `test:limits` and `check:concept`.
+- On every pull request: [.github/workflows/checks.yml](.github/workflows/checks.yml) runs, in `website/`, `npm run lint`, `typecheck`, `test:rvtools`, `check-links`, `check:page-sources`, `check:book-numbers`, `test:page-text`, `test:search`, `test:page-frame`, `check:store-writes`, `check:folders`, `check:site-map`, `check:wireframes`, `check:fonts`, `test:offline-build` and `build`, then `check:indexing`, `check:seo`, `mcp:smoke` and the page tests against the built site; also `test:limits` and `check:concept`.
 
 ## What this is
 
@@ -30,7 +31,7 @@ Releases and milestones are set for all repositories in the workspace's [ROADMAP
 
 ## Deploy
 
-The deployment is DESIGN-29 in the workspace's [system design](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/design/system.md) and [spec/requirements/deployment.md](spec/requirements/deployment.md):
+The deployment is DESIGN-29 in the workspace's [system design](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/design/system.md) and [requirements/deployment.md](requirements/deployment.md):
 
 - This repository, e1-rahabok/isvara, is public and not a fork; agent-isv/isvara is the repository isvara.io is still built from. A merge here never changes isvara.io.
 - isvara.io is the Vercel project `isvara` in the team Agent ISV (`agent-isv`), built from `main` of agent-isv/isvara.

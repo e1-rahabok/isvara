@@ -1,4 +1,4 @@
-// The draft What's New entry of the weekly refresh (R-SITE-003). Pure: every input is passed in, so tests/test-weekly-entry-draft.mjs
+// The draft What's New entry of the weekly refresh (R-SITE-003). Pure: every input is passed in, so qa/test-weekly-entry-draft.mjs
 // runs it on fixtures. The author reviews the entry in the refresh's pull request and posts the short text it holds.
 
 const DAY = 86_400_000

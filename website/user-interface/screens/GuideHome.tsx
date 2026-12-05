@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
+import { addressOfEntry, outlineForBook } from '@/site-logic/book-reading/bookOutline';
 import { PARTS, readTime, type Part } from '../frame/model';
 import { useSig } from '../frame/store';
 import { MONO } from '../frame/ui';
@@ -35,18 +36,26 @@ function BookRow({ p, open, lit, toggle }: { p: Part; open: boolean; lit: boolea
           {p.id !== 'exec-summary' && <span style={{ marginLeft: '10px', fontFamily: MONO, fontSize: '11.5px', color: 'var(--mute)' }}>{p.title}</span>}
         </span>
         <span className="sig-book-meta" style={{ fontFamily: MONO, fontSize: '12px', color: 'var(--mute)', whiteSpace: 'nowrap' }}>
-          {p.pages.length} {p.pages.length === 1 ? 'chapter' : 'chapters'} · {readTime(p.words)}
+          {p.chapters} {p.chapters === 1 ? 'chapter' : 'chapters'} · {readTime(p.words)}
         </span>
         <span aria-hidden="true" style={{ justifySelf: 'end', fontSize: '18px', lineHeight: '1', color: open ? 'var(--accent)' : 'var(--mute)', transform: open ? 'rotate(45deg)' : 'none', transition: 'transform .2s,color .2s' }}>+</span>
       </button>
       <div id={panel} hidden={!open} style={{ padding: '0 4px 26px', paddingLeft: 'var(--book-indent)' }}>
         {/* Columns, so the numbered chapters read down, as a contents page does. */}
         <ol style={{ listStyle: 'none', margin: '0', padding: '0', columns: '3 260px', columnGap: '32px' }}>
-          {p.pages.map((pg) => (
+          {p.pages.filter((pg) => !pg.num).map((pg) => (
             <li key={pg.slug} style={{ breakInside: 'avoid' }}>
               <Link href={read(p.id, pg.slug)} className="h-text-accent" style={{ display: 'flex', gap: '12px', padding: '7px 0', fontSize: '15px', lineHeight: '1.4', color: 'var(--ink3)' }}>
-                <span style={{ flex: 'none', minWidth: '36px', fontFamily: MONO, fontSize: '12px', color: 'var(--dim)' }}>{pg.num}</span>
+                <span style={{ flex: 'none', minWidth: '36px' }} />
                 <span>{pg.title}</span>
+              </Link>
+            </li>
+          ))}
+          {outlineForBook(p.id).map((c) => (
+            <li key={c.num} data-chapter={c.num} style={{ breakInside: 'avoid' }}>
+              <Link href={addressOfEntry(p.id, c)} className="h-text-accent" style={{ display: 'flex', gap: '12px', padding: '7px 0', fontSize: '15px', lineHeight: '1.4', color: 'var(--ink3)' }}>
+                <span style={{ flex: 'none', minWidth: '36px', fontFamily: MONO, fontSize: '12px', color: 'var(--dim)' }}>{c.num}</span>
+                <span>{c.title}</span>
               </Link>
             </li>
           ))}
@@ -63,7 +72,7 @@ function BookRow({ p, open, lit, toggle }: { p: Part; open: boolean; lit: boolea
 export function GuideHome() {
   const { S } = useSig();
   const picked = bookOfNode(S.node);
-  const chapters = PARTS.reduce((a, p) => a + p.pages.length, 0);
+  const chapters = PARTS.reduce((a, p) => a + p.chapters, 0);
   const words = PARTS.reduce((a, p) => a + p.words, 0);
   const [open, setOpen] = useState<Set<string>>(() => new Set());
   const toggle = (id: string) => setOpen((o) => { const n = new Set(o); if (n.has(id)) n.delete(id); else n.add(id); return n; });
