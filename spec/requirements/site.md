@@ -409,3 +409,23 @@ Milestone: M4.
 Test scenarios:
 - T-SITE-022a (anywhere, page test in Chromium at 1,280 by 800 and 375 by 667 pixels): on `/`, `/learn`, a page of the Book and the tutorial contents page, after scrolling to the bottom, no visible element with the text "Ask" has `position: fixed`, and the header is the one place that holds Ask; the header's Ask link opens `/ask`; ⌘I opens `/ask`.
 - T-SITE-022b (anywhere, page test at 1,280 by 800 pixels): on the tutorial contents page no element sits over a card: every card's text is the top element at its centre point.
+
+### R-SITE-023 Every page has a page spec, and a check keeps it true
+
+Why: a requirement states a rule, and a wireframe draws only ten pages, so the sections and actions of most pages were written nowhere, and a rebuild from the specification alone could give a different layout and content (the author, 2026-12-04: "Shouldn't there be a spec for each page? Otherwise a regeneration of the whole isvara.io site can result in a vastly different layout and content."). The page specs of 2026-12-04 fixed the gap once; a page added later would reopen it without a check.
+
+Source: the author, 2026-12-04 and 2026-12-05 (interview round 8 in the workspace's author-input); DESIGN-4 (one place per fact: a page's functionality is isvara's).
+
+Milestone: M4.
+
+- Given every page under `website/app/`, a `page.tsx` file
+- When a pull request adds a page, or changes the address of one
+- Then the same pull request adds or changes its file in [spec/pages](../pages) and its row in the coverage table of that folder's README, and `npm run check:site-map` fails otherwise
+- And each page spec holds, in this order, the headings Purpose, Sections, in order, Actions of the visitor and Source of the content, and an `Address:` line equal to its row
+- And an address with no spec is named in the README's section Not covered, with its reason, and only a redirect or a file that is not a page may be named there
+- And a change of a page's sections, order or actions changes its spec first (the spec's own rule: a page that differs from its file is a defect, or its file changes first)
+
+Test scenarios:
+- T-SITE-023a (anywhere, automated by `npm run check:site-map`, run in CI): every page on disk has a row and a spec file with the four headings and its address.
+- T-SITE-023b (anywhere, automated by `npm run check:site-map -- --selftest`): four changed copies fail the check: a page with no spec, a spec file that is gone, a spec without its Purpose heading, and a spec with another address. This fails if the check read only the list of rows.
+- T-SITE-023c (anywhere, manual by QA): QA opens a page that the build changed, reads it beside its spec, and lists each section, order or action that differs; the list is empty, or the work goes back.

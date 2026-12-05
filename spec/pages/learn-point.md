@@ -1,6 +1,6 @@
 # A point of the grid
 
-- Address: `/learn/<topic>/<topic>/…`
+- Address: `/learn/<topic>/<point>`
 - For: Reader
 
 ## Purpose
