@@ -1,14 +1,9 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import type { Components } from 'react-markdown';
-import { figureUrl } from '@/site-logic/common/store-address.mjs';
-import { figureAnchor } from '@/site-logic/book-reading/searchIndex.mjs';
 
 // One chapter page's Markdown, and the components that render it, shared by the reader
 // (app/(reading)/read/[slug]/[page]) and anything else that renders a chapter slice, so all show
 // exactly the same text, tables and figures. Server-only: it reads the book Markdown from disk.
-
-const MEDIA_BASE = process.env.NEXT_PUBLIC_BOOK_MEDIA_BASE ?? '';
 
 // Cache each book's split lines across the many page renders of one build/instance (a book splits
 // into up to 19 pages, each of which would otherwise re-read and re-split the whole ~950KB file).
@@ -46,72 +41,5 @@ export function pageMarkdown(file: string, pg: { startLine: number; endLine: num
   );
 }
 
-/** Components for one page's render. Book figures live in public/book-media/<book>/ (or the Blob
- *  base in production). Each figure's box is reserved from its source inch dimensions (×96 -> px)
- *  so images streaming in do not shift layout (CLS); the first figure loads eagerly + high priority
- *  as the likely LCP element, the rest stay lazy (`lazyAll`: a page of many sections, such as a course, loads every figure lazily). `mapHref` lets a host re-point internal links. */
+/** The technical notes under the headings of a page: the section id to the notes that deepen it. Used by markdownHtml.ts. */
 export type SectionNotes = Record<string, { id: string; title: string; kind: string; href: string }[]>;
-
-export function chapterComponents(opts: { mapHref?: (href: string) => string; lazyAll?: boolean; notes?: SectionNotes } = {}): Components {
-  let imgSeen = 0;
-  // R-CONTENT-025: under the heading of a section a note deepens, the note's title as a link ("Technical note", or "Download" for the spreadsheet).
-  const withNotes = (Tag: 'h2' | 'h3' | 'h4' | 'h5' | 'h6') => {
-    const Heading = ({ node, id, children, ...props }: { node?: unknown; id?: string; children?: React.ReactNode }) => {
-      void node;
-      const list = id && opts.notes ? opts.notes[id] : undefined;
-      return (
-        <>
-          <Tag id={id} {...props}>{children}</Tag>
-          {list?.map((n) => (
-            <p key={n.id} data-note-link style={{ margin: '4px 0 12px', fontSize: '14px' }}>
-              <strong>{n.kind === 'download' ? 'Download' : 'Technical note'}:</strong> <a href={n.href}>{n.title}</a>
-            </p>
-          ))}
-        </>
-      );
-    };
-    return Heading;
-  };
-  const components: Components = {
-    ...(opts.notes && Object.keys(opts.notes).length ? { h2: withNotes('h2'), h3: withNotes('h3'), h4: withNotes('h4'), h5: withNotes('h5'), h6: withNotes('h6') } : {}),
-    // Tables scroll inside a wrapper instead of being their own scroll box, so the table itself can
-    // shrink-to-fit and let each column take the width its content wants (see .prose-tablewrap).
-    table: ({ node, ...props }) => (
-      <div className="prose-tablewrap">
-        <table {...props} />
-      </div>
-    ),
-    img: ({ node, src, alt }) => {
-      if (typeof src !== 'string') return null;
-      const url = src.startsWith('/book-media/') ? figureUrl(MEDIA_BASE, src) : src;
-      const style = typeof node?.properties?.style === 'string' ? node.properties.style : '';
-      const dim = style.match(/width:([\d.]+)in;height:([\d.]+)in/);
-      const width = dim ? Math.round(parseFloat(dim[1]) * 96) : undefined;
-      const height = dim ? Math.round(parseFloat(dim[2]) * 96) : undefined;
-      const eager = imgSeen++ === 0 && !opts.lazyAll;
-      return (
-        // Figures come from Blob at their authored size, lazy-loaded here: next/image would add an
-        // optimiser round-trip per figure for no gain.
-        // eslint-disable-next-line @next/next/no-img-element
-        <img
-          id={src.startsWith('/book-media/') ? figureAnchor(src) : undefined}
-          src={url}
-          alt={alt ?? ''}
-          width={width}
-          height={height}
-          loading={eager ? 'eager' : 'lazy'}
-          decoding="async"
-          fetchPriority={eager ? 'high' : undefined}
-        />
-      );
-    },
-  };
-  const { mapHref } = opts;
-  if (mapHref) {
-    components.a = ({ node, href, ...props }) => {
-      void node; // react-markdown metadata, not a DOM attribute
-      return <a href={href ? mapHref(href) : href} {...props} />;
-    };
-  }
-  return components;
-}

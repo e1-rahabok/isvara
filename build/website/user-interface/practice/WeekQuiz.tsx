@@ -1,6 +1,6 @@
 'use client';
 
-import Link from 'next/link';
+import Link from '@/user-interface/frame/PageLink';
 import { useEffect, useState } from 'react';
 import { weekQuestions, weekAt, parseWeekId } from '@/site-logic/practice/weekQuiz.mjs';
 import { topicName } from '@/site-logic/practice/topics.mjs';

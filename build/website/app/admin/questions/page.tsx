@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/user-interface/frame/PageLink';
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
 import type { QuestionRecord } from '@/site-logic/telemetry/questionLog';

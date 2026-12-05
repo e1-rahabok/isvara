@@ -1,6 +1,6 @@
 'use client';
 
-import Link from 'next/link';
+import Link from '@/user-interface/frame/PageLink';
 import { useEffect, useState } from 'react';
 import { summarise } from '@/site-logic/practice/mastery.mjs';
 import { LENSES, topicName } from '@/site-logic/practice/topics.mjs';

@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/user-interface/frame/PageLink';
 import type { CardsProps } from './ApplicationCards';
 
 // The page /applications (R-SITE-021): one sentence, a drawing, a table that compares the two applications row by row.

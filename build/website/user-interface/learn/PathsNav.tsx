@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/user-interface/frame/PageLink';
 import { MONO } from '../frame/ui';
 import { label } from './parts';
 

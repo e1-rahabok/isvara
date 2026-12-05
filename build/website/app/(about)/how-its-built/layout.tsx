@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/user-interface/frame/PageLink';
 import { chapters, templates } from '@/site-logic/tutorial/load';
 import { BASE } from '@/site-logic/tutorial/tutorial.mjs';
 import { MONO } from '@/user-interface/frame/ui';

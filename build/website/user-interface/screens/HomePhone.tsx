@@ -1,6 +1,6 @@
 'use client';
 
-import Link from 'next/link';
+import Link from '@/user-interface/frame/PageLink';
 import { useState } from 'react';
 import { newestSince, type Entry } from '@/site-logic/weekly-changes/whatsNew';
 import { MONO } from '../frame/ui';

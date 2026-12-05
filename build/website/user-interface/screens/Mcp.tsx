@@ -1,6 +1,6 @@
 'use client';
 
-import Link from 'next/link';
+import Link from '@/user-interface/frame/PageLink';
 import { useEffect, useState } from 'react';
 import { MCP_CFG, MCP_URL, hrefFor } from '../frame/model';
 import { useSig } from '../frame/store';

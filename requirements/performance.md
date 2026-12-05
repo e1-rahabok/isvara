@@ -10,14 +10,14 @@ Source: GOAL-6; the author, 2026-11-30 (write the review's gaps into the specifi
 
 Milestone: M4.
 
-- Given the Vercel preview of a pull request
-- When Lighthouse CI loads three pages on its mobile profile, three runs each, and takes the median: a page of the Book (`/read/part-3/cpu`), the course page `/learn/cpu`, and the learning page `/learn`; the Ask page joins the list in M5 and the home page in M7
+- Given the site built and served on the runner of a pull request, and of `main`, as production serves it: over HTTP/2 and with Brotli, as Vercel serves a visitor (checked on isvara.io and isvara-next on 2026-12-05); the runner puts a front that speaks both before `next start`, which speaks HTTP/1.1 and gzip, and fails when the front does not answer with HTTP/2 and Brotli. The limits are those of Google and are not changed by this
+- When Lighthouse CI loads three pages on its mobile profile, after one load of each that is not counted (the first load on a fresh runner pays for cold caches), three runs each, and takes the median: a page of the Book (`/read/part-3/cpu`), the course page `/learn/cpu`, and the learning page `/learn`; the Ask page joins the list in M5 and the home page in M7
 - Then LCP is at most 2.5 seconds and CLS is at most 0.1 on each page
 - And Total Blocking Time, the lab's stand-in for INP, is at most 200 milliseconds on each page
 - And a pull request that breaks a limit fails its check, and the failure names the page and the measure
 
 Test scenarios:
-- T-PERF-001a (anywhere, automated by `.github/workflows/lighthouse.yml` on the preview, to write): the three pages pass; the run's report is attached to the pull request.
+- T-PERF-001a (anywhere, automated by `.github/workflows/lighthouse.yml` on the site built and served by the run): the three pages pass; the run's report is attached to the pull request.
 - T-PERF-001b (anywhere, automated by a unit test of the Lighthouse assertion file against a stored report, to write): a report with LCP of 4 seconds, one with CLS of 0.3 and one with a blocking time of 600 milliseconds each fail the assertion; the report of a good run passes.
 - T-PERF-001c (anywhere, journey test, to write): on the preview, type a query in the ⌘K search box and open a result; the interaction's delay, read with the browser's event timing, is at most 200 milliseconds at the 75th percentile of ten tries.
 

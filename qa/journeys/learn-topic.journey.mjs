@@ -21,7 +21,7 @@ export async function run(j) {
   })
   await j.step('"Next lesson" leads to lesson 2, whose first section opens', async () => {
     await j.follow(page.locator('[data-course-trail] a', { hasText: 'Next lesson' }).first())
-    if (!page.url().includes('#lesson-2')) throw new Error(`"Next lesson" opened ${page.url()}`)
+    if (!page.url().includes('/learn/cpu/lessons/2')) throw new Error(`"Next lesson" opened ${page.url()}`)
     await j.follow(page.locator(`#lesson-2 a[href^="${pathOf(cpu.lessons[1])}"]`).first())
     if (!new URL(page.url()).pathname.startsWith(pathOf(cpu.lessons[1]))) throw new Error(`opened ${page.url()}, expected ${pathOf(cpu.lessons[1])}`)
   })

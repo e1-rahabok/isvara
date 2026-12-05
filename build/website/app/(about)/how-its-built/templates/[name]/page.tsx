@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
+import Link from '@/user-interface/frame/PageLink';
 import { notFound } from 'next/navigation';
 import { templates } from '@/site-logic/tutorial/load';
 import { BASE } from '@/site-logic/tutorial/tutorial.mjs';

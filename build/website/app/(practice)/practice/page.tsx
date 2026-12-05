@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
+import Link from '@/user-interface/frame/PageLink';
 import { MONO } from '@/user-interface/frame/ui';
 import { OG_IMAGE } from '@/site-logic/common/seo';
 

@@ -1,40 +1,66 @@
 name: lighthouse
 
-# R-PERF-001 (T-PERF-001a): three pages of the preview inside the Core Web Vitals limits, on Lighthouse's mobile profile, three runs each,
+# R-PERF-001 (T-PERF-001a): three pages of the site built and served by this run inside the Core Web Vitals limits, on Lighthouse's mobile profile, three runs each,
 # the median judged by qa/lighthouse-assert.mjs. The reports are kept as files of the run. The Ask page joins in M5, the home page in M7.
 on:
-  deployment_status:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
 
 permissions:
   contents: read
 
 jobs:
   lighthouse:
-    # A Vercel preview that is ready; the production deployment of isvara.io is not walked here.
-    if: github.event.deployment_status.state == 'success' && github.event.deployment.environment != 'Production'
     runs-on: ubuntu-latest
     timeout-minutes: 25
     defaults:
       run:
         working-directory: build/website
     env:
-      PREVIEW: ${{ github.event.deployment_status.environment_url }}
+      PREVIEW: https://localhost:3000
     steps:
       - uses: actions/checkout@v7
-        with:
-          ref: ${{ github.event.deployment.sha }}
       - uses: actions/setup-node@v6
         with:
           node-version: "22"
+          cache: npm
+          cache-dependency-path: build/website/package-lock.json
+      - run: npm ci --no-audit --no-fund
+      - name: Build the site
+        env:
+          NEXT_PUBLIC_WRITE_TO_EMAIL: fixture@example.test
+          NEXT_PUBLIC_BOTID_OFF: '1'
+          NEXT_PUBLIC_BOOK_MEDIA_BASE: ${{ vars.NEXT_PUBLIC_BOOK_MEDIA_BASE || 'https://ttec5gsjlf4hv2hr.public.blob.vercel-storage.com' }}
+        run: npm run build
       - name: Three runs of each page
+        env:
+          BOTID_DEVELOPMENT: '1'
+          AGENT_E2_URL: http://127.0.0.1:4599
+          AGENT_E2_SECRET: stub-secret
+          GUARD_MODEL_BASE_URL: http://127.0.0.1:4599/v1
         run: |
+          node ../../qa/stub-agent-e2.mjs 4599 > /tmp/stub.log 2>&1 &
+          npx next start -p 3001 > /tmp/next.log 2>&1 &
+          # Vercel serves visitors over HTTP/2 with Brotli; `next start` speaks HTTP/1.1 and gzip. The pages are measured as production serves
+          # them: behind a front that speaks HTTP/2 and Brotli, on a certificate made for this run (R-PERF-001).
+          openssl req -x509 -newkey rsa:2048 -nodes -keyout /tmp/key.pem -out /tmp/cert.pem -days 1 -subj "/CN=localhost" -addext "subjectAltName=DNS:localhost" 2>/dev/null
+          node ../../qa/serve-brotli.mjs 3000 3001 /tmp/key.pem /tmp/cert.pem > /tmp/brotli.log 2>&1 &
+          for i in $(seq 1 60); do curl -fsk -o /dev/null https://localhost:3000/robots.txt && break; sleep 1; done
+          head="$(curl -sk --http2 -o /dev/null -D- -H 'accept-encoding: gzip, deflate, br' https://localhost:3000/learn | tr -d '\r' | tr 'A-Z' 'a-z')"
+          echo "$head" | grep -q '^http/2 200' || { echo 'the pages are not served over HTTP/2'; exit 1; }
+          echo "$head" | grep -q '^content-encoding: br' || { echo 'the pages are not served with Brotli'; exit 1; }
           mkdir -p ../../lighthouse-reports
           for page in "read-part-3-cpu:/read/part-3/cpu" "learn-cpu:/learn/cpu" "learn:/learn"; do
             name="${page%%:*}"; path="${page#*:}"
+            # One load of the page that is not measured: the first load on a fresh runner pays for cold caches and compiled code that a visitor's second page does not.
+            npx --yes lighthouse@12.2.1 "${PREVIEW%/}${path}" --only-categories=performance --output=json --output-path=/dev/null --quiet \
+              --chrome-flags="--headless=new --no-sandbox --ignore-certificate-errors"
             for n in 1 2 3; do
               npx --yes lighthouse@12.2.1 "${PREVIEW%/}${path}" --only-categories=performance --output=json \
                 --output-path="../../lighthouse-reports/${name}-${n}.json" --quiet \
-                --chrome-flags="--headless=new --no-sandbox"
+                --chrome-flags="--headless=new --no-sandbox --ignore-certificate-errors"
             done
           done
       - name: The medians are inside the limits

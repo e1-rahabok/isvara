@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/user-interface/frame/PageLink';
 import { MONO } from '@/user-interface/frame/ui';
 
 // The site's 404, inside the shell (header, footer, palette). Reached by any unknown URL and by

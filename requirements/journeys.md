@@ -126,7 +126,7 @@ Test scenarios:
 - T-JOURNEY-009a (anywhere, journey test, to write): from `/`, the quote, its week page, then CIO brief; the walk takes three clicks, no input is filled, and the copied address opens `/leaders`.
 
 
-### R-JOURNEY-010 Every pull request's preview is walked by the journey tests
+### R-JOURNEY-010 Every pull request's build is walked by the journey tests
 
 Why: a page test checks one page, and a visitor leaves a site whose pages stop leading to each other; nothing today runs a journey before a merge, so a broken path reaches the author first.
 
@@ -135,13 +135,14 @@ Source: DESIGN-8 (every requirement has a test that runs); the author, 2026-11-3
 Milestone: after release 1.0 (the author, 2026-12-02).
 
 - Given a pull request of this repository, after release 1.0
-- When its Vercel preview is ready
-- Then a workflow runs every journey test of this file that its milestone has built, in `qa/journeys/`, against the preview, at 1,000 and at 375 pixels wide
+- When the pull request is opened or pushed to, and when `main` is pushed to
+- Then a workflow builds the site, serves it on the runner (`next start`) and runs every journey test of this file that its milestone has built, in `qa/journeys/`, against that server, at 1,000 and at 375 pixels wide
+- And the workflow does not wait for a Vercel deployment: Vercel posts a commit status for a preview, not a deployment event, so a workflow that waits for the event never runs, and a Vercel preview adds its toolbar script, which the site's script policy blocks
 - And a journey fails when a page answers 4xx or 5xx on isvara.io's own address, when the browser console holds an error, or when a step's link goes nowhere
 - And a journey that fails keeps its Playwright trace and a screenshot as files of the run, and a passing journey keeps none
 - And the workflow reports its result as a check of the pull request, so that a branch protection rule can require it; the author's choice to set that rule on GitHub is deferred until after release 1.0, and until then the architect merges only on a green run
 
 Test scenarios:
-- T-JOURNEY-010a (anywhere, automated by `.github/workflows/journeys.yml` on the preview, to write): the journeys of R-JOURNEY-001 and R-JOURNEY-002 pass at both widths on a pull request after release 1.0.
+- T-JOURNEY-010a (anywhere, automated by `.github/workflows/journeys.yml` on the site built and served by the run): the journeys of R-JOURNEY-001 and R-JOURNEY-002 pass at both widths on a pull request after release 1.0.
 - T-JOURNEY-010b (anywhere, automated by a unit test of the runner's fixture site with a planted broken link, to write): the run fails, names the journey and the step, and keeps its trace.
 - T-JOURNEY-010c (anywhere, automated by a unit test of the same runner with a planted console error, to write): the run fails and names the page.

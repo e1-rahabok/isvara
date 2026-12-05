@@ -1,6 +1,6 @@
 'use client';
 
-import Link from 'next/link';
+import Link from '@/user-interface/frame/PageLink';
 import { useEffect, useState } from 'react';
 import { currentWeek } from '@/site-logic/practice/quoteWeek.mjs';
 import { MONO } from '../frame/ui';

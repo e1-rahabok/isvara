@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import Link from 'next/link';
+import Link from '@/user-interface/frame/PageLink';
 import { INCIDENTS, type Counter, type Incident, type Opt } from '@/app/(practice)/2am/incidents';
 import { MONO } from '../frame/ui';
 import { citeHref } from '@/site-logic/practice/twoAmCites.mjs';

@@ -24,7 +24,10 @@ export async function run(j) {
       await page.waitForFunction(() => document.activeElement?.getAttribute('aria-label')?.startsWith('Search'), null, { timeout: 10000 })
       await box.pressSequentially('co-stop', { delay: 40 })
       await page.locator('[role="dialog"] >> text=In the text').waitFor({ timeout: 10000 })
-      await Promise.all([page.waitForLoadState('load'), page.keyboard.press('Enter')])
+      // Enter would take the row that leads, which is "Ask" when no page matches, and sends a question to Agent E2: open the first passage.
+      const passage = page.locator('[role="dialog"] button[data-idx]').filter({ hasNotText: 'Ask “' }).first()
+      await passage.waitFor({ timeout: 10000 })
+      await Promise.all([page.waitForLoadState('load'), passage.click()])
       await page.waitForTimeout(300)
       const events = await page.evaluate(() => window.__events)
       if (!events.length) throw new Error('the browser reported no event timing')

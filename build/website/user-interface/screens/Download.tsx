@@ -1,6 +1,6 @@
 'use client';
 
-import Link from 'next/link';
+import Link from '@/user-interface/frame/PageLink';
 import { useEffect } from 'react';
 import books from '@/book/books.json';
 import { GROUPS, PACK_FILES, PACK_HREF, PACK_NAME, PACK_SIZE } from '@/site-logic/common/downloads';
