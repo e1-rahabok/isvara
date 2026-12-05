@@ -1,7 +1,7 @@
 // The round drawer (T-PRACTICE-002a) and the percentile store's arithmetic (T-PRACTICE-005a): npm run test:round
 import assert from 'node:assert/strict'
-import { drawRound, roundKey, ROUND, percentileOf, percentileLine, offersRound } from '../website/site-logic/practice/round.mjs'
-import { place } from '../website/site-logic/practice/topics.mjs'
+import { drawRound, roundKey, ROUND, percentileOf, percentileLine, offersRound } from '../build/website/site-logic/practice/round.mjs'
+import { place } from '../build/website/site-logic/practice/topics.mjs'
 
 const mk = (n, topic = 'vsphere/technology/cpu', lens = 'works', p = '') => Array.from({ length: n }, (_, i) => ({ id: `${p}q${i}`, topic, lens }))
 const ids = (r) => r.questions.map((q) => q.id)

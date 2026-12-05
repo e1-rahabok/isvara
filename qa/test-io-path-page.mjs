@@ -1,6 +1,6 @@
 // Test T-CONTENT-014a: the page of the I/O path infographic shows the SVG and the text of every box, and every link under it opens a section of the Book or of a note.
-//   BASE_URL=http://localhost:3000 node ../qa/test-io-path-page.mjs     (CHROME_PATH names a Chrome for Playwright)
-import { STOPS, ioPathText } from '../website/site-logic/infographics/ioPath.mjs'
+//   BASE_URL=http://localhost:3000 node ../../qa/test-io-path-page.mjs     (CHROME_PATH names a Chrome for Playwright)
+import { STOPS, ioPathText } from '../build/website/site-logic/infographics/ioPath.mjs'
 import { req } from './lib/website-modules.mjs'
 
 const base = process.env.BASE_URL

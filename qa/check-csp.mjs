@@ -1,10 +1,10 @@
 // T-PROTECT-009a, T-PROTECT-010a (R-PROTECT-009, R-PROTECT-010): every page of the site map answers with the script policy's
 // directives, the hash of each of its inline scripts and styles, no unsafe-inline or unsafe-eval in script-src, and the headers
 // that go out with it.
-//   node ../qa/check-csp.mjs                 the fixtures, then the running site at BASE_URL (default http://localhost:3000)
-//   node ../qa/check-csp.mjs --enforcing     expects Content-Security-Policy and X-Frame-Options: DENY (after the switch to enforcing)
-//   node ../qa/check-csp.mjs --selftest      the fixtures only
-import { mergeFlightScripts, scriptHashes, styleHashes } from '../website/site-logic/common/cspHashes.mjs';
+//   node ../../qa/check-csp.mjs                 the fixtures, then the running site at BASE_URL (default http://localhost:3000)
+//   node ../../qa/check-csp.mjs --enforcing     expects Content-Security-Policy and X-Frame-Options: DENY (after the switch to enforcing)
+//   node ../../qa/check-csp.mjs --selftest      the fixtures only
+import { mergeFlightScripts, scriptHashes, styleHashes } from '../build/website/site-logic/common/cspHashes.mjs';
 
 const PERMISSIONS = 'camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()';
 

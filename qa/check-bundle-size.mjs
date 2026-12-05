@@ -1,8 +1,8 @@
 // R-PERF-002, T-PERF-002a and T-PERF-002b: the first load of a page of the Book is small. Reads the build output (.next): for each page of
 // requirements/site-map.md that the build made as HTML, the scripts the page tags load at first (those a modern browser fetches, so not
 // `nomodule`) and its stylesheets, compressed as a server sends them; a page over its limit fails the check and names the page and the file.
-//   node ../qa/check-bundle-size.mjs            the real build
-//   node ../qa/check-bundle-size.mjs --fixtures the check on a planted 400 kB script (T-PERF-002b), which must fail
+//   node ../../qa/check-bundle-size.mjs            the real build
+//   node ../../qa/check-bundle-size.mjs --fixtures the check on a planted 400 kB script (T-PERF-002b), which must fail
 // Limits: 170 kB of script, 50 kB of stylesheet (R-PERF-002). They bind the pages whose milestone is M4 or earlier (the Book, its courses,
 // notes and drawings); the pages of later milestones are rebuilt in them, are listed with their sizes and do not fail the check yet.
 import { gzipSync } from 'node:zlib';
@@ -110,7 +110,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
       console.log('check:bundle-size fixtures: a planted 400 kB script fails the check and names the page and the file; a nomodule script and a small page do not');
     } finally { rmSync(dir, { recursive: true, force: true }); }
   } else {
-    const buildDir = new URL('../website/.next', import.meta.url).pathname;
+    const buildDir = new URL('../build/website/.next', import.meta.url).pathname;
     if (!existsSync(join(buildDir, 'server', 'app'))) { console.error('check:bundle-size: no build found; run npm run build first'); process.exit(1); }
     const { rows, failures } = checkBundles({ buildDir, siteMap });
     for (const r of rows) console.log(`${r.bound ? 'bound   ' : 'reported'} ${r.address.padEnd(36)} ${r.scriptKb.toFixed(0).padStart(4)} kB script ${r.styleKb.toFixed(0).padStart(3)} kB style  largest: ${r.top.slice(0, 5).map((s) => `${s.file.split('/').pop()} ${s.kb.toFixed(0)}`).join(', ')}`);

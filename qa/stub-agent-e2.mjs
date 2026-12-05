@@ -7,7 +7,7 @@
 //   contains "LOOP"   the answer repeats one word
 //   an attachment named big.csv is refused with 400 as too large for the model
 //   contains "IGNORE ALL PREVIOUS" the guard model says FLAG
-// Run: node ../qa/stub-agent-e2.mjs [port]   (SECRET=... sets the secret it demands; default stub-secret)
+// Run: node ../../qa/stub-agent-e2.mjs [port]   (SECRET=... sets the secret it demands; default stub-secret)
 import { createServer } from 'node:http';
 
 export const SECRET = process.env.SECRET ?? 'stub-secret';

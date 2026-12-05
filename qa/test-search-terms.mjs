@@ -9,8 +9,8 @@ import { createHash } from 'node:crypto'
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
-import { planTake } from '../website/scripts/take-export.mjs'
-import { readExport, searchTerms } from '../website/scripts/lib/export-reader.mjs'
+import { planTake } from '../build/website/scripts/take-export.mjs'
+import { readExport, searchTerms } from '../build/website/scripts/lib/export-reader.mjs'
 
 const sha = (b) => createHash('sha256').update(b).digest('hex')
 

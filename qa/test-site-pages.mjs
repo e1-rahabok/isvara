@@ -1,11 +1,11 @@
 // T-SITE-003b (R-SITE-003) and T-SITE-004a (R-SITE-004): What's New and the manual.
-//   node ../qa/test-site-pages.mjs                                  the part that needs no server
-//   BASE_URL=http://localhost:3000 node ../qa/test-site-pages.mjs   also the browser part (CHROME_PATH names a Chrome for Playwright)
+//   node ../../qa/test-site-pages.mjs                                  the part that needs no server
+//   BASE_URL=http://localhost:3000 node ../../qa/test-site-pages.mjs   also the browser part (CHROME_PATH names a Chrome for Playwright)
 // What's New: the list shows each entry newest first, each entry's page opens at /whats-new/<week>, every change links to
 // a page that resolves, a correction is marked, and the footer holds What's New and the manual. The manual names both ways
 // to deploy and the private copy, and each install link points to a repository's README or installation guide on GitHub.
 import { readFileSync } from 'node:fs'
-import { newestChanges, sortEntries } from '../website/site-logic/weekly-changes/entries.mjs'
+import { newestChanges, sortEntries } from '../build/website/site-logic/weekly-changes/entries.mjs'
 import { req } from './lib/website-modules.mjs'
 
 const base = process.env.BASE_URL
@@ -26,7 +26,7 @@ expect(newestChanges(fixture, '2027-01-01', 3).length === 0, 'a visit after ever
 // A fixture that would fail if the order were taken from the file and not from the week: the list is given oldest first.
 expect(sortEntries([...fixture].reverse())[0].week === '2026-w50', 'the order comes from the week, not from the file')
 
-const real = JSON.parse(readFileSync(new URL('../website/site-logic/weekly-changes/changes.json', import.meta.url), 'utf8'))
+const real = JSON.parse(readFileSync(new URL('../build/website/site-logic/weekly-changes/changes.json', import.meta.url), 'utf8'))
 for (const e of real) {
   expect(/^\d{4}-w\d{2}$/.test(e.week) && e.from <= e.to, `${e.week}: a week and a span of days that run forward`)
   expect(e.changes.length > 0 && e.changes.every((c) => ['added', 'changed', 'corrected', 'site'].includes(c.kind) && c.title && c.text && c.href.startsWith('/')), `${e.week}: each change has a kind, a title, a text and a site address`)

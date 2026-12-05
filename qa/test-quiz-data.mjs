@@ -1,7 +1,7 @@
 // The quiz data check on fixtures (T-PRACTICE-003a, 009a, 002c, 004c, 009b): npm run test:quiz-data
 import assert from 'node:assert/strict'
-import { buildPool } from '../website/site-logic/practice/quizPool.mjs'
-import { checkAgainstExport, checkFingerprints, publishable, counts, leftOut, leftOutList } from '../website/site-logic/practice/quizData.mjs'
+import { buildPool } from '../build/website/site-logic/practice/quizPool.mjs'
+import { checkAgainstExport, checkFingerprints, publishable, counts, leftOut, leftOutList } from '../build/website/site-logic/practice/quizData.mjs'
 
 const exp = (id, over = {}) => ({ id, text: `text of ${id}`, attachments: 0, cites_no_file: false, scenario_words: 40, longest_option_words: 12, ...over })
 const exported = new Map([exp('a'), exp('att', { attachments: 1 }), exp('long', { scenario_words: 140 }), exp('nofile', { cites_no_file: true })].map((e) => [e.id, e]))

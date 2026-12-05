@@ -4,9 +4,9 @@
 // 3. With BASE_URL, the built site as CI serves it (no Vercel variables): robots.txt turns every
 //    crawler away and pages carry the noindex header.
 //
-//   node ../qa/check-indexing.mjs                 # 1 and 2
-//   BASE_URL=http://localhost:3000 node ../qa/check-indexing.mjs   # also 3
-import { isIndexed, ownOrigin } from '../website/site-logic/common/deployment.mjs';
+//   node ../../qa/check-indexing.mjs                 # 1 and 2
+//   BASE_URL=http://localhost:3000 node ../../qa/check-indexing.mjs   # also 3
+import { isIndexed, ownOrigin } from '../build/website/site-logic/common/deployment.mjs';
 
 const problems = [];
 const expect = (ok, what) => { if (!ok) problems.push(what); };
@@ -27,7 +27,7 @@ async function robotsHeaders(env) {
   for (const k of ['VERCEL_ENV', 'VERCEL_PROJECT_PRODUCTION_URL', 'VERCEL_URL']) delete process.env[k];
   Object.assign(process.env, env);
   try {
-    const { default: config } = await import('../website/next.config.mjs');
+    const { default: config } = await import('../build/website/next.config.mjs');
     const rules = await config.headers();
     return rules.some((r) => r.headers.some((h) => h.key === 'X-Robots-Tag'));
   } finally {

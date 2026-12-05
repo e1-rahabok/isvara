@@ -1,5 +1,5 @@
 // Tests T-SITE-022a and T-SITE-022b: no Ask button floats over a page, and nothing sits over a card of the tutorial contents page.
-//   BASE_URL=http://localhost:3000 node ../qa/test-no-floating-ask.mjs     (CHROME_PATH names a Chrome for Playwright)
+//   BASE_URL=http://localhost:3000 node ../../qa/test-no-floating-ask.mjs     (CHROME_PATH names a Chrome for Playwright)
 import { req } from './lib/website-modules.mjs'
 const base = process.env.BASE_URL
 if (!base) { console.log('test:no-floating-ask: no BASE_URL; nothing run'); process.exit(0) }

@@ -4,12 +4,12 @@
 //   T-PRACTICE-006b  (with BASE_URL, stub store) answer it: the result and the share show, a reload keeps the answer and counts it once
 //   T-PRACTICE-006e  (with BASE_URL) a fenced block of the question shows as a code block: monospace, spaces kept, no fence marks, no sideways scroll at 375 pixels
 //   T-PRACTICE-006d  (with BASE_URL) the tally takes an answer only for today's UTC day, and only a true or false
-// Run: node ../qa/test-daily-question.mjs      BASE_URL=http://localhost:3000 node ../qa/test-daily-question.mjs   (CHROME_PATH names a Chrome)
+// Run: node ../../qa/test-daily-question.mjs      BASE_URL=http://localhost:3000 node ../../qa/test-daily-question.mjs   (CHROME_PATH names a Chrome)
 import { spawn } from 'node:child_process'
 import { existsSync } from 'node:fs'
-import { readExport } from '../website/scripts/lib/export-reader.mjs'
-import { dailyPool, dayDate, questionOfDay, shareLine, utcDay } from '../website/site-logic/practice/dailyQuestion.mjs'
-import { isRight, parseQuestion, quizSelection } from '../website/site-logic/practice/questions.mjs'
+import { readExport } from '../build/website/scripts/lib/export-reader.mjs'
+import { dailyPool, dayDate, questionOfDay, shareLine, utcDay } from '../build/website/site-logic/practice/dailyQuestion.mjs'
+import { isRight, parseQuestion, quizSelection } from '../build/website/site-logic/practice/questions.mjs'
 import { req } from './lib/website-modules.mjs'
 
 const problems = []

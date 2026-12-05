@@ -1,11 +1,11 @@
-// Unit tests of the Ask routes' logic with a stub Agent E2 (no server, no network): node ../qa/test-ask.mjs
+// Unit tests of the Ask routes' logic with a stub Agent E2 (no server, no network): node ../../qa/test-ask.mjs
 // T-ASK-001a, 003c, 006b, 006c, 007a, 009a, 013a, and the parts of 004a, 005a, 008b and 011a that the route decides.
 import { readFileSync } from 'node:fs';
 const ts = req('typescript');
-import { handleAsk, handleJob, askForTool, questionForAgent, readBody } from '../website/site-logic/answering/askFlow.mjs';
-import { startJob, readJob, refusalOf } from '../website/site-logic/answering/agentE2.mjs';
-import { makeAskLog, memoryLogStore, KEEP_MS } from '../website/site-logic/answering/askLog.mjs';
-import { FIXED_REPLY } from '../website/site-logic/answering/guardTurn.mjs';
+import { handleAsk, handleJob, askForTool, questionForAgent, readBody } from '../build/website/site-logic/answering/askFlow.mjs';
+import { startJob, readJob, refusalOf } from '../build/website/site-logic/answering/agentE2.mjs';
+import { makeAskLog, memoryLogStore, KEEP_MS } from '../build/website/site-logic/answering/askLog.mjs';
+import { FIXED_REPLY } from '../build/website/site-logic/answering/guardTurn.mjs';
 import { req } from './lib/website-modules.mjs'
 
 const failures = [];
@@ -16,9 +16,9 @@ const load = async (file) => {
   const js = ts.transpileModule(readFileSync(new URL(file, import.meta.url), 'utf8'), { compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022 } }).outputText;
   return import(`data:text/javascript;base64,${Buffer.from(js).toString('base64')}`);
 };
-const { cutDegenerate } = await load('../website/site-logic/answering/loopGuard.ts');
-const { scanInjection } = await load('../website/site-logic/answering/injectionScan.ts');
-const { nameBook } = await load('../website/site-logic/answering/aliases.ts');
+const { cutDegenerate } = await load('../build/website/site-logic/answering/loopGuard.ts');
+const { scanInjection } = await load('../build/website/site-logic/answering/injectionScan.ts');
+const { nameBook } = await load('../build/website/site-logic/answering/aliases.ts');
 
 // A stub Agent E2 that records each call as a stub server would see it.
 const SECRET = 'secret-of-the-unit-test';
@@ -146,9 +146,9 @@ const data = async (r) => r.json();
   const filler = Array.from({ length: 40 }, (_, i) => `Sentence ${i} says something different about CPU ready on host ${i * 7}.`).join(' ');
   expect(cutDegenerate(`${filler}${'physical '.repeat(30)}`).tripped === 'word-run', '013a: 30 identical words trip it');
   expect(cutDegenerate(`${filler}${'one phrase repeated back to back. '.repeat(9)}`).tripped === 'phrase-cycle', '013a: a phrase repeated 9 times trips it');
-  const samples = Object.values(JSON.parse(readFileSync(new URL('../website/site-logic/answering/sample-answers.json', import.meta.url), 'utf8')));
+  const samples = Object.values(JSON.parse(readFileSync(new URL('../build/website/site-logic/answering/sample-answers.json', import.meta.url), 'utf8')));
   expect(samples.length >= 4 && samples.every((s) => !cutDegenerate(s).tripped), '013a: the sample answers trip it nowhere');
-  const book = readFileSync(new URL('../website/book/books/part-3.md', import.meta.url), 'utf8');
+  const book = readFileSync(new URL('../build/website/book/books/part-3.md', import.meta.url), 'utf8');
   expect(!cutDegenerate(book).tripped, '013a: the Book\'s own text trips it nowhere');
   const t = mk({ agent: { result: { type: 'answer', content: `${filler}${'physical '.repeat(30)}`, sources: [], trace_id: 'tr-l' } } });
   const j = await data(await handleAsk({ question: 'What is CPU ready?' }, t.deps));
@@ -195,7 +195,7 @@ const data = async (r) => r.json();
 
 // R-ASK-009: no question writes a record to the Blob store; the Ask log is the only one.
 {
-  const deps = readFileSync(new URL('../website/site-logic/answering/askDeps.ts', import.meta.url), 'utf8');
+  const deps = readFileSync(new URL('../build/website/site-logic/answering/askDeps.ts', import.meta.url), 'utf8');
   expect(!/logQuestion|blobPut|@vercel\/blob/.test(deps), '009: the Ask routes\' dependencies write no Blob record');
 }
 

@@ -1,15 +1,15 @@
 // T-SITE-001a, T-SITE-008a, T-SITE-008b, T-SITE-008c (R-SITE-001, R-SITE-008) and T-PRACTICE-001a (R-PRACTICE-001): the header and menu, the phone menu, the invitation, and Practice.
-//   BASE_URL=http://localhost:3000 CHROME_PATH=/opt/pw-browsers/chromium node ../qa/test-menu.mjs
+//   BASE_URL=http://localhost:3000 CHROME_PATH=/opt/pw-browsers/chromium node ../../qa/test-menu.mjs
 // With no BASE_URL the test runs nothing. It reads the build only through the browser, and asks the disk which pages exist, so a link to a page that is not built is a failure.
 import { existsSync } from 'node:fs'
-import { INVITATIONS } from '../website/site-logic/common/invitations.mjs'
+import { INVITATIONS } from '../build/website/site-logic/common/invitations.mjs'
 import { req } from './lib/website-modules.mjs'
 
 const base = process.env.BASE_URL
 if (!base) { console.log('test:menu: no BASE_URL; nothing run'); process.exit(0) }
 const problems = []
 const expect = (ok, name) => { if (!ok) problems.push(name) }
-const built = (a) => existsSync(new URL(`../website/app/${['(about)', '(asking)', '(practice)', '(reading)', '(tools)', ''].map((g) => `${g}${g ? '/' : ''}${a.replace(/^\//, '')}/page.tsx`).find((f) => existsSync(new URL(`../website/app/${f}`, import.meta.url))) ?? 'none/page.tsx'}`, import.meta.url))
+const built = (a) => existsSync(new URL(`../build/website/app/${['(about)', '(asking)', '(practice)', '(reading)', '(tools)', ''].map((g) => `${g}${g ? '/' : ''}${a.replace(/^\//, '')}/page.tsx`).find((f) => existsSync(new URL(`../build/website/app/${f}`, import.meta.url))) ?? 'none/page.tsx'}`, import.meta.url))
 const { chromium } = req('playwright-core')
 const exe = process.env.CHROME_PATH || process.env.CHROMIUM_PATH
 const browser = await chromium.launch({ ...(exe ? { executablePath: exe } : { channel: 'chrome' }), args: ['--no-sandbox'] })

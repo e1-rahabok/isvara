@@ -1,12 +1,12 @@
 // T-SITE-003a (R-SITE-003): the weekly workflow's draft entry, by a dry run on a fixture.
-//   node ../qa/test-weekly-entry-draft.mjs
+//   node ../../qa/test-weekly-entry-draft.mjs
 // With 1 added, 2 changed and 1 corrected page, the draft lists all four with the correction marked, the post names them,
 // and a second run of the same week writes one entry.
 import { execFileSync } from 'node:child_process'
 import { existsSync, mkdtempSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { addEntry, draftEntry, isoWeek, postText } from '../website/scripts/lib/weekly-entry-draft.mjs'
+import { addEntry, draftEntry, isoWeek, postText } from '../build/website/scripts/lib/weekly-entry-draft.mjs'
 
 const problems = []
 const expect = (ok, name) => { if (!ok) problems.push(name) }

@@ -8,8 +8,8 @@ import { join } from 'node:path';
 const OLD = ['ask', ' ?', 'io'].join('');
 const SHORT = ['\\b', 'i', 'O', '\\b'].join('');
 const run = (args) => { try { return execFileSync('git', args, { encoding: 'utf8' }); } catch { return ''; } };
-// The files of the old spec/ keep the history of the names; DESIGN.md and MCP.md, which sat in website/, are searched.
-const EXCLUDE = ['--', '..', ':!../requirements', ':!../design/design-directions.md', ':!../design/directions', ':!../design/visitor-experience.md', ':!../design/wireframes'];
+// The files of the old spec/ keep the history of the names; DESIGN.md and MCP.md, which sat in build/website/, are searched.
+const EXCLUDE = ['--', '..', ':!../../requirements', ':!../../design/design-directions.md', ':!../../design/directions', ':!../../design/visitor-experience.md', ':!../../design/wireframes'];
 const hits = [
   ...run(['grep', '-n', '-I', '-i', '-E', OLD, ...EXCLUDE]).split('\n'),
   ...run(['grep', '-n', '-I', '-E', SHORT, ...EXCLUDE]).split('\n'),

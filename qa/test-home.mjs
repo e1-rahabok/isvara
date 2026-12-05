@@ -1,5 +1,5 @@
 // T-SITE-002a (R-SITE-002), T-SITE-009a and T-SITE-009b (R-SITE-009): the home page in a browser.
-//   BASE_URL=http://localhost:3000 node ../qa/test-home.mjs     (CHROME_PATH names a Chrome for Playwright)
+//   BASE_URL=http://localhost:3000 node ../../qa/test-home.mjs     (CHROME_PATH names a Chrome for Playwright)
 // The parts that exist are checked in the wireframe's order: search and Ask, the three paths, the answer, the two applications,
 // the big picture, Download and How it is built. The quote of the week, the quiz of the week and the page for leaders belong to other
 // requirements (R-SITE-012, R-PRACTICE-008, R-SITE-014): here only that the quote stands in the answer's box, and that the quiz of the week and
@@ -9,7 +9,7 @@ import { req } from './lib/website-modules.mjs'
 
 const base = process.env.BASE_URL
 if (!base) { console.log('test:home: no BASE_URL; nothing run'); process.exit(0) }
-const built = (a) => existsSync(new URL(`../website/app/${a.replace(/^\//, '')}/page.tsx`, import.meta.url)) || ['(practice)', '(reading)', '(about)', '(asking)', '(tools)'].some((g) => existsSync(new URL(`../website/app/${g}/${a.replace(/^\//, '')}/page.tsx`, import.meta.url)))
+const built = (a) => existsSync(new URL(`../build/website/app/${a.replace(/^\//, '')}/page.tsx`, import.meta.url)) || ['(practice)', '(reading)', '(about)', '(asking)', '(tools)'].some((g) => existsSync(new URL(`../build/website/app/${g}/${a.replace(/^\//, '')}/page.tsx`, import.meta.url)))
 const problems = []
 const expect = (ok, name) => { if (!ok) problems.push(name) }
 const { chromium } = req('playwright-core')
@@ -47,7 +47,7 @@ try {
   for (const t of ['Executive Summary', 'The five-area framework', 'From an object', 'From a technology', 'From an operation']) expect((await page.textContent('[data-home-paths]')).includes(t), `002a: the paths name "${t}"`)
   // The two applications: PCM first; the Your own vCenter card exactly when the hosted copy is in the build.
   const cards = await page.$$eval('[data-app]', (l) => l.map((e) => e.getAttribute('data-app')))
-  const live = existsSync(new URL('../website/public/applications/your-own-vcenter/index.html', import.meta.url))
+  const live = existsSync(new URL('../build/website/public/applications/your-own-vcenter/index.html', import.meta.url))
   expect(cards.join() === (live ? 'pcm,your-own-vcenter' : 'pcm'), `002a: the application cards are ${live ? 'PCM then Your own vCenter' : 'PCM alone'} (${cards.join()})`)
   expect((await page.textContent('[data-home-applications]')).split('Runs in your private cloud').length - 1 === cards.length, '002a: each card says where it runs')
   // The answer, then the quote of the week in the same box (R-SITE-002); the quiz of the week under it, and CIO brief, only once their pages are built.

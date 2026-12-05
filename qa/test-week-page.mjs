@@ -1,5 +1,5 @@
 // The quiz of the week in a browser: T-PRACTICE-008c, T-PRACTICE-008b, and the invitation at 375 pixels of T-PRACTICE-013a.
-//   BASE_URL=http://localhost:3000 CHROME_PATH=/opt/pw-browsers/chromium node ../qa/test-week-page.mjs
+//   BASE_URL=http://localhost:3000 CHROME_PATH=/opt/pw-browsers/chromium node ../../qa/test-week-page.mjs
 import { req } from './lib/website-modules.mjs'
 const { chromium } = req('playwright-core')
 

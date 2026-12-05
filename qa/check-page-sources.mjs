@@ -8,7 +8,7 @@
 // A missing book-notes.json counts as no notes. The fixture run below always runs first: a key `stray`
 // in neither list fails and is named; a key of a listed book passes; a key of a listed note passes once
 // the note is in book-notes.json; a listed book whose file is absent fails and names the file.
-// Run: node ../qa/check-page-sources.mjs
+// Run: node ../../qa/check-page-sources.mjs
 import { existsSync, readFileSync } from 'node:fs'
 import path from 'node:path'
 

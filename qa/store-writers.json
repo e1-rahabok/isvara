@@ -1,5 +1,5 @@
 {
-  "note": "Every script of website/scripts/ that imports @vercel/blob and calls put, del, copy, list or head, with where it runs, the prefix it may write and the scripts it may run. The author's laptop script writes figures under next/book-media/ and the named files of downloads/ alone. T-DEPLOY-005i, T-DEPLOY-007f, R-DEPLOY-005.",
+  "note": "Every script of build/website/scripts/ that imports @vercel/blob and calls put, del, copy, list or head, with where it runs, the prefix it may write and the scripts it may run. The author's laptop script writes figures under next/book-media/ and the named files of downloads/ alone. T-DEPLOY-005i, T-DEPLOY-007f, R-DEPLOY-005.",
   "scripts": {
     "upload-edition.mjs": {
       "runsIn": "author's laptop",

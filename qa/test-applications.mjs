@@ -1,6 +1,6 @@
 // T-SITE-021a (R-SITE-021): the page /applications.
-//   node ../qa/test-applications.mjs                                  the page's content rendered with and without the hosted copy of Your own vCenter
-//   BASE_URL=http://localhost:3000 node ../qa/test-applications.mjs   also the built page in a browser (CHROME_PATH names a Chrome for Playwright)
+//   node ../../qa/test-applications.mjs                                  the page's content rendered with and without the hosted copy of Your own vCenter
+//   BASE_URL=http://localhost:3000 node ../../qa/test-applications.mjs   also the built page in a browser (CHROME_PATH names a Chrome for Playwright)
 import { readFileSync } from 'node:fs'
 import { req } from './lib/website-modules.mjs'
 const ts = req('typescript')
@@ -10,7 +10,7 @@ const expect = (ok, name) => { if (!ok) problems.push(name) }
 const require = req
 
 // The content component, compiled the way the site compiles it and rendered to HTML. Two renderings: with the copy and without.
-const src = readFileSync(new URL('../website/user-interface/screens/ApplicationsContent.tsx', import.meta.url), 'utf8')
+const src = readFileSync(new URL('../build/website/user-interface/screens/ApplicationsContent.tsx', import.meta.url), 'utf8')
 const out = ts.transpileModule(src, { compilerOptions: { module: ts.ModuleKind.CommonJS, jsx: ts.JsxEmit.ReactJSX, target: ts.ScriptTarget.ES2020 } }).outputText
 const mod = { exports: {} }
 new Function('require', 'module', 'exports', out)((id) => require(id), mod, mod.exports)
@@ -42,7 +42,7 @@ const text = (html) => {
 }
 
 const LABELS = ['What it is', 'Who it is for', 'Where it runs', 'What it reads', 'How to get it', 'Try it online']
-const both = render({ pcmDemo: 'https://pcm.example.test/', vcenter: { hosted: '/applications/your-own-vcenter', source: 'https://github.com/e1-rahabok/isvara/tree/main/fleet-console' } })
+const both = render({ pcmDemo: 'https://pcm.example.test/', vcenter: { hosted: '/applications/your-own-vcenter', source: 'https://github.com/e1-rahabok/isvara/tree/main/build/your-own-vcenter' } })
 const labelsIn = (html) => [...html.matchAll(/data-apps-row="([^"]+)"/g)].map((m) => m[1])
 expect(JSON.stringify(labelsIn(both)) === JSON.stringify(LABELS), `021a: the six rows come in order (${labelsIn(both).join(' | ')})`)
 const cells = [...both.matchAll(/<tr data-apps-row[^>]*>([\s\S]*?)<\/tr>/g)].map((m) => [...m[1].matchAll(/<td>([\s\S]*?)<\/td>/g)].map((c) => text(c[1]).trim()))

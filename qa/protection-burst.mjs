@@ -1,4 +1,4 @@
-// The burst test of R-PROTECT-001 and R-PROTECT-002 against a deployment: BASE_URL=https://<preview> node ../qa/protection-burst.mjs
+// The burst test of R-PROTECT-001 and R-PROTECT-002 against a deployment: BASE_URL=https://<preview> node ../../qa/protection-burst.mjs
 //  001a: 100 requests in a minute to the status route, which makes no model call: at least 15 are refused with 429, and the route's own counter (`ran`) shows the site's code ran only for the answered ones.
 //  001b: after a minute without requests the address is answered again.
 //  002b: a first question from a script (no BotID signals) is refused with 403. 002e: so is a forged multi-turn body.

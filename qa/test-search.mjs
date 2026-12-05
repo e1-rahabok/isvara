@@ -1,9 +1,9 @@
 // The search of the Book (R-CONTENT-013): T-CONTENT-013a, T-CONTENT-013b, T-CONTENT-013c, T-CONTENT-013d.
-//   node ../qa/test-search.mjs                                  013a: the search on fixtures and on the real Book, no server
-//   BASE_URL=http://localhost:3000 node ../qa/test-search.mjs   also 013b and 013c in a real browser against a running build
+//   node ../../qa/test-search.mjs                                  013a: the search on fixtures and on the real Book, no server
+//   BASE_URL=http://localhost:3000 node ../../qa/test-search.mjs   also 013b and 013c in a real browser against a running build
 import { readFileSync } from 'node:fs'
-import { timedTest } from '../website/site-logic/book-reading/timedRegex.mjs'
-import { extractFigures, safeRegex, searchIndex, variants } from '../website/site-logic/book-reading/searchIndex.mjs'
+import { timedTest } from '../build/website/site-logic/book-reading/timedRegex.mjs'
+import { extractFigures, safeRegex, searchIndex, variants } from '../build/website/site-logic/book-reading/searchIndex.mjs'
 import { req } from './lib/website-modules.mjs'
 
 const problems = []
@@ -107,8 +107,8 @@ expect(f.key === 'image7' && f.alt === 'A graph' && /before/.test(f.around) && /
   const r = searchIndex(withNotes, 'blk-mq')
   expect(r.some((x) => x.kind === 'note' && x.href === note.href && /Technical note/.test(x.bookTitle)), '013d: a term found only in a note lists a result marked "Technical note", with the note\'s address')
   expect(!searchIndex(fixture, 'blk-mq').some((x) => x.kind === 'note'), '013d: without notes in the index, the same term finds no note (the test fails when notes are left out)')
-  const { headingIds, noteSections } = await import('../website/site-logic/book-reading/notes.mjs')
-  const { noteHtml } = await import('../website/site-logic/book-reading/noteHtml.mjs')
+  const { headingIds, noteSections } = await import('../build/website/site-logic/book-reading/notes.mjs')
+  const { noteHtml } = await import('../build/website/site-logic/book-reading/noteHtml.mjs')
   const list = JSON.parse(readFileSync('book/book-notes.json', 'utf8')).filter((n) => n.kind === 'note')
   const clean = (t) => t.replace(/<[^>]+>/g, '').replace(/\[([^\]]*)\]\([^)]*\)/g, '$1').replace(/[*_`~]/g, '').replace(/\s+/g, ' ').trim()
   const rows = []

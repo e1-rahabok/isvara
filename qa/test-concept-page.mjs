@@ -1,6 +1,6 @@
 // Test T-CONTENT-023b, c and d: the page /concept in a browser, at 1,280 and at 375 pixels.
-//   BASE_URL=http://localhost:3000 node ../qa/test-concept-page.mjs     (CHROME_PATH names a Chrome for Playwright)
-import { PARTS } from '../website/site-logic/concept/concept.mjs'
+//   BASE_URL=http://localhost:3000 node ../../qa/test-concept-page.mjs     (CHROME_PATH names a Chrome for Playwright)
+import { PARTS } from '../build/website/site-logic/concept/concept.mjs'
 import { req } from './lib/website-modules.mjs'
 
 const base = process.env.BASE_URL

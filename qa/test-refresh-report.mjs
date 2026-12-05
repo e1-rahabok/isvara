@@ -1,7 +1,7 @@
 // T-CONTENT-016a: a dry run of the weekly refresh's report with a fixture book (npm run test:refresh-report).
 // One changed chapter is listed as changed; a course section whose heading the fixture removed fails and is named.
 import assert from 'node:assert/strict'
-import { failed, formatReport, reportRefresh } from '../website/scripts/lib/refresh-report.mjs'
+import { failed, formatReport, reportRefresh } from '../build/website/scripts/lib/refresh-report.mjs'
 
 const book = (cpu, memory) => ['# Part 3', '', '## CPU', cpu, '## Memory', memory, ''].join('\n')
 const pages = [{ slug: 'cpu', startLine: 2, endLine: 3 }, { slug: 'memory', startLine: 4, endLine: 5 }]

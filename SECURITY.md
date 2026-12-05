@@ -21,9 +21,9 @@ Do not include real credentials or customer data.
 
 In scope:
 
-- The site and its endpoints under `website/app/`, including the chat endpoint, the MCP server at `/api/mcp` and the prompt-injection defence.
+- The site and its endpoints under `build/website/app/`, including the chat endpoint, the MCP server at `/api/mcp` and the prompt-injection defence.
 - The health check, which reads exports in the visitor's browser.
-- The workflows in `.github/workflows/` and the Fleet Console in `fleet-console/`.
+- The workflows in `.github/workflows/` and the Fleet Console in `build/your-own-vcenter/`.
 - A secret, a credential or a private address committed to a file or to history.
 
 Out of scope: vulnerabilities in Next.js, Vercel, the AI Gateway, the model providers or GitHub. Report those to their vendors.

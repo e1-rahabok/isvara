@@ -8,7 +8,7 @@
 // T-DEPLOY-005k (R-DEPLOY-005) runs here too: the fingerprint of Part 1 in book/books-version.json is that of
 // the Word file saved 2026-11-30 (revision 35), and a page of Part 1 holds a sentence that only revision 35 holds
 // (and none of the sentence it replaced, which only revision 33 holds); the same two checks fail on revision 33's.
-// Run: node ../qa/test-page-text.mjs   (from website/)
+// Run: node ../../qa/test-page-text.mjs   (from build/website/)
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import path from 'node:path'
 import { pathToFileURL } from 'node:url'
@@ -40,7 +40,7 @@ try {
   const { default: rehypeRaw } = req('rehype-raw')
   const { default: rehypeSlug } = req('rehype-slug')
 
-  const FIXTURE = '../qa/fixtures/page-text-chapter.md'
+  const FIXTURE = '../../qa/fixtures/page-text-chapter.md'
   const lineCount = readFileSync(FIXTURE, 'utf8').split('\n').length
   const markdown = pageMarkdown(FIXTURE, { startLine: 0, endLine: lineCount })
   const html = renderToStaticMarkup(
@@ -53,7 +53,7 @@ try {
   // its own frame, not Book text.
   const renderedWords = (h) =>
     words(decode(h.replace(/<sup><a[^>]*data-footnote-ref[^>]*>.*?<\/a><\/sup>/gs, ' ').replace(/<(h2|section)[^>]*(sr-only|footnotes)[^>]*>.*?<\/h2>/gs, ' ').replace(/<a[^>]*data-footnote-backref[^>]*>.*?<\/a>/gs, ' ').replace(/<[^>]+>/g, ' ')))
-  const expected = words(readFileSync('../qa/fixtures/page-text-chapter.words.txt', 'utf8'))
+  const expected = words(readFileSync('../../qa/fixtures/page-text-chapter.words.txt', 'utf8'))
 
   /** null when equal and in order; else what differs, naming the word. */
   const diff = (want, got) => {

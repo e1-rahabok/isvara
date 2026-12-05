@@ -1,10 +1,10 @@
 // T-CONTENT-028a, T-CONTENT-028b (R-CONTENT-028): the number of each chapter and section follows the heading hierarchy of the Word book.
-//   node ../qa/check-book-numbers.mjs   the Book's generated files against its Markdown and the Word outline, then the fixtures
-// The check reads website/book/books/ and works out each number again from the heading depth alone (a chapter by its place in its Part,
+//   node ../../qa/check-book-numbers.mjs   the Book's generated files against its Markdown and the Word outline, then the fixtures
+// The check reads build/website/book/books/ and works out each number again from the heading depth alone (a chapter by its place in its Part,
 // a section by its chapter), then compares that with the numbers of the generated pages, the chapter index and the outline, and with the
 // outline of the Word books in qa/fixtures/book-outline-word.json. It fails and names the page, or the heading, whose number differs.
 import fs from 'node:fs'
-import { buildBook } from '../website/scripts/lib/book-pages.mjs'
+import { buildBook } from '../build/website/scripts/lib/book-pages.mjs'
 import { checkToc, compareToc, headingsOfDocx, makeDocx, outlineOfHeadings, stripPartChapter, TOC_FILES } from './lib/toc-docx.mjs'
 
 const clean = (s) => s.replace(/­/g, '').replace(/\s+/g, ' ').trim()
@@ -73,7 +73,7 @@ export async function main() {
   const pagesJson = JSON.parse(fs.readFileSync('book/book-pages.json', 'utf8'))
   const outlineJson = JSON.parse(fs.readFileSync('book/book-outline.json', 'utf8'))
   const indexJson = JSON.parse(fs.readFileSync('book/chapter-index.json', 'utf8'))
-  const word = JSON.parse(fs.readFileSync('../qa/fixtures/book-outline-word.json', 'utf8'))
+  const word = JSON.parse(fs.readFileSync('../../qa/fixtures/book-outline-word.json', 'utf8'))
   let count = 0
   for (const b of books) {
     const md = fs.readFileSync(b.file, 'utf8')

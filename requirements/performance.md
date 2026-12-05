@@ -55,7 +55,7 @@ Milestone: M4.
 - And text shows at once in a fallback font and swaps when the font arrives (`font-display: swap`), with the fallback's size set so that the swap moves no line (R-PERF-001's CLS limit)
 - And the serif font loads only on the 2am page
 - And the font files are committed to the repository and read from disk, so the build makes no network request for a font and passes with the network cut
-- And this holds for every place that names a font host today: the page layout, the printable report, the share-card builder (`website/site-logic/common/ogFont.ts`) and the Fleet Console page copy under `website/public/fleet-console/` (its Figtree font), until that copy is removed by R-VCENTER-013
+- And this holds for every place that names a font host today: the page layout, the printable report, the share-card builder (`build/website/site-logic/common/ogFont.ts`) and the Fleet Console page copy under `build/website/public/fleet-console/` (its Figtree font), until that copy is removed by R-VCENTER-013
 - And each committed font folder holds the licence file of its font (IBM Plex and Figtree: SIL Open Font License 1.1), because committing the files redistributes them
 - And the layout declares at most the weights that fit the limit of 4 files above
 - And Plex Mono ships the 400 weight only, so mono text that asks for 500 or 600 shows the browser's synthesised bold, a choice made to stay inside the limit of 4 files because mono text is short (code, figures) and the Book's body is Sans
@@ -64,7 +64,7 @@ Test scenarios:
 - T-PERF-003a (anywhere, journey test, to write): on the preview, load a Book page with the network recorded; no request leaves isvara.io's host, at most 4 font requests, 120 kB or less.
 - T-PERF-003b (anywhere, journey test, to write): the same recording on a page that is not the 2am page holds no request for the serif font; the 2am page holds one.
 - T-PERF-003c (anywhere, automated by the check of T-PERF-001b's fixture, to write): a stored report with a font from `fonts.gstatic.com` fails the font check.
-- T-PERF-003d (anywhere, automated by the build, to write): run `npm run build` inside `unshare -n` (or a container with no network) in `website/`; it exits 0. A build that tries to fetch a font fails this scenario.
-- T-PERF-003e (anywhere, automated by a check script in `website/`, to write): no file under `website/app`, `website/user-interface`, `website/site-logic`, `website/public` or `fleet-console/` imports `next/font/google` or names `fonts.googleapis.com` or `fonts.gstatic.com`; a planted line in any of them fails the check.
-- T-PERF-003f (anywhere, automated by a check script in `website/`, to write): every folder of committed font files holds a licence file with the text "SIL OPEN FONT LICENSE"; a folder without it fails the check.
+- T-PERF-003d (anywhere, automated by the build, to write): run `npm run build` inside `unshare -n` (or a container with no network) in `build/website/`; it exits 0. A build that tries to fetch a font fails this scenario.
+- T-PERF-003e (anywhere, automated by a check script in `build/website/`, to write): no file under `build/website/app`, `build/website/user-interface`, `build/website/site-logic`, `build/website/public` or `build/your-own-vcenter/` imports `next/font/google` or names `fonts.googleapis.com` or `fonts.gstatic.com`; a planted line in any of them fails the check.
+- T-PERF-003f (anywhere, automated by a check script in `build/website/`, to write): every folder of committed font files holds a licence file with the text "SIL OPEN FONT LICENSE"; a folder without it fails the check.
 - T-PERF-003g (anywhere, automated by the layout's own source, to write): the layout declares at most 4 font files for a Book page; a fifth declared file fails the check.

@@ -11,12 +11,12 @@ The author's five table-of-contents Word files, `downloads/toc/` of the media st
 - Each Word book has the heading styles of Word. In a Part, Heading 1 is the Part, Heading 2 a chapter and Heading 3 a section. The Executive Summary has no Part heading: Heading 1 is a chapter and Heading 2 a section.
 - A chapter is numbered by its place among the chapters of its Part, from 1 (the Part's own text says: "the chapter numbers within each part restart at 1"). A section is numbered by its chapter and its place in it, as 1.1, 1.2.
 - The author gave the first rule on 2026-12-04: "Performance is Part 1 Chapter 2, not 1.9."
-- The Word files were not readable in the cloud session. The outline below is read from the author's five PDF files of the download page, which the author made from the Word files and whose bookmarks are the Word heading styles. The Markdown in `website/book/books/` holds the same headings at the same depths for the four Parts, so the site's text is right and its numbers are wrong. The Executive Summary's one difference is in the list below.
+- The Word files were not readable in the cloud session. The outline below is read from the author's five PDF files of the download page, which the author made from the Word files and whose bookmarks are the Word heading styles. The Markdown in `build/website/book/books/` holds the same headings at the same depths for the four Parts, so the site's text is right and its numbers are wrong. The Executive Summary's one difference is in the list below.
 - Part 4 in Word has four chapters: Super Metrics (1), Automation (2), SDDC vs IaaS (3) and Epilogue (4). The site leaves out the first two (R-CONTENT-002) and keeps the numbers of the other two, so a chapter has the same number in the Word book and on the site. The Part's introduction page says what it leaves out.
 
 ## The numbers today
 
-The site numbers each page it cuts, by counting pages, so a section that gets a page of its own counts as a chapter. The cause is the page counter in `website/scripts/gen-chapter-index.mjs`: every page after the Part's heading adds 1 to the same counter, whatever its heading level. The panel "The Book, in its own order" lists the pages in one flat list.
+The site numbers each page it cuts, by counting pages, so a section that gets a page of its own counts as a chapter. The cause is the page counter in `build/website/scripts/gen-chapter-index.mjs`: every page after the Part's heading adds 1 to the same counter, whatever its heading level. The panel "The Book, in its own order" lists the pages in one flat list.
 
 Pages of the sidebar today:
 

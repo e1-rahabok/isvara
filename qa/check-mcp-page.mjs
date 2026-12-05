@@ -2,7 +2,7 @@
 // resource or prompt is registered and not on the list, or is on the list and not registered, and names it.
 import fs from 'node:fs';
 import path from 'node:path';
-import { LIST, OFFERED, compare, forbiddenWord } from '../website/site-logic/mcp/serverList.mjs';
+import { LIST, OFFERED, compare, forbiddenWord } from '../build/website/site-logic/mcp/serverList.mjs';
 
 /** The names registered in the source texts: tools, prompts, resources and resource templates. */
 export function registered(sources) {
@@ -34,7 +34,7 @@ export function problems(sources, list) {
 }
 
 const here = path.dirname(new URL(import.meta.url).pathname);
-const root = path.join(here, '../website');
+const root = path.join(here, '../build/website');
 const files = ['app/api/[transport]/route.ts', ...fs.readdirSync(path.join(root, 'site-logic/mcp')).filter((f) => f.endsWith('.ts')).map((f) => `site-logic/mcp/${f}`)];
 const sources = files.map((f) => fs.readFileSync(path.join(root, f), 'utf8'));
 

@@ -4,7 +4,7 @@ This page explains how isvara.io protects Ask, the page where a visitor sends a 
 
 ## The path of a question
 
-A question passes five steps before an answer reaches the visitor. Each step runs on isvara.io's server, in the route `website/app/api/ask/route.ts`, apart from the first, which runs in the visitor's browser and at Vercel.
+A question passes five steps before an answer reaches the visitor. Each step runs on isvara.io's server, in the route `build/website/app/api/ask/route.ts`, apart from the first, which runs in the visitor's browser and at Vercel.
 
 1. The bot check. Vercel BotID adds signals to the request in the browser, and the server asks BotID whether a person sent it. A hidden field of the page, which a person leaves empty, is the second signal. A request that fails either one gets HTTP 403.
 2. The filters and limits. A question that is empty, shorter than three letters, longer than 4000 characters or the same as the last two gets a fixed reply. One address may send 10 questions an hour and 30 a day. A sample question, one of the four on the page, is answered from a stored text before steps 1 and 2 and does not count.
