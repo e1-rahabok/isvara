@@ -10,13 +10,13 @@ Sends a visitor to the one thing they came for: search the Book, ask a question,
 ## Sections, in order
 
 1. Header with the menu (Read, Ask, Applications, Practice, Tools, How it is built, Download, About us), search and the theme switch.
-2. One title, one sentence on the Book's approach, a search box and an Ask box.
-3. This week: the Book as pages, technical notes, the whole concept, What's New, and today's question.
-4. The Book: in its order, the SP5 framework, and the three starts (object, technology, operation).
-5. Quote of the week, with the mistake it corrects struck above it, and a link to the CIO brief.
-6. Quiz of the week.
+2. One title, one sentence on the Book's approach, a search box and an Ask box. 2 column-split.
+8. The Big Picture. Parts of the product, with a link to the whole concept. Placed as 2nd column.
 7. Two applications: PCM and Your own vCenter, each with a hosted copy and how to get it.
-8. Parts of the product, with a link to the whole concept.
+5. Quote of the week, with the mistake it corrects shown in red above it, and a link to the CIO brief.
+3. This week: the Book as pages, technical notes, the whole concept, What's New, and today's question.
+6. Quiz of the week.
+4. The Book: in its order, the SP5 framework, and the three starts (object, technology, operation).
 9. Download and How it is built.
 10. Footer with the longer list of links.
 
