@@ -6,7 +6,8 @@
 // has been drawn, makes them real, in the order they were written. A visitor with no script sees the same page as before; the tags stay in the HTML
 // as inert tags, so the size check still counts their files.
 
-const SCRIPT_TAG = /<script\b([^>]*?)\ssrc="([^"]+)"([^>]*)><\/script[^>]*>/g;
+// Only the opening tag is rewritten; the closing tag that follows it stays as it is.
+const SCRIPT_OPEN = /<script\b[^>]*>/g;
 const PRELOAD = /<link rel="preload" as="script"[^>]*>/g;
 
 export const LOADER = 'function l(){if(l.d)return;l.d=1;document.querySelectorAll(\'script[type="text/deferred"]\').forEach(function(o){var s=document.createElement("script");s.src=o.getAttribute("src");s.async=false;if(o.id)s.id=o.id;document.body.appendChild(s)})}requestAnimationFrame(function(){setTimeout(l,0)});setTimeout(l,2000)';
@@ -15,11 +16,12 @@ export const LOADER = 'function l(){if(l.d)return;l.d=1;document.querySelectorAl
 export function deferScripts(html) {
   if (html.includes('type="text/deferred"')) return html;
   let n = 0;
-  const out = html.replace(SCRIPT_TAG, (tag, before, src, after) => {
-    if (/\bnoModule\b/i.test(before + after) || !/\basync\b/i.test(before + after)) return tag;
+  const out = html.replace(SCRIPT_OPEN, (tag) => {
+    const src = /\ssrc="([^"]+)"/.exec(tag)?.[1];
+    if (!src || /\bnoModule\b/i.test(tag) || !/\basync\b/i.test(tag)) return tag;
     n++;
-    const id = /\bid="([^"]*)"/.exec(before + after)?.[1];
-    return `<script type="text/deferred" src="${src}"${id ? ` id="${id}"` : ''}></script>`;
+    const id = /\sid="([^"]*)"/.exec(tag)?.[1];
+    return `<script type="text/deferred" src="${src}"${id ? ` id="${id}"` : ''}>`;
   });
   if (!n) return html;
   return out.replace(PRELOAD, '').replace('</body>', `<script>${LOADER}</script></body>`);
