@@ -17,7 +17,7 @@ import path from 'node:path';
 
 const ROOT = process.cwd();
 
-import { askAndWait } from '../tests/lib/ask-client.mjs';
+import { askAndWait } from '../../qa/lib/ask-client.mjs';
 
 const SAMPLE = [
   'How do I quantify a VM’s performance?',

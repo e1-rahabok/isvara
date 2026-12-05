@@ -1,5 +1,5 @@
 // The pages, the index entries and the numbers of one book (R-CONTENT-028). Used by scripts/gen-chapter-index.mjs and by
-// tests/check-book-numbers.mjs, so the rule is written once and the check can run it on a fixture Part.
+// qa/check-book-numbers.mjs, so the rule is written once and the check can run it on a fixture Part.
 //
 // Pagination: a book is split into chapter PAGES. A page boundary is every TOP-level heading (the SHALLOWEST level the
 // book actually uses), plus, for a top section whose body exceeds `threshold` words, each of its next-level headings after the

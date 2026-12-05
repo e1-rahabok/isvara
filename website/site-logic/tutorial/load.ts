@@ -4,7 +4,7 @@ import { createHash } from 'node:crypto';
 import { chapterSlug, descriptionOf, orderChapters, titleOf } from './tutorial.mjs';
 
 // Reads the tutorial copied by scripts/sync-tutorial.mjs. Server-only: it reads files from disk.
-// The pages show each file's text as it is, and declare its SHA-256 so tests/check-tutorial.mjs can
+// The pages show each file's text as it is, and declare its SHA-256 so qa/check-tutorial.mjs can
 // compare the built page with the pinned chapter (T-CONTENT-022a).
 
 const ROOT = process.cwd();

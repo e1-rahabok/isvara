@@ -1,7 +1,7 @@
 name: lighthouse
 
 # R-PERF-001 (T-PERF-001a): three pages of the preview inside the Core Web Vitals limits, on Lighthouse's mobile profile, three runs each,
-# the median judged by website/tests/lighthouse-assert.mjs. The reports are kept as files of the run. The Ask page joins in M5, the home page in M7.
+# the median judged by qa/lighthouse-assert.mjs. The reports are kept as files of the run. The Ask page joins in M5, the home page in M7.
 on:
   deployment_status:
 
@@ -38,7 +38,7 @@ jobs:
             done
           done
       - name: The medians are inside the limits
-        run: node tests/lighthouse-assert.mjs ../lighthouse-reports
+        run: node ../qa/lighthouse-assert.mjs ../lighthouse-reports
       - uses: actions/upload-artifact@v7
         if: always()
         with:

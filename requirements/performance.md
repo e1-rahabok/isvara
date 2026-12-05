@@ -36,7 +36,7 @@ Milestone: M4.
 - And the size is checked by the build, which fails when a page passes its limit
 
 Test scenarios:
-- T-PERF-002a (anywhere, automated by `website/tests/check-bundle-size.mjs` on the build output, to write): every page in the site map is under its limit; the report lists the five largest scripts of each page.
+- T-PERF-002a (anywhere, automated by `qa/check-bundle-size.mjs` on the build output, to write): every page in the site map is under its limit; the report lists the five largest scripts of each page.
 - T-PERF-002b (anywhere, automated by a unit test of the same check with a planted 400 kB script, to write): the check exits 1 and names the page and the file.
 - T-PERF-002c (anywhere, journey test, to write; its Ask part from M5): on the preview, the first load of a Book page makes no request for the spreadsheet reader; from M5, opening the Ask page makes none either, and attaching a CSV file makes one.
 

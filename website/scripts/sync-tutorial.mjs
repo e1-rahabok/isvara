@@ -4,7 +4,7 @@
 //
 // Writes book/tutorial/*.md (the chapters), public/tutorial/templates/*.md, public/tutorial/images/*.svg
 // and book/tutorial/pin.json, which holds the commit and the SHA-256 of every file. Nothing is edited by
-// hand: change the tutorial in the workspace, then run this with the new commit. tests/check-tutorial.mjs
+// hand: change the tutorial in the workspace, then run this with the new commit. qa/check-tutorial.mjs
 // fails when a copied file or the pin differ.
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';

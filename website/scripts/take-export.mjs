@@ -9,7 +9,7 @@
 //   book/export/...             the manifest, a copy of the schema, the records, the catalog, the glossary, the user-terms rows and the questions
 //   book/search-terms.json      what search and the tools read from the export (R-CONTENT-017)
 //   book/export-pin.json        the agent-e2 commit, the schema's fingerprint and the fingerprint of each file written
-// The build never reaches agent-e2: Vercel reads only this repository (no token). tests/check-export.mjs checks the pin.
+// The build never reaches agent-e2: Vercel reads only this repository (no token). scripts/check-export.mjs checks the pin.
 import { createHash } from 'node:crypto'
 import { execFileSync } from 'node:child_process'
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
