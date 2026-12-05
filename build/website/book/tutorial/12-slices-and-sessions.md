@@ -151,6 +151,17 @@ Put these into the rules file so every session follows them:
 - a test needs the lab and the lab cannot be reached: the session says so and never reports the test as passed;
 - the work would delete data or change a live system.
 
+## Branch, pull request and merge
+
+Three words carry all of the agent's work, and each has a counterpart in change management.
+
+- **The main branch** holds the accepted version of every file, like the production configuration.
+- **A branch** is a copy of the files on which one change is made, with `main` untouched. It is the clone you modify before touching the real VM.
+- **A pull request** asks for a branch to be accepted. It shows what changed line by line, the results of the checks and the comments. It is a change request with the evidence attached.
+- **A merge** applies the branch to `main`. It is the approval and the change window in one step. To undo it, you merge a change that reverts it, and the history keeps both.
+
+Read a pull request from the top: its description, then the checks, then the changed files. [Chapter 17](17-your-first-project.md) shows how to review one without reading code.
+
 ## Git
 
 - One branch and one pull request per change, per repository.

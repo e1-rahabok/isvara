@@ -85,6 +85,21 @@ The way through is the same-branch rule:
 - In the hosted checks, on every push and pull request, once a day and on demand.
 - On every pull request of every other repository, through one shared workflow they all call, so a break is caught before it merges.
 
+## Words from software teams
+
+Software teams have names for checks that you already run in another form.
+
+- **Continuous integration (CI)** is a hosted service that runs the checks on every proposed change and shows green or red beside it. It is a pre-change health check that nobody has to remember to start.
+- **A linter** reads code without running it and flags patterns that usually mean a mistake, or break the house style. It is a compliance scan of a configuration against a standard.
+- **A type check** confirms that every value passed between two parts has the kind the receiver expects, such as a number of gigabytes and not a word. It is the wizard that rejects text in a numeric field before the clone starts.
+- **A build** turns the source into the thing that runs, much as you export a clean template from a source VM. A build that fails produces nothing to deploy.
+- **A build gate** is a rule that blocks the merge until the required checks and the build pass. It is the change record that cannot proceed while the pre-check is red.
+- **A dependency audit** (the command `npm audit` does this for JavaScript) lists the libraries the code uses that have a known security flaw. It is the comparison of your host builds against the vendor's security advisories.
+- **Dependabot** is a bot that opens a change when a library has a newer version. It is the patch notice that arrives with the change already prepared for review.
+- **CodeQL** is a scanner from GitHub that reads the code for patterns of known weakness, such as building a database query from text a visitor typed. It is a hardening review of configuration, run by a machine on every change.
+
+A scanner finds what it was built to find. A clean result says that nothing of that kind was found, and never that the code is safe. Journeys and page scores are checks too ([chapter 10](10-test-plan-and-traceability.md), section Two tests that drive a browser).
+
 ## Rules for the agent
 
 - Never weaken, skip or delete a check or a test to make it pass.
