@@ -36,7 +36,7 @@ Milestone: M4.
 - Then the script it loads at first is at most 170 kB compressed, and the stylesheet at most 50 kB compressed
 - And the Markdown answer renderer, the spreadsheet reader for attached CSV files (from M5) and the chart code load only when an answer, an attachment or a chart is on the screen
 - And the size is checked by the build, which fails when a page passes its limit
-- And a Book page's text is sent once: in the page's HTML, and not a second time in the data the framework adds for rebuilding the page, which on `/read/part-3/cpu` was 247 kB of 448 kB and 19 kB of 68 kB compressed (measured 2026-12-05; removing it lowered the lab's LCP by about 0.25 s); a visitor who reaches a Book page by a link inside the site gets the page by a full load, because the text then comes only from the HTML
+- And a Book page's text is sent once: in the page's HTML, and not a second time in the data the framework adds for rebuilding the page, which on `/read/part-3/cpu` was 247 kB of 448 kB and 19 kB of 68 kB compressed (measured 2026-12-05; removing it lowered the lab's LCP by about 0.25 s); a visitor who reaches a Book page by a link inside the site gets the text from a file of the build, `/read/<book>/<page>/text`, and the page is scrolled to the `#` of its address
 
 Test scenarios:
 - T-PERF-002a (anywhere, automated by `qa/check-bundle-size.mjs` on the build output, to write): every page in the site map is under its limit; the report lists the five largest scripts of each page.

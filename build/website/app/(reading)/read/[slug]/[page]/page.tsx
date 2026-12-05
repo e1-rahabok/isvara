@@ -133,7 +133,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string;
   const pg = pages[idx];
   const chapters = outlineForBook(slug);
   const textId = `book-text-${slug}-${page}`;
-  keepBookText(textId, bookPageHtml(slug, page, book.file, pg));
+  keepBookText(textId, bookPageHtml(slug, page) ?? '');
   const outline = sectionsForPage(slug, page).map((o) => ({ anchor: o.anchor, title: o.title, level: o.level }));
   // Ask's grounding hint for this page, in the same form the old reader registered.
   const chapter = `${book.title} — ${pg.title} (${book.altitude})`;
@@ -299,7 +299,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string;
             Last changed {fmtDate(dates.changed)}{dates.corrected ? ` · Corrected on ${fmtDate(dates.corrected)}` : ''}
           </p>
         )}
-        <BookText id={textId} className="sig-site prose sig-prose" />
+        <BookText key={textId} id={textId} src={`/read/${slug}/${page}/text`} className="sig-site prose sig-prose" />
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(min(100%,240px),1fr))', gap: '12px', marginTop: '56px' }}>
           {prev ? (
             <Link href={prev.href} className="h-line30" style={adjCard}>
