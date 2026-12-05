@@ -54,6 +54,9 @@ jobs:
           mkdir -p ../../lighthouse-reports
           for page in "read-part-3-cpu:/read/part-3/cpu" "learn-cpu:/learn/cpu" "learn:/learn"; do
             name="${page%%:*}"; path="${page#*:}"
+            # One load of the page that is not measured: the first load on a fresh runner pays for cold caches and compiled code that a visitor's second page does not.
+            npx --yes lighthouse@12.2.1 "${PREVIEW%/}${path}" --only-categories=performance --output=json --output-path=/dev/null --quiet \
+              --chrome-flags="--headless=new --no-sandbox --ignore-certificate-errors"
             for n in 1 2 3; do
               npx --yes lighthouse@12.2.1 "${PREVIEW%/}${path}" --only-categories=performance --output=json \
                 --output-path="../../lighthouse-reports/${name}-${n}.json" --quiet \

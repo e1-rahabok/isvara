@@ -11,7 +11,7 @@ Source: GOAL-6; the author, 2026-11-30 (write the review's gaps into the specifi
 Milestone: M4.
 
 - Given the site built and served on the runner of a pull request, and of `main`, as production serves it: over HTTP/2 and with Brotli, as Vercel serves a visitor (checked on isvara.io and isvara-next on 2026-12-05); the runner puts a front that speaks both before `next start`, which speaks HTTP/1.1 and gzip, and fails when the front does not answer with HTTP/2 and Brotli. The limits are those of Google and are not changed by this
-- When Lighthouse CI loads three pages on its mobile profile, three runs each, and takes the median: a page of the Book (`/read/part-3/cpu`), the course page `/learn/cpu`, and the learning page `/learn`; the Ask page joins the list in M5 and the home page in M7
+- When Lighthouse CI loads three pages on its mobile profile, after one load of each that is not counted (the first load on a fresh runner pays for cold caches), three runs each, and takes the median: a page of the Book (`/read/part-3/cpu`), the course page `/learn/cpu`, and the learning page `/learn`; the Ask page joins the list in M5 and the home page in M7
 - Then LCP is at most 2.5 seconds and CLS is at most 0.1 on each page
 - And Total Blocking Time, the lab's stand-in for INP, is at most 200 milliseconds on each page
 - And a pull request that breaks a limit fails its check, and the failure names the page and the measure
