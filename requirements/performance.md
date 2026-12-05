@@ -41,7 +41,7 @@ Milestone: M4.
 Test scenarios:
 - T-PERF-002a (anywhere, automated by `qa/check-bundle-size.mjs` on the build output, to write): every page in the site map is under its limit; the report lists the five largest scripts of each page.
 - T-PERF-002b (anywhere, automated by a unit test of the same check with a planted 400 kB script, to write): the check exits 1 and names the page and the file.
-- T-PERF-002d (anywhere, automated by `qa/check-book-text-once.mjs` on the built site): the HTML of `/read/part-3/cpu` holds the text of the page once: the id of its first figure appears twice in the file (the figure's `id` and its address) and not four times.
+- T-PERF-002d (anywhere, automated by `qa/check-book-text-once.mjs` on the built site): the HTML of `/read/part-3/cpu` holds the text of the page once: the id of its first figure (`fig-image46`) appears once in the file and not twice.
 - T-PERF-002c (anywhere, journey test, to write; its Ask part from M5): on the preview, the first load of a Book page makes no request for the spreadsheet reader; from M5, opening the Ask page makes none either, and attaching a CSV file makes one.
 
 ### R-PERF-003 Web fonts are few, small and served by isvara.io
