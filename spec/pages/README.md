@@ -2,7 +2,7 @@
 
 One short file for each page of isvara.io: what the page is for, what the visitor sees and can do, and where its content comes from. It states the functionality only. Look, spacing and wording are set elsewhere: [design-directions.md](../design-directions.md) for the look, and the [requirements](../requirements) for the rules. The list of addresses is [site-map.md](../site-map.md).
 
-A rebuild of the site starts from these files. A page that differs from its file in sections, order or actions is a defect, or its file changes first.
+A rebuild of the site starts from these files. A page that differs from its file in sections, order or actions is a defect, or its file changes first. `npm run check:site-map` fails when a page on disk has no row below, when a row's file is missing or lacks one of the four headings, or when the file's address differs from its row (R-SITE-023).
 
 ## Coverage
 
@@ -15,7 +15,7 @@ Before this folder, a page had a wireframe in [visitor-experience.md](../visitor
 | The Book: start page | `/learn` | [learn.md](learn.md) | Wireframe, content rules |
 | The SP5 framework, in order | `/learn/sp5-framework` | [learn-sp5-framework.md](learn-sp5-framework.md) | Rules only, no page spec |
 | A course on one topic | `/learn/<topic>` | [learn-topic.md](learn-topic.md) | Wireframe, content rules |
-| A point of the grid | `/learn/<topic>/<topic>/…` | [learn-point.md](learn-point.md) | Rules only, no page spec |
+| A point of the grid | `/learn/<topic>/<point>` | [learn-point.md](learn-point.md) | Rules only, no page spec |
 | A page of the Book | `/read/<book>/<page>` | [read-page.md](read-page.md) | Wireframe, content rules |
 | A technical note | `/read/notes/<note>` | [read-notes.md](read-notes.md) | Rules only, no page spec |
 | A knowledge file | `/knowledge/<id>` | [knowledge-file.md](knowledge-file.md) | Rules only, no page spec |
@@ -53,6 +53,7 @@ Before this folder, a page had a wireframe in [visitor-experience.md](../visitor
 
 ## Not covered
 
+- Each address named here, in backticks, needs no spec: the check reads this list. Only a redirect or a file that is not a page belongs here.
 - Addresses that redirect: `/guide`, `/guide/<book>` and `/read/<book>` go to the pages that replace them.
 - Not pages: the files under `/api`, `/health`, `/llms.txt` and `/.well-known/security.txt`.
 - Planned, with no page yet: `/safety`, `/applications/your-own-vcenter` and `/learn/<topic>/lessons/<n>`. Each gets a file when its page is built.

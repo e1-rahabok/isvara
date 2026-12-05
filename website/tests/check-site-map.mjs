@@ -1,4 +1,5 @@
-// Fails when spec/site-map.md and the pages on disk disagree (R-SITE-015, T-SITE-015a, T-SITE-015b).
+// Fails when spec/site-map.md and the pages on disk disagree (R-SITE-015, T-SITE-015a, T-SITE-015b),
+// and when a page on disk has no page spec in spec/pages (R-SITE-023, T-SITE-023a, T-SITE-023b).
 //
 //   node tests/check-site-map.mjs             the map against website/app, and against the requirement files
 //   node tests/check-site-map.mjs --selftest  the same check on changed copies: each change must make it fail
@@ -6,7 +7,7 @@
 // A page is a `page.tsx` under website/app. Its address drops the route groups (a folder name
 // in round brackets) and turns a segment in square brackets into `*`. The map's rows are the table
 // rows that start with an address in backticks; an address segment in pointy brackets is also `*`.
-import { readFileSync } from 'node:fs';
+import { readFileSync, existsSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -59,6 +60,42 @@ export function check(mapText, disk, requirementIds) {
   return problems;
 }
 
+// A page spec has these headings, in this order (R-SITE-023). The README of spec/pages lists one row
+// for each page; its section "Not covered" names, in backticks, the addresses that need no spec.
+const SPEC_HEADINGS = ['## Purpose', '## Sections, in order', '## Actions of the visitor', '## Source of the content'];
+
+export function coverageOf(readmeText) {
+  const [table, notCovered = ''] = readmeText.split(/^## Not covered$/m);
+  const rows = table.split('\n').filter((l) => /^\|\s*[^|]*\|\s*`\//.test(l)).map((l) => {
+    const cells = l.split('|').slice(1, -1).map((c) => c.trim());
+    return { address: cells[1].replace(/^`|`$/g, ''), file: (cells[2].match(/\(([^)]+\.md)\)/) || [])[1] || '' };
+  });
+  const exempt = [...notCovered.matchAll(/`(\/[^`]*)`/g)].map((m) => normalise(m[1]));
+  return { rows, exempt };
+}
+
+export function checkSpecs(disk, readmeText, readSpec) {
+  const problems = [];
+  const { rows, exempt } = coverageOf(readmeText);
+  const covered = new Map();
+  for (const r of rows) {
+    covered.set(normalise(r.address), r);
+    const text = r.file ? readSpec(r.file) : null;
+    if (text === null) { problems.push(`${r.address}: its page spec ${r.file || '(none named)'} does not exist`); continue; }
+    let from = -1;
+    for (const h of SPEC_HEADINGS) {
+      const at = text.indexOf(`\n${h}\n`);
+      if (at <= from) problems.push(`${r.file}: heading "${h}" is missing or out of order`);
+      else from = at;
+    }
+    if (!text.includes(`- Address: \`${r.address}\``)) problems.push(`${r.file}: its "Address:" line is not ${r.address}`);
+  }
+  for (const route of disk) {
+    if (!covered.has(route) && !exempt.includes(route)) problems.push(`${route} is a page on disk and has no page spec in spec/pages`);
+  }
+  return problems;
+}
+
 function load() {
   const files = execFileSync('git', ['ls-files'], { cwd: ROOT, encoding: 'utf8' }).split('\n').filter(Boolean);
   const mapText = readFileSync(join(ROOT, 'spec', 'site-map.md'), 'utf8');
@@ -66,11 +103,13 @@ function load() {
   for (const f of files.filter((x) => /^spec\/requirements\/.*\.md$/.test(x))) {
     for (const m of readFileSync(join(ROOT, f), 'utf8').matchAll(/^### (R-[A-Z]+-\d+) /gm)) ids.add(m[1]);
   }
-  return { mapText, disk: routesOnDisk(files), ids };
+  const readme = readFileSync(join(ROOT, 'spec', 'pages', 'README.md'), 'utf8');
+  const readSpec = (f) => { const p = join(ROOT, 'spec', 'pages', f); return existsSync(p) ? readFileSync(p, 'utf8') : null; };
+  return { mapText, disk: routesOnDisk(files), ids, readme, readSpec };
 }
 
-const { mapText, disk, ids } = load();
-const problems = check(mapText, disk, ids);
+const { mapText, disk, ids, readme, readSpec } = load();
+const problems = [...check(mapText, disk, ids), ...checkSpecs(disk, readme, readSpec)];
 if (problems.length) { console.error(problems.join('\n')); process.exit(1); }
 const n = rowsOfMap(mapText).length;
 console.log(`site map matches the pages: ${n} rows, ${disk.length} pages on disk`);
@@ -87,6 +126,10 @@ if (process.argv.includes('--selftest')) {
     'a planned row whose page exists': () => check(mapText, [...disk, normalise(planned.address)], ids),
     'a row deleted': () => check(lines.filter((l) => !l.startsWith(`| \`${live.address}\``)).join('\n'), disk, ids),
     'a status that is none of the three': () => check(mapText.replace(`| ${live.status}, ${live.builtIn} |`, '| soon, M1 |'), disk, ids),
+    'a page on disk with no page spec': () => checkSpecs([...disk, '/brand-new-page'], readme, readSpec),
+    'a page spec file that is gone': () => checkSpecs(disk, readme, (f) => (f === coverageOf(readme).rows[0].file ? null : readSpec(f))),
+    'a page spec without its Purpose heading': () => checkSpecs(disk, readme, (f) => (readSpec(f) || '').replace('\n## Purpose\n', '\n## Aim\n')),
+    'a page spec with the wrong address': () => checkSpecs(disk, readme, (f) => (readSpec(f) || '').replace('- Address: `', '- Address: `/x')),
     'a requirement that does not exist': () => check(mapText.replace(live.reqs.match(/R-[A-Z]+-\d+/)[0], 'R-NOPE-999'), disk, ids),
   };
   let bad = 0;

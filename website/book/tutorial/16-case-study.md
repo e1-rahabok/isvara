@@ -102,6 +102,13 @@ Four connected repositories make one product. A knowledge service answers like a
 - **The fix.** The five files became the authority, the generated file was dropped, and a rule in two project files tells every session to read them first.
 - **Lesson.** Look for the thing the author describes before specifying one, and open the real files before writing their format into a requirement.
 
+## Day eleven: the pages with no spec
+
+- **The question.** The author found that isvara had one short spec for each page, and asked why they came after the build, given the rule of specification first.
+- **What the record shows.** The rule said "change the specification first" and the requirements did. But a requirement states a rule for a feature, and a wireframe drew ten of about forty pages. The list of pages had a check, and the check proved only that the list matched the files on disk. No rule named the page as the unit of a spec, so a page could be built, tested and merged with its sections and actions written nowhere. The first page specs came on 2026-12-04, after the author asked whether one existed for each page.
+- **The fix.** One line in the requirements method names the page spec, and isvara's site-map check fails when a page on disk has no spec file with the four headings and its address.
+- **Lesson.** A rule that says "specification first" needs a named unit of specification and a check that finds a thing built without one.
+
 ## Lessons by chapter
 
 | Chapter | Lesson |
@@ -119,3 +126,4 @@ Four connected repositories make one product. A knowledge service answers like a
 | 2 | A picture of the method on the contents page replaces a second list of chapters |
 | 17 | A separate reader finds habits a script cannot, such as project stories told in different words |
 | 7 | Open the author's real files before writing their format into a requirement |
+| 7 | Name the unit of specification, and fail the build when a built thing has none |
