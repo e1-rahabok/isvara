@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/user-interface/frame/PageLink';
 import { Trail, h1, h2, kicker, label } from '../learn/parts';
 import { LeaderActions } from './LeaderActions';
 import { LeaderRows, type LeaderRow } from './LeaderRows';

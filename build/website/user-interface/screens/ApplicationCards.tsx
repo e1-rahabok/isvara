@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/user-interface/frame/PageLink';
 import { MONO } from '../frame/ui';
 
 /** The part "Two applications" of the home page (R-SITE-021): two cards of equal size, in the order PCM, Your own vCenter.

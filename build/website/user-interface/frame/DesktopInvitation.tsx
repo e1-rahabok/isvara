@@ -1,6 +1,6 @@
 'use client';
 
-import Link from 'next/link';
+import Link from '@/user-interface/frame/PageLink';
 import { useState } from 'react';
 
 // The invitation a phone sees in place of a page built for the desktop (R-SITE-008, PRINCIPLE-8): what the page does, a screenshot, Copy link and Share, and the

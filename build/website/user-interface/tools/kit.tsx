@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import Link from 'next/link';
+import Link from '@/user-interface/frame/PageLink';
 import { printReport } from './report';
 import { hrefFor } from '../frame/model';
 import { useSig } from '../frame/store';

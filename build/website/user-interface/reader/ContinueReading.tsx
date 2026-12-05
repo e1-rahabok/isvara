@@ -2,7 +2,7 @@
 
 import { numbered } from '@/site-logic/book-reading/bookOutline';
 import { useEffect, useState } from 'react';
-import Link from 'next/link';
+import Link from '@/user-interface/frame/PageLink';
 import { loadResume, requestResume } from '@/site-logic/book-reading/resume';
 import { PARTS } from '../frame/model';
 import { MONO } from '../frame/ui';

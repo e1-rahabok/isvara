@@ -21,7 +21,7 @@ export function LeaderRows({ rows }: { rows: LeaderRow[] }) {
               <p style={{ margin: '0', fontSize: '19px', lineHeight: '1.5', letterSpacing: '-.01em' }}>{r.line}</p>
               {r.section && (
                 <p style={{ margin: '10px 0 0', fontSize: '14.5px' }}>
-                  <Link href={r.section.href} className="h-text-accent" style={{ color: 'var(--accent)', fontWeight: '600' }}>Read it in the Book →</Link>
+                  <Link prefetch={false} href={r.section.href} className="h-text-accent" style={{ color: 'var(--accent)', fontWeight: '600' }}>Read it in the Book →</Link>
                   <span className="leaders-print"> {r.section.title}</span>
                 </p>
               )}

@@ -1,6 +1,6 @@
 'use client';
 
-import Link from 'next/link';
+import Link from '@/user-interface/frame/PageLink';
 import { useEffect, useState } from 'react';
 import { useShortcutLabel } from '@/site-logic/common/useShortcutLabel';
 import { newestSince, type Entry, type Recent } from '@/site-logic/weekly-changes/whatsNew';

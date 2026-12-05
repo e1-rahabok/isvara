@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import Link from 'next/link';
+import Link from '@/user-interface/frame/PageLink';
 import { MONO } from '@/user-interface/frame/ui';
 import { lessonOf } from '@/site-logic/book-reading/pageFrame.mjs';
 

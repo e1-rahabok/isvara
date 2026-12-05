@@ -1,6 +1,6 @@
 'use client';
 
-import Link from 'next/link';
+import Link from '@/user-interface/frame/PageLink';
 import { MAP_EDGES, MAP_GROUP, MAP_NODES, routesFor, hrefFor } from '../frame/model';
 import { useSig } from '../frame/store';
 import { MONO } from '../frame/ui';

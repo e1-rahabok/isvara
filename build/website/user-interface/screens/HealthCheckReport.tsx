@@ -1,6 +1,6 @@
 'use client';
 
-import Link from 'next/link';
+import Link from '@/user-interface/frame/PageLink';
 import { useEffect, useRef, useState } from 'react';
 import { useAgent } from '@/user-interface/ask/AgentProvider';
 import { estateNames } from '@/site-logic/health-check/names';

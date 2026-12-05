@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react';
 import dynamic from 'next/dynamic';
-import Link from 'next/link';
+import Link from '@/user-interface/frame/PageLink';
 import { useRouter } from 'next/navigation';
 import { useAgent, type Turn, type Payload } from '@/user-interface/ask/AgentProvider';
 import { ATTACH, csvHasAddress, kindOf, refuseAttachments } from '@/site-logic/answering/attachments.mjs';
