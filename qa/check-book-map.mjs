@@ -1,12 +1,12 @@
 // T-CONTENT-009a (R-CONTENT-009): the course map names only sections the Book has.
-//   node ../qa/check-book-map.mjs     the real map against the chapter index, then the fixture runs
+//   node ../../qa/check-book-map.mjs     the real map against the chapter index, then the fixture runs
 // Every section a course, a point, the framework or a list names must exist in the chapter index, in one place. A map that is missing, is
 // not JSON, or has no `courses` array fails and names the file; it is never read as zero courses. scripts/refresh-report.mjs reads the
 // map through the same function, so the weekly refresh fails the same way.
-import { checkBookMap } from '../website/site-logic/book-reading/bookMap.mjs'
-import { makeDeep } from '../website/site-logic/book-reading/deepHeading.mjs'
-import { MAP_FILE as FILE, checkMapFile, checkDiagramFile, deepOf, loadBookData } from '../website/scripts/lib/book-map-check.mjs'
-import { checkDiagramMap } from '../website/site-logic/infographics/diagramMap.mjs'
+import { checkBookMap } from '../build/website/site-logic/book-reading/bookMap.mjs'
+import { makeDeep } from '../build/website/site-logic/book-reading/deepHeading.mjs'
+import { MAP_FILE as FILE, checkMapFile, checkDiagramFile, deepOf, loadBookData } from '../build/website/scripts/lib/book-map-check.mjs'
+import { checkDiagramMap } from '../build/website/site-logic/infographics/diagramMap.mjs'
 
 const data = loadBookData()
 const problems = [...checkMapFile(FILE, data), ...checkDiagramFile(undefined, data)]

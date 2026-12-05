@@ -1,8 +1,8 @@
 // T-DIAGRAM-003d (R-DIAGRAM-003): the review times (Live, Daily, Weekly, Monthly) of the cadence drawing and the pillar names of the pillar drawing, stored in
 // site-logic/infographics/facts.json, equal Agent E2's knowledge in the export at the pinned commit.
-//   node ../qa/check-diagram-facts.mjs     the real facts against the export, then a planted wrong time, which must fail
+//   node ../../qa/check-diagram-facts.mjs     the real facts against the export, then a planted wrong time, which must fail
 import { readFileSync } from 'node:fs'
-import { readExport, field } from '../website/scripts/lib/export-reader.mjs'
+import { readExport, field } from '../build/website/scripts/lib/export-reader.mjs'
 
 const TIMES = { live: /noc live screen[^\n]*?\babout\s+(\d+)\s+(\w+)/i, daily: /daily check[^\n]*?\babout\s+(\d+)\s+(\w+)/i, weekly: /weekly check[^\n]*?\babout\s+(\d+)\s+(\w+)/i, monthly: /monthly review[^\n]*?\babout\s+(\d+)\s+(\w+)/i }
 
@@ -40,7 +40,7 @@ export function differences(facts, found) {
   return out
 }
 
-const facts = JSON.parse(readFileSync(new URL('../website/site-logic/infographics/facts.json', import.meta.url), 'utf8'))
+const facts = JSON.parse(readFileSync(new URL('../build/website/site-logic/infographics/facts.json', import.meta.url), 'utf8'))
 const found = factsOfExport(readExport().records)
 const problems = differences(facts, found)
 

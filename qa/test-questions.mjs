@@ -1,8 +1,8 @@
 // Question source and selection (R-E2-036, R-PRACTICE-002, R-PRACTICE-009): npm run test:questions
 // Fixtures first, then the pinned export itself.
 import assert from 'node:assert/strict'
-import { readExport, field } from '../website/scripts/lib/export-reader.mjs'
-import { parseQuestion, eligible, quizSelection, isRight } from '../website/site-logic/practice/questions.mjs'
+import { readExport, field } from '../build/website/scripts/lib/export-reader.mjs'
+import { parseQuestion, eligible, quizSelection, isRight } from '../build/website/site-logic/practice/questions.mjs'
 
 const rec = (id, words, over = {}) => ({ id, text: '', knowledge: [{ id: 'k', fingerprint: 'f' }], cites_no_file: false, attachments: 0,
   options: 6, correct: 2, scenario_words: words, longest_option_words: 10, ...over })

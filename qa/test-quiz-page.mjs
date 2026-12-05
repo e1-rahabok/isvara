@@ -1,10 +1,10 @@
 // The quiz in a browser: T-PRACTICE-010a, T-PRACTICE-010b, T-PRACTICE-014a, T-PRACTICE-015a, and T-CONTENT-026b (the question on screen equals its export text).
-//   BASE_URL=http://localhost:3000 CHROME_PATH=/opt/pw-browsers/chromium node ../qa/test-quiz-page.mjs
+//   BASE_URL=http://localhost:3000 CHROME_PATH=/opt/pw-browsers/chromium node ../../qa/test-quiz-page.mjs
 const { chromium } = req('playwright-core')
-import { readExport, field } from '../website/scripts/lib/export-reader.mjs'
-import { parseQuestion, quizSelection } from '../website/site-logic/practice/questions.mjs'
-import { buildPool } from '../website/site-logic/practice/quizPool.mjs'
-import { publishable } from '../website/site-logic/practice/quizData.mjs'
+import { readExport, field } from '../build/website/scripts/lib/export-reader.mjs'
+import { parseQuestion, quizSelection } from '../build/website/site-logic/practice/questions.mjs'
+import { buildPool } from '../build/website/site-logic/practice/quizPool.mjs'
+import { publishable } from '../build/website/site-logic/practice/quizData.mjs'
 import { req } from './lib/website-modules.mjs'
 
 const base = process.env.BASE_URL

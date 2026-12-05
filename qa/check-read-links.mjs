@@ -7,7 +7,7 @@
 // finally regenerated) and two Advanced Troubleshooting citations pointing at headings that exist
 // nowhere in the corpus.
 //
-// Run: node ../qa/check-read-links.mjs [--warn]
+// Run: node ../../qa/check-read-links.mjs [--warn]
 //   default  exit 1 if any link is broken (a gate)
 //   --warn   report and exit 0 (used at the end of `npm run reindex`, so a content refresh reports
 //            breakage without blocking the content itself from shipping)
@@ -36,7 +36,7 @@ const pagesByBook = new Map(Object.entries(bookPages).map(([b, ps]) => [b, new S
 
 // Source surfaces that can carry a literal citation. Generated indexes are excluded (they are the
 // source of truth), as are the books' own Markdown (their internal links are a separate concern).
-const DIRS = ['app', 'user-interface', 'site-logic', '../qa'];
+const DIRS = ['app', 'user-interface', 'site-logic', '../../qa'];
 const EXTRA_FILES = ['site-logic/answering/sample-answers.json'];
 const EXTS = new Set(['.ts', '.tsx', '.js', '.jsx', '.mjs', '.json']);
 

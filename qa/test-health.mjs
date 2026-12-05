@@ -1,7 +1,7 @@
 // T-WS-028b: the health address answers `ask: closed` with the day's spend when the daily ceiling is reached, `kill: true`
 // when the kill switch is on, and `ok` with both open otherwise; none of it makes a model call or a network call.
 import { readFileSync } from 'node:fs'
-import { healthReport, DEFAULT_CEILING_USD } from '../website/site-logic/answering/health.mjs'
+import { healthReport, DEFAULT_CEILING_USD } from '../build/website/site-logic/answering/health.mjs'
 
 let bad = 0
 const expect = (ok, msg) => { if (!ok) { bad++; console.error('FAIL ' + msg) } }
@@ -31,7 +31,7 @@ for (const v of ['', 'false', '0', 'off', undefined]) {
 expect(healthReport({ env: { ASK_DAILY_CEILING_USD: 'junk' }, spend: 1.7 }).ask === 'closed', 'a bad ceiling setting must fall back to the default')
 
 // The route and the module reach no model, no Agent E2 and no store.
-for (const f of ['../website/app/health/route.ts', '../website/site-logic/answering/health.mjs']) {
+for (const f of ['../build/website/app/health/route.ts', '../build/website/site-logic/answering/health.mjs']) {
   const src = readFileSync(new URL(f, import.meta.url), 'utf8')
   const banned = /from ['"][^'"]*(model|prompt|tools|chat|redis|blob|ai)['"]|@ai-sdk|gateway|fetch\(|redis|put\(/i
   const hit = src.split('\n').filter((l) => !l.trim().startsWith('//') && banned.test(l))

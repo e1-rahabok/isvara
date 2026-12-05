@@ -10,7 +10,7 @@ What each page does, in one short file per page, is in [pages/](pages), with its
 - The milestone after the comma names the milestone whose work builds the page or its rebuilt version. A page that stays as it is during release 1.0 says so.
 - **For:** at the end of the page cell names the visitor the page serves, as the workspace's [brief](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/brief.md), section Users, describes them: a reader (a VMware administrator who learns or looks something up), a leader (a CIO or another senior reader), a practitioner (someone who uses a tool on their own estate), or the author.
 - A pointy bracket in an address, such as `<book>`, stands for one segment that varies.
-- When a page is added, moved or removed in `website/app/`, change its row in the same pull request. `npm run check:site-map`, run from `website/`, fails otherwise.
+- When a page is added, moved or removed in `build/website/app/`, change its row in the same pull request. `npm run check:site-map`, run from `build/website/`, fails otherwise.
 
 ## Pages that exist today
 

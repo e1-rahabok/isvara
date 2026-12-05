@@ -7,12 +7,12 @@
 // T-DEPLOY-005j adds the older-file guard: a Word file saved before the store's file of the same name
 // stops the run with both dates named and writes nothing; with --allow-older it is written; a file saved
 // after the store's, or equal, is written with --replace. The dates are read from real zip bytes.
-// Run: node ../qa/test-edition-upload.mjs
+// Run: node ../../qa/test-edition-upload.mjs
 import assert from 'node:assert/strict';
-import { uploadEdition, kindOf } from '../website/scripts/lib/edition-upload.mjs';
-import { namedKeys, officeKey } from '../website/scripts/lib/edition-files.mjs';
-import { docxSaved } from '../website/scripts/lib/docx-saved.mjs';
-import { storedZip } from '../website/scripts/zip.mjs';
+import { uploadEdition, kindOf } from '../build/website/scripts/lib/edition-upload.mjs';
+import { namedKeys, officeKey } from '../build/website/scripts/lib/edition-files.mjs';
+import { docxSaved } from '../build/website/scripts/lib/docx-saved.mjs';
+import { storedZip } from '../build/website/scripts/zip.mjs';
 import { deflateRawSync } from 'node:zlib';
 
 function fakeStore(existing = []) {
@@ -140,7 +140,7 @@ await test('a Word file that cannot be dated locally counts as older, a new key 
 });
 
 // The bug of the first live run: the SDK's BlobNotFoundError has name "Error", so a name test treated every missing key as a failure.
-import { isNotFound } from '../website/scripts/lib/edition-upload.mjs';
+import { isNotFound } from '../build/website/scripts/lib/edition-upload.mjs';
 import { req } from './lib/website-modules.mjs'
 const { BlobNotFoundError, BlobStoreNotFoundError } = req('@vercel/blob');
 

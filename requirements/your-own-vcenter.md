@@ -1,6 +1,6 @@
 # Requirements: Your own vCenter
 
-A web application of its own that shows VMware administrators they can rebuild the vCenter screens and bend them to their own needs. isvara.io has two web applications: Your own vCenter, which mimics vCenter, and PCM, which mimics VCF Operations. Each runs by itself, and isvara.io hosts a copy of each and links to it. The goal is that VMware administrators learn vibe coding: they fork the source, change it with an AI assistant and deploy it in their own private cloud, so nothing is offered to install. Your own vCenter starts as a copy of the Fleet Console, the browser-only reconstruction of the vSphere Client with a Fleet level above vCenter ([fleet-console/](../fleet-console)). The author will change it many times later; each change is specified first, in these requirements. The design is DESIGN-35 in the workspace's [system design](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/design/system.md), and the scope is SCOPE-20 in its [brief](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/brief.md). Every requirement here belongs to milestone M9 in the workspace's [ROADMAP.md](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/ROADMAP.md). IDs are explained in the [glossary](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/glossary.md); tests named "page test" are Playwright tests in `tests/`, to write.
+A web application of its own that shows VMware administrators they can rebuild the vCenter screens and bend them to their own needs. isvara.io has two web applications: Your own vCenter, which mimics vCenter, and PCM, which mimics VCF Operations. Each runs by itself, and isvara.io hosts a copy of each and links to it. The goal is that VMware administrators learn vibe coding: they fork the source, change it with an AI assistant and deploy it in their own private cloud, so nothing is offered to install. Your own vCenter starts as a copy of the Fleet Console, the browser-only reconstruction of the vSphere Client with a Fleet level above vCenter ([build/your-own-vcenter/](../build/your-own-vcenter)). The author will change it many times later; each change is specified first, in these requirements. The design is DESIGN-35 in the workspace's [system design](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/design/system.md), and the scope is SCOPE-20 in its [brief](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/brief.md). Every requirement here belongs to milestone M9 in the workspace's [ROADMAP.md](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/ROADMAP.md). IDs are explained in the [glossary](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/glossary.md); tests named "page test" are Playwright tests in `tests/`, to write.
 
 The demo does not overlap PCM's demo: PCM mimics VCF Operations; this demo mimics vCenter. The application does not wait for the switch-over of isvara.io (M7): only the site's menu entry that links to it does (R-VCENTER-013).
 
@@ -35,7 +35,7 @@ Source: the author, 2026-11-29 ("Copy the existing features, as I will make many
 - And this milestone adds no feature the Fleet Console lacks and removes none, except what R-VCENTER-005 removes
 
 Test scenarios:
-- T-VCENTER-002a (anywhere, page test, automated by `fleet-console/tests/smoke.py`, to extend: today the test opens the ten tabs and sample object pages but does not check the Fleet node's place in the tree; the build adds that check): in the sample-loaded page, the inventory tree holds a Fleet node before the first sample vCenter in tree order; each of the ten Fleet tabs opens with no page error; a host's summary page opens with no page error. A page whose tree lacks the Fleet node, or whose tab throws, fails.
+- T-VCENTER-002a (anywhere, page test, automated by `build/your-own-vcenter/tests/smoke.py`, to extend: today the test opens the ten tabs and sample object pages but does not check the Fleet node's place in the tree; the build adds that check): in the sample-loaded page, the inventory tree holds a Fleet node before the first sample vCenter in tree order; each of the ten Fleet tabs opens with no page error; a host's summary page opens with no page error. A page whose tree lacks the Fleet node, or whose tab throws, fails.
 - T-VCENTER-002b (anywhere, page test): dropping the sample RVTools export adds one vCenter to the inventory.
 
 ### R-VCENTER-003 The page says what it is for and that its data is a sample
@@ -57,7 +57,7 @@ Test scenarios:
 
 Why: administrators will drop files from real estates on the page; a demo that stored or sent them would break PRINCIPLE-3, and a demo with a way to enter a real vCenter would invite credentials into a public page.
 
-Source: PRINCIPLE-3 (the customer's data stays with the customer; visitors remove their own IP addresses and host names before uploading); DESIGN-13 (what the site keeps); DESIGN-35; the Fleet Console's own rule that exports never leave the machine ([fleet-console/CLAUDE.md](../fleet-console/CLAUDE.md)).
+Source: PRINCIPLE-3 (the customer's data stays with the customer; visitors remove their own IP addresses and host names before uploading); DESIGN-13 (what the site keeps); DESIGN-35; the Fleet Console's own rule that exports never leave the machine ([build/your-own-vcenter/CLAUDE.md](../build/your-own-vcenter/CLAUDE.md)).
 
 - Given the page, with its sample fleet or with a file the visitor dropped
 - When the page is used
@@ -87,7 +87,7 @@ Source: SCOPE-9 (the Fleet Console hidden until its checks come from the catalog
 
 Test scenarios:
 - T-VCENTER-005a (anywhere, page test): the console holds no category "From the Isvara guide"; every finding carries the example mark.
-- T-VCENTER-005b (anywhere, automated by the build): no file of the page or of `fleet-console/` contains "AskIO", "Ask iO" or "iO" as a button label; the MCP tool list does not name the page.
+- T-VCENTER-005b (anywhere, automated by the build): no file of the page or of `build/your-own-vcenter/` contains "AskIO", "Ask iO" or "iO" as a button label; the MCP tool list does not name the page.
 
 ### R-VCENTER-006 The page is for a desktop screen
 
@@ -117,7 +117,7 @@ Source: SCOPE-20; the author, 2026-11-29 ("The current demo (Health Check) remai
 
 Test scenarios:
 - T-VCENTER-007a (anywhere, page test): the health check's pages hold no link to `/applications/your-own-vcenter`; `/estate` redirects to `/health-check`; `/fleet` answers 404.
-- T-VCENTER-007b (anywhere, automated by the build): no file of the page imports from `website/site-logic/health-check/`.
+- T-VCENTER-007b (anywhere, automated by the build): no file of the page imports from `build/website/site-logic/health-check/`.
 
 ### R-VCENTER-008 The hosted copy reaches the live site only after the author's review
 
@@ -144,15 +144,15 @@ Why: an application that needs the site's code, its build or its servers cannot 
 Source: the author, 2026-12-01 ("standalone application"); DESIGN-35.
 
 - Given a clone of the repository with nothing built
-- When `python3 fleet-console/build/build.py` runs, then `python3 fleet-console/tests/smoke.py`
+- When `python3 build/your-own-vcenter/build/build.py` runs, then `python3 build/your-own-vcenter/tests/smoke.py`
 - Then the build writes the application's static files to one folder, and the test opens them from a plain static file server and passes
 - And neither command needs Node, the site's packages, a network or a key
-- And the build takes the workbook reader from `fleet-console/vendor/`: the patched SheetJS 0.20.3 (the console's older notes name 0.18.5, which is abandoned with known vulnerabilities), copied there once from the site's vendored release, and the Figtree font from the same folder, so the default build loads nothing from cdnjs or Google Fonts
-- And no file of the application imports from `website/`, and no file of `website/` is read by the build, except the copy step that places the built folder in `website/public/` (R-VCENTER-013)
+- And the build takes the workbook reader from `build/your-own-vcenter/vendor/`: the patched SheetJS 0.20.3 (the console's older notes name 0.18.5, which is abandoned with known vulnerabilities), copied there once from the site's vendored release, and the Figtree font from the same folder, so the default build loads nothing from cdnjs or Google Fonts
+- And no file of the application imports from `build/website/`, and no file of `build/website/` is read by the build, except the copy step that places the built folder in `build/website/public/` (R-VCENTER-013)
 
 Test scenarios:
 - T-VCENTER-009a (anywhere, automated by the build): the two commands pass in a clean container with no `node_modules` and with the network blocked.
-- T-VCENTER-009b (anywhere, automated by the build): a search of `fleet-console/` finds no path into `website/`.
+- T-VCENTER-009b (anywhere, automated by the build): a search of `build/your-own-vcenter/` finds no path into `build/website/`.
 - T-VCENTER-009c (anywhere, automated by the build): the built folder holds SheetJS 0.20.3 and the font file, and no file of it names cdnjs.cloudflare.com or fonts.googleapis.com.
 
 ### R-VCENTER-010 The application is a folder of static files that any web server serves
@@ -176,10 +176,10 @@ Why: the goal is that VMware administrators learn vibe coding; an installer or a
 
 Source: the author, 2026-12-01 ("The goal is to encourage VMware admin to learn vibe coding. So they should not be downloading an installer of any application. Instead, they should fork the repository source code and download to their private cloud."); DESIGN-35.
 
-- Given the application's source, the folder `fleet-console/` of the isvara repository, which is public once the repository is public (R-VCENTER-014)
+- Given the application's source, the folder `build/your-own-vcenter/` of the isvara repository, which is public once the repository is public (R-VCENTER-014)
 - When an administrator opens that folder
 - Then it holds the source, the build script, the tests and the sample data of the application, and its own `README.md`; the administrator forks the isvara repository and uses that folder
-- And its `README.md` has four sections: Fork and build (fork the isvara repository, clone it, go to `fleet-console/`, run the build command, find the folder), Deploy in your private cloud (copy the folder to any web server, with the sample nginx configuration of R-VCENTER-012), Change it with an AI assistant (one worked change, such as a new column in a host list, with the test command that proves it), and Take updates (add the original isvara repository as `upstream`, fetch, merge into the fork, rebuild and rerun the tests, and what to do with a conflict)
+- And its `README.md` has four sections: Fork and build (fork the isvara repository, clone it, go to `build/your-own-vcenter/`, run the build command, find the folder), Deploy in your private cloud (copy the folder to any web server, with the sample nginx configuration of R-VCENTER-012), Change it with an AI assistant (one worked change, such as a new column in a host list, with the test command that proves it), and Take updates (add the original isvara repository as `upstream`, fetch, merge into the fork, rebuild and rerun the tests, and what to do with a conflict)
 - And no release asset, installer, zip, package or binary is published for it, and the hosted copy and the page on isvara.io link to the folder and its README in the isvara repository, never to a download
 - And the About dialog shows the build date and the source commit, so an administrator sees which upstream commit their fork is based on
 - And the visitor's settings, tags and plan, kept in the browser's local storage, survive a new build (R-VCENTER-004)
@@ -219,7 +219,7 @@ Source: the author, 2026-12-01 ("Why does milestone 9 need milestone 7?"); R-SIT
 
 - Given the application is built
 - When the site is built
-- Then the site's build copies the built folder to `website/public/applications/your-own-vcenter/` and the page `/applications/your-own-vcenter` shows the application with a link to the application's folder and README in the isvara repository (R-VCENTER-011), and the application reads nothing of the site
+- Then the site's build copies the built folder to `build/website/public/applications/your-own-vcenter/` and the page `/applications/your-own-vcenter` shows the application with a link to the application's folder and README in the isvara repository (R-VCENTER-011), and the application reads nothing of the site
 - And the strip of R-VCENTER-003 is part of the application, so an on-premises copy carries it too
 - And the page of R-SITE-021 shows the Your own vCenter card, and the Applications entry of the header lists it, from the day the hosted copy is on the live site; before that day the page and the entry show PCM alone, so no link reaches a page that is not there
 - And a change to the application never requires a change to the site's code, other than the menu entry and the copy step
@@ -236,11 +236,11 @@ Source: the author, 2026-12-01 ("Your feed center is part of Isvara repository. 
 
 - Given the isvara repository has passed its public-readiness audit (R-WS-025) and the author has said to make it public
 - When it is public
-- Then `fleet-console/` is public with it, with no separate repository and no separate go
+- Then `build/your-own-vcenter/` is public with it, with no separate repository and no separate go
 - And no `LICENSE` file is added, as the author decided (Q-WS-147)
 - And the application's README states once, near the top, that the repository carries no licence file, by the author's decision: GitHub allows viewing and forking it, and the author has not granted the right to copy or run it elsewhere
 - And until the repository is public, the hosted page links only to addresses that answer
 
 Test scenarios:
-- T-VCENTER-014a (anywhere, automated by the build): the README of `fleet-console/` holds the sentence "This repository carries no licence file" once, and the repository holds no `LICENSE` file.
+- T-VCENTER-014a (anywhere, automated by the build): the README of `build/your-own-vcenter/` holds the sentence "This repository carries no licence file" once, and the repository holds no `LICENSE` file.
 - T-VCENTER-014b (anywhere, page test): while the isvara repository is not public, the hosted page links to no address that answers 404.

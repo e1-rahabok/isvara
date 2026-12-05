@@ -6,9 +6,9 @@
 //  - /guide, /guide/<book> and /map answer 308 to /learn once /learn exists; before that, nothing
 //    redirects to a page that is not there. (Not run for /learn: it is built in a later step of M4.)
 // With BASE_URL, the same answers are read from a running server, status and Location.
-//   node ../qa/test-address-redirects.mjs     BASE_URL=http://localhost:3000 node ../qa/test-address-redirects.mjs
+//   node ../../qa/test-address-redirects.mjs     BASE_URL=http://localhost:3000 node ../../qa/test-address-redirects.mjs
 import { readFileSync, existsSync } from 'node:fs';
-import { bookMoveRedirects, guideRedirects } from '../website/site-logic/book-reading/oldAddresses.mjs';
+import { bookMoveRedirects, guideRedirects } from '../build/website/site-logic/book-reading/oldAddresses.mjs';
 
 const R = '/read/'; // the addresses below are old ones, so the link check must not read them as links
 const problems = [];
@@ -22,7 +22,7 @@ const hasPage = (a) => { const [b, p] = a.split('/'); return (pages[b] ?? []).so
 expect(hasPage('part-3/cpu'), '/read/part-3/cpu is not in the page index');
 expect(index.some((e) => e.book === 'part-3' && e.page === 'cpu' && e.anchor === 'architecture'), '#architecture is not a section of /read/part-3/cpu');
 
-const { default: config } = await import('../website/next.config.mjs');
+const { default: config } = await import('../build/website/next.config.mjs');
 const rules = await config.redirects();
 const rule = (source) => rules.find((r) => r.source === source);
 

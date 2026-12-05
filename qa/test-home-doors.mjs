@@ -1,7 +1,7 @@
 // Every link of the home page and the header that names a screen leads to a real page (T-TOOL-001a).
 // hrefFor falls back to "/" for a name PATH does not hold, which sends a visitor back to the home page
 // without an error, so this reads every hrefFor('<name>') of the screens and checks the name is in PATH.
-//   node ../qa/test-home-doors.mjs
+//   node ../../qa/test-home-doors.mjs
 import { readFileSync, readdirSync } from 'node:fs';
 
 const problems = [];

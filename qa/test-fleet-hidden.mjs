@@ -1,7 +1,7 @@
 // Test of the hidden Fleet Console (R-TOOL-007):
 //   T-TOOL-007a  the health check's pages have no link to /fleet; with BASE_URL, /fleet answers 404
 //   T-TOOL-007b  with BASE_URL, /fleet-console/index.html and its script answer 404
-// Run: node ../qa/test-fleet-hidden.mjs      BASE_URL=http://localhost:3000 node ../qa/test-fleet-hidden.mjs
+// Run: node ../../qa/test-fleet-hidden.mjs      BASE_URL=http://localhost:3000 node ../../qa/test-fleet-hidden.mjs
 import { readFileSync } from 'node:fs'
 const problems = []
 const expect = (ok, what) => { if (!ok) problems.push(what) }

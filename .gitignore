@@ -7,29 +7,29 @@ out
 *.tsbuildinfo
 next-env.d.ts
 
-# Book figures (~108 MB) extracted from Books/*.docx by agent-e2's project/tools/book_conversion.py (--figures website/public/book-media).
+# Book figures (~108 MB) extracted from Books/*.docx by agent-e2's project/tools/book_conversion.py (--figures build/website/public/book-media).
 # Regenerate locally with that script; in production serve from Vercel Blob and set
 # NEXT_PUBLIC_BOOK_MEDIA_BASE. Remove this line if you'd rather commit them to git.
-website/public/book-media/
+build/website/public/book-media/
 
 # Source Word docs (~109 MB) — the books' source of truth. Kept out of git (large binaries;
 # GitHub warns >50 MB). The app runs on the converted book/books/*.md which IS committed.
 # Re-derive md+images with agent-e2's project/tools/book_conversion.py; serve downloads from Blob in prod.
 # Leading slash anchors to the repo root — must NOT match book/books/ (case-insensitive on Windows).
-/website/Books/
+/build/website/Books/
 
 .vercel
 .env*
 
 # Theme backdrop source/reference screenshots (large; the live backdrops are the *-bg.webp files,
 # which stay tracked). Guard so a stray `git add .` never commits ~11 MB of dead weight to public/.
-website/public/themes/*-webpage-example.*
+build/website/public/themes/*-webpage-example.*
 # Full-size source app-icons for the reader progress runners; only the small *-runner.webp derived
 # from them (via scripts, see scratchpad) are used and committed.
-website/public/themes/*_icon.png
+build/website/public/themes/*_icon.png
 
-# Fleet Console's own build output (the site serves the hosted copy from website/public/applications/your-own-vcenter/, built by npm run build:applications)
-fleet-console/dist/
+# Fleet Console's own build output (the site serves the hosted copy from build/website/public/applications/your-own-vcenter/, built by npm run build:applications)
+build/your-own-vcenter/dist/
 
 # Playwright MCP scratch
 .playwright-mcp/
@@ -38,7 +38,7 @@ fleet-console/dist/
 .claude/
 
 # local dev visit counter (KV is Production/Preview only)
-website/.visits-dev.json
+build/website/.visits-dev.json
 
 # Scratch: book_conversion.py extraction (SCRATCH, default .tmp) and the RVTools test build
 .tmp/

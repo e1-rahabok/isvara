@@ -1,4 +1,4 @@
-// R-WRITE-001 to 004 against a built site: BASE_URL=http://localhost:3000 CHROME_PATH=... node ../qa/test-write-to-us.mjs
+// R-WRITE-001 to 004 against a built site: BASE_URL=http://localhost:3000 CHROME_PATH=... node ../../qa/test-write-to-us.mjs
 // The site must be built with NEXT_PUBLIC_WRITE_TO_EMAIL=fixture@example.test: a deployment's own address never goes into a test.
 //  001a: no page of the sitemap holds a form or a file input, but those of the pages that need them (Ask, search, practice, tools).
 //  002a: /team#write-to-us shows the six kinds, both buttons and both sentences word for word; the footer's "Write to us" opens it.

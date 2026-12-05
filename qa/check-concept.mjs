@@ -1,11 +1,11 @@
 // Fails when the site's copy of the overview of the whole product differs from the pin, when the pinned overview lacks a
 // part, or when the built page shows other text (R-CONTENT-023, T-CONTENT-023a).
 //
-//   node ../qa/check-concept.mjs            fixtures, then the copied files against book/concept/pin.json
-//   node ../qa/check-concept.mjs --built    also the built page in .next, run after `next build`
+//   node ../../qa/check-concept.mjs            fixtures, then the copied files against book/concept/pin.json
+//   node ../../qa/check-concept.mjs --built    also the built page in .next, run after `next build`
 import { createHash } from 'node:crypto'
 import { existsSync, readFileSync } from 'node:fs'
-import { FILES, PARTS, checkConcept, checkOverview } from '../website/site-logic/concept/concept.mjs'
+import { FILES, PARTS, checkConcept, checkOverview } from '../build/website/site-logic/concept/concept.mjs'
 
 const sha = (b) => createHash('sha256').update(b).digest('hex')
 const problems = []

@@ -4,11 +4,11 @@
 //                    said to be quiet is within it
 //   T-PRACTICE-007d  every figure of a debrief's prose is a counter tile, a line of the catalog, or listed with its reason
 //   T-PRACTICE-007c  (with BASE_URL) play an incident to its debrief in a browser: each citation is a link, and it opens the Book at its section
-// Run: node ../qa/test-2am-debrief.mjs      BASE_URL=http://localhost:3000 node ../qa/test-2am-debrief.mjs   (CHROME_PATH names a Chrome)
+// Run: node ../../qa/test-2am-debrief.mjs      BASE_URL=http://localhost:3000 node ../../qa/test-2am-debrief.mjs   (CHROME_PATH names a Chrome)
 import { readFileSync } from 'node:fs'
 const ts = req('typescript')
-import { readExport, field } from '../website/scripts/lib/export-reader.mjs'
-import { CITE_HREF, citeHref } from '../website/site-logic/practice/twoAmCites.mjs'
+import { readExport, field } from '../build/website/scripts/lib/export-reader.mjs'
+import { CITE_HREF, citeHref } from '../build/website/site-logic/practice/twoAmCites.mjs'
 import { req } from './lib/website-modules.mjs'
 
 const problems = []

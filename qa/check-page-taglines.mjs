@@ -1,6 +1,6 @@
 // T-WS-039a (R-WS-039): the lines of a built page that read as generated or as a slogan fail the build, with the page, the line and the rule.
-//   node ../qa/check-page-taglines.mjs                                  the fixtures only
-//   BASE_URL=http://localhost:3000 WORKSPACE_DIR=<clone of private-cloud-workspace> node ../qa/check-page-taglines.mjs
+//   node ../../qa/check-page-taglines.mjs                                  the fixtures only
+//   BASE_URL=http://localhost:3000 WORKSPACE_DIR=<clone of private-cloud-workspace> node ../../qa/check-page-taglines.mjs
 //                                                                       the fixtures, then every route of /sitemap.xml and every route a page links to
 // Rules read here:
 //   1. the tagline rule: a line of nine words or fewer that sets one counted or quantified group beside another

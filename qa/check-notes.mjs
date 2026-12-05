@@ -1,9 +1,9 @@
 // T-CONTENT-025a (R-CONTENT-025): the list of notes and the export agree.
-//   node ../qa/check-notes.mjs
+//   node ../../qa/check-notes.mjs
 // Fixtures first: with an export of two notes and a list that names one, one page is built and the other is listed as not placed;
 // a list that names a note the export lacks, or a section the chapter index lacks, fails and names it. Then the real list.
 import { existsSync, readFileSync, readdirSync } from 'node:fs'
-import { checkNotes } from '../website/site-logic/book-reading/notes.mjs'
+import { checkNotes } from '../build/website/site-logic/book-reading/notes.mjs'
 
 const fails = []
 const expect = (ok, what) => { if (!ok) fails.push(what) }

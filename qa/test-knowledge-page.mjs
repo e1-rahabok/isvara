@@ -1,7 +1,7 @@
 // Test T-CONTENT-024b: /knowledge/<id> of a file of the export shows the file's text and the note that it is written for an AI model.
-//   BASE_URL=http://localhost:3000 node ../qa/test-knowledge-page.mjs     (CHROME_PATH names a Chrome for Playwright)
-import { field, readExport } from '../website/scripts/lib/export-reader.mjs'
-import { KNOWLEDGE_NOTE } from '../website/site-logic/book-reading/knowledgeFile.mjs'
+//   BASE_URL=http://localhost:3000 node ../../qa/test-knowledge-page.mjs     (CHROME_PATH names a Chrome for Playwright)
+import { field, readExport } from '../build/website/scripts/lib/export-reader.mjs'
+import { KNOWLEDGE_NOTE } from '../build/website/site-logic/book-reading/knowledgeFile.mjs'
 import { req } from './lib/website-modules.mjs'
 
 const base = process.env.BASE_URL

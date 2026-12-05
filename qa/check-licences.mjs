@@ -1,6 +1,6 @@
 // Fails when a package that ships has a licence outside the allow list (R-WS-032; T-WS-032a).
 //
-//   npm run check:licences               the check on website/package-lock.json
+//   npm run check:licences               the check on build/website/package-lock.json
 //   npm run check:licences -- --selftest the same check on planted locks: each plant must make it fail
 //
 // A package that ships is a lock entry that is not marked dev. Its `license` is an SPDX expression; every term
@@ -58,7 +58,7 @@ function selftest() {
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   if (process.argv.includes('--selftest')) process.exit(selftest());
-  const lock = JSON.parse(readFileSync(join(dirname(fileURLToPath(import.meta.url)), '../website', 'package-lock.json'), 'utf8'));
+  const lock = JSON.parse(readFileSync(join(dirname(fileURLToPath(import.meta.url)), '../build/website', 'package-lock.json'), 'utf8'));
   const problems = check(lock);
   const shipped = Object.values(lock.packages ?? {}).filter((e) => !e.dev).length;
   for (const p of problems) console.log('FAIL', p);

@@ -1,4 +1,4 @@
-// T-DEPLOY-005i (R-DEPLOY-005): every script of website/scripts/ that calls the Blob store's write,
+// T-DEPLOY-005i (R-DEPLOY-005): every script of build/website/scripts/ that calls the Blob store's write,
 // delete, copy, list or head functions is on the list qa/store-writers.json with the prefix it may
 // write. Fails and names the script when
 //   - a script that calls them is on no list,
@@ -11,7 +11,7 @@
 //   - the live site's code (app/, site-logic/) that uses the store names a key under `next/`.
 // The fixture run below always runs first: a script that writes outside its prefix, a script on no list
 // and an ungated workflow each fail and are named; a script that stays inside its prefix passes.
-// Run: node ../qa/check-store-writes.mjs
+// Run: node ../../qa/check-store-writes.mjs
 import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -111,9 +111,9 @@ function fixtures() {
 if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(new URL(import.meta.url).pathname)) {
   fixtures();
   console.log('fixtures: a stray script, a write outside its prefix, an ungated workflow and next/ in the live site fail; the rest pass');
-  const list = JSON.parse(readFileSync('../qa/store-writers.json', 'utf8'));
+  const list = JSON.parse(readFileSync('../../qa/store-writers.json', 'utf8'));
   const pkg = JSON.parse(readFileSync('package.json', 'utf8'));
-  const problems = scan({ scriptsDir: 'scripts', workflowsDir: '../.github/workflows', appDirs: ['app', 'site-logic'], list, packageScripts: pkg.scripts });
+  const problems = scan({ scriptsDir: 'scripts', workflowsDir: '../../.github/workflows', appDirs: ['app', 'site-logic'], list, packageScripts: pkg.scripts });
   if (problems.length) {
     console.error(`FAIL ${problems.length} problem(s):\n  ${problems.join('\n  ')}`);
     process.exit(1);

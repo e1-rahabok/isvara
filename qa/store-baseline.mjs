@@ -1,9 +1,9 @@
 // T-DEPLOY-005a (R-DEPLOY-005), by `curl`-style requests with no sign-in, before the first upload and after it.
 //
-//   node ../qa/store-baseline.mjs record  [--out store-baseline.json] [--figures-from <git ref>]
-//   node ../qa/store-baseline.mjs compare [--in store-baseline.json]
-//   node ../qa/store-baseline.mjs after
-//   node ../qa/store-baseline.mjs --selftest
+//   node ../../qa/store-baseline.mjs record  [--out store-baseline.json] [--figures-from <git ref>]
+//   node ../../qa/store-baseline.mjs compare [--in store-baseline.json]
+//   node ../../qa/store-baseline.mjs after
+//   node ../../qa/store-baseline.mjs --selftest
 //
 // The store's base address is NEXT_PUBLIC_BOOK_MEDIA_BASE or `--base <url>`.
 //   record   notes status, size and entity tag of each old figure (the figures the old edition's Markdown names,
@@ -17,8 +17,8 @@ import { createServer } from 'node:http';
 import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
-import { BOOK_NAMES, archiveKeys } from '../website/scripts/lib/edition-files.mjs';
-import { storedZip, GUIDE_PDFS } from '../website/scripts/zip.mjs';
+import { BOOK_NAMES, archiveKeys } from '../build/website/scripts/lib/edition-files.mjs';
+import { storedZip, GUIDE_PDFS } from '../build/website/scripts/zip.mjs';
 
 const arg = (name, dflt) => { const i = process.argv.indexOf(name); return i > 0 ? process.argv[i + 1] : dflt; };
 const sha = (buf) => createHash('sha256').update(buf).digest('hex');

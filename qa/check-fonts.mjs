@@ -3,21 +3,21 @@
 //   npm run check:fonts             the three checks on the files git tracks
 //   npm run check:fonts -- --selftest   the same checks on planted files: each plant must make its check fail
 //
-// e: no file under website/app, website/user-interface, website/site-logic, website/public or fleet-console/
+// e: no file under build/website/app, build/website/user-interface, build/website/site-logic, build/website/public or build/your-own-vcenter/
 //    imports next/font/google or names fonts.googleapis.com or fonts.gstatic.com.
 // f: every folder of committed font files holds a licence file with the text "SIL OPEN FONT LICENSE".
-// g: the page layout (website/app/layout.tsx) declares at most 4 font files.
+// g: the page layout (build/website/app/layout.tsx) declares at most 4 font files.
 import { readFileSync, readdirSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
-const SCANNED = ['website/app/', 'website/user-interface/', 'website/site-logic/', 'website/public/', 'fleet-console/'];
+const SCANNED = ['build/website/app/', 'build/website/user-interface/', 'build/website/site-logic/', 'build/website/public/', 'build/your-own-vcenter/'];
 const FORBIDDEN = /next\/font\/google|fonts\.googleapis\.com|fonts\.gstatic\.com/;
 const FONT_FILE = /\.(woff2?|ttf|otf)$/i;
 const LICENCE_TEXT = 'SIL OPEN FONT LICENSE';
-const LAYOUT = 'website/app/layout.tsx';
+const LAYOUT = 'build/website/app/layout.tsx';
 const MAX_LAYOUT_FONTS = 4;
 
 // `files` is a Map of tracked path -> text ('' for a font file, which is never read as text).
@@ -66,12 +66,12 @@ export function checkBuilt(cssFiles) {
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   if (process.argv.includes('--built')) {
-    const dir = join(ROOT, 'website', '.next', 'static', 'css');
+    const dir = join(ROOT, 'build', 'website', '.next', 'static', 'css');
     const css = new Map(readdirSync(dir).filter((f) => f.endsWith('.css')).map((f) => [f, readFileSync(join(dir, f), 'utf8')]));
     const problems = checkBuilt(css);
     if (problems.length) { console.error(problems.join('\n')); process.exit(1); }
     // The first load of a Book page preloads at most 4 font files, and none of them is the 2am serif (T-PERF-003a, b).
-    const html = readFileSync(join(ROOT, 'website', '.next', 'server', 'app', 'read', 'part-1', 'part-1.html'), 'utf8');
+    const html = readFileSync(join(ROOT, 'build', 'website', '.next', 'server', 'app', 'read', 'part-1', 'part-1.html'), 'utf8');
     const preloads = html.match(/<link[^>]*rel="preload"[^>]*as="font"[^>]*>/g) ?? [];
     if (preloads.length > MAX_LAYOUT_FONTS) problems.push(`a Book page preloads ${preloads.length} font files: at most ${MAX_LAYOUT_FONTS} (T-PERF-003a)`);
     if (problems.length) { console.error(problems.join('\n')); process.exit(1); }
@@ -83,11 +83,11 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
     if (!checkBuilt(new Map([['x.css', '@font-face{font-family:"serif";src:url(a.woff2)}']])).length) { console.error('selftest: a face named "serif" was not caught'); process.exit(1); }
     if (check(files).length) { console.error('selftest: the real tree must pass first:\n' + check(files).join('\n')); process.exit(1); }
     const plants = {
-      'T-PERF-003e (next/font/google)': (m) => m.set('website/app/x.tsx', "import { Inter } from 'next/font/google';"),
-      'T-PERF-003e (fonts.gstatic.com)': (m) => m.set('website/public/fleet-console/x.css', 'src:url(https://fonts.gstatic.com/a.woff2)'),
-      'T-PERF-003e (fleet-console)': (m) => m.set('fleet-console/src/x.css', '@import url(https://fonts.googleapis.com/css2?family=X);'),
-      'T-PERF-003f (no licence)': (m) => m.set('website/public/fonts/extra/extra.woff2', ''),
-      'T-PERF-003f (licence without the text)': (m) => { m.set('website/public/fonts/extra/extra.woff2', ''); m.set('website/public/fonts/extra/OFL.txt', 'all rights reserved'); },
+      'T-PERF-003e (next/font/google)': (m) => m.set('build/website/app/x.tsx', "import { Inter } from 'next/font/google';"),
+      'T-PERF-003e (fonts.gstatic.com)': (m) => m.set('build/website/public/fleet-console/x.css', 'src:url(https://fonts.gstatic.com/a.woff2)'),
+      'T-PERF-003e (fleet-console)': (m) => m.set('build/your-own-vcenter/src/x.css', '@import url(https://fonts.googleapis.com/css2?family=X);'),
+      'T-PERF-003f (no licence)': (m) => m.set('build/website/public/fonts/extra/extra.woff2', ''),
+      'T-PERF-003f (licence without the text)': (m) => { m.set('build/website/public/fonts/extra/extra.woff2', ''); m.set('build/website/public/fonts/extra/OFL.txt', 'all rights reserved'); },
       'T-PERF-003g (fifth file)': (m) => m.set(LAYOUT, m.get(LAYOUT) + "\n{ path: '../public/fonts/ibm-plex-sans/fifth.woff2' }"),
     };
     let bad = 0;

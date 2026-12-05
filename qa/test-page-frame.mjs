@@ -1,11 +1,11 @@
 // The frame of a page of the Book: T-CONTENT-006a, T-CONTENT-006b, T-CONTENT-007a, T-CONTENT-008a, T-CONTENT-019a.
-//   node ../qa/test-page-frame.mjs                                  006b and 008a on fixtures, no server
-//   BASE_URL=http://localhost:3000 node ../qa/test-page-frame.mjs   also 006a, 007a and 019a in Chromium against a running build
+//   node ../../qa/test-page-frame.mjs                                  006b and 008a on fixtures, no server
+//   BASE_URL=http://localhost:3000 node ../../qa/test-page-frame.mjs   also 006a, 007a and 019a in Chromium against a running build
 //   CHECK_DOWNLOADS=1 ...                                           also asks the download to answer (it needs the edition's files in the store)
 //   SHOTS=dir ...                                                   keeps the screenshots of 019a in dir
 import { mkdirSync } from 'node:fs'
-import { linkTargets, linkTitles, coursesOfPage, lessonOf } from '../website/site-logic/book-reading/pageFrame.mjs'
-import { updatePageDates } from '../website/site-logic/book-reading/pageDates.mjs'
+import { linkTargets, linkTitles, coursesOfPage, lessonOf } from '../build/website/site-logic/book-reading/pageFrame.mjs'
+import { updatePageDates } from '../build/website/site-logic/book-reading/pageDates.mjs'
 import { req } from './lib/website-modules.mjs'
 
 const problems = []

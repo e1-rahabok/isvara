@@ -47,40 +47,40 @@ jobs:
         with:
           node-version: '22'
           cache: npm
-          cache-dependency-path: isvara/website/package-lock.json
+          cache-dependency-path: isvara/build/website/package-lock.json
 
       - uses: actions/setup-python@v5
         with:
           python-version: '3.13'
 
       - name: Install dependencies
-        working-directory: isvara/website
+        working-directory: isvara/build/website
         run: |
           npm ci --no-audit --no-fund
           python -m pip install --upgrade pip
           pip install pyyaml==6.0.4 pypandoc-binary==1.17 python-docx==1.2.0
 
       - name: Take the export of agent-e2's newest commit
-        working-directory: isvara/website
-        run: node scripts/take-export.mjs --from ../../agent-e2 --schema ../../private-cloud-workspace/contract-checks/knowledge_export_schema.json
+        working-directory: isvara/build/website
+        run: node scripts/take-export.mjs --from ../../../agent-e2 --schema ../../../private-cloud-workspace/contract-checks/knowledge_export_schema.json
 
       - name: Draw the diagrams of the notes (R-CONTENT-025)
-        working-directory: isvara/website
+        working-directory: isvara/build/website
         run: npm run diagrams:notes
 
       - name: Re-index the pages
-        working-directory: isvara/website
+        working-directory: isvara/build/website
         run: npm run reindex
 
       - name: Date the pages whose text changed (R-CONTENT-008)
-        working-directory: isvara/website
+        working-directory: isvara/build/website
         run: |
           corrections=""
           if [ -f book/corrections.json ]; then corrections=$(node -e "console.log(JSON.parse(require('fs').readFileSync('book/corrections.json','utf8')).join(','))"); fi
           node scripts/update-page-dates.mjs ${corrections:+--correction="$corrections"}
 
       - name: Check the snapshot and every link
-        working-directory: isvara/website
+        working-directory: isvara/build/website
         run: |
           npm run check:export
           npm run check-links
@@ -91,16 +91,16 @@ jobs:
         env:
           BLOB_READ_WRITE_TOKEN: ${{ secrets.BLOB_READ_WRITE_TOKEN }}
         run: |
-          if git -C isvara diff --quiet -- website/book/books; then
+          if git -C isvara diff --quiet -- build/website/book/books; then
             echo "No Book page changed: no figures to upload."
             exit 0
           fi
-          (cd agent-e2 && python project/tools/book_refresh.py && python project/tools/book_conversion.py --figures "$GITHUB_WORKSPACE/isvara/website/public/book-media")
-          (cd isvara/website && node scripts/upload-media-to-blob.mjs)
+          (cd agent-e2 && python project/tools/book_refresh.py && python project/tools/book_conversion.py --figures "$GITHUB_WORKSPACE/isvara/build/website/public/book-media")
+          (cd isvara/build/website && node scripts/upload-media-to-blob.mjs)
 
       - name: Report what changed
         id: report
-        working-directory: isvara/website
+        working-directory: isvara/build/website
         run: |
           set +e
           node scripts/refresh-report.mjs --before-ref origin/main --pages "$RUNNER_TEMP/pages.json" > "$RUNNER_TEMP/report.txt"
@@ -111,7 +111,7 @@ jobs:
       # correction, and the list is emptied once used. The site's own changes come from site-logic/weekly-changes/site-changes.json,
       # written by hand and emptied once used. A week with no change, or a week that already has an entry, gets no entry and no post.
       - name: Draft the What's New entry
-        working-directory: isvara/website
+        working-directory: isvara/build/website
         run: |
           [ -f "$RUNNER_TEMP/pages.json" ] || echo '{}' > "$RUNNER_TEMP/pages.json"
           node scripts/draft-weekly-entry.mjs --changes "$RUNNER_TEMP/pages.json" --site site-logic/weekly-changes/site-changes.json --post "$RUNNER_TEMP/post.md"
@@ -121,7 +121,7 @@ jobs:
       # (Part PDFs, spreadsheets, Diagrams/, Reports/) changed since site-logic/common/downloads-version.json.
       - name: Refresh the downloads archives (only when the sources changed)
         id: packs
-        working-directory: isvara/website
+        working-directory: isvara/build/website
         env:
           BLOB_READ_WRITE_TOKEN: ${{ secrets.BLOB_READ_WRITE_TOKEN }}
         run: node scripts/build-pack.mjs --if-changed
@@ -133,7 +133,7 @@ jobs:
         run: |
           git config user.name "Agent Isvara"
           git config user.email "agent.isvara@gmail.com"
-          git add website/book website/site-logic/weekly-changes website/site-logic/common/downloads-version.json website/site-logic/common/pack-meta.json
+          git add build/website/book build/website/site-logic/weekly-changes build/website/site-logic/common/downloads-version.json build/website/site-logic/common/pack-meta.json
           if git diff --cached --quiet; then
             echo "Nothing changed: no pull request."
             exit 0

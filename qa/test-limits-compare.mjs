@@ -5,7 +5,7 @@ import { readFileSync } from 'node:fs'
 import { mkdirSync, mkdtempSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { compareLimits, formatDifference, limitRows, noteTexts } from '../website/scripts/lib/limits-compare.mjs'
+import { compareLimits, formatDifference, limitRows, noteTexts } from '../build/website/scripts/lib/limits-compare.mjs'
 
 const catalog = { 'thresholds-x': { rules: [{ id: 'cpu-ready-red', metric: 'CPU Ready (%)', value: 5, unit: '%' }, { id: 'kavg', metric: 'ESXi Disk Kernel Latency (KAVG)', value: 0.5, unit: 'ms' }, { id: 'count', metric: 'Queue', value: 20, unit: 'number' }] } }
 const rows = limitRows(catalog)

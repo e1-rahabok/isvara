@@ -1,0 +1,241 @@
+// Draws the low-fidelity wireframes of design/visitor-experience.md from one list of parts per page,
+// and writes the same parts as text under each image (R-SITE-002, design choice "The wireframes are
+// drawn from one list of parts"). Edit PAGES below, never an SVG or a generated text block.
+//
+//   node build/website/scripts/draw-wireframes.mjs          redraw design/wireframes/*.svg and the text blocks
+//   node build/website/scripts/draw-wireframes.mjs --check  exit 1 if an image or a text block is out of date (CI)
+//
+// A desktop page is a 1,440 by 900 pixel screen with a 12-column grid inside a 1,200 pixel content
+// width; a phone page is a 390 pixel wide screen with a 4-column grid. Each part names its columns
+// (c = first column, w = columns wide) and its top and height in screen pixels, so the drawing shows
+// what lines up with what. Grey boxes only: the look is the Signal design's, set elsewhere.
+import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
+import { join, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
+const DOC = join(ROOT, 'design', 'visitor-experience.md');
+const OUT = join(ROOT, 'design', 'wireframes');
+
+const DESKTOP = { w: 1440, cols: 12, content: 1200, gap: 24, scale: 2 / 3 };
+const PHONE = { w: 390, cols: 4, content: 358, gap: 12, scale: 0.8 };
+
+// Kinds: part (a block of content), input (a field or button the visitor uses), when (shown only in
+// the case its title names), header (the site header).
+const HEADER = { c: 1, w: 12, y: 0, h: 64, kind: 'header', t: 'Header', l: ['isvara · Read · Ask · Applications · Practice · Tools · How it\'s built · Download · About us · Search ⌘K · theme'] };
+const PHONE_HEADER = { c: 1, w: 4, y: 0, h: 56, kind: 'header', t: 'Header', l: ['isvara · Search · Menu'] };
+
+const PAGES = [
+  {
+    id: 'home-first-visit', title: 'Home, first visit', address: '/', screen: DESKTOP, h: 900,
+    parts: [
+      HEADER,
+      { c: 1, w: 12, y: 84, h: 80, kind: 'input', t: 'Search and Ask, under the title and one sentence on the Book\'s approach (most teams learn of a problem from a user complaint or an alert; the Book moves operations to a service level agreement measured on each virtual machine)', l: ['Search box: the Book, figures, metrics, misreadings  ·  Ask box: "Ask Agent E2 about your environment"  [Ask]'] },
+      { c: 1, w: 8, y: 180, h: 400, t: 'The Book', l: ['In order: Executive Summary · Part 1 · Part 2 · Part 3 · Part 4', 'The SP5 framework, in order', 'From an object: Guest OS · VM · ESXi · Cluster · Datastore', 'From a technology: CPU · Memory · Storage · Network', 'From an operation: Performance · Capacity · Availability · Configuration'] },
+      { c: 9, w: 4, y: 180, h: 192, kind: 'input', t: 'Quote of the week', l: ['One of the author\'s lines, a mistake struck above it', 'Click: the detail', 'CIO brief: the eleven corrections on one page →'] },
+      { c: 9, w: 4, y: 388, h: 192, kind: 'input', t: 'Quiz of the week', l: ['Five questions for the week', 'A score to share'] },
+      { c: 1, w: 6, y: 596, h: 120, t: 'Two applications', l: ['PCM (Private Cloud Manager): the KPIs of a lab, explained by Agent E2', 'Your own vCenter: a rebuilt vCenter, sample data', 'Each: Runs in your private cloud · Try the hosted copy · How to get it', 'Your own vCenter shows once its hosted copy is live'] },
+      { c: 7, w: 6, y: 596, h: 120, t: 'Parts of the product', l: ['Agent E2 holds the knowledge from the Book', 'isvara.io · PCM · VCF vCommunity Adapter read it. The whole concept →'] },
+      { c: 1, w: 4, y: 732, h: 120, kind: 'when', t: 'What isvara.io is (first visit only)', l: ['One line on what isvara.io is, then:', 'Search · Ask · Read'] },
+      { c: 5, w: 4, y: 732, h: 120, t: 'Download', l: ['The book and its files'] },
+      { c: 9, w: 4, y: 732, h: 120, t: 'How it\'s built', l: ['Tutorial on spec-driven development', 'with an AI agent'] },
+    ],
+  },
+  {
+    id: 'home-return', title: 'Home, return visit', address: '/', screen: DESKTOP, h: 900,
+    parts: [
+      HEADER,
+      { c: 1, w: 12, y: 84, h: 80, kind: 'input', t: 'Search and Ask', l: ['Search box  ·  Ask box, with "Continue your last thread" when one is kept'] },
+      { c: 1, w: 8, y: 180, h: 112, kind: 'when', t: 'Continue reading (return visit only)', l: ['The last page of the Book read, at its section'] },
+      { c: 1, w: 8, y: 308, h: 272, t: 'The Book', l: ['In order · The SP5 framework · From an object · a technology · an operation'] },
+      { c: 9, w: 4, y: 180, h: 192, kind: 'input', t: 'Quote of the week', l: ['One of the author\'s lines, a mistake struck above it', 'Click: the detail', 'CIO brief: the eleven corrections on one page →'] },
+      { c: 9, w: 4, y: 388, h: 192, kind: 'input', t: 'Quiz of the week', l: ['Five questions for the week', 'Your last score'] },
+      { c: 1, w: 6, y: 596, h: 120, t: 'Two applications', l: ['PCM · Your own vCenter (once its hosted copy is live) · Runs in your private cloud'] },
+      { c: 7, w: 6, y: 596, h: 120, t: 'Parts of the product', l: ['Agent E2 holds the knowledge; the other parts read it. The whole concept →'] },
+      { c: 1, w: 4, y: 732, h: 120, kind: 'when', t: 'Since your last visit (return visit only)', l: ['The three newest changes, a correction marked', 'Opens What\'s New →'] },
+      { c: 5, w: 4, y: 732, h: 120, t: 'Download', l: ['The book and its files'] },
+      { c: 9, w: 4, y: 732, h: 120, t: 'How it\'s built', l: ['The tutorial'] },
+    ],
+  },
+  {
+    id: 'learn', title: 'The Book: the framework and three starts', address: '/learn', screen: DESKTOP, h: 700,
+    parts: [
+      HEADER,
+      { c: 1, w: 12, y: 96, h: 60, t: 'Title and trail', l: ['The Book · in its order, the SP5 framework, or from three starts that branch into each other'] },
+      { c: 1, w: 3, y: 180, h: 300, t: 'The SP5 framework, in order', l: ['Executive Summary', 'Strategy, SLA, SP5 framework', 'Value management', 'Proactive operations, roles', 'SDDC vs IaaS, Epilogue'] },
+      { c: 4, w: 3, y: 180, h: 300, t: 'Start from an object', l: ['Guest OS', 'VM', 'ESXi', 'Cluster', 'Datastore'] },
+      { c: 7, w: 3, y: 180, h: 300, t: 'Start from a technology', l: ['CPU', 'Memory', 'Storage', 'Network'] },
+      { c: 10, w: 3, y: 180, h: 300, t: 'Start from an operation', l: ['Performance', 'Capacity', 'Availability', 'Configuration'] },
+      { c: 1, w: 12, y: 504, h: 60, t: 'Read first, and the tools', l: ['The World of Metrics · VM, it is not what you think  ·  Dashboards · Reports · Logs · esxtop'] },
+      { c: 1, w: 12, y: 588, h: 76, t: 'One book', l: ['Every route opens the same pages; each page links to the pages it names', 'In the Book\'s own order: Executive Summary, Parts 1 to 4, then the technical notes'] },
+    ],
+  },
+  {
+    id: 'topic', title: 'A course: CPU', address: '/learn/cpu', screen: DESKTOP, h: 760,
+    parts: [
+      HEADER,
+      { c: 1, w: 9, y: 96, h: 60, t: 'Trail and title', l: ['The Book / Technology / CPU: a course in six lessons'] },
+      { c: 10, w: 3, y: 96, h: 60, kind: 'input', t: 'Ask about CPU', l: ['Opens Ask about the topic'] },
+      { c: 1, w: 12, y: 172, h: 56, kind: 'input', t: 'Branch to', l: ['An object: Guest OS · VM · ESXi · Cluster · Datastore   An operation: Performance · Capacity …'] },
+      { c: 1, w: 12, y: 244, h: 76, t: '1 How CPU works in a virtual world', l: ['You will be able to: tell the Guest OS CPU from the VM and the host', 'Read first: The World of Metrics  ·  Part 3, CPU: Architecture  ·  Technical note: NUMA →'] },
+      { c: 1, w: 12, y: 330, h: 76, t: '2 How CPU is measured, at each layer', l: ['You will be able to: read contention, wait and consumption counters', 'Part 3, CPU: VM, ESXi  ·  MS Windows: CPU  ·  esxtop →'] },
+      { c: 1, w: 12, y: 416, h: 76, t: '3 How CPU performance is managed', l: ['You will be able to: set and score a CPU promise per class of service', 'Part 1, Performance Management  ·  Part 3, Consumer Objects, Provider Objects →'] },
+      { c: 1, w: 12, y: 502, h: 76, t: '4 How CPU capacity is managed', l: ['You will be able to: rightsize a VM and size a cluster', 'Part 1, Capacity Management  ·  Part 3, Capacity  ·  Technical notes: VM CPU sizing, NUMA →'] },
+      { c: 1, w: 12, y: 588, h: 76, t: '5 When CPU goes wrong', l: ['Part 3: Performance Troubleshooting, Imbalance →', 'No walk-through from symptom to cause yet. Know this area? Write to us →'] },
+      { c: 1, w: 12, y: 674, h: 56, t: 'Check yourself', l: ['The Book\'s quizzes · a practice round on CPU'] },
+    ],
+  },
+  {
+    id: 'leaders', title: 'CIO brief', address: '/leaders', screen: DESKTOP, h: 900,
+    parts: [
+      HEADER,
+      { c: 1, w: 12, y: 84, h: 80, t: 'The answer', l: ['From reactive to proactive, from alert-driven to insight-driven', 'The author\'s SP5 corrections, on one page'] },
+      { c: 1, w: 8, y: 180, h: 560, t: 'The corrections, one row each', l: ['The mistake, struck through (a method shows none)', 'The author\'s line, word for word', 'Read it in the Book →', '… eleven rows, the SLA first'] },
+      { c: 9, w: 4, y: 180, h: 200, kind: 'input', t: 'To take away', l: ['Print this page', 'Send to my team: copy the link', 'Write to us'] },
+      { c: 9, w: 4, y: 396, h: 344, t: 'Who stands behind it', l: ['Operationalize Your World: a framework,', 'workshops and a curriculum for VCF', 'The author\'s books', 'Not an official Broadcom publication'] },
+      { c: 1, w: 12, y: 756, h: 96, t: 'Next', l: ['This week\'s quote · The SP5 framework, in order · Ask Agent E2'] },
+    ],
+  },
+  {
+    id: 'article', title: 'A page of the Book', address: '/read/part-3/cpu#architecture', screen: DESKTOP, h: 900,
+    parts: [
+      HEADER,
+      { c: 1, w: 12, y: 88, h: 56, t: 'Trail and chips', l: ['The Book / Part 3 Counters / CPU   in these courses: CPU · Performance · VM'] },
+      { c: 1, w: 8, y: 160, h: 90, t: 'Title', l: ['CPU · 25 min read', 'Last changed 21 Nov 2026 · Corrected on 14 Nov 2026'] },
+      { c: 1, w: 8, y: 266, h: 430, t: 'The page', l: ['The Book\'s text, with a link wherever it names another page', 'Its tables and figures, as in Word; a figure opens full size', 'Where it names another chapter, a link'] },
+      { c: 9, w: 4, y: 160, h: 390, t: 'Right column', l: ['On this page (scroll-spy)', 'From a course: this lesson, Next lesson', 'Technical note: the NUMA guide →', 'Previous: The World of Metrics', 'Next: Memory'] },
+      { c: 9, w: 4, y: 566, h: 130, kind: 'input', t: 'Actions', l: ['Ask about this', 'Download the book', 'Report a mistake'] },
+      { c: 1, w: 12, y: 720, h: 110, t: 'Footer of the page', l: ['With thanks to: the senders of accepted corrections', 'Part 3 Counters, from the Word book · Download'] },
+    ],
+  },
+  {
+    id: 'ask', title: 'Ask', address: '/ask', screen: DESKTOP, h: 900,
+    parts: [
+      HEADER,
+      { c: 1, w: 9, y: 96, h: 60, t: 'Title', l: ['Ask Agent E2 · Day 2 operations of VCF and vSphere'] },
+      { c: 10, w: 3, y: 96, h: 60, kind: 'input', t: 'New thread', l: [''] },
+      { c: 1, w: 12, y: 172, h: 44, kind: 'when', t: 'About: CPU Ready (opened from a page of the Book)', l: [''] },
+      { c: 1, w: 12, y: 232, h: 360, t: 'The thread', l: ['You: Why is this VM slow? [screenshot.png]', 'Agent E2: Reading the knowledge base · 1 min 20 s', 'Agent E2: the answer', 'Sources: [CPU Ready] [Co-stop] · thumbs up, thumbs down', 'Agent E2 asks: can you add the 7-day chart?'] },
+      { c: 1, w: 12, y: 608, h: 70, kind: 'when', t: 'First visit: four sample questions, answered at once', l: [''] },
+      { c: 1, w: 10, y: 694, h: 70, kind: 'input', t: 'Question box', l: ['Ask a question…'] },
+      { c: 11, w: 2, y: 694, h: 70, kind: 'input', t: 'Send', l: [''] },
+      { c: 1, w: 12, y: 780, h: 80, kind: 'input', t: 'Files and the privacy box', l: ['+ Screenshot (up to 5 × 5 MB) · + CSV (up to 3 × 2 MB)', 'I removed IP addresses and host names (Send stays off until ticked)'] },
+    ],
+  },
+  {
+    id: 'practice', title: 'Practice', address: '/practice', screen: DESKTOP, h: 720,
+    parts: [
+      HEADER,
+      { c: 1, w: 12, y: 96, h: 60, t: 'Title', l: ['Practice · quizzes and a game on private cloud operations'] },
+      { c: 1, w: 4, y: 180, h: 200, kind: 'input', t: 'Quiz', l: ['A path or a crossing; 10 questions', 'Start a round'] },
+      { c: 5, w: 4, y: 180, h: 200, kind: 'input', t: 'Mastery map', l: ['Paths × lenses, filled as you prove each part', 'Open'] },
+      { c: 9, w: 4, y: 180, h: 200, kind: 'input', t: 'Today\'s question', l: ['One question for everyone', 'Answer'] },
+      { c: 1, w: 6, y: 404, h: 200, kind: 'input', t: 'Quiz of the week', l: ['Five questions for the week', 'Play'] },
+      { c: 7, w: 6, y: 404, h: 200, kind: 'input', t: '2am game', l: ['Three incidents', 'Play'] },
+    ],
+  },
+  {
+    id: 'tool', title: 'A tool page', address: '/tools/capacity-planner', screen: DESKTOP, h: 760,
+    parts: [
+      HEADER,
+      { c: 1, w: 12, y: 96, h: 60, t: 'Trail and title', l: ['Tools / Capacity planner'] },
+      { c: 1, w: 5, y: 180, h: 480, kind: 'input', t: 'Inputs', l: ['Hosts, cores, memory', 'Class of service', 'The values are kept in the address'] },
+      { c: 6, w: 7, y: 180, h: 320, t: 'Result', l: ['VMs per cluster, headroom, the verdict'] },
+      { c: 6, w: 7, y: 516, h: 144, t: 'Where each number comes from', l: ['The page and catalog row behind each number', 'Ask about this result · Copy link · PDF'] },
+    ],
+  },
+  {
+    id: 'phone-home', title: 'Home on a phone', address: '/', screen: PHONE, h: 844,
+    parts: [
+      PHONE_HEADER,
+      { c: 1, w: 4, y: 76, h: 120, kind: 'input', t: 'Ask box', l: ['A typed question or a photo'] },
+      { c: 1, w: 4, y: 212, h: 56, kind: 'input', t: 'Search', l: [''] },
+      { c: 1, w: 4, y: 284, h: 120, t: 'This week', l: ['The three newest titles'] },
+      { c: 1, w: 4, y: 420, h: 150, kind: 'input', t: "Today's question", l: ['One question, one screen'] },
+      { c: 1, w: 4, y: 586, h: 130, t: 'The invitation', l: ['Tools, Practice and the health check', 'are built for a desktop screen', 'Copy link · Share'] },
+    ],
+  },
+  {
+    id: 'phone-invitation', title: 'A desktop page opened on a phone', address: '/tools/capacity-planner', screen: PHONE, h: 844,
+    parts: [
+      PHONE_HEADER,
+      { c: 1, w: 4, y: 76, h: 110, t: 'What the page does', l: ['The capacity planner is built', 'for a desktop screen. It sizes', 'a cluster and cites each number.'] },
+      { c: 1, w: 4, y: 202, h: 220, t: 'Screenshot of the tool', l: [''] },
+      { c: 1, w: 2, y: 438, h: 56, kind: 'input', t: 'Copy link', l: [''] },
+      { c: 3, w: 2, y: 438, h: 56, kind: 'input', t: 'Share', l: [''] },
+      { c: 1, w: 4, y: 510, h: 120, t: 'On this phone', l: ['Read the Book · Ask', 'Today\'s question'] },
+    ],
+  },
+];
+
+const STYLE = {
+  part: { fill: '#f3f3f3', stroke: '#8a8a8a', dash: '' },
+  input: { fill: '#dcdcdc', stroke: '#5c5c5c', dash: '' },
+  when: { fill: '#ffffff', stroke: '#5c5c5c', dash: '6 4' },
+  header: { fill: '#e6e6e6', stroke: '#8a8a8a', dash: '' },
+};
+const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
+function svg(page) {
+  const S = page.screen, k = S.scale;
+  const margin = (S.w - S.content) / 2, col = (S.content - S.gap * (S.cols - 1)) / S.cols;
+  const W = Math.max(Math.round(S.w * k) + 40, 560), H = Math.round(page.h * k) + 96;
+  const o = [];
+  o.push(`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">`);
+  o.push(`<rect width="${W}" height="${H}" fill="#ffffff"/>`);
+  o.push(`<text x="20" y="26" font-size="15" font-weight="bold" fill="#222">${esc(page.title)}</text>`);
+  o.push(`<text x="20" y="44" font-size="11.5" fill="#555">${esc(page.address)} · ${S === DESKTOP ? 'desktop, 1,440 px wide' : 'phone, 390 px wide'}</text>`);
+  o.push(`<text x="${W - 20}" y="26" font-size="11" fill="#555" text-anchor="end">Dashed: shown only in the case it names</text>`);
+  o.push(`<text x="${W - 20}" y="44" font-size="11" fill="#555" text-anchor="end">Darker: something the visitor uses</text>`);
+  const ox = 20, oy = 60;
+  o.push(`<rect x="${ox}" y="${oy}" width="${S.w * k}" height="${page.h * k}" rx="8" fill="#fafafa" stroke="#333" stroke-width="1.5"/>`);
+  for (const p of page.parts) {
+    const st = STYLE[p.kind || 'part'];
+    const full = p.kind === 'header';
+    const x = full ? 0 : margin + (p.c - 1) * (col + S.gap);
+    const w = full ? S.w : p.w * col + (p.w - 1) * S.gap;
+    const X = ox + x * k, Y = oy + p.y * k, Wd = w * k, Hd = p.h * k;
+    o.push(`<rect x="${X.toFixed(1)}" y="${Y.toFixed(1)}" width="${Wd.toFixed(1)}" height="${Hd.toFixed(1)}" rx="5" fill="${st.fill}" stroke="${st.stroke}" stroke-width="1.2"${st.dash ? ` stroke-dasharray="${st.dash}"` : ''}/>`);
+    o.push(`<text x="${(X + 8).toFixed(1)}" y="${(Y + 17).toFixed(1)}" font-size="12" font-weight="bold" fill="#222">${esc(p.t)}</text>`);
+    p.l.filter(Boolean).forEach((line, i) => {
+      if (17 + 15 * (i + 1) < Hd) o.push(`<text x="${(X + 8).toFixed(1)}" y="${(Y + 17 + 15 * (i + 1)).toFixed(1)}" font-size="10.5" fill="#333">${esc(line)}</text>`);
+    });
+  }
+  o.push(`<text x="20" y="${H - 14}" font-size="10.5" fill="#777">Drawn by build/website/scripts/draw-wireframes.mjs; the same parts are listed as text under the image.</text>`);
+  o.push('</svg>');
+  return o.join('\n') + '\n';
+}
+
+function textBlock(page) {
+  const S = page.screen;
+  const lines = [`<!-- wireframe ${page.id}: generated by build/website/scripts/draw-wireframes.mjs, do not edit -->`,
+    `![${page.title}, ${S === DESKTOP ? 'desktop' : 'phone'}](wireframes/${page.id}.svg)`, '',
+    '<details><summary>The parts, top to bottom</summary>', ''];
+  const order = [...page.parts].sort((a, b) => a.y - b.y || a.c - b.c);
+  order.forEach((p, i) => {
+    const where = p.kind === 'header' ? 'full width' : `columns ${p.c} to ${p.c + p.w - 1} of ${S.cols}`;
+    const what = p.l.filter(Boolean).join('; ');
+    lines.push(`${i + 1}. **${p.t}** (${where}${p.kind === 'input' ? ', to use' : ''}${p.kind === 'when' ? ', only in that case' : ''})${what ? `: ${what}` : ''}`);
+  });
+  lines.push('', '</details>', `<!-- end wireframe ${page.id} -->`);
+  return lines.join('\n');
+}
+
+const check = process.argv.includes('--check');
+let doc = readFileSync(DOC, 'utf8'), stale = [];
+if (!existsSync(OUT)) mkdirSync(OUT, { recursive: true });
+for (const page of PAGES) {
+  const file = join(OUT, `${page.id}.svg`), body = svg(page);
+  if (!existsSync(file) || readFileSync(file, 'utf8') !== body) { stale.push(`design/wireframes/${page.id}.svg`); if (!check) writeFileSync(file, body); }
+  const re = new RegExp(`<!-- wireframe ${page.id}:[\\s\\S]*?<!-- end wireframe ${page.id} -->`);
+  if (!re.test(doc)) { console.error(`design/visitor-experience.md has no block for wireframe ${page.id}`); process.exit(1); }
+  const next = doc.replace(re, textBlock(page));
+  if (next !== doc) { stale.push(`text of ${page.id}`); doc = next; }
+}
+if (check) {
+  if (stale.length) { console.error(`Out of date, run node build/website/scripts/draw-wireframes.mjs: ${stale.join(', ')}`); process.exit(1); }
+  console.log(`${PAGES.length} wireframes and their text are up to date`);
+} else {
+  writeFileSync(DOC, doc);
+  console.log(`${PAGES.length} wireframes drawn; ${stale.length} changed`);
+}

@@ -302,7 +302,7 @@ This file is the one place that holds the quotes. Nothing scans the books for ne
 4. Run `npm run check:quotes`. It fails when a quote is not found exactly once in the books, when the search text is not part of the quote, when a field is missing (a week with no Topic line included), when a Topic file is missing or its Topic does not follow from its path, or when the weeks are out of order.
 5. A new quote that belongs earlier in the order takes its place, and every later week moves down by one. The last week then moves to the spare quotes.
 
-The check reads `website/book/books`, which holds the updated books of 2026-11-29 since the conversion of M4 step 1 (isvara#82). On 2026-12-01 all 20 quotes are found once there. The check is not yet among the checks GitHub runs on every change; it joins them in M6, with the page of detail for each week (T-SITE-013b).
+The check reads `build/website/book/books`, which holds the updated books of 2026-11-29 since the conversion of M4 step 1 (isvara#82). On 2026-12-01 all 20 quotes are found once there. The check is not yet among the checks GitHub runs on every change; it joins them in M6, with the page of detail for each week (T-SITE-013b).
 
 ## Spare quotes
 

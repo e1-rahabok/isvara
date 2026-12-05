@@ -1,6 +1,6 @@
 // Every drawing under requirements/, architecture/ and design/ shows as an image on GitHub (R-REPO-012 in requirements/specification-drawings.md).
 //
-//   node ../qa/check-drawings.mjs   exit 1 when an SVG is not a standalone image a browser shows from a file
+//   node ../../qa/check-drawings.mjs   exit 1 when an SVG is not a standalone image a browser shows from a file
 //
 // GitHub serves an SVG as an image, and a browser shows an image only when it is well-formed XML:
 // one broken tag, a repeated attribute or a bare & and the whole image fails ("Invalid image source").
@@ -11,7 +11,7 @@ import { join } from 'node:path';
 // Built in pieces so the link scan of check-links does not read it as a link of the site.
 const PLANTED = ['', 'read', 'part-1', 'x'].join('/') + '#y'
 
-const ROOTS = ['../requirements', '../architecture', '../design'];
+const ROOTS = ['../../requirements', '../../architecture', '../../design'];
 const files = [];
 function walk(dir) {
   for (const name of readdirSync(dir)) {
@@ -75,7 +75,7 @@ export function diagramProblems(svg) { return problems(svg, { siteLinks: true })
 
 if (import.meta.url === `file://${process.argv[1]}`) {
   let bad = 0;
-  const { DIAGRAMS, drawDiagram } = await import('../website/site-logic/infographics/diagrams.mjs');
+  const { DIAGRAMS, drawDiagram } = await import('../build/website/site-logic/infographics/diagrams.mjs');
   const plant = (name, svg, want) => {
     const got = diagramProblems(svg).join(' | ');
     if (!got.includes(want)) { bad++; console.error(`fixture "${name}": wanted a problem with "${want}", got "${got}"`); }
@@ -86,7 +86,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   plant('an external font', fx.replace('<defs>', '<defs><style>@font-face{font-family:x;src:url(https://fonts.gstatic.com/x.woff2)}</style>'), 'outside the drawing');
   plant('a script', fx.replace('</svg>', '<script>1</script></svg>'), '<script>');
   plant('a link to another host', fx.replace('href="/read', 'href="https://example.com/read'), 'another host');
-  const { drawCadence } = await import('../website/site-logic/infographics/cadenceMap.mjs');
+  const { drawCadence } = await import('../build/website/site-logic/infographics/cadenceMap.mjs');
   // A diagram whose original is a page in HTML is ported as HTML (R-DIAGRAM-005): no script, bitmap, frame or outside file in it.
   const htmlProblems = (html) => [/<script\b/i.test(html) && 'holds a <script>', /<(img|image|iframe|foreignObject)\b/i.test(html) && 'holds an <img>, <image>, <iframe> or <foreignObject>', /data:image|@font-face|fonts\.g/i.test(html) && 'loads a bitmap or a font from outside the drawing'].filter(Boolean);
   const cad = drawCadence(Object.fromEntries(DIAGRAMS.find((x) => x.html).nodes.map((n) => [n.name, PLANTED])));

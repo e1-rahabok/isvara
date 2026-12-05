@@ -3,10 +3,10 @@
 //   T-PRACTICE-008d  topic `any`: the whole pool, and over 52 weeks at least three topics
 //   T-PRACTICE-008e  a topic of fewer than five questions draws from the whole pool and equals `any`; a topic of exactly five gives those five
 //   T-PRACTICE-008f  the topic rule of the schedule: fixtures fail, the real schedule passes (also in npm run check:quotes)
-// Run: node ../qa/test-week-quiz.mjs
-import { buildPool } from '../website/site-logic/practice/quizPool.mjs'
-import { publishable } from '../website/site-logic/practice/quizData.mjs'
-import { quotePageExists, weekAt, isoWeekOfInstant, mulberry32, parseWeekId, seedOfWeek, topicOfFile, topicProblems, weekQuestions } from '../website/site-logic/practice/weekQuiz.mjs'
+// Run: node ../../qa/test-week-quiz.mjs
+import { buildPool } from '../build/website/site-logic/practice/quizPool.mjs'
+import { publishable } from '../build/website/site-logic/practice/quizData.mjs'
+import { quotePageExists, weekAt, isoWeekOfInstant, mulberry32, parseWeekId, seedOfWeek, topicOfFile, topicProblems, weekQuestions } from '../build/website/site-logic/practice/weekQuiz.mjs'
 import { readFileSync } from 'node:fs'
 
 const problems = []

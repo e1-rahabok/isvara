@@ -1,6 +1,6 @@
 // The lens function and the topic names (T-PRACTICE-004b, T-PRACTICE-002a names): npm run test:topics
 import assert from 'node:assert/strict'
-import { lensOf, topicOf, topicName, topicNamed, lensPhrase } from '../website/site-logic/practice/topics.mjs'
+import { lensOf, topicOf, topicName, topicNamed, lensPhrase } from '../build/website/site-logic/practice/topics.mjs'
 
 // one fixture id for each row of the table of R-PRACTICE-004
 const rows = [

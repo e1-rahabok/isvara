@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs'
 
 export const id = 'learn-topic'
 
-const map = JSON.parse(readFileSync(new URL('../../website/book/book-map.json', import.meta.url), 'utf8'))
+const map = JSON.parse(readFileSync(new URL('../../build/website/book/book-map.json', import.meta.url), 'utf8'))
 const cpu = map.courses.find((c) => c.id === 'cpu')
 const pathOf = (lesson) => `/read/${lesson.sections[0].book}/${lesson.sections[0].page}`
 

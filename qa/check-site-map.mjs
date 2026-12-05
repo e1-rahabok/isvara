@@ -1,10 +1,10 @@
 // Fails when requirements/site-map.md and the pages on disk disagree (R-SITE-015, T-SITE-015a, T-SITE-015b),
 // and when a page on disk has no page spec in requirements/pages (R-SITE-023, T-SITE-023a, T-SITE-023b).
 //
-//   node ../qa/check-site-map.mjs             the map against website/app, and against the requirement files
-//   node ../qa/check-site-map.mjs --selftest  the same check on changed copies: each change must make it fail
+//   node ../../qa/check-site-map.mjs             the map against build/website/app, and against the requirement files
+//   node ../../qa/check-site-map.mjs --selftest  the same check on changed copies: each change must make it fail
 //
-// A page is a `page.tsx` under website/app. Its address drops the route groups (a folder name
+// A page is a `page.tsx` under build/website/app. Its address drops the route groups (a folder name
 // in round brackets) and turns a segment in square brackets into `*`. The map's rows are the table
 // rows that start with an address in backticks; an address segment in pointy brackets is also `*`.
 import { readFileSync, existsSync } from 'node:fs';
@@ -23,8 +23,8 @@ const normalise = (address) => {
 
 export function routesOnDisk(files) {
   return files
-    .filter((f) => /^website\/app\/.*page\.tsx$/.test(f))
-    .map((f) => f.replace(/^website\/app\//, '').replace(/page\.tsx$/, ''))
+    .filter((f) => /^build\/website\/app\/.*page\.tsx$/.test(f))
+    .map((f) => f.replace(/^build\/website\/app\//, '').replace(/page\.tsx$/, ''))
     .map((p) => p.split('/').filter((s) => s && !/^\(.*\)$/.test(s)).map((s) => (/^\[.*\]$/.test(s) ? '*' : s)).join('/'))
     .map((p) => '/' + p);
 }

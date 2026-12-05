@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 # T-PERF-003d (R-PERF-003): the production build makes no network request. Runs `npm run build` inside a
 # network namespace with no network (`unshare -n`); it must exit 0. A build that fetches a font fails.
-# Run from website/ after `npm ci`:   npm run test:offline-build
+# Run from build/website/ after `npm ci`:   npm run test:offline-build
 set -euo pipefail
-cd "$(dirname "$0")/../website"
+cd "$(dirname "$0")/../build/website"
 if unshare -rn true 2>/dev/null; then
   unshare -rn sh -c 'ip link set lo up 2>/dev/null; npm run build'
 elif sudo -n true 2>/dev/null; then

@@ -32,7 +32,7 @@ Source: SCOPE-9 (the home page: the three paths, Ask, search, this week's change
 - And the whole box of the quote of the week is one link to the quote's page (R-SITE-012), with the "CIO brief" link above it as a second link
 - And the three paths take the most space on the screen, as the main content
 - And the parts come in the order of the home page's wireframes in [visitor-experience.md](../design/visitor-experience.md)
-- And each wireframe in [visitor-experience.md](../design/visitor-experience.md) is drawn by [website/scripts/draw-wireframes.mjs](../website/scripts/draw-wireframes.mjs) from the same list of parts that is written as text under it
+- And each wireframe in [visitor-experience.md](../design/visitor-experience.md) is drawn by [build/website/scripts/draw-wireframes.mjs](../build/website/scripts/draw-wireframes.mjs) from the same list of parts that is written as text under it
 
 Test scenarios:
 - T-SITE-002a (anywhere, page test): each part of the home wireframes shows, in the wireframe's order, and its links resolve; at 1,440 pixels the three paths are the widest and tallest part.
@@ -48,7 +48,7 @@ Source: SCOPE-9 (a weekly summary of what changed, corrections marked); answer t
 - Given the weekly workflow of [R-CONTENT-017](content.md#r-content-017-only-changed-files-are-rewritten-each-week)
 - When it runs
 - Then it compares the new export with the pinned one and adds a draft entry to `/whats-new` in its pull request: the pages of the Book added, the site's own changes, and every changed page listed as "Updated" with its date, with no person involved
-- And a page is called a "Correction" only on the author's word in the project chat (the page and what was wrong); the architect thread then writes the entry into `website/book/corrections.json` in a pull request. An entry holds the page, the date, one plain sentence for the reader and the reference of the author's message; the file is `[]` until then, and `website/scripts/update-page-dates.mjs` reads its pages as the list of corrections
+- And a page is called a "Correction" only on the author's word in the project chat (the page and what was wrong); the architect thread then writes the entry into `build/website/book/corrections.json` in a pull request. An entry holds the page, the date, one plain sentence for the reader and the reference of the author's message; the file is `[]` until then, and `build/website/scripts/update-page-dates.mjs` reads its pages as the list of corrections
 - And a changed page with an entry shows as "Correction" with its sentence, and its "corrected on" date follows ([R-CONTENT-008](content.md#r-content-008-a-page-says-when-it-changed)); one without an entry shows as "Updated"
 - And the refresh's pull request report names the changed pages that have no entry in `corrections.json`
 - And the pull request holds a short post for LinkedIn, X, Reddit and VMUG channels, for the author to post
@@ -241,7 +241,7 @@ Source: the workspace's brief, section Users (the CIO a first visit must impress
 
 Milestone: M7.
 
-- Given the data file `website/book/leaders.json`, one row for each of the author's eleven SP5 corrections in design-directions.md, in the author's order: `{"n", "line", "strike", "accepted", "method", "section": {"title", "href"} | null}`
+- Given the data file `build/website/book/leaders.json`, one row for each of the author's eleven SP5 corrections in design-directions.md, in the author's order: `{"n", "line", "strike", "accepted", "method", "section": {"title", "href"} | null}`
 - And `line` is the author's line word for word; `strike` is the struck mistake, which Claude drafted, and is null for a method; `accepted` is false until the author says so in the project chat, and the architect thread then sets it to true in a pull request (the author never edits the file)
 - When a visitor opens `/leaders`, from the home page's quote or the footer
 - Then the page opens with the author's answer, from reactive to proactive, from alert-driven to insight-driven
@@ -265,7 +265,7 @@ Source: the author, 2026-11-28 (every spec shows what the user sees: site map, m
 Milestone: M3.6.
 
 - Given [site-map.md](site-map.md), where each page has one row with its address, who it is for, its milestone, its status and its requirements
-- When a pull request adds, moves or removes a page under `website/app/`
+- When a pull request adds, moves or removes a page under `build/website/app/`
 - Then the same pull request changes the page's row, and `npm run check:site-map` fails otherwise
 - And a row marked live or parallel only has a page on disk, a row marked planned has none, and every page on disk has a row
 - And every row names a milestone, a status of the three allowed and at least one requirement that exists in [`requirements/`](.)
@@ -324,7 +324,7 @@ Milestone: M6.
 
 - Given a score, a health check or a kept tool that shows a score, a band or a verdict on numbers the visitor entered or dropped (the operations score, the cluster KPI, the maturity check and the failover capacity, whose verdict says protected or not), on screen
 - When it is shown, downloaded as a workbook, a CSV or a PDF, or returned by the MCP tool `health_check`
-- Then it holds the line "Isvara's reading of the guide. It is no official Broadcom or VMware assessment.", from the one source `website/site-logic/common/notOfficial.ts`
+- Then it holds the line "Isvara's reading of the guide. It is no official Broadcom or VMware assessment.", from the one source `build/website/site-logic/common/notOfficial.ts`
 - And no page, structured data or answer calls the guide Broadcom's
 
 Test scenarios:
@@ -379,7 +379,7 @@ Milestone: M7 (the header and the home page are built there); the Your own vCent
 
 - Given the page `/applications`, the header entry Applications that opens it, and the home page's part Two applications
 - When a visitor opens any of them
-- Then the home page's part shows two cards of equal size, in the order PCM, Your own vCenter; each card holds the application's full name, one sentence of what it does, the words "Runs in your private cloud", and two links: "Try the hosted copy" and "How to get it" (for Your own vCenter, "How to get it" opens the application's folder `fleet-console/` and its README in the isvara repository once that repository is public (R-VCENTER-014), and until then the page's own text of the steps of R-VCENTER-011, with no link)
+- Then the home page's part shows two cards of equal size, in the order PCM, Your own vCenter; each card holds the application's full name, one sentence of what it does, the words "Runs in your private cloud", and two links: "Try the hosted copy" and "How to get it" (for Your own vCenter, "How to get it" opens the application's folder `build/your-own-vcenter/` and its README in the isvara repository once that repository is public (R-VCENTER-014), and until then the page's own text of the steps of R-VCENTER-011, with no link)
 - And the page `/applications` opens with one sentence that says there are two web applications meant to run in the visitor's own private cloud, and holds a drawing in which isvara.io is outside a boundary named "Your private cloud" and the two applications are inside it, each beside what it reads: PCM beside VCF Operations and Agent E2, Your own vCenter beside the vCenters it imitates
 - And under the drawing a table compares the two on the same rows, in this order: What it is (PCM: Private Cloud Manager, a rebuilt VCF Operations screen for performance and capacity with Agent E2's explanations; Your own vCenter: a rebuilt vCenter screen with a Fleet level above it); Who it is for; Where it runs; What it reads (PCM: VCF Operations through the VCF vCommunity Adapter; Your own vCenter: sample data, and RVTools exports dropped in the browser); How to get it (PCM: taken with the workspace as the manual says, SCOPE-3, R-SITE-004; Your own vCenter: fork the isvara repository, build, deploy, take updates, never an installer, R-VCENTER-011); and Try it online (the hosted copy, in a new tab)
 - And the two names are written the same on every page, in the menu, in the footer and in the tools: "PCM" with "Private Cloud Manager" on its first mention of a page, and "Your own vCenter"; no page calls either one a demo, a download, a tool or a calculator, and the word "demo" names only the hosted copy ("Try the hosted copy", "Try the PCM demo" in R-SITE-011)
@@ -418,7 +418,7 @@ Source: the author, 2026-12-04 and 2026-12-05 (interview round 8 in the workspac
 
 Milestone: M4.
 
-- Given every page under `website/app/`, a `page.tsx` file
+- Given every page under `build/website/app/`, a `page.tsx` file
 - When a pull request adds a page, or changes the address of one
 - Then the same pull request adds or changes its file in [requirements/pages](pages) and its row in the coverage table of that folder's README, and `npm run check:site-map` fails otherwise
 - And each page spec holds, in this order, the headings Purpose, Sections, in order, Actions of the visitor and Source of the content, and an `Address:` line equal to its row

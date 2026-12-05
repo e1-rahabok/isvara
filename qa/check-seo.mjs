@@ -1,5 +1,5 @@
 // T-CONTENT-020a (R-CONTENT-020): every built page of the Book meets the search-engine bounds.
-//   node ../qa/check-seo.mjs        the fixtures, then the pages of the last `npm run build` (.next/server/app/read/**)
+//   node ../../qa/check-seo.mjs        the fixtures, then the pages of the last `npm run build` (.next/server/app/read/**)
 // A page needs a title of at least 15 characters, a description of 25 to 160, its own canonical address, structured data,
 // a line in the sitemap and a line in llms.txt. A canonical that two pages share fails.
 import { existsSync, readFileSync } from 'node:fs'

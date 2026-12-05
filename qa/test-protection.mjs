@@ -1,7 +1,7 @@
 // The checks before a question reaches Agent E2: the bot check on every turn and the hidden field (T-PROTECT-002a, 002e), the filter,
 // the hour limit (T-PROTECT-003a) and the day limit with a moved clock (T-PROTECT-003b). A stub Agent E2 records
 // each call that gets past the guard; a refused question must leave it at zero.
-import { guardQuestion, firstStep, makeLimiter, memoryStore, REPLIES } from '../website/site-logic/answering/protection.mjs'
+import { guardQuestion, firstStep, makeLimiter, memoryStore, REPLIES } from '../build/website/site-logic/answering/protection.mjs'
 
 let bad = 0
 const expect = (ok, msg) => { if (!ok) { bad++; console.error('FAIL ' + msg) } }
