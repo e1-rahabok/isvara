@@ -89,7 +89,7 @@ Source: the author, 2026-12-05, in [round 8](https://github.com/e1-rahabok/priva
 - Then the top level holds five folders, in the order of the work: `requirements/`, what the site must do; `architecture/`, how it is put together; `design/`, how it looks and behaves for a visitor; `build/`, the code; `qa/`, the tests and checks that prove the build meets the requirements
 - And each folder holds only what the next one reads or proves: design reads requirements and architecture, build reads all three, qa reads all four
 - And `requirements/` holds the requirement files, the page specifications in `pages/`, the site map, the structure and numbering of the Book, the quote of the week and the review of the tools
-- And `architecture/` holds the description of the MCP server and the architecture text of CLAUDE-ARCHITECTURE.md; the system design that binds all repositories stays in the workspace
+- And `architecture/` holds the description of the MCP server (`MCP.md`); CLAUDE-ARCHITECTURE.md stays at the top level, because CLAUDE-PROJECT.md loads it; the system design that binds all repositories stays in the workspace, and `architecture/` links to it
 - And `design/` holds `DESIGN.md`, the design directions with their drawings, the visitor experience and the wireframes
 - And `build/` holds two projects: `website/`, the Next.js project and the project's Vercel Root Directory, and `your-own-vcenter/`, the standalone application that today is `fleet-console/`
 - And `website/` keeps the files that Next.js looks for at its root (`app/`, `public/`, `middleware.ts`, `next.config.mjs`, `package.json`, `tsconfig.json`), `user-interface/`, `site-logic/`, `book/` and `scripts/`, so a deviation from the five areas inside `build/` is only what the framework fixes
