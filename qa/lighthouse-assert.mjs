@@ -1,6 +1,6 @@
 // The Core Web Vitals assertion of the pull request's Lighthouse run (R-PERF-001, T-PERF-001a, T-PERF-001b, T-PERF-003c).
 //
-//   node ../../qa/lighthouse-assert.mjs <dir>   <dir> holds <page>-<n>.json reports, three runs of each page; the median of each measure is judged
+//   node ../../qa/lighthouse-assert.mjs <dir>   <dir> holds <page>-<n>.json reports, five runs of each page (three in older reports); the median of each measure is judged
 //
 // A report is Lighthouse's JSON output on its mobile profile. LCP and TBT come in milliseconds, CLS is unitless.
 import { readdirSync, readFileSync } from 'node:fs'

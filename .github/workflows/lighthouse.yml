@@ -1,6 +1,6 @@
 name: lighthouse
 
-# R-PERF-001 (T-PERF-001a): three pages of the site built and served by this run inside the Core Web Vitals limits, on Lighthouse's mobile profile, three runs each,
+# R-PERF-001 (T-PERF-001a): three pages of the site built and served by this run inside the Core Web Vitals limits, on Lighthouse's mobile profile, five runs each,
 # the median judged by qa/lighthouse-assert.mjs. The reports are kept as files of the run. The Ask page joins in M5, the home page in M7.
 on:
   pull_request:
@@ -34,7 +34,7 @@ jobs:
           NEXT_PUBLIC_BOTID_OFF: '1'
           NEXT_PUBLIC_BOOK_MEDIA_BASE: ${{ vars.NEXT_PUBLIC_BOOK_MEDIA_BASE || 'https://ttec5gsjlf4hv2hr.public.blob.vercel-storage.com' }}
         run: npm run build
-      - name: Three runs of each page
+      - name: Five runs of each page
         env:
           BOTID_DEVELOPMENT: '1'
           AGENT_E2_URL: http://127.0.0.1:4599
@@ -57,7 +57,7 @@ jobs:
             # One load of the page that is not measured: the first load on a fresh runner pays for cold caches and compiled code that a visitor's second page does not.
             npx --yes lighthouse@12.2.1 "${PREVIEW%/}${path}" --only-categories=performance --output=json --output-path=/dev/null --quiet \
               --chrome-flags="--headless=new --no-sandbox --ignore-certificate-errors"
-            for n in 1 2 3; do
+            for n in 1 2 3 4 5; do
               npx --yes lighthouse@12.2.1 "${PREVIEW%/}${path}" --only-categories=performance --output=json \
                 --output-path="../../lighthouse-reports/${name}-${n}.json" --quiet \
                 --chrome-flags="--headless=new --no-sandbox --ignore-certificate-errors"

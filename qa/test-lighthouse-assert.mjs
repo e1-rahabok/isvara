@@ -17,6 +17,8 @@ expect(font.length === 1 && /fonts\.gstatic\.com/.test(font[0]), `003c: a font f
 // The median decides: one slow run of three does not fail the page, two do.
 expect(assertPage('p', [load('good'), load('good'), load('slow-lcp')]).length === 0, '001a: one slow run of three is outvoted')
 expect(assertPage('p', [load('good'), load('slow-lcp'), load('slow-lcp')]).length === 1, '001a: two slow runs of three fail')
+expect(assertPage('p', [load('good'), load('good'), load('good'), load('slow-lcp'), load('slow-lcp')]).length === 0, '001a: two slow runs of five are outvoted')
+expect(assertPage('p', [load('good'), load('good'), load('slow-lcp'), load('slow-lcp'), load('slow-lcp')]).length === 1, '001a: three slow runs of five fail')
 expect(median([3, 1, 2]) === 2, 'median of three')
 expect(assertPage('p', []).length === 1, 'no report fails')
 
