@@ -10,15 +10,13 @@
 **One line:** an instrument, not a brochure. Editorial calm on the surface, a precise
 operations console underneath, where the only spectacle is the product proving its own thesis.
 
-The design must embody the thesis the books make: *until you define good, every complaint is a
-crisis*, and *contention is the only proof of slowness*. Restraint and clarity are on-brand,
-because the product argues for evidence over noise. We are **editorial counter-programming**,
+Restraint and clarity are on-brand, because the product argues for evidence over noise. We are **editorial counter-programming**,
 not the dark-neon-WebGL look that is now commodity.
 
-**Audience:** operations engineers, SREs, platform owners, architects. They distrust marketing
+**Audience:** IT operations, infrastructure engineers, SREs, platform owners, architects. They distrust marketing
 flash. We earn credibility through restraint and by demonstrating, never by claiming.
 
-## 2. The one rule that governs the rest
+## 2. Primary Rule
 
 **Demonstrate, do not decorate.** Motion, colour and imagery exist to prove the product works:
 the score computing, the estate reacting, the diagnosis resolving, the co-pilot citing. If an
@@ -48,8 +46,6 @@ they are or what to do next.
   than any transition effect.
 
 ## 4. Dual-tone, mapped to the altitude model
-
-The product has three altitudes: **Understand, Operate, Master.** Tone follows altitude.
 
 - **Light editorial** (default): Understand, all reading, explaining, the front door.
 - **Dark instrument panel** (`data-theme="dark"`): Operate and Master, the live diagnosis,
