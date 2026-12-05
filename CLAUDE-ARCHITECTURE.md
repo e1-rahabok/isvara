@@ -130,7 +130,7 @@ the same path without the prefix.
 - **`website/app/layout.tsx`** loads IBM Plex Sans/Mono (Serif only for the 2am story copy, not preloaded),
   sets the site metadata + WebSite/Organization JSON-LD, the no-flash theme script, and wraps every
   route in `ThemeProvider → AgentProvider → <div class="sig"> → SignalShell`.
-- **Folders:** the top level holds `spec/`, `website/` and `fleet-console/`, and `website/` holds `app/`, `public/`, `user-interface/`, `site-logic/`, `book/`, `tests/` and `scripts/`; [README.md](README.md), section Folders, says what each holds, and
+- **Folders:** the top level holds `requirements/`, `architecture/`, `design/`, `website/` and `fleet-console/`, and `website/` holds `app/`, `public/`, `user-interface/`, `site-logic/`, `book/`, `tests/` and `scripts/`; [README.md](README.md), section Folders, says what each holds, and
   `npm run check:folders` keeps the tree true (R-REPO-013). `website/app/` holds only the addresses, grouped in
   route groups by the visitor's reason (`(reading)`, `(asking)`, `(practice)`, `(tools)`, `(about)`),
   which change no address. A new folder at either level needs a requirement that names it first.
@@ -180,7 +180,7 @@ the same path without the prefix.
   `screens/GuideMap.tsx` → `GuideMapPanel`, on top, every chapter of the Executive Summary and the four Parts below it; picking a
   Part on the map lights its chapters and can scroll to them; `/map`, the map's old page, 308s here
   and `PATH.map` is `/guide#map`) + `/guide/<book>` (a Part's overview and chapter list), `/read/...`, `/tools` + `/tools/<slug>`, `/2am`, `/mcp`, `/download` and `/team`.
-  The old addresses that redirect are listed in [spec/visitor-experience.md](spec/visitor-experience.md), section Site map. The desktop header holds seven items (Guide, which opens the guide and
+  The old addresses that redirect are listed in [design/visitor-experience.md](design/visitor-experience.md), section Site map. The desktop header holds seven items (Guide, which opens the guide and
   lights on every chapter and on the map, then Tools, Health check, Score, 2am, MCP, Team; the visits
   counter sits last, after Download) and switches to the compact one
   (search + menu) below 1300px. Unknown URLs reach `website/app/not-found.tsx`.
@@ -424,7 +424,7 @@ scores *signals*, not raw values, and says so.
 ### MCP server
 
 **`website/app/api/[transport]/route.ts`** (Vercel `mcp-handler`, Node runtime) serves a Streamable-HTTP
-MCP server at **`/api/mcp`** (live: `https://isvara.io/api/mcp`; see `website/MCP.md`, and `app/(asking)/mcp/page.tsx`
+MCP server at **`/api/mcp`** (live: `https://isvara.io/api/mcp`; see `architecture/MCP.md`, and `app/(asking)/mcp/page.tsx`
 for the public docs page, a top-bar nav item). It is a **thin adapter over the same backend
 modules the web app uses** (books loader, system prompt, model router, `website/site-logic/calculators/opsScore.ts`) so
 nothing can drift. Tools: `fleet_view(...)` (the estate from VCF Operations, opened in Fleet Console at

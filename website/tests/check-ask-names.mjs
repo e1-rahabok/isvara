@@ -1,6 +1,6 @@
 // T-ASK-001b: no page, label, file, folder or name in the code keeps the old names of the assistant (R-ASK-001).
 // Two names: the one written as two words or one (any case), and the short one, searched as a whole word, case-sensitive.
-// The source search covers every text file outside spec/, which keeps the history of the names. The search with --built reads the
+// The source search covers every text file outside the specification files, which keeps the history of the names. The search with --built reads the
 // pages of the built site, where a visitor would read it.
 import { execFileSync } from 'node:child_process';
 import { readdirSync, readFileSync, statSync } from 'node:fs';
@@ -8,7 +8,8 @@ import { join } from 'node:path';
 const OLD = ['ask', ' ?', 'io'].join('');
 const SHORT = ['\\b', 'i', 'O', '\\b'].join('');
 const run = (args) => { try { return execFileSync('git', args, { encoding: 'utf8' }); } catch { return ''; } };
-const EXCLUDE = ['--', '..', ':!../spec'];
+// The files of the old spec/ keep the history of the names; DESIGN.md and MCP.md, which sat in website/, are searched.
+const EXCLUDE = ['--', '..', ':!../requirements', ':!../design/design-directions.md', ':!../design/directions', ':!../design/visitor-experience.md', ':!../design/wireframes'];
 const hits = [
   ...run(['grep', '-n', '-I', '-i', '-E', OLD, ...EXCLUDE]).split('\n'),
   ...run(['grep', '-n', '-I', '-E', SHORT, ...EXCLUDE]).split('\n'),
@@ -23,4 +24,4 @@ if (process.argv.includes('--built')) {
   }
 }
 if (hits.length) { console.error(`FAIL 001b: ${hits.length} lines keep an old name of the assistant:\n${hits.join('\n')}`); process.exit(1); }
-console.log('check:ask-names: nothing outside spec/ keeps an old name of the assistant' + (process.argv.includes('--built') ? ', in the source or in the built pages' : ''));
+console.log('check:ask-names: nothing outside the specification files keeps an old name of the assistant' + (process.argv.includes('--built') ? ', in the source or in the built pages' : ''));

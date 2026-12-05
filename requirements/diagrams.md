@@ -1,0 +1,142 @@
+# Requirements: interactive diagrams in the Book
+
+The Book's doors as drawings with text, on the parallel site. Written from the author's agreement to the [proposal](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/design/interactive-diagrams-proposal.md) on 2026-11-30. Every requirement here belongs to milestone M4.5, interactive diagrams, in the workspace's [ROADMAP.md](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/ROADMAP.md). IDs are explained in the workspace's [glossary](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/glossary.md). Tests named "page test" are Playwright tests in `website/tests/`, written in the build.
+
+### R-DIAGRAM-001 One component draws every diagram
+
+Why: six drawings built six ways would drift apart in look, keyboard use and text, and each would need its own review; one component makes the rules below true once (the author, 2026-11-30: agreed to the proposal's option B, interactive diagrams inside the one site).
+
+Source: SCOPE-9 (infographics are a core feature of release 1.0); DESIGN-29 (the parallel site); [interactive-diagrams-proposal.md](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/design/interactive-diagrams-proposal.md), section Adaptations for every diagram; R-CONTENT-014 (the first infographic, which this component generalises); R-CONTENT-019 (the site's look on any screen).
+
+Milestone: M4.5.
+
+- Given a diagram described as data: a title, its boxes with their places taken from the author's original (R-DIAGRAM-005), its arrows, and for each box a short text and a link to a section of the Book
+- When the page of a diagram opens
+- Then it draws the boxes and arrows as inline SVG, with every word of the drawing as SVG text, no bitmap and no font from another host; a drawing whose original is a page in HTML is ported as HTML instead (R-DIAGRAM-005), with no bitmap and no font from another host
+- And a box opens its section of the Book by a link, on click, tap and Enter, and shows a visible focus on Tab
+- And hover is never the only way: a tap on a phone, or Enter on a focused box, shows the box's short text under the drawing
+- And the same text of every box is also written under the drawing as a list, so search, Agent E2 and a reader without scripts read it
+- And at 375 pixels wide the page has no sideways scroll, and the drawing keeps the original's proportions at a width where its smallest text is at least 11 pixels high: when the screen is narrower than that width, the drawing sits in a frame that scrolls sideways inside itself, with a visible hint, and the list under the drawing holds every box's text; a drawing is never shrunk until its text is unreadable (decision: the author asked for drawings that follow the original and are not ugly, so a shrunk drawing with unreadable text and a rebuilt phone layout are both rejected; the cadence map's page is the exception, which may stack its cards, R-DIAGRAM-003)
+- And the drawing follows the site's light and dark themes with the site's colours
+- And the Book's own text is unchanged (CONSTRAINT-11): diagrams sit beside it
+
+Test scenarios:
+- T-DIAGRAM-001a (anywhere, page test): a fixture diagram with three boxes shows its SVG; each box is a link; a click, a tap and Enter on the focused box each open the Book section it names; Tab shows a focus ring on each box.
+- T-DIAGRAM-001b (anywhere, page test; would fail if the text lived only in the SVG): the list under the fixture drawing holds every box's text, and the page's text read without scripts holds it too.
+- T-DIAGRAM-001c (anywhere, page test at 375 pixels and 1,000 pixels): the page body is no wider than the screen; the only element that scrolls sideways is the drawing's frame; the smallest drawn text is at least 11 pixels high on screen inside the frame; both themes show every box with readable contrast.
+- T-DIAGRAM-001d (anywhere, automated by `npm run check:drawings`): each diagram's SVG is well-formed on its own, has no `<script>`, `<foreignObject>`, `<image>` or link to another file, and a planted bitmap or external font fails and names the file.
+
+### R-DIAGRAM-002 Every box opens a section that exists
+
+Why: a box that opens nothing, or the wrong section, misleads the reader at the door of the Book, and a refresh of the Book can silently break it (the same rot R-CONTENT-002 guards in the course map).
+
+Source: SCOPE-9; R-CONTENT-002; R-CONTENT-014 (every fact cites a section as a link); the proposal, section Adaptations for every diagram.
+
+Milestone: M4.5.
+
+- Given the file `website/book/diagram-map.json`, in the shape `{ "diagrams": [ { "id": "sp5", "boxes": [ { "box": "Strategy", "sections": [ { "book": "part-1", "heading": "…", "under": ["…"] } ] } ] } ] }`, with `book`, `heading` and `under` as in R-CONTENT-009 (`under` lists the headings above the section, outermost first)
+- When the checks run, and when the weekly refresh runs
+- Then every box names at least one section of the Book that exists, and a heading that matches two sections without `under` fails
+- And a box with no section in the Book is not drawn, and the page says where the drawing stops (as R-CONTENT-014 does)
+- And the weekly refresh report names a box whose section moved or vanished
+
+Test scenarios:
+- T-DIAGRAM-002a (anywhere, automated by `npm run check:book-map`, which also reads `diagram-map.json`): a fixture map with a box naming a missing section fails and names the diagram and the box; a heading that matches two sections without `under` fails; a missing, invalid or empty `diagrams` array fails and names the file.
+- T-DIAGRAM-002b (anywhere, page test; would fail if a box were drawn without a source): for each of the six real diagrams, every box link resolves to a page and an anchor of the built site, and no drawn box lacks a section.
+
+### R-DIAGRAM-003 The six diagrams, each from what the sources say
+
+Why: the author's drawings are the best entry to the Book today, and they disagree with each other and with Agent E2's knowledge in places; a door that states a wrong review time or pillar name would contradict the Book it opens.
+
+Source: SCOPE-9; CONSTRAINT-11 (the Book text is the author's); the author, 2026-11-30 (agreed to the proposal, its six drawings and its settled differences); Agent E2's knowledge, [proactive-operations.md](https://github.com/e1-rahabok/agent-e2/blob/main/ai-knowledge/sp5-framework/concepts/proactive-operations.md) lines 49 to 52 and [overview.md](https://github.com/e1-rahabok/agent-e2/blob/main/ai-knowledge/sp5-framework/concepts/overview.md) lines 29 to 34; the author, 2026-12-03 (Live is 5 seconds and Monthly is 1 day, and Agent E2 is updated to match; the proactive map keeps the author's words); the author's rule of 2026-11-30 that the pillars are Availability, Performance, Security, Capacity and Value, which holds for prose; the author's file `project/sources/Ops Management.drawio` in [agent-e2](https://github.com/e1-rahabok/agent-e2), added 2026-12-03, which is the original of the pillars drawing; the author, 2026-12-03, that both finding flow drawings are valid, the original is more detailed, and Agent E2's is higher level on purpose.
+
+Milestone: M4.5.
+
+- Given the six drawings of the proposal
+- When each is built, at `/infographics/<id>`
+- Then the SP5 framework (`sp5`) shows Strategy, Policy, People and Process, the five pillars, Inventory and Configuration, and the Platform; each box opens its chapter of Part 1; it is also the front door of "the SP5 framework, in order" on `/learn`
+- And the proactive operations map (`proactive`) is the author's drawing in the author's words and layout (R-DIAGRAM-005): the reactive band with a complaint or an alert, then the four questions Configuration issue, Availability issue, Known bugs and Consumption issue, and the proactive band with Automated Process, Insight, Modelling and Monthly Performance Baselining, both ending at the Human Expert and Remediation (vMotion VM, Reboot Windows, Restart Pod); each box opens its chapter of Part 2 or the Executive Summary
+- And the cadence map (`cadence`) is the author's HTML page ported (R-DIAGRAM-005): the timeline arrow with the cadences Live, Daily, Weekly and Monthly as coloured cards, each with its review time (Live 5 seconds; Daily about 5 minutes; Weekly about 1 hour; Monthly about 1 day, the author's figures, 2026-12-03, kept in step in Agent E2); the rows Live Screen, Alerts, Dashboard and Reports; the team bars placed under the cadence where each team starts (NOC and Help Desk, L2, Security and Compliance, Capacity and FinOps, L3, Backup and DR, IT Leaders); the red dashed alert arrows from the NOC to L2 and to Security; the four information panels ported with the author's text and look, each linked to its section of the Book; every box links to its Book section, marked by a small icon that leaves the layout alone; at 375 pixels the page may stack the cadences, and the text list under the drawing holds each surface with its cadence; the day-to-day, daily and weekly views are panels of it, not separate drawings
+- And the finding and alert flow (`alert-flow`) is the original `media/finding-flow.svg` as drawn, joined with the alert decision flow of the author's page: finding, insight or issue, alert, urgent or not, importance, notification, Daily Health Check; each stage opens its section of Part 2, Alert; Agent E2's version of the flow is a higher-level view of the same steps, valid on purpose, and neither corrects the other, so no figure or label of the original is changed
+- And the pillar relations (`pillars`) are the author's file `Ops Management.drawio` (R-DIAGRAM-005), which replaces `pillar-of-operations.png`: 18 boxes, drawn with the file's positions and its two colour groups. The grey group has Contention, Utilization, Reservation, Share, Buffer, Allocation and Commitment. The yellow group has Performance, Availability, Capacity, Cost, Price, Configuration, Compliance, Security, Inventory, Sustainability and Value. Share and Buffer are separate boxes. The file's arrows are drawn between the same boxes. The file's tooltip of a box or an arrow is its short text: 15 of the 18 boxes and 13 of the 32 arrows have one; Reservation, Configuration and Share and 19 arrows have none, and carry no short text until the author gives it (items B1 and B2 of [book-vs-agent-e2.md](book-vs-agent-e2.md), part B, for the author's side-by-side review). A box lights its arrows and opens its chapter. The names Security and Value hold in prose; the drawing keeps Compliance, Security, Cost, Price and Value as the file draws them, because the drawing is the author's original and the file wins over the earlier rule that the drawing shows no Compliance box and has a Value box only; that earlier rule was wrong (the author, 2026-12-03: "No box title compliance is a wrong rule. There only 5 pillars of operations. Obviously, as the diagram gets details, additional boxes will appear. This thing is a logical drilling down of typical diagrams."): the five pillars are the top level, and the other boxes are the detail the drawing shows as it drills down, so a Compliance box is allowed. The list under the drawing may say which five boxes are the pillars, in prose outside the drawing
+- And the consumer and provider view (`consumer-provider`) shows the tenant portal, IaaS management, private cloud operations, cloud platform management, security operations and virtualization; each box opens its chapter of Part 4 or Part 1
+- And a review time, a pillar name or a duration that differs from Agent E2's knowledge is not drawn: Agent E2's value wins, and the Word book's own text is not changed; the pillars drawing is the exception for box names, which are the author's file's, while every prose line names the pillars as Agent E2 does
+- And each drawing carries the note that the guide is not an official Broadcom or VMware publication, and names the Book's 5th edition as its source
+
+Test scenarios:
+- T-DIAGRAM-003a (anywhere, page test; would fail if a drawing kept a figure Agent E2 corrects): the test reads the four cadence cards and the list lines under the cadence drawing, and not the four information panels, because the panels hold the author's own text and stay equal to the original (R-DIAGRAM-005); in those cards and lines the cadence drawing's text holds "5 seconds", "5 minutes", "1 hour" and "1 day" as review times and none of "10 minutes", "2 hours" or "0.5 day" as a review time; a refresh interval or a response time, such as "10 seconds" in a panel, is not a review time and the test does not read it; the page's own note of corrected facts (R-DIAGRAM-005) may name the original's figure as replaced, and fails when it presents "0.5 day" as the Monthly review time; the pillars drawing has exactly the 18 boxes of `Ops Management.drawio`, with Share and Buffer as two boxes, and a drawing that merges them, drops Compliance or adds a box fails (see T-DIAGRAM-005d).
+- T-DIAGRAM-003b (anywhere, page test): each of the six pages exists at its address, shows its drawing, its list of box texts, its source note and its not-official note; the SP5 drawing's boxes open Part 1 chapters.
+- T-DIAGRAM-003c (anywhere, page test): the finding and alert flow shows one drawing for the finding flow and the alert decision flow, and no second drawing of either exists.
+- T-DIAGRAM-003d (anywhere, automated by `npm run check:diagram-facts`; would fail if a review time drifted): the review times (Live, Daily, Weekly, Monthly) of the cadence drawing and the five pillar names in the prose list under the pillars drawing are stored in `website/site-logic/infographics/facts.json`; the check reads Agent E2's export at the commit `website/book/export-pin.json` names, takes the times from `sp5-framework/concepts/proactive-operations.md` (the Live time from its line on the NOC live screen) and the pillar names from `sp5-framework/concepts/overview.md`, and fails and names the drawing and the value when `facts.json` differs; a planted wrong time fails.
+
+### R-DIAGRAM-005 Each drawing keeps the layout of the author's original
+
+Why: the author drew these six drawings, knows them by their shape, and found the cadence map rebuilt as a different diagram, although it was already HTML (the author, 2026-12-03: "you butchered the cadence map. It was ALREADY in HTML, why did you need to redesign it?"). A door the author does not recognise is not the author's drawing.
+
+Source: SCOPE-9; CONSTRAINT-11; the author, 2026-12-03; the workspace's [conversions.md](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/method/conversions.md); the originals in the author's repository [private-cloud-explained](https://github.com/e1-rahabok/private-cloud-explained): `docs/cadence-map/index.html` (the cadence map, and the gallery that holds the proactive operations, consumer and provider, SP5, pillar and day-to-day drawings), `media/sp5-framework.svg`, `media/finding-flow.svg`, `media/proactive-operations.png`; and for the pillars drawing the author's file [Ops Management.drawio](https://github.com/e1-rahabok/agent-e2/blob/main/project/sources/Ops%20Management.drawio) in agent-e2 (commit 5a0826f, the author, 2026-12-03), which replaces `media/pillar-of-operations.png` because the PNG lacked Share.
+
+Milestone: M4.5.
+
+- Given a drawing of R-DIAGRAM-003 and its original in the author's repository
+- When the drawing is built
+- Then each element of the original (box, band, arrow, colour group, label, panel) is present at the original's relative position, with the original's grouping and reading order
+- And a drawing whose original is HTML (the cadence map) is ported as HTML with the original's panels, each linked to its section of the Book; a drawing whose original is a bitmap or an SVG is redrawn as SVG at the original's positions
+- And the only differences are the facts that R-DIAGRAM-003 names as corrected, each listed on the drawing's page with its reason, and the link of each box to the Book
+- And the gallery of the author's page is not one page that holds its drawings as a set; the six drawings of R-DIAGRAM-003, among them the proactive operations, consumer and provider, SP5 and pillar drawings, each have their own page (the author agreed to the six on 2026-11-30); the gallery's other drawings (basic terminology, health, observability) are not pages in M4.5; Book pages of the SP5 framework part may show any drawing as a figure, and the build of such a page decides which, with the author's review (decision: this reads the author's words as against a gallery page, not against the six agreed pages; the author, 2026-12-03: "The gallery is for you to use in the book pages. It's not meant to go together as 1 set in a page by itself. It's part of The SP5 Framework.")
+- And a port or redraw follows the original closely: a drawing that looks cruder or less tidy than the original fails (the author, 2026-12-03: "ensure you follow the original. Do not create ugly diagram.")
+- And no element is invented: a box, arrow or group the original does not hold is not drawn
+
+Test scenarios:
+- T-DIAGRAM-005a (anywhere, page test; would fail if a drawing were redesigned): for each of the six drawings, `website/tests/diagram-originals/<id>.json` lists the original's elements with their label and their position as a share of the drawing's width and height, read from the original; the page test finds each label in the built page and fails and names the drawing and the element when its position differs by more than 3 percentage points, when it is missing, or when the page draws a box or arrow that the list lacks and the corrected-facts list does not name.
+- T-DIAGRAM-005b (anywhere, QA by hand, recorded in QA's report): QA opens each original and the built drawing side by side in a real browser at 1,300 pixels and at 375 pixels, with screenshots of both, and fails the build for an element that moved, vanished or was invented, or a colour group that changed.
+- T-DIAGRAM-005d (anywhere, page test; would fail if Share and Buffer were merged or a box were lost): `website/tests/diagram-originals/pillars.json` is generated from `Ops Management.drawio` at the agent-e2 commit that `website/book/export-pin.json` names or from a committed copy checked against it; the page holds the 18 boxes with each tooltip of the file as its short text (Reservation, Configuration and Share and 19 arrows have none, and none is shown for them), the arrows between the same boxes, the grey group of 7 and the yellow group of 11; a planted merge of Share and Buffer, or a missing Compliance box, fails and names the box.
+- T-DIAGRAM-005c (anywhere, page test): the cadence map's page holds the four cadence cards with their review times, the four row labels, the seven team bars under their cadences, the two alert arrows, the four information panels, each linked to the Book, and a link on every box.
+
+### R-DIAGRAM-004 Diagrams are drafts until the author reviews them
+
+Why: the author reviews each drawing, every box's link and every fact, and the parallel site must not show an unreviewed drawing as reviewed or hand it to search engines (the author, 2026-11-30: one review per drawing; 2026-12-01: reviews are one final batch).
+
+Source: SCOPE-9; CONSTRAINT-10 (the author approves before a switch-over); R-CONTENT-014 (the draft rule of the first infographic); R-CONTENT-012 (the draft rule of courses); R-CONTENT-018 (reviews in one final batch).
+
+Milestone: M4.5.
+
+- Given a diagram whose `reviewed` field in `diagram-map.json` is empty
+- When its page opens on the parallel site
+- Then it shows the word "Draft", carries `noindex`, and no menu, sitemap, `llms.txt` or search result lists it; on isvara.io it is not shown at all
+- And the Book's pages that link to it show the link only on the parallel site, marked as a draft
+- And only the author's word, recorded in the project chat, sets a `reviewed` date, and the check fails a date without a line of the author's word in the interview rounds that names that diagram and says it is reviewed; the interview rounds are the files `spec/author-input/interview-round-*.md` of the workspace, which the check reads from the workspace clone that the cross-repo workflow checks out, or from the folder named by the variable `INTERVIEW_ROUNDS`, and the check fails when a `reviewed` date is set and the rounds cannot be read
+- And the review page for M4.5 lists the six diagrams for the final batch (R-CONTENT-018)
+
+Test scenarios:
+- T-DIAGRAM-004a (anywhere, page test and sitemap check; would fail if an unreviewed drawing were indexed): each of the six real pages shows "Draft" and `noindex`; none is in the sitemap, `llms.txt` or search results; a fixture diagram with a `reviewed` date is indexed.
+- T-DIAGRAM-004c (anywhere, page test; would fail if a draft showed on isvara.io or in the Book of the live site): built as isvara.io (`VERCEL_ENV` production for `isvara`), the six addresses answer 404 and no page links them; built as the parallel site, a Book page that lists a diagram shows its link marked "Draft", and a fixture diagram with a `reviewed` date shows the link unmarked.
+- T-DIAGRAM-004b (anywhere, automated by `npm run check:book-map`, on fixture interview rounds; would fail if a date were set without the author's word): a `reviewed` date with no line of the author's word that names the diagram fails and names it; a line that names the diagram without saying it is reviewed (for example "the cadence map needs a second box") fails the same way; a line that names the diagram and says "reviewed" passes; with the rounds unreadable and a date set, the check fails and says so.
+
+### R-DIAGRAM-006 Five text-heavy pages show a drawing in place of prose
+
+Why: the site is mostly text and holds few infographics. A reader scans a drawing faster than a paragraph, and the product's own pages are the author's to design, not Book text, so a drawing can replace their prose.
+
+Source: E1, 2026-12-03: "The overall website is already full of text and not enough infographic."; E1, 2026-12-03: "No need. Vercel ranking is misleading. You decide as you're the architect. Update the spec so we're doing SDD"; R-DIAGRAM-001, R-DIAGRAM-004; DESIGN-7.
+
+Milestone: M4.
+
+The architect's choice of pages, by the amount of prose a reader meets before the point (word counts of the page code on 2026-12-03) and by the page's role in a first visit. No traffic figure decides it.
+
+| Page | Words | The drawing replaces |
+| --- | --- | --- |
+| Home | about 1,650 | the paragraphs on how the Book, the Workshop, the Adapter, Agent E2 and PCM fit: one product map whose boxes link to their pages |
+| Manual | about 850 | the two deployment paths in prose: one drawing of both, with the install guide as the link of each box |
+| Applications | about 770 | the lines under its existing drawing: they become the drawing's box labels |
+| MCP | about 1,640 | the description of tools, resources and section addresses: one flow from a client's call to the answer |
+| Leaders | about 320 | the outcome sentences: a few number tiles, each number from the export (R-CONTENT-001) |
+
+- Given each of the five pages
+- When a reader opens it
+- Then a drawing from the one component of R-DIAGRAM-001 comes before the prose it replaces, and that prose is removed, not kept beside the drawing
+- And every box opens a section or page that exists (R-DIAGRAM-002), and every number on it comes from the export (R-CONTENT-001)
+- And the drawing's text passes the page-writing check (R-WS-039) and names no one as the speaker (R-CONTENT-027)
+- And each drawing is a draft until the author reviews it (R-DIAGRAM-004)
+
+Test scenarios:
+- T-DIAGRAM-006a (anywhere, page test, to write): on each of the five pages, the first drawing precedes the first paragraph of the replaced topic and its text holds every box name of the table's row.
+- T-DIAGRAM-006b (anywhere, page test, to write): no replaced sentence remains on the page; the page's word count falls by at least the words of the sentences the table names.

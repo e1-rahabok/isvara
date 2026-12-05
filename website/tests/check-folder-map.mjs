@@ -1,5 +1,5 @@
-// Fails when the tree is not the one R-REPO-013 sets (T-REPO-013b): the top level holds exactly three
-// folders, `spec/`, `website/` and `fleet-console/`, and only the files a tool or a reader looks for
+// Fails when the tree is not the one R-REPO-014 sets after its first pull request: the top level holds exactly five
+// folders, `requirements/`, `architecture/`, `design/`, `website/` and `fleet-console/` (which moves into `build/` in the third pull request), and only the files a tool or a reader looks for
 // there; `website/` holds exactly its seven folders; README.md holds no table of folders. It reads the
 // folders git tracks, so node_modules, .next and the author's local folders are ignored. It also fails
 // on a folder, at any depth, named after a part the roadmap removes (REMOVED below; R-REPO-010).
@@ -11,7 +11,7 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
-const TOP_FOLDERS = ['spec', 'website', 'fleet-console'];
+const TOP_FOLDERS = ['requirements', 'architecture', 'design', 'website', 'fleet-console'];
 const TOP_FILES = ['README.md', 'CLAUDE.md', 'CLAUDE-PROJECT.md', 'CLAUDE-ARCHITECTURE.md', 'OPEN-QUESTIONS.md', 'SECURITY.md', 'CONTRIBUTING.md', 'THIRD-PARTY-NOTICES.md', 'style-baseline.yaml', '.gitignore'];
 const WEBSITE_FOLDERS = ['app', 'public', 'user-interface', 'site-logic', 'book', 'tests', 'scripts'];
 // Parts that are gone or going: Ask, which Agent E2 replaces (DESIGN-1), and Homelabs (R-REPO-011).

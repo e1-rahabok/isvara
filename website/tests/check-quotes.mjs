@@ -1,4 +1,4 @@
-// Checks spec/quote-of-the-week.md: every quote of the schedule is the author's
+// Checks requirements/quote-of-the-week.md: every quote of the schedule is the author's
 // sentence, word for word, in the Book's Markdown (T-SITE-013b), and each week has
 // the fields a page needs. Quotes under "Spare quotes" are marked pending and are
 // not checked. Run: node tests/check-quotes.mjs
@@ -8,7 +8,7 @@ import { buildPool } from '../site-logic/practice/quizPool.mjs'
 import { publishable } from '../site-logic/practice/quizData.mjs'
 import { topicProblems } from '../site-logic/practice/weekQuiz.mjs'
 
-const spec = readFileSync('../spec/quote-of-the-week.md', 'utf8')
+const spec = readFileSync('../requirements/quote-of-the-week.md', 'utf8')
 const arg = process.argv.indexOf('--books')
 const dir = arg > 0 ? process.argv[arg + 1] : 'book/books'
 const norm = (s) =>

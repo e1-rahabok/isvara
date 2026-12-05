@@ -37,7 +37,7 @@ export function readHeadings(lines) {
 }
 
 /**
- * The number of each heading, from the heading hierarchy alone (R-CONTENT-028, spec/book-numbering.md).
+ * The number of each heading, from the heading hierarchy alone (R-CONTENT-028, requirements/book-numbering.md).
  *
  * A heading's depth is its parent's depth plus 1, where the parent is the nearest earlier heading of a shallower level, so a
  * heading that skips a level ("####" straight under "##") sits one level below its parent. In a book with a "PART n" heading

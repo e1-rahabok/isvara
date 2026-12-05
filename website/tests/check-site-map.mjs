@@ -1,5 +1,5 @@
-// Fails when spec/site-map.md and the pages on disk disagree (R-SITE-015, T-SITE-015a, T-SITE-015b),
-// and when a page on disk has no page spec in spec/pages (R-SITE-023, T-SITE-023a, T-SITE-023b).
+// Fails when requirements/site-map.md and the pages on disk disagree (R-SITE-015, T-SITE-015a, T-SITE-015b),
+// and when a page on disk has no page spec in requirements/pages (R-SITE-023, T-SITE-023a, T-SITE-023b).
 //
 //   node tests/check-site-map.mjs             the map against website/app, and against the requirement files
 //   node tests/check-site-map.mjs --selftest  the same check on changed copies: each change must make it fail
@@ -60,7 +60,7 @@ export function check(mapText, disk, requirementIds) {
   return problems;
 }
 
-// A page spec has these headings, in this order (R-SITE-023). The README of spec/pages lists one row
+// A page spec has these headings, in this order (R-SITE-023). The README of requirements/pages lists one row
 // for each page; its section "Not covered" names, in backticks, the addresses that need no spec.
 const SPEC_HEADINGS = ['## Purpose', '## Sections, in order', '## Actions of the visitor', '## Source of the content'];
 
@@ -91,20 +91,20 @@ export function checkSpecs(disk, readmeText, readSpec) {
     if (!text.includes(`- Address: \`${r.address}\``)) problems.push(`${r.file}: its "Address:" line is not ${r.address}`);
   }
   for (const route of disk) {
-    if (!covered.has(route) && !exempt.includes(route)) problems.push(`${route} is a page on disk and has no page spec in spec/pages`);
+    if (!covered.has(route) && !exempt.includes(route)) problems.push(`${route} is a page on disk and has no page spec in requirements/pages`);
   }
   return problems;
 }
 
 function load() {
   const files = execFileSync('git', ['ls-files'], { cwd: ROOT, encoding: 'utf8' }).split('\n').filter(Boolean);
-  const mapText = readFileSync(join(ROOT, 'spec', 'site-map.md'), 'utf8');
+  const mapText = readFileSync(join(ROOT, 'requirements', 'site-map.md'), 'utf8');
   const ids = new Set();
-  for (const f of files.filter((x) => /^spec\/requirements\/.*\.md$/.test(x))) {
+  for (const f of files.filter((x) => /^requirements\/[^/]*\.md$/.test(x))) {
     for (const m of readFileSync(join(ROOT, f), 'utf8').matchAll(/^### (R-[A-Z]+-\d+) /gm)) ids.add(m[1]);
   }
-  const readme = readFileSync(join(ROOT, 'spec', 'pages', 'README.md'), 'utf8');
-  const readSpec = (f) => { const p = join(ROOT, 'spec', 'pages', f); return existsSync(p) ? readFileSync(p, 'utf8') : null; };
+  const readme = readFileSync(join(ROOT, 'requirements', 'pages', 'README.md'), 'utf8');
+  const readSpec = (f) => { const p = join(ROOT, 'requirements', 'pages', f); return existsSync(p) ? readFileSync(p, 'utf8') : null; };
   return { mapText, disk: routesOnDisk(files), ids, readme, readSpec };
 }
 

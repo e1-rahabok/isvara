@@ -1,4 +1,4 @@
-// Every drawing under spec/ shows as an image on GitHub (R-REPO-012 in spec/requirements/specification-drawings.md).
+// Every drawing under requirements/, architecture/ and design/ shows as an image on GitHub (R-REPO-012 in requirements/specification-drawings.md).
 //
 //   node tests/check-drawings.mjs   exit 1 when an SVG is not a standalone image a browser shows from a file
 //
@@ -11,15 +11,16 @@ import { join } from 'node:path';
 // Built in pieces so the link scan of check-links does not read it as a link of the site.
 const PLANTED = ['', 'read', 'part-1', 'x'].join('/') + '#y'
 
-const ROOT = '../spec';
+const ROOTS = ['../requirements', '../architecture', '../design'];
 const files = [];
-(function walk(dir) {
+function walk(dir) {
   for (const name of readdirSync(dir)) {
     const p = join(dir, name);
     if (statSync(p).isDirectory()) walk(p);
     else if (name.endsWith('.svg')) files.push(p);
   }
-})(ROOT);
+}
+for (const r of ROOTS) walk(r);
 
 const NAME = /^[A-Za-z_:][\w:.-]*$/;
 const ENTITY = /&(?:amp|lt|gt|quot|apos|#\d+|#x[0-9a-fA-F]+);/g;

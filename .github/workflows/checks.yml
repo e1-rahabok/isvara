@@ -104,7 +104,7 @@ jobs:
         run: |
           npm run check:fonts
           npm run check:fonts -- --selftest
-      - name: The top level and website/ hold the folders R-REPO-013 names
+      - name: The top level and website/ hold the folders R-REPO-014 names
         run: npm run check:folders
       - name: The site map matches the pages on disk (R-SITE-015)
         run: npm run check:site-map -- --selftest
@@ -124,7 +124,7 @@ jobs:
         run: npm run test:mcp-read
       - name: The /mcp page lists what the server registers, no more and no less (T-MCP-013a)
         run: npm run check:mcp-page
-      - name: Nothing outside spec/ keeps the old name of the assistant (T-ASK-001b)
+      - name: Nothing outside the specification files keeps the old name of the assistant (T-ASK-001b)
         run: npm run check:ask-names
       - name: No module that makes an answer calls Broadcom's documentation or a search service (T-ASK-008b)
         run: |

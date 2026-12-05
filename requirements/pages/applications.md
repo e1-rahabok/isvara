@@ -1,0 +1,26 @@
+# Applications
+
+- Address: `/applications`
+- For: Practitioner
+
+## Purpose
+
+Compares the two applications that run in the visitor's own private cloud.
+
+## Sections, in order
+
+1. Title and what each is.
+2. A table: PCM and Your own vCenter, by what it is, who it is for, where it runs, what it reads, how to get it.
+3. Try the hosted copy for each.
+
+## Actions of the visitor
+
+- Open a hosted copy or the instructions.
+
+## Source of the content
+
+Fixed text; the hosted copy address is the PCM demo.
+
+## More detail
+
+- [Site requirements](../site.md)

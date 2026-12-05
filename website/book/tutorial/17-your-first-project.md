@@ -201,7 +201,7 @@ Each repository below was built with this method. Open the file for the step you
 | Requirements of one part | [project/requirements](https://github.com/e1-rahabok/agent-e2/tree/main/project/requirements) | [agent-e2](https://github.com/e1-rahabok/agent-e2) |
 | Requirements of an adapter | [spec/requirements](https://github.com/e1-rahabok/PCM-Adapter/tree/main/spec/requirements) | [PCM-Adapter](https://github.com/e1-rahabok/PCM-Adapter) |
 | A specification beside generated code | [pcm](https://github.com/e1-rahabok/private-cloud-manager/tree/main/pcm) | [private-cloud-manager](https://github.com/e1-rahabok/private-cloud-manager) |
-| A website with its own requirements | [spec/requirements](https://github.com/e1-rahabok/isvara/tree/main/spec/requirements) | [isvara](https://github.com/e1-rahabok/isvara) |
+| A website with its own requirements | [requirements](https://github.com/e1-rahabok/isvara/tree/main/requirements) | [isvara](https://github.com/e1-rahabok/isvara) |
 
 ## Signs that it works
 

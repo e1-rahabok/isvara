@@ -1,6 +1,6 @@
 # Contributing
 
-Isvara is the source of isvara.io. Behaviour is set by the specification in [`spec/`](spec); a change to behaviour starts there.
+Isvara is the source of isvara.io. Behaviour is set by the specification in [`requirements/`](requirements) and [`design/`](design); a change to behaviour starts there.
 
 ## Ways to help
 

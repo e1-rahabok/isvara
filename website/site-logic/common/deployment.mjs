@@ -1,5 +1,5 @@
 // Which deployment of isvara's code this is (R-DEPLOY-002, R-DEPLOY-003 in
-// spec/requirements/deployment.md). Read from Vercel's own variables, so the live project needs no
+// requirements/deployment.md). Read from Vercel's own variables, so the live project needs no
 // setting of its own, and a missing variable means "not the live site". Plain JavaScript so that
 // next.config.mjs can import it as well as the TypeScript code.
 

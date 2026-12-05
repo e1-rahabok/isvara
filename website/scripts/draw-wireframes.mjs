@@ -1,8 +1,8 @@
-// Draws the low-fidelity wireframes of spec/visitor-experience.md from one list of parts per page,
+// Draws the low-fidelity wireframes of design/visitor-experience.md from one list of parts per page,
 // and writes the same parts as text under each image (R-SITE-002, design choice "The wireframes are
 // drawn from one list of parts"). Edit PAGES below, never an SVG or a generated text block.
 //
-//   node website/scripts/draw-wireframes.mjs          redraw spec/wireframes/*.svg and the text blocks
+//   node website/scripts/draw-wireframes.mjs          redraw design/wireframes/*.svg and the text blocks
 //   node website/scripts/draw-wireframes.mjs --check  exit 1 if an image or a text block is out of date (CI)
 //
 // A desktop page is a 1,440 by 900 pixel screen with a 12-column grid inside a 1,200 pixel content
@@ -14,8 +14,8 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
-const DOC = join(ROOT, 'spec', 'visitor-experience.md');
-const OUT = join(ROOT, 'spec', 'wireframes');
+const DOC = join(ROOT, 'design', 'visitor-experience.md');
+const OUT = join(ROOT, 'design', 'wireframes');
 
 const DESKTOP = { w: 1440, cols: 12, content: 1200, gap: 24, scale: 2 / 3 };
 const PHONE = { w: 390, cols: 4, content: 358, gap: 12, scale: 0.8 };
@@ -226,9 +226,9 @@ let doc = readFileSync(DOC, 'utf8'), stale = [];
 if (!existsSync(OUT)) mkdirSync(OUT, { recursive: true });
 for (const page of PAGES) {
   const file = join(OUT, `${page.id}.svg`), body = svg(page);
-  if (!existsSync(file) || readFileSync(file, 'utf8') !== body) { stale.push(`spec/wireframes/${page.id}.svg`); if (!check) writeFileSync(file, body); }
+  if (!existsSync(file) || readFileSync(file, 'utf8') !== body) { stale.push(`design/wireframes/${page.id}.svg`); if (!check) writeFileSync(file, body); }
   const re = new RegExp(`<!-- wireframe ${page.id}:[\\s\\S]*?<!-- end wireframe ${page.id} -->`);
-  if (!re.test(doc)) { console.error(`spec/visitor-experience.md has no block for wireframe ${page.id}`); process.exit(1); }
+  if (!re.test(doc)) { console.error(`design/visitor-experience.md has no block for wireframe ${page.id}`); process.exit(1); }
   const next = doc.replace(re, textBlock(page));
   if (next !== doc) { stale.push(`text of ${page.id}`); doc = next; }
 }

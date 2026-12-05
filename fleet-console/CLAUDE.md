@@ -41,7 +41,7 @@ Load order matters: `model.js` first (it also defines `store`), `app.js` last (i
 
 ## Your own vCenter
 
-The console is the application Your own vCenter (R-VCENTER-001 to R-VCENTER-014 in isvara's `spec/requirements/your-own-vcenter.md`). It is a standalone static website: `python3 build/build.py` writes `dist/your-own-vcenter/` (page, `app.js`, `style.css`, `vendor/` with SheetJS 0.20.3 and the Figtree font, `data/fleet-sample.json`, a sample nginx file, a short README). `python3 tests/smoke.py` builds, serves the folder and tests it in a real browser. Neither needs Node, the site's packages or a network.
+The console is the application Your own vCenter (R-VCENTER-001 to R-VCENTER-014 in isvara's `requirements/your-own-vcenter.md`). It is a standalone static website: `python3 build/build.py` writes `dist/your-own-vcenter/` (page, `app.js`, `style.css`, `vendor/` with SheetJS 0.20.3 and the Figtree font, `data/fleet-sample.json`, a sample nginx file, a short README). `python3 tests/smoke.py` builds, serves the folder and tests it in a real browser. Neither needs Node, the site's packages or a network.
 
 - The page has no inline script, loads nothing from another origin, and sends no request that carries an export. The sample fleet is a file read from the same server (`data/fleet-sample.json`), not embedded in the page.
 - The console holds no guide checks and no link to the guide: every finding and rule is marked "Example rule of this demo, not Agent E2's knowledge".
