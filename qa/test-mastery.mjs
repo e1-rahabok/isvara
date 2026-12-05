@@ -1,6 +1,6 @@
 // The mastery map's numbers (T-PRACTICE-004a data, 004b cell rules): npm run test:mastery
 import assert from 'node:assert/strict'
-import { summarise } from '../website/site-logic/practice/mastery.mjs'
+import { summarise } from '../build/website/site-logic/practice/mastery.mjs'
 
 const cpu = 'vsphere/technology/cpu'
 const q = (id, lens, topic = cpu) => ({ id, topic, lens })

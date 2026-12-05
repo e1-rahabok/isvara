@@ -1,8 +1,8 @@
 // T-CONTENT-025b, T-CONTENT-025c (R-CONTENT-025).
-//   node ../qa/test-note-pages.mjs                                  025b on a fixture note, no server
-//   BASE_URL=http://localhost:3000 node ../qa/test-note-pages.mjs   also 025c in Chromium against a running build
-import { noteHtml } from '../website/site-logic/book-reading/noteHtml.mjs'
-import { diagramKey } from '../website/site-logic/book-reading/noteBlocks.mjs'
+//   node ../../qa/test-note-pages.mjs                                  025b on a fixture note, no server
+//   BASE_URL=http://localhost:3000 node ../../qa/test-note-pages.mjs   also 025c in Chromium against a running build
+import { noteHtml } from '../build/website/site-logic/book-reading/noteHtml.mjs'
+import { diagramKey } from '../build/website/site-logic/book-reading/noteBlocks.mjs'
 import { req } from './lib/website-modules.mjs'
 
 const problems = []

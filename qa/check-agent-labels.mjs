@@ -2,7 +2,7 @@
 // The phrases are the list `speaker_phrases` of the workspace's writing/flagged-phrases.yaml. The check reads them from a
 // clone of the workspace, then searches the code that makes the visible text (user-interface, app, site-logic; comments
 // skipped), and with --built the text of the built pages.
-// Run: node ../qa/check-agent-labels.mjs [<workspace clone> [ref]] [--built]   (from website/)
+// Run: node ../../qa/check-agent-labels.mjs [<workspace clone> [ref]] [--built]   (from build/website/)
 //   with no clone it reads the sibling folder ../../private-cloud-workspace.
 import { execFileSync } from 'node:child_process'
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs'
@@ -10,7 +10,7 @@ import path from 'node:path'
 
 const args = process.argv.slice(2).filter((a) => !a.startsWith('--'))
 const built = process.argv.includes('--built')
-const clone = args[0] ?? path.resolve('../../private-cloud-workspace')
+const clone = args[0] ?? path.resolve('../../../private-cloud-workspace')
 const ref = args[1]
 const FILE = 'writing/flagged-phrases.yaml'
 let yaml

@@ -1,6 +1,6 @@
 """Fixtures for the PDF checks of scripts/make-pdfs.py (T-DEPLOY-005d, T-DEPLOY-005f).
 
-  python3 -I ../qa/test_pdf_checks.py   (from website/; needs pillow, reportlab, pdfplumber, pypdfium2)
+  python3 -I ../../qa/test_pdf_checks.py   (from build/website/; needs pillow, reportlab, pdfplumber, pypdfium2)
 
 A fixture PDF with a picture wider than its page must fail the cover check; one that fits must pass;
 a PDF with fewer pages or fewer images than its Word file must fail the count check.
@@ -11,7 +11,7 @@ from PIL import Image
 from reportlab.pdfgen import canvas
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-spec = importlib.util.spec_from_file_location('make_pdfs', os.path.join(HERE, '../website', 'scripts', 'make-pdfs.py'))
+spec = importlib.util.spec_from_file_location('make_pdfs', os.path.join(HERE, '../build/website', 'scripts', 'make-pdfs.py'))
 make_pdfs = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(make_pdfs)
 

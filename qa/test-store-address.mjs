@@ -2,10 +2,10 @@
 // download address equals today's; with `next` a figure address gains the prefix and no download
 // address does, the Word, PDF and archive files included. The last test reads the download route and
 // fails if it starts to prefix a download.
-// Run: node ../qa/test-store-address.mjs
+// Run: node ../../qa/test-store-address.mjs
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { editionPrefix, figureUrl, downloadUrl } from '../website/site-logic/common/store-address.mjs';
+import { editionPrefix, figureUrl, downloadUrl } from '../build/website/site-logic/common/store-address.mjs';
 
 const BASE = 'https://store.example.public.blob.vercel-storage.com/';
 const B = BASE.replace(/\/$/, '');

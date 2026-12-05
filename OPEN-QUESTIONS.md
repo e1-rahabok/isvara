@@ -170,23 +170,23 @@ Answer: "Optimize for desktop not mobile. Mobile should be just to encourage the
 A fresh session guessed each folder from its name alone (T-WS-007b in the workspace's [workspace.md](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/requirements/workspace.md)). By R-WS-007 each wrong guess becomes a rename in M2, the milestone then open in the workspace's [ROADMAP.md](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/ROADMAP.md). These need your call, because they are your source folders or public addresses:
 
 - `Input File/` read as "an input file for a script". It holds the source deck of the Homelabs pages. Proposed: `homelabs-source/`.
-- `Tools/` read as "utility scripts". It holds the two source workbooks of the Capacity Planner and the Cost Calculator, and four other folders already use the word "tools" for code. Proposed: `website/site-logic/calculators/workbooks/`.
-- `website/app/estate/` read as "an estate overview". It is the RVTools health check, which the header calls Health check. Proposed: `website/app/health-check/`, with a 308 redirect from `/estate`, so the links that `health_check` returns (`/estate#live=...`) keep working.
-- `website/public/brand/` read as "Isvara's logos". It holds one partner's logo for the "Powered by" panel. Proposed: `website/public/partner-logos/`; its address changes from `/brand/...`.
-- `website/app/_signal/` read as "something named signal". It holds the whole site interface, named after the "Signal" design. Proposed: `website/app/_ui/`; no address changes.
-- Partly right, no rename proposed: `components/` holds three providers while most components are in `website/app/_signal/`; `website/app/2am/` and `website/app/result/` are addresses users know.
+- `Tools/` read as "utility scripts". It holds the two source workbooks of the Capacity Planner and the Cost Calculator, and four other folders already use the word "tools" for code. Proposed: `build/website/site-logic/calculators/workbooks/`.
+- `build/website/app/estate/` read as "an estate overview". It is the RVTools health check, which the header calls Health check. Proposed: `build/website/app/health-check/`, with a 308 redirect from `/estate`, so the links that `health_check` returns (`/estate#live=...`) keep working.
+- `build/website/public/brand/` read as "Isvara's logos". It holds one partner's logo for the "Powered by" panel. Proposed: `build/website/public/partner-logos/`; its address changes from `/brand/...`.
+- `build/website/app/_signal/` read as "something named signal". It holds the whole site interface, named after the "Signal" design. Proposed: `build/website/app/_ui/`; no address changes.
+- Partly right, no rename proposed: `components/` holds three providers while most components are in `build/website/app/_signal/`; `build/website/app/2am/` and `build/website/app/result/` are addresses users know.
 
 - **Recommendation:** all five renames, in one pull request with the redirects, in M4, when the rebuild moves these pages anyway, so they move once. That departs from R-WS-007's rename in the same milestone, so it needs your yes; otherwise they are renamed in M2.
 
 Answer: "AGREE" (2026-11-28).
 
-- Follows: replaced on 2026-11-28, when the author asked for the whole layout to be designed (round 6 in the workspace's [author input](https://github.com/e1-rahabok/private-cloud-workspace/tree/main/spec/author-input)). R-REPO-010 in [clean-up.md](requirements/clean-up.md) sets every folder in M2, these five included: `Input File/` went with Homelabs (R-REPO-011), `Tools/` is `website/site-logic/calculators/workbooks/`, `website/app/estate/` is `website/app/(tools)/health-check/` with a redirect from `/estate`, `website/public/brand/` is `website/public/partner-logos/`, and `website/app/_signal/` is `website/user-interface/`.
+- Follows: replaced on 2026-11-28, when the author asked for the whole layout to be designed (round 6 in the workspace's [author input](https://github.com/e1-rahabok/private-cloud-workspace/tree/main/spec/author-input)). R-REPO-010 in [clean-up.md](requirements/clean-up.md) sets every folder in M2, these five included: `Input File/` went with Homelabs (R-REPO-011), `Tools/` is `build/website/site-logic/calculators/workbooks/`, `build/website/app/estate/` is `build/website/app/(tools)/health-check/` with a redirect from `/estate`, `build/website/public/brand/` is `build/website/public/partner-logos/`, and `build/website/app/_signal/` is `build/website/user-interface/`.
 
 ### Q-ISVARA-12 Does M4 ship the Word files now in the project files folder?
 
 On 2026-12-01 QA found that four of the five Word files in the project files folder `book` (Parts 1 to 4) differ from the fingerprints that M4 step 1 converted from; only the Executive Summary matches. Either you updated the Word files after step 1 was built, or QA's earlier copy differed. Claude cannot tell which, and the edition decides which text the Book shows (CONSTRAINT-11).
 
-- **Working assumption:** the folder holds your current edition. M4 step 1 stays as built. A next step reconverts Parts 1 to 4 from the folder's files with `convert-books.py`, refreshes `website/book/books-version.json` from them, and records the new fingerprints in its commit. Nothing is changed before your answer.
+- **Working assumption:** the folder holds your current edition. M4 step 1 stays as built. A next step reconverts Parts 1 to 4 from the folder's files with `convert-books.py`, refreshes `build/website/book/books-version.json` from them, and records the new fingerprints in its commit. Nothing is changed before your answer.
 - **Needed from you:** yes if the files in the folder are the edition to ship, no if they are a draft.
 
 Answer: "The files I gave you in the project is the latest. The ones in Vercel is older version" (2026-12-01). Yes: the files in the project files folder `book` are the edition to ship. The parallel site's `main` still holds the older edition's fingerprints; the build of M4 step 1 (isvara PR 82) already holds the folder's fingerprints, so no reconversion step is added.

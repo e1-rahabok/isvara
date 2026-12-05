@@ -1,11 +1,11 @@
 // The page tests of the diagrams (R-DIAGRAM-001 to R-DIAGRAM-004), and their rules on fixtures:
 //   T-DIAGRAM-001a, 001b, 001c, 002b, 003a, 003b, 003c, 004a, 004c, and, for the drawings ported so far (PORTED), 005a and 005c.
-//   node ../qa/test-diagrams.mjs                                the rules on fixtures, no server
-//   BASE_URL=http://localhost:3000 node ../qa/test-diagrams.mjs  also the pages of a running build, in Chromium (CHROME_PATH names a Chrome)
-//   BASE_URL=... LIVE=1 node ../qa/test-diagrams.mjs             a build made as isvara.io: the six addresses answer 404 and no page links them
+//   node ../../qa/test-diagrams.mjs                                the rules on fixtures, no server
+//   BASE_URL=http://localhost:3000 node ../../qa/test-diagrams.mjs  also the pages of a running build, in Chromium (CHROME_PATH names a Chrome)
+//   BASE_URL=... LIVE=1 node ../../qa/test-diagrams.mjs             a build made as isvara.io: the six addresses answer 404 and no page links them
 import { readFileSync } from 'node:fs'
-import { DIAGRAMS, drawDiagram, ids } from '../website/site-logic/infographics/diagrams.mjs'
-import { diagramsOfPage, indexedDiagrams, isDraftDiagram, shownDiagrams } from '../website/site-logic/infographics/diagramRules.mjs'
+import { DIAGRAMS, drawDiagram, ids } from '../build/website/site-logic/infographics/diagrams.mjs'
+import { diagramsOfPage, indexedDiagrams, isDraftDiagram, shownDiagrams } from '../build/website/site-logic/infographics/diagramRules.mjs'
 import { req } from './lib/website-modules.mjs'
 
 const problems = []

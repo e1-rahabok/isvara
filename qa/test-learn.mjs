@@ -1,16 +1,16 @@
 // The page tests of /learn (R-CONTENT-009 to R-CONTENT-012, R-CONTENT-018):
 //   T-CONTENT-009b, T-CONTENT-009c, T-CONTENT-009e, T-CONTENT-010a, T-CONTENT-010b, T-CONTENT-010c, T-CONTENT-011a, T-CONTENT-011b, T-CONTENT-011c, T-CONTENT-012a, T-CONTENT-018a.
-//   node ../qa/test-learn.mjs                                   the rules on fixture maps, and the real map's points, no server
-//   BASE_URL=http://localhost:3000 node ../qa/test-learn.mjs    also the pages of a running build, as a reader gets them
+//   node ../../qa/test-learn.mjs                                   the rules on fixture maps, and the real map's points, no server
+//   BASE_URL=http://localhost:3000 node ../../qa/test-learn.mjs    also the pages of a running build, as a reader gets them
 // The fixture maps are small and written here; the pages are read as HTML from the server, never from the source.
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { pathToFileURL } from 'node:url'
 const ts = req('typescript')
 const { createElement } = req('react')
 const { renderToStaticMarkup } = req('react-dom/server')
-import { deepOf } from '../website/scripts/lib/book-map-check.mjs'
-import { writeLink } from '../website/site-logic/book-reading/writeLink.mjs'
-import { canonical, courseView, findPoint, isDraftPoint, nextTopics, pointView, routesOfPoint, visibleCourses } from '../website/site-logic/book-reading/bookMap.mjs'
+import { deepOf } from '../build/website/scripts/lib/book-map-check.mjs'
+import { writeLink } from '../build/website/site-logic/book-reading/writeLink.mjs'
+import { canonical, courseView, findPoint, isDraftPoint, nextTopics, pointView, routesOfPoint, visibleCourses } from '../build/website/site-logic/book-reading/bookMap.mjs'
 import { req } from './lib/website-modules.mjs'
 
 const problems = []

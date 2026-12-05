@@ -1,10 +1,10 @@
 // T-CONTENT-024a (R-CONTENT-024): every citation of the code to a knowledge file resolves to a file of the export.
-//   node ../qa/check-citations.mjs
+//   node ../../qa/check-citations.mjs
 // The /read/ citations are checked by check-read-links.mjs (npm run check-links). Here: /knowledge/<id>. A fixture citation to neither fails.
 import { readFileSync, readdirSync, statSync } from 'node:fs'
 import { extname, join } from 'node:path'
-import { field, readExport } from '../website/scripts/lib/export-reader.mjs'
-import { knowledgeCitations } from '../website/site-logic/book-reading/knowledgeFile.mjs'
+import { field, readExport } from '../build/website/scripts/lib/export-reader.mjs'
+import { knowledgeCitations } from '../build/website/site-logic/book-reading/knowledgeFile.mjs'
 
 export function problemsOf(files, ids) {
   const out = []

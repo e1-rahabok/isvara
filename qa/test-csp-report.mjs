@@ -1,5 +1,5 @@
 // T-PROTECT-009e (R-PROTECT-009): a violation report with a query string and a page text in it is logged with neither.
-import { reportLine } from '../website/site-logic/common/cspReport.mjs'
+import { reportLine } from '../build/website/site-logic/common/cspReport.mjs'
 
 let bad = 0
 const expect = (ok, msg) => { if (!ok) { bad++; console.error('FAIL ' + msg) } }

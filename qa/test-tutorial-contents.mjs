@@ -1,6 +1,6 @@
 // Test T-CONTENT-022e: the contents page of the tutorial, /how-its-built, in a browser at 1,280 and at 375 pixels.
-//   BASE_URL=http://localhost:3000 node ../qa/test-tutorial-contents.mjs     (CHROME_PATH names a Chrome for Playwright)
-import { LOOP, SPECIFY } from '../website/site-logic/tutorial/method.mjs'
+//   BASE_URL=http://localhost:3000 node ../../qa/test-tutorial-contents.mjs     (CHROME_PATH names a Chrome for Playwright)
+import { LOOP, SPECIFY } from '../build/website/site-logic/tutorial/method.mjs'
 import { req } from './lib/website-modules.mjs'
 
 const base = process.env.BASE_URL

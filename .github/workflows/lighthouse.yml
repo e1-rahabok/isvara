@@ -16,7 +16,7 @@ jobs:
     timeout-minutes: 25
     defaults:
       run:
-        working-directory: website
+        working-directory: build/website
     env:
       PREVIEW: ${{ github.event.deployment_status.environment_url }}
     steps:
@@ -28,17 +28,17 @@ jobs:
           node-version: "22"
       - name: Three runs of each page
         run: |
-          mkdir -p ../lighthouse-reports
+          mkdir -p ../../lighthouse-reports
           for page in "read-part-3-cpu:/read/part-3/cpu" "learn-cpu:/learn/cpu" "learn:/learn"; do
             name="${page%%:*}"; path="${page#*:}"
             for n in 1 2 3; do
               npx --yes lighthouse@12.2.1 "${PREVIEW%/}${path}" --only-categories=performance --output=json \
-                --output-path="../lighthouse-reports/${name}-${n}.json" --quiet \
+                --output-path="../../lighthouse-reports/${name}-${n}.json" --quiet \
                 --chrome-flags="--headless=new --no-sandbox"
             done
           done
       - name: The medians are inside the limits
-        run: node ../qa/lighthouse-assert.mjs ../lighthouse-reports
+        run: node ../../qa/lighthouse-assert.mjs ../../lighthouse-reports
       - uses: actions/upload-artifact@v7
         if: always()
         with:

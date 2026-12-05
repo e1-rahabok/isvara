@@ -1,7 +1,7 @@
 // The pure rules of the MCP read tools (R-MCP-002, R-MCP-004, R-MCP-009), on fixtures: T-MCP-002a (the parts joined equal the text),
 // T-MCP-002b (the snippet limit), T-MCP-004b (an unknown ID gets five known ones), T-MCP-009a (a string a caller sent is repeated in a safe form).
-//   node ../qa/test-mcp-read.mjs
-import { LIMITS, chunk, clip, closestIds, editionLine, fenced, field, idOfHref } from '../website/site-logic/mcp/reading.mjs'
+//   node ../../qa/test-mcp-read.mjs
+import { LIMITS, chunk, clip, closestIds, editionLine, fenced, field, idOfHref } from '../build/website/site-logic/mcp/reading.mjs'
 
 const problems = []
 const expect = (ok, what) => { if (!ok) problems.push(what) }

@@ -11,13 +11,13 @@ Isvara is the source of isvara.io. Behaviour is set by the specification in [`re
 
 ## Generated files
 
-- `website/book/books/*.md` and the generated indexes in `website/book/*.json`. The text of the Book comes from Agent E2's export; the indexes are made by `npm run reindex`.
-- The hosted copy of Your own vCenter in `website/public/applications/your-own-vcenter/`. It is built from `fleet-console/` by `npm run build:applications`.
+- `build/website/book/books/*.md` and the generated indexes in `build/website/book/*.json`. The text of the Book comes from Agent E2's export; the indexes are made by `npm run reindex`.
+- The hosted copy of Your own vCenter in `build/website/public/applications/your-own-vcenter/`. It is built from `build/your-own-vcenter/` by `npm run build:applications`.
 - The design decisions in [CLAUDE-PROJECT.md](CLAUDE-PROJECT.md), such as no vector store and no retrieval pipeline, change only through the specification.
 
 ## Set up
 
-From the `website/` folder:
+From the `build/website/` folder:
 
 ```bash
 npm install
@@ -35,7 +35,7 @@ The site runs at `http://localhost:3000`. Without an AI Gateway key, the README'
 
 ## Before a pull request
 
-From the `website/` folder, each of these must pass:
+From the `build/website/` folder, each of these must pass:
 
 ```bash
 npm run lint

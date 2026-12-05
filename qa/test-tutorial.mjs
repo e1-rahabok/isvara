@@ -1,7 +1,7 @@
 // Tests T-CONTENT-022a: the check of the site's copy of the tutorial against its pin, with planted breaks, and the
 // rule for the links of a chapter. No framework. Exit 1 on any failure. Run: npm run test:tutorial
-import { missingChapters, SPECIFY, LOOP } from '../website/site-logic/tutorial/method.mjs';
-import { checkPin, checkTutorial, resolveHref, resolveImage, chapterSlug, orderChapters } from '../website/site-logic/tutorial/tutorial.mjs';
+import { missingChapters, SPECIFY, LOOP } from '../build/website/site-logic/tutorial/method.mjs';
+import { checkPin, checkTutorial, resolveHref, resolveImage, chapterSlug, orderChapters } from '../build/website/site-logic/tutorial/tutorial.mjs';
 
 let failed = 0;
 const check = (name, ok) => { console.log(`${ok ? 'PASS' : 'FAIL'} ${name}`); if (!ok) failed++; };

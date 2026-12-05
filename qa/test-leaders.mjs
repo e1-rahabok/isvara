@@ -1,6 +1,6 @@
 // The page tests of /leaders (R-SITE-014): T-SITE-014a, T-SITE-014b.
-//   node ../qa/test-leaders.mjs                                   the data and the rows on fixtures, no server
-//   BASE_URL=http://localhost:3000 node ../qa/test-leaders.mjs    also the page of a running build
+//   node ../../qa/test-leaders.mjs                                   the data and the rows on fixtures, no server
+//   BASE_URL=http://localhost:3000 node ../../qa/test-leaders.mjs    also the page of a running build
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { pathToFileURL } from 'node:url'
 import { req } from './lib/website-modules.mjs'

@@ -1,14 +1,14 @@
 // Fails when the site's copy of the method tutorial differs from the pinned one (R-CONTENT-022, T-CONTENT-022a).
 //
-//   node ../qa/check-tutorial.mjs            the copied files against book/tutorial/pin.json
-//   node ../qa/check-tutorial.mjs --built    also the built pages in .next, run after `next build`
+//   node ../../qa/check-tutorial.mjs            the copied files against book/tutorial/pin.json
+//   node ../../qa/check-tutorial.mjs --built    also the built pages in .next, run after `next build`
 //
 // The pin holds the workspace commit and the SHA-256 of every tutorial file. A chapter the pin has and the
 // site lacks, a chapter the site has and the pin lacks, and a copy or a built page whose text differs from the pin all fail.
 import { createHash } from 'node:crypto';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
-import { chapterSlug, checkTutorial } from '../website/site-logic/tutorial/tutorial.mjs';
+import { chapterSlug, checkTutorial } from '../build/website/site-logic/tutorial/tutorial.mjs';
 
 const sha = (b) => createHash('sha256').update(b).digest('hex');
 const pinned = JSON.parse(readFileSync('book/tutorial/pin.json', 'utf8')).files;

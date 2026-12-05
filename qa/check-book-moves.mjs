@@ -2,8 +2,8 @@
 // or in book/book-moves.json, and each move leads to a page the new index holds. A page that is
 // dropped with no entry fails, and the check names it.
 //
-//   node ../qa/check-book-moves.mjs              the fixtures, then the real index against the index of origin/main
-//   node ../qa/check-book-moves.mjs --old A.json --new B.json --moves M.json   one comparison
+//   node ../../qa/check-book-moves.mjs              the fixtures, then the real index against the index of origin/main
+//   node ../../qa/check-book-moves.mjs --old A.json --new B.json --moves M.json   one comparison
 //
 // The index before a refresh is the one on origin/main: a pull request that refreshes the Book
 // changes book/book-pages.json, and the check compares it with the branch it merges into. Without
@@ -39,7 +39,7 @@ const report = (what, problems) => {
 if (arg('--old')) {
   report('given indexes', problemsOf(read(arg('--old')), read(arg('--new')), read(arg('--moves'))));
 } else {
-  const F = '../qa/fixtures/book-moves';
+  const F = '../../qa/fixtures/book-moves';
   const earlierF = read(`${F}/earlier-pages.json`), laterF = read(`${F}/later-pages.json`);
   report('fixture: complete moves pass', problemsOf(earlierF, laterF, read(`${F}/moves-complete.json`)));
   const missing = problemsOf(earlierF, laterF, read(`${F}/moves-missing.json`));
@@ -51,7 +51,7 @@ if (arg('--old')) {
   else console.log('ok   fixture: a move to a missing page fails');
 
   let previous;
-  try { previous = JSON.parse(execFileSync('git', ['show', 'origin/main:website/book/book-pages.json'], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] })); } catch { previous = null; }
+  try { previous = JSON.parse(execFileSync('git', ['show', 'origin/main:build/website/book/book-pages.json'], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] })); } catch { previous = null; }
   if (!previous) console.log('skip real index: origin/main is not fetched here, so no old index to compare');
   else report('real index against origin/main', problemsOf(previous, read('book/book-pages.json'), read('book/book-moves.json')));
 }

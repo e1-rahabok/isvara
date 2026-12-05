@@ -10,12 +10,12 @@ Source: SCOPE-9 (dropped: the Operations Score, the cost calculator and SLA buil
 
 - Given the Operations Score, the cost calculator, the SLA builder, Cluster KPI, Maturity and the self-assessment
 - When the site is built
-- Then their pages, their code and their entries in the tools index, the sitemap and `llms.txt` are gone, after R-TOOL-006 has removed the health check's use of their modules (`website/site-logic/calculators/opsScore.ts`, `website/site-logic/calculators/clusterKpi.ts`)
-- And the MCP tool `ops_score`, the Ask screen's score pill and the home page's door to the score go with them, after release 1.0 for the first two (the author, 2026-12-02: content first), so no code imports `website/site-logic/calculators/opsScore.ts`
+- Then their pages, their code and their entries in the tools index, the sitemap and `llms.txt` are gone, after R-TOOL-006 has removed the health check's use of their modules (`build/website/site-logic/calculators/opsScore.ts`, `build/website/site-logic/calculators/clusterKpi.ts`)
+- And the MCP tool `ops_score`, the Ask screen's score pill and the home page's door to the score go with them, after release 1.0 for the first two (the author, 2026-12-02: content first), so no code imports `build/website/site-logic/calculators/opsScore.ts`
 - And each old address redirects permanently to `/tools`
 
 Test scenarios:
-- T-TOOL-001b (anywhere, automated by the build; deferred to after release 1.0, when R-TOOL-006 removes the health check's use of the two modules; until then the two modules stay, and the MCP tool `ops_score` and the Ask screen's score pill stay with them): no file imports `website/site-logic/calculators/opsScore.ts` or `website/site-logic/calculators/clusterKpi.ts`, and they no longer exist; the MCP tool list has no `ops_score`.
+- T-TOOL-001b (anywhere, automated by the build; deferred to after release 1.0, when R-TOOL-006 removes the health check's use of the two modules; until then the two modules stay, and the MCP tool `ops_score` and the Ask screen's score pill stay with them): no file imports `build/website/site-logic/calculators/opsScore.ts` or `build/website/site-logic/calculators/clusterKpi.ts`, and they no longer exist; the MCP tool list has no `ops_score`.
 - T-TOOL-001a (anywhere, page test): each of `/tools/ops-score`, `/tools/cost-calculator`, `/tools/sla-builder`, `/tools/cluster-kpi`, `/tools/maturity`, `/assess` and `/result` lands on `/tools` with a 308; the tools index lists none of them.
 
 ### R-TOOL-002 The capacity planner works on Agent E2's capacity model
@@ -92,11 +92,11 @@ Source: SCOPE-9 (the RVTools health check kept; each check grounded in a catalog
 - And a check whose section of the Book gives one limit shows red past it and green within it, with no score
 - And a check with neither shows as "to review" and gets no band
 - And a contention counter gets a band only from a catalog row of the same metric and statistic; a counter without one shows as "to review"
-- And each cluster shows how many of its checks are in each band, with no 0 to 100 cluster score, and the health check imports nothing from `website/site-logic/calculators/opsScore.ts` or `website/site-logic/calculators/clusterKpi.ts`
+- And each cluster shows how many of its checks are in each band, with no 0 to 100 cluster score, and the health check imports nothing from `build/website/site-logic/calculators/opsScore.ts` or `build/website/site-logic/calculators/clusterKpi.ts`
 
 Test scenarios:
 - T-TOOL-006a (anywhere, automated by `npm run test:rvtools`, extended): every banded check has a catalog row or a section of the Book; the sample estate's report shows memory latency as "to review".
-- T-TOOL-006b (anywhere, the same test): with the limits 0, 1, 2, 4 and 8, the values 0.5, 1.5, 3 and 7.7 are green, yellow, orange and red; the engine's modules import nothing from `website/site-logic/calculators/opsScore.ts` or `website/site-logic/calculators/clusterKpi.ts`.
+- T-TOOL-006b (anywhere, the same test): with the limits 0, 1, 2, 4 and 8, the values 0.5, 1.5, 3 and 7.7 are green, yellow, orange and red; the engine's modules import nothing from `build/website/site-logic/calculators/opsScore.ts` or `build/website/site-logic/calculators/clusterKpi.ts`.
 
 ### R-TOOL-007 The Fleet Console is hidden
 

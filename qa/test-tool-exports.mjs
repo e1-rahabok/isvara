@@ -6,7 +6,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { pathToFileURL } from 'node:url'
 const ts = req('typescript')
-import { readExport } from '../website/scripts/lib/export-reader.mjs'
+import { readExport } from '../build/website/scripts/lib/export-reader.mjs'
 import { req } from './lib/website-modules.mjs'
 
 const ROOT = process.cwd()

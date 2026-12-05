@@ -1,11 +1,11 @@
 // T-PROTECT-010d (R-PROTECT-010): the layout renders Vercel's two measurement scripts for the live site only. Vercel serves their files
 // to a project that switched them on; on any other deployment the file answers 404 and every page logs one console error.
 import { readFileSync } from 'node:fs';
-import { isLiveSite } from '../website/site-logic/common/deployment.mjs';
+import { isLiveSite } from '../build/website/site-logic/common/deployment.mjs';
 
 const problems = [];
 const expect = (ok, what) => { if (!ok) problems.push(what); };
-const layout = readFileSync(new URL('../website/app/layout.tsx', import.meta.url), 'utf8');
+const layout = readFileSync(new URL('../build/website/app/layout.tsx', import.meta.url), 'utf8');
 
 for (const tag of ['Analytics', 'SpeedInsights']) {
   const at = layout.indexOf(`<${tag} />`);

@@ -1,6 +1,6 @@
 // T-PROTECT-011a (R-PROTECT-011): the file /.well-known/security.txt holds Contact, Expires and Canonical (RFC 9116).
-//   node ../qa/check-security-txt.mjs                              the fixtures and the route's own text
-//   BASE_URL=http://localhost:3000 node ../qa/check-security-txt.mjs   also the served file
+//   node ../../qa/check-security-txt.mjs                              the fixtures and the route's own text
+//   BASE_URL=http://localhost:3000 node ../../qa/check-security-txt.mjs   also the served file
 // Expires must lie in the future and less than one year ahead.
 import { readFileSync } from 'node:fs'
 
@@ -32,7 +32,7 @@ want('Expires a year ahead', good.replace(iso(100), iso(366)), 'year')
 want('no Expires', good.replace('Expires', 'X'), 'Expires')
 
 // The route's own text, at the same fields.
-const src = readFileSync(new URL('../website/app/.well-known/security.txt/route.ts', import.meta.url), 'utf8')
+const src = readFileSync(new URL('../build/website/app/.well-known/security.txt/route.ts', import.meta.url), 'utf8')
 for (const f of ['Contact:', 'Expires:', 'Canonical:']) if (!src.includes(f)) fails.push(`the route does not write ${f}`)
 const days = Number(src.match(/const DAYS = (\d+)/)?.[1])
 if (!(days > 0 && days < 365)) fails.push(`the route's DAYS is ${days}, not under one year`)

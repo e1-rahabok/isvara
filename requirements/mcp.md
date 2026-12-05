@@ -59,7 +59,7 @@ Test scenarios:
 
 Why: an agent that receives a whole Part, about 300,000 tokens for the Book, spends its own budget and its context at once, and `isvara://book/{id}` shows that it does today.
 
-Source: SCOPE-9; the author, 2026-11-30 (performance first); the size of the Book in `website/book/books.json`; Claude's call on the limits, which a setting holds.
+Source: SCOPE-9; the author, 2026-11-30 (performance first); the size of the Book in `build/website/book/books.json`; Claude's call on the limits, which a setting holds.
 
 - Given any read tool
 - When its answer would exceed 24,000 characters (about 6,000 tokens)
@@ -120,7 +120,7 @@ Source: SCOPE-9; R-CONTENT-009 to R-CONTENT-011 (the Book's order, courses and p
 - Given the course map and `requirements/site-map.md`, both read at build time
 - When an agent calls `list_courses`, `read_course` with a topic, `site_map` or reads the resource `isvara://edition`
 - Then `list_courses` lists the topics, `read_course` returns one course's lessons in order, each with its line and its section IDs, and `site_map` returns the pages that exist on this deployment: address, name and who it is for
-- And `site_map` lists no page whose status is planned, and, when `isLiveSite()` of `website/site-logic/common/deployment.mjs` is true (the production deployment of the project that serves isvara.io), no page whose status is parallel only; the parallel site, `isvara-next`, though a production deployment of its own project, lists them
+- And `site_map` lists no page whose status is planned, and, when `isLiveSite()` of `build/website/site-logic/common/deployment.mjs` is true (the production deployment of the project that serves isvara.io), no page whose status is parallel only; the parallel site, `isvara-next`, though a production deployment of its own project, lists them
 - And `isvara://edition` returns the edition of the Book and of the export
 
 Test scenarios:
@@ -247,7 +247,7 @@ Test scenarios:
 
 Why: the gate is what shows that the endpoint still answers after each change, and a tool that no step exercises can break unseen.
 
-Source: T-SITE-006a (the smoke test of the endpoint); R-REPO-013 (the smoke test runs from `website/`); R-DEPLOY-003 (links name the deployment's own address); the live isvara.io endpoint stays as it is until the switch-over (CONSTRAINT-10).
+Source: T-SITE-006a (the smoke test of the endpoint); R-REPO-013 (the smoke test runs from `build/website/`); R-DEPLOY-003 (links name the deployment's own address); the live isvara.io endpoint stays as it is until the switch-over (CONSTRAINT-10).
 
 - Given `npm run mcp:smoke`
 - When it runs against the built site in CI, and against the live address with `MCP_URL`

@@ -16,7 +16,7 @@ jobs:
     timeout-minutes: 25
     defaults:
       run:
-        working-directory: website
+        working-directory: build/website
     steps:
       - uses: actions/checkout@v7
         with:
@@ -25,16 +25,16 @@ jobs:
         with:
           node-version: "22"
           cache: npm
-          cache-dependency-path: website/package-lock.json
+          cache-dependency-path: build/website/package-lock.json
       - run: npm ci --no-audit --no-fund
       - run: npx playwright-core install --with-deps chromium
       - name: Walk the preview
         env:
           BASE_URL: ${{ github.event.deployment_status.environment_url }}
           JOURNEY_OUT: journeys-out
-        run: node ../qa/journeys/runner.mjs
+        run: node ../../qa/journeys/runner.mjs
       - uses: actions/upload-artifact@v7
         if: failure()
         with:
           name: journey-traces
-          path: website/journeys-out
+          path: build/website/journeys-out

@@ -1,7 +1,7 @@
 // The Ask screen against a built site and the stub Agent E2 (qa/stub-agent-e2.mjs), in Chromium.
 //   AGENT_E2_URL=http://127.0.0.1:4599 AGENT_E2_SECRET=stub-secret GUARD_MODEL_BASE_URL=http://127.0.0.1:4599/v1 npx next start -p 3000
-//   node ../qa/stub-agent-e2.mjs 4599 &
-//   BASE_URL=http://localhost:3000 STUB_URL=http://127.0.0.1:4599 CHROME_PATH=... node ../qa/test-ask-page.mjs
+//   node ../../qa/stub-agent-e2.mjs 4599 &
+//   BASE_URL=http://localhost:3000 STUB_URL=http://127.0.0.1:4599 CHROME_PATH=... node ../../qa/test-ask-page.mjs
 // T-ASK-001a, 002a, 002b, 003a, 003b, 003d, 004a, 005a, 007a, 008a, 010a, 011a, 013b (page parts).
 import { req } from './lib/website-modules.mjs'
 const { chromium } = req('playwright-core');

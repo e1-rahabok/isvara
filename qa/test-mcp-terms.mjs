@@ -1,7 +1,7 @@
 // The site map and the terms of the MCP server (R-MCP-005, R-MCP-006) on fixtures: T-MCP-005b, T-MCP-006a (the lookup), T-MCP-006b (the pages).
-//   node ../qa/test-mcp-terms.mjs
-import { pagesOn, plain, rowsOf } from '../website/site-logic/mcp/siteMap.mjs'
-import { catalogPage, lookup } from '../website/site-logic/mcp/terms.mjs'
+//   node ../../qa/test-mcp-terms.mjs
+import { pagesOn, plain, rowsOf } from '../build/website/site-logic/mcp/siteMap.mjs'
+import { catalogPage, lookup } from '../build/website/site-logic/mcp/terms.mjs'
 
 const problems = []
 const expect = (ok, what) => { if (!ok) problems.push(what) }

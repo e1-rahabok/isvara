@@ -160,5 +160,5 @@
 <line x1="113.3" y1="592.6" x2="268.3" y2="592.6" stroke="#1a1a1a" stroke-width="1.4"/>
 <text x="620.0" y="596.0" font-size="10" fill="#333" font-weight="bold">wrong</text>
 <text x="713.3" y="596.0" font-size="10" fill="#555">the article →</text>
-<text x="20" y="717" font-size="10.5" fill="#777">Drawn by website/scripts/draw-directions.mjs; the same parts are listed as text under the image.</text>
+<text x="20" y="717" font-size="10.5" fill="#777">Drawn by build/website/scripts/draw-directions.mjs; the same parts are listed as text under the image.</text>
 </svg>

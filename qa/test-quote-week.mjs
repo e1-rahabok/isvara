@@ -5,12 +5,12 @@
 //   T-SITE-012c  (with BASE_URL) the wrong line comes first, then the label "Wrong", then the quote, on each of the 20 weeks and in the home box; a week with no wrong line shows the quote alone
 //   T-SITE-012a  (figure, with BASE_URL) every week with a figure shows it, and every week without one shows none and no empty frame
 //   T-SITE-012a  (with BASE_URL) the home page's quote opens the week's page, with the quote, the text, a figure and Book links that resolve
-// Run: node ../qa/test-quote-week.mjs     BASE_URL=http://localhost:3000 node ../qa/test-quote-week.mjs   (CHROME_PATH names a Chrome)
+// Run: node ../../qa/test-quote-week.mjs     BASE_URL=http://localhost:3000 node ../../qa/test-quote-week.mjs   (CHROME_PATH names a Chrome)
 import { cpSync, mkdtempSync, readFileSync, writeFileSync, readdirSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { spawnSync } from 'node:child_process'
-import { currentWeek, entryOfAddress, WEEK_ONE_MONDAY } from '../website/site-logic/practice/quoteWeek.mjs'
+import { currentWeek, entryOfAddress, WEEK_ONE_MONDAY } from '../build/website/site-logic/practice/quoteWeek.mjs'
 import { req } from './lib/website-modules.mjs'
 
 const problems = []
@@ -44,7 +44,7 @@ const later = currentWeek(at('2027-06-01T00:00:00Z'), N)
 expect(entryOfAddress('2026-w50', N).index === 0 && later.id !== '2026-w50', '012b: after later weeks, 2026-w50 still opens week 1')
 
 // T-SITE-013c. Change one word of a quote in a copy of the Book: the check must fail; the real Book must pass.
-const real = spawnSync('node', ['../qa/check-quotes.mjs'], { encoding: 'utf8' })
+const real = spawnSync('node', ['../../qa/check-quotes.mjs'], { encoding: 'utf8' })
 expect(real.status === 0, `013c: the check passes on the Book (${real.stderr})`)
 const copy = mkdtempSync(join(tmpdir(), 'books-'))
 cpSync('book/books', copy, { recursive: true })
@@ -52,7 +52,7 @@ const file = readdirSync(copy).find((f) => readFileSync(join(copy, f), 'utf8').i
 if (file) {
   const text = readFileSync(join(copy, file), 'utf8')
   writeFileSync(join(copy, file), text.replace('Correct means the SLA is measured on', 'Correct means the SLA is counted on'))
-  const bad = spawnSync('node', ['../qa/check-quotes.mjs', '--books', copy], { encoding: 'utf8' })
+  const bad = spawnSync('node', ['../../qa/check-quotes.mjs', '--books', copy], { encoding: 'utf8' })
   expect(bad.status !== 0 && /Week 1/.test(bad.stderr), `013c: one changed word fails the check and names week 1 (${bad.status}, ${bad.stderr.trim()})`)
 } else expect(false, '013c: week 1 is not in a book file')
 
