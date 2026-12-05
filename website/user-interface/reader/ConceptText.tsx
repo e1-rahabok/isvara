@@ -5,7 +5,7 @@ import rehypeRaw from 'rehype-raw';
 
 /** The overview of the whole product, shown as the workspace wrote it (R-CONTENT-023). The drawings are the workspace's
  *  own SVG files, copied at the pin; the text the workspace generates sits under each. `sha` is the SHA-256 of the text,
- *  declared on the page so tests/check-concept.mjs can compare the built page with the pin. */
+ *  declared on the page so qa/check-concept.mjs can compare the built page with the pin. */
 export function ConceptText({ text, sha }: { text: string; sha: string }) {
   return (
     <div className="sig-site prose sig-prose" data-source-file="spec/concept.md" data-source-sha256={sha}>

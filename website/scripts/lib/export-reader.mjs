@@ -1,6 +1,6 @@
 // The one reader of Agent E2's knowledge export in isvara's build (R-EXPORT-002, R-CONTENT-017). It reads the snapshot in
 // book/export/, validates it against the schema first, and takes only fields the schema names. Every field is read through
-// `field(record, 'name')`; tests/check-export.mjs finds each name in this file and fails when the schema lacks it.
+// `field(record, 'name')`; scripts/check-export.mjs finds each name in this file and fails when the schema lacks it.
 import { readFileSync } from 'node:fs'
 import { loadSchema, validateExport } from './export-schema.mjs'
 

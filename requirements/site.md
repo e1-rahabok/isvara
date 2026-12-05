@@ -191,7 +191,7 @@ Milestone: M3.5.
 - And while the setting is empty, the link is absent and no page shows a broken one
 
 Test scenarios:
-- T-SITE-011a (anywhere, automated by [website/tests/test-pcm-demo-link.mjs](../website/tests/test-pcm-demo-link.mjs), `npm run test:pcm-link`): with the setting set to a test address, the footer and the menu link to it with `target=_blank`; with the setting empty or not an https address, no such link appears; the demo is never embedded. The manual's link waits for the manual (M7); the live site's link waits for the switch-over.
+- T-SITE-011a (anywhere, automated by [qa/test-pcm-demo-link.mjs](../qa/test-pcm-demo-link.mjs), `npm run test:pcm-link`): with the setting set to a test address, the footer and the menu link to it with `target=_blank`; with the setting empty or not an https address, no such link appears; the demo is never embedded. The manual's link waits for the manual (M7); the live site's link waits for the switch-over.
 
 ### R-SITE-012 The quote of the week opens a page of detail
 

@@ -16,5 +16,5 @@ Source: the author, 2026-11-28 ([round 6](https://github.com/e1-rahabok/private-
 - And it holds everything it shows: no `<script>`, `<foreignObject>` or `<image>`, and no link to another file
 
 Test scenarios:
-- T-REPO-012a (anywhere, automated by [website/tests/check-drawings.mjs](../website/tests/check-drawings.mjs), `npm run check:drawings`, in CI): every SVG under `requirements/`, `architecture/` and `design/` passes the rules above; a repeated attribute, a bare `&`, an unclosed tag or a missing `xmlns` fails and names the file and line. It failed on the three sketches before the fix and passes after.
+- T-REPO-012a (anywhere, automated by [qa/check-drawings.mjs](../qa/check-drawings.mjs), `npm run check:drawings`, in CI): every SVG under `requirements/`, `architecture/` and `design/` passes the rules above; a repeated attribute, a bare `&`, an unclosed tag or a missing `xmlns` fails and names the file and line. It failed on the three sketches before the fix and passes after.
 - T-REPO-012b (anywhere, manual): each drawing linked from [design-directions.md](../design/design-directions.md) and [visitor-experience.md](../design/visitor-experience.md) shows on GitHub's file page.

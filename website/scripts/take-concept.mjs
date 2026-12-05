@@ -5,7 +5,7 @@
 // Writes book/concept/concept.md (the overview), public/concept/parts.svg and public/concept/system.svg (its drawings)
 // and book/concept/pin.json, which holds the commit and the SHA-256 of each file. Nothing is edited by hand and no
 // drawing is redrawn: change the overview in the workspace, then run this with the new commit.
-// tests/check-concept.mjs fails when a copied file, the built page or the overview itself differ from the pin.
+// qa/check-concept.mjs fails when a copied file, the built page or the overview itself differ from the pin.
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { mkdirSync, rmSync, writeFileSync } from 'node:fs';

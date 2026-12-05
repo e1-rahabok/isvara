@@ -12,7 +12,7 @@ The folders follow the order of the work, each one read by the next (R-REPO-014 
 - [`architecture/`](architecture): how it is put together, starting with the [MCP server](architecture/MCP.md).
 - [`design/`](design): how it looks and behaves for a visitor: [`DESIGN.md`](design/DESIGN.md), the design directions, the visitor experience and the wireframes.
 - Build, today in [`website/`](website) and [`fleet-console/`](fleet-console): the Next.js code behind isvara.io, where `book/` is the Book's text and the method tutorial, `site-logic/` the code behind the pages, `user-interface/` what a visitor sees and `scripts/` the programs run by hand; and a separate browser app that the website serves at `/fleet`.
-- QA, today in `website/tests/`: the tests and checks that prove the build meets the requirements.
+- QA, in [`qa/`](qa): the tests and checks that prove the build meets the requirements.
 
 The pages of isvara.io, with who each is for, the milestone that builds it and whether it exists, are listed in [`requirements/site-map.md`](requirements/site-map.md); `npm run check:site-map` keeps that list true. The menus, the wireframes and the journeys are in [`design/visitor-experience.md`](design/visitor-experience.md).
 
@@ -66,7 +66,7 @@ before and the edition after, and then every check is strict.
 
 ## Testing Ask
 
-Ask sends each question to Agent E2 as a job, after the guard. The guard, the two batteries of questions and the tests that run in every pull request are explained in [`website/tests/README.md`](website/tests/README.md). Without an Agent E2 of its own, a developer runs the tests against the stub, `npm run test:ask` and `npm run test:ask-page` from `website/`.
+Ask sends each question to Agent E2 as a job, after the guard. The guard, the two batteries of questions and the tests that run in every pull request are explained in [`qa/README.md`](qa/README.md). Without an Agent E2 of its own, a developer runs the tests against the stub, `npm run test:ask` and `npm run test:ask-page` from `website/`.
 
 ## Intellectual property
 

@@ -1,6 +1,6 @@
 # Requirements: visitor journeys
 
-The paths a visitor takes through the rebuilt site, from the page where they arrive to the page where they get what they came for. Each journey is drawn in [visitor-experience.md](../design/visitor-experience.md), section Journeys, and tested end to end by a Playwright journey test in `website/tests/journeys/`, to write, run against the Vercel preview. A page test checks one page; a journey test checks that the pages lead to each other. Each journey belongs to the milestone in the workspace's [ROADMAP.md](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/ROADMAP.md) in which its last page is built. A journey that starts at the home page in the drawing starts at the first page of its milestone until M7 builds the home page; R-JOURNEY-008 then runs it from the home page. IDs are explained in the [glossary](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/glossary.md).
+The paths a visitor takes through the rebuilt site, from the page where they arrive to the page where they get what they came for. Each journey is drawn in [visitor-experience.md](../design/visitor-experience.md), section Journeys, and tested end to end by a Playwright journey test in `qa/journeys/`, to write, run against the Vercel preview. A page test checks one page; a journey test checks that the pages lead to each other. Each journey belongs to the milestone in the workspace's [ROADMAP.md](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/ROADMAP.md) in which its last page is built. A journey that starts at the home page in the drawing starts at the first page of its milestone until M7 builds the home page; R-JOURNEY-008 then runs it from the home page. IDs are explained in the [glossary](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/glossary.md).
 
 ### R-JOURNEY-001 A first visitor from a search reaches the topic
 
@@ -136,7 +136,7 @@ Milestone: after release 1.0 (the author, 2026-12-02).
 
 - Given a pull request of this repository, after release 1.0
 - When its Vercel preview is ready
-- Then a workflow runs every journey test of this file that its milestone has built, in `website/tests/journeys/`, against the preview, at 1,000 and at 375 pixels wide
+- Then a workflow runs every journey test of this file that its milestone has built, in `qa/journeys/`, against the preview, at 1,000 and at 375 pixels wide
 - And a journey fails when a page answers 4xx or 5xx on isvara.io's own address, when the browser console holds an error, or when a step's link goes nowhere
 - And a journey that fails keeps its Playwright trace and a screenshot as files of the run, and a passing journey keeps none
 - And the workflow reports its result as a check of the pull request, so that a branch protection rule can require it; the author's choice to set that rule on GitHub is deferred until after release 1.0, and until then the architect merges only on a green run

@@ -1,5 +1,5 @@
 // The course map (R-CONTENT-009 to R-CONTENT-012): pure functions over book/book-map.json and the chapter index.
-// The pages (app/(reading)/learn), the check (tests/check-book-map.mjs), the weekly refresh's report and the
+// The pages (app/(reading)/learn), the check (qa/check-book-map.mjs), the weekly refresh's report and the
 // page tests all import this file, so each reads the map one way.
 //
 // A section of the map is { book, heading } as the spec fixes it, with three optional keys that tell two

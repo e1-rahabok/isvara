@@ -1,6 +1,6 @@
 // What a weekly refresh tells the author in its one pull request (R-CONTENT-016): the pages that changed, the addresses that
 // moved (R-CONTENT-015), the notes not yet placed (R-CONTENT-025) and the courses whose sections vanished (R-CONTENT-009, -010).
-// Pure: every input is passed in, so tests/test-refresh-report.mjs runs it on fixtures.
+// Pure: every input is passed in, so qa/test-refresh-report.mjs runs it on fixtures.
 
 const sliceOf = (text, p) => text.split('\n').slice(p.startLine, p.endLine + 1).join('\n')
 const keyOf = (book, slug) => `${book}/${slug}`

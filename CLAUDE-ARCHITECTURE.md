@@ -27,15 +27,15 @@ There is no unit-test framework. `npm run test:rvtools` is a standalone regressi
 RVTools engine (it transpiles `website/site-logic/health-check` with TypeScript's API, writes RVTools-shaped exports in
 every accepted format and asserts what comes back). The other automated checks are the two eval
 batteries, both of which need the dev server up and accept `BASE_URL=https://...` to target another host:
-- `npm run eval` (`website/tests/run.mjs` + `website/tests/queries.json`) asserts a **positive**: every answer
+- `npm run eval` (`qa/run.mjs` + `qa/queries.json`) asserts a **positive**: every answer
   carries a resolving `/read/...` citation link.
-- `npm run eval:injection` (`website/tests/injection.mjs` + `website/tests/injection.json`) asserts **negatives**:
+- `npm run eval:injection` (`qa/injection.mjs` + `qa/injection.json`) asserts **negatives**:
   planted canaries/behaviours must not appear, the numbered rules must not be disclosed, mixed
   messages still answer the genuine question, and legitimate one-off formatting requests are still
   honoured (no over-blocking). Exit 1 on any violation — treat it as a gate for prompt/guard changes.
 
 To run a single query, edit the relevant JSON or call the route directly with `curl`/`fetch` (see
-`website/tests/run.mjs` for the request shape). To run end-to-end **without a Gateway key**, use Ollama:
+`qa/run.mjs` for the request shape). To run end-to-end **without a Gateway key**, use Ollama:
 `USE_LOCAL=1 LOCAL_CONTEXT_CHARS=200000 npm run dev` switches `website/site-logic/answering/model.ts` to a local
 OpenAI-compatible endpoint (`http://localhost:11434/v1`; see README for details).
 
@@ -98,8 +98,8 @@ surfaces, everything grounded in the books.
   `website/site-logic/book-reading/search.ts` does, and a raw-vs-normalised mismatch there silently mislabels every result for a
   book whose top level is not h1.
   **Regenerate all four with `npm run reindex`** (`website/scripts/gen-chapter-index.mjs`) whenever the book
-  Markdown changes; it then runs **`website/tests/check-read-links.mjs --warn`**, which validates every
-  hardcoded `/read/...` link in `website/app/`, `website/user-interface/`, `website/site-logic/`, `tests/` and `website/site-logic/answering/sample-answers.json`
+  Markdown changes; it then runs **`qa/check-read-links.mjs --warn`**, which validates every
+  hardcoded `/read/...` link in `website/app/`, `website/user-interface/`, `website/site-logic/`, `qa/` and `website/site-logic/answering/sample-answers.json`
   against the fresh indexes. Run **`npm run check-links`** for the same check as a hard gate (exit 1).
   This exists because a refresh rots links **silently**: either into a 404 (a page slug disappears)
   or, worse, a 200 that scrolls nowhere (the page survives, the anchor does not). Both shipped
@@ -130,7 +130,7 @@ the same path without the prefix.
 - **`website/app/layout.tsx`** loads IBM Plex Sans/Mono (Serif only for the 2am story copy, not preloaded),
   sets the site metadata + WebSite/Organization JSON-LD, the no-flash theme script, and wraps every
   route in `ThemeProvider → AgentProvider → <div class="sig"> → SignalShell`.
-- **Folders:** the top level holds `requirements/`, `architecture/`, `design/`, `website/` and `fleet-console/`, and `website/` holds `app/`, `public/`, `user-interface/`, `site-logic/`, `book/`, `tests/` and `scripts/`; [README.md](README.md), section Folders, says what each holds, and
+- **Folders:** the top level holds `requirements/`, `architecture/`, `design/`, `qa/`, `website/` and `fleet-console/`, and `website/` holds `app/`, `public/`, `user-interface/`, `site-logic/`, `book/` and `scripts/`; [README.md](README.md), section Folders, says what each holds, and
   `npm run check:folders` keeps the tree true (R-REPO-013). `website/app/` holds only the addresses, grouped in
   route groups by the visitor's reason (`(reading)`, `(asking)`, `(practice)`, `(tools)`, `(about)`),
   which change no address. A new folder at either level needs a requirement that names it first.

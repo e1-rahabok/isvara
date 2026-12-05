@@ -188,7 +188,7 @@ Why: the author asked that the guard and the evals be documented so people can f
 
 Source: answer to Q-WS-136 in [round 6](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/author-input/interview-round-6.md) ("Document the answers so human readers can learn from it"); DESIGN-10. Round 6 keeps the explanation as it was put to the author until this page exists.
 
-- Given `website/tests/README.md`, a document for people, linked from README.md
+- Given `qa/README.md`, a document for people, linked from README.md
 - When a reader who has not seen isvara.io's code reads it
 - Then it explains each layer of the injection guard and where it runs, and what each of the two batteries sends and when it passes
 - And it follows the workspace's [writing rules](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/writing/README.md)
