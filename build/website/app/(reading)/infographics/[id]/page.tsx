@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
+import Link from '@/user-interface/frame/PageLink';
 import { notFound } from 'next/navigation';
 import { Diagram } from '@/user-interface/infographics/Diagram';
 import { CadenceMap } from '@/user-interface/infographics/CadenceMap';

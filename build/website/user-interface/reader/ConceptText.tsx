@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/user-interface/frame/PageLink';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import rehypeRaw from 'rehype-raw';

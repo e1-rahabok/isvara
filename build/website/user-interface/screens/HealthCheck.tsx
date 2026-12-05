@@ -1,6 +1,6 @@
 'use client';
 
-import Link from 'next/link';
+import Link from '@/user-interface/frame/PageLink';
 import { useEffect, useRef, useState } from 'react';
 import { analyse, type Report } from '@/site-logic/health-check/analyse';
 import { TEMPLATE } from '@/site-logic/health-check/counters';

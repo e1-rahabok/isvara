@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
+import Link from '@/user-interface/frame/PageLink';
 import { notFound } from 'next/navigation';
 import { OG_IMAGE } from '@/site-logic/common/seo';
 import { entries, entryOf } from '@/site-logic/weekly-changes/whatsNew';

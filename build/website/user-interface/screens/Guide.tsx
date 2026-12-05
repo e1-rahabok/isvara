@@ -1,6 +1,6 @@
 'use client';
 
-import Link from 'next/link';
+import Link from '@/user-interface/frame/PageLink';
 import { Fragment } from 'react';
 import { addressOfEntry, outlineForBook } from '@/site-logic/book-reading/bookOutline';
 import { useShortcutLabel } from '@/site-logic/common/useShortcutLabel';

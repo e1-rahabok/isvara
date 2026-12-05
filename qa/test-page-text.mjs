@@ -1,6 +1,6 @@
 // T-CONTENT-003b (R-CONTENT-003): a page holds the words of its chapter, equal and in the same order,
-// and adds none. The test renders a fixture chapter through pageMarkdown and chapterComponents of
-// site-logic/book-reading/chapterMarkdown.tsx, with the plugins the page file uses, and compares the
+// and adds none. The test renders a fixture chapter through pageMarkdown of
+// site-logic/book-reading/chapterMarkdown.tsx and markdownHtml of site-logic/book-reading/markdownHtml.ts, with the options the page file uses, and compares the
 // words of the rendered article with the fixture's words (qa/fixtures/page-text-chapter.words.txt,
 // written by hand from the fixture). A fixture with one word inserted into the rendered text, or one
 // word dropped from it, must fail and name the word. The frame (trail, links, actions) is written in
@@ -16,8 +16,6 @@ import { req } from './lib/website-modules.mjs'
 
 const require = req
 const ts = require('typescript')
-const React = require('react')
-const { renderToStaticMarkup } = require('react-dom/server')
 
 // Transpile the real module (as test-rvtools does for the health check), next to node_modules so its
 // imports resolve; the folder is removed afterwards.
@@ -28,24 +26,21 @@ mkdirSync(out, { recursive: true })
 const src = readFileSync('site-logic/book-reading/chapterMarkdown.tsx', 'utf8').replace("'@/site-logic/common/store-address.mjs'", "'./store-address.mjs'").replace("'@/site-logic/book-reading/searchIndex.mjs'", "'./searchIndex.mjs'")
 writeFileSync(path.join(out, 'searchIndex.mjs'), readFileSync('site-logic/book-reading/searchIndex.mjs', 'utf8'))
 writeFileSync(path.join(out, 'store-address.mjs'), readFileSync('site-logic/common/store-address.mjs', 'utf8'))
-const js = ts.transpileModule(src, {
+const transpile = (code) => ts.transpileModule(code, {
   compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022, jsx: ts.JsxEmit.ReactJSX },
 }).outputText
-writeFileSync(path.join(out, 'chapterMarkdown.mjs'), js)
+writeFileSync(path.join(out, 'chapterMarkdown.mjs'), transpile(src))
+// The page's own renderer (R-PERF-001): the Book's Markdown drawn as one string of HTML.
+writeFileSync(path.join(out, 'markdownHtml.mjs'), transpile(readFileSync('site-logic/book-reading/markdownHtml.ts', 'utf8').replace("'@/site-logic/common/store-address.mjs'", "'./store-address.mjs'").replace("'@/site-logic/book-reading/searchIndex.mjs'", "'./searchIndex.mjs'")))
 let failures = 0
 try {
-  const { pageMarkdown, chapterComponents } = await import(pathToFileURL(path.join(out, 'chapterMarkdown.mjs')).href)
-  const { default: ReactMarkdown } = req('react-markdown')
-  const { default: remarkGfm } = req('remark-gfm')
-  const { default: rehypeRaw } = req('rehype-raw')
-  const { default: rehypeSlug } = req('rehype-slug')
+  const { pageMarkdown } = await import(pathToFileURL(path.join(out, 'chapterMarkdown.mjs')).href)
+  const { markdownHtml } = await import(pathToFileURL(path.join(out, 'markdownHtml.mjs')).href)
 
   const FIXTURE = '../../qa/fixtures/page-text-chapter.md'
   const lineCount = readFileSync(FIXTURE, 'utf8').split('\n').length
   const markdown = pageMarkdown(FIXTURE, { startLine: 0, endLine: lineCount })
-  const html = renderToStaticMarkup(
-    React.createElement(ReactMarkdown, { remarkPlugins: [remarkGfm], rehypePlugins: [rehypeRaw, rehypeSlug], components: chapterComponents() }, markdown),
-  )
+  const html = markdownHtml(markdown, { slugs: true })
 
   const decode = (s) => s.replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#x27;|&#39;/g, "'")
   const words = (s) => s.split(/\s+/).filter(Boolean)

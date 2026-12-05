@@ -36,6 +36,23 @@ The roles match too. The customer brings the requirements, the constraints and t
 
 The difference is upkeep. A design document is written once and goes stale. Here the agent reads the files at the start of every session, and scripts check them on every change, so they stay true.
 
+## Words from software teams
+
+Agents and their reports use these words. Each row links to the chapter that explains it.
+
+| Word | A VMware administrator knows it as | Chapter |
+|---|---|---|
+| Branch | A clone changed before the real VM | [12](12-slices-and-sessions.md) |
+| Pull request | A change request with the evidence attached | [12](12-slices-and-sessions.md) |
+| Merge | Approval and change window in one step | [12](12-slices-and-sessions.md) |
+| Continuous integration (CI) | A pre-change health check on every change | [11](11-checks.md) |
+| Linter, type check | A compliance scan; a wizard that rejects a bad field | [11](11-checks.md) |
+| Build gate | A change that cannot proceed while the pre-check is red | [11](11-checks.md) |
+| CodeQL, Dependabot, dependency audit | Hardening review, patch notice, advisory comparison | [11](11-checks.md) |
+| Journey test | A post-change smoke test | [10](10-test-plan-and-traceability.md) |
+| Lighthouse | A threshold alert on a page's speed | [10](10-test-plan-and-traceability.md) |
+| Preview deployment, root directory | A test cluster for one change; the folder the host builds | [20](20-making-it-public.md) |
+
 ## Prompting and specifying
 
 Prompting is how most people start. You describe a change in a chat, the agent makes it, and you ask for the next one. What the system is lives in your head and in the code, and each new chat starts by reading the code again. That is a good way to find out what you want. It stops working when the prototype becomes the product and the parts multiply ([chapter 1](01-why-small-chats-fail.md)).

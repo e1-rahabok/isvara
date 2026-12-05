@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/user-interface/frame/PageLink';
 import { Notes, SectionBlocks, Trail, h1, h2, kicker, type SectionView } from './parts';
 import { PathsNav, type PathsModel } from './PathsNav';
 

@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
+import Link from '@/user-interface/frame/PageLink';
 import { BASE } from '@/site-logic/tutorial/tutorial.mjs';
 import { ALSO, LEADS, LOOP, SPECIFY } from '@/site-logic/tutorial/method.mjs';
 import { OG_IMAGE } from '@/site-logic/common/seo';

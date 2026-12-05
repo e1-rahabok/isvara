@@ -1,7 +1,7 @@
 'use client';
 
 import { useMemo, useState } from 'react';
-import Link from 'next/link';
+import Link from '@/user-interface/frame/PageLink';
 import { COMMON_FILES, EXPORT_COMMIT, PERSONAS, blueprintMarkdown, blueprintPdf, blueprintSeed, fileView, parts, type Block, type Persona } from '@/site-logic/calculators/dashboardBlueprint';
 import { hrefFor } from '../frame/model';
 import { MONO } from '../frame/ui';

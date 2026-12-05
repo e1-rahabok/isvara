@@ -11,7 +11,7 @@ Teaches one topic (for example CPU) in lessons, in teaching order, using the Boo
 
 1. Trail (The Book, the path, the topic) and the title, for example "CPU: a course in six lessons".
 2. Branch links to topics of the other two paths.
-3. Lessons in order. Each shows what the reader will be able to do, a Read first block, and the Book sections for that lesson.
+3. Lessons in order. Each shows what the reader will be able to do, where it reads in the Book as links, and a link to the lesson's own page (`/learn/<topic>/lessons/<n>`, [learn-lesson.md](learn-lesson.md)). The page holds none of the Book's text.
 4. A lesson on what goes wrong, which says so when the Book has no walk-through yet.
 5. Check yourself: a practice round on the topic.
 

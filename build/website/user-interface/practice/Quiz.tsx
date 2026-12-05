@@ -1,6 +1,6 @@
 'use client';
 
-import Link from 'next/link';
+import Link from '@/user-interface/frame/PageLink';
 import { useEffect, useState } from 'react';
 import { drawRound, roundKey, poolFor, offersRound, ROUND, MIN_TOPIC, percentileLine } from '@/site-logic/practice/round.mjs';
 import { topicName, lensPhrase, LENSES } from '@/site-logic/practice/topics.mjs';

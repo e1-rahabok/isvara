@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
+import Link from '@/user-interface/frame/PageLink';
 import { notFound } from 'next/navigation';
 import { noteEntries, noteView } from '@/site-logic/book-reading/notesData';
 import { noteHref } from '@/site-logic/book-reading/notes.mjs';

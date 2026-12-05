@@ -1,6 +1,6 @@
 'use client';
 
-import Link from 'next/link';
+import Link from '@/user-interface/frame/PageLink';
 import { useEffect, useState } from 'react';
 import { shareLine } from '@/site-logic/practice/dailyQuestion.mjs';
 import { isRight } from '@/site-logic/practice/questions.mjs';

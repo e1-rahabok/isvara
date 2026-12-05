@@ -6,7 +6,7 @@ import {
   CATALOG_COMMIT, CLASSES, DEFAULTS, KNOWLEDGE, bindingLabel, capacityMarkdown, capacitySeed, computeCapacity, consumptionBand, consumptionRows, fitPerClass,
   type CapacityInput, type ConsKey,
 } from '@/site-logic/calculators/capacityPlanner';
-import Link from 'next/link';
+import Link from '@/user-interface/frame/PageLink';
 import { MONO } from '../frame/ui';
 import { Actions, AskButton, Cites, CopyButton, PdfButton, Columns, Instrument, Kicker, Note, NumberRow, OutRow, Panel, Stack, StatGrid, TONE, ToolScreen, Verdict, bandTone } from './kit';
 
