@@ -1,7 +1,7 @@
 // T-SITE-002a (R-SITE-002), T-SITE-009a and T-SITE-009b (R-SITE-009): the home page in a browser.
 //   BASE_URL=http://localhost:3000 node ../../qa/test-home.mjs     (CHROME_PATH names a Chrome for Playwright)
-// The parts that exist are checked in the wireframe's order: search and Ask, the three paths, the answer, the two applications,
-// the big picture, Download and How it is built. The quote of the week, the quiz of the week and the page for leaders belong to other
+// The parts that exist are checked in the order of requirements/pages/home.md: search and Ask beside the big picture, the two
+// applications beside the answer, the quiz beside the three paths, Download and How it is built. The quote of the week, the quiz of the week and the page for leaders belong to other
 // requirements (R-SITE-012, R-PRACTICE-008, R-SITE-014): here only that the quote stands in the answer's box, and that the quiz of the week and
 // CIO brief show exactly when their pages are built. The phone's home page (R-SITE-008, T-SITE-008a) is checked at 375 pixels at the end.
 import { existsSync } from 'node:fs'
@@ -15,7 +15,8 @@ const expect = (ok, name) => { if (!ok) problems.push(name) }
 const { chromium } = req('playwright-core')
 const exe = process.env.CHROME_PATH || process.env.CHROMIUM_PATH
 const browser = await chromium.launch({ ...(exe ? { executablePath: exe } : { channel: 'chrome' }), args: ['--no-sandbox'] })
-const SEL = ['[data-home-search]', '[data-home-paths]', '[data-home-answer]', '[data-home-quote]', '[data-home-applications]', '[data-home-picture]', '[data-home-first]', '[data-home-download]', '[data-home-built]']
+// The order of requirements/pages/home.md (the author, 2026-12-05): title, search and Ask beside the big picture; the two applications beside the quote; the quiz beside the Book; then the welcome strip or "Since your last visit", Download and How it is built.
+const SEL = ['[data-home-picture]', '[data-home-search]', '[data-home-applications]', '[data-home-answer]', '[data-home-quote]', '[data-home-paths]', '[data-home-first]', '[data-home-download]', '[data-home-built]']
 try {
   // T-SITE-002a, at 1,440 pixels, as a first visit.
   const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } })
@@ -33,10 +34,10 @@ try {
   }
   const tops = boxes.map((b) => b.y)
   expect(boxes.length === SEL.length && tops.every((t, i) => i === 0 || t >= tops[i - 1] - 1), `002a: the parts come in order (${boxes.map((b) => `${b.s}@${Math.round(b.y)}`).join(' ')})`)
-  const pa = boxes.find((b) => b.s === '[data-home-paths]'), an = boxes.find((b) => b.s === '[data-home-answer]')
-  expect(pa && an && Math.abs(pa.y - an.y) < 1 && pa.x + pa.width <= an.x, '002a: the answer stands beside the paths, at the same top, without overlap')
-  const ap1 = boxes.find((b) => b.s === '[data-home-applications]'), pi1 = boxes.find((b) => b.s === '[data-home-picture]')
-  expect(ap1 && pi1 && Math.abs(ap1.y - pi1.y) < 1 && ap1.x + ap1.width <= pi1.x, '002a: the big picture stands beside the applications')
+  const an = boxes.find((b) => b.s === '[data-home-answer]')
+  const ap1 = boxes.find((b) => b.s === '[data-home-applications]'), pi1 = boxes.find((b) => b.s === '[data-home-picture]'), se1 = boxes.find((b) => b.s === '[data-home-search]')
+  expect(ap1 && an && Math.abs(ap1.y - an.y) < 1 && ap1.x + ap1.width <= an.x, '002a: the quote stands beside the applications, to their right, at the same top')
+  expect(pi1 && se1 && pi1.y < se1.y + se1.height && se1.x + se1.width <= pi1.x + 1 && pi1.y + pi1.height <= ap1.y, '002a: the big picture is the second column of the first part, beside the title, search and Ask, above the applications')
   const fv = boxes.find((b) => b.s === '[data-home-first]'), dl = boxes.find((b) => b.s === '[data-home-download]')
   expect(fv && dl && Math.abs(fv.y - dl.y) < 2 && fv.x < dl.x, '002a: the welcome strip stands beside Download, to its left')
   const paths = boxes.find((b) => b.s === '[data-home-paths]')
@@ -55,9 +56,8 @@ try {
   expect(/^\/week\/\d{4}-w\d{2}$/.test(await page.locator('[data-quote-of-the-week]').first().getAttribute('href')), '002a: the quote opens its week')
   expect(await page.locator('[data-home-quiz]').count() === (built('practice/week') ? 1 : 0), '002a: the quiz of the week shows exactly when /practice/week is built')
   expect(await page.locator('[data-home-leaders]').count() === (built('leaders') ? 1 : 0), '002a: CIO brief shows exactly when /leaders is built')
-  const aa = boxes.find((b) => b.s === '[data-home-answer]')
   const qq = (await page.locator('[data-home-quiz]').count()) ? await page.locator('[data-home-quiz]').first().boundingBox() : null
-  if (qq) expect(Math.abs(qq.x - aa.x) < 1 && qq.y >= aa.y + aa.height - 1, '002a: the quiz of the week stands under the answer, in the same column')
+  if (qq) expect(Math.abs(qq.y - paths.y) < 1 && qq.x + qq.width <= paths.x && qq.y >= an.y + an.height - 1, '002a: the quiz of the week stands beside the Book, to its left, under the quote row')
   // T-SITE-002c: the whole box of the quote is one link; the CIO brief link above it keeps its own address (own browser context, so the visit record of the tests below stays as it is)
   const cq = await browser.newContext({ viewport: { width: 1440, height: 900 } })
   const pq = await cq.newPage()
@@ -98,13 +98,12 @@ try {
   await r.goto(base + '/', { waitUntil: 'networkidle' })
   expect(await r.locator('[data-home-return]').count() === 1 && await r.locator('[data-home-first]').count() === 0, '009a: a return sees "Since your last visit" and not the welcome strip')
   const rt = async (s) => (await r.locator(s).first().boundingBox())?.y ?? -1
-  expect(await rt('[data-home-paths]') <= await rt('[data-home-picture]') && await rt('[data-home-picture]') <= await rt('[data-home-since]') && await rt('[data-home-since]') <= await rt('[data-home-download]'), '002a: on a return, "Since your last visit" comes after the big picture and beside Download')
+  expect(await rt('[data-home-picture]') <= await rt('[data-home-paths]') && await rt('[data-home-paths]') <= await rt('[data-home-since]') && await rt('[data-home-since]') <= await rt('[data-home-download]'), '002a: on a return, "Since your last visit" comes after the Book and beside Download')
   expect(Math.abs(await rt('[data-home-since]') - await rt('[data-home-download]')) < 2, '002a: "Since your last visit" stands beside Download')
   expect(!/\d{4}-\d{2}-\d{2}/.test(await r.textContent('[data-home-since]')) && /20 November 2026/.test(await r.textContent('[data-home-since]')), '008: the date is in plain words')
-  const rp = await r.locator('[data-home-paths]').first().boundingBox(), ra = await r.locator('[data-home-answer]').first().boundingBox()
-  expect(Math.abs(rp.y - ra.y) < 1 && rp.x + rp.width <= ra.x, `002a: on a return with nothing to continue, the answer stands beside the paths (${Math.round(rp.y)} ${Math.round(ra.y)})`)
-  const apx = await r.locator('[data-home-applications]').first().boundingBox(), pix = await r.locator('[data-home-picture]').first().boundingBox()
-  expect(Math.abs(apx.y - pix.y) < 1 && apx.x + apx.width <= pix.x, `002a: on a return, the big picture stands beside the applications (${Math.round(apx.y)} ${Math.round(pix.y)})`)
+  const rra = await r.locator('[data-home-answer]').first().boundingBox(), apx = await r.locator('[data-home-applications]').first().boundingBox(), pix = await r.locator('[data-home-picture]').first().boundingBox()
+  expect(Math.abs(apx.y - rra.y) < 1 && apx.x + apx.width <= rra.x, `002a: on a return, the quote stands beside the applications (${Math.round(apx.y)} ${Math.round(rra.y)})`)
+  expect(pix.y + pix.height <= apx.y && pix.x >= apx.x, `002a: on a return, the big picture is the second column of the first part, above the applications (${Math.round(pix.y)} ${Math.round(apx.y)})`)
   const items = await r.$$eval('[data-home-since] li', (l) => l.length)
   expect(items >= 1 && items <= 3, `009a: at most three titles (${items})`)
   expect(!/\b\d+ (new|changes|updates|articles|pages)\b/i.test(await r.textContent('[data-home-return]')), '009a: no count of changes')

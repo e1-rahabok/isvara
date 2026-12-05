@@ -8,30 +8,30 @@
 <rect x="20.0" y="60.0" width="960.0" height="42.7" rx="5" fill="#e6e6e6" stroke="#8a8a8a" stroke-width="1.2"/>
 <text x="28.0" y="77.0" font-size="12" font-weight="bold" fill="#222">Header</text>
 <text x="28.0" y="92.0" font-size="10.5" fill="#333">isvara · Read · Ask · Applications · Practice · Tools · How it's built · Download · About us · Search ⌘K · theme</text>
-<rect x="100.0" y="116.0" width="800.0" height="53.3" rx="5" fill="#dcdcdc" stroke="#5c5c5c" stroke-width="1.2"/>
-<text x="108.0" y="133.0" font-size="12" font-weight="bold" fill="#222">Search and Ask</text>
+<rect x="100.0" y="116.0" width="460.0" height="100.0" rx="5" fill="#dcdcdc" stroke="#5c5c5c" stroke-width="1.2"/>
+<text x="108.0" y="133.0" font-size="12" font-weight="bold" fill="#222">Title, one sentence on the Book's approach and Search and Ask</text>
 <text x="108.0" y="148.0" font-size="10.5" fill="#333">Search box  ·  Ask box, with "Continue your last thread" when one is kept</text>
-<rect x="100.0" y="180.0" width="528.0" height="74.7" rx="5" fill="#ffffff" stroke="#5c5c5c" stroke-width="1.2" stroke-dasharray="6 4"/>
-<text x="108.0" y="197.0" font-size="12" font-weight="bold" fill="#222">Continue reading (return visit only)</text>
-<text x="108.0" y="212.0" font-size="10.5" fill="#333">The last page of the Book read, at its section</text>
-<rect x="100.0" y="265.3" width="528.0" height="181.3" rx="5" fill="#f3f3f3" stroke="#8a8a8a" stroke-width="1.2"/>
-<text x="108.0" y="282.3" font-size="12" font-weight="bold" fill="#222">The Book</text>
-<text x="108.0" y="297.3" font-size="10.5" fill="#333">In order · The SP5 framework · From an object · a technology · an operation</text>
-<rect x="644.0" y="180.0" width="256.0" height="128.0" rx="5" fill="#dcdcdc" stroke="#5c5c5c" stroke-width="1.2"/>
-<text x="652.0" y="197.0" font-size="12" font-weight="bold" fill="#222">Quote of the week</text>
-<text x="652.0" y="212.0" font-size="10.5" fill="#333">One of the author's lines, a mistake struck above it</text>
-<text x="652.0" y="227.0" font-size="10.5" fill="#333">Click: the detail</text>
-<text x="652.0" y="242.0" font-size="10.5" fill="#333">CIO brief: the eleven corrections on one page →</text>
-<rect x="644.0" y="318.7" width="256.0" height="128.0" rx="5" fill="#dcdcdc" stroke="#5c5c5c" stroke-width="1.2"/>
-<text x="652.0" y="335.7" font-size="12" font-weight="bold" fill="#222">Quiz of the week</text>
-<text x="652.0" y="350.7" font-size="10.5" fill="#333">Five questions for the week</text>
-<text x="652.0" y="365.7" font-size="10.5" fill="#333">Your last score</text>
-<rect x="100.0" y="457.3" width="392.0" height="80.0" rx="5" fill="#f3f3f3" stroke="#8a8a8a" stroke-width="1.2"/>
-<text x="108.0" y="474.3" font-size="12" font-weight="bold" fill="#222">Two applications</text>
-<text x="108.0" y="489.3" font-size="10.5" fill="#333">PCM · Your own vCenter (once its hosted copy is live) · Runs in your private cloud</text>
-<rect x="508.0" y="457.3" width="392.0" height="80.0" rx="5" fill="#f3f3f3" stroke="#8a8a8a" stroke-width="1.2"/>
-<text x="516.0" y="474.3" font-size="12" font-weight="bold" fill="#222">Parts of the product</text>
-<text x="516.0" y="489.3" font-size="10.5" fill="#333">Agent E2 holds the knowledge; the other parts read it. The whole concept →</text>
+<rect x="576.0" y="116.0" width="324.0" height="100.0" rx="5" fill="#f3f3f3" stroke="#8a8a8a" stroke-width="1.2"/>
+<text x="584.0" y="133.0" font-size="12" font-weight="bold" fill="#222">The Big Picture (second column of the first part)</text>
+<text x="584.0" y="148.0" font-size="10.5" fill="#333">Agent E2 holds the knowledge; the other parts read it. The whole concept →</text>
+<rect x="100.0" y="226.7" width="460.0" height="86.7" rx="5" fill="#f3f3f3" stroke="#8a8a8a" stroke-width="1.2"/>
+<text x="108.0" y="243.7" font-size="12" font-weight="bold" fill="#222">Two applications</text>
+<text x="108.0" y="258.7" font-size="10.5" fill="#333">PCM · Your own vCenter (once its hosted copy is live) · Runs in your private cloud</text>
+<rect x="576.0" y="226.7" width="324.0" height="86.7" rx="5" fill="#dcdcdc" stroke="#5c5c5c" stroke-width="1.2"/>
+<text x="584.0" y="243.7" font-size="12" font-weight="bold" fill="#222">Quote of the week</text>
+<text x="584.0" y="258.7" font-size="10.5" fill="#333">One of the author's lines, the mistake it corrects shown in red above it</text>
+<text x="584.0" y="273.7" font-size="10.5" fill="#333">Click: the detail</text>
+<text x="584.0" y="288.7" font-size="10.5" fill="#333">CIO brief: the eleven corrections on one page →</text>
+<rect x="100.0" y="324.0" width="256.0" height="200.0" rx="5" fill="#dcdcdc" stroke="#5c5c5c" stroke-width="1.2"/>
+<text x="108.0" y="341.0" font-size="12" font-weight="bold" fill="#222">Quiz of the week</text>
+<text x="108.0" y="356.0" font-size="10.5" fill="#333">Five questions for the week</text>
+<text x="108.0" y="371.0" font-size="10.5" fill="#333">Your last score</text>
+<rect x="372.0" y="324.0" width="528.0" height="53.3" rx="5" fill="#ffffff" stroke="#5c5c5c" stroke-width="1.2" stroke-dasharray="6 4"/>
+<text x="380.0" y="341.0" font-size="12" font-weight="bold" fill="#222">Continue reading (return visit only)</text>
+<text x="380.0" y="356.0" font-size="10.5" fill="#333">The last page of the Book read, at its section</text>
+<rect x="372.0" y="388.0" width="528.0" height="136.0" rx="5" fill="#f3f3f3" stroke="#8a8a8a" stroke-width="1.2"/>
+<text x="380.0" y="405.0" font-size="12" font-weight="bold" fill="#222">The Book</text>
+<text x="380.0" y="420.0" font-size="10.5" fill="#333">In order · The SP5 framework · From an object · a technology · an operation</text>
 <rect x="100.0" y="548.0" width="256.0" height="80.0" rx="5" fill="#ffffff" stroke="#5c5c5c" stroke-width="1.2" stroke-dasharray="6 4"/>
 <text x="108.0" y="565.0" font-size="12" font-weight="bold" fill="#222">Since your last visit (return visit only)</text>
 <text x="108.0" y="580.0" font-size="10.5" fill="#333">The three newest changes, a correction marked</text>
