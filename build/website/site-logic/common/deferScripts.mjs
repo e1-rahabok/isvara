@@ -6,7 +6,7 @@
 // has been drawn, makes them real, in the order they were written. A visitor with no script sees the same page as before; the tags stay in the HTML
 // as inert tags, so the size check still counts their files.
 
-const SCRIPT_TAG = /<script\b([^>]*?)\ssrc="([^"]+)"([^>]*)><\/script>/g;
+const SCRIPT_TAG = /<script\b([^>]*?)\ssrc="([^"]+)"([^>]*)><\/script[^>]*>/g;
 const PRELOAD = /<link rel="preload" as="script"[^>]*>/g;
 
 export const LOADER = 'function l(){if(l.d)return;l.d=1;document.querySelectorAll(\'script[type="text/deferred"]\').forEach(function(o){var s=document.createElement("script");s.src=o.getAttribute("src");s.async=false;if(o.id)s.id=o.id;document.body.appendChild(s)})}requestAnimationFrame(function(){setTimeout(l,0)});setTimeout(l,2000)';
