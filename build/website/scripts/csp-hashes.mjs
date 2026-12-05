@@ -7,6 +7,7 @@
 import { readFileSync, writeFileSync, readdirSync, statSync, existsSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { policyHeaders, routeOfHtml } from '../site-logic/common/csp.mjs';
+import { deferScripts } from '../site-logic/common/deferScripts.mjs';
 import { mergeFlightScripts, scriptHashes, styleHashes } from '../site-logic/common/cspHashes.mjs';
 
 const APP = '.next/server/app';
@@ -41,7 +42,7 @@ export function patch() {
     const route = routeOfHtml(rel);
     if (!route) continue;
     const original = readFileSync(file, 'utf8');
-    const html = mergeFlightScripts(original);
+    const html = route.startsWith('/read/') ? deferScripts(mergeFlightScripts(original)) : mergeFlightScripts(original);
     if (html !== original) writeFileSync(file, html);
     if (route === '/_not-found') { notFound = html; continue; }
     rules.push(ruleOf(route, html));

@@ -9,6 +9,9 @@ export async function run(j) {
   })
   await j.step('open a Book page with an empty cache', () => j.open('/read/part-3/cpu'))
   await j.step('no script of the first load holds the spreadsheet reader', async () => {
+    // The page releases its scripts after its first frame (R-PERF-001), so they arrive a moment after the page's own load.
+    for (let i = 0; i < 100 && !scripts.length; i++) await page.waitForTimeout(100)
+    await page.waitForLoadState('networkidle')
     if (!scripts.length) throw new Error('the page loaded no script of its own')
     for (const r of scripts) {
       if (/xlsx|sheetjs/i.test(r.url())) throw new Error(`${r.url()} is the spreadsheet reader`)

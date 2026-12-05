@@ -221,6 +221,11 @@ jobs:
         run: |
           npm run check:bundle-size
           npm run test:bundle-size
+      - name: A Book page's text is sent once (T-PERF-002d)
+        run: |
+          npm run check:book-text-once
+          npm run test:book-text-once
+          npm run test:defer-scripts
       - name: The Lighthouse assertion fails a slow, a shifting and a blocking report (T-PERF-001b, T-PERF-003c)
         run: npm run test:lighthouse
       - name: The journey runner fails a broken link and a console error (T-JOURNEY-010b, T-JOURNEY-010c)
