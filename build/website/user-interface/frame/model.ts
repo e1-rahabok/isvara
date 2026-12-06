@@ -139,7 +139,7 @@ export const TOOL_GROUPS: { name: string; short: string; color: string; tools: T
     ['03', 'Capacity', 'Capacity Planner', 'Size Gold, Silver and Bronze classes on your hosts.', 'Open the Planner', 'capacity-planner'],
     ['04', 'Resilience', 'Failover Capacity', 'The capacity left after hosts fail.', 'Model a host loss', 'failover-capacity']] },
   { name: 'Troubleshooting', short: 'The checks to run when a service is slow.', color: 'var(--orange)', tools: [
-    ['05', 'The method', 'Advanced Troubleshooting', 'The five checks to run for any slowness.', 'Walk the map', 'advanced-troubleshooting']] },
+    ['05', 'The method', 'Advanced Troubleshooting', 'The five checks to run for any slowness.', 'Open the map', 'advanced-troubleshooting']] },
 ];
 export const TOOL_OUT: Record<string, [string, string]> = {
   '01': ['Super-metric syntax', 'guide + docs'], '02': ['Dashboard set', 'guide + docs'], '03': ['Capacity plan', 'guide'],

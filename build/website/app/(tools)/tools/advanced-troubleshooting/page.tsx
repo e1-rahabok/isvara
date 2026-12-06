@@ -1,5 +1,4 @@
-import TalkCanvas from '@/user-interface/tools/advanced-troubleshooting/TalkCanvas';
-import { STORY } from '@/user-interface/tools/advanced-troubleshooting/story';
+import Infographic from '@/user-interface/tools/advanced-troubleshooting/Infographic';
 import { ToolFrame } from '@/user-interface/screens/ToolFrame';
 import { Actions, AskButton, Cites, Columns, Note, Panel, ToolScreen } from '@/user-interface/tools/kit';
 import { MONO } from '@/user-interface/frame/ui';
@@ -22,7 +21,7 @@ const ld = {
       operatingSystem: 'Web',
       browserRequirements: 'Requires JavaScript',
       description:
-        'An explorable map of private-cloud troubleshooting: the five checks, the three maturity levels for availability and performance, and the operating model that makes diagnosis rare.',
+        'An infographic of private-cloud troubleshooting: the five checks, the three maturity levels for availability and performance, and the operating model that makes diagnosis rare.',
       isPartOf: { '@id': `${SITE_URL}/#website` },
       isAccessibleForFree: true,
       offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
@@ -52,16 +51,13 @@ export default function AdvancedTroubleshootingPage() {
       <ToolScreen
         no="10" name="Advanced Troubleshooting"
         title="Advanced Troubleshooting."
-        lede="The best troubleshooting is not having to. Walk the argument as a map."
+        lede="The best troubleshooting is not having to. Click a box to read more."
       >
-        {/* The canvas keeps its own world-pixel design and the border-box base it was built on. */}
         <ToolFrame>
-          <TalkCanvas />
+          <Infographic />
         </ToolFrame>
         <p style={{ margin: '14px 0 0', fontFamily: MONO, fontSize: '12px', lineHeight: 1.6, color: 'var(--mute)' }}>
-          {STORY.length} beats: use → and ← to walk them, or tap any card to jump to it. Drag to pan. On a keyboard,
-          click the map once to take control, then Space steps forward, 0 fits the whole thing and N shows the presenter
-          notes. Present goes fullscreen; End or Escape comes back. The ↗ on a card opens that section of the guide.
+          Click a box to read more, and click it again to close it. The link under a box opens that section of the guide.
         </p>
 
         <div style={{ marginTop: 'clamp(36px,5vw,56px)' }}>

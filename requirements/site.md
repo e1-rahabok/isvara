@@ -137,7 +137,7 @@ Why: isvara.io is built for the desktop, and on a phone it offers only what suit
 Source: PRINCIPLE-8 (answer to Q-ISVARA-3: "Optimize for desktop not mobile"); the design in [visitor-experience.md](../design/visitor-experience.md), section On a phone.
 
 - Given a screen narrower than 768 pixels
-- When a page of the phone set opens (home, a page of the Book, a tutorial chapter, the whole concept, `/learn` and a course, Ask, today's question, What's New, search)
+- When a page of the phone set opens (home, a page of the Book, a tutorial chapter, the whole concept, `/learn` and a course, Ask, today's question, What's New, search, and the Advanced troubleshooting page, whose boxes stack in one column: R-TOOL-010)
 - Then it shows the parts listed for it in the section On a phone, in one column, with no sideways scrolling
 - And when any other page opens, the quiz round included, it shows only the invitation: what the page does, a screenshot, Copy link and Share, and links to the pages of the phone set that exist, so no What's New link shows until its page exists (R-SITE-003)
 - And the phone menu holds Learn, Ask, Today's question and What's New, then the desktop pages under "Best on a desktop"
