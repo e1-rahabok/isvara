@@ -4,7 +4,7 @@ import { buildPool } from '@/site-logic/practice/quizPool.mjs';
 import { publishable } from '@/site-logic/practice/quizData.mjs';
 import { OG_IMAGE } from '@/site-logic/common/seo';
 
-const TITLE = 'Quiz: ten questions at a time';
+const TITLE = 'Quiz: up to ten questions at a time';
 const DESC = 'Short rounds of multiple-choice questions on running a private cloud: tick every option that applies, then read why each is right or wrong.';
 
 export const metadata: Metadata = {

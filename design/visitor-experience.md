@@ -22,7 +22,7 @@ The author, 2026-11-29, reviewing the whole experience: "A VMware Admin comes to
 - **Second, what the visitor does not know:** Demo PCM, Demo Your own vCenter, and the big picture: the six parts and how they fit (`/concept`).
 - **Third, a reason to return each week:** the quote of the week, with a page of detail; the quiz of the week, with a score to share.
 - **Fourth, what the visitor takes away:** Download, the book and its files; Spec-driven Development, the tutorial on spec-driven development, which also shows how the site's technical parts work together; Team.
-- **Kept, below the first screen and in the menus:** Practice (the quiz, the quiz of the week, the mastery map, the 2am game), Tools (the calculators and the health check), What's New, Write to us, MCP. They serve readers who come back; none competes with the three ways.
+- **Kept, below the first screen and in the menus:** Practice (the mastery map with its quiz rounds, the quiz of the week, the 2am game), Tools (the calculators and the health check), What's New, Write to us, MCP. They serve readers who come back; none competes with the three ways.
 
 ### Plan
 
@@ -339,10 +339,9 @@ The page a CIO reads in three minutes ([design-directions.md](design-directions.
 
 1. **Header** (full width): isvara · Read · Ask · Applications · Practice · Tools · Download · Search ⌘K · theme
 2. **Title** (columns 1 to 12 of 12): Practice · quizzes and a game on private cloud operations
-3. **Quiz** (columns 1 to 6 of 12, to use): A path or a crossing; 10 questions; Start a round
-4. **Mastery map** (columns 7 to 12 of 12, to use): Paths × lenses, filled as you prove each part; Open
-5. **Quiz of the week** (columns 1 to 6 of 12, to use): Five questions for the week; Play
-6. **2am game** (columns 7 to 12 of 12, to use): Three incidents; Play
+3. **Mastery map** (columns 1 to 4 of 12, to use): Paths × lenses; pick a cell to play up to 10 questions; Open
+4. **Quiz of the week** (columns 5 to 8 of 12, to use): Five questions for the week; Play
+5. **2am game** (columns 9 to 12 of 12, to use): Three incidents; Play
 
 </details>
 <!-- end wireframe practice -->

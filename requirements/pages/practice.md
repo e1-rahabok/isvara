@@ -10,11 +10,11 @@ One page that leads to every way of practising.
 ## Sections, in order
 
 1. Title: quizzes and a game on private cloud operations; a line that answers stay in this browser.
-2. Cards: Quiz, Mastery map, Quiz of the week, 2am game.
+2. Cards: Mastery map (it starts the quiz rounds), Quiz of the week, 2am game.
 
 ## Actions of the visitor
 
-- Start a round, open the map, take the weekly quiz or play 2am.
+- Open the map and start a round from a cell, take the weekly quiz or play 2am.
 
 ## Source of the content
 
