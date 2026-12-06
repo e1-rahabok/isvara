@@ -170,17 +170,17 @@ try {
   await blocked.close()
   expect(errors.length === 0, `no console error on the home page (${errors.join(' | ')})`)
 
-  // T-SITE-008a, at 375 pixels: the phone's home page. The Ask box first, then search, this week, today's question and the invitation; nothing of the desktop layout.
+  // T-SITE-008a, at 375 pixels: the phone's home page. The Ask box first, then search, this week and the invitation; nothing of the desktop layout.
   const phone = await browser.newPage({ viewport: { width: 375, height: 800 }, hasTouch: true, isMobile: true })
   await phone.goto(base + '/', { waitUntil: 'networkidle' })
   const over = await phone.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)
   expect(over <= 0, `at 375 pixels the page is no wider than the screen (${over} px over)`)
   const yOf = async (sel) => ((await phone.locator(sel).first().isVisible()) ? (await phone.locator(sel).first().boundingBox()).y : -1)
-  const order = [await yOf('.home-ask'), await yOf('[data-home-search]'), await yOf('[data-home-week]'), await yOf('[data-home-today]'), await yOf('[data-home-invitation]')]
-  expect(order.every((y, i) => y > 0 && (i === 0 || y > order[i - 1])), `008a: at 375 pixels the Ask box, search, this week, today's question and the invitation show in that order (${order.join(' ')})`)
+  const order = [await yOf('.home-ask'), await yOf('[data-home-search]'), await yOf('[data-home-week]'), await yOf('[data-home-invitation]')]
+  expect(order.every((y, i) => y > 0 && (i === 0 || y > order[i - 1])), `008a: at 375 pixels the Ask box, search, this week and the invitation show in that order (${order.join(' ')})`)
   for (const gone of ['[data-home-paths]', '[data-home-applications]', '[data-home-picture]', '[data-home-download]', '[data-home-built]', '[data-home-answer]', '[data-home-tools]']) expect(!(await phone.locator(gone).first().isVisible()), `008a: ${gone} does not show at 375 pixels`)
   const hp = await phone.$$eval('[data-home-phone] a', (l) => l.map((a) => a.getAttribute('href')))
-  expect(hp.includes('/practice/daily') && hp.includes('/whats-new'), `008a: the phone parts link to today's question and What's New (${hp.join()})`)
+  expect(!hp.includes('/practice/daily') && hp.includes('/whats-new'), `008a: the phone parts link to What's New and not to the daily question (${hp.join()})`)
   for (const h of hp) expect((await phone.request.get(base + h)).status() === 200, `008a: ${h} resolves`)
   expect((await phone.textContent('[data-home-invitation]')).includes('built for a desktop'), '008a: the invitation says what is built for a desktop')
   const week = await phone.$$eval('[data-home-week] li', (l) => l.length)

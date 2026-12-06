@@ -10,11 +10,11 @@ One page that leads to every way of practising.
 ## Sections, in order
 
 1. Title: quizzes and a game on private cloud operations; a line that answers stay in this browser.
-2. Cards: Quiz, Mastery map, Today's question, Quiz of the week, 2am game.
+2. Cards: Quiz, Mastery map, Quiz of the week, 2am game.
 
 ## Actions of the visitor
 
-- Start a round, open the map, answer today's question, take the weekly quiz or play 2am.
+- Start a round, open the map, take the weekly quiz or play 2am.
 
 ## Source of the content
 
@@ -24,7 +24,7 @@ The words: [`build/website/wording/practice.md`](../../build/website/wording/pra
 
 ## Notes
 
-On a phone it says Practice is best on a desktop and offers links to read, ask, today's question and What's New.
+On a phone it says Practice is best on a desktop and offers links to read, ask and What's New.
 
 ## More detail
 

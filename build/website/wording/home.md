@@ -188,7 +188,7 @@ Read the tutorial
 
 ## phone-section-label
 <!-- Shown: the name of the phone's area below the Ask box for a screen reader; not seen on the page -->
-This week, today's question and the desktop
+This week and the desktop
 
 ## week-label
 <!-- Shown: the small label of the list of changes, on a phone -->
@@ -197,18 +197,6 @@ This week
 ## whats-new-link
 <!-- Shown: the link under that list, on a phone -->
 What's New
-
-## today-label
-<!-- Shown: the small label of today's question, on a phone -->
-Today's question
-
-## today-text
-<!-- Shown: the text of that box, on a phone -->
-One question about running a private cloud, the same for every visitor today.
-
-## today-link
-<!-- Shown: the link of that box, on a phone -->
-Answer today's question
 
 ## desktop-label
 <!-- Shown: the small label of the last box, on a phone -->

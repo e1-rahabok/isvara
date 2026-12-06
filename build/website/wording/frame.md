@@ -64,10 +64,6 @@ Team
 <!-- Shown: the first entry of the phone menu -->
 Learn
 
-## todays-question
-<!-- Shown: the third entry of the phone menu -->
-Today's question
-
 ## site-name
 <!-- Shown: the name beside the logo at the left of the header, and the name beside the logo in the footer -->
 Isvara

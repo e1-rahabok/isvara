@@ -100,7 +100,7 @@ export function Home({ starts, parts, entries, applications, quote, built }: Hom
         )}
       </section>
 
-      {/* Below 768 pixels the home page is the phone set: the Ask box and search above, then this week, today's question and the invitation (R-SITE-008). */}
+      {/* Below 768 pixels the home page is the phone set: the Ask box and search above, then this week and the invitation (R-SITE-008). */}
       <HomePhone entries={entries} />
 
       <section className="desktop-only" style={section} aria-label={wording('home', 'main-section-label')}>
