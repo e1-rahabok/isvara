@@ -1,6 +1,6 @@
 {
   "repo": "e1-rahabok/private-cloud-workspace",
-  "commit": "a32b8a12e2e00ae4e184346a4d6b067e37eaf054",
+  "commit": "e0b3cce97a31ddafa2cfa992dff3333755dfae56",
   "files": {
     "tutorial/01-why-small-chats-fail.md": "a3a21dd6679641e52171c7b52623bef6061d3c1c1bc5c3b1e700659e06021669",
     "tutorial/02-the-method.md": "1bb75ee56c2852af60a691b7d023f201611e1ee2de2914640fd4ec6ca7a3e635",
@@ -13,11 +13,11 @@
     "tutorial/09-seams-and-owners.md": "72b89d02d20197c75879935a6a4a7e52440d7f30261aa434e583e27554cafceb",
     "tutorial/10-test-plan-and-traceability.md": "451f374182a96495e3fdc46643d8d9a2054c2d6c6fa7c6bd3f96a31eaaaf619f",
     "tutorial/11-checks.md": "e3eb8986dbd80e7951b2cf818601b7fbcd11f5538c6ea549e0fe68ea0b6ecfe3",
-    "tutorial/12-slices-and-sessions.md": "0d8049d05989be7d5906dd109a1c0e0cb732d7a84f72922a32cefd6e729513bb",
-    "tutorial/13-working-with-the-agent.md": "80fb40b8b1296278c48035a76158ba64e7442b8d384dbe2b41118a6b55a3e2db",
+    "tutorial/12-slices-and-sessions.md": "779ee6448d32275cd8814cfc78131f8c721d046aacb161412804fc1a508d9ea6",
+    "tutorial/13-working-with-the-agent.md": "ab383c5e324622eb370abf5d4857766ed6a64a6aed6299dcb1d286e8ee869238",
     "tutorial/14-names-and-vocabulary.md": "7cea77f299be26a3985ed428624d745a3e9da875b955927b3e65d8e9a4b8079c",
     "tutorial/15-trust-in-ai-written-content.md": "2d001f857ff9762dbdb7d2072b1ac97152a35bd25f2f36af8f3d768dc10bb2e5",
-    "tutorial/16-case-study.md": "02daefa01d0a18c1329dcd9bf6b4973f3cc9c54ba127ec549b5c260318c76fd0",
+    "tutorial/16-case-study.md": "a93e41393986ff473a8cf0ca0c4742a0ebb36c7f72e8b80b3bc85c89c29e1fea",
     "tutorial/17-your-first-project.md": "50800227d8d79427bd8e224c66c3d019ee15508302a021b92982c092f0bcc824",
     "tutorial/18-signs-of-failure.md": "7a86492cd3d60a1810b5dd2958b6d4219fa9ab1613d3100d35a42c049943e57b",
     "tutorial/19-from-two-agents-to-many.md": "956410186ec1aad7ad1b9db767b5f3c51bcf4757b2cc4d91a68bf9da048d5434",
