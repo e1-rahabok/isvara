@@ -146,6 +146,19 @@ const PAGES = [
     ],
   },
   {
+    id: 'tool-flow', title: 'The Cost and Price calculator, a flow of six steps', address: '/tools/cost-calculator', screen: DESKTOP, h: 1000,
+    parts: [
+      HEADER,
+      { c: 1, w: 12, y: 96, h: 60, t: 'Trail and title', l: ['Tools / Cost and Price calculator'] },
+      { c: 1, w: 12, y: 176, h: 96, t: 'The map', l: ['Your VMs → VMs per host → Cost of one host → Cost of one VM → Your private cloud → Public cloud and saving', 'Each box shows its headline number and scrolls to its step'] },
+      { c: 1, w: 12, y: 292, h: 150, kind: 'input', t: 'Step 1, Your VMs', l: ['Takes from: nothing', 'Number of VMs · split across Gold, Silver, Bronze · the standard VM · drop an RVTools export', 'Gives: VMs in each class, the standard VM'] },
+      { c: 1, w: 12, y: 458, h: 150, kind: 'input', t: 'Step 2, VMs per host', l: ['Takes from: VMs in each class, the standard VM (links to those numbers)', 'Host cores, speed, memory, sockets · hosts in a cluster · spare hosts · open in the capacity planner', 'Gives: VMs per host in each class, and the limit that binds'] },
+      { c: 1, w: 12, y: 624, h: 120, t: 'Steps 3 to 5', l: ['Cost of one host, cost of one VM in each class, your private cloud', 'Each with Takes from, its inputs and Gives; each number shows its formula with the values filled in'] },
+      { c: 1, w: 12, y: 760, h: 150, kind: 'input', t: 'Step 6, Public cloud, and the saving', l: ['Takes from: the total cost of step 5, the standard VM', 'Public price, extras, discount · the saving as a range · what the comparison leaves out'] },
+      { c: 1, w: 12, y: 926, h: 56, t: 'Exports', l: ['Ask about this result · Copy as Markdown · Print report · Copy link'] },
+    ],
+  },
+  {
     id: 'phone-home', title: 'Home on a phone', address: '/', screen: PHONE, h: 844,
     parts: [
       PHONE_HEADER,
