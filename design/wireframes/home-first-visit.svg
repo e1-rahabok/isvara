@@ -1,53 +1,58 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="696" viewBox="0 0 1000 696" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">
-<rect width="1000" height="696" fill="#ffffff"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="756" viewBox="0 0 1000 756" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">
+<rect width="1000" height="756" fill="#ffffff"/>
 <text x="20" y="26" font-size="15" font-weight="bold" fill="#222">Home, first visit</text>
 <text x="20" y="44" font-size="11.5" fill="#555">/ · desktop, 1,440 px wide</text>
 <text x="980" y="26" font-size="11" fill="#555" text-anchor="end">Dashed: shown only in the case it names</text>
 <text x="980" y="44" font-size="11" fill="#555" text-anchor="end">Darker: something the visitor uses</text>
-<rect x="20" y="60" width="960" height="600" rx="8" fill="#fafafa" stroke="#333" stroke-width="1.5"/>
+<rect x="20" y="60" width="960" height="660" rx="8" fill="#fafafa" stroke="#333" stroke-width="1.5"/>
 <rect x="20.0" y="60.0" width="960.0" height="42.7" rx="5" fill="#e6e6e6" stroke="#8a8a8a" stroke-width="1.2"/>
 <text x="28.0" y="77.0" font-size="12" font-weight="bold" fill="#222">Header</text>
 <text x="28.0" y="92.0" font-size="10.5" fill="#333">isvara · Read · Ask · Applications · Practice · Tools · Download · Search ⌘K · theme</text>
-<rect x="100.0" y="116.0" width="460.0" height="100.0" rx="5" fill="#dcdcdc" stroke="#5c5c5c" stroke-width="1.2"/>
-<text x="108.0" y="133.0" font-size="12" font-weight="bold" fill="#222">Title, main text and Search and Ask (the text is in requirements/pages/home.md)</text>
-<text x="108.0" y="148.0" font-size="10.5" fill="#333">Search box: the Book, figures, metrics, misreadings  ·  Ask box: "Ask Agent E2 about your environment"  [Ask]</text>
-<rect x="576.0" y="116.0" width="324.0" height="100.0" rx="5" fill="#f3f3f3" stroke="#8a8a8a" stroke-width="1.2"/>
-<text x="584.0" y="133.0" font-size="12" font-weight="bold" fill="#222">The Big Picture (second column of the first part)</text>
-<text x="584.0" y="148.0" font-size="10.5" fill="#333">Parts of the product</text>
-<text x="584.0" y="163.0" font-size="10.5" fill="#333">Agent E2 holds the knowledge from the Book</text>
-<text x="584.0" y="178.0" font-size="10.5" fill="#333">isvara.io · PCM · VCF vCommunity Adapter read it. The whole concept →</text>
-<rect x="100.0" y="226.7" width="460.0" height="86.7" rx="5" fill="#f3f3f3" stroke="#8a8a8a" stroke-width="1.2"/>
-<text x="108.0" y="243.7" font-size="12" font-weight="bold" fill="#222">Two applications</text>
-<text x="108.0" y="258.7" font-size="10.5" fill="#333">PCM (Private Cloud Manager): the KPIs of a lab, explained by Agent E2</text>
-<text x="108.0" y="273.7" font-size="10.5" fill="#333">Your own vCenter: a rebuilt vCenter, sample data</text>
-<text x="108.0" y="288.7" font-size="10.5" fill="#333">Each: Runs in your private cloud · Try the hosted copy · How to get it</text>
-<text x="108.0" y="303.7" font-size="10.5" fill="#333">Your own vCenter shows once its hosted copy is live</text>
-<rect x="576.0" y="226.7" width="324.0" height="86.7" rx="5" fill="#dcdcdc" stroke="#5c5c5c" stroke-width="1.2"/>
-<text x="584.0" y="243.7" font-size="12" font-weight="bold" fill="#222">Quote of the week</text>
-<text x="584.0" y="258.7" font-size="10.5" fill="#333">One of the author's lines, the mistake it corrects shown in red above it</text>
-<text x="584.0" y="273.7" font-size="10.5" fill="#333">Click: the detail</text>
-<text x="584.0" y="288.7" font-size="10.5" fill="#333">CIO brief: the eleven corrections on one page →</text>
-<rect x="100.0" y="324.0" width="256.0" height="200.0" rx="5" fill="#dcdcdc" stroke="#5c5c5c" stroke-width="1.2"/>
-<text x="108.0" y="341.0" font-size="12" font-weight="bold" fill="#222">Quiz of the week</text>
-<text x="108.0" y="356.0" font-size="10.5" fill="#333">Five questions for the week</text>
-<text x="108.0" y="371.0" font-size="10.5" fill="#333">A score to share</text>
-<rect x="372.0" y="324.0" width="528.0" height="200.0" rx="5" fill="#f3f3f3" stroke="#8a8a8a" stroke-width="1.2"/>
-<text x="380.0" y="341.0" font-size="12" font-weight="bold" fill="#222">The Book</text>
-<text x="380.0" y="356.0" font-size="10.5" fill="#333">In order: Executive Summary · Part 1 · Part 2 · Part 3 · Part 4</text>
-<text x="380.0" y="371.0" font-size="10.5" fill="#333">The SP5 framework, in order</text>
-<text x="380.0" y="386.0" font-size="10.5" fill="#333">From an object: Guest OS · VM · ESXi · Cluster · Datastore</text>
-<text x="380.0" y="401.0" font-size="10.5" fill="#333">From a technology: CPU · Memory · Storage · Network</text>
-<text x="380.0" y="416.0" font-size="10.5" fill="#333">From an operation: Performance · Capacity · Availability · Configuration</text>
-<rect x="100.0" y="548.0" width="256.0" height="80.0" rx="5" fill="#ffffff" stroke="#5c5c5c" stroke-width="1.2" stroke-dasharray="6 4"/>
-<text x="108.0" y="565.0" font-size="12" font-weight="bold" fill="#222">What isvara.io is (first visit only)</text>
-<text x="108.0" y="580.0" font-size="10.5" fill="#333">One line on what isvara.io is, then:</text>
-<text x="108.0" y="595.0" font-size="10.5" fill="#333">Search · Ask · Read</text>
-<rect x="372.0" y="548.0" width="256.0" height="80.0" rx="5" fill="#f3f3f3" stroke="#8a8a8a" stroke-width="1.2"/>
-<text x="380.0" y="565.0" font-size="12" font-weight="bold" fill="#222">Download</text>
-<text x="380.0" y="580.0" font-size="10.5" fill="#333">The book and its files</text>
-<rect x="644.0" y="548.0" width="256.0" height="80.0" rx="5" fill="#f3f3f3" stroke="#8a8a8a" stroke-width="1.2"/>
-<text x="652.0" y="565.0" font-size="12" font-weight="bold" fill="#222">Spec-driven Development</text>
-<text x="652.0" y="580.0" font-size="10.5" fill="#333">Tutorial on building</text>
-<text x="652.0" y="595.0" font-size="10.5" fill="#333">with an AI agent</text>
-<text x="20" y="682" font-size="10.5" fill="#777">Drawn by build/website/scripts/draw-wireframes.mjs; the same parts are listed as text under the image.</text>
+<rect x="100.0" y="116.0" width="800.0" height="24.0" rx="5" fill="#f3f3f3" stroke="#8a8a8a" stroke-width="1.2"/>
+<text x="108.0" y="133.0" font-size="12" font-weight="bold" fill="#222">Title on one line</text>
+<rect x="100.0" y="148.0" width="460.0" height="73.3" rx="5" fill="#f3f3f3" stroke="#8a8a8a" stroke-width="1.2"/>
+<text x="108.0" y="165.0" font-size="12" font-weight="bold" fill="#222">Main text (the text is in requirements/pages/home.md)</text>
+<text x="108.0" y="180.0" font-size="10.5" fill="#333">Best practices for running a VMware-based private cloud for enterprises. This site offers tools, applications and an AI agent …</text>
+<rect x="576.0" y="148.0" width="324.0" height="73.3" rx="5" fill="#f3f3f3" stroke="#8a8a8a" stroke-width="1.2"/>
+<text x="584.0" y="165.0" font-size="12" font-weight="bold" fill="#222">The Big Picture (second column, at the height of the main text)</text>
+<text x="584.0" y="180.0" font-size="10.5" fill="#333">One drawing: The Book · The Workshop · The AI Brain · The Site · The Data · The Demo</text>
+<text x="584.0" y="195.0" font-size="10.5" fill="#333">One link to the whole concept</text>
+<rect x="100.0" y="228.0" width="800.0" height="50.7" rx="5" fill="#dcdcdc" stroke="#5c5c5c" stroke-width="1.2"/>
+<text x="108.0" y="245.0" font-size="12" font-weight="bold" fill="#222">Search and Ask, each across the full width</text>
+<text x="108.0" y="260.0" font-size="10.5" fill="#333">Search box: the Book, figures, metrics, misreadings</text>
+<text x="108.0" y="275.0" font-size="10.5" fill="#333">Ask box: "Ask Agent E2 about your environment"  [Ask]</text>
+<rect x="100.0" y="286.7" width="460.0" height="86.7" rx="5" fill="#f3f3f3" stroke="#8a8a8a" stroke-width="1.2"/>
+<text x="108.0" y="303.7" font-size="12" font-weight="bold" fill="#222">Two applications</text>
+<text x="108.0" y="318.7" font-size="10.5" fill="#333">PCM (Private Cloud Manager): the KPIs of a lab, explained by Agent E2</text>
+<text x="108.0" y="333.7" font-size="10.5" fill="#333">Your own vCenter: a rebuilt vCenter, sample data</text>
+<text x="108.0" y="348.7" font-size="10.5" fill="#333">Each: Runs in your private cloud · Try the hosted copy · How to get it</text>
+<text x="108.0" y="363.7" font-size="10.5" fill="#333">Your own vCenter shows once its hosted copy is live</text>
+<rect x="576.0" y="286.7" width="324.0" height="86.7" rx="5" fill="#dcdcdc" stroke="#5c5c5c" stroke-width="1.2"/>
+<text x="584.0" y="303.7" font-size="12" font-weight="bold" fill="#222">Quote of the week</text>
+<text x="584.0" y="318.7" font-size="10.5" fill="#333">One of the author's lines, the mistake it corrects shown in red above it</text>
+<text x="584.0" y="333.7" font-size="10.5" fill="#333">Click: the detail</text>
+<text x="584.0" y="348.7" font-size="10.5" fill="#333">CIO brief: the eleven corrections on one page →</text>
+<rect x="100.0" y="384.0" width="256.0" height="200.0" rx="5" fill="#dcdcdc" stroke="#5c5c5c" stroke-width="1.2"/>
+<text x="108.0" y="401.0" font-size="12" font-weight="bold" fill="#222">Quiz of the week</text>
+<text x="108.0" y="416.0" font-size="10.5" fill="#333">Five questions for the week</text>
+<text x="108.0" y="431.0" font-size="10.5" fill="#333">A score to share</text>
+<rect x="372.0" y="384.0" width="528.0" height="200.0" rx="5" fill="#f3f3f3" stroke="#8a8a8a" stroke-width="1.2"/>
+<text x="380.0" y="401.0" font-size="12" font-weight="bold" fill="#222">The Book</text>
+<text x="380.0" y="416.0" font-size="10.5" fill="#333">In order: Executive Summary · Part 1 · Part 2 · Part 3 · Part 4</text>
+<text x="380.0" y="431.0" font-size="10.5" fill="#333">The SP5 framework, in order</text>
+<text x="380.0" y="446.0" font-size="10.5" fill="#333">From an object: Guest OS · VM · ESXi · Cluster · Datastore</text>
+<text x="380.0" y="461.0" font-size="10.5" fill="#333">From a technology: CPU · Memory · Storage · Network</text>
+<text x="380.0" y="476.0" font-size="10.5" fill="#333">From an operation: Performance · Capacity · Availability · Configuration</text>
+<rect x="100.0" y="608.0" width="256.0" height="80.0" rx="5" fill="#ffffff" stroke="#5c5c5c" stroke-width="1.2" stroke-dasharray="6 4"/>
+<text x="108.0" y="625.0" font-size="12" font-weight="bold" fill="#222">What isvara.io is (first visit only)</text>
+<text x="108.0" y="640.0" font-size="10.5" fill="#333">One line on what isvara.io is, then:</text>
+<text x="108.0" y="655.0" font-size="10.5" fill="#333">Search · Ask · Read</text>
+<rect x="372.0" y="608.0" width="256.0" height="80.0" rx="5" fill="#f3f3f3" stroke="#8a8a8a" stroke-width="1.2"/>
+<text x="380.0" y="625.0" font-size="12" font-weight="bold" fill="#222">Download</text>
+<text x="380.0" y="640.0" font-size="10.5" fill="#333">The book and its files</text>
+<rect x="644.0" y="608.0" width="256.0" height="80.0" rx="5" fill="#f3f3f3" stroke="#8a8a8a" stroke-width="1.2"/>
+<text x="652.0" y="625.0" font-size="12" font-weight="bold" fill="#222">Spec-driven Development</text>
+<text x="652.0" y="640.0" font-size="10.5" fill="#333">Tutorial on building</text>
+<text x="652.0" y="655.0" font-size="10.5" fill="#333">with an AI agent</text>
+<text x="20" y="742" font-size="10.5" fill="#777">Drawn by build/website/scripts/draw-wireframes.mjs; the same parts are listed as text under the image.</text>
 </svg>
