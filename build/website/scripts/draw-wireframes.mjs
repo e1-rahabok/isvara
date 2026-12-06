@@ -150,6 +150,19 @@ const PAGES = [
     ],
   },
   {
+    id: 'tool-advanced-troubleshooting', title: 'Advanced troubleshooting', address: '/tools/advanced-troubleshooting', screen: DESKTOP, h: 900,
+    parts: [
+      HEADER,
+      { c: 1, w: 12, y: 96, h: 96, t: 'Trail and title', l: ['Tools / Advanced Troubleshooting', 'Click a box to read more'] },
+      { c: 1, w: 12, y: 212, h: 120, kind: 'input', t: 'The premise box', l: ['Click to open the detail in place'] },
+      { c: 1, w: 4, y: 360, h: 120, kind: 'input', t: 'Region 01, the incident: one box', l: ['Click to open'] },
+      { c: 1, w: 4, y: 500, h: 120, kind: 'input', t: 'Region 02, availability: two boxes', l: ['Each with its link to the Book'] },
+      { c: 5, w: 4, y: 500, h: 120, kind: 'input', t: 'Region 03, performance: nine boxes', l: ['Three to a row'] },
+      { c: 9, w: 4, y: 500, h: 120, kind: 'input', t: 'Region 04, the operating model: two boxes', l: ['A box opens one at a time'] },
+      { c: 1, w: 12, y: 660, h: 100, t: 'The four regions in short, and the link to ask', l: ['No frame, no Present button, no timer, no bottom menu'] },
+    ],
+  },
+  {
     id: 'phone-home', title: 'Home on a phone', address: '/', screen: PHONE, h: 844,
     parts: [
       PHONE_HEADER,

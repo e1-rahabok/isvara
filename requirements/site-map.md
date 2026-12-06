@@ -27,7 +27,7 @@ What each page does, in one short file per page, is in [pages/](pages), with its
 | `/tools/super-metric` | Super metric builder. For: Practitioner. | live, M6 | R-TOOL-004 |
 | `/tools/dashboard-blueprint` | Dashboard blueprint. For: Practitioner. | live, M6 | R-TOOL-005 |
 | `/tools/failover-capacity` | Failover capacity. For: Practitioner. | live, M6 | R-TOOL-003 |
-| `/tools/advanced-troubleshooting` | The Advanced Troubleshooting talk as an explorable canvas. For: Reader. | live, M6 | R-TOOL-003 |
+| `/tools/advanced-troubleshooting` | Advanced troubleshooting as an infographic: click a box to read more. For: Reader. | live, M6 | R-TOOL-003, R-TOOL-010 |
 | `/health-check` | The RVTools health check; it stays as it is in release 1.0. For: Practitioner. | live, after release 1.0 | R-TOOL-006 |
 | `/fleet` | The Fleet Console, framed; see the notes below. For: Practitioner. | live, M6 | R-TOOL-007 |
 | `/2am` | The 2am game; it stays as it is in release 1.0. For: Reader. | live, after release 1.0 | R-PRACTICE-007 |

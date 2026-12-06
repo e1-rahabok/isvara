@@ -398,22 +398,22 @@ The ten tools (nine calculators plus one map):
   (reproduce cached values: 44 VMs/box, $169k budget, $758k/yr savings; re-check formulas against the
   workbooks). The cost tool omits the VKS/Kubernetes sheet.
 - **`advanced-troubleshooting/`** — the odd one out: it computes nothing. It is the Advanced
-  Troubleshooting conference talk ported from a Claude Design prototype as an **explorable canvas**
-  — a 10200×6600 world of 15 cards wired into a tree, a camera that frames each of 25 beats, and an
-  orb that rides the wires. Lives in `build/website/user-interface/tools/advanced-troubleshooting/`: `story.ts` (card
-  geometry, `EDGES`, the beat list), `cards.tsx` (the card fronts, data-driven), `details/<id>.tsx`
-  (one panel per card), `shared.tsx` (primitives), `cites.ts` (each card's `/read` link), and
-  `TalkCanvas.tsx` (the engine). **Every size in the world is a world pixel copied from the design
-  (body copy is 27px)** — the camera scales them, so do not "fix" them to screen-sized numbers.
-  Three integration rules that are load-bearing: the canvas is **inert until clicked** (it only
-  takes keys and the wheel once engaged, so the page still scrolls and the header keeps ⌘K/⌘I, and
-  it never intercepts a modified chord); and the beat lives in **sessionStorage**, so a returning
-  reader opens on the title rather than the finale. It keeps its own `INK`/`SEV` palettes, but every
-  colour in it (those palettes and ~130 literal `rgba()`s) reads an **`--at-*` CSS variable whose
-  fallback is the palette value**; `build/website/user-interface/styles/signal.css` defines them for both themes, so the canvas follows
-  the site theme. New colours in the canvas must follow suit. Its page
-  (`build/website/app/(tools)/tools/advanced-troubleshooting/page.tsx`) is drawn with the kit around the canvas, which sits
-  in `ToolFrame` (`.sig-site`, the border-box base it was built on).
+  Troubleshooting conference talk shown as a plain **infographic** (R-TOOL-010): 15 boxes in four
+  regions, and a click opens one box in place, one at a time. There is no presentation mode, camera,
+  timer, bottom menu or outer frame. Lives in `build/website/user-interface/tools/advanced-troubleshooting/`:
+  `story.ts` (the box ids, the four regions, and `BEAT_BOX`, which maps an old `#bN` address to its
+  box), `Infographic.tsx` (the page component), `cards.tsx` (the box fronts, data-driven),
+  `details/<id>.tsx` (one panel per box), `talkNotes.ts` (the talk's speaker notes, shown as "From the
+  talk" in each open box), `shared.tsx` (primitives) and `cites.ts` (each box's `/read` link). **Every
+  size in the fronts and details is a design pixel (body copy is 27px):** `Infographic.tsx` scales each
+  front and detail to the width it is given, never below a floor, so do not "fix" them to screen-sized
+  numbers. A box is a button (`aria-expanded`); `#b2` and `#<box-id>` open a box. It keeps its own
+  `INK`/`SEV` palettes, but every colour in it (those palettes and ~130 literal `rgba()`s) reads an
+  **`--at-*` CSS variable whose fallback is the palette value**; `build/website/user-interface/styles/signal.css`
+  defines them for both themes, so the page follows the site theme. New colours in it must follow
+  suit. Its page (`build/website/app/(tools)/tools/advanced-troubleshooting/page.tsx`) is drawn with
+  the kit around the infographic, which sits in `ToolFrame` (`.sig-site`, the border-box base it was
+  built on). Its test is `npm run test:advanced-troubleshooting`.
 
 **Accuracy discipline:** every `/read/...` citation is verified to resolve against
 `build/website/book/chapter-index.json`; every `techdocs.broadcom.com` link is fetched-and-verified and pinned to
