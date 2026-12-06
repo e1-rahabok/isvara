@@ -1,0 +1,351 @@
+# Spec-driven Development: contents page
+
+Address: `/how-its-built`. Change the text under each heading. Keep each heading. The section "How Isvara works" states what the site is today: say nothing that does not run, and use no word such as planned, soon, later or will.
+
+## browser-title
+<!-- Shown: the title of the browser tab and of search results -->
+Spec-driven Development: a tutorial
+
+## browser-description
+<!-- Shown: the short description that search results show under the title -->
+A self-guided tutorial on spec-driven development with an AI agent: the method on one page, one chapter for each step, with drawings and templates.
+
+## page-title
+<!-- Shown: the heading at the top of the page -->
+Spec-driven Development
+
+## page-intro
+<!-- Shown: the first paragraph under the heading -->
+A tutorial on spec-driven development with an AI agent. You write down what the system is and must do. The agent builds from those files, and a separate quality assurance (QA) session tests the build before it merges. Open a step to read its chapter.
+
+## start-here
+<!-- Shown: the link and the sentence after it, under the first paragraph -->
+Start here for the steps in the order a first project takes them.
+
+## specify-label
+<!-- Shown: the small label above the first row of step cards -->
+First, write the specification
+
+## loop-label
+<!-- Shown: the small label above the second row of step cards -->
+Then repeat for every piece of work
+
+## loop-note
+<!-- Shown: the line under the second row of step cards -->
+A failed test goes back to the build. A correction or a new answer starts the next piece of work, and it changes the specification before any code.
+
+## also-label
+<!-- Shown: the small label above the links to the other chapters -->
+Also
+
+## templates-link
+<!-- Shown: the last link of the line after Also -->
+Templates
+
+## architecture-title
+<!-- Shown: the heading of the section that replaces Powered by -->
+How Isvara works
+
+## architecture-intro
+<!-- Shown: the sentence under that heading -->
+Isvara is a Next.js site that shows the author's Book from files, takes its knowledge from Agent E2 and runs on Vercel. Open a box to see what the part does, what it takes in and what it hands on.
+
+## band-written
+<!-- Shown: the name of the first column of boxes -->
+Written
+
+## band-built
+<!-- Shown: the name of the second column of boxes -->
+Built and checked
+
+## band-served
+<!-- Shown: the name of the third column of boxes -->
+Served and used
+
+## box-open-hint
+<!-- Shown: the small line under the heading, before any box is open -->
+Select a box to read more. Select it again to close it.
+
+## box-runs-on
+<!-- Shown: the label before the products a box runs on, inside an open box -->
+Runs on
+
+## box-read-more
+<!-- Shown: the label before the links of an open box -->
+Read more
+
+## box-book-title
+<!-- Shown: the title of the box The Book -->
+The Book
+
+## box-book-line
+<!-- Shown: the line under the title of the box The Book -->
+The author's five Word books, kept as text files.
+
+## box-book-detail
+<!-- Shown: the text of the box The Book when it is open -->
+The author writes the Book in Word. Agent E2's repository converts the five Word books to text every Monday and keeps the text with the author's technical notes. The site shows that text as it is. No page of the Book is written by a model.
+
+## box-knowledge-title
+<!-- Shown: the title of the box Agent E2's knowledge -->
+Agent E2's knowledge
+
+## box-knowledge-line
+<!-- Shown: the line under the title of the box Agent E2's knowledge -->
+What Agent E2 reads, and what the site takes from it.
+
+## box-knowledge-detail
+<!-- Shown: the text of the box Agent E2's knowledge when it is open -->
+Agent E2 keeps its knowledge as Markdown files and as tables of exact values, such as metric thresholds. The site takes from it the glossary, the misreadings, the metric names, the search terms, the numbers its tools use and the questions of its quizzes. The site keeps no second copy that it edits.
+
+## box-specification-title
+<!-- Shown: the title of the box The specification -->
+The specification
+
+## box-specification-line
+<!-- Shown: the line under the title of the box The specification -->
+Written first, for every part.
+
+## box-specification-detail
+<!-- Shown: the text of the box The specification when it is open -->
+Each repository holds its requirements, and isvara holds one short spec for every page. A separate workspace repository holds the plan, the shared design and the tutorial on this page. The agent builds from these files, and a separate QA session tests each change before it merges.
+
+## box-pins-title
+<!-- Shown: the title of the box The pinned copies -->
+The pinned copies
+
+## box-pins-line
+<!-- Shown: the line under the title of the box The pinned copies -->
+The site builds from fixed versions of what it takes in.
+
+## box-pins-detail
+<!-- Shown: the text of the box The pinned copies when it is open -->
+The site records the exact version of Agent E2's export, of the tutorial and of the concept page that it was built from. A changed export arrives as a pull request. A check fails when a copy differs from the version recorded.
+
+## box-code-title
+<!-- Shown: the title of the box The site's code -->
+The site's code
+
+## box-code-line
+<!-- Shown: the line under the title of the box The site's code -->
+A Next.js application written in TypeScript.
+
+## box-code-detail
+<!-- Shown: the text of the box The site's code when it is open -->
+The pages are a Next.js application with the App Router, React and TypeScript, in the build/website folder of the isvara repository. The words of the pages that have moved sit in plain text files in the wording folder, one for each page, so the author edits them on GitHub without touching code.
+
+## box-checks-title
+<!-- Shown: the title of the box Checks on every change -->
+Checks on every change
+
+## box-checks-line
+<!-- Shown: the line under the title of the box Checks on every change -->
+Automated tests run before a change merges.
+
+## box-checks-detail
+<!-- Shown: the text of the box Checks on every change when it is open -->
+Every pull request runs GitHub Actions: lint and type checks, tests of the tools, checks that each link, quote, number and page text matches its source, a production build, journey tests that walk the built site at 1,000 and 375 pixels wide, a Lighthouse run on three pages and a code scan by CodeQL.
+
+## box-hosting-title
+<!-- Shown: the title of the box Hosting -->
+Hosting
+
+## box-hosting-line
+<!-- Shown: the line under the title of the box Hosting -->
+Vercel builds the site and serves it.
+
+## box-hosting-detail
+<!-- Shown: the text of the box Hosting when it is open -->
+Vercel builds the site from the build/website folder and serves it. Every pull request gets a preview. The parallel site isvara-next builds from the main branch. Search engines index isvara.io only.
+
+## box-reading-title
+<!-- Shown: the title of the box Reading and search -->
+Reading and search
+
+## box-reading-line
+<!-- Shown: the line under the title of the box Reading and search -->
+The Book as pages, with one search box.
+
+## box-reading-detail
+<!-- Shown: the text of the box Reading and search when it is open -->
+Each page of the Book is built from its text file at the pinned version, and its numbering follows the Word book. Search scans the Book's text and Agent E2's terms for keywords. A regular-expression mode stops after a time limit. Search uses no vector store and no model.
+
+## box-tools-title
+<!-- Shown: the title of the box Tools in your browser -->
+Tools in your browser
+
+## box-tools-line
+<!-- Shown: the line under the title of the box Tools in your browser -->
+Your files stay on your computer.
+
+## box-tools-detail
+<!-- Shown: the text of the box Tools in your browser when it is open -->
+The health check reads an RVTools export in your browser and sends nothing to a server. The TCO calculator reads the same export the same way. The open-source library SheetJS opens the workbook.
+
+## box-stores-title
+<!-- Shown: the title of the box Stores -->
+Stores
+
+## box-stores-line
+<!-- Shown: the line under the title of the box Stores -->
+Figures, downloads and counts.
+
+## box-stores-detail
+<!-- Shown: the text of the box Stores when it is open -->
+Vercel Blob holds the Book's figures and the downloads. Upstash Redis holds the visit counter, the log of questions asked for 30 days, the quiz scores and the 2am score board. A deployment with no store connected runs without these counts.
+
+## box-mcp-title
+<!-- Shown: the title of the box MCP server -->
+MCP server
+
+## box-mcp-line
+<!-- Shown: the line under the title of the box MCP server -->
+The Book and its terms, for an AI assistant.
+
+## box-mcp-detail
+<!-- Shown: the text of the box MCP server when it is open -->
+An AI assistant that supports the Model Context Protocol connects to /api/mcp. Its tools search the Book, read a section, look up a term and score an estate. These tools call no model.
+
+## box-mcp-ask
+<!-- Shown: the last sentence of the box MCP server; drawn only while Agent E2 answers questions on this deployment -->
+One tool, ask_isvara, sends a question through the same guard to Agent E2.
+
+## box-guard-title
+<!-- Shown: the title of the box Ask: the guard -->
+Ask: the guard
+
+## box-guard-line
+<!-- Shown: the line under the title of the box Ask: the guard -->
+A question is checked before anything answers it.
+
+## box-guard-detail
+<!-- Shown: the text of the box Ask: the guard when it is open -->
+The Ask page sends a question through four checks: a firewall limit of 60 requests a minute from one address, Vercel BotID to refuse bots, a scan for hidden instructions, and one call to a small model that reads the question inside a marked block, so that its words cannot act as instructions. A question that fails a check goes no further.
+
+## box-guard-answers
+<!-- Shown: the last sentence of the box Ask: the guard; drawn only while Agent E2 answers questions on this deployment -->
+A question that passes goes to Agent E2.
+
+## box-answers-title
+<!-- Shown: the title of the box Agent E2 answers; drawn only while Agent E2 answers questions on this deployment -->
+Agent E2 answers
+
+## box-answers-line
+<!-- Shown: the line under the title of the box Agent E2 answers -->
+Agent E2 reads its knowledge and writes the answer.
+
+## box-answers-detail
+<!-- Shown: the text of the box Agent E2 answers when it is open -->
+The site sends the question to Agent E2 as a job and reads the job every 10 seconds. Agent E2 reads the question into a case, picks the knowledge files to read with keyword and embedding search, works out exact figures in code, and asks a model, Gemma 4 31B through Vercel's AI Gateway, to write the answer. It checks the answer and names the files it used. The site shows them as sources.
+
+## list-title
+<!-- Shown: the summary of the closed section under the drawing -->
+The same, as text
+
+## list-arrows-title
+<!-- Shown: the heading of the list of arrows inside that section -->
+How the parts connect
+
+## arrow-books-knowledge
+<!-- Shown: a sentence of the list of arrows -->
+The Word books are converted to text and kept in Agent E2's repository.
+
+## arrow-knowledge-pins
+<!-- Shown: a sentence of the list of arrows -->
+Agent E2's export, at one fixed version, is copied into the site's repository.
+
+## arrow-specification-pins
+<!-- Shown: a sentence of the list of arrows -->
+The tutorial and the concept page are copied from the workspace at a fixed version.
+
+## arrow-specification-code
+<!-- Shown: a sentence of the list of arrows -->
+The requirements and the page specs say what the code builds.
+
+## arrow-pins-code
+<!-- Shown: a sentence of the list of arrows -->
+The code reads the pinned copies when it builds the pages.
+
+## arrow-code-checks
+<!-- Shown: a sentence of the list of arrows -->
+Every change to the code runs the checks.
+
+## arrow-checks-hosting
+<!-- Shown: a sentence of the list of arrows -->
+A change that passes the checks is merged, and Vercel builds and serves it.
+
+## arrow-hosting-reading
+<!-- Shown: a sentence of the list of arrows -->
+Vercel serves the pages of the Book and the search.
+
+## arrow-hosting-tools
+<!-- Shown: a sentence of the list of arrows -->
+Vercel serves the tools, which then run in the visitor's browser.
+
+## arrow-hosting-mcp
+<!-- Shown: a sentence of the list of arrows -->
+Vercel serves the MCP server.
+
+## arrow-hosting-guard
+<!-- Shown: a sentence of the list of arrows -->
+Vercel serves the Ask page and its guard.
+
+## arrow-stores-reading
+<!-- Shown: a sentence of the list of arrows -->
+Figures and downloads come from Vercel Blob.
+
+## arrow-guard-stores
+<!-- Shown: a sentence of the list of arrows -->
+The guard writes each question to the Redis log.
+
+## arrow-guard-answers
+<!-- Shown: a sentence of the list of arrows; drawn only while Agent E2 answers questions on this deployment -->
+A question that passes the guard goes to Agent E2.
+
+## arrow-mcp-guard
+<!-- Shown: a sentence of the list of arrows; drawn only while Agent E2 answers questions on this deployment -->
+The MCP tool ask_isvara sends its question through the same guard.
+
+## arrow-answers-knowledge
+<!-- Shown: a sentence of the list of arrows; drawn only while Agent E2 answers questions on this deployment -->
+Agent E2 reads its knowledge files to write the answer.
+
+## built-with-title
+<!-- Shown: the heading of the list under the drawing -->
+Built with
+
+## built-with-intro
+<!-- Shown: the sentence under that heading -->
+Each name links to its owner's site. A licence is the one the package carries. A service has none to state here.
+
+## built-with-service
+<!-- Shown: the word that stands for a licence in the line of a service -->
+service
+
+## built-with-next
+<!-- Shown: the line of Next.js in the list "Built with" -->
+Next.js, by Vercel: the framework of the site. MIT.
+
+## built-with-react
+<!-- Shown: the line of React in the list "Built with" -->
+React, by Meta: draws the pages. MIT.
+
+## built-with-vercel
+<!-- Shown: the line of Vercel in the list "Built with" -->
+Vercel: hosting, Blob storage, the AI Gateway, BotID and page-view counts. Service.
+
+## built-with-upstash
+<!-- Shown: the line of Upstash Redis in the list "Built with" -->
+Upstash Redis: the visit counter, the question log, quiz scores and the 2am score board. Service.
+
+## built-with-github
+<!-- Shown: the line of GitHub in the list "Built with" -->
+GitHub: the code, the checks and the pull requests. Service.
+
+## built-with-mcp
+<!-- Shown: the line of the Model Context Protocol SDK in the list "Built with" -->
+Model Context Protocol SDK, by Anthropic and contributors: the MCP server. MIT.
+
+## built-with-sheetjs
+<!-- Shown: the line of SheetJS in the list "Built with" -->
+SheetJS: opens RVTools workbooks in the browser. Apache-2.0.
