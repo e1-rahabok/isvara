@@ -31,18 +31,18 @@ Source: SCOPE-9 (the home page: the three paths, Ask, search, this week's change
 - Given the home page
 - When it opens
 - Then it shows the search box and the Ask box, the three paths to read, the main text of [home.md](pages/home.md) under the title, and the quote of the week (R-SITE-012) in a box of its own, titled by itself, with a link titled "CIO brief: the eleven corrections on one page" to the page for CIOs (R-SITE-014), the quiz of the week (R-PRACTICE-008), the two applications (R-SITE-021), the big picture and Spec-driven Development
-- And the big picture is one drawing of six short names (The Book, The AI Brain, The Site, The Data, The Demo, The Workshop, last, with an arrow into it from The Book, The Site and The Demo, and an arrow from The Book to The Site as well as from The AI Brain) that is one link to `/concept`, read by a screen reader as one link with a label of its own, reachable by keyboard with a visible focus, and readable in the light and the dark theme (the author, 2026-12-06, [round 8](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/author-input/interview-round-8.md), section Home page: one-line title, the big picture as one infographic, full-width Search and Ask)
+- And the big picture is one drawing of six short names (The Book, The AI Brain, The Site, The Data, The Demo, The Workshop, last, at the right end, with an arrow into it from The Book, The Site and The Demo, and an arrow from The Book to The Site as well as from The AI Brain) that is one link to `/concept`, read by a screen reader as one link with a label of its own, reachable by keyboard with a visible focus, and readable in the light and the dark theme (the author, 2026-12-06, [round 8](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/author-input/interview-round-8.md), section Home page: one-line title, the big picture as one infographic, full-width Search and Ask)
 - And the title "Private Cloud Management" stands on one line at desktop widths, and the search box and the Ask box each span the full width of the page's content
 - And the whole box of the quote of the week is one link to the quote's page (R-SITE-012), with the "CIO brief" link above it as a second link
 - And the three paths take the most space on the screen, as the main content
-- And the parts come in the order of [requirements/pages/home.md](pages/home.md): the title on one line, then the main text beside the big picture, then search and Ask across the full width, the two applications on a row of their own, each half the width, then the Tools row, then the quote of the week and the quiz of the week on one row, each half the width, then the Book, by itself on a row at the full width, then Spec-driven Development (one gap, 34 px at 1,440 pixels, between every two rows, the Tools heading counting as part of the Tools row; the welcome strip or the box of changes and Spec-driven Development on the last row have one height where they share a row (below 900 pixels they stack); no Download box: Downloads is in the menu and the footer); the cards of a row are of equal height; the order of the wireframes in [visitor-experience.md](../design/visitor-experience.md)
+- And the parts come in the order of [requirements/pages/home.md](pages/home.md): the title on one line, then the main text beside the big picture, then search and Ask across the full width, the two applications on a row of their own, each half the width, then the Tools row, then the quote of the week and the quiz of the week on one row, each half the width, then the Book, by itself on a row at the full width, then Spec-driven Development (one gap, 34 px at 1,440 pixels, between every two rows, the Tools heading counting as part of the Tools row; the welcome strip and Spec-driven Development on the last row of a first visit have one height where they share a row (below 900 pixels they stack); no Download box: Downloads is in the menu and the footer); the cards of a row are of equal height; the order of the wireframes in [visitor-experience.md](../design/visitor-experience.md)
 - And, directly under the two applications and above the quote of the week, on the desktop page, a Tools row across the full width has the heading "Tools" alone, with no small label above it, and two and a half cards on one row: the Capacity planner (`/tools/capacity-planner`) and the TCO calculator (`/tools/tco-calculator`, the Cost and Price calculator under its new name; `/tools/cost-calculator` redirects to it), then a third card at half the width of the others that says there are more tools and is one link to `/tools` (the author, 2026-12-06, round 9); a card whose page is not in the build shows without a link; the phone does not show the row
 - And each wireframe in [visitor-experience.md](../design/visitor-experience.md) is drawn by [build/website/scripts/draw-wireframes.mjs](../build/website/scripts/draw-wireframes.mjs) from the same list of parts that is written as text under it
 
 Test scenarios:
 - T-SITE-002a (anywhere, page test): each part of the home wireframes shows, in the wireframe's order, and its links resolve; at 1,440 pixels the three paths are the widest and tallest part.
 - T-SITE-002c (anywhere, page test): a click on the padding of the quote's box, outside its text, opens the quote's page; a click on the CIO brief link opens `/leaders`.
-- T-SITE-002f (anywhere, page test in `qa/test-home.mjs`): at 1,440, 1,024 and 768 pixels the title is one line; the big picture starts at the top of the main text, to its right, above the search box; it is one link to `/concept` with an accessible name, holds the six names in that order and no other text, has an arrow from The Book to The Site and arrows from The Book, The Site and The Demo to The Workshop and none out of it, and takes focus from the keyboard; the search box and the Ask box each span the width of the page's content; at 375 pixels the big picture does not show and the page is no wider than the screen.
+- T-SITE-002f (anywhere, page test in `qa/test-home.mjs`): at 1,440, 1,024 and 768 pixels the title is one line; the big picture starts at the top of the main text, to its right, above the search box; it is one link to `/concept` with an accessible name, holds the six names in that order and no other text, is wider than tall with The Workshop as its rightmost box, fits inside its card, has no arrow through a box that is not its end, has an arrow from The Book to The Site and arrows from The Book, The Site and The Demo to The Workshop and none out of it, and takes focus from the keyboard; the search box and the Ask box each span the width of the page's content; at 375 pixels the big picture does not show and the page is no wider than the screen.
 - T-SITE-002g (anywhere, page test in `qa/test-home.mjs`): at 1,440 pixels the Tools row stands under the applications and above the quote and the Book, as wide as the content, with the heading "Tools" and no small label, and two and a half cards on one row, the third half the width of the second; the Capacity planner card opens `/tools/capacity-planner`; the third card, "More tools", opens `/tools`; the TCO card links to `/tools/tco-calculator` when that page is in the build and has no link when not; at 375 pixels the row is not shown.
 - T-SITE-002b (anywhere, automated by `npm run check:wireframes` in CI): every wireframe and the text under it match the list of parts; an edited SVG or text block fails.
 
@@ -156,12 +156,13 @@ Source: SCOPE-9 (knowing what changed is a return reason); R-WRITE-001 (no form,
 - Given the home page, opened by a browser with no `iops:lastVisit` value in its local storage
 - When it opens
 - Then it shows the welcome strip of the first-visit wireframe, and writes today's date to `iops:lastVisit`
-- And given a browser whose `iops:lastVisit` holds an earlier date, the home page shows "Since your last visit" with the titles of the three newest changes since that date, a correction marked, linked to What's New from that date, and "Continue reading" when an article was read, then writes today's date
+- And given a browser whose `iops:lastVisit` holds an earlier date, the home page shows no welcome strip and shows "Continue reading" when an article was read, then writes today's date
+- And release 1.0 shows no box of the newest changes since the last visit: it moves after release 1.0 ([R-SITE-024](#r-site-024-a-returning-visitor-sees-the-changes-since-their-last-visit), the author, 2026-12-06: "Defer \"Since your last visit\" to after Release 1.0.")
 - And the server sends the same page to both, sets no cookie and receives no part of the browser's storage
 - And with storage blocked or cleared, the page shows the first visit and nothing fails
 
 Test scenarios:
-- T-SITE-009a (anywhere, page test, to write): a fresh browser context sees the welcome strip and not "Since your last visit"; the same context reopened with `iops:lastVisit` set 7 days back sees the three newest titles of the What's New entries of those 7 days, no count, and not the welcome strip.
+- T-SITE-009a (anywhere, page test, to write): a fresh browser context sees the welcome strip; the same context reopened with `iops:lastVisit` set 7 days back sees no welcome strip and no box of changes since the last visit.
 - T-SITE-009b (anywhere, the same test): the home page's responses set no cookie, and no request carries `lastVisit`; with storage blocked, the page renders the first visit and the console shows no error.
 
 ### R-SITE-010 Every page a visitor may want again has an address that keeps working
@@ -436,3 +437,22 @@ Test scenarios:
 - T-SITE-023a (anywhere, automated by `npm run check:site-map`, run in CI): every page on disk has a row and a spec file with the four headings and its address.
 - T-SITE-023b (anywhere, automated by `npm run check:site-map -- --selftest`): four changed copies fail the check: a page with no spec, a spec file that is gone, a spec without its Purpose heading, and a spec with another address. This fails if the check read only the list of rows.
 - T-SITE-023c (anywhere, manual by QA): QA opens a page that the build changed, reads it beside its spec, and lists each section, order or action that differs; the list is empty, or the work goes back.
+
+### R-SITE-024 A returning visitor sees the changes since their last visit
+
+Milestone: after release 1.0.
+
+Why: a weekly visitor returns to know what changed, and the home page can show it without a click.
+
+Source: SCOPE-9 (knowing what changed; corrections marked); the author, 2026-12-06: "Defer \"Since your last visit\" to after Release 1.0." Release 1.0 keeps What's New, its weekly entries, and the phone's "This week"; it keeps `iops:lastVisit` for the welcome strip (R-SITE-009).
+
+- Given a browser whose `iops:lastVisit` holds an earlier date
+- When the home page opens on a desktop
+- Then it shows a box "Since your last visit" with the titles of the three newest changes since that date, a correction marked, linked to What's New from that date, and the date in plain words
+- And the server sends the same page to every visitor, sets no cookie and receives no part of the browser's storage
+- And the box never shows a count, and shows nothing when no change is newer than the date
+
+Test scenarios:
+- T-SITE-024a (anywhere, page test, to write): the context of T-SITE-009a, reopened with `iops:lastVisit` set 7 days back, sees at most three titles of the What's New entries of those 7 days, the date in plain words, no count, and a link to What's New from that date; a fresh context does not see the box.
+
+The wireframe of the box was removed from [home-return](../design/wireframes/home-return.svg) when it was deferred; it is redrawn with the box (the wireframe's source is `build/website/scripts/draw-wireframes.mjs`, in git history).

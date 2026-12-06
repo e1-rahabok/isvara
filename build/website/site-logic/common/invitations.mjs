@@ -23,7 +23,7 @@ export const INVITATIONS = [
   { path: '/2am', name: 'The 2am game', shot: '/invite/2am.png',
     what: 'Three private cloud incidents, a pager and a board of scores. You find each cause in as few reads as you can, then post your score to tonight’s board.' },
   { path: '/practice', name: 'Practice', shot: '/invite/practice.png',
-    what: 'The quiz, the quiz of the week, the mastery map and the 2am game.' },
+    what: 'The mastery map with its quiz rounds, the quiz of the week and the 2am game.' },
   { path: '/practice/quiz', name: 'The quiz', shot: '/practice-quiz-shot.png',
     what: 'Rounds of ten multiple-choice questions on running a private cloud. You tick every option that applies, then read why each is right or wrong.' },
   { path: '/practice/week', name: 'The quiz of the week', shot: '/practice-quiz-shot.png',

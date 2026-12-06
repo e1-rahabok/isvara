@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Runs a round of ten multiple-choice questions on a topic, or a topic and a lens.
+Runs a round of up to ten multiple-choice questions on a topic, or a topic and a lens.
 
 ## Sections, in order
 

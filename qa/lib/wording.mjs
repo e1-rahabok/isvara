@@ -1,5 +1,5 @@
 // The wording of a page for a test (R-WORDING-004): a test takes the words it expects from build/website/wording/, so the
-// author's edit of a sentence changes no result. Usage: const w = wordingEntry('home', 'since-label')
+// author's edit of a sentence changes no result. Usage: const w = wordingEntry('home', 'first-visit-read')
 import { readFileSync } from 'node:fs';
 import { parseWording } from '../../build/website/site-logic/wording/parse.mjs';
 

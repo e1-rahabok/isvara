@@ -146,17 +146,10 @@ Ask
 <!-- Shown: the third of the three links in that box -->
 Read
 
-## since-label
-<!-- Shown: the small label of the box a returning visitor sees, with the newest changes -->
-Since your last visit
-
 ## correction-tag
 <!-- Shown: the small word beside a change that corrects an earlier one, on the desktop and on the phone -->
 Correction
 
-## whats-new-since
-<!-- Shown: the link at the bottom of the box of changes; {date} is the date of the visitor's last visit -->
-What's New since {date}
 
 ## built-label
 <!-- Shown: the small label of the Spec-driven Development box -->

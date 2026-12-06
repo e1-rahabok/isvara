@@ -32,7 +32,7 @@ const PAGES = [
       HEADER,
       { c: 1, w: 12, y: 84, h: 36, t: 'Title on one line', l: ['Private Cloud Management'] },
       { c: 1, w: 7, y: 132, h: 110, t: 'Main text (the text is in requirements/pages/home.md)', l: ['Best practices for running a VMware-based private cloud for enterprises. This site offers tools, applications and an AI agent …'] },
-      { c: 8, w: 5, y: 132, h: 110, t: 'The Big Picture (second column, at the height of the main text)', l: ['One drawing: The Book · The AI Brain · The Site · The Data · The Demo · The Workshop, last', 'One link to the whole concept'] },
+      { c: 8, w: 5, y: 132, h: 110, t: 'The Big Picture (second column, at the height of the main text)', l: ['One drawing: The Book · The AI Brain · The Site · The Data · The Demo · The Workshop, last, at the right end; the drawing is wider than tall', 'One link to the whole concept'] },
       { c: 1, w: 12, y: 252, h: 76, kind: 'input', t: 'Search and Ask, each across the full width', l: ['Search box: the Book, figures, metrics, misreadings', 'Ask box: "Ask Agent E2 about your environment"  [Ask]'] },
       { c: 1, w: 6, y: 340, h: 130, t: 'Application card: Private Cloud Manager (half the width)', l: ['The KPIs of a lab, explained by Agent E2', 'Runs in your private cloud · Try the hosted copy · How to get it'] },
       { c: 7, w: 6, y: 340, h: 130, t: 'Application card: Your own vCenter (half the width, once its hosted copy is live)', l: ['A rebuilt vCenter, sample data', 'Runs in your private cloud · Try the hosted copy · How to get it'] },
@@ -43,7 +43,7 @@ const PAGES = [
       { c: 7, w: 6, y: 632, h: 130, kind: 'input', t: 'Quiz of the week (half the width, as high as the quote)', l: ['Five questions for the week', 'A score to share'] },
       { c: 1, w: 12, y: 778, h: 200, t: 'The Book', l: ['In order: Executive Summary · Part 1 · Part 2 · Part 3 · Part 4', 'The SP5 framework, in order', 'From an object: Guest OS · VM · ESXi · Cluster · Datastore', 'From a technology: CPU · Memory · Storage · Network', 'From an operation: Performance · Capacity · Availability · Configuration'] },
       { c: 1, w: 4, y: 1010, h: 120, kind: 'when', t: 'What isvara.io is (first visit only)', l: ['One line on what isvara.io is, then:', 'Search · Ask · Read'] },
-      { c: 5, w: 8, y: 1010, h: 120, t: 'Spec-driven Development (the rest of the row, beside the welcome box or the changes box)', l: ['Tutorial on building', 'with an AI agent'] },
+      { c: 5, w: 8, y: 1010, h: 120, t: 'Spec-driven Development (the rest of the row, beside the welcome strip)', l: ['Tutorial on building', 'with an AI agent'] },
     ],
   },
   {
@@ -63,8 +63,7 @@ const PAGES = [
       { c: 7, w: 6, y: 632, h: 130, kind: 'input', t: 'Quiz of the week (half the width, as high as the quote)', l: ['Five questions for the week', 'Your last score'] },
       { c: 1, w: 12, y: 778, h: 60, kind: 'when', t: 'Continue reading (return visit only)', l: ['The last page of the Book read, at its section'] },
       { c: 1, w: 12, y: 854, h: 140, t: 'The Book', l: ['In order · The SP5 framework · From an object · a technology · an operation'] },
-      { c: 1, w: 4, y: 1010, h: 120, kind: 'when', t: 'Since your last visit (return visit only)', l: ['The three newest changes, a correction marked', 'Opens What\'s New →'] },
-      { c: 5, w: 8, y: 1010, h: 120, t: 'Spec-driven Development (the rest of the row, beside the welcome box or the changes box)', l: ['The tutorial'] },
+      { c: 1, w: 12, y: 1010, h: 120, t: 'Spec-driven Development (alone on its row, full width)', l: ['The tutorial'] },
     ],
   },
   {
@@ -138,10 +137,9 @@ const PAGES = [
     parts: [
       HEADER,
       { c: 1, w: 12, y: 96, h: 60, t: 'Title', l: ['Practice · quizzes and a game on private cloud operations'] },
-      { c: 1, w: 6, y: 180, h: 200, kind: 'input', t: 'Quiz', l: ['A path or a crossing; 10 questions', 'Start a round'] },
-      { c: 7, w: 6, y: 180, h: 200, kind: 'input', t: 'Mastery map', l: ['Paths × lenses, filled as you prove each part', 'Open'] },
-      { c: 1, w: 6, y: 404, h: 200, kind: 'input', t: 'Quiz of the week', l: ['Five questions for the week', 'Play'] },
-      { c: 7, w: 6, y: 404, h: 200, kind: 'input', t: '2am game', l: ['Three incidents', 'Play'] },
+      { c: 1, w: 4, y: 180, h: 200, kind: 'input', t: 'Mastery map', l: ['Paths × lenses; pick a cell to play up to 10 questions', 'Open'] },
+      { c: 5, w: 4, y: 180, h: 200, kind: 'input', t: 'Quiz of the week', l: ['Five questions for the week', 'Play'] },
+      { c: 9, w: 4, y: 180, h: 200, kind: 'input', t: '2am game', l: ['Three incidents', 'Play'] },
     ],
   },
   {

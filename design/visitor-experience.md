@@ -22,7 +22,7 @@ The author, 2026-11-29, reviewing the whole experience: "A VMware Admin comes to
 - **Second, what the visitor does not know:** Demo PCM, Demo Your own vCenter, and the big picture: the six parts and how they fit (`/concept`).
 - **Third, a reason to return each week:** the quote of the week, with a page of detail; the quiz of the week, with a score to share.
 - **Fourth, what the visitor takes away:** Downloads, the book and its files (in the menu and the footer, not a box on the home page); Spec-driven Development, the tutorial on spec-driven development, which also shows how the site's technical parts work together; Team.
-- **Kept, below the first screen and in the menus:** Practice (the quiz, the quiz of the week, the mastery map, the 2am game), Tools (the calculators and the health check), What's New, Write to us, MCP. They serve readers who come back; none competes with the three ways.
+- **Kept, below the first screen and in the menus:** Practice (the mastery map with its quiz rounds, the quiz of the week, the 2am game), Tools (the calculators and the health check), What's New, Write to us, MCP. They serve readers who come back; none competes with the three ways.
 
 ### Plan
 
@@ -54,7 +54,7 @@ The visitors are those of the brief's Users table, and the reasons are the plan'
 |---|---|---|---|
 | Administrator or architect learning the field | A page of the Book, from a search: one answer, then the next read | A bookmarked course: the next lesson | J1, J2 |
 | VMware administrator with a live problem | `/ask`: an answer about their screenshot, with sources | `/ask`: the kept thread, or a new question | J3 |
-| Weekly reader | The home page, from the author's post: what this site is | What's New: what changed since their last visit | J4 |
+| Weekly reader | The home page, from the author's post: what this site is | What's New, opened from the menu (R-SITE-024 waits) | J4 |
 | Learner testing themselves | The quiz of the week, from a share card: answer it at once | Practice or the mastery map: the topics not yet proven | J5 |
 | vCommunity member | A page with a mistake: send a correction | "With thanks to" on the page they corrected | J6 |
 | CIO or another leader | The home page: the answer and one correction, in three minutes | The quote of the week; the page for leaders, sent to the team | J8 |
@@ -69,7 +69,7 @@ isvara.io has no accounts and no forms that ask for an address (R-WRITE-001), so
 - **The trade-off:** the same person on a second browser or a private window is a first visitor there, and clearing the browser's data forgets them. That is accepted: an account or a cookie would know more, but asks for an address or a consent banner the site does not want, and a first visitor loses nothing, since every page works on a first visit.
 - **Same address, same page:** the server sends the home page the same way to everyone, so search engines, the cache and a shared link see one page; the browser then adds the first-visit or the return parts. A page never hides its main content until the browser has read its storage.
 - **The first visit:** the home page shows a one-line welcome with three doors (search, Ask, Read), and Ask shows four sample questions answered at once from a cache. Neither shows again once the visitor has used them.
-- **A return:** the home page shows "Since your last visit", with the titles of the newest changes since that date, a correction marked, as a link to What's New, and "Continue reading" with the last page at its section. Ask reopens the kept thread.
+- **A return:** the home page shows "Continue reading" with the last page at its section. Ask reopens the kept thread. The box "Since your last visit", with the titles of the newest changes since that date, waits until after release 1.0 (R-SITE-024).
 
 ## Addresses to bookmark
 
@@ -191,7 +191,7 @@ The home page is one address for everyone. A first visit and a return differ onl
 1. **Header** (full width): isvara · Read · Ask · Applications · Practice · Tools · Downloads · Search ⌘K · theme
 2. **Title on one line** (columns 1 to 12 of 12): Private Cloud Management
 3. **Main text (the text is in requirements/pages/home.md)** (columns 1 to 7 of 12): Best practices for running a VMware-based private cloud for enterprises. This site offers tools, applications and an AI agent …
-4. **The Big Picture (second column, at the height of the main text)** (columns 8 to 12 of 12): One drawing: The Book · The AI Brain · The Site · The Data · The Demo · The Workshop, last; One link to the whole concept
+4. **The Big Picture (second column, at the height of the main text)** (columns 8 to 12 of 12): One drawing: The Book · The AI Brain · The Site · The Data · The Demo · The Workshop, last, at the right end; the drawing is wider than tall; One link to the whole concept
 5. **Search and Ask, each across the full width** (columns 1 to 12 of 12, to use): Search box: the Book, figures, metrics, misreadings; Ask box: "Ask Agent E2 about your environment"  [Ask]
 6. **Application card: Private Cloud Manager (half the width)** (columns 1 to 6 of 12): The KPIs of a lab, explained by Agent E2; Runs in your private cloud · Try the hosted copy · How to get it
 7. **Application card: Your own vCenter (half the width, once its hosted copy is live)** (columns 7 to 12 of 12): A rebuilt vCenter, sample data; Runs in your private cloud · Try the hosted copy · How to get it
@@ -202,7 +202,7 @@ The home page is one address for everyone. A first visit and a return differ onl
 12. **Quiz of the week (half the width, as high as the quote)** (columns 7 to 12 of 12, to use): Five questions for the week; A score to share
 13. **The Book** (columns 1 to 12 of 12): In order: Executive Summary · Part 1 · Part 2 · Part 3 · Part 4; The SP5 framework, in order; From an object: Guest OS · VM · ESXi · Cluster · Datastore; From a technology: CPU · Memory · Storage · Network; From an operation: Performance · Capacity · Availability · Configuration
 14. **What isvara.io is (first visit only)** (columns 1 to 4 of 12, only in that case): One line on what isvara.io is, then:; Search · Ask · Read
-15. **Spec-driven Development (the rest of the row, beside the welcome box or the changes box)** (columns 5 to 12 of 12): Tutorial on building; with an AI agent
+15. **Spec-driven Development (the rest of the row, beside the welcome strip)** (columns 5 to 12 of 12): Tutorial on building; with an AI agent
 
 </details>
 <!-- end wireframe home-first-visit -->
@@ -226,8 +226,7 @@ The home page is one address for everyone. A first visit and a return differ onl
 12. **Quiz of the week (half the width, as high as the quote)** (columns 7 to 12 of 12, to use): Five questions for the week; Your last score
 13. **Continue reading (return visit only)** (columns 1 to 12 of 12, only in that case): The last page of the Book read, at its section
 14. **The Book** (columns 1 to 12 of 12): In order · The SP5 framework · From an object · a technology · an operation
-15. **Since your last visit (return visit only)** (columns 1 to 4 of 12, only in that case): The three newest changes, a correction marked; Opens What's New →
-16. **Spec-driven Development (the rest of the row, beside the welcome box or the changes box)** (columns 5 to 12 of 12): The tutorial
+15. **Spec-driven Development (alone on its row, full width)** (columns 1 to 12 of 12): The tutorial
 
 </details>
 <!-- end wireframe home-return -->
@@ -344,10 +343,9 @@ The page a CIO reads in three minutes ([design-directions.md](design-directions.
 
 1. **Header** (full width): isvara · Read · Ask · Applications · Practice · Tools · Downloads · Search ⌘K · theme
 2. **Title** (columns 1 to 12 of 12): Practice · quizzes and a game on private cloud operations
-3. **Quiz** (columns 1 to 6 of 12, to use): A path or a crossing; 10 questions; Start a round
-4. **Mastery map** (columns 7 to 12 of 12, to use): Paths × lenses, filled as you prove each part; Open
-5. **Quiz of the week** (columns 1 to 6 of 12, to use): Five questions for the week; Play
-6. **2am game** (columns 7 to 12 of 12, to use): Three incidents; Play
+3. **Mastery map** (columns 1 to 4 of 12, to use): Paths × lenses; pick a cell to play up to 10 questions; Open
+4. **Quiz of the week** (columns 5 to 8 of 12, to use): Five questions for the week; Play
+5. **2am game** (columns 9 to 12 of 12, to use): Three incidents; Play
 
 </details>
 <!-- end wireframe practice -->

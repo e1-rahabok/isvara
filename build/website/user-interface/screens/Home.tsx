@@ -3,7 +3,7 @@
 import Link from '@/user-interface/frame/PageLink';
 import { useEffect, useState } from 'react';
 import { useShortcutLabel } from '@/site-logic/common/useShortcutLabel';
-import { newestSince, type Entry, type Recent } from '@/site-logic/weekly-changes/whatsNew';
+import type { Entry } from '@/site-logic/weekly-changes/whatsNew';
 import { useSig } from '../frame/store';
 import { useAgent } from '@/user-interface/ask/AgentProvider';
 import { HomePhone } from './HomePhone';
@@ -14,14 +14,14 @@ import { ApplicationCards, type CardsProps } from './ApplicationCards';
 import { useWording } from '@/site-logic/wording/WordingProvider';
 
 // The home page (R-SITE-002): one page for everyone. The server sends the same page to a first visit and a return; the browser
-// then adds the welcome strip or "Since your last visit" from its own storage (R-SITE-009). With storage blocked or cleared the
-// page shows the first visit and nothing fails.
+// then adds the welcome strip or "Continue reading" from its own storage (R-SITE-009). With storage blocked or cleared the
+// page shows the first visit and nothing fails. The box "Since your last visit" waits until after release 1.0 (R-SITE-009).
 export type HomeProps = {
   /** The three starts of the Book, each topic a link only where its course exists. */
   starts: { id: string; name: string; topics: { id: string; name: string; href: string | null }[] }[];
   /** The Executive Summary and the four Parts, in order. */
   parts: { id: string; name: string; altitude: string }[];
-  /** What's New's entries, for "Since your last visit". */
+  /** What's New's entries, for the phone's "This week". */
   entries: Entry[];
   applications: CardsProps;
   /** The quote of the week, drawn inside the answer's box. */
@@ -31,7 +31,6 @@ export type HomeProps = {
 };
 
 const KEY = 'iops:lastVisit';
-const plainDate = (d: string) => new Date(d + 'T00:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 const today = () => new Date().toISOString().slice(0, 10);
 
 const label: React.CSSProperties = { fontFamily: MONO, fontSize: '12px', letterSpacing: '.08em', textTransform: 'uppercase', color: 'var(--accent)' };
@@ -44,7 +43,7 @@ const rowLabel: React.CSSProperties = { flex: 'none', minWidth: '132px', fontFam
 const ROW_GAP = 'clamp(18px,2.4vw,36px)';
 const section: React.CSSProperties = { maxWidth: '1360px', margin: '0 auto', padding: 'clamp(32px,4vw,56px) clamp(16px,4vw,56px) 0' };
 
-type Visit = { kind: 'first' } | { kind: 'return'; since: string; recent: Recent[] };
+type Visit = { kind: 'first' } | { kind: 'return' };
 
 export function Home({ starts, parts, entries, applications, quote, built }: HomeProps) {
   const { S, set, ask, go, busy, heroAskRef, openPalette } = useSig();
@@ -58,9 +57,9 @@ export function Home({ starts, parts, entries, applications, quote, built }: Hom
     let last: string | null = null;
     try { last = window.localStorage.getItem(KEY); } catch { last = null; }
     const valid = last && /^\d{4}-\d{2}-\d{2}$/.test(last) ? last : null;
-    setVisit(valid ? { kind: 'return', since: valid, recent: newestSince(valid, 3, entries) } : { kind: 'first' });
+    setVisit(valid ? { kind: 'return' } : { kind: 'first' });
     try { window.localStorage.setItem(KEY, today()); } catch { /* storage blocked: the page stays as a first visit */ }
-  }, [entries]);
+  }, []);
 
   const submit = () => (S.draft.trim() ? ask(S.draft) : go('ask', true));
 
@@ -203,20 +202,6 @@ export function Home({ starts, parts, entries, applications, quote, built }: Hom
                 <Link href="/ask" className="h-text-accent" style={{ color: 'var(--accent)' }}>{wording('home', 'first-visit-ask')}</Link>
                 <Link href="/learn" className="h-text-accent" style={{ color: 'var(--accent)' }}>{wording('home', 'first-visit-read')}</Link>
               </span>
-            </div>
-          )}
-          {visit?.kind === 'return' && visit.recent.length > 0 && (
-            <div data-home-since className="hg-4" style={{ ...box, alignSelf: 'stretch' }}>
-              <div style={label}>{wording('home', 'since-label')}</div>
-              <ul style={{ margin: '10px 0 0', padding: '0', listStyle: 'none' }}>
-                {visit.recent.map((r) => (
-                  <li key={r.week + r.title} style={{ padding: '6px 0', fontSize: '15.5px' }}>
-                    <Link href={r.href} className="h-text-accent" style={{ color: 'var(--ink)' }}>{r.title}</Link>
-                    {r.correction && <span style={{ marginLeft: '8px', fontFamily: MONO, fontSize: '11.5px', color: 'var(--accent)' }}>{wording('home', 'correction-tag')}</span>}
-                  </li>
-                ))}
-              </ul>
-              <Link href={`/whats-new#${visit.recent[visit.recent.length - 1].week}`} className="h-text-accent" style={{ display: 'inline-block', marginTop: '8px', fontSize: '15px', fontWeight: '500', color: 'var(--accent)' }}>{wording('home', 'whats-new-since', { date: plainDate(visit.since) })}</Link>
             </div>
           )}
                     <div data-home-built className="hg-built" style={{ ...box, alignSelf: 'stretch' }}>

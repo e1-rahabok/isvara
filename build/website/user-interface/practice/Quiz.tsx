@@ -118,7 +118,7 @@ export function Quiz({ pool }: { pool: QuizQuestion[] }) {
             </div>
           ) : null}
           <p style={{ margin: '16px 0 0', maxWidth: '640px', fontSize: '17px', lineHeight: 1.6, color: 'var(--mute)' }}>
-            A round is {ROUND} questions. Each question has several options, and you tick every one that applies. It counts as right only when the options you tick are exactly the correct ones. After you check an answer, it shows why each option is right or wrong, and the answer is locked.
+            A round is up to {ROUND} questions. Each question has several options, and you tick every one that applies. It counts as right only when the options you tick are exactly the correct ones. After you check an answer, it shows why each option is right or wrong, and the answer is locked.
           </p>
           {finished && rec.on ? (
             <div style={{ marginTop: '22px' }}><button type="button" data-testid="start-again" style={primary} onClick={() => start(rec.on!)}>Another round on {rec.on.lens ? lensPhrase(rec.on.topic, rec.on.lens) : topicName(rec.on.topic)}</button></div>

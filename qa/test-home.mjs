@@ -16,7 +16,7 @@ const expect = (ok, name) => { if (!ok) problems.push(name) }
 const { chromium } = req('playwright-core')
 const exe = process.env.CHROME_PATH || process.env.CHROMIUM_PATH
 const browser = await chromium.launch({ ...(exe ? { executablePath: exe } : { channel: 'chrome' }), args: ['--no-sandbox'] })
-// The order of requirements/pages/home.md (the author, 2026-12-05): title, search and Ask beside the big picture; the two applications beside the quote; the quiz beside the quote; the Book by itself; then the welcome strip or the box of changes since the last visit beside Spec-driven Development.
+// The order of requirements/pages/home.md (the author, 2026-12-05): title, search and Ask beside the big picture; the two applications beside the quote; the quiz beside the quote; the Book by itself; then the welcome strip (first visit) beside Spec-driven Development.
 const SEL = ['[data-home-picture]', '[data-home-search]', '[data-home-applications]', '[data-home-answer]', '[data-home-quote]', '[data-home-paths]', '[data-home-first]', '[data-home-built]']
 try {
   // T-SITE-002a, at 1,440 pixels, as a first visit.
@@ -68,6 +68,39 @@ try {
   expect(names === 'The Book|The AI Brain|The Site|The Data|The Demo|The Workshop', `002f: the big picture holds the six names and no other text (${names})`)
   const arrows = (await pl.locator('[data-arrow]').evaluateAll((e) => e.map((a) => a.getAttribute('data-arrow')))).sort().join(' ')
   expect(arrows === ['book>brain', 'book>site', 'book>workshop', 'brain>data', 'brain>demo', 'brain>site', 'data>demo', 'demo>workshop', 'site>workshop'].join(' '), `002f: the big picture's arrows are the concept drawing's, with the Workshop last and the Site fed by the Book (${arrows})`)
+  // The shape and the arrows (the author, 2026-12-06): the Workshop is the rightmost box, the drawing is wider than tall, and no arrow runs through a box that is not its end.
+  const geo = await pl.evaluate((root) => {
+    const svg = root.querySelector('svg'), vb = svg.viewBox.baseVal
+    const boxes = [...svg.querySelectorAll('[data-box]')].map((r) => ({ k: r.getAttribute('data-box'), x: +r.getAttribute('x'), y: +r.getAttribute('y'), w: +r.getAttribute('width'), h: +r.getAttribute('height') }))
+    const byKey = Object.fromEntries(boxes.map((b) => [b.k, b]))
+    const dist = (pt, b) => Math.hypot(Math.max(b.x - pt.x, 0, pt.x - (b.x + b.w)), Math.max(b.y - pt.y, 0, pt.y - (b.y + b.h)))
+    const problems = [], ends = {}
+    const through = []
+    for (const p of svg.querySelectorAll('[data-arrow]')) {
+      const id = p.getAttribute('data-arrow'), L = p.getTotalLength(), [from, to] = id.split('>')
+      if (!byKey[from] || !byKey[to]) { problems.push(`${id} names a box the drawing does not have`); continue }
+      ends[id] = [from, to]
+      const p0 = p.getPointAtLength(0), p1 = p.getPointAtLength(L)
+      if (dist(p0, byKey[from]) > 4) problems.push(`${id} does not start at ${from}`)
+      if (dist(p1, byKey[to]) > 4) problems.push(`${id} does not end at ${to}`)
+      for (let t = 0; t <= L; t += 1) {
+        const pt = p.getPointAtLength(t)
+        for (const b of boxes) if (!ends[id].includes(b.k) && pt.x > b.x + 1 && pt.x < b.x + b.w - 1 && pt.y > b.y + 1 && pt.y < b.y + b.h - 1) through.push(`${id} through ${b.k}`)
+      }
+    }
+    const right = boxes.reduce((m, b) => (b.x + b.w > m.x + m.w ? b : m))
+    return { problems, vw: vb.width, vh: vb.height, right: right.k, through: [...new Set(through)], maxX: Math.max(...boxes.map((b) => b.x + b.w)), maxY: Math.max(...boxes.map((b) => b.y + b.h)) }
+  })
+  expect(geo.right === 'workshop', `002f: the Workshop is the rightmost box (${geo.right})`)
+  expect(geo.vw >= 2 * geo.vh && geo.maxX <= geo.vw && geo.maxY <= geo.vh, `002f: the big picture is wider than tall and holds every box (${geo.vw} x ${geo.vh})`)
+  expect(geo.problems.length === 0, `002f: every arrow starts at the box it names and ends at the box it names (${geo.problems.join('; ')})`)
+  expect(geo.through.length === 0, `002f: no arrow runs through a box that is not its end (${geo.through.join(', ')})`)
+  for (const w of [1440, 1024]) {
+    await pf.setViewportSize({ width: w, height: 900 })
+    const fit = await pl.evaluate((root) => { const c = root.getBoundingClientRect(), svg = root.querySelector('svg'), r = svg.getBoundingClientRect(); return { inside: r.left >= c.left - 0.5 && r.right <= c.right + 0.5 && r.bottom <= c.bottom + 0.5, text: 17.5 * r.width / svg.viewBox.baseVal.width } })
+    expect(fit.inside, `002f: at ${w} pixels the drawing fits inside its card`)
+    expect(fit.text >= 11, `002f: at ${w} pixels the names in the drawing are at least 11 pixels high (${fit.text.toFixed(1)})`)
+  }
   await pf.locator('[data-home-search]').first().focus()
   let focused = false
   for (let i = 0; i < 40 && !focused; i++) { await pf.keyboard.press('Shift+Tab'); focused = await pf.evaluate(() => document.activeElement?.getAttribute('data-home-picture') !== null && document.activeElement?.tagName === 'A') }
@@ -138,7 +171,6 @@ try {
 
   // T-SITE-009a, first visit: the welcome strip, no box of changes since the last visit, today's date written.
   expect(await page.locator('[data-home-first]').count() === 1, '009a: a fresh browser sees the welcome strip')
-  expect(!(await page.textContent('main')).includes(wordingEntry('home', 'since-label')), '009a: a fresh browser does not see the box of changes since the last visit')
   const stored = await page.evaluate(() => localStorage.getItem('iops:lastVisit'))
   expect(stored === new Date().toISOString().slice(0, 10), `009a: today's date is written to iops:lastVisit (${stored})`)
   // T-SITE-009b: no cookie, and no request carries lastVisit.
@@ -150,22 +182,16 @@ try {
   expect(leaks.length === 0, `009b: no request carries lastVisit (${leaks.join(' ')})`)
   await ctx.close()
 
-  // T-SITE-009a, return: the same site opened with an earlier date sees the newest titles, no count, and no welcome strip.
+  // T-SITE-009a, return: the same site opened with an earlier date sees no welcome strip and no box of changes.
   const back = await browser.newContext({ viewport: { width: 1440, height: 900 } })
   await back.addInitScript(() => { try { if (!localStorage.getItem('iops:lastVisit')) localStorage.setItem('iops:lastVisit', '2026-11-20') } catch { /* blocked */ } })
   const r = await back.newPage()
   await r.goto(base + '/', { waitUntil: 'networkidle' })
-  expect(await r.locator('[data-home-return]').count() === 1 && await r.locator('[data-home-first]').count() === 0, '009a: a return sees the box of changes since the last visit and not the welcome strip')
-  const rt = async (s) => (await r.locator(s).first().boundingBox())?.y ?? -1
-  expect(await rt('[data-home-picture]') <= await rt('[data-home-paths]') && await rt('[data-home-paths]') <= await rt('[data-home-since]') && await rt('[data-home-since]') <= await rt('[data-home-built]'), '002a: on a return, the box of changes since the last visit comes after the Book and beside Spec-driven Development')
-  expect(Math.abs(await rt('[data-home-since]') - await rt('[data-home-built]')) < 2, '002a: the box of changes since the last visit stands beside Spec-driven Development')
-  expect(!/\d{4}-\d{2}-\d{2}/.test(await r.textContent('[data-home-since]')) && /20 November 2026/.test(await r.textContent('[data-home-since]')), '008: the date is in plain words')
+  expect(await r.locator('[data-home-return]').count() === 1 && await r.locator('[data-home-first]').count() === 0, '009a: a return sees no welcome strip')
   const rra = await r.locator('[data-home-answer]').first().boundingBox(), apx = await r.locator('[data-home-applications]').first().boundingBox(), pix = await r.locator('[data-home-picture]').first().boundingBox()
   expect(rra.y >= apx.y + apx.height - 1, `002a: on a return, the quote row comes under the applications (${Math.round(apx.y)} ${Math.round(rra.y)})`)
   expect(pix.y + pix.height <= apx.y && pix.x >= apx.x, `002a: on a return, the big picture is the second column of the first part, above the applications (${Math.round(pix.y)} ${Math.round(apx.y)})`)
-  const items = await r.$$eval('[data-home-since] li', (l) => l.length)
-  expect(items >= 1 && items <= 3, `009a: at most three titles (${items})`)
-  expect(!/\b\d+ (new|changes|updates|articles|pages)\b/i.test(await r.textContent('[data-home-return]')), '009a: no count of changes')
+  expect(await r.locator('[data-home-since]').count() === 0, '009a: release 1.0 has no box of changes since the last visit')
   await back.close()
 
   // T-SITE-009b: with storage blocked the page shows the first visit and the console shows no error.
