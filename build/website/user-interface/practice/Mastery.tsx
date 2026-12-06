@@ -34,7 +34,7 @@ export function Mastery({ pool }: { pool: { id: string; topic: string; lens: str
       <div style={{ display: 'grid', gap: '12px', marginTop: '22px' }} data-testid="grid">
         {rows.map((r) => (
           <section key={r.topic} data-testid={`row-${r.topic}`} style={{ padding: '16px', border: '1px solid rgba(var(--line-rgb),.12)', borderRadius: '12px', background: 'var(--panel)' }}>
-            <h2 style={{ margin: 0, fontSize: '17px', fontWeight: 600 }}>{topicName(r.topic)} <span style={{ fontWeight: 400, fontSize: '13.5px', color: 'var(--mute)' }}>{r.answered} of {r.questions} answered</span>{r.questions >= MIN_TOPIC ? <Link href={`/practice/quiz?topic=${encodeURIComponent(r.topic)}`} data-testid={`play-${r.topic}`} style={{ marginLeft: '12px', fontSize: '13.5px', fontWeight: 500, color: 'var(--accent)' }}>Play 10 on {topicName(r.topic)}</Link> : null}</h2>
+            <h2 style={{ margin: 0, fontSize: '17px', fontWeight: 600 }}>{topicName(r.topic)} <span style={{ fontWeight: 400, fontSize: '13.5px', color: 'var(--mute)' }}>{r.answered} of {r.questions} answered</span>{r.questions >= MIN_TOPIC ? <Link href={`/practice/quiz?topic=${encodeURIComponent(r.topic)}`} data-testid={`play-${r.topic}`} style={{ marginLeft: '12px', fontSize: '13.5px', fontWeight: 500, color: 'var(--accent)' }}>Play a round on {topicName(r.topic)}</Link> : null}</h2>
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(160px,1fr))', gap: '8px', marginTop: '10px' }}>
               {LENSES.map((l: { id: string; label: string }) => {
                 const c = r.cells[l.id];

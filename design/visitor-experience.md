@@ -340,7 +340,7 @@ The page a CIO reads in three minutes ([design-directions.md](design-directions.
 
 1. **Header** (full width): isvara · Read · Ask · Applications · Practice · Tools · Download · Search ⌘K · theme
 2. **Title** (columns 1 to 12 of 12): Practice · quizzes and a game on private cloud operations
-3. **Mastery map** (columns 1 to 4 of 12, to use): Paths × lenses; pick a cell to play 10 questions; Open
+3. **Mastery map** (columns 1 to 4 of 12, to use): Paths × lenses; pick a cell to play up to 10 questions; Open
 4. **Quiz of the week** (columns 5 to 8 of 12, to use): Five questions for the week; Play
 5. **2am game** (columns 9 to 12 of 12, to use): Three incidents; Play
 

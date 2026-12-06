@@ -13,7 +13,7 @@
 <text x="108.0" y="156.0" font-size="10.5" fill="#333">Practice · quizzes and a game on private cloud operations</text>
 <rect x="100.0" y="180.0" width="256.0" height="133.3" rx="5" fill="#dcdcdc" stroke="#5c5c5c" stroke-width="1.2"/>
 <text x="108.0" y="197.0" font-size="12" font-weight="bold" fill="#222">Mastery map</text>
-<text x="108.0" y="212.0" font-size="10.5" fill="#333">Paths × lenses; pick a cell to play 10 questions</text>
+<text x="108.0" y="212.0" font-size="10.5" fill="#333">Paths × lenses; pick a cell to play up to 10 questions</text>
 <text x="108.0" y="227.0" font-size="10.5" fill="#333">Open</text>
 <rect x="372.0" y="180.0" width="256.0" height="133.3" rx="5" fill="#dcdcdc" stroke="#5c5c5c" stroke-width="1.2"/>
 <text x="380.0" y="197.0" font-size="12" font-weight="bold" fill="#222">Quiz of the week</text>

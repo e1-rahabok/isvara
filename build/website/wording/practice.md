@@ -28,7 +28,7 @@ Mastery map
 
 ## mastery-text
 <!-- Shown: the sentence on the first card -->
-Topics against the four lenses, filled in as you answer. Pick a cell to play a round of 10 questions on it.
+Topics against the four lenses, filled in as you answer. Pick a cell to play a round of up to 10 questions on it.
 
 ## mastery-action
 <!-- Shown: the line at the foot of the first card; an arrow follows -->
