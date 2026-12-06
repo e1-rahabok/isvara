@@ -1,6 +1,6 @@
 # Requirements: practice on isvara.io
 
-What the quiz, the quiz of the week, the mastery map and the 2am game must do, and how each part is tested. There is one quiz and one set of questions: Agent E2's short Level 4 questions. Written from the Practice section of the [isvara.io plan](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/design/isvara-plan.md) and the [before and after](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/design/isvara-before-and-after.md). Every requirement here belongs to milestone M6 in the workspace's [ROADMAP.md](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/ROADMAP.md). IDs are explained in the [glossary](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/glossary.md); tests named "page test" are Playwright tests in `tests/`, to write.
+What the quiz rounds, the quiz of the week, the mastery map and the 2am game must do, and how each part is tested. There is one quiz and one set of questions: Agent E2's short Level 4 questions. Written from the Practice section of the [isvara.io plan](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/design/isvara-plan.md) and the [before and after](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/design/isvara-before-and-after.md). Every requirement here belongs to milestone M6 in the workspace's [ROADMAP.md](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/ROADMAP.md). IDs are explained in the [glossary](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/glossary.md); tests named "page test" are Playwright tests in `tests/`, to write.
 
 ### R-PRACTICE-001 Practice has one page
 
@@ -10,10 +10,10 @@ Source: SCOPE-9 (a quiz with a mastery map, and the 2am game); the author, 2026-
 
 - Given the header's Practice entry
 - When it opens `/practice`
-- Then the page offers the quiz, the mastery map, the quiz of the week and the 2am game, and no daily question
+- Then the page offers the mastery map, the quiz of the week and the 2am game, and no daily question and no separate Quiz card: a round on a topic or a crossing starts from a cell of the mastery map (the author, 2026-12-06: "The map can include the quiz content right?")
 
 Test scenarios:
-- T-PRACTICE-001a (anywhere, page test): from the home page, Practice opens `/practice` with four links that resolve.
+- T-PRACTICE-001a (anywhere, page test): from the home page, Practice opens `/practice` with three links that resolve.
 
 ### R-PRACTICE-002 A quiz round is short and drawn from a pool
 
