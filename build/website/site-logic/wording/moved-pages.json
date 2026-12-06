@@ -11,6 +11,9 @@
     "user-interface/frame/Shell.tsx",
     "user-interface/frame/menus.ts"
   ],
+  "tools": [
+    "user-interface/screens/Tools.tsx"
+  ],
   "practice": [
     "app/(practice)/practice/page.tsx"
   ]

@@ -2,18 +2,24 @@ import type { Metadata } from 'next';
 import { TOOL_GROUPS } from '@/user-interface/frame/model';
 import { Tools } from '@/user-interface/screens/Tools';
 import { OG_IMAGE } from '@/site-logic/common/seo';
+import { WordingProvider } from '@/site-logic/wording/WordingProvider';
+import { loadWording } from '@/site-logic/wording/load';
+import { COUNT_WORDS, toolCardWords } from '@/site-logic/common/toolWords';
 
-const COUNT_WORDS: Record<number, string> = { 3: 'Three', 4: 'Four', 5: 'Five', 6: 'Six', 7: 'Seven', 8: 'Eight', 9: 'Nine', 10: 'Ten' };
-const ALL = TOOL_GROUPS.flatMap((g) => g.tools).map(([, , title, desc, , slug]) => ({ title, desc, href: `/tools/${slug}` }));
+const wording = (file: string, entry: string, values?: Record<string, string | number>) => {
+  const value = loadWording([file])[file][entry];
+  return value.replace(/\{([a-zA-Z][a-zA-Z0-9]*)\}/g, (_m, key: string) => String(values?.[key]));
+};
+const cardWords = toolCardWords(wording);
+const ALL = TOOL_GROUPS.flatMap((g) => g.tools).map(([, title, slug]) => ({ title, desc: cardWords[slug].line, href: `/tools/${slug}` }));
 
 export const metadata: Metadata = {
   // "Private-cloud tools", not "Tools": with the "%s · Isvara" template the bare word renders a
   // 14-char title, under Bing Webmaster's 15-character minimum (its "Title too short" flag).
-  title: 'Private-cloud tools',
-  description:
-    `${COUNT_WORDS[ALL.length] ?? ALL.length} interactive private-cloud tools grounded in the guide: define good, measure and operate, plan, cost and prove, then diagnose what is still slow.`,
+  title: wording('tools', 'browser-title'),
+  description: wording('tools', 'browser-description', { count: COUNT_WORDS[ALL.length] ?? ALL.length }),
   alternates: { canonical: '/tools' },
-  openGraph: { images: OG_IMAGE, type: 'website', title: 'Private-cloud tools · Isvara', url: '/tools' },
+  openGraph: { images: OG_IMAGE, type: 'website', title: `${wording('tools', 'browser-title')} · Isvara`, url: '/tools' },
 };
 
 const SITE_URL = 'https://isvara.io';
@@ -53,7 +59,9 @@ export default function Page() {
   return (
     <>
       <script type="application/ld+json">{JSON.stringify(toolsLd)}</script>
-      <Tools />
+      <WordingProvider files={loadWording(['tools'])}>
+        <Tools />
+      </WordingProvider>
     </>
   );
 }

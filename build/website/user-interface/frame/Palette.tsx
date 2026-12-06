@@ -85,7 +85,7 @@ export function Palette() {
     const all: Item[] = [
       ...pages.map(([p, label]) => ({ kind: 'Page', label, run: close(() => go(p, p === 'ask')) })),
       ...PARTS.map((p) => ({ kind: 'Guide', label: p.id === 'exec-summary' ? p.title : `${p.title} · ${p.altitude}`, run: close(() => follow(`book:${p.id}`)) })),
-      ...TOOL_GROUPS.flatMap((g) => g.tools).map((t) => ({ kind: 'Tool ' + t[0], label: t[2], run: close(() => follow(toolTarget(t[5]))) })),
+      ...TOOL_GROUPS.flatMap((g) => g.tools).map((t) => ({ kind: 'Tool ' + t[0], label: t[1], run: close(() => follow(toolTarget(t[2]))) })),
       ...QUESTIONS.map((q) => ({ kind: 'Ask', label: q, run: close(() => ask(q)) })),
     ];
     const needle = q.trim().toLowerCase();
