@@ -27,7 +27,7 @@ const PHONE_HEADER = { c: 1, w: 4, y: 0, h: 56, kind: 'header', t: 'Header', l: 
 
 const PAGES = [
   {
-    id: 'home-first-visit', title: 'Home, first visit', address: '/', screen: DESKTOP, h: 1160,
+    id: 'home-first-visit', title: 'Home, first visit', address: '/', screen: DESKTOP, h: 1110,
     parts: [
       HEADER,
       { c: 1, w: 12, y: 84, h: 36, t: 'Title on one line', l: ['Private Cloud Management'] },
@@ -36,16 +36,16 @@ const PAGES = [
       { c: 1, w: 12, y: 252, h: 76, kind: 'input', t: 'Search and Ask, each across the full width', l: ['Search box: the Book, figures, metrics, misreadings', 'Ask box: "Ask Agent E2 about your environment"  [Ask]'] },
       { c: 1, w: 7, y: 340, h: 130, t: 'Two applications', l: ['PCM (Private Cloud Manager): the KPIs of a lab, explained by Agent E2', 'Your own vCenter: a rebuilt vCenter, sample data', 'Each: Runs in your private cloud · Try the hosted copy · How to get it', 'Your own vCenter shows once its hosted copy is live'] },
       { c: 8, w: 5, y: 340, h: 130, kind: 'input', t: 'Quote of the week', l: ['One of the author\'s lines, the mistake it corrects shown in red above it', 'Click: the detail', 'CIO brief: the eleven corrections on one page →'] },
-      { c: 1, w: 12, y: 486, h: 150, kind: 'input', t: 'Tools, a row of its own across the full width', l: ['Two cards: Capacity planner · TCO calculator', 'More tools → opens the tools page'] },
-      { c: 1, w: 4, y: 652, h: 300, kind: 'input', t: 'Quiz of the week', l: ['Five questions for the week', 'A score to share'] },
-      { c: 5, w: 8, y: 652, h: 300, t: 'The Book', l: ['In order: Executive Summary · Part 1 · Part 2 · Part 3 · Part 4', 'The SP5 framework, in order', 'From an object: Guest OS · VM · ESXi · Cluster · Datastore', 'From a technology: CPU · Memory · Storage · Network', 'From an operation: Performance · Capacity · Availability · Configuration'] },
-      { c: 1, w: 4, y: 988, h: 120, kind: 'when', t: 'What isvara.io is (first visit only)', l: ['One line on what isvara.io is, then:', 'Search · Ask · Read'] },
-      { c: 5, w: 4, y: 988, h: 120, t: 'Download', l: ['The book and its files'] },
-      { c: 9, w: 4, y: 988, h: 120, t: 'Spec-driven Development', l: ['Tutorial on building', 'with an AI agent'] },
+      { c: 1, w: 4, y: 486, h: 300, kind: 'input', t: 'Quiz of the week', l: ['Five questions for the week', 'A score to share'] },
+      { c: 5, w: 8, y: 486, h: 300, t: 'The Book', l: ['In order: Executive Summary · Part 1 · Part 2 · Part 3 · Part 4', 'The SP5 framework, in order', 'From an object: Guest OS · VM · ESXi · Cluster · Datastore', 'From a technology: CPU · Memory · Storage · Network', 'From an operation: Performance · Capacity · Availability · Configuration'] },
+      { c: 1, w: 4, y: 822, h: 120, kind: 'when', t: 'What isvara.io is (first visit only)', l: ['One line on what isvara.io is, then:', 'Search · Ask · Read'] },
+      { c: 5, w: 4, y: 822, h: 120, t: 'Download', l: ['The book and its files'] },
+      { c: 9, w: 4, y: 822, h: 120, t: 'Spec-driven Development', l: ['Tutorial on building', 'with an AI agent'] },
+      { c: 1, w: 12, y: 958, h: 130, t: 'Tools (full width, desktop only)', l: ['Capacity planner · TCO calculator: a name and one line each', 'More tools →  opens /tools'] },
     ],
   },
   {
-    id: 'home-return', title: 'Home, return visit', address: '/', screen: DESKTOP, h: 1160,
+    id: 'home-return', title: 'Home, return visit', address: '/', screen: DESKTOP, h: 1110,
     parts: [
       HEADER,
       { c: 1, w: 12, y: 84, h: 36, t: 'Title on one line', l: ['Private Cloud Management'] },
@@ -54,13 +54,13 @@ const PAGES = [
       { c: 1, w: 12, y: 252, h: 76, kind: 'input', t: 'Search and Ask, each across the full width', l: ['Search box  ·  Ask box, with "Continue your last thread" when one is kept'] },
       { c: 1, w: 7, y: 340, h: 130, t: 'Two applications', l: ['PCM · Your own vCenter (once its hosted copy is live) · Runs in your private cloud'] },
       { c: 8, w: 5, y: 340, h: 130, kind: 'input', t: 'Quote of the week', l: ['One of the author\'s lines, the mistake it corrects shown in red above it', 'Click: the detail', 'CIO brief: the eleven corrections on one page →'] },
-      { c: 1, w: 12, y: 486, h: 150, kind: 'input', t: 'Tools, a row of its own across the full width', l: ['Two cards: Capacity planner · TCO calculator', 'More tools → opens the tools page'] },
-      { c: 1, w: 4, y: 652, h: 300, kind: 'input', t: 'Quiz of the week', l: ['Five questions for the week', 'Your last score'] },
-      { c: 5, w: 8, y: 652, h: 80, kind: 'when', t: 'Continue reading (return visit only)', l: ['The last page of the Book read, at its section'] },
-      { c: 5, w: 8, y: 748, h: 204, t: 'The Book', l: ['In order · The SP5 framework · From an object · a technology · an operation'] },
-      { c: 1, w: 4, y: 988, h: 120, kind: 'when', t: 'Since your last visit (return visit only)', l: ['The three newest changes, a correction marked', 'Opens What\'s New →'] },
-      { c: 5, w: 4, y: 988, h: 120, t: 'Download', l: ['The book and its files'] },
-      { c: 9, w: 4, y: 988, h: 120, t: 'Spec-driven Development', l: ['The tutorial'] },
+      { c: 1, w: 4, y: 486, h: 300, kind: 'input', t: 'Quiz of the week', l: ['Five questions for the week', 'Your last score'] },
+      { c: 5, w: 8, y: 486, h: 80, kind: 'when', t: 'Continue reading (return visit only)', l: ['The last page of the Book read, at its section'] },
+      { c: 5, w: 8, y: 582, h: 204, t: 'The Book', l: ['In order · The SP5 framework · From an object · a technology · an operation'] },
+      { c: 1, w: 4, y: 822, h: 120, kind: 'when', t: 'Since your last visit (return visit only)', l: ['The three newest changes, a correction marked', 'Opens What\'s New →'] },
+      { c: 5, w: 4, y: 822, h: 120, t: 'Download', l: ['The book and its files'] },
+      { c: 9, w: 4, y: 822, h: 120, t: 'Spec-driven Development', l: ['The tutorial'] },
+      { c: 1, w: 12, y: 958, h: 130, t: 'Tools (full width, desktop only)', l: ['Capacity planner · TCO calculator: a name and one line each', 'More tools →  opens /tools'] },
     ],
   },
   {
