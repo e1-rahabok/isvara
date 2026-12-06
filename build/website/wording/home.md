@@ -12,7 +12,7 @@ Best practices for running a VMware-based private cloud for enterprises.
 
 ## hero-problem
 <!-- Shown: the dark sentence under the grey one, on the Book's approach -->
-This site offers tools, applications and an AI agent to help VMware professionals and IT leaders move from complaint-based, alert-driven IT operations to proactive operations, a necessary step toward automated, self-driving operations. It gives practical steps, built on four types of service level agreement (SLA).
+This site offers tools, applications and an AI agent to help VMware professionals and IT leaders transform complaint-based, alert-driven IT operations. It gives practical steps to evolve to proactive operations, a necessary step toward automated, self-driving operations based on the four types of service level agreement (SLA).
 
 ## search-button
 <!-- Shown: the wide search button on the left of the first screen -->
