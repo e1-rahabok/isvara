@@ -4,7 +4,7 @@ This folder holds every sentence, heading, button and label that a visitor reads
 
 Move status: in progress
 
-## How to find the words of a page
+## Finding the words of a page
 
 - Find the page in the table below. Its file is in the last column.
 - Or copy a phrase from the page and search it in this folder on GitHub. The hit names the file and the heading of the entry.
