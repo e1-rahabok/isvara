@@ -56,7 +56,7 @@ Design: the format is the least that holds a page's words and tells the author w
 - And a line that is an HTML comment is for the author only and is dropped, and every entry has a comment that starts with `Shown:` and says where the entry appears, in plain words, so the author finds the entry from the page
 - And the value is plain text: a blank line starts a new paragraph, there is no other markup, and quotes, apostrophes and accented characters are written as they are
 - And a word in braces, such as `{count}`, is a placeholder that the code fills; a placeholder in a value is one that the code declares for that entry, and the check names a placeholder the code does not declare or a declared one the value lacks
-- And a sentence that changes with a count or a state is one entry for each form, such as `applications-title-one` and `applications-title-two`, and no rule for plurals sits in a file
+- And a sentence that changes with a count or a state is one entry for each form, such as `quiz-count-one` and `quiz-count-many`, and no rule for plurals sits in a file
 - And a link inside a sentence is built from entries around the link, never from markup inside a value: the words before the link, the link's own words, and the words after it are three entries
 - And the first line of the file, `# <Page name>`, and the line after it are for the author and are not shown
 

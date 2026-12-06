@@ -6,5 +6,9 @@
   ],
   "tool-tco-calculator": [
     "user-interface/tools/TcoCalculator.tsx"
+  ],
+  "frame": [
+    "user-interface/frame/Shell.tsx",
+    "user-interface/frame/menus.ts"
   ]
 }
