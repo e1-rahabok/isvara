@@ -95,6 +95,27 @@ export function checkOverview(text, svgs) {
   return problems
 }
 
+/** The arrows of the parts drawing, read from its text under the image: [{ from, to }]. */
+export function arrowsOf(text) {
+  return [...text.matchAll(/^- (The [A-Za-z ]+?) --> (The [A-Za-z ]+?): /gm)].map((m) => ({ from: m[1], to: m[2] }))
+}
+
+/**
+ * The relationships of the parts drawing, as the author ruled (2026-12-06): the Workshop comes last and uses the Book, the
+ * Site and the Demo; the Site also uses the Book directly. Returns the problems, empty when the arrows are right.
+ */
+export function checkPartsFlow(text) {
+  const problems = []
+  const arrows = arrowsOf(text)
+  const has = (from, to) => arrows.some((a) => a.from === from && a.to === to)
+  for (const from of ['The Book', 'The Site', 'The Demo']) if (!has(from, 'The Workshop')) problems.push(`the drawing has no arrow from ${from} to The Workshop`)
+  const intoWorkshop = arrows.filter((a) => a.to === 'The Workshop').map((a) => a.from)
+  for (const f of intoWorkshop) if (!['The Book', 'The Site', 'The Demo'].includes(f)) problems.push(`the drawing has an arrow from ${f} to The Workshop, which the author did not rule`)
+  if (arrows.some((a) => a.from === 'The Workshop')) problems.push('the drawing has an arrow out of The Workshop, which comes last')
+  if (!has('The Book', 'The Site')) problems.push('the drawing has no arrow from The Book to The Site')
+  return problems
+}
+
 /**
  * The copied files against the pin, and the built page against it.
  *   pin     { workspace path: sha256 }
