@@ -16,6 +16,7 @@ Move status: in progress
 | Page | Address | File |
 | --- | --- | --- |
 | Home | `/` | [home.md](home.md) |
+| The Book: start page | `/learn` | [learn.md](learn.md) |
 | Header, menu and footer | every page | [frame.md](frame.md) |
 | Common text | several pages | [common.md](common.md) |
 | Capacity planner | `/tools/capacity-planner` | [tool-capacity-planner.md](tool-capacity-planner.md) |
@@ -40,7 +41,6 @@ The words of these pages are still in the site's code, except for a page that is
 - `infographic-other`
 - `knowledge-file`
 - `leaders`
-- `learn`
 - `learn-lesson`
 - `learn-point`
 - `learn-sp5-framework`
