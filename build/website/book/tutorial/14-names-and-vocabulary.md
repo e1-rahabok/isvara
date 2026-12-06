@@ -36,7 +36,7 @@ Retiring an ID is a rename in which one old name can become two new ones. A sear
 
 ## Numbers in the order of work
 
-Number milestones in the order of work. A milestone added later between two takes a half number, such as M3.5, so no other number changes. Do not number a milestone that comes before the first: work that prepares the agent is done before the milestones and is not one of them. The first milestone is called Milestone 1, and the gate fails when the numbers do not run M1, M2, M3 in order.
+Number milestones in the order of work. A milestone added later between two takes a half number, such as 3.5, so no other number changes. Do not number a milestone that comes before the first: work that prepares the agent is done before the milestones and is not one of them. The first milestone is called Milestone 1, and the gate fails when the numbers do not run M1, M2, M3 in order.
 
 When scope changes, renumber once, after the scope has settled.
 

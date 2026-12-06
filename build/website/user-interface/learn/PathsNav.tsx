@@ -1,3 +1,4 @@
+import { Fragment } from 'react';
 import Link from '@/user-interface/frame/PageLink';
 import { MONO } from '../frame/ui';
 import { label } from './parts';
@@ -16,7 +17,7 @@ export function PathsNav({ m }: { m: PathsModel }) {
         <div key={st.id}>
           <div style={{ fontFamily: MONO, fontSize: '11.5px', color: 'var(--dim)', marginBottom: '4px' }}>{st.name}</div>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: '4px 12px', fontSize: '14.5px' }}>
-            {st.topics.map((t) =>
+            {st.topics.map((t) => <Fragment key={t.id}>{' '}{
               t.state === 'here' ? (
                 t.href
                   ? <Link key={t.id} href={t.href} aria-current="true" className="h-text-accent" style={{ color: 'var(--accent)', fontWeight: '600' }}>{t.name}</Link>
@@ -25,8 +26,7 @@ export function PathsNav({ m }: { m: PathsModel }) {
                 <Link key={t.id} href={t.href} className="h-text-accent" style={{ color: 'var(--ink)' }}>{t.name}</Link>
               ) : (
                 <span key={t.id} style={{ color: 'var(--dim)' }}>{t.name}</span>
-              ),
-            )}
+              )}</Fragment>)}
           </div>
         </div>
       ))}

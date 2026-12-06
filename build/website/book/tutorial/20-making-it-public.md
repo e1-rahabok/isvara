@@ -51,7 +51,7 @@ Strangers read a public repository to judge the work. Anyone can fork it, open a
 ## Capability parity before a switch-over
 
 - **Rule:** when a rebuilt service replaces a live one, the switch waits until the rebuild covers every row of a list of what the live one does today, or you waive the row.
-- **Why:** the rebuild's requirements come from the plan, not from what the live service does. A capability that nobody listed disappears at the switch, and nobody decided that.
+- **Why:** the rebuild's requirements come from the plan and ignore what the live service does. A capability that nobody listed disappears at the switch, and nobody decided that.
 - **How to make the list:** from the live service itself, never from memory. If the old dashboard also exported a PDF and sent a mail on a stale figure, the plan never mentioned either.
 - **A waiver** is your own line with a date and a reason. "Proposed" is no waiver.
 - **Make the list twice:** before the hand-off to QA and before you approve the switch, because the live service keeps changing.

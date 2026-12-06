@@ -4,7 +4,7 @@ import { learnModel } from '@/site-logic/book-reading/learnModels';
 import { OG_IMAGE } from '@/site-logic/common/seo';
 
 const TITLE = 'Read the Book in its order';
-const DESC = 'The private-cloud field guide in its order: the SP5 framework, then CPU, memory, storage and network entered from an object, a technology or an operation.';
+const DESC = 'The private-cloud field guide in its order: the SP5 Framework, then CPU, memory, storage and network entered from an object, a technology or an operation.';
 
 export const metadata: Metadata = {
   title: TITLE,

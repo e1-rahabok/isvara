@@ -12,11 +12,11 @@ export const TALK_NOTES: Record<NodeId, { title: string; note: string }[]> = {
   ],
   'incident': [
     { title: "Incident", note: "The incident is the unit of cost in this talk. Only the first one is forgiven — by customers and by leadership." },
-    { title: "First and second occurrence", note: "The RCA has exactly one required output: an alert. Say it twice. The whole cost of the first incident is the price of not having had one yet." },
+    { title: "First and second occurrence", note: "The root cause analysis (RCA) has exactly one required output: an alert. Say it twice. The whole cost of the first incident is the price of not having had one yet." },
   ],
   'availability': [
     { title: "Availability", note: "Out through the whole map, then down into the other half of the problem space. Input is a log message. Up or down — black and white, even when it flips." },
-    { title: "Three maturity levels", note: "Point at the length of the rails, not the words. Six steps, then four, then two. In the ideal row there is no Issue box at all." },
+    { title: "Three maturity levels", note: "Point at the length of the rails. The words matter less. Six steps, then four, then two. In the ideal row there is no Issue box at all." },
     { title: "Availability", note: "Surface again before branching. The three rungs are behind you; what follows hangs off this card." },
   ],
   'codifying-incident': [
@@ -25,7 +25,7 @@ export const TALK_NOTES: Record<NodeId, { title: string; note: string }[]> = {
   ],
   'performance-troubleshooting': [
     { title: "The whole argument", note: "Availability is closed out. Show where you are before opening the half of the talk that carries the weight." },
-    { title: "Performance", note: "The second problem type, and the one actually within your control. Input is a metric, not a log." },
+    { title: "Performance", note: "The second problem type, and the one actually within your control. The input is a metric and never a log." },
     { title: "Three maturity levels", note: "Same three rungs, deliberately parallel to availability. The manual row has no RCA at the end of it — that is the whole failure." },
   ],
   'performance': [
@@ -50,12 +50,12 @@ export const TALK_NOTES: Record<NodeId, { title: string; note: string }[]> = {
   ],
   'capacity-management': [
     { title: "Capacity management", note: "Maximise consumption, minimise contention, stay under the SLA." },
-    { title: "Two dimensions", note: "Counter-intuitive ideal: LOW capacity remaining with HIGH time remaining. Well used, no risk of running out." },
+    { title: "Two dimensions", note: "Counter-intuitive ideal: low capacity remaining with high time remaining. Well used, no risk of running out." },
     { title: "Capacity management", note: "Surface again. The decision that follows is the one these two dimensions feed." },
   ],
   'stop-provisioning': [
     { title: "Stop provisioning", note: "The decision the whole chain has been building to. Is this cluster full?" },
-    { title: "The rule, and the 36th minute", note: "Dwell on 36 — the 36th-worst minute, not the average. Then let the room play the machine below before revealing its answer." },
+    { title: "The rule, and the 36th minute", note: "Dwell on 36, the 36th-worst minute. The average hides it. Then let the room play the machine below before revealing its answer." },
     { title: "Stop provisioning", note: "That rule consults one more number when both dimensions are orange. Surface before going after it." },
   ],
   'risk-metrics': [
@@ -73,7 +73,7 @@ export const TALK_NOTES: Record<NodeId, { title: string; note: string }[]> = {
     { title: "Reactive and proactive", note: "Both tracks land on the same finite set of remediations. Reactive shrinks only if you keep codifying." },
   ],
   'alerts': [
-    { title: "Alerts", note: "The backstop, not the front line." },
+    { title: "Alerts", note: "The backstop at the end of the line." },
     { title: "Alerts, first to last", note: "Land this hard. If your operations day starts with the alert queue, the order is inverted." },
   ],
 };

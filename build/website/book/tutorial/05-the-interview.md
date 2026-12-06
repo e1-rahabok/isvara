@@ -32,7 +32,7 @@ Boxes, nested as drawn:
 - **Everything the agent found**: Conflicts, undecided items, unstated assumptions, missing requirements
 - **Input only you can give** (Reaches the person): Does a template count as a VM? Who reads the dashboard?
 - **Design the architect decides** (The architect decides): CSV or JSON for the export? Written with options and reasons
-- **Facts to look up** (Looked up): Which file lists the columns? Read in the files, not asked
+- **Facts to look up** (Looked up): Which file lists the columns? Look the answer up in the files
 
 Arrows (from, to, label):
 - Everything the agent found --> Input only you can give

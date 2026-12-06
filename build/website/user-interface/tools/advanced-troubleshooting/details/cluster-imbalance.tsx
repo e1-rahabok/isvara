@@ -52,7 +52,7 @@ export default function ClusterImbalanceDetail() {
       <div style={{ flex: 1 }}>
         <P size={26} style={{ lineHeight: 1.4 }}>
           <B color={SEV.red}>High</B>
-          {" — core > 90% and thread > 80%. 90, not 100: by the time a host is pegged for 300 seconds it's already too late, and NUMA means some cores struggle while others idle."}
+          {" — core > 90% and thread > 80%. The limit is 90 because by the time a host is pegged for 300 seconds it's already too late, and NUMA means some cores struggle while others idle."}
         </P>
         <P size={26} style={{ lineHeight: 1.4, marginTop: 14 }}>
           <B color={SEV.grey}>Low</B>

@@ -91,7 +91,7 @@ Four connected repositories make one product. A knowledge service answers like a
 - **The question.** The author read the tutorial on the parallel site and wrote that it lacked pictures, repeated its list of steps on the contents page, held material that was no tutorial, and still read as generated text.
 - **What the review found.** Chapters held project history, one project's numbers and stories stood in for examples, and most chapters had no drawing. The contents page listed the chapters that the sidebar already listed.
 - **The fix.** One invented example for every chapter, 16 new drawings, a contents page that shows the method as one picture, and a check on the new text: history outside this chapter, sentence length and a list of filler phrases ([chapter 17](17-your-first-project.md)).
-- **Found by QA, not by the checks.** The first QA read of the rewrite found 15 defects that no script could see: project stories in different words, a role mix-up between two chapters, a rules template that was the project's own file, and slogans. A check catches a pattern; a reader catches a habit.
+- **QA found what the checks could not.** The first QA read of the rewrite found 15 defects that no script could see: project stories in different words, a role mix-up between two chapters, a rules template that was the project's own file, and slogans. A check catches a pattern; a reader catches a habit.
 - **Caught late by the site.** The site's own tagline check flagged one box of the method drawing after the text was merged. The text of a drawing is text, and every text check applies to it.
 
 ## Day ten: the headings in five Word files

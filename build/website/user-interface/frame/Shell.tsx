@@ -197,12 +197,12 @@ function Header() {
         </div>
         <div className="sig-hdr-narrow" style={{ display: 'contents' }}>
           <span style={{ flex: '1' }} />
-          <button type="button" onClick={openPalette} style={{ padding: '10px 14px', border: '1px solid rgba(var(--line-rgb),.16)', borderRadius: '7px', background: 'none', fontFamily: MONO, fontSize: '12px' }}>
-            SEARCH
+          <button type="button" onClick={openPalette} style={{ padding: '10px 14px', border: '1px solid rgba(var(--line-rgb),.16)', borderRadius: '7px', background: 'none', fontFamily: MONO, fontSize: '12px', textTransform: 'uppercase' }}>
+            Search
           </button>
           {themeBtn}
-          <button type="button" onClick={toggleMenu} aria-expanded={S.menu} style={{ padding: '10px 14px', border: '1px solid rgba(var(--line-rgb),.16)', borderRadius: '7px', background: 'none', fontFamily: MONO, fontSize: '12px' }}>
-            {S.menu ? 'CLOSE' : 'MENU'}
+          <button type="button" onClick={toggleMenu} aria-expanded={S.menu} style={{ padding: '10px 14px', border: '1px solid rgba(var(--line-rgb),.16)', borderRadius: '7px', background: 'none', fontFamily: MONO, fontSize: '12px', textTransform: 'uppercase' }}>
+            {S.menu ? 'Close' : 'Menu'}
           </button>
           {visitsPill('0 10px')}
         </div>

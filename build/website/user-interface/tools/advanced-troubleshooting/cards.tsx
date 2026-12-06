@@ -112,7 +112,7 @@ export const CARDS: Record<Exclude<NodeId, 'premise'>, CardDef> = {
   configuration: {
     kicker: 'Check 03 · Configuration', kickerColor: SEV.orange, border: 'rgba(var(--at-orange-rgb, 255,166,77),.22)',
     title: 'Configuration', titleSize: 58,
-    lede: 'Three kinds — and not equally visible.',
+    lede: 'Three kinds, and some are harder to see than others.',
     footer: chips(['Incorrect', 'Outdated', 'Complex']),
   },
   'capacity-management': {
@@ -151,7 +151,7 @@ export const CARDS: Record<Exclude<NodeId, 'premise'>, CardDef> = {
   alerts: {
     kicker: 'Operating model → Alerts', kickerColor: INK.accent, border: 'rgba(var(--at-accent-rgb, 53,227,161),.24)',
     title: 'Alerts', titleSize: 58,
-    lede: 'The backstop, not the front line.',
+    lede: 'The backstop at the end of the line.',
     footer: chips(['NOC: now', 'Daily check: 2×', 'Business app: 4×', { t: 'Alerts: negative', c: redChip }]),
   },
 };

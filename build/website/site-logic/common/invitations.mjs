@@ -7,7 +7,7 @@
 /** @type {Invitation[]} */
 export const INVITATIONS = [
   { path: '/tools', name: 'The tools page', shot: '/invite/tools.png',
-    what: 'Six tools for running a private cloud: a super metric builder, a dashboard blueprint, a capacity planner, a failover capacity model, a TCO calculator and a troubleshooting map.' },
+    what: 'Six tools for running a private cloud: a super metric builder, a dashboard blueprint, a capacity planner, a failover capacity model, a total cost of ownership (TCO) calculator and a troubleshooting map.' },
   { path: '/tools/capacity-planner', name: 'The capacity planner', shot: '/invite/capacity-planner.png',
     what: 'It sizes Gold, Silver and Bronze VM classes on your hosts and shows planned consumption under the allocation, reservation and utilisation models. Each number cites the Book.' },
   { path: '/tools/tco-calculator', name: 'The TCO calculator', shot: '/invite/tco-calculator.png',

@@ -6,7 +6,7 @@ import { SitePage } from '@/user-interface/screens/SitePage';
 import { ApplicationsContent } from '@/user-interface/screens/ApplicationsContent';
 
 const TITLE = 'Applications for your own private cloud';
-const DESC = 'PCM and Your own vCenter are web applications that run in your own private cloud. What each one is, what it reads and how to get it.';
+const DESC = 'Private Cloud Manager and Your own vCenter are web applications that run in your own private cloud. What each one is, what it reads and how to get it.';
 
 export const metadata: Metadata = {
   title: TITLE,
