@@ -70,7 +70,7 @@ export function Home({ starts, parts, entries, applications, quote, built }: Hom
           Best practices for running a VMware-based private cloud for enterprises.
         </p>
         <p data-home-answer-line className="home-intro" style={{ margin: '12px 0 0', maxWidth: '62ch', fontSize: 'clamp(16px,1.4vw,18px)', lineHeight: '1.6', color: 'var(--ink)' }}>
-          This site offers tools, applications and an AI agent to help VMware professionals and IT leaders move from complaint-based, alert-driven IT operations to proactive operations, a necessary step toward automated, self-driving operations. It gives practical steps, built on four types of service level agreement (SLA).
+          This site offers tools, applications and an AI agent to help VMware professionals and IT leaders transform complaint-based, alert-driven IT operations. It gives practical steps to evolve to proactive operations, a necessary step toward automated, self-driving operations based on the four types of service level agreement (SLA).
         </p>
         <div className="home-hero" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(min(100%,360px),1fr))', gap: '14px', marginTop: '28px' }}>
           <button type="button" onClick={openPalette} data-home-search className="h-line28" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '12px', padding: '16px 18px', border: '1px solid rgba(var(--line-rgb),.16)', borderRadius: '12px', background: 'var(--panel)', fontSize: '16px', color: 'var(--mute)', textAlign: 'left' }}>

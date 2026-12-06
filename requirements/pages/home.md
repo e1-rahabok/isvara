@@ -25,7 +25,7 @@ Sends a visitor to the one thing they came for: search the Book, ask a question,
 The author's wording, 2026-12-06, grammar fixed (workspace, spec/author-input/interview-round-8.md):
 
 - Title: Private Cloud Management
-- Text: Best practices for running a VMware-based private cloud for enterprises. This site offers tools, applications and an AI agent to help VMware professionals and IT leaders move from complaint-based, alert-driven IT operations to proactive operations, a necessary step toward automated, self-driving operations. It gives practical steps, built on four types of service level agreement (SLA).
+- Text: Best practices for running a VMware-based private cloud for enterprises. This site offers tools, applications and an AI agent to help VMware professionals and IT leaders transform complaint-based, alert-driven IT operations. It gives practical steps to evolve to proactive operations, a necessary step toward automated, self-driving operations based on the four types of service level agreement (SLA).
 - The site name and the page title tags keep "Isvara": the author asked for the main text only.
 - On a phone the page hides this block, as before (`.home-intro` in signal.css).
 
