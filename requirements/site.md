@@ -156,12 +156,13 @@ Source: SCOPE-9 (knowing what changed is a return reason); R-WRITE-001 (no form,
 - Given the home page, opened by a browser with no `iops:lastVisit` value in its local storage
 - When it opens
 - Then it shows the welcome strip of the first-visit wireframe, and writes today's date to `iops:lastVisit`
-- And given a browser whose `iops:lastVisit` holds an earlier date, the home page shows "Since your last visit" with the titles of the three newest changes since that date, a correction marked, linked to What's New from that date, and "Continue reading" when an article was read, then writes today's date
+- And given a browser whose `iops:lastVisit` holds an earlier date, the home page shows no welcome strip and shows "Continue reading" when an article was read, then writes today's date
+- And release 1.0 shows no box of the newest changes since the last visit: it moves after release 1.0 ([R-SITE-024](#r-site-024-a-returning-visitor-sees-the-changes-since-their-last-visit), the author, 2026-12-06: "Defer \"Since your last visit\" to after Release 1.0.")
 - And the server sends the same page to both, sets no cookie and receives no part of the browser's storage
 - And with storage blocked or cleared, the page shows the first visit and nothing fails
 
 Test scenarios:
-- T-SITE-009a (anywhere, page test, to write): a fresh browser context sees the welcome strip and not "Since your last visit"; the same context reopened with `iops:lastVisit` set 7 days back sees the three newest titles of the What's New entries of those 7 days, no count, and not the welcome strip.
+- T-SITE-009a (anywhere, page test, to write): a fresh browser context sees the welcome strip; the same context reopened with `iops:lastVisit` set 7 days back sees no welcome strip and no box of changes since the last visit.
 - T-SITE-009b (anywhere, the same test): the home page's responses set no cookie, and no request carries `lastVisit`; with storage blocked, the page renders the first visit and the console shows no error.
 
 ### R-SITE-010 Every page a visitor may want again has an address that keeps working
@@ -436,3 +437,22 @@ Test scenarios:
 - T-SITE-023a (anywhere, automated by `npm run check:site-map`, run in CI): every page on disk has a row and a spec file with the four headings and its address.
 - T-SITE-023b (anywhere, automated by `npm run check:site-map -- --selftest`): four changed copies fail the check: a page with no spec, a spec file that is gone, a spec without its Purpose heading, and a spec with another address. This fails if the check read only the list of rows.
 - T-SITE-023c (anywhere, manual by QA): QA opens a page that the build changed, reads it beside its spec, and lists each section, order or action that differs; the list is empty, or the work goes back.
+
+### R-SITE-024 A returning visitor sees the changes since their last visit
+
+Milestone: after release 1.0.
+
+Why: a weekly visitor returns to know what changed, and the home page can show it without a click.
+
+Source: SCOPE-9 (knowing what changed; corrections marked); the author, 2026-12-06: "Defer \"Since your last visit\" to after Release 1.0." Release 1.0 keeps What's New, its weekly entries, and the phone's "This week"; it keeps `iops:lastVisit` for the welcome strip (R-SITE-009).
+
+- Given a browser whose `iops:lastVisit` holds an earlier date
+- When the home page opens on a desktop
+- Then it shows a box "Since your last visit" with the titles of the three newest changes since that date, a correction marked, linked to What's New from that date, and the date in plain words
+- And the server sends the same page to every visitor, sets no cookie and receives no part of the browser's storage
+- And the box never shows a count, and shows nothing when no change is newer than the date
+
+Test scenarios:
+- T-SITE-024a (anywhere, page test, to write): the context of T-SITE-009a, reopened with `iops:lastVisit` set 7 days back, sees at most three titles of the What's New entries of those 7 days, the date in plain words, no count, and a link to What's New from that date; a fresh context does not see the box.
+
+The wireframe of the box was removed from [home-return](../design/wireframes/home-return.svg) when it was deferred; it is redrawn with the box (the wireframe's source is `build/website/scripts/draw-wireframes.mjs`, in git history).
