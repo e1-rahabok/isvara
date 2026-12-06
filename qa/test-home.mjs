@@ -89,6 +89,18 @@ try {
   expect(await page.locator('[data-home-leaders]').count() === (built('leaders') ? 1 : 0), '002a: CIO brief shows exactly when /leaders is built')
   const qq = (await page.locator('[data-home-quiz]').count()) ? await page.locator('[data-home-quiz]').first().boundingBox() : null
   if (qq) expect(Math.abs(qq.y - paths.y) < 1 && qq.x + qq.width <= paths.x && qq.y >= an.y + an.height - 1, '002a: the quiz of the week stands beside the Book, to its left, under the quote row')
+  // T-SITE-002g: the Tools row is last, full width, with two cards and a link to /tools; the TCO card links only once its page is built.
+  {
+    const row = await page.locator('[data-home-tools]').first().boundingBox()
+    const dl = await page.locator('[data-home-built]').first().boundingBox()
+    const cards = await page.locator('[data-home-tool]').count()
+    const main = await page.locator('[data-home-paths]').first().boundingBox()
+    expect(!!row && cards === 2, `002g: the Tools row shows with two cards (${cards})`)
+    if (row && dl && main) expect(row.y >= dl.y + dl.height - 1 && row.width >= 1200, `002g: the Tools row is last and full width (${Math.round(row.width)} px)`)
+    expect(await page.locator('[data-home-tool="capacity-planner"] a[href="/tools/capacity-planner"]').count() === 1, '002g: the Capacity planner card opens /tools/capacity-planner')
+    expect(await page.locator('[data-home-tools] a[href="/tools"]').count() === 1, '002g: "More tools" opens /tools')
+    expect(await page.locator('[data-home-tool="tco-calculator"] a[href="/tools/tco-calculator"]').count() === (built('tools/tco-calculator') ? 1 : 0), '002g: the TCO card links exactly when /tools/tco-calculator is built')
+  }
   // T-SITE-002c: the whole box of the quote is one link; the CIO brief link above it keeps its own address (own browser context, so the visit record of the tests below stays as it is)
   const cq = await browser.newContext({ viewport: { width: 1440, height: 900 } })
   const pq = await cq.newPage()
@@ -160,7 +172,7 @@ try {
   const yOf = async (sel) => ((await phone.locator(sel).first().isVisible()) ? (await phone.locator(sel).first().boundingBox()).y : -1)
   const order = [await yOf('.home-ask'), await yOf('[data-home-search]'), await yOf('[data-home-week]'), await yOf('[data-home-today]'), await yOf('[data-home-invitation]')]
   expect(order.every((y, i) => y > 0 && (i === 0 || y > order[i - 1])), `008a: at 375 pixels the Ask box, search, this week, today's question and the invitation show in that order (${order.join(' ')})`)
-  for (const gone of ['[data-home-paths]', '[data-home-applications]', '[data-home-picture]', '[data-home-download]', '[data-home-built]', '[data-home-answer]']) expect(!(await phone.locator(gone).first().isVisible()), `008a: ${gone} does not show at 375 pixels`)
+  for (const gone of ['[data-home-paths]', '[data-home-applications]', '[data-home-picture]', '[data-home-download]', '[data-home-built]', '[data-home-answer]', '[data-home-tools]']) expect(!(await phone.locator(gone).first().isVisible()), `008a: ${gone} does not show at 375 pixels`)
   const hp = await phone.$$eval('[data-home-phone] a', (l) => l.map((a) => a.getAttribute('href')))
   expect(hp.includes('/practice/daily') && hp.includes('/whats-new'), `008a: the phone parts link to today's question and What's New (${hp.join()})`)
   for (const h of hp) expect((await phone.request.get(base + h)).status() === 200, `008a: ${h} resolves`)

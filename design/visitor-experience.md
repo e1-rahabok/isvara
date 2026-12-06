@@ -202,6 +202,7 @@ The home page is one address for everyone. A first visit and a return differ onl
 10. **What isvara.io is (first visit only)** (columns 1 to 4 of 12, only in that case): One line on what isvara.io is, then:; Search · Ask · Read
 11. **Download** (columns 5 to 8 of 12): The book and its files
 12. **Spec-driven Development** (columns 9 to 12 of 12): Tutorial on building; with an AI agent
+13. **Tools (full width, desktop only)** (columns 1 to 12 of 12): Capacity planner · TCO calculator: a name and one line each; More tools →  opens /tools
 
 </details>
 <!-- end wireframe home-first-visit -->
@@ -224,6 +225,7 @@ The home page is one address for everyone. A first visit and a return differ onl
 11. **Since your last visit (return visit only)** (columns 1 to 4 of 12, only in that case): The three newest changes, a correction marked; Opens What's New →
 12. **Download** (columns 5 to 8 of 12): The book and its files
 13. **Spec-driven Development** (columns 9 to 12 of 12): The tutorial
+14. **Tools (full width, desktop only)** (columns 1 to 12 of 12): Capacity planner · TCO calculator: a name and one line each; More tools →  opens /tools
 
 </details>
 <!-- end wireframe home-return -->

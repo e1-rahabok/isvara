@@ -36,12 +36,14 @@ Source: SCOPE-9 (the home page: the three paths, Ask, search, this week's change
 - And the whole box of the quote of the week is one link to the quote's page (R-SITE-012), with the "CIO brief" link above it as a second link
 - And the three paths take the most space on the screen, as the main content
 - And the parts come in the order of [requirements/pages/home.md](pages/home.md), set by the author on 2026-12-05: the title on one line, then the main text beside the big picture, then search and Ask across the full width, the two applications beside the quote of the week, the quiz of the week beside the Book, then Download and Spec-driven Development; the order of the wireframes in [visitor-experience.md](../design/visitor-experience.md)
+- And, last on the desktop page, a Tools row across the full width holds two cards, the Capacity planner (`/tools/capacity-planner`) and the TCO calculator (`/tools/tco-calculator`, the Cost and Price calculator under its new name; `/tools/cost-calculator` redirects to it), and a link "More tools" to `/tools`; a card whose page is not in the build shows without a link; the phone does not show the row (the author, 2026-12-06)
 - And each wireframe in [visitor-experience.md](../design/visitor-experience.md) is drawn by [build/website/scripts/draw-wireframes.mjs](../build/website/scripts/draw-wireframes.mjs) from the same list of parts that is written as text under it
 
 Test scenarios:
 - T-SITE-002a (anywhere, page test): each part of the home wireframes shows, in the wireframe's order, and its links resolve; at 1,440 pixels the three paths are the widest and tallest part.
 - T-SITE-002c (anywhere, page test): a click on the padding of the quote's box, outside its text, opens the quote's page; a click on the CIO brief link opens `/leaders`.
 - T-SITE-002f (anywhere, page test in `qa/test-home.mjs`): at 1,440, 1,024 and 768 pixels the title is one line; the big picture starts at the top of the main text, to its right, above the search box; it is one link to `/concept` with an accessible name, holds the six names and no other text, and takes focus from the keyboard; the search box and the Ask box each span the width of the page's content; at 375 pixels the big picture does not show and the page is no wider than the screen.
+- T-SITE-002g (anywhere, page test in `qa/test-home.mjs`): at 1,440 pixels the Tools row is the last row, as wide as the content, with two cards; the Capacity planner card opens `/tools/capacity-planner`; "More tools" opens `/tools`; the TCO card links to `/tools/tco-calculator` when that page is in the build and has no link when not; at 375 pixels the row is not shown.
 - T-SITE-002b (anywhere, automated by `npm run check:wireframes` in CI): every wireframe and the text under it match the list of parts; an edited SVG or text block fails.
 
 ### R-SITE-003 What's New lists each week's changes

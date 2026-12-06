@@ -27,7 +27,7 @@ const PHONE_HEADER = { c: 1, w: 4, y: 0, h: 56, kind: 'header', t: 'Header', l: 
 
 const PAGES = [
   {
-    id: 'home-first-visit', title: 'Home, first visit', address: '/', screen: DESKTOP, h: 990,
+    id: 'home-first-visit', title: 'Home, first visit', address: '/', screen: DESKTOP, h: 1110,
     parts: [
       HEADER,
       { c: 1, w: 12, y: 84, h: 36, t: 'Title on one line', l: ['Private Cloud Management'] },
@@ -41,10 +41,11 @@ const PAGES = [
       { c: 1, w: 4, y: 822, h: 120, kind: 'when', t: 'What isvara.io is (first visit only)', l: ['One line on what isvara.io is, then:', 'Search · Ask · Read'] },
       { c: 5, w: 4, y: 822, h: 120, t: 'Download', l: ['The book and its files'] },
       { c: 9, w: 4, y: 822, h: 120, t: 'Spec-driven Development', l: ['Tutorial on building', 'with an AI agent'] },
+      { c: 1, w: 12, y: 958, h: 130, t: 'Tools (full width, desktop only)', l: ['Capacity planner · TCO calculator: a name and one line each', 'More tools →  opens /tools'] },
     ],
   },
   {
-    id: 'home-return', title: 'Home, return visit', address: '/', screen: DESKTOP, h: 990,
+    id: 'home-return', title: 'Home, return visit', address: '/', screen: DESKTOP, h: 1110,
     parts: [
       HEADER,
       { c: 1, w: 12, y: 84, h: 36, t: 'Title on one line', l: ['Private Cloud Management'] },
@@ -59,6 +60,7 @@ const PAGES = [
       { c: 1, w: 4, y: 822, h: 120, kind: 'when', t: 'Since your last visit (return visit only)', l: ['The three newest changes, a correction marked', 'Opens What\'s New →'] },
       { c: 5, w: 4, y: 822, h: 120, t: 'Download', l: ['The book and its files'] },
       { c: 9, w: 4, y: 822, h: 120, t: 'Spec-driven Development', l: ['The tutorial'] },
+      { c: 1, w: 12, y: 958, h: 130, t: 'Tools (full width, desktop only)', l: ['Capacity planner · TCO calculator: a name and one line each', 'More tools →  opens /tools'] },
     ],
   },
   {

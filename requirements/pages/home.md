@@ -18,6 +18,7 @@ Sends a visitor to the one thing they came for: search the Book, ask a question,
 6. Quiz of the week.
 4. The Book: in its order, the SP5 framework, and the three starts (object, technology, operation).
 9. Download and Spec-driven Development.
+11. Tools: a row across the full width, last on the page, under the Download and Spec-driven Development boxes. It holds two cards, the Capacity planner and the TCO calculator, each with its name and one short line, and a link "More tools" to the tools page (`/tools`). The Capacity planner card opens `/tools/capacity-planner`. The TCO calculator card opens `/tools/tco-calculator` once that page is in the build, and shows without a link until then. The phone does not show the row.
 10. Footer with five links: Downloads, Manual, Spec-driven Development, Write to us, Team.
 
 ## Main text
@@ -34,12 +35,15 @@ The author's wording, 2026-12-06, grammar fixed (workspace, spec/author-input/in
 - Search and Ask from the first screen.
 - Click the Big Picture to open the concept page (`/concept`).
 - Open any of the three starts, the SP5 framework or the Book in order.
+- Open the Capacity planner or the TCO calculator from the Tools row, or follow "More tools" to the tools page.
 - Open the quote's page, take the quiz of the week or answer today's question.
 - A returning visitor also sees "Continue reading" and "Since your last visit"; a first visit sees one line on what the site is.
 
 ## Source of the content
 
 The Book and its starts from the Book files; the quote and quiz from the weekly schedule; search and numbers from Agent E2's export; the rest is fixed text.
+
+The tools' names and lines are the tools page's own words, shown again on the card; the rest of the row's words are in `home.md`.
 
 The words: [`build/website/wording/home.md`](../../build/website/wording/home.md), for the desktop and the phone.
 
