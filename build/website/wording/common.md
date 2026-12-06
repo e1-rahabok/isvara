@@ -13,3 +13,35 @@ Link copied
 ## share
 <!-- Shown: the button that shares the page's address, in the same box -->
 Share
+
+## breadcrumb-tools
+<!-- Shown: the link "Tools" at the top left of each tool page, before the tool's number and name -->
+Tools
+
+## ask-default
+<!-- Shown: the button that hands a question to Ask on a tool page, when the page gives no words of its own; an arrow follows -->
+Ask about this
+
+## copy-default
+<!-- Shown: the button that copies the result of a tool as Markdown, when the page gives no words of its own -->
+Copy as Markdown
+
+## copied
+<!-- Shown: the same button for a moment after it has copied -->
+Copied ✓
+
+## pdf-default
+<!-- Shown: the button that prints or downloads the result of a tool, when the page gives no words of its own -->
+Download PDF
+
+## cites-default
+<!-- Shown: the small heading above the chapter links on a tool page, when the page gives no words of its own -->
+Read in the guide
+
+## docs-title
+<!-- Shown: the heading of the panel of Broadcom documents on a tool page -->
+Official Broadcom docs
+
+## docs-host
+<!-- Shown: the small note at the right of that heading -->
+techdocs.broadcom.com
