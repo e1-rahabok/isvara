@@ -82,6 +82,12 @@ try {
   const live = existsSync(new URL('../build/website/public/applications/your-own-vcenter/index.html', import.meta.url))
   expect(cards.join() === (live ? 'pcm,your-own-vcenter' : 'pcm'), `002a: the application cards are ${live ? 'PCM then Your own vCenter' : 'PCM alone'} (${cards.join()})`)
   expect((await page.textContent('[data-home-applications]')).split('Runs in your private cloud').length - 1 === cards.length, '002a: each card says where it runs')
+  // The part has no label and no heading, and the first card's title stands alone (the author, 2026-12-06).
+  expect(await page.locator('[data-home-applications] h2').count() === 0, '002a: the application cards have no heading above them')
+  expect(!/Two applications|An application for your private cloud/.test(await page.textContent('[data-home-applications]')), '002a: the application cards carry no heading text')
+  expect((await page.locator('[data-app="pcm"]').first().innerText()).split('Private Cloud Manager').length - 1 === 1, '002a: the first card names Private Cloud Manager once, as its title')
+  const t1 = await page.locator('[data-app="pcm"] h3').boundingBox(), ap0 = await page.locator('[data-home-applications]').boundingBox()
+  expect(t1 && ap0 && t1.y - ap0.y < 40, '002a: no gap above the first card title')
   // The answer, then the quote of the week in the same box (R-SITE-002); the quiz of the week under it, and CIO brief, only once their pages are built.
   expect(await page.locator('[data-home-answer] [data-quote-of-the-week]').count() === 1, '002a: the quote of the week stands inside the answer box')
   expect(/^\/week\/\d{4}-w\d{2}$/.test(await page.locator('[data-quote-of-the-week]').first().getAttribute('href')), '002a: the quote opens its week')

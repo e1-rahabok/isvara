@@ -22,8 +22,8 @@
 <text x="108.0" y="260.0" font-size="10.5" fill="#333">Search box: the Book, figures, metrics, misreadings</text>
 <text x="108.0" y="275.0" font-size="10.5" fill="#333">Ask box: "Ask Agent E2 about your environment"  [Ask]</text>
 <rect x="100.0" y="286.7" width="460.0" height="86.7" rx="5" fill="#f3f3f3" stroke="#8a8a8a" stroke-width="1.2"/>
-<text x="108.0" y="303.7" font-size="12" font-weight="bold" fill="#222">Two applications</text>
-<text x="108.0" y="318.7" font-size="10.5" fill="#333">PCM (Private Cloud Manager): the KPIs of a lab, explained by Agent E2</text>
+<text x="108.0" y="303.7" font-size="12" font-weight="bold" fill="#222">Application cards, no heading</text>
+<text x="108.0" y="318.7" font-size="10.5" fill="#333">Private Cloud Manager: the KPIs of a lab, explained by Agent E2</text>
 <text x="108.0" y="333.7" font-size="10.5" fill="#333">Your own vCenter: a rebuilt vCenter, sample data</text>
 <text x="108.0" y="348.7" font-size="10.5" fill="#333">Each: Runs in your private cloud · Try the hosted copy · How to get it</text>
 <text x="108.0" y="363.7" font-size="10.5" fill="#333">Your own vCenter shows once its hosted copy is live</text>
