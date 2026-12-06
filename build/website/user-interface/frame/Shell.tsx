@@ -134,7 +134,8 @@ function PhoneLink({ e, pathname }: { e: Entry; pathname: string | null }) {
 
 function Header() {
   const { S, set, openPalette } = useSig();
-  const words = frameWords(useWording());
+  const wording = useWording();
+  const words = frameWords(wording);
   const pathname = usePathname();
   const { theme, setTheme } = useTheme();
   const sc = useShortcutLabel();
@@ -147,15 +148,15 @@ function Header() {
 
   const dark = theme !== 'light';
   const themeIcon = dark ? '☀' : '☾';
-  const themeLabel = dark ? 'Switch to light theme' : 'Switch to dark theme';
+  const themeLabel = dark ? wording('frame', 'theme-to-light') : wording('frame', 'theme-to-dark');
   const toggleTheme = () => setTheme(dark ? 'light' : 'dark');
   const toggleMenu = () => set((s) => ({ menu: !s.menu }));
   const nav = MAIN.map((e) => ({ key: e.key, label: words[e.key], href: e.href, active: isOn(e, pathname), inactive: !isOn(e, pathname) }));
   const visitsPill = (pad: string) => (
-    <span title="Total visits to Isvara" className="sig-hide-phone" style={{ display: 'inline-flex', alignItems: 'center', gap: '7px', height: '40px', padding: pad, boxSizing: 'border-box', border: '1px solid rgba(var(--line-rgb),.14)', borderRadius: '7px', fontFamily: MONO, fontSize: '12px', whiteSpace: 'nowrap', flex: 'none' }}>
+    <span title={wording('frame', 'visits-title')} className="sig-hide-phone" style={{ display: 'inline-flex', alignItems: 'center', gap: '7px', height: '40px', padding: pad, boxSizing: 'border-box', border: '1px solid rgba(var(--line-rgb),.14)', borderRadius: '7px', fontFamily: MONO, fontSize: '12px', whiteSpace: 'nowrap', flex: 'none' }}>
       <span style={{ width: '7px', height: '7px', borderRadius: '50%', background: 'var(--accent)', animation: 'isv-pulse 2.4s infinite' }} />
       <b style={{ fontWeight: '600', color: 'var(--ink)', fontVariantNumeric: 'tabular-nums' }}>{visits == null ? '·' : visits.toLocaleString('en-GB')}</b>
-      <span style={{ color: 'var(--mute)' }}>visits</span>
+      <span style={{ color: 'var(--mute)' }}>{wording('frame', 'visits-label')}</span>
     </span>
   );
   const themeBtn = (
@@ -169,7 +170,7 @@ function Header() {
       <div style={{ display: 'flex', alignItems: 'center', gap: 'clamp(16px,3vw,40px)', maxWidth: '1360px', margin: '0 auto', padding: '14px clamp(18px,4vw,56px)' }}>
         <Link href={PATH.home} className="sig-btn" style={{ display: 'flex', alignItems: 'center', gap: '10px', padding: '0', border: '0', background: 'none' }}>
           <Mark size={28} />
-          <span style={{ fontSize: '21px', fontWeight: '600', letterSpacing: '-.02em' }}>Isvara</span>
+          <span style={{ fontSize: '21px', fontWeight: '600', letterSpacing: '-.02em' }}>{wording('frame', 'site-name')}</span>
         </Link>
         <div className="sig-hdr-wide" style={{ display: 'contents' }}>
           <nav style={{ display: 'flex', gap: '4px', flex: '1' }}>
@@ -189,7 +190,7 @@ function Header() {
             ))}
           </nav>
           <button type="button" onClick={openPalette} className="h-line28" style={{ display: 'flex', alignItems: 'center', gap: '12px', padding: '8px 10px 8px 14px', border: '1px solid rgba(var(--line-rgb),.12)', borderRadius: '7px', background: 'var(--panel)', fontFamily: MONO, fontSize: '12.5px', color: 'var(--mute)', textAlign: 'left' }}>
-            <span style={{ flex: '1' }}>Search</span>
+            <span style={{ flex: '1' }}>{wording('frame', 'search')}</span>
             <span style={{ padding: '2px 6px', border: '1px solid rgba(var(--line-rgb),.14)', borderRadius: '4px', fontSize: '11px', color: 'var(--ink3)', whiteSpace: 'nowrap' }}>{sc('K')}</span>
           </button>
           {themeBtn}
@@ -198,17 +199,17 @@ function Header() {
         <div className="sig-hdr-narrow" style={{ display: 'contents' }}>
           <span style={{ flex: '1' }} />
           <button type="button" onClick={openPalette} style={{ padding: '10px 14px', border: '1px solid rgba(var(--line-rgb),.16)', borderRadius: '7px', background: 'none', fontFamily: MONO, fontSize: '12px', textTransform: 'uppercase' }}>
-            Search
+            {wording('frame', 'search')}
           </button>
           {themeBtn}
           <button type="button" onClick={toggleMenu} aria-expanded={S.menu} style={{ padding: '10px 14px', border: '1px solid rgba(var(--line-rgb),.16)', borderRadius: '7px', background: 'none', fontFamily: MONO, fontSize: '12px', textTransform: 'uppercase' }}>
-            {S.menu ? 'Close' : 'Menu'}
+            {S.menu ? wording('frame', 'menu-close') : wording('frame', 'menu-open')}
           </button>
           {visitsPill('0 10px')}
         </div>
       </div>
       {S.menu && (
-        <nav className="sig-hdr-narrow" aria-label="Menu" style={{ display: 'flex', flexDirection: 'column', padding: '8px clamp(18px,4vw,56px) 20px', borderTop: '1px solid rgba(var(--line-rgb),.08)' }}>
+        <nav className="sig-hdr-narrow" aria-label={wording('frame', 'menu-label')} style={{ display: 'flex', flexDirection: 'column', padding: '8px clamp(18px,4vw,56px) 20px', borderTop: '1px solid rgba(var(--line-rgb),.08)' }}>
           <div className="m-tab" style={{ display: 'flex', flexDirection: 'column' }}>
             {nav.map((n) => (
               <Link key={n.key} href={n.href} aria-current={n.active ? 'page' : undefined} className="sig-btn" style={menuLink}>
@@ -231,7 +232,7 @@ function Header() {
           </div>
           <div className="m-phone" style={{ display: 'flex', flexDirection: 'column' }}>
             {PHONE_SET.map((e) => <PhoneLink key={e.key} e={e} pathname={pathname} />)}
-            <span style={{ margin: '22px 0 0', fontFamily: MONO, fontSize: '12px', letterSpacing: '.08em', textTransform: 'uppercase', color: 'var(--mute)' }}>Best on a desktop</span>
+            <span style={{ margin: '22px 0 0', fontFamily: MONO, fontSize: '12px', letterSpacing: '.08em', textTransform: 'uppercase', color: 'var(--mute)' }}>{wording('frame', 'best-on-desktop')}</span>
             {PHONE_DESKTOP.map((e) => <PhoneLink key={e.key} e={e} pathname={pathname} />)}
           </div>
         </nav>
@@ -241,7 +242,8 @@ function Header() {
 }
 
 function Footer({ built }: { built: BuiltLinks }) {
-  const words = frameWords(useWording());
+  const wording = useWording();
+  const words = frameWords(wording);
   const link: React.CSSProperties = { padding: '0', border: '0', background: 'none', font: 'inherit', color: 'var(--ink3)' };
   const [row] = footerRows(built);
   const one = (e: Entry) => (
@@ -252,12 +254,12 @@ function Footer({ built }: { built: BuiltLinks }) {
       <div className="sig-foot" style={{ maxWidth: '1360px', margin: '0 auto', padding: '28px clamp(18px,4vw,56px)', fontFamily: MONO, fontSize: '12px', color: 'var(--mute2)' }}>
         <span style={{ display: 'flex', alignItems: 'center', gap: '8px', fontFamily: SANS, fontSize: '17px', fontWeight: '600', color: 'var(--ink)' }}>
           <Mark size={20} />
-          Isvara
+          {wording('frame', 'site-name')}
         </span>
         <nav style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: '12px 18px', whiteSpace: 'nowrap' }}>
           {row.map(one)}
         </nav>
-        <span className="sig-foot-copy">© 2026 Isvara</span>
+        <span className="sig-foot-copy">{wording('frame', 'copyright')}</span>
       </div>
     </footer>
   );
