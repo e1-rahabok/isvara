@@ -54,7 +54,7 @@ The visitors are those of the brief's Users table, and the reasons are the plan'
 |---|---|---|---|
 | Administrator or architect learning the field | A page of the Book, from a search: one answer, then the next read | A bookmarked course: the next lesson | J1, J2 |
 | VMware administrator with a live problem | `/ask`: an answer about their screenshot, with sources | `/ask`: the kept thread, or a new question | J3 |
-| Weekly reader | The home page, from the author's post: what this site is | What's New, opened from the menu (the home page's box of changes since the last visit waits until after release 1.0, R-SITE-024) | J4 |
+| Weekly reader | The home page, from the author's post: what this site is | What's New, opened from the menu (R-SITE-024 waits) | J4 |
 | Learner testing themselves | The quiz of the week, from a share card: answer it at once | Practice or the mastery map: the topics not yet proven | J5 |
 | vCommunity member | A page with a mistake: send a correction | "With thanks to" on the page they corrected | J6 |
 | CIO or another leader | The home page: the answer and one correction, in three minutes | The quote of the week; the page for leaders, sent to the team | J8 |
