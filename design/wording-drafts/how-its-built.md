@@ -84,7 +84,7 @@ The author's five Word books, kept as text files.
 
 ## box-book-detail
 <!-- Shown: the text of the box The Book when it is open -->
-The author writes the Book in Word. Agent E2's repository converts the five Word books to text every Monday and keeps the text with the author's technical notes. The site shows that text as it is. No page of the Book is written by a model.
+The author writes the Book in Word. Every Monday Agent E2's repository checks the five Word books and converts any that changed to text. It keeps the text with the author's technical notes. The site shows that text as it is. No page of the Book is written by a model.
 
 ## box-knowledge-title
 <!-- Shown: the title of the box Agent E2's knowledge -->
@@ -132,7 +132,7 @@ A Next.js application written in TypeScript.
 
 ## box-code-detail
 <!-- Shown: the text of the box The site's code when it is open -->
-The pages are a Next.js application with the App Router, React and TypeScript, in the build/website folder of the isvara repository. The words of the pages that have moved sit in plain text files in the wording folder, one for each page, so the author edits them on GitHub without touching code.
+The pages are a Next.js application written in TypeScript, a typed form of JavaScript, with React to draw the pages. The code is in the build/website folder of the isvara repository. The words of the pages that have moved sit in plain text files in the wording folder, one for each page, so the author edits them on GitHub without touching code.
 
 ## box-checks-title
 <!-- Shown: the title of the box Checks on every change -->
@@ -144,7 +144,7 @@ Automated tests run before a change merges.
 
 ## box-checks-detail
 <!-- Shown: the text of the box Checks on every change when it is open -->
-Every pull request runs GitHub Actions: lint and type checks, tests of the tools, checks that each link, quote, number and page text matches its source, a production build, journey tests that walk the built site at 1,000 and 375 pixels wide, a Lighthouse run on three pages and a code scan by CodeQL.
+Every pull request, a proposed change, runs GitHub Actions: automatic code-style and type checks, tests of the tools, checks that each link, quote, number and page text matches its source, a production build, journey tests that walk the built site at 1,000 and 375 pixels wide, a Lighthouse speed and quality test on three pages, and a security scan of the code by CodeQL.
 
 ## box-hosting-title
 <!-- Shown: the title of the box Hosting -->
@@ -168,7 +168,7 @@ The Book as pages, with one search box.
 
 ## box-reading-detail
 <!-- Shown: the text of the box Reading and search when it is open -->
-Each page of the Book is built from its text file at the pinned version, and its numbering follows the Word book. Search scans the Book's text and Agent E2's terms for keywords. A regular-expression mode stops after a time limit. Search uses no vector store and no model.
+Each page of the Book is built from its text file at the pinned version, and its numbering follows the Word book. Search scans the Book's text and Agent E2's terms for keywords. A regular-expression mode stops after a time limit. Search calls no model and no separate search service.
 
 ## box-tools-title
 <!-- Shown: the title of the box Tools in your browser -->
@@ -192,23 +192,23 @@ Figures, downloads and counts.
 
 ## box-stores-detail
 <!-- Shown: the text of the box Stores when it is open -->
-Vercel Blob holds the Book's figures and the downloads. Upstash Redis holds the visit counter, the log of questions asked for 30 days, the quiz scores and the 2am score board. A deployment with no store connected runs without these counts.
+Vercel Blob holds the Book's figures and the downloads.
 
 ## box-mcp-title
-<!-- Shown: the title of the box MCP server -->
-MCP server
+<!-- Shown: the title of the box for AI assistants -->
+Server for AI assistants
 
 ## box-mcp-line
-<!-- Shown: the line under the title of the box MCP server -->
+<!-- Shown: the line under the title of the box for AI assistants -->
 The Book and its terms, for an AI assistant.
 
 ## box-mcp-detail
-<!-- Shown: the text of the box MCP server when it is open -->
-An AI assistant that supports the Model Context Protocol connects to /api/mcp. Its tools search the Book, read a section, look up a term and score an estate. These tools call no model.
+<!-- Shown: the text of the box for AI assistants when it is open -->
+MCP, the Model Context Protocol, lets an AI assistant call the tools of a site. An assistant connects to /api/mcp. Four of its tools search the Book, read a section, look up a term and score an estate. They call no model.
 
 ## box-mcp-ask
-<!-- Shown: the last sentence of the box MCP server; drawn only while Agent E2 answers questions on this deployment -->
-One tool, ask_isvara, sends a question through the same guard to Agent E2.
+<!-- Shown: the last sentence of the box for AI assistants; drawn only where an answer service is connected -->
+One more tool, ask_isvara, calls a model: it sends a question through the same guard to Agent E2.
 
 ## box-guard-title
 <!-- Shown: the title of the box Ask: the guard -->
@@ -220,14 +220,26 @@ A question is checked before anything answers it.
 
 ## box-guard-detail
 <!-- Shown: the text of the box Ask: the guard when it is open -->
-The Ask page sends a question through four checks: a firewall limit of 60 requests a minute from one address, Vercel BotID to refuse bots, a scan for hidden instructions, and one call to a small model that reads the question inside a marked block, so that its words cannot act as instructions. A question that fails a check goes no further.
+The Ask page sends a question through four checks: a firewall limit of 60 requests a minute from one address, Vercel's BotID filter to refuse bots, a scan for hidden instructions, and one call to a small model that reads the question inside a marked block, so that its words cannot act as instructions. A question that fails a check goes no further.
 
 ## box-guard-answers
-<!-- Shown: the last sentence of the box Ask: the guard; drawn only while Agent E2 answers questions on this deployment -->
+<!-- Shown: the last sentence of the box Ask: the guard; drawn only where an answer service is connected -->
 A question that passes goes to Agent E2.
 
+## box-guard-off
+<!-- Shown: the last sentence of the box Ask: the guard, where no answer service is connected -->
+No answer service is connected to this deployment.
+
+## box-stores-redis
+<!-- Shown: a sentence of the box Stores; drawn only where a store is connected -->
+Upstash Redis holds the visit counter, the log of questions asked for 30 days, the quiz scores and the 2am score board.
+
+## box-stores-off
+<!-- Shown: a sentence of the box Stores, where no store is connected -->
+No store is connected to this deployment, so counts and the question log are off.
+
 ## box-answers-title
-<!-- Shown: the title of the box Agent E2 answers; drawn only while Agent E2 answers questions on this deployment -->
+<!-- Shown: the title of the box Agent E2 answers; drawn only where an answer service is connected -->
 Agent E2 answers
 
 ## box-answers-line
@@ -236,7 +248,7 @@ Agent E2 reads its knowledge and writes the answer.
 
 ## box-answers-detail
 <!-- Shown: the text of the box Agent E2 answers when it is open -->
-The site sends the question to Agent E2 as a job and reads the job every 10 seconds. Agent E2 reads the question into a case, picks the knowledge files to read with keyword and embedding search, works out exact figures in code, and asks a model, Gemma 4 31B through Vercel's AI Gateway, to write the answer. It checks the answer and names the files it used. The site shows them as sources.
+The site sends the question to Agent E2 as a job and reads the job every 10 seconds. Agent E2 reads the question into a case, picks the knowledge files to read with keyword search and search by meaning (embeddings), works out exact figures in code, and asks a model, Gemma 4 31B through Vercel's AI Gateway, to write the answer. It checks the answer and names the files it used. The site shows them as sources.
 
 ## list-title
 <!-- Shown: the summary of the closed section under the drawing -->
@@ -295,19 +307,19 @@ Vercel serves the Ask page and its guard.
 Figures and downloads come from Vercel Blob.
 
 ## arrow-guard-stores
-<!-- Shown: a sentence of the list of arrows -->
+<!-- Shown: a sentence of the list of arrows; drawn only where a store is connected -->
 The guard writes each question to the Redis log.
 
 ## arrow-guard-answers
-<!-- Shown: a sentence of the list of arrows; drawn only while Agent E2 answers questions on this deployment -->
+<!-- Shown: a sentence of the list of arrows; drawn only where an answer service is connected -->
 A question that passes the guard goes to Agent E2.
 
 ## arrow-mcp-guard
-<!-- Shown: a sentence of the list of arrows; drawn only while Agent E2 answers questions on this deployment -->
+<!-- Shown: a sentence of the list of arrows; drawn only where an answer service is connected -->
 The MCP tool ask_isvara sends its question through the same guard.
 
 ## arrow-answers-knowledge
-<!-- Shown: a sentence of the list of arrows; drawn only while Agent E2 answers questions on this deployment -->
+<!-- Shown: a sentence of the list of arrows; drawn only where an answer service is connected -->
 Agent E2 reads its knowledge files to write the answer.
 
 ## built-with-title
@@ -332,11 +344,11 @@ React, by Meta: draws the pages. MIT.
 
 ## built-with-vercel
 <!-- Shown: the line of Vercel in the list "Built with" -->
-Vercel: hosting, Blob storage, the AI Gateway, BotID and page-view counts. Service.
+Vercel: hosting, Blob storage, the AI Gateway that reaches the models, the BotID bot filter and page-view counts. Service.
 
 ## built-with-upstash
 <!-- Shown: the line of Upstash Redis in the list "Built with" -->
-Upstash Redis: the visit counter, the question log, quiz scores and the 2am score board. Service.
+Upstash Redis: the visit counter, the question log, quiz scores and the 2am score board, where a store is connected. Service.
 
 ## built-with-github
 <!-- Shown: the line of GitHub in the list "Built with" -->
@@ -345,6 +357,10 @@ GitHub: the code, the checks and the pull requests. Service.
 ## built-with-mcp
 <!-- Shown: the line of the Model Context Protocol SDK in the list "Built with" -->
 Model Context Protocol SDK, by Anthropic and contributors: the MCP server. MIT.
+
+## built-with-gemma
+<!-- Shown: the line of Gemma in the list "Built with"; drawn only where an answer service is connected -->
+Gemma 4 31B, by Google: the model that writes the answers, used through Vercel's AI Gateway. See the model's own terms.
 
 ## built-with-sheetjs
 <!-- Shown: the line of SheetJS in the list "Built with" -->

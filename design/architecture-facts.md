@@ -2,14 +2,14 @@
 
 Every fact that the section "How Isvara works" of `/how-its-built` states (R-CONTENT-030), with the file that holds it. QA opens each source and marks each row true or false (T-CONTENT-030h). `npm run check:architecture` reads the same rows from `build/website/site-logic/infographics/architectureFacts.json` and fails when a source no longer holds its text (T-CONTENT-030c). The rows were read on 2026-12-06.
 
-Sources are paths in a repository: `isvara` is this repository, `agent-e2` and `workspace` (private-cloud-workspace) are read at the commit that isvara's pins name. A row marked "gated" belongs to T-CONTENT-030i: it shows only while Agent E2 answers a question on the deployment.
+Sources are paths in a repository: `isvara` is this repository, `agent-e2` and `workspace` (private-cloud-workspace) are read at the commit that isvara's pins name. A row marked "gated" shows only where an answer service is connected, and a row marked "store" only where a store is connected (T-CONTENT-030i). A row for the off lines follows.
 
 ## Boxes
 
 - **F01**: The author writes the Book in Word.
   - Source: `isvara:CLAUDE-PROJECT.md`: "the author's Word book converted by Agent E2"
-- **F02**: Agent E2's repository converts the five Word books to text every Monday.
-  - Source: `agent-e2:.github/workflows/refresh-books.yml`: cron `'17 6 * * 1'`; step "Convert" runs `book_conversion.py`; `isvara:requirements/content.md` R-CONTENT-016, five books
+- **F02**: Every Monday Agent E2's repository checks the five Word books and converts any that changed.
+  - Source: `agent-e2:.github/workflows/refresh-books.yml`: cron `'17 6 * * 1'`; step "Fetch" runs `book_refresh.py`; step "Convert" runs only `if: steps.fetch.outputs.changed == 'true'`; `isvara:requirements/content.md` R-CONTENT-016, five books
 - **F03**: The text is kept with the author's technical notes.
   - Source: `agent-e2:CLAUDE-PROJECT.md`: "`human-knowledge/notes/` holds the notes isvara.io shows"
 - **F04**: The site shows that text as it is; no page is written by a model.
@@ -27,7 +27,7 @@ Sources are paths in a repository: `isvara` is this repository, `agent-e2` and `
 - **F10**: A separate workspace repository holds the plan, the shared design and the tutorial.
   - Source: `workspace:ROADMAP.md`; `spec/design/system.md`; `tutorial/`
 - **F11**: The agent builds from these files and a separate QA session tests each change before it merges.
-  - Source: `workspace:CLAUDE.md` rules 6 and 7
+  - Source: `workspace:CLAUDE.md`: "Specification first, then build" and "Architect, builder and QA are separate threads"
 - **F12**: The site records the exact version of Agent E2's export.
   - Source: `isvara:build/website/book/export-pin.json`: key `agent_e2_commit`
 - **F13**: The site records the version of the tutorial and the concept page it was built from.
@@ -74,16 +74,16 @@ Sources are paths in a repository: `isvara` is this repository, `agent-e2` and `
   - Source: `isvara:THIRD-PARTY-NOTICES.md`: `xlsx` 0.20.3, SheetJS, Apache-2.0, "reading RVTools workbooks in the browser"
 - **F34**: Vercel Blob holds the Book's figures and the downloads.
   - Source: `isvara:CLAUDE-PROJECT.md`: "Redis and Vercel Blob hold telemetry, the 2am score board, figures and downloads"; R-DEPLOY-003
-- **F35**: Upstash Redis holds the visit counter, the question log, the quiz scores and the 2am score board.
+- **F35 (store)**: Upstash Redis holds the visit counter, the question log, the quiz scores and the 2am score board.
   - Source: `isvara:build/website/site-logic/common/redis.ts` ("Upstash Redis REST client"); `site-logic/practice/quizScores.ts` and `gameBoard.ts`; `app/api/visits/route.ts`
-- **F36**: The question log is kept 30 days.
+- **F36 (store)**: The question log is kept 30 days.
   - Source: `isvara:build/website/site-logic/answering/askDeps.ts`: "Redis, 30 days"; `requirements/ask.md` R-ASK-009
 - **F37**: A deployment with no store connected runs without these counts.
   - Source: `isvara:requirements/deployment.md` R-DEPLOY-003: "its telemetry and 2am score board run without a store"
 - **F38**: An AI assistant connects to `/api/mcp` with the Model Context Protocol.
   - Source: `isvara:architecture/MCP.md`: "Endpoint (remote, Streamable HTTP)"; `build/website/app/api/[transport]/route.ts`
-- **F39**: Its tools search the Book, read a section, look up a term and score an estate, and call no model.
-  - Source: `isvara:build/website/site-logic/mcp/serverList.mjs`: `search_book`, `read_section`, `lookup_term`, `health_check`, each `model: false`
+- **F39**: Four of its tools search the Book, read a section, look up a term and score an estate, and call no model.
+  - Source: `isvara:build/website/site-logic/mcp/serverList.mjs`: `search_book`, `read_section`, `lookup_term`, `health_check`, each `model: false`; `ask_isvara` is `model: true` and is F45
 - **F40**: The Ask page has a firewall limit of 60 requests a minute from one address.
   - Source: `isvara:build/website/vercel-firewall.json`: `limit` 60, `windowSeconds` 60, key `ip`, path `/ask`
 - **F41**: Vercel BotID refuses bots.
@@ -94,7 +94,7 @@ Sources are paths in a repository: `isvara` is this repository, `agent-e2` and `
   - Source: `isvara:build/website/site-logic/answering/guardTurn.mjs`: the fence and the call to `google/gemini-2.5-flash-lite` through the AI Gateway
 - **F44**: A question that fails a check goes no further.
   - Source: `isvara:build/website/site-logic/answering/askFlow.mjs`: a refused `step` returns before `e2.startJob`
-- **F45 (gated)**: The MCP tool `ask_isvara` sends a question through the same guard to Agent E2.
+- **F45 (gated)**: One more tool, `ask_isvara`, calls a model: it sends a question through the same guard to Agent E2.
   - Source: `isvara:architecture/MCP.md`: "`ask_isvara` ... The question passes the injection guard, goes to Agent E2 as a job"
 - **F46 (gated)**: A question that passes the guard goes to Agent E2.
   - Source: `isvara:build/website/site-logic/answering/askFlow.mjs`: `handleAsk` calls `e2.startJob`; `isvara:requirements/ask.md` R-ASK-001
@@ -115,32 +115,33 @@ Sources are paths in a repository: `isvara` is this repository, `agent-e2` and `
 
 ## Arrows
 
-- **books to knowledge**: The Word books are converted to text and kept in Agent E2's repository.
-  - Facts: F02, F03
-- **knowledge to pins**: Agent E2's export, at one fixed version, is copied into the site's repository.
-  - Facts: F12, F14
-- **specification to pins**: The tutorial and the concept page are copied from the workspace at a fixed version.
-  - Facts: F13
-- **specification to code**: The requirements and the page specs say what the code builds.
-  - Facts: F09, F11
-- **pins to code**: The code reads the pinned copies when it builds the pages.
-  - Facts: F26, F06
-- **code to checks**: Every change to the code runs the checks.
-  - Facts: F18
-- **checks to hosting**: A change that passes the checks is merged, and Vercel builds and serves it.
-  - Facts: F23; `workspace:CLAUDE.md` rule 8 ("Merge when checks pass")
-- **hosting to reading, tools, MCP server, guard**: Vercel serves each part.
-  - Facts: F23
-- **stores to reading**: Figures and downloads come from Vercel Blob.
-  - Facts: F34
-- **guard to stores**: The guard writes each question to the Redis log.
-  - Facts: F35, F36
-- **guard to answers (gated)**: A question that passes the guard goes to Agent E2.
-  - Facts: F46
-- **MCP server to guard (gated)**: The MCP tool ask_isvara sends its question through the same guard.
-  - Facts: F45
-- **answers to knowledge (gated)**: Agent E2 reads its knowledge files to write the answer.
-  - Facts: F48
+One arrow is one line between two boxes. Twelve always apply, one needs a store, three need an answer service: 12, 13, 15 or 16 on a deployment.
+
+Always:
+- **A01** books to knowledge: The Word books are converted to text and kept in Agent E2's repository. Facts F02, F03.
+- **A02** knowledge to pinned copies: Agent E2's export, at one fixed version, is copied into the site's repository. Facts F12, F14.
+- **A03** specification to pinned copies: The tutorial and the concept page are copied from the workspace at a fixed version. Fact F13.
+- **A04** specification to code: The requirements and the page specs say what the code builds. Facts F09, F11.
+- **A05** pinned copies to code: The code reads the pinned copies when it builds the pages. Facts F26, F06.
+- **A06** code to checks: Every change to the code runs the checks. Fact F18.
+- **A07** checks to hosting: A change that passes the checks is merged, and Vercel builds and serves it. Fact F23 and `workspace:CLAUDE.md` rule "Merge when checks pass".
+- **A08** hosting to reading and search: Vercel serves the pages of the Book and the search. Fact F23.
+- **A09** hosting to tools: Vercel serves the tools, which then run in the visitor's browser. Facts F23, F31.
+- **A10** hosting to the server for AI assistants: Vercel serves the MCP server. Facts F23, F38.
+- **A11** hosting to the guard: Vercel serves the Ask page and its guard. Facts F23, F40.
+- **A12** stores to reading and search: Figures and downloads come from Vercel Blob. Fact F34.
+
+Needs a store:
+- **A13 (store)** guard to stores: The guard writes each question to the Redis log. Facts F35, F36.
+
+Needs an answer service:
+- **A14 (gated)** guard to answers: A question that passes the guard goes to Agent E2. Fact F46.
+- **A15 (gated)** server for AI assistants to guard: The MCP tool ask_isvara sends its question through the same guard. Fact F45.
+- **A16 (gated)** answers to knowledge: Agent E2 reads its knowledge files to write the answer. Fact F48.
+
+Off lines, shown where the part is not connected:
+- **O1**: "No answer service is connected to this deployment." Source: `isvara:build/website/site-logic/answering/agentE2.mjs`: `settings()` returns null when `AGENT_E2_URL` is empty, and a call then answers `unavailable`.
+- **O2**: "No store is connected to this deployment, so counts and the question log are off." Source: `isvara:build/website/site-logic/common/redis.ts`: `redisEnv()` returns null without the store variables; R-DEPLOY-003.
 
 ## Products named, and what to flag
 
@@ -167,7 +168,7 @@ Sources are paths in a repository: `isvara` is this repository, `agent-e2` and `
   - Flag: The licence text and the patched release's source are recorded in the notices file; the section links to the owner.
 - **Gemma 4 31B (gated)** (Google; Not stated)
   - Source: `agent-e2:harness/service_config.yaml`
-  - Flag: The section names the model and states no licence, because this specification did not read Gemma's terms. The notices file does not list it; the build opens a question for the author or adds a row after QA reads the terms.
+  - Flag: "Built with" lists the model and says "See the model's own terms", because this specification did not read Gemma's terms. The notices file does not list it. Vercel's AI Gateway is named under Vercel.
 - **Gemini 2.5 Flash-Lite** (Google; Not stated)
   - Source: `guardTurn.mjs`
   - Flag: The section says "a small model" and does not name it; the model name stays in this file only.
