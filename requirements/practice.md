@@ -10,7 +10,7 @@ Source: SCOPE-9 (a quiz with a mastery map, and the 2am game); the author, 2026-
 
 - Given the header's Practice entry
 - When it opens `/practice`
-- Then the page offers the mastery map, the quiz of the week and the 2am game, and no daily question and no separate Quiz card: a round on a topic or a crossing starts from a cell of the mastery map (the author, 2026-12-06: "The map can include the quiz content right?")
+- Then the page offers the mastery map, the quiz of the week and the 2am game, and no daily question and no separate Quiz card: a round on a topic starts from the link on the topic's row of the mastery map, and a round on a topic and a lens from a cell of the map; no other page offers a round, and the bare address `/practice/quiz` is the round page, which nothing links to (the author, 2026-12-06: "The map can include the quiz content right?")
 
 Test scenarios:
 - T-PRACTICE-001a (anywhere, page test): from the home page, Practice opens `/practice` with three links that resolve.
@@ -195,7 +195,7 @@ Test scenarios:
 
 Why: the daily question and the quiz of the week test the same topic, so one of them is a duplicate; the quiz of the week stays because it comes with the quote of the week and a score to share (the author, 2026-12-06: "Why do we have Quiz of the week, today question and quiz? They are redundant as the topic is the same. Just have quiz of the week.").
 
-Source: the author, 2026-12-06 (above), recorded in the workspace's spec/author-input/interview-round-9.md. Claude's call: the quiz round on a topic (R-PRACTICE-002) stays, because a reader picks its topic and the mastery map (R-PRACTICE-004) is filled from its rounds, which the quiz of the week does not give. It replaces the former requirement of a daily question (SCOPE-9).
+Source: the author, 2026-12-06 (above), recorded in the workspace's spec/author-input/interview-round-9.md. Claude's call: the quiz rounds (R-PRACTICE-002) stay, because a reader picks its topic and the mastery map (R-PRACTICE-004) is filled from its rounds, which the quiz of the week does not give. It replaces the former requirement of a daily question (SCOPE-9).
 
 - Given the site
 - When any page, menu or link is read
