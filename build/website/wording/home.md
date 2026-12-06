@@ -16,11 +16,11 @@ This site offers tools, applications and an AI agent to help VMware professional
 
 ## search-button
 <!-- Shown: the wide search button on the left of the first screen -->
-Search the Book, figures, metrics and misreadings
+Search the content of Private Cloud Management, 5th edition.
 
 ## ask-placeholder
 <!-- Shown: the grey hint inside the Ask box, before you type -->
-Ask Agent E2 about your environment
+Ask Agent E2 about content of Private Cloud Management, 5th edition
 
 ## ask-label
 <!-- Shown: the name of the Ask box for a screen reader; not seen on the page -->
@@ -80,7 +80,7 @@ An application for your private cloud
 
 ## cio-link
 <!-- Shown: the link under the quote of the week -->
-CIO brief: the eleven corrections on one page
+CIO brief: 
 
 ## quiz-label
 <!-- Shown: the small label of the quiz box -->
@@ -88,7 +88,7 @@ Quiz of the week
 
 ## quiz-title
 <!-- Shown: the heading of the quiz box -->
-Five questions on this week's quote
+Questions on this week's quote
 
 ## quiz-text
 <!-- Shown: the text of the quiz box -->
