@@ -150,3 +150,28 @@ Milestone: M6.
 Test scenarios:
 - T-TOOL-009a (anywhere, automated by `npm run test:rvtools` and its tool-export checks, which call the tools' functions): for each kept tool, the Markdown holds the result's numbers, and the print report holds the tool's title, the Book section it cites and, where the tool shows a verdict, the line of R-SITE-018.
 - T-TOOL-009b (anywhere, page test, to write): for each kept tool, the three actions exist on the page; "Copy as Markdown" puts the result's numbers on the clipboard; the print action opens the print report; "Ask about this result" opens Ask. The page test is owed before M6 goes to review; the tool builds do not wait for it.
+
+### R-TOOL-010 Advanced troubleshooting is an infographic that opens a box on a click
+
+Why: the page was a talk to present: a camera, a timer, a Present button, a row of section links and an outer frame. The author asked for a plain infographic that a visitor reads by opening each box.
+
+Source: SCOPE-9 (tools); the author, 2026-12-06 ([round 8](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/author-input/interview-round-8.md), section Advanced troubleshooting: an infographic); the [tools review](tools-review.md), section 10.
+
+Milestone: M6.
+
+- Given the page `/tools/advanced-troubleshooting`
+- When a visitor opens it
+- Then it shows the boxes of the talk in four regions (the incident, availability, performance, the operating model), each box with its title, one line and its chips, with no outer frame, no Present button, no timer, no row of section links at the bottom and no camera or zoom
+- And a click, the Enter key or the Space key on a box opens its detail in place, below the box; a second click closes it; one box is open at a time
+- And each box is a button that says whether it is open, and each box carries its link to the Book
+- And the address `#b2` still opens the premise box, as the old beat 2 showed it; `#` followed by a box name opens that box
+- And the notes the talk gave only in presentation mode show as a short list, "From the talk", inside each open box, so no content is lost
+- And on a phone the page shows its boxes in one column and not the invitation to the desktop (R-SITE-008), with no sideways scroll at 375 pixels, and it reads in the light and the dark theme
+
+Test scenarios:
+- T-TOOL-010a (anywhere, page test): the page holds fifteen box buttons, each with `aria-expanded="false"`; it holds no "Present" button, no clock, no "Beats" or "Map" control and no element with a zoom transform.
+- T-TOOL-010b (anywhere, page test): a click on a box sets its `aria-expanded` to true and shows its detail; a click on a second box closes the first; the Enter key does the same as a click.
+- T-TOOL-010c (anywhere, page test): the address `/tools/advanced-troubleshooting#b2` opens the premise box.
+- T-TOOL-010d (anywhere, page test): at 375 pixels wide, in both themes, the page shows the boxes and no invitation, and with each box open in turn its scroll width equals its client width.
+- T-TOOL-010e (anywhere, page test): each of the fifteen box details shows its "From the talk" list, and the text of every note of the old walk appears on the page once its box is open.
+

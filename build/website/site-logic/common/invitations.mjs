@@ -1,5 +1,5 @@
 // The pages a phone shows as one invitation to the desktop (R-SITE-008, PRINCIPLE-8): what the page does, a screenshot taken from the page itself,
-// Copy link and Share. The list follows the section On a phone of design/visitor-experience.md: the tools and the health check, the quiz and its
+// Copy link and Share. The list follows the section On a phone of design/visitor-experience.md: the tools (except Advanced troubleshooting, which reads on a phone: R-TOOL-010) and the health check, the quiz and its
 // rounds, the mastery map, the 2am game, the manual and the downloads. Practice is the page that leads to those rounds.
 // A page of the phone set (the Book, Ask, today's question, What's New) is not here.
 /** @typedef {{ path: string; name: string; what: string; shot: string }} Invitation */
@@ -16,8 +16,6 @@ export const INVITATIONS = [
     what: 'You pick a persona and it lists the dashboards, widgets, alerts and reports the Book recommends for that persona, with citations.' },
   { path: '/tools/failover-capacity', name: 'The failover capacity model', shot: '/invite/failover-capacity.png',
     what: 'It answers whether a vSphere cluster can lose one or two hosts at peak. It shows the admission control reserve, the headroom after the failure and the verdict for each resource.' },
-  { path: '/tools/advanced-troubleshooting', name: 'The troubleshooting map', shot: '/invite/advanced-troubleshooting.png',
-    what: 'An explorable map of the five checks that any slowness reduces to, and the three maturity levels for availability and performance.' },
   { path: '/health-check', name: 'The health check', shot: '/invite/health-check.png',
     what: 'It reads an RVTools export in your browser and checks every cluster against the Book. The findings come ranked worst first and can be downloaded. Nothing leaves your browser.' },
   { path: '/2am', name: 'The 2am game', shot: '/invite/2am.png',

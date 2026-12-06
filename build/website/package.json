@@ -36,6 +36,7 @@
     "test:concept": "node ../../qa/test-concept-page.mjs",
     "test:tutorial-contents": "node ../../qa/test-tutorial-contents.mjs",
     "test:no-floating-ask": "node ../../qa/test-no-floating-ask.mjs",
+    "test:advanced-troubleshooting": "node ../../qa/test-advanced-troubleshooting.mjs",
     "test:knowledge-page": "node ../../qa/test-knowledge-page.mjs",
     "test:io-path-page": "node ../../qa/test-io-path-page.mjs",
     "check:io-path": "node scripts/draw-io-path.mjs --check",
