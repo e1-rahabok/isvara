@@ -34,21 +34,33 @@ Ask
 <!-- Shown: the link under the Ask box, for a returning visitor with an earlier thread -->
 Continue your last thread
 
-## picture-label
-<!-- Shown: the small label above the box on the right of the first screen -->
-The Big Picture
+## picture-link-label
+<!-- Shown: the name of the drawing on the right of the first screen, for a screen reader; not seen on the page -->
+The whole concept: how the Book, the Workshop, the AI Brain, the Site, the Data and the Demo fit together
 
-## picture-title
-<!-- Shown: the heading of that box -->
-Parts of the product
+## picture-book
+<!-- Shown: the first box of the drawing on the right of the first screen -->
+The Book
 
-## picture-text
-<!-- Shown: the text of that box -->
-Agent E2 holds the knowledge from the Book. isvara.io, PCM (Private Cloud Manager) and the VCF vCommunity Adapter read it, so all three give the same numbers.
+## picture-workshop
+<!-- Shown: the box under The Book in that drawing -->
+The Workshop
 
-## picture-link
-<!-- Shown: the link at the bottom of that box -->
-The whole concept
+## picture-brain
+<!-- Shown: the middle box of that drawing, with the coloured edge -->
+The AI Brain
+
+## picture-site
+<!-- Shown: the top box on the right of that drawing -->
+The Site
+
+## picture-data
+<!-- Shown: the middle box on the right of that drawing -->
+The Data
+
+## picture-demo
+<!-- Shown: the bottom box on the right of that drawing -->
+The Demo
 
 ## main-section-label
 <!-- Shown: the name of the area below the first screen for a screen reader; not seen on the page -->

@@ -191,15 +191,17 @@ The home page is one address for everyone. A first visit and a return differ onl
 <details><summary>The parts, top to bottom</summary>
 
 1. **Header** (full width): isvara · Read · Ask · Applications · Practice · Tools · Download · Search ⌘K · theme
-2. **Title, main text and Search and Ask (the text is in requirements/pages/home.md)** (columns 1 to 7 of 12, to use): Search box: the Book, figures, metrics, misreadings  ·  Ask box: "Ask Agent E2 about your environment"  [Ask]
-3. **The Big Picture (second column of the first part)** (columns 8 to 12 of 12): Parts of the product; Agent E2 holds the knowledge from the Book; isvara.io · PCM · VCF vCommunity Adapter read it. The whole concept →
-4. **Two applications** (columns 1 to 7 of 12): PCM (Private Cloud Manager): the KPIs of a lab, explained by Agent E2; Your own vCenter: a rebuilt vCenter, sample data; Each: Runs in your private cloud · Try the hosted copy · How to get it; Your own vCenter shows once its hosted copy is live
-5. **Quote of the week** (columns 8 to 12 of 12, to use): One of the author's lines, the mistake it corrects shown in red above it; Click: the detail; CIO brief: the eleven corrections on one page →
-6. **Quiz of the week** (columns 1 to 4 of 12, to use): Five questions for the week; A score to share
-7. **The Book** (columns 5 to 12 of 12): In order: Executive Summary · Part 1 · Part 2 · Part 3 · Part 4; The SP5 framework, in order; From an object: Guest OS · VM · ESXi · Cluster · Datastore; From a technology: CPU · Memory · Storage · Network; From an operation: Performance · Capacity · Availability · Configuration
-8. **What isvara.io is (first visit only)** (columns 1 to 4 of 12, only in that case): One line on what isvara.io is, then:; Search · Ask · Read
-9. **Download** (columns 5 to 8 of 12): The book and its files
-10. **Spec-driven Development** (columns 9 to 12 of 12): Tutorial on building; with an AI agent
+2. **Title on one line** (columns 1 to 12 of 12): Private Cloud Management
+3. **Main text (the text is in requirements/pages/home.md)** (columns 1 to 7 of 12): Best practices for running a VMware-based private cloud for enterprises. This site offers tools, applications and an AI agent …
+4. **The Big Picture (second column, at the height of the main text)** (columns 8 to 12 of 12): One drawing: The Book · The Workshop · The AI Brain · The Site · The Data · The Demo; One link to the whole concept
+5. **Search and Ask, each across the full width** (columns 1 to 12 of 12, to use): Search box: the Book, figures, metrics, misreadings; Ask box: "Ask Agent E2 about your environment"  [Ask]
+6. **Two applications** (columns 1 to 7 of 12): PCM (Private Cloud Manager): the KPIs of a lab, explained by Agent E2; Your own vCenter: a rebuilt vCenter, sample data; Each: Runs in your private cloud · Try the hosted copy · How to get it; Your own vCenter shows once its hosted copy is live
+7. **Quote of the week** (columns 8 to 12 of 12, to use): One of the author's lines, the mistake it corrects shown in red above it; Click: the detail; CIO brief: the eleven corrections on one page →
+8. **Quiz of the week** (columns 1 to 4 of 12, to use): Five questions for the week; A score to share
+9. **The Book** (columns 5 to 12 of 12): In order: Executive Summary · Part 1 · Part 2 · Part 3 · Part 4; The SP5 framework, in order; From an object: Guest OS · VM · ESXi · Cluster · Datastore; From a technology: CPU · Memory · Storage · Network; From an operation: Performance · Capacity · Availability · Configuration
+10. **What isvara.io is (first visit only)** (columns 1 to 4 of 12, only in that case): One line on what isvara.io is, then:; Search · Ask · Read
+11. **Download** (columns 5 to 8 of 12): The book and its files
+12. **Spec-driven Development** (columns 9 to 12 of 12): Tutorial on building; with an AI agent
 
 </details>
 <!-- end wireframe home-first-visit -->
@@ -210,16 +212,18 @@ The home page is one address for everyone. A first visit and a return differ onl
 <details><summary>The parts, top to bottom</summary>
 
 1. **Header** (full width): isvara · Read · Ask · Applications · Practice · Tools · Download · Search ⌘K · theme
-2. **Title, main text and Search and Ask** (columns 1 to 7 of 12, to use): Search box  ·  Ask box, with "Continue your last thread" when one is kept
-3. **The Big Picture (second column of the first part)** (columns 8 to 12 of 12): Agent E2 holds the knowledge; the other parts read it. The whole concept →
-4. **Two applications** (columns 1 to 7 of 12): PCM · Your own vCenter (once its hosted copy is live) · Runs in your private cloud
-5. **Quote of the week** (columns 8 to 12 of 12, to use): One of the author's lines, the mistake it corrects shown in red above it; Click: the detail; CIO brief: the eleven corrections on one page →
-6. **Quiz of the week** (columns 1 to 4 of 12, to use): Five questions for the week; Your last score
-7. **Continue reading (return visit only)** (columns 5 to 12 of 12, only in that case): The last page of the Book read, at its section
-8. **The Book** (columns 5 to 12 of 12): In order · The SP5 framework · From an object · a technology · an operation
-9. **Since your last visit (return visit only)** (columns 1 to 4 of 12, only in that case): The three newest changes, a correction marked; Opens What's New →
-10. **Download** (columns 5 to 8 of 12): The book and its files
-11. **Spec-driven Development** (columns 9 to 12 of 12): The tutorial
+2. **Title on one line** (columns 1 to 12 of 12): Private Cloud Management
+3. **Main text** (columns 1 to 7 of 12): Best practices for running a VMware-based private cloud for enterprises. …
+4. **The Big Picture (second column, at the height of the main text)** (columns 8 to 12 of 12): One drawing of six names, one link to the whole concept
+5. **Search and Ask, each across the full width** (columns 1 to 12 of 12, to use): Search box  ·  Ask box, with "Continue your last thread" when one is kept
+6. **Two applications** (columns 1 to 7 of 12): PCM · Your own vCenter (once its hosted copy is live) · Runs in your private cloud
+7. **Quote of the week** (columns 8 to 12 of 12, to use): One of the author's lines, the mistake it corrects shown in red above it; Click: the detail; CIO brief: the eleven corrections on one page →
+8. **Quiz of the week** (columns 1 to 4 of 12, to use): Five questions for the week; Your last score
+9. **Continue reading (return visit only)** (columns 5 to 12 of 12, only in that case): The last page of the Book read, at its section
+10. **The Book** (columns 5 to 12 of 12): In order · The SP5 framework · From an object · a technology · an operation
+11. **Since your last visit (return visit only)** (columns 1 to 4 of 12, only in that case): The three newest changes, a correction marked; Opens What's New →
+12. **Download** (columns 5 to 8 of 12): The book and its files
+13. **Spec-driven Development** (columns 9 to 12 of 12): The tutorial
 
 </details>
 <!-- end wireframe home-return -->
