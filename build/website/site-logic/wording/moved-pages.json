@@ -11,6 +11,9 @@
     "user-interface/frame/Shell.tsx",
     "user-interface/frame/menus.ts"
   ],
+  "tools": [
+    "user-interface/screens/Tools.tsx"
+  ],
   "learn": [
     "user-interface/learn/Learn.tsx"
   ]
