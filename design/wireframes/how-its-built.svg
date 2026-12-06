@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="816" viewBox="0 0 1000 816" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">
+<rect width="1000" height="816" fill="#ffffff"/>
+<text x="20" y="26" font-size="15" font-weight="bold" fill="#222">Spec-driven Development contents</text>
+<text x="20" y="44" font-size="11.5" fill="#555">/how-its-built · desktop, 1,440 px wide</text>
+<text x="980" y="26" font-size="11" fill="#555" text-anchor="end">Dashed: shown only in the case it names</text>
+<text x="980" y="44" font-size="11" fill="#555" text-anchor="end">Darker: something the visitor uses</text>
+<rect x="20" y="60" width="960" height="720" rx="8" fill="#fafafa" stroke="#333" stroke-width="1.5"/>
+<rect x="20.0" y="60.0" width="960.0" height="42.7" rx="5" fill="#e6e6e6" stroke="#8a8a8a" stroke-width="1.2"/>
+<text x="28.0" y="77.0" font-size="12" font-weight="bold" fill="#222">Header</text>
+<text x="28.0" y="92.0" font-size="10.5" fill="#333">isvara · Read · Ask · Applications · Practice · Tools · Download · Search ⌘K · theme</text>
+<rect x="100.0" y="124.0" width="800.0" height="80.0" rx="5" fill="#f3f3f3" stroke="#8a8a8a" stroke-width="1.2"/>
+<text x="108.0" y="141.0" font-size="12" font-weight="bold" fill="#222">Title and introduction</text>
+<text x="108.0" y="156.0" font-size="10.5" fill="#333">Spec-driven Development</text>
+<text x="108.0" y="171.0" font-size="10.5" fill="#333">A tutorial on spec-driven development with an AI agent · Start here</text>
+<rect x="100.0" y="214.7" width="800.0" height="100.0" rx="5" fill="#dcdcdc" stroke="#5c5c5c" stroke-width="1.2"/>
+<text x="108.0" y="231.7" font-size="12" font-weight="bold" fill="#222">The method: first the specification, then the loop for each piece of work</text>
+<text x="108.0" y="246.7" font-size="10.5" fill="#333">Step cards; each links to its chapter</text>
+<text x="108.0" y="261.7" font-size="10.5" fill="#333">Also: links and Templates</text>
+<rect x="100.0" y="329.3" width="800.0" height="29.3" rx="5" fill="#f3f3f3" stroke="#8a8a8a" stroke-width="1.2"/>
+<text x="108.0" y="346.3" font-size="12" font-weight="bold" fill="#222">How Isvara works: heading and one sentence</text>
+<rect x="100.0" y="366.7" width="188.0" height="293.3" rx="5" fill="#f3f3f3" stroke="#8a8a8a" stroke-width="1.2"/>
+<text x="108.0" y="383.7" font-size="12" font-weight="bold" fill="#222">Band Written (3 boxes)</text>
+<text x="108.0" y="398.7" font-size="10.5" fill="#333">The Book</text>
+<text x="108.0" y="413.7" font-size="10.5" fill="#333">Agent E2's knowledge</text>
+<text x="108.0" y="428.7" font-size="10.5" fill="#333">The specification</text>
+<rect x="304.0" y="366.7" width="256.0" height="293.3" rx="5" fill="#f3f3f3" stroke="#8a8a8a" stroke-width="1.2"/>
+<text x="312.0" y="383.7" font-size="12" font-weight="bold" fill="#222">Band Built and checked (4 boxes)</text>
+<text x="312.0" y="398.7" font-size="10.5" fill="#333">The pinned copies</text>
+<text x="312.0" y="413.7" font-size="10.5" fill="#333">The site's code</text>
+<text x="312.0" y="428.7" font-size="10.5" fill="#333">Checks on every change</text>
+<text x="312.0" y="443.7" font-size="10.5" fill="#333">Hosting</text>
+<rect x="576.0" y="366.7" width="324.0" height="293.3" rx="5" fill="#f3f3f3" stroke="#8a8a8a" stroke-width="1.2"/>
+<text x="584.0" y="383.7" font-size="12" font-weight="bold" fill="#222">Band Served and used (6 boxes)</text>
+<text x="584.0" y="398.7" font-size="10.5" fill="#333">Reading and search · Tools in your browser</text>
+<text x="584.0" y="413.7" font-size="10.5" fill="#333">Stores · MCP server</text>
+<text x="584.0" y="428.7" font-size="10.5" fill="#333">Ask: the guard · Agent E2 answers</text>
+<text x="584.0" y="443.7" font-size="10.5" fill="#333">Arrows join the boxes that pass something on</text>
+<rect x="100.0" y="668.0" width="800.0" height="40.0" rx="5" fill="#dcdcdc" stroke="#5c5c5c" stroke-width="1.2"/>
+<text x="108.0" y="685.0" font-size="12" font-weight="bold" fill="#222">The same, as text (closed)</text>
+<text x="108.0" y="700.0" font-size="10.5" fill="#333">Every box and every arrow as plain text</text>
+<rect x="100.0" y="716.0" width="800.0" height="46.7" rx="5" fill="#f3f3f3" stroke="#8a8a8a" stroke-width="1.2"/>
+<text x="108.0" y="733.0" font-size="12" font-weight="bold" fill="#222">Built with</text>
+<text x="108.0" y="748.0" font-size="10.5" fill="#333">Next.js · React · Vercel · Upstash Redis · GitHub · SheetJS · Model Context Protocol SDK: owner, use, licence</text>
+<text x="20" y="802" font-size="10.5" fill="#777">Drawn by build/website/scripts/draw-wireframes.mjs; the same parts are listed as text under the image.</text>
+</svg>
