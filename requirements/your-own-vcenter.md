@@ -237,7 +237,7 @@ Source: the author, 2026-12-01 ("Your feed center is part of Isvara repository. 
 - Given the isvara repository has passed its public-readiness audit (R-WS-025) and the author has said to make it public
 - When it is public
 - Then `build/your-own-vcenter/` is public with it, with no separate repository and no separate go
-- And no `LICENSE` file is added, as the author decided (Q-WS-147)
+- And no `LICENSE` file is added (Q-WS-147)
 - And the application's README states once, near the top, that the repository carries no licence file, by the author's decision: GitHub allows viewing and forking it, and the author has not granted the right to copy or run it elsewhere
 - And until the repository is public, the hosted page links only to addresses that answer
 
