@@ -286,17 +286,17 @@ Test scenarios:
 
 Why: a vCenter login with read rights still exposes a customer's whole estate; where it lives and how long it lives are the first things a security team asks.
 
-Source: SCOPE-19 in the workspace's brief ("keeps credentials out of the browser and uses a read-only account"); the author, 2026-12-06; PRINCIPLE-3.
+Source: SCOPE-19 in the workspace's brief, which records that such a connection needs a requirement that keeps credentials out of the browser and uses a read-only account; PRINCIPLE-3.
 
 Milestone: M10.
 
 - Given a connected vCenter on an on-premises copy
 - When the application runs, errors or is reloaded
 - Then no user name or password is written to local storage, session storage, a cookie, a log line, a console message or a file of the repository
-- And the connection checks the vCenter's certificate and shows the administrator the result, and a failed check stops the connection until the administrator accepts the certificate by name
-- And the read-only account is the only kind the application accepts: it checks the role it signed in with and refuses a login that can change state
+- And the connection checks the vCenter's certificate and shows the administrator the result (the way a failed check is accepted depends on the answers to the open questions on sign-in and on where the connector runs)
+- And the application accepts a read-only account only; how it checks that depends on the same answers
 
 Test scenarios:
 - T-VCENTER-017a (anywhere, page test, to write after the questions are answered): with a fake vCenter, after connect, error and reload, a scan of storage, cookies, console output and the page's network log finds neither the user name nor the password.
 - T-VCENTER-017b (anywhere, automated by the build): the secret check of the repository passes with a fixture login in the test setup, and a fixture that commits the login makes it fail.
-- T-VCENTER-017c (lab, to write): a login with a role that can change state is refused by the application.
+- T-VCENTER-017c (lab, to write after the questions are answered): a login with a role that can change state is refused by the application.
