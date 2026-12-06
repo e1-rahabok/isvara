@@ -7,7 +7,7 @@ import { MONO } from '../frame/ui';
 import { useWording } from '@/site-logic/wording/WordingProvider';
 
 // The parts of the phone's home page below the Ask box and search (R-SITE-008, section On a phone of the visitor experience document):
-// this week, today's question, and the invitation to the desktop. It shows below 768 pixels only (signal.css).
+// this week and the invitation to the desktop. It shows below 768 pixels only (signal.css).
 const box: React.CSSProperties = { marginTop: '14px', padding: '18px 18px 20px', border: '1px solid rgba(var(--line-rgb),.12)', borderRadius: '14px', background: 'var(--panel)' };
 const label: React.CSSProperties = { fontFamily: MONO, fontSize: '12px', letterSpacing: '.08em', textTransform: 'uppercase', color: 'var(--accent)' };
 const btn: React.CSSProperties = { padding: '11px 18px', border: '1px solid rgba(var(--line-rgb),.25)', borderRadius: '9px', background: 'none', color: 'inherit', fontSize: '15px', cursor: 'pointer' };
@@ -38,11 +38,6 @@ export function HomePhone({ entries }: { entries: Entry[] }) {
           <Link href="/whats-new" style={{ display: 'inline-block', marginTop: '8px', fontSize: '15px', fontWeight: 500, color: 'var(--accent)' }}>{wording('home', 'whats-new-link')}</Link>
         </div>
       )}
-      <div data-home-today style={box}>
-        <div style={label}>{wording('home', 'today-label')}</div>
-        <p style={{ margin: '10px 0 0', fontSize: '16px', lineHeight: 1.55, color: 'var(--mute)' }}>{wording('home', 'today-text')}</p>
-        <Link href="/practice/daily" style={{ display: 'inline-block', marginTop: '12px', fontSize: '15px', fontWeight: 500, color: 'var(--accent)' }}>{wording('home', 'today-link')}</Link>
-      </div>
       <div data-home-invitation style={box}>
         <div style={label}>{wording('home', 'desktop-label')}</div>
         <p style={{ margin: '10px 0 0', fontSize: '16px', lineHeight: 1.55, color: 'var(--mute)' }}>{wording('home', 'desktop-text')}</p>

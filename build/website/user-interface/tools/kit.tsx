@@ -5,6 +5,7 @@ import Link from '@/user-interface/frame/PageLink';
 import { printReport } from './report';
 import { hrefFor } from '../frame/model';
 import { useSig } from '../frame/store';
+import { useWording } from '@/site-logic/wording/WordingProvider';
 import { MONO, NotOfficial } from '../frame/ui';
 
 // The calculator kit: the shapes the design uses on the dial, the health check
@@ -27,10 +28,11 @@ export function ToolScreen({ no, name, title, lede, aside, notOfficial, children
   /** A tool that scores (Cluster KPI, Maturity) says it is not an official assessment. */
   notOfficial?: boolean; children: React.ReactNode;
 }) {
+  const wording = useWording();
   return (
     <main style={{ maxWidth: '1360px', margin: '0 auto', padding: 'clamp(40px,6vw,80px) clamp(18px,4vw,56px) clamp(64px,8vw,104px)' }}>
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', fontFamily: MONO, fontSize: '12px', color: 'var(--mute)' }}>
-        <Link href="/tools" className="h-ink" style={{ color: 'var(--mute)' }}>Tools</Link>
+        <Link href="/tools" className="h-ink" style={{ color: 'var(--mute)' }}>{wording('common', 'breadcrumb-tools')}</Link>
         <span>/</span>
         <span style={{ color: 'var(--ink)' }}>{no} · {name}</span>
       </div>
@@ -212,36 +214,40 @@ export function Actions({ children }: { children: React.ReactNode }) {
   return <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px' }}>{children}</div>;
 }
 /** Hand a question to Ask: it lands in the Ask screen's composer, ready to send or edit. */
-export function AskButton({ seed, label = 'Ask about this', primary }: { seed: string; label?: string; primary?: boolean }) {
+export function AskButton({ seed, label, primary }: { seed: string; label?: string; primary?: boolean }) {
   const { set, go } = useSig();
+  const wording = useWording();
   return (
     <button type="button" onClick={() => { set({ draft: seed }); go('ask', true); }} className={primary ? 'h-fill' : 'h-tint10'} style={primary ? { ...btnBase, border: 0, background: 'var(--accent-fill)', color: '#0e1014', fontWeight: 600 } : { ...btnBase, border: '1px solid color-mix(in oklch, var(--accent-fill) 50%, transparent)', background: 'none', color: 'var(--accent)', fontWeight: 500 }}>
-      {label} →
+      {label ?? wording('common', 'ask-default')} →
     </button>
   );
 }
-export function CopyButton({ text, label = 'Copy as Markdown', primary }: { text: string; label?: string; primary?: boolean }) {
+export function CopyButton({ text, label, primary }: { text: string; label?: string; primary?: boolean }) {
   const [done, setDone] = useState(false);
+  const wording = useWording();
   return (
     <button type="button" onClick={() => { navigator.clipboard?.writeText(text).then(() => { setDone(true); setTimeout(() => setDone(false), 1600); }).catch(() => {}); }} className={primary ? 'h-fill' : 'h-soft12'} style={primary ? { ...btnBase, border: 0, background: 'var(--accent-fill)', color: '#0e1014', fontWeight: 600 } : { ...btnBase, border: 0, background: 'rgba(var(--line-rgb),.07)', fontWeight: 500 }}>
-      {done ? 'Copied ✓' : label}
+      {done ? wording('common', 'copied') : (label ?? wording('common', 'copy-default'))}
     </button>
   );
 }
-export function PdfButton({ get, label = 'Download PDF' }: { get: () => { title: string; subtitle?: string; html: string; note?: string }; label?: string }) {
+export function PdfButton({ get, label }: { get: () => { title: string; subtitle?: string; html: string; note?: string }; label?: string }) {
+  const wording = useWording();
   return (
     <button type="button" onClick={() => { const r = get(); printReport(r.title, r.subtitle ?? '', r.html, new Date().toLocaleDateString('en-GB', { year: 'numeric', month: 'long', day: 'numeric' }), r.note); }} className="h-accent" style={{ ...btnBase, border: '1px solid rgba(var(--line-rgb),.2)', background: 'none', fontWeight: 500 }}>
-      {label}
+      {label ?? wording('common', 'pdf-default')}
     </button>
   );
 }
 
 /** Chapters in the guide, as chips that open the reader. */
-export function Cites({ links, label = 'Read in the guide' }: { links: { label: string; href: string }[]; label?: string }) {
+export function Cites({ links, label }: { links: { label: string; href: string }[]; label?: string }) {
+  const wording = useWording();
   if (!links.length) return null;
   return (
     <div>
-      <Kicker tone="accent">{label}</Kicker>
+      <Kicker tone="accent">{label ?? wording('common', 'cites-default')}</Kicker>
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', marginTop: '10px' }}>
         {links.map((l) => (
           <Link key={l.href + l.label} href={hrefFor(l.href)} className="h-accent" style={{ padding: '7px 12px', border: '1px solid rgba(var(--line-rgb),.14)', borderRadius: '999px', fontSize: '13px', color: 'var(--ink3)' }}>{l.label}</Link>
@@ -253,9 +259,10 @@ export function Cites({ links, label = 'Read in the guide' }: { links: { label: 
 
 /** Verified techdocs.broadcom.com pages. */
 export function Docs({ links, note }: { links: { label: string; url: string }[]; note?: React.ReactNode }) {
+  const wording = useWording();
   if (!links.length) return null;
   return (
-    <Panel title="Official Broadcom docs" note="techdocs.broadcom.com">
+    <Panel title={wording('common', 'docs-title')} note={wording('common', 'docs-host')}>
       <div style={{ display: 'flex', flexDirection: 'column' }}>
         {links.map((d) => (
           <a key={d.url} href={d.url} target="_blank" rel="noopener noreferrer" className="h-text-accent" style={{ display: 'flex', gap: '10px', alignItems: 'baseline', padding: '9px 0', borderBottom: '1px solid rgba(var(--line-rgb),.07)', fontSize: '14px', lineHeight: 1.45, color: 'var(--ink3)' }}>

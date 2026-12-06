@@ -263,7 +263,7 @@ body:has(.sig){background:#0e1014}
 @media (max-width:900px){.sig .home-concept{justify-self:start}}
 @media (max-width:900px){.sig .home-grid>*{grid-column:1 / -1!important;grid-row:auto!important}.sig .home-main,.sig .home-pair,.sig .home-trio,.sig .home-top{grid-template-columns:minmax(0,1fr)}}
 
-/* The phone's home page (R-SITE-008): the Ask box first, then search; this week, today's question and the invitation. Below 768 pixels only. */
+/* The phone's home page (R-SITE-008): the Ask box first, then search; this week and the invitation. Below 768 pixels only. */
 .home-phone{display:none}
 @media (max-width:767.98px){.home-phone{display:block}.sig .home-intro{display:none}.sig .home-hero{display:flex;flex-direction:column}.sig .home-ask{order:-1}}
 

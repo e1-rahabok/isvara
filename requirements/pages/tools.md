@@ -21,7 +21,7 @@ Lists the six tools and the health check and says what each gives.
 
 Fixed text.
 
-The words: still in the code of the page. They move to `build/website/wording/tools.md` in their own pull request (R-WORDING-006).
+The words: [`build/website/wording/tools.md`](../../build/website/wording/tools.md), for the desktop and the phone. The names of the tools are shared with the search and with each tool's page, and stay in `user-interface/frame/model.ts` until those pages move.
 
 ## More detail
 

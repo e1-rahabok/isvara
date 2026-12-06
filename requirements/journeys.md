@@ -61,7 +61,7 @@ Test scenarios:
 
 Why: a learner who gets a question wrong must reach the section that explains it, and see the mastery map change.
 
-Source: SCOPE-9 (practice: the quiz, the mastery map, the daily question).
+Source: SCOPE-9 (practice: the quiz, the mastery map).
 
 - Given `/practice`
 - When the visitor starts a quiz round on CPU and answers one question wrong
@@ -108,7 +108,7 @@ Source: SCOPE-9 (the home page: the three paths, Ask, search, this week's change
 - Then the home page's part leads to the journey's first page, and the journey ends where it ends from that page
 
 Test scenarios:
-- T-JOURNEY-008a (anywhere, the journey tests run with `START=home`, to write): R-JOURNEY-002 from a path on the home page, R-JOURNEY-003 from the home Ask box, R-JOURNEY-005 from today's question, and R-JOURNEY-007 from the home page's tools row all pass.
+- T-JOURNEY-008a (anywhere, the journey tests run with `START=home`, to write): R-JOURNEY-002 from a path on the home page, R-JOURNEY-003 from the home Ask box, R-JOURNEY-005 from the Practice page, and R-JOURNEY-007 from the home page's tools row all pass.
 
 ### R-JOURNEY-009 A leader reaches the author's corrections in three minutes
 

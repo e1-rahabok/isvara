@@ -16,8 +16,12 @@ Move status: in progress
 | Page | Address | File |
 | --- | --- | --- |
 | Home | `/` | [home.md](home.md) |
+| The Book: start page | `/learn` | [learn.md](learn.md) |
+| Practice | `/practice` | [practice.md](practice.md) |
 | Header, menu and footer | every page | [frame.md](frame.md) |
 | Common text | several pages | [common.md](common.md) |
+| Capacity planner | `/tools/capacity-planner` | [tool-capacity-planner.md](tool-capacity-planner.md) |
+| Tools | `/tools` | [tools.md](tools.md) |
 | TCO calculator | `/tools/tco-calculator` | [tool-tco-calculator.md](tool-tco-calculator.md) |
 | Spec-driven Development contents | `/how-its-built` | [how-its-built.md](how-its-built.md) |
 
@@ -38,15 +42,12 @@ The words of these pages are still in the site's code, except for a page that is
 - `infographic-other`
 - `knowledge-file`
 - `leaders`
-- `learn`
 - `learn-lesson`
 - `learn-point`
 - `learn-sp5-framework`
 - `learn-topic`
 - `manual`
 - `mcp`
-- `practice`
-- `practice-daily`
 - `practice-mastery`
 - `practice-quiz`
 - `practice-week`
@@ -54,11 +55,9 @@ The words of these pages are still in the site's code, except for a page that is
 - `read-page`
 - `team`
 - `tool-advanced-troubleshooting`
-- `tool-capacity-planner`
 - `tool-dashboard-blueprint`
 - `tool-failover-capacity`
 - `tool-super-metric`
-- `tools`
 - `week`
 - `weekly-changes`
 - `weekly-changes-entry`

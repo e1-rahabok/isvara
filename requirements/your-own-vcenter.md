@@ -200,7 +200,7 @@ Why: the machines that reach a customer's vCenters often have no internet, and t
 
 Source: PRINCIPLE-3; the author, 2026-12-01 ("deployed on-premise"); DESIGN-35.
 
-- Given the application served from a server with the network blocked except that server
+- Given the application served from a server with the network blocked except that server, with no live connection set up (R-VCENTER-015)
 - When a visitor uses every tab of the Fleet level and drops a file
 - Then every feature of R-VCENTER-002 works, and no request leaves the server that served the page
 - And the folder holds a sample server configuration for nginx with the headers Content-Security-Policy (script, font, image and connection sources limited to the page's own origin, with `blob:` for the parsing worker; style sources limited to the page's own origin, with inline style attributes allowed through `style-src-attr 'unsafe-inline'`, because they hold no code and reach no other server; no inline script), X-Content-Type-Options, Referrer-Policy and X-Frame-Options, and the page also works without it
@@ -244,3 +244,59 @@ Source: the author, 2026-12-01 ("Your feed center is part of Isvara repository. 
 Test scenarios:
 - T-VCENTER-014a (anywhere, automated by the build): the README of `build/your-own-vcenter/` holds the sentence "This repository carries no licence file" once, and the repository holds no `LICENSE` file.
 - T-VCENTER-014b (anywhere, page test): while the isvara repository is not public, the hosted page links to no address that answers 404.
+
+### R-VCENTER-015 An on-premises copy of Your own vCenter can read a live vCenter, read only
+
+Why: an administrator who has forked the application and deployed it in their private cloud wants to see their own vCenter in the screens they rebuilt, not only a sample fleet and RVTools files; until then the application calls no vCenter (R-VCENTER-012).
+
+Source: the author, 2026-12-06 ("Which milestone adds a connection to a live vCenter for the Your vCenter application? Naturally this is only for the on premise deployment. If no milestone then add at the end"); DESIGN-35; the workspace's M10.
+
+Milestone: M10.
+
+- Given an on-premises copy of the application, with a live connection set up by its administrator
+- When the administrator connects a vCenter with a read-only account
+- Then the inventory tree and the summary pages show that vCenter's clusters, hosts and VMs, read from the vCenter
+- And the application sends the vCenter no request that changes anything: it uses read calls only
+- And the sample fleet and the dropped RVTools files keep working beside the connected vCenter
+- And how the connection signs in, where its connector runs and whether it reads through VCF Operations stay open until the author answers the three questions of the workspace's open-questions list on them; this requirement is then completed, and no build starts before
+
+Test scenarios:
+- T-VCENTER-015a (anywhere, page test, to write after the questions are answered): against a fake vCenter that records every request, connecting adds its inventory to the tree, and no recorded request uses a method or call that changes state.
+- T-VCENTER-015b (lab, to write): the same against a real vCenter of the lab with a read-only role, run in a lab session the author opens.
+
+### R-VCENTER-016 The hosted copy never offers the live connection and the public site keeps no credential
+
+Why: isvara.io is a public site; a login typed into it, or kept by it, would be a credential held on a stranger's behalf. The connection is for a copy inside the administrator's own network.
+
+Source: the author, 2026-12-06 ("Naturally this is only for the on premise deployment"); PRINCIPLE-3; the brief's section Constraints.
+
+Milestone: M10.
+
+- Given the hosted copy at `/applications/your-own-vcenter` and an on-premises copy
+- When a visitor opens the hosted copy
+- Then it shows no control to connect a vCenter, and the live connection's code is not in the files the site serves
+- And isvara.io's code, logs, browser storage and store hold no vCenter address, user name or password
+- And the strip of R-VCENTER-003 on an on-premises copy that has a connection says that the copy reads a live vCenter and what it sends and to whom
+
+Test scenarios:
+- T-VCENTER-016a (anywhere, automated by the build): the files copied to `build/website/public/applications/your-own-vcenter/` hold no live-connection module and no connect control.
+- T-VCENTER-016b (anywhere, page test): the hosted copy on the preview shows no connect control, and with every request to another origin blocked it still opens all ten tabs.
+
+### R-VCENTER-017 The credential stays out of the repository, the browser's storage and every log
+
+Why: a vCenter login with read rights still exposes a customer's whole estate; where it lives and how long it lives are the first things a security team asks.
+
+Source: SCOPE-19 in the workspace's brief, which records that such a connection needs a requirement that keeps credentials out of the browser and uses a read-only account; PRINCIPLE-3.
+
+Milestone: M10.
+
+- Given a connected vCenter on an on-premises copy
+- When the application runs, errors or is reloaded
+- Then no user name or password is written to local storage, session storage, a cookie, a log line, a console message or a file of the repository
+- And the connection checks the vCenter's certificate and shows the administrator the result (the way a failed check is accepted depends on the answers to the open questions on sign-in and on where the connector runs)
+- And the application accepts a read-only account only; how it checks that depends on the same answers
+
+Test scenarios:
+- T-VCENTER-017a (anywhere, page test, to write after the questions are answered): with a fake vCenter, after connect, error and reload, a scan of storage, cookies, console output and the page's network log finds neither the user name nor the password.
+- T-VCENTER-017b (anywhere, automated by the build): the secret check of the repository passes with a fixture login in the test setup, and a fixture that commits the login makes it fail.
+- T-VCENTER-017c (lab, to write after the questions are answered): a login with a role that can change state is refused by the application.

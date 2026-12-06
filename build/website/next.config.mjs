@@ -20,9 +20,9 @@ const nextConfig = {
   outputFileTracingIncludes: {
     // These functions read the book Markdown from book/** at runtime.
     '/api/search': ['./book/**/*'],
-    // The daily question is drawn per request from Agent E2's export (R-PRACTICE-006), so the function carries the book folder, which holds the export.
-    '/practice/daily': ['./book/**/*'],
     '/api/download/capacity-planning-stage': ['./book/notes/*.xlsx'],
+    // The contents page of the tutorial is served on demand (it reads what the deployment has connected): its layout reads the tutorial and the templates, and it reads its words (R-CONTENT-030).
+    '/how-its-built': ['./book/tutorial/**/*', './public/tutorial/**/*', './wording/**/*'],
     '/api/[transport]': ['./book/**/*', '../../requirements/site-map.md'], // the MCP server (ask_isvara, book resources, the site map tool)
   },
   // The Signal redesign was previewed under /prototype before it became the site. Links shared
@@ -37,6 +37,8 @@ const nextConfig = {
   async redirects() {
     return [
       { source: '/prototype', destination: '/', permanent: true },
+      // The daily question is gone; the quiz of the week replaces it (R-PRACTICE-006).
+      { source: '/practice/daily', destination: '/practice/week', permanent: true },
       { source: '/prototype/:path*', destination: '/:path*', permanent: true },
       // The guide map was its own page; it is now the top of the Guide page, then /learn (R-CONTENT-015).
       ...guideRedirects({ learnBuilt }),

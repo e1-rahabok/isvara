@@ -59,7 +59,7 @@ try {
   await p.goto(base + '/', { waitUntil: 'networkidle' })
   await p.getByRole('button', { name: 'MENU' }).click()
   const pm = (await visible(p, 'header nav[aria-label="Menu"] a')).map(([t]) => t)
-  expect(pm.join('|') === "Learn|Ask|Today's question|What's New|Spec-driven Development|Tools|Practice|Write to us|Manual|Downloads", `008a: the phone menu (${pm.join('|')})`)
+  expect(pm.join('|') === "Learn|Ask|What's New|Spec-driven Development|Tools|Practice|Write to us|Manual|Downloads", `008a: the phone menu (${pm.join('|')})`)
   expect((await p.textContent('header nav[aria-label="Menu"]')).includes('Best on a desktop'), '008a: the phone menu names "Best on a desktop"')
   for (const inv of INVITATIONS) {
     if (inv.path === '/practice/week' && !built('/practice/week')) continue
@@ -84,7 +84,7 @@ try {
   const copied = await p.evaluate(() => navigator.clipboard.readText())
   expect(copied === base + '/tools/capacity-planner', `008a: Copy link copies the page's address (${copied})`)
   // The pages of the phone set show no invitation.
-  for (const a of ['/', '/ask', '/learn', '/practice/daily', '/whats-new', '/concept', '/how-its-built']) {
+  for (const a of ['/', '/ask', '/learn', '/whats-new', '/concept', '/how-its-built']) {
     await p.goto(base + a, { waitUntil: 'domcontentloaded' })
     expect(await p.locator('[data-testid="desktop-invitation"]').count() === 0, `008a: ${a} shows no invitation`)
   }
@@ -103,7 +103,7 @@ try {
   await d.click('header nav a:text-is("Practice")')
   await d.waitForURL('**/practice')
   const rounds = (await texts(d, 'main:not([data-testid="desktop-invitation"]) a')).filter(([, h]) => /^\/(practice\/|2am)/.test(h))
-  const wantRounds = ['/practice/quiz', '/practice/mastery', '/practice/daily', '/practice/week', '/2am']
+  const wantRounds = ['/practice/quiz', '/practice/mastery', '/practice/week', '/2am']
   expect(rounds.map(([, h]) => h).join() === wantRounds.join(), `001a (practice): the rounds (${rounds.map(([, h]) => h).join()})`)
   for (const [, h] of rounds) expect((await d.request.get(base + h)).status() === 200, `001a (practice): ${h} resolves`)
   await d.close()

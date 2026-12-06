@@ -7,7 +7,7 @@ import { TOOL_GROUPS } from '@/user-interface/frame/model';
 // the shell tracks and the admin digest names; the counters themselves are site-logic/telemetry/usageLog.ts.
 // A tool added to TOOL_GROUPS is tracked with no change here.
 
-const INSTRUMENTS = TOOL_GROUPS.flatMap((g) => g.tools).map(([, , name, , , slug]) => [slug, name] as const);
+const INSTRUMENTS = TOOL_GROUPS.flatMap((g) => g.tools).map(([, name, slug]) => [slug, name] as const);
 
 export const USAGE_NAMES: Record<string, string> = {
   estate: 'Health check',

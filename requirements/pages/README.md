@@ -30,7 +30,6 @@ Before this folder, a page had a wireframe in [visitor-experience.md](../../desi
 | Practice | `/practice` | [practice.md](practice.md) | Wireframe, practice rules |
 | Quiz | `/practice/quiz` | [practice-quiz.md](practice-quiz.md) | Rules only, no page spec |
 | Mastery map | `/practice/mastery` | [practice-mastery.md](practice-mastery.md) | Rules only, no page spec |
-| Daily question | `/practice/daily` | [practice-daily.md](practice-daily.md) | Rules only, no page spec |
 | Quiz of the week | `/practice/week` | [practice-week.md](practice-week.md) | Rules only, no page spec |
 | The 2am game | `/2am` | [2am.md](2am.md) | Rules only, no page spec |
 | Tools | `/tools` | [tools.md](tools.md) | Text, tool rules |

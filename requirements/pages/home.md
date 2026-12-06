@@ -14,7 +14,7 @@ Sends a visitor to the one thing they came for: search the Book, ask a question,
 8. The Big Picture: one drawing of six short names, The Book, The Workshop, The AI Brain, The Site, The Data and The Demo, taken from the names in the drawing of the concept page. The whole drawing is one link to the concept page. It has no other text and no heading. Placed as the 2nd column of the line above.
 7. Two application cards: PCM and Your own vCenter, each with a hosted copy and how to get it. No label and no heading above the cards. Each card's title is the application's full name alone, "Private Cloud Manager", with no small line under it (the author, 2026-12-06, workspace spec/author-input/interview-round-9.md).
 5. Quote of the week, with the mistake it corrects shown in red above it, and a link to the CIO brief.
-3. This week: the Book as pages, technical notes, the whole concept, What's New, and today's question.
+3. This week: the Book as pages, technical notes, the whole concept, and What's New.
 6. Quiz of the week.
 4. The Book: in its order, the SP5 framework, and the three starts (object, technology, operation).
 9. Download and Spec-driven Development.
@@ -36,7 +36,7 @@ The author's wording, 2026-12-06, grammar fixed (workspace, spec/author-input/in
 - Click the Big Picture to open the concept page (`/concept`).
 - Open any of the three starts, the SP5 framework or the Book in order.
 - Open the Capacity planner or the TCO calculator from the Tools row, or follow "More tools" to the tools page.
-- Open the quote's page, take the quiz of the week or answer today's question.
+- Open the quote's page, or take the quiz of the week.
 - A returning visitor also sees "Continue reading" and "Since your last visit"; a first visit sees one line on what the site is.
 
 ## Source of the content

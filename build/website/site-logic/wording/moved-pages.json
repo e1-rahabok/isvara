@@ -15,5 +15,20 @@
     "app/(about)/how-its-built/page.tsx",
     "user-interface/infographics/ArchitectureMap.tsx",
     "user-interface/infographics/BuiltWith.tsx"
+  ],
+  "tools": [
+    "user-interface/screens/Tools.tsx"
+  ],
+  "learn": [
+    "user-interface/learn/Learn.tsx"
+  ],
+  "tool-capacity-planner": [
+    "user-interface/tools/CapacityPlanner.tsx"
+  ],
+  "common": [
+    "user-interface/tools/kit.tsx"
+  ],
+  "practice": [
+    "app/(practice)/practice/page.tsx"
   ]
 }
