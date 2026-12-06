@@ -6,5 +6,8 @@
   ],
   "tool-tco-calculator": [
     "user-interface/tools/TcoCalculator.tsx"
+  ],
+  "tools": [
+    "user-interface/screens/Tools.tsx"
   ]
 }
