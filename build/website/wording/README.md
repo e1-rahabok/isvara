@@ -16,6 +16,7 @@ Move status: in progress
 | Page | Address | File |
 | --- | --- | --- |
 | Home | `/` | [home.md](home.md) |
+| Practice | `/practice` | [practice.md](practice.md) |
 | Header, menu and footer | every page | [frame.md](frame.md) |
 | Common text | several pages | [common.md](common.md) |
 | TCO calculator | `/tools/tco-calculator` | [tool-tco-calculator.md](tool-tco-calculator.md) |
@@ -45,7 +46,6 @@ The words of these pages are still in the site's code, except for a page that is
 - `learn-topic`
 - `manual`
 - `mcp`
-- `practice`
 - `practice-daily`
 - `practice-mastery`
 - `practice-quiz`

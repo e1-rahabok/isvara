@@ -10,5 +10,8 @@
   "frame": [
     "user-interface/frame/Shell.tsx",
     "user-interface/frame/menus.ts"
+  ],
+  "practice": [
+    "app/(practice)/practice/page.tsx"
   ]
 }

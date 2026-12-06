@@ -20,7 +20,7 @@ One page that leads to every way of practising.
 
 Questions come from Agent E2's reviewed question set.
 
-The words: still in the code of the page. They move to `build/website/wording/practice.md` in their own pull request (R-WORDING-006).
+The words: [`build/website/wording/practice.md`](../../build/website/wording/practice.md), for the desktop and the phone. The questions come from Agent E2 and are not in the wording file.
 
 ## Notes
 
