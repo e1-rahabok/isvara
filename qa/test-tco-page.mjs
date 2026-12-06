@@ -69,6 +69,32 @@ try {
       const exampleFields = page.locator('label[data-number="licence"]')
       expect((await exampleFields.innerText()).includes(W('example-mark')), `012 at ${at}: an example default carries the word example`)
       expect((await exampleFields.innerText()).includes('Workbook'), `012 at ${at}: and its source`)
+      // QA D1: the workbook note holds the figures of both sides
+      const note = await page.locator('main:not(.desktop-invite)').innerText()
+      for (const f of ['169,000', '3,887,000', '165,000', '3,795,000', '44', '51']) expect(note.includes(f), `014c at ${at}: the workbook note holds ${f}`)
+      // QA D2: no internal ID, row name or requirement number reaches a visitor
+      const seen = note.match(/\bR-[A-Z]+-\d+|\bT-[A-Z]+-\d+|planning-|vcf-minimum|class-price-|\bDESIGN-\d+/g)
+      expect(!seen, `rule 10 at ${at}: no internal ID on the page (${seen})`)
+      // QA D3: the Comes from lines and the example mark reach 4.5:1 on their background
+      const ratios = await page.evaluate((words) => {
+        const lum = (c) => { const v = c.slice(0, 3).map((x) => { x /= 255; return x <= 0.03928 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4 }); return 0.2126 * v[0] + 0.7152 * v[1] + 0.0722 * v[2] }
+        const rgb = (s) => (s.match(/[\d.]+/g) || []).map(Number)
+        const bgOf = (el) => { for (let e = el; e; e = e.parentElement) { const c = rgb(getComputedStyle(e).backgroundColor); if (c.length >= 3 && (c.length < 4 || c[3] > 0.9)) return c } return [255, 255, 255] }
+        const out = []
+        for (const el of document.querySelectorAll('main:not(.desktop-invite) label[data-number] span')) {
+          const own = [...el.childNodes].filter((n) => n.nodeType === 3).map((n) => n.textContent).join('')
+          if (!words.some((w) => own.trim().startsWith(w))) continue
+          const a = lum(rgb(getComputedStyle(el).color)), b = lum(bgOf(el)); out.push((Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05))
+        }
+        return out
+      }, [W('source-label'), W('example-mark')])
+      expect(ratios.length > 2 && ratios.every((r) => r >= 4.5), `a11y at ${at}: Comes from lines and the example mark reach 4.5:1 (${ratios.map((r) => r.toFixed(2))})`)
+      // QA D4: a number input shows a focus ring on the keyboard
+      await page.keyboard.press('Tab')
+      await page.locator('label[data-number="licence"] input').focus()
+      await page.keyboard.press('Shift+Tab'); await page.keyboard.press('Tab')
+      const ring = await page.locator('label[data-number="licence"] input').evaluate((el) => { const c = getComputedStyle(el); return { style: c.outlineStyle, width: parseFloat(c.outlineWidth) } })
+      expect(ring.style !== 'none' && ring.width >= 2, `a11y at ${at}: a number input shows a 2px focus ring (${ring.style} ${ring.width})`)
       // the saving is a result: no input holds it
       expect(await page.locator('section[data-step="6"] input[type=number]').count() === 4, `011e at ${at}: step 6 has the four inputs and none holds a saving`)
       await page.locator('#n-public-price input').fill('100')

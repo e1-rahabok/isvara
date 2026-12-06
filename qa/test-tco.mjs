@@ -89,5 +89,12 @@ const mix = T.computeTco({ ...ex, goldShare: 20, silverShare: 50, bronzeShare: 3
 check('a mix of classes adds up to the VMs', mix.classes.reduce((a, c) => a + c.count, 0) === 1000)
 check('a host too small for the VM is a problem, not a number', T.computeTco({ ...ex, memoryHostGB: 8 }).problems.length > 0 || !T.usable(T.computeTco({ ...ex, memoryHostGB: 8 })))
 
+// ---- rule 10: the sources the page shows hold no internal ID (QA D2)
+import { readFileSync as _rf } from 'node:fs'
+const _ex = JSON.parse(_rf(new URL('../build/website/site-logic/calculators/tco-examples.json', import.meta.url), 'utf8'))
+const _ids = Object.entries(_ex).filter(([k, v]) => k !== '_' && /\b[RTD][A-Z-]*-\d+|planning-|vcf-minimum|class-price-/.test(v.source ?? '')).map(([k]) => k)
+check('no example source holds an internal ID', _ids.length === 0, _ids.join())
+
+
 if (failed) { console.error(`${failed} check(s) failed`); process.exit(1) }
 console.log('tco: all checks passed')

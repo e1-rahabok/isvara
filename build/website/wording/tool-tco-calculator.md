@@ -696,15 +696,15 @@ Your own numbers, or your RVTools export.
 
 ## step-2-rows
 <!-- Shown: where the numbers of step 2 come from -->
-Agent E2 capacity catalog, rows planning-*: {threads} hypervisor threads, {memory} GB hypervisor memory, DRAM only, and the overcommit, reservation and expected peak use of each class, at commit {commit}.
+Agent E2 planning figures: {threads} hypervisor threads, {memory} GB hypervisor memory, DRAM only, and the overcommit, reservation and expected peak use of each class, at commit {commit}.
 
 ## step-3-rows
 <!-- Shown: where the numbers of step 3 come from -->
-Agent E2 capacity catalog, row vcf-minimum-cores-per-cpu: {minimum} cores for each CPU. The prices are yours.
+Agent E2 licensing figure: VCF is licensed for at least {minimum} cores for each CPU. The prices are yours.
 
 ## step-4-rows
 <!-- Shown: where the numbers of step 4 come from -->
-Agent E2 capacity catalog, rows class-price-gold, class-price-silver and class-price-bronze: {gold}, {silver} and {bronze} of the Gold price.
+Agent E2 class price guideline: Silver costs {silver} and Bronze {bronze} of the Gold price ({gold}). The prices you enter are yours.
 
 ## step-5-rows
 <!-- Shown: where the numbers of step 5 come from -->
@@ -768,7 +768,7 @@ Saving for one VM in a year
 
 ## example-differs
 <!-- Shown: the note beside the worked example that says where it differs from the author's workbook -->
-This example departs from the author's workbook on purpose. The workbook keeps a remaining balance of each host's budget, and this page has none. The workbook plans 12 hypervisor threads and memory tiering. Agent E2 plans {threads} threads and DRAM only, so the number of VMs on a host differs from the workbook's.
+This example departs from the author's workbook on purpose. The workbook keeps a remaining balance of each host's budget, and this page has none. The workbook plans 12 hypervisor threads and memory tiering. Agent E2 plans {threads} threads and DRAM only. The figures differ because of it: a host costs US${hostCost} a year here and US$169,000 in the workbook, 5 years of {hosts} hosts cost US${total} here and US$3,887,000 in the workbook, and a host holds {fit} VMs here and 44 in the workbook.
 
 ## example-note
 <!-- Shown: the note under the title that says the prices are examples -->

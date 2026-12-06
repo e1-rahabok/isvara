@@ -25,6 +25,6 @@
   "publicPrice": { "value": 2009, "source": "Workbook, sheet Public Cloud, cell D11: the average of AWS, Azure and GCP for a one-year commitment; the workbook records no region and no date" },
   "extrasPct": { "value": 10, "source": "Workbook, sheet Total Budget, cell E64 (other charges already included in the private cloud)" },
   "discountPct": { "value": 30.5, "source": "Workbook, sheet Total Budget, cell E65 (multi-year commitment discount)" },
-  "spreadPct": { "value": 20, "source": "R-TOOL-014: the range moves each input by 20%" }
+  "spreadPct": { "value": 20, "source": "the range moves each input by 20% up and down" }
  }
 }

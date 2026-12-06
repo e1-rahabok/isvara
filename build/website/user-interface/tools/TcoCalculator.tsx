@@ -201,7 +201,7 @@ export default function TcoCalculator() {
           type="number" inputMode="decimal" min={min} step={step} value={Number.isFinite(inp[k]) ? inp[k] : ''}
           onChange={(e) => set(k)(e.target.value === '' ? NaN : Number(e.target.value))}
           className="sig-num"
-          style={{ width: '100%', boxSizing: 'border-box', padding: '9px 11px', border: '1px solid rgba(var(--line-rgb),.16)', borderRadius: '8px', background: 'var(--bg)', fontFamily: MONO, fontSize: '14.5px', textAlign: 'right', outline: 0, opacity: o === 'example' ? 0.72 : 1, fontStyle: o === 'example' ? 'italic' : 'normal' }}
+          style={{ width: '100%', boxSizing: 'border-box', padding: '9px 11px', border: '1px solid rgba(var(--line-rgb),.16)', borderRadius: '8px', background: 'var(--bg)', fontFamily: MONO, fontSize: '14.5px', textAlign: 'right', opacity: o === 'example' ? 0.72 : 1, fontStyle: o === 'example' ? 'italic' : 'normal' }}
         />
         <span style={{ fontFamily: MONO, fontSize: '11.5px', color: 'var(--mute)' }}>
           {unit ?? ''}
@@ -613,7 +613,7 @@ export default function TcoCalculator() {
                   <Link key={s.href} href={s.href} className="h-accent" style={{ padding: '7px 12px', border: '1px solid rgba(var(--line-rgb),.14)', borderRadius: '999px', fontSize: '13px', color: 'var(--ink3)' }}>{s.text}</Link>
                 ))}
               </div>
-              <Note style={{ marginTop: '12px', fontSize: '13px' }} >{wording('tool-tco-calculator', 'example-differs', { threads: int(PLANNER_BASE.hypCpu) })}</Note>
+              <Note style={{ marginTop: '12px', fontSize: '13px' }} >{wording('tool-tco-calculator', 'example-differs', { threads: int(PLANNER_BASE.hypCpu), hostCost: int(workedExample.hostCost), hosts: int(workedExample.hosts), total: int(workedExample.total), fit: int(workedExample.classes[1].fit) })}</Note>
               <div style={{ marginTop: '16px' }}>
                 <Actions>
                   <AskButton primary seed={seed} label={wording('tool-tco-calculator', 'action-ask')} />
@@ -636,6 +636,7 @@ export default function TcoCalculator() {
 }
 
 // ---- small shared pieces ----
+const workedExample = computeTco(exampleInput());
 const int = (x: number) => (Number.isFinite(x) ? Math.round(x).toLocaleString('en-GB') : '·');
 const dec = (x: number) => (Number.isFinite(x) ? x.toLocaleString('en-GB', { maximumFractionDigits: 2 }) : '·');
 const pct1 = (x: number) => (Number.isFinite(x) ? (x * 100).toLocaleString('en-GB', { maximumFractionDigits: 1 }) : '·');
