@@ -80,7 +80,7 @@ Test scenarios:
 
 Milestone: M4.
 
-Why: the author, 2026-12-05, asked for the folders of the website's development to reflect professional software development, in five areas where it shows two. Today `spec/` mixes requirements, page specifications, design and the author's review lists, and no file says in what order they are read. `website/` holds code and the tests together, and `fleet-console/` sits at the top level though it is a second application.
+Why: the folders of the website's development reflect professional software development in five areas, where today they show two. Today `spec/` mixes requirements, page specifications, design and the author's review lists, and no file says in what order they are read. `website/` holds code and the tests together, and `fleet-console/` sits at the top level though it is a second application.
 
 Source: the author, 2026-12-05, in [round 8](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/author-input/interview-round-8.md#the-website-folders-follow-the-order-of-professional-software-development): "Shouldn't be Requirements --> Architecture --> Design --> Build --> QA? This means 5 top level folders, not 2." and "You're the website application architect. You know the best practice of web application development. Review and improve as you deem appropriate. You have my full approval."; DESIGN-6 (the top level as a table of contents); DESIGN-29 (the Vercel projects build from one Root Directory).
 

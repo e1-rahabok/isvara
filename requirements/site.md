@@ -13,7 +13,7 @@ Source: SCOPE-9 (return reasons: learning, an expert to ask, tools, knowing what
 - Then it holds Read, Ask, Applications, Practice, Tools, How it's built, Download and About us, then search, the visits counter (R-SITE-020) and the theme switch
 - And Read opens `/learn`, Applications opens `/applications` (R-SITE-021) and lists PCM and, from the day its hosted copy is live, Your own vCenter (R-VCENTER-013), and About us opens `/team`
 - And the footer and the compact menu hold What's New, Write to us, the manual, The whole concept and MCP
-- And no page shows a count of articles or pages (the author, 2026-11-29: counts "can get wrong" and "will only clutter the screen"); the one count the header keeps is the visits counter, which the author asked to keep on 2026-12-01 ([R-SITE-020](#r-site-020-the-header-keeps-a-visits-counter-with-the-countries-behind-it))
+- And no page shows a count of articles or pages (a count can go wrong and clutters the screen); the one count the header keeps is the visits counter ([R-SITE-020](#r-site-020-the-header-keeps-a-visits-counter-with-the-countries-behind-it))
 - And every entry is a link, not a button
 
 Test scenarios:
@@ -31,7 +31,7 @@ Source: SCOPE-9 (the home page: the three paths, Ask, search, this week's change
 - Then it shows the search box and the Ask box, the three paths to read, the author's answer (from reactive to proactive, from alert-driven to insight-driven) as a line under the title, and the quote of the week (R-SITE-012) in a box of its own, titled by itself, with a link titled "CIO brief: the eleven corrections on one page" to the page for CIOs (R-SITE-014), the quiz of the week (R-PRACTICE-008), the two applications (R-SITE-021), the big picture, Download and How it's built
 - And the whole box of the quote of the week is one link to the quote's page (R-SITE-012), with the "CIO brief" link above it as a second link
 - And the three paths take the most space on the screen, as the main content
-- And the parts come in the order of [requirements/pages/home.md](pages/home.md), set by the author on 2026-12-05: the title with search and Ask beside the big picture, the two applications beside the quote of the week, the quiz of the week beside the Book, then Download and How it's built; the order of the wireframes in [visitor-experience.md](../design/visitor-experience.md)
+- And the parts come in the order of [requirements/pages/home.md](pages/home.md), the title with search and Ask beside the big picture, the two applications beside the quote of the week, the quiz of the week beside the Book, then Download and How it's built; the order of the wireframes in [visitor-experience.md](../design/visitor-experience.md)
 - And each wireframe in [visitor-experience.md](../design/visitor-experience.md) is drawn by [build/website/scripts/draw-wireframes.mjs](../build/website/scripts/draw-wireframes.mjs) from the same list of parts that is written as text under it
 
 Test scenarios:
@@ -206,7 +206,7 @@ Milestone: M6.
 - Then `/week/<year>-w<week>` opens, with the quote, the Book's paragraphs around it, one figure from the Book, links to the sections of the Book it rests on (R-CONTENT-024) and a link to the page for leaders (R-SITE-014)
 - And every text on the page is the author's, from the Book (CONSTRAINT-11); an infographic waits for the author's own (design-directions.md, section Ideas kept for later)
 - And each week's page keeps its address for good, like a What's New entry
-- And a quote that corrects a mistake opens with the mistake: first the wrong line, struck through, in quotation marks, then the word "Wrong" as a label, then the correction, which is the quote itself. The author asked for this order on 2026-12-04 and so accepted the wrong lines of the schedule for this page and the home page; R-SITE-014's own rule for `leaders.json` is unchanged. The wrong lines are Claude's wording and the page says so under the label "Wrong": "The common belief this quote corrects". A quote that states a method has no wrong line, shows no label and no strike, and opens with the quote as before. The home page's quote follows the same order, with the wrong line in red and no line through it (the author, 2026-12-05, in the project thread: "requirements/pages/home.md ... Quote of the week, with the mistake it corrects shown in red above it"; chosen on a card: "Red only, no strike")
+- And a quote that corrects a mistake opens with the mistake: first the wrong line, struck through, in quotation marks, then the word "Wrong" as a label, then the correction, which is the quote itself. The author accepted the wrong lines of the schedule for this page and the home page; R-SITE-014's own rule for `leaders.json` is unchanged. The wrong lines are Claude's wording and the page says so under the label "Wrong": "The common belief this quote corrects". A quote that states a method has no wrong line, shows no label and no strike, and opens with the quote as before. The home page's quote follows the same order, with the wrong line in red and no line through it (the author, 2026-12-05, in the project thread: "requirements/pages/home.md ... Quote of the week, with the mistake it corrects shown in red above it"; chosen on a card: "Red only, no strike")
 
 Test scenarios:
 - T-SITE-012a (anywhere, page test with a fixture week): click the quote on the home page; the week's page shows the quote, the text, one figure and at least one link to a section of the Book that resolves.
@@ -249,7 +249,7 @@ Milestone: M7.
 - And a row with a `section` shows a link that opens that section of the Book; a row without one shows the line with no link
 - And the page has nothing to type and no test; it prints on paper with each link followed by the title of its section, in words and with no address, and "Send to my team" copies its address
 - And no text on it is written by AI: a struck line, which Claude drafted, never shows before the author accepts it
-- And the rule holds for `/leaders` only: the home page and the pages of the weeks show a wrong line, struck or red, without the author's acceptance, because the author asked for that on 2026-12-04 (R-SITE-012). A test of R-SITE-014 never scans the home page or a week page for an unaccepted struck line
+- And the rule holds for `/leaders` only: the home page and the pages of the weeks show a wrong line, struck or red, without the author's acceptance (R-SITE-012). A test of R-SITE-014 never scans the home page or a week page for an unaccepted struck line
 - And the data check prints every row without a section; three have none today: "Is it up? Is it fast? Is it safe?", "You walk from where you stand" and "Performance & Capacity" (the yin and yang). They are on the author-action list of [OPEN-QUESTIONS.md](../OPEN-QUESTIONS.md) as "name the Book section for these three lines". No section is invented for them
 
 Test scenarios:
