@@ -95,6 +95,19 @@ try {
   expect(geo.vw >= 2 * geo.vh && geo.maxX <= geo.vw && geo.maxY <= geo.vh, `002f: the big picture is wider than tall and holds every box (${geo.vw} x ${geo.vh})`)
   expect(geo.problems.length === 0, `002f: every arrow starts at the box it names and ends at the box it names (${geo.problems.join('; ')})`)
   expect(geo.through.length === 0, `002f: no arrow runs through a box that is not its end (${geo.through.join(', ')})`)
+  // The arrows have room (the author, 2026-12-06): the card fills the space beside the main text, and every gap between two boxes is at least 40 drawing units.
+  await pf.setViewportSize({ width: 1440, height: 900 })
+  const room = await pl.evaluate((root) => {
+    const svg = root.querySelector('svg'), c = root.getBoundingClientRect(), t = document.querySelector('.home-top-main p').getBoundingClientRect()
+    const bs = [...svg.querySelectorAll('[data-box]')].map((r) => ({ x: +r.getAttribute('x'), w: +r.getAttribute('width') }))
+    const edges = [...new Set(bs.map((b) => b.x))].sort((a, b) => a - b)
+    let gap = Infinity
+    for (let i = 1; i < edges.length; i++) gap = Math.min(gap, edges[i] - Math.max(...bs.filter((b) => b.x === edges[i - 1]).map((b) => b.x + b.w)))
+    return { left: c.left - t.right, right: c.right, gap }
+  })
+  const contentRight = await pf.locator('main section').first().evaluate((e) => { const r = e.getBoundingClientRect(), cs = getComputedStyle(e); return r.right - parseFloat(cs.paddingRight) })
+  expect(room.left >= -1 && room.left <= 60 && Math.abs(room.right - contentRight) <= 2, `002f: at 1440 pixels the big picture's card fills the space from the main text to the content's right edge (${Math.round(room.left)} pixels after the text, right edge ${Math.round(room.right)}, content ${Math.round(contentRight)})`)
+  expect(room.gap >= 40, `002f: every gap between two boxes of the drawing is at least 40 units wide (${room.gap})`)
   for (const w of [1440, 1024]) {
     await pf.setViewportSize({ width: w, height: 900 })
     const fit = await pl.evaluate((root) => { const c = root.getBoundingClientRect(), svg = root.querySelector('svg'), r = svg.getBoundingClientRect(); return { inside: r.left >= c.left - 0.5 && r.right <= c.right + 0.5 && r.bottom <= c.bottom + 0.5, text: 17.5 * r.width / svg.viewBox.baseVal.width } })
