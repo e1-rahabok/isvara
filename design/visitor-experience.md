@@ -28,7 +28,7 @@ The author, 2026-11-29, reviewing the whole experience: "A VMware Admin comes to
 
 | Part | What it does | Milestone | The author's note, 2026-11-29 |
 |---|---|---|---|
-| Search | One box over the Book, figures, glossary, misreadings and metric names (R-CONTENT-013), the tools, the tutorial and the applications, with exclusion, phrases, OR, stars, filters, spelling help, groups and recent searches (R-SEARCH-001 to R-SEARCH-012) | M4 | "Can it return image": yes, figures are results |
+| Search | One box over the Book, tools, tutorial and applications (R-CONTENT-013, R-SEARCH-001 to R-SEARCH-012) | M4 | "Can it return image": yes, figures are results |
 | Ask | Agent E2 answers, with sources (R-ASK-001) | M5 | Agent E2 |
 | Read | The Book, in its order, as the SP5 framework, or from three starts (R-CONTENT-009) | M4 | The main content, read as one book |
 | Demo PCM | A link to PCM's public demo (R-SITE-011) | M3.5 | Shown on the home page |
