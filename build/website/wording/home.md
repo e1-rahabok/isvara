@@ -66,18 +66,6 @@ The Demo
 <!-- Shown: the name of the area below the first screen for a screen reader; not seen on the page -->
 The Book, the applications and the rest
 
-## applications-label
-<!-- Shown: the small label above the applications -->
-Applications
-
-## applications-title-two
-<!-- Shown: the heading of the applications when the Your own vCenter card shows too -->
-Two applications for your private cloud
-
-## applications-title-one
-<!-- Shown: the heading of the applications when only the PCM card shows -->
-An application for your private cloud
-
 ## cio-link
 <!-- Shown: the link under the quote of the week -->
 CIO brief: 

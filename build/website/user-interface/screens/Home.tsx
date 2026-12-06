@@ -105,10 +105,8 @@ export function Home({ starts, parts, entries, applications, quote, built }: Hom
 
       <section className="desktop-only" style={section} aria-label={wording('home', 'main-section-label')}>
         <div className="home-grid">
-                    <div className="hg-7" data-home-applications>
-            <div style={label}>{wording('home', 'applications-label')}</div>
-            <h2 style={h2}>{applications.vcenter ? wording('home', 'applications-title-two') : wording('home', 'applications-title-one')}</h2>
-            <div style={{ marginTop: '16px' }}><ApplicationCards {...applications} /></div>
+          <div className="hg-7" data-home-applications>
+            <ApplicationCards {...applications} />
           </div>
           <div className="hg-5 hg-stack">
             <div data-home-answer className="stretch-card" style={box}>

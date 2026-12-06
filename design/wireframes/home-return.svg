@@ -20,8 +20,8 @@
 <text x="108.0" y="245.0" font-size="12" font-weight="bold" fill="#222">Search and Ask, each across the full width</text>
 <text x="108.0" y="260.0" font-size="10.5" fill="#333">Search box  ·  Ask box, with "Continue your last thread" when one is kept</text>
 <rect x="100.0" y="286.7" width="460.0" height="86.7" rx="5" fill="#f3f3f3" stroke="#8a8a8a" stroke-width="1.2"/>
-<text x="108.0" y="303.7" font-size="12" font-weight="bold" fill="#222">Two applications</text>
-<text x="108.0" y="318.7" font-size="10.5" fill="#333">PCM · Your own vCenter (once its hosted copy is live) · Runs in your private cloud</text>
+<text x="108.0" y="303.7" font-size="12" font-weight="bold" fill="#222">Application cards, no heading</text>
+<text x="108.0" y="318.7" font-size="10.5" fill="#333">Private Cloud Manager · Your own vCenter (once its hosted copy is live) · Runs in your private cloud</text>
 <rect x="576.0" y="286.7" width="324.0" height="86.7" rx="5" fill="#dcdcdc" stroke="#5c5c5c" stroke-width="1.2"/>
 <text x="584.0" y="303.7" font-size="12" font-weight="bold" fill="#222">Quote of the week</text>
 <text x="584.0" y="318.7" font-size="10.5" fill="#333">One of the author's lines, the mistake it corrects shown in red above it</text>
