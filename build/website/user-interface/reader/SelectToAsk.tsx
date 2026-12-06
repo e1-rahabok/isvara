@@ -11,7 +11,7 @@ import { MONO } from '../frame/ui';
 // Scoped to selections inside the article (.prose) only.
 export function ReaderSelectToAsk({ pageTitle }: { pageTitle: string }) {
   const { S, set, go } = useSig();
-  const overlay = S.palette || S.stack;
+  const overlay = S.palette;
   const [pos, setPos] = useState<{ x: number; y: number } | null>(null);
   const textRef = useRef('');
 

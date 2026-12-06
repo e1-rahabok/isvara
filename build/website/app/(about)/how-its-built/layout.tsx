@@ -22,7 +22,7 @@ export default function TutorialLayout({ children }: { children: React.ReactNode
   return (
     <main style={{ display: 'flex', flexWrap: 'wrap', gap: 'clamp(28px,4vw,64px)', maxWidth: '1360px', margin: '0 auto', padding: 'clamp(28px,4vw,56px) clamp(18px,4vw,56px) clamp(64px,8vw,104px)', alignItems: 'flex-start' }}>
       <nav aria-label="Contents of the tutorial" className="sig-tut-side" style={{ flex: '0 1 300px', minWidth: 'min(100%,240px)', position: 'sticky', top: '96px', maxHeight: 'calc(100vh - 120px)', overflowY: 'auto' }}>
-        <div style={kicker}><Link href={BASE} className="h-text-accent">How it is built</Link></div>
+        <div style={kicker}><Link href={BASE} className="h-text-accent">Spec-driven Development</Link></div>
         {list}
       </nav>
       <details className="sig-tut-top" style={{ flexBasis: '100%' }}>

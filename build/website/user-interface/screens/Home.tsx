@@ -202,8 +202,8 @@ export function Home({ starts, parts, entries, applications, quote, built }: Hom
             <Link href="/download" className="h-text-accent" style={{ display: 'inline-block', marginTop: '14px', fontSize: '15px', fontWeight: '500', color: 'var(--accent)' }}>Go to downloads</Link>
           </div>
                     <div className="hg-4" data-home-built style={box}>
-            <div style={label}>How it is built</div>
-            <h2 style={h2}>Tutorial on spec-driven development</h2>
+            <div style={label}>Spec-driven Development</div>
+            <h2 style={h2}>A tutorial on building with an AI agent</h2>
             <p style={body}>How Isvara, Agent E2 and PCM were built with an AI agent. Each chapter is one page, and the templates are included.</p>
             <Link href="/how-its-built" className="h-text-accent" style={{ display: 'inline-block', marginTop: '14px', fontSize: '15px', fontWeight: '500', color: 'var(--accent)' }}>Read the tutorial</Link>
           </div>

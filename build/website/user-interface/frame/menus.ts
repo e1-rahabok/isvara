@@ -11,23 +11,21 @@ export const MAIN: Entry[] = [
   { label: 'Applications', href: '/applications', on: ['/applications'] },
   { label: 'Practice', href: '/practice', on: ['/practice', '/2am'] },
   { label: 'Tools', href: '/tools', on: ['/tools', '/health-check', '/fleet'] },
-  { label: "How it's built", href: '/how-its-built', on: ['/how-its-built'] },
   { label: 'Download', href: '/download', on: ['/download'] },
-  { label: 'About us', href: '/team', on: ['/team'] },
 ];
 
 export const WHATS_NEW: Entry = { label: "What's New", href: '/whats-new', on: ['/whats-new'] };
 export const WRITE: Entry = { label: 'Write to us', href: '/team#write-to-us', on: [] };
 export const MANUAL: Entry = { label: 'Manual', href: '/manual', on: ['/manual'] };
 export const CONCEPT: Entry = { label: 'The whole concept', href: '/concept', on: ['/concept'] };
-export const TUTORIAL: Entry = { label: 'How it is built', href: '/how-its-built', on: ['/how-its-built'] };
+export const TUTORIAL: Entry = { label: 'Spec-driven Development', href: '/how-its-built', on: ['/how-its-built'] };
 export const MCP: Entry = { label: 'MCP', href: '/mcp', on: ['/mcp'] };
 export const DOWNLOADS: Entry = { label: 'Downloads', href: '/download', on: ['/download'] };
 export const TEAM: Entry = { label: 'Team', href: '/team', on: ['/team'] };
 export const LEADERS: Entry = { label: 'CIO brief', href: '/leaders', on: ['/leaders'] };
 export const SAFETY: Entry = { label: 'How Ask is kept safe', href: '/safety', on: ['/safety'] };
 
-/** From 768 to 1,300 pixels, after the main entries. The two pages of the tutorial and the downloads are the main entries already. */
+/** From 768 to 1,300 pixels, after the main entries. */
 export const MORE: Entry[] = [WHATS_NEW, WRITE, MANUAL, CONCEPT, MCP];
 
 /** Below 768 pixels: the phone menu. Learn, Ask, Today's question, What's New; then, under "Best on a desktop", the pages a phone shows as an invitation. */
@@ -44,17 +42,9 @@ export const PHONE_DESKTOP: Entry[] = [
   WRITE, MANUAL, DOWNLOADS,
 ];
 
-/** The footer, in two rows (R-SITE-001). */
-export function footerRows(built: BuiltLinks): Entry[][] {
-  const row1: Entry[] = [
-    { label: 'Read', href: '/learn', on: [] }, { label: 'Ask', href: '/ask', on: [] }, { label: 'Practice', href: '/practice', on: [] },
-    { label: 'Tools', href: '/tools', on: [] }, WHATS_NEW,
-  ];
-  const row2: Entry[] = [
-    ...(built.leaders ? [LEADERS] : []), WRITE, MANUAL, CONCEPT, TUTORIAL, DOWNLOADS, MCP, TEAM,
-    ...(built.safety ? [SAFETY] : []),
-  ];
-  return [row1, row2];
+/** The footer: five links, none of them in the header's main entries but Downloads (R-SITE-001, the author, 2026-12-06). */
+export function footerRows(_built: BuiltLinks): Entry[][] {
+  return [[DOWNLOADS, MANUAL, TUTORIAL, WRITE, TEAM]];
 }
 
 /** True when the path is the entry's page or under one of its paths. */

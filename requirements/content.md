@@ -429,7 +429,8 @@ Milestone: M3.6.
 - When the parallel site is built (DESIGN-29); the live isvara.io gets the pages at the switch-over (M7)
 - Then `/how-its-built` shows the method as one infographic whose steps each link to their chapter, and holds no list of the chapters; each chapter is at `/how-its-built/<chapter>`, with the previous and next chapter linked at its end, and the contents beside it lists the chapters in order
 - And a reader finishes any chapter on the site, with no sign-in and no jump to GitHub for its text, images or the templates it names
-- And the footer and the menu link to `/how-its-built`, and the header does not (R-SITE-001)
+- And the footer and the compact phone menu link to `/how-its-built` as "Spec-driven Development", and the header does not (R-SITE-001)
+- And the contents page holds a "Powered by" section that lists the services and libraries Isvara runs on, each as a link (the author, 2026-12-06: "Move 'Powered by' inside it"); no overlay or footer button opens it
 - And the text of each chapter is the workspace's, shown unchanged: no rewrite by a model, no second copy kept by hand
 - And the build fails when the pinned tutorial has a chapter the site lacks, or the site has a chapter the pin lacks
 - And on a phone each chapter reads in one column, and the contents list opens from the chapter's top
@@ -438,7 +439,8 @@ Test scenarios:
 - T-CONTENT-022a (anywhere, automated by a check `qa/check-tutorial.mjs`, to write: the check runs on the real pin in CI, the fixture does not exist): with a fixture of 3 chapters and a site of 2, the check fails and names the missing one; the real pin and site pass; a page whose text differs from its chapter fails.
 - T-CONTENT-022b (anywhere, page test at 1,280 pixels): open `/how-its-built`; the contents beside it lists every chapter in order; follow "next" from the first chapter to the last; every image on each page loads; no link on a chapter page leaves the site except the ones the chapter itself names.
 - T-CONTENT-022c (anywhere, page test at 375 pixels): a chapter is no wider than the screen and its contents list opens.
-- T-CONTENT-022d (anywhere, page test): the footer and the menu hold "How it is built" and the header does not.
+- T-CONTENT-022d (anywhere, page test): the footer and the phone menu hold "Spec-driven Development" and the header does not.
+- T-CONTENT-022f (anywhere, page test, in `qa/test-tutorial-contents.mjs`): `/how-its-built` is titled "Spec-driven Development" and holds a "Powered by" section with one link for each service and library of the stack list.
 - T-CONTENT-022e (anywhere, page test at 1,280 and 375 pixels, to write: the tutorial's contents page is built in the pull request that names this scenario): `/how-its-built` holds the infographic with one link from each step to a chapter that opens, holds no ordered list of the chapters in its main text, and is no wider than the screen at 375 pixels.
 
 ### R-CONTENT-023 One page explains the whole concept
@@ -461,14 +463,14 @@ Milestone: M4.
   - A list item is a line that, after any indentation of spaces or tabs, starts with a dash, an asterisk, a plus sign, a number followed by a full stop or by a closing bracket, or a vertical bar (a table row).
 - And it names the five parts: Agent E2, the VCF vCommunity Adapter, PCM, isvara.io and the workspace
 - And it links to the tutorial (`/how-its-built`), the manual and the PCM demo
-- And the footer and the menu hold "The whole concept", and the header does not (R-SITE-001)
+- And the compact menu holds "The whole concept", and the header and the footer do not (R-SITE-001)
 - And the build fails when the pinned overview lacks one of the five parts, when a part's section is a list or lacks one of the words "sends" and "reads" or the name of another part, or when the site text differs from the pin
 
 Test scenarios:
 - T-CONTENT-023a (anywhere, automated by a check `qa/check-concept.mjs`, `npm run check:concept`, also against the built page): with a pin whose overview lacks the PCM, the check fails and names it; a pin whose section for a part is a list of labelled items fails and names the part; a pin whose section for a part lacks the word "sends", lacks the word "reads", names no other part, or holds fewer than three sentences, fails and names the part and the missing item; a section of three sentences written as a dashed list fails, and the same text in plain lines passes; one plant for each counting rule: a part's text placed under the next part's heading fails; a section of two sentences with an "e.g." and a backticked file name between them fails, and the same section with a third sentence passes; "SENDS" in capitals passes and "sender" fails; a section that names only its own part fails, and one that says "the adapter" passes; a section of three sentences with one item written "1)" fails, and so does one with an indented dash; the real pin passes; a site page whose text differs from the pin fails.
 - T-CONTENT-023b (anywhere, page test `qa/test-concept-page.mjs`, `npm run test:concept`, at 1,280 pixels; the manual's link waits for the manual, M7): open `/concept`; every drawing loads and has its text under it; the five part names appear; each link named above resolves on the site, apart from the PCM demo, which opens its own address.
 - T-CONTENT-023c (anywhere, the same page test at 375 pixels): the page is no wider than the screen.
-- T-CONTENT-023d (anywhere, the same page test): the footer and the menu hold "The whole concept" and the header does not.
+- T-CONTENT-023d (anywhere, the same page test): the compact menu holds "The whole concept" and the header and the footer do not.
 
 ### R-CONTENT-024 Every citation opens the Book where it can
 

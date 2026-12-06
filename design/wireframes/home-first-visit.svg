@@ -7,7 +7,7 @@
 <rect x="20" y="60" width="960" height="600" rx="8" fill="#fafafa" stroke="#333" stroke-width="1.5"/>
 <rect x="20.0" y="60.0" width="960.0" height="42.7" rx="5" fill="#e6e6e6" stroke="#8a8a8a" stroke-width="1.2"/>
 <text x="28.0" y="77.0" font-size="12" font-weight="bold" fill="#222">Header</text>
-<text x="28.0" y="92.0" font-size="10.5" fill="#333">isvara · Read · Ask · Applications · Practice · Tools · How it's built · Download · About us · Search ⌘K · theme</text>
+<text x="28.0" y="92.0" font-size="10.5" fill="#333">isvara · Read · Ask · Applications · Practice · Tools · Download · Search ⌘K · theme</text>
 <rect x="100.0" y="116.0" width="460.0" height="100.0" rx="5" fill="#dcdcdc" stroke="#5c5c5c" stroke-width="1.2"/>
 <text x="108.0" y="133.0" font-size="12" font-weight="bold" fill="#222">Title, one sentence on the Book's approach and Search and Ask (most teams learn of a problem from a user complaint or an alert; the Book moves operations to a service level agreement measured on each virtual machine)</text>
 <text x="108.0" y="148.0" font-size="10.5" fill="#333">Search box: the Book, figures, metrics, misreadings  ·  Ask box: "Ask Agent E2 about your environment"  [Ask]</text>
@@ -46,8 +46,8 @@
 <text x="380.0" y="565.0" font-size="12" font-weight="bold" fill="#222">Download</text>
 <text x="380.0" y="580.0" font-size="10.5" fill="#333">The book and its files</text>
 <rect x="644.0" y="548.0" width="256.0" height="80.0" rx="5" fill="#f3f3f3" stroke="#8a8a8a" stroke-width="1.2"/>
-<text x="652.0" y="565.0" font-size="12" font-weight="bold" fill="#222">How it's built</text>
-<text x="652.0" y="580.0" font-size="10.5" fill="#333">Tutorial on spec-driven development</text>
+<text x="652.0" y="565.0" font-size="12" font-weight="bold" fill="#222">Spec-driven Development</text>
+<text x="652.0" y="580.0" font-size="10.5" fill="#333">Tutorial on building</text>
 <text x="652.0" y="595.0" font-size="10.5" fill="#333">with an AI agent</text>
 <text x="20" y="682" font-size="10.5" fill="#777">Drawn by build/website/scripts/draw-wireframes.mjs; the same parts are listed as text under the image.</text>
 </svg>

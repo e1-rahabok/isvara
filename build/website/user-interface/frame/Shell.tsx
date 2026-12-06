@@ -9,7 +9,6 @@ import { track, usageTool } from '@/site-logic/telemetry/usage';
 import { useShortcutLabel } from '@/site-logic/common/useShortcutLabel';
 import { PATH } from './model';
 import { PCM_DEMO_HREF, PCM_DEMO_LABEL } from '@/site-logic/common/pcmDemo';
-import { STACK } from './stack';
 import { MAIN, MORE, PHONE_DESKTOP, PHONE_SET, footerRows, isOn, type Entry } from './menus';
 import type { BuiltLinks } from '@/site-logic/common/builtPages';
 import { invitationFor } from '@/site-logic/common/invitations.mjs';
@@ -17,7 +16,6 @@ import { DesktopInvitation } from './DesktopInvitation';
 import { SigProvider, useSig } from './store';
 import { MONO, SANS } from './ui';
 import dynamic from 'next/dynamic';
-import { useModalFocus } from './useModalFocus';
 
 // The palette is code of its own, fetched when it is opened or when the browser is idle (R-PERF-001).
 const Palette = dynamic(() => import('./Palette').then((m) => m.Palette), { ssr: false });
@@ -106,7 +104,6 @@ function Shell({ children, built }: { children: React.ReactNode; built: BuiltLin
       {/* Fleet Console fills the screen under the header; a footer below it would let the page scroll. */}
       {page !== 'fleet' && <Footer built={built} />}
       {S.palette && <Palette />}
-      {S.stack && <Stack />}
     </>
   );
 }
@@ -241,10 +238,8 @@ function Header() {
 }
 
 function Footer({ built }: { built: BuiltLinks }) {
-  const { set } = useSig();
   const link: React.CSSProperties = { padding: '0', border: '0', background: 'none', font: 'inherit', color: 'var(--ink3)' };
-  const [first, second] = footerRows(built);
-  const cut = second.findIndex((e) => e.label === 'Downloads');
+  const [row] = footerRows(built);
   const one = (e: Entry) => (
     <Link key={e.label} href={e.href} className="sig-btn h-text-accent" data-write-link={e.label === 'Write to us' ? true : undefined} style={link}>{e.label}</Link>
   );
@@ -256,53 +251,10 @@ function Footer({ built }: { built: BuiltLinks }) {
           Isvara
         </span>
         <nav style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: '12px 18px', whiteSpace: 'nowrap' }}>
-          {first.map(one)}
-          {second.slice(0, cut).map(one)}
-          {PCM_DEMO_HREF && (
-            <a href={PCM_DEMO_HREF} target="_blank" rel="noopener" className="sig-btn h-text-accent" data-pcm-demo style={link}>{PCM_DEMO_LABEL}</a>
-          )}
-          {second.slice(cut).map(one)}
-          <button type="button" onClick={() => set({ stack: true })} className="h-text-accent" style={link}>Powered by</button>
+          {row.map(one)}
         </nav>
         <span className="sig-foot-copy">© 2026 Isvara</span>
       </div>
     </footer>
-  );
-}
-
-function Stack() {
-  const { set } = useSig();
-  const closeRef = useRef<HTMLButtonElement>(null);
-  const boxRef = useRef<HTMLDivElement>(null);
-  useModalFocus(boxRef);
-  useEffect(() => { closeRef.current?.focus(); }, []);
-  const close = () => set({ stack: false });
-  return (
-    <div onClick={close} style={{ position: 'fixed', inset: '0', zIndex: 60, display: 'flex', justifyContent: 'center', alignItems: 'flex-start', padding: 'min(10vh,96px) 16px 16px', background: 'rgba(6,7,9,.66)', backdropFilter: 'blur(4px)', overflowY: 'auto' }}>
-      <div ref={boxRef} role="dialog" aria-modal="true" aria-labelledby="sig-stack-title" onClick={(e) => e.stopPropagation()} style={{ width: 'min(760px,100%)', border: '1px solid rgba(var(--line-rgb),.14)', borderRadius: '18px', background: 'var(--panel2)', boxShadow: '0 40px 100px rgba(var(--shadow-rgb),calc(.6 * var(--shadow-k)))', overflow: 'hidden', animation: 'isv-rise .2s ease both' }}>
-        <div style={{ display: 'flex', alignItems: 'flex-start', gap: '16px', padding: '26px 26px 22px', borderBottom: '1px solid rgba(var(--line-rgb),.08)' }}>
-          <div style={{ flex: '1', minWidth: '0' }}>
-            <div style={{ fontFamily: MONO, fontSize: '12px', letterSpacing: '.08em', textTransform: 'uppercase', color: 'var(--accent)' }}>Powered by</div>
-            <h2 id="sig-stack-title" style={{ margin: '12px 0 0', fontSize: 'clamp(26px,3vw,34px)', fontWeight: 500, letterSpacing: '-.03em', lineHeight: 1.05 }}>The stack behind Isvara.</h2>
-            <p style={{ margin: '10px 0 0', maxWidth: '560px', fontSize: '15.5px', lineHeight: 1.6, color: 'var(--mute)' }}>A thin, modern stack: the platform, the model, live search, and the pipeline that keeps it current.</p>
-          </div>
-          <button ref={closeRef} type="button" onClick={close} aria-label="Close" className="h-line32" style={{ width: '36px', height: '36px', flex: 'none', display: 'grid', placeItems: 'center', border: '1px solid rgba(var(--line-rgb),.14)', borderRadius: '8px', background: 'none', fontSize: '15px', lineHeight: 1 }}>✕</button>
-        </div>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(min(100%,300px),1fr))', gap: '10px', padding: '20px 22px 22px' }}>
-          {STACK.map((s) => (
-            <a key={s.name} href={s.href} target="_blank" rel="noopener noreferrer" className="h-tint-border60" style={{ display: 'flex', alignItems: 'center', gap: '14px', padding: '14px 16px', border: '1px solid rgba(var(--line-rgb),.12)', borderRadius: '12px', background: 'var(--panel)', color: 'var(--ink)' }}>
-              <span style={{ width: '44px', height: '44px', flex: 'none', display: 'grid', placeItems: 'center', overflow: 'hidden', border: '1px solid rgba(var(--line-rgb),.1)', borderRadius: '10px', background: 'var(--bg)', color: 'var(--ink)' }}>
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                {s.img ? <img src={s.img} alt="" width={44} height={44} style={{ display: 'block', objectFit: 'cover' }} /> : s.mark}
-              </span>
-              <span style={{ minWidth: '0' }}>
-                <span style={{ display: 'block', fontSize: '16px', fontWeight: 600, letterSpacing: '-.01em' }}>{s.name}</span>
-                <span style={{ display: 'block', marginTop: '3px', fontSize: '13.5px', lineHeight: 1.45, color: 'var(--mute)' }}>{s.desc}</span>
-              </span>
-            </a>
-          ))}
-        </div>
-      </div>
-    </div>
   );
 }

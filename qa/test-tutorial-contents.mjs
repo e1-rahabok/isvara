@@ -24,6 +24,10 @@ try {
       const r = await page.request.get(base + h)
       expect(r.status() === 200, `022e at ${width}: ${h} opens (${r.status()})`)
     }
+    // T-CONTENT-022f: the title and the Powered by section.
+    expect(await page.textContent('h1') === 'Spec-driven Development', `022f at ${width}: the page is titled Spec-driven Development`)
+    const stackLinks = await page.$$eval('article a[target="_blank"]', (l) => l.map((a) => a.textContent))
+    for (const n of ['Next.js', 'Vercel', 'Redis', 'GitHub']) expect(stackLinks.some((t) => t.includes(n)), `022f at ${width}: Powered by lists ${n}`)
     const lists = await page.$$eval('article ol', (l) => l.length)
     expect(lists === 0, `022e at ${width}: the main text holds no ordered list of chapters (${lists} found)`)
     // The first QA on the page, in the text a reader sees, sits inside its definition (the workspace's tutorial rule on abbreviations).
