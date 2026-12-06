@@ -109,7 +109,7 @@ const PAGES = [
     ],
   },
   {
-    id: 'ask', title: 'Ask', address: '/ask', screen: DESKTOP, h: 900,
+    id: 'ask', title: 'Ask', address: '/ask', screen: DESKTOP, h: 940,
     parts: [
       HEADER,
       { c: 1, w: 9, y: 96, h: 60, t: 'Title', l: ['Ask Agent E2 · Day 2 operations of VCF and vSphere'] },
@@ -120,6 +120,7 @@ const PAGES = [
       { c: 1, w: 10, y: 694, h: 70, kind: 'input', t: 'Question box', l: ['Ask a question…'] },
       { c: 11, w: 2, y: 694, h: 70, kind: 'input', t: 'Send', l: [''] },
       { c: 1, w: 12, y: 780, h: 80, kind: 'input', t: 'Files and the privacy box', l: ['+ Screenshot (up to 5 × 5 MB) · + CSV (up to 3 × 2 MB)', 'I removed IP addresses and host names (Send stays off until ticked)'] },
+      { c: 1, w: 12, y: 876, h: 40, t: 'Link under the page', l: ['How Ask is kept safe (shown once that page is built)'] },
     ],
   },
   {

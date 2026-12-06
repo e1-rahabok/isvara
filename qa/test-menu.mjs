@@ -43,6 +43,11 @@ try {
   const foot = (await texts(wide, 'footer a')).map(([t, h]) => `${t}|${h}`)
   expect(foot.join(' ') === 'Downloads|/download Manual|/manual Spec-driven Development|/how-its-built Write to us|/team#write-to-us Team|/team', `001a: the footer holds the five links, in order, and no more (${foot.join(' ')})`)
   expect((await wide.textContent('footer')).includes('Powered by') === false, '001a: the footer holds no Powered by button')
+  // T-SITE-001c: the links that keep MCP and the safety page reachable.
+  await wide.goto(base + '/tools', { waitUntil: 'networkidle' })
+  expect(await wide.locator('main a[href="/mcp"]').count() === 1, '001c: /tools links to /mcp')
+  await wide.goto(base + '/ask', { waitUntil: 'networkidle' })
+  expect(await wide.locator('a[href="/safety"]').count() === (built('safety') ? 1 : 0), '001c: /ask links to /safety exactly when it is built')
   // The header lights the entry of the page: a tool lights Tools.
   await wide.goto(base + '/tools/capacity-planner', { waitUntil: 'domcontentloaded' })
   expect(await wide.locator('header nav a[aria-current="page"]').textContent() === 'Tools', '001a: a tool lights Tools')

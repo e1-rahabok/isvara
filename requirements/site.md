@@ -13,11 +13,13 @@ Source: SCOPE-9 (return reasons: learning, an expert to ask, tools, knowing what
 - Then it holds Read, Ask, Applications, Practice, Tools and Download, then search, the visits counter (R-SITE-020) and the theme switch
 - And Read opens `/learn`, Applications opens `/applications` (R-SITE-021) and lists PCM and, from the day its hosted copy is live, Your own vCenter (R-VCENTER-013)
 - And the footer holds five links and no more: Downloads, Manual, Spec-driven Development, Write to us and Team (the author, 2026-12-06: "Only keep the following from the bottom"), and the compact menu holds What's New, Write to us, the manual, The whole concept and MCP after the header's entries
+- And the Tools page links to MCP, and the Ask page links to How Ask is kept safe once that page is built, so no page loses its only link when the footer shrinks
 - And no page shows a count of articles or pages (the author, 2026-11-29: counts "can get wrong" and "will only clutter the screen"); the one count the header keeps is the visits counter, which the author asked to keep on 2026-12-01 ([R-SITE-020](#r-site-020-the-header-keeps-a-visits-counter-with-the-countries-behind-it))
 - And every entry is a link, not a button
 
 Test scenarios:
 - T-SITE-001a (anywhere, page test): the header's entries are the ones listed, in order, each an `<a href>`; at 1,000 pixels the menu holds them all; at 375 pixels it holds the phone menu of R-SITE-008.
+- T-SITE-001c (anywhere, page test in `qa/test-menu.mjs`): `/tools` holds a link to `/mcp`; `/ask` holds a link to `/safety` exactly when that page is built.
 - T-SITE-001b (anywhere, page test): the home page, `/learn`, a course page, a page of the Book and the footer hold no count of articles or pages, and the only count in the header is the visits counter.
 
 ### R-SITE-002 The home page opens the three paths
@@ -28,7 +30,7 @@ Source: SCOPE-9 (the home page: the three paths, Ask, search, this week's change
 
 - Given the home page
 - When it opens
-- Then it shows the search box and the Ask box, the three paths to read, the author's answer (from reactive to proactive, from alert-driven to insight-driven) as a line under the title, and the quote of the week (R-SITE-012) in a box of its own, titled by itself, with a link titled "CIO brief: the eleven corrections on one page" to the page for CIOs (R-SITE-014), the quiz of the week (R-PRACTICE-008), the two applications (R-SITE-021), the big picture, Download and How it's built
+- Then it shows the search box and the Ask box, the three paths to read, the author's answer (from reactive to proactive, from alert-driven to insight-driven) as a line under the title, and the quote of the week (R-SITE-012) in a box of its own, titled by itself, with a link titled "CIO brief: the eleven corrections on one page" to the page for CIOs (R-SITE-014), the quiz of the week (R-PRACTICE-008), the two applications (R-SITE-021), the big picture, Download and Spec-driven Development
 - And the whole box of the quote of the week is one link to the quote's page (R-SITE-012), with the "CIO brief" link above it as a second link
 - And the three paths take the most space on the screen, as the main content
 - And the parts come in the order of [requirements/pages/home.md](pages/home.md), set by the author on 2026-12-05: the title with search and Ask beside the big picture, the two applications beside the quote of the week, the quiz of the week beside the Book, then Download and Spec-driven Development; the order of the wireframes in [visitor-experience.md](../design/visitor-experience.md)

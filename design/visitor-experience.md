@@ -318,6 +318,7 @@ The page a CIO reads in three minutes ([design-directions.md](design-directions.
 7. **Question box** (columns 1 to 10 of 12, to use): Ask a question…
 8. **Send** (columns 11 to 12 of 12, to use)
 9. **Files and the privacy box** (columns 1 to 12 of 12, to use): + Screenshot (up to 5 × 5 MB) · + CSV (up to 3 × 2 MB); I removed IP addresses and host names (Send stays off until ticked)
+10. **Link under the page** (columns 1 to 12 of 12): How Ask is kept safe (shown once that page is built)
 
 </details>
 <!-- end wireframe ask -->
