@@ -165,7 +165,7 @@ const fileIds = readExport().records.map((r) => String(field(r, 'id') ?? ''))
 const knowledgeLines = knowledgeRecs.flatMap(knowledgeParts)
 {
   const dir = mkdtempSync(path.join(tmpdir(), 'incidents-'))
-  const ts = createRequire(import.meta.url)('typescript')
+  const ts = createRequire(path.resolve('package.json'))('typescript')
   const src = readFileSync('app/(practice)/2am/incidents.ts', 'utf8')
   writeFileSync(path.join(dir, 'incidents.mjs'), ts.transpileModule(src, { compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022 } }).outputText)
   const { INCIDENTS } = await import(pathToFileURL(path.join(dir, 'incidents.mjs')).href)
