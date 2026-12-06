@@ -21,6 +21,8 @@ Shows a knowledge file as the model reads it, when no section of the Book covers
 
 Agent E2's export at the pinned commit. Search engines are told not to index it.
 
+The words: still in the code of the page. They move to `build/website/wording/knowledge-file.md` in their own pull request (R-WORDING-006).
+
 ## More detail
 
 - [Content requirements](../content.md)

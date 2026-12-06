@@ -21,6 +21,8 @@ Walks the author's talk as a map: any slowness reduces to five checks, at three 
 
 The author's talk, with links to the Book.
 
+The words: still in the code of the page. They move to `build/website/wording/tool-advanced-troubleshooting.md` in their own pull request (R-WORDING-006).
+
 ## More detail
 
 - [Tool requirements](../tools.md)

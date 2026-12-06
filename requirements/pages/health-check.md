@@ -24,6 +24,8 @@ Reads an RVTools export in the browser and grades every cluster against the Book
 
 Each check rests on a catalog row or a section of the Book and is linked. Nothing is uploaded.
 
+The words: still in the code of the page. They move to `build/website/wording/health-check.md` in their own pull request (R-WORDING-006).
+
 ## Notes
 
 It stays as it is in release 1.0.

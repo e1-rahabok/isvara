@@ -21,6 +21,8 @@ Says who builds isvara.io and how to write to the author.
 
 Fixed text. The email address is assembled by the browser on click.
 
+The words: still in the code of the page. They move to `build/website/wording/team.md` in their own pull request (R-WORDING-006).
+
 ## Notes
 
 There is no form.

@@ -22,6 +22,8 @@ Shows which topics and lenses the visitor is strong or weak in, to choose what t
 
 The visitor's answers in their browser, matched to the topic and lens of each question. The page says nothing is stored elsewhere.
 
+The words: still in the code of the page. They move to `build/website/wording/practice-mastery.md` in their own pull request (R-WORDING-006).
+
 ## More detail
 
 - [Practice requirements](../practice.md)

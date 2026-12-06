@@ -20,6 +20,8 @@ Gives one question a day, the same for every visitor.
 
 One question picked per UTC day from Agent E2's set.
 
+The words: still in the code of the page. They move to `build/website/wording/practice-daily.md` in their own pull request (R-WORDING-006).
+
 ## More detail
 
 - [Practice requirements](../practice.md)

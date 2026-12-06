@@ -27,6 +27,8 @@ Answers a question about running a private cloud from Agent E2's knowledge files
 
 Agent E2 answers through isvara.io's guard. Nothing is kept from an attachment after the answer. A question about installing or buying (Day 0 or Day 1) gets a short reply and a link to Broadcom's documentation.
 
+The words: still in the code of the page. They move to `build/website/wording/ask.md` in their own pull request (R-WORDING-006).
+
 ## Notes
 
 When Ask is closed or the visitor's limit is reached, the page says so and when it reopens. The old design, the whole Book in the model's context, is retired.

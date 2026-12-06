@@ -24,6 +24,8 @@ Shows whether a cluster can lose one or more hosts at peak.
 
 Agent E2's failover files; each reading cites the Book.
 
+The words: still in the code of the page. They move to `build/website/wording/tool-failover-capacity.md` in their own pull request (R-WORDING-006).
+
 ## More detail
 
 - [Tool requirements](../tools.md)
