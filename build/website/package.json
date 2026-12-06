@@ -59,7 +59,7 @@
     "check:csp": "node ../../qa/check-csp.mjs",
     "test:csp-report": "node ../../qa/test-csp-report.mjs",
     "test:protection-burst": "node ../../qa/protection-burst.mjs",
-    "test:rvtools": "node ../../qa/test-rvtools.mjs && node ../../qa/test-super-metric.mjs && node ../../qa/test-dropped-tools.mjs && node ../../qa/test-home-doors.mjs && node ../../qa/test-tools.mjs && node ../../qa/test-tool-exports.mjs && node ../../qa/test-dashboard-blueprint.mjs && node ../../qa/test-fleet-hidden.mjs",
+    "test:rvtools": "node ../../qa/test-rvtools.mjs && node ../../qa/test-super-metric.mjs && node ../../qa/test-dropped-tools.mjs && node ../../qa/test-home-doors.mjs && node ../../qa/test-tools.mjs && node ../../qa/test-tco.mjs && node ../../qa/test-tool-exports.mjs && node ../../qa/test-dashboard-blueprint.mjs && node ../../qa/test-fleet-hidden.mjs",
     "test:tools": "node ../../qa/test-tools.mjs",
     "check:tool-numbers": "node scripts/gen-tool-numbers.mjs --check",
     "gen:tool-numbers": "node scripts/gen-tool-numbers.mjs",
@@ -137,7 +137,9 @@
     "test:home": "node ../../qa/test-home.mjs",
     "test:menu": "node ../../qa/test-menu.mjs",
     "test:applications": "node ../../qa/test-applications.mjs",
-    "test:leaders": "node ../../qa/test-leaders.mjs"
+    "test:leaders": "node ../../qa/test-leaders.mjs",
+    "test:tco": "node ../../qa/test-tco.mjs",
+    "test:tco-page": "node ../../qa/test-tco-page.mjs"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.32.2",

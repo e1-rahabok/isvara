@@ -266,3 +266,8 @@ body:has(.sig){background:#0e1014}
 /* The phone's home page (R-SITE-008): the Ask box first, then search; this week, today's question and the invitation. Below 768 pixels only. */
 .home-phone{display:none}
 @media (max-width:767.98px){.home-phone{display:block}.sig .home-intro{display:none}.sig .home-hero{display:flex;flex-direction:column}.sig .home-ask{order:-1}}
+
+/* The TCO calculator (R-TOOL-011): a number that moved flashes once; a number reached from "Takes from" is outlined. */
+@keyframes tco-flash{from{background:color-mix(in oklch,var(--accent) 30%,transparent)}to{background:transparent}}
+.sig .tco-flash{animation:tco-flash 1.6s ease-out 1}
+.sig .tco-hl{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}

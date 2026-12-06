@@ -18,6 +18,7 @@ Move status: in progress
 | Home | `/` | [home.md](home.md) |
 | Header, menu and footer | every page | [frame.md](frame.md) |
 | Common text | several pages | [common.md](common.md) |
+| TCO calculator | `/tools/tco-calculator` | [tool-tco-calculator.md](tool-tco-calculator.md) |
 
 ## Pages not yet moved
 
@@ -54,7 +55,6 @@ The words of these pages are still in the site's code, except for a page that is
 - `team`
 - `tool-advanced-troubleshooting`
 - `tool-capacity-planner`
-- `tool-tco-calculator`
 - `tool-dashboard-blueprint`
 - `tool-failover-capacity`
 - `tool-super-metric`
