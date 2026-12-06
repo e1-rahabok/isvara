@@ -21,7 +21,7 @@ Move status: in progress
 
 ## Pages not yet moved
 
-The words of these pages are still in the site's code. Each moves in its own pull request (R-WORDING-006), and its file joins the table.
+The words of these pages are still in the site's code, except for a page that is specified and not yet built: its draft is in `design/wording-drafts/` until the build moves it here (R-WORDING-006). Each moves in its own pull request (R-WORDING-006), and its file joins the table.
 
 - `2am`
 - `applications`
@@ -54,6 +54,7 @@ The words of these pages are still in the site's code. Each moves in its own pul
 - `team`
 - `tool-advanced-troubleshooting`
 - `tool-capacity-planner`
+- `tool-tco-calculator`
 - `tool-dashboard-blueprint`
 - `tool-failover-capacity`
 - `tool-super-metric`

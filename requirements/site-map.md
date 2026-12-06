@@ -24,6 +24,7 @@ What each page does, in one short file per page, is in [pages/](pages), with its
 | `/ask` | Ask: today AskIO over the books; M5 moves it to Agent E2. For: Reader. | live, M5 | R-ASK-001, R-ASK-002 |
 | `/tools` | The tools index. For: Practitioner. | live, M6 | R-TOOL-001 |
 | `/tools/capacity-planner` | Capacity planner. For: Practitioner. | live, M6 | R-TOOL-002 |
+| `/tools/tco-calculator` | TCO calculator, a flow of six steps. For: Practitioner. | planned, M6 | R-TOOL-011 |
 | `/tools/super-metric` | Super metric builder. For: Practitioner. | live, M6 | R-TOOL-004 |
 | `/tools/dashboard-blueprint` | Dashboard blueprint. For: Practitioner. | live, M6 | R-TOOL-005 |
 | `/tools/failover-capacity` | Failover capacity. For: Practitioner. | live, M6 | R-TOOL-003 |
@@ -90,7 +91,7 @@ What each page does, in one short file per page, is in [pages/](pages), with its
 Each redirects with a 308 to the page that covers it (R-CONTENT-015). The pages of the first group still exist on disk and sit in the first table until the milestone that removes them.
 
 - `/guide…` and `/map` redirect to `/learn` once M4 has built it. `/map` already redirects to `/guide`.
-- `/assess`, `/result`, `/tools/ops-score`, `/tools/sla-builder`, `/tools/cost-calculator`, `/tools/cluster-kpi` and `/tools/maturity` redirect to `/tools` once M6 removes them (R-TOOL-001).
+- `/assess`, `/result`, `/tools/ops-score`, `/tools/sla-builder`, `/tools/cluster-kpi` and `/tools/maturity` redirect to `/tools` once M6 removes them (R-TOOL-001). `/tools/cost-calculator` redirects to `/tools/tco-calculator` (R-TOOL-011).
 - `/estate` redirects to `/health-check`, and `/prototype/…` to the same path without the prefix.
 - `/fleet` answers 404 once M6 hides it (R-TOOL-007).
 - `/homelabs…` answers 404 and has no redirect, because the part is removed (R-REPO-011).
@@ -113,8 +114,8 @@ The same pages as the tables, by how a visitor moves down from the home page.
 │   ├── /practice/quiz  /practice/mastery  /practice/daily  /practice/week
 │   └── /2am
 ├── /tools                          The tools index
-│   ├── /tools/capacity-planner  /tools/failover-capacity  /tools/super-metric
-│   ├── /tools/dashboard-blueprint  /tools/advanced-troubleshooting
+│   ├── /tools/capacity-planner  /tools/tco-calculator  /tools/failover-capacity
+│   ├── /tools/super-metric  /tools/dashboard-blueprint  /tools/advanced-troubleshooting
 │   └── /health-check
 ├── /applications                   The two on-premises applications
 │   └── /applications/your-own-vcenter   added in M9

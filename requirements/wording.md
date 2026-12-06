@@ -147,6 +147,7 @@ Milestone: M4.
 - And each later pull request moves one page, or the pages of one folder of `user-interface/`, in the order of the site's menu, adds the page to the list of R-WORDING-004, and changes no look, no layout and no behaviour
 - And the text of a moved page reads the same after the move: a before and after of the page's visible text is in the pull request, with no difference but the ones the pull request names
 - And the move is done when every page spec has its wording file or its row under Pages with no wording of their own, and the list of moved pages is every page
+- And a page that is specified before it is built has its draft words in `design/wording-drafts/`, one file for each page in the format of R-WORDING-002, and the pull request that builds the page moves the draft, unchanged, to `build/website/wording/` with the code that reads each entry, because the check of R-WORDING-003 fails a file that no code reads; the page's row stays under Pages not yet moved until then
 - And a pull request that changes only files of `build/website/wording/` needs no `Roadmap:` line (R-WS-045), and a pull request that changes a file elsewhere needs one
 - And [CLAUDE-PROJECT.md](../CLAUDE-PROJECT.md) says that wording is changed in `build/website/wording/`, and that a change of the site's words is never made in a code file of a moved page
 
