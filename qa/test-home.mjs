@@ -17,7 +17,7 @@ const { chromium } = req('playwright-core')
 const exe = process.env.CHROME_PATH || process.env.CHROMIUM_PATH
 const browser = await chromium.launch({ ...(exe ? { executablePath: exe } : { channel: 'chrome' }), args: ['--no-sandbox'] })
 // The order of requirements/pages/home.md (the author, 2026-12-05): title, search and Ask beside the big picture; the two applications beside the quote; the quiz beside the Book; then the welcome strip or the box of changes since the last visit, Download and Spec-driven Development.
-const SEL = ['[data-home-picture]', '[data-home-search]', '[data-home-applications]', '[data-home-answer]', '[data-home-quote]', '[data-home-paths]', '[data-home-first]', '[data-home-download]', '[data-home-built]']
+const SEL = ['[data-home-picture]', '[data-home-search]', '[data-home-applications]', '[data-home-answer]', '[data-home-quote]', '[data-home-paths]', '[data-home-first]', '[data-home-built]']
 try {
   // T-SITE-002a, at 1,440 pixels, as a first visit.
   const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } })
@@ -39,8 +39,8 @@ try {
   const ap1 = boxes.find((b) => b.s === '[data-home-applications]'), pi1 = boxes.find((b) => b.s === '[data-home-picture]'), se1 = boxes.find((b) => b.s === '[data-home-search]')
   expect(ap1 && an && an.y >= ap1.y + ap1.height - 1, '002a: the quote row comes under the applications and the Tools row')
   expect(pi1 && se1 && pi1.y + pi1.height <= se1.y + 1 && se1.y + se1.height <= ap1.y, '002a: the big picture sits above the search box, and the search box above the applications')
-  const fv = boxes.find((b) => b.s === '[data-home-first]'), dl = boxes.find((b) => b.s === '[data-home-download]')
-  expect(fv && dl && Math.abs(fv.y - dl.y) < 2 && fv.x < dl.x, '002a: the welcome strip stands beside Download, to its left')
+  const fv = boxes.find((b) => b.s === '[data-home-first]'), dl = boxes.find((b) => b.s === '[data-home-built]')
+  expect(fv && dl && Math.abs(fv.y - dl.y) < 2 && fv.x < dl.x, '002a: the welcome strip stands beside Spec-driven Development, to its left')
   const paths = boxes.find((b) => b.s === '[data-home-paths]')
   const others = boxes.filter((b) => !['[data-home-paths]', '[data-home-search]'].includes(b.s))
   expect(paths && others.every((o) => paths.width >= o.width - 1 && paths.height > o.height), '002a: at 1,440 pixels the three paths are the tallest part and at least as wide as any other')
@@ -109,6 +109,9 @@ try {
     if (row && apb && main) expect(row.y >= apb.y + apb.height - 1 && row.y + row.height <= an.y + 1 && row.width >= 1200, `002g: the Tools row is under the applications, above the quote and the Book, full width (${Math.round(row.width)} px)`)
     expect(await page.locator('[data-home-tool="capacity-planner"] a[href="/tools/capacity-planner"]').count() === 1, '002g: the Capacity planner card opens /tools/capacity-planner')
     expect(await page.locator('[data-home-tools] a[href="/tools"]').count() === 1, '002g: "More tools" opens /tools')
+    const tmore = await page.locator('[data-home-tools-more]').first().boundingBox(), tcap = await page.locator('[data-home-tool="capacity-planner"]').first().boundingBox()
+    expect(!!tmore && !!tcap && Math.abs(tmore.width * 2 - tcap.width) < 4 && Math.abs(tmore.y - tcap.y) < 1, '002g: the "More tools" card is half the width of the Capacity planner card, on the same row')
+    expect((await page.locator('[data-home-tools]').first().innerText()).split('\n')[0].trim() === 'Tools', '002g: the Tools row opens with the heading "Tools" and no small label above it')
     expect(await page.locator('[data-home-tool="tco-calculator"] a[href="/tools/tco-calculator"]').count() === (built('tools/tco-calculator') ? 1 : 0), '002g: the TCO card links exactly when /tools/tco-calculator is built')
   }
   // T-SITE-002c: the whole box of the quote is one link; the CIO brief link above it keeps its own address (own browser context, so the visit record of the tests below stays as it is)
@@ -152,8 +155,8 @@ try {
   await r.goto(base + '/', { waitUntil: 'networkidle' })
   expect(await r.locator('[data-home-return]').count() === 1 && await r.locator('[data-home-first]').count() === 0, '009a: a return sees the box of changes since the last visit and not the welcome strip')
   const rt = async (s) => (await r.locator(s).first().boundingBox())?.y ?? -1
-  expect(await rt('[data-home-picture]') <= await rt('[data-home-paths]') && await rt('[data-home-paths]') <= await rt('[data-home-since]') && await rt('[data-home-since]') <= await rt('[data-home-download]'), '002a: on a return, the box of changes since the last visit comes after the Book and beside Download')
-  expect(Math.abs(await rt('[data-home-since]') - await rt('[data-home-download]')) < 2, '002a: the box of changes since the last visit stands beside Download')
+  expect(await rt('[data-home-picture]') <= await rt('[data-home-paths]') && await rt('[data-home-paths]') <= await rt('[data-home-since]') && await rt('[data-home-since]') <= await rt('[data-home-built]'), '002a: on a return, the box of changes since the last visit comes after the Book and beside Download')
+  expect(Math.abs(await rt('[data-home-since]') - await rt('[data-home-built]')) < 2, '002a: the box of changes since the last visit stands beside Spec-driven Development')
   expect(!/\d{4}-\d{2}-\d{2}/.test(await r.textContent('[data-home-since]')) && /20 November 2026/.test(await r.textContent('[data-home-since]')), '008: the date is in plain words')
   const rra = await r.locator('[data-home-answer]').first().boundingBox(), apx = await r.locator('[data-home-applications]').first().boundingBox(), pix = await r.locator('[data-home-picture]').first().boundingBox()
   expect(rra.y >= apx.y + apx.height - 1, `002a: on a return, the quote row comes under the applications (${Math.round(apx.y)} ${Math.round(rra.y)})`)
@@ -182,7 +185,7 @@ try {
   const yOf = async (sel) => ((await phone.locator(sel).first().isVisible()) ? (await phone.locator(sel).first().boundingBox()).y : -1)
   const order = [await yOf('.home-ask'), await yOf('[data-home-search]'), await yOf('[data-home-week]'), await yOf('[data-home-invitation]')]
   expect(order.every((y, i) => y > 0 && (i === 0 || y > order[i - 1])), `008a: at 375 pixels the Ask box, search, this week and the invitation show in that order (${order.join(' ')})`)
-  for (const gone of ['[data-home-paths]', '[data-home-applications]', '[data-home-picture]', '[data-home-download]', '[data-home-built]', '[data-home-answer]', '[data-home-tools]']) expect(!(await phone.locator(gone).first().isVisible()), `008a: ${gone} does not show at 375 pixels`)
+  for (const gone of ['[data-home-paths]', '[data-home-applications]', '[data-home-picture]', '[data-home-built]', '[data-home-answer]', '[data-home-tools]']) expect(!(await phone.locator(gone).first().isVisible()), `008a: ${gone} does not show at 375 pixels`)
   const hp = await phone.$$eval('[data-home-phone] a', (l) => l.map((a) => a.getAttribute('href')))
   expect(!hp.includes('/practice/daily') && hp.includes('/whats-new'), `008a: the phone parts link to What's New and not to the daily question (${hp.join()})`)
   for (const h of hp) expect((await phone.request.get(base + h)).status() === 200, `008a: ${h} resolves`)
@@ -190,6 +193,26 @@ try {
   const week = await phone.$$eval('[data-home-week] li', (l) => l.length)
   expect(week >= 1 && week <= 3, `008a: this week holds at most three titles (${week})`)
 } finally {
+  // T-SITE-002h: the rows keep their pairs and one gutter at 1,440, 1,024 and 768 pixels.
+  for (const w of [1440, 1024, 768]) {
+    const c3 = await browser.newContext({ viewport: { width: w, height: 900 } })
+    const p3 = await c3.newPage()
+    await p3.goto(base + '/', { waitUntil: 'networkidle' })
+    const bx = async (s) => p3.locator(s).first().boundingBox()
+    const a1 = await bx('[data-app="pcm"]'), a2 = (await p3.locator('[data-app="your-own-vcenter"]').count()) ? await bx('[data-app="your-own-vcenter"]') : null, qa = await bx('[data-home-answer]'), qz = (await p3.locator('[data-home-quiz]').count()) ? await bx('[data-home-quiz]') : null, tc = await bx('[data-home-tool="capacity-planner"]'), tt = await bx('[data-home-tool="tco-calculator"]')
+    if (a1 && a2) expect(Math.abs(a1.y - a2.y) < 1 && Math.abs(a1.height - a2.height) < 2, `002h: at ${w} px the two application cards share a row and a height`)
+    if (qz) expect(Math.abs(qa.y - qz.y) < 1 && Math.abs(qa.height - qz.height) < 2, `002h: at ${w} px the quote and the quiz share a row and a height (${Math.round(qa.y)} ${Math.round(qz.y)})`)
+    const g = [a1 && a2 ? a2.x - (a1.x + a1.width) : null, tc && tt ? tt.x - (tc.x + tc.width) : null, qz ? qz.x - (qa.x + qa.width) : null].filter((v) => v !== null)
+    expect(g.length > 1 && Math.max(...g) - Math.min(...g) < 2, `002h: at ${w} px the gutters between the cards of the rows are one width (${g.map(Math.round).join(' ')})`)
+    await c3.close()
+  }
+  {
+    const c4 = await browser.newContext({ viewport: { width: 1440, height: 900 } })
+    const p4 = await c4.newPage()
+    await p4.goto(base + '/', { waitUntil: 'networkidle' })
+    expect((await p4.locator('[data-home-download]').count()) === 0 && !/The Book and its files/.test(await p4.textContent('body')), '002a: the home page has no Download box')
+    await c4.close()
+  }
   await browser.close()
 }
 if (problems.length) { console.error(problems.map((p) => `FAIL ${p}`).join('\n')); process.exit(1) }

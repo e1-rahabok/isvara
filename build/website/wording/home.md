@@ -158,22 +158,6 @@ Correction
 <!-- Shown: the link at the bottom of the box of changes; {date} is the date of the visitor's last visit -->
 What's New since {date}
 
-## download-label
-<!-- Shown: the small label of the Download box -->
-Download
-
-## download-title
-<!-- Shown: the heading of the Download box -->
-The Book and its files
-
-## download-text
-<!-- Shown: the text of the Download box -->
-The five Word books as PDF files, the calculator workbooks, editable diagrams and sample VCF Operations reports.
-
-## download-link
-<!-- Shown: the link of the Download box -->
-Go to downloads
-
 ## built-label
 <!-- Shown: the small label of the Spec-driven Development box -->
 Spec-driven Development
@@ -211,12 +195,12 @@ On a desktop
 Tools, Practice and the health check are built for a desktop screen. Send this page to your desktop.
 
 ## tools-label
-<!-- Shown: the small label of the Tools row, on a desktop -->
+<!-- Shown: the name of the Tools row for a screen reader; not seen on the page -->
 Tools
 
 ## tools-title
 <!-- Shown: the heading of the Tools row, on a desktop -->
-Two tools to start with
+Tools
 
 ## tools-capacity-name
 <!-- Shown: the name on the first card of the Tools row -->
@@ -247,5 +231,9 @@ Follow the flow
 Coming soon
 
 ## tools-more
-<!-- Shown: the link at the end of the Tools row, to the page of all tools -->
+<!-- Shown: the title of the third, half-width card of the Tools row, a link to the page of all tools -->
 More tools
+
+## tools-more-text
+<!-- Shown: the line on that card -->
+There are more tools. See all of them on one page.

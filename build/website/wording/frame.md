@@ -26,7 +26,7 @@ Tools
 
 ## download
 <!-- Shown: the last entry of the header and of that menu -->
-Download
+Downloads
 
 ## whats-new
 <!-- Shown: the menu from 768 to 1,300 pixels -->

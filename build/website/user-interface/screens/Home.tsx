@@ -105,16 +105,15 @@ export function Home({ starts, parts, entries, applications, quote, built }: Hom
 
       <section className="desktop-only" style={section} aria-label={wording('home', 'apps-label')}>
         <div className="home-grid">
-          <div className="hg-12" data-home-applications>
+          <div className="hg-12" data-home-applications style={{ ['--cards-gap' as string]: 'clamp(18px,2.4vw,36px)' }}>
             <ApplicationCards {...applications} />
           </div>
         </div>
       </section>
       {/* The Tools row (R-SITE-002): second, under the two applications, full width, two cards and a link to the tools page. Part of the desktop set; the phone shows none. */}
       <section className="desktop-only" style={{ ...section, paddingBottom: '0' }} aria-label={wording('home', 'tools-label')} data-home-tools>
-        <div style={label}>{wording('home', 'tools-label')}</div>
         <h2 style={h2}>{wording('home', 'tools-title')}</h2>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2,minmax(0,1fr))', gap: 'clamp(18px,2.4vw,36px)', marginTop: '16px' }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0,2fr) minmax(0,2fr) minmax(0,1fr)', gap: 'clamp(18px,2.4vw,36px)', marginTop: '16px' }}>
           <div data-home-tool="capacity-planner" style={box}>
             <h3 style={{ margin: '0', fontSize: '20px', fontWeight: '500', letterSpacing: '-.02em' }}>{wording('home', 'tools-capacity-name')}</h3>
             <p style={body}>{wording('home', 'tools-capacity-text')}</p>
@@ -127,8 +126,12 @@ export function Home({ starts, parts, entries, applications, quote, built }: Hom
               ? <Link href="/tools/tco-calculator" className="h-text-accent" style={{ display: 'inline-block', marginTop: '14px', fontSize: '15px', fontWeight: '500', color: 'var(--accent)' }}>{wording('home', 'tools-tco-link')}</Link>
               : <span style={{ display: 'inline-block', marginTop: '14px', fontSize: '15px', color: 'var(--mute)' }}>{wording('home', 'tools-tco-soon')}</span>}
           </div>
+          <Link href="/tools" data-home-tools-more className="h-text-accent" style={{ ...box, display: 'block', textDecoration: 'none', color: 'var(--ink)' }}>
+            <h3 style={{ margin: '0', fontSize: '20px', fontWeight: '500', letterSpacing: '-.02em' }}>{wording('home', 'tools-more')}</h3>
+            <p style={body}>{wording('home', 'tools-more-text')}</p>
+            <span style={{ display: 'inline-block', marginTop: '14px', fontSize: '15px', fontWeight: '500', color: 'var(--accent)' }} aria-hidden="true">→</span>
+          </Link>
         </div>
-        <Link href="/tools" className="h-text-accent" style={{ display: 'inline-block', marginTop: '20px', fontSize: '15px', fontWeight: '500', color: 'var(--accent)' }}>{wording('home', 'tools-more')}</Link>
       </section>
       <section className="desktop-only" style={{ ...section, paddingBottom: 'clamp(32px,4vw,56px)' }} aria-label={wording('home', 'main-section-label')}>
         <div className="home-grid">
@@ -214,13 +217,7 @@ export function Home({ starts, parts, entries, applications, quote, built }: Hom
               <Link href={`/whats-new#${visit.recent[visit.recent.length - 1].week}`} className="h-text-accent" style={{ display: 'inline-block', marginTop: '8px', fontSize: '15px', fontWeight: '500', color: 'var(--accent)' }}>{wording('home', 'whats-new-since', { date: plainDate(visit.since) })}</Link>
             </div>
           )}
-                    <div className="hg-dl" data-home-download style={box}>
-            <div style={label}>{wording('home', 'download-label')}</div>
-            <h2 style={h2}>{wording('home', 'download-title')}</h2>
-            <p style={body}>{wording('home', 'download-text')}</p>
-            <Link href="/download" className="h-text-accent" style={{ display: 'inline-block', marginTop: '14px', fontSize: '15px', fontWeight: '500', color: 'var(--accent)' }}>{wording('home', 'download-link')}</Link>
-          </div>
-                    <div className="hg-4" data-home-built style={box}>
+                    <div data-home-built className="hg-built" style={box}>
             <div style={label}>{wording('home', 'built-label')}</div>
             <h2 style={h2}>{wording('home', 'built-title')}</h2>
             <p style={body}>{wording('home', 'built-text')}</p>

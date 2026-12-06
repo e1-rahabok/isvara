@@ -81,7 +81,7 @@ export function Palette() {
   // the full text of the guide (useFullText, below these quick matches).
   const items = useMemo<Item[]>(() => {
     const close = (fn: () => void) => () => { set({ palette: false }); fn(); };
-    const pages: [keyof typeof PATH, string][] = [['home', 'Home'], ['healthCheck', 'Health check'], ['map', 'Guide map'], ['ask', 'Ask'], ['guide', 'The Guide'], ['tools', 'Tools'], ['2am', '2am Game'], ['mcp', 'MCP server'], ['team', 'Team'], ['download', 'Download']];
+    const pages: [keyof typeof PATH, string][] = [['home', 'Home'], ['healthCheck', 'Health check'], ['map', 'Guide map'], ['ask', 'Ask'], ['guide', 'The Guide'], ['tools', 'Tools'], ['2am', '2am Game'], ['mcp', 'MCP server'], ['team', 'Team'], ['download', 'Downloads']];
     const all: Item[] = [
       ...pages.map(([p, label]) => ({ kind: 'Page', label, run: close(() => go(p, p === 'ask')) })),
       ...PARTS.map((p) => ({ kind: 'Guide', label: p.id === 'exec-summary' ? p.title : `${p.title} · ${p.altitude}`, run: close(() => follow(`book:${p.id}`)) })),

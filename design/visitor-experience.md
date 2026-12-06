@@ -188,20 +188,21 @@ The home page is one address for everyone. A first visit and a return differ onl
 
 <details><summary>The parts, top to bottom</summary>
 
-1. **Header** (full width): isvara · Read · Ask · Applications · Practice · Tools · Download · Search ⌘K · theme
+1. **Header** (full width): isvara · Read · Ask · Applications · Practice · Tools · Downloads · Search ⌘K · theme
 2. **Title on one line** (columns 1 to 12 of 12): Private Cloud Management
 3. **Main text (the text is in requirements/pages/home.md)** (columns 1 to 7 of 12): Best practices for running a VMware-based private cloud for enterprises. This site offers tools, applications and an AI agent …
 4. **The Big Picture (second column, at the height of the main text)** (columns 8 to 12 of 12): One drawing: The Book · The Workshop · The AI Brain · The Site · The Data · The Demo; One link to the whole concept
 5. **Search and Ask, each across the full width** (columns 1 to 12 of 12, to use): Search box: the Book, figures, metrics, misreadings; Ask box: "Ask Agent E2 about your environment"  [Ask]
 6. **Application card: Private Cloud Manager (half the width)** (columns 1 to 6 of 12): The KPIs of a lab, explained by Agent E2; Runs in your private cloud · Try the hosted copy · How to get it
 7. **Application card: Your own vCenter (half the width, once its hosted copy is live)** (columns 7 to 12 of 12): A rebuilt vCenter, sample data; Runs in your private cloud · Try the hosted copy · How to get it
-8. **Tools (full width, desktop only)** (columns 1 to 12 of 12): Capacity planner · TCO calculator: a name and one line each; More tools →  opens /tools
-9. **Quote of the week (half the width, as high as the quiz)** (columns 1 to 6 of 12, to use): One of the author's lines, the mistake it corrects shown in red above it; Click: the detail; CIO brief: the eleven corrections on one page →
-10. **Quiz of the week (half the width, as high as the quote)** (columns 7 to 12 of 12, to use): Five questions for the week; A score to share
-11. **The Book** (columns 1 to 12 of 12): In order: Executive Summary · Part 1 · Part 2 · Part 3 · Part 4; The SP5 framework, in order; From an object: Guest OS · VM · ESXi · Cluster · Datastore; From a technology: CPU · Memory · Storage · Network; From an operation: Performance · Capacity · Availability · Configuration
-12. **What isvara.io is (first visit only)** (columns 1 to 4 of 12, only in that case): One line on what isvara.io is, then:; Search · Ask · Read
-13. **Download** (columns 5 to 8 of 12): The book and its files
-14. **Spec-driven Development** (columns 9 to 12 of 12): Tutorial on building; with an AI agent
+8. **Tools: Capacity planner card (desktop only)** (columns 1 to 5 of 12): Heading "Tools" above the row, no small label; A name and one line
+9. **Tools: TCO calculator card (desktop only)** (columns 6 to 10 of 12): A name and one line
+10. **Tools: "More tools" card, half the width (desktop only)** (columns 11 to 12 of 12): Says there are more tools; One link to /tools
+11. **Quote of the week (half the width, as high as the quiz)** (columns 1 to 6 of 12, to use): One of the author's lines, the mistake it corrects shown in red above it; Click: the detail; CIO brief: the eleven corrections on one page →
+12. **Quiz of the week (half the width, as high as the quote)** (columns 7 to 12 of 12, to use): Five questions for the week; A score to share
+13. **The Book** (columns 1 to 12 of 12): In order: Executive Summary · Part 1 · Part 2 · Part 3 · Part 4; The SP5 framework, in order; From an object: Guest OS · VM · ESXi · Cluster · Datastore; From a technology: CPU · Memory · Storage · Network; From an operation: Performance · Capacity · Availability · Configuration
+14. **What isvara.io is (first visit only)** (columns 1 to 4 of 12, only in that case): One line on what isvara.io is, then:; Search · Ask · Read
+15. **Spec-driven Development (the rest of the row, beside the welcome box or the changes box)** (columns 5 to 12 of 12): Tutorial on building; with an AI agent
 
 </details>
 <!-- end wireframe home-first-visit -->
@@ -211,21 +212,22 @@ The home page is one address for everyone. A first visit and a return differ onl
 
 <details><summary>The parts, top to bottom</summary>
 
-1. **Header** (full width): isvara · Read · Ask · Applications · Practice · Tools · Download · Search ⌘K · theme
+1. **Header** (full width): isvara · Read · Ask · Applications · Practice · Tools · Downloads · Search ⌘K · theme
 2. **Title on one line** (columns 1 to 12 of 12): Private Cloud Management
 3. **Main text** (columns 1 to 7 of 12): Best practices for running a VMware-based private cloud for enterprises. …
 4. **The Big Picture (second column, at the height of the main text)** (columns 8 to 12 of 12): One drawing of six names, one link to the whole concept
 5. **Search and Ask, each across the full width** (columns 1 to 12 of 12, to use): Search box  ·  Ask box, with "Continue your last thread" when one is kept
 6. **Application card: Private Cloud Manager (half the width)** (columns 1 to 6 of 12): Runs in your private cloud · Try the hosted copy · How to get it
 7. **Application card: Your own vCenter (half the width, once its hosted copy is live)** (columns 7 to 12 of 12): Runs in your private cloud · Try the hosted copy · How to get it
-8. **Tools (full width, desktop only)** (columns 1 to 12 of 12): Capacity planner · TCO calculator: a name and one line each; More tools →  opens /tools
-9. **Quote of the week (half the width, as high as the quiz)** (columns 1 to 6 of 12, to use): One of the author's lines, the mistake it corrects shown in red above it; Click: the detail; CIO brief: the eleven corrections on one page →
-10. **Quiz of the week (half the width, as high as the quote)** (columns 7 to 12 of 12, to use): Five questions for the week; Your last score
-11. **Continue reading (return visit only)** (columns 1 to 12 of 12, only in that case): The last page of the Book read, at its section
-12. **The Book** (columns 1 to 12 of 12): In order · The SP5 framework · From an object · a technology · an operation
-13. **Since your last visit (return visit only)** (columns 1 to 4 of 12, only in that case): The three newest changes, a correction marked; Opens What's New →
-14. **Download** (columns 5 to 8 of 12): The book and its files
-15. **Spec-driven Development** (columns 9 to 12 of 12): The tutorial
+8. **Tools: Capacity planner card (desktop only)** (columns 1 to 5 of 12): Heading "Tools" above the row, no small label; A name and one line
+9. **Tools: TCO calculator card (desktop only)** (columns 6 to 10 of 12): A name and one line
+10. **Tools: "More tools" card, half the width (desktop only)** (columns 11 to 12 of 12): Says there are more tools; One link to /tools
+11. **Quote of the week (half the width, as high as the quiz)** (columns 1 to 6 of 12, to use): One of the author's lines, the mistake it corrects shown in red above it; Click: the detail; CIO brief: the eleven corrections on one page →
+12. **Quiz of the week (half the width, as high as the quote)** (columns 7 to 12 of 12, to use): Five questions for the week; Your last score
+13. **Continue reading (return visit only)** (columns 1 to 12 of 12, only in that case): The last page of the Book read, at its section
+14. **The Book** (columns 1 to 12 of 12): In order · The SP5 framework · From an object · a technology · an operation
+15. **Since your last visit (return visit only)** (columns 1 to 4 of 12, only in that case): The three newest changes, a correction marked; Opens What's New →
+16. **Spec-driven Development (the rest of the row, beside the welcome box or the changes box)** (columns 5 to 12 of 12): The tutorial
 
 </details>
 <!-- end wireframe home-return -->
@@ -237,7 +239,7 @@ The home page is one address for everyone. A first visit and a return differ onl
 
 <details><summary>The parts, top to bottom</summary>
 
-1. **Header** (full width): isvara · Read · Ask · Applications · Practice · Tools · Download · Search ⌘K · theme
+1. **Header** (full width): isvara · Read · Ask · Applications · Practice · Tools · Downloads · Search ⌘K · theme
 2. **Title and trail** (columns 1 to 12 of 12): The Book · in its order, the SP5 framework, or from three starts that branch into each other
 3. **The SP5 framework, in order** (columns 1 to 3 of 12): Executive Summary; Strategy, SLA, SP5 framework; Value management; Proactive operations, roles; SDDC vs IaaS, Epilogue
 4. **Start from an object** (columns 4 to 6 of 12): Guest OS; VM; ESXi; Cluster; Datastore
@@ -256,7 +258,7 @@ The home page is one address for everyone. A first visit and a return differ onl
 
 <details><summary>The parts, top to bottom</summary>
 
-1. **Header** (full width): isvara · Read · Ask · Applications · Practice · Tools · Download · Search ⌘K · theme
+1. **Header** (full width): isvara · Read · Ask · Applications · Practice · Tools · Downloads · Search ⌘K · theme
 2. **Trail and title** (columns 1 to 9 of 12): The Book / Technology / CPU: a course in six lessons
 3. **Ask about CPU** (columns 10 to 12 of 12, to use): Opens Ask about the topic
 4. **Branch to** (columns 1 to 12 of 12, to use): An object: Guest OS · VM · ESXi · Cluster · Datastore   An operation: Performance · Capacity …
@@ -279,7 +281,7 @@ The page a CIO reads in three minutes ([design-directions.md](design-directions.
 
 <details><summary>The parts, top to bottom</summary>
 
-1. **Header** (full width): isvara · Read · Ask · Applications · Practice · Tools · Download · Search ⌘K · theme
+1. **Header** (full width): isvara · Read · Ask · Applications · Practice · Tools · Downloads · Search ⌘K · theme
 2. **The answer** (columns 1 to 12 of 12): From reactive to proactive, from alert-driven to insight-driven; The author's SP5 corrections, on one page
 3. **The corrections, one row each** (columns 1 to 8 of 12): The mistake, struck through (a method shows none); The author's line, word for word; Read it in the Book →; … eleven rows, the SLA first
 4. **To take away** (columns 9 to 12 of 12, to use): Print this page; Send to my team: copy the link; Write to us
@@ -296,13 +298,13 @@ The page a CIO reads in three minutes ([design-directions.md](design-directions.
 
 <details><summary>The parts, top to bottom</summary>
 
-1. **Header** (full width): isvara · Read · Ask · Applications · Practice · Tools · Download · Search ⌘K · theme
+1. **Header** (full width): isvara · Read · Ask · Applications · Practice · Tools · Downloads · Search ⌘K · theme
 2. **Trail and chips** (columns 1 to 12 of 12): The Book / Part 3 Counters / CPU   in these courses: CPU · Performance · VM
 3. **Title** (columns 1 to 8 of 12): CPU · 25 min read; Last changed 21 Nov 2026 · Corrected on 14 Nov 2026
 4. **Right column** (columns 9 to 12 of 12): On this page (scroll-spy); From a course: this lesson, Next lesson; Technical note: the NUMA guide →; Previous: The World of Metrics; Next: Memory
 5. **The page** (columns 1 to 8 of 12): The Book's text, with a link wherever it names another page; Its tables and figures, as in Word; a figure opens full size; Where it names another chapter, a link
 6. **Actions** (columns 9 to 12 of 12, to use): Ask about this; Download the book; Report a mistake
-7. **Footer of the page** (columns 1 to 12 of 12): With thanks to: the senders of accepted corrections; Part 3 Counters, from the Word book · Download
+7. **Footer of the page** (columns 1 to 12 of 12): With thanks to: the senders of accepted corrections; Part 3 Counters, from the Word book · Downloads
 
 </details>
 <!-- end wireframe article -->
@@ -316,7 +318,7 @@ The page a CIO reads in three minutes ([design-directions.md](design-directions.
 
 <details><summary>The parts, top to bottom</summary>
 
-1. **Header** (full width): isvara · Read · Ask · Applications · Practice · Tools · Download · Search ⌘K · theme
+1. **Header** (full width): isvara · Read · Ask · Applications · Practice · Tools · Downloads · Search ⌘K · theme
 2. **Title** (columns 1 to 9 of 12): Ask Agent E2 · Day 2 operations of VCF and vSphere
 3. **New thread** (columns 10 to 12 of 12, to use)
 4. **About: CPU Ready (opened from a page of the Book)** (columns 1 to 12 of 12, only in that case)
@@ -340,7 +342,7 @@ The page a CIO reads in three minutes ([design-directions.md](design-directions.
 
 <details><summary>The parts, top to bottom</summary>
 
-1. **Header** (full width): isvara · Read · Ask · Applications · Practice · Tools · Download · Search ⌘K · theme
+1. **Header** (full width): isvara · Read · Ask · Applications · Practice · Tools · Downloads · Search ⌘K · theme
 2. **Title** (columns 1 to 12 of 12): Practice · quizzes and a game on private cloud operations
 3. **Quiz** (columns 1 to 6 of 12, to use): A path or a crossing; 10 questions; Start a round
 4. **Mastery map** (columns 7 to 12 of 12, to use): Paths × lenses, filled as you prove each part; Open
@@ -362,7 +364,7 @@ The page a CIO reads in three minutes ([design-directions.md](design-directions.
 
 <details><summary>The parts, top to bottom</summary>
 
-1. **Header** (full width): isvara · Read · Ask · Applications · Practice · Tools · Download · Search ⌘K · theme
+1. **Header** (full width): isvara · Read · Ask · Applications · Practice · Tools · Downloads · Search ⌘K · theme
 2. **Trail and title** (columns 1 to 12 of 12): Tools / Capacity planner
 3. **Inputs** (columns 1 to 5 of 12, to use): Hosts, cores, memory; Class of service; The values are kept in the address
 4. **Result** (columns 6 to 12 of 12): VMs per cluster, headroom, the verdict
@@ -378,7 +380,7 @@ The Advanced troubleshooting page (R-TOOL-010):
 
 <details><summary>The parts, top to bottom</summary>
 
-1. **Header** (full width): isvara · Read · Ask · Applications · Practice · Tools · Download · Search ⌘K · theme
+1. **Header** (full width): isvara · Read · Ask · Applications · Practice · Tools · Downloads · Search ⌘K · theme
 2. **Trail and title** (columns 1 to 12 of 12): Tools / Advanced Troubleshooting; Click a box to read more
 3. **The premise box** (columns 1 to 12 of 12, to use): Click to open the detail in place
 4. **Region 01, the incident: one box** (columns 1 to 4 of 12, to use): Click to open
@@ -397,7 +399,7 @@ The Advanced troubleshooting page (R-TOOL-010):
 
 <details><summary>The parts, top to bottom</summary>
 
-1. **Header** (full width): isvara · Read · Ask · Applications · Practice · Tools · Download · Search ⌘K · theme
+1. **Header** (full width): isvara · Read · Ask · Applications · Practice · Tools · Downloads · Search ⌘K · theme
 2. **Trail and title** (columns 1 to 12 of 12): Tools / TCO calculator
 3. **The map** (columns 1 to 12 of 12): Your VMs → VMs per host → Cost of one host → Cost of one VM → Your private cloud → Public cloud and saving; Each box shows its headline number and scrolls to its step
 4. **Step 1, Your VMs** (columns 1 to 12 of 12, to use): Takes from: nothing; Number of VMs · split across Gold, Silver, Bronze · the standard VM · drop an RVTools export; Gives: VMs in each class, the standard VM
@@ -416,7 +418,7 @@ The Spec-driven Development contents page (R-CONTENT-022, R-CONTENT-030):
 
 <details><summary>The parts, top to bottom</summary>
 
-1. **Header** (full width): isvara · Read · Ask · Applications · Practice · Tools · Download · Search ⌘K · theme
+1. **Header** (full width): isvara · Read · Ask · Applications · Practice · Tools · Downloads · Search ⌘K · theme
 2. **Title and introduction** (columns 1 to 12 of 12): Spec-driven Development; A tutorial on spec-driven development with an AI agent · Start here
 3. **The method: first the specification, then the loop for each piece of work** (columns 1 to 12 of 12, to use): Step cards; each links to its chapter; Also: links and Templates
 4. **How Isvara works: heading and one sentence** (columns 1 to 12 of 12): Replaces Powered by. Open a box to read more

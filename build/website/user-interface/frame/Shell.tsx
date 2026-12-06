@@ -256,7 +256,7 @@ function Footer({ built }: { built: BuiltLinks }) {
           <Mark size={20} />
           {wording('frame', 'site-name')}
         </span>
-        <nav style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: '12px 18px', whiteSpace: 'nowrap' }}>
+        <nav className="sig-foot-links" style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: '12px 0', whiteSpace: 'nowrap' }}>
           {row.map(one)}
         </nav>
         <span className="sig-foot-copy">{wording('frame', 'copyright')}</span>
