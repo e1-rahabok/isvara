@@ -91,7 +91,7 @@ Software teams have names for checks that you already run in another form.
 
 - **Continuous integration (CI)** is a hosted service that runs the checks on every proposed change and shows green or red beside it. It is a pre-change health check that nobody has to remember to start.
 - **A linter** reads code without running it and flags patterns that usually mean a mistake, or break the house style. It is a compliance scan of a configuration against a standard.
-- **A type check** confirms that every value passed between two parts has the kind the receiver expects, such as a number of gigabytes and not a word. It is the wizard that rejects text in a numeric field before the clone starts.
+- **A type check** confirms that every value passed between two parts has the kind the receiver expects, such as a number of gigabytes, where a word is refused. It is the wizard that rejects text in a numeric field before the clone starts.
 - **A build** turns the source into the thing that runs, much as you export a clean template from a source VM. A build that fails produces nothing to deploy.
 - **A build gate** is a rule that blocks the merge until the required checks and the build pass. It is the change record that cannot proceed while the pre-check is red.
 - **A dependency audit** (the command `npm audit` does this for JavaScript) lists the libraries the code uses that have a known security flaw. It is the comparison of your host builds against the vendor's security advisories.

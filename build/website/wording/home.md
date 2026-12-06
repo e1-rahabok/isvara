@@ -192,7 +192,7 @@ A tutorial on building with an AI agent
 
 ## built-text
 <!-- Shown: the text of that box -->
-How Isvara, Agent E2 and PCM were built with an AI agent. Each chapter is one page, and the templates are included.
+How Isvara, Agent E2 and Private Cloud Manager were built with an AI agent. Each chapter is one page, and the templates are included.
 
 ## built-link
 <!-- Shown: the link of that box -->
@@ -256,7 +256,7 @@ TCO calculator
 
 ## tools-tco-text
 <!-- Shown: the line on the second card of the Tools row -->
-What a VM costs in each class of service, and how it compares with the public cloud, step by step.
+TCO means total cost of ownership. What a VM costs in each class of service, and how it compares with the public cloud, step by step.
 
 ## tools-tco-link
 <!-- Shown: the link on the second card of the Tools row, once its page is built -->

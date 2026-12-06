@@ -16,7 +16,7 @@ export default function CapacityDetail() {
   return (
     <Panel style={{ padding: '32px 36px', display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 26 }}>
       <Shape title="High Consumption">
-        Utilization, reservation, allocation — across CPU, memory, disk, network. Disk means IOPS and
+        Utilization, reservation, allocation — across CPU, memory, disk, network. Disk means input and output operations per second (IOPS) and
         throughput; network means packets/sec and throughput, each direction.
       </Shape>
       <Shape title="Imbalance">

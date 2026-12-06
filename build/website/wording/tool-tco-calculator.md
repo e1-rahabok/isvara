@@ -432,7 +432,7 @@ Print report
 
 ## not-official
 <!-- Shown: the line under the saving that says the result is no official assessment -->
-This is the author's guide and not an official assessment by Broadcom or VMware.
+Isvara's reading of the guide. It is no official Broadcom or VMware assessment.
 
 ## formula-count-gold
 <!-- Shown: the arithmetic of the number of Gold VMs -->

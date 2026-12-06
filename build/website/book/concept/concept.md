@@ -1,16 +1,8 @@
 # The whole concept
 
-The product has five parts: Agent E2, the VCF vCommunity Adapter, Private Cloud Manager (PCM), isvara.io and the Private Cloud Workspace. They sit beside the Book and the workshop, which people write. Agent E2 holds the knowledge of how to run a VMware private cloud, and the other parts read it.
-
-## The idea
-
-- The knowledge of how to run a VMware private cloud lives in one place, Agent E2, and every other part reads it.
-- A person learns it on isvara.io, sees it applied to a private cloud in Private Cloud Manager (PCM), and gets the same numbers from the VCF vCommunity Adapter inside VCF Operations.
-- The Private Cloud Workspace holds the plan and the checks that keep the parts in agreement.
-
-## The parts and how they fit
-
-The workshop, Operationalize Your World, is built on the SP5 Framework, the IT business strategy supported by five components: Policy, Pillars, Process, People, Platform.
+At the heart is The Book. It's a 4-part book, supported by spreadsheets and diagrams. The knowledge in the book is implemented as a VCF Operations management pack, giving the metrics and properties needed by the UI and AI. A neuro-symbolic expert system codifies the knowledge. A demo application showcases how the knowledge and AI work together to improve performance management and capacity management. 
+A website is created to show and explain the above.
+A workshop is created to deliver the above. It teaches the SP5 Framework, the IT business strategy supported by five components: Policy, Pillars, Process, People, Platform. 
 
 ![The six parts and what flows between them: the Book to the workshop, isvara.io and Agent E2; the workshop to isvara.io; Agent E2 to isvara.io, PCM and the adapter; the adapter to PCM](../images/parts.svg)
 
@@ -45,11 +37,11 @@ The drawing shows six parts: the Book and the workshop, which people write and t
 
 ### Agent E2
 
-Agent E2 answers questions about operating a VMware private cloud, the way an expert would. It holds the definition of every measure: its name, its parts, its limits and its bands.
+Agent E2 answers questions about operating a VMware private cloud, the way an expert would. It holds the definition of every metrics: its name, its definition, its limits and its relationship to other metrics.
 
 It sends answers and explanations to PCM and to isvara.io. It sends the measure definitions as a file, which a check compares with the adapter. It sends the knowledge behind isvara.io's pages to isvara.io as an export.
 
-It reads its knowledge base, which comes from the Book. For the wording of an answer it reads a cloud language model through the Vercel AI Gateway.
+It reads its knowledge base, which comes from The Book. For the wording of an answer it reads a cloud language model through the Vercel AI Gateway.
 
 ### The VCF vCommunity Adapter
 
@@ -65,7 +57,9 @@ PCM is a web app for operations roles, from the CIO to the platform engineer. It
 
 It sends questions, and the facts on the screen, to Agent E2.
 
-It reads synthetic data of a bank called ACME for the demo's roles. For one role, the platform engineer on the lab, it reads live values from VCF Operations.
+It reads synthetic data of a made-up global bank called Acme Corp for the demo's roles. For one role, the platform engineer on the lab, it reads live values from VCF Operations.
+
+It is complimented by a second demo, which customizes VMware vCenter UI.
 
 ### isvara.io
 
@@ -77,11 +71,14 @@ It reads the Book's text, converted from the Word files, and Agent E2's export o
 
 ### The Private Cloud Workspace
 
-The workspace holds the specification of the whole product, the roadmap, and the checks that compare the parts where they meet.
+The repository  holds the specification of the whole product, the roadmap, and the checks that compare the parts where they meet.
 
 It sends nothing at run time. A check fails a change that breaks the agreement between two parts.
 
 It reads the specification and the code of Agent E2, the adapter, PCM and isvara.io, to compare each with what the specification says.
+
+### The Workshop
+The workshop, named Operationalize Your World, explains the whole concept above in a small focused group among VMware practitioners. It is a 1-day session with ample time of group sharing and discussion. 
 
 ## The places the parts run
 
@@ -93,7 +90,7 @@ It reads the specification and the code of Agent E2, the adapter, PCM and isvara
 Colour key: grey = PCM; blue = Agent E2; green = VCF vCommunity Adapter; purple = isvara.io; orange = Model.
 
 Boxes, nested as drawn:
-- **PCM** (PCM): Web app for operations roles; synthetic ACME or live data; the lab VM
+- **PCM** (PCM): Web app for operations roles; synthetic Acme Corp data or live data; the lab VM
 - **Agent E2 for PCM** (Agent E2): Knowledge service over HTTP; owns all domain knowledge; same lab VM, port 8090
 - **isvara.io** (isvara.io): Public learning site; on Vercel; no live system
 - **Agent E2 for isvara.io** (Agent E2): Where it runs: measured and chosen with the public demo

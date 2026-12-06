@@ -17,8 +17,8 @@ const { cadence, pillars: P } = facts;
 export const DIAGRAMS = [
   {
     id: 'sp5',
-    title: 'The SP5 framework',
-    description: 'Strategy, policy, people and process on one timeline, the five pillars, inventory and configuration under them, and the platform.',
+    title: 'The IT business strategy',
+    description: 'The SP5 Framework, the IT business strategy supported by five components: Policy, Pillars, Process, People, Platform. The drawing puts strategy, policy, people and process on one timeline, the five pillars, inventory and configuration under them, and the platform. The figure of the five pillars is the Book’s, for the software-defined data center (SDDC).',
     cols: 6,
     nodes: [
       { name: 'Strategy', label: ['Strategy', 'SLA-backed enterprise private cloud'], row: 0, col: 0, span: 6, tone: 'a', text: 'The IT private cloud business strategy: an SLA-backed enterprise private cloud, which the framework implements with five Ps: policy, pillars, process, people, platform.' },

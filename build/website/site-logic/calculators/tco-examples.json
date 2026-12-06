@@ -22,7 +22,7 @@
   "staffYear": { "value": 3000, "source": "Workbook, sheet Total Budget, cell E80: US$15,000 over 5 years, shown here for a year" },
   "supportInstall": { "value": 5000, "source": "Workbook, sheet Total Budget, cell E81 (5 years of support, rack and install)" },
   "facilityYear": { "value": 2000, "source": "Workbook, sheet Total Budget, cell E82: US$10,000 over 5 years, shown here for a year" },
-  "publicPrice": { "value": 2009, "source": "Workbook, sheet Public Cloud, cell D11: the average of AWS, Azure and GCP for a one-year commitment; the workbook records no region and no date" },
+  "publicPrice": { "value": 2009, "source": "Workbook, sheet Public Cloud, cell D11: the average of Amazon Web Services, Azure and Google Cloud for a one-year commitment; the workbook records no region and no date" },
   "extrasPct": { "value": 10, "source": "Workbook, sheet Total Budget, cell E64 (other charges already included in the private cloud)" },
   "discountPct": { "value": 30.5, "source": "Workbook, sheet Total Budget, cell E65 (multi-year commitment discount)" },
   "spreadPct": { "value": 20, "source": "the range moves each input by 20% up and down" }

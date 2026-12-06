@@ -1,4 +1,5 @@
 import Link from '@/user-interface/frame/PageLink';
+import { BookRef } from './BookRef';
 import { MONO } from '../frame/ui';
 import { Trail, h1, h2, kicker, label, wrap, type SectionView } from './parts';
 
@@ -21,7 +22,7 @@ function Inline({ sections }: { sections: SectionView[] }) {
       {sections.map((s, i) => (
         <span key={s.href}>
           {i > 0 && ' · '}
-          <Link href={s.href} className="h-text-accent" style={link}>{s.heading}</Link>
+          <Link href={s.href} className="h-text-accent" style={link} data-source="book">{s.heading}</Link>
         </span>
       ))}
     </>
@@ -39,7 +40,7 @@ export function Learn({ m }: { m: LearnModel }) {
       </p>
 
       <section id="framework" aria-labelledby="framework-h" style={{ marginTop: 'clamp(40px,5vw,64px)', scrollMarginTop: '96px' }}>
-        <h2 id="framework-h" style={h2}>The SP5 framework, in order</h2>
+        <h2 id="framework-h" style={h2}>The SP5 Framework, in order</h2>
         <p style={{ margin: '10px 0 0', fontSize: '14.5px' }}>
           <Link href="/learn/sp5-framework" className="h-text-accent" style={{ color: 'var(--accent)', fontWeight: '600' }}>Read it in order, with the Book’s text</Link>
         </p>
@@ -53,7 +54,7 @@ export function Learn({ m }: { m: LearnModel }) {
             <li key={f.line} style={{ display: 'flex', gap: '16px', padding: '14px 0', borderBottom: '1px solid rgba(var(--line-rgb),.1)' }}>
               <span style={{ flex: 'none', minWidth: '22px', fontFamily: MONO, fontSize: '12px', color: 'var(--dim)' }}>{i + 1}</span>
               <div style={{ minWidth: '0' }}>
-                <div style={{ fontSize: '16px', fontWeight: '500' }}>{f.line}</div>
+                <div style={{ fontSize: '16px', fontWeight: '500' }}><BookRef text={f.line} /></div>
                 <div style={{ marginTop: '4px', fontSize: '14.5px', lineHeight: '1.6' }}><Inline sections={f.sections} /></div>
               </div>
             </li>
@@ -98,17 +99,17 @@ export function Learn({ m }: { m: LearnModel }) {
               <ol style={{ listStyle: 'none', margin: '12px 0 0', padding: '0', columns: '3 240px', columnGap: '32px' }}>
                 {b.intro.map((c) => (
                   <li key={c.slug} data-intro style={{ breakInside: 'avoid', padding: '5px 0', fontSize: '15px' }}>
-                    <Link href={`/read/${b.id}/${c.slug}`} className="h-text-accent" style={link}>{c.title}</Link>
+                    <Link href={`/read/${b.id}/${c.slug}`} className="h-text-accent" style={link} {...(/ introduction$/.test(c.title) ? {} : { 'data-source': 'book' })}>{c.title}</Link>
                   </li>
                 ))}
                 {b.chapters.map((c) => (
                   <li key={c.num} data-chapter={c.num} style={{ breakInside: 'avoid', padding: '5px 0', fontSize: '15px' }}>
-                    <Link href={c.href} className="h-text-accent" style={{ ...link, fontWeight: '500' }}>{c.num} {c.title}</Link>
+                    <Link href={c.href} className="h-text-accent" style={{ ...link, fontWeight: '500' }}>{c.num} <span data-source="book">{c.title}</span></Link>
                     {c.sections.length > 0 && (
                       <ol style={{ listStyle: 'none', margin: '4px 0 6px', padding: '0 0 0 18px', fontSize: '14px' }}>
                         {c.sections.map((x) => (
                           <li key={x.num} data-section={x.num} style={{ padding: '2px 0' }}>
-                            <Link href={x.href} className="h-text-accent" style={link}>{x.num} {x.title}</Link>
+                            <Link href={x.href} className="h-text-accent" style={link}>{x.num} <span data-source="book">{x.title}</span></Link>
                           </li>
                         ))}
                       </ol>
