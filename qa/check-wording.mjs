@@ -156,6 +156,7 @@ function selftest() {
     ['a duplicate entry name (T-WORDING-002a)', (c) => { c.files.home += '\n## title\n<!-- Shown: again -->\nTwice\n'; }, 'used twice'],
     ['a capital letter in an entry name (T-WORDING-002a)', (c) => { c.files.home += '\n## Title2\n<!-- Shown: x -->\nx\n'; }, 'lowercase'],
     ['an entry with no Shown comment (T-WORDING-002a)', (c) => { c.files.home += '\n## bare\nbare text\n'; c.code[0].text += " wording('home', 'bare');"; }, 'no "<!-- Shown'],
+    ['a comment that never ends (T-WORDING-002a)', (c) => { c.files.home += '\n## open\n<!-- Shown: x -->\n<!-- never closed\nvalue\n'; c.code[0].text += " wording('home', 'open');"; }, 'never ends'],
     ['a tag in a value (T-WORDING-002a)', (c) => { c.files.home = c.files.home.replace('A title', 'A <b>title</b>'); }, 'holds a tag'],
     ['a placeholder the read does not declare (T-WORDING-002b)', (c) => { c.code[0].text = "wording('home', 'title'); wording('home', 'count');"; }, 'holds {n}'],
     ['a declared placeholder the value lacks (T-WORDING-002b)', (c) => { c.code[0].text = "wording('home', 'title', { z: 1 }); wording('home', 'count', { n: 3 });"; }, 'lacks'],

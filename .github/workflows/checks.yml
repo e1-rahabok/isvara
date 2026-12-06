@@ -198,11 +198,6 @@ jobs:
           NEXT_PUBLIC_WRITE_TO_EMAIL: fixture@example.test
           NEXT_PUBLIC_BOTID_OFF: '1'
         run: npm run build
-      - name: The home page shows a changed entry of its wording file at 1,280 and 375 pixels (T-WORDING-004b)
-        env:
-          NEXT_PUBLIC_WRITE_TO_EMAIL: fixture@example.test
-          NEXT_PUBLIC_BOTID_OFF: '1'
-        run: npm run test:wording-page
       - name: Every built tutorial page shows its pinned chapter (R-CONTENT-022)
         run: npm run check:tutorial -- --built
       - name: The built pages and code keep the old names of the assistant out, and write no question to the Blob store (T-ASK-001b, R-ASK-009)
@@ -287,6 +282,12 @@ jobs:
           BASE_URL=http://localhost:3000 npm run test:practice-page
           BASE_URL=http://localhost:3000 STUB_URL=http://127.0.0.1:4599 npm run test:ask-page
           MCP_URL=http://localhost:3000/api/mcp EXPECT_ORIGIN=https://isvara-next.example npm run mcp:smoke
+      # Last: it runs the development server, which writes over the build that the steps above read.
+      - name: The home page shows a changed entry of its wording file at 1,280 and 375 pixels (T-WORDING-004b)
+        env:
+          NEXT_PUBLIC_WRITE_TO_EMAIL: fixture@example.test
+          NEXT_PUBLIC_BOTID_OFF: '1'
+        run: npm run test:wording-page
 
   your-own-vcenter:
     # The application Your own vCenter builds and tests with Python alone: no Node, no site packages (R-VCENTER-009).

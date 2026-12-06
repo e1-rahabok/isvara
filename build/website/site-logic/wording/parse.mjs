@@ -19,9 +19,17 @@ export function parseWording(text) {
   let current = null;
   const finish = () => {
     if (!current) return;
-    const value = current.body.join('\n').replace(/\n{3,}/g, '\n\n').trim();
-    entries.push({ name: current.name, shown: current.shown, value, line: current.line });
-    if (!current.shown) problems.push({ line: current.line, entry: current.name, message: 'has no "<!-- Shown: ... -->" comment that says where the text appears' });
+    // Comments are for the author: a comment may span lines or sit inside a line, and is dropped. The one that starts "Shown:" says where the entry appears.
+    let shown = '';
+    let body = current.body.join('\n').replace(/<!--([\s\S]*?)-->/g, (_m, inner) => {
+      const m = inner.trim().match(/^Shown:\s*([\s\S]+)$/);
+      if (m) shown = m[1].replace(/\s+/g, ' ').trim();
+      return '';
+    });
+    if (body.includes('<!--')) problems.push({ line: current.line, entry: current.name, message: 'has a comment that never ends with -->' });
+    const value = body.replace(/[ \t]+\n/g, '\n').replace(/\n{3,}/g, '\n\n').trim();
+    entries.push({ name: current.name, shown, value, line: current.line });
+    if (!shown) problems.push({ line: current.line, entry: current.name, message: 'has no "<!-- Shown: ... -->" comment that says where the text appears' });
     if (/<[a-zA-Z/!][^>]*>/.test(value)) problems.push({ line: current.line, entry: current.name, message: 'holds a tag; a value is plain text' });
     current = null;
   };
@@ -36,16 +44,10 @@ export function parseWording(text) {
       if (!NAME.test(name)) problems.push({ line, entry: name, message: 'the name must use lowercase letters, digits and hyphens only' });
       if (seen.has(name)) problems.push({ line, entry: name, message: 'the name is used twice in this file' });
       seen.add(name);
-      current = { name, shown: '', body: [], line };
+      current = { name, body: [], line };
       return;
     }
     if (!current) return; // the lines for the author before the first entry
-    const comment = raw.match(/^\s*<!--(.*?)-->\s*$/);
-    if (comment) {
-      const m = comment[1].trim().match(/^Shown:\s*(.+)$/);
-      if (m) current.shown = m[1].trim();
-      return;
-    }
     current.body.push(raw);
   });
   finish();
