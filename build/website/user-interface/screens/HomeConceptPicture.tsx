@@ -55,7 +55,7 @@ export function HomeConceptPicture() {
         {BOXES.map((b) => (
           <g key={b.key}>
             <rect data-box={b.key} x={b.x} y={b.y} width={b.w ?? W} height={H} rx="8" fill="var(--panel2)" stroke={b.accent ? 'var(--accent)' : 'rgba(var(--line-rgb),.45)'} strokeWidth={b.accent ? 2.6 : 1.4} />
-            <text x={b.x + (b.w ?? W) / 2} y={b.y + H / 2} textAnchor="middle" dominantBaseline="central" fontSize="17" fontWeight="500" fill="var(--ink)">{names[b.key]}</text>
+            <text x={b.x + (b.w ?? W) / 2} y={b.y + H / 2} textAnchor="middle" dominantBaseline="central" fontSize="17.5" fontWeight="500" fill="var(--ink)">{names[b.key]}</text>
           </g>
         ))}
       </svg>

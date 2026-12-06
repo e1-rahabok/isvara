@@ -71,24 +71,32 @@ try {
   const geo = await pl.evaluate((root) => {
     const svg = root.querySelector('svg'), vb = svg.viewBox.baseVal
     const boxes = [...svg.querySelectorAll('[data-box]')].map((r) => ({ k: r.getAttribute('data-box'), x: +r.getAttribute('x'), y: +r.getAttribute('y'), w: +r.getAttribute('width'), h: +r.getAttribute('height') }))
-    const ends = { 'book>brain': ['book', 'brain'], 'book>site': ['book', 'site'], 'brain>site': ['brain', 'site'], 'brain>data': ['brain', 'data'], 'brain>demo': ['brain', 'demo'], 'data>demo': ['data', 'demo'], 'book>workshop': ['book', 'workshop'], 'demo>workshop': ['demo', 'workshop'], 'site>workshop': ['site', 'workshop'] }
+    const byKey = Object.fromEntries(boxes.map((b) => [b.k, b]))
+    const dist = (pt, b) => Math.hypot(Math.max(b.x - pt.x, 0, pt.x - (b.x + b.w)), Math.max(b.y - pt.y, 0, pt.y - (b.y + b.h)))
+    const problems = [], ends = {}
     const through = []
     for (const p of svg.querySelectorAll('[data-arrow]')) {
-      const id = p.getAttribute('data-arrow'), L = p.getTotalLength()
+      const id = p.getAttribute('data-arrow'), L = p.getTotalLength(), [from, to] = id.split('>')
+      if (!byKey[from] || !byKey[to]) { problems.push(`${id} names a box the drawing does not have`); continue }
+      ends[id] = [from, to]
+      const p0 = p.getPointAtLength(0), p1 = p.getPointAtLength(L)
+      if (dist(p0, byKey[from]) > 4) problems.push(`${id} does not start at ${from}`)
+      if (dist(p1, byKey[to]) > 4) problems.push(`${id} does not end at ${to}`)
       for (let t = 0; t <= L; t += 1) {
         const pt = p.getPointAtLength(t)
         for (const b of boxes) if (!ends[id].includes(b.k) && pt.x > b.x + 1 && pt.x < b.x + b.w - 1 && pt.y > b.y + 1 && pt.y < b.y + b.h - 1) through.push(`${id} through ${b.k}`)
       }
     }
     const right = boxes.reduce((m, b) => (b.x + b.w > m.x + m.w ? b : m))
-    return { vw: vb.width, vh: vb.height, right: right.k, through: [...new Set(through)], maxX: Math.max(...boxes.map((b) => b.x + b.w)), maxY: Math.max(...boxes.map((b) => b.y + b.h)) }
+    return { problems, vw: vb.width, vh: vb.height, right: right.k, through: [...new Set(through)], maxX: Math.max(...boxes.map((b) => b.x + b.w)), maxY: Math.max(...boxes.map((b) => b.y + b.h)) }
   })
   expect(geo.right === 'workshop', `002f: the Workshop is the rightmost box (${geo.right})`)
   expect(geo.vw >= 2 * geo.vh && geo.maxX <= geo.vw && geo.maxY <= geo.vh, `002f: the big picture is wider than tall and holds every box (${geo.vw} x ${geo.vh})`)
+  expect(geo.problems.length === 0, `002f: every arrow starts at the box it names and ends at the box it names (${geo.problems.join('; ')})`)
   expect(geo.through.length === 0, `002f: no arrow runs through a box that is not its end (${geo.through.join(', ')})`)
   for (const w of [1440, 1024]) {
     await pf.setViewportSize({ width: w, height: 900 })
-    const fit = await pl.evaluate((root) => { const c = root.getBoundingClientRect(), svg = root.querySelector('svg'), r = svg.getBoundingClientRect(); return { inside: r.left >= c.left - 0.5 && r.right <= c.right + 0.5 && r.bottom <= c.bottom + 0.5, text: 17 * r.width / svg.viewBox.baseVal.width } })
+    const fit = await pl.evaluate((root) => { const c = root.getBoundingClientRect(), svg = root.querySelector('svg'), r = svg.getBoundingClientRect(); return { inside: r.left >= c.left - 0.5 && r.right <= c.right + 0.5 && r.bottom <= c.bottom + 0.5, text: 17.5 * r.width / svg.viewBox.baseVal.width } })
     expect(fit.inside, `002f: at ${w} pixels the drawing fits inside its card`)
     expect(fit.text >= 11, `002f: at ${w} pixels the names in the drawing are at least 11 pixels high (${fit.text.toFixed(1)})`)
   }
