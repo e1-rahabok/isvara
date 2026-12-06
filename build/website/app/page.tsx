@@ -8,6 +8,8 @@ import { entries as whatsNewEntries } from '@/site-logic/weekly-changes/whatsNew
 import { QUOTES, quoteNow } from '@/site-logic/practice/quotes';
 import { QuoteOfTheWeek } from '@/user-interface/screens/QuoteOfTheWeek';
 import { pageBuilt } from '@/site-logic/common/builtPages';
+import { WordingProvider } from '@/site-logic/wording/WordingProvider';
+import { loadWording } from '@/site-logic/wording/load';
 
 // The home's title, description and canonical are the site defaults in app/layout.tsx.
 // FAQ structured data (GEO): concise, accurate answers to the questions Ask is built to answer,
@@ -125,14 +127,16 @@ export default function Page() {
     <>
       <script type="application/ld+json">{JSON.stringify(faqLd)}</script>
       <script type="application/ld+json">{JSON.stringify(productLd)}</script>
+      <WordingProvider files={loadWording(['home', 'common'])}>
       <Home
         starts={starts}
         parts={parts}
         entries={whatsNewEntries()}
         applications={applications}
-        built={{ practiceWeek: pageBuilt('/practice/week'), leaders: pageBuilt('/leaders') }}
+        built={{ practiceWeek: pageBuilt('/practice/week'), leaders: pageBuilt('/leaders'), tco: pageBuilt('/tools/tco-calculator') }}
         quote={<QuoteOfTheWeek items={QUOTES.map(({ subject, quote, strike, source }) => ({ subject, quote, strike, source }))} initial={{ index: now.index, id: now.id }} />}
       />
+      </WordingProvider>
     </>
   );
 }

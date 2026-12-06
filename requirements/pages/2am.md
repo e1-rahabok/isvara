@@ -23,6 +23,8 @@ Plays three private cloud incidents against a pager, and posts a score to a nigh
 
 Fixed incident text by the author; the counters' numbers must agree with Agent E2.
 
+The words: still in the code of the page. They move to `build/website/wording/2am.md` in their own pull request (R-WORDING-006).
+
 ## Notes
 
 The game stays as it is during release 1.0.

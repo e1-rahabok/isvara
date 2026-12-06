@@ -199,5 +199,3 @@ export function Palette() {
   );
 }
 
-// "Powered by", in this design: the site's own stack list (STACK, from the live StackModal) drawn
-// as the palette's sibling overlay. Escape, a backdrop click or any navigation closes it.

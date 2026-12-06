@@ -89,6 +89,9 @@ export function checkSpecs(disk, readmeText, readSpec) {
       else from = at;
     }
     if (!text.includes(`- Address: \`${r.address}\``)) problems.push(`${r.file}: its "Address:" line is not ${r.address}`);
+    // R-WORDING-005: the Source of the content names the page's wording file, or says the page has none of its own.
+    const source = (text.split('\n## Source of the content\n')[1] || '').split('\n## ')[0];
+    if (!source.includes(`wording/${r.file}`) && !source.includes('no wording of its own')) problems.push(`${r.file}: its Source of the content names no wording file (wording/${r.file}) and does not say the page has no wording of its own`);
   }
   for (const route of disk) {
     if (!covered.has(route) && !exempt.includes(route)) problems.push(`${route} is a page on disk and has no page spec in requirements/pages`);
@@ -129,6 +132,7 @@ if (process.argv.includes('--selftest')) {
     'a page on disk with no page spec': () => checkSpecs([...disk, '/brand-new-page'], readme, readSpec),
     'a page spec file that is gone': () => checkSpecs(disk, readme, (f) => (f === coverageOf(readme).rows[0].file ? null : readSpec(f))),
     'a page spec without its Purpose heading': () => checkSpecs(disk, readme, (f) => (readSpec(f) || '').replace('\n## Purpose\n', '\n## Aim\n')),
+    'a page spec whose Source of the content names no wording file': () => checkSpecs(disk, readme, (f) => (readSpec(f) || '').replace(/wording\/[a-z0-9-]+\.md/g, 'words')),
     'a page spec with the wrong address': () => checkSpecs(disk, readme, (f) => (readSpec(f) || '').replace('- Address: `', '- Address: `/x')),
     'a requirement that does not exist': () => check(mapText.replace(live.reqs.match(/R-[A-Z]+-\d+/)[0], 'R-NOPE-999'), disk, ids),
   };

@@ -143,3 +143,5 @@ Four connected repositories make one product. A knowledge service answers like a
 | 7 | Name the unit of specification, and fail the build when a built thing has none |
 | 9 | Compare broken links with `main` before and after a move of files |
 | 11 | A word the agent's reports use and no chapter explains is a gap in the tutorial |
+| 7 | Check a new requirement ID against `main`: two threads took one number |
+| 12 | When a builder merges the same page first, drop your duplicate lines |

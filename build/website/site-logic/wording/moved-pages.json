@@ -1,0 +1,10 @@
+{
+  "_": "The pages whose wording has moved to build/website/wording/ (R-WORDING-004, R-WORDING-006). A page joins in the pull request that moves it. Each page lists the code files that must hold no typed text.",
+  "home": [
+    "user-interface/screens/Home.tsx",
+    "user-interface/screens/HomePhone.tsx"
+  ],
+  "tool-tco-calculator": [
+    "user-interface/tools/TcoCalculator.tsx"
+  ]
+}

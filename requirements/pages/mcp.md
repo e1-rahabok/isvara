@@ -22,6 +22,8 @@ Documents the MCP server so an AI assistant can use the Book.
 
 Fixed text, kept in line with the server.
 
+The words: still in the code of the page. They move to `build/website/wording/mcp.md` in their own pull request (R-WORDING-006).
+
 ## More detail
 
 - [MCP requirements](../mcp.md)

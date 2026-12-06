@@ -67,7 +67,7 @@
     },
     "L4-005-esxi-cpu-capacity-threads-not-hertz": {
       "vsphere/technology/cpu/concepts/cpu-measurement-levels": "de69470d83442182b1fd7a16ab498a2af409d82edbb60abd5976013281f6a3e7",
-      "sp5-framework/capacity/overcommit": "455ccb7da1dfef820ac2319d91bea072600b0a1ecb8148c6eb30a35f58ed8fe9",
+      "sp5-framework/capacity/overcommit": "e1e17fba33d4d35c1de060456f0570229032f0fb33d775cc96c25035766fcf95",
       "vsphere/technology/cpu/concepts/cpu-frequency": "27d1ef40c387ce9c2c70b4d4e4a57fa071e7d14db7424fcdfcc42dd3e284b896"
     },
     "L4-098-peak-transmitted-packet-dropped-percent": {

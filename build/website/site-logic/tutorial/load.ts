@@ -34,7 +34,7 @@ export function chapters(): Chapter[] {
   return pinnedFiles().chapters.map((file) => {
     const text = fs.readFileSync(path.join(CONTENT, file.replace(/^tutorial\//, '')), 'utf8');
     const slug = chapterSlug(file);
-    const title = slug === 'start-here' ? 'Spec-driven development: the steps in order' : titleOf(text, slug);
+    const title = slug === 'start-here' ? 'Spec-driven Development: the steps in order' : titleOf(text, slug);
     return { file, slug, title, text, sha: sha256(text), description: descriptionOf(text, `${title}: a chapter of the tutorial on spec-driven development with an AI agent.`) };
   });
 }

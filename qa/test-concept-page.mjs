@@ -26,9 +26,9 @@ try {
     expect(r.status() === 200, `023b: ${h.href} resolves (${r.status()})`)
   }
   expect(hrefs.filter((h) => h.href === '/how-its-built').length === 1, '023b: the page links to the tutorial once')
-  // T-CONTENT-023d: the footer and the menu hold it, the header does not.
-  const inFooter = await page.$$eval('footer a', (l) => l.some((a) => a.textContent.trim() === 'The whole concept' && a.getAttribute('href') === '/concept'))
-  expect(inFooter, '023d: the footer holds "The whole concept"')
+  // T-CONTENT-023d: the compact menu holds it (test:menu checks that), the header and the footer do not.
+  const inFooter = await page.$$eval('footer a', (l) => l.some((a) => a.textContent.trim() === 'The whole concept'))
+  expect(!inFooter, '023d: the footer does not hold "The whole concept"')
   const inHeader = await page.$$eval('header a, header nav a', (l) => l.some((a) => a.textContent.trim() === 'The whole concept'))
   expect(!inHeader, '023d: the header does not hold it')
   await page.close()

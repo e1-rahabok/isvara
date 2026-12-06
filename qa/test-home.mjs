@@ -1,11 +1,12 @@
 // T-SITE-002a (R-SITE-002), T-SITE-009a and T-SITE-009b (R-SITE-009): the home page in a browser.
 //   BASE_URL=http://localhost:3000 node ../../qa/test-home.mjs     (CHROME_PATH names a Chrome for Playwright)
-// The parts that exist are checked in the order of requirements/pages/home.md: search and Ask beside the big picture, the two
-// applications beside the answer, the quiz beside the three paths, Download and How it is built. The quote of the week, the quiz of the week and the page for leaders belong to other
+// The parts that exist are checked in the order of requirements/pages/home.md: the title on one line, the main text beside the big picture, search and Ask across the full width, the two
+// applications beside the answer, the quiz beside the three paths, Download and Spec-driven Development. The quote of the week, the quiz of the week and the page for leaders belong to other
 // requirements (R-SITE-012, R-PRACTICE-008, R-SITE-014): here only that the quote stands in the answer's box, and that the quiz of the week and
 // CIO brief show exactly when their pages are built. The phone's home page (R-SITE-008, T-SITE-008a) is checked at 375 pixels at the end.
 import { existsSync } from 'node:fs'
 import { req } from './lib/website-modules.mjs'
+import { wordingEntry } from './lib/wording.mjs'
 
 const base = process.env.BASE_URL
 if (!base) { console.log('test:home: no BASE_URL; nothing run'); process.exit(0) }
@@ -15,7 +16,7 @@ const expect = (ok, name) => { if (!ok) problems.push(name) }
 const { chromium } = req('playwright-core')
 const exe = process.env.CHROME_PATH || process.env.CHROMIUM_PATH
 const browser = await chromium.launch({ ...(exe ? { executablePath: exe } : { channel: 'chrome' }), args: ['--no-sandbox'] })
-// The order of requirements/pages/home.md (the author, 2026-12-05): title, search and Ask beside the big picture; the two applications beside the quote; the quiz beside the Book; then the welcome strip or "Since your last visit", Download and How it is built.
+// The order of requirements/pages/home.md (the author, 2026-12-05): title, search and Ask beside the big picture; the two applications beside the quote; the quiz beside the Book; then the welcome strip or the box of changes since the last visit, Download and Spec-driven Development.
 const SEL = ['[data-home-picture]', '[data-home-search]', '[data-home-applications]', '[data-home-answer]', '[data-home-quote]', '[data-home-paths]', '[data-home-first]', '[data-home-download]', '[data-home-built]']
 try {
   // T-SITE-002a, at 1,440 pixels, as a first visit.
@@ -37,12 +38,42 @@ try {
   const an = boxes.find((b) => b.s === '[data-home-answer]')
   const ap1 = boxes.find((b) => b.s === '[data-home-applications]'), pi1 = boxes.find((b) => b.s === '[data-home-picture]'), se1 = boxes.find((b) => b.s === '[data-home-search]')
   expect(ap1 && an && Math.abs(ap1.y - an.y) < 1 && ap1.x + ap1.width <= an.x, '002a: the quote stands beside the applications, to their right, at the same top')
-  expect(pi1 && se1 && pi1.y < se1.y + se1.height && se1.x + se1.width <= pi1.x + 1 && pi1.y + pi1.height <= ap1.y, '002a: the big picture is the second column of the first part, beside the title, search and Ask, above the applications')
+  expect(pi1 && se1 && pi1.y + pi1.height <= se1.y + 1 && se1.y + se1.height <= ap1.y, '002a: the big picture sits above the search box, and the search box above the applications')
   const fv = boxes.find((b) => b.s === '[data-home-first]'), dl = boxes.find((b) => b.s === '[data-home-download]')
   expect(fv && dl && Math.abs(fv.y - dl.y) < 2 && fv.x < dl.x, '002a: the welcome strip stands beside Download, to its left')
   const paths = boxes.find((b) => b.s === '[data-home-paths]')
   const others = boxes.filter((b) => !['[data-home-paths]', '[data-home-search]'].includes(b.s))
   expect(paths && others.every((o) => paths.width > o.width && paths.height > o.height), '002a: at 1,440 pixels the three paths are the widest and tallest part')
+  // T-SITE-002f: one-line title, the big picture as one link, search and Ask across the full width, at three desktop widths. A page of its own, so that the visit it records leaves the first visit of the other checks alone.
+  const pf = await (await browser.newContext({ viewport: { width: 1440, height: 900 } })).newPage()
+  await pf.goto(base + '/', { waitUntil: 'networkidle' })
+  for (const width of [1440, 1024, 768]) {
+    await pf.setViewportSize({ width, height: 900 })
+    const t = await pf.locator('main h1').first().evaluate((e) => ({ h: e.getBoundingClientRect().height, lh: parseFloat(getComputedStyle(e).lineHeight), x: e.getBoundingClientRect().x }))
+    expect(t.h <= t.lh * 1.2, `002f: at ${width} pixels the title is one line (${Math.round(t.h)} px high, one line is ${Math.round(t.lh)})`)
+    const intro = await pf.locator('.home-top-main p').first().boundingBox()
+    const pic = await pf.locator('[data-home-picture]').first().boundingBox()
+    const sea = await pf.locator('[data-home-search]').first().boundingBox()
+    const askb = await pf.locator('.home-ask').first().boundingBox()
+    const content = await pf.locator('main section').first().evaluate((e) => { const r = e.getBoundingClientRect(), cs = getComputedStyle(e); return { left: r.left + parseFloat(cs.paddingLeft), right: r.right - parseFloat(cs.paddingRight) } })
+    if (width >= 901) expect(Math.abs(pic.y - intro.y) <= 20 && pic.x >= intro.x + intro.width - 1, `002f: at ${width} pixels the big picture starts at the height of the main text, to its right (picture ${Math.round(pic.y)}, text ${Math.round(intro.y)})`)
+    expect(pic.y + pic.height <= sea.y + 1, `002f: at ${width} pixels the big picture is above the search box`)
+    for (const [n, b] of [['search box', sea], ['Ask box', askb]]) expect(Math.abs(b.x - content.left) <= 2 && Math.abs(b.x + b.width - content.right) <= 2, `002f: at ${width} pixels the ${n} spans the width of the content (${Math.round(b.x)} to ${Math.round(b.x + b.width)}, content ${Math.round(content.left)} to ${Math.round(content.right)})`)
+  }
+  await pf.setViewportSize({ width: 1440, height: 900 })
+  const pl = pf.locator('a[data-home-picture]')
+  expect(await pl.getAttribute('href') === '/concept' && (await pl.getAttribute('aria-label') || '').length > 10, '002f: the big picture is one link to /concept with an accessible name')
+  const names = (await pl.locator('svg text').allTextContents()).join('|')
+  expect(names === 'The Book|The Workshop|The AI Brain|The Site|The Data|The Demo', `002f: the big picture holds the six names and no other text (${names})`)
+  await pf.locator('[data-home-search]').first().focus()
+  let focused = false
+  for (let i = 0; i < 40 && !focused; i++) { await pf.keyboard.press('Shift+Tab'); focused = await pf.evaluate(() => document.activeElement?.getAttribute('data-home-picture') !== null && document.activeElement?.tagName === 'A') }
+  expect(focused, '002f: the big picture takes focus from the keyboard')
+  if (focused) expect(await pl.evaluate((e) => getComputedStyle(e).outlineStyle !== 'none'), '002f: the focused big picture shows an outline')
+  await pf.keyboard.press('Enter')
+  await pf.waitForURL(/\/concept$/)
+  expect(pf.url().endsWith('/concept'), '002f: Enter on the big picture opens the concept page')
+  await pf.context().close()
   const hrefs = await page.$$eval('main a[href^="/"]', (l) => [...new Set(l.map((a) => a.getAttribute('href').split('#')[0]))])
   for (const h of hrefs) expect((await page.request.get(base + h)).status() === 200, `002a: ${h} resolves`)
   for (const t of ['Executive Summary', 'The five-area framework', 'From an object', 'From a technology', 'From an operation']) expect((await page.textContent('[data-home-paths]')).includes(t), `002a: the paths name "${t}"`)
@@ -58,10 +89,23 @@ try {
   expect(await page.locator('[data-home-leaders]').count() === (built('leaders') ? 1 : 0), '002a: CIO brief shows exactly when /leaders is built')
   const qq = (await page.locator('[data-home-quiz]').count()) ? await page.locator('[data-home-quiz]').first().boundingBox() : null
   if (qq) expect(Math.abs(qq.y - paths.y) < 1 && qq.x + qq.width <= paths.x && qq.y >= an.y + an.height - 1, '002a: the quiz of the week stands beside the Book, to its left, under the quote row')
+  // T-SITE-002g: the Tools row is last, full width, with two cards and a link to /tools; the TCO card links only once its page is built.
+  {
+    const row = await page.locator('[data-home-tools]').first().boundingBox()
+    const dl = await page.locator('[data-home-built]').first().boundingBox()
+    const cards = await page.locator('[data-home-tool]').count()
+    const main = await page.locator('[data-home-paths]').first().boundingBox()
+    expect(!!row && cards === 2, `002g: the Tools row shows with two cards (${cards})`)
+    if (row && dl && main) expect(row.y >= dl.y + dl.height - 1 && row.width >= 1200, `002g: the Tools row is last and full width (${Math.round(row.width)} px)`)
+    expect(await page.locator('[data-home-tool="capacity-planner"] a[href="/tools/capacity-planner"]').count() === 1, '002g: the Capacity planner card opens /tools/capacity-planner')
+    expect(await page.locator('[data-home-tools] a[href="/tools"]').count() === 1, '002g: "More tools" opens /tools')
+    expect(await page.locator('[data-home-tool="tco-calculator"] a[href="/tools/tco-calculator"]').count() === (built('tools/tco-calculator') ? 1 : 0), '002g: the TCO card links exactly when /tools/tco-calculator is built')
+  }
   // T-SITE-002c: the whole box of the quote is one link; the CIO brief link above it keeps its own address (own browser context, so the visit record of the tests below stays as it is)
   const cq = await browser.newContext({ viewport: { width: 1440, height: 900 } })
   const pq = await cq.newPage()
   await pq.goto(base + '/', { waitUntil: 'networkidle' })
+  await pq.locator('[data-home-answer]').scrollIntoViewIfNeeded()
   const boxq = await pq.locator('[data-home-answer]').boundingBox()
   const href = await pq.locator('[data-quote-of-the-week]').first().getAttribute('href')
   await pq.mouse.click(boxq.x + 5, boxq.y + boxq.height - 5)
@@ -75,11 +119,11 @@ try {
   }
   await cq.close()
   expect(await page.locator('[data-home-phone]').isVisible() === false, '008a: the phone parts do not show at 1,440 pixels')
-  expect(await page.locator('[data-home-thread]').count() === 0, '009a: a first visit shows no "Continue your last thread"')
+  expect(await page.locator('[data-home-thread]').count() === 0, '009a: a first visit shows no link to the last thread')
 
-  // T-SITE-009a, first visit: the welcome strip, no "Since your last visit", today's date written.
+  // T-SITE-009a, first visit: the welcome strip, no box of changes since the last visit, today's date written.
   expect(await page.locator('[data-home-first]').count() === 1, '009a: a fresh browser sees the welcome strip')
-  expect(!(await page.textContent('main')).includes('Since your last visit'), '009a: a fresh browser does not see "Since your last visit"')
+  expect(!(await page.textContent('main')).includes(wordingEntry('home', 'since-label')), '009a: a fresh browser does not see the box of changes since the last visit')
   const stored = await page.evaluate(() => localStorage.getItem('iops:lastVisit'))
   expect(stored === new Date().toISOString().slice(0, 10), `009a: today's date is written to iops:lastVisit (${stored})`)
   // T-SITE-009b: no cookie, and no request carries lastVisit.
@@ -96,10 +140,10 @@ try {
   await back.addInitScript(() => { try { if (!localStorage.getItem('iops:lastVisit')) localStorage.setItem('iops:lastVisit', '2026-11-20') } catch { /* blocked */ } })
   const r = await back.newPage()
   await r.goto(base + '/', { waitUntil: 'networkidle' })
-  expect(await r.locator('[data-home-return]').count() === 1 && await r.locator('[data-home-first]').count() === 0, '009a: a return sees "Since your last visit" and not the welcome strip')
+  expect(await r.locator('[data-home-return]').count() === 1 && await r.locator('[data-home-first]').count() === 0, '009a: a return sees the box of changes since the last visit and not the welcome strip')
   const rt = async (s) => (await r.locator(s).first().boundingBox())?.y ?? -1
-  expect(await rt('[data-home-picture]') <= await rt('[data-home-paths]') && await rt('[data-home-paths]') <= await rt('[data-home-since]') && await rt('[data-home-since]') <= await rt('[data-home-download]'), '002a: on a return, "Since your last visit" comes after the Book and beside Download')
-  expect(Math.abs(await rt('[data-home-since]') - await rt('[data-home-download]')) < 2, '002a: "Since your last visit" stands beside Download')
+  expect(await rt('[data-home-picture]') <= await rt('[data-home-paths]') && await rt('[data-home-paths]') <= await rt('[data-home-since]') && await rt('[data-home-since]') <= await rt('[data-home-download]'), '002a: on a return, the box of changes since the last visit comes after the Book and beside Download')
+  expect(Math.abs(await rt('[data-home-since]') - await rt('[data-home-download]')) < 2, '002a: the box of changes since the last visit stands beside Download')
   expect(!/\d{4}-\d{2}-\d{2}/.test(await r.textContent('[data-home-since]')) && /20 November 2026/.test(await r.textContent('[data-home-since]')), '008: the date is in plain words')
   const rra = await r.locator('[data-home-answer]').first().boundingBox(), apx = await r.locator('[data-home-applications]').first().boundingBox(), pix = await r.locator('[data-home-picture]').first().boundingBox()
   expect(Math.abs(apx.y - rra.y) < 1 && apx.x + apx.width <= rra.x, `002a: on a return, the quote stands beside the applications (${Math.round(apx.y)} ${Math.round(rra.y)})`)
@@ -128,7 +172,7 @@ try {
   const yOf = async (sel) => ((await phone.locator(sel).first().isVisible()) ? (await phone.locator(sel).first().boundingBox()).y : -1)
   const order = [await yOf('.home-ask'), await yOf('[data-home-search]'), await yOf('[data-home-week]'), await yOf('[data-home-today]'), await yOf('[data-home-invitation]')]
   expect(order.every((y, i) => y > 0 && (i === 0 || y > order[i - 1])), `008a: at 375 pixels the Ask box, search, this week, today's question and the invitation show in that order (${order.join(' ')})`)
-  for (const gone of ['[data-home-paths]', '[data-home-applications]', '[data-home-picture]', '[data-home-download]', '[data-home-built]', '[data-home-answer]']) expect(!(await phone.locator(gone).first().isVisible()), `008a: ${gone} does not show at 375 pixels`)
+  for (const gone of ['[data-home-paths]', '[data-home-applications]', '[data-home-picture]', '[data-home-download]', '[data-home-built]', '[data-home-answer]', '[data-home-tools]']) expect(!(await phone.locator(gone).first().isVisible()), `008a: ${gone} does not show at 375 pixels`)
   const hp = await phone.$$eval('[data-home-phone] a', (l) => l.map((a) => a.getAttribute('href')))
   expect(hp.includes('/practice/daily') && hp.includes('/whats-new'), `008a: the phone parts link to today's question and What's New (${hp.join()})`)
   for (const h of hp) expect((await phone.request.get(base + h)).status() === 200, `008a: ${h} resolves`)

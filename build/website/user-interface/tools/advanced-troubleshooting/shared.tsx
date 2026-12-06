@@ -1,22 +1,21 @@
 import type { CSSProperties, ReactNode } from 'react';
 
-// Shared vocabulary for the Advanced Troubleshooting talk canvas.
+// Shared vocabulary for the Advanced Troubleshooting infographic.
 //
-// The canvas is a fixed 10200x6600 "world" that the camera scales into view, so every size in here
-// and in the node files is a WORLD pixel copied verbatim from the design (body copy is 27px, card
-// titles 58px). Do not rescale them to screen-sized numbers: the camera does that, and the beat
-// framing in TalkCanvas is calibrated against these values.
+// Every size in here and in the box and detail files is a design pixel copied verbatim from the design
+// (body copy is 27px, box titles 58px). Do not rescale them to screen-sized numbers: Infographic.tsx
+// scales each box front and detail to the width it is given.
 //
 // Fonts come from the site's own variables (Plex Sans and Plex Mono, which app/layout.tsx loads), so the
-// canvas inherits the real type stack rather than declaring its own font files.
+// infographic inherits the real type stack rather than declaring its own font files.
 
 export const D = "var(--font-display),'Space Grotesk',sans-serif";
 export const S = "var(--font-serif),'Spectral',Georgia,serif";
 
 // The severity ramp from the guide's own CSS. The four band colours and the two extras (pink for
 // cluster imbalance, grey for wasted capacity) are design constants, not theme tokens: on the live
-// site the canvas is a dark stage in both themes, so they must not follow the light/dark variables.
-// Every colour here (and every literal rgba() in the canvas) reads an --at-* variable whose fallback
+// site the infographic keeps its own dark palette fallback in both themes, so they must not follow the light/dark variables.
+// Every colour here (and every literal rgba() in it) reads an --at-* variable whose fallback
 // is that constant, so the live site renders exactly these values; a host that wants the canvas in
 // its own palette defines the --at-* variables (the site shell does, in user-interface/styles/signal.css).
 export const SEV = {

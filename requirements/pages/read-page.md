@@ -27,6 +27,8 @@ Shows one chapter of the Book as the author wrote it, with its place in the Book
 
 The Word book converted by Agent E2. The words are the author's; no page is written by a model. A bare `/read/<book>` redirects to the first page of that book.
 
+The words: still in the code of the page. They move to `build/website/wording/read-page.md` in their own pull request (R-WORDING-006).
+
 ## More detail
 
 - [Content requirements](../content.md)

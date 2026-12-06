@@ -19,7 +19,7 @@ export async function generateMetadata({ params }: { params: Promise<{ chapter: 
   if (!c) return {};
   const url = `${BASE}/${c.slug}`;
   // The site's title template adds " · Isvara"; a title needs at least 15 characters without it.
-  const title = c.title.length >= 15 ? c.title : `${c.title} · How it is built`;
+  const title = c.title.length >= 15 ? c.title : `${c.title} · Spec-driven Development`;
   return {
     title,
     description: c.description,

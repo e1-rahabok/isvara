@@ -10,14 +10,16 @@ Source: SCOPE-9 (return reasons: learning, an expert to ask, tools, knowing what
 
 - Given any page at desktop width
 - When the header shows
-- Then it holds Read, Ask, Applications, Practice, Tools, How it's built, Download and About us, then search, the visits counter (R-SITE-020) and the theme switch
-- And Read opens `/learn`, Applications opens `/applications` (R-SITE-021) and lists PCM and, from the day its hosted copy is live, Your own vCenter (R-VCENTER-013), and About us opens `/team`
-- And the footer and the compact menu hold What's New, Write to us, the manual, The whole concept and MCP
+- Then it holds Read, Ask, Applications, Practice, Tools and Download, then search, the visits counter (R-SITE-020) and the theme switch
+- And Read opens `/learn`, Applications opens `/applications` (R-SITE-021) and lists PCM and, from the day its hosted copy is live, Your own vCenter (R-VCENTER-013)
+- And the footer holds five links and no more: Downloads, Manual, Spec-driven Development, Write to us and Team, and the compact menu holds What's New, Write to us, the manual, The whole concept and MCP after the header's entries
+- And the Tools page links to MCP, and the Ask page links to How Ask is kept safe once that page is built, so no page loses its only link when the footer shrinks
 - And no page shows a count of articles or pages (a count can go wrong and clutters the screen); the one count the header keeps is the visits counter ([R-SITE-020](#r-site-020-the-header-keeps-a-visits-counter-with-the-countries-behind-it))
 - And every entry is a link, not a button
 
 Test scenarios:
 - T-SITE-001a (anywhere, page test): the header's entries are the ones listed, in order, each an `<a href>`; at 1,000 pixels the menu holds them all; at 375 pixels it holds the phone menu of R-SITE-008.
+- T-SITE-001c (anywhere, page test in `qa/test-menu.mjs`): `/tools` holds a link to `/mcp`; `/ask` holds a link to `/safety` exactly when that page is built.
 - T-SITE-001b (anywhere, page test): the home page, `/learn`, a course page, a page of the Book and the footer hold no count of articles or pages, and the only count in the header is the visits counter.
 
 ### R-SITE-002 The home page opens the three paths
@@ -28,15 +30,20 @@ Source: SCOPE-9 (the home page: the three paths, Ask, search, this week's change
 
 - Given the home page
 - When it opens
-- Then it shows the search box and the Ask box, the three paths to read, the author's answer (from reactive to proactive, from alert-driven to insight-driven) as a line under the title, and the quote of the week (R-SITE-012) in a box of its own, titled by itself, with a link titled "CIO brief: the eleven corrections on one page" to the page for CIOs (R-SITE-014), the quiz of the week (R-PRACTICE-008), the two applications (R-SITE-021), the big picture, Download and How it's built
+- Then it shows the search box and the Ask box, the three paths to read, the main text of [home.md](pages/home.md) under the title, and the quote of the week (R-SITE-012) in a box of its own, titled by itself, with a link titled "CIO brief: the eleven corrections on one page" to the page for CIOs (R-SITE-014), the quiz of the week (R-PRACTICE-008), the two applications (R-SITE-021), the big picture, Download and Spec-driven Development
+- And the big picture is one drawing of six short names (The Book, The Workshop, The AI Brain, The Site, The Data, The Demo) that is one link to `/concept`, read by a screen reader as one link with a label of its own, reachable by keyboard with a visible focus, and readable in the light and the dark theme (the author, 2026-12-06, [round 8](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/author-input/interview-round-8.md), section Home page: one-line title, the big picture as one infographic, full-width Search and Ask)
+- And the title "Private Cloud Management" stands on one line at desktop widths, and the search box and the Ask box each span the full width of the page's content
 - And the whole box of the quote of the week is one link to the quote's page (R-SITE-012), with the "CIO brief" link above it as a second link
 - And the three paths take the most space on the screen, as the main content
-- And the parts come in the order of [requirements/pages/home.md](pages/home.md), the title with search and Ask beside the big picture, the two applications beside the quote of the week, the quiz of the week beside the Book, then Download and How it's built; the order of the wireframes in [visitor-experience.md](../design/visitor-experience.md)
+- And the parts come in the order of [requirements/pages/home.md](pages/home.md): the title on one line, then the main text beside the big picture, then search and Ask across the full width, the two applications beside the quote of the week, the quiz of the week beside the Book, then Download and Spec-driven Development; the order of the wireframes in [visitor-experience.md](../design/visitor-experience.md)
+- And, last on the desktop page, a Tools row across the full width holds two cards, the Capacity planner (`/tools/capacity-planner`) and the TCO calculator (`/tools/tco-calculator`, the Cost and Price calculator under its new name; `/tools/cost-calculator` redirects to it), and a link "More tools" to `/tools`; a card whose page is not in the build shows without a link; the phone does not show the row
 - And each wireframe in [visitor-experience.md](../design/visitor-experience.md) is drawn by [build/website/scripts/draw-wireframes.mjs](../build/website/scripts/draw-wireframes.mjs) from the same list of parts that is written as text under it
 
 Test scenarios:
 - T-SITE-002a (anywhere, page test): each part of the home wireframes shows, in the wireframe's order, and its links resolve; at 1,440 pixels the three paths are the widest and tallest part.
 - T-SITE-002c (anywhere, page test): a click on the padding of the quote's box, outside its text, opens the quote's page; a click on the CIO brief link opens `/leaders`.
+- T-SITE-002f (anywhere, page test in `qa/test-home.mjs`): at 1,440, 1,024 and 768 pixels the title is one line; the big picture starts at the top of the main text, to its right, above the search box; it is one link to `/concept` with an accessible name, holds the six names and no other text, and takes focus from the keyboard; the search box and the Ask box each span the width of the page's content; at 375 pixels the big picture does not show and the page is no wider than the screen.
+- T-SITE-002g (anywhere, page test in `qa/test-home.mjs`): at 1,440 pixels the Tools row is the last row, as wide as the content, with two cards; the Capacity planner card opens `/tools/capacity-planner`; "More tools" opens `/tools`; the TCO card links to `/tools/tco-calculator` when that page is in the build and has no link when not; at 375 pixels the row is not shown.
 - T-SITE-002b (anywhere, automated by `npm run check:wireframes` in CI): every wireframe and the text under it match the list of parts; an edited SVG or text block fails.
 
 ### R-SITE-003 What's New lists each week's changes
@@ -129,7 +136,7 @@ Why: isvara.io is built for the desktop, and on a phone it offers only what suit
 Source: PRINCIPLE-8 (answer to Q-ISVARA-3: "Optimize for desktop not mobile"); the design in [visitor-experience.md](../design/visitor-experience.md), section On a phone.
 
 - Given a screen narrower than 768 pixels
-- When a page of the phone set opens (home, a page of the Book, a tutorial chapter, the whole concept, `/learn` and a course, Ask, today's question, What's New, search)
+- When a page of the phone set opens (home, a page of the Book, a tutorial chapter, the whole concept, `/learn` and a course, Ask, today's question, What's New, search, and the Advanced troubleshooting page, whose boxes stack in one column: R-TOOL-010)
 - Then it shows the parts listed for it in the section On a phone, in one column, with no sideways scrolling
 - And when any other page opens, the quiz round included, it shows only the invitation: what the page does, a screenshot, Copy link and Share, and links to the pages of the phone set that exist, so no What's New link shows until its page exists (R-SITE-003)
 - And the phone menu holds Learn, Ask, Today's question and What's New, then the desktop pages under "Best on a desktop"
@@ -185,13 +192,13 @@ Milestone: M3.5.
 
 - Given the address of the public PCM demo, kept as one setting of the site
 - When any page of the parallel site is shown, in its design at the time (the live isvara.io gets the link at the switch-over)
-- Then the footer and the menu hold "Try the PCM demo", and the manual links to it where it names PCM
+- Then the menu holds "Try the PCM demo", and the manual links to it where it names PCM
 - And the link opens the demo in a new tab, and the demo keeps PCM's look and feel
 - And the site embeds no page of the demo and copies none of its text
 - And while the setting is empty, the link is absent and no page shows a broken one
 
 Test scenarios:
-- T-SITE-011a (anywhere, automated by [qa/test-pcm-demo-link.mjs](../qa/test-pcm-demo-link.mjs), `npm run test:pcm-link`): with the setting set to a test address, the footer and the menu link to it with `target=_blank`; with the setting empty or not an https address, no such link appears; the demo is never embedded. The manual's link waits for the manual (M7); the live site's link waits for the switch-over.
+- T-SITE-011a (anywhere, automated by [qa/test-pcm-demo-link.mjs](../qa/test-pcm-demo-link.mjs), `npm run test:pcm-link`): with the setting set to a test address, the menu links to it with `target=_blank`; with the setting empty or not an https address, no such link appears; the demo is never embedded. The manual's link waits for the manual (M7); the live site's link waits for the switch-over.
 
 ### R-SITE-012 The quote of the week opens a page of detail
 
@@ -243,7 +250,7 @@ Milestone: M7.
 
 - Given the data file `build/website/book/leaders.json`, one row for each of the author's eleven SP5 corrections in design-directions.md, in the author's order: `{"n", "line", "strike", "accepted", "method", "section": {"title", "href"} | null}`
 - And `line` is the author's line word for word; `strike` is the struck mistake, which Claude drafted, and is null for a method; `accepted` is false until the author says so in the project chat, and the architect thread then sets it to true in a pull request (the author never edits the file)
-- When a visitor opens `/leaders`, from the home page's quote or the footer
+- When a visitor opens `/leaders`, from the home page's quote
 - Then the page opens with the author's answer, from reactive to proactive, from alert-driven to insight-driven
 - And it lists the eleven lines in the author's order, the SLA first: the author's line word for word, and above it the struck mistake only on a row whose `accepted` is true
 - And a row with a `section` shows a link that opens that section of the Book; a row without one shows the line with no link

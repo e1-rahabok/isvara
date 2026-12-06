@@ -1,46 +1,55 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="696" viewBox="0 0 1000 696" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">
-<rect width="1000" height="696" fill="#ffffff"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="836" viewBox="0 0 1000 836" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">
+<rect width="1000" height="836" fill="#ffffff"/>
 <text x="20" y="26" font-size="15" font-weight="bold" fill="#222">Home, return visit</text>
 <text x="20" y="44" font-size="11.5" fill="#555">/ · desktop, 1,440 px wide</text>
 <text x="980" y="26" font-size="11" fill="#555" text-anchor="end">Dashed: shown only in the case it names</text>
 <text x="980" y="44" font-size="11" fill="#555" text-anchor="end">Darker: something the visitor uses</text>
-<rect x="20" y="60" width="960" height="600" rx="8" fill="#fafafa" stroke="#333" stroke-width="1.5"/>
+<rect x="20" y="60" width="960" height="740" rx="8" fill="#fafafa" stroke="#333" stroke-width="1.5"/>
 <rect x="20.0" y="60.0" width="960.0" height="42.7" rx="5" fill="#e6e6e6" stroke="#8a8a8a" stroke-width="1.2"/>
 <text x="28.0" y="77.0" font-size="12" font-weight="bold" fill="#222">Header</text>
-<text x="28.0" y="92.0" font-size="10.5" fill="#333">isvara · Read · Ask · Applications · Practice · Tools · How it's built · Download · About us · Search ⌘K · theme</text>
-<rect x="100.0" y="116.0" width="460.0" height="100.0" rx="5" fill="#dcdcdc" stroke="#5c5c5c" stroke-width="1.2"/>
-<text x="108.0" y="133.0" font-size="12" font-weight="bold" fill="#222">Title, one sentence on the Book's approach and Search and Ask</text>
-<text x="108.0" y="148.0" font-size="10.5" fill="#333">Search box  ·  Ask box, with "Continue your last thread" when one is kept</text>
-<rect x="576.0" y="116.0" width="324.0" height="100.0" rx="5" fill="#f3f3f3" stroke="#8a8a8a" stroke-width="1.2"/>
-<text x="584.0" y="133.0" font-size="12" font-weight="bold" fill="#222">The Big Picture (second column of the first part)</text>
-<text x="584.0" y="148.0" font-size="10.5" fill="#333">Agent E2 holds the knowledge; the other parts read it. The whole concept →</text>
-<rect x="100.0" y="226.7" width="460.0" height="86.7" rx="5" fill="#f3f3f3" stroke="#8a8a8a" stroke-width="1.2"/>
-<text x="108.0" y="243.7" font-size="12" font-weight="bold" fill="#222">Two applications</text>
-<text x="108.0" y="258.7" font-size="10.5" fill="#333">PCM · Your own vCenter (once its hosted copy is live) · Runs in your private cloud</text>
-<rect x="576.0" y="226.7" width="324.0" height="86.7" rx="5" fill="#dcdcdc" stroke="#5c5c5c" stroke-width="1.2"/>
-<text x="584.0" y="243.7" font-size="12" font-weight="bold" fill="#222">Quote of the week</text>
-<text x="584.0" y="258.7" font-size="10.5" fill="#333">One of the author's lines, the mistake it corrects shown in red above it</text>
-<text x="584.0" y="273.7" font-size="10.5" fill="#333">Click: the detail</text>
-<text x="584.0" y="288.7" font-size="10.5" fill="#333">CIO brief: the eleven corrections on one page →</text>
-<rect x="100.0" y="324.0" width="256.0" height="200.0" rx="5" fill="#dcdcdc" stroke="#5c5c5c" stroke-width="1.2"/>
-<text x="108.0" y="341.0" font-size="12" font-weight="bold" fill="#222">Quiz of the week</text>
-<text x="108.0" y="356.0" font-size="10.5" fill="#333">Five questions for the week</text>
-<text x="108.0" y="371.0" font-size="10.5" fill="#333">Your last score</text>
-<rect x="372.0" y="324.0" width="528.0" height="53.3" rx="5" fill="#ffffff" stroke="#5c5c5c" stroke-width="1.2" stroke-dasharray="6 4"/>
-<text x="380.0" y="341.0" font-size="12" font-weight="bold" fill="#222">Continue reading (return visit only)</text>
-<text x="380.0" y="356.0" font-size="10.5" fill="#333">The last page of the Book read, at its section</text>
-<rect x="372.0" y="388.0" width="528.0" height="136.0" rx="5" fill="#f3f3f3" stroke="#8a8a8a" stroke-width="1.2"/>
-<text x="380.0" y="405.0" font-size="12" font-weight="bold" fill="#222">The Book</text>
-<text x="380.0" y="420.0" font-size="10.5" fill="#333">In order · The SP5 framework · From an object · a technology · an operation</text>
-<rect x="100.0" y="548.0" width="256.0" height="80.0" rx="5" fill="#ffffff" stroke="#5c5c5c" stroke-width="1.2" stroke-dasharray="6 4"/>
-<text x="108.0" y="565.0" font-size="12" font-weight="bold" fill="#222">Since your last visit (return visit only)</text>
-<text x="108.0" y="580.0" font-size="10.5" fill="#333">The three newest changes, a correction marked</text>
-<text x="108.0" y="595.0" font-size="10.5" fill="#333">Opens What's New →</text>
-<rect x="372.0" y="548.0" width="256.0" height="80.0" rx="5" fill="#f3f3f3" stroke="#8a8a8a" stroke-width="1.2"/>
-<text x="380.0" y="565.0" font-size="12" font-weight="bold" fill="#222">Download</text>
-<text x="380.0" y="580.0" font-size="10.5" fill="#333">The book and its files</text>
-<rect x="644.0" y="548.0" width="256.0" height="80.0" rx="5" fill="#f3f3f3" stroke="#8a8a8a" stroke-width="1.2"/>
-<text x="652.0" y="565.0" font-size="12" font-weight="bold" fill="#222">How it's built</text>
-<text x="652.0" y="580.0" font-size="10.5" fill="#333">The tutorial</text>
-<text x="20" y="682" font-size="10.5" fill="#777">Drawn by build/website/scripts/draw-wireframes.mjs; the same parts are listed as text under the image.</text>
+<text x="28.0" y="92.0" font-size="10.5" fill="#333">isvara · Read · Ask · Applications · Practice · Tools · Download · Search ⌘K · theme</text>
+<rect x="100.0" y="116.0" width="800.0" height="24.0" rx="5" fill="#f3f3f3" stroke="#8a8a8a" stroke-width="1.2"/>
+<text x="108.0" y="133.0" font-size="12" font-weight="bold" fill="#222">Title on one line</text>
+<rect x="100.0" y="148.0" width="460.0" height="73.3" rx="5" fill="#f3f3f3" stroke="#8a8a8a" stroke-width="1.2"/>
+<text x="108.0" y="165.0" font-size="12" font-weight="bold" fill="#222">Main text</text>
+<text x="108.0" y="180.0" font-size="10.5" fill="#333">Best practices for running a VMware-based private cloud for enterprises. …</text>
+<rect x="576.0" y="148.0" width="324.0" height="73.3" rx="5" fill="#f3f3f3" stroke="#8a8a8a" stroke-width="1.2"/>
+<text x="584.0" y="165.0" font-size="12" font-weight="bold" fill="#222">The Big Picture (second column, at the height of the main text)</text>
+<text x="584.0" y="180.0" font-size="10.5" fill="#333">One drawing of six names, one link to the whole concept</text>
+<rect x="100.0" y="228.0" width="800.0" height="50.7" rx="5" fill="#dcdcdc" stroke="#5c5c5c" stroke-width="1.2"/>
+<text x="108.0" y="245.0" font-size="12" font-weight="bold" fill="#222">Search and Ask, each across the full width</text>
+<text x="108.0" y="260.0" font-size="10.5" fill="#333">Search box  ·  Ask box, with "Continue your last thread" when one is kept</text>
+<rect x="100.0" y="286.7" width="460.0" height="86.7" rx="5" fill="#f3f3f3" stroke="#8a8a8a" stroke-width="1.2"/>
+<text x="108.0" y="303.7" font-size="12" font-weight="bold" fill="#222">Two applications</text>
+<text x="108.0" y="318.7" font-size="10.5" fill="#333">PCM · Your own vCenter (once its hosted copy is live) · Runs in your private cloud</text>
+<rect x="576.0" y="286.7" width="324.0" height="86.7" rx="5" fill="#dcdcdc" stroke="#5c5c5c" stroke-width="1.2"/>
+<text x="584.0" y="303.7" font-size="12" font-weight="bold" fill="#222">Quote of the week</text>
+<text x="584.0" y="318.7" font-size="10.5" fill="#333">One of the author's lines, the mistake it corrects shown in red above it</text>
+<text x="584.0" y="333.7" font-size="10.5" fill="#333">Click: the detail</text>
+<text x="584.0" y="348.7" font-size="10.5" fill="#333">CIO brief: the eleven corrections on one page →</text>
+<rect x="100.0" y="384.0" width="256.0" height="200.0" rx="5" fill="#dcdcdc" stroke="#5c5c5c" stroke-width="1.2"/>
+<text x="108.0" y="401.0" font-size="12" font-weight="bold" fill="#222">Quiz of the week</text>
+<text x="108.0" y="416.0" font-size="10.5" fill="#333">Five questions for the week</text>
+<text x="108.0" y="431.0" font-size="10.5" fill="#333">Your last score</text>
+<rect x="372.0" y="384.0" width="528.0" height="53.3" rx="5" fill="#ffffff" stroke="#5c5c5c" stroke-width="1.2" stroke-dasharray="6 4"/>
+<text x="380.0" y="401.0" font-size="12" font-weight="bold" fill="#222">Continue reading (return visit only)</text>
+<text x="380.0" y="416.0" font-size="10.5" fill="#333">The last page of the Book read, at its section</text>
+<rect x="372.0" y="448.0" width="528.0" height="136.0" rx="5" fill="#f3f3f3" stroke="#8a8a8a" stroke-width="1.2"/>
+<text x="380.0" y="465.0" font-size="12" font-weight="bold" fill="#222">The Book</text>
+<text x="380.0" y="480.0" font-size="10.5" fill="#333">In order · The SP5 framework · From an object · a technology · an operation</text>
+<rect x="100.0" y="608.0" width="256.0" height="80.0" rx="5" fill="#ffffff" stroke="#5c5c5c" stroke-width="1.2" stroke-dasharray="6 4"/>
+<text x="108.0" y="625.0" font-size="12" font-weight="bold" fill="#222">Since your last visit (return visit only)</text>
+<text x="108.0" y="640.0" font-size="10.5" fill="#333">The three newest changes, a correction marked</text>
+<text x="108.0" y="655.0" font-size="10.5" fill="#333">Opens What's New →</text>
+<rect x="372.0" y="608.0" width="256.0" height="80.0" rx="5" fill="#f3f3f3" stroke="#8a8a8a" stroke-width="1.2"/>
+<text x="380.0" y="625.0" font-size="12" font-weight="bold" fill="#222">Download</text>
+<text x="380.0" y="640.0" font-size="10.5" fill="#333">The book and its files</text>
+<rect x="644.0" y="608.0" width="256.0" height="80.0" rx="5" fill="#f3f3f3" stroke="#8a8a8a" stroke-width="1.2"/>
+<text x="652.0" y="625.0" font-size="12" font-weight="bold" fill="#222">Spec-driven Development</text>
+<text x="652.0" y="640.0" font-size="10.5" fill="#333">The tutorial</text>
+<rect x="100.0" y="698.7" width="800.0" height="86.7" rx="5" fill="#f3f3f3" stroke="#8a8a8a" stroke-width="1.2"/>
+<text x="108.0" y="715.7" font-size="12" font-weight="bold" fill="#222">Tools (full width, desktop only)</text>
+<text x="108.0" y="730.7" font-size="10.5" fill="#333">Capacity planner · TCO calculator: a name and one line each</text>
+<text x="108.0" y="745.7" font-size="10.5" fill="#333">More tools →  opens /tools</text>
+<text x="20" y="822" font-size="10.5" fill="#777">Drawn by build/website/scripts/draw-wireframes.mjs; the same parts are listed as text under the image.</text>
 </svg>

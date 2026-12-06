@@ -1,4 +1,4 @@
-// Test T-SITE-011a for the link to the PCM demo (R-SITE-011): the setting's reading, and the footer and menu that use it.
+// Test T-SITE-011a for the link to the PCM demo (R-SITE-011): the setting's reading, and the menu that uses it.
 // No framework: it transpiles site-logic/common/pcmDemo.ts and reads Shell.tsx as text. Exit 1 on any failure.
 // Run: npm run test:pcm-link
 import fs from 'node:fs';
@@ -29,10 +29,10 @@ process.env.NEXT_PUBLIC_PCM_DEMO_URL = 'https://demo.example';
 const set = await import(pathToFileURL(file).href + '?set');
 check('set setting: the link', set.PCM_DEMO_HREF === 'https://demo.example/' && set.PCM_DEMO_LABEL === 'Try the PCM demo');
 
-// The footer and the menu use it, in a new tab, and only while the setting is set.
+// The menu uses it, in a new tab, and only while the setting is set.
 const shell = fs.readFileSync(path.join(ROOT, 'user-interface/frame/Shell.tsx'), 'utf8');
 const uses = shell.match(/\{PCM_DEMO_HREF && \(\s*<a href=\{PCM_DEMO_HREF\} target="_blank" rel="noopener"[^>]*data-pcm-demo/g) || [];
-check('footer and menu each link with target=_blank, guarded by the setting', uses.length === 2);
+check('the menu links with target=_blank, guarded by the setting, and the footer holds no such link', uses.length === 1);
 // It embeds nothing: no iframe of the demo anywhere in the app or the interface.
 const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)]);
 const embeds = [...walk('app'), ...walk('user-interface')].filter((f) => /\.tsx?$/.test(f) && /PCM_DEMO/.test(fs.readFileSync(f, 'utf8')) && /<iframe/.test(fs.readFileSync(f, 'utf8')));

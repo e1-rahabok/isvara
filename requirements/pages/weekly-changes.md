@@ -21,6 +21,8 @@ Lists what changed each week, newest first.
 
 The weekly refresh writes a draft entry. A change is a "Correction" only on the author's word.
 
+The words: still in the code of the page. They move to `build/website/wording/weekly-changes.md` in their own pull request (R-WORDING-006).
+
 ## More detail
 
 - [Site requirements](../site.md)

@@ -7,9 +7,11 @@ import { newestSince, type Entry, type Recent } from '@/site-logic/weekly-change
 import { useSig } from '../frame/store';
 import { useAgent } from '@/user-interface/ask/AgentProvider';
 import { HomePhone } from './HomePhone';
+import { HomeConceptPicture } from './HomeConceptPicture';
 import { MONO } from '../frame/ui';
 import { ContinueReading } from '../reader/ContinueReading';
 import { ApplicationCards, type CardsProps } from './ApplicationCards';
+import { useWording } from '@/site-logic/wording/WordingProvider';
 
 // The home page (R-SITE-002): one page for everyone. The server sends the same page to a first visit and a return; the browser
 // then adds the welcome strip or "Since your last visit" from its own storage (R-SITE-009). With storage blocked or cleared the
@@ -25,10 +27,9 @@ export type HomeProps = {
   /** The quote of the week, drawn inside the answer's box. */
   quote: React.ReactNode;
   /** The pages that other pieces of work build: a link shows only once its page is in the build. */
-  built: { practiceWeek: boolean; leaders: boolean };
+  built: { practiceWeek: boolean; leaders: boolean; tco: boolean };
 };
 
-const HINT = 'Ask about VCF, vSphere, vSAN or capacity';
 const KEY = 'iops:lastVisit';
 const plainDate = (d: string) => new Date(d + 'T00:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 const today = () => new Date().toISOString().slice(0, 10);
@@ -47,6 +48,7 @@ export function Home({ starts, parts, entries, applications, quote, built }: Hom
   const { S, set, ask, go, busy, heroAskRef, openPalette } = useSig();
   const { turns } = useAgent();
   const sc = useShortcutLabel();
+  const wording = useWording();
   const [visit, setVisit] = useState<Visit | null>(null);
 
   // First visit or return, read from the browser's own storage; today's date is written after the page has been read.
@@ -63,18 +65,21 @@ export function Home({ starts, parts, entries, applications, quote, built }: Hom
   return (
     <main>
       <section style={{ ...section, paddingTop: 'clamp(32px,5vw,72px)' }}>
+        <h1 className="home-intro" style={{ margin: '0', whiteSpace: 'nowrap', fontSize: 'clamp(34px,4.6vw,60px)', fontWeight: '500', letterSpacing: '-.04em', lineHeight: '1.04' }}>{wording('home', 'hero-title')}</h1>
         <div className="home-top">
         <div className="home-top-main">
-        <h1 className="home-intro" style={{ margin: '0', fontSize: 'clamp(34px,4.6vw,60px)', fontWeight: '500', letterSpacing: '-.04em', lineHeight: '1.04', textWrap: 'balance', maxWidth: '18ch' }}>Isvara, a field guide to running a private cloud</h1>
         <p className="home-intro" style={{ margin: '16px 0 0', maxWidth: '62ch', fontSize: 'clamp(16px,1.4vw,18px)', lineHeight: '1.6', color: 'var(--mute)' }}>
-          A Book on VMware Cloud Foundation and vSphere operations, written for administrators, with Agent E2 to answer questions from it.
+          {wording('home', 'hero-intro')}
         </p>
         <p data-home-answer-line className="home-intro" style={{ margin: '12px 0 0', maxWidth: '62ch', fontSize: 'clamp(16px,1.4vw,18px)', lineHeight: '1.6', color: 'var(--ink)' }}>
-          Most teams learn of a problem from a user complaint or an alert. The Book moves operations to a service level agreement measured on each virtual machine, so the team sees the problem first.
+          {wording('home', 'hero-problem')}
         </p>
-        <div className="home-hero" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(min(100%,360px),1fr))', gap: '14px', marginTop: '28px' }}>
+        </div>
+        <HomeConceptPicture />
+        </div>
+        <div className="home-hero" style={{ display: 'grid', gridTemplateColumns: 'minmax(0,1fr)', gap: '14px', marginTop: '28px' }}>
           <button type="button" onClick={openPalette} data-home-search className="h-line28" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '12px', padding: '16px 18px', border: '1px solid rgba(var(--line-rgb),.16)', borderRadius: '12px', background: 'var(--panel)', fontSize: '16px', color: 'var(--mute)', textAlign: 'left' }}>
-            <span>Search the Book, figures, metrics and misreadings</span>
+            <span>{wording('home', 'search-button')}</span>
             <span className="sig-hide-phone" style={{ fontFamily: MONO, fontSize: '11.5px', padding: '3px 7px', border: '1px solid rgba(var(--line-rgb),.16)', borderRadius: '4px', whiteSpace: 'nowrap' }}>{sc('K')}</span>
           </button>
           <div className="home-ask" style={{ display: 'flex', alignItems: 'center', gap: '8px', padding: '6px 6px 6px 16px', border: '1px solid color-mix(in oklch, var(--accent-fill) 60%, transparent)', borderRadius: '12px', background: 'var(--panel)' }}>
@@ -83,51 +88,43 @@ export function Home({ starts, parts, entries, applications, quote, built }: Hom
               value={S.draft}
               onChange={(e) => set({ draft: e.target.value })}
               onKeyDown={(e) => { if (e.key === 'Enter' && !e.nativeEvent.isComposing) submit(); }}
-              placeholder="Ask Agent E2 about your environment"
-              aria-label={`Ask Agent E2 a question. ${HINT}`}
+              placeholder={wording('home', 'ask-placeholder')}
+              aria-label={wording('home', 'ask-label')}
               style={{ flex: '1', minWidth: '0', padding: '10px 0', border: '0', outline: '0', background: 'none', font: 'inherit', fontSize: '16px' }}
             />
-            <button type="button" onClick={submit} disabled={busy} className="h-fill" style={{ padding: '11px 20px', border: '0', borderRadius: '8px', background: 'var(--accent-fill)', color: '#0e1014', fontSize: '15px', fontWeight: '600' }}>Ask</button>
+            <button type="button" onClick={submit} disabled={busy} className="h-fill" style={{ padding: '11px 20px', border: '0', borderRadius: '8px', background: 'var(--accent-fill)', color: '#0e1014', fontSize: '15px', fontWeight: '600' }}>{wording('home', 'ask-button')}</button>
           </div>
         </div>
         {visit?.kind === 'return' && turns.length > 0 && (
-          <Link href="/ask" data-home-thread className="h-text-accent" style={{ display: 'inline-block', marginTop: '12px', fontSize: '15px', fontWeight: '500', color: 'var(--accent)' }}>Continue your last thread</Link>
+          <Link href="/ask" data-home-thread className="h-text-accent" style={{ display: 'inline-block', marginTop: '12px', fontSize: '15px', fontWeight: '500', color: 'var(--accent)' }}>{wording('home', 'continue-thread')}</Link>
         )}
-        </div>
-        <div className="home-top-side desktop-only" data-home-picture style={box}>
-          <div style={label}>The Big Picture</div>
-          <h2 style={h2}>Parts of the product</h2>
-          <p style={body}>Agent E2 holds the knowledge from the Book. isvara.io, PCM (Private Cloud Manager) and the VCF vCommunity Adapter read it, so all three give the same numbers.</p>
-          <Link href="/concept" className="h-text-accent" style={{ display: 'inline-block', marginTop: '14px', fontSize: '15px', fontWeight: '500', color: 'var(--accent)' }}>The whole concept</Link>
-        </div>
-        </div>
       </section>
 
       {/* Below 768 pixels the home page is the phone set: the Ask box and search above, then this week, today's question and the invitation (R-SITE-008). */}
       <HomePhone entries={entries} />
 
-      <section className="desktop-only" style={section} aria-label="The Book, the applications and the rest">
+      <section className="desktop-only" style={section} aria-label={wording('home', 'main-section-label')}>
         <div className="home-grid">
                     <div className="hg-7" data-home-applications>
-            <div style={label}>Applications</div>
-            <h2 style={h2}>{applications.vcenter ? 'Two applications for your private cloud' : 'An application for your private cloud'}</h2>
+            <div style={label}>{wording('home', 'applications-label')}</div>
+            <h2 style={h2}>{applications.vcenter ? wording('home', 'applications-title-two') : wording('home', 'applications-title-one')}</h2>
             <div style={{ marginTop: '16px' }}><ApplicationCards {...applications} /></div>
           </div>
           <div className="hg-5 hg-stack">
             <div data-home-answer className="stretch-card" style={box}>
               <div data-home-quote>{quote}</div>
               {built.leaders && (
-                <Link href="/leaders" data-home-leaders className="h-text-accent above" style={{ display: 'inline-block', marginTop: '14px', fontSize: '15px', fontWeight: '500', color: 'var(--accent)' }}>CIO brief: the eleven corrections on one page</Link>
+                <Link href="/leaders" data-home-leaders className="h-text-accent above" style={{ display: 'inline-block', marginTop: '14px', fontSize: '15px', fontWeight: '500', color: 'var(--accent)' }}>{wording('home', 'cio-link')}</Link>
               )}
             </div>
           </div>
           <div className="hg-4 hg-stack">
             {built.practiceWeek && (
               <div data-home-quiz style={box}>
-                <div style={label}>Quiz of the week</div>
-                <h2 style={h2}>Five questions on this week&apos;s quote</h2>
-                <p style={body}>The same five for every visitor this week. You get your score, the reasons, and a card to share.</p>
-                <Link href="/practice/week" className="h-fill" style={{ display: 'inline-block', marginTop: '16px', padding: '12px 20px', borderRadius: '9px', background: 'var(--accent-fill)', color: '#0e1014', fontSize: '15px', fontWeight: '600' }}>Take the quiz</Link>
+                <div style={label}>{wording('home', 'quiz-label')}</div>
+                <h2 style={h2}>{wording('home', 'quiz-title')}</h2>
+                <p style={body}>{wording('home', 'quiz-text')}</p>
+                <Link href="/practice/week" className="h-fill" style={{ display: 'inline-block', marginTop: '16px', padding: '12px 20px', borderRadius: '9px', background: 'var(--accent-fill)', color: '#0e1014', fontSize: '15px', fontWeight: '600' }}>{wording('home', 'quiz-button')}</Link>
               </div>
             )}
           </div>
@@ -138,12 +135,12 @@ export function Home({ starts, parts, entries, applications, quote, built }: Hom
             </div>
           )}
                     <div className="hg-paths" data-home-paths style={box}>
-            <div style={label}>Read</div>
-            <h2 style={h2}>The Book</h2>
-            <p style={body}>The Executive Summary and four Parts. Read them in order, or start from the object, the technology or the operation you work on.</p>
+            <div style={label}>{wording('home', 'book-label')}</div>
+            <h2 style={h2}>{wording('home', 'book-title')}</h2>
+            <p style={body}>{wording('home', 'book-text')}</p>
             <div style={{ marginTop: '18px' }}>
               <div style={row}>
-                <span style={rowLabel}>In order</span>
+                <span style={rowLabel}>{wording('home', 'book-in-order')}</span>
                 <span>
                   {parts.map((p, i) => (
                     <span key={p.id}>{i > 0 && ' · '}<Link href={`/read/${p.id}`} className="h-text-accent" style={{ color: 'var(--ink3)' }}>{p.name}</Link></span>
@@ -151,12 +148,12 @@ export function Home({ starts, parts, entries, applications, quote, built }: Hom
                 </span>
               </div>
               <div style={row}>
-                <span style={rowLabel}>The five-area framework</span>
-                <Link href="/learn#framework" className="h-text-accent" style={{ color: 'var(--ink3)' }}>Its steps, in order</Link>
+                <span style={rowLabel}>{wording('home', 'book-framework')}</span>
+                <Link href="/learn#framework" className="h-text-accent" style={{ color: 'var(--ink3)' }}>{wording('home', 'book-framework-link')}</Link>
               </div>
               {starts.map((s) => (
                 <div key={s.id} style={row}>
-                  <span style={rowLabel}>From {s.id === 'operation' ? 'an operation' : s.id === 'object' ? 'an object' : 'a technology'}</span>
+                  <span style={rowLabel}>{s.id === 'operation' ? wording('home', 'book-from-operation') : s.id === 'object' ? wording('home', 'book-from-object') : wording('home', 'book-from-technology')}</span>
                   <span>
                     {s.topics.map((t, i) => (
                       <span key={t.id}>
@@ -168,46 +165,66 @@ export function Home({ starts, parts, entries, applications, quote, built }: Hom
                 </div>
               ))}
             </div>
-            <Link href="/learn" className="h-fill" style={{ display: 'inline-block', marginTop: '20px', padding: '12px 20px', borderRadius: '9px', background: 'var(--accent-fill)', color: '#0e1014', fontSize: '15px', fontWeight: '600' }}>Open the Book</Link>
+            <Link href="/learn" className="h-fill" style={{ display: 'inline-block', marginTop: '20px', padding: '12px 20px', borderRadius: '9px', background: 'var(--accent-fill)', color: '#0e1014', fontSize: '15px', fontWeight: '600' }}>{wording('home', 'book-open')}</Link>
           </div>
           </div>
           {visit?.kind === 'first' && (
             <div data-home-first className="hg-4" style={{ ...box, alignSelf: 'start' }}>
-              <span style={{ fontSize: '16px', lineHeight: '1.5' }}>Isvara is a Book on running a private cloud, and Agent E2 answers questions from it. Start with:</span>
+              <span style={{ fontSize: '16px', lineHeight: '1.5' }}>{wording('home', 'first-visit-text')}</span>
               <span style={{ display: 'flex', gap: '18px', fontWeight: '500', marginTop: '10px' }}>
-                <button type="button" onClick={openPalette} className="h-text-accent" style={{ padding: '0', border: '0', background: 'none', font: 'inherit', color: 'var(--accent)' }}>Search</button>
-                <Link href="/ask" className="h-text-accent" style={{ color: 'var(--accent)' }}>Ask</Link>
-                <Link href="/learn" className="h-text-accent" style={{ color: 'var(--accent)' }}>Read</Link>
+                <button type="button" onClick={openPalette} className="h-text-accent" style={{ padding: '0', border: '0', background: 'none', font: 'inherit', color: 'var(--accent)' }}>{wording('home', 'first-visit-search')}</button>
+                <Link href="/ask" className="h-text-accent" style={{ color: 'var(--accent)' }}>{wording('home', 'first-visit-ask')}</Link>
+                <Link href="/learn" className="h-text-accent" style={{ color: 'var(--accent)' }}>{wording('home', 'first-visit-read')}</Link>
               </span>
             </div>
           )}
           {visit?.kind === 'return' && visit.recent.length > 0 && (
             <div data-home-since className="hg-4" style={{ ...box, alignSelf: 'start' }}>
-              <div style={label}>Since your last visit</div>
+              <div style={label}>{wording('home', 'since-label')}</div>
               <ul style={{ margin: '10px 0 0', padding: '0', listStyle: 'none' }}>
                 {visit.recent.map((r) => (
                   <li key={r.week + r.title} style={{ padding: '6px 0', fontSize: '15.5px' }}>
                     <Link href={r.href} className="h-text-accent" style={{ color: 'var(--ink)' }}>{r.title}</Link>
-                    {r.correction && <span style={{ marginLeft: '8px', fontFamily: MONO, fontSize: '11.5px', color: 'var(--accent)' }}>Correction</span>}
+                    {r.correction && <span style={{ marginLeft: '8px', fontFamily: MONO, fontSize: '11.5px', color: 'var(--accent)' }}>{wording('home', 'correction-tag')}</span>}
                   </li>
                 ))}
               </ul>
-              <Link href={`/whats-new#${visit.recent[visit.recent.length - 1].week}`} className="h-text-accent" style={{ display: 'inline-block', marginTop: '8px', fontSize: '15px', fontWeight: '500', color: 'var(--accent)' }}>What&apos;s New since {plainDate(visit.since)}</Link>
+              <Link href={`/whats-new#${visit.recent[visit.recent.length - 1].week}`} className="h-text-accent" style={{ display: 'inline-block', marginTop: '8px', fontSize: '15px', fontWeight: '500', color: 'var(--accent)' }}>{wording('home', 'whats-new-since', { date: plainDate(visit.since) })}</Link>
             </div>
           )}
                     <div className="hg-dl" data-home-download style={box}>
-            <div style={label}>Download</div>
-            <h2 style={h2}>The Book and its files</h2>
-            <p style={body}>The five Word books as PDF files, the calculator workbooks, editable diagrams and sample VCF Operations reports.</p>
-            <Link href="/download" className="h-text-accent" style={{ display: 'inline-block', marginTop: '14px', fontSize: '15px', fontWeight: '500', color: 'var(--accent)' }}>Go to downloads</Link>
+            <div style={label}>{wording('home', 'download-label')}</div>
+            <h2 style={h2}>{wording('home', 'download-title')}</h2>
+            <p style={body}>{wording('home', 'download-text')}</p>
+            <Link href="/download" className="h-text-accent" style={{ display: 'inline-block', marginTop: '14px', fontSize: '15px', fontWeight: '500', color: 'var(--accent)' }}>{wording('home', 'download-link')}</Link>
           </div>
                     <div className="hg-4" data-home-built style={box}>
-            <div style={label}>How it is built</div>
-            <h2 style={h2}>Tutorial on spec-driven development</h2>
-            <p style={body}>How Isvara, Agent E2 and PCM were built with an AI agent. Each chapter is one page, and the templates are included.</p>
-            <Link href="/how-its-built" className="h-text-accent" style={{ display: 'inline-block', marginTop: '14px', fontSize: '15px', fontWeight: '500', color: 'var(--accent)' }}>Read the tutorial</Link>
+            <div style={label}>{wording('home', 'built-label')}</div>
+            <h2 style={h2}>{wording('home', 'built-title')}</h2>
+            <p style={body}>{wording('home', 'built-text')}</p>
+            <Link href="/how-its-built" className="h-text-accent" style={{ display: 'inline-block', marginTop: '14px', fontSize: '15px', fontWeight: '500', color: 'var(--accent)' }}>{wording('home', 'built-link')}</Link>
           </div>
         </div>
+      </section>
+      {/* The Tools row (R-SITE-002): last, full width, two cards and a link to the tools page. Part of the desktop set; the phone shows none. */}
+      <section className="desktop-only" style={{ ...section, paddingBottom: 'clamp(32px,4vw,56px)' }} aria-label={wording('home', 'tools-label')} data-home-tools>
+        <div style={label}>{wording('home', 'tools-label')}</div>
+        <h2 style={h2}>{wording('home', 'tools-title')}</h2>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2,minmax(0,1fr))', gap: 'clamp(18px,2.4vw,36px)', marginTop: '16px' }}>
+          <div data-home-tool="capacity-planner" style={box}>
+            <h3 style={{ margin: '0', fontSize: '20px', fontWeight: '500', letterSpacing: '-.02em' }}>{wording('home', 'tools-capacity-name')}</h3>
+            <p style={body}>{wording('home', 'tools-capacity-text')}</p>
+            <Link href="/tools/capacity-planner" className="h-text-accent" style={{ display: 'inline-block', marginTop: '14px', fontSize: '15px', fontWeight: '500', color: 'var(--accent)' }}>{wording('home', 'tools-capacity-link')}</Link>
+          </div>
+          <div data-home-tool="tco-calculator" style={box}>
+            <h3 style={{ margin: '0', fontSize: '20px', fontWeight: '500', letterSpacing: '-.02em' }}>{wording('home', 'tools-tco-name')}</h3>
+            <p style={body}>{wording('home', 'tools-tco-text')}</p>
+            {built.tco
+              ? <Link href="/tools/tco-calculator" className="h-text-accent" style={{ display: 'inline-block', marginTop: '14px', fontSize: '15px', fontWeight: '500', color: 'var(--accent)' }}>{wording('home', 'tools-tco-link')}</Link>
+              : <span style={{ display: 'inline-block', marginTop: '14px', fontSize: '15px', color: 'var(--mute)' }}>{wording('home', 'tools-tco-soon')}</span>}
+          </div>
+        </div>
+        <Link href="/tools" className="h-text-accent" style={{ display: 'inline-block', marginTop: '20px', fontSize: '15px', fontWeight: '500', color: 'var(--accent)' }}>{wording('home', 'tools-more')}</Link>
       </section>
     </main>
   );

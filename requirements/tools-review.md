@@ -331,7 +331,8 @@ Pages in PCM-Adapter's `docs/` that hold domain knowledge (limits, reasons, form
 
 The architect must settle these before a build. Nothing has been changed yet.
 
-- `requirements/tools.md`, R-TOOL-001, drops the Operations Score, the cost calculator, the SLA builder, Cluster KPI, Maturity and the self-assessment. This review keeps Cluster KPI (rebuilt), Maturity (combined) and the cost calculator (rebuilt). The scope item behind it, SCOPE-9 in the workspace brief, needs the same change.
+- Settled on 2026-12-06: the cost calculator is back as a guided flow (R-TOOL-011 to R-TOOL-014 in `requirements/tools.md`). R-TOOL-001 no longer lists it.
+- `requirements/tools.md`, R-TOOL-001, dropped the Operations Score, the cost calculator, the SLA builder, Cluster KPI, Maturity and the self-assessment. This review keeps Cluster KPI (rebuilt), Maturity (combined) and the cost calculator (rebuilt). The scope item behind it, SCOPE-9 in the workspace brief, needs the same change.
 - R-TOOL-005 says the dashboard blueprint comes from Agent E2's files. It must now also say it shows PCM screens.
 - No requirement yet covers the traceable calculation flow of the capacity planner and the cost calculator, the phone layout, or the new tools index without steps.
 - The workspace question Q-WS-41, the author's review of which tools stay, is answered by this review.
