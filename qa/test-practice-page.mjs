@@ -1,5 +1,5 @@
 // Test of the Practice page (R-PRACTICE-001):
-//   T-PRACTICE-001a  /practice offers the quiz, the mastery map, the quiz of the week and the 2am game as four links, and each link resolves; the old daily question address leads to the quiz of the week.
+//   T-PRACTICE-001a  /practice offers the mastery map, the quiz of the week and the 2am game as three links, and each link resolves; the old daily question address leads to the quiz of the week.
 // Run with a running site: BASE_URL=http://localhost:3000 node ../../qa/test-practice-page.mjs
 const base = process.env.BASE_URL
 if (!base) { console.log('practice page: BASE_URL not set, not run'); process.exit(0) }
@@ -8,7 +8,7 @@ const expect = (ok, what) => { if (!ok) problems.push(what) }
 const res = await fetch(`${base}/practice`)
 expect(res.status === 200, `/practice answers ${res.status}`)
 const html = await res.text()
-const wanted = ['/practice/quiz', '/practice/mastery', '/practice/week', '/2am']
+const wanted = ['/practice/mastery', '/practice/week', '/2am']
 for (const href of wanted) {
   expect(html.includes(`href="${href}"`), `/practice has no link to ${href}`)
   const r = await fetch(`${base}${href}`)

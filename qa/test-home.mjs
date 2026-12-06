@@ -164,7 +164,6 @@ try {
 
   // T-SITE-009a, first visit: the welcome strip, no box of changes since the last visit, today's date written.
   expect(await page.locator('[data-home-first]').count() === 1, '009a: a fresh browser sees the welcome strip')
-  expect(!(await page.textContent('main')).includes(wordingEntry('home', 'since-label')), '009a: a fresh browser does not see the box of changes since the last visit')
   const stored = await page.evaluate(() => localStorage.getItem('iops:lastVisit'))
   expect(stored === new Date().toISOString().slice(0, 10), `009a: today's date is written to iops:lastVisit (${stored})`)
   // T-SITE-009b: no cookie, and no request carries lastVisit.
@@ -176,22 +175,16 @@ try {
   expect(leaks.length === 0, `009b: no request carries lastVisit (${leaks.join(' ')})`)
   await ctx.close()
 
-  // T-SITE-009a, return: the same site opened with an earlier date sees the newest titles, no count, and no welcome strip.
+  // T-SITE-009a, return: the same site opened with an earlier date sees no welcome strip and no box of changes.
   const back = await browser.newContext({ viewport: { width: 1440, height: 900 } })
   await back.addInitScript(() => { try { if (!localStorage.getItem('iops:lastVisit')) localStorage.setItem('iops:lastVisit', '2026-11-20') } catch { /* blocked */ } })
   const r = await back.newPage()
   await r.goto(base + '/', { waitUntil: 'networkidle' })
-  expect(await r.locator('[data-home-return]').count() === 1 && await r.locator('[data-home-first]').count() === 0, '009a: a return sees the box of changes since the last visit and not the welcome strip')
-  const rt = async (s) => (await r.locator(s).first().boundingBox())?.y ?? -1
-  expect(await rt('[data-home-picture]') <= await rt('[data-home-paths]') && await rt('[data-home-paths]') <= await rt('[data-home-since]') && await rt('[data-home-since]') <= await rt('[data-home-download]'), '002a: on a return, the box of changes since the last visit comes after the Book and beside Download')
-  expect(Math.abs(await rt('[data-home-since]') - await rt('[data-home-download]')) < 2, '002a: the box of changes since the last visit stands beside Download')
-  expect(!/\d{4}-\d{2}-\d{2}/.test(await r.textContent('[data-home-since]')) && /20 November 2026/.test(await r.textContent('[data-home-since]')), '008: the date is in plain words')
+  expect(await r.locator('[data-home-return]').count() === 1 && await r.locator('[data-home-first]').count() === 0, '009a: a return sees no welcome strip')
   const rra = await r.locator('[data-home-answer]').first().boundingBox(), apx = await r.locator('[data-home-applications]').first().boundingBox(), pix = await r.locator('[data-home-picture]').first().boundingBox()
   expect(Math.abs(apx.y - rra.y) < 1 && apx.x + apx.width <= rra.x, `002a: on a return, the quote stands beside the applications (${Math.round(apx.y)} ${Math.round(rra.y)})`)
   expect(pix.y + pix.height <= apx.y && pix.x >= apx.x, `002a: on a return, the big picture is the second column of the first part, above the applications (${Math.round(pix.y)} ${Math.round(apx.y)})`)
-  const items = await r.$$eval('[data-home-since] li', (l) => l.length)
-  expect(items >= 1 && items <= 3, `009a: at most three titles (${items})`)
-  expect(!/\b\d+ (new|changes|updates|articles|pages)\b/i.test(await r.textContent('[data-home-return]')), '009a: no count of changes')
+  expect(await r.locator('[data-home-since]').count() === 0, '009a: release 1.0 has no box of changes since the last visit')
   await back.close()
 
   // T-SITE-009b: with storage blocked the page shows the first visit and the console shows no error.

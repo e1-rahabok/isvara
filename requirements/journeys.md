@@ -46,16 +46,18 @@ Test scenarios:
 
 ### R-JOURNEY-004 A returning visitor sees what changed
 
+Release 1.0 starts this journey at the menu's What's New. The home page's box "Since your last visit" waits until after release 1.0 ([R-SITE-024](site.md#r-site-024-a-returning-visitor-sees-the-changes-since-their-last-visit), the author, 2026-12-06).
+
 Why: a weekly visitor returns to know what changed, and a corrected page must say so.
 
 Source: SCOPE-9 (knowing what changed; corrections marked); Q-WS-16.
 
-- Given the home page and a What's New entry with one corrected page of the Book
-- When the visitor opens "This week", then the corrected page
+- Given a What's New entry with one corrected page of the Book
+- When the visitor opens What's New from the menu, then the corrected page
 - Then What's New marks the correction, and the page shows its "Corrected on" date
 
 Test scenarios:
-- T-JOURNEY-004a (anywhere, journey test `whats-new.journey.mjs`, to write): on a preview built with a fixture week, home, with a last visit set in the browser, → "Since your last visit" → What's New → the corrected page; the page's header holds "Corrected on" with the fixture's date.
+- T-JOURNEY-004a (anywhere, journey test `whats-new.journey.mjs`, to write): on a preview built with a fixture week, the menu's What's New → the corrected page; the page's header holds "Corrected on" with the fixture's date.
 
 ### R-JOURNEY-005 A learner tests themselves and lands on the explanation
 
@@ -64,11 +66,11 @@ Why: a learner who gets a question wrong must reach the section that explains it
 Source: SCOPE-9 (practice: the quiz, the mastery map).
 
 - Given `/practice`
-- When the visitor starts a quiz round on CPU and answers one question wrong
+- When the visitor opens the mastery map, starts a quiz round on CPU from its cell and answers one question wrong
 - Then the explanation shows the correct option and a link to the section that explains it, the link opens that section of the Book, and the mastery map shows the round
 
 Test scenarios:
-- T-JOURNEY-005a (anywhere, journey test `practice.journey.mjs`, to write): `/practice` → Quiz → CPU; pick a wrong option; the link opens `/read/<book>/<page>#<section>` and the section exists; `/practice/mastery` shows the CPU cell changed.
+- T-JOURNEY-005a (anywhere, journey test `practice.journey.mjs`, to write): `/practice` → Mastery map → the CPU cell; pick a wrong option; the link opens `/read/<book>/<page>#<section>` and the section exists; `/practice/mastery` shows the CPU cell changed.
 
 ### R-JOURNEY-006 A vCommunity member corrects a page of the Book
 

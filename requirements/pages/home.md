@@ -37,7 +37,7 @@ The author's wording, 2026-12-06, grammar fixed (workspace, spec/author-input/in
 - Open any of the three starts, the SP5 framework or the Book in order.
 - Open the Capacity planner or the TCO calculator from the Tools row, or follow "More tools" to the tools page.
 - Open the quote's page, or take the quiz of the week.
-- A returning visitor also sees "Continue reading" and "Since your last visit"; a first visit sees one line on what the site is.
+- A returning visitor also sees "Continue reading"; a first visit sees one line on what the site is. "Since your last visit" waits until after release 1.0 (R-SITE-024).
 
 ## Source of the content
 
