@@ -196,11 +196,12 @@ The home page is one address for everyone. A first visit and a return differ onl
 5. **Search and Ask, each across the full width** (columns 1 to 12 of 12, to use): Search box: the Book, figures, metrics, misreadings; Ask box: "Ask Agent E2 about your environment"  [Ask]
 6. **Two applications** (columns 1 to 7 of 12): PCM (Private Cloud Manager): the KPIs of a lab, explained by Agent E2; Your own vCenter: a rebuilt vCenter, sample data; Each: Runs in your private cloud · Try the hosted copy · How to get it; Your own vCenter shows once its hosted copy is live
 7. **Quote of the week** (columns 8 to 12 of 12, to use): One of the author's lines, the mistake it corrects shown in red above it; Click: the detail; CIO brief: the eleven corrections on one page →
-8. **Quiz of the week** (columns 1 to 4 of 12, to use): Five questions for the week; A score to share
-9. **The Book** (columns 5 to 12 of 12): In order: Executive Summary · Part 1 · Part 2 · Part 3 · Part 4; The SP5 framework, in order; From an object: Guest OS · VM · ESXi · Cluster · Datastore; From a technology: CPU · Memory · Storage · Network; From an operation: Performance · Capacity · Availability · Configuration
-10. **What isvara.io is (first visit only)** (columns 1 to 4 of 12, only in that case): One line on what isvara.io is, then:; Search · Ask · Read
-11. **Download** (columns 5 to 8 of 12): The book and its files
-12. **Spec-driven Development** (columns 9 to 12 of 12): Tutorial on building; with an AI agent
+8. **Tools, a row of its own across the full width** (columns 1 to 12 of 12, to use): Two cards: Capacity planner · TCO calculator; More tools → opens the tools page
+9. **Quiz of the week** (columns 1 to 4 of 12, to use): Five questions for the week; A score to share
+10. **The Book** (columns 5 to 12 of 12): In order: Executive Summary · Part 1 · Part 2 · Part 3 · Part 4; The SP5 framework, in order; From an object: Guest OS · VM · ESXi · Cluster · Datastore; From a technology: CPU · Memory · Storage · Network; From an operation: Performance · Capacity · Availability · Configuration
+11. **What isvara.io is (first visit only)** (columns 1 to 4 of 12, only in that case): One line on what isvara.io is, then:; Search · Ask · Read
+12. **Download** (columns 5 to 8 of 12): The book and its files
+13. **Spec-driven Development** (columns 9 to 12 of 12): Tutorial on building; with an AI agent
 
 </details>
 <!-- end wireframe home-first-visit -->
@@ -217,12 +218,13 @@ The home page is one address for everyone. A first visit and a return differ onl
 5. **Search and Ask, each across the full width** (columns 1 to 12 of 12, to use): Search box  ·  Ask box, with "Continue your last thread" when one is kept
 6. **Two applications** (columns 1 to 7 of 12): PCM · Your own vCenter (once its hosted copy is live) · Runs in your private cloud
 7. **Quote of the week** (columns 8 to 12 of 12, to use): One of the author's lines, the mistake it corrects shown in red above it; Click: the detail; CIO brief: the eleven corrections on one page →
-8. **Quiz of the week** (columns 1 to 4 of 12, to use): Five questions for the week; Your last score
-9. **Continue reading (return visit only)** (columns 5 to 12 of 12, only in that case): The last page of the Book read, at its section
-10. **The Book** (columns 5 to 12 of 12): In order · The SP5 framework · From an object · a technology · an operation
-11. **Since your last visit (return visit only)** (columns 1 to 4 of 12, only in that case): The three newest changes, a correction marked; Opens What's New →
-12. **Download** (columns 5 to 8 of 12): The book and its files
-13. **Spec-driven Development** (columns 9 to 12 of 12): The tutorial
+8. **Tools, a row of its own across the full width** (columns 1 to 12 of 12, to use): Two cards: Capacity planner · TCO calculator; More tools → opens the tools page
+9. **Quiz of the week** (columns 1 to 4 of 12, to use): Five questions for the week; Your last score
+10. **Continue reading (return visit only)** (columns 5 to 12 of 12, only in that case): The last page of the Book read, at its section
+11. **The Book** (columns 5 to 12 of 12): In order · The SP5 framework · From an object · a technology · an operation
+12. **Since your last visit (return visit only)** (columns 1 to 4 of 12, only in that case): The three newest changes, a correction marked; Opens What's New →
+13. **Download** (columns 5 to 8 of 12): The book and its files
+14. **Spec-driven Development** (columns 9 to 12 of 12): The tutorial
 
 </details>
 <!-- end wireframe home-return -->
@@ -352,7 +354,7 @@ The page a CIO reads in three minutes ([design-directions.md](design-directions.
 
 ### Tools
 
-- `/tools` lists the tools in three groups. Plan and prove: Capacity planner (first), Cost and Price calculator, Failover capacity. Measure and operate: Super metric builder, Dashboard blueprint, RVTools health check. Diagnose: Advanced troubleshooting (the author's talk).
+- `/tools` lists the tools in three groups. Plan and prove: Capacity planner (first), TCO calculator, Failover capacity. Measure and operate: Super metric builder, Dashboard blueprint, RVTools health check. Diagnose: Advanced troubleshooting (the author's talk).
 - Every tool page has its inputs on the left and its result on the right; each number cites the section of the Book and catalog row it comes from.
 
 <!-- wireframe tool: generated by build/website/scripts/draw-wireframes.mjs, do not edit -->
@@ -369,15 +371,15 @@ The page a CIO reads in three minutes ([design-directions.md](design-directions.
 </details>
 <!-- end wireframe tool -->
 
-- The Cost and Price calculator at `/tools/cost-calculator` is a flow. A map of six steps stays at the top. Each step reads from the one before it: "Takes from" names the numbers it uses, as links to those numbers, and "Gives" names the numbers it hands on. Every number shows its formula with the values filled in.
+- The TCO calculator at `/tools/tco-calculator` is a flow. A map of six steps stays at the top. Each step reads from the one before it: "Takes from" names the numbers it uses, as links to those numbers, and "Gives" names the numbers it hands on. Every number shows its formula with the values filled in.
 
 <!-- wireframe tool-flow: generated by build/website/scripts/draw-wireframes.mjs, do not edit -->
-![The Cost and Price calculator, a flow of six steps, desktop](wireframes/tool-flow.svg)
+![The TCO calculator, a flow of six steps, desktop](wireframes/tool-flow.svg)
 
 <details><summary>The parts, top to bottom</summary>
 
 1. **Header** (full width): isvara · Read · Ask · Applications · Practice · Tools · Download · Search ⌘K · theme
-2. **Trail and title** (columns 1 to 12 of 12): Tools / Cost and Price calculator
+2. **Trail and title** (columns 1 to 12 of 12): Tools / TCO calculator
 3. **The map** (columns 1 to 12 of 12): Your VMs → VMs per host → Cost of one host → Cost of one VM → Your private cloud → Public cloud and saving; Each box shows its headline number and scrolls to its step
 4. **Step 1, Your VMs** (columns 1 to 12 of 12, to use): Takes from: nothing; Number of VMs · split across Gold, Silver, Bronze · the standard VM · drop an RVTools export; Gives: VMs in each class, the standard VM
 5. **Step 2, VMs per host** (columns 1 to 12 of 12, to use): Takes from: VMs in each class, the standard VM (links to those numbers); Host cores, speed, memory, sockets · hosts in a cluster · spare hosts · open in the capacity planner; Gives: VMs per host in each class, and the limit that binds

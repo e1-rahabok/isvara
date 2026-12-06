@@ -54,7 +54,7 @@ The words of these pages are still in the site's code. Each moves in its own pul
 - `team`
 - `tool-advanced-troubleshooting`
 - `tool-capacity-planner`
-- `tool-cost-calculator`
+- `tool-tco-calculator`
 - `tool-dashboard-blueprint`
 - `tool-failover-capacity`
 - `tool-super-metric`

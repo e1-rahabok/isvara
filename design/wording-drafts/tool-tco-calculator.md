@@ -1,10 +1,10 @@
-# Cost and Price calculator
+# TCO calculator
 
-Address: `/tools/cost-calculator`. Change the text under each heading. Keep each heading and any word in braces, such as `{years}`: the site fills it in. A price or a size in these words is an example that the page marks as an example.
+Address: `/tools/tco-calculator`. Change the text under each heading. Keep each heading and any word in braces, such as `{years}`: the site fills it in. A price or a size in these words is an example that the page marks as an example.
 
 ## browser-title
 <!-- Shown: the title of the browser tab and of search results -->
-Cost and Price calculator
+TCO calculator
 
 ## browser-description
 <!-- Shown: the short description that search results show under the title -->
@@ -12,11 +12,11 @@ What a VM costs in your private cloud, in each class of service, and how that co
 
 ## page-title
 <!-- Shown: the heading at the top of the page -->
-Cost and Price calculator
+TCO calculator
 
 ## page-intro
 <!-- Shown: the sentence under the heading -->
-Follow the six steps from your VMs to the saving. Each step shows which numbers it takes from the steps before it, and the arithmetic with your values filled in.
+TCO means total cost of ownership. Follow the six steps from your VMs to the saving. Each step shows which numbers it takes from the steps before it, and the arithmetic with your values filled in.
 
 ## map-label
 <!-- Shown: the label above the row of six boxes at the top -->
@@ -436,7 +436,7 @@ This is the author's guide and not an official assessment by Broadcom or VMware.
 
 ## phone-title
 <!-- Shown: the heading of the box that invites a phone visitor to the desktop -->
-The Cost and Price calculator is built for a desktop screen
+The TCO calculator is built for a desktop screen
 
 ## phone-text
 <!-- Shown: the sentence in that box -->

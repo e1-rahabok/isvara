@@ -15,6 +15,7 @@ Sends a visitor to the one thing they came for: search the Book, ask a question,
 7. Two applications: PCM and Your own vCenter, each with a hosted copy and how to get it.
 5. Quote of the week, with the mistake it corrects shown in red above it, and a link to the CIO brief.
 3. This week: the Book as pages, technical notes, the whole concept, What's New, and today's question.
+11. Tools: a row of its own across the full width, under the applications and the quote of the week, with two cards, the Capacity planner and the TCO calculator, and a link "More tools" to `/tools`.
 6. Quiz of the week.
 4. The Book: in its order, the SP5 framework, and the three starts (object, technology, operation).
 9. Download and Spec-driven Development.

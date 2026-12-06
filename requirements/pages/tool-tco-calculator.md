@@ -1,6 +1,6 @@
-# Cost and Price calculator
+# TCO calculator
 
-- Address: `/tools/cost-calculator`
+- Address: `/tools/tco-calculator`
 - For: Practitioner
 
 ## Purpose
@@ -36,7 +36,7 @@ The page shows an invitation to the desktop instead, with Copy link and Share.
 
 Ratios, overheads, limits, the price of each class relative to Gold and the licence minimum from Agent E2's rows; the method from the author's workbook; each price is an input with an example default.
 
-The words: drafted in full in [design/wording-drafts/tool-cost-calculator.md](../../design/wording-drafts/tool-cost-calculator.md), 110 entries in the format of R-WORDING-002. The wording check fails a file in `build/website/wording/` that no code reads (R-WORDING-003), so the build's pull request moves the draft there, unchanged, in the same pull request as the code that reads each entry, and adds the file's row to the folder's README (R-WORDING-006). The page has no word typed in its code.
+The words: drafted in full in [design/wording-drafts/tool-tco-calculator.md](../../design/wording-drafts/tool-tco-calculator.md), 110 entries in the format of R-WORDING-002. The wording check fails a file in `build/website/wording/` that no code reads (R-WORDING-003), so the build's pull request moves the draft there, unchanged, in the same pull request as the code that reads each entry, and adds the file's row to the folder's README (R-WORDING-006). The page has no word typed in its code.
 
 ## More detail
 

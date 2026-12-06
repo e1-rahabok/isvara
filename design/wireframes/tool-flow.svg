@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1000" height="763" viewBox="0 0 1000 763" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">
 <rect width="1000" height="763" fill="#ffffff"/>
-<text x="20" y="26" font-size="15" font-weight="bold" fill="#222">The Cost and Price calculator, a flow of six steps</text>
-<text x="20" y="44" font-size="11.5" fill="#555">/tools/cost-calculator · desktop, 1,440 px wide</text>
+<text x="20" y="26" font-size="15" font-weight="bold" fill="#222">The TCO calculator, a flow of six steps</text>
+<text x="20" y="44" font-size="11.5" fill="#555">/tools/tco-calculator · desktop, 1,440 px wide</text>
 <text x="980" y="26" font-size="11" fill="#555" text-anchor="end">Dashed: shown only in the case it names</text>
 <text x="980" y="44" font-size="11" fill="#555" text-anchor="end">Darker: something the visitor uses</text>
 <rect x="20" y="60" width="960" height="666.6666666666666" rx="8" fill="#fafafa" stroke="#333" stroke-width="1.5"/>
@@ -10,7 +10,7 @@
 <text x="28.0" y="92.0" font-size="10.5" fill="#333">isvara · Read · Ask · Applications · Practice · Tools · Download · Search ⌘K · theme</text>
 <rect x="100.0" y="124.0" width="800.0" height="40.0" rx="5" fill="#f3f3f3" stroke="#8a8a8a" stroke-width="1.2"/>
 <text x="108.0" y="141.0" font-size="12" font-weight="bold" fill="#222">Trail and title</text>
-<text x="108.0" y="156.0" font-size="10.5" fill="#333">Tools / Cost and Price calculator</text>
+<text x="108.0" y="156.0" font-size="10.5" fill="#333">Tools / TCO calculator</text>
 <rect x="100.0" y="177.3" width="800.0" height="64.0" rx="5" fill="#f3f3f3" stroke="#8a8a8a" stroke-width="1.2"/>
 <text x="108.0" y="194.3" font-size="12" font-weight="bold" fill="#222">The map</text>
 <text x="108.0" y="209.3" font-size="10.5" fill="#333">Your VMs → VMs per host → Cost of one host → Cost of one VM → Your private cloud → Public cloud and saving</text>
