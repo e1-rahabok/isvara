@@ -2,7 +2,7 @@
 
 Words of the header, the menu and the footer that every page shows. Change the text under a heading. Keep each heading.
 
-Moved so far: the names of the links. The other words of the header, the menu and the footer, such as the visits counter, the theme switch and the copyright line, move in a later pull request (R-WORDING-006).
+Header, menu and footer. The names of the links come first, then the other words: the site name, the Search button, the theme switch, the visits counter, the menu button and the copyright line.
 
 ## read
 <!-- Shown: the first entry of the header, and the first entry of the menu from 768 to 1,300 pixels -->
@@ -67,3 +67,47 @@ Learn
 ## todays-question
 <!-- Shown: the third entry of the phone menu -->
 Today's question
+
+## site-name
+<!-- Shown: the name beside the logo at the left of the header, and the name beside the logo in the footer -->
+Isvara
+
+## search
+<!-- Shown: the Search button of the header, on a desktop and on a phone -->
+Search
+
+## theme-to-light
+<!-- Shown: the hover text and the accessible name of the theme button while the site is dark -->
+Switch to light theme
+
+## theme-to-dark
+<!-- Shown: the hover text and the accessible name of the theme button while the site is light -->
+Switch to dark theme
+
+## visits-title
+<!-- Shown: the hover text of the visits counter in the header -->
+Total visits to Isvara
+
+## visits-label
+<!-- Shown: the word after the number in the visits counter -->
+visits
+
+## menu-open
+<!-- Shown: the menu button of the header below 1,300 pixels, while the menu is closed -->
+Menu
+
+## menu-close
+<!-- Shown: the menu button of the header below 1,300 pixels, while the menu is open -->
+Close
+
+## menu-label
+<!-- Shown: the name of the open menu for a screen reader; not seen on the page -->
+Menu
+
+## best-on-desktop
+<!-- Shown: the small heading in the phone menu above the pages that suit a desktop -->
+Best on a desktop
+
+## copyright
+<!-- Shown: the line at the right of the footer -->
+© 2026 Isvara

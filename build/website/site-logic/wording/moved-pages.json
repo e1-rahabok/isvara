@@ -7,6 +7,10 @@
   "tool-tco-calculator": [
     "user-interface/tools/TcoCalculator.tsx"
   ],
+  "frame": [
+    "user-interface/frame/Shell.tsx",
+    "user-interface/frame/menus.ts"
+  ],
   "tool-capacity-planner": [
     "user-interface/tools/CapacityPlanner.tsx"
   ],
