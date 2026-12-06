@@ -21,12 +21,18 @@ export function parseWording(text) {
     if (!current) return;
     // Comments are for the author: a comment may span lines or sit inside a line, and is dropped. The one that starts "Shown:" says where the entry appears.
     let shown = '';
-    let body = current.body.join('\n').replace(/<!--([\s\S]*?)-->/g, (_m, inner) => {
-      const m = inner.trim().match(/^Shown:\s*([\s\S]+)$/);
+    let body = '';
+    let rest = current.body.join('\n');
+    for (;;) {
+      const open = rest.indexOf('<!--');
+      if (open < 0) { body += rest; break; }
+      const close = rest.indexOf('-->', open + 4);
+      body += rest.slice(0, open);
+      if (close < 0) { problems.push({ line: current.line, entry: current.name, message: 'has a comment that never ends with -->' }); break; }
+      const m = rest.slice(open + 4, close).trim().match(/^Shown:\s*([\s\S]+)$/);
       if (m) shown = m[1].replace(/\s+/g, ' ').trim();
-      return '';
-    });
-    if (body.includes('<!--')) problems.push({ line: current.line, entry: current.name, message: 'has a comment that never ends with -->' });
+      rest = rest.slice(close + 3);
+    }
     const value = body.replace(/[ \t]+\n/g, '\n').replace(/\n{3,}/g, '\n\n').trim();
     entries.push({ name: current.name, shown, value, line: current.line });
     if (!shown) problems.push({ line: current.line, entry: current.name, message: 'has no "<!-- Shown: ... -->" comment that says where the text appears' });
