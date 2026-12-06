@@ -136,6 +136,13 @@ Four connected repositories make one product. A knowledge service answers like a
 - **What the record shows.** In CI, the roadmap-line check failed on both pull requests: the start of the line was 17 characters and 25 were needed. QA's second report found three faults. The last row had unequal heights, 126 against 202 pixels. The old label "Download" was left in drawings and design text. The gaps between rows differed, and no requirement stated them. Pull request 192 removed the box "Since your last visit" while this one was open. QA passed the third round, and both pull requests merged.
 - **Lesson.** Search every repository for each old label before the first push, and write the gaps between rows into the requirement.
 
+## Day sixteen: the tutorial follows the method
+
+- **The question.** The author asked whether the tutorial is updated each time the method improves, and whether it covers the rules of CLAUDE.md. The message is in the author's record, section "The tutorial follows each change of the method".
+- **What the record shows.** Before [the map change](https://github.com/e1-rahabok/private-cloud-workspace/pull/385), the only check on the rules template compared section headings, in [`tools/tutorial_check.py`](../tools/tutorial_check.py). The template kept 22 numbered rules while CLAUDE.md held 12. Rules merged since the last full pass of the tutorial were taught in no chapter; the requirements file for this work lists them. QA sent that change back once: [its report](https://github.com/e1-rahabok/private-cloud-workspace/pull/385#issuecomment-7459141178) found chapter 13 still saying 22 rules and three rule clauses taught nowhere. The site's check of short lines then failed on the heading "Day fifteen: one page, seven rulings" in the CI log of [the site's tutorial copy](https://github.com/e1-rahabok/isvara/pull/194), because the workspace did not read tutorial text by that rule. CI on [the short-line check](https://github.com/e1-rahabok/private-cloud-workspace/pull/388) failed once because a milestone review page was out of date.
+- **The fix.** [The map change](https://github.com/e1-rahabok/private-cloud-workspace/pull/385) adds a hash and the teaching phrases of each CLAUDE.md rule and each method file to a map. The check fails when a rule changes, a file is new, or a phrase leaves its chapter. [A one-line change](https://github.com/e1-rahabok/private-cloud-workspace/pull/387) rewords the heading. [The short-line check](https://github.com/e1-rahabok/private-cloud-workspace/pull/388) reads the site's rule on every tutorial file, and its tests plant the word limit and a long arrow chain.
+- **Lesson.** A promise to keep one file in step with another has no trigger, so write it as a check that fails when either changes. Run the rules of the site that shows a text on that text in its own repository.
+
 ## Lessons by chapter
 
 | Chapter | Lesson |
@@ -161,3 +168,5 @@ Four connected repositories make one product. A knowledge service answers like a
 | 12 | Meet a word budget by tightening, never by dropping a rule |
 | 12 | Search every repository for each old label before the first push |
 | 7 | Write the gaps between rows into the requirement, and measure them |
+| 12 | Keep two files in step with a check that fails when either changes |
+| 11 | Run the site's text rules on text in the repository that holds it |
