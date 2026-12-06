@@ -10,8 +10,8 @@ Sends a visitor to the one thing they came for: search the Book, ask a question,
 ## Sections, in order
 
 1. Header with the menu (Read, Ask, Applications, Practice, Tools, Download), search and the theme switch.
-2. One title, the main text, a search box and an Ask box. 2 column-split.
-8. The Big Picture. Parts of the product, with a link to the whole concept. Placed as 2nd column.
+2. One title on one line, across the full width. Under it, two columns: the main text, and the Big Picture beside it, starting at the height of the main text. Under both, the search box and the Ask box, each across the full width.
+8. The Big Picture: one drawing of six short names, The Book, The Workshop, The AI Brain, The Site, The Data and The Demo, taken from the names in the drawing of the concept page. The whole drawing is one link to the concept page. It has no other text and no heading. Placed as the 2nd column of the line above.
 7. Two applications: PCM and Your own vCenter, each with a hosted copy and how to get it.
 5. Quote of the week, with the mistake it corrects shown in red above it, and a link to the CIO brief.
 3. This week: the Book as pages, technical notes, the whole concept, What's New, and today's question.
@@ -27,11 +27,12 @@ The author's wording, 2026-12-06, grammar fixed (workspace, spec/author-input/in
 - Title: Private Cloud Management
 - Text: Best practices for running a VMware-based private cloud for enterprises. This site offers tools, applications and an AI agent to help VMware professionals and IT leaders transform complaint-based, alert-driven IT operations. It gives practical steps to evolve to proactive operations, a necessary step toward automated, self-driving operations based on the four types of service level agreement (SLA).
 - The site name and the page title tags keep "Isvara": the author asked for the main text only.
-- On a phone the page hides this block, as before (`.home-intro` in signal.css).
+- On a phone the page hides this block and the Big Picture, as before (`.home-intro` in signal.css); the phone keeps the Ask box and search of its own set.
 
 ## Actions of the visitor
 
 - Search and Ask from the first screen.
+- Click the Big Picture to open the concept page (`/concept`).
 - Open any of the three starts, the SP5 framework or the Book in order.
 - Open the quote's page, take the quiz of the week or answer today's question.
 - A returning visitor also sees "Continue reading" and "Since your last visit"; a first visit sees one line on what the site is.

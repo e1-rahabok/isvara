@@ -1,6 +1,6 @@
 // T-SITE-002a (R-SITE-002), T-SITE-009a and T-SITE-009b (R-SITE-009): the home page in a browser.
 //   BASE_URL=http://localhost:3000 node ../../qa/test-home.mjs     (CHROME_PATH names a Chrome for Playwright)
-// The parts that exist are checked in the order of requirements/pages/home.md: search and Ask beside the big picture, the two
+// The parts that exist are checked in the order of requirements/pages/home.md: the title on one line, the main text beside the big picture, search and Ask across the full width, the two
 // applications beside the answer, the quiz beside the three paths, Download and Spec-driven Development. The quote of the week, the quiz of the week and the page for leaders belong to other
 // requirements (R-SITE-012, R-PRACTICE-008, R-SITE-014): here only that the quote stands in the answer's box, and that the quiz of the week and
 // CIO brief show exactly when their pages are built. The phone's home page (R-SITE-008, T-SITE-008a) is checked at 375 pixels at the end.
@@ -38,12 +38,42 @@ try {
   const an = boxes.find((b) => b.s === '[data-home-answer]')
   const ap1 = boxes.find((b) => b.s === '[data-home-applications]'), pi1 = boxes.find((b) => b.s === '[data-home-picture]'), se1 = boxes.find((b) => b.s === '[data-home-search]')
   expect(ap1 && an && Math.abs(ap1.y - an.y) < 1 && ap1.x + ap1.width <= an.x, '002a: the quote stands beside the applications, to their right, at the same top')
-  expect(pi1 && se1 && pi1.y < se1.y + se1.height && se1.x + se1.width <= pi1.x + 1 && pi1.y + pi1.height <= ap1.y, '002a: the big picture is the second column of the first part, beside the title, search and Ask, above the applications')
+  expect(pi1 && se1 && pi1.y + pi1.height <= se1.y + 1 && se1.y + se1.height <= ap1.y, '002a: the big picture sits above the search box, and the search box above the applications')
   const fv = boxes.find((b) => b.s === '[data-home-first]'), dl = boxes.find((b) => b.s === '[data-home-download]')
   expect(fv && dl && Math.abs(fv.y - dl.y) < 2 && fv.x < dl.x, '002a: the welcome strip stands beside Download, to its left')
   const paths = boxes.find((b) => b.s === '[data-home-paths]')
   const others = boxes.filter((b) => !['[data-home-paths]', '[data-home-search]'].includes(b.s))
   expect(paths && others.every((o) => paths.width > o.width && paths.height > o.height), '002a: at 1,440 pixels the three paths are the widest and tallest part')
+  // T-SITE-002f: one-line title, the big picture as one link, search and Ask across the full width, at three desktop widths. A page of its own, so that the visit it records leaves the first visit of the other checks alone.
+  const pf = await (await browser.newContext({ viewport: { width: 1440, height: 900 } })).newPage()
+  await pf.goto(base + '/', { waitUntil: 'networkidle' })
+  for (const width of [1440, 1024, 768]) {
+    await pf.setViewportSize({ width, height: 900 })
+    const t = await pf.locator('main h1').first().evaluate((e) => ({ h: e.getBoundingClientRect().height, lh: parseFloat(getComputedStyle(e).lineHeight), x: e.getBoundingClientRect().x }))
+    expect(t.h <= t.lh * 1.2, `002f: at ${width} pixels the title is one line (${Math.round(t.h)} px high, one line is ${Math.round(t.lh)})`)
+    const intro = await pf.locator('.home-top-main p').first().boundingBox()
+    const pic = await pf.locator('[data-home-picture]').first().boundingBox()
+    const sea = await pf.locator('[data-home-search]').first().boundingBox()
+    const askb = await pf.locator('.home-ask').first().boundingBox()
+    const content = await pf.locator('main section').first().evaluate((e) => { const r = e.getBoundingClientRect(), cs = getComputedStyle(e); return { left: r.left + parseFloat(cs.paddingLeft), right: r.right - parseFloat(cs.paddingRight) } })
+    if (width >= 901) expect(Math.abs(pic.y - intro.y) <= 20 && pic.x >= intro.x + intro.width - 1, `002f: at ${width} pixels the big picture starts at the height of the main text, to its right (picture ${Math.round(pic.y)}, text ${Math.round(intro.y)})`)
+    expect(pic.y + pic.height <= sea.y + 1, `002f: at ${width} pixels the big picture is above the search box`)
+    for (const [n, b] of [['search box', sea], ['Ask box', askb]]) expect(Math.abs(b.x - content.left) <= 2 && Math.abs(b.x + b.width - content.right) <= 2, `002f: at ${width} pixels the ${n} spans the width of the content (${Math.round(b.x)} to ${Math.round(b.x + b.width)}, content ${Math.round(content.left)} to ${Math.round(content.right)})`)
+  }
+  await pf.setViewportSize({ width: 1440, height: 900 })
+  const pl = pf.locator('a[data-home-picture]')
+  expect(await pl.getAttribute('href') === '/concept' && (await pl.getAttribute('aria-label') || '').length > 10, '002f: the big picture is one link to /concept with an accessible name')
+  const names = (await pl.locator('svg text').allTextContents()).join('|')
+  expect(names === 'The Book|The Workshop|The AI Brain|The Site|The Data|The Demo', `002f: the big picture holds the six names and no other text (${names})`)
+  await pf.locator('[data-home-search]').first().focus()
+  let focused = false
+  for (let i = 0; i < 40 && !focused; i++) { await pf.keyboard.press('Shift+Tab'); focused = await pf.evaluate(() => document.activeElement?.getAttribute('data-home-picture') !== null && document.activeElement?.tagName === 'A') }
+  expect(focused, '002f: the big picture takes focus from the keyboard')
+  if (focused) expect(await pl.evaluate((e) => getComputedStyle(e).outlineStyle !== 'none'), '002f: the focused big picture shows an outline')
+  await pf.keyboard.press('Enter')
+  await pf.waitForURL(/\/concept$/)
+  expect(pf.url().endsWith('/concept'), '002f: Enter on the big picture opens the concept page')
+  await pf.context().close()
   const hrefs = await page.$$eval('main a[href^="/"]', (l) => [...new Set(l.map((a) => a.getAttribute('href').split('#')[0]))])
   for (const h of hrefs) expect((await page.request.get(base + h)).status() === 200, `002a: ${h} resolves`)
   for (const t of ['Executive Summary', 'The five-area framework', 'From an object', 'From a technology', 'From an operation']) expect((await page.textContent('[data-home-paths]')).includes(t), `002a: the paths name "${t}"`)
@@ -63,6 +93,7 @@ try {
   const cq = await browser.newContext({ viewport: { width: 1440, height: 900 } })
   const pq = await cq.newPage()
   await pq.goto(base + '/', { waitUntil: 'networkidle' })
+  await pq.locator('[data-home-answer]').scrollIntoViewIfNeeded()
   const boxq = await pq.locator('[data-home-answer]').boundingBox()
   const href = await pq.locator('[data-quote-of-the-week]').first().getAttribute('href')
   await pq.mouse.click(boxq.x + 5, boxq.y + boxq.height - 5)

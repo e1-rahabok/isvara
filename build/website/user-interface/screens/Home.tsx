@@ -7,6 +7,7 @@ import { newestSince, type Entry, type Recent } from '@/site-logic/weekly-change
 import { useSig } from '../frame/store';
 import { useAgent } from '@/user-interface/ask/AgentProvider';
 import { HomePhone } from './HomePhone';
+import { HomeConceptPicture } from './HomeConceptPicture';
 import { MONO } from '../frame/ui';
 import { ContinueReading } from '../reader/ContinueReading';
 import { ApplicationCards, type CardsProps } from './ApplicationCards';
@@ -64,16 +65,19 @@ export function Home({ starts, parts, entries, applications, quote, built }: Hom
   return (
     <main>
       <section style={{ ...section, paddingTop: 'clamp(32px,5vw,72px)' }}>
+        <h1 className="home-intro" style={{ margin: '0', whiteSpace: 'nowrap', fontSize: 'clamp(34px,4.6vw,60px)', fontWeight: '500', letterSpacing: '-.04em', lineHeight: '1.04' }}>{wording('home', 'hero-title')}</h1>
         <div className="home-top">
         <div className="home-top-main">
-        <h1 className="home-intro" style={{ margin: '0', fontSize: 'clamp(34px,4.6vw,60px)', fontWeight: '500', letterSpacing: '-.04em', lineHeight: '1.04', textWrap: 'balance', maxWidth: '18ch' }}>{wording('home', 'hero-title')}</h1>
         <p className="home-intro" style={{ margin: '16px 0 0', maxWidth: '62ch', fontSize: 'clamp(16px,1.4vw,18px)', lineHeight: '1.6', color: 'var(--mute)' }}>
           {wording('home', 'hero-intro')}
         </p>
         <p data-home-answer-line className="home-intro" style={{ margin: '12px 0 0', maxWidth: '62ch', fontSize: 'clamp(16px,1.4vw,18px)', lineHeight: '1.6', color: 'var(--ink)' }}>
           {wording('home', 'hero-problem')}
         </p>
-        <div className="home-hero" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(min(100%,360px),1fr))', gap: '14px', marginTop: '28px' }}>
+        </div>
+        <HomeConceptPicture />
+        </div>
+        <div className="home-hero" style={{ display: 'grid', gridTemplateColumns: 'minmax(0,1fr)', gap: '14px', marginTop: '28px' }}>
           <button type="button" onClick={openPalette} data-home-search className="h-line28" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '12px', padding: '16px 18px', border: '1px solid rgba(var(--line-rgb),.16)', borderRadius: '12px', background: 'var(--panel)', fontSize: '16px', color: 'var(--mute)', textAlign: 'left' }}>
             <span>{wording('home', 'search-button')}</span>
             <span className="sig-hide-phone" style={{ fontFamily: MONO, fontSize: '11.5px', padding: '3px 7px', border: '1px solid rgba(var(--line-rgb),.16)', borderRadius: '4px', whiteSpace: 'nowrap' }}>{sc('K')}</span>
@@ -94,14 +98,6 @@ export function Home({ starts, parts, entries, applications, quote, built }: Hom
         {visit?.kind === 'return' && turns.length > 0 && (
           <Link href="/ask" data-home-thread className="h-text-accent" style={{ display: 'inline-block', marginTop: '12px', fontSize: '15px', fontWeight: '500', color: 'var(--accent)' }}>{wording('home', 'continue-thread')}</Link>
         )}
-        </div>
-        <div className="home-top-side desktop-only" data-home-picture style={box}>
-          <div style={label}>{wording('home', 'picture-label')}</div>
-          <h2 style={h2}>{wording('home', 'picture-title')}</h2>
-          <p style={body}>{wording('home', 'picture-text')}</p>
-          <Link href="/concept" className="h-text-accent" style={{ display: 'inline-block', marginTop: '14px', fontSize: '15px', fontWeight: '500', color: 'var(--accent)' }}>{wording('home', 'picture-link')}</Link>
-        </div>
-        </div>
       </section>
 
       {/* Below 768 pixels the home page is the phone set: the Ask box and search above, then this week, today's question and the invitation (R-SITE-008). */}
