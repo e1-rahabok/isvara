@@ -27,7 +27,7 @@ The words: still in the code of the page. They move to `build/website/wording/co
 
 ## Notes
 
-The footer and menu carry the link; the header does not.
+The compact menu carries the link; the header and the footer do not.
 
 ## More detail
 

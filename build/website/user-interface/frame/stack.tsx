@@ -1,5 +1,5 @@
-// "Powered by": the services and libraries Isvara runs on, with their marks, for the footer's
-// overlay (Stack in Shell.tsx).
+// "Powered by": the services and libraries Isvara runs on, with their marks, for the section of the
+// contents page of Spec-driven Development (app/(about)/how-its-built/page.tsx).
 export type StackItem = { name: string; desc: string; href: string; mark?: React.ReactNode; img?: string };
 
 

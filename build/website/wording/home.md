@@ -171,12 +171,12 @@ The five Word books as PDF files, the calculator workbooks, editable diagrams an
 Go to downloads
 
 ## built-label
-<!-- Shown: the small label of the How it is built box -->
-How it is built
+<!-- Shown: the small label of the Spec-driven Development box -->
+Spec-driven Development
 
 ## built-title
 <!-- Shown: the heading of that box -->
-Tutorial on spec-driven development
+A tutorial on building with an AI agent
 
 ## built-text
 <!-- Shown: the text of that box -->

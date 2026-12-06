@@ -22,7 +22,7 @@ const PHONE = { w: 390, cols: 4, content: 358, gap: 12, scale: 0.8 };
 
 // Kinds: part (a block of content), input (a field or button the visitor uses), when (shown only in
 // the case its title names), header (the site header).
-const HEADER = { c: 1, w: 12, y: 0, h: 64, kind: 'header', t: 'Header', l: ['isvara · Read · Ask · Applications · Practice · Tools · How it\'s built · Download · About us · Search ⌘K · theme'] };
+const HEADER = { c: 1, w: 12, y: 0, h: 64, kind: 'header', t: 'Header', l: ['isvara · Read · Ask · Applications · Practice · Tools · Download · Search ⌘K · theme'] };
 const PHONE_HEADER = { c: 1, w: 4, y: 0, h: 56, kind: 'header', t: 'Header', l: ['isvara · Search · Menu'] };
 
 const PAGES = [
@@ -38,7 +38,7 @@ const PAGES = [
       { c: 5, w: 8, y: 396, h: 300, t: 'The Book', l: ['In order: Executive Summary · Part 1 · Part 2 · Part 3 · Part 4', 'The SP5 framework, in order', 'From an object: Guest OS · VM · ESXi · Cluster · Datastore', 'From a technology: CPU · Memory · Storage · Network', 'From an operation: Performance · Capacity · Availability · Configuration'] },
       { c: 1, w: 4, y: 732, h: 120, kind: 'when', t: 'What isvara.io is (first visit only)', l: ['One line on what isvara.io is, then:', 'Search · Ask · Read'] },
       { c: 5, w: 4, y: 732, h: 120, t: 'Download', l: ['The book and its files'] },
-      { c: 9, w: 4, y: 732, h: 120, t: 'How it\'s built', l: ['Tutorial on spec-driven development', 'with an AI agent'] },
+      { c: 9, w: 4, y: 732, h: 120, t: 'Spec-driven Development', l: ['Tutorial on building', 'with an AI agent'] },
     ],
   },
   {
@@ -54,7 +54,7 @@ const PAGES = [
       { c: 5, w: 8, y: 492, h: 204, t: 'The Book', l: ['In order · The SP5 framework · From an object · a technology · an operation'] },
       { c: 1, w: 4, y: 732, h: 120, kind: 'when', t: 'Since your last visit (return visit only)', l: ['The three newest changes, a correction marked', 'Opens What\'s New →'] },
       { c: 5, w: 4, y: 732, h: 120, t: 'Download', l: ['The book and its files'] },
-      { c: 9, w: 4, y: 732, h: 120, t: 'How it\'s built', l: ['The tutorial'] },
+      { c: 9, w: 4, y: 732, h: 120, t: 'Spec-driven Development', l: ['The tutorial'] },
     ],
   },
   {
@@ -109,7 +109,7 @@ const PAGES = [
     ],
   },
   {
-    id: 'ask', title: 'Ask', address: '/ask', screen: DESKTOP, h: 900,
+    id: 'ask', title: 'Ask', address: '/ask', screen: DESKTOP, h: 940,
     parts: [
       HEADER,
       { c: 1, w: 9, y: 96, h: 60, t: 'Title', l: ['Ask Agent E2 · Day 2 operations of VCF and vSphere'] },
@@ -120,6 +120,7 @@ const PAGES = [
       { c: 1, w: 10, y: 694, h: 70, kind: 'input', t: 'Question box', l: ['Ask a question…'] },
       { c: 11, w: 2, y: 694, h: 70, kind: 'input', t: 'Send', l: [''] },
       { c: 1, w: 12, y: 780, h: 80, kind: 'input', t: 'Files and the privacy box', l: ['+ Screenshot (up to 5 × 5 MB) · + CSV (up to 3 × 2 MB)', 'I removed IP addresses and host names (Send stays off until ticked)'] },
+      { c: 1, w: 12, y: 876, h: 40, t: 'Link under the page', l: ['How Ask is kept safe (shown once that page is built)'] },
     ],
   },
   {

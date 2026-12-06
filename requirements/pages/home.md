@@ -9,7 +9,7 @@ Sends a visitor to the one thing they came for: search the Book, ask a question,
 
 ## Sections, in order
 
-1. Header with the menu (Read, Ask, Applications, Practice, Tools, How it is built, Download, About us), search and the theme switch.
+1. Header with the menu (Read, Ask, Applications, Practice, Tools, Download), search and the theme switch.
 2. One title, the main text, a search box and an Ask box. 2 column-split.
 8. The Big Picture. Parts of the product, with a link to the whole concept. Placed as 2nd column.
 7. Two applications: PCM and Your own vCenter, each with a hosted copy and how to get it.
@@ -17,8 +17,8 @@ Sends a visitor to the one thing they came for: search the Book, ask a question,
 3. This week: the Book as pages, technical notes, the whole concept, What's New, and today's question.
 6. Quiz of the week.
 4. The Book: in its order, the SP5 framework, and the three starts (object, technology, operation).
-9. Download and How it is built.
-10. Footer with the longer list of links.
+9. Download and Spec-driven Development.
+10. Footer with five links: Downloads, Manual, Spec-driven Development, Write to us, Team.
 
 ## Main text
 

@@ -69,6 +69,7 @@ export function Tools() {
           );
         })}
       </div>
+      <p style={{ marginTop: '28px', fontSize: '15px', color: 'var(--mute)' }}>Use the Book from your own AI assistant: <Link href="/mcp" className="h-text-accent" style={{ color: 'var(--accent)' }}>MCP</Link></p>
 
     </main>
   );

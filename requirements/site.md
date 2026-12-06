@@ -10,14 +10,16 @@ Source: SCOPE-9 (return reasons: learning, an expert to ask, tools, knowing what
 
 - Given any page at desktop width
 - When the header shows
-- Then it holds Read, Ask, Applications, Practice, Tools, How it's built, Download and About us, then search, the visits counter (R-SITE-020) and the theme switch
-- And Read opens `/learn`, Applications opens `/applications` (R-SITE-021) and lists PCM and, from the day its hosted copy is live, Your own vCenter (R-VCENTER-013), and About us opens `/team`
-- And the footer and the compact menu hold What's New, Write to us, the manual, The whole concept and MCP
+- Then it holds Read, Ask, Applications, Practice, Tools and Download, then search, the visits counter (R-SITE-020) and the theme switch
+- And Read opens `/learn`, Applications opens `/applications` (R-SITE-021) and lists PCM and, from the day its hosted copy is live, Your own vCenter (R-VCENTER-013)
+- And the footer holds five links and no more: Downloads, Manual, Spec-driven Development, Write to us and Team (the author, 2026-12-06: "Only keep the following from the bottom"), and the compact menu holds What's New, Write to us, the manual, The whole concept and MCP after the header's entries
+- And the Tools page links to MCP, and the Ask page links to How Ask is kept safe once that page is built, so no page loses its only link when the footer shrinks
 - And no page shows a count of articles or pages (the author, 2026-11-29: counts "can get wrong" and "will only clutter the screen"); the one count the header keeps is the visits counter, which the author asked to keep on 2026-12-01 ([R-SITE-020](#r-site-020-the-header-keeps-a-visits-counter-with-the-countries-behind-it))
 - And every entry is a link, not a button
 
 Test scenarios:
 - T-SITE-001a (anywhere, page test): the header's entries are the ones listed, in order, each an `<a href>`; at 1,000 pixels the menu holds them all; at 375 pixels it holds the phone menu of R-SITE-008.
+- T-SITE-001c (anywhere, page test in `qa/test-menu.mjs`): `/tools` holds a link to `/mcp`; `/ask` holds a link to `/safety` exactly when that page is built.
 - T-SITE-001b (anywhere, page test): the home page, `/learn`, a course page, a page of the Book and the footer hold no count of articles or pages, and the only count in the header is the visits counter.
 
 ### R-SITE-002 The home page opens the three paths
@@ -28,10 +30,10 @@ Source: SCOPE-9 (the home page: the three paths, Ask, search, this week's change
 
 - Given the home page
 - When it opens
-- Then it shows the search box and the Ask box, the three paths to read, the main text of [home.md](pages/home.md) under the title, and the quote of the week (R-SITE-012) in a box of its own, titled by itself, with a link titled "CIO brief: the eleven corrections on one page" to the page for CIOs (R-SITE-014), the quiz of the week (R-PRACTICE-008), the two applications (R-SITE-021), the big picture, Download and How it's built
+- Then it shows the search box and the Ask box, the three paths to read, the main text of [home.md](pages/home.md) under the title, and the quote of the week (R-SITE-012) in a box of its own, titled by itself, with a link titled "CIO brief: the eleven corrections on one page" to the page for CIOs (R-SITE-014), the quiz of the week (R-PRACTICE-008), the two applications (R-SITE-021), the big picture, Download and Spec-driven Development
 - And the whole box of the quote of the week is one link to the quote's page (R-SITE-012), with the "CIO brief" link above it as a second link
 - And the three paths take the most space on the screen, as the main content
-- And the parts come in the order of [requirements/pages/home.md](pages/home.md), set by the author on 2026-12-05: the title with search and Ask beside the big picture, the two applications beside the quote of the week, the quiz of the week beside the Book, then Download and How it's built; the order of the wireframes in [visitor-experience.md](../design/visitor-experience.md)
+- And the parts come in the order of [requirements/pages/home.md](pages/home.md), set by the author on 2026-12-05: the title with search and Ask beside the big picture, the two applications beside the quote of the week, the quiz of the week beside the Book, then Download and Spec-driven Development; the order of the wireframes in [visitor-experience.md](../design/visitor-experience.md)
 - And each wireframe in [visitor-experience.md](../design/visitor-experience.md) is drawn by [build/website/scripts/draw-wireframes.mjs](../build/website/scripts/draw-wireframes.mjs) from the same list of parts that is written as text under it
 
 Test scenarios:
@@ -185,13 +187,13 @@ Milestone: M3.5.
 
 - Given the address of the public PCM demo, kept as one setting of the site
 - When any page of the parallel site is shown, in its design at the time (the live isvara.io gets the link at the switch-over)
-- Then the footer and the menu hold "Try the PCM demo", and the manual links to it where it names PCM
+- Then the menu holds "Try the PCM demo", and the manual links to it where it names PCM
 - And the link opens the demo in a new tab, and the demo keeps PCM's look and feel
 - And the site embeds no page of the demo and copies none of its text
 - And while the setting is empty, the link is absent and no page shows a broken one
 
 Test scenarios:
-- T-SITE-011a (anywhere, automated by [qa/test-pcm-demo-link.mjs](../qa/test-pcm-demo-link.mjs), `npm run test:pcm-link`): with the setting set to a test address, the footer and the menu link to it with `target=_blank`; with the setting empty or not an https address, no such link appears; the demo is never embedded. The manual's link waits for the manual (M7); the live site's link waits for the switch-over.
+- T-SITE-011a (anywhere, automated by [qa/test-pcm-demo-link.mjs](../qa/test-pcm-demo-link.mjs), `npm run test:pcm-link`): with the setting set to a test address, the menu links to it with `target=_blank`; with the setting empty or not an https address, no such link appears; the demo is never embedded. The manual's link waits for the manual (M7); the live site's link waits for the switch-over.
 
 ### R-SITE-012 The quote of the week opens a page of detail
 
@@ -243,7 +245,7 @@ Milestone: M7.
 
 - Given the data file `build/website/book/leaders.json`, one row for each of the author's eleven SP5 corrections in design-directions.md, in the author's order: `{"n", "line", "strike", "accepted", "method", "section": {"title", "href"} | null}`
 - And `line` is the author's line word for word; `strike` is the struck mistake, which Claude drafted, and is null for a method; `accepted` is false until the author says so in the project chat, and the architect thread then sets it to true in a pull request (the author never edits the file)
-- When a visitor opens `/leaders`, from the home page's quote or the footer
+- When a visitor opens `/leaders`, from the home page's quote
 - Then the page opens with the author's answer, from reactive to proactive, from alert-driven to insight-driven
 - And it lists the eleven lines in the author's order, the SLA first: the author's line word for word, and above it the struck mistake only on a row whose `accepted` is true
 - And a row with a `section` shows a link that opens that section of the Book; a row without one shows the line with no link

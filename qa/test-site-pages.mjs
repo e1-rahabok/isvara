@@ -2,7 +2,7 @@
 //   node ../../qa/test-site-pages.mjs                                  the part that needs no server
 //   BASE_URL=http://localhost:3000 node ../../qa/test-site-pages.mjs   also the browser part (CHROME_PATH names a Chrome for Playwright)
 // What's New: the list shows each entry newest first, each entry's page opens at /whats-new/<week>, every change links to
-// a page that resolves, a correction is marked, and the footer holds What's New and the manual. The manual names both ways
+// a page that resolves, a correction is marked, and the footer holds the manual. The manual names both ways
 // to deploy and the private copy, and each install link points to a repository's README or installation guide on GitHub.
 import { readFileSync } from 'node:fs'
 import { newestChanges, sortEntries } from '../build/website/site-logic/weekly-changes/entries.mjs'
@@ -60,7 +60,7 @@ try {
   await page.goto(`${base}/whats-new/${list[0].week}`, { waitUntil: 'networkidle' })
   expect((await page.$$('main h1')).length === 1, '003b: an entry page holds one title')
   const foot = await page.$$eval('footer a', (l) => l.map((a) => `${a.textContent.trim()}|${a.getAttribute('href')}`))
-  expect(foot.includes("What's New|/whats-new") && foot.includes('Manual|/manual'), "003b: the footer holds What's New and Manual")
+  expect(foot.includes('Manual|/manual') && !foot.includes("What's New|/whats-new"), "003b: the footer holds Manual; What's New is in the compact menu")
 
   await page.goto(`${base}/manual`, { waitUntil: 'networkidle' })
   // The manual's own main part: below 768 pixels the page shows an invitation (R-SITE-008) in a main part of its own.

@@ -20,9 +20,9 @@ try {
   const wide = await browser.newPage({ viewport: { width: 1440, height: 900 } })
   await wide.goto(base + '/', { waitUntil: 'networkidle' })
   const head = (await visible(wide, 'header nav a')).map(([t]) => t)
-  expect(head.join('|') === "Read|Ask|Applications|Practice|Tools|How it's built|Download|About us", `001a: the header's entries (${head.join('|')})`)
+  expect(head.join('|') === "Read|Ask|Applications|Practice|Tools|Download", `001a: the header's entries (${head.join('|')})`)
   const hrefs = Object.fromEntries(await visible(wide, 'header nav a'))
-  expect(hrefs.Read === '/learn' && hrefs.Ask === '/ask' && hrefs.Applications === '/applications' && hrefs.Practice === '/practice' && hrefs.Tools === '/tools' && hrefs["How it's built"] === '/how-its-built' && hrefs.Download === '/download' && hrefs['About us'] === '/team', '001a: each entry opens its page')
+  expect(hrefs.Read === '/learn' && hrefs.Ask === '/ask' && hrefs.Applications === '/applications' && hrefs.Practice === '/practice' && hrefs.Tools === '/tools' && hrefs.Download === '/download', '001a: each entry opens its page')
   expect(await wide.locator('header button:visible').count() >= 2, '001a: the header keeps search and the theme switch')
   // No sideways scroll at 1,300 pixels, where the wide header first shows, and at 1,340.
   for (const w of [1300, 1340]) {
@@ -37,12 +37,17 @@ try {
   await mid.goto(base + '/', { waitUntil: 'networkidle' })
   await mid.getByRole('button', { name: 'MENU' }).click()
   const menu = (await visible(mid, 'header nav[aria-label="Menu"] a')).map(([t]) => t)
-  const want = ['Read', 'Ask', 'Applications', 'Practice', 'Tools', "How it's built", 'Download', 'About us', "What's New", 'Write to us', 'Manual', 'The whole concept', 'MCP']
+  const want = ['Read', 'Ask', 'Applications', 'Practice', 'Tools', 'Download', "What's New", 'Write to us', 'Manual', 'The whole concept', 'MCP']
   expect(want.every((t, i) => menu[i] === t), `001a: at 1,000 pixels the menu holds the entries in order (${menu.join('|')})`)
   // The footer.
-  const foot = (await texts(wide, 'footer a')).map(([t]) => t)
-  expect(['Read', 'Ask', 'Practice', 'Tools', "What's New", 'Write to us', 'Manual', 'The whole concept', 'How it is built', 'Downloads', 'MCP', 'Team'].every((t) => foot.includes(t)), `001a: the footer holds its links (${foot.join('|')})`)
-  expect(foot.includes('CIO brief') === built('leaders') && foot.includes('How Ask is kept safe') === built('safety'), '001a: CIO brief and How Ask is kept safe show only once their pages are built')
+  const foot = (await texts(wide, 'footer a')).map(([t, h]) => `${t}|${h}`)
+  expect(foot.join(' ') === 'Downloads|/download Manual|/manual Spec-driven Development|/how-its-built Write to us|/team#write-to-us Team|/team', `001a: the footer holds the five links, in order, and no more (${foot.join(' ')})`)
+  expect((await wide.textContent('footer')).includes('Powered by') === false, '001a: the footer holds no Powered by button')
+  // T-SITE-001c: the links that keep MCP and the safety page reachable.
+  await wide.goto(base + '/tools', { waitUntil: 'networkidle' })
+  expect(await wide.locator('main a[href="/mcp"]').count() === 1, '001c: /tools links to /mcp')
+  await wide.goto(base + '/ask', { waitUntil: 'networkidle' })
+  expect(await wide.locator('a[href="/safety"]').count() === (built('safety') ? 1 : 0), '001c: /ask links to /safety exactly when it is built')
   // The header lights the entry of the page: a tool lights Tools.
   await wide.goto(base + '/tools/capacity-planner', { waitUntil: 'domcontentloaded' })
   expect(await wide.locator('header nav a[aria-current="page"]').textContent() === 'Tools', '001a: a tool lights Tools')
@@ -54,7 +59,7 @@ try {
   await p.goto(base + '/', { waitUntil: 'networkidle' })
   await p.getByRole('button', { name: 'MENU' }).click()
   const pm = (await visible(p, 'header nav[aria-label="Menu"] a')).map(([t]) => t)
-  expect(pm.join('|') === "Learn|Ask|Today's question|What's New|How it is built|Tools|Practice|Write to us|Manual|Downloads", `008a: the phone menu (${pm.join('|')})`)
+  expect(pm.join('|') === "Learn|Ask|Today's question|What's New|Spec-driven Development|Tools|Practice|Write to us|Manual|Downloads", `008a: the phone menu (${pm.join('|')})`)
   expect((await p.textContent('header nav[aria-label="Menu"]')).includes('Best on a desktop'), '008a: the phone menu names "Best on a desktop"')
   for (const inv of INVITATIONS) {
     if (inv.path === '/practice/week' && !built('/practice/week')) continue
