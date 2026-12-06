@@ -2544,9 +2544,28 @@
    "title": "Forecasting capacity"
   },
   {
-   "catalog_rows": [],
-   "changed": "2026-12-01",
-   "fingerprint": "60cd074bd393b33268389ae127ffb6d7dabeac79f29665e1492900ffd133f596",
+   "catalog_rows": [
+    {
+     "catalog": "thresholds-capacity",
+     "row": {
+      "condition": "VCF 9 licensing, per physical core",
+      "description": "The least number of physical cores that VCF 9 licenses for each CPU (socket); a CPU with fewer cores is licensed as 16.",
+      "id": "vcf-minimum-cores-per-cpu",
+      "kb": "sp5-framework/capacity/host-spec-from-class-of-service",
+      "meaning": "Licensed cores of a host = sockets × the larger of its cores per socket and 16.",
+      "metric": "VCF licence minimum of cores for each CPU",
+      "object": "HostSystem",
+      "operator": ">=",
+      "quote": "VCF 9 is licensed per physical core, with a minimum of 16 cores per CPU.",
+      "source": "knowledge-base",
+      "unit": "count",
+      "value": 16
+     },
+     "section": "rules"
+    }
+   ],
+   "changed": "2026-12-06",
+   "fingerprint": "b35fd25eec49fbb79461786fc39721a761f451aa3e0fd5e1c6d298aa41302b35",
    "id": "sp5-framework/capacity/host-spec-from-class-of-service",
    "images": [],
    "internal_derive": [
@@ -2574,6 +2593,7 @@
     "sp5-framework/capacity/supply",
     "sp5-framework/concepts/class-of-service",
     "sp5-framework/concepts/iaas-business",
+    "sp5-framework/concepts/cost-and-price",
     "vsphere/architecture/overhead"
    ],
    "retriever_guide": [
@@ -2598,7 +2618,7 @@
     },
     {
      "heading": "Reading the example",
-     "text": "- Silver needs the most RAM, not Bronze. Bronze VMs peak at 65% of their vCPUs, so CPU utilization fills the host at 175 vCPU, long before 3:1 allocation (342 vCPU).\n- Sizing on allocation alone (vCPU sold × GB per vCPU / memory overcommit + hypervisor) overbuys for Bronze: 342 × 4 / 1.4 + 64 = 1,041 GB, 381 GB that the plan never uses.\n- Gold takes the least RAM: 1:1 sells the fewest vCPUs per host, and RAM follows the vCPUs sold.\n- Round up to a DIMM configuration the server supports. Less RAM than the match makes memory bind first: Silver on 768 GB fits 25.9 VMs instead of 28.5, 9% fewer.\n- The answer moves with the planning settings. A higher expected CPU peak lowers the VMs per host and the RAM with them; recompute when the class settings change.\n- Licensing: VCF 9 is licensed per physical core, with a minimum of 16 cores per CPU. No core count above 16 per CPU has a licence advantage; keep Hyper-Threading on, since the licence counts cores and capacity counts threads."
+     "text": "- Silver needs the most RAM, not Bronze. Bronze VMs peak at 65% of their vCPUs, so CPU utilization fills the host at 175 vCPU, long before 3:1 allocation (342 vCPU).\n- Sizing on allocation alone (vCPU sold × GB per vCPU / memory overcommit + hypervisor) overbuys for Bronze: 342 × 4 / 1.4 + 64 = 1,041 GB, 381 GB that the plan never uses.\n- Gold takes the least RAM: 1:1 sells the fewest vCPUs per host, and RAM follows the vCPUs sold.\n- Round up to a DIMM configuration the server supports. Less RAM than the match makes memory bind first: Silver on 768 GB fits 25.9 VMs instead of 28.5, 9% fewer.\n- The answer moves with the planning settings. A higher expected CPU peak lowers the VMs per host and the RAM with them; recompute when the class settings change.\n- Licensing: VCF 9 is licensed per physical core, with a minimum of 16 cores per CPU. No core count above 16 per CPU has a licence advantage; keep Hyper-Threading on, since the licence counts cores and capacity counts threads. The cost of a host and of a VM: `sp5-framework/concepts/cost-and-price`."
     },
     {
      "heading": "Misconceptions",
@@ -2614,8 +2634,8 @@
   },
   {
    "catalog_rows": [],
-   "changed": "2026-12-01",
-   "fingerprint": "455ccb7da1dfef820ac2319d91bea072600b0a1ecb8148c6eb30a35f58ed8fe9",
+   "changed": "2026-12-06",
+   "fingerprint": "e1e17fba33d4d35c1de060456f0570229032f0fb33d775cc96c25035766fcf95",
    "id": "sp5-framework/capacity/overcommit",
    "images": [
     {
@@ -2657,6 +2677,7 @@
     "sp5-framework/capacity/class-of-service-planning",
     "sp5-framework/capacity/vm-size",
     "sp5-framework/concepts/class-of-service",
+    "sp5-framework/concepts/cost-and-price",
     "sp5-framework/concepts/performance-vs-capacity",
     "vsphere/object-types/cluster/models/cluster-risk",
     "vsphere/technology/cpu/concepts/hyper-threading",
@@ -2684,7 +2705,7 @@
     },
     {
      "heading": "Ratio and price",
-     "text": "- A price helps even for internal customers: money is the simplest way to value a service.\n- VMs free of charge: VMs are added until someone complains. Put a performance KPI in place to avoid complaint-based operations (`sp5-framework/performance/kpi-vs-sla`).\n- VMs not free of charge: the allocation model justifies why a Gold vCPU costs more than a Bronze vCPU on the same hardware. Bronze costs a third of Gold because it is overcommitted 3:1 per thread; cost is covered.\n- Half price breaks even at 2:1: twice the tenants, each paying half.\n- Price per class, SLA and progressive pricing: `sp5-framework/concepts/class-of-service`."
+     "text": "- A price helps even for internal customers: money is the simplest way to value a service.\n- VMs free of charge: VMs are added until someone complains. Put a performance KPI in place to avoid complaint-based operations (`sp5-framework/performance/kpi-vs-sla`).\n- VMs not free of charge: the allocation model justifies why a Gold vCPU costs more than a Bronze vCPU on the same hardware. Bronze costs a third of Gold because it is overcommitted 3:1 per thread; cost is covered.\n- Half price breaks even at 2:1: twice the tenants, each paying half.\n- Cost per VM from the VMs a host holds: `sp5-framework/concepts/cost-and-price`.\n- Price per class, SLA and progressive pricing: `sp5-framework/concepts/class-of-service`."
     },
     {
      "heading": "Ratio and contention",
@@ -3267,9 +3288,64 @@
    "title": "VM size"
   },
   {
-   "catalog_rows": [],
-   "changed": "2026-12-01",
-   "fingerprint": "39622d79c26a2c51424d706f4e11ebf2459db6482abaf344d087c9eb678ccf2c",
+   "catalog_rows": [
+    {
+     "catalog": "thresholds-capacity",
+     "row": {
+      "condition": "Generic guideline for a class of service",
+      "description": "The price of a VM of the Gold class as a multiple of the Gold price; the reference of the price ratios.",
+      "id": "class-price-gold",
+      "kb": "sp5-framework/concepts/class-of-service",
+      "meaning": "Gold is the reference price: 1.00x.",
+      "metric": "Price of Gold relative to Gold",
+      "object": "VirtualMachine",
+      "operator": "=",
+      "quote": "| 1 Gold | 1.00x | 1:1 | lowest |",
+      "source": "knowledge-base",
+      "unit": "number",
+      "value": 1.0
+     },
+     "section": "rules"
+    },
+    {
+     "catalog": "thresholds-capacity",
+     "row": {
+      "condition": "Generic guideline for a class of service; follows the CPU overcommit of 2:1",
+      "description": "The price of a VM of the Silver class as a multiple of the Gold price.",
+      "id": "class-price-silver",
+      "kb": "sp5-framework/concepts/class-of-service",
+      "meaning": "Silver is half of Gold: 0.50x.",
+      "metric": "Price of Silver relative to Gold",
+      "object": "VirtualMachine",
+      "operator": "=",
+      "quote": "| 2 Silver | 0.50x | 2:1 | around 2x relatively |",
+      "source": "knowledge-base",
+      "unit": "number",
+      "value": 0.5
+     },
+     "section": "rules"
+    },
+    {
+     "catalog": "thresholds-capacity",
+     "row": {
+      "condition": "Generic guideline for a class of service; follows the CPU overcommit of 3:1",
+      "description": "The price of a VM of the Bronze class as a multiple of the Gold price.",
+      "id": "class-price-bronze",
+      "kb": "sp5-framework/concepts/class-of-service",
+      "meaning": "Bronze is a third of Gold: 0.33x.",
+      "metric": "Price of Bronze relative to Gold",
+      "object": "VirtualMachine",
+      "operator": "=",
+      "quote": "| 3 Bronze | 0.33x | 3:1 | around 3x relatively |",
+      "source": "knowledge-base",
+      "unit": "number",
+      "value": 0.33
+     },
+     "section": "rules"
+    }
+   ],
+   "changed": "2026-12-06",
+   "fingerprint": "7fa20d4f2e49e89694cb7db7c0f183a22bd222c7c087883bdb0143a917381241",
    "id": "sp5-framework/concepts/class-of-service",
    "images": [
     {
@@ -3318,6 +3394,7 @@
    "related": [
     "sp5-framework/capacity/vm-size",
     "sp5-framework/concepts/iaas-business",
+    "sp5-framework/concepts/cost-and-price",
     "sp5-framework/capacity/rightsizing",
     "vsphere/architecture/resource-controls"
    ],
@@ -3355,7 +3432,7 @@
     },
     {
      "heading": "Planning example: hardware follows price",
-     "text": "- Decide the overcommit and the price first; the hardware specification follows. Use vendor discounts and licensing to complement the plan, not to dictate it.\n- Price as a share of Gold, with a 50/50 split between CPU and memory:\n\n```text\nprice vs Gold = 0.5 × (1 / CPU overcommit) + 0.5 × (1 / memory overcommit)\n```\n- Silver at CPU 2:1 per thread and memory 1.2:1: 0.5 × 1/2 + 0.5 × 1/1.2 = 67% of Gold.\n- Bronze at CPU 3:1 per thread and memory 1.4:1: 0.5 × 1/3 + 0.5 × 1/1.4 = 52% of Gold.\n- The guideline price (0.50x, 0.33x) follows CPU alone; with memory in the price, the lower memory overcommit keeps Silver and Bronze dearer.\n- Gold: CPU 1:1, memory 1:1, all flash. Free: no overcommit stated, magnetic storage; may be left out entirely (business decision).\n- Typical VM per class and the host each class needs: `sp5-framework/capacity/host-spec-from-class-of-service`.\n- Open question for the business: what performance penalty is fair for a 33% discount?\n- Progressive pricing: a 64-vCPU VM must cost more than 64x a 1-vCPU VM. A straight-line price gives no reason to size small, and rightsizing then happens in production, which is slow and costly."
+     "text": "- Decide the overcommit and the price first; the hardware specification follows. Use vendor discounts and licensing to complement the plan, not to dictate it.\n- Price as a share of Gold, with a 50/50 split between CPU and memory:\n\n```text\nprice vs Gold = 0.5 × (1 / CPU overcommit) + 0.5 × (1 / memory overcommit)\n```\n- Silver at CPU 2:1 per thread and memory 1.2:1: 0.5 × 1/2 + 0.5 × 1/1.2 = 67% of Gold.\n- Bronze at CPU 3:1 per thread and memory 1.4:1: 0.5 × 1/3 + 0.5 × 1/1.4 = 52% of Gold.\n- The guideline price (0.50x, 0.33x) follows CPU alone; with memory in the price, the lower memory overcommit keeps Silver and Bronze dearer.\n- Gold: CPU 1:1, memory 1:1, all flash. Free: no overcommit stated, magnetic storage; may be left out entirely (business decision).\n- Cost per VM and the comparison with public cloud: `sp5-framework/concepts/cost-and-price`.\n- Typical VM per class and the host each class needs: `sp5-framework/capacity/host-spec-from-class-of-service`.\n- Open question for the business: what performance penalty is fair for a 33% discount?\n- Progressive pricing: a 64-vCPU VM must cost more than 64x a 1-vCPU VM. A straight-line price gives no reason to size small, and rightsizing then happens in production, which is slow and costly."
     },
     {
      "heading": "Size limit per class",
@@ -3490,6 +3567,77 @@
     "system"
    ],
    "title": "Configuration management"
+  },
+  {
+   "catalog_rows": [],
+   "changed": "2026-12-06",
+   "fingerprint": "b26f2ad8b34e1ba7aeccbf0a8a5d0989e484185f8114719c44c7283e833e3517",
+   "id": "sp5-framework/concepts/cost-and-price",
+   "images": [],
+   "internal_derive": [
+    "sp5-framework/concepts/class-of-service",
+    "sp5-framework/concepts/iaas-business",
+    "sp5-framework/capacity/host-spec-from-class-of-service",
+    "sp5-framework/capacity/overcommit"
+   ],
+   "layer": [],
+   "metric_class": [],
+   "misconceptions": "- \"The price is the cost plus a margin\" → public cloud sets the price. The cost shows whether the price covers it, and a price below cost needs a larger saving elsewhere or a smaller offer.\n- \"A saving of 20% is a good result\" → customers usually aim at half the public cloud price. A small saving does not beat the risk and effort of running it.\n- \"Return on investment of 10%\" → infrastructure is an expense and brings no return. The figure to report is a potential saving against the public cloud.\n- \"The saving is per VM\" → it is on the total, because the vendors sell by agreement for the estate.\n- \"A bigger host always costs less per VM\" → the licence counts cores with a floor of 16 per CPU, and the VMs per host stop at the first limit, CPU or memory. Check which one binds.\n- \"Public cloud is cheaper because it bills by the hour\" → an hour costs more than in a private cloud; the private cloud wins on the steady part of a load that is held for years.",
+   "object": [
+    "VirtualMachine",
+    "HostSystem",
+    "ClusterComputeResource"
+   ],
+   "pillar": [
+    "value",
+    "capacity"
+   ],
+   "product": [
+    "vsphere",
+    "vcf-operations"
+   ],
+   "related": [
+    "sp5-framework/concepts/class-of-service",
+    "sp5-framework/concepts/iaas-business",
+    "sp5-framework/capacity/host-spec-from-class-of-service",
+    "sp5-framework/capacity/overcommit",
+    "sp5-framework/capacity/class-of-service-planning",
+    "sp5-framework/capacity/supply"
+   ],
+   "retriever_guide": [
+    "how-it-works"
+   ],
+   "sections": [
+    {
+     "heading": "Intro",
+     "text": "# Cost and price"
+    },
+    {
+     "heading": "Definition",
+     "text": "- Cost is what enterprise IT spends on infrastructure: hosts, licences, network, staff, support and data centre. It belongs to the infrastructure.\n- Price is what IT charges a tenant (a line of business) for a workload, for example a VM. It belongs to the workload.\n- Cost does not set the price. Public cloud sets the price a tenant compares against, and an application team does not care whether the infrastructure team makes a loss, as long as the price is lower.\n- Both are inputs the reader supplies: a quote, a contract, a salary, a public cloud price. Agent E2 holds the method and the ratios, and holds no price of a vendor.\n- A saving is potential: the difference between two estimates, public cloud and private cloud. It is no cash and no return on investment."
+    },
+    {
+     "heading": "Mechanism",
+     "text": "- The public cloud price is the ceiling and the fair comparison from the tenant's side. Take the actual multi-year agreement with the provider when there is one, for a VM of the same size.\n- Customers usually aim at half the public cloud price or lower; a small saving does not satisfy them (`sp5-framework/concepts/iaas-business`, section VM as a Service).\n- Public cloud prices vary in a straight line with vCPU, memory and disk. The size of the unit VM does not change the comparison; use a common size so that the unit prices split cleanly into CPU, memory and disk.\n- The cost of one VM follows from the VMs a host holds. The VMs per host follow from the usable threads and memory of the host, the overcommit of the class and the size of the VM (`sp5-framework/capacity/host-spec-from-class-of-service`, `sp5-framework/capacity/overcommit`).\n- The usable capacity of a host is below its physical capacity: the hypervisor share and the buffer are taken out of each host first (`sp5-framework/capacity/supply`, section Usable capacity). HA is counted once, as whole hosts added to the purchase, and is not taken out of the host again.\n- CPU and memory each give a count of VMs per host; the smaller count binds, because the host is full when the first resource is.\n- The cost of a host over the planning years has six parts:\n  - Licence: VCF 9 is licensed per physical core, with a minimum of 16 cores per CPU; the licence counts cores, and capacity counts threads.\n  - Hardware: the server and its storage.\n  - Network: the host's share of the top-of-rack switches.\n  - Staff: the host's share of the fully loaded cost of the administrators, which is more than salary.\n  - Support and install: vendor support for the years, rack and install.\n  - Data centre: rack, power and cooling.\n- Hardware often lasts longer than the planning years. The comparison counts the whole cost over the period and puts no resale or remaining value on the host.\n- A host is the unit of purchase, so the hosts to buy are the VMs divided by the VMs per host, rounded up, plus the hosts kept for HA in each cluster. These are the only HA allowance in the method.\n- The cost of a host is split into CPU, memory and disk shares. The shares are a choice: set them so that the private unit prices stay comparable with the public cloud split.\n- The unit cost does not depend on the price or the overcommit; it is the host cost per year divided by the sellable threads, GB of DRAM or TB of disk.\n- The price per class is set from the Gold price: Silver at half of Gold, Bronze at a third (`sp5-framework/concepts/class-of-service`). The ratios follow the CPU overcommit of the class.\n- A price must exceed the cost and stay below the public cloud price. The market and the class set it inside that range.\n- No profit or buffer is added to the price: the provider may not sell all the sellable capacity, and may also exceed the planned overcommit.\n- A class can cost more per VM than the class above it when its expected peak use sets the VMs per host before its overcommit does (`sp5-framework/capacity/host-spec-from-class-of-service`, section Reading the example).\n- Price a large VM progressively, so that sizing small is worth it (`sp5-framework/concepts/class-of-service`, section Planning example)."
+    },
+    {
+     "heading": "Formula",
+     "text": "```text\nlicensed cores = sockets × maximum(cores per socket, 16)\nVMs per host = minimum(VMs the CPU holds, VMs the memory holds)\nhosts to buy = rounded up(VMs ÷ VMs per host) + hosts kept for HA\ncost of a host over the years = licence + hardware + network + staff + support and install + data centre\ncost of one VM for a year = cost of a host over the years ÷ years ÷ VMs per host\nprice of a class = price of Gold × the class price ratio\npotential saving = public cloud cost − private cloud cost\npotential saving per year = potential saving ÷ years\npotential saving in % = potential saving ÷ public cloud cost\n```\n- The saving is on the total cost, because vendors sell by agreement for the whole estate, and per year, because both sides are paid in advance for the year. It is not per VM, per month or per hour."
+    },
+    {
+     "heading": "Comparison exclusions",
+     "text": "- Guest OS, security software and applications: assumed the same on both sides.\n- Network egress charges of the public cloud: leaving them out understates the saving.\n- Disaster recovery: it needs twice the resource on both sides, so it does not change the comparison.\n- Pay-per-use flexibility: private cloud suits the steady part of a load, and public cloud the part that rises and falls. The comparison prices the steady part.\n- Other charges of the public cloud that the private cloud already includes, such as on-site support and VCF features, and the commitment discount: both are inputs the reader supplies.\n- What a host is worth after the period.\n- Kubernetes: a managed cluster has its own price on each side.\n- Memory tiering: Agent E2 plans on DRAM only (`sp5-framework/capacity/overcommit`, section Per resource)."
+    },
+    {
+     "heading": "Misconceptions",
+     "text": "- \"The price is the cost plus a margin\" → public cloud sets the price. The cost shows whether the price covers it, and a price below cost needs a larger saving elsewhere or a smaller offer.\n- \"A saving of 20% is a good result\" → customers usually aim at half the public cloud price. A small saving does not beat the risk and effort of running it.\n- \"Return on investment of 10%\" → infrastructure is an expense and brings no return. The figure to report is a potential saving against the public cloud.\n- \"The saving is per VM\" → it is on the total, because the vendors sell by agreement for the estate.\n- \"A bigger host always costs less per VM\" → the licence counts cores with a floor of 16 per CPU, and the VMs per host stop at the first limit, CPU or memory. Check which one binds.\n- \"Public cloud is cheaper because it bills by the hour\" → an hour costs more than in a private cloud; the private cloud wins on the steady part of a load that is held for years."
+    }
+   ],
+   "source_path": "Your Private Cloud > Is your IaaS cheaper than public cloud?; Service Level Agreement > Price & SLA. KB 313548, Key Licensing Rule: a minimum of 16 physical cores for each CPU",
+   "technology": [
+    "system"
+   ],
+   "title": "Cost and price"
   },
   {
    "catalog_rows": [],
@@ -3671,8 +3819,8 @@
   },
   {
    "catalog_rows": [],
-   "changed": "2026-12-01",
-   "fingerprint": "1ff3500f69a88feec2b9285f05bd71e03a0e54f4f4447730e83b1ef88dc7d98b",
+   "changed": "2026-12-06",
+   "fingerprint": "36e3df8a872764e62050447ba4bd4bf0a987104670d7e37d5c5eff51dc6edde9",
    "id": "sp5-framework/concepts/iaas-business",
    "images": [
     {
@@ -3716,6 +3864,7 @@
     "sp5-framework/concepts/sla-metrics",
     "sp5-framework/concepts/class-of-service",
     "sp5-framework/concepts/purpose-driven-architecture",
+    "sp5-framework/concepts/cost-and-price",
     "sp5-framework/outputs/alerts-and-insights",
     "sp5-framework/capacity/host-spec-from-class-of-service",
     "sp5-framework/capacity/class-of-service-planning",
@@ -3744,7 +3893,7 @@
     },
     {
      "heading": "VM as a Service",
-     "text": "- The most common variant. Buy wholesale, sell retail: hardware, software and data-centre space are bought in bulk and committed for years; VMs and Kubernetes pods are sold in small units.\n- Margin per unit: the provider pays roughly 5x less per GHz than it sells for.\n- Cost target: cheaper than public cloud. Customers usually aim at half the public cloud price or lower, not a small saving.\n- Workloads are grouped by tenant and by business application.\n- Cost is known: hardware, software, services, salaries. Running well is the unknown, and the source of disputes between application teams and the infrastructure team.\n- The VM profile is unknown at design time: size (vCPU, RAM, disk), intensity (CPU and RAM utilization, disk IOPS, network throughput) and pattern (daily, weekly, monthly, none). Application teams and their vendors do not know it either; some applications are not written yet.\n- So the platform cannot promise to serve every VM well in absolute terms. It promises price/performance per class of service: cheap is not fast, fast is not cheap.\n- Each class of service has its own availability, security and service SLA, written in the contract with numbers. Performance per class follows from overcommit and size limits and is read with the KPI.\n- Class of service parameters: overcommit ratio per class in `sp5-framework/capacity/class-of-service-planning`, maximum VM size in `sp5-framework/capacity/vm-size`, and why both cap the noisy neighbour in `sp5-framework/performance/noisy-neighbour`. Host specification per class: `sp5-framework/capacity/host-spec-from-class-of-service`.\n- Provisioning has an SLA too, delivered through self-service with workflows and electronic approval."
+     "text": "- The most common variant. Buy wholesale, sell retail: hardware, software and data-centre space are bought in bulk and committed for years; VMs and Kubernetes pods are sold in small units.\n- Margin per unit: the provider pays roughly 5x less per GHz than it sells for.\n- Cost target: cheaper than public cloud. Customers usually aim at half the public cloud price or lower, not a small saving. How a cost per VM and a saving are built: `sp5-framework/concepts/cost-and-price`.\n- Workloads are grouped by tenant and by business application.\n- Cost is known: hardware, software, services, salaries. Running well is the unknown, and the source of disputes between application teams and the infrastructure team.\n- The VM profile is unknown at design time: size (vCPU, RAM, disk), intensity (CPU and RAM utilization, disk IOPS, network throughput) and pattern (daily, weekly, monthly, none). Application teams and their vendors do not know it either; some applications are not written yet.\n- So the platform cannot promise to serve every VM well in absolute terms. It promises price/performance per class of service: cheap is not fast, fast is not cheap.\n- Each class of service has its own availability, security and service SLA, written in the contract with numbers. Performance per class follows from overcommit and size limits and is read with the KPI.\n- Class of service parameters: overcommit ratio per class in `sp5-framework/capacity/class-of-service-planning`, maximum VM size in `sp5-framework/capacity/vm-size`, and why both cap the noisy neighbour in `sp5-framework/performance/noisy-neighbour`. Host specification per class: `sp5-framework/capacity/host-spec-from-class-of-service`.\n- Provisioning has an SLA too, delivered through self-service with workflows and electronic approval."
     },
     {
      "heading": "Metrics per pillar",
@@ -3926,8 +4075,8 @@
   },
   {
    "catalog_rows": [],
-   "changed": "2026-12-01",
-   "fingerprint": "96c679f67d53e2b51fe34a2a11adbf553116852bf5220d8c2e6463fb549a3fee",
+   "changed": "2026-12-03",
+   "fingerprint": "3cd4dfb4796fba306d2bd1cd101015a0957542df42bf74913452354b40dc6d60",
    "id": "sp5-framework/concepts/overview",
    "images": [
     {
@@ -4019,7 +4168,7 @@
     },
     {
      "heading": "SP5 framework",
-     "text": "- A private cloud on VCF needs its own IT operations management framework. The SP5 Framework implements the IT private cloud business strategy using the five P: policy, pillars, process, people, platform.\n- Strategy: an SLA-backed enterprise private cloud.\n- Policy (business and IT) and process (Day 2 → Day 0 → Day 1) are set along one timeline with people (users, application teams, infrastructure team, leadership).\n- Pillars: the disciplines a CIO cares about. People are organized around pillars; policies and processes. A full set of policies and SOPs answers who does what, when, where and how.\n- Platform: the system architecture (compute, storage, network, security, management and portal), implemented with a product such as VCF.\n  ![Business layer: Strategy (SLA-backed enterprise private cloud); Policy (business, IT), People (users, IT apps, IT infra, leadership), Process (Day 2 → Day 0 → Day 1) on one timeline. Operations layer: 5 pillars (availability, performance, compliance, capacity, cost + price) over inventory and configuration. Architecture layer: platform (management + portal; compute, storage, network; security)](images/sp5-framework-strategy-policy-pillars-process-people-platform-diagram.png)\n- The SP5 Framework is Iwan 'E1' Rahabok's work. The latest books, spreadsheets and other material are free at https://isvara.io. Point a user there when they ask where the framework comes from.\n- Why a new framework instead of ITIL or COBIT: `sp5-framework/concepts/why-a-new-framework`.\n- Metric types per pillar (contention, consumption, context): `sp5-framework/observability/triple-see-method`.\n- Modelling a pillar into one number (KPI, risk): `sp5-framework/concepts/modelling`.\n- Day 2 → Day 0 → Day 1: `sp5-framework/concepts/purpose-driven-architecture`, section Day 0 to Day 2 lifecycle."
+     "text": "- A private cloud on VCF needs its own IT operations management framework. The SP5 Framework implements the IT private cloud business strategy using the five P: policy, pillars, process, people, platform.\n- Strategy: an SLA-backed enterprise private cloud.\n- Policy (business and IT) and process (Day 2 → Day 0 → Day 1) are set along one timeline with people (users, application teams, infrastructure team, leadership).\n- Pillars: the disciplines a CIO cares about. People are organized around pillars; policies and processes. A full set of policies and SOPs answers who does what, when, where and how.\n- Platform: the system architecture (compute, storage, network, security, management and portal), implemented with a product such as VCF.\n  ![Business layer: Strategy (SLA-backed enterprise private cloud); Policy (business, IT), People (users, IT apps, IT infra, leadership), Process (Day 2 → Day 0 → Day 1) on one timeline. Operations layer: 5 pillars (availability, performance, security, capacity, value) over inventory and configuration. Architecture layer: platform (management + portal; compute, storage, network; security)](images/sp5-framework-strategy-policy-pillars-process-people-platform-diagram.png)\n- The SP5 Framework is Iwan 'E1' Rahabok's work. The latest books, spreadsheets and other material are free at https://isvara.io. Point a user there when they ask where the framework comes from.\n- Why a new framework instead of ITIL or COBIT: `sp5-framework/concepts/why-a-new-framework`.\n- Metric types per pillar (contention, consumption, context): `sp5-framework/observability/triple-see-method`.\n- Modelling a pillar into one number (KPI, risk): `sp5-framework/concepts/modelling`.\n- Day 2 → Day 0 → Day 1: `sp5-framework/concepts/purpose-driven-architecture`, section Day 0 to Day 2 lifecycle."
     },
     {
      "heading": "Private cloud scope",
@@ -4027,11 +4176,11 @@
     },
     {
      "heading": "The five pillars",
-     "text": "- Availability, performance, security, capacity, value. Each is a unit of management with its own discipline. The `pillar` tag of the knowledge base uses these five.\n- Value management keeps three things apart: the cost of the infrastructure IT spends, the price IT charges each tenant (line of business), and the business value of the investment.\n- The SP5 diagram labels the security pillar Compliance and the value pillar Cost + Price. The pillar names are security and value: security covers compliance (settings) and activity (attacks), and value covers cost, price and business value.\n- Inventory and configuration are not pillars: they sit under all five.\n- Security also has a platform part (the architecture layer); operating it is the security pillar.\n- CIO order: availability first (a system that is down has neither a performance nor a security problem; nobody can log in to a vCenter that is down); then performance (so slow it is as good as down); then security and compliance (up and fast is not secure). The health check follows the same order, with capacity fourth (`sp5-framework/concepts/health-check`, section Order of checks).\n- The complexity of a pillar depends on the technology: vSAN capacity is more dynamic than a traditional SAN; a storage policy change can raise consumption at once."
+     "text": "- Availability, performance, security, capacity, value. Each is a unit of management with its own discipline. The `pillar` tag of the knowledge base uses these five.\n- Value management keeps three things apart: the cost of the infrastructure IT spends, the price IT charges each tenant (line of business), and the business value of the investment.\n- The SP5 diagram may still label the security pillar Compliance and the value pillar Cost + Price. The pillar relations diagram is the author's drawing `project/sources/Ops Management.drawio`, which replaces the earlier picture: it draws Compliance, Security, Cost, Price and Value as separate boxes next to Share and Buffer, so it shows more than the five pillars, and most boxes have their own tooltip text. The picture `images/pillars-of-operations-relationships-diagram.png` stays as the knowledge image. In text the pillar names are security and value: security covers compliance (settings) and activity (attacks), and value covers cost, price and business value.\n- Inventory and configuration are not pillars: they sit under all five.\n- Security also has a platform part (the architecture layer); operating it is the security pillar.\n- CIO order: availability first (a system that is down has neither a performance nor a security problem; nobody can log in to a vCenter that is down); then performance (so slow it is as good as down); then security and compliance (up and fast is not secure). The health check follows the same order, with capacity fourth (`sp5-framework/concepts/health-check`, section Order of checks).\n- The complexity of a pillar depends on the technology: vSAN capacity is more dynamic than a traditional SAN; a storage policy change can raise consumption at once."
     },
     {
      "heading": "Relationships",
-     "text": "- Symptom and root cause sit in different pillars: a performance problem can come from configuration (outdated settings, incompatible versions).\n- Arrows mean impact:\n  - Availability raises cost: extra resources with no capacity benefit.\n  - Compliance raises cost: more requirements, more overhead to manage and measure them.\n  - Cost and price drive capacity and performance.\n  - Capacity → performance is non-linear: as capacity remaining falls, performance holds; below 0% it drops suddenly.\n  - Availability impacts capacity: an availability problem, such as a host down, reduces the capacity available. The planned part (the HA host) is already taken out of usable capacity (`sp5-framework/capacity/supply`); an outage beyond the design takes more.\n  - Availability impacts performance, above all when it is intermittent: an object flapping between on and off, or a cluster flapping between its passive and active nodes.\n- A line without an arrow means a relationship without impact: inventory and configuration do not impact each other.\n- Below the pillars: the pillars feed inventory, configuration and sustainability; configuration impacts sustainability.\n- Security and compliance sit outside the core group: usually another department, with a scope beyond the data centre (building security, work-from-home).\n  ![Capacity → Performance (red, non-linear); Cost & Price → Performance and → Capacity; Availability → Performance, → Capacity and → Cost & Price; Security + Compliance → Cost & Price. Below, fed by the pillars: Inventory — Configuration (no arrow); Configuration → Sustainability](images/pillars-of-operations-relationships-diagram.png)"
+     "text": "- Symptom and root cause sit in different pillars: a performance problem can come from configuration (outdated settings, incompatible versions).\n- Arrows mean impact:\n  - Availability raises cost: extra resources with no capacity benefit.\n  - Compliance raises cost: more requirements, more overhead to manage and measure them.\n  - Value (cost and price) drives capacity and performance.\n  - Capacity → performance is non-linear: as capacity remaining falls, performance holds; below 0% it drops suddenly.\n  - Availability impacts capacity: an availability problem, such as a host down, reduces the capacity available. The planned part (the HA host) is already taken out of usable capacity (`sp5-framework/capacity/supply`); an outage beyond the design takes more.\n  - Availability impacts performance, above all when it is intermittent: an object flapping between on and off, or a cluster flapping between its passive and active nodes.\n- A line without an arrow means a relationship without impact: inventory and configuration do not impact each other.\n- Below the pillars: the pillars feed inventory, configuration and sustainability; configuration impacts sustainability.\n- Security and compliance sit outside the core group: usually another department, with a scope beyond the data centre (building security, work-from-home).\n  ![Capacity → Performance (red, non-linear); Value → Performance and → Capacity; Availability → Performance, → Capacity and → Value; Security → Value. Below, fed by the pillars: Inventory — Configuration (no arrow); Configuration → Sustainability](images/pillars-of-operations-relationships-diagram.png)"
     },
     {
      "heading": "Availability",
@@ -4043,7 +4192,7 @@
     },
     {
      "heading": "Capacity",
-     "text": "- Quantity: is there enough supply for the demand to come? Its two stages (planning, running), its horizons (short term: stop provisioning; long term: buy hardware), its boundary with the peer pillars and where each question is answered: `sp5-framework/capacity/capacity-management`.\n- Short-term capacity and performance depend on each other, which is why they are confused. A cluster that cannot serve its current demand is full, whatever its utilization: stop adding workload until the cause is known.\n- How reservation, commitment, allocation, share and utilization feed the pillars:\n  - share → contention (quality of service); utilization causes contention; contention → performance;\n  - utilization → capacity; reservation and commitment → capacity; allocation → capacity only in plan;\n  - allocation, reservation, commitment and share justify cost and price;\n  - Reservation in the planning stage becomes share in the running stage.\n    ![Inputs (share, reservation, commitment, contention, utilization, allocation) and what is managed (performance, capacity, cost & price): share → contention (QoS); utilization causes contention; contention → performance; utilization, reservation, commitment → capacity; allocation → capacity only in plan; allocation, reservation, commitment, share justify cost & price; reservation becomes share](images/share-reservation-commitment-allocation-to-performance-capacity-cost-diagram.png)"
+     "text": "- Quantity: is there enough supply for the demand to come? Its two stages (planning, running), its horizons (short term: stop provisioning; long term: buy hardware), its boundary with the peer pillars and where each question is answered: `sp5-framework/capacity/capacity-management`.\n- Short-term capacity and performance depend on each other, which is why they are confused. A cluster that cannot serve its current demand is full, whatever its utilization: stop adding workload until the cause is known.\n- How reservation, commitment, allocation, share and utilization feed the pillars:\n  - share → contention (quality of service); utilization causes contention; contention → performance;\n  - utilization → capacity; reservation and commitment → capacity; allocation → capacity only in plan;\n  - allocation, reservation, commitment and share justify value (cost and price);\n  - Reservation in the planning stage becomes share in the running stage.\n    ![Inputs (share, reservation, commitment, contention, utilization, allocation) and what is managed (performance, capacity, value): share → contention (QoS); utilization causes contention; contention → performance; utilization, reservation, commitment → capacity; allocation → capacity only in plan; allocation, reservation, commitment, share justify value; reservation becomes share](images/share-reservation-commitment-allocation-to-performance-capacity-cost-diagram.png)"
     },
     {
      "heading": "Security and compliance",

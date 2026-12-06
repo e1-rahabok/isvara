@@ -1,7 +1,27 @@
 {
- "commit": "8bbdab9c22a7b176a973553a14f7da3e8eae9e49",
+ "commit": "7a0d116dbdd7c41f7c6e44b0197287f70ac09e22",
  "file": "catalog/thresholds-capacity.yaml, section rules",
  "rows": {
+  "class-price-gold": {
+   "value": 1,
+   "unit": "number",
+   "kb": "sp5-framework/concepts/class-of-service"
+  },
+  "class-price-silver": {
+   "value": 0.5,
+   "unit": "number",
+   "kb": "sp5-framework/concepts/class-of-service"
+  },
+  "class-price-bronze": {
+   "value": 0.33,
+   "unit": "number",
+   "kb": "sp5-framework/concepts/class-of-service"
+  },
+  "vcf-minimum-cores-per-cpu": {
+   "value": 16,
+   "unit": "count",
+   "kb": "sp5-framework/capacity/host-spec-from-class-of-service"
+  },
   "planning-gold-cpu-overcommit": {
    "value": 1,
    "unit": "number",
