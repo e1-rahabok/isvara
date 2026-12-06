@@ -4,7 +4,7 @@
 
 Rules written in a chat are forgotten when the chat ends. Put them where every new session reads them, before the first prompt that asks for work. Set up four things on day one.
 
-**1. The working rules, in the repository.** Copy [templates/CLAUDE.md](templates/CLAUDE.md) to the root of every repository and fill in its fields in angle brackets. It holds the mandatory rules, 22 one-line rules that each name the check that enforces them, and a list of task files that the agent reads only when its task matches. The sections below say what each rule teaches. Claude Code reads CLAUDE.md at the start of every session. Keep the file the same in every repository, and put what differs into a second file that it loads ([template](templates/CLAUDE-PROJECT.md)): the commands of the checks, the models, the spending limit and who merges.
+**1. The working rules, in the repository.** Copy [templates/CLAUDE.md](templates/CLAUDE.md) to the root of every repository and fill in its fields in angle brackets. It holds the mandatory rules: 22 one-line rules, each naming the check that enforces it. Trim them to the few you need. It also holds a list of task files that the agent reads only when its task matches. The sections below say what each rule teaches. Claude Code reads CLAUDE.md at the start of every session. Keep the core short, and let a check enforce it: cap the number of rules, the lines and the words, and fail the check when a new rule would pass the cap. A rule then has to merge with another or move to a task file. Cap the core and the task files together, so text cannot move out of the core and grow unseen. Keep the file the same in every repository, and put what differs into a second file that it loads ([template](templates/CLAUDE-PROJECT.md)): the commands of the checks, the models, the spending limit and who merges.
 
 **2. The project instructions, if your tool has them.** A chat product with projects shows the same instructions to every chat in the project. Keep them short and point to the repository, so there is one copy of the rules:
 
@@ -89,13 +89,18 @@ You are the domain expert and the user. The agent has three roles: architect, im
   - the checks, the code and the tests.
 - **Both write together:** the acceptance criteria, the test plan, the risks, the dependencies and the glossary.
 
+## Facts of your field
+
+The agent states no fact of your field from memory. Keep the facts in knowledge files, and have each session read only the files its task covers. Every number, threshold, term and diagram label that a change states comes from one of them. QA writes a row for each fact, with the file, the section and the quoted line, and a fact with no file fails the build. When the files settle a field question, the agent decides it and says why. It asks you only when the files are silent or disagree.
+
 ## Input and rulings
 
-Do not let your answers become orders. If every answer is recorded as a numbered decision, the agent reads your words as the authority and goes straight to execution. Your answers are knowledge to design with. Three habits follow:
+Do not let your answers become orders. If every answer is recorded as a numbered decision, the agent reads your words as the authority and goes straight to execution. Your answers are knowledge to design with. Four habits follow:
 
 - **Ask for knowledge, and decide the rest.** A question asks for a goal, a fact, a constraint or a reason, and says what the agent will assume until you answer ([chapter 5](05-the-interview.md)).
 - **Show the design.** You read the design to learn and to catch a domain mistake, so each choice carries its options and its reasons ([chapter 8](08-design.md)).
 - **Write the outcome where it takes effect.** An answer changes the brief, a requirement or the design directly, with your words as the reason ([chapter 2](02-the-method.md)).
+- **Record each ruling in your words, before anyone acts on it.** The architect writes what you said, word for word, into a folder of your input, and writes the change into the requirement or the roadmap line it affects. A session that is told a ruling reads the specification first. When the ruling is missing there, it sends the ruling to the architect to record and waits. Before each hand-off, the architect rereads your input for rulings on the build's subject.
 
 Put the rule into the rules file in one line: "Ask the person only for input. Never ask the person to approve a design choice or to choose between designs."
 
@@ -126,6 +131,10 @@ Each question stands on its own: the files involved, what they say, what is bloc
 ## Correcting the agent
 
 Corrections are the most valuable thing you give. Put each one into a file so the next session starts from it. Correct facts ("a template cannot run") and framing alike ("the dashboard is for the on-call team").
+
+### A correction becomes a rule in the same turn
+
+When you correct how the agent behaves, it opens a pull request in the same turn that writes the rule or the check, and gives you the link. Until that pull request merges, the agent says the correction is not in force. A promise to do better later has no trigger, so it is not accepted in place of the rule.
 
 ### The architect, then the implementer
 
@@ -177,6 +186,7 @@ Every rule, correction and fact of the project lives in the repository file that
 - **When the platform offers to save a rule to its memory:** write it to the repository file instead, and write only a pointer to memory.
 - **When memory and a repository file differ:** the repository file wins, and the architect is told about the difference.
 - **At the start of each session:** the architect reads the memory and the project instructions, and moves each rule found there to its repository file in the next specification change. QA quotes each such line at the start of its run, so a stray rule shows.
+- **Hand-offs and verdicts are not project files.** A hand-off lives in the first message of its session and in the pull request description. QA's verdict is a comment on the pull request. The project folder holds no report for you to read, so no second copy of a result can drift.
 - **A promise is a task:** when a reply says that something will be done, do it in the same session, or first add it as a line of the roadmap or a question in the open questions file. An offer made in chat and written nowhere is never carried out.
 
 Prompt to check it: "List every rule or fact in your memory and project instructions that CLAUDE.md or the specification does not hold, and move each one."
@@ -191,6 +201,8 @@ You are the expert in the field and may not be a software developer. The replies
 - **Three kinds of statement are kept apart: known, believed and unchecked.** The agent disagrees when it has a reason.
 - **A question first says what its subject is, and why it is asked.** Then the options with what each does, then a recommendation. A question that names "the zip" without saying which zip costs a round trip.
 - **How two parts relate is described by mechanism:** what one sends to, reads from or needs from the other.
+- **Before the agent asks you to act, it tries.** An action is a setting, a click or a command. The agent first tries it with every tool the session has: connectors, the command line, API calls and your linked device. It asks only after a real attempt failed, and the ask names each tool tried and its error. You are often on a phone, and an ask that blocks work costs hours.
+- **Before the first release, no questions about infrastructure.** The agent asks you nothing about hosting, checks, repository settings, emails or tooling. It decides, or records the point for after the release.
 - **A question about the plan is answered with the rule that decides it.** When no rule decides it, the agent says so and writes the question in the open questions file.
 
 Prompt to correct a reply: "Say that again for someone who has not seen the file: what is it, why do you ask, what does each option do, and which do you recommend?"
