@@ -4,7 +4,7 @@ import { noFlash } from '@/site-logic/common/noFlash';
 
 // The script policy of the pages drawn per request (R-PROTECT-009): a nonce in the policy, and the same nonce on
 // the request so Next puts it on the scripts it adds. The pages built once carry hashes instead
-// (scripts/csp-hashes.mjs), so the matcher names only the pages drawn per request, and the static pages stay static (R-PERF-001).
+// (scripts/csp-hashes.mjs), so the matcher names only the pages drawn per request (the admin pages, the hidden Fleet Console and the tutorial's contents page, which reads what the deployment has connected), and the static pages stay static (R-PERF-001).
 async function hash(text: string) {
   const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
   return `'sha256-${btoa(String.fromCharCode(...new Uint8Array(digest)))}'`;
@@ -27,4 +27,4 @@ export async function middleware(request: NextRequest) {
   return response;
 }
 
-export const config = { matcher: ['/admin/:path*', '/fleet', '/fleet/:path*', '/fleet-console', '/fleet-console/:path*'] };
+export const config = { matcher: ['/admin/:path*', '/how-its-built', '/fleet', '/fleet/:path*', '/fleet-console', '/fleet-console/:path*'] };

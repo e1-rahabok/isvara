@@ -18,9 +18,13 @@ Spec-driven Development
 <!-- Shown: the first paragraph under the heading -->
 A tutorial on spec-driven development with an AI agent. You write down what the system is and must do. The agent builds from those files, and a separate quality assurance (QA) session tests the build before it merges. Open a step to read its chapter.
 
+## start-here-link
+<!-- Shown: the link at the start of the sentence under the first paragraph -->
+Start here
+
 ## start-here
-<!-- Shown: the link and the sentence after it, under the first paragraph -->
-Start here for the steps in the order a first project takes them.
+<!-- Shown: the rest of that sentence, after the link -->
+for the steps in the order a first project takes them.
 
 ## specify-label
 <!-- Shown: the small label above the first row of step cards -->
@@ -180,14 +184,18 @@ Your files stay on your computer.
 
 ## box-tools-detail
 <!-- Shown: the text of the box Tools in your browser when it is open -->
-The health check reads an RVTools export in your browser and sends nothing to a server. The TCO calculator reads the same export the same way. The open-source library SheetJS opens the workbook.
+The health check reads an RVTools export in your browser and sends nothing to a server. The total cost of ownership (TCO) calculator reads the same export the same way. The open-source library SheetJS opens the workbook.
 
 ## box-stores-title
 <!-- Shown: the title of the box Stores -->
 Stores
 
 ## box-stores-line
-<!-- Shown: the line under the title of the box Stores -->
+<!-- Shown: the line under the title of the box Stores, where no store is connected -->
+Figures and downloads.
+
+## box-stores-line-redis
+<!-- Shown: the line under the title of the box Stores, where a store is connected -->
 Figures, downloads and counts.
 
 ## box-stores-detail
@@ -196,7 +204,7 @@ Vercel Blob holds the Book's figures and the downloads.
 
 ## box-mcp-title
 <!-- Shown: the title of the box for AI assistants -->
-Server for AI assistants
+MCP server
 
 ## box-mcp-line
 <!-- Shown: the line under the title of the box for AI assistants -->
@@ -249,6 +257,10 @@ Agent E2 reads its knowledge and writes the answer.
 ## box-answers-detail
 <!-- Shown: the text of the box Agent E2 answers when it is open -->
 The site sends the question to Agent E2 as a job and reads the job every 10 seconds. Agent E2 reads the question into a case, picks the knowledge files to read with keyword search and search by meaning (embeddings), works out exact figures in code, and asks a model, Gemma 4 31B through Vercel's AI Gateway, to write the answer. It checks the answer and names the files it used. The site shows them as sources.
+
+## list-boxes-title
+<!-- Shown: the heading of the list of boxes inside the closed section -->
+The parts
 
 ## list-title
 <!-- Shown: the summary of the closed section under the drawing -->
@@ -328,35 +340,35 @@ Built with
 
 ## built-with-intro
 <!-- Shown: the sentence under that heading -->
-Each name links to its owner's site. A licence is the one the package carries. A service has none to state here.
+Each name links to its owner's site. The word at the end of a line is the licence the package carries, such as MIT (a licence that lets anyone use the code) or Apache-2.0, or service for a service that has none to state here.
 
 ## built-with-service
-<!-- Shown: the word that stands for a licence in the line of a service -->
+<!-- Shown: the word at the end of the line of a service, in place of a licence -->
 service
 
 ## built-with-next
 <!-- Shown: the line of Next.js in the list "Built with" -->
-Next.js, by Vercel: the framework of the site. MIT.
+Next.js, by Vercel: the framework of the site.
 
 ## built-with-react
 <!-- Shown: the line of React in the list "Built with" -->
-React, by Meta: draws the pages. MIT.
+React, by Meta: draws the pages.
 
 ## built-with-vercel
 <!-- Shown: the line of Vercel in the list "Built with" -->
-Vercel: hosting, Blob storage, the AI Gateway that reaches the models, the BotID bot filter and page-view counts. Service.
+Vercel: hosting, Blob storage, the AI Gateway that reaches the models, the BotID bot filter and page-view counts.
 
 ## built-with-upstash
 <!-- Shown: the line of Upstash Redis in the list "Built with" -->
-Upstash Redis: the visit counter, the question log, quiz scores and the 2am score board, where a store is connected. Service.
+Upstash Redis: the visit counter, the question log, quiz scores and the 2am score board, where a store is connected.
 
 ## built-with-github
 <!-- Shown: the line of GitHub in the list "Built with" -->
-GitHub: the code, the checks and the pull requests. Service.
+GitHub: the code, the checks and the pull requests.
 
 ## built-with-mcp
 <!-- Shown: the line of the Model Context Protocol SDK in the list "Built with" -->
-Model Context Protocol SDK, by Anthropic and contributors: the MCP server. MIT.
+Model Context Protocol SDK, by Anthropic and contributors: the software development kit (SDK) behind the MCP server.
 
 ## built-with-gemma
 <!-- Shown: the line of Gemma in the list "Built with"; drawn only where an answer service is connected -->
@@ -364,4 +376,84 @@ Gemma 4 31B, by Google: the model that writes the answers, used through Vercel's
 
 ## built-with-sheetjs
 <!-- Shown: the line of SheetJS in the list "Built with" -->
-SheetJS: opens RVTools workbooks in the browser. Apache-2.0.
+SheetJS: opens RVTools workbooks in the browser.
+
+## link-book-site
+<!-- Shown: a link in the open box The Book -->
+Read the Book on this site
+
+## link-book-refresh
+<!-- Shown: a link in the open box The Book -->
+The weekly refresh of the books, on GitHub
+
+## link-knowledge-architecture
+<!-- Shown: a link in the open box Agent E2's knowledge -->
+How Agent E2 is built, on GitHub
+
+## link-knowledge-site
+<!-- Shown: a link in the open box Agent E2's knowledge -->
+The whole concept, on this site
+
+## link-specification-chapter
+<!-- Shown: a link in the open box The specification -->
+Chapter: Requirements and how each is accepted
+
+## link-specification-pages
+<!-- Shown: a link in the open box The specification -->
+The spec of every page, on GitHub
+
+## link-pins-pin
+<!-- Shown: a link in the open box The pinned copies -->
+The recorded version of the export, on GitHub
+
+## link-code-folder
+<!-- Shown: a link in the open box The site's code -->
+The site's code folder, on GitHub
+
+## link-code-wording
+<!-- Shown: a link in the open box The site's code -->
+The wording folder, on GitHub
+
+## link-checks-chapter
+<!-- Shown: a link in the open box Checks on every change -->
+Chapter: Checks
+
+## link-checks-workflow
+<!-- Shown: a link in the open box Checks on every change -->
+The checks of every pull request, on GitHub
+
+## link-hosting-deployment
+<!-- Shown: a link in the open box Hosting -->
+How the site is deployed, on GitHub
+
+## link-reading-read
+<!-- Shown: a link in the open box Reading and search -->
+Open the Book
+
+## link-tools-tools
+<!-- Shown: a link in the open box Tools in your browser -->
+Open the tools
+
+## link-stores-deployment
+<!-- Shown: a link in the open box Stores -->
+What each store holds, on GitHub
+
+## link-mcp-page
+<!-- Shown: a link in the open box MCP server -->
+The MCP server's page
+
+## link-mcp-doc
+<!-- Shown: a link in the open box MCP server -->
+The MCP server's design, on GitHub
+
+## link-guard-ask
+<!-- Shown: a link in the open box Ask: the guard -->
+Open Ask
+
+## link-guard-requirements
+<!-- Shown: a link in the open box Ask: the guard -->
+The Ask requirements, on GitHub
+
+## link-answers-architecture
+<!-- Shown: a link in the open box Agent E2 answers -->
+How Agent E2 answers, on GitHub

@@ -127,7 +127,7 @@ Always:
 - **A07** checks to hosting: A change that passes the checks is merged, and Vercel builds and serves it. Fact F23 and `workspace:CLAUDE.md` rule "Merge when checks pass".
 - **A08** hosting to reading and search: Vercel serves the pages of the Book and the search. Fact F23.
 - **A09** hosting to tools: Vercel serves the tools, which then run in the visitor's browser. Facts F23, F31.
-- **A10** hosting to the server for AI assistants: Vercel serves the MCP server. Facts F23, F38.
+- **A10** hosting to the MCP server: Vercel serves the MCP server. Facts F23, F38.
 - **A11** hosting to the guard: Vercel serves the Ask page and its guard. Facts F23, F40.
 - **A12** stores to reading and search: Figures and downloads come from Vercel Blob. Fact F34.
 
@@ -136,7 +136,7 @@ Needs a store:
 
 Needs an answer service:
 - **A14 (gated)** guard to answers: A question that passes the guard goes to Agent E2. Fact F46.
-- **A15 (gated)** server for AI assistants to guard: The MCP tool ask_isvara sends its question through the same guard. Fact F45.
+- **A15 (gated)** MCP server to guard: The MCP tool ask_isvara sends its question through the same guard. Fact F45.
 - **A16 (gated)** answers to knowledge: Agent E2 reads its knowledge files to write the answer. Fact F48.
 
 Off lines, shown where the part is not connected:

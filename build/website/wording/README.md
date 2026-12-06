@@ -23,6 +23,7 @@ Move status: in progress
 | Capacity planner | `/tools/capacity-planner` | [tool-capacity-planner.md](tool-capacity-planner.md) |
 | Tools | `/tools` | [tools.md](tools.md) |
 | TCO calculator | `/tools/tco-calculator` | [tool-tco-calculator.md](tool-tco-calculator.md) |
+| Spec-driven Development contents | `/how-its-built` | [how-its-built.md](how-its-built.md) |
 
 ## Pages not yet moved
 
@@ -34,7 +35,6 @@ The words of these pages are still in the site's code, except for a page that is
 - `concept`
 - `download`
 - `health-check`
-- `how-its-built`
 - `how-its-built-chapter`
 - `how-its-built-template`
 - `how-its-built-templates`

@@ -1,0 +1,1078 @@
+{
+ "_": "The facts of the infographic 'How Isvara works' (R-CONTENT-030), the same rows as design/architecture-facts.md. `npm run check:architecture` opens each source and fails when it lacks a text (T-CONTENT-030c). repo: isvara is this repository; agent-e2 and workspace are read at the commit that isvara's pins name.",
+ "facts": [
+  {
+   "id": "F01",
+   "gate": null,
+   "text": "The author writes the Book in Word.",
+   "sources": [
+    {
+     "repo": "isvara",
+     "path": "CLAUDE-PROJECT.md",
+     "includes": [
+      "the author's Word book converted by Agent E2"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "F02",
+   "gate": null,
+   "text": "Every Monday Agent E2's repository checks the five Word books and converts any that changed.",
+   "sources": [
+    {
+     "repo": "agent-e2",
+     "path": ".github/workflows/refresh-books.yml",
+     "includes": [
+      "cron: '17 6 * * 1'",
+      "book_refresh.py",
+      "if: steps.fetch.outputs.changed == 'true'"
+     ]
+    },
+    {
+     "repo": "isvara",
+     "path": "requirements/content.md",
+     "includes": [
+      "R-CONTENT-016"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "F03",
+   "gate": null,
+   "text": "The text is kept with the author's technical notes.",
+   "sources": [
+    {
+     "repo": "agent-e2",
+     "path": "CLAUDE-PROJECT.md",
+     "includes": [
+      "`human-knowledge/notes/`"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "F04",
+   "gate": null,
+   "text": "The site shows that text as it is; no page is written by a model.",
+   "sources": [
+    {
+     "repo": "isvara",
+     "path": "CLAUDE-PROJECT.md",
+     "includes": [
+      "Its pages hold the author's words. No page is written by a model."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "F05",
+   "gate": null,
+   "text": "Agent E2 keeps its knowledge as Markdown files and tables of exact values such as metric thresholds.",
+   "sources": [
+    {
+     "repo": "agent-e2",
+     "path": "ARCHITECTURE.md",
+     "includes": [
+      "ai-knowledge/",
+      "catalog"
+     ]
+    },
+    {
+     "repo": "agent-e2",
+     "path": "ai-knowledge/catalog/thresholds-performance.yaml",
+     "exists": true
+    }
+   ]
+  },
+  {
+   "id": "F06",
+   "gate": null,
+   "text": "The site takes the glossary, misreadings, metric names, search terms and the numbers its tools use from Agent E2.",
+   "sources": [
+    {
+     "repo": "isvara",
+     "path": "CLAUDE-PROJECT.md",
+     "includes": [
+      "Search, the glossary, the misreadings, the metric names and every number come from Agent E2's export at the pinned commit"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "F07",
+   "gate": null,
+   "text": "The site takes the questions of its quizzes from Agent E2.",
+   "sources": [
+    {
+     "repo": "isvara",
+     "path": ".github/workflows/checks.yml",
+     "includes": [
+      "The quiz questions come from the export"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "F08",
+   "gate": null,
+   "text": "The site keeps no second copy that it edits.",
+   "sources": [
+    {
+     "repo": "isvara",
+     "path": "CLAUDE-PROJECT.md",
+     "includes": [
+      "never from a copy kept here"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "F09",
+   "gate": null,
+   "text": "Each repository holds its requirements; isvara holds one spec for every page.",
+   "sources": [
+    {
+     "repo": "isvara",
+     "path": "requirements/pages/README.md",
+     "includes": [
+      "One short file for each page"
+     ]
+    },
+    {
+     "repo": "agent-e2",
+     "path": "CLAUDE-PROJECT.md",
+     "includes": [
+      "project/requirements"
+     ]
+    },
+    {
+     "repo": "private-cloud-manager",
+     "path": "CLAUDE-PROJECT.md",
+     "includes": [
+      "spec/requirements"
+     ]
+    },
+    {
+     "repo": "PCM-Adapter",
+     "path": "CLAUDE-PROJECT.md",
+     "includes": [
+      "spec/requirements"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "F10",
+   "gate": null,
+   "text": "A separate workspace repository holds the plan, the shared design and the tutorial.",
+   "sources": [
+    {
+     "repo": "workspace",
+     "path": "ROADMAP.md",
+     "exists": true
+    },
+    {
+     "repo": "workspace",
+     "path": "spec/design/system.md",
+     "exists": true
+    },
+    {
+     "repo": "workspace",
+     "path": "tutorial/README.md",
+     "exists": true
+    }
+   ]
+  },
+  {
+   "id": "F11",
+   "gate": null,
+   "text": "The agent builds from these files and a separate QA session tests each change before it merges.",
+   "sources": [
+    {
+     "repo": "workspace",
+     "path": "CLAUDE.md",
+     "includes": [
+      "Specification first, then build",
+      "Architect, builder and QA are separate threads"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "F12",
+   "gate": null,
+   "text": "The site records the exact version of Agent E2's export.",
+   "sources": [
+    {
+     "repo": "isvara",
+     "path": "build/website/book/export-pin.json",
+     "includes": [
+      "\"agent_e2_commit\""
+     ]
+    }
+   ]
+  },
+  {
+   "id": "F13",
+   "gate": null,
+   "text": "The site records the version of the tutorial and the concept page it was built from.",
+   "sources": [
+    {
+     "repo": "isvara",
+     "path": "build/website/book/tutorial/pin.json",
+     "includes": [
+      "\"commit\""
+     ]
+    },
+    {
+     "repo": "isvara",
+     "path": "build/website/book/concept/pin.json",
+     "includes": [
+      "\"commit\""
+     ]
+    },
+    {
+     "repo": "isvara",
+     "path": ".github/workflows/checks.yml",
+     "includes": [
+      "The tutorial's checks against the pin",
+      "The overview of the whole concept against its pin"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "F14",
+   "gate": null,
+   "text": "A changed export arrives as a pull request.",
+   "sources": [
+    {
+     "repo": "isvara",
+     "path": "requirements/deployment.md",
+     "includes": [
+      "a changed book export reaches it through a pull request made by `build/website/scripts/take-export.mjs`"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "F15",
+   "gate": null,
+   "text": "A check fails when a copy differs from the version recorded.",
+   "sources": [
+    {
+     "repo": "isvara",
+     "path": ".github/workflows/checks.yml",
+     "includes": [
+      "The export snapshot matches its schema and its pin"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "F16",
+   "gate": null,
+   "text": "The pages are a Next.js application with the App Router, React and TypeScript, in build/website.",
+   "sources": [
+    {
+     "repo": "isvara",
+     "path": "build/website/package.json",
+     "includes": [
+      "\"next\"",
+      "\"react\""
+     ]
+    },
+    {
+     "repo": "isvara",
+     "path": "build/website/tsconfig.json",
+     "exists": true
+    },
+    {
+     "repo": "isvara",
+     "path": "build/website/app/layout.tsx",
+     "exists": true
+    }
+   ]
+  },
+  {
+   "id": "F17",
+   "gate": null,
+   "text": "The words of the pages that have moved sit in plain text files, one for each page, in the wording folder.",
+   "sources": [
+    {
+     "repo": "isvara",
+     "path": "build/website/wording/README.md",
+     "includes": [
+      "one plain file for each page"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "F18",
+   "gate": null,
+   "text": "Every pull request runs GitHub Actions: lint, type check, tests of the tools, source checks, a production build.",
+   "sources": [
+    {
+     "repo": "isvara",
+     "path": ".github/workflows/checks.yml",
+     "includes": [
+      "npm run lint",
+      "npm run typecheck",
+      "test:rvtools",
+      "Production build"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "F19",
+   "gate": null,
+   "text": "The checks include that each link, quote, number and page text matches its source.",
+   "sources": [
+    {
+     "repo": "isvara",
+     "path": ".github/workflows/checks.yml",
+     "includes": [
+      "Every /read link resolves",
+      "A page holds its chapter's words",
+      "Limits that differ from the catalog are listed"
+     ]
+    },
+    {
+     "repo": "isvara",
+     "path": "qa/check-quotes.mjs",
+     "exists": true
+    }
+   ]
+  },
+  {
+   "id": "F20",
+   "gate": null,
+   "text": "Journey tests walk the built site at 1,000 and 375 pixels wide.",
+   "sources": [
+    {
+     "repo": "isvara",
+     "path": ".github/workflows/journeys.yml",
+     "includes": [
+      "1,000 and at 375"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "F21",
+   "gate": null,
+   "text": "A Lighthouse run on three pages.",
+   "sources": [
+    {
+     "repo": "isvara",
+     "path": ".github/workflows/lighthouse.yml",
+     "includes": [
+      "three pages"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "F22",
+   "gate": null,
+   "text": "A code scan by CodeQL.",
+   "sources": [
+    {
+     "repo": "isvara",
+     "path": ".github/workflows/codeql.yml",
+     "includes": [
+      "CodeQL"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "F23",
+   "gate": null,
+   "text": "Vercel builds the site from the build/website folder and serves it; every pull request gets a preview.",
+   "sources": [
+    {
+     "repo": "isvara",
+     "path": "requirements/deployment.md",
+     "includes": [
+      "R-DEPLOY-001",
+      "preview"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "F24",
+   "gate": null,
+   "text": "The parallel site isvara-next builds from the main branch.",
+   "sources": [
+    {
+     "repo": "isvara",
+     "path": "requirements/deployment.md",
+     "includes": [
+      "isvara-next"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "F25",
+   "gate": null,
+   "text": "Search engines index isvara.io only.",
+   "sources": [
+    {
+     "repo": "isvara",
+     "path": "requirements/deployment.md",
+     "includes": [
+      "R-DEPLOY-002",
+      "indexed"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "F26",
+   "gate": null,
+   "text": "Each page of the Book is built from its text file at the pinned version.",
+   "sources": [
+    {
+     "repo": "isvara",
+     "path": "build/website/book/books/part-1.md",
+     "exists": true
+    },
+    {
+     "repo": "isvara",
+     "path": "build/website/book/books-version.json",
+     "exists": true
+    },
+    {
+     "repo": "isvara",
+     "path": "build/website/book/export-pin.json",
+     "includes": [
+      "book/books/"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "F27",
+   "gate": null,
+   "text": "The numbering follows the Word book.",
+   "sources": [
+    {
+     "repo": "isvara",
+     "path": "requirements/content.md",
+     "includes": [
+      "R-CONTENT-028"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "F28",
+   "gate": null,
+   "text": "Search scans the Book's text and Agent E2's terms for keywords.",
+   "sources": [
+    {
+     "repo": "isvara",
+     "path": "build/website/site-logic/book-reading/search.ts",
+     "exists": true
+    },
+    {
+     "repo": "isvara",
+     "path": "build/website/site-logic/book-reading/searchIndex.mjs",
+     "exists": true
+    },
+    {
+     "repo": "isvara",
+     "path": "build/website/book/search-terms.json",
+     "exists": true
+    }
+   ]
+  },
+  {
+   "id": "F29",
+   "gate": null,
+   "text": "A regular-expression mode stops after a time limit.",
+   "sources": [
+    {
+     "repo": "isvara",
+     "path": "build/website/site-logic/book-reading/timedRegex.mjs",
+     "exists": true
+    }
+   ]
+  },
+  {
+   "id": "F30",
+   "gate": null,
+   "text": "Search uses no vector store and no model.",
+   "sources": [
+    {
+     "repo": "isvara",
+     "path": "CLAUDE-PROJECT.md",
+     "includes": [
+      "Search is a local keyword scan",
+      "A vector store or retrieval service needs a requirement that names it first."
+     ]
+    },
+    {
+     "repo": "isvara",
+     "path": "build/website/app/api/search/route.ts",
+     "includes": [
+      "searchBooks"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "F31",
+   "gate": null,
+   "text": "The health check reads an RVTools export in the browser and sends nothing to a server.",
+   "sources": [
+    {
+     "repo": "isvara",
+     "path": "requirements/tools.md",
+     "includes": [
+      "R-TOOL-008",
+      "uploads nothing"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "F32",
+   "gate": null,
+   "text": "The TCO calculator reads the same export the same way.",
+   "sources": [
+    {
+     "repo": "isvara",
+     "path": "requirements/tools.md",
+     "includes": [
+      "R-TOOL-013"
+     ]
+    },
+    {
+     "repo": "isvara",
+     "path": "build/website/user-interface/tools/TcoCalculator.tsx",
+     "exists": true
+    }
+   ]
+  },
+  {
+   "id": "F33",
+   "gate": null,
+   "text": "SheetJS opens the workbook; it is open source.",
+   "sources": [
+    {
+     "repo": "isvara",
+     "path": "THIRD-PARTY-NOTICES.md",
+     "includes": [
+      "`xlsx` 0.20.3",
+      "SheetJS",
+      "Apache-2.0",
+      "reading RVTools workbooks in the browser"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "F34",
+   "gate": null,
+   "text": "Vercel Blob holds the Book's figures and the downloads.",
+   "sources": [
+    {
+     "repo": "isvara",
+     "path": "CLAUDE-PROJECT.md",
+     "includes": [
+      "Redis and Vercel Blob hold telemetry, the 2am score board, figures and downloads"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "F35",
+   "gate": "store",
+   "text": "Upstash Redis holds the visit counter, the question log, the quiz scores and the 2am score board.",
+   "sources": [
+    {
+     "repo": "isvara",
+     "path": "build/website/site-logic/common/redis.ts",
+     "includes": [
+      "Upstash Redis REST client"
+     ]
+    },
+    {
+     "repo": "isvara",
+     "path": "build/website/site-logic/practice/quizScores.ts",
+     "exists": true
+    },
+    {
+     "repo": "isvara",
+     "path": "build/website/site-logic/practice/gameBoard.ts",
+     "exists": true
+    },
+    {
+     "repo": "isvara",
+     "path": "build/website/app/api/visits/route.ts",
+     "exists": true
+    }
+   ]
+  },
+  {
+   "id": "F36",
+   "gate": "store",
+   "text": "The question log is kept 30 days.",
+   "sources": [
+    {
+     "repo": "isvara",
+     "path": "build/website/site-logic/answering/askDeps.ts",
+     "includes": [
+      "Redis, 30 days"
+     ]
+    },
+    {
+     "repo": "isvara",
+     "path": "requirements/ask.md",
+     "includes": [
+      "R-ASK-009"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "F37",
+   "gate": null,
+   "text": "A deployment with no store connected runs without these counts.",
+   "sources": [
+    {
+     "repo": "isvara",
+     "path": "requirements/deployment.md",
+     "includes": [
+      "its telemetry and 2am score board run without a store"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "F38",
+   "gate": null,
+   "text": "An AI assistant connects to /api/mcp with the Model Context Protocol.",
+   "sources": [
+    {
+     "repo": "isvara",
+     "path": "architecture/MCP.md",
+     "includes": [
+      "Endpoint (remote, Streamable HTTP)"
+     ]
+    },
+    {
+     "repo": "isvara",
+     "path": "build/website/app/api/[transport]/route.ts",
+     "exists": true
+    }
+   ]
+  },
+  {
+   "id": "F39",
+   "gate": null,
+   "text": "Four of its tools search the Book, read a section, look up a term and score an estate, and call no model.",
+   "sources": [
+    {
+     "repo": "isvara",
+     "path": "build/website/site-logic/mcp/serverList.mjs",
+     "includes": [
+      "search_book",
+      "read_section",
+      "lookup_term",
+      "health_check",
+      "ask_isvara"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "F40",
+   "gate": null,
+   "text": "The Ask page has a firewall limit of 60 requests a minute from one address.",
+   "sources": [
+    {
+     "repo": "isvara",
+     "path": "build/website/vercel-firewall.json",
+     "includes": [
+      "\"/ask\"",
+      "60"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "F41",
+   "gate": null,
+   "text": "Vercel BotID refuses bots.",
+   "sources": [
+    {
+     "repo": "isvara",
+     "path": "build/website/site-logic/answering/askGuard.ts",
+     "includes": [
+      "checkBotId"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "F42",
+   "gate": null,
+   "text": "A scan looks for hidden instructions.",
+   "sources": [
+    {
+     "repo": "isvara",
+     "path": "build/website/site-logic/answering/injectionScan.ts",
+     "exists": true
+    }
+   ]
+  },
+  {
+   "id": "F43",
+   "gate": null,
+   "text": "One call to a small model reads the question inside a marked block.",
+   "sources": [
+    {
+     "repo": "isvara",
+     "path": "build/website/site-logic/answering/guardTurn.mjs",
+     "includes": [
+      "google/gemini-2.5-flash-lite"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "F44",
+   "gate": null,
+   "text": "A question that fails a check goes no further.",
+   "sources": [
+    {
+     "repo": "isvara",
+     "path": "build/website/site-logic/answering/askFlow.mjs",
+     "includes": [
+      "startJob"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "F45",
+   "gate": "answer",
+   "text": "One more tool, ask_isvara, calls a model: it sends a question through the same guard to Agent E2.",
+   "sources": [
+    {
+     "repo": "isvara",
+     "path": "architecture/MCP.md",
+     "includes": [
+      "ask_isvara",
+      "injection guard"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "F46",
+   "gate": "answer",
+   "text": "A question that passes the guard goes to Agent E2.",
+   "sources": [
+    {
+     "repo": "isvara",
+     "path": "build/website/site-logic/answering/askFlow.mjs",
+     "includes": [
+      "startJob"
+     ]
+    },
+    {
+     "repo": "isvara",
+     "path": "requirements/ask.md",
+     "includes": [
+      "R-ASK-001"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "F47",
+   "gate": "answer",
+   "text": "The site reads the job every 10 seconds.",
+   "sources": [
+    {
+     "repo": "isvara",
+     "path": "build/website/site-logic/answering/agentE2.mjs",
+     "includes": [
+      "POLL_SECONDS = 10"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "F48",
+   "gate": "answer",
+   "text": "Agent E2 reads the question into a case and picks the knowledge files to read.",
+   "sources": [
+    {
+     "repo": "agent-e2",
+     "path": "ARCHITECTURE.md",
+     "includes": [
+      "Understand",
+      "Plan"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "F49",
+   "gate": "answer",
+   "text": "It uses keyword and embedding search.",
+   "sources": [
+    {
+     "repo": "agent-e2",
+     "path": "ARCHITECTURE.md",
+     "includes": [
+      "BM25 + embeddings"
+     ]
+    },
+    {
+     "repo": "agent-e2",
+     "path": "harness/service_config.yaml",
+     "includes": [
+      "embedding_model"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "F50",
+   "gate": "answer",
+   "text": "It works out exact figures in code.",
+   "sources": [
+    {
+     "repo": "agent-e2",
+     "path": "ARCHITECTURE.md",
+     "includes": [
+      "Compute (exact)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "F51",
+   "gate": "answer",
+   "text": "A model, Gemma 4 31B through Vercel's AI Gateway, writes the answer.",
+   "sources": [
+    {
+     "repo": "agent-e2",
+     "path": "harness/service_config.yaml",
+     "includes": [
+      "https://ai-gateway.vercel.sh/v1",
+      "google/gemma-4-31b-it"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "F52",
+   "gate": "answer",
+   "text": "It checks the answer and names the files it used.",
+   "sources": [
+    {
+     "repo": "agent-e2",
+     "path": "ARCHITECTURE.md",
+     "includes": [
+      "Check"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "F53",
+   "gate": "answer",
+   "text": "The site shows the files as sources.",
+   "sources": [
+    {
+     "repo": "isvara",
+     "path": "requirements/ask.md",
+     "includes": [
+      "R-ASK-004"
+     ]
+    }
+   ]
+  }
+ ],
+ "arrows": [
+  {
+   "id": "A01",
+   "facts": [
+    "F02",
+    "F03"
+   ],
+   "gate": null
+  },
+  {
+   "id": "A02",
+   "facts": [
+    "F12",
+    "F14"
+   ],
+   "gate": null
+  },
+  {
+   "id": "A03",
+   "facts": [
+    "F13"
+   ],
+   "gate": null
+  },
+  {
+   "id": "A04",
+   "facts": [
+    "F09",
+    "F11"
+   ],
+   "gate": null
+  },
+  {
+   "id": "A05",
+   "facts": [
+    "F26",
+    "F06"
+   ],
+   "gate": null
+  },
+  {
+   "id": "A06",
+   "facts": [
+    "F18"
+   ],
+   "gate": null
+  },
+  {
+   "id": "A07",
+   "facts": [
+    "F23"
+   ],
+   "gate": null
+  },
+  {
+   "id": "A08",
+   "facts": [
+    "F23"
+   ],
+   "gate": null
+  },
+  {
+   "id": "A09",
+   "facts": [
+    "F23",
+    "F31"
+   ],
+   "gate": null
+  },
+  {
+   "id": "A10",
+   "facts": [
+    "F23",
+    "F38"
+   ],
+   "gate": null
+  },
+  {
+   "id": "A11",
+   "facts": [
+    "F23",
+    "F40"
+   ],
+   "gate": null
+  },
+  {
+   "id": "A12",
+   "facts": [
+    "F34"
+   ],
+   "gate": null
+  },
+  {
+   "id": "A13",
+   "facts": [
+    "F35",
+    "F36"
+   ],
+   "gate": "store"
+  },
+  {
+   "id": "A14",
+   "facts": [
+    "F46"
+   ],
+   "gate": "answer"
+  },
+  {
+   "id": "A15",
+   "facts": [
+    "F45"
+   ],
+   "gate": "answer"
+  },
+  {
+   "id": "A16",
+   "facts": [
+    "F48"
+   ],
+   "gate": "answer"
+  }
+ ],
+ "off": [
+  {
+   "id": "O1",
+   "text": "No answer service is connected to this deployment.",
+   "sources": [
+    {
+     "repo": "isvara",
+     "path": "build/website/site-logic/answering/agentE2.mjs",
+     "includes": [
+      "AGENT_E2_URL",
+      "unavailable"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "O2",
+   "text": "No store is connected to this deployment, so counts and the question log are off.",
+   "sources": [
+    {
+     "repo": "isvara",
+     "path": "build/website/site-logic/common/redis.ts",
+     "includes": [
+      "redisEnv",
+      "return null"
+     ]
+    },
+    {
+     "repo": "isvara",
+     "path": "requirements/deployment.md",
+     "includes": [
+      "R-DEPLOY-003"
+     ]
+    }
+   ]
+  }
+ ],
+ "extra": [
+  {
+   "repo": "workspace",
+   "path": "CLAUDE.md",
+   "includes": [
+    "Merge when checks pass"
+   ]
+  }
+ ]
+}

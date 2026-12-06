@@ -136,7 +136,7 @@ the same path without the prefix.
   which change no address. A new folder at either level needs a requirement that names it first.
 - **`build/website/user-interface/`** holds the design: `frame/` (`Shell.tsx`: header with the
   nav, visits pill, theme toggle and Download; footer; the ⌘K palette; the
-  "Powered by" overlay over `stack.tsx`; `store.tsx` (`SigProvider`/`useSig`: one state object for
+  `store.tsx` (`SigProvider`/`useSig`: one state object for
   the design, which persists across routes because the shell does); `model.ts` (routes, the four
   SLIs, Parts, `TOOL_GROUPS`, the map, the sample estate, `hrefFor`); `ui.tsx`; `ThemeProvider.tsx`),
   `ask/` (`AgentProvider.tsx`, `Answer.tsx`), `screens/*` (one per route), `tools/*` (the calculators),

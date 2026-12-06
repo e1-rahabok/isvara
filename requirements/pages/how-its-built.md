@@ -22,7 +22,7 @@ Introduces the tutorial on spec-driven development, shows its method as one info
 
 The tutorial's files in the repository. For section 3: the facts of [architecture-facts.md](../../design/architecture-facts.md), each with its source file.
 
-The words: draft in `design/wording-drafts/how-its-built.md`. The pull request that builds section 3 moves the draft, with the page's other words, to `build/website/wording/how-its-built.md` (R-WORDING-006).
+The words: `build/website/wording/how-its-built.md` (R-WORDING-006). The facts of section 3 are also in `build/website/site-logic/infographics/architectureFacts.json`, which `npm run check:architecture` reads (T-CONTENT-030c).
 
 ## More detail
 

@@ -21,6 +21,8 @@ const nextConfig = {
     // These functions read the book Markdown from book/** at runtime.
     '/api/search': ['./book/**/*'],
     '/api/download/capacity-planning-stage': ['./book/notes/*.xlsx'],
+    // The contents page of the tutorial is served on demand (it reads what the deployment has connected): its layout reads the tutorial and the templates, and it reads its words (R-CONTENT-030).
+    '/how-its-built': ['./book/tutorial/**/*', './public/tutorial/**/*', './wording/**/*'],
     '/api/[transport]': ['./book/**/*', '../../requirements/site-map.md'], // the MCP server (ask_isvara, book resources, the site map tool)
   },
   // The Signal redesign was previewed under /prototype before it became the site. Links shared
