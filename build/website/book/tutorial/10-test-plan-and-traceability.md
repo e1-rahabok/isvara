@@ -80,7 +80,7 @@ A part with many lab scenarios needs a plan of its own. Scenarios spread over ma
 - **The levels,** each with its command and where it runs.
 - **A run order.** Each step has a condition. If it fails, the run stops and every later scenario is reported as not run. Check the list of metric keys before any figure, because a missing key would fail every figure after it.
 - **Safety.** Every lab call only reads, with the read-only account. No credential is printed or saved in a screenshot.
-- **A pass rule.** One line per scenario, PASS, FAIL or NOT RUN. The run fails when any scenario failed or did not run.
+- **A pass rule.** One line per scenario, `PASS`, `FAIL` or `NOT RUN`. The run fails when any scenario failed or did not run.
 - **The whole journey.** Every screen can pass alone while the walk through them fails: a step that leads nowhere, or a number that changes between two steps.
 
 ## The oracle

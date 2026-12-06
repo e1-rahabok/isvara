@@ -263,6 +263,7 @@ jobs:
           clone="$RUNNER_TEMP/workspace"
           if git -C "$clone" ls-remote --exit-code --heads origin "$BRANCH" > /dev/null; then git -C "$clone" fetch --quiet origin "$BRANCH" && git -C "$clone" checkout --quiet FETCH_HEAD; fi
           BASE_URL=http://localhost:3000 WORKSPACE_DIR="$clone" npm run check:page-taglines
+          BASE_URL=http://localhost:3000 WORKSPACE_DIR="$clone" npm run check:page-writing
           BASE_URL=http://localhost:3000 npm run check:security-txt
           BASE_URL=http://localhost:3000 npm run check:csp
           BASE_URL=http://localhost:3000 npm run test:page-frame

@@ -79,7 +79,11 @@ export const decode = (s) =>
   })
 
 const BLOCKS = new Set(['p', 'div', 'li', 'ul', 'ol', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'section', 'article', 'header', 'footer', 'nav', 'main', 'tr', 'td', 'th', 'table', 'figure', 'figcaption', 'details', 'summary', 'br', 'button', 'label', 'blockquote', 'pre', 'a'])
+// Tags that sit inside one word: any other tag separates the text on each side of it, as the eye reads it.
+const SAME_WORD = new Set(['b', 'i', 'em', 'strong', 'u', 'mark', 'sup', 'sub', 'small'])
 const HIDDEN = new Set(['script', 'style', 'template', 'noscript'])
+// A tag between two letters of one name, such as a logo set in two spans (ISV and ara), joins them; any other tag separates.
+const JOIN = '\u0003'
 const CODE_OPEN = '\u0001'
 const CODE_CLOSE = '\u0002'
 
@@ -112,6 +116,7 @@ function textOf(html, { block = true, marks = null } = {}) {
       else if (block && (name === 'code' || name === 'pre')) { if (m[1]) { if (code > 0 && --code === 0) out += CODE_CLOSE } else if (code++ === 0) out += CODE_OPEN }
       else if (!m[1] && HIDDEN.has(name)) hidden = name
       else if (block && BLOCKS.has(name)) out += '\n'
+      else if (block && !SAME_WORD.has(name)) out += JOIN
     }
     i = gt + 1
   }
@@ -121,7 +126,7 @@ function textOf(html, { block = true, marks = null } = {}) {
 /** The visible text of an HTML page, one block element for each line. Scripts, styles and templates are dropped. */
 export function visibleText(html, marks = null) {
   const at = html.search(/<body[\s>]/i)
-  return decode(textOf(at === -1 ? html : html.slice(at), { marks })).split('\n').map((l) => l.replace(/\s+/g, ' ').trim()).filter(Boolean)
+  return decode(textOf(at === -1 ? html : html.slice(at), { marks })).replace(/(\p{Lu})\u0003+(\p{Ll})/gu, '$1$2').replace(/\u0003+/g, ' ').split('\n').map((l) => l.replace(/\s+/g, ' ').trim()).filter(Boolean)
 }
 
 /** The text of an SVG: each text element is one line. */
@@ -172,10 +177,10 @@ export function proseOf(lines) {
 }
 
 /** The abbreviations of one page (R-WS-039): a listed term follows its first-use wording, any other needs a definition on the page or a place in the allowed list. */
-export function checkAbbreviations(lines, abbreviations, { drawing = false } = {}) {
+export function checkAbbreviations(lines, abbreviations, { drawing = false, context = '' } = {}) {
   const problems = []
   if (!abbreviations) return problems
-  const text = lines.map((l) => l.replace(/[\u0001\u0002]/g, '')).join('\n')
+  const text = context + '\n' + lines.map((l) => l.replace(/[\u0001\u0002]/g, '')).join('\n')
   const prose = proseOf(lines).map((t, i) => ({ i, t }))
   const allowed = new Set(abbreviations.allowed)
   const seen = new Set()
@@ -201,7 +206,7 @@ export function checkAbbreviations(lines, abbreviations, { drawing = false } = {
         if (!here.toLowerCase().startsWith(wording.toLowerCase())) problems.push({ line: i + 1, rule: first ? `the first use of ${ab} must read "${term.first_use}"` : `a later use of ${ab} must read "${term.later}"`, text: rest.slice(0, 80) })
         continue
       }
-      const defined = new RegExp(`\\(${ab}\\)|\\b${ab}\\s+(stands for|means|is short for)\\b|\\(${ab},`).test(text)
+      const defined = new RegExp(`\\(${ab}\\)|\\b${ab}\\s+(stands for|means|is short for)\\b|\\(${ab},|\\b${ab}\\s+\\([a-z]`).test(text)
       if (!defined && !seen.has(ab)) problems.push({ line: i + 1, rule: `an abbreviation that is in no list and is defined nowhere on the page: ${ab}`, text: t.slice(0, 80) })
       seen.add(ab)
     }
@@ -303,11 +308,12 @@ export function checkHtml(html, lists, authorTexts = [], knowledgeTexts = [], kn
 }
 
 /** Everything the check reads of one SVG file. */
-export function checkSvg(svg, lists, name = '') {
+export function checkSvg(svg, lists, name = '', { abbreviations = true, context = '' } = {}) {
   // A drawing listed in book_figures is the author's text from the Book (CONSTRAINT-11).
   if (name && lists.abbreviations?.figures.includes(name.split('/').pop())) return []
   const lines = svgText(svg)
-  return [...checkLines(lines, lists), ...checkAbbreviations(lines, lists.abbreviations, { drawing: true })]
+  // A standalone drawing relies on the text of the page that shows it for the definition of an abbreviation (R-WS-039): `context` is that text.
+  return [...checkLines(lines, lists), ...(abbreviations ? checkAbbreviations(lines, lists.abbreviations, { drawing: true, context }) : [])]
 }
 
 /** The lines of a text a page builds in code (a string that may hold markup): one line for each block, or the string itself. */

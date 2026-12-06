@@ -158,7 +158,7 @@ if (base) {
   const lt = text(learn.html)
   const miss1 = inReadingOrder(lt.split('The Book, in its own order')[1] ?? '', ['Executive Summary', 'Part 1: Concepts', 'Part 2: Consumption', 'Part 3: Counters', 'Part 4: Miscellaneous'])
   expect(miss1 === null, `T-CONTENT-009c: the Book is not listed in its order at "${miss1}"`)
-  const fw = (lt.split('The SP5 framework, in order')[1] ?? '').split('Three starts')[0]
+  const fw = (lt.split('The SP5 Framework, in order')[1] ?? '').split('Three starts')[0]
   const miss2 = inReadingOrder(fw, ['Executive Summary', 'Part 1, Your Private Cloud', 'Part 1, Value Management', 'Part 2, Proactive Operations', 'Part 2, Role-based Contents', 'Part 4, SDDC vs IaaS', 'Part 4, Epilogue'])
   expect(miss2 === null, `T-CONTENT-009c: the SP5 framework is not listed in its order at "${miss2}"`)
   const pointPages = real.points.map((p) => `/learn/${p.topics.join('/')}`)

@@ -11,7 +11,7 @@ import path from 'node:path'
 import { tmpdir } from 'node:os'
 import { pathToFileURL } from 'node:url'
 import { createRequire } from 'node:module'
-import { alnum, decode, authorStrings, svgText, checkHtml, knowledgeParts, knowledgeText, checkIncidents, checkSvg, parseLists, withoutScripts } from '../build/website/site-logic/writing/pageWriting.mjs'
+import { alnum, decode, authorStrings, svgText, visibleText, checkHtml, knowledgeParts, knowledgeText, checkIncidents, checkSvg, parseLists, withoutScripts } from '../build/website/site-logic/writing/pageWriting.mjs'
 import { field, readExport } from '../build/website/scripts/lib/export-reader.mjs'
 
 const clone = process.argv.slice(2).find((a) => !a.startsWith('--')) ?? process.env.WORKSPACE_DIR ?? path.resolve('..', '..', '..', 'private-cloud-workspace')
@@ -91,6 +91,8 @@ expect(checkHtml(kpage('<p>We leverage the screen, not the desk.</p>'), lists, [
 // T-WS-039i: a node tag of a drawing fails; the part's name passes.
 expect(checkSvg('<svg><text>n3 The Site</text></svg>', lists).some((p) => /node tag/.test(p.rule)), 'a node tag n3 in a drawing label must fail')
 expect(checkSvg('<svg><text>The Site</text></svg>', lists).length === 0, 'the part name alone must pass')
+expect(checkSvg('<svg><text>PCM</text></svg>', lists, 'public/a.svg', { context: 'Private Cloud Manager (PCM) is a web app.' }).length === 0, 'a drawing abbreviation defined by its page passes')
+expect(checkSvg('<svg><text>PCM</text></svg>', lists, 'public/a.svg').some((p) => /PCM/.test(p.rule)), 'a drawing abbreviation defined nowhere fails')
 // T-WS-039j: abbreviations.
 const sp5 = 'the SP5 Framework, the IT business strategy supported by five components: Policy, Pillars, Process, People, Platform'
 expect(checkHtml(page('<p>The workshop uses SP5.</p>'), lists).some((p) => /SP5/.test(p.rule)), 'SP5 with no definition must fail')
@@ -149,7 +151,8 @@ const walk = (dir) => {
   }
 }
 walk('public')
-for (const f of svgs) report(f, checkSvg(readFileSync(f, 'utf8'), lists, f))
+// A drawing's abbreviations are read with the page that shows it (below); the file alone is read for its other rules.
+for (const f of svgs) report(f, checkSvg(readFileSync(f, 'utf8'), lists, f, { abbreviations: false }))
 console.log(`read ${svgs.length} drawings under public/`)
 
 // T-WS-039e: the incident texts of the 2am game, read from their source data.
@@ -168,6 +171,8 @@ const knowledgeLines = knowledgeRecs.flatMap(knowledgeParts)
   const { INCIDENTS } = await import(pathToFileURL(path.join(dir, 'incidents.mjs')).href)
   rmSync(dir, { recursive: true, force: true })
   authorTexts = authorStrings(INCIDENTS)
+  // The author's corrections on /leaders are his own lines (R-SITE-014): `line` and `strike` of book/leaders.json.
+  for (const r of JSON.parse(readFileSync('book/leaders.json', 'utf8'))) authorTexts.push(...[r.line, r.strike].filter(Boolean))
   for (const p of checkIncidents(INCIDENTS, lists)) problems.push(`${p.where} line ${p.line}: ${p.rule} (“${p.text}”)`)
   console.log(`read ${INCIDENTS.length} incidents of the 2am game`)
 }
@@ -177,6 +182,8 @@ const base = process.env.BASE_URL
 if (base) {
   const skip = (p) => p.startsWith('/read') || p.startsWith('/api') || p.startsWith('/admin') || /\.[a-z0-9]+$/i.test(p)
   const seen = new Set()
+  const seenSvg = new Set()
+  const visibleTextOf = (h) => visibleText(h).join('\n')
   const queue = ['/']
   const sitemap = await fetch(new URL('/sitemap.xml', base)).then((r) => (r.ok ? r.text() : ''))
   for (const m of sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)) queue.push(new URL(m[1]).pathname)
@@ -189,6 +196,13 @@ if (base) {
     if (!res.ok || !(res.headers.get('content-type') ?? '').includes('text/html')) { if (res.status !== 404) console.log(`skipped ${p}: ${res.status}`); continue }
     const html = await res.text()
     report(p, checkHtml(html, lists, authorTexts, knowledgeTexts, knowledgeLines, fileIds, bookText))
+    // The drawings the page shows as pictures: their abbreviations are defined by the page's text.
+    for (const m of html.matchAll(/<img\b[^>]*\ssrc="([^"]+\.svg)"/g)) {
+      const file = path.join('public', decodeURIComponent(m[1].split('?')[0]).replace(/^\//, ''))
+      if (!existsSync(file) || seenSvg.has(p + file)) continue
+      seenSvg.add(p + file)
+      report(`${p} (${m[1]})`, checkSvg(readFileSync(file, 'utf8'), lists, file, { context: visibleTextOf(html) }).filter((x) => /abbreviation/.test(x.rule)))
+    }
     for (const m of html.matchAll(/<a\b[^>]*\shref="([^"#?]*)/g)) {
       if (m[1].startsWith('/') && !m[1].startsWith('//')) queue.push(m[1])
     }

@@ -68,7 +68,7 @@ export const INCIDENTS: Incident[] = [
     io: [
       '> reading VM CPU Ready … 6.8% peak on VDI-FIN. Line is 2.5%. Breach.',
       '> reading maintenance events … ESX-07 out since 01:40. DRS packed the pool onto seven hosts.', '',
-      "V:CPU contention, caused by the maintenance window, not a capacity shortfall. Return ESX-07 and let DRS rebalance; the breach clears without a purchase order. 2 reads.",
+      "V:CPU contention, caused by the maintenance window, with plenty of capacity. Return ESX-07 and let DRS rebalance; the breach clears without a purchase order. 2 reads.",
       'C:cited · CPU Ready and contention|cited · Two realms: consumer and provider',
     ],
     debrief: '<h3>What happened at 01:40</h3><p>ESX-07 entered maintenance for a firmware window. DRS evacuated it and packed the VDI pool onto seven hosts. Host usage stayed moderate, which is why the wallboard stayed green, but the scheduler queue did not: <b>CPU Ready on VDI-FIN peaked at 6.8% against the 2.5% line.</b> The desktops were not short of capacity. They were waiting their turn for it.</p><p><b>Why “the dashboards are green” was never evidence.</b> Usage counts work done. It does not count time spent queueing to do it.</p><p><b>The action follows the cause.</b> Return ESX-07 and let DRS spread the pool; the breach clears without buying anything. Adding hosts treats a maintenance window as a capacity problem, and rebooting desktops punishes the victims.</p><span class="cite">cited · CPU Ready and contention</span><span class="cite">cited · Utilisation vs usage</span><span class="cite">cited · Until you’ve defined good</span>',
@@ -153,7 +153,7 @@ export const INCIDENTS: Incident[] = [
       'V:Nothing is wrong underneath. The service was deployed at 2 vCPU and is pegging both. Send the readings, recommend right-sizing, and decline the host order. 2 reads.',
       'C:cited · Until you’ve defined good|cited · Consumer vs provider realms',
     ],
-    debrief: '<h3>What the four green lines bought you</h3><p>Every platform indicator was inside its line. The service was <b>pegging 100% of the 2 vCPU it was deployed with</b>, a number chosen in a meeting rather than from a measurement. The complaint was real. The diagnosis in the ticket was not.</p><p><b>This is the night the thesis earns its keep.</b> Until you’ve defined good, every complaint is a crisis, and every crisis becomes a purchase order. Defined-good, measured, is what lets you say no at 3am and be right at 9am.</p><p><b>The action is a reply, with numbers.</b> Four readings, one guest metric, one recommendation. Players hate this incident. Operators remember it.</p><span class="cite">cited · Until you’ve defined good</span><span class="cite">cited · Consumer vs provider realms</span><span class="cite">cited · Sizing from measurement</span>',
+    debrief: '<h3>What the four green lines bought you</h3><p>Every platform indicator was inside its line. The service was <b>pegging 100% of the 2 vCPU it was deployed with</b>, a number chosen in a meeting, with no measure behind itment. The complaint was real. The diagnosis in the ticket was not.</p><p><b>This is the night the thesis earns its keep.</b> Without a defined level of good, every complaint has to be treated as a crisis, and every crisis becomes a purchase order. A measured definition of good is what lets you say no at 3am and be right at 9am.</p><p><b>The action is a reply, with numbers.</b> Four readings, one guest metric, one recommendation. Players hate this incident. Operators remember it.</p><span class="cite">cited · Until you’ve defined good</span><span class="cite">cited · Consumer vs provider realms</span><span class="cite">cited · Sizing from measurement</span>',
   },
   {
     no: 4, chapter: 'The balloon', em: 'says memory is fine.', eyebrow: 'Incident 04 · HQ-PROD-01',
@@ -297,7 +297,7 @@ export const INCIDENTS: Incident[] = [
       { id: 'chg7', l: 'Change log', v: 'no changes', cls: 'noise', n: 'The rule is older than the log retention.' },
     ],
     dx: [
-      { t: 'An old rule is pinning the tier to one host', s: 'the scheduler is obeying, not failing', ok: true },
+      { t: 'An old rule is pinning the tier to one host', s: 'the scheduler is obeying its rule', ok: true },
       { t: 'The cluster is undersized', s: 'they are right; order hosts', ok: false },
       { t: 'Storage latency under ESX-04', s: 'the datastore is slow beneath it', ok: false },
       { t: 'Memory pressure on ESX-04', s: 'ballooning is stealing pages', ok: false },
@@ -314,7 +314,7 @@ export const INCIDENTS: Incident[] = [
     io: [
       '> reading DRS rules … must-run pins all 9 MID-TIER VMs to ESX-04. Dated 2019.',
       '> reading host CPU … ESX-04 at 92%, five hosts averaging 31%. The cluster is fine; the rule is not.', '',
-      'V:An obsolete placement rule, not a broken scheduler. Retire it, let DRS spread the tier, and the peak flattens tonight. 2 reads.',
+      'V:An obsolete placement rule is the cause, and the scheduler works. Retire it, let DRS spread the tier, and the peak flattens tonight. 2 reads.',
       'C:cited · Rules outlive reasons|cited · CPU Ready and contention',
     ],
     debrief: '<h3>What the scheduler was obeying</h3><p>A must-run rule from 2019 pinned all nine MID-TIER VMs to ESX-04. Every evening peak, <b>one host hit 92% while five sat near 31%</b>, and DRS watched with its hands tied.</p><p><b>Config outlives context.</b> The rule had an author, and the author had a reason, and both were gone. The fix deleted nine words; the alternative bought two servers.</p><span class="cite">cited · Rules outlive reasons</span><span class="cite">cited · CPU Ready and contention</span>',

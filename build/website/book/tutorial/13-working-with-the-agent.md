@@ -125,7 +125,7 @@ Each question stands on its own: the files involved, what they say, what is bloc
 
 ## Correcting the agent
 
-Corrections are the most valuable thing you give. Put each one into a file so the next session starts from it. Correct facts ("templates are not VMs") and framing alike ("the dashboard is for the on-call team, not for managers").
+Corrections are the most valuable thing you give. Put each one into a file so the next session starts from it. Correct facts ("a template is no VM") and framing alike ("the dashboard is for the on-call team and managers never open it").
 
 ### The architect, then the implementer
 
@@ -188,7 +188,7 @@ You are the expert in the field and may not be a software developer. The replies
 - **Short bullets,** in the manner of a tool report. No thanks, greetings, praise or apologies. You skim.
 - **Approval only before a step.** Approval is permission to start. A review is asked only of finished work, and finished work is never called approved.
 - **Each thing is named by what it does.** No IDs, abbreviations, tool names or file paths. A file is linked only when you must open it.
-- **Known, believed and not checked are kept apart.** The agent disagrees when it has a reason.
+- **Three kinds of statement are kept apart: known, believed and unchecked.** The agent disagrees when it has a reason.
 - **A question first says what its subject is, and why it is asked.** Then the options with what each does, then a recommendation. A question that names "the zip" without saying which zip costs a round trip.
 - **How two parts relate is described by mechanism:** what one sends to, reads from or needs from the other.
 - **A question about the plan is answered with the rule that decides it.** When no rule decides it, the agent says so and writes the question in the open questions file.
