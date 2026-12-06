@@ -125,7 +125,7 @@ Each question stands on its own: the files involved, what they say, what is bloc
 
 ## Correcting the agent
 
-Corrections are the most valuable thing you give. Put each one into a file so the next session starts from it. Correct facts ("a template is no VM") and framing alike ("the dashboard is for the on-call team and managers never open it").
+Corrections are the most valuable thing you give. Put each one into a file so the next session starts from it. Correct facts ("a template cannot run") and framing alike ("the dashboard is for the on-call team").
 
 ### The architect, then the implementer
 

@@ -171,8 +171,8 @@ const knowledgeLines = knowledgeRecs.flatMap(knowledgeParts)
   const { INCIDENTS } = await import(pathToFileURL(path.join(dir, 'incidents.mjs')).href)
   rmSync(dir, { recursive: true, force: true })
   authorTexts = authorStrings(INCIDENTS)
-  // The author's corrections on /leaders are his own lines (R-SITE-014): `line` and `strike` of book/leaders.json.
-  for (const r of JSON.parse(readFileSync('book/leaders.json', 'utf8'))) authorTexts.push(...[r.line, r.strike].filter(Boolean))
+  // The author's corrections on /leaders are his own lines (R-SITE-014): `line` of book/leaders.json (the struck lines are Claude's and are read).
+  for (const r of JSON.parse(readFileSync('book/leaders.json', 'utf8'))) authorTexts.push(r.line)
   for (const p of checkIncidents(INCIDENTS, lists)) problems.push(`${p.where} line ${p.line}: ${p.rule} (“${p.text}”)`)
   console.log(`read ${INCIDENTS.length} incidents of the 2am game`)
 }
