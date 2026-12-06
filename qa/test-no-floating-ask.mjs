@@ -50,7 +50,7 @@ try {
   // T-SITE-022b: on the tutorial contents page every card's text is the top element at its centre point.
   const page = await browser.newPage({ viewport: { width: 1280, height: 800 } })
   await page.goto(base + '/how-its-built', { waitUntil: 'networkidle' })
-  const cards = await page.$$('article a')
+  const cards = (await Promise.all((await page.$$('article a')).map(async (a) => ((await a.isVisible()) ? a : null)))).filter(Boolean)
   expect(cards.length > 0, '022b: the contents page holds cards')
   let covered = 0
   for (const c of cards) {

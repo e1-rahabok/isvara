@@ -31,6 +31,7 @@
     "directions": "node scripts/draw-directions.mjs",
     "check:directions": "node scripts/draw-directions.mjs --check",
     "check:concept": "node ../../qa/check-concept.mjs",
+    "check:architecture": "node ../../qa/check-architecture.mjs",
     "check:agent-labels": "node ../../qa/check-agent-labels.mjs",
     "sync:concept": "node scripts/take-concept.mjs",
     "test:concept": "node ../../qa/test-concept-page.mjs",

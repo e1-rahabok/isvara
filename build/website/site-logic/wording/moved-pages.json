@@ -10,5 +10,10 @@
   "frame": [
     "user-interface/frame/Shell.tsx",
     "user-interface/frame/menus.ts"
+  ],
+  "how-its-built": [
+    "app/(about)/how-its-built/page.tsx",
+    "user-interface/infographics/ArchitectureMap.tsx",
+    "user-interface/infographics/BuiltWith.tsx"
   ]
 }

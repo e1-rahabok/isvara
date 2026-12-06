@@ -10,6 +10,11 @@ function redisEnv(): { url: string; token: string } | null {
   return url && token ? { url: url.replace(/\/$/, ''), token } : null;
 }
 
+/** True where a store is connected: the same settings that every read and write of the store uses (R-CONTENT-030, R-DEPLOY-003). */
+export function storeConnected(): boolean {
+  return redisEnv() !== null;
+}
+
 // One Redis command over the REST endpoint (POST a JSON array, get back { result }). Returns the raw
 // result (number, string, array, or null) or null on any failure. Note 0 / "" / [] pass through.
 export async function redisRaw(command: (string | number)[]): Promise<unknown | null> {
