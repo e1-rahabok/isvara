@@ -30,7 +30,7 @@ Source: SCOPE-9 (the home page: the three paths, Ask, search, this week's change
 
 - Given the home page
 - When it opens
-- Then it shows the search box and the Ask box, the three paths to read, the author's answer (from reactive to proactive, from alert-driven to insight-driven) as a line under the title, and the quote of the week (R-SITE-012) in a box of its own, titled by itself, with a link titled "CIO brief: the eleven corrections on one page" to the page for CIOs (R-SITE-014), the quiz of the week (R-PRACTICE-008), the two applications (R-SITE-021), the big picture, Download and Spec-driven Development
+- Then it shows the search box and the Ask box, the three paths to read, the main text of [home.md](pages/home.md) under the title, and the quote of the week (R-SITE-012) in a box of its own, titled by itself, with a link titled "CIO brief: the eleven corrections on one page" to the page for CIOs (R-SITE-014), the quiz of the week (R-PRACTICE-008), the two applications (R-SITE-021), the big picture, Download and Spec-driven Development
 - And the whole box of the quote of the week is one link to the quote's page (R-SITE-012), with the "CIO brief" link above it as a second link
 - And the three paths take the most space on the screen, as the main content
 - And the parts come in the order of [requirements/pages/home.md](pages/home.md), set by the author on 2026-12-05: the title with search and Ask beside the big picture, the two applications beside the quote of the week, the quiz of the week beside the Book, then Download and Spec-driven Development; the order of the wireframes in [visitor-experience.md](../design/visitor-experience.md)

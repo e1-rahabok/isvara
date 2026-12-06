@@ -23,6 +23,8 @@ Explains the whole product as one design: what each part does and how the parts 
 
 The workspace's `spec/concept.md` and its two drawings, copied unchanged at a pinned commit.
 
+The words: still in the code of the page. They move to `build/website/wording/concept.md` in their own pull request (R-WORDING-006).
+
 ## Notes
 
 The compact menu carries the link; the header and the footer do not.

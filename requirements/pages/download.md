@@ -21,6 +21,8 @@ Lets a visitor take the books and the supporting files.
 
 Files in the site's media store.
 
+The words: still in the code of the page. They move to `build/website/wording/download.md` in their own pull request (R-WORDING-006).
+
 ## More detail
 
 - [Site requirements](../site.md)

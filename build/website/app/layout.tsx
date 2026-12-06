@@ -6,6 +6,8 @@ import { ThemeProvider } from '@/user-interface/frame/ThemeProvider';
 import { noFlash } from '@/site-logic/common/noFlash';
 import { AgentProvider } from '@/user-interface/ask/AgentProvider';
 import { SignalShell } from '@/user-interface/frame/Shell';
+import { WordingProvider } from '@/site-logic/wording/WordingProvider';
+import { loadWording } from '@/site-logic/wording/load';
 import { builtLinks } from '@/site-logic/common/builtPages';
 import { Analytics } from '@vercel/analytics/next';
 import { SpeedInsights } from '@vercel/speed-insights/next';
@@ -153,7 +155,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             {/* The whole site is the Signal design: its tokens are scoped to .sig, and the shell draws the
                 header, footer, palette (Cmd/Ctrl K) around every route. */}
             <div className={`sig ${plexSans.variable} ${plexMono.variable}`}>
-              <SignalShell built={builtLinks()}>{children}</SignalShell>
+              <WordingProvider files={loadWording(['frame', 'common'])}>
+                <SignalShell built={builtLinks()}>{children}</SignalShell>
+              </WordingProvider>
             </div>
           </AgentProvider>
         </ThemeProvider>

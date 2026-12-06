@@ -6,6 +6,7 @@
 // CIO brief show exactly when their pages are built. The phone's home page (R-SITE-008, T-SITE-008a) is checked at 375 pixels at the end.
 import { existsSync } from 'node:fs'
 import { req } from './lib/website-modules.mjs'
+import { wordingEntry } from './lib/wording.mjs'
 
 const base = process.env.BASE_URL
 if (!base) { console.log('test:home: no BASE_URL; nothing run'); process.exit(0) }
@@ -15,7 +16,7 @@ const expect = (ok, name) => { if (!ok) problems.push(name) }
 const { chromium } = req('playwright-core')
 const exe = process.env.CHROME_PATH || process.env.CHROMIUM_PATH
 const browser = await chromium.launch({ ...(exe ? { executablePath: exe } : { channel: 'chrome' }), args: ['--no-sandbox'] })
-// The order of requirements/pages/home.md (the author, 2026-12-05): title, search and Ask beside the big picture; the two applications beside the quote; the quiz beside the Book; then the welcome strip or "Since your last visit", Download and Spec-driven Development.
+// The order of requirements/pages/home.md (the author, 2026-12-05): title, search and Ask beside the big picture; the two applications beside the quote; the quiz beside the Book; then the welcome strip or the box of changes since the last visit, Download and Spec-driven Development.
 const SEL = ['[data-home-picture]', '[data-home-search]', '[data-home-applications]', '[data-home-answer]', '[data-home-quote]', '[data-home-paths]', '[data-home-first]', '[data-home-download]', '[data-home-built]']
 try {
   // T-SITE-002a, at 1,440 pixels, as a first visit.
@@ -75,11 +76,11 @@ try {
   }
   await cq.close()
   expect(await page.locator('[data-home-phone]').isVisible() === false, '008a: the phone parts do not show at 1,440 pixels')
-  expect(await page.locator('[data-home-thread]').count() === 0, '009a: a first visit shows no "Continue your last thread"')
+  expect(await page.locator('[data-home-thread]').count() === 0, '009a: a first visit shows no link to the last thread')
 
-  // T-SITE-009a, first visit: the welcome strip, no "Since your last visit", today's date written.
+  // T-SITE-009a, first visit: the welcome strip, no box of changes since the last visit, today's date written.
   expect(await page.locator('[data-home-first]').count() === 1, '009a: a fresh browser sees the welcome strip')
-  expect(!(await page.textContent('main')).includes('Since your last visit'), '009a: a fresh browser does not see "Since your last visit"')
+  expect(!(await page.textContent('main')).includes(wordingEntry('home', 'since-label')), '009a: a fresh browser does not see the box of changes since the last visit')
   const stored = await page.evaluate(() => localStorage.getItem('iops:lastVisit'))
   expect(stored === new Date().toISOString().slice(0, 10), `009a: today's date is written to iops:lastVisit (${stored})`)
   // T-SITE-009b: no cookie, and no request carries lastVisit.
@@ -96,10 +97,10 @@ try {
   await back.addInitScript(() => { try { if (!localStorage.getItem('iops:lastVisit')) localStorage.setItem('iops:lastVisit', '2026-11-20') } catch { /* blocked */ } })
   const r = await back.newPage()
   await r.goto(base + '/', { waitUntil: 'networkidle' })
-  expect(await r.locator('[data-home-return]').count() === 1 && await r.locator('[data-home-first]').count() === 0, '009a: a return sees "Since your last visit" and not the welcome strip')
+  expect(await r.locator('[data-home-return]').count() === 1 && await r.locator('[data-home-first]').count() === 0, '009a: a return sees the box of changes since the last visit and not the welcome strip')
   const rt = async (s) => (await r.locator(s).first().boundingBox())?.y ?? -1
-  expect(await rt('[data-home-picture]') <= await rt('[data-home-paths]') && await rt('[data-home-paths]') <= await rt('[data-home-since]') && await rt('[data-home-since]') <= await rt('[data-home-download]'), '002a: on a return, "Since your last visit" comes after the Book and beside Download')
-  expect(Math.abs(await rt('[data-home-since]') - await rt('[data-home-download]')) < 2, '002a: "Since your last visit" stands beside Download')
+  expect(await rt('[data-home-picture]') <= await rt('[data-home-paths]') && await rt('[data-home-paths]') <= await rt('[data-home-since]') && await rt('[data-home-since]') <= await rt('[data-home-download]'), '002a: on a return, the box of changes since the last visit comes after the Book and beside Download')
+  expect(Math.abs(await rt('[data-home-since]') - await rt('[data-home-download]')) < 2, '002a: the box of changes since the last visit stands beside Download')
   expect(!/\d{4}-\d{2}-\d{2}/.test(await r.textContent('[data-home-since]')) && /20 November 2026/.test(await r.textContent('[data-home-since]')), '008: the date is in plain words')
   const rra = await r.locator('[data-home-answer]').first().boundingBox(), apx = await r.locator('[data-home-applications]').first().boundingBox(), pix = await r.locator('[data-home-picture]').first().boundingBox()
   expect(Math.abs(apx.y - rra.y) < 1 && apx.x + apx.width <= rra.x, `002a: on a return, the quote stands beside the applications (${Math.round(apx.y)} ${Math.round(rra.y)})`)

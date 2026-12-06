@@ -21,6 +21,8 @@ Gives five questions on the quote of the week, the same five for every visitor t
 
 Agent E2's questions chosen by the week's topic.
 
+The words: still in the code of the page. They move to `build/website/wording/practice-week.md` in their own pull request (R-WORDING-006).
+
 ## More detail
 
 - [Practice requirements](../practice.md)

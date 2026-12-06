@@ -30,7 +30,7 @@ const PAGES = [
     id: 'home-first-visit', title: 'Home, first visit', address: '/', screen: DESKTOP, h: 900,
     parts: [
       HEADER,
-      { c: 1, w: 7, y: 84, h: 150, kind: 'input', t: 'Title, one sentence on the Book\'s approach and Search and Ask (most teams learn of a problem from a user complaint or an alert; the Book moves operations to a service level agreement measured on each virtual machine)', l: ['Search box: the Book, figures, metrics, misreadings  ·  Ask box: "Ask Agent E2 about your environment"  [Ask]'] },
+      { c: 1, w: 7, y: 84, h: 150, kind: 'input', t: 'Title, main text and Search and Ask (the text is in requirements/pages/home.md)', l: ['Search box: the Book, figures, metrics, misreadings  ·  Ask box: "Ask Agent E2 about your environment"  [Ask]'] },
       { c: 8, w: 5, y: 84, h: 150, t: 'The Big Picture (second column of the first part)', l: ['Parts of the product', 'Agent E2 holds the knowledge from the Book', 'isvara.io · PCM · VCF vCommunity Adapter read it. The whole concept →'] },
       { c: 1, w: 7, y: 250, h: 130, t: 'Two applications', l: ['PCM (Private Cloud Manager): the KPIs of a lab, explained by Agent E2', 'Your own vCenter: a rebuilt vCenter, sample data', 'Each: Runs in your private cloud · Try the hosted copy · How to get it', 'Your own vCenter shows once its hosted copy is live'] },
       { c: 8, w: 5, y: 250, h: 130, kind: 'input', t: 'Quote of the week', l: ['One of the author\'s lines, the mistake it corrects shown in red above it', 'Click: the detail', 'CIO brief: the eleven corrections on one page →'] },
@@ -45,7 +45,7 @@ const PAGES = [
     id: 'home-return', title: 'Home, return visit', address: '/', screen: DESKTOP, h: 900,
     parts: [
       HEADER,
-      { c: 1, w: 7, y: 84, h: 150, kind: 'input', t: 'Title, one sentence on the Book\'s approach and Search and Ask', l: ['Search box  ·  Ask box, with "Continue your last thread" when one is kept'] },
+      { c: 1, w: 7, y: 84, h: 150, kind: 'input', t: 'Title, main text and Search and Ask', l: ['Search box  ·  Ask box, with "Continue your last thread" when one is kept'] },
       { c: 8, w: 5, y: 84, h: 150, t: 'The Big Picture (second column of the first part)', l: ['Agent E2 holds the knowledge; the other parts read it. The whole concept →'] },
       { c: 1, w: 7, y: 250, h: 130, t: 'Two applications', l: ['PCM · Your own vCenter (once its hosted copy is live) · Runs in your private cloud'] },
       { c: 8, w: 5, y: 250, h: 130, kind: 'input', t: 'Quote of the week', l: ['One of the author\'s lines, the mistake it corrects shown in red above it', 'Click: the detail', 'CIO brief: the eleven corrections on one page →'] },

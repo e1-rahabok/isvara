@@ -24,6 +24,8 @@ Gives a senior reader the author's SP5 corrections in three minutes, with nothin
 
 The author's lines from the Book. A struck mistake is shown only once the author accepted it.
 
+The words: still in the code of the page. They move to `build/website/wording/leaders.md` in their own pull request (R-WORDING-006).
+
 ## More detail
 
 - [Site requirements](../site.md)

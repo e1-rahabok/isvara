@@ -9,11 +9,12 @@ import { track, usageTool } from '@/site-logic/telemetry/usage';
 import { useShortcutLabel } from '@/site-logic/common/useShortcutLabel';
 import { PATH } from './model';
 import { PCM_DEMO_HREF, PCM_DEMO_LABEL } from '@/site-logic/common/pcmDemo';
-import { MAIN, MORE, PHONE_DESKTOP, PHONE_SET, footerRows, isOn, type Entry } from './menus';
+import { frameWords, MAIN, MORE, PHONE_DESKTOP, PHONE_SET, footerRows, isOn, type Entry } from './menus';
 import type { BuiltLinks } from '@/site-logic/common/builtPages';
 import { invitationFor } from '@/site-logic/common/invitations.mjs';
 import { DesktopInvitation } from './DesktopInvitation';
 import { SigProvider, useSig } from './store';
+import { useWording } from '@/site-logic/wording/WordingProvider';
 import { MONO, SANS } from './ui';
 import dynamic from 'next/dynamic';
 
@@ -122,9 +123,10 @@ const menuLink: React.CSSProperties = { display: 'flex', justifyContent: 'space-
 const arrow: React.CSSProperties = { fontFamily: MONO, fontSize: '12px', color: 'var(--accent)' };
 
 function PhoneLink({ e, pathname }: { e: Entry; pathname: string | null }) {
+  const words = frameWords(useWording());
   return (
-    <Link href={e.href} aria-current={isOn(e, pathname) ? 'page' : undefined} data-write-link={e.label === 'Write to us' ? true : undefined} className="sig-btn" style={menuLink}>
-      {e.label}
+    <Link href={e.href} aria-current={isOn(e, pathname) ? 'page' : undefined} data-write-link={e.key === 'write-to-us' ? true : undefined} className="sig-btn" style={menuLink}>
+      {words[e.key]}
       <span style={arrow}>→</span>
     </Link>
   );
@@ -132,6 +134,7 @@ function PhoneLink({ e, pathname }: { e: Entry; pathname: string | null }) {
 
 function Header() {
   const { S, set, openPalette } = useSig();
+  const words = frameWords(useWording());
   const pathname = usePathname();
   const { theme, setTheme } = useTheme();
   const sc = useShortcutLabel();
@@ -147,7 +150,7 @@ function Header() {
   const themeLabel = dark ? 'Switch to light theme' : 'Switch to dark theme';
   const toggleTheme = () => setTheme(dark ? 'light' : 'dark');
   const toggleMenu = () => set((s) => ({ menu: !s.menu }));
-  const nav = MAIN.map((e) => ({ label: e.label, href: e.href, active: isOn(e, pathname), inactive: !isOn(e, pathname) }));
+  const nav = MAIN.map((e) => ({ key: e.key, label: words[e.key], href: e.href, active: isOn(e, pathname), inactive: !isOn(e, pathname) }));
   const visitsPill = (pad: string) => (
     <span title="Total visits to Isvara" className="sig-hide-phone" style={{ display: 'inline-flex', alignItems: 'center', gap: '7px', height: '40px', padding: pad, boxSizing: 'border-box', border: '1px solid rgba(var(--line-rgb),.14)', borderRadius: '7px', fontFamily: MONO, fontSize: '12px', whiteSpace: 'nowrap', flex: 'none' }}>
       <span style={{ width: '7px', height: '7px', borderRadius: '50%', background: 'var(--accent)', animation: 'isv-pulse 2.4s infinite' }} />
@@ -171,7 +174,7 @@ function Header() {
         <div className="sig-hdr-wide" style={{ display: 'contents' }}>
           <nav style={{ display: 'flex', gap: '4px', flex: '1' }}>
             {nav.map((n) => (
-              <Fragment key={n.label}>
+              <Fragment key={n.key}>
                 {n.active && (
                   <Link href={n.href} aria-current="page" className="sig-btn" style={{ padding: '8px 10px', border: '0', borderRadius: '6px', background: 'rgba(var(--line-rgb),.08)', fontFamily: MONO, fontSize: '12px', letterSpacing: '.08em', textTransform: 'uppercase', color: 'var(--ink)', whiteSpace: 'nowrap' }}>
                     {n.label}
@@ -208,14 +211,14 @@ function Header() {
         <nav className="sig-hdr-narrow" aria-label="Menu" style={{ display: 'flex', flexDirection: 'column', padding: '8px clamp(18px,4vw,56px) 20px', borderTop: '1px solid rgba(var(--line-rgb),.08)' }}>
           <div className="m-tab" style={{ display: 'flex', flexDirection: 'column' }}>
             {nav.map((n) => (
-              <Link key={n.label} href={n.href} aria-current={n.active ? 'page' : undefined} className="sig-btn" style={menuLink}>
+              <Link key={n.key} href={n.href} aria-current={n.active ? 'page' : undefined} className="sig-btn" style={menuLink}>
                 {n.label}
                 <span style={arrow}>→</span>
               </Link>
             ))}
             {MORE.map((e) => (
-              <Link key={e.label} href={e.href} className="sig-btn" data-write-link={e.label === 'Write to us' ? true : undefined} style={menuLink}>
-                {e.label}
+              <Link key={e.key} href={e.href} className="sig-btn" data-write-link={e.key === 'write-to-us' ? true : undefined} style={menuLink}>
+                {words[e.key]}
                 <span style={arrow}>→</span>
               </Link>
             ))}
@@ -227,9 +230,9 @@ function Header() {
             )}
           </div>
           <div className="m-phone" style={{ display: 'flex', flexDirection: 'column' }}>
-            {PHONE_SET.map((e) => <PhoneLink key={e.label} e={e} pathname={pathname} />)}
+            {PHONE_SET.map((e) => <PhoneLink key={e.key} e={e} pathname={pathname} />)}
             <span style={{ margin: '22px 0 0', fontFamily: MONO, fontSize: '12px', letterSpacing: '.08em', textTransform: 'uppercase', color: 'var(--mute)' }}>Best on a desktop</span>
-            {PHONE_DESKTOP.map((e) => <PhoneLink key={e.label} e={e} pathname={pathname} />)}
+            {PHONE_DESKTOP.map((e) => <PhoneLink key={e.key} e={e} pathname={pathname} />)}
           </div>
         </nav>
       )}
@@ -238,10 +241,11 @@ function Header() {
 }
 
 function Footer({ built }: { built: BuiltLinks }) {
+  const words = frameWords(useWording());
   const link: React.CSSProperties = { padding: '0', border: '0', background: 'none', font: 'inherit', color: 'var(--ink3)' };
   const [row] = footerRows(built);
   const one = (e: Entry) => (
-    <Link key={e.label} href={e.href} className="sig-btn h-text-accent" data-write-link={e.label === 'Write to us' ? true : undefined} style={link}>{e.label}</Link>
+    <Link key={e.key} href={e.href} className="sig-btn h-text-accent" data-write-link={e.key === 'write-to-us' ? true : undefined} style={link}>{words[e.key]}</Link>
   );
   return (
     <footer style={{ borderTop: '1px solid rgba(var(--line-rgb),.08)' }}>
