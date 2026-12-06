@@ -46,16 +46,18 @@ Test scenarios:
 
 ### R-JOURNEY-004 A returning visitor sees what changed
 
+Release 1.0 starts this journey at the menu's What's New. The home page's box "Since your last visit" waits until after release 1.0 ([R-SITE-024](site.md#r-site-024-a-returning-visitor-sees-the-changes-since-their-last-visit), the author, 2026-12-06).
+
 Why: a weekly visitor returns to know what changed, and a corrected page must say so.
 
 Source: SCOPE-9 (knowing what changed; corrections marked); Q-WS-16.
 
-- Given the home page and a What's New entry with one corrected page of the Book
-- When the visitor opens "This week", then the corrected page
+- Given a What's New entry with one corrected page of the Book
+- When the visitor opens What's New from the menu, then the corrected page
 - Then What's New marks the correction, and the page shows its "Corrected on" date
 
 Test scenarios:
-- T-JOURNEY-004a (anywhere, journey test `whats-new.journey.mjs`, to write): on a preview built with a fixture week, home, with a last visit set in the browser, → "Since your last visit" → What's New → the corrected page; the page's header holds "Corrected on" with the fixture's date.
+- T-JOURNEY-004a (anywhere, journey test `whats-new.journey.mjs`, to write): on a preview built with a fixture week, the menu's What's New → the corrected page; the page's header holds "Corrected on" with the fixture's date.
 
 ### R-JOURNEY-005 A learner tests themselves and lands on the explanation
 

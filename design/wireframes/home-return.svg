@@ -37,10 +37,6 @@
 <rect x="372.0" y="448.0" width="528.0" height="136.0" rx="5" fill="#f3f3f3" stroke="#8a8a8a" stroke-width="1.2"/>
 <text x="380.0" y="465.0" font-size="12" font-weight="bold" fill="#222">The Book</text>
 <text x="380.0" y="480.0" font-size="10.5" fill="#333">In order · The SP5 framework · From an object · a technology · an operation</text>
-<rect x="100.0" y="608.0" width="256.0" height="80.0" rx="5" fill="#ffffff" stroke="#5c5c5c" stroke-width="1.2" stroke-dasharray="6 4"/>
-<text x="108.0" y="625.0" font-size="12" font-weight="bold" fill="#222">Since your last visit (return visit only)</text>
-<text x="108.0" y="640.0" font-size="10.5" fill="#333">The three newest changes, a correction marked</text>
-<text x="108.0" y="655.0" font-size="10.5" fill="#333">Opens What's New →</text>
 <rect x="372.0" y="608.0" width="256.0" height="80.0" rx="5" fill="#f3f3f3" stroke="#8a8a8a" stroke-width="1.2"/>
 <text x="380.0" y="625.0" font-size="12" font-weight="bold" fill="#222">Download</text>
 <text x="380.0" y="640.0" font-size="10.5" fill="#333">The book and its files</text>

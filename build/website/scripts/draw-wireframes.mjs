@@ -57,7 +57,6 @@ const PAGES = [
       { c: 1, w: 4, y: 486, h: 300, kind: 'input', t: 'Quiz of the week', l: ['Five questions for the week', 'Your last score'] },
       { c: 5, w: 8, y: 486, h: 80, kind: 'when', t: 'Continue reading (return visit only)', l: ['The last page of the Book read, at its section'] },
       { c: 5, w: 8, y: 582, h: 204, t: 'The Book', l: ['In order · The SP5 framework · From an object · a technology · an operation'] },
-      { c: 1, w: 4, y: 822, h: 120, kind: 'when', t: 'Since your last visit (return visit only)', l: ['The three newest changes, a correction marked', 'Opens What\'s New →'] },
       { c: 5, w: 4, y: 822, h: 120, t: 'Download', l: ['The book and its files'] },
       { c: 9, w: 4, y: 822, h: 120, t: 'Spec-driven Development', l: ['The tutorial'] },
       { c: 1, w: 12, y: 958, h: 130, t: 'Tools (full width, desktop only)', l: ['Capacity planner · TCO calculator: a name and one line each', 'More tools →  opens /tools'] },

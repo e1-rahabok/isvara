@@ -54,7 +54,7 @@ The visitors are those of the brief's Users table, and the reasons are the plan'
 |---|---|---|---|
 | Administrator or architect learning the field | A page of the Book, from a search: one answer, then the next read | A bookmarked course: the next lesson | J1, J2 |
 | VMware administrator with a live problem | `/ask`: an answer about their screenshot, with sources | `/ask`: the kept thread, or a new question | J3 |
-| Weekly reader | The home page, from the author's post: what this site is | What's New: what changed since their last visit | J4 |
+| Weekly reader | The home page, from the author's post: what this site is | What's New, opened from the menu (R-SITE-024 waits) | J4 |
 | Learner testing themselves | The quiz of the week, from a share card: answer it at once | Practice or the mastery map: the topics not yet proven | J5 |
 | vCommunity member | A page with a mistake: send a correction | "With thanks to" on the page they corrected | J6 |
 | CIO or another leader | The home page: the answer and one correction, in three minutes | The quote of the week; the page for leaders, sent to the team | J8 |
@@ -69,7 +69,7 @@ isvara.io has no accounts and no forms that ask for an address (R-WRITE-001), so
 - **The trade-off:** the same person on a second browser or a private window is a first visitor there, and clearing the browser's data forgets them. That is accepted: an account or a cookie would know more, but asks for an address or a consent banner the site does not want, and a first visitor loses nothing, since every page works on a first visit.
 - **Same address, same page:** the server sends the home page the same way to everyone, so search engines, the cache and a shared link see one page; the browser then adds the first-visit or the return parts. A page never hides its main content until the browser has read its storage.
 - **The first visit:** the home page shows a one-line welcome with three doors (search, Ask, Read), and Ask shows four sample questions answered at once from a cache. Neither shows again once the visitor has used them.
-- **A return:** the home page shows "Since your last visit", with the titles of the newest changes since that date, a correction marked, as a link to What's New, and "Continue reading" with the last page at its section. Ask reopens the kept thread.
+- **A return:** the home page shows "Continue reading" with the last page at its section. Ask reopens the kept thread. The box "Since your last visit", with the titles of the newest changes since that date, waits until after release 1.0 (R-SITE-024).
 
 ## Addresses to bookmark
 
@@ -220,10 +220,9 @@ The home page is one address for everyone. A first visit and a return differ onl
 8. **Quiz of the week** (columns 1 to 4 of 12, to use): Five questions for the week; Your last score
 9. **Continue reading (return visit only)** (columns 5 to 12 of 12, only in that case): The last page of the Book read, at its section
 10. **The Book** (columns 5 to 12 of 12): In order · The SP5 framework · From an object · a technology · an operation
-11. **Since your last visit (return visit only)** (columns 1 to 4 of 12, only in that case): The three newest changes, a correction marked; Opens What's New →
-12. **Download** (columns 5 to 8 of 12): The book and its files
-13. **Spec-driven Development** (columns 9 to 12 of 12): The tutorial
-14. **Tools (full width, desktop only)** (columns 1 to 12 of 12): Capacity planner · TCO calculator: a name and one line each; More tools →  opens /tools
+11. **Download** (columns 5 to 8 of 12): The book and its files
+12. **Spec-driven Development** (columns 9 to 12 of 12): The tutorial
+13. **Tools (full width, desktop only)** (columns 1 to 12 of 12): Capacity planner · TCO calculator: a name and one line each; More tools →  opens /tools
 
 </details>
 <!-- end wireframe home-return -->
