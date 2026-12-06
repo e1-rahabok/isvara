@@ -22,5 +22,8 @@
   ],
   "common": [
     "user-interface/tools/kit.tsx"
+  ],
+  "practice": [
+    "app/(practice)/practice/page.tsx"
   ]
 }
