@@ -32,7 +32,7 @@ const PAGES = [
       HEADER,
       { c: 1, w: 12, y: 84, h: 36, t: 'Title on one line', l: ['Private Cloud Management'] },
       { c: 1, w: 7, y: 132, h: 110, t: 'Main text (the text is in requirements/pages/home.md)', l: ['Best practices for running a VMware-based private cloud for enterprises. This site offers tools, applications and an AI agent …'] },
-      { c: 8, w: 5, y: 132, h: 110, t: 'The Big Picture (second column, at the height of the main text)', l: ['One drawing: The Book · The Workshop · The AI Brain · The Site · The Data · The Demo', 'One link to the whole concept'] },
+      { c: 8, w: 5, y: 132, h: 110, t: 'The Big Picture (second column, at the height of the main text)', l: ['One drawing: The Book · The AI Brain · The Site · The Data · The Demo · The Workshop, last', 'One link to the whole concept'] },
       { c: 1, w: 12, y: 252, h: 76, kind: 'input', t: 'Search and Ask, each across the full width', l: ['Search box: the Book, figures, metrics, misreadings', 'Ask box: "Ask Agent E2 about your environment"  [Ask]'] },
       { c: 1, w: 6, y: 340, h: 130, t: 'Application card: Private Cloud Manager (half the width)', l: ['The KPIs of a lab, explained by Agent E2', 'Runs in your private cloud · Try the hosted copy · How to get it'] },
       { c: 7, w: 6, y: 340, h: 130, t: 'Application card: Your own vCenter (half the width, once its hosted copy is live)', l: ['A rebuilt vCenter, sample data', 'Runs in your private cloud · Try the hosted copy · How to get it'] },

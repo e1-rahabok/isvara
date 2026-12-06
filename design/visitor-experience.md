@@ -191,7 +191,7 @@ The home page is one address for everyone. A first visit and a return differ onl
 1. **Header** (full width): isvara · Read · Ask · Applications · Practice · Tools · Downloads · Search ⌘K · theme
 2. **Title on one line** (columns 1 to 12 of 12): Private Cloud Management
 3. **Main text (the text is in requirements/pages/home.md)** (columns 1 to 7 of 12): Best practices for running a VMware-based private cloud for enterprises. This site offers tools, applications and an AI agent …
-4. **The Big Picture (second column, at the height of the main text)** (columns 8 to 12 of 12): One drawing: The Book · The Workshop · The AI Brain · The Site · The Data · The Demo; One link to the whole concept
+4. **The Big Picture (second column, at the height of the main text)** (columns 8 to 12 of 12): One drawing: The Book · The AI Brain · The Site · The Data · The Demo · The Workshop, last; One link to the whole concept
 5. **Search and Ask, each across the full width** (columns 1 to 12 of 12, to use): Search box: the Book, figures, metrics, misreadings; Ask box: "Ask Agent E2 about your environment"  [Ask]
 6. **Application card: Private Cloud Manager (half the width)** (columns 1 to 6 of 12): The KPIs of a lab, explained by Agent E2; Runs in your private cloud · Try the hosted copy · How to get it
 7. **Application card: Your own vCenter (half the width, once its hosted copy is live)** (columns 7 to 12 of 12): A rebuilt vCenter, sample data; Runs in your private cloud · Try the hosted copy · How to get it

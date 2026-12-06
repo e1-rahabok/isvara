@@ -36,14 +36,14 @@ Continue your last thread
 
 ## picture-link-label
 <!-- Shown: the name of the drawing on the right of the first screen, for a screen reader; not seen on the page -->
-The whole concept: how the Book, the Workshop, the AI Brain, the Site, the Data and the Demo fit together
+The whole concept: how the Book, the AI Brain, the Site, the Data, the Demo and the Workshop fit together
 
 ## picture-book
 <!-- Shown: the first box of the drawing on the right of the first screen -->
 The Book
 
 ## picture-workshop
-<!-- Shown: the box under The Book in that drawing -->
+<!-- Shown: the last box of that drawing, at the bottom -->
 The Workshop
 
 ## picture-brain
