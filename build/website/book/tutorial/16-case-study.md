@@ -123,6 +123,13 @@ Four connected repositories make one product. A knowledge service answers like a
 - **The fix.** Each term went into the chapter that holds its topic, with one analogy from infrastructure work, and a check fails when a term goes missing.
 - **Lesson.** Read the reports as a reader who does not know the field, and list each word that no chapter explains.
 
+## Day fourteen: fewer rounds with QA
+
+- **The question.** The author asked what else could speed delivery while the quality stays, and named changes already in mind. The builder lists every place a change touches. Rulings on the same page go into one pull request. Pull requests on the home page run one after another.
+- **What the record shows.** QA sent the first draft of the rules back with six fixes. Its description said no rule was removed, yet lines of the replies file and the project chat file had been dropped to fit the word budget. It also let QA merge and re-run only the failed rows, which contradicted the rule that QA runs every scenario and the implementer merges. A second round found two more dropped lines.
+- **The fix.** The builder runs the local checks before the first push and lists a self-check in the pull request. Rulings on one page go in one pull request, and pull requests on the same files merge in turn. The dropped lines came back, and the word budget was met by shortening the opening line of each method file.
+- **Lesson.** A speed rule that weakens a gate is a defect, and a word budget is met by tightening wording, never by dropping a rule. Compare each changed line with `main` before asking for QA.
+
 ## Lessons by chapter
 
 | Chapter | Lesson |
@@ -145,3 +152,4 @@ Four connected repositories make one product. A knowledge service answers like a
 | 11 | A word the agent's reports use and no chapter explains is a gap in the tutorial |
 | 7 | Check a new requirement ID against `main`: two threads took one number |
 | 12 | When a builder merges the same page first, drop your duplicate lines |
+| 12 | Meet a word budget by tightening, never by dropping a rule |
