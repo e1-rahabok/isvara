@@ -26,6 +26,7 @@ and dropped packets. Answers are written in British English and may quote the gu
 - [Super Metric Builder](https://isvara.io/tools/super-metric): compose VCF Operations super-metric syntax from a function, a metric, a depth and a where clause.
 - [Dashboard Blueprint](https://isvara.io/tools/dashboard-blueprint): the guide's recommended VCF Operations dashboards, alerts and reports for each persona.
 - [Capacity Planner](https://isvara.io/tools/capacity-planner): model ESXi capacity, size Gold/Silver/Bronze VM classes, set a VM mix, and read planned consumption across the allocation, reservation and utilisation models.
+- [TCO Calculator](https://isvara.io/tools/tco-calculator): what a VM costs in each class of service and how that compares with the public cloud, in six steps with the arithmetic shown.
 - [Failover Capacity](https://isvara.io/tools/failover-capacity): vSphere HA N+1/N+2 admission-control reserve, post-failure headroom and the verdict.
 - [Advanced Troubleshooting](https://isvara.io/tools/advanced-troubleshooting): an explorable map of the five checks any slowness reduces to.
 

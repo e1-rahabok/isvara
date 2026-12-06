@@ -7,9 +7,11 @@
 /** @type {Invitation[]} */
 export const INVITATIONS = [
   { path: '/tools', name: 'The tools page', shot: '/invite/tools.png',
-    what: 'Five tools for running a private cloud: a super metric builder, a dashboard blueprint, a capacity planner, a failover capacity model and a troubleshooting map.' },
+    what: 'Six tools for running a private cloud: a super metric builder, a dashboard blueprint, a capacity planner, a failover capacity model, a TCO calculator and a troubleshooting map.' },
   { path: '/tools/capacity-planner', name: 'The capacity planner', shot: '/invite/capacity-planner.png',
     what: 'It sizes Gold, Silver and Bronze VM classes on your hosts and shows planned consumption under the allocation, reservation and utilisation models. Each number cites the Book.' },
+  { path: '/tools/tco-calculator', name: 'The TCO calculator', shot: '/invite/tco-calculator.png',
+    what: 'It takes you through six steps, from your VMs to the saving, and shows the arithmetic of each number. TCO means total cost of ownership.' },
   { path: '/tools/super-metric', name: 'The super metric builder', shot: '/invite/super-metric.png',
     what: 'You pick a function, a metric and a scope, and it writes the exact VCF Operations super metric syntax, using the depth and breadth patterns of the Book.' },
   { path: '/tools/dashboard-blueprint', name: 'The dashboard blueprint', shot: '/invite/dashboard-blueprint.png',

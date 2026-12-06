@@ -1,5 +1,5 @@
 {
- "commit": "8bbdab9c22a7b176a973553a14f7da3e8eae9e49",
+ "commit": "7a0d116dbdd7c41f7c6e44b0197287f70ac09e22",
  "glossary": [
   {
    "term": "ESXi",
@@ -822,6 +822,11 @@
    "id": "sp5-framework/concepts/configuration-management",
    "title": "Configuration management",
    "text": "- \"Reality differs from the standard, so fix the setting\" → one of the two is wrong; the standard may be outdated.\n- \"Every component runs the latest version, so the stack is fine\" → each can be current and the combination still unsupported. Check compatibility, not only version.\n- \"Jumbo frames are set on ESXi and the distributed switch, so they work\" → every physical switch in the path must match; check end to end.\n- \"Allow every VM size so customers are flexible; it adds variance\" → VM size variants are not managed permutations and add no operational complexity.\n- \"Group the review by product feature\" → review by Day 2 impact: correct, update, simplify, optimize.\n- \"All ESXi hosts are on supported versions, so no action\" → aim for N and N-1; more variants add complexity even when each is supported.\n- \"Security review means checking settings\" → activity (human, system, AI agent) needs context and logs as well.\n- \"Broadcast storm from a VM: fix it in vSphere\" → the VM shows it; the cause is inside the Guest OS."
+  },
+  {
+   "id": "sp5-framework/concepts/cost-and-price",
+   "title": "Cost and price",
+   "text": "- \"The price is the cost plus a margin\" → public cloud sets the price. The cost shows whether the price covers it, and a price below cost needs a larger saving elsewhere or a smaller offer.\n- \"A saving of 20% is a good result\" → customers usually aim at half the public cloud price. A small saving does not beat the risk and effort of running it.\n- \"Return on investment of 10%\" → infrastructure is an expense and brings no return. The figure to report is a potential saving against the public cloud.\n- \"The saving is per VM\" → it is on the total, because the vendors sell by agreement for the estate.\n- \"A bigger host always costs less per VM\" → the licence counts cores with a floor of 16 per CPU, and the VMs per host stop at the first limit, CPU or memory. Check which one binds.\n- \"Public cloud is cheaper because it bills by the hour\" → an hour costs more than in a private cloud; the private cloud wins on the steady part of a load that is held for years."
   },
   {
    "id": "sp5-framework/concepts/health-check",
@@ -5769,6 +5774,62 @@
      "source": "knowledge-base",
      "unit": "%",
      "value": 20
+    },
+    {
+     "condition": "Generic guideline for a class of service",
+     "description": "The price of a VM of the Gold class as a multiple of the Gold price; the reference of the price ratios.",
+     "id": "class-price-gold",
+     "kb": "sp5-framework/concepts/class-of-service",
+     "meaning": "Gold is the reference price: 1.00x.",
+     "metric": "Price of Gold relative to Gold",
+     "object": "VirtualMachine",
+     "operator": "=",
+     "quote": "| 1 Gold | 1.00x | 1:1 | lowest |",
+     "source": "knowledge-base",
+     "unit": "number",
+     "value": 1
+    },
+    {
+     "condition": "Generic guideline for a class of service; follows the CPU overcommit of 2:1",
+     "description": "The price of a VM of the Silver class as a multiple of the Gold price.",
+     "id": "class-price-silver",
+     "kb": "sp5-framework/concepts/class-of-service",
+     "meaning": "Silver is half of Gold: 0.50x.",
+     "metric": "Price of Silver relative to Gold",
+     "object": "VirtualMachine",
+     "operator": "=",
+     "quote": "| 2 Silver | 0.50x | 2:1 | around 2x relatively |",
+     "source": "knowledge-base",
+     "unit": "number",
+     "value": 0.5
+    },
+    {
+     "condition": "Generic guideline for a class of service; follows the CPU overcommit of 3:1",
+     "description": "The price of a VM of the Bronze class as a multiple of the Gold price.",
+     "id": "class-price-bronze",
+     "kb": "sp5-framework/concepts/class-of-service",
+     "meaning": "Bronze is a third of Gold: 0.33x.",
+     "metric": "Price of Bronze relative to Gold",
+     "object": "VirtualMachine",
+     "operator": "=",
+     "quote": "| 3 Bronze | 0.33x | 3:1 | around 3x relatively |",
+     "source": "knowledge-base",
+     "unit": "number",
+     "value": 0.33
+    },
+    {
+     "condition": "VCF 9 licensing, per physical core",
+     "description": "The least number of physical cores that VCF 9 licenses for each CPU (socket); a CPU with fewer cores is licensed as 16.",
+     "id": "vcf-minimum-cores-per-cpu",
+     "kb": "sp5-framework/capacity/host-spec-from-class-of-service",
+     "meaning": "Licensed cores of a host = sockets × the larger of its cores per socket and 16.",
+     "metric": "VCF licence minimum of cores for each CPU",
+     "object": "HostSystem",
+     "operator": ">=",
+     "quote": "VCF 9 is licensed per physical core, with a minimum of 16 cores per CPU.",
+     "source": "knowledge-base",
+     "unit": "count",
+     "value": 16
     },
     {
      "condition": "or ESXi Thread Utilization below 50%",

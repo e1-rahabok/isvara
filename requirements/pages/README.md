@@ -35,6 +35,7 @@ Before this folder, a page had a wireframe in [visitor-experience.md](../../desi
 | The 2am game | `/2am` | [2am.md](2am.md) | Rules only, no page spec |
 | Tools | `/tools` | [tools.md](tools.md) | Text, tool rules |
 | Capacity planner | `/tools/capacity-planner` | [tool-capacity-planner.md](tool-capacity-planner.md) | Tool rules, wireframe of a tool |
+| TCO calculator | `/tools/tco-calculator` | [tool-tco-calculator.md](tool-tco-calculator.md) | Tool rules, wireframe of a tool |
 | Failover capacity | `/tools/failover-capacity` | [tool-failover-capacity.md](tool-failover-capacity.md) | Rules only, no page spec |
 | Super metric builder | `/tools/super-metric` | [tool-super-metric.md](tool-super-metric.md) | Rules only, no page spec |
 | Dashboard blueprint | `/tools/dashboard-blueprint` | [tool-dashboard-blueprint.md](tool-dashboard-blueprint.md) | Rules only, no page spec |

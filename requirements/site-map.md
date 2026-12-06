@@ -24,7 +24,7 @@ What each page does, in one short file per page, is in [pages/](pages), with its
 | `/ask` | Ask: today AskIO over the books; M5 moves it to Agent E2. For: Reader. | live, M5 | R-ASK-001, R-ASK-002 |
 | `/tools` | The tools index. For: Practitioner. | live, M6 | R-TOOL-001 |
 | `/tools/capacity-planner` | Capacity planner. For: Practitioner. | live, M6 | R-TOOL-002 |
-| `/tools/tco-calculator` | TCO calculator, a flow of six steps. For: Practitioner. | planned, M6 | R-TOOL-011 |
+| `/tools/tco-calculator` | TCO calculator, a flow of six steps. For: Practitioner. | live, M6 | R-TOOL-011 |
 | `/tools/super-metric` | Super metric builder. For: Practitioner. | live, M6 | R-TOOL-004 |
 | `/tools/dashboard-blueprint` | Dashboard blueprint. For: Practitioner. | live, M6 | R-TOOL-005 |
 | `/tools/failover-capacity` | Failover capacity. For: Practitioner. | live, M6 | R-TOOL-003 |

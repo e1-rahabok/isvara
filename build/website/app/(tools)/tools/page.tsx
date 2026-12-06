@@ -3,19 +3,21 @@ import { TOOL_GROUPS } from '@/user-interface/frame/model';
 import { Tools } from '@/user-interface/screens/Tools';
 import { OG_IMAGE } from '@/site-logic/common/seo';
 
+const COUNT_WORDS: Record<number, string> = { 3: 'Three', 4: 'Four', 5: 'Five', 6: 'Six', 7: 'Seven', 8: 'Eight', 9: 'Nine', 10: 'Ten' };
+const ALL = TOOL_GROUPS.flatMap((g) => g.tools).map(([, , title, desc, , slug]) => ({ title, desc, href: `/tools/${slug}` }));
+
 export const metadata: Metadata = {
   // "Private-cloud tools", not "Tools": with the "%s · Isvara" template the bare word renders a
   // 14-char title, under Bing Webmaster's 15-character minimum (its "Title too short" flag).
   title: 'Private-cloud tools',
   description:
-    'Ten interactive private-cloud instruments grounded in the guide: define good, measure and operate, plan and prove, then diagnose what is still slow.',
+    `${COUNT_WORDS[ALL.length] ?? ALL.length} interactive private-cloud tools grounded in the guide: define good, measure and operate, plan, cost and prove, then diagnose what is still slow.`,
   alternates: { canonical: '/tools' },
   openGraph: { images: OG_IMAGE, type: 'website', title: 'Private-cloud tools · Isvara', url: '/tools' },
 };
 
 const SITE_URL = 'https://isvara.io';
-// The same list the page draws (TOOL_GROUPS), so the structured data cannot drift from the cards.
-const ALL = TOOL_GROUPS.flatMap((g) => g.tools).map(([, , title, desc, , slug]) => ({ title, desc, href: `/tools/${slug}` }));
+// ALL is the same list the page draws (TOOL_GROUPS), so the structured data cannot drift from the cards.
 
 const toolsLd = {
   '@context': 'https://schema.org',

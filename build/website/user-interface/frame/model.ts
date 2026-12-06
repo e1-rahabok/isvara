@@ -135,15 +135,16 @@ export const TOOL_GROUPS: { name: string; short: string; color: string; tools: T
   { name: 'Metrics and dashboards', short: 'Build the super metric, then the dashboards, alerts and reports that show it.', color: 'var(--accent)', tools: [
     ['01', 'The formula', 'Super Metric Builder', 'Copy the exact VCF Operations super-metric syntax.', 'Compose a super metric', 'super-metric'],
     ['02', 'The screens', 'Dashboard Blueprint', 'The dashboards, alerts and reports for each persona.', 'Design the dashboards', 'dashboard-blueprint']] },
-  { name: 'Capacity and failover', short: 'Size the classes of service, then check the capacity left after a host fails.', color: 'var(--green)', tools: [
+  { name: 'Capacity, cost and failover', short: 'Size the classes of service, work out what a VM costs, then check the capacity left after a host fails.', color: 'var(--green)', tools: [
     ['03', 'Capacity', 'Capacity Planner', 'Size Gold, Silver and Bronze classes on your hosts.', 'Open the Planner', 'capacity-planner'],
+    ['08', 'Cost', 'TCO Calculator', 'What a VM costs in each class of service, and how it compares with the public cloud, step by step.', 'Follow the flow', 'tco-calculator'],
     ['04', 'Resilience', 'Failover Capacity', 'The capacity left after hosts fail.', 'Model a host loss', 'failover-capacity']] },
   { name: 'Troubleshooting', short: 'The checks to run when a service is slow.', color: 'var(--orange)', tools: [
     ['05', 'The method', 'Advanced Troubleshooting', 'The five checks to run for any slowness.', 'Open the map', 'advanced-troubleshooting']] },
 ];
 export const TOOL_OUT: Record<string, [string, string]> = {
   '01': ['Super-metric syntax', 'guide + docs'], '02': ['Dashboard set', 'guide + docs'], '03': ['Capacity plan', 'guide'],
-  '04': ['Failover verdict', 'guide + docs'], '05': ['Troubleshooting map', 'guide'],
+  '04': ['Failover verdict', 'guide + docs'], '08': ['Cost per VM and saving', 'guide'], '05': ['Troubleshooting map', 'guide'],
 };
 /** Every tool's route: the calculators are Signal layouts over the maths in site-logic/calculators/*
  *  (user-interface/tools), and the troubleshooting canvas (05) is drawn in the older tool primitives,

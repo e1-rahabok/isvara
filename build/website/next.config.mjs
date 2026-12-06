@@ -46,7 +46,9 @@ const nextConfig = {
       // MCP link across the redirect, so links that health_check handed out still open their report.
       { source: '/estate', destination: '/health-check', permanent: true },
       // The tools that left (R-TOOL-001): each old address leads to the tools page.
-      ...['ops-score', 'cost-calculator', 'sla-builder', 'cluster-kpi', 'maturity'].map((slug) => ({ source: `/tools/${slug}`, destination: '/tools', permanent: true })),
+      ...['ops-score', 'sla-builder', 'cluster-kpi', 'maturity'].map((slug) => ({ source: `/tools/${slug}`, destination: '/tools', permanent: true })),
+      // The cost calculator came back as the TCO calculator (R-TOOL-011).
+      { source: '/tools/cost-calculator', destination: '/tools/tco-calculator', permanent: true },
       { source: '/assess', destination: '/tools', permanent: true },
       { source: '/result', destination: '/tools', permanent: true },
     ];

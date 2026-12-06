@@ -4,7 +4,7 @@
 
 .sig{
   --bg:#0e1014;--bg-rgb:14,16,20;--panel:#13161b;--panel2:#15181e;--panel-deep:#101317;--raised:#232831;--card-a:#1a1f26;--card-b:#111418;
-  --ink:#eceee8;--ink2:#e1e4dd;--ink3:#c8ccd1;--mute:#9ba0a7;--mute2:#7d828a;--dim:#6b7078;--faint:#5a5f66;--faint2:#45494f;
+  --ink:#eceee8;--ink2:#e1e4dd;--ink3:#c8ccd1;--mute:#9ba0a7;--mute2:#92979e;--dim:#8a8f97;--faint:#5a5f66;--faint2:#45494f;
   --line-rgb:236,238,232;--shadow-rgb:0,0,0;--shadow-k:1;
   --accent:oklch(0.9 0.19 120);--accent-fill:oklch(0.9 0.19 120);--accent-hover:oklch(0.94 0.17 120);
   --alert:#ff8a6a;--green:#5fd39a;--yellow:#e5c454;--orange:#ee8a45;--red:#f0605a;
@@ -266,3 +266,8 @@ body:has(.sig){background:#0e1014}
 /* The phone's home page (R-SITE-008): the Ask box first, then search; this week, today's question and the invitation. Below 768 pixels only. */
 .home-phone{display:none}
 @media (max-width:767.98px){.home-phone{display:block}.sig .home-intro{display:none}.sig .home-hero{display:flex;flex-direction:column}.sig .home-ask{order:-1}}
+
+/* The TCO calculator (R-TOOL-011): a number that moved flashes once; a number reached from "Takes from" is outlined. */
+@keyframes tco-flash{from{background:color-mix(in oklch,var(--accent) 30%,transparent)}to{background:transparent}}
+.sig .tco-flash{animation:tco-flash 1.6s ease-out 1}
+.sig .tco-hl{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}

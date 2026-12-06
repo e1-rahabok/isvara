@@ -3,5 +3,8 @@
   "home": [
     "user-interface/screens/Home.tsx",
     "user-interface/screens/HomePhone.tsx"
+  ],
+  "tool-tco-calculator": [
+    "user-interface/tools/TcoCalculator.tsx"
   ]
 }

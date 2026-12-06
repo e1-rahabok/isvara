@@ -272,6 +272,7 @@ jobs:
           BASE_URL=http://localhost:3000 npm run test:tutorial-contents
           BASE_URL=http://localhost:3000 npm run test:no-floating-ask
           BASE_URL=http://localhost:3000 npm run test:advanced-troubleshooting
+          BASE_URL=http://localhost:3000 npm run test:tco-page
           BASE_URL=http://localhost:3000 npm run test:knowledge-page
           BASE_URL=http://localhost:3000 npm run test:io-path-page
           BASE_URL=http://localhost:3000 npm run test:diagrams
