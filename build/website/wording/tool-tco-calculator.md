@@ -768,7 +768,7 @@ Saving for one VM in a year
 
 ## example-differs
 <!-- Shown: the note beside the worked example that says where it differs from the author's workbook -->
-This example departs from the author's workbook on purpose. The workbook keeps a remaining balance of each host's budget, and this page has none. The workbook plans 12 hypervisor threads and memory tiering. Agent E2 plans {threads} threads and DRAM only. The figures differ because of it: a host costs US${hostCost} a year here and US$169,000 in the workbook, 5 years of {hosts} hosts cost US${total} here and US$3,887,000 in the workbook, and a host holds {fit} VMs here and 44 in the workbook.
+This example departs from the author's workbook on purpose. The workbook keeps a remaining balance of each host's budget, and this page has none. The workbook plans 12 hypervisor threads and memory tiering. Agent E2 plans {threads} threads and DRAM only. The figures differ because of it: a host costs US${hostCost} over 5 years here and US$169,000 over 5 years in the workbook, {hosts} hosts cost US${total} over 5 years here and US$3,887,000 in the workbook, and a host holds {fit} VMs here and 44 in the workbook.
 
 ## example-note
 <!-- Shown: the note under the title that says the prices are examples -->

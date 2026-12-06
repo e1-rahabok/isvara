@@ -24,6 +24,16 @@ try {
   expect((await (await fetch(base + '/sitemap.xml')).text()).includes(PATH), '011f: the sitemap holds the page')
   expect((await (await fetch(base + '/llms.txt')).text()).includes(PATH), '011f: llms.txt holds the page')
 
+  // QA D6: the Tools page counts its tools
+  {
+    const html = (await (await fetch(base + '/tools')).text()).replace(/<!-- -->/g, '')
+    const cards = (html.match(/\/tools\/[a-z-]+/g) || [])
+    const listed = new Set(cards.filter((c) => !/\/tools\/(rvtools|super-metric-keys)$/.test(c)))
+    expect(/Six tools for private cloud operations/.test(html) && !/Five tools for private cloud/.test(html), 'D6: the Tools page heading counts six tools')
+    expect(/Six interactive private-cloud tools/.test(html), 'D6: the Tools page description counts six tools')
+    expect(listed.has('/tools/tco-calculator'), 'D6: the Tools page lists the TCO calculator')
+  }
+
   for (const theme of ['dark', 'light']) {
     for (const [width, height] of [[1280, 900], [375, 667]]) {
       const at = `${theme} ${width}`
@@ -72,6 +82,7 @@ try {
       // QA D1: the workbook note holds the figures of both sides
       const note = await page.locator('main:not(.desktop-invite)').innerText()
       for (const f of ['169,000', '3,887,000', '165,000', '3,795,000', '44', '51']) expect(note.includes(f), `014c at ${at}: the workbook note holds ${f}`)
+      expect(/US\$165,000 over 5 years/.test(note) && /US\$169,000 over 5 years/.test(note) && /US\$3,795,000 over 5 years/.test(note), `014c at ${at}: the workbook note says the host cost is over 5 years, not a year`)
       // QA D2: no internal ID, row name or requirement number reaches a visitor
       const seen = note.match(/\bR-[A-Z]+-\d+|\bT-[A-Z]+-\d+|planning-|vcf-minimum|class-price-|\bDESIGN-\d+/g)
       expect(!seen, `rule 10 at ${at}: no internal ID on the page (${seen})`)
