@@ -21,7 +21,7 @@ The author, 2026-11-29, reviewing the whole experience: "A VMware Admin comes to
 - **First, the three ways to solve a problem:** search (results include figures), Ask Agent E2, Read.
 - **Second, what the visitor does not know:** Demo PCM, Demo Your own vCenter, and the big picture: the six parts and how they fit (`/concept`).
 - **Third, a reason to return each week:** the quote of the week, with a page of detail; the quiz of the week, with a score to share.
-- **Fourth, what the visitor takes away:** Download, the book and its files; Spec-driven Development, the tutorial on spec-driven development, which also shows how the site's technical parts work together; Team.
+- **Fourth, what the visitor takes away:** Downloads, the book and its files (in the menu and the footer, not a box on the home page); Spec-driven Development, the tutorial on spec-driven development, which also shows how the site's technical parts work together; Team.
 - **Kept, below the first screen and in the menus:** Practice (the quiz, the quiz of the week, the mastery map, the 2am game), Tools (the calculators and the health check), What's New, Write to us, MCP. They serve readers who come back; none competes with the three ways.
 
 ### Plan
@@ -36,7 +36,7 @@ The author, 2026-11-29, reviewing the whole experience: "A VMware Admin comes to
 | The big picture | The six parts and how they fit (R-CONTENT-023) | M4 | Shown on the home page |
 | Quote of the week | A line to think over; a page of detail (R-SITE-012) | M6 | Text, infographics, links |
 | Quiz of the week | Five questions, a score to share (R-PRACTICE-008) | M6 | Fun |
-| Download | The book and its files (R-SITE-005) | M4 | Kept |
+| Downloads | The book and its files (R-SITE-005) | M4 | Kept |
 | Spec-driven Development | The tutorial, with "How Isvara works" (R-CONTENT-022, R-CONTENT-030); in the footer only | M3.6 | Kept |
 | Team (before: About us) | `/team`, as it is today; in the footer only | M7 | "Keep the current one" |
 | Health check | The RVTools health check, as it is today | After 1.0 | Outdated; left as it is, changed later |
@@ -167,8 +167,8 @@ Built for the desktop, shown on a phone as the invitation: the lessons of a cour
 
 The header is the top band of every desktop wireframe below.
 
-- **Desktop, 1,300 pixels and wider:** isvara, then Read, Ask, Applications, Practice, Tools and Download, then Search (⌘K) and the theme switch. Read opens the three paths at `/learn`; Applications opens `/applications` (R-SITE-021) and lists PCM and, from the day its hosted copy is live, Your own vCenter (R-VCENTER-013).
-- **768 to 1,300 pixels:** isvara, Search and Menu. The menu holds Read, Ask, Applications, Practice, Tools and Download, then What's New, Write to us, Manual, The whole concept, Try the PCM demo and MCP, then the theme switch.
+- **Desktop, 1,300 pixels and wider:** isvara, then Read, Ask, Applications, Practice, Tools and Downloads, then Search (⌘K) and the theme switch. Read opens the three paths at `/learn`; Applications opens `/applications` (R-SITE-021) and lists PCM and, from the day its hosted copy is live, Your own vCenter (R-VCENTER-013).
+- **768 to 1,300 pixels:** isvara, Search and Menu. The menu holds Read, Ask, Applications, Practice, Tools and Downloads, then What's New, Write to us, Manual, The whole concept, Try the PCM demo and MCP, then the theme switch.
 - **Below 768 pixels:** the phone menu of section On a phone.
 - **Footer, on every page:** Downloads · Manual · Spec-driven Development · Write to us · Team. The author, 2026-12-06, asked for these five and no more, so no link repeats the header's. "How Isvara works" is a section of the Spec-driven Development contents page, no longer a footer button.
 - The header holds the three ways a visitor solves a problem (search, Ask, Read), then what they may not know is there (R-SITE-001). Every entry is a link.

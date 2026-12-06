@@ -40,6 +40,8 @@ const box: React.CSSProperties = { padding: '22px 24px 24px', border: '1px solid
 const body: React.CSSProperties = { margin: '10px 0 0', fontSize: '15px', lineHeight: '1.6', color: 'var(--mute)' };
 const row: React.CSSProperties = { display: 'flex', flexWrap: 'wrap', gap: '6px 8px', alignItems: 'baseline', padding: '12px 0', borderTop: '1px solid rgba(var(--line-rgb),.1)', fontSize: '15px', lineHeight: '1.5' };
 const rowLabel: React.CSSProperties = { flex: 'none', minWidth: '132px', fontFamily: MONO, fontSize: '12px', color: 'var(--mute)' };
+/** The one gap between the rows of the desktop page (R-SITE-002): the grid's own gap. */
+const ROW_GAP = 'clamp(18px,2.4vw,36px)';
 const section: React.CSSProperties = { maxWidth: '1360px', margin: '0 auto', padding: 'clamp(32px,4vw,56px) clamp(16px,4vw,56px) 0' };
 
 type Visit = { kind: 'first' } | { kind: 'return'; since: string; recent: Recent[] };
@@ -105,15 +107,15 @@ export function Home({ starts, parts, entries, applications, quote, built }: Hom
 
       <section className="desktop-only" style={section} aria-label={wording('home', 'apps-label')}>
         <div className="home-grid">
-          <div className="hg-12" data-home-applications style={{ ['--cards-gap' as string]: 'clamp(18px,2.4vw,36px)' }}>
+          <div className="hg-12" data-home-applications style={{ ['--cards-gap' as string]: ROW_GAP }}>
             <ApplicationCards {...applications} />
           </div>
         </div>
       </section>
       {/* The Tools row (R-SITE-002): second, under the two applications, full width, two cards and a link to the tools page. Part of the desktop set; the phone shows none. */}
-      <section className="desktop-only" style={{ ...section, paddingBottom: '0' }} aria-label={wording('home', 'tools-label')} data-home-tools>
-        <h2 style={h2}>{wording('home', 'tools-title')}</h2>
-        <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0,2fr) minmax(0,2fr) minmax(0,1fr)', gap: 'clamp(18px,2.4vw,36px)', marginTop: '16px' }}>
+      <section className="desktop-only" style={{ ...section, paddingTop: ROW_GAP, paddingBottom: '0' }} aria-label={wording('home', 'tools-label')} data-home-tools>
+        <h2 style={{ ...h2, marginTop: '0' }}>{wording('home', 'tools-title')}</h2>
+        <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0,2fr) minmax(0,2fr) minmax(0,1fr)', gap: ROW_GAP, marginTop: '16px' }}>
           <div data-home-tool="capacity-planner" style={box}>
             <h3 style={{ margin: '0', fontSize: '20px', fontWeight: '500', letterSpacing: '-.02em' }}>{wording('home', 'tools-capacity-name')}</h3>
             <p style={body}>{wording('home', 'tools-capacity-text')}</p>
@@ -133,7 +135,7 @@ export function Home({ starts, parts, entries, applications, quote, built }: Hom
           </Link>
         </div>
       </section>
-      <section className="desktop-only" style={{ ...section, paddingBottom: 'clamp(32px,4vw,56px)' }} aria-label={wording('home', 'main-section-label')}>
+      <section className="desktop-only" style={{ ...section, paddingTop: ROW_GAP, paddingBottom: 'clamp(32px,4vw,56px)' }} aria-label={wording('home', 'main-section-label')}>
         <div className="home-grid">
           <div className="hg-6 hg-stack hg-fill">
             <div data-home-answer className="stretch-card" style={box}>
@@ -194,7 +196,7 @@ export function Home({ starts, parts, entries, applications, quote, built }: Hom
           </div>
           </div>
           {visit?.kind === 'first' && (
-            <div data-home-first className="hg-4" style={{ ...box, alignSelf: 'start' }}>
+            <div data-home-first className="hg-4" style={{ ...box, alignSelf: 'stretch' }}>
               <span style={{ fontSize: '16px', lineHeight: '1.5' }}>{wording('home', 'first-visit-text')}</span>
               <span style={{ display: 'flex', gap: '18px', fontWeight: '500', marginTop: '10px' }}>
                 <button type="button" onClick={openPalette} className="h-text-accent" style={{ padding: '0', border: '0', background: 'none', font: 'inherit', color: 'var(--accent)' }}>{wording('home', 'first-visit-search')}</button>
@@ -204,7 +206,7 @@ export function Home({ starts, parts, entries, applications, quote, built }: Hom
             </div>
           )}
           {visit?.kind === 'return' && visit.recent.length > 0 && (
-            <div data-home-since className="hg-4" style={{ ...box, alignSelf: 'start' }}>
+            <div data-home-since className="hg-4" style={{ ...box, alignSelf: 'stretch' }}>
               <div style={label}>{wording('home', 'since-label')}</div>
               <ul style={{ margin: '10px 0 0', padding: '0', listStyle: 'none' }}>
                 {visit.recent.map((r) => (
@@ -217,7 +219,7 @@ export function Home({ starts, parts, entries, applications, quote, built }: Hom
               <Link href={`/whats-new#${visit.recent[visit.recent.length - 1].week}`} className="h-text-accent" style={{ display: 'inline-block', marginTop: '8px', fontSize: '15px', fontWeight: '500', color: 'var(--accent)' }}>{wording('home', 'whats-new-since', { date: plainDate(visit.since) })}</Link>
             </div>
           )}
-                    <div data-home-built className="hg-built" style={box}>
+                    <div data-home-built className="hg-built" style={{ ...box, alignSelf: 'stretch' }}>
             <div style={label}>{wording('home', 'built-label')}</div>
             <h2 style={h2}>{wording('home', 'built-title')}</h2>
             <p style={body}>{wording('home', 'built-text')}</p>

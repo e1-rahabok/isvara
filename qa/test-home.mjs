@@ -1,7 +1,7 @@
 // T-SITE-002a (R-SITE-002), T-SITE-009a and T-SITE-009b (R-SITE-009): the home page in a browser.
 //   BASE_URL=http://localhost:3000 node ../../qa/test-home.mjs     (CHROME_PATH names a Chrome for Playwright)
 // The parts that exist are checked in the order of requirements/pages/home.md: the title on one line, the main text beside the big picture, search and Ask across the full width, the two
-// applications beside the answer, the quiz beside the three paths, Download and Spec-driven Development. The quote of the week, the quiz of the week and the page for leaders belong to other
+// applications on a row of their own, the Tools row, the quote and the quiz on one row, the Book by itself, Spec-driven Development. The quote of the week, the quiz of the week and the page for leaders belong to other
 // requirements (R-SITE-012, R-PRACTICE-008, R-SITE-014): here only that the quote stands in the answer's box, and that the quiz of the week and
 // CIO brief show exactly when their pages are built. The phone's home page (R-SITE-008, T-SITE-008a) is checked at 375 pixels at the end.
 import { existsSync } from 'node:fs'
@@ -16,7 +16,7 @@ const expect = (ok, name) => { if (!ok) problems.push(name) }
 const { chromium } = req('playwright-core')
 const exe = process.env.CHROME_PATH || process.env.CHROMIUM_PATH
 const browser = await chromium.launch({ ...(exe ? { executablePath: exe } : { channel: 'chrome' }), args: ['--no-sandbox'] })
-// The order of requirements/pages/home.md (the author, 2026-12-05): title, search and Ask beside the big picture; the two applications beside the quote; the quiz beside the Book; then the welcome strip or the box of changes since the last visit, Download and Spec-driven Development.
+// The order of requirements/pages/home.md (the author, 2026-12-05): title, search and Ask beside the big picture; the two applications beside the quote; the quiz beside the quote; the Book by itself; then the welcome strip or the box of changes since the last visit beside Spec-driven Development.
 const SEL = ['[data-home-picture]', '[data-home-search]', '[data-home-applications]', '[data-home-answer]', '[data-home-quote]', '[data-home-paths]', '[data-home-first]', '[data-home-built]']
 try {
   // T-SITE-002a, at 1,440 pixels, as a first visit.
@@ -157,7 +157,7 @@ try {
   await r.goto(base + '/', { waitUntil: 'networkidle' })
   expect(await r.locator('[data-home-return]').count() === 1 && await r.locator('[data-home-first]').count() === 0, '009a: a return sees the box of changes since the last visit and not the welcome strip')
   const rt = async (s) => (await r.locator(s).first().boundingBox())?.y ?? -1
-  expect(await rt('[data-home-picture]') <= await rt('[data-home-paths]') && await rt('[data-home-paths]') <= await rt('[data-home-since]') && await rt('[data-home-since]') <= await rt('[data-home-built]'), '002a: on a return, the box of changes since the last visit comes after the Book and beside Download')
+  expect(await rt('[data-home-picture]') <= await rt('[data-home-paths]') && await rt('[data-home-paths]') <= await rt('[data-home-since]') && await rt('[data-home-since]') <= await rt('[data-home-built]'), '002a: on a return, the box of changes since the last visit comes after the Book and beside Spec-driven Development')
   expect(Math.abs(await rt('[data-home-since]') - await rt('[data-home-built]')) < 2, '002a: the box of changes since the last visit stands beside Spec-driven Development')
   expect(!/\d{4}-\d{2}-\d{2}/.test(await r.textContent('[data-home-since]')) && /20 November 2026/.test(await r.textContent('[data-home-since]')), '008: the date is in plain words')
   const rra = await r.locator('[data-home-answer]').first().boundingBox(), apx = await r.locator('[data-home-applications]').first().boundingBox(), pix = await r.locator('[data-home-picture]').first().boundingBox()
@@ -206,6 +206,13 @@ try {
     if (qz) expect(Math.abs(qa.y - qz.y) < 1 && Math.abs(qa.height - qz.height) < 2, `002h: at ${w} px the quote and the quiz share a row and a height (${Math.round(qa.y)} ${Math.round(qz.y)})`)
     const g = [a1 && a2 ? a2.x - (a1.x + a1.width) : null, tc && tt ? tt.x - (tc.x + tc.width) : null, qz ? qz.x - (qa.x + qa.width) : null].filter((v) => v !== null)
     expect(g.length > 1 && Math.max(...g) - Math.min(...g) < 2, `002h: at ${w} px the gutters between the cards of the rows are one width (${g.map(Math.round).join(' ')})`)
+    const hb = async (s) => (await p3.locator(s).first().boundingBox())
+    const apps3 = await hb('[data-home-applications]'), th = await hb('[data-home-tools] h2'), tcards = await hb('[data-home-tool="capacity-planner"]'), bk = await hb('[data-home-paths]'), lastrow = await hb('[data-home-built]')
+    const lf0 = (await p3.locator('[data-home-first]').count()) ? await hb('[data-home-first]') : null
+    const vg = [th.y - (apps3.y + apps3.height), qa.y - (tcards.y + tcards.height), bk.y - (qa.y + qa.height), Math.min(lastrow.y, lf0 ? lf0.y : lastrow.y) - (bk.y + bk.height)]
+    expect(Math.max(...vg) - Math.min(...vg) < 2, `002h: at ${w} px the rows are one gap apart (${vg.map(Math.round).join(' ')})`)
+    const lf = lf0 && Math.abs(lf0.y - lastrow.y) < 2 ? lf0 : null
+    if (lf) expect(Math.abs(lf.height - lastrow.height) < 2, `002h: at ${w} px the welcome strip and Spec-driven Development have one height (${Math.round(lf.height)} ${Math.round(lastrow.height)})`)
     await c3.close()
   }
   {
