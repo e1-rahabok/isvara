@@ -37,7 +37,7 @@ The author, 2026-11-29, reviewing the whole experience: "A VMware Admin comes to
 | Quote of the week | A line to think over; a page of detail (R-SITE-012) | M6 | Text, infographics, links |
 | Quiz of the week | Five questions, a score to share (R-PRACTICE-008) | M6 | Fun |
 | Download | The book and its files (R-SITE-005) | M4 | Kept |
-| Spec-driven Development | The tutorial on spec-driven development (R-CONTENT-022), with a section "How Isvara works" (R-CONTENT-030); in the footer only | M3.6 | Kept |
+| Spec-driven Development | The tutorial, with "How Isvara works" (R-CONTENT-022, R-CONTENT-030); in the footer only | M3.6 | Kept |
 | Team (before: About us) | `/team`, as it is today; in the footer only | M7 | "Keep the current one" |
 | Health check | The RVTools health check, as it is today | After 1.0 | Outdated; left as it is, changed later |
 | 2am game | The game, as it is today (R-PRACTICE-007 after 1.0) | After 1.0 | Outdated; left as it is, changed later |
