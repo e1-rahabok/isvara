@@ -32,7 +32,7 @@ const PAGES = [
       HEADER,
       { c: 1, w: 12, y: 84, h: 36, t: 'Title on one line', l: ['Private Cloud Management'] },
       { c: 1, w: 7, y: 132, h: 110, t: 'Main text (the text is in requirements/pages/home.md)', l: ['Best practices for running a VMware-based private cloud for enterprises. This site offers tools, applications and an AI agent …'] },
-      { c: 8, w: 5, y: 132, h: 110, t: 'The Big Picture (second column, at the height of the main text)', l: ['One drawing: The Book · The AI Brain · The Site · The Data · The Demo · The Workshop, last', 'One link to the whole concept'] },
+      { c: 8, w: 5, y: 132, h: 110, t: 'The Big Picture (second column, at the height of the main text)', l: ['One drawing: The Book · The AI Brain · The Site · The Data · The Demo · The Workshop, last, at the right end; the drawing is wider than tall', 'One link to the whole concept'] },
       { c: 1, w: 12, y: 252, h: 76, kind: 'input', t: 'Search and Ask, each across the full width', l: ['Search box: the Book, figures, metrics, misreadings', 'Ask box: "Ask Agent E2 about your environment"  [Ask]'] },
       { c: 1, w: 7, y: 340, h: 130, t: 'Application cards, no heading', l: ['Private Cloud Manager: the KPIs of a lab, explained by Agent E2', 'Your own vCenter: a rebuilt vCenter, sample data', 'Each: Runs in your private cloud · Try the hosted copy · How to get it', 'Your own vCenter shows once its hosted copy is live'] },
       { c: 8, w: 5, y: 340, h: 130, kind: 'input', t: 'Quote of the week', l: ['One of the author\'s lines, the mistake it corrects shown in red above it', 'Click: the detail', 'CIO brief: the eleven corrections on one page →'] },
