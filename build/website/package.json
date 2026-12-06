@@ -115,6 +115,7 @@
     "test:weekly-entry-draft": "node ../../qa/test-weekly-entry-draft.mjs",
     "check:seo": "node ../../qa/check-seo.mjs",
     "check:page-taglines": "node ../../qa/check-page-taglines.mjs",
+    "check:page-writing": "node ../../qa/check-page-writing.mjs",
     "check:security-txt": "node ../../qa/check-security-txt.mjs",
     "test:page-frame": "node ../../qa/test-page-frame.mjs",
     "test:search": "node ../../qa/test-search.mjs",

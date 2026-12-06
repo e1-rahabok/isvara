@@ -14,5 +14,5 @@ export function SectionText({ book, page, anchor }: { book: string; page: string
   const md = file && pg ? sectionMarkdown(file, pg, anchor) : null;
   if (!md) return null;
   const html = markdownHtml(md, { mapHref: (h) => (h.startsWith('#') ? `/read/${book}/${page}${h}` : h) });
-  return <div className="sig-site prose sig-prose" data-book-text="" style={{ overflowWrap: 'anywhere' }} dangerouslySetInnerHTML={{ __html: html }} />;
+  return <div className="sig-site prose sig-prose" data-book-text="" data-source="book" style={{ overflowWrap: 'anywhere' }} dangerouslySetInnerHTML={{ __html: html }} />;
 }
