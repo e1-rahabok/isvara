@@ -229,3 +229,43 @@ On a desktop
 ## desktop-text
 <!-- Shown: the text of that box, on a phone -->
 Tools, Practice and the health check are built for a desktop screen. Send this page to your desktop.
+
+## tools-label
+<!-- Shown: the small label of the Tools row, on a desktop -->
+Tools
+
+## tools-title
+<!-- Shown: the heading of the Tools row, on a desktop -->
+Two tools to start with
+
+## tools-capacity-name
+<!-- Shown: the name on the first card of the Tools row -->
+Capacity planner
+
+## tools-capacity-text
+<!-- Shown: the line on the first card of the Tools row -->
+Size Gold, Silver and Bronze classes on your hosts.
+
+## tools-capacity-link
+<!-- Shown: the link on the first card of the Tools row -->
+Open the planner
+
+## tools-tco-name
+<!-- Shown: the name on the second card of the Tools row -->
+TCO calculator
+
+## tools-tco-text
+<!-- Shown: the line on the second card of the Tools row -->
+The total cost of ownership of your private cloud, one step at a time.
+
+## tools-tco-link
+<!-- Shown: the link on the second card of the Tools row, once its page is built -->
+Open the calculator
+
+## tools-tco-soon
+<!-- Shown: the note on the second card of the Tools row until its page is built -->
+Coming soon
+
+## tools-more
+<!-- Shown: the link at the end of the Tools row, to the page of all tools -->
+More tools
