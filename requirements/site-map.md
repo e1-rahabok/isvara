@@ -59,7 +59,6 @@ What each page does, in one short file per page, is in [pages/](pages), with its
 | `/practice` | Practice: the page that leads to every round. For: Reader. | parallel only, M6 | R-PRACTICE-001 |
 | `/practice/quiz` | A quiz round on a path or crossing. For: Reader. | parallel only, M6 | R-PRACTICE-002 |
 | `/practice/mastery` | The mastery map. For: Reader. | parallel only, M6 | R-PRACTICE-004 |
-| `/practice/daily` | The daily question. For: Reader. | parallel only, M6 | R-PRACTICE-006 |
 | `/practice/week` | The quiz of the week. For: Reader. | parallel only, M6 | R-PRACTICE-008 |
 | `/week/<week>` | The quote of the week and its detail. For: Reader. | parallel only, M6 | R-SITE-012 |
 | `/leaders` | CIO brief: the author’s SP5 corrections on one page. For: Leader. | parallel only, M7 | R-SITE-014 |
@@ -111,7 +110,7 @@ The same pages as the tables, by how a visitor moves down from the home page.
 ├── /knowledge/<id>                 A knowledge file, opened from a citation
 ├── /ask                            Ask Agent E2
 ├── /practice                       Practice
-│   ├── /practice/quiz  /practice/mastery  /practice/daily  /practice/week
+│   ├── /practice/quiz  /practice/mastery  /practice/week
 │   └── /2am
 ├── /tools                          The tools index
 │   ├── /tools/capacity-planner  /tools/tco-calculator  /tools/failover-capacity

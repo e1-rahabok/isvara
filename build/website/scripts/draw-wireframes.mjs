@@ -134,9 +134,8 @@ const PAGES = [
     parts: [
       HEADER,
       { c: 1, w: 12, y: 96, h: 60, t: 'Title', l: ['Practice · quizzes and a game on private cloud operations'] },
-      { c: 1, w: 4, y: 180, h: 200, kind: 'input', t: 'Quiz', l: ['A path or a crossing; 10 questions', 'Start a round'] },
-      { c: 5, w: 4, y: 180, h: 200, kind: 'input', t: 'Mastery map', l: ['Paths × lenses, filled as you prove each part', 'Open'] },
-      { c: 9, w: 4, y: 180, h: 200, kind: 'input', t: 'Today\'s question', l: ['One question for everyone', 'Answer'] },
+      { c: 1, w: 6, y: 180, h: 200, kind: 'input', t: 'Quiz', l: ['A path or a crossing; 10 questions', 'Start a round'] },
+      { c: 7, w: 6, y: 180, h: 200, kind: 'input', t: 'Mastery map', l: ['Paths × lenses, filled as you prove each part', 'Open'] },
       { c: 1, w: 6, y: 404, h: 200, kind: 'input', t: 'Quiz of the week', l: ['Five questions for the week', 'Play'] },
       { c: 7, w: 6, y: 404, h: 200, kind: 'input', t: '2am game', l: ['Three incidents', 'Play'] },
     ],
@@ -210,8 +209,7 @@ const PAGES = [
       { c: 1, w: 4, y: 76, h: 120, kind: 'input', t: 'Ask box', l: ['A typed question or a photo'] },
       { c: 1, w: 4, y: 212, h: 56, kind: 'input', t: 'Search', l: [''] },
       { c: 1, w: 4, y: 284, h: 120, t: 'This week', l: ['The three newest titles'] },
-      { c: 1, w: 4, y: 420, h: 150, kind: 'input', t: "Today's question", l: ['One question, one screen'] },
-      { c: 1, w: 4, y: 586, h: 130, t: 'The invitation', l: ['Tools, Practice and the health check', 'are built for a desktop screen', 'Copy link · Share'] },
+      { c: 1, w: 4, y: 420, h: 130, t: 'The invitation', l: ['Tools, Practice and the health check', 'are built for a desktop screen', 'Copy link · Share'] },
     ],
   },
   {
@@ -222,7 +220,7 @@ const PAGES = [
       { c: 1, w: 4, y: 202, h: 220, t: 'Screenshot of the tool', l: [''] },
       { c: 1, w: 2, y: 438, h: 56, kind: 'input', t: 'Copy link', l: [''] },
       { c: 3, w: 2, y: 438, h: 56, kind: 'input', t: 'Share', l: [''] },
-      { c: 1, w: 4, y: 510, h: 120, t: 'On this phone', l: ['Read the Book · Ask', 'Today\'s question'] },
+      { c: 1, w: 4, y: 510, h: 120, t: 'On this phone', l: ['Read the Book · Ask'] },
     ],
   },
 ];

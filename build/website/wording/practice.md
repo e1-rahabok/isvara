@@ -8,7 +8,7 @@ Practice: quizzes and a game
 
 ## browser-description
 <!-- Shown: the short description that search results show under the title -->
-A quiz round, the quiz of the week, the mastery map, the daily question and the 2am game, to test what you know about running a private cloud.
+A quiz round, the quiz of the week, the mastery map and the 2am game, to test what you know about running a private cloud.
 
 ## eyebrow
 <!-- Shown: the small line above the title -->
@@ -46,38 +46,26 @@ Topics against the four lenses, filled in as you answer. Shows the lens to study
 <!-- Shown: the line at the foot of the second card; an arrow follows -->
 Open the map
 
-## daily-name
-<!-- Shown: the name on the third card -->
-Today's question
-
-## daily-text
-<!-- Shown: the sentence on the third card -->
-One question for every visitor each day, with the share who got it right.
-
-## daily-action
-<!-- Shown: the line at the foot of the third card; an arrow follows -->
-Answer
-
 ## week-name
-<!-- Shown: the name on the fourth card -->
+<!-- Shown: the name on the third card -->
 Quiz of the week
 
 ## week-text
-<!-- Shown: the sentence on the fourth card -->
+<!-- Shown: the sentence on the third card -->
 Five questions on the quote of the week, the same for everyone, with a score to share.
 
 ## week-action
-<!-- Shown: the line at the foot of the fourth card; an arrow follows -->
+<!-- Shown: the line at the foot of the third card; an arrow follows -->
 Play
 
 ## game-name
-<!-- Shown: the name on the fifth card -->
+<!-- Shown: the name on the fourth card -->
 2am game
 
 ## game-text
-<!-- Shown: the sentence on the fifth card -->
+<!-- Shown: the sentence on the fourth card -->
 Work three incident tickets as the engineer on call.
 
 ## game-action
-<!-- Shown: the line at the foot of the fifth card; an arrow follows -->
+<!-- Shown: the line at the foot of the fourth card; an arrow follows -->
 Play

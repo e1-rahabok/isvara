@@ -1,7 +1,7 @@
 // The pages a phone shows as one invitation to the desktop (R-SITE-008, PRINCIPLE-8): what the page does, a screenshot taken from the page itself,
 // Copy link and Share. The list follows the section On a phone of design/visitor-experience.md: the tools (except Advanced troubleshooting, which reads on a phone: R-TOOL-010) and the health check, the quiz and its
 // rounds, the mastery map, the 2am game, the manual and the downloads. Practice is the page that leads to those rounds.
-// A page of the phone set (the Book, Ask, today's question, What's New) is not here.
+// A page of the phone set (the Book, Ask, What's New) is not here.
 /** @typedef {{ path: string; name: string; what: string; shot: string }} Invitation */
 
 /** @type {Invitation[]} */
@@ -23,7 +23,7 @@ export const INVITATIONS = [
   { path: '/2am', name: 'The 2am game', shot: '/invite/2am.png',
     what: 'Three private cloud incidents, a pager and a board of scores. You find each cause in as few reads as you can, then post your score to tonight’s board.' },
   { path: '/practice', name: 'Practice', shot: '/invite/practice.png',
-    what: 'The quiz, the quiz of the week, the mastery map, the daily question and the 2am game.' },
+    what: 'The quiz, the quiz of the week, the mastery map and the 2am game.' },
   { path: '/practice/quiz', name: 'The quiz', shot: '/practice-quiz-shot.png',
     what: 'Rounds of ten multiple-choice questions on running a private cloud. You tick every option that applies, then read why each is right or wrong.' },
   { path: '/practice/week', name: 'The quiz of the week', shot: '/practice-quiz-shot.png',

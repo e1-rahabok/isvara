@@ -48,7 +48,6 @@ The words of these pages are still in the site's code, except for a page that is
 - `learn-topic`
 - `manual`
 - `mcp`
-- `practice-daily`
 - `practice-mastery`
 - `practice-quiz`
 - `practice-week`

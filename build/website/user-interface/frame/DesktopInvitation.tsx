@@ -9,7 +9,6 @@ import { useState } from 'react';
 const PHONE_SET = [
   { href: '/learn', label: 'Read the Book' },
   { href: '/ask', label: 'Ask' },
-  { href: '/practice/daily', label: "Today's question" },
 ];
 const btn: React.CSSProperties = { padding: '11px 18px', border: '1px solid rgba(var(--line-rgb),.25)', borderRadius: '9px', background: 'none', color: 'inherit', fontSize: '15px', cursor: 'pointer' };
 

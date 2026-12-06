@@ -17,11 +17,10 @@ export const metadata: Metadata = {
   twitter: { card: 'summary_large_image', title: `${TITLE} · Isvara`, description: DESC },
 };
 
-// The five parts of the Practice wireframe, in its order (R-PRACTICE-001, design/visitor-experience.md section Practice).
+// The four parts of the Practice wireframe, in its order (R-PRACTICE-001, design/visitor-experience.md section Practice).
 const tiles = (): { href: string; name: string; text: string; action: string }[] => [
   { href: '/practice/quiz', name: wording('practice', 'quiz-name'), text: wording('practice', 'quiz-text'), action: wording('practice', 'quiz-action') },
   { href: '/practice/mastery', name: wording('practice', 'mastery-name'), text: wording('practice', 'mastery-text'), action: wording('practice', 'mastery-action') },
-  { href: '/practice/daily', name: wording('practice', 'daily-name'), text: wording('practice', 'daily-text'), action: wording('practice', 'daily-action') },
   { href: '/practice/week', name: wording('practice', 'week-name'), text: wording('practice', 'week-text'), action: wording('practice', 'week-action') },
   { href: '/2am', name: wording('practice', 'game-name'), text: wording('practice', 'game-text'), action: wording('practice', 'game-action') },
 ];

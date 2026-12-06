@@ -27,11 +27,10 @@ export const TEAM: Entry = { key: 'team', href: '/team', on: ['/team'] };
 /** From 768 to 1,300 pixels, after the main entries. */
 export const MORE: Entry[] = [WHATS_NEW, WRITE, MANUAL, CONCEPT, MCP];
 
-/** Below 768 pixels: the phone menu. Learn, Ask, Today's question, What's New; then, under "Best on a desktop", the pages a phone shows as an invitation. */
+/** Below 768 pixels: the phone menu. Learn, Ask, What's New; then, under "Best on a desktop", the pages a phone shows as an invitation. */
 export const PHONE_SET: Entry[] = [
   { key: 'learn', href: '/learn', on: ['/learn', '/read', '/guide', '/map', '/knowledge', '/infographics', '/week'] },
   { key: 'ask', href: '/ask', on: ['/ask'] },
-  { key: 'todays-question', href: '/practice/daily', on: ['/practice/daily'] },
   WHATS_NEW,
   TUTORIAL,
 ];
@@ -70,6 +69,5 @@ export function frameWords(wording: Wording): Record<string, string> {
     'downloads': wording('frame', 'downloads'),
     'team': wording('frame', 'team'),
     'learn': wording('frame', 'learn'),
-    'todays-question': wording('frame', 'todays-question'),
   };
 }

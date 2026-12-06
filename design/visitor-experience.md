@@ -22,7 +22,7 @@ The author, 2026-11-29, reviewing the whole experience: "A VMware Admin comes to
 - **Second, what the visitor does not know:** Demo PCM, Demo Your own vCenter, and the big picture: the six parts and how they fit (`/concept`).
 - **Third, a reason to return each week:** the quote of the week, with a page of detail; the quiz of the week, with a score to share.
 - **Fourth, what the visitor takes away:** Download, the book and its files; Spec-driven Development, the tutorial on spec-driven development, which also shows how the site's technical parts work together; Team.
-- **Kept, below the first screen and in the menus:** Practice (the quiz, the quiz of the week, the mastery map, the daily question, the 2am game), Tools (the calculators and the health check), What's New, Write to us, MCP. They serve readers who come back; none competes with the three ways.
+- **Kept, below the first screen and in the menus:** Practice (the quiz, the quiz of the week, the mastery map, the 2am game), Tools (the calculators and the health check), What's New, Write to us, MCP. They serve readers who come back; none competes with the three ways.
 
 ### Plan
 
@@ -84,7 +84,7 @@ Every page a visitor may want again has an address of its own that keeps working
 | A week of What's New | `/whats-new/<year>-w<week>`, for example `/whats-new/2026-w48` | One address per week, never reused |
 | A tool with its inputs | `/tools/<tool>?…`, the inputs in the address | Opening it shows the same result |
 | A health check result from VCF Operations | `/health-check#live=…`, the link the MCP server returns | The data stays in the fragment and never reaches the server |
-| Today's question, the quiz of the week, the quiz, the 2am game | `/practice/daily`, `/practice/week`, `/practice/quiz`, `/2am` | Fixed |
+| The quiz of the week, the quiz, the 2am game | `/practice/week`, `/practice/quiz`, `/2am` | Fixed |
 | Ask | `/ask` | The thread itself stays in the browser, so it is not shared by a link |
 
 - An address that stops being true redirects with a 308 to the page that covers it (R-CONTENT-015); none answers 404. A chapter the Book leaves out, such as Automation, redirects to its Part's opening page, which names it and the download.
@@ -118,13 +118,12 @@ isvara.io is built for the desktop (PRINCIPLE-8). Below 768 pixels a page offers
 
 | On a phone | What it holds |
 |---|---|
-| Home | The Ask box, search, this week, today's question, the invitation |
+| Home | The Ask box, search, this week, the invitation |
 | A page of the Book | The page in one column; "On this page" folded; Ask about this |
 | The whole concept | One column; each drawing scaled to the screen |
 | Tutorial chapter | One column; the contents list opens from the top; previous and next at the end |
 | A course and `/learn` | The ways in as a list; a course's lessons in order |
 | Ask | A typed question and a photo; no CSV file |
-| Today's question | As on the desktop, one question per screen |
 | What's New and search | As on the desktop, in one column |
 | Advanced troubleshooting | The boxes in one column; a tap opens a box in place (R-TOOL-010) |
 
@@ -140,8 +139,7 @@ Built for the desktop, shown on a phone as the invitation: the lessons of a cour
 2. **Ask box** (columns 1 to 4 of 4, to use): A typed question or a photo
 3. **Search** (columns 1 to 4 of 4, to use)
 4. **This week** (columns 1 to 4 of 4): The three newest titles
-5. **Today's question** (columns 1 to 4 of 4, to use): One question, one screen
-6. **The invitation** (columns 1 to 4 of 4): Tools, Practice and the health check; are built for a desktop screen; Copy link · Share
+5. **The invitation** (columns 1 to 4 of 4): Tools, Practice and the health check; are built for a desktop screen; Copy link · Share
 
 </details>
 <!-- end wireframe phone-home -->
@@ -156,12 +154,12 @@ Built for the desktop, shown on a phone as the invitation: the lessons of a cour
 3. **Screenshot of the tool** (columns 1 to 4 of 4)
 4. **Copy link** (columns 1 to 2 of 4, to use)
 5. **Share** (columns 3 to 4 of 4, to use)
-6. **On this phone** (columns 1 to 4 of 4): Read the Book · Ask; Today's question
+6. **On this phone** (columns 1 to 4 of 4): Read the Book · Ask
 
 </details>
 <!-- end wireframe phone-invitation -->
 
-- The phone menu: Learn, Ask, Today's question, What's New, then "Best on a desktop": Tools, Practice, Write to us, Manual, Downloads. The tutorial chapters read on a phone (R-CONTENT-022), so "Spec-driven Development" sits with the phone set.
+- The phone menu: Learn, Ask, What's New, then "Best on a desktop": Tools, Practice, Write to us, Manual, Downloads. The tutorial chapters read on a phone (R-CONTENT-022), so "Spec-driven Development" sits with the phone set.
 - "Share" opens the phone's own share sheet, so a visitor can send the link to their desktop; isvara.io asks for no address (R-WRITE-001).
 
 
@@ -342,11 +340,10 @@ The page a CIO reads in three minutes ([design-directions.md](design-directions.
 
 1. **Header** (full width): isvara · Read · Ask · Applications · Practice · Tools · Download · Search ⌘K · theme
 2. **Title** (columns 1 to 12 of 12): Practice · quizzes and a game on private cloud operations
-3. **Quiz** (columns 1 to 4 of 12, to use): A path or a crossing; 10 questions; Start a round
-4. **Mastery map** (columns 5 to 8 of 12, to use): Paths × lenses, filled as you prove each part; Open
-5. **Today's question** (columns 9 to 12 of 12, to use): One question for everyone; Answer
-6. **Quiz of the week** (columns 1 to 6 of 12, to use): Five questions for the week; Play
-7. **2am game** (columns 7 to 12 of 12, to use): Three incidents; Play
+3. **Quiz** (columns 1 to 6 of 12, to use): A path or a crossing; 10 questions; Start a round
+4. **Mastery map** (columns 7 to 12 of 12, to use): Paths × lenses, filled as you prove each part; Open
+5. **Quiz of the week** (columns 1 to 6 of 12, to use): Five questions for the week; Play
+6. **2am game** (columns 7 to 12 of 12, to use): Three incidents; Play
 
 </details>
 <!-- end wireframe practice -->
@@ -483,7 +480,7 @@ J4 What changed
    home > "This week" > What's New > a corrected page
    ends on: the page, showing "Corrected on"
 J5 Testing myself
-   home > today's question > Practice > a quiz round on CPU > a wrong answer's link
+   home > Practice > a quiz round on CPU > a wrong answer's link
    ends on: the section that explains it, and the mastery map updated
 J6 Correcting a page
    a page of the Book > "Report a mistake" > the visitor's own mail program, subject and address filled in
@@ -504,7 +501,7 @@ J8 A leader's three minutes
 - **A topic is a course of six lessons in teaching order: how it works, how it is measured, how its performance is managed, how its capacity is managed, when it goes wrong, check yourself.** Why: the Book needs proper training material; the four lenses give the order, with the lens of management taken as performance and capacity, and a lesson the Book lacks shows as a gap. Rejected: four lens columns of pages side by side, because they read as a catalogue with no order to follow. Serves: R-CONTENT-010, R-CONTENT-012, J2.
 - **A page of the Book puts its links to the rest of the site in a right column, and three actions under them: ask, download the book, report a mistake.** Why: the reader at the end of a section looks for the next step, and each action starts a journey (J3, J6). Rejected: the links at the end of the page only, because a reader of a long chapter never reaches them. Serves: R-CONTENT-006, R-ASK-005, J1, J6.
 - **Ask keeps one thread across pages, as AskIO does today.** Why: a visitor moves between pages while asking. Rejected: a new thread per page, because the context is lost. Serves: R-ASK-001, J3.
-- **Practice is one page of five tiles.** Why: one place to find every way to practise (R-PRACTICE-001). Rejected: separate header entries for the quiz and the 2am game, because the header is for return reasons. Serves: R-PRACTICE-001, J5.
+- **Practice is one page of four tiles.** Why: one place to find every way to practise (R-PRACTICE-001). Rejected: separate header entries for the quiz and the 2am game, because the header is for return reasons. Serves: R-PRACTICE-001, J5.
 - **The Book is one guide: the SP5 framework read in its order, and a technical grid entered from three starts.** Why: the author wrote one coherent book, and a reader keeps its thread when every page sits in the book's order and links to the pages it names; the framework is explained best one way, and a technical reader starts from an object, a technology or an operation and branches to the other two (the author, 2026-11-29). The grid is one map of points, each with one page, and the routes are ways through it, so a point reached six ways is written and indexed once. Rejected: separate articles, one per knowledge file, each standing alone, because the reader loses the book's argument; three separate trees, one per start, because the same point would get six pages that drift apart; a Product path, because the Book is written by object and technology, and the products fold into the objects they hold; Level 100 to 400 labels on pages, because the levels are Agent E2's check of its own knowledge and the Book is read as a whole. Serves: R-CONTENT-009, J1, J2.
 - **A leader reaches the corrections from the home page's first screen, through the quote of the week.** Why: a CIO decides in three minutes whether the site is credible and does not read the mechanism of a counter (design-directions.md, section A CIO's first three minutes); the answer and one correction on the first screen, then all eleven on one printable page, give that without typing. Rejected: a header entry, because the header is for the administrator's return reasons and the home page already leads to the page; a separate site or a sign-in for leaders, because the corrections link into the same Book; a quote of the day, because the author's corrections and the 20 quotes from the Book last 20 weeks at one a week and a few weeks at one a day, and a leader does not visit daily. Serves: R-SITE-014, R-JOURNEY-009, GOAL-6.
 - **Write to us is in the footer, the compact menu and on every page of the Book as "Report a mistake", and the header leaves it out.** Why: most corrections start from a page the visitor is reading (J6). Rejected: a header entry, because the header is for return reasons; a Contribute page with a form and a private queue, because the author expects few messages and a form is what bots attack. Serves: R-WRITE-001, R-WRITE-003, J6.
