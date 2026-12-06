@@ -24,7 +24,7 @@ const COL = (S.content - S.gap * (S.cols - 1)) / S.cols;
 const colX = (c) => MARGIN + (c - 1) * (COL + S.gap);
 const colW = (w) => w * COL + (w - 1) * S.gap;
 
-const HEADER = { c: 1, w: 12, y: 0, h: 64, kind: 'header', t: 'Header', l: ['isvara · Read · Ask · Applications · Practice · Tools · How it\'s built · Download · About us · Search ⌘K · theme'] };
+const HEADER = { c: 1, w: 12, y: 0, h: 64, kind: 'header', t: 'Header', l: ['isvara · Read · Ask · Applications · Practice · Tools · How it\'s built · Downloads · About us · Search ⌘K · theme'] };
 
 // The cross-section of direction 1: six layers, four resources, and how deep the knowledge base is in each
 // cell today (3 deep, 2 partial, 1 little, 0 none), read from the knowledge model's table Areas and coverage.

@@ -92,7 +92,7 @@ The author, 2026-11-29: "Does it make sense to encourage daily visit or weekly v
 
 <details><summary>The parts, top to bottom</summary>
 
-1. **Header** (full width): isvara · Read · Ask · Applications · Practice · Tools · How it's built · Download · About us · Search ⌘K · theme
+1. **Header** (full width): isvara · Read · Ask · Applications · Practice · Tools · How it's built · Downloads · About us · Search ⌘K · theme
 2. **Lead line** (columns 1 to 12 of 12): Every team sees one layer. The drawing shows all of them, and the path a problem takes.
 3. **The cross-section: layers down, resources across** (columns 1 to 9 of 12, the big idea)
 4. **Selected cell: VM × Storage** (columns 10 to 12 of 12): How it works: n articles; How it is measured: n; How it is managed: n; How it fails: n flows; Start here →
@@ -124,7 +124,7 @@ Drawn inside the parts:
 
 <details><summary>The parts, top to bottom</summary>
 
-1. **Header** (full width): isvara · Read · Ask · Applications · Practice · Tools · How it's built · Download · About us · Search ⌘K · theme
+1. **Header** (full width): isvara · Read · Ask · Applications · Practice · Tools · How it's built · Downloads · About us · Search ⌘K · theme
 2. **The answer** (columns 1 to 12 of 12, the big idea): Operations still run on complaints, alerts and firefighting. There is an answer: from reactive to proactive, from alert-driven to insight-driven.
 3. **Quote of the week** (columns 1 to 8 of 12, the big idea): "Our SLA is cluster availability 99.95%." (struck through); SLA is not measured on infrastructure.; A vSphere cluster running 1000 VM does not have 1 SLA. It has 1000 SLA.; To take to your team: how many of our VMs met their SLA this month?; Read why · Ask about it · Share
 4. **For a CIO: the SP5 corrections** (columns 9 to 12 of 12, to use): Eleven corrections on one page; Print · Send to my team
@@ -147,7 +147,7 @@ Drawn inside the parts:
 
 <details><summary>The parts, top to bottom</summary>
 
-1. **Header** (full width): isvara · Read · Ask · Applications · Practice · Tools · How it's built · Download · About us · Search ⌘K · theme
+1. **Header** (full width): isvara · Read · Ask · Applications · Practice · Tools · How it's built · Downloads · About us · Search ⌘K · theme
 2. **Trail** (columns 1 to 12 of 12): The Book / Technology / CPU · Part 3, CPU: Architecture
 3. **The page, at reading width** (columns 1 to 8 of 12): The Word book's text, unchanged; Links beside the paragraphs that name another page
 4. **Actions** (columns 9 to 12 of 12, to use): Ask about this; Download the book; Report a mistake
@@ -180,7 +180,7 @@ Drawn inside the parts:
 
 <details><summary>The parts, top to bottom</summary>
 
-1. **Header** (full width): isvara · Read · Ask · Applications · Practice · Tools · How it's built · Download · About us · Search ⌘K · theme
+1. **Header** (full width): isvara · Read · Ask · Applications · Practice · Tools · How it's built · Downloads · About us · Search ⌘K · theme
 2. **Label** (columns 1 to 12 of 12): Sample estate: 4 clusters, 21 hosts, 746 VMs, one recorded week. Sample data, labelled on every view.
 3. **What the dashboard shows** (columns 1 to 4 of 12): Cluster utilization 42%, all green; The usual view of a private cloud
 4. **Who waited** (columns 5 to 12 of 12, the big idea): One dot per VM, in its cluster; the colour is the band of its worst wait, from the catalog
@@ -213,7 +213,7 @@ Drawn inside the parts:
 
 <details><summary>The parts, top to bottom</summary>
 
-1. **Header** (full width): isvara · Read · Ask · Applications · Practice · Tools · How it's built · Download · About us · Search ⌘K · theme
+1. **Header** (full width): isvara · Read · Ask · Applications · Practice · Tools · How it's built · Downloads · About us · Search ⌘K · theme
 2. **Masthead** (columns 1 to 12 of 12, the big idea): isvara · the field reference for running a large private cloud; Edition of week 48, 2026 · 288 entries · n added · n corrected
 3. **Lead entry** (columns 1 to 7 of 12): A long read, set as a reference book sets it
 4. **Margin** (columns 8 to 9 of 12): Notes beside the text

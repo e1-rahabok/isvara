@@ -62,13 +62,17 @@ The Data
 <!-- Shown: the bottom box on the right of that drawing -->
 The Demo
 
+## apps-label
+<!-- Shown: the name of the area of the two application cards for a screen reader; not seen on the page -->
+The applications
+
 ## main-section-label
 <!-- Shown: the name of the area below the first screen for a screen reader; not seen on the page -->
 The Book, the applications and the rest
 
 ## cio-link
 <!-- Shown: the link under the quote of the week -->
-CIO brief: 
+CIO brief: the eleven corrections on one page
 
 ## quiz-label
 <!-- Shown: the small label of the quiz box -->
@@ -146,21 +150,6 @@ Read
 <!-- Shown: the small word beside a change that corrects an earlier one, on the desktop and on the phone -->
 Correction
 
-## download-label
-<!-- Shown: the small label of the Download box -->
-Download
-
-## download-title
-<!-- Shown: the heading of the Download box -->
-The Book and its files
-
-## download-text
-<!-- Shown: the text of the Download box -->
-The five Word books as PDF files, the calculator workbooks, editable diagrams and sample VCF Operations reports.
-
-## download-link
-<!-- Shown: the link of the Download box -->
-Go to downloads
 
 ## built-label
 <!-- Shown: the small label of the Spec-driven Development box -->
@@ -199,12 +188,12 @@ On a desktop
 Tools, Practice and the health check are built for a desktop screen. Send this page to your desktop.
 
 ## tools-label
-<!-- Shown: the small label of the Tools row, on a desktop -->
+<!-- Shown: the name of the Tools row for a screen reader; not seen on the page -->
 Tools
 
 ## tools-title
 <!-- Shown: the heading of the Tools row, on a desktop -->
-Two tools to start with
+Tools
 
 ## tools-capacity-name
 <!-- Shown: the name on the first card of the Tools row -->
@@ -235,5 +224,9 @@ Follow the flow
 Coming soon
 
 ## tools-more
-<!-- Shown: the link at the end of the Tools row, to the page of all tools -->
+<!-- Shown: the title of the third, half-width card of the Tools row, a link to the page of all tools -->
 More tools
+
+## tools-more-text
+<!-- Shown: the line on that card -->
+There are more tools. See all of them on one page.

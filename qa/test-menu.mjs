@@ -20,9 +20,9 @@ try {
   const wide = await browser.newPage({ viewport: { width: 1440, height: 900 } })
   await wide.goto(base + '/', { waitUntil: 'networkidle' })
   const head = (await visible(wide, 'header nav a')).map(([t]) => t)
-  expect(head.join('|') === "Read|Ask|Applications|Practice|Tools|Download", `001a: the header's entries (${head.join('|')})`)
+  expect(head.join('|') === "Read|Ask|Applications|Practice|Tools|Downloads", `001a: the header's entries (${head.join('|')})`)
   const hrefs = Object.fromEntries(await visible(wide, 'header nav a'))
-  expect(hrefs.Read === '/learn' && hrefs.Ask === '/ask' && hrefs.Applications === '/applications' && hrefs.Practice === '/practice' && hrefs.Tools === '/tools' && hrefs.Download === '/download', '001a: each entry opens its page')
+  expect(hrefs.Read === '/learn' && hrefs.Ask === '/ask' && hrefs.Applications === '/applications' && hrefs.Practice === '/practice' && hrefs.Tools === '/tools' && hrefs.Downloads === '/download', '001a: each entry opens its page')
   expect(await wide.locator('header button:visible').count() >= 2, '001a: the header keeps search and the theme switch')
   // No sideways scroll at 1,300 pixels, where the wide header first shows, and at 1,340.
   for (const w of [1300, 1340]) {
@@ -37,11 +37,13 @@ try {
   await mid.goto(base + '/', { waitUntil: 'networkidle' })
   await mid.getByRole('button', { name: 'MENU' }).click()
   const menu = (await visible(mid, 'header nav[aria-label="Menu"] a')).map(([t]) => t)
-  const want = ['Read', 'Ask', 'Applications', 'Practice', 'Tools', 'Download', "What's New", 'Write to us', 'Manual', 'The whole concept', 'MCP']
+  const want = ['Read', 'Ask', 'Applications', 'Practice', 'Tools', 'Downloads', "What's New", 'Write to us', 'Manual', 'The whole concept', 'MCP']
   expect(want.every((t, i) => menu[i] === t), `001a: at 1,000 pixels the menu holds the entries in order (${menu.join('|')})`)
   // The footer.
   const foot = (await texts(wide, 'footer a')).map(([t, h]) => `${t}|${h}`)
   expect(foot.join(' ') === 'Downloads|/download Manual|/manual Spec-driven Development|/how-its-built Write to us|/team#write-to-us Team|/team', `001a: the footer holds the five links, in order, and no more (${foot.join(' ')})`)
+  const seps = await wide.evaluate(() => [...document.querySelectorAll('footer .sig-foot-links > a')].map((el) => parseFloat(getComputedStyle(el).borderLeftWidth)))
+  expect(seps.length === 5 && seps[0] === 0 && seps.slice(1).every((w) => w >= 1), `001a: a thin line stands between the footer links, none before the first (${seps.join(' ')})`)
   expect((await wide.textContent('footer')).includes('Powered by') === false, '001a: the footer holds no Powered by button')
   // T-SITE-001c: the links that keep MCP and the safety page reachable.
   await wide.goto(base + '/tools', { waitUntil: 'networkidle' })

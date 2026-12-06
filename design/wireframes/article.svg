@@ -7,7 +7,7 @@
 <rect x="20" y="60" width="960" height="600" rx="8" fill="#fafafa" stroke="#333" stroke-width="1.5"/>
 <rect x="20.0" y="60.0" width="960.0" height="42.7" rx="5" fill="#e6e6e6" stroke="#8a8a8a" stroke-width="1.2"/>
 <text x="28.0" y="77.0" font-size="12" font-weight="bold" fill="#222">Header</text>
-<text x="28.0" y="92.0" font-size="10.5" fill="#333">isvara · Read · Ask · Applications · Practice · Tools · Download · Search ⌘K · theme</text>
+<text x="28.0" y="92.0" font-size="10.5" fill="#333">isvara · Read · Ask · Applications · Practice · Tools · Downloads · Search ⌘K · theme</text>
 <rect x="100.0" y="118.7" width="800.0" height="37.3" rx="5" fill="#f3f3f3" stroke="#8a8a8a" stroke-width="1.2"/>
 <text x="108.0" y="135.7" font-size="12" font-weight="bold" fill="#222">Trail and chips</text>
 <text x="108.0" y="150.7" font-size="10.5" fill="#333">The Book / Part 3 Counters / CPU   in these courses: CPU · Performance · VM</text>
@@ -35,6 +35,6 @@
 <rect x="100.0" y="540.0" width="800.0" height="73.3" rx="5" fill="#f3f3f3" stroke="#8a8a8a" stroke-width="1.2"/>
 <text x="108.0" y="557.0" font-size="12" font-weight="bold" fill="#222">Footer of the page</text>
 <text x="108.0" y="572.0" font-size="10.5" fill="#333">With thanks to: the senders of accepted corrections</text>
-<text x="108.0" y="587.0" font-size="10.5" fill="#333">Part 3 Counters, from the Word book · Download</text>
+<text x="108.0" y="587.0" font-size="10.5" fill="#333">Part 3 Counters, from the Word book · Downloads</text>
 <text x="20" y="682" font-size="10.5" fill="#777">Drawn by build/website/scripts/draw-wireframes.mjs; the same parts are listed as text under the image.</text>
 </svg>

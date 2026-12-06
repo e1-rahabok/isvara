@@ -135,7 +135,7 @@ the same path without the prefix.
   route groups by the visitor's reason (`(reading)`, `(asking)`, `(practice)`, `(tools)`, `(about)`),
   which change no address. A new folder at either level needs a requirement that names it first.
 - **`build/website/user-interface/`** holds the design: `frame/` (`Shell.tsx`: header with the
-  nav, visits pill, theme toggle and Download; footer; the ⌘K palette; the
+  nav, visits pill, theme toggle and Downloads; footer; the ⌘K palette; the
   `store.tsx` (`SigProvider`/`useSig`: one state object for
   the design, which persists across routes because the shell does); `model.ts` (routes, the four
   SLIs, Parts, `TOOL_GROUPS`, the map, the sample estate, `hrefFor`); `ui.tsx`; `ThemeProvider.tsx`),
@@ -182,7 +182,7 @@ the same path without the prefix.
   and `PATH.map` is `/guide#map`) + `/guide/<book>` (a Part's overview and chapter list), `/read/...`, `/tools` + `/tools/<slug>`, `/2am`, `/mcp`, `/download` and `/team`.
   The old addresses that redirect are listed in [design/visitor-experience.md](design/visitor-experience.md), section Site map. The desktop header holds seven items (Guide, which opens the guide and
   lights on every chapter and on the map, then Tools, Health check, Score, 2am, MCP, Team; the visits
-  counter sits last, after Download) and switches to the compact one
+  counter sits last, after Downloads) and switches to the compact one
   (search + menu) below 1300px. Unknown URLs reach `build/website/app/not-found.tsx`.
 - **Reader (paginated).** `build/website/app/(reading)/read/[slug]/[page]/page.tsx` (SSG per book×page) renders **one
   chapter page** = the Markdown **slice** between page boundaries (from `book-pages.json`) through

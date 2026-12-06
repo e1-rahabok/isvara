@@ -160,6 +160,10 @@ body:has(.sig){background:#0e1014}
   .sig .sig-foot>:first-child{justify-self:start}
   .sig .sig-foot-copy{justify-self:end;white-space:nowrap}
 }
+/* The footer links are told apart by a thin vertical line between them (the author, 2026-12-06): the line is on the left of every link but the first, so it shows in the light and the dark theme; below 600 pixels the links stand in two columns, with the line between the columns only, so no line starts or ends a row. */
+.sig .sig-foot-links>a{padding:0 16px!important;line-height:1.3}
+.sig .sig-foot-links>a+a{border-left:1px solid rgba(var(--line-rgb),.28)!important}
+@media (max-width:599.98px){.sig .sig-foot-links{display:grid!important;grid-template-columns:repeat(2,auto);justify-content:center}.sig .sig-foot-links>a{padding:0 14px!important}.sig .sig-foot-links>a+a{border-left:0!important}.sig .sig-foot-links>a:nth-child(even){border-left:1px solid rgba(var(--line-rgb),.28)!important}}
 /* The health check's matrix and cluster detail: side by side once the matrix fits without scrolling
    (later with the fifth, Contention, column), stacked before that. */
 .sig .est-split{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;align-items:start}
@@ -255,13 +259,13 @@ body:has(.sig){background:#0e1014}
 .sig .home-concept{box-sizing:border-box;margin-top:16px;max-width:560px;justify-self:end;width:100%;padding:16px 18px;border:1px solid rgba(var(--line-rgb),.12);border-radius:16px;background:var(--panel);min-width:0}
 .sig .home-concept:hover{border-color:var(--accent)}
 .sig .home-concept:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-.sig .hg-8{grid-column:span 8}.sig .hg-7{grid-column:span 7}.sig .hg-5{grid-column:span 5}.sig .hg-6{grid-column:span 6}.sig .hg-4{grid-column:span 4}.sig .hg-dl{grid-column:5 / span 4}
+.sig .hg-12{grid-column:1 / -1}.sig .hg-fill{align-self:stretch}.sig .hg-fill>*{flex:1}.sig .hg-8{grid-column:span 8}.sig .hg-7{grid-column:span 7}.sig .hg-5{grid-column:span 5}.sig .hg-6{grid-column:span 6}.sig .hg-4{grid-column:span 4}
 /* The two columns of the home page's first row: the Book on the left (with "Continue reading" above it on a return), the answer, the quote and the quiz of the week on the right. */
 .sig .hg-stack{display:flex;flex-direction:column;gap:clamp(18px,2.4vw,36px);min-width:0}.sig .hg-stack>.hg-continue:empty{display:none}
 .sig .home-grid>[data-home-first]{grid-column:1 / span 4}
-.sig .home-grid>[data-home-built]{grid-column:9 / span 4}
+.sig .home-grid>[data-home-built]{grid-column:1 / -1}.sig .home-grid>[data-home-first]~[data-home-built]{grid-column:5 / span 8}
 @media (max-width:900px){.sig .home-concept{justify-self:start}}
-@media (max-width:900px){.sig .home-grid>*{grid-column:1 / -1!important;grid-row:auto!important}.sig .home-main,.sig .home-pair,.sig .home-trio,.sig .home-top{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:900px){.sig .home-grid>*{grid-column:1 / -1!important;grid-row:auto!important}.sig .home-grid>.hg-6{grid-column:span 6!important}.sig .home-main,.sig .home-pair,.sig .home-trio,.sig .home-top{grid-template-columns:minmax(0,1fr)}}
 
 /* The phone's home page (R-SITE-008): the Ask box first, then search; this week and the invitation. Below 768 pixels only. */
 .home-phone{display:none}
