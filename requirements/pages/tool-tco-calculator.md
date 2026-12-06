@@ -40,5 +40,5 @@ The words: drafted in full in [design/wording-drafts/tool-tco-calculator.md](../
 
 ## More detail
 
-- [Tool requirements](../tools.md), R-TOOL-010 to R-TOOL-013
+- [Tool requirements](../tools.md), R-TOOL-011 to R-TOOL-014
 - [Wireframe](../../design/visitor-experience.md), section Tools

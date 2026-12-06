@@ -6,7 +6,7 @@ Which tools stay, change or go, and how each is tested. A tool stays only where 
 
 Why: a tool without Agent E2's knowledge behind it holds numbers of its own that drift (DESIGN-2).
 
-Source: SCOPE-9 (dropped: the Operations Score, the SLA builder, the self-assessment; the cost calculator came back on the author's word of 2026-12-06, R-TOOL-010); Claude's call in the [before and after](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/design/isvara-before-and-after.md), which the author reviews before M4 (Q-WS-41) for Cluster KPI and Maturity.
+Source: SCOPE-9 (dropped: the Operations Score, the SLA builder, the self-assessment; the cost calculator came back on the author's word of 2026-12-06, R-TOOL-011); Claude's call in the [before and after](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/design/isvara-before-and-after.md), which the author reviews before M4 (Q-WS-41) for Cluster KPI and Maturity.
 
 - Given the Operations Score, the SLA builder, Cluster KPI, Maturity and the self-assessment
 - When the site is built
@@ -151,7 +151,7 @@ Test scenarios:
 - T-TOOL-009a (anywhere, automated by `npm run test:rvtools` and its tool-export checks, which call the tools' functions): for each kept tool, the Markdown holds the result's numbers, and the print report holds the tool's title, the Book section it cites and, where the tool shows a verdict, the line of R-SITE-018.
 - T-TOOL-009b (anywhere, page test, to write): for each kept tool, the three actions exist on the page; "Copy as Markdown" puts the result's numbers on the clipboard; the print action opens the print report; "Ask about this result" opens Ask. The page test is owed before M6 goes to review; the tool builds do not wait for it.
 
-### R-TOOL-010 The TCO calculator is a flow of six steps that shows how its numbers connect
+### R-TOOL-011 The TCO calculator is a flow of six steps that shows how its numbers connect
 
 Why: the old calculator was one page of inputs and results. The saving was typed in as an input and reported back as a result, so the page proved nothing, and a reader could not tell which number came from which. An administrator who must defend a cost figure to a finance team needs to see each number, the numbers it was made from, and the arithmetic between them.
 
@@ -161,7 +161,7 @@ Milestone: M6.
 
 Design: the author named the tool the TCO calculator on 2026-12-06 ("the TCO calculator card, which is a renamed cost and price"), so its address is `/tools/tco-calculator`, and the old address `/tools/cost-calculator` redirects to it with a 308, so old links keep working. The page says once what TCO stands for: total cost of ownership. It is one column of six steps, read from the top, and a map of the six steps stays at the top of the page.
 
-1. **Your VMs.** How many VMs, how they split across Gold, Silver and Bronze, and the size of the standard VM (vCPU, memory, disk). Optional: start from an RVTools export (R-TOOL-012).
+1. **Your VMs.** How many VMs, how they split across Gold, Silver and Bronze, and the size of the standard VM (vCPU, memory, disk). Optional: start from an RVTools export (R-TOOL-013).
 2. **VMs per host.** The host (cores, speed, memory, sockets, hosts per cluster, spare hosts for HA). The capacity planner's module (R-TOOL-002) gives how many VMs of each class fit on one host and which of its six limits binds.
 3. **Cost of one host.** The host's cost over the years you set: licence, hardware, network, staff, support and install, data centre.
 4. **Cost of one VM.** The cost of one VM a year in each class, and Agent E2's price guideline beside it.
@@ -181,20 +181,20 @@ Design: the author named the tool the TCO calculator on 2026-12-06 ("the TCO cal
 - And every word a visitor reads on the page comes from `build/website/wording/tool-tco-calculator.md`, which the build creates from the draft in [design/wording-drafts](../design/wording-drafts/tool-tco-calculator.md) (R-WORDING-001); the draft's example prices are marked as examples in its entries
 
 Test scenarios:
-- T-TOOL-010a (anywhere, page test, to write): the page at 1,280 pixels has the map with six boxes and five arrows, and six steps in the order above; each step has "Takes from", inputs and "Gives"; the first step's "Takes from" says it takes nothing.
+- T-TOOL-011a (anywhere, page test, to write): the page at 1,280 pixels has the map with six boxes and five arrows, and six steps in the order above; each step has "Takes from", inputs and "Gives"; the first step's "Takes from" says it takes nothing.
   - Why: the flow is the author's ask; a page of loose widgets fails it.
-- T-TOOL-010b (anywhere, page test, to write): changing the number of hosts kept for HA in step 2 changes the hosts to buy in step 5 and the total in step 6, and the changed numbers carry the mark; a "Takes from" link scrolls to and highlights its source number.
+- T-TOOL-011b (anywhere, page test, to write): changing the number of hosts kept for HA in step 2 changes the hosts to buy in step 5 and the total in step 6, and the changed numbers carry the mark; a "Takes from" link scrolls to and highlights its source number.
   - Why: this proves that the steps feed each other on the page, and not by a copy.
-- T-TOOL-010f (anywhere, page test and `node qa/test-dropped-tools.mjs`, changed so that its list of dropped addresses no longer holds this one): `/tools` lists the card and links to `/tools/tco-calculator`; that address answers 200 with the page; `/tools/cost-calculator` answers 308 to it; the sitemap, `llms.txt` and the tools index's structured data hold it.
+- T-TOOL-011f (anywhere, page test and `node qa/test-dropped-tools.mjs`, changed so that its list of dropped addresses no longer holds this one): `/tools` lists the card and links to `/tools/tco-calculator`; that address answers 200 with the page; `/tools/cost-calculator` answers 308 to it; the sitemap, `llms.txt` and the tools index's structured data hold it.
   - Why: the old redirect and the dropped-tools test are the two places that would keep the page out.
-- T-TOOL-010c (anywhere, automated by a unit test of the module, to write): for every number the module returns, its formula text holds each of its inputs' values; a planted change of one input changes the text.
+- T-TOOL-011c (anywhere, automated by a unit test of the module, to write): for every number the module returns, its formula text holds each of its inputs' values; a planted change of one input changes the text.
   - Why: a formula shown with stale values is worse than none.
-- T-TOOL-010d (anywhere, manual by QA): QA, as a VMware administrator, follows one number from the result back to the first step with no help but the page, and writes the chain down; QA recalculates the total by hand from the page's own formulas and gets the page's figure.
+- T-TOOL-011d (anywhere, manual by QA): QA, as a VMware administrator, follows one number from the result back to the first step with no help but the page, and writes the chain down; QA recalculates the total by hand from the page's own formulas and gets the page's figure.
   - Why: "can the administrator see how the numbers connect" is a judgement a script cannot make.
-- T-TOOL-010e (anywhere, unit test, to write): no input of the module is named saving or target, and a fixture whose private cost is above the public cost gives a negative saving and the sentence "the private cloud costs more".
+- T-TOOL-011e (anywhere, unit test, to write): no input of the module is named saving or target, and a fixture whose private cost is above the public cost gives a negative saving and the sentence "the private cloud costs more".
   - Why: the old tool's circular saving must not return.
 
-### R-TOOL-011 Each number comes from Agent E2's rows, from a labelled input or from arithmetic
+### R-TOOL-012 Each number comes from Agent E2's rows, from a labelled input or from arithmetic
 
 Why: a number of the tool's own drifts from the knowledge (DESIGN-2), and a price with no source reads as a fact. The old calculator held three bare public cloud prices with no date, and a hypervisor of 12 threads where Agent E2 says 14.
 
@@ -216,16 +216,16 @@ The example defaults, from the workbook, are: 1,000 VMs, all Silver; a standard 
 - And the public cloud price is a figure for one standard VM for a year, with a line for the provider, the region and the date that the visitor can fill in, empty by default; the example's own provider, region and date are not recorded in the workbook, and the page says so
 
 Test scenarios:
-- T-TOOL-011a (anywhere, automated by a unit test of the module, to write): with a fixture catalog whose hypervisor threads change to 12, the VMs per host change; the module has no ratio, no overhead and no class price of its own; every catalog row it reads exists in the export.
+- T-TOOL-012a (anywhere, automated by a unit test of the module, to write): with a fixture catalog whose hypervisor threads change to 12, the VMs per host change; the module has no ratio, no overhead and no class price of its own; every catalog row it reads exists in the export.
   - Why: the same test as the planner's (T-TOOL-002a), so the two tools cannot disagree again.
-- T-TOOL-011b (anywhere, automated by a unit test, to write): the example defaults file names a source for each value; a planted default with no source fails; the build fails when the page shows a default with no "example" mark.
+- T-TOOL-012b (anywhere, automated by a unit test, to write): the example defaults file names a source for each value; a planted default with no source fails; the build fails when the page shows a default with no "example" mark.
   - Why: a price with no label reads as a fact.
-- T-TOOL-011c (anywhere, unit test, to write): 64 cores in 2 sockets are 64 licensed cores; 8 cores in 1 socket are 16 licensed cores.
+- T-TOOL-012c (anywhere, unit test, to write): 64 cores in 2 sockets are 64 licensed cores; 8 cores in 1 socket are 16 licensed cores.
   - Why: the licence rule of Agent E2's host specification file; it is the one rule that moves the licence cost for a small host.
-- T-TOOL-011d (anywhere, manual by QA): QA finds each Agent E2 row behind a number in the export, and each example default in the workbook; QA records one row for each VMware fact the page states (rule 3 of the method).
+- T-TOOL-012d (anywhere, manual by QA): QA finds each Agent E2 row behind a number in the export, and each example default in the workbook; QA records one row for each VMware fact the page states (rule 3 of the method).
   - Why: this is the check of the fact, row by row.
 
-### R-TOOL-012 A visitor can start from an RVTools export, read in the browser
+### R-TOOL-013 A visitor can start from an RVTools export, read in the browser
 
 Why: an administrator knows the estate better than any default. The health check already reads RVTools exports in the browser (R-TOOL-008), so the same drop saves typing the first two steps and sends nothing anywhere.
 
@@ -243,12 +243,12 @@ Milestone: M6.
 - And the page works as well with no export
 
 Test scenarios:
-- T-TOOL-012a (anywhere, automated by `npm run test:rvtools`, extended, to write): the sample export gives the powered-on VM count, the three averages, the class split and the common host; a template and a powered-off VM are not counted; a VM in a cluster named "silver-02" is counted as Silver.
+- T-TOOL-013a (anywhere, automated by `npm run test:rvtools`, extended, to write): the sample export gives the powered-on VM count, the three averages, the class split and the common host; a template and a powered-off VM are not counted; a VM in a cluster named "silver-02" is counted as Silver.
   - Why: the reader is shared with the health check, so the two cannot count differently.
-- T-TOOL-012b (anywhere, page test, to write): with the network blocked after load, dropping the fixture file fills step 1 and step 2 and no request carries its content; the address holds no VM name.
+- T-TOOL-013b (anywhere, page test, to write): with the network blocked after load, dropping the fixture file fills step 1 and step 2 and no request carries its content; the address holds no VM name.
   - Why: the same promise as R-TOOL-008.
 
-### R-TOOL-013 The result is a range, says what it leaves out, and keeps the tools' exports
+### R-TOOL-014 The result is a range, says what it leaves out, and keeps the tools' exports
 
 Why: one saving percentage reads as a promise. The inputs that move the answer most are the ones the page cannot know, and a reader trusts the rest more when the page says what the comparison leaves out.
 
@@ -268,9 +268,9 @@ Milestone: M6.
 - And, when a class costs more for a VM than the class above it, a line says so and why, for example "Bronze costs more per VM than Silver here: its expected peak use of 65% sets the limit before its overcommit does", with a link to the capacity planner
 
 Test scenarios:
-- T-TOOL-013a (anywhere, automated by a unit test, to write): with the example defaults, the saving over 5 years is positive and the range's low case is below the base case and the high case above it; with the public price set below the private cost, the saving is negative and the page's sentence says the private cloud costs more.
+- T-TOOL-014a (anywhere, automated by a unit test, to write): with the example defaults, the saving over 5 years is positive and the range's low case is below the base case and the high case above it; with the public price set below the private cost, the saving is negative and the page's sentence says the private cloud costs more.
   - Why: the saving is a result and can fail.
-- T-TOOL-013b (anywhere, page test, to write): the list of what the comparison leaves out holds the eight items; "Copy as Markdown" puts the six steps' headline numbers on the clipboard; the print report holds the title, the citations and the line of R-SITE-018.
+- T-TOOL-014b (anywhere, page test, to write): the list of what the comparison leaves out holds the eight items; "Copy as Markdown" puts the six steps' headline numbers on the clipboard; the print report holds the title, the citations and the line of R-SITE-018.
   - Why: R-TOOL-009 for this tool.
-- T-TOOL-013c (anywhere, manual by QA): QA works the example by hand from the page's formulas: 51 VMs for each Silver host, 20 hosts for the load, 3 clusters and 3 spare hosts, 23 hosts, a cost of US$165,000 for each host over 5 years; the total and the saving match the page. The figures are those of the defaults at the pinned commit and are recomputed when the catalog changes.
+- T-TOOL-014c (anywhere, manual by QA): QA works the example by hand from the page's formulas: 51 VMs for each Silver host, 20 hosts for the load, 3 clusters and 3 spare hosts, 23 hosts, a cost of US$165,000 for each host over 5 years; the total and the saving match the page. The figures are those of the defaults at the pinned commit and are recomputed when the catalog changes.
   - Why: a worked example is the quickest proof that the arithmetic is the one described.
