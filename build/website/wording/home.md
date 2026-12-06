@@ -62,13 +62,17 @@ The Data
 <!-- Shown: the bottom box on the right of that drawing -->
 The Demo
 
+## apps-label
+<!-- Shown: the name of the area of the two application cards for a screen reader; not seen on the page -->
+The applications
+
 ## main-section-label
 <!-- Shown: the name of the area below the first screen for a screen reader; not seen on the page -->
 The Book, the applications and the rest
 
 ## cio-link
 <!-- Shown: the link under the quote of the week -->
-CIO brief: 
+CIO brief: the eleven corrections on one page
 
 ## quiz-label
 <!-- Shown: the small label of the quiz box -->

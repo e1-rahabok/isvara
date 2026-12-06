@@ -103,12 +103,36 @@ export function Home({ starts, parts, entries, applications, quote, built }: Hom
       {/* Below 768 pixels the home page is the phone set: the Ask box and search above, then this week and the invitation (R-SITE-008). */}
       <HomePhone entries={entries} />
 
-      <section className="desktop-only" style={section} aria-label={wording('home', 'main-section-label')}>
+      <section className="desktop-only" style={section} aria-label={wording('home', 'apps-label')}>
         <div className="home-grid">
-          <div className="hg-7" data-home-applications>
+          <div className="hg-12" data-home-applications>
             <ApplicationCards {...applications} />
           </div>
-          <div className="hg-5 hg-stack">
+        </div>
+      </section>
+      {/* The Tools row (R-SITE-002): second, under the two applications, full width, two cards and a link to the tools page. Part of the desktop set; the phone shows none. */}
+      <section className="desktop-only" style={{ ...section, paddingBottom: '0' }} aria-label={wording('home', 'tools-label')} data-home-tools>
+        <div style={label}>{wording('home', 'tools-label')}</div>
+        <h2 style={h2}>{wording('home', 'tools-title')}</h2>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2,minmax(0,1fr))', gap: 'clamp(18px,2.4vw,36px)', marginTop: '16px' }}>
+          <div data-home-tool="capacity-planner" style={box}>
+            <h3 style={{ margin: '0', fontSize: '20px', fontWeight: '500', letterSpacing: '-.02em' }}>{wording('home', 'tools-capacity-name')}</h3>
+            <p style={body}>{wording('home', 'tools-capacity-text')}</p>
+            <Link href="/tools/capacity-planner" className="h-text-accent" style={{ display: 'inline-block', marginTop: '14px', fontSize: '15px', fontWeight: '500', color: 'var(--accent)' }}>{wording('home', 'tools-capacity-link')}</Link>
+          </div>
+          <div data-home-tool="tco-calculator" style={box}>
+            <h3 style={{ margin: '0', fontSize: '20px', fontWeight: '500', letterSpacing: '-.02em' }}>{wording('home', 'tools-tco-name')}</h3>
+            <p style={body}>{wording('home', 'tools-tco-text')}</p>
+            {built.tco
+              ? <Link href="/tools/tco-calculator" className="h-text-accent" style={{ display: 'inline-block', marginTop: '14px', fontSize: '15px', fontWeight: '500', color: 'var(--accent)' }}>{wording('home', 'tools-tco-link')}</Link>
+              : <span style={{ display: 'inline-block', marginTop: '14px', fontSize: '15px', color: 'var(--mute)' }}>{wording('home', 'tools-tco-soon')}</span>}
+          </div>
+        </div>
+        <Link href="/tools" className="h-text-accent" style={{ display: 'inline-block', marginTop: '20px', fontSize: '15px', fontWeight: '500', color: 'var(--accent)' }}>{wording('home', 'tools-more')}</Link>
+      </section>
+      <section className="desktop-only" style={{ ...section, paddingBottom: 'clamp(32px,4vw,56px)' }} aria-label={wording('home', 'main-section-label')}>
+        <div className="home-grid">
+          <div className="hg-6 hg-stack hg-fill">
             <div data-home-answer className="stretch-card" style={box}>
               <div data-home-quote>{quote}</div>
               {built.leaders && (
@@ -116,7 +140,7 @@ export function Home({ starts, parts, entries, applications, quote, built }: Hom
               )}
             </div>
           </div>
-          <div className="hg-4 hg-stack">
+          <div className="hg-6 hg-stack hg-fill">
             {built.practiceWeek && (
               <div data-home-quiz style={box}>
                 <div style={label}>{wording('home', 'quiz-label')}</div>
@@ -126,7 +150,7 @@ export function Home({ starts, parts, entries, applications, quote, built }: Hom
               </div>
             )}
           </div>
-          <div className="hg-8 hg-stack">
+          <div className="hg-12 hg-stack">
           {visit?.kind === 'return' && (
             <div data-home-return className="hg-continue">
               <ContinueReading />
@@ -203,26 +227,6 @@ export function Home({ starts, parts, entries, applications, quote, built }: Hom
             <Link href="/how-its-built" className="h-text-accent" style={{ display: 'inline-block', marginTop: '14px', fontSize: '15px', fontWeight: '500', color: 'var(--accent)' }}>{wording('home', 'built-link')}</Link>
           </div>
         </div>
-      </section>
-      {/* The Tools row (R-SITE-002): last, full width, two cards and a link to the tools page. Part of the desktop set; the phone shows none. */}
-      <section className="desktop-only" style={{ ...section, paddingBottom: 'clamp(32px,4vw,56px)' }} aria-label={wording('home', 'tools-label')} data-home-tools>
-        <div style={label}>{wording('home', 'tools-label')}</div>
-        <h2 style={h2}>{wording('home', 'tools-title')}</h2>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2,minmax(0,1fr))', gap: 'clamp(18px,2.4vw,36px)', marginTop: '16px' }}>
-          <div data-home-tool="capacity-planner" style={box}>
-            <h3 style={{ margin: '0', fontSize: '20px', fontWeight: '500', letterSpacing: '-.02em' }}>{wording('home', 'tools-capacity-name')}</h3>
-            <p style={body}>{wording('home', 'tools-capacity-text')}</p>
-            <Link href="/tools/capacity-planner" className="h-text-accent" style={{ display: 'inline-block', marginTop: '14px', fontSize: '15px', fontWeight: '500', color: 'var(--accent)' }}>{wording('home', 'tools-capacity-link')}</Link>
-          </div>
-          <div data-home-tool="tco-calculator" style={box}>
-            <h3 style={{ margin: '0', fontSize: '20px', fontWeight: '500', letterSpacing: '-.02em' }}>{wording('home', 'tools-tco-name')}</h3>
-            <p style={body}>{wording('home', 'tools-tco-text')}</p>
-            {built.tco
-              ? <Link href="/tools/tco-calculator" className="h-text-accent" style={{ display: 'inline-block', marginTop: '14px', fontSize: '15px', fontWeight: '500', color: 'var(--accent)' }}>{wording('home', 'tools-tco-link')}</Link>
-              : <span style={{ display: 'inline-block', marginTop: '14px', fontSize: '15px', color: 'var(--mute)' }}>{wording('home', 'tools-tco-soon')}</span>}
-          </div>
-        </div>
-        <Link href="/tools" className="h-text-accent" style={{ display: 'inline-block', marginTop: '20px', fontSize: '15px', fontWeight: '500', color: 'var(--accent)' }}>{wording('home', 'tools-more')}</Link>
       </section>
     </main>
   );
