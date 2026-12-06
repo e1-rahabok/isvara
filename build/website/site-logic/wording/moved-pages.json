@@ -13,5 +13,11 @@
   ],
   "tools": [
     "user-interface/screens/Tools.tsx"
+  ],
+  "tool-capacity-planner": [
+    "user-interface/tools/CapacityPlanner.tsx"
+  ],
+  "common": [
+    "user-interface/tools/kit.tsx"
   ]
 }
