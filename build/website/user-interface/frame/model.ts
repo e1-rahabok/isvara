@@ -130,27 +130,25 @@ export const readTime = (words: number) => {
 };
 
 // ---- Tools -------------------------------------------------------------------------------------
-type ToolRow = [n: string, kicker: string, name: string, desc: string, cta: string, slug: string];
-export const TOOL_GROUPS: { name: string; short: string; color: string; tools: ToolRow[] }[] = [
-  { name: 'Metrics and dashboards', short: 'Build the super metric, then the dashboards, alerts and reports that show it.', color: 'var(--accent)', tools: [
-    ['01', 'The formula', 'Super Metric Builder', 'Copy the exact VCF Operations super-metric syntax.', 'Compose a super metric', 'super-metric'],
-    ['02', 'The screens', 'Dashboard Blueprint', 'The dashboards, alerts and reports for each persona.', 'Design the dashboards', 'dashboard-blueprint']] },
-  { name: 'Capacity, cost and failover', short: 'Size the classes of service, work out what a VM costs, then check the capacity left after a host fails.', color: 'var(--green)', tools: [
-    ['03', 'Capacity', 'Capacity Planner', 'Size Gold, Silver and Bronze classes on your hosts.', 'Open the Planner', 'capacity-planner'],
-    ['08', 'Cost', 'TCO Calculator', 'What a VM costs in each class of service, and how it compares with the public cloud, step by step.', 'Follow the flow', 'tco-calculator'],
-    ['04', 'Resilience', 'Failover Capacity', 'The capacity left after hosts fail.', 'Model a host loss', 'failover-capacity']] },
-  { name: 'Troubleshooting', short: 'The checks to run when a service is slow.', color: 'var(--orange)', tools: [
-    ['05', 'The method', 'Advanced Troubleshooting', 'The five checks to run for any slowness.', 'Open the map', 'advanced-troubleshooting']] },
+// The names of the tools are here, shared by the tools page, the search palette and the usage counts. The words of the tools page's cards
+// (each tool's line and what it gives, and each group's name and line) are in wording/tools.md, read through site-logic/common/toolWords.ts.
+type ToolRow = [n: string, name: string, slug: string];
+export const TOOL_GROUPS: { color: string; tools: ToolRow[] }[] = [
+  { color: 'var(--accent)', tools: [
+    ['01', 'Super Metric Builder', 'super-metric'],
+    ['02', 'Dashboard Blueprint', 'dashboard-blueprint']] },
+  { color: 'var(--green)', tools: [
+    ['03', 'Capacity Planner', 'capacity-planner'],
+    ['08', 'TCO Calculator', 'tco-calculator'],
+    ['04', 'Failover Capacity', 'failover-capacity']] },
+  { color: 'var(--orange)', tools: [
+    ['05', 'Advanced Troubleshooting', 'advanced-troubleshooting']] },
 ];
-export const TOOL_OUT: Record<string, [string, string]> = {
-  '01': ['Super-metric syntax', 'guide + docs'], '02': ['Dashboard set', 'guide + docs'], '03': ['Capacity plan', 'guide'],
-  '04': ['Failover verdict', 'guide + docs'], '08': ['Cost per VM and saving', 'guide'], '05': ['Troubleshooting map', 'guide'],
-};
 /** Every tool's route: the calculators are Signal layouts over the maths in site-logic/calculators/*
  *  (user-interface/tools), and the troubleshooting canvas (05) is drawn in the older tool primitives,
  *  re-skinned in place (see screens/ToolFrame). */
 export const toolTarget = (slug: string): Target => `/tools/${slug}`;
-export const TOOL_SLUGS = TOOL_GROUPS.flatMap((g) => g.tools.map((t) => t[5]));
+export const TOOL_SLUGS = TOOL_GROUPS.flatMap((g) => g.tools.map((t) => t[2]));
 
 // ---- The guide map -----------------------------------------------------------------------------
 export type MapNode = { l: string; x: number; y: number; part?: string; d: string; to: Target };

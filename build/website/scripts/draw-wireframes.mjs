@@ -178,6 +178,32 @@ const PAGES = [
     ],
   },
   {
+    id: 'how-its-built', title: 'Spec-driven Development contents', address: '/how-its-built', screen: DESKTOP, h: 1080,
+    parts: [
+      HEADER,
+      { c: 1, w: 12, y: 96, h: 120, t: 'Title and introduction', l: ['Spec-driven Development', 'A tutorial on spec-driven development with an AI agent · Start here'] },
+      { c: 1, w: 12, y: 232, h: 150, kind: 'input', t: 'The method: first the specification, then the loop for each piece of work', l: ['Step cards; each links to its chapter', 'Also: links and Templates'] },
+      { c: 1, w: 12, y: 404, h: 44, t: 'How Isvara works: heading and one sentence', l: ['Replaces Powered by. Open a box to read more'] },
+      { c: 1, w: 3, y: 460, h: 440, t: 'Band Written (3 boxes)', l: ['The Book', "Agent E2's knowledge", 'The specification'] },
+      { c: 4, w: 4, y: 460, h: 440, t: 'Band Built and checked (4 boxes)', l: ['The pinned copies', "The site's code", 'Checks on every change', 'Hosting'] },
+      { c: 8, w: 5, y: 460, h: 440, t: 'Band Served and used (6 boxes)', l: ['Reading and search · Tools in your browser', 'Stores · MCP server', 'Ask: the guard · Agent E2 answers', 'Arrows join the boxes that pass something on'] },
+      { c: 1, w: 12, y: 912, h: 60, kind: 'input', t: 'The same, as text (closed)', l: ['Every box and every arrow as plain text'] },
+      { c: 1, w: 12, y: 984, h: 70, t: 'Built with', l: ['Next.js · React · Vercel · Upstash Redis · GitHub · SheetJS · Model Context Protocol SDK: owner, use, licence'] },
+    ],
+  },
+  {
+    id: 'phone-how-its-built', title: 'Spec-driven Development contents on a phone', address: '/how-its-built', screen: PHONE, h: 844,
+    parts: [
+      PHONE_HEADER,
+      { c: 1, w: 4, y: 76, h: 90, t: 'Title and introduction', l: ['Spec-driven Development'] },
+      { c: 1, w: 4, y: 180, h: 110, kind: 'input', t: 'The method, step cards in one column', l: ['Each links to its chapter'] },
+      { c: 1, w: 4, y: 304, h: 60, t: 'How Isvara works', l: ['Open a box to read more'] },
+      { c: 1, w: 4, y: 376, h: 130, kind: 'input', t: 'Band Written: 3 boxes, full width', l: ['Arrow down'] },
+      { c: 1, w: 4, y: 520, h: 160, kind: 'input', t: 'Band Built and checked: 4 boxes', l: ['Arrow down'] },
+      { c: 1, w: 4, y: 694, h: 130, kind: 'input', t: 'Band Served and used: 6 boxes', l: ['The same, as text · Built with'] },
+    ],
+  },
+  {
     id: 'phone-home', title: 'Home on a phone', address: '/', screen: PHONE, h: 844,
     parts: [
       PHONE_HEADER,

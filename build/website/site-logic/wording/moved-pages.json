@@ -11,6 +11,9 @@
     "user-interface/frame/Shell.tsx",
     "user-interface/frame/menus.ts"
   ],
+  "tools": [
+    "user-interface/screens/Tools.tsx"
+  ],
   "tool-capacity-planner": [
     "user-interface/tools/CapacityPlanner.tsx"
   ],
