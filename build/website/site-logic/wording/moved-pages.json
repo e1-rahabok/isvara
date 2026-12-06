@@ -16,5 +16,11 @@
   ],
   "learn": [
     "user-interface/learn/Learn.tsx"
+  ],
+  "tool-capacity-planner": [
+    "user-interface/tools/CapacityPlanner.tsx"
+  ],
+  "common": [
+    "user-interface/tools/kit.tsx"
   ]
 }

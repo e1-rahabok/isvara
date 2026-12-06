@@ -26,7 +26,7 @@ The page shows an invitation to the desktop instead, with Copy link and Share.
 
 Ratios, buffers and limits from Agent E2's capacity rows; formulas follow its capacity files.
 
-The words: still in the code of the page. They move to `build/website/wording/tool-capacity-planner.md` in their own pull request (R-WORDING-006).
+The words: [`build/website/wording/tool-capacity-planner.md`](../../build/website/wording/tool-capacity-planner.md). The buttons and links that every tool shares are in [`common.md`](../../build/website/wording/common.md). Gold, Silver, Bronze and the names of the six models come from the calculator's maths, which also writes the Markdown report and the question that Ask receives; they stay there.
 
 ## More detail
 
