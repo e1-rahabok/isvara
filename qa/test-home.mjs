@@ -64,7 +64,9 @@ try {
   const pl = pf.locator('a[data-home-picture]')
   expect(await pl.getAttribute('href') === '/concept' && (await pl.getAttribute('aria-label') || '').length > 10, '002f: the big picture is one link to /concept with an accessible name')
   const names = (await pl.locator('svg text').allTextContents()).join('|')
-  expect(names === 'The Book|The Workshop|The AI Brain|The Site|The Data|The Demo', `002f: the big picture holds the six names and no other text (${names})`)
+  expect(names === 'The Book|The AI Brain|The Site|The Data|The Demo|The Workshop', `002f: the big picture holds the six names and no other text (${names})`)
+  const arrows = (await pl.locator('[data-arrow]').evaluateAll((e) => e.map((a) => a.getAttribute('data-arrow')))).sort().join(' ')
+  expect(arrows === ['book>brain', 'book>site', 'book>workshop', 'brain>data', 'brain>demo', 'brain>site', 'data>demo', 'demo>workshop', 'site>workshop'].join(' '), `002f: the big picture's arrows are the concept drawing's, with the Workshop last and the Site fed by the Book (${arrows})`)
   await pf.locator('[data-home-search]').first().focus()
   let focused = false
   for (let i = 0; i < 40 && !focused; i++) { await pf.keyboard.press('Shift+Tab'); focused = await pf.evaluate(() => document.activeElement?.getAttribute('data-home-picture') !== null && document.activeElement?.tagName === 'A') }
