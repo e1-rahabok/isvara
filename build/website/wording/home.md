@@ -256,11 +256,11 @@ TCO calculator
 
 ## tools-tco-text
 <!-- Shown: the line on the second card of the Tools row -->
-The total cost of ownership of your private cloud, one step at a time.
+What a VM costs in each class of service, and how it compares with the public cloud, step by step.
 
 ## tools-tco-link
 <!-- Shown: the link on the second card of the Tools row, once its page is built -->
-Open the calculator
+Follow the flow
 
 ## tools-tco-soon
 <!-- Shown: the note on the second card of the Tools row until its page is built -->

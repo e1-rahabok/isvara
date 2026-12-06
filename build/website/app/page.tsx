@@ -133,7 +133,7 @@ export default function Page() {
         parts={parts}
         entries={whatsNewEntries()}
         applications={applications}
-        built={{ practiceWeek: pageBuilt('/practice/week'), leaders: pageBuilt('/leaders'), tco: pageBuilt('/tools/cost-calculator') }}
+        built={{ practiceWeek: pageBuilt('/practice/week'), leaders: pageBuilt('/leaders'), tco: pageBuilt('/tools/tco-calculator') }}
         quote={<QuoteOfTheWeek items={QUOTES.map(({ subject, quote, strike, source }) => ({ subject, quote, strike, source }))} initial={{ index: now.index, id: now.id }} />}
       />
       </WordingProvider>

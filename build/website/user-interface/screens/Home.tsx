@@ -216,11 +216,11 @@ export function Home({ starts, parts, entries, applications, quote, built }: Hom
             <p style={body}>{wording('home', 'tools-capacity-text')}</p>
             <Link href="/tools/capacity-planner" className="h-text-accent" style={{ display: 'inline-block', marginTop: '14px', fontSize: '15px', fontWeight: '500', color: 'var(--accent)' }}>{wording('home', 'tools-capacity-link')}</Link>
           </div>
-          <div data-home-tool="cost-calculator" style={box}>
+          <div data-home-tool="tco-calculator" style={box}>
             <h3 style={{ margin: '0', fontSize: '20px', fontWeight: '500', letterSpacing: '-.02em' }}>{wording('home', 'tools-tco-name')}</h3>
             <p style={body}>{wording('home', 'tools-tco-text')}</p>
             {built.tco
-              ? <Link href="/tools/cost-calculator" className="h-text-accent" style={{ display: 'inline-block', marginTop: '14px', fontSize: '15px', fontWeight: '500', color: 'var(--accent)' }}>{wording('home', 'tools-tco-link')}</Link>
+              ? <Link href="/tools/tco-calculator" className="h-text-accent" style={{ display: 'inline-block', marginTop: '14px', fontSize: '15px', fontWeight: '500', color: 'var(--accent)' }}>{wording('home', 'tools-tco-link')}</Link>
               : <span style={{ display: 'inline-block', marginTop: '14px', fontSize: '15px', color: 'var(--mute)' }}>{wording('home', 'tools-tco-soon')}</span>}
           </div>
         </div>

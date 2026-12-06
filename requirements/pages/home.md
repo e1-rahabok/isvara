@@ -18,7 +18,7 @@ Sends a visitor to the one thing they came for: search the Book, ask a question,
 6. Quiz of the week.
 4. The Book: in its order, the SP5 framework, and the three starts (object, technology, operation).
 9. Download and Spec-driven Development.
-11. Tools: a row across the full width, last on the page, under the Download and Spec-driven Development boxes. It holds two cards, the Capacity planner and the TCO calculator, each with its name and one short line, and a link "More tools" to the tools page (`/tools`). The Capacity planner card opens `/tools/capacity-planner`. The TCO calculator card opens `/tools/cost-calculator` once that page is in the build, and shows without a link until then. The phone does not show the row.
+11. Tools: a row across the full width, last on the page, under the Download and Spec-driven Development boxes. It holds two cards, the Capacity planner and the TCO calculator, each with its name and one short line, and a link "More tools" to the tools page (`/tools`). The Capacity planner card opens `/tools/capacity-planner`. The TCO calculator card opens `/tools/tco-calculator` once that page is in the build, and shows without a link until then. The phone does not show the row.
 10. Footer with five links: Downloads, Manual, Spec-driven Development, Write to us, Team.
 
 ## Main text

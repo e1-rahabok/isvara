@@ -99,7 +99,7 @@ try {
     if (row && dl && main) expect(row.y >= dl.y + dl.height - 1 && row.width >= 1200, `002g: the Tools row is last and full width (${Math.round(row.width)} px)`)
     expect(await page.locator('[data-home-tool="capacity-planner"] a[href="/tools/capacity-planner"]').count() === 1, '002g: the Capacity planner card opens /tools/capacity-planner')
     expect(await page.locator('[data-home-tools] a[href="/tools"]').count() === 1, '002g: "More tools" opens /tools')
-    expect(await page.locator('[data-home-tool="cost-calculator"] a[href="/tools/cost-calculator"]').count() === (built('tools/cost-calculator') ? 1 : 0), '002g: the TCO card links exactly when /tools/cost-calculator is built')
+    expect(await page.locator('[data-home-tool="tco-calculator"] a[href="/tools/tco-calculator"]').count() === (built('tools/tco-calculator') ? 1 : 0), '002g: the TCO card links exactly when /tools/tco-calculator is built')
   }
   // T-SITE-002c: the whole box of the quote is one link; the CIO brief link above it keeps its own address (own browser context, so the visit record of the tests below stays as it is)
   const cq = await browser.newContext({ viewport: { width: 1440, height: 900 } })
