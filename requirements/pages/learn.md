@@ -25,7 +25,7 @@ Shows the Book as one set of pages with several ways in, so a reader starts from
 
 Chapter list from the Book files; the starts and courses from the course map in the repository.
 
-The words: still in the code of the page. They move to `build/website/wording/learn.md` in their own pull request (R-WORDING-006).
+The words: [`build/website/wording/learn.md`](../../build/website/wording/learn.md). The names of the chapters, the sections and the starts come from the Book files and the course map, not from the wording file.
 
 ## More detail
 
