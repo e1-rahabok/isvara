@@ -22,7 +22,7 @@ export const applies = (gate, deployment) => !gate || Boolean(deployment?.[gate]
 export const PRODUCTS = {
   next: { name: 'Next.js', href: 'https://nextjs.org', licence: 'MIT', notice: '`next`' },
   react: { name: 'React', href: 'https://react.dev', licence: 'MIT', notice: '`react`, `react-dom`' },
-  vercel: { name: 'Vercel', href: 'https://vercel.com', licence: 'service', notice: '`@vercel/blob`' },
+  vercel: { name: 'Vercel', href: 'https://vercel.com', licence: 'service', notice: '`@vercel/analytics`' },
   upstash: { name: 'Upstash Redis', href: 'https://upstash.com', licence: 'service', gate: 'store' },
   github: { name: 'GitHub', href: 'https://github.com', licence: 'service' },
   sheetjs: { name: 'SheetJS', href: 'https://sheetjs.com', licence: 'Apache-2.0', notice: '`xlsx` 0.20.3' },

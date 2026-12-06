@@ -113,7 +113,7 @@ try {
     const names = ['Next.js', 'React', 'Vercel', 'Upstash Redis', 'GitHub', 'SheetJS', 'Model Context Protocol SDK', ...(main.answer ? ['Gemma 4 31B'] : [])]
     for (const n of names) expect(built.some((b) => b.text.startsWith(n)), `030f at ${width}: Built with names ${n}`)
     expect(main.answer === built.some((b) => b.id === 'gemma'), `030f at ${width}: Gemma is listed only with an answer service`)
-    for (const b of built) { expect(/^https:\/\//.test(b.a ?? '') && !b.a.includes('isvara.io') && b.rel === 'noopener noreferrer', `030f at ${width}: ${b.id} links outside with rel noopener noreferrer`) }
+    for (const b of built) { expect(/^https:\/\//.test(b.a ?? '') && new URL(b.a).hostname !== 'isvara.io' && b.rel === 'noopener noreferrer', `030f at ${width}: ${b.id} links outside with rel noopener noreferrer`) }
     const lic = (pkg) => (notices.split('\n').find((l) => l.startsWith('|') && l.includes(pkg)) ?? '').split('|')[3]?.trim()
     for (const [id, pkg] of [['next', '`next`'], ['react', '`react`'], ['sheetjs', '`xlsx`'], ['mcp', '`@modelcontextprotocol/sdk`']]) {
       expect(built.find((b) => b.id === id)?.lic === lic(pkg), `030f at ${width}: the licence of ${id} equals the notices (${built.find((b) => b.id === id)?.lic} against ${lic(pkg)})`)
