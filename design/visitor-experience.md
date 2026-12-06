@@ -190,7 +190,7 @@ The home page is one address for everyone. A first visit and a return differ onl
 <details><summary>The parts, top to bottom</summary>
 
 1. **Header** (full width): isvara · Read · Ask · Applications · Practice · Tools · How it's built · Download · About us · Search ⌘K · theme
-2. **Title, one sentence on the Book's approach and Search and Ask (most teams learn of a problem from a user complaint or an alert; the Book moves operations to a service level agreement measured on each virtual machine)** (columns 1 to 7 of 12, to use): Search box: the Book, figures, metrics, misreadings  ·  Ask box: "Ask Agent E2 about your environment"  [Ask]
+2. **Title, main text and Search and Ask (the text is in requirements/pages/home.md)** (columns 1 to 7 of 12, to use): Search box: the Book, figures, metrics, misreadings  ·  Ask box: "Ask Agent E2 about your environment"  [Ask]
 3. **The Big Picture (second column of the first part)** (columns 8 to 12 of 12): Parts of the product; Agent E2 holds the knowledge from the Book; isvara.io · PCM · VCF vCommunity Adapter read it. The whole concept →
 4. **Two applications** (columns 1 to 7 of 12): PCM (Private Cloud Manager): the KPIs of a lab, explained by Agent E2; Your own vCenter: a rebuilt vCenter, sample data; Each: Runs in your private cloud · Try the hosted copy · How to get it; Your own vCenter shows once its hosted copy is live
 5. **Quote of the week** (columns 8 to 12 of 12, to use): One of the author's lines, the mistake it corrects shown in red above it; Click: the detail; CIO brief: the eleven corrections on one page →
@@ -209,7 +209,7 @@ The home page is one address for everyone. A first visit and a return differ onl
 <details><summary>The parts, top to bottom</summary>
 
 1. **Header** (full width): isvara · Read · Ask · Applications · Practice · Tools · How it's built · Download · About us · Search ⌘K · theme
-2. **Title, one sentence on the Book's approach and Search and Ask** (columns 1 to 7 of 12, to use): Search box  ·  Ask box, with "Continue your last thread" when one is kept
+2. **Title, main text and Search and Ask** (columns 1 to 7 of 12, to use): Search box  ·  Ask box, with "Continue your last thread" when one is kept
 3. **The Big Picture (second column of the first part)** (columns 8 to 12 of 12): Agent E2 holds the knowledge; the other parts read it. The whole concept →
 4. **Two applications** (columns 1 to 7 of 12): PCM · Your own vCenter (once its hosted copy is live) · Runs in your private cloud
 5. **Quote of the week** (columns 8 to 12 of 12, to use): One of the author's lines, the mistake it corrects shown in red above it; Click: the detail; CIO brief: the eleven corrections on one page →

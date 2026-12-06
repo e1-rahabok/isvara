@@ -65,12 +65,12 @@ export function Home({ starts, parts, entries, applications, quote, built }: Hom
       <section style={{ ...section, paddingTop: 'clamp(32px,5vw,72px)' }}>
         <div className="home-top">
         <div className="home-top-main">
-        <h1 className="home-intro" style={{ margin: '0', fontSize: 'clamp(34px,4.6vw,60px)', fontWeight: '500', letterSpacing: '-.04em', lineHeight: '1.04', textWrap: 'balance', maxWidth: '18ch' }}>Isvara, a field guide to running a private cloud</h1>
+        <h1 className="home-intro" style={{ margin: '0', fontSize: 'clamp(34px,4.6vw,60px)', fontWeight: '500', letterSpacing: '-.04em', lineHeight: '1.04', textWrap: 'balance', maxWidth: '18ch' }}>Private Cloud Management</h1>
         <p className="home-intro" style={{ margin: '16px 0 0', maxWidth: '62ch', fontSize: 'clamp(16px,1.4vw,18px)', lineHeight: '1.6', color: 'var(--mute)' }}>
-          A Book on VMware Cloud Foundation and vSphere operations, written for administrators, with Agent E2 to answer questions from it.
+          Best practices for running a VMware-based private cloud for enterprises.
         </p>
         <p data-home-answer-line className="home-intro" style={{ margin: '12px 0 0', maxWidth: '62ch', fontSize: 'clamp(16px,1.4vw,18px)', lineHeight: '1.6', color: 'var(--ink)' }}>
-          Most teams learn of a problem from a user complaint or an alert. The Book moves operations to a service level agreement measured on each virtual machine, so the team sees the problem first.
+          This site offers tools, applications and an AI agent to help VMware professionals and IT leaders move from complaint-based, alert-driven IT operations to proactive operations, a necessary step toward automated, self-driving operations. It gives practical steps, built on four types of service level agreement (SLA).
         </p>
         <div className="home-hero" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(min(100%,360px),1fr))', gap: '14px', marginTop: '28px' }}>
           <button type="button" onClick={openPalette} data-home-search className="h-line28" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '12px', padding: '16px 18px', border: '1px solid rgba(var(--line-rgb),.16)', borderRadius: '12px', background: 'var(--panel)', fontSize: '16px', color: 'var(--mute)', textAlign: 'left' }}>
