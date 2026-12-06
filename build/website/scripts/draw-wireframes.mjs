@@ -134,10 +134,9 @@ const PAGES = [
     parts: [
       HEADER,
       { c: 1, w: 12, y: 96, h: 60, t: 'Title', l: ['Practice · quizzes and a game on private cloud operations'] },
-      { c: 1, w: 6, y: 180, h: 200, kind: 'input', t: 'Quiz', l: ['A path or a crossing; 10 questions', 'Start a round'] },
-      { c: 7, w: 6, y: 180, h: 200, kind: 'input', t: 'Mastery map', l: ['Paths × lenses, filled as you prove each part', 'Open'] },
-      { c: 1, w: 6, y: 404, h: 200, kind: 'input', t: 'Quiz of the week', l: ['Five questions for the week', 'Play'] },
-      { c: 7, w: 6, y: 404, h: 200, kind: 'input', t: '2am game', l: ['Three incidents', 'Play'] },
+      { c: 1, w: 4, y: 180, h: 200, kind: 'input', t: 'Mastery map', l: ['Paths × lenses; pick a cell to play up to 10 questions', 'Open'] },
+      { c: 5, w: 4, y: 180, h: 200, kind: 'input', t: 'Quiz of the week', l: ['Five questions for the week', 'Play'] },
+      { c: 9, w: 4, y: 180, h: 200, kind: 'input', t: '2am game', l: ['Three incidents', 'Play'] },
     ],
   },
   {
