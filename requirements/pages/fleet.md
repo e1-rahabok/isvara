@@ -20,6 +20,8 @@ Shows every vCenter of an RVTools export in one console. Hidden for now.
 
 Reads a file in the browser. A hosted copy comes as Your own vCenter.
 
+The page has no wording of its own: it is an admin page, which the wording folder leaves out (R-WORDING-001).
+
 ## More detail
 
 - [Tool requirements](../tools.md)

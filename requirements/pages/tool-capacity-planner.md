@@ -26,6 +26,8 @@ The page shows an invitation to the desktop instead, with Copy link and Share.
 
 Ratios, buffers and limits from Agent E2's capacity rows; formulas follow its capacity files.
 
+The words: still in the code of the page. They move to `build/website/wording/tool-capacity-planner.md` in their own pull request (R-WORDING-006).
+
 ## More detail
 
 - [Tool requirements](../tools.md)

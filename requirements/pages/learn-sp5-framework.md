@@ -23,6 +23,8 @@ Reads the SP5 framework as a course, in the order its steps teach.
 
 The Book's text, unchanged; the order from the course map.
 
+The words: still in the code of the page. They move to `build/website/wording/learn-sp5-framework.md` in their own pull request (R-WORDING-006).
+
 ## More detail
 
 - [Content requirements](../content.md)

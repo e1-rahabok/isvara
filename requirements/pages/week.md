@@ -23,6 +23,8 @@ Opens one week's quote and the Book text it rests on. The address of a week neve
 
 The author's lines, from the weekly schedule; it changes every Monday at 00:00 Singapore time.
 
+The words: still in the code of the page. They move to `build/website/wording/week.md` in their own pull request (R-WORDING-006).
+
 ## More detail
 
 - [Quote schedule](../quote-of-the-week.md)

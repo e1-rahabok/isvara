@@ -31,6 +31,8 @@ Sends a visitor to the one thing they came for: search the Book, ask a question,
 
 The Book and its starts from the Book files; the quote and quiz from the weekly schedule; search and numbers from Agent E2's export; the rest is fixed text.
 
+The words: [`build/website/wording/home.md`](../../build/website/wording/home.md), for the desktop and the phone.
+
 ## Notes
 
 On a phone the page shows a shorter set with an invitation to the desktop.

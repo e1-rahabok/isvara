@@ -21,6 +21,8 @@ Shows one of the author's technical notes, linked from the section of the Book i
 
 The notes folder of Agent E2, unchanged. A note is never edited.
 
+The words: still in the code of the page. They move to `build/website/wording/read-notes.md` in their own pull request (R-WORDING-006).
+
 ## More detail
 
 - [Content requirements](../content.md)

@@ -21,6 +21,8 @@ Explains how to take the product and how to copy each repository privately.
 
 Fixed text and links to the repositories.
 
+The words: still in the code of the page. They move to `build/website/wording/manual.md` in their own pull request (R-WORDING-006).
+
 ## More detail
 
 - [Site requirements](../site.md)

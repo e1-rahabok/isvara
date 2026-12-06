@@ -184,11 +184,25 @@ jobs:
           ln -sfn "$GITHUB_WORKSPACE" "$RUNNER_TEMP/isvara"
           python3 "$clone/tools/test_debt.py" --repos isvara | tee "$RUNNER_TEMP/test-debt.txt"
           if grep -q "not run: the requirements of isvara" "$RUNNER_TEMP/test-debt.txt"; then echo "the requirements of isvara were not read"; exit 1; fi
+      - name: The wording folder and the code keep step, and a typed sentence in a moved page fails the lint (R-WORDING-001 to 004)
+        run: |
+          # The flagged phrases are the workspace's: the clone of the step above (R-WS-024).
+          WORKSPACE_DIR="$RUNNER_TEMP/workspace" npm run check:wording
+          npm run check:wording -- --selftest
+          npm run check:wording-tests
+          npm run check:wording-tests -- --selftest
+          npm run test:wording-lint
+          node ../../qa/text-before-after.mjs --selftest
       - name: Production build
         env:
           NEXT_PUBLIC_WRITE_TO_EMAIL: fixture@example.test
           NEXT_PUBLIC_BOTID_OFF: '1'
         run: npm run build
+      - name: The home page shows a changed entry of its wording file at 1,280 and 375 pixels (T-WORDING-004b)
+        env:
+          NEXT_PUBLIC_WRITE_TO_EMAIL: fixture@example.test
+          NEXT_PUBLIC_BOTID_OFF: '1'
+        run: npm run test:wording-page
       - name: Every built tutorial page shows its pinned chapter (R-CONTENT-022)
         run: npm run check:tutorial -- --built
       - name: The built pages and code keep the old names of the assistant out, and write no question to the Blob store (T-ASK-001b, R-ASK-009)

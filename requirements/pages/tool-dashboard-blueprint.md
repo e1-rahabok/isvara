@@ -20,6 +20,8 @@ Lists the dashboards, widgets, alerts and reports the Book recommends for one au
 
 Agent E2's dashboard files, unchanged. The tool holds no dashboard text of its own.
 
+The words: still in the code of the page. They move to `build/website/wording/tool-dashboard-blueprint.md` in their own pull request (R-WORDING-006).
+
 ## More detail
 
 - [Tool requirements](../tools.md)

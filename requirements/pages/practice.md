@@ -20,6 +20,8 @@ One page that leads to every way of practising.
 
 Questions come from Agent E2's reviewed question set.
 
+The words: still in the code of the page. They move to `build/website/wording/practice.md` in their own pull request (R-WORDING-006).
+
 ## Notes
 
 On a phone it says Practice is best on a desktop and offers links to read, ask, today's question and What's New.
