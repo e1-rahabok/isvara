@@ -82,6 +82,26 @@ A screen of Private Cloud Manager: the performance of a virtual machine, with Ag
 <!-- Shown: the description of the picture on the Your own vCenter card, for a screen reader -->
 The Fleet screen of Your own vCenter: three vCenters, their clusters, hosts and capacity.
 
+## app-pcm-name
+<!-- Shown: the name on the Private Cloud Manager card of the Two applications part -->
+Private Cloud Manager
+
+## app-pcm-text
+<!-- Shown: the sentence on the Private Cloud Manager card -->
+A rebuilt VCF Operations screen for performance and capacity, with Agent E2 explaining each score.
+
+## app-pcm-closed
+<!-- Shown: the line at the foot of the Private Cloud Manager card while its hosted copy is not open -->
+The hosted copy is not open yet.
+
+## app-vcenter-name
+<!-- Shown: the name on the Your own vCenter card of the Two applications part -->
+Your own vCenter
+
+## app-vcenter-text
+<!-- Shown: the sentence on the Your own vCenter card -->
+A rebuilt vCenter screen with an overview of all your vCenters above it, which you fork and change with an AI assistant.
+
 ## tools-capacity-alt
 <!-- Shown: the description of the picture on the Capacity planner card, for a screen reader -->
 The Capacity planner: how many VMs fit on a host.
