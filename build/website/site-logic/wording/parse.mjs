@@ -8,7 +8,7 @@ const NAME = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 
 /**
  * @param {string} text
- * @returns {{ title: string, entries: { name: string, shown: string, value: string, line: number }[], problems: { line: number, entry: string, message: string }[] }}
+ * @returns {{ title: string, entries: { name: string, shown: string, value: string, line: number, long: boolean }[], problems: { line: number, entry: string, message: string }[] }}
  */
 export function parseWording(text) {
   const lines = text.replace(/\r\n?/g, '\n').split('\n');
@@ -34,9 +34,13 @@ export function parseWording(text) {
       rest = rest.slice(close + 3);
     }
     const value = body.replace(/[ \t]+\n/g, '\n').replace(/\n{3,}/g, '\n\n').trim();
-    entries.push({ name: current.name, shown, value, line: current.line });
+    // A long-prose entry (R-WORDING-002) says so in its Shown comment and may use Markdown.
+    const long = /^Long text\./.test(shown);
+    entries.push({ name: current.name, shown, value, line: current.line, long });
     if (!shown) problems.push({ line: current.line, entry: current.name, message: 'has no "<!-- Shown: ... -->" comment that says where the text appears' });
-    if (/<[a-zA-Z/!][^>]*>/.test(value)) problems.push({ line: current.line, entry: current.name, message: 'holds a tag; a value is plain text' });
+    // In a long-prose entry an angle bracket inside a fenced block or a code mark is allowed (a command may hold <version>); outside code a tag fails.
+    const prose = long ? value.replace(/^```[\s\S]*?^```/gm, '').replace(/`[^`\n]*`/g, '') : value;
+    if (/<[a-zA-Z/!][^>]*>/.test(prose)) problems.push({ line: current.line, entry: current.name, message: long ? 'holds a tag outside a code mark; a long-prose value may use Markdown, never HTML' : 'holds a tag; a value is plain text' });
     current = null;
   };
   lines.forEach((raw, i) => {
