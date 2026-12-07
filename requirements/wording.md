@@ -159,3 +159,20 @@ Test scenarios:
   - Why: this walks the author's own path from edit to preview.
 - T-WORDING-006c (anywhere, automated by `npm run check:wording`, to write): the check prints the pages not yet moved, and exits 0 while a page is on that list and the move is in progress; at the end of the move the list is empty and the check fails if a page returns to it.
   - Why: the progress is visible, and the end state is held.
+
+### R-WORDING-007 The page-brevity check holds the site to R-WS-049
+
+Source: the author, 2026-12-07 ([round 10](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/author-input/interview-round-10.md), section Plain text on every page); R-WS-049 in the workspace's [workspace.md](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/requirements/workspace.md).
+
+Milestone: M4.
+
+- Given the built site
+- When `npm run check:page-brevity` runs on every pull request, after the page-writing check
+- Then it reads each route of the site map and each route a page links to, except `/read`, `/knowledge` and `/admin`, and skips text marked as the Book's, the author's, a quote or a knowledge file, code and drawings
+- And it fails with the route, the line and the rule for a title that gives a kind and a count, a line that only names its kind or equals the title above it, a sentence about the page's own layout, a sentence of more than 25 words, and a sentence of 8 words or more that stands on 3 routes or more
+- And [qa/page-brevity-exceptions.json](../qa/page-brevity-exceptions.json) holds the count of each rule for each route that fails today; a count above the file fails, and a count below the file fails too, so that the pull request that fixes a page lowers the file, and the file ends empty
+- And the filler words are the list `page_phrases` of the workspace's `flagged-phrases.yaml`, read by `check:page-taglines`
+
+Test scenarios:
+- T-WORDING-007a (anywhere, automated by the fixtures of `qa/check-page-brevity.mjs`): each planted page of T-WS-049a fails with its rule, and the plain page, a Book block, code and a sentence of exactly 25 words pass.
+  - Why: each kind of line the author marked must fail, and the plain case must pass.
