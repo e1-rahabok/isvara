@@ -83,7 +83,7 @@ const PAGES = [
     id: 'topic', title: 'A course: CPU', address: '/learn/cpu', screen: DESKTOP, h: 760,
     parts: [
       HEADER,
-      { c: 1, w: 9, y: 96, h: 60, t: 'Trail and title', l: ['The Book / Technology / CPU: a course in six lessons'] },
+      { c: 1, w: 9, y: 96, h: 60, t: 'Trail and title', l: ['The Book / Technology / CPU'] },
       { c: 10, w: 3, y: 96, h: 60, kind: 'input', t: 'Ask about CPU', l: ['Opens Ask about the topic'] },
       { c: 1, w: 12, y: 172, h: 56, kind: 'input', t: 'Branch to', l: ['An object: Guest OS · VM · ESXi · Cluster · Datastore   An operation: Performance · Capacity …', 'Lessons: each with its group names and technical notes as links into the lesson'] },
       { c: 1, w: 12, y: 244, h: 76, t: 'How CPU works in a virtual world', l: ['You will be able to: tell the Guest OS CPU from the VM and the host', 'Part 3, CPU: Architecture  ·  Technical note: NUMA →'] },

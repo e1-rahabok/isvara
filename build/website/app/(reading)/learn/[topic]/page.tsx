@@ -12,8 +12,8 @@ export async function generateMetadata({ params }: { params: Promise<{ topic: st
   const { topic } = await params;
   const c = courseModel(topic);
   if (!c) return {};
-  const title = `${c.name}: a course in the private-cloud guide`;
-  const description = `${c.name} in lessons: how it works, how it is measured, how its performance and capacity are managed and when it goes wrong, from the Book's own sections.`;
+  const title = c.title;
+  const description = `The ${c.lessons.length} lessons on ${c.title}, from the Book's own sections.`;
   const url = `/learn/${topic}`;
   return {
     title,

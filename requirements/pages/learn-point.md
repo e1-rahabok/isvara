@@ -9,7 +9,7 @@ Shows what the Book says where two or three topics meet, for example VM, then CP
 
 ## Sections, in order
 
-1. Trail of the chosen topics.
+1. Trail of the chosen topics, and the title: the chosen topics, with no line above it and no sentence under it.
 2. Only the Book sections the course map lists for that point.
 3. Branch links to the next topic, offered only where the Book covers that point.
 

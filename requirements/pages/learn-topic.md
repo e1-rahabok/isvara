@@ -9,7 +9,7 @@ Teaches one topic (for example CPU) in lessons, in teaching order, using the Boo
 
 ## Sections, in order
 
-1. Trail (The Book, the path, the topic) and the title, with no line above it and no sentence under it, for example "CPU: a course in six lessons".
+1. Trail (The Book, the path, the topic) and the title, with no line above it and no sentence under it. The title is the topic's plain name, "CPU", and for an operation the name and "Management", "Performance Management" (R-CONTENT-010).
 2. Branch links to topics of the other two paths.
 3. Lessons in order. Each shows what the reader will be able to do, its sections of the Book as links to their headings, and a link to the lesson's own page (`/learn/<topic>/lessons/<n>`, [learn-lesson.md](learn-lesson.md)). The page holds none of the Book's text.
 4. A lesson on what goes wrong, which says so when the Book has no walk-through yet.
