@@ -15,8 +15,8 @@ export async function generateMetadata({ params }: { params: Promise<{ topic: st
   const c = courseModel(topic);
   const l = c?.lessons.find((x) => String(x.n) === n);
   if (!c || !l) return {};
-  const title = `${c.name}, lesson ${l.n}: ${l.title}`;
-  const description = l.line ? `${c.name}, lesson ${l.n}: ${l.title}. You will be able to ${l.line}` : `${c.name}, lesson ${l.n}: ${l.title}, from the Book's own sections.`;
+  const title = `${l.title} · ${c.name}`;
+  const description = l.line ? `You will be able to ${l.line}` : `${c.name}: ${l.title}, from the Book's own sections.`;
   const url = `/learn/${topic}/lessons/${l.n}`;
   return {
     title,
