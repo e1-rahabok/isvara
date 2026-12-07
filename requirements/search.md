@@ -23,11 +23,11 @@ Milestone: M4.
 - And with the regular-expression switch on, the whole query is one regular expression, and none of the operators of this requirement applies
 
 Test scenarios:
-- T-SEARCH-001a (anywhere, automated by a unit test of the search index, to write): on a fixture index of five sections, `cpu memory` finds only the sections that hold both; `cpu OR memory` finds the sections that hold either; `cpu -memory` finds the sections of `cpu` that lack `memory`; a section holding `memory` only in its title is removed by `-memory`.
-- T-SEARCH-001b (anywhere, automated by the same unit test, to write): `"co-stop value"` finds the section that holds those words together and not the section that holds `co-stop` and `value` apart; an unclosed quote at the end gives the same result as the closed one; `"co stop"` finds `co-stop`.
-- T-SEARCH-001c (anywhere, automated by the same unit test, to write): `co-stop` is one word and is not read as `co` and an exclusion of `stop`; `-"ready time"` removes the sections that hold the phrase; `cpu ready OR costop` equals `cpu AND (ready OR costop)` on the fixture.
-- T-SEARCH-001d (anywhere, automated by the same unit test, to write): `-memory`, `a` and an empty query return no results and the reason code that the box turns into "Add a word to search for"; a ninth word is ignored and the response says so; 201 characters are cut.
-- T-SEARCH-001e (anywhere, automated by the same unit test, to write): with the regular-expression switch on, `co-?stop` still finds Co-stop and `cpu -memory` is read as the pattern, not as an exclusion.
+- T-SEARCH-001a (anywhere, automated by a unit test of the search index, written in `qa/test-search-query.mjs`): on a fixture index of five sections, `cpu memory` finds only the sections that hold both; `cpu OR memory` finds the sections that hold either; `cpu -memory` finds the sections of `cpu` that lack `memory`; a section holding `memory` only in its title is removed by `-memory`.
+- T-SEARCH-001b (anywhere, automated by the same unit test, written in `qa/test-search-query.mjs`): `"co-stop value"` finds the section that holds those words together and not the section that holds `co-stop` and `value` apart; an unclosed quote at the end gives the same result as the closed one; `"co stop"` finds `co-stop`.
+- T-SEARCH-001c (anywhere, automated by the same unit test, written in `qa/test-search-query.mjs`): `co-stop` is one word and is not read as `co` and an exclusion of `stop`; `-"ready time"` removes the sections that hold the phrase; `cpu ready OR costop` equals `cpu AND (ready OR costop)` on the fixture.
+- T-SEARCH-001d (anywhere, automated by the same unit test, written in `qa/test-search-query.mjs`): `-memory`, `a` and an empty query return no results and the reason code that the box turns into "Add a word to search for"; a ninth word is ignored and the response says so; 201 characters are cut.
+- T-SEARCH-001e (anywhere, automated by the same unit test, written in `qa/test-search-query.mjs`): with the regular-expression switch on, `co-?stop` still finds Co-stop and `cpu -memory` is read as the pattern, not as an exclusion.
 
 ### R-SEARCH-002 A word with a star matches a family of words
 
@@ -46,8 +46,8 @@ Milestone: M4.
 - And a word with a star is not tried against typos (R-SEARCH-003)
 
 Test scenarios:
-- T-SEARCH-002a (anywhere, automated by a unit test of the search index, to write): the three examples above match their fixture words and not `scpu`; `*` and `c*` are left out and the response says so.
-- T-SEARCH-002b (anywhere, automated by the same unit test, to write): `"cpu* time"` matches the phrase `cpu ready time`; the scan of a 1.4 MB fixture with `*a*b*c` ends inside 50 milliseconds, which fails a pattern that backtracks.
+- T-SEARCH-002a (anywhere, automated by a unit test of the search index, written in `qa/test-search-query.mjs`): the three examples above match their fixture words and not `scpu`; `*` and `c*` are left out and the response says so.
+- T-SEARCH-002b (anywhere, automated by the same unit test, written in `qa/test-search-query.mjs`): `"cpu* time"` matches the phrase `cpu-ready time`; the scan of a 1.4 MB fixture with `*a*b*c` ends inside 50 milliseconds, which fails a pattern that backtracks.
 
 ### R-SEARCH-003 A misspelled word still finds its page
 
@@ -67,9 +67,9 @@ Milestone: M4.
 - And with no replacement the result is as for the exact word: none
 
 Test scenarios:
-- T-SEARCH-003a (anywhere, automated by a unit test of the search index, to write): `ballon`, `hyperthreding` and `esxtpo` each find the section of their real word on the fixture; the response names the replaced word.
-- T-SEARCH-003b (anywhere, automated by the same unit test, to write): `cpu`, `vmotoin` against a fixture that holds `vmotoin` as a real word, and `"ballon"` in quotes are not replaced; `-ballon` does not remove the sections of `balloon`.
-- T-SEARCH-003c (anywhere, automated by the same unit test, to write): on the real index, every glossary term and metric name typed with one letter dropped finds its own entry among the first five results, which is the measure of the rule; the test lists the terms it cannot find.
+- T-SEARCH-003a (anywhere, automated by a unit test of the search index, written in `qa/test-search-query.mjs`): `ballon`, `hyperthreding` and `esxtpo` each find the section of their real word on the fixture; the response names the replaced word.
+- T-SEARCH-003b (anywhere, automated by the same unit test, written in `qa/test-search-query.mjs`): `cpu`, `vmotoin` against a fixture that holds `vmotoin` as a real word, and `"ballon"` in quotes are not replaced; `-ballon` does not remove the sections of `balloon`.
+- T-SEARCH-003c (anywhere, automated by the same unit test, written in `qa/test-search-query.mjs`): on the real index, every glossary term and metric name typed with one letter dropped finds its own entry among the first five results, which is the measure of the rule; the test lists the terms it cannot find.
 
 ### R-SEARCH-004 A filter narrows the search to a part, a chapter or a kind of result
 
@@ -88,8 +88,8 @@ Milestone: M4.
 - And `-type:figure` removes a kind
 
 Test scenarios:
-- T-SEARCH-004a (anywhere, automated by a unit test of the search index, to write): `memory part:3` returns only Part 3 results; `memory chapter:2` returns only results of Chapter 2 of each Part by the numbers of the Book; `type:tool` alone lists every tool.
-- T-SEARCH-004b (anywhere, automated by the same unit test, to write): `type:figure balloon` returns only figures; `type:note blk-mq` returns the Linux storage note; `memory -type:figure` returns no figure; `memory type:fgure` answers with the unknown-value line and still returns the memory results.
+- T-SEARCH-004a (anywhere, automated by a unit test of the search index, written in `qa/test-search-query.mjs`): `memory part:3` returns only Part 3 results; `memory chapter:2` returns only results of Chapter 2 of each Part by the numbers of the Book; `type:tool` alone lists every tool.
+- T-SEARCH-004b (anywhere, automated by the same unit test, written in `qa/test-search-query.mjs`): `type:figure balloon` returns only figures; `type:note blk-mq` returns the Linux storage note; `memory -type:figure` returns no figure; `memory type:fgure` answers with the unknown-value line and still returns the memory results.
 - T-SEARCH-004c (anywhere, page test, to write): type `type:tool capacity` in ⌘K; every listed result is in the group Tools and the Capacity planner is the first.
 
 ### R-SEARCH-005 Results come in four groups: Book, Tools, Tutorial, Applications
@@ -134,7 +134,7 @@ Milestone: M4.
 - And the marks come from what the search found, so a mapped word (R-CONTENT-013) marks the word of the Book and not the word the reader typed
 
 Test scenarios:
-- T-SEARCH-006a (anywhere, automated by a unit test of the search index, to write): for each query of T-SEARCH-001 to T-SEARCH-004 the response lists the ranges of the title and the snippet to mark; a phrase marks its words in one range; an excluded word has none; a typo marks the replacement word.
+- T-SEARCH-006a (anywhere, automated by a unit test of the search index, written in `qa/test-search-query.mjs`): for each query of T-SEARCH-001 to T-SEARCH-004 the response lists the ranges of the title and the snippet to mark; a phrase marks its words in one range; an excluded word has none; a typo marks the replacement word.
 - T-SEARCH-006b (anywhere, page test, to write): type `cpu* "ready time"`; the marked text of the first result is the words that match, read from the page's `mark` elements, and the snippet holds the phrase.
 - T-SEARCH-006c (anywhere, page test, to write): the contrast of a `mark` against its background is at least 4.5 to 1 in the light and the dark theme.
 
@@ -178,7 +178,7 @@ Milestone: M4.
 - And a query that shows suggestions shows no group heading, and a suggestion row is reached by the keys of R-SEARCH-007
 
 Test scenarios:
-- T-SEARCH-008a (anywhere, automated by a unit test of the search index, to write): a query whose exclusion removes every result returns the suggestion "without the exclusion" with its count; a query with a word one edit from a glossary term but under five letters returns that term as a suggestion; a nonsense word returns only the Ask row and the four sample questions.
+- T-SEARCH-008a (anywhere, automated by a unit test of the search index, written in `qa/test-search-query.mjs`): a query whose exclusion removes every result returns the suggestion "without the exclusion" with its count; a query with a word one edit from a glossary term but under five letters returns that term as a suggestion; a nonsense word returns only the Ask row and the four sample questions.
 - T-SEARCH-008b (anywhere, page test, to write): type `cpu -cpu`, the line "No result for cpu -cpu" shows with the suggestion row; Enter on it runs `cpu` and lists results.
 - T-SEARCH-008c (anywhere, automated by a search of the code, to write): no suggestion text comes from a model call; the search route and the box import no model client.
 
@@ -239,7 +239,7 @@ Milestone: M4.
 - And the route refuses a regular expression that could run for ever (R-CONTENT-013) and a query longer than 200 characters
 
 Test scenarios:
-- T-SEARCH-011a (anywhere, automated by a unit test of the search index, to write): 100 queries that use AND, OR, exclusion, phrases, stars, filters and typos on the real index; the 95th percentile of the time is at most 150 milliseconds.
+- T-SEARCH-011a (anywhere, automated by a unit test of the search index, written in `qa/test-search-query.mjs`): 100 queries that use AND, OR, exclusion, phrases, stars, filters and typos on the real index; the 95th percentile of the time is at most 150 milliseconds.
 - T-SEARCH-011b (anywhere, page test, to write): with the route stubbed to fail, the box shows the error line and the Ask row; with it delayed, it shows "searching…" and keeps the old results.
 - T-SEARCH-011c (anywhere, automated by `npm run check:bundle-size` and the Lighthouse pages of R-PERF-001): both still pass after the work.
 
