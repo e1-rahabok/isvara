@@ -172,16 +172,47 @@ export function nearestWords(index, word, n = 5, firstLetter = true) {
   return found.slice(0, n).map((x) => x[0])
 }
 
-/** The section that explains a term: the one that names it in its title, else the one that uses it most. */
-function bestSectionOf(index, title) {
+/** The names a glossary term is looked up by: the whole name, then its base name (before a bracket) and each part of "A, B". */
+function termNames(title) {
+  const base = title.replace(/\s*\([^)]*\)\s*$/, '').trim()
+  const names = [title, base, ...base.split(/\s*,\s*/)].map((n) => n.trim()).filter((n) => n.length >= 2)
+  return [...new Set(names.map((n) => n.toLowerCase()))]
+}
+
+/**
+ * The section that explains a term: the one that names it in its title, else the one that uses it most. A qualified name such as
+ * "Contention (VCF Operations)" is looked up by the whole name first, then by its base name; a name no section holds whole is looked up
+ * by its words, in the section that holds all of them most often.
+ */
+export function bestSectionOf(index, title) {
   const p = prep(index)
   const key = title.toLowerCase()
   if (p.best.has(key)) return p.best.get(key)
+  const sections = index.sections ?? []
+  const pick = (score) => {
+    let best = null
+    let bs = 0
+    for (const s of sections) { const sc = score(s); if (sc > bs) { bs = sc; best = s } }
+    return best
+  }
   let best = null
-  let bs = 0
-  for (const s of index.sections ?? []) {
-    const sc = s.titleLower.includes(key) ? 1000 : countOf(s.textLower, key, 30)
-    if (sc > bs) { bs = sc; best = s }
+  for (const name of termNames(title)) {
+    best = pick((s) => (s.titleLower.includes(name) ? 1000 : countOf(s.textLower, name, 30)))
+    if (best) break
+  }
+  if (!best) {
+    const words = [...new Set(key.replace(/\([^)]*\)/g, ' ').split(/[^a-z0-9%-]+/).filter((w) => w.length >= 2))]
+    if (words.length > 1) {
+      best = pick((s) => {
+        let total = 0
+        for (const w of words) {
+          const c = countOf(s.textLower, w, 30) + (s.titleLower.includes(w) ? 20 : 0)
+          if (!c) return 0
+          total += c
+        }
+        return total
+      })
+    }
   }
   p.best.set(key, best)
   return best
@@ -618,7 +649,7 @@ function suggest(index, parsed, kept, wordGroups, excl, filterNotes, limit) {
       if (out.length >= 4) break
       const names = [g.term, ...(g.also ?? [])].map((n) => n.toLowerCase())
       const hay = `${names.join(' ')} ${g.meaning}`.toLowerCase()
-      if (plain.some((w) => hay.includes(w) || names.some((n) => w.length >= 3 && edits(w, n)))) { const sec = bestSectionOf(index, g.term); if (sec) out.push({ kind: 'glossary', term: g.term, href: sec.href }) } // a term with no section of the Book has nowhere to open: it is not offered, as it is not listed either
+      if (plain.some((w) => hay.includes(w) || names.some((n) => w.length >= 3 && edits(w, n)))) { const sec = bestSectionOf(index, g.term); if (sec) out.push({ kind: 'glossary', term: g.term, href: sec.href }) } // a term that no section of the Book explains has nowhere to open: it is not offered, as it is not listed either
     }
   }
   return out.slice(0, 4)

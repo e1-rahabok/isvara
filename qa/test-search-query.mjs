@@ -2,7 +2,7 @@
 //   T-SEARCH-001a to 001e, 002a, 002b, 003a to 003c, 004a, 004b, 006a, 008a, 011a.
 //   node ../../qa/test-search-query.mjs        from build/website: the search on fixtures and on the real Book, no server
 import { loadCorpus } from '../build/website/site-logic/book-reading/corpus.mjs'
-import { parseQuery, searchDetailed, warm } from '../build/website/site-logic/book-reading/searchEngine.mjs'
+import { bestSectionOf, parseQuery, searchDetailed, warm } from '../build/website/site-logic/book-reading/searchEngine.mjs'
 
 const problems = []
 const expect = (ok, what) => { if (!ok) problems.push(what) }
@@ -204,6 +204,20 @@ expect(same(hrefs('memory chapter:resources'), ['/f/s10']), '004a: chapter:resou
       }
     }
     expect(seen > 0 && bad.length === 0, `008a: every glossary suggestion on the real index has an address (${seen} seen; without: ${bad.slice(0, 5).join(', ')})`)
+    // Every glossary term is accounted for: it has a section, or no section of the Book holds all the words of its name.
+    const lonely = []
+    let withSection = 0
+    for (const g of real.terms.glossary) {
+      if (bestSectionOf(real, g.term)) { withSection++; continue }
+      const words = g.term.toLowerCase().replace(/\([^)]*\)/g, ' ').split(/[^a-z0-9%-]+/).filter((w) => w.length >= 2)
+      const held = real.sections.some((x) => words.every((w) => x.textLower.includes(w)))
+      lonely.push(`${g.term}${held ? ' (a section holds its words)' : ''}`)
+    }
+    expect(withSection + lonely.length === real.terms.glossary.length && lonely.every((x) => !x.endsWith('words)')), `008a: every glossary term has a section, or no section holds all the words of its name (${withSection} of ${real.terms.glossary.length} have one; without a true reason: ${lonely.filter((x) => x.endsWith('words)')).join(', ')})`)
+    for (const t of ['Contention (VCF Operations)', 'Entitlement (memory)', 'Efficacy (CPU)', 'Active (memory)', 'VM CPU Latency']) {
+      expect(!!bestSectionOf(real, t), `008a: the term ${t} has a section, found by its base name or its words`)
+    }
+    console.log(`008a: ${withSection} of ${real.terms.glossary.length} glossary terms have a section; without: ${lonely.join(', ') || 'none'}`)
   }
 
   // T-SEARCH-003c: every glossary term and metric name typed with one letter dropped finds its own entry among the first five results.
