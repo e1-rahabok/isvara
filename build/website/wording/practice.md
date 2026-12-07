@@ -4,7 +4,7 @@ Address: `/practice`. This file holds the words of the Practice page, on a deskt
 
 ## browser-title
 <!-- Shown: the title of the browser tab and of search results -->
-Practice: quizzes and a game
+Practice
 
 ## browser-description
 <!-- Shown: the short description that search results show under the title -->
@@ -24,7 +24,7 @@ Mastery map
 
 ## mastery-text
 <!-- Shown: the sentence on the first card -->
-Topics against four lenses. Pick a cell for a round of up to 10 questions.
+Your answers by topic and by lens.
 
 ## mastery-action
 <!-- Shown: the line at the foot of the first card; an arrow follows -->

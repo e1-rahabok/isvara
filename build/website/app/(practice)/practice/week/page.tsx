@@ -6,7 +6,7 @@ import { publishable } from '@/site-logic/practice/quizData.mjs';
 import { QUOTES } from '@/site-logic/practice/quotes';
 import { OG_IMAGE } from '@/site-logic/common/seo';
 
-const TITLE = 'Quiz of the week: five questions';
+const TITLE = 'Quiz of the week';
 const DESC = 'Five multiple-choice questions on running a private cloud, the same for every visitor each week.';
 
 export const metadata: Metadata = {
