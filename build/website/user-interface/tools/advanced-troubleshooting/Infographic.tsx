@@ -4,7 +4,8 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState, type ReactNo
 import { CARDS, PremiseCard } from './cards';
 import { DETAILS } from './details';
 import { CITES } from './cites';
-import { TALK_NOTES } from './talkNotes';
+import { talkNotes } from './talkNotes';
+import { useWording } from '@/site-logic/wording/WordingProvider';
 import { D, INK } from './shared';
 import { ALL_IDS, BEAT_BOX, REGIONS, type NodeId } from './story';
 
@@ -74,7 +75,8 @@ function Box({ id, open, onToggle }: { id: NodeId; open: boolean; onToggle: (id:
   const Detail = DETAILS[id];
   const isPremise = id === 'premise';
   const border = isPremise ? 'rgba(var(--at-accent-rgb, 53,227,161),.35)' : CARDS[id].border;
-  const notes = TALK_NOTES[id];
+  const wording = useWording();
+  const notes = talkNotes(wording)[id];
   return (
     <article
       id={id}

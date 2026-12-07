@@ -2,6 +2,7 @@
 //   BASE_URL=http://localhost:3000 node ../../qa/test-advanced-troubleshooting.mjs     (CHROME_PATH names a Chrome for Playwright)
 import { readFileSync } from 'node:fs'
 import { req } from './lib/website-modules.mjs'
+import { parseWording } from '../build/website/site-logic/wording/parse.mjs'
 const base = process.env.BASE_URL
 if (!base) { console.log('test:advanced-troubleshooting: no BASE_URL; nothing run'); process.exit(0) }
 const problems = []
@@ -10,15 +11,11 @@ const { chromium } = req('playwright-core')
 const exe = process.env.CHROME_PATH || process.env.CHROMIUM_PATH
 const browser = await chromium.launch({ ...(exe ? { executablePath: exe } : { channel: 'chrome' }), args: ['--no-sandbox'] })
 const PATH = '/tools/advanced-troubleshooting'
-// The notes of the old walk, as kept in talkNotes.ts: { title: "...", note: "..." } pairs under each box.
-const src = readFileSync(new URL('../build/website/user-interface/tools/advanced-troubleshooting/talkNotes.ts', import.meta.url), 'utf8')
+// The notes of the old walk, as kept in wording/tool-advanced-troubleshooting.md: the entries named <box>-<number>-note, in order.
 const notes = {}
-let cur = null
-for (const line of src.split('\n')) {
-  const k = line.match(/^ {2}'([a-z-]+)': \[$/)
-  if (k) { cur = k[1]; notes[cur] = []; continue }
-  const n = line.match(/note: (".*") \},$/)
-  if (cur && n) notes[cur].push(JSON.parse(n[1]))
+for (const e of parseWording(readFileSync(new URL('../build/website/wording/tool-advanced-troubleshooting.md', import.meta.url), 'utf8')).entries) {
+  const m = e.name.match(/^([a-z-]+)-\d+-note$/)
+  if (m) (notes[m[1]] ??= []).push(e.value)
 }
 expect(Object.keys(notes).length === 15, `010e: the notes file names 15 boxes (${Object.keys(notes).length})`)
 expect(Object.values(notes).flat().length === 42, `010e: the notes file holds the 42 notes of the old walk (${Object.values(notes).flat().length})`)
