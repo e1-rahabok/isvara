@@ -8,6 +8,7 @@ import { AgentProvider } from '@/user-interface/ask/AgentProvider';
 import { SignalShell } from '@/user-interface/frame/Shell';
 import { WordingProvider } from '@/site-logic/wording/WordingProvider';
 import { loadWording } from '@/site-logic/wording/load';
+import { siteJsonLd } from '@/site-logic/common/siteJsonLd.mjs';
 import { builtLinks } from '@/site-logic/common/builtPages';
 import { Analytics } from '@vercel/analytics/next';
 import { SpeedInsights } from '@vercel/speed-insights/next';
@@ -40,28 +41,26 @@ const SITE_NAME = 'Isvara';
 // connection on every route so clicking into a chapter starts the image fetch sooner. Unset in
 // local dev (figures served same-origin from public/), where these render nothing.
 const MEDIA_BASE = process.env.NEXT_PUBLIC_BOOK_MEDIA_BASE ?? '';
+// The words come from wording/frame.md; the server reads them here because the metadata is built before any page renders.
+const words = loadWording(['frame', 'common']);
+const wording = (file: string, entry: string) => words[file][entry];
 // Kept to 25-160 characters: search engines truncate longer meta descriptions and flag them
 // (Bing Webmaster "Meta Description too long"). Same bound applies to every page description.
-const SITE_DESC =
-  'A Book on running a private cloud on VMware Cloud Foundation and vSphere, with an assistant that answers from it and tools that score your operations.';
+const SITE_DESC = wording('frame', 'site-description');
 // The site tagline: the page <title> default and the og:title (which X also uses) shown alongside
 // the opengraph-image social card (app/opengraph-image.png).
-const TAGLINE = 'Isvara: a field guide and assistant for running a private cloud';
+const TAGLINE = wording('frame', 'site-tagline');
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: { default: TAGLINE, template: '%s · Isvara' },
+  title: { default: TAGLINE, template: wording('frame', 'tab-title-template') },
   description: SITE_DESC,
   applicationName: SITE_NAME,
-  keywords: [
-    'VMware Cloud Foundation', 'VCF', 'vSphere', 'private cloud', 'private cloud management',
-    'vSAN', 'cloud operations', 'SLI', 'SLA', 'vSphere metrics', 'CPU ready time',
-    'capacity planning', 'Broadcom', 'operations score', 'Agent E2',
-  ],
+  keywords: [wording('frame', 'site-keyword-1'), wording('frame', 'site-keyword-2'), wording('frame', 'site-keyword-3'), wording('frame', 'site-keyword-4'), wording('frame', 'site-keyword-5'), wording('frame', 'site-keyword-6'), wording('frame', 'site-keyword-7'), wording('frame', 'site-keyword-8'), wording('frame', 'site-keyword-9'), wording('frame', 'site-keyword-10'), wording('frame', 'site-keyword-11'), wording('frame', 'site-keyword-12'), wording('frame', 'site-keyword-13'), wording('frame', 'site-keyword-14'), wording('frame', 'site-keyword-15')],
   authors: [{ name: 'Iwan Rahabok' }, { name: 'Andrew Richardson' }],
   creator: SITE_NAME,
   publisher: SITE_NAME,
-  category: 'technology',
+  category: wording('frame', 'site-category'),
   alternates: { canonical: '/' },
   robots: {
     index: true,
@@ -90,43 +89,8 @@ export const viewport: Viewport = {
   ],
 };
 
-// Site-wide structured data: the site itself and the organisation behind it. Reading pages add
-// their own Article + breadcrumb graph; the home adds an FAQ graph.
-const siteJsonLd = {
-  '@context': 'https://schema.org',
-  '@graph': [
-    {
-      '@type': 'WebSite',
-      '@id': `${SITE_URL}/#website`,
-      url: SITE_URL,
-      name: SITE_NAME,
-      description: SITE_DESC,
-      publisher: { '@id': `${SITE_URL}/#org` },
-      inLanguage: 'en-GB',
-    },
-    {
-      '@type': 'Organization',
-      '@id': `${SITE_URL}/#org`,
-      name: SITE_NAME,
-      url: SITE_URL,
-      logo: { '@type': 'ImageObject', url: `${SITE_URL}/icon.svg`, width: 512, height: 512 },
-      alternateName: 'Isvara private cloud operations',
-      description:
-        'Isvara is a grounded reading site and AI co-pilot for running a private cloud on VMware Cloud Foundation and vSphere.',
-      // Entity disambiguation for answer engines: separate this brand from the Sanskrit term Ishvara.
-      disambiguatingDescription:
-        'Isvara is the private-cloud operations product and reading site for VMware Cloud Foundation and vSphere, not the Sanskrit term Ishvara / Isvara.',
-      // Entity/topic signals for AI answer-engines and knowledge graphs (E-E-A-T, AIEO): what this
-      // site is authoritative about. Invisible to readers.
-      knowsAbout: [
-        'VMware Cloud Foundation', 'vSphere', 'vSAN', 'private cloud', 'private cloud operations',
-        'cloud operations management', 'capacity planning', 'performance management',
-        'service-level indicators', 'service-level agreements', 'vSphere performance metrics',
-        'CPU ready time', 'Broadcom',
-      ],
-    },
-  ],
-};
+// Site-wide structured data, built in site-logic/common/siteJsonLd.mjs from wording/frame.md. Reading pages add their own Article and breadcrumb graph; the home adds an FAQ graph.
+const siteJsonLdData = siteJsonLd(wording, { url: SITE_URL, name: SITE_NAME, description: SITE_DESC });
 
 // Apply the stored theme before paint to avoid a dark→light flash for light-mode users.
 // Static, trusted literal (no user input), rendered as a plain parser-blocking inline <script> at
@@ -149,13 +113,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           </>
         )}
         <script id="iops-noflash" dangerouslySetInnerHTML={{ __html: noFlash }} />
-        <script type="application/ld+json">{JSON.stringify(siteJsonLd)}</script>
+        <script type="application/ld+json">{JSON.stringify(siteJsonLdData)}</script>
         <ThemeProvider>
           <AgentProvider>
             {/* The whole site is the Signal design: its tokens are scoped to .sig, and the shell draws the
                 header, footer, palette (Cmd/Ctrl K) around every route. */}
             <div className={`sig ${plexSans.variable} ${plexMono.variable}`}>
-              <WordingProvider files={loadWording(['frame', 'common'])}>
+              <WordingProvider files={words}>
                 <SignalShell built={builtLinks()}>{children}</SignalShell>
               </WordingProvider>
             </div>

@@ -367,3 +367,144 @@ Memory in Part 3 only
 ## help-type
 <!-- Shown: what the sixth example of the help does -->
 Every tool
+
+## site-tagline
+<!-- Shown: the title of the browser tab on the pages that set none, and the title of a link to the site shared in a message or on social media -->
+Isvara: a field guide and assistant for running a private cloud
+
+## site-description
+<!-- Shown: the description a search engine or a shared link shows for the site -->
+A Book on running a private cloud on VMware Cloud Foundation and vSphere, with an assistant that answers from it and tools that score your operations.
+
+## tab-title-template
+<!-- Shown: the end of the browser tab title of a page that sets its own title; keep %s, which stands for that title -->
+%s · Isvara
+
+## site-keyword-1
+<!-- Shown: not on a page: the keywords in the head of every page, for search engines (item 1) -->
+VMware Cloud Foundation
+
+## site-keyword-2
+<!-- Shown: not on a page: the keywords in the head of every page, for search engines (item 2) -->
+VCF
+
+## site-keyword-3
+<!-- Shown: not on a page: the keywords in the head of every page, for search engines (item 3) -->
+vSphere
+
+## site-keyword-4
+<!-- Shown: not on a page: the keywords in the head of every page, for search engines (item 4) -->
+private cloud
+
+## site-keyword-5
+<!-- Shown: not on a page: the keywords in the head of every page, for search engines (item 5) -->
+private cloud management
+
+## site-keyword-6
+<!-- Shown: not on a page: the keywords in the head of every page, for search engines (item 6) -->
+vSAN
+
+## site-keyword-7
+<!-- Shown: not on a page: the keywords in the head of every page, for search engines (item 7) -->
+cloud operations
+
+## site-keyword-8
+<!-- Shown: not on a page: the keywords in the head of every page, for search engines (item 8) -->
+SLI
+
+## site-keyword-9
+<!-- Shown: not on a page: the keywords in the head of every page, for search engines (item 9) -->
+SLA
+
+## site-keyword-10
+<!-- Shown: not on a page: the keywords in the head of every page, for search engines (item 10) -->
+vSphere metrics
+
+## site-keyword-11
+<!-- Shown: not on a page: the keywords in the head of every page, for search engines (item 11) -->
+CPU ready time
+
+## site-keyword-12
+<!-- Shown: not on a page: the keywords in the head of every page, for search engines (item 12) -->
+capacity planning
+
+## site-keyword-13
+<!-- Shown: not on a page: the keywords in the head of every page, for search engines (item 13) -->
+Broadcom
+
+## site-keyword-14
+<!-- Shown: not on a page: the keywords in the head of every page, for search engines (item 14) -->
+operations score
+
+## site-keyword-15
+<!-- Shown: not on a page: the keywords in the head of every page, for search engines (item 15) -->
+Agent E2
+
+## org-alternate-name
+<!-- Shown: not on a page: the other name of the site in the data that search engines and answer engines read -->
+Isvara private cloud operations
+
+## org-description
+<!-- Shown: not on a page: the description of the site in the data that search engines and answer engines read -->
+Isvara is a grounded reading site and AI co-pilot for running a private cloud on VMware Cloud Foundation and vSphere.
+
+## org-disambiguation
+<!-- Shown: not on a page: the line that tells an answer engine this site is not the Sanskrit term -->
+Isvara is the private-cloud operations product and reading site for VMware Cloud Foundation and vSphere, not the Sanskrit term Ishvara / Isvara.
+
+## org-subject-1
+<!-- Shown: not on a page: the subjects the site is about, in the data that search engines read (item 1) -->
+VMware Cloud Foundation
+
+## org-subject-2
+<!-- Shown: not on a page: the subjects the site is about, in the data that search engines read (item 2) -->
+vSphere
+
+## org-subject-3
+<!-- Shown: not on a page: the subjects the site is about, in the data that search engines read (item 3) -->
+vSAN
+
+## org-subject-4
+<!-- Shown: not on a page: the subjects the site is about, in the data that search engines read (item 4) -->
+private cloud
+
+## org-subject-5
+<!-- Shown: not on a page: the subjects the site is about, in the data that search engines read (item 5) -->
+private cloud operations
+
+## org-subject-6
+<!-- Shown: not on a page: the subjects the site is about, in the data that search engines read (item 6) -->
+cloud operations management
+
+## org-subject-7
+<!-- Shown: not on a page: the subjects the site is about, in the data that search engines read (item 7) -->
+capacity planning
+
+## org-subject-8
+<!-- Shown: not on a page: the subjects the site is about, in the data that search engines read (item 8) -->
+performance management
+
+## org-subject-9
+<!-- Shown: not on a page: the subjects the site is about, in the data that search engines read (item 9) -->
+service-level indicators
+
+## org-subject-10
+<!-- Shown: not on a page: the subjects the site is about, in the data that search engines read (item 10) -->
+service-level agreements
+
+## org-subject-11
+<!-- Shown: not on a page: the subjects the site is about, in the data that search engines read (item 11) -->
+vSphere performance metrics
+
+## org-subject-12
+<!-- Shown: not on a page: the subjects the site is about, in the data that search engines read (item 12) -->
+CPU ready time
+
+## org-subject-13
+<!-- Shown: not on a page: the subjects the site is about, in the data that search engines read (item 13) -->
+Broadcom
+
+
+## site-category
+<!-- Shown: not on a page: the category of the site in the head of every page, for search engines -->
+technology

@@ -201,6 +201,7 @@ jobs:
           npm run check:wording-tests
           npm run check:wording-tests -- --selftest
           npm run test:wording-lint
+          npm run test:json-ld
           node ../../qa/text-before-after.mjs --selftest
       - name: Production build
         env:

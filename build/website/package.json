@@ -18,6 +18,7 @@
     "check:wording": "node ../../qa/check-wording.mjs",
     "check:wording-tests": "node ../../qa/check-wording-tests.mjs",
     "test:wording-lint": "node ../../qa/test-wording-lint.mjs",
+    "test:json-ld": "node ../../qa/test-json-ld.mjs",
     "test:wording-page": "node ../../qa/test-wording-page.mjs",
     "check:quotes": "node ../../qa/check-quotes.mjs",
     "gen:quotes": "node scripts/gen-quotes.mjs",

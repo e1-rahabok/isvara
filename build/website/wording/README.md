@@ -62,6 +62,35 @@ The words of these pages are still in the site's code, except for a page that is
 - `weekly-changes`
 - `weekly-changes-entry`
 
+## Text still typed in code
+
+A visitor, a search engine or a person who shares a link reads each of these. None is in the folder yet; each moves in a pull request of its own. The lint of R-WORDING-004 reads the text and the text attributes of a page's component, so it cannot see a string inside an object, a data file or a script.
+
+- The social card: headline, lede, question, answer, footer line and alternative text.
+  - Typed in `app/opengraph-image.tsx`, in constants.
+  - Read by a person who shares a link, as a picture.
+- The authors' names in the page head.
+  - Typed in `app/layout.tsx` (`authors`), in an object.
+  - Read by search engines.
+- The browser title and description of every page not yet moved.
+  - Typed in the `metadata` of each page file, in an object.
+  - Read by search engines, the tab and a shared link.
+- The figures in two FAQ answers (2.5%, 1.0%, 10 ms, 75, 50, 25).
+  - Typed in `wording/home.md`, entries `faq-2-answer` and `faq-3-answer`.
+  - Not a lint matter: R-WORDING-002 asks for a placeholder filled from Agent E2's export.
+  - Read by search engines and answer engines.
+- The text of the pages listed above under Pages not yet moved.
+  - Typed in each page's component, which is not yet on the lint list.
+  - Read by visitors.
+- The text of drawings that a script makes, and the weekly changes.
+  - Typed in `site-logic/infographics/` and `site-logic/weekly-changes/`, in data files and scripts.
+  - Read by visitors.
+- The text that models read: the MCP tool descriptions and `llms.txt`.
+  - Typed in `site-logic/mcp/` and `app/llms.txt/`, in objects.
+  - Read by programs.
+
+Moved in the second Home pull request: the tab-title ending, the keywords, and the structured data of the site and of the home page (`frame.md`, entries `tab-title-template`, `site-keyword-*`, `site-category`, `org-*`; `home.md`, entries `faq-*`, `product-*`, `guide-*`, `part-name`). A list is one entry for each item, so each keyword and each subject has its own heading. `npm run test:json-ld` compares the built data with a copy taken before the move.
+
 ## Pages with no wording of their own
 
 - `admin-questions`: an admin page; the folder leaves out admin pages

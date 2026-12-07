@@ -5,14 +5,18 @@
     "user-interface/screens/HomePhone.tsx",
     "user-interface/screens/ApplicationCards.tsx",
     "user-interface/screens/HomeConceptPicture.tsx",
-    "user-interface/screens/HomeMethodDiagram.tsx"
+    "user-interface/screens/HomeMethodDiagram.tsx",
+    "user-interface/screens/QuoteOfTheWeek.tsx",
+    "user-interface/reader/ContinueReading.tsx",
+    "app/page.tsx"
   ],
   "tool-tco-calculator": [
     "user-interface/tools/TcoCalculator.tsx"
   ],
   "frame": [
     "user-interface/frame/Shell.tsx",
-    "user-interface/frame/menus.ts"
+    "user-interface/frame/menus.ts",
+    "app/layout.tsx"
   ],
   "how-its-built": [
     "app/(about)/how-its-built/page.tsx",
