@@ -361,7 +361,7 @@ export function HealthCheckReport({ report: r, source: from, onReset, onAdd, onT
             <>
               <span style={{ fontSize: '18px', fontWeight: 600 }}>Add the four counters</span>
               <p style={{ margin: '10px 0 0', fontSize: '14.5px', lineHeight: 1.6, color: 'var(--ink3)' }}>
-                RVTools has no contention counters, so this is not an Operations Score. Add CPU ready, memory and disk latency and dropped packets per VM from VCF Operations (each one’s 99th percentile over a month), and each cluster gets a Contention score too.
+                RVTools has no contention counters, so this is not an Operations Score. Add CPU ready, memory and disk latency and dropped packets per VM from VCF Operations (99th percentile over a month) for a Contention score per cluster.
               </p>
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', marginTop: '14px' }}>
                 <button type="button" onClick={() => addRef.current?.click()} className="h-accent" style={{ ...outline, padding: '10px 15px', fontSize: '13.5px' }}>Add the counters (.csv)</button>

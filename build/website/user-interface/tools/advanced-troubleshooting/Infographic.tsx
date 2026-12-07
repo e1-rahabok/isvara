@@ -5,7 +5,7 @@ import { cards, PremiseCard } from './cards';
 import { useWording } from '@/site-logic/wording/WordingProvider';
 import { DETAILS } from './details';
 import { cites } from './cites';
-import { TALK_NOTES } from './talkNotes';
+import { talkNotes } from './talkNotes';
 import { D, INK } from './shared';
 import { ALL_IDS, BEAT_BOX, REGIONS, type NodeId } from './story';
 
@@ -77,7 +77,7 @@ function Box({ id, open, onToggle }: { id: NodeId; open: boolean; onToggle: (id:
   const Detail = DETAILS[id];
   const isPremise = id === 'premise';
   const border = isPremise ? 'rgba(var(--at-accent-rgb, 53,227,161),.35)' : cards(wording)[id].border;
-  const notes = TALK_NOTES[id];
+  const notes = talkNotes(wording)[id];
   return (
     <article
       id={id}
