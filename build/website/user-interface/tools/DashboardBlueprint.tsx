@@ -3,6 +3,7 @@
 import { useMemo, useState } from 'react';
 import Link from '@/user-interface/frame/PageLink';
 import { COMMON_FILES, EXPORT_COMMIT, PERSONAS, blueprintMarkdown, blueprintPdf, blueprintSeed, fileView, parts, type Block, type Persona } from '@/site-logic/calculators/dashboardBlueprint';
+import { useWording } from '@/site-logic/wording/WordingProvider';
 import { hrefFor } from '../frame/model';
 import { MONO } from '../frame/ui';
 import { Actions, AskButton, Columns, CopyButton, Instrument, Kicker, Note, Panel, PdfButton, ToolScreen } from './kit';
@@ -77,13 +78,14 @@ function Blocks({ items }: { items: Block[] }) {
 }
 
 function FilePanel({ id }: { id: string }) {
+  const wording = useWording();
   const v = fileView(id);
   return (
     <article style={{ minWidth: 0, padding: 'clamp(18px,2.4vw,24px)', border: `1px solid ${hair}`, borderRadius: '18px', background: 'var(--panel)' }}>
-      <Kicker>Knowledge file</Kicker>
+      <Kicker>{wording('tool-dashboard-blueprint', 'file-kicker')}</Kicker>
       <h3 data-source="knowledge" style={{ margin: '10px 0 0', fontSize: '21px', fontWeight: 500, letterSpacing: '-.02em', lineHeight: 1.25 }}>{v.title}</h3>
       <div style={{ marginTop: '4px' }}>
-        <Link href={`/knowledge/${id}`} className="h-text-accent" style={{ fontSize: '13px', color: 'var(--accent)' }}>Open the knowledge file</Link>
+        <Link href={`/knowledge/${id}`} className="h-text-accent" style={{ fontSize: '13px', color: 'var(--accent)' }}>{wording('tool-dashboard-blueprint', 'file-open')}</Link>
       </div>
       {v.sections.filter((x) => x.heading !== 'Intro').map((sec) => (
         <section key={sec.heading} style={{ marginTop: '18px' }}>
@@ -96,31 +98,33 @@ function FilePanel({ id }: { id: string }) {
 }
 
 export default function DashboardBlueprint() {
+  const wording = useWording();
   const [sel, setSel] = useState('noc');
   const p: Persona = PERSONAS.find((x) => x.id === sel)!;
+  const commitShort = EXPORT_COMMIT.slice(0, 7);
   const md = useMemo(() => blueprintMarkdown(p), [p]);
 
   return (
     <ToolScreen
-      no="06" name="Dashboard Blueprint"
-      title="Design for who is looking."
-      lede="Pick who the screen is for, and read the dashboards, widgets and rules for that audience."
+      no="06" name={wording('tool-dashboard-blueprint', 'page-name')}
+      title={wording('tool-dashboard-blueprint', 'page-title')}
+      lede={wording('tool-dashboard-blueprint', 'page-intro')}
       aside={
         <Instrument>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: '12px' }}>
-            <Kicker>The audience</Kicker>
+            <Kicker>{wording('tool-dashboard-blueprint', 'audience-kicker')}</Kicker>
             <span style={{ fontFamily: MONO, fontSize: '12px', color: 'var(--dim)', whiteSpace: 'nowrap' }}>{pad2(PERSONAS.indexOf(p) + 1)} / {pad2(PERSONAS.length)}</span>
           </div>
           <div style={{ marginTop: '14px', fontSize: 'clamp(30px,3.4vw,40px)', fontWeight: 500, letterSpacing: '-.035em', lineHeight: 1.05 }}>{p.name}</div>
           <Note style={{ marginTop: '12px', fontSize: '13.5px' }}>
-            {p.files.length ? `${p.files.length} knowledge file${p.files.length > 1 ? 's' : ''}, each one linked to its page.` : 'No dashboard file covers this audience yet. The Book describes it.'}
+            {p.files.length > 1 ? wording('tool-dashboard-blueprint', 'files-count-many', { count: p.files.length }) : p.files.length ? wording('tool-dashboard-blueprint', 'files-count-one') : wording('tool-dashboard-blueprint', 'files-count-none')}
           </Note>
           {p.book && <div style={{ marginTop: '14px' }}><ReadLink href={p.book.href}>{p.book.label}</ReadLink></div>}
         </Instrument>
       }
     >
-      <Head kicker="01 · The audience" title="Who is the screen for?" />
-      <div role="group" aria-label="Audience" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(min(100%,160px),1fr))', gap: '10px' }}>
+      <Head kicker={wording('tool-dashboard-blueprint', 'step-audience-kicker')} title={wording('tool-dashboard-blueprint', 'step-audience-title')} />
+      <div role="group" aria-label={wording('tool-dashboard-blueprint', 'audience-group')} style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(min(100%,160px),1fr))', gap: '10px' }}>
         {PERSONAS.map((x, i) => {
           const on = x.id === sel;
           return (
@@ -137,31 +141,31 @@ export default function DashboardBlueprint() {
       </div>
 
       <div style={{ marginTop: 'clamp(40px,5vw,64px)' }}>
-        <Head kicker="02 · The set" title={<>Dashboards for {p.name}</>} />
+        <Head kicker={wording('tool-dashboard-blueprint', 'step-set-kicker')} title={wording('tool-dashboard-blueprint', 'step-set-title', { name: p.name })} />
         {p.files.length ? (
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(min(100%,420px),1fr))', gap: '14px' }}>
             {p.files.map((id) => <FilePanel key={id} id={id} />)}
           </div>
         ) : (
-          <Panel title="Not yet covered" note="migration">
-            <Note>The Book describes the migration from an old platform to a new one. No dashboard file covers it yet, so this blueprint lists no dashboards for it. Every other audience lists the dashboards of its knowledge files.</Note>
+          <Panel title={wording('tool-dashboard-blueprint', 'not-covered-title')} note={wording('tool-dashboard-blueprint', 'not-covered-tag')}>
+            <Note>{wording('tool-dashboard-blueprint', 'not-covered-note')}</Note>
             {p.book && <div style={{ marginTop: '14px' }}><ReadLink href={p.book.href}>{p.book.label}</ReadLink></div>}
           </Panel>
         )}
       </div>
 
       <div style={{ marginTop: 'clamp(40px,5vw,64px)' }}>
-        <Head kicker="03 · Take it with you" title="Copy or print the blueprint." />
+        <Head kicker={wording('tool-dashboard-blueprint', 'step-take-kicker')} title={wording('tool-dashboard-blueprint', 'step-take-title')} />
         <Actions>
-          <CopyButton primary text={md} label="Copy blueprint as Markdown" />
+          <CopyButton primary text={md} label={wording('tool-dashboard-blueprint', 'copy-label')} />
           <PdfButton get={() => blueprintPdf(p)} />
-          <AskButton seed={blueprintSeed(p)} label="Ask about this" />
+          <AskButton seed={blueprintSeed(p)} label={wording('tool-dashboard-blueprint', 'ask-label')} />
         </Actions>
-        <Note style={{ marginTop: '10px', fontSize: '13px' }}>Numbers and text come from the knowledge export at commit {EXPORT_COMMIT.slice(0, 7)}.</Note>
+        <Note style={{ marginTop: '10px', fontSize: '13px' }}>{wording('tool-dashboard-blueprint', 'export-note', { commit: commitShort })}</Note>
       </div>
 
       <div style={{ marginTop: 'clamp(40px,5vw,64px)' }}>
-        <Head kicker="04 · Whatever the audience" title="Design and colour." />
+        <Head kicker={wording('tool-dashboard-blueprint', 'step-common-kicker')} title={wording('tool-dashboard-blueprint', 'step-common-title')} />
         <Columns min={420}>
           {COMMON_FILES.map((id) => <FilePanel key={id} id={id} />)}
         </Columns>
