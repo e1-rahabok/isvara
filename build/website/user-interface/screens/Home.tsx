@@ -8,6 +8,7 @@ import { useSig } from '../frame/store';
 import { useAgent } from '@/user-interface/ask/AgentProvider';
 import { HomePhone } from './HomePhone';
 import { HomeConceptPicture } from './HomeConceptPicture';
+import { HomeMethodDiagram } from './HomeMethodDiagram';
 import { MONO } from '../frame/ui';
 import { ContinueReading } from '../reader/ContinueReading';
 import { ApplicationCards, type CardsProps } from './ApplicationCards';
@@ -39,6 +40,16 @@ const box: React.CSSProperties = { padding: '22px 24px 24px', border: '1px solid
 const body: React.CSSProperties = { margin: '10px 0 0', fontSize: '15px', lineHeight: '1.6', color: 'var(--mute)' };
 const row: React.CSSProperties = { display: 'flex', flexWrap: 'wrap', gap: '6px 8px', alignItems: 'baseline', padding: '12px 0', borderTop: '1px solid rgba(var(--line-rgb),.1)', fontSize: '15px', lineHeight: '1.5' };
 const rowLabel: React.CSSProperties = { flex: 'none', minWidth: '132px', fontFamily: MONO, fontSize: '12px', color: 'var(--mute)' };
+const toolTitle: React.CSSProperties = { margin: '0', fontSize: '20px', fontWeight: '500', letterSpacing: '-.02em' };
+/** A tool's picture: a light and a dark version, the one of the theme shows (the other is hidden, so a screen reader meets one); 640 by 320 pixels, a WebP of a few kB, loaded when it comes near. */
+function ToolShot({ name, alt }: { name: string; alt: string }) {
+  return (
+    <>
+      <img className="tool-shot shot-light" src={`/home/tool-${name}-light.webp`} alt={alt} width={640} height={320} loading="lazy" decoding="async" />
+      <img className="tool-shot shot-dark" src={`/home/tool-${name}-dark.webp`} alt={alt} width={640} height={320} loading="lazy" decoding="async" />
+    </>
+  );
+}
 /** The one gap between the rows of the desktop page (R-SITE-002): the grid's own gap. */
 const ROW_GAP = 'clamp(18px,2.4vw,36px)';
 const section: React.CSSProperties = { maxWidth: '1360px', margin: '0 auto', padding: 'clamp(32px,4vw,56px) clamp(16px,4vw,56px) 0' };
@@ -111,27 +122,38 @@ export function Home({ starts, parts, entries, applications, quote, built }: Hom
           </div>
         </div>
       </section>
-      {/* The Tools row (R-SITE-002): second, under the two applications, full width, two cards and a link to the tools page. Part of the desktop set; the phone shows none. */}
+      {/* The Tools section (R-SITE-002, T-SITE-002g, T-SITE-002i): second, under the two applications, full width, one large visible panel that holds the heading and the three cards, so the heading owns only them. Each card is one link as a whole with a picture of its tool. Part of the desktop set; the phone shows none. */}
       <section className="desktop-only" style={{ ...section, paddingTop: ROW_GAP, paddingBottom: '0' }} aria-label={wording('home', 'tools-label')} data-home-tools>
+        <div className="home-tools-panel" data-home-tools-panel>
         <h2 style={{ ...h2, marginTop: '0' }}>{wording('home', 'tools-title')}</h2>
         <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0,2fr) minmax(0,2fr) minmax(0,1fr)', gap: ROW_GAP, marginTop: '16px' }}>
-          <div data-home-tool="capacity-planner" style={box}>
-            <h3 style={{ margin: '0', fontSize: '20px', fontWeight: '500', letterSpacing: '-.02em' }}>{wording('home', 'tools-capacity-name')}</h3>
+          <Link href="/tools/capacity-planner" data-home-tool="capacity-planner" className="home-card" style={box}>
+            <ToolShot name="capacity" alt={wording('home', 'tools-capacity-alt')} />
+            <h3 style={toolTitle}>{wording('home', 'tools-capacity-name')}</h3>
             <p style={body}>{wording('home', 'tools-capacity-text')}</p>
-            <Link href="/tools/capacity-planner" className="h-text-accent" style={{ display: 'inline-block', marginTop: '14px', fontSize: '15px', fontWeight: '500', color: 'var(--accent)' }}>{wording('home', 'tools-capacity-link')}</Link>
-          </div>
-          <div data-home-tool="tco-calculator" style={box}>
-            <h3 style={{ margin: '0', fontSize: '20px', fontWeight: '500', letterSpacing: '-.02em' }}>{wording('home', 'tools-tco-name')}</h3>
-            <p style={body}>{wording('home', 'tools-tco-text')}</p>
-            {built.tco
-              ? <Link href="/tools/tco-calculator" className="h-text-accent" style={{ display: 'inline-block', marginTop: '14px', fontSize: '15px', fontWeight: '500', color: 'var(--accent)' }}>{wording('home', 'tools-tco-link')}</Link>
-              : <span style={{ display: 'inline-block', marginTop: '14px', fontSize: '15px', color: 'var(--mute)' }}>{wording('home', 'tools-tco-soon')}</span>}
-          </div>
-          <Link href="/tools" data-home-tools-more className="h-text-accent" style={{ ...box, display: 'block', textDecoration: 'none', color: 'var(--ink)' }}>
-            <h3 style={{ margin: '0', fontSize: '20px', fontWeight: '500', letterSpacing: '-.02em' }}>{wording('home', 'tools-more')}</h3>
-            <p style={body}>{wording('home', 'tools-more-text')}</p>
-            <span style={{ display: 'inline-block', marginTop: '14px', fontSize: '15px', fontWeight: '500', color: 'var(--accent)' }} aria-hidden="true">→</span>
           </Link>
+          {built.tco
+            ? (
+              <Link href="/tools/tco-calculator" data-home-tool="tco-calculator" className="home-card" style={box}>
+                <ToolShot name="tco" alt={wording('home', 'tools-tco-alt')} />
+                <h3 style={toolTitle}>{wording('home', 'tools-tco-name')}</h3>
+                <p style={body}>{wording('home', 'tools-tco-text')}</p>
+              </Link>
+            )
+            : (
+              <div data-home-tool="tco-calculator" style={box}>
+                <ToolShot name="tco" alt={wording('home', 'tools-tco-alt')} />
+                <h3 style={toolTitle}>{wording('home', 'tools-tco-name')}</h3>
+                <p style={body}>{wording('home', 'tools-tco-text')}</p>
+                <span style={{ display: 'inline-block', marginTop: '14px', fontSize: '15px', color: 'var(--mute)' }}>{wording('home', 'tools-tco-soon')}</span>
+              </div>
+            )}
+          <Link href="/tools" data-home-tools-more className="home-card" style={box}>
+            <ToolShot name="more" alt={wording('home', 'tools-more-alt')} />
+            <h3 style={toolTitle}>{wording('home', 'tools-more')}</h3>
+            <p style={body}>{wording('home', 'tools-more-text')}</p>
+          </Link>
+        </div>
         </div>
       </section>
       <section className="desktop-only" style={{ ...section, paddingTop: ROW_GAP, paddingBottom: 'clamp(32px,4vw,56px)' }} aria-label={wording('home', 'main-section-label')}>
@@ -205,11 +227,11 @@ export function Home({ starts, parts, entries, applications, quote, built }: Hom
               </span>
             </div>
           )}
-                    <Link href="/how-its-built" data-home-built className="hg-built h-text-accent" style={{ ...box, alignSelf: 'stretch', display: 'block', textDecoration: 'none', color: 'var(--ink)' }}>
+                    <Link href="/how-its-built" data-home-built className="hg-built home-card" style={{ ...box, alignSelf: 'stretch', display: 'block', textDecoration: 'none', color: 'var(--ink)' }}>
             <div style={label}>{wording('home', 'built-label')}</div>
             <h2 style={h2}>{wording('home', 'built-title')}</h2>
             <p style={body}>{wording('home', 'built-text')}</p>
-            <span style={{ display: 'inline-block', marginTop: '14px', fontSize: '15px', fontWeight: '500', color: 'var(--accent)' }} aria-hidden="true">→</span>
+            <HomeMethodDiagram />
           </Link>
         </div>
       </section>

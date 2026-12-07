@@ -1,10 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="863" viewBox="0 0 1000 863" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">
-<rect width="1000" height="863" fill="#ffffff"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="989" viewBox="0 0 1000 989" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">
+<rect width="1000" height="989" fill="#ffffff"/>
 <text x="20" y="26" font-size="15" font-weight="bold" fill="#222">Home, first visit</text>
 <text x="20" y="44" font-size="11.5" fill="#555">/ · desktop, 1,440 px wide</text>
 <text x="980" y="26" font-size="11" fill="#555" text-anchor="end">Dashed: shown only in the case it names</text>
 <text x="980" y="44" font-size="11" fill="#555" text-anchor="end">Darker: something the visitor uses</text>
-<rect x="20" y="60" width="960" height="766.6666666666666" rx="8" fill="#fafafa" stroke="#333" stroke-width="1.5"/>
+<rect x="20" y="60" width="960" height="893.3333333333333" rx="8" fill="#fafafa" stroke="#333" stroke-width="1.5"/>
 <rect x="20.0" y="60.0" width="960.0" height="42.7" rx="5" fill="#e6e6e6" stroke="#8a8a8a" stroke-width="1.2"/>
 <text x="28.0" y="77.0" font-size="12" font-weight="bold" fill="#222">Header</text>
 <text x="28.0" y="92.0" font-size="10.5" fill="#333">isvara · Read · Ask · Applications · Practice · Tools · Downloads · Search ⌘K · theme</text>
@@ -21,47 +21,51 @@
 <text x="108.0" y="245.0" font-size="12" font-weight="bold" fill="#222">Search and Ask, each across the full width</text>
 <text x="108.0" y="260.0" font-size="10.5" fill="#333">Search box: the Book, figures, metrics, misreadings</text>
 <text x="108.0" y="275.0" font-size="10.5" fill="#333">Ask box: "Ask Agent E2 about your environment"  [Ask]</text>
-<rect x="100.0" y="286.7" width="392.0" height="86.7" rx="5" fill="#f3f3f3" stroke="#8a8a8a" stroke-width="1.2"/>
+<rect x="100.0" y="286.7" width="392.0" height="126.7" rx="5" fill="#f3f3f3" stroke="#8a8a8a" stroke-width="1.2"/>
 <text x="108.0" y="303.7" font-size="12" font-weight="bold" fill="#222">Application card: Private Cloud Manager (half the width)</text>
 <text x="108.0" y="318.7" font-size="10.5" fill="#333">The KPIs of a lab, explained by Agent E2</text>
-<text x="108.0" y="333.7" font-size="10.5" fill="#333">Runs in your private cloud · Try the hosted copy · How to get it</text>
-<rect x="508.0" y="286.7" width="392.0" height="86.7" rx="5" fill="#f3f3f3" stroke="#8a8a8a" stroke-width="1.2"/>
+<text x="108.0" y="333.7" font-size="10.5" fill="#333">One link as a whole; a small screenshot of the real application on the right, the text beside it</text>
+<rect x="508.0" y="286.7" width="392.0" height="126.7" rx="5" fill="#f3f3f3" stroke="#8a8a8a" stroke-width="1.2"/>
 <text x="516.0" y="303.7" font-size="12" font-weight="bold" fill="#222">Application card: Your own vCenter (half the width, once its hosted copy is live)</text>
 <text x="516.0" y="318.7" font-size="10.5" fill="#333">A rebuilt vCenter, sample data</text>
-<text x="516.0" y="333.7" font-size="10.5" fill="#333">Runs in your private cloud · Try the hosted copy · How to get it</text>
-<rect x="100.0" y="384.0" width="324.0" height="86.7" rx="5" fill="#f3f3f3" stroke="#8a8a8a" stroke-width="1.2"/>
-<text x="108.0" y="401.0" font-size="12" font-weight="bold" fill="#222">Tools: Capacity planner card (desktop only)</text>
-<text x="108.0" y="416.0" font-size="10.5" fill="#333">Heading "Tools" above the row, no small label</text>
-<text x="108.0" y="431.0" font-size="10.5" fill="#333">A name and one line</text>
-<rect x="440.0" y="384.0" width="324.0" height="86.7" rx="5" fill="#f3f3f3" stroke="#8a8a8a" stroke-width="1.2"/>
-<text x="448.0" y="401.0" font-size="12" font-weight="bold" fill="#222">Tools: TCO calculator card (desktop only)</text>
-<text x="448.0" y="416.0" font-size="10.5" fill="#333">A name and one line</text>
-<rect x="780.0" y="384.0" width="120.0" height="86.7" rx="5" fill="#f3f3f3" stroke="#8a8a8a" stroke-width="1.2"/>
-<text x="788.0" y="401.0" font-size="12" font-weight="bold" fill="#222">Tools: "More tools" card, half the width (desktop only)</text>
-<text x="788.0" y="416.0" font-size="10.5" fill="#333">Says there are more tools</text>
-<text x="788.0" y="431.0" font-size="10.5" fill="#333">One link to /tools</text>
-<rect x="100.0" y="481.3" width="392.0" height="86.7" rx="5" fill="#dcdcdc" stroke="#5c5c5c" stroke-width="1.2"/>
-<text x="108.0" y="498.3" font-size="12" font-weight="bold" fill="#222">Quote of the week (half the width, as high as the quiz)</text>
-<text x="108.0" y="513.3" font-size="10.5" fill="#333">One of the author's lines, the mistake it corrects shown in red above it</text>
-<text x="108.0" y="528.3" font-size="10.5" fill="#333">Click: the detail</text>
-<text x="108.0" y="543.3" font-size="10.5" fill="#333">CIO brief: the eleven corrections on one page →</text>
-<rect x="508.0" y="481.3" width="392.0" height="86.7" rx="5" fill="#dcdcdc" stroke="#5c5c5c" stroke-width="1.2"/>
-<text x="516.0" y="498.3" font-size="12" font-weight="bold" fill="#222">Quiz of the week (half the width, as high as the quote)</text>
-<text x="516.0" y="513.3" font-size="10.5" fill="#333">Five questions for the week</text>
-<text x="516.0" y="528.3" font-size="10.5" fill="#333">A score to share</text>
-<rect x="100.0" y="578.7" width="800.0" height="133.3" rx="5" fill="#f3f3f3" stroke="#8a8a8a" stroke-width="1.2"/>
-<text x="108.0" y="595.7" font-size="12" font-weight="bold" fill="#222">The Book</text>
-<text x="108.0" y="610.7" font-size="10.5" fill="#333">Left, wide: The SP5 Framework · By Objects: Guest OS · VM · ESXi · Cluster · Datastore</text>
-<text x="108.0" y="625.7" font-size="10.5" fill="#333">By Technologies: CPU · Memory · Storage · Network · By Operations: Performance · Capacity · Availability · Configuration</text>
-<text x="108.0" y="640.7" font-size="10.5" fill="#333">Right, narrow: Read as a book (a link): Executive Summary · Part 1 · Part 2 · Part 3 · Part 4</text>
-<rect x="100.0" y="733.3" width="256.0" height="80.0" rx="5" fill="#ffffff" stroke="#5c5c5c" stroke-width="1.2" stroke-dasharray="6 4"/>
-<text x="108.0" y="750.3" font-size="12" font-weight="bold" fill="#222">What isvara.io is (first visit only)</text>
-<text x="108.0" y="765.3" font-size="10.5" fill="#333">One line on what isvara.io is, then:</text>
-<text x="108.0" y="780.3" font-size="10.5" fill="#333">Search · Ask · Read</text>
-<rect x="372.0" y="733.3" width="528.0" height="80.0" rx="5" fill="#f3f3f3" stroke="#8a8a8a" stroke-width="1.2"/>
-<text x="380.0" y="750.3" font-size="12" font-weight="bold" fill="#222">Spec-driven Development (the rest of the row, beside the welcome strip)</text>
-<text x="380.0" y="765.3" font-size="10.5" fill="#333">Tutorial on building</text>
-<text x="380.0" y="780.3" font-size="10.5" fill="#333">with an AI agent</text>
-<text x="380.0" y="795.3" font-size="10.5" fill="#333">The whole box is one link</text>
-<text x="20" y="849" font-size="10.5" fill="#777">Drawn by build/website/scripts/draw-wireframes.mjs; the same parts are listed as text under the image.</text>
+<text x="516.0" y="333.7" font-size="10.5" fill="#333">One link as a whole; a small screenshot of the real application on the right, the text beside it</text>
+<rect x="100.0" y="424.0" width="324.0" height="126.7" rx="5" fill="#f3f3f3" stroke="#8a8a8a" stroke-width="1.2"/>
+<text x="108.0" y="441.0" font-size="12" font-weight="bold" fill="#222">Tools: Capacity planner card (desktop only), inside the large Tools section</text>
+<text x="108.0" y="456.0" font-size="10.5" fill="#333">Heading "Tools" at the top of the section, no small label</text>
+<text x="108.0" y="471.0" font-size="10.5" fill="#333">A picture of the tool, a name and one line</text>
+<text x="108.0" y="486.0" font-size="10.5" fill="#333">The whole card is one link</text>
+<rect x="440.0" y="424.0" width="324.0" height="126.7" rx="5" fill="#f3f3f3" stroke="#8a8a8a" stroke-width="1.2"/>
+<text x="448.0" y="441.0" font-size="12" font-weight="bold" fill="#222">Tools: TCO calculator card (desktop only)</text>
+<text x="448.0" y="456.0" font-size="10.5" fill="#333">A picture of the tool, a name and one line</text>
+<text x="448.0" y="471.0" font-size="10.5" fill="#333">The whole card is one link</text>
+<rect x="780.0" y="424.0" width="120.0" height="126.7" rx="5" fill="#f3f3f3" stroke="#8a8a8a" stroke-width="1.2"/>
+<text x="788.0" y="441.0" font-size="12" font-weight="bold" fill="#222">Tools: "More tools" card, half the width (desktop only)</text>
+<text x="788.0" y="456.0" font-size="10.5" fill="#333">A picture, says there are more tools</text>
+<text x="788.0" y="471.0" font-size="10.5" fill="#333">The whole card is one link to /tools</text>
+<rect x="100.0" y="561.3" width="392.0" height="100.0" rx="5" fill="#dcdcdc" stroke="#5c5c5c" stroke-width="1.2"/>
+<text x="108.0" y="578.3" font-size="12" font-weight="bold" fill="#222">Quote of the week (half the width, as high as the quiz)</text>
+<text x="108.0" y="593.3" font-size="10.5" fill="#333">One quote: the common belief, in red</text>
+<text x="108.0" y="608.3" font-size="10.5" fill="#333">Correction block: "The above is wrong. Reason is …", two to three sentences, no label</text>
+<text x="108.0" y="623.3" font-size="10.5" fill="#333">Click: the detail</text>
+<text x="108.0" y="638.3" font-size="10.5" fill="#333">CIO brief: the eleven corrections on one page</text>
+<rect x="508.0" y="561.3" width="392.0" height="100.0" rx="5" fill="#dcdcdc" stroke="#5c5c5c" stroke-width="1.2"/>
+<text x="516.0" y="578.3" font-size="12" font-weight="bold" fill="#222">Test your skills: quiz of the week (half the width, as high as the quote)</text>
+<text x="516.0" y="593.3" font-size="10.5" fill="#333">Five questions for the week</text>
+<text x="516.0" y="608.3" font-size="10.5" fill="#333">A score to share</text>
+<rect x="100.0" y="672.0" width="800.0" height="133.3" rx="5" fill="#f3f3f3" stroke="#8a8a8a" stroke-width="1.2"/>
+<text x="108.0" y="689.0" font-size="12" font-weight="bold" fill="#222">The Book</text>
+<text x="108.0" y="704.0" font-size="10.5" fill="#333">Left, wide: The SP5 Framework · By Objects: Guest OS · VM · ESXi · Cluster · Datastore</text>
+<text x="108.0" y="719.0" font-size="10.5" fill="#333">By Technologies: CPU · Memory · Storage · Network · By Operations: Performance · Capacity · Availability · Configuration</text>
+<text x="108.0" y="734.0" font-size="10.5" fill="#333">Right, narrow: Read as a book (a link): Executive Summary · Part 1 · Part 2 · Part 3 · Part 4</text>
+<rect x="100.0" y="816.0" width="256.0" height="80.0" rx="5" fill="#ffffff" stroke="#5c5c5c" stroke-width="1.2" stroke-dasharray="6 4"/>
+<text x="108.0" y="833.0" font-size="12" font-weight="bold" fill="#222">What isvara.io is (first visit only)</text>
+<text x="108.0" y="848.0" font-size="10.5" fill="#333">One line on what isvara.io is, then:</text>
+<text x="108.0" y="863.0" font-size="10.5" fill="#333">Search · Ask · Read</text>
+<rect x="372.0" y="816.0" width="528.0" height="126.7" rx="5" fill="#f3f3f3" stroke="#8a8a8a" stroke-width="1.2"/>
+<text x="380.0" y="833.0" font-size="12" font-weight="bold" fill="#222">Spec-driven Development (the rest of the row, beside the welcome strip)</text>
+<text x="380.0" y="848.0" font-size="10.5" fill="#333">Tutorial on building</text>
+<text x="380.0" y="863.0" font-size="10.5" fill="#333">with an AI agent</text>
+<text x="380.0" y="878.0" font-size="10.5" fill="#333">Diagram: Requirements, Architecture, Design, Build, Test</text>
+<text x="380.0" y="893.0" font-size="10.5" fill="#333">The whole box is one link</text>
+<text x="20" y="975" font-size="10.5" fill="#777">Drawn by build/website/scripts/draw-wireframes.mjs; the same parts are listed as text under the image.</text>
 </svg>

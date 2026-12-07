@@ -2,7 +2,7 @@
 //   T-SITE-013a  the quote changes at Monday 00:00 in Singapore, and the schedule starts again after the last entry
 //   T-SITE-013c  a changed word of a quote makes check:quotes fail, so the check reads the Book and not its own copy
 //   T-SITE-012b  a week's address keeps its quote after later weeks, and a year with a 53rd week still counts
-//   T-SITE-012c  (with BASE_URL) the wrong line comes first, then the label "Wrong", then the quote, on each of the 20 weeks and in the home box; a week with no wrong line shows the quote alone
+//   T-SITE-012c  (with BASE_URL) the wrong line comes first, then the label "Wrong", then the quote, on each of the 20 weeks' pages; a week with no wrong line shows the quote alone (the home box follows T-SITE-002i since 2026-12-07)
 //   T-SITE-012a  (figure, with BASE_URL) every week with a figure shows it, and every week without one shows none and no empty frame
 //   T-SITE-012a  (with BASE_URL) the home page's quote opens the week's page, with the quote, the text, a figure and Book links that resolve
 // Run: node ../../qa/test-quote-week.mjs     BASE_URL=http://localhost:3000 node ../../qa/test-quote-week.mjs   (CHROME_PATH names a Chrome)
@@ -12,6 +12,7 @@ import { join } from 'node:path'
 import { spawnSync } from 'node:child_process'
 import { currentWeek, entryOfAddress, WEEK_ONE_MONDAY } from '../build/website/site-logic/practice/quoteWeek.mjs'
 import { req } from './lib/website-modules.mjs'
+import { wordingEntry } from './lib/wording.mjs'
 
 const problems = []
 const expect = (ok, what) => { if (!ok) problems.push(what) }
@@ -76,24 +77,25 @@ if (base) {
     const link = await page.$('[data-quote-of-the-week]')
     expect(!!link, '012a: the home page shows the quote of the week')
     if (link) {
-      const shown = (await link.textContent()) ?? ''
       const now = currentWeek(new Date(), N)
-      expect(shown.includes(weeks[now.index].quote), `012a: the home page shows this week's quote (week ${now.index + 1})`)
-      // T-SITE-012c: the home box follows the same order as the week's page.
+      // T-SITE-002i (the author's ruling of 2026-12-07): the home box holds one quote and, for a week with a mistake, a correction block. A week with
+      // a method shows the Book's quote alone. The week's own page keeps the order of T-SITE-012c.
+      const cur = weeks[now.index]
       const box = await link.evaluate((el) => ({
         text: el.textContent.replace(/\s+/g, ' '),
-        struck: el.querySelector('[data-wrong-line]')?.textContent ?? null,
+        quotes: el.querySelectorAll('[data-quote]').length,
+        quote: el.querySelector('[data-quote]')?.textContent ?? null,
         red: (() => { const w = el.querySelector('[data-wrong-line]'); return w ? getComputedStyle(w).color : null })(),
         hasStrike: !!el.querySelector('s') || (el.querySelector('[data-wrong-line]') ? getComputedStyle(el.querySelector('[data-wrong-line]')).textDecorationLine.includes('line-through') : false),
         label: !!el.querySelector('[data-wrong-label]'),
+        correction: el.querySelector('[data-correction]')?.textContent.replace(/\s+/g, ' ').trim() ?? null,
       }))
-      const cur = weeks[now.index]
       const isRed = (c) => { const m = /rgba?\((\d+), (\d+), (\d+)/.exec(c ?? ''); return !!m && +m[1] >= 190 && +m[2] <= 110 && +m[3] <= 110 }
       if (cur.strike) {
-        const i1 = box.text.indexOf(cur.strike), i2 = box.text.indexOf('Wrong'), i3 = box.text.indexOf(cur.quote)
-        expect(box.struck === `“${cur.strike}”` && box.label && !box.hasStrike && isRed(box.red) && i1 >= 0 && i1 < i2 && i2 < i3, `012c: the home box shows the wrong line in red with no strike, then "Wrong", then the quote (week ${now.index + 1})`)
+        expect(box.quotes === 1 && box.quote === `“${cur.strike}”` && isRed(box.red) && !box.hasStrike && !box.label && !/Wrong/.test(box.text), `002i: the home box shows the belief as its one quote, in red, with no label "Wrong" (week ${now.index + 1})`)
+        expect(!!box.correction && box.correction.startsWith(wordingEntry('home', 'correction-intro')) && box.text.indexOf(cur.strike) < box.text.indexOf(wordingEntry('home', 'correction-intro')), `002i: the correction block comes after the quote and opens with the wording's correction-intro (week ${now.index + 1})`)
       } else {
-        expect(box.struck === null && !box.label && !/Wrong/.test(box.text), `012c: the home box of a week with no wrong line shows the quote alone (week ${now.index + 1})`)
+        expect(box.quotes === 1 && box.quote === `“${cur.quote}”` && box.correction === null && !box.label && !/Wrong/.test(box.text) && !box.text.includes(wordingEntry('home', 'correction-intro')), `002i: the home box of a week with no belief shows the Book's quote alone (week ${now.index + 1})`)
       }
       await link.click()
       await page.waitForURL(/\/week\/\d{4}-w\d{2}$/)

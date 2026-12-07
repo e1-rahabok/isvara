@@ -148,6 +148,8 @@ jobs:
         run: |
           npm run test:week-quiz
           npm run check:quotes
+      - name: The correction under the home page's quote is the author's text, two or three sentences (T-SITE-002i)
+        run: npm run test:home-correction
       - name: The I/O path infographic is what its module draws (R-CONTENT-014)
         run: npm run check:io-path
       - name: The pin names the workspace's newest tutorial change (R-WS-034, T-WS-034d)
