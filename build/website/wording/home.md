@@ -99,8 +99,8 @@ The Book
 The material has been optimized for on-line consumption. You can consume in 3 different ways. If you prefer the traditional reading, go to "Read as a book". The Book is built on the SP5 Framework, the IT business strategy supported by five components: Policy, Pillars, Process, People, Platform.
 
 ## book-in-order
-<!-- Shown: the grey label above the list of Parts, in the narrow column of the Book box -->
-In order
+<!-- Shown: the label above the list of Parts, in the narrow column of the Book box; one link to the Book's page -->
+Read as a book
 
 ## book-framework
 <!-- Shown: the framework row of the Book box; the whole label is one link to the framework's page -->
@@ -117,10 +117,6 @@ By Objects
 ## book-by-technologies
 <!-- Shown: the grey label at the left of the row of technologies -->
 By Technologies
-
-## book-open
-<!-- Shown: the button at the bottom of the Book box -->
-Remove this line as it's not necessary. Each text above should be individual links.
 
 ## first-visit-text
 <!-- Shown: the box a first-time visitor sees beside the Book box -->
@@ -154,10 +150,6 @@ A tutorial on building with an AI agent
 ## built-text
 <!-- Shown: the text of that box -->
 Learn how a multi-repository system (Isvara, Agent E2, Private Cloud Manager, vCommunity adapter) were built using the specification-driven AI development.
-
-## built-link
-<!-- Shown: the link of that box -->
-Remove this line as it's not necessary. The whole card is the link. 
 
 ## phone-section-label
 <!-- Shown: the name of the phone's area below the Ask box for a screen reader; not seen on the page -->
