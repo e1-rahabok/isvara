@@ -129,9 +129,9 @@ export const topicName = (map, topic) => (map.starts ?? []).flatMap((st) => st.t
 export const visibleCourses = (map) => (map.courses ?? []).filter((c) => typeof c.reviewed === 'string' && DATE.test(c.reviewed));
 /**
  * The courses a deployment shows (R-CONTENT-012): isvara.io only the reviewed ones; the parallel site also the built ones the author
- * has not reviewed, which it marks as drafts. Only the author's word sets `reviewed`.
+ * has not reviewed, with no mark. Only the author's word sets `reviewed`.
  */
-export const shownCourses = (map, { drafts = false } = {}) => (drafts ? (map.courses ?? []) : visibleCourses(map));
+export const shownCourses = (map, { unreviewed = false } = {}) => (unreviewed ? (map.courses ?? []) : visibleCourses(map));
 
 const sameSet = (a, b) => a.length === b.length && a.every((t) => b.includes(t));
 
@@ -197,13 +197,13 @@ export function viewOfSection(data, s) {
 }
 
 /** A course as the page shows it (R-CONTENT-010): its lessons in order, each with its line, its sections, its notes and its gap. */
-export function courseView(map, data, courseId, noteTitle = (id) => id, { drafts = false } = {}) {
-  const course = shownCourses(map, { drafts }).find((c) => c.id === courseId);
+export function courseView(map, data, courseId, noteTitle = (id) => id, { unreviewed = false } = {}) {
+  const course = shownCourses(map, { unreviewed }).find((c) => c.id === courseId);
   if (!course) return null;
   return {
     id: course.id,
     name: topicName(map, course.id),
-    draft: !(typeof course.reviewed === 'string' && DATE.test(course.reviewed)),
+    unreviewed: !(typeof course.reviewed === 'string' && DATE.test(course.reviewed)),
     lessons: course.lessons.map((l, n) => ({
       n: n + 1,
       title: l.title,

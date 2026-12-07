@@ -22,8 +22,8 @@ const counted = (tool: string) => {
 };
 const READ_ONLY = { readOnlyHint: true, openWorldHint: false, idempotentHint: true, destructiveHint: false } as const;
 // A course the author has not reviewed shows on the parallel site only (R-CONTENT-012); no output says so.
-const drafts = () => !isLiveSite();
-const courses = () => (shownCourses(bookMap, { drafts: drafts() }) as { id: string; reviewed?: string }[]).map((c) => ({ topic: c.id, name: topicName(bookMap, c.id) as string }));
+const unreviewed = () => !isLiveSite();
+const courses = () => (shownCourses(bookMap, { unreviewed: unreviewed() }) as { id: string; reviewed?: string }[]).map((c) => ({ topic: c.id, name: topicName(bookMap, c.id) as string }));
 
 function siteMapText(): string | null {
   for (const p of [path.join(process.cwd(), '..', '..', 'requirements', 'site-map.md'), path.join(process.cwd(), 'requirements', 'site-map.md')]) {
@@ -64,7 +64,7 @@ export function registerLearnTools(server: McpServer) {
     },
     async ({ topic }) => {
       counted('read_course');
-      const c = courseView(bookMap, viewData, topic.trim().toLowerCase(), noteTitle, { drafts: drafts() }) as null | { id: string; name: string; lessons: { n: number; title: string; line: string | null; check: boolean; sections: { href: string; heading: string }[]; notes: { id: string; title: string }[]; gap: string | null }[] };
+      const c = courseView(bookMap, viewData, topic.trim().toLowerCase(), noteTitle, { unreviewed: unreviewed() }) as null | { id: string; name: string; lessons: { n: number; title: string; line: string | null; check: boolean; sections: { href: string; heading: string }[]; notes: { id: string; title: string }[]; gap: string | null }[] };
       if (!c) {
         const known = courses().map((x) => x.topic).join(', ');
         return { content: [{ type: 'text' as const, text: fenced({ source: 'the courses', edition: editionOf(), text: `No course "${field(topic, 60)}". Topics with a course: ${known}.` }) }], structuredContent: { topic: field(topic, 60), name: '', lessons: [] } };

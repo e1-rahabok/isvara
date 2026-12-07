@@ -77,11 +77,11 @@ const fixture = {
 {
   expect(visibleCourses(fixture).map((c) => c.id).join() === 'cpu', 'T-CONTENT-012a: the fixture course with no review date is shown, or the reviewed one is left out')
   expect(courseView(fixture, data, 'network') === null, 'T-CONTENT-012a: a course with no review date has a view')
-  // A real course has a well-formed review date or none; with none it is a draft (T-CONTENT-012b), and isvara.io leaves it out.
+  // A real course has a well-formed review date or none; with none it is unreviewed (T-CONTENT-012b), and isvara.io leaves it out.
   for (const c of real.courses) expect(c.reviewed === undefined || /^\d{4}-\d{2}-\d{2}$/.test(c.reviewed), `T-CONTENT-012a: course ${c.id} of the real map has a review date that is not a date`)
-  const dv = courseView(fixture, data, 'network', undefined, { drafts: true })
-  expect(dv && dv.draft === true && dv.lessons.every((l) => l.line === null), 'T-CONTENT-012b: a draft course view is not marked as a draft, or shows a line Claude drafted')
-  expect(courseView(fixture, data, 'cpu', undefined, { drafts: true }).draft === false, 'T-CONTENT-012b: a reviewed course is marked as a draft')
+  const dv = courseView(fixture, data, 'network', undefined, { unreviewed: true })
+  expect(dv && dv.unreviewed === true && dv.lessons.every((l) => l.line === null), 'T-CONTENT-012b: an unreviewed course view is not flagged unreviewed, or shows a line Claude drafted')
+  expect(courseView(fixture, data, 'cpu', undefined, { unreviewed: true }).unreviewed === false, 'T-CONTENT-012b: a reviewed course is flagged unreviewed')
 }
 // T-CONTENT-011c, on a fixture map: a topic with no point listed with network is not offered.
 {
@@ -270,13 +270,13 @@ if (base) {
     const sitemap = await (await fetch(new URL('/sitemap.xml', base))).text()
     expect(sitemap.includes('/learn/cpu/lessons/1</loc>'), 'T-CONTENT-010d: the lesson pages are not in the sitemap')
   }
-  // T-CONTENT-012b: a built course the author has not reviewed shows as a draft, with no review date, no drafted line and no index entry.
+  // T-CONTENT-012b: a built course the author has not reviewed shows with no draft remark, no review date, no drafted line and no index entry.
   for (const c of real.courses.filter((c) => !c.reviewed)) {
     const html = pageOf[c.id].html
     const bare = withoutBookText(html)
-    expect(/Draft: the author has not reviewed this course yet/.test(text(html)), `T-CONTENT-012b: /learn/${c.id} is not marked as a draft`)
-    expect(!/reviewed (it )?on|reviewed by the author on|\b20\d\d-\d\d-\d\d\b/.test(text(bare).replace(/Draft: the author has not reviewed this course yet\./, '')), `T-CONTENT-012b: /learn/${c.id} names a review date`)
-    expect(/<meta name="robots" content="noindex/.test(html), `T-CONTENT-012b: /learn/${c.id} is a draft and is not noindex`)
+    expect(!/Draft|has not reviewed/.test(text(html)) && !/data-draft/.test(html), `T-CONTENT-012b: /learn/${c.id} shows a draft remark`)
+    expect(!/reviewed (it )?on|reviewed by the author on|\b20\d\d-\d\d-\d\d\b/.test(text(bare)), `T-CONTENT-012b: /learn/${c.id} names a review date`)
+    expect(/<meta name="robots" content="noindex/.test(html), `T-CONTENT-012b: /learn/${c.id} is unreviewed and is not noindex`)
     const firstLine = c.lessons.find((l) => l.line)?.line
     if (firstLine) expect(!text(bare).includes(firstLine.slice(0, 40)), `T-CONTENT-012b: /learn/${c.id} shows a line Claude drafted before the author accepted the course`)
   }

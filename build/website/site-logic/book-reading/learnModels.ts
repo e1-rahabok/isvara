@@ -13,8 +13,8 @@ import type { PathsModel } from '@/user-interface/learn/PathsNav';
 // Turns the course map into what the three /learn pages draw. Pure given the map and the Book's indexes (bookMap.mjs holds the rules).
 const START_NAME: Record<string, string> = { object: 'Object', technology: 'Technology', operation: 'Operations' };
 // The parallel site also shows the built courses the author has not reviewed, with no mark; isvara.io shows reviewed ones only (R-CONTENT-012).
-const drafts = !isLiveSite();
-const shown = () => shownCourses(bookMap, { drafts }) as { id: string; reviewed?: string }[];
+const unreviewed = !isLiveSite();
+const shown = () => shownCourses(bookMap, { unreviewed }) as { id: string; reviewed?: string }[];
 const hasCourse = (topic: string) => shown().some((c) => c.id === topic);
 
 export const courseTopics = (): string[] => shown().map((c) => c.id);
@@ -82,12 +82,12 @@ const crumbs = (topics: string[]) => [
 ];
 
 export function courseModel(topic: string): CourseModel | null {
-  const c = courseView(bookMap, viewData, topic, noteTitle, { drafts });
+  const c = courseView(bookMap, viewData, topic, noteTitle, { unreviewed });
   if (!c) return null;
   const startName = START_NAME[startOf(bookMap, topic) as string] ?? '';
   return {
     name: c.name,
-    draft: c.draft,
+    unreviewed: c.unreviewed,
     trail: [{ name: 'The Book', href: '/learn' }, { name: startName }, { name: c.name }],
     lessons: c.lessons,
     paths: pathsOf([topic]),
