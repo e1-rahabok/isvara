@@ -14,7 +14,7 @@ import { Actions, AskButton, Cites, CopyButton, PdfButton, Columns, Instrument, 
 // Tool 07 in the Signal design. The maths is Agent E2’s planning calculator (site-logic/calculators/capacityPlanner); every
 // default is a row of Agent E2’s capacity catalog (R-TOOL-002). Laid out as the dial is: how many VMs fit is the
 // instrument, the host and the three classes of service drive it.
-const READ_HREFS = ['/read/part-1/capacity-management#capacity-model', '/read/part-1/capacity-management#4-dimensions-of-capacity', '/read/part-1/value-management#private-cloud--public-cloud'];
+const READ_HREFS = ['/read/part-1/capacity-management/capacity-model', '/read/part-1/capacity-management/capacity-model#4-dimensions-of-capacity', '/read/part-1/value-management/private-cloud--public-cloud'];
 
 /** One shade of the accent per class, densest last: the band colours stay reserved for the verdict.
  *  --accent, not --accent-fill, so the lighter shades still read on the light theme's cream. */

@@ -26,7 +26,7 @@ export function CourseTrail({ uses, lessons }: { uses: Use[]; lessons: Lessons }
   }, [uses, lessons]);
   if (!at) return null;
   return (
-    <p data-course-trail style={{ margin: '14px 0 0', fontFamily: MONO, fontSize: '12.5px', color: 'var(--mute)' }}>
+    <p data-course-trail style={{ margin: '40px 0 0', fontFamily: MONO, fontSize: '12.5px', color: 'var(--mute)' }}>
       <Link href={`/learn/${at.id}/lessons/${at.lesson.n}`} className="h-text-accent">{at.name} course, lesson {at.lesson.n}: {at.lesson.title}</Link>
       {at.next && <> · <Link href={`/learn/${at.id}/lessons/${at.next.n}`} className="h-text-accent" style={{ color: 'var(--accent)' }}>Next lesson →</Link></>}
     </p>

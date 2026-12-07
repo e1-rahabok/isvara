@@ -242,7 +242,7 @@ body:has(.sig){background:#0e1014}
    nav sticks beside the article on wide screens; once the columns wrap it sits on its own line above
    the article, where sticking would float it over the text, so there it scrolls away instead. */
 @media (max-width:979.98px){.sig .sig-reader-nav{position:static!important}}
-/* The left list is wide enough for a section title such as "2.1 · A Day in the Life of a Cloud Admin" on one line (E1, 2026-12-07; 420 px holds the longest title, a technical note, on one line); the right column sits against the right edge. */
+/* The left list is wide enough for a section title such as "2.1 · A Day in the Life of a Cloud Admin" on one line (E1, 2026-12-07; 420 px holds the longest title, a technical note, on one line); the page text takes the rest of the width. */
 @media (min-width:980px){.sig .sig-reader-wide{flex:0 1 300px!important}}
 @media (min-width:1024px){.sig .sig-reader-wide{flex:0 0 clamp(420px,30vw,440px)!important}}
 /* The reader's chapter list (reader/ChapterNav): the left rail when there is room for it, folded

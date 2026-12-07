@@ -7,7 +7,7 @@ export async function run(j) {
   page.on('response', (r) => {
     if (new URL(r.url()).origin === new URL(j.base).origin && /\.js(\?|$)/.test(r.url())) scripts.push(r)
   })
-  await j.step('open a Book page with an empty cache', () => j.open('/read/part-3/cpu'))
+  await j.step('open a Book page with an empty cache', () => j.open('/read/part-3/cpu/architecture'))
   await j.step('no script of the first load holds the spreadsheet reader', async () => {
     // The page releases its scripts after its first frame (R-PERF-001), so they arrive a moment after the page's own load.
     for (let i = 0; i < 100 && !scripts.length; i++) await page.waitForTimeout(100)

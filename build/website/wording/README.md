@@ -21,6 +21,7 @@ Move status: in progress
 | The SP5 Framework in its order | `/learn/sp5-framework` | [learn-sp5-framework.md](learn-sp5-framework.md) |
 | Practice | `/practice` | [practice.md](practice.md) |
 | The whole concept | `/concept` | [concept.md](concept.md) |
+| Downloads | `/download` | [download.md](download.md) |
 | CIO brief | `/leaders` | [leaders.md](leaders.md) |
 | Quote of the week | `/week/{week}` | [week.md](week.md) |
 | Header, menu and footer | every page | [frame.md](frame.md) |
@@ -36,7 +37,6 @@ The words of these pages are still in the site's code, except for a page that is
 
 - `2am`
 - `ask`
-- `download`
 - `health-check`
 - `how-its-built-chapter`
 - `how-its-built-template`
@@ -93,6 +93,9 @@ Moved in the second Home pull request: the tab-title ending, the keywords, and t
 
 - The name of the demo link, "Try the PCM demo".
   - Typed in `site-logic/common/pcmDemo.ts`, shared by the menu, the manual and the concept page.
+  - Read by visitors.
+- The names, notes and descriptions of the downloadable folders and files.
+  - Typed in `site-logic/common/downloads.ts`, in a list that the archive build also reads.
   - Read by visitors.
 - The "Know this area? Write to us" links.
   - Typed in `user-interface/learn/WriteToUs.tsx`, shared by several pages, and not yet on the lint list.

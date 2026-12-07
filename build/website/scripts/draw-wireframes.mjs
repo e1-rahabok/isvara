@@ -106,15 +106,13 @@ const PAGES = [
     ],
   },
   {
-    id: 'article', title: 'A page of the Book', address: '/read/part-3/cpu#architecture', screen: DESKTOP, h: 900,
+    id: 'article', title: 'A page of the Book', address: '/read/part-1/performance-management/baseline-profiling', screen: DESKTOP, h: 900,
     parts: [
       HEADER,
-      { c: 1, w: 3, y: 112, h: 584, t: 'Left column: The Guide', l: ['Parts and chapters, wide enough for a section title on one line', 'The chapter in view is marked'] },
-      { c: 4, w: 6, y: 112, h: 70, t: 'Title', l: ['CPU, 33 px, 1.5 times the headings below it'] },
-      { c: 4, w: 6, y: 198, h: 498, t: 'The page', l: ['The Book\'s text, with a link wherever it names another page', 'Its tables and figures, as in Word; a figure opens full size', 'Where it names another chapter, a link'] },
-      { c: 10, w: 3, y: 112, h: 440, t: 'Right column, against the right edge', l: ['On this page (scroll-spy)', 'From a course: this lesson, Next lesson', 'Technical note: the NUMA guide →', 'Previous: The World of Metrics', 'Next: Memory'] },
-      { c: 10, w: 3, y: 566, h: 130, kind: 'input', t: 'Actions', l: ['Ask about this', 'Download the book'] },
-      { c: 1, w: 12, y: 720, h: 110, t: 'Footer of the page', l: ['With thanks to: the senders of accepted corrections', 'Part 3 Counters, from the Word book · Downloads'] },
+      { c: 1, w: 3, y: 112, h: 584, t: 'Left column: The Guide', l: ['Parts, chapters and the sections of the open chapter, on one line each', 'Under the section in view: its lower headings, folded to "Headings in this section" above 8'] },
+      { c: 4, w: 9, y: 112, h: 70, t: 'Title', l: ['Baseline Profiling, 33 px, 1.5 times the headings below it'] },
+      { c: 4, w: 9, y: 198, h: 498, t: 'The page', l: ['The section\'s text, with a link wherever it names another page', 'Its tables and figures, as in Word; a figure opens full size', 'Previous and next section; the lesson and next lesson from a course'] },
+      { c: 1, w: 12, y: 720, h: 110, t: 'Footer of the page', l: ['With thanks to: the senders of accepted corrections', 'Part 1 Concepts, from the Word book · Downloads'] },
     ],
   },
   {

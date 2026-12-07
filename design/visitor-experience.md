@@ -119,7 +119,7 @@ isvara.io is built for the desktop (PRINCIPLE-8). Below 768 pixels a page offers
 | On a phone | What it holds |
 |---|---|
 | Home | The Ask box, search, this week, the invitation |
-| A page of the Book | The page in one column; "On this page" folded; Ask about this |
+| A page of the Book | The section in one column; its lower headings folded in the list above it |
 | The whole concept | One column; each drawing scaled to the screen |
 | Tutorial chapter | One column; the contents list opens from the top; previous and next at the end |
 | A course and `/learn` | The ways in as a list; a course's lessons in order |
@@ -298,12 +298,10 @@ The page a CIO reads in three minutes ([design-directions.md](design-directions.
 <details><summary>The parts, top to bottom</summary>
 
 1. **Header** (full width): isvara · Read · Ask · Applications · Practice · Tools · Downloads · Search ⌘K · theme
-2. **Left column: The Guide** (columns 1 to 3 of 12): Parts and chapters, wide enough for a section title on one line; The chapter in view is marked
-3. **Title** (columns 4 to 9 of 12): CPU, 33 px, 1.5 times the headings below it
-4. **Right column, against the right edge** (columns 10 to 12 of 12): On this page (scroll-spy); From a course: this lesson, Next lesson; Technical note: the NUMA guide →; Previous: The World of Metrics; Next: Memory
-5. **The page** (columns 4 to 9 of 12): The Book's text, with a link wherever it names another page; Its tables and figures, as in Word; a figure opens full size; Where it names another chapter, a link
-6. **Actions** (columns 10 to 12 of 12, to use): Ask about this; Download the book
-7. **Footer of the page** (columns 1 to 12 of 12): With thanks to: the senders of accepted corrections; Part 3 Counters, from the Word book · Downloads
+2. **Left column: The Guide** (columns 1 to 3 of 12): Parts, chapters and the sections of the open chapter, on one line each; Under the section in view: its lower headings, folded to "Headings in this section" above 8
+3. **Title** (columns 4 to 12 of 12): Baseline Profiling, 33 px, 1.5 times the headings below it
+4. **The page** (columns 4 to 12 of 12): The section's text, with a link wherever it names another page; Its tables and figures, as in Word; a figure opens full size; Previous and next section; the lesson and next lesson from a course
+5. **Footer of the page** (columns 1 to 12 of 12): With thanks to: the senders of accepted corrections; Part 1 Concepts, from the Word book · Downloads
 
 </details>
 <!-- end wireframe article -->
@@ -501,7 +499,7 @@ J8 A leader's three minutes
 - **The header carries the four return reasons and Practice.** Why: a visitor returns for learning, an expert, tools and what changed (SCOPE-9), and Practice is the way back for learners. Rejected: one entry per feature, as today's header has seven, because the menu then lists features and the reasons disappear among them; a single "Explore" entry, because it hides the reasons. Serves: R-SITE-001, GOAL-6.
 - **The home page asks and searches first, and the three paths come next.** Why: the visitor with a live problem (J3) and the visitor with one question (J1) want the shortest way to an answer; the learner (J2) is one click lower. Rejected: the paths first and Ask below them, because the visitor with a problem then has to scroll. Serves: R-SITE-002, J1, J3.
 - **A topic is a course of six lessons in teaching order: how it works, how it is measured, how its performance is managed, how its capacity is managed, when it goes wrong, check yourself.** Why: the Book needs proper training material; the four lenses give the order, with the lens of management taken as performance and capacity, and a lesson the Book lacks shows as a gap. Rejected: four lens columns of pages side by side, because they read as a catalogue with no order to follow. Serves: R-CONTENT-010, R-CONTENT-012, J2.
-- **A page of the Book puts its links to the rest of the site in a right column against the right edge, and two actions under them: ask and download the book. Nothing sits above the title.** Why: the reader at the end of a section looks for the next step, and each action starts a journey (J3); E1 removed the trail, "Report a mistake", the courses, the diagrams and the dates above the title (E1, 2026-12-07, round 10 of the author's input). Rejected: the links at the end of the page only, because a reader of a long chapter never reaches them. Serves: R-CONTENT-006, R-ASK-005, J1.
+- **A page of the Book has two columns, the list of the Book at the left and the text, and each section has a page and an address of its own. Nothing sits above the title and no third column stands at the right.** Why: a reader shares or keeps one section by its address, and a third column showed the same headings twice and squeezed the text (E1, 2026-12-07, round 10 of the author's input); the next step is the previous and next section under the text, and the download link in the footer of the page (J3). The "Ask about this chapter" card is not drawn until E1 decides. E1 removed the trail, "Report a mistake", the courses, the diagrams and the dates above the title (E1, 2026-12-07, round 10 of the author's input). Rejected: a right column of the headings of the page, because the left list holds them; one long page per chapter with anchors, because a section then has no address that can be sent. Serves: R-CONTENT-006, R-CONTENT-031, R-ASK-005, J1.
 - **Ask keeps one thread across pages, as AskIO does today.** Why: a visitor moves between pages while asking. Rejected: a new thread per page, because the context is lost. Serves: R-ASK-001, J3.
 - **Practice is one page of four tiles.** Why: one place to find every way to practise (R-PRACTICE-001). Rejected: separate header entries for the quiz and the 2am game, because the header is for return reasons. Serves: R-PRACTICE-001, J5.
 - **The Book is one guide: the SP5 framework read in its order, and a technical grid entered from three starts.** Why: the author wrote one coherent book, and a reader keeps its thread when every page sits in the book's order and links to the pages it names; the framework is explained best one way, and a technical reader starts from an object, a technology or an operation and branches to the other two (the author, 2026-11-29). The grid is one map of points, each with one page, and the routes are ways through it, so a point reached six ways is written and indexed once. Rejected: separate articles, one per knowledge file, each standing alone, because the reader loses the book's argument; three separate trees, one per start, because the same point would get six pages that drift apart; a Product path, because the Book is written by object and technology, and the products fold into the objects they hold; Level 100 to 400 labels on pages, because the levels are Agent E2's check of its own knowledge and the Book is read as a whole. Serves: R-CONTENT-009, J1, J2.

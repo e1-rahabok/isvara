@@ -16,10 +16,10 @@ export const METRICS: Metric[] = ['cpu_ready', 'mem_latency', 'disk_latency', 'd
 
 /** Where each indicator is explained in the guide (verified by check-links). */
 export const CONTENTION_READ: Record<Metric, `/read/${string}`> = {
-  cpu_ready: '/read/part-3/cpu#contention-metrics',
-  mem_latency: '/read/part-3/memory#contention-metrics',
-  disk_latency: '/read/part-3/storage#storage',
-  dropped_packets: '/read/part-3/network#network',
+  cpu_ready: '/read/part-3/cpu/vm#contention-metrics',
+  mem_latency: '/read/part-3/memory/vm#contention-metrics',
+  disk_latency: '/read/part-3/storage',
+  dropped_packets: '/read/part-3/network',
 };
 export const CONTENTION_NAME: Record<Metric, string> = {
   cpu_ready: 'CPU ready', mem_latency: 'Memory latency', disk_latency: 'Disk latency', dropped_packets: 'Dropped packets',

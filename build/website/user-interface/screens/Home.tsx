@@ -188,7 +188,7 @@ export function Home({ starts, parts, entries, applications, quote, built }: Hom
             <div className="hg-book-cols" style={{ marginTop: '18px' }}>
               <div className="hg-book-main">
                 <div style={row}>
-                  <Link href="/read/part-1/sp5-framework#sp5-framework" className="h-text-accent" style={{ color: 'var(--accent)', fontWeight: '500', textDecoration: 'underline', textUnderlineOffset: '3px' }}>{wording('home', 'book-framework')}</Link>
+                  <Link href="/read/part-1/your-private-cloud/sp5-framework" className="h-text-accent" style={{ color: 'var(--accent)', fontWeight: '500', textDecoration: 'underline', textUnderlineOffset: '3px' }}>{wording('home', 'book-framework')}</Link>
                 </div>
                 {starts.map((s) => (
                   <div key={s.id} style={row}>
