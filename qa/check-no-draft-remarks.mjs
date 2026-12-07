@@ -10,6 +10,7 @@
 // use "draft" as a method word: they are not read.
 import { readdirSync, readFileSync } from 'node:fs'
 import { req } from './lib/website-modules.mjs'
+import { visibleText } from '../build/website/site-logic/writing/pageWriting.mjs'
 
 const STRONG = [
   [/has not reviewed|have not reviewed|not yet reviewed|not reviewed/i, 'says the author has not reviewed it'],
@@ -25,7 +26,7 @@ const scan = (where, text, { bare = false } = {}) => {
     if (m) problems.push(`${where} ${why}: "${text.slice(Math.max(0, m.index - 30), m.index + 50).replace(/\s+/g, ' ')}"`)
   }
 }
-const visible = (html) => html.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/g, ' ').replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/&#x27;|&#39;|&rsquo;/g, "'").replace(/\s+/g, ' ')
+const visible = (html) => visibleText(html).join(' ')
 
 // The rules, on planted text: each remark must be caught, and a plain text must pass.
 {
