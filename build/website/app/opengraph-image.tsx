@@ -17,7 +17,7 @@ const DIM = '#6b7078';
 const LIME = '#cfef46';
 
 const HEADLINE = 'Ask how to run your private cloud well.';
-const LEDE = 'The field guide for VMware Cloud Foundation and vSphere, read by an agent that answers from it and cites the section.';
+const LEDE = 'The field guide for VMware Cloud Foundation and vSphere, with an agent that answers and cites the section.';
 const KICKER = 'PRIVATE CLOUD OPERATIONS';
 const QUESTION = 'Is a busy VM the same as a slow one?';
 const ANSWER = 'No. Utilisation is not contention: read CPU ready first.';

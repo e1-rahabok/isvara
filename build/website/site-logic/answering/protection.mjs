@@ -11,7 +11,7 @@ export const REPLIES = {
   empty: 'Type a question first.',
   short: 'That is too short to answer. Ask with at least three letters.',
   long: `That question is over ${LIMITS.maxChars} characters. Shorten it and ask again.`,
-  repeated: 'That is the same question three times in a row. Change it or read the answer above.',
+  repeated: 'You asked this three times in a row. Change the question, or read the earlier answer.',
 };
 
 /** The fixed reply for a question that never reaches Agent E2, or null when the question may go on. */
@@ -83,7 +83,7 @@ export function addressOf(req) {
 export async function guardQuestion(req, q, deps = {}) {
   if (deps.verify) {
     const r = await checkBot({ hidden: q.hidden }, deps.verify);
-    if (!r.ok) return Response.json({ error: 'The check that you are not a bot did not pass. Reload the page and ask again.' }, { status: 403 });
+    if (!r.ok) return Response.json({ error: 'The bot check failed. Reload the page and ask again.' }, { status: 403 });
   }
   const fixed = filterQuestion(q.text, q.earlier ?? []);
   if (fixed) return Response.json({ reply: fixed, refused: 'filter' }, { status: 200 });
