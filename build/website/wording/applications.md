@@ -49,11 +49,11 @@ isvara.io
 
 ## drawing-title-one
 <!-- Shown: the description of the drawing for a screen reader, when only Private Cloud Manager is on the site -->
-Two zones. In the Private Cloud zone, Private Cloud Manager calls Agent E2 and VCF Operations. Agent E2 calls the local LLM. The VCF vCommunity Adapter reads the vCenters and publishes metrics to VCF Operations. All of it runs on VMware Cloud Foundation. The Internet zone holds isvara.io, the PCM demo and the public Agent E2.
+Two zones. In the Private Cloud zone, Private Cloud Manager calls Agent E2 and VCF Operations. Agent E2 calls the local LLM. The VCF vCommunity Adapter reads the vCenters and publishes metrics to VCF Operations. All of it runs on VMware Cloud Foundation. The Internet zone holds isvara.io, the PCM demo and the public Agent E2. The local LLM is the option for customer sites.
 
 ## drawing-title-both
 <!-- Shown: the description of the drawing for a screen reader, when both applications are on the site -->
-Two zones. In the Private Cloud zone, Private Cloud Manager calls Agent E2 and VCF Operations. Agent E2 calls the local LLM. The VCF vCommunity Adapter reads the vCenters and publishes metrics to VCF Operations. Your own vCenter imitates the vCenters. All of it runs on VMware Cloud Foundation. The Internet zone holds isvara.io, the PCM demo and the public Agent E2.
+Two zones. In the Private Cloud zone, Private Cloud Manager calls Agent E2 and VCF Operations. Agent E2 calls the local LLM. The VCF vCommunity Adapter reads the vCenters and publishes metrics to VCF Operations. Your own vCenter imitates the vCenters. All of it runs on VMware Cloud Foundation. The Internet zone holds isvara.io, the PCM demo and the public Agent E2. The local LLM is the option for customer sites.
 
 ## zone-private
 <!-- Shown: the label of the left zone of the drawing -->
@@ -65,7 +65,7 @@ Internet
 
 ## box-site-sub
 <!-- Shown: the small words under isvara.io in the drawing -->
-The Book and the demos
+The Book
 
 ## box-pcm-demo
 <!-- Shown: the name of the box of the hosted copy of Private Cloud Manager in the drawing -->
@@ -93,7 +93,7 @@ Local LLM
 
 ## box-llm-sub
 <!-- Shown: the small words under Local LLM in the drawing -->
-Model server on a GPU
+For customer sites
 
 ## box-adapter
 <!-- Shown: the name of the box of the adapter in the drawing -->
@@ -101,7 +101,7 @@ VCF vCommunity Adapter
 
 ## box-adapter-sub
 <!-- Shown: the small words under the adapter in the drawing -->
-Container on a Cloud Proxy
+Cloud Proxy container
 
 ## box-vcenters
 <!-- Shown: the name of the box of the vCenters in the drawing -->
@@ -117,7 +117,7 @@ VMware Cloud Foundation
 
 ## box-vcf-sub
 <!-- Shown: the small words on the bar of VMware Cloud Foundation in the drawing -->
-Every workload above runs on it
+The platform under everything above
 
 ## link-http
 <!-- Shown: the label of the arrow from Private Cloud Manager to Agent E2 -->
@@ -149,7 +149,7 @@ HTTPS, shared secret
 
 ## caption
 <!-- Shown: the line under the drawing -->
-In your private cloud, the applications, Agent E2 and the local LLM run on VMware Cloud Foundation. isvara.io hosts the demos.
+In your private cloud, everything stands on VMware Cloud Foundation. On the Internet, isvara.io links to the PCM demo.
 
 ## box-pcm-sub
 <!-- Shown: the small words under the name of Private Cloud Manager in the drawing -->
