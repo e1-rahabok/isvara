@@ -8,7 +8,7 @@ Advanced Troubleshooting
 
 ## browser-description
 <!-- Shown: the short description that search results show under the title -->
-An infographic of private-cloud troubleshooting: the five checks, the three maturity levels, and the operating model that makes diagnosis rare.
+The five troubleshooting checks, the three maturity levels and the operating model behind them.
 
 ## page-name
 <!-- Shown: the name of the tool at the top left, after its number, in the line above the title -->

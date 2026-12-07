@@ -8,7 +8,7 @@ Super Metric Builder
 
 ## browser-description
 <!-- Shown: the short description that search results show under the title -->
-Compose VCF Operations super-metric syntax: pick a function, metric and scope, then copy the exact formula. The same depth and breadth patterns the guide uses.
+Compose VCF Operations super-metric syntax from a function, a metric and a scope, then copy it.
 
 ## page-name
 <!-- Shown: the name of the tool at the top left, after its number, in the line above the title -->

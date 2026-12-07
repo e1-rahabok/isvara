@@ -8,7 +8,7 @@ Capacity Planner
 
 ## browser-description
 <!-- Shown: the short description that search results show under the title -->
-Model ESXi host capacity, size Gold/Silver/Bronze VM classes, and read planned consumption across the allocation, reservation and utilisation models.
+Size Gold, Silver and Bronze VM classes on an ESXi host and read planned consumption under three models.
 
 ## page-name
 <!-- Shown: the name of the tool at the top left, after its number, in the line above the title -->
@@ -192,7 +192,7 @@ the consumer
 
 ## sizing-intro
 <!-- Shown: the sentence at the top of the second panel -->
-One representative VM per class, the planning size. Size, reservation and expected peak are set per class in the table below.
+One representative VM per class, the planning size. Size, reservation and expected peak are set per class.
 
 ## ram-per-vcpu
 <!-- Shown: the field of the second panel -->
