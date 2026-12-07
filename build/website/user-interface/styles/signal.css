@@ -284,3 +284,16 @@ body:has(.sig){background:#0e1014}
 /* The words of a query marked in the results of the search box (R-SEARCH-006): opaque colours, so the contrast is the same on any row. */
 .sig mark.sb-mark{padding:0 1px;border-radius:3px;background:#3d4c12;color:#f4f6ee}
 [data-theme=light] .sig mark.sb-mark{background:#dcef6d;color:#121418}
+
+/* The home page's cards (the author, 2026-12-07): the whole card is the link, a picture sits on the right of an application card with the text
+   beside it, and a tool's picture sits above its text. A picture with a light and a dark version shows the one of the theme. */
+.sig a.home-card{display:block;text-decoration:none;color:var(--ink)}
+.sig a.home-card:hover{border-color:var(--accent)}
+.sig a.home-card:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.sig .app-shot{float:right;width:clamp(112px,40%,300px);height:auto;aspect-ratio:4/3;margin:0 0 10px 16px;border:1px solid rgba(var(--line-rgb),.16);border-radius:10px;background:var(--panel2)}
+.sig .tool-shot{display:block;width:100%;height:auto;aspect-ratio:2/1;margin:0 0 14px;border:1px solid rgba(var(--line-rgb),.16);border-radius:10px;background:var(--panel2)}
+.sig .shot-light{display:none}
+[data-theme=light] .sig .shot-dark{display:none}
+[data-theme=light] .sig .shot-light{display:block}
+.sig .home-tools-panel{padding:clamp(18px,2.4vw,32px);border:1px solid rgba(var(--line-rgb),.22);border-radius:20px;background:var(--panel-deep)}
+.sig .home-correction{margin-top:14px;padding-top:12px;border-top:1px solid rgba(var(--line-rgb),.12);font-size:15px;line-height:1.55;color:var(--ink)}

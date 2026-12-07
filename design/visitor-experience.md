@@ -193,16 +193,16 @@ The home page is one address for everyone. A first visit and a return differ onl
 3. **Main text (the text is in requirements/pages/home.md)** (columns 1 to 7 of 12): Best practices for running a VMware-based private cloud for enterprises. This site offers tools, applications and an AI agent …
 4. **The Big Picture (second column, at the height of the main text)** (columns 8 to 12 of 12): One drawing: The Book · The AI Brain · The Site · The Data · The Demo · The Workshop, last, at the right end; the drawing is wider than tall; One link to the whole concept
 5. **Search and Ask, each across the full width** (columns 1 to 12 of 12, to use): Search box: the Book, figures, metrics, misreadings; Ask box: "Ask Agent E2 about your environment"  [Ask]
-6. **Application card: Private Cloud Manager (half the width)** (columns 1 to 6 of 12): The KPIs of a lab, explained by Agent E2; Runs in your private cloud · Try the hosted copy · How to get it
-7. **Application card: Your own vCenter (half the width, once its hosted copy is live)** (columns 7 to 12 of 12): A rebuilt vCenter, sample data; Runs in your private cloud · Try the hosted copy · How to get it
-8. **Tools: Capacity planner card (desktop only)** (columns 1 to 5 of 12): Heading "Tools" above the row, no small label; A name and one line
-9. **Tools: TCO calculator card (desktop only)** (columns 6 to 10 of 12): A name and one line
-10. **Tools: "More tools" card, half the width (desktop only)** (columns 11 to 12 of 12): Says there are more tools; One link to /tools
-11. **Quote of the week (half the width, as high as the quiz)** (columns 1 to 6 of 12, to use): One of the author's lines, the mistake it corrects shown in red above it; Click: the detail; CIO brief: the eleven corrections on one page →
-12. **Quiz of the week (half the width, as high as the quote)** (columns 7 to 12 of 12, to use): Five questions for the week; A score to share
+6. **Application card: Private Cloud Manager (half the width)** (columns 1 to 6 of 12): The KPIs of a lab, explained by Agent E2; One link as a whole; a small screenshot of the real application on the right, the text beside it
+7. **Application card: Your own vCenter (half the width, once its hosted copy is live)** (columns 7 to 12 of 12): A rebuilt vCenter, sample data; One link as a whole; a small screenshot of the real application on the right, the text beside it
+8. **Tools: Capacity planner card (desktop only), inside the large Tools section** (columns 1 to 5 of 12): Heading "Tools" at the top of the section, no small label; A picture of the tool, a name and one line; The whole card is one link
+9. **Tools: TCO calculator card (desktop only)** (columns 6 to 10 of 12): A picture of the tool, a name and one line; The whole card is one link
+10. **Tools: "More tools" card, half the width (desktop only)** (columns 11 to 12 of 12): A picture, says there are more tools; The whole card is one link to /tools
+11. **Quote of the week (half the width, as high as the quiz)** (columns 1 to 6 of 12, to use): One quote: the common belief, in red; Correction block: "The above is wrong. Reason is …", two to three sentences, no label; Click: the detail; CIO brief: the eleven corrections on one page
+12. **Test your skills: quiz of the week (half the width, as high as the quote)** (columns 7 to 12 of 12, to use): Five questions for the week; A score to share
 13. **The Book** (columns 1 to 12 of 12): Left, wide: The SP5 Framework · By Objects: Guest OS · VM · ESXi · Cluster · Datastore; By Technologies: CPU · Memory · Storage · Network · By Operations: Performance · Capacity · Availability · Configuration; Right, narrow: Read as a book (a link): Executive Summary · Part 1 · Part 2 · Part 3 · Part 4
 14. **What isvara.io is (first visit only)** (columns 1 to 4 of 12, only in that case): One line on what isvara.io is, then:; Search · Ask · Read
-15. **Spec-driven Development (the rest of the row, beside the welcome strip)** (columns 5 to 12 of 12): Tutorial on building; with an AI agent; The whole box is one link
+15. **Spec-driven Development (the rest of the row, beside the welcome strip)** (columns 5 to 12 of 12): Tutorial on building; with an AI agent; Diagram: Requirements, Architecture, Design, Build, Test; The whole box is one link
 
 </details>
 <!-- end wireframe home-first-visit -->
@@ -217,16 +217,16 @@ The home page is one address for everyone. A first visit and a return differ onl
 3. **Main text** (columns 1 to 7 of 12): Best practices for running a VMware-based private cloud for enterprises. …
 4. **The Big Picture (second column, at the height of the main text)** (columns 8 to 12 of 12): One drawing of six names, one link to the whole concept
 5. **Search and Ask, each across the full width** (columns 1 to 12 of 12, to use): Search box  ·  Ask box, with "Continue your last thread" when one is kept
-6. **Application card: Private Cloud Manager (half the width)** (columns 1 to 6 of 12): Runs in your private cloud · Try the hosted copy · How to get it
-7. **Application card: Your own vCenter (half the width, once its hosted copy is live)** (columns 7 to 12 of 12): Runs in your private cloud · Try the hosted copy · How to get it
-8. **Tools: Capacity planner card (desktop only)** (columns 1 to 5 of 12): Heading "Tools" above the row, no small label; A name and one line
-9. **Tools: TCO calculator card (desktop only)** (columns 6 to 10 of 12): A name and one line
-10. **Tools: "More tools" card, half the width (desktop only)** (columns 11 to 12 of 12): Says there are more tools; One link to /tools
-11. **Quote of the week (half the width, as high as the quiz)** (columns 1 to 6 of 12, to use): One of the author's lines, the mistake it corrects shown in red above it; Click: the detail; CIO brief: the eleven corrections on one page →
-12. **Quiz of the week (half the width, as high as the quote)** (columns 7 to 12 of 12, to use): Five questions for the week; Your last score
+6. **Application card: Private Cloud Manager (half the width)** (columns 1 to 6 of 12): One link as a whole; a small screenshot of the real application on the right, the text beside it
+7. **Application card: Your own vCenter (half the width, once its hosted copy is live)** (columns 7 to 12 of 12): One link as a whole; a small screenshot of the real application on the right, the text beside it
+8. **Tools: Capacity planner card (desktop only), inside the large Tools section** (columns 1 to 5 of 12): Heading "Tools" at the top of the section, no small label; A picture of the tool, a name and one line; The whole card is one link
+9. **Tools: TCO calculator card (desktop only)** (columns 6 to 10 of 12): A picture of the tool, a name and one line; The whole card is one link
+10. **Tools: "More tools" card, half the width (desktop only)** (columns 11 to 12 of 12): A picture, says there are more tools; The whole card is one link to /tools
+11. **Quote of the week (half the width, as high as the quiz)** (columns 1 to 6 of 12, to use): One quote: the common belief, in red; Correction block: "The above is wrong. Reason is …", two to three sentences, no label; Click: the detail; CIO brief: the eleven corrections on one page
+12. **Test your skills: quiz of the week (half the width, as high as the quote)** (columns 7 to 12 of 12, to use): Five questions for the week; Your last score
 13. **Continue reading (return visit only)** (columns 1 to 12 of 12, only in that case): The last page of the Book read, at its section
 14. **The Book** (columns 1 to 12 of 12): The SP5 Framework · By Objects · By Technologies · By Operations · Read as a book (right)
-15. **Spec-driven Development (alone on its row, full width)** (columns 1 to 12 of 12): The tutorial; The whole box is one link
+15. **Spec-driven Development (alone on its row, full width)** (columns 1 to 12 of 12): The tutorial; Diagram: Requirements, Architecture, Design, Build, Test; The whole box is one link
 
 </details>
 <!-- end wireframe home-return -->

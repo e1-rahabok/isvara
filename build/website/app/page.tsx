@@ -6,6 +6,8 @@ import { VCENTER_PATH, VCENTER_SOURCE, vcenterLive } from '@/site-logic/common/a
 import { PCM_DEMO_HREF } from '@/site-logic/common/pcmDemo';
 import { entries as whatsNewEntries } from '@/site-logic/weekly-changes/whatsNew';
 import { QUOTES, quoteNow } from '@/site-logic/practice/quotes';
+import leaders from '@/book/leaders.json';
+import { correctionFor } from '@/site-logic/practice/correction.mjs';
 import { QuoteOfTheWeek } from '@/user-interface/screens/QuoteOfTheWeek';
 import { pageBuilt } from '@/site-logic/common/builtPages';
 import { WordingProvider } from '@/site-logic/wording/WordingProvider';
@@ -134,7 +136,7 @@ export default function Page() {
         entries={whatsNewEntries()}
         applications={applications}
         built={{ practiceWeek: pageBuilt('/practice/week'), leaders: pageBuilt('/leaders'), tco: pageBuilt('/tools/tco-calculator') }}
-        quote={<QuoteOfTheWeek items={QUOTES.map(({ subject, quote, strike, source }) => ({ subject, quote, strike, source }))} initial={{ index: now.index, id: now.id }} />}
+        quote={<QuoteOfTheWeek items={QUOTES.map((w) => ({ subject: w.subject, quote: w.quote, strike: w.strike, source: w.source, correction: correctionFor(w, leaders) as string | null }))} initial={{ index: now.index, id: now.id }} />}
       />
       </WordingProvider>
     </>

@@ -145,7 +145,23 @@ try {
   const cards = await page.$$eval('[data-app]', (l) => l.map((e) => e.getAttribute('data-app')))
   const live = existsSync(new URL('../build/website/public/applications/your-own-vcenter/index.html', import.meta.url))
   expect(cards.join() === (live ? 'pcm,your-own-vcenter' : 'pcm'), `002a: the application cards are ${live ? 'PCM then Your own vCenter' : 'PCM alone'} (${cards.join()})`)
-  expect((await page.textContent('[data-home-applications]')).split('Runs in your private cloud').length - 1 === cards.length, '002a: each card says where it runs')
+  // T-SITE-002i: each card is one link to the hosted copy, with a screenshot, and none of the three link lines (the author, 2026-12-07).
+  for (const c of cards) {
+    const el = page.locator(`[data-app="${c}"]`).first()
+    const tag = await el.evaluate((e) => e.tagName)
+    const t = await el.innerText()
+    const hasLink = tag === 'A'
+    expect(!/How to get it|Runs in your private cloud|Try the hosted copy/.test(t), `002i: the ${c} card holds none of "How to get it", "Runs in your private cloud", "Try the hosted copy" (${JSON.stringify(t)})`)
+    if (hasLink) expect(!!(await el.getAttribute('href')) && (await el.locator('a').count()) === 0, `002i: the ${c} card is one link as a whole and holds no link inside`)
+    else expect(c === 'pcm' && /not open yet/.test(t), `002i: only a card with no hosted copy is not a link (${c})`)
+    const img = el.locator('img').first()
+    const meta = await img.evaluate((i) => ({ alt: i.alt, w: i.getAttribute('width'), h: i.getAttribute('height'), lazy: i.loading }))
+    expect(meta.alt.length > 10 && +meta.w > 0 && +meta.h > 0 && meta.lazy === 'lazy', `002i: the ${c} picture has alt text, a width, a height and loads lazily (${JSON.stringify(meta)})`)
+    await img.scrollIntoViewIfNeeded()
+    await page.waitForTimeout(150)
+    const g = await el.evaluate((e) => { const r = e.getBoundingClientRect(), i = e.querySelector('img').getBoundingClientRect(), h = e.querySelector('h3').getBoundingClientRect(); return { cardRight: r.right, imgLeft: i.left, imgRight: i.right, cardLeft: r.left, imgW: i.width, imgH: i.height, titleRight: h.right, loaded: e.querySelector('img').naturalWidth > 0 } })
+    expect(g.loaded && g.imgLeft >= g.cardLeft + (g.cardRight - g.cardLeft) * 0.45 && g.imgRight <= g.cardRight + 0.5 && g.imgW >= 200 && g.imgW <= 330, `002i: the ${c} picture loads and stands on the right of its card, small (${JSON.stringify(g)})`)
+  }
   // The part has no label and no heading, and the first card's title stands alone (the author, 2026-12-06).
   expect(await page.locator('[data-home-applications] h2').count() === 0, '002a: the application cards have no heading above them')
   expect(!/Two applications|An application for your private cloud/.test(await page.textContent('[data-home-applications]')), '002a: the application cards carry no heading text')
@@ -170,12 +186,47 @@ try {
     expect(!!row && cards === 2, `002g: the Tools row shows with two cards (${cards})`)
     const apb = await page.locator('[data-home-applications]').first().boundingBox()
     if (row && apb && main) expect(row.y >= apb.y + apb.height - 1 && row.y + row.height <= an.y + 1 && row.width >= 1200, `002g: the Tools row is under the applications, above the quote and the Book, full width (${Math.round(row.width)} px)`)
-    expect(await page.locator('[data-home-tool="capacity-planner"] a[href="/tools/capacity-planner"]').count() === 1, '002g: the Capacity planner card opens /tools/capacity-planner')
-    expect(await page.locator('[data-home-tools] a[href="/tools"]').count() === 1, '002g: "More tools" opens /tools')
+    expect(await page.locator('a[data-home-tool="capacity-planner"][href="/tools/capacity-planner"]').count() === 1, '002g: the Capacity planner card is one link to /tools/capacity-planner')
+    expect(await page.locator('[data-home-tools] a[href="/tools"]').count() === 1 && await page.locator('a[data-home-tools-more][href="/tools"]').count() === 1, '002g: "More tools" is one link to /tools')
     const tmore = await page.locator('[data-home-tools-more]').first().boundingBox(), tcap = await page.locator('[data-home-tool="capacity-planner"]').first().boundingBox()
     expect(!!tmore && !!tcap && Math.abs(tmore.width * 2 - tcap.width) < 4 && Math.abs(tmore.y - tcap.y) < 1, '002g: the "More tools" card is half the width of the Capacity planner card, on the same row')
     expect((await page.locator('[data-home-tools]').first().innerText()).split('\n')[0].trim() === 'Tools', '002g: the Tools row opens with the heading "Tools" and no small label above it')
-    expect(await page.locator('[data-home-tool="tco-calculator"] a[href="/tools/tco-calculator"]').count() === (built('tools/tco-calculator') ? 1 : 0), '002g: the TCO card links exactly when /tools/tco-calculator is built')
+    expect(await page.locator('a[data-home-tool="tco-calculator"][href="/tools/tco-calculator"]').count() === (built('tools/tco-calculator') ? 1 : 0), '002g: the TCO card is a link exactly when /tools/tco-calculator is built')
+    // T-SITE-002i: the large section, the pictures, no link line and no arrow.
+    const panel = await page.locator('[data-home-tools-panel]').first().boundingBox()
+    const head = await page.locator('[data-home-tools] h2').first().boundingBox()
+    const cardsBox = await page.locator('[data-home-tools] [data-home-tool], [data-home-tools-more]').evaluateAll((l) => l.map((e) => { const b = e.getBoundingClientRect(); return [b.x, b.y, b.right, b.bottom] }))
+    expect(panel && head && cardsBox.length === 3 && head.y >= panel.y && cardsBox.every((c) => c[0] >= panel.x && c[2] <= panel.x + panel.width && c[3] <= panel.y + panel.height) && panel.width >= 1200 && panel.y + panel.height <= an.y, `002i: the Tools heading and its three cards stand inside one large panel above the quote (${JSON.stringify(panel)})`)
+    const tt = await page.locator('[data-home-tools]').first().innerText()
+    expect(!/Open the planner|Follow the flow|→/.test(tt), '002i: the Tools cards have no link line and no arrow')
+    for (const name of ['capacity-planner', 'tco-calculator']) {
+      const sel = `[data-home-tool="${name}"] img, [data-home-tool="${name}"] img`
+      expect(await page.locator(sel).count() >= 1, `002i: the ${name} card has a picture`)
+    }
+    const imgs = await page.locator('[data-home-tools] img').evaluateAll((l) => l.map((i) => ({ alt: i.alt, w: i.getAttribute('width'), h: i.getAttribute('height'), lazy: i.loading, shown: getComputedStyle(i).display !== 'none', src: i.getAttribute('src') })))
+    expect(imgs.length === 6 && imgs.every((i) => i.alt.length > 10 && +i.w > 0 && +i.h > 0 && i.lazy === 'lazy'), `002i: each tool picture, in both themes, has alt text, a width, a height and loads lazily (${imgs.length})`)
+    expect(imgs.filter((i) => i.shown).length === 3 && imgs.filter((i) => i.shown).every((i) => /-dark\.webp$/.test(i.src)), '002i: in the dark theme the three dark pictures show and the light ones do not')
+    for (const i of imgs) expect((await page.request.get(base + i.src)).status() === 200, `002i: ${i.src} resolves`)
+  }
+  // T-SITE-002i: the quiz heading, the quote box, the arrow lines, the method diagram.
+  {
+    expect((await page.locator('[data-home-quiz] h2').count()) === 0 || (await page.locator('[data-home-quiz] h2').first().innerText()).trim() === 'Test your skills', '002i: the quiz box is headed "Test your skills"')
+    expect(!(await page.textContent('body')).includes("Questions on this week's quote"), '002i: the old quiz heading is gone')
+    const qb = await page.locator('[data-quote-of-the-week]').first().evaluate((el) => ({ text: el.textContent.replace(/\s+/g, ' ').trim(), quotes: el.querySelectorAll('[data-quote]').length, corr: el.querySelector('[data-correction]')?.textContent.replace(/\s+/g, ' ').trim() ?? null, label: !!el.querySelector('[data-wrong-label]') }))
+    expect(qb.quotes === 1 && !qb.label && !/Wrong/.test(qb.text) && !/Open the page for this quote/.test(qb.text), `002i: the quote box holds one quote, no label "Wrong" and no link line (${JSON.stringify(qb)})`)
+    if (qb.corr) {
+      const intro = wordingEntry('home', 'correction-intro')
+      const body = qb.corr.startsWith(intro) ? qb.corr.slice(intro.length).trim() : qb.corr
+      const n = body.split(/(?<=[.!?]["”’]?)\s+(?=[A-Z0-9“"‘(])/).length
+      expect(qb.corr.startsWith(intro) && n >= 2 && n <= 3, `002i: the correction opens with the wording's correction-intro and has two or three sentences (${n})`)
+    } else expect(true, '')
+    const arrowCards = await page.locator('main [data-home-built], main [data-home-tools] a, main [data-app]').evaluateAll((l) => l.filter((e) => /→/.test(e.textContent || '')).length)
+    expect(arrowCards === 0 && !(await page.textContent('[data-home-answer]')).includes('→'), '002i: no card of the home page holds an arrow line')
+    const dg = page.locator('[data-home-built] svg[data-home-method]')
+    expect((await dg.locator('text').allTextContents()).join('|') === 'Requirements|Architecture|Design|Build|Test', '002i: the Spec-driven Development card holds the diagram of five stages in order')
+    expect((await dg.locator('[data-arrow]').count()) === 4 && (await dg.getAttribute('aria-label') || '').length > 10, '002i: the diagram has four arrows and an accessible name')
+    const fit = await page.locator('[data-home-built]').first().evaluate((c) => { const r = c.getBoundingClientRect(), s = c.querySelector('svg').getBoundingClientRect(); return { inside: s.left >= r.left && s.right <= r.right && s.bottom <= r.bottom, text: 17.5 * s.width / 824 } })
+    expect(fit.inside && fit.text >= 11, `002i: the diagram fits inside its card and its words are at least 11 pixels high (${JSON.stringify(fit)})`)
   }
   // T-SITE-002c: the whole box of the quote is one link; the CIO brief link above it keeps its own address (own browser context, so the visit record of the tests below stays as it is)
   const cq = await browser.newContext({ viewport: { width: 1440, height: 900 } })
@@ -260,8 +311,17 @@ try {
     if (qz) expect(Math.abs(qa.y - qz.y) < 1 && Math.abs(qa.height - qz.height) < 2, `002h: at ${w} px the quote and the quiz share a row and a height (${Math.round(qa.y)} ${Math.round(qz.y)})`)
     const g = [a1 && a2 ? a2.x - (a1.x + a1.width) : null, tc && tt ? tt.x - (tc.x + tc.width) : null, qz ? qz.x - (qa.x + qa.width) : null].filter((v) => v !== null)
     expect(g.length > 1 && Math.max(...g) - Math.min(...g) < 2, `002h: at ${w} px the gutters between the cards of the rows are one width (${g.map(Math.round).join(' ')})`)
+    for (const c of ['pcm', 'your-own-vcenter']) {
+      if (!(await p3.locator(`[data-app="${c}"]`).count())) continue
+      const g = await p3.locator(`[data-app="${c}"]`).first().evaluate((e) => { const r = e.getBoundingClientRect(), i = e.querySelector('img').getBoundingClientRect(); return { onRight: i.left >= r.left + r.width / 2 - 1 && i.right <= r.right + 0.5, w: i.width } })
+      expect(g.onRight && g.w >= 111, `002i: at ${w} px the ${c} picture stays on the right half of its card and is at least 112 px wide (${JSON.stringify(g)})`)
+    }
+    if (w === 1440) {
+      const mw = (await p3.locator('[data-home-tools-more] img').evaluateAll((l) => l.map((i) => i.getBoundingClientRect().width))).find((x) => x > 0)
+      expect(mw >= 150, `002i: at 1,440 px the More tools picture is at least 150 px wide (${mw})`)
+    }
     const hb = async (s) => (await p3.locator(s).first().boundingBox())
-    const apps3 = await hb('[data-home-applications]'), th = await hb('[data-home-tools] h2'), tcards = await hb('[data-home-tool="capacity-planner"]'), bk = await hb('[data-home-paths]'), lastrow = await hb('[data-home-built]')
+    const apps3 = await hb('[data-home-applications]'), th = await hb('[data-home-tools-panel]'), tcards = await hb('[data-home-tools-panel]'), bk = await hb('[data-home-paths]'), lastrow = await hb('[data-home-built]')
     const lf0 = (await p3.locator('[data-home-first]').count()) ? await hb('[data-home-first]') : null
     const vg = [th.y - (apps3.y + apps3.height), qa.y - (tcards.y + tcards.height), bk.y - (qa.y + qa.height), Math.min(lastrow.y, lf0 ? lf0.y : lastrow.y) - (bk.y + bk.height)]
     expect(Math.max(...vg) - Math.min(...vg) < 2, `002h: at ${w} px the rows are one gap apart (${vg.map(Math.round).join(' ')})`)

@@ -22,6 +22,7 @@
     "check:quotes": "node ../../qa/check-quotes.mjs",
     "gen:quotes": "node scripts/gen-quotes.mjs",
     "test:quotes": "node ../../qa/test-quote-week.mjs",
+    "test:home-correction": "node ../../qa/test-home-correction.mjs",
     "test:fleet-hidden": "node ../../qa/test-fleet-hidden.mjs",
     "test:practice-page": "node ../../qa/test-practice-page.mjs",
     "test:2am-debrief": "node ../../qa/test-2am-debrief.mjs",

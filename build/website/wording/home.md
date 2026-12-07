@@ -70,6 +70,30 @@ The applications
 <!-- Shown: the name of the area below the first screen for a screen reader; not seen on the page -->
 The Book, the applications and the rest
 
+## correction-intro
+<!-- Shown: the first words of the correction under the quote of the week; the correction itself follows, from the CIO brief or the Book -->
+The above is wrong. Reason is:
+
+## app-pcm-alt
+<!-- Shown: the description of the picture on the Private Cloud Manager card, for a screen reader -->
+A screen of Private Cloud Manager: the performance of a virtual machine, with Agent E2's answer beside it.
+
+## app-vcenter-alt
+<!-- Shown: the description of the picture on the Your own vCenter card, for a screen reader -->
+The Fleet screen of Your own vCenter: three vCenters, their clusters, hosts and capacity.
+
+## tools-capacity-alt
+<!-- Shown: the description of the picture on the Capacity planner card, for a screen reader -->
+The Capacity planner: how many VMs fit on a host.
+
+## tools-tco-alt
+<!-- Shown: the description of the picture on the TCO calculator card, for a screen reader -->
+The TCO calculator: the six steps from your VMs to the saving.
+
+## tools-more-alt
+<!-- Shown: the description of the picture on the More tools card, for a screen reader -->
+A drawing of six icons, one for each tool: a line chart, bars, a stacked bar, a coin, a host with an arrow and a magnifier.
+
 ## cio-link
 <!-- Shown: the link under the quote of the week -->
 CIO brief: the eleven corrections on one page
@@ -80,7 +104,7 @@ Quiz of the week
 
 ## quiz-title
 <!-- Shown: the heading of the quiz box -->
-Questions on this week's quote
+Test your skills
 
 ## quiz-text
 <!-- Shown: the text of the quiz box -->
@@ -151,6 +175,30 @@ A tutorial on building with an AI agent
 <!-- Shown: the text of that box -->
 Learn how a multi-repository system (Isvara, Agent E2, Private Cloud Manager, vCommunity adapter) were built using the specification-driven AI development.
 
+## built-diagram-label
+<!-- Shown: the description of the diagram on the Spec-driven Development card, for a screen reader -->
+The stages of spec-driven development, in order: Requirements, Architecture, Design, Build, Test
+
+## built-step-requirements
+<!-- Shown: the first box of the diagram on the Spec-driven Development card -->
+Requirements
+
+## built-step-architecture
+<!-- Shown: the second box of that diagram -->
+Architecture
+
+## built-step-design
+<!-- Shown: the third box of that diagram -->
+Design
+
+## built-step-build
+<!-- Shown: the fourth box of that diagram -->
+Build
+
+## built-step-test
+<!-- Shown: the last box of that diagram -->
+Test
+
 ## phone-section-label
 <!-- Shown: the name of the phone's area below the Ask box for a screen reader; not seen on the page -->
 This week and the desktop
@@ -187,10 +235,6 @@ Capacity planner
 <!-- Shown: the line on the first card of the Tools row -->
 Size Gold, Silver and Bronze classes on your hosts.
 
-## tools-capacity-link
-<!-- Shown: the link on the first card of the Tools row -->
-Open the planner
-
 ## tools-tco-name
 <!-- Shown: the name on the second card of the Tools row -->
 TCO calculator
@@ -198,10 +242,6 @@ TCO calculator
 ## tools-tco-text
 <!-- Shown: the line on the second card of the Tools row -->
 TCO means total cost of ownership. What a VM costs in each class of service, and how it compares with the public cloud, step by step.
-
-## tools-tco-link
-<!-- Shown: the link on the second card of the Tools row, once its page is built -->
-Follow the flow
 
 ## tools-tco-soon
 <!-- Shown: the note on the second card of the Tools row until its page is built -->
