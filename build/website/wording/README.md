@@ -21,6 +21,9 @@ Move status: in progress
 | The SP5 Framework in its order | `/learn/sp5-framework` | [learn-sp5-framework.md](learn-sp5-framework.md) |
 | Practice | `/practice` | [practice.md](practice.md) |
 | MCP server | `/mcp` | [mcp.md](mcp.md) |
+| Downloads | `/download` | [download.md](download.md) |
+| CIO brief | `/leaders` | [leaders.md](leaders.md) |
+| Quote of the week | `/week/{week}` | [week.md](week.md) |
 | Header, menu and footer | every page | [frame.md](frame.md) |
 | Common text | several pages | [common.md](common.md) |
 | Capacity planner | `/tools/capacity-planner` | [tool-capacity-planner.md](tool-capacity-planner.md) |
@@ -35,7 +38,6 @@ The words of these pages are still in the site's code, except for a page that is
 - `2am`
 - `ask`
 - `concept`
-- `download`
 - `health-check`
 - `how-its-built-chapter`
 - `how-its-built-template`
@@ -43,7 +45,6 @@ The words of these pages are still in the site's code, except for a page that is
 - `infographic-io-path`
 - `infographic-other`
 - `knowledge-file`
-- `leaders`
 - `learn-lesson`
 - `learn-point`
 - `learn-topic`
@@ -58,7 +59,6 @@ The words of these pages are still in the site's code, except for a page that is
 - `tool-dashboard-blueprint`
 - `tool-failover-capacity`
 - `tool-super-metric`
-- `week`
 - `weekly-changes`
 - `weekly-changes-entry`
 
@@ -93,6 +93,12 @@ Moved in the second Home pull request: the tab-title ending, the keywords, and t
 
 - The list of what the MCP server offers, shown on the MCP page.
   - Typed in `site-logic/mcp/serverList.mjs` (groups, names, inputs, example calls and samples), which the server also reads.
+  - Read by visitors.
+- The names, notes and descriptions of the downloadable folders and files.
+  - Typed in `site-logic/common/downloads.ts`, in a list that the archive build also reads.
+  - Read by visitors.
+- The "Know this area? Write to us" links.
+  - Typed in `user-interface/learn/WriteToUs.tsx`, shared by several pages, and not yet on the lint list.
   - Read by visitors.
 - The description of the SP5 drawing.
   - Typed in `site-logic/infographics/diagrams.mjs`, which a script also reads, so it cannot read the wording folder yet.

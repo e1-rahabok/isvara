@@ -7,7 +7,7 @@ export const GROUPS = ['Read the Book', 'Look up terms', 'Ask', 'Score an estate
 export const LIST = [
   { name: 'search_book', kind: 'tool', group: 'Read the Book', model: false, inputs: 'query, kind?, regex?', call: '{ "query": "co-stop" }', sample: 'Up to 10 results. Each has a section ID such as part-3/cpu#cpu-vs-vcpu, a title, a short snippet and a link.' },
   { name: 'read_section', kind: 'tool', group: 'Read the Book', model: false, inputs: 'id, next?', call: '{ "id": "part-3/cpu#cpu-vs-vcpu" }', sample: 'The section as the Book has it, with the path to it and the sections before and after. A long section comes in parts: pass next to read on.' },
-  { name: 'list_courses', kind: 'tool', group: 'Read the Book', model: false, inputs: 'none', call: '{}', sample: 'Each topic that has a course, with its name. A course that is still a draft says so.' },
+  { name: 'list_courses', kind: 'tool', group: 'Read the Book', model: false, inputs: 'none', call: '{}', sample: 'Each topic that has a course, with its name.' },
   { name: 'read_course', kind: 'tool', group: 'Read the Book', model: false, inputs: 'topic', call: '{ "topic": "cpu" }', sample: 'The lessons of the course in order, each with the sections and the technical notes to read.' },
   { name: 'site_map', kind: 'tool', group: 'Read the Book', model: false, inputs: 'none', call: '{}', sample: 'Each page of this site, with its address, its name and who it is for.' },
   { name: 'isvara://index', kind: 'resource', group: 'Read the Book', model: false, inputs: 'none', call: 'isvara://index', sample: 'Every section of the Book with its section ID and a link to it.' },

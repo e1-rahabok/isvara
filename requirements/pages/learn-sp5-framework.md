@@ -11,7 +11,7 @@ Reads the SP5 framework as a course, in the order its steps teach.
 
 1. Title and the framework's one-line definition (five components: Policy, Pillars, Process, People, Platform).
 2. The seven steps in order, each with the Book's own text.
-3. A link to the framework drawn, marked draft.
+3. A link to the framework drawn, with no mark.
 
 ## Actions of the visitor
 
