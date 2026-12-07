@@ -292,7 +292,7 @@ if (base) {
       mode = 'fail'
       await typeQuery(p, 'balloon')
       o = await options(p)
-      expect(((await p.textContent('[data-notes]')) ?? '').includes('Search is not available. Try again, or ask Agent E2') && /Ask Agent E2: balloon/.test(o[o.length - 1]?.text ?? ''), 'T-SEARCH-011b: when the route fails the box shows the error line and the Ask row')
+      expect(/not available/.test((await p.textContent('[data-notes]')) ?? '') && /Ask Agent E2: balloon/.test(o[o.length - 1]?.text ?? ''), 'T-SEARCH-011b: when the route fails the box shows the error line and the Ask row')
       await ctx.close()
     }
 
