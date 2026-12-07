@@ -39,12 +39,16 @@ export function groupsOf(sections: SectionView[]) {
 }
 
 /** The anchor of a group of a lesson on the course page, and of its technical notes. */
-export const groupId = (lesson: number, gi: number) => `lesson-${lesson}-group-${gi}`;
-export const notesId = (lesson: number) => `lesson-${lesson}-notes`;
+export const groupId = (lesson: number, gi: number) => `place-${lesson}-group-${gi}`;
+export const notesId = (lesson: number) => `place-${lesson}-notes`;
 
 /** Sections of the Book as links to their headings, each with the headings inside it. With `lesson`, the group names are not shown: the left column outlines them and links to each group's anchor. */
-export function Sections({ sections, lesson }: { sections: SectionView[]; lesson?: number }) {
+export function Sections({ sections, lesson, course }: { sections: SectionView[]; lesson?: number; course?: string }) {
   const groups = groupsOf(sections);
+  // On the course page an entry whose title is repeated in the lesson, or is the course's own name, shows where it sits (its caption without the Part), so that look-alike entries differ.
+  const alike = (s: SectionView) => lesson !== undefined && (sections.filter((o) => o.heading === s.heading).length > 1 || (course !== undefined && s.heading.trim().toLowerCase() === course.trim().toLowerCase()));
+  // The caption without the book's title and without a part that repeats an earlier one.
+  const under = (s: SectionView) => s.caption.split(' · ').slice(1).filter((p, i, a) => a.indexOf(p) === i).join(' · ');
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
       {groups.map((g, gi) => (
@@ -54,6 +58,7 @@ export function Sections({ sections, lesson }: { sections: SectionView[]; lesson
             {g.items.map((s) => (
               <li key={s.href}>
                 <Link href={s.href} className="h-text-accent" style={{ fontSize: '16px', fontWeight: '500', color: 'var(--ink)' }} data-source="book">{s.heading}</Link>
+                {alike(s) && under(s) && <div data-under style={{ fontFamily: MONO, fontSize: '11.5px', color: 'var(--mute)', marginTop: '2px' }}><BookRef text={under(s)} /></div>}
                 {s.inside.length > 0 && <div style={{ fontSize: '14px', lineHeight: '1.5', color: 'var(--ink3)', marginTop: '3px' }}>{s.inside.map((t, k) => <Fragment key={k}>{k > 0 && ' · '}<span data-source="book">{t}</span></Fragment>)}</div>}
               </li>
             ))}
