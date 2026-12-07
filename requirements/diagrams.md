@@ -42,7 +42,7 @@ Milestone: M4.5.
 
 Test scenarios:
 - T-DIAGRAM-002a (anywhere, automated by `npm run check:book-map`, which also reads `diagram-map.json`): a fixture map with a box naming a missing section fails and names the diagram and the box; a heading that matches two sections without `under` fails; a missing, invalid or empty `diagrams` array fails and names the file.
-- T-DIAGRAM-002b (anywhere, page test; would fail if a box were drawn without a source): for each of the six real diagrams, every box link resolves to a page and an anchor of the built site, and no drawn box lacks a section.
+- T-DIAGRAM-002b (anywhere, page test; would fail if a box were drawn without a source): for each of the six real diagrams, every box link resolves to a section page of the built site (R-CONTENT-031), or to a page and an anchor of it for a heading below a section, and no drawn box lacks a section.
 
 ### R-DIAGRAM-003 The six diagrams, each from what the sources say
 

@@ -103,6 +103,7 @@ Milestone: M4.
 - Given a query with results
 - When the list is drawn
 - Then the results sit under four headings in this order: Book, Tools, Tutorial, Applications, and a group with no result has no heading
+- And a Book result for a section or a heading opens the section's own address, `/read/<book>/<chapter>/<section>`, with `#<heading>` only for a heading below the section (R-CONTENT-031)
 - And Book holds the Book's sections, the technical notes, the figures, the glossary terms, the misreadings and the metric names (R-CONTENT-013), each marked with its kind
 - And Tools holds each tool of the Tools page, found by its name, its one-line description and its page's headings, and links to the tool's page
 - And Tutorial holds the sections of the method tutorial under `/how-its-built`, found by their heading and text, and links to the section
@@ -114,6 +115,7 @@ Milestone: M4.
 
 Test scenarios:
 - T-SEARCH-005a (anywhere, automated by a unit test of the search index and of the group builder, written in `qa/test-search-query.mjs`): on the real index, `capacity` returns results in Book and Tools; `spec-driven` returns Tutorial; `vcenter` returns Applications; a nonsense word returns no group.
+- T-SEARCH-005d (anywhere, automated by a unit test of the search index): on the real index, every Book result for a section has an address of the form `/read/<book>/<chapter>/<section>` that answers 200 on the built site, and none ends in `#<section anchor>`.
 - T-SEARCH-005b (anywhere, page test, written in `qa/test-search-box.mjs`): type `capacity`; the headings Book, Tools appear in that order, each result opens its address, and "Show all" on a group with more than 5 results shows the rest.
 - T-SEARCH-005c (anywhere, automated by a check of the built site, written in `qa/check-search-entries.mjs`, run by `npm run check:search-entries`): every tool listed on `/tools`, every application on `/applications` and every chapter of `/how-its-built` has a search entry, and a page added to the lists gets one with no edit of the search code; this fails when one is missing. The Adapter has no card on `/applications`, so the check also names it: the registry must hold the VCF vCommunity Adapter entry, and the check fails when it is dropped or when its source file is missing.
 

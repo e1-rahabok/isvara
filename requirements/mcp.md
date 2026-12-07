@@ -105,10 +105,12 @@ Source: SCOPE-9; the author, 2026-12-01 ([round 7](https://github.com/e1-rahabok
 - And a note's ID returns the note's text the same way, and a figure's ID (`<section ID>/figure-<n>`, in the order of the page) returns its caption, alt text, image address and the section it sits in, with the image itself as an MCP image content block when the image is at most 1 MB, so an agent that reads images sees the figure, and the address alone when it is larger; a search result gives the address only
 - And an unknown ID returns the five closest IDs, not an error that ends the agent's turn
 - And the text carries, as its first line, the address of the page on the deployment's own origin, so an agent can cite it
+- And a section's ID is its address without `/read/`, `<book>/<chapter>/<section>` (R-CONTENT-031), and an old ID with a `#<heading>` of the chapter's page, or a flat ID of the moved pages, still returns the section that holds it
 
 Test scenarios:
 - T-MCP-004a (anywhere, automated by a unit test, to write): `read_section` on a fixture section returns the words of the page's Markdown in order, equal to what `pageMarkdown` renders for it (the check of T-CONTENT-003b), and names the fixture edition.
 - T-MCP-004b (anywhere, automated by a smoke test, to write): `read_section("notes/<fixture note>")` returns the note's file text; `read_section("part-3/cpu#no-such")` returns 5 IDs that exist.
+- T-MCP-004d (anywhere, automated by a smoke test, to write): `read_section("part-1/performance-management/baseline-profiling")` returns the Baseline Profiling text and its first line is its address; `read_section("part-1/performance-management#baseline-profiling")` and `read_section("part-1/purpose-driven-architecture")` return the same sections as their new IDs.
 - T-MCP-004c (anywhere, automated by a smoke test, to write): `read_section` of the first figure of a fixture section returns its caption, an image address that answers 200 on the fixture site and an image content block whose bytes equal the fixture image; a fixture figure over 1 MB returns the address and no block.
 
 ### R-MCP-005 Courses, the site map and the edition can be listed
