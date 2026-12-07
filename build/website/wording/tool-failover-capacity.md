@@ -8,7 +8,7 @@ Failover Capacity
 
 ## browser-description
 <!-- Shown: the short description that search results show under the title -->
-Can you lose a host at peak? Model vSphere HA admission control for N+1 or N+2: the reserve, the post-failure headroom, and the verdict.
+Can you lose a host at peak? Models N+1 or N+2 vSphere HA admission control and gives a verdict.
 
 ## page-name
 <!-- Shown: the name of the tool at the top left, after its number, in the line above the title -->

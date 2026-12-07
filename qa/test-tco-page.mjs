@@ -24,13 +24,19 @@ try {
   expect((await (await fetch(base + '/sitemap.xml')).text()).includes(PATH), '011f: the sitemap holds the page')
   expect((await (await fetch(base + '/llms.txt')).text()).includes(PATH), '011f: llms.txt holds the page')
 
-  // QA D6: the Tools page counts its tools
+  // T-TOOL-011g: the Tools page lists its six tools and names no count
   {
     const html = (await (await fetch(base + '/tools')).text()).replace(/<!-- -->/g, '')
     const cards = (html.match(/\/tools\/[a-z-]+/g) || [])
-    const listed = new Set(cards.filter((c) => !/\/tools\/(rvtools|super-metric-keys)$/.test(c)))
-    expect(/Six tools for private cloud operations/.test(html) && !/Five tools for private cloud/.test(html), 'D6: the Tools page heading counts six tools')
-    expect(/Six interactive private-cloud tools/.test(html), 'D6: the Tools page description counts six tools')
+    const SIX = ['advanced-troubleshooting', 'capacity-planner', 'dashboard-blueprint', 'failover-capacity', 'super-metric', 'tco-calculator']
+    const listed = new Set(cards.filter((c) => SIX.includes(c.replace('/tools/', ''))))
+    const h1 = (/<h1[^>]*>([^<]*)<\/h1>/.exec(html) || [])[1] || ''
+    const desc = (/name="description" content="([^"]*)"/.exec(html) || [])[1] || ''
+    const NUMBER = /\b(one|two|three|four|five|six|seven|eight|\d+)\b/i
+    const FILLER = /interactive|for private cloud operations|private-cloud tools/i
+    expect(h1 !== '' && !NUMBER.test(h1) && !FILLER.test(h1), `T-TOOL-011g: the Tools heading holds no number word and no filler ("${h1}")`)
+    expect(desc !== '' && !NUMBER.test(desc) && !FILLER.test(desc), `T-TOOL-011g: the Tools description holds no number word and no filler ("${desc}")`)
+    expect(listed.size === SIX.length, `T-TOOL-011g: the Tools page links the six tool pages (${listed.size})`)
     expect(listed.has('/tools/tco-calculator'), 'D6: the Tools page lists the TCO calculator')
   }
 
