@@ -482,7 +482,8 @@ Milestone: M4.
 - Then the size, the date and the count of files of each folder and of the complete pack are read from the files, and no number of files, size or date is typed in the code of the page
 - And a diagram or a report added to the store is listed with no change to the code
 - And a book shows its words, the pages of its PDF file and its reading time; a reading time of 90 minutes or more is written in hours ("about 4.6 hours")
-- And a book's date is the date of the Word file it is made from, because the store keeps no date of a PDF file
+- And a book's date is the date of the Word file it is made from, because the store keeps no date of a PDF file; every other date is the date in the complete pack's index, and the upload script rebuilds the pack on every upload (R-DEPLOY-005), so a file replaced alone in the store shows its old date until the pack is rebuilt
+- And the pack card is the list of the four groups, with the count and the size of each, and it switches the list of files below; no second list of the same groups is drawn
 - And the page draws no label, title, line of text or link above the pack card: its heading is read by a screen reader and the menu names the page
 - And the pack card stands at the left of the page, and the group of the sample reports is named "VCF Operations sample reports"
 - And no line repeats another line of the page

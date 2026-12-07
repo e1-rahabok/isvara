@@ -77,9 +77,9 @@ export function Download({ data }: { data: LiveDownloads }) {
                 <button key={g.id} type="button" onClick={() => set({ dlTab: g.id })} title={wording('download', 'bar-title', { label: g.label, size: fmtSize(g.bytes) })} aria-label={wording('download', 'bar-label', { label: g.label, size: fmtSize(g.bytes) })} style={{ flex: `${Math.max((g.bytes / total) * 100, 0.6).toFixed(2)} 1 0`, minWidth: '6px', padding: '0', border: '0', background: g.color, opacity: g.id === cur.id ? 1 : 0.55, transition: 'opacity .3s' }} />
               ))}
             </div>
-            <div style={{ display: 'flex', flexDirection: 'column', marginTop: '18px', borderTop: '1px solid rgba(var(--line-rgb),.08)' }}>
+            <div role="tablist" aria-label={wording('download', 'folder-tabs')} style={{ display: 'flex', flexDirection: 'column', marginTop: '18px', borderTop: '1px solid rgba(var(--line-rgb),.08)' }}>
               {groups.map((g) => (
-                <button key={g.id} type="button" onClick={() => set({ dlTab: g.id })} className="h-row" style={{ display: 'grid', gridTemplateColumns: '14px minmax(0,1fr) auto auto', gap: '12px', alignItems: 'center', padding: '12px 4px', border: '0', borderBottom: '1px solid rgba(var(--line-rgb),.07)', background: 'none', textAlign: 'left' }}>
+                <button key={g.id} id={`dl-tab-${g.id}`} type="button" role="tab" aria-selected={g.id === cur.id} aria-controls={g.id} onClick={() => set({ dlTab: g.id })} className="h-row" style={{ background: g.id === cur.id ? 'var(--raised)' : 'none', display: 'grid', gridTemplateColumns: '14px minmax(0,1fr) auto auto', gap: '12px', alignItems: 'center', padding: '12px 8px', border: '0', borderBottom: '1px solid rgba(var(--line-rgb),.07)', textAlign: 'left' }}>
                   <span style={{ width: '10px', height: '10px', borderRadius: '3px', background: g.color }} />
                   <span style={{ minWidth: '0' }}>
                     <span style={{ fontSize: '15.5px', fontWeight: '500' }}>{g.label}</span>
@@ -104,17 +104,6 @@ export function Download({ data }: { data: LiveDownloads }) {
         <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'flex-end', gap: '16px' }}>
           <div>
             <h2 style={{ margin: '0', fontSize: 'clamp(28px,3vw,40px)', fontWeight: '500', letterSpacing: '-.035em' }}>{wording('download', 'archive-heading')}</h2>
-          </div>
-          <div role="tablist" aria-label={wording('download', 'folder-tabs')} style={{ display: 'flex', gap: '4px', padding: '4px', border: '1px solid rgba(var(--line-rgb),.1)', borderRadius: '10px', background: 'var(--panel)', overflowX: 'auto' }}>
-            {groups.map((g) => g.id === cur.id ? (
-              <button key={g.id} id={`dl-tab-${g.id}`} type="button" role="tab" aria-selected="true" aria-controls={g.id} onClick={() => set({ dlTab: g.id })} style={{ padding: '9px 14px', border: '0', borderRadius: '7px', background: 'var(--raised)', fontSize: '14px', fontWeight: '500', whiteSpace: 'nowrap' }}>
-                {g.label} <span style={{ fontFamily: MONO, fontSize: '11px', color: 'var(--accent)' }}>{g.rows.length}</span>
-              </button>
-            ) : (
-              <button key={g.id} id={`dl-tab-${g.id}`} type="button" role="tab" aria-selected="false" aria-controls={g.id} onClick={() => set({ dlTab: g.id })} className="h-ink" style={{ padding: '9px 14px', border: '0', borderRadius: '7px', background: 'none', fontSize: '14px', color: 'var(--mute)', whiteSpace: 'nowrap' }}>
-                {g.label} <span style={{ fontFamily: MONO, fontSize: '11px' }}>{g.rows.length}</span>
-              </button>
-            ))}
           </div>
         </div>
         {groups.map((g) => (
