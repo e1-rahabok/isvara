@@ -42,10 +42,6 @@ The Book’s own text of {sp5}, from the Executive Summary to the private cloud 
 <!-- Shown: the link to the drawing of the framework, under the paragraph -->
 See it drawn
 
-## draft-mark
-<!-- Shown: the mark after the link to the drawing, while the drawing is a draft; keep the brackets -->
-(Draft)
-
 ## next-before
 <!-- Shown: the words before the name of the next step, in the link at the foot of a step -->
 Next:

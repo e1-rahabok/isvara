@@ -43,27 +43,26 @@ try {
   const scale = await phone.$eval('main img', (i) => i.getBoundingClientRect().width / 860)
   expect(scale >= 0.85, `014a: the drawing keeps a readable size at 375 px (scale ${scale.toFixed(2)})`)
 
-  // T-CONTENT-014b: the draft label, the line where the drawing stops, noindex, and no listing anywhere else.
-  const draft = (await page.textContent('[data-draft]')) ?? ''
-  expect(/Draft/.test(draft), '014b: the page shows the label "Draft"')
+  // T-CONTENT-014b: no draft remark, the line where the drawing stops, noindex, and no listing anywhere else.
+  expect((await page.$('[data-draft]')) === null && !/Draft|has not reviewed|not reviewed/.test(await page.textContent('main')), '014b: the page shows a draft remark')
   expect((await page.textContent('[data-io-stops]')).trim() === STOPS, '014b: the page says where the drawing stops')
   expect(svgText.includes(STOPS), '014b: the drawing says where it stops')
   expect((await page.$eval('meta[name=robots]', (m) => m.content)).includes('noindex'), '014b: the page itself is noindex')
   const address = '/infographics/io-path'
   for (const path of ['/sitemap.xml', '/llms.txt']) {
     const t = await (await page.request.get(base + path)).text()
-    expect(!t.includes('io-path'), `014b: ${path} does not list the draft`)
+    expect(!t.includes('io-path'), `014b: ${path} does not list the drawing`)
   }
   for (const path of ['/', '/learn', '/concept', '/tools', '/learn/storage', '/read/part-3/storage']) {
     const p = await browser.newPage()
     await p.goto(base + path, { waitUntil: 'domcontentloaded' })
     const hrefs = await p.$$eval('a', (l) => l.map((a) => a.getAttribute('href')))
-    expect(!hrefs.includes(address), `014b: ${path} does not link to the draft`)
+    expect(!hrefs.includes(address), `014b: ${path} does not link to the drawing`)
     await p.close()
   }
   for (const q of ['io-path', 'infographic', 'I/O path of one write']) {
     const r = await (await page.request.get(`${base}/api/search?q=${encodeURIComponent(q)}`)).text()
-    expect(!r.includes('io-path'), `014b: the search for "${q}" does not list the draft`)
+    expect(!r.includes('io-path'), `014b: the search for "${q}" does not list the drawing`)
   }
 } finally {
   await browser.close()

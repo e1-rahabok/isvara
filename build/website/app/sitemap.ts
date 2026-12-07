@@ -39,7 +39,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     entries.push({ url: `${SITE_URL}/how-its-built/${c.slug}`, lastModified: now, changeFrequency: 'monthly', priority: 0.4 });
   }
   // A course and each point of the grid once, at its canonical address.
-  // A diagram is listed once the author has reviewed it (R-DIAGRAM-004); the drafts are not.
+  // A diagram is listed once the author has reviewed it (R-DIAGRAM-004); the unreviewed ones are not.
   for (const a of diagramAddresses()) entries.push({ url: `${SITE_URL}${a}`, lastModified: now, changeFrequency: 'monthly', priority: 0.6 });
   for (const a of learnAddresses()) entries.push({ url: `${SITE_URL}${a}`, lastModified: now, changeFrequency: 'weekly', priority: 0.7 });
   for (const b of books as { id: string }[]) {

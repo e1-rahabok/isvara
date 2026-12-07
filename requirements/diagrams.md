@@ -92,7 +92,7 @@ Test scenarios:
 - T-DIAGRAM-005d (anywhere, page test; would fail if Share and Buffer were merged or a box were lost): `qa/diagram-originals/pillars.json` is generated from `Ops Management.drawio` at the agent-e2 commit that `build/website/book/export-pin.json` names or from a committed copy checked against it; the page holds the 18 boxes with each tooltip of the file as its short text (Reservation, Configuration and Share and 19 arrows have none, and none is shown for them), the arrows between the same boxes, the grey group of 7 and the yellow group of 11; a planted merge of Share and Buffer, or a missing Compliance box, fails and names the box.
 - T-DIAGRAM-005c (anywhere, page test): the cadence map's page holds the four cadence cards with their review times, the four row labels, the seven team bars under their cadences, the two alert arrows, the four information panels, each linked to the Book, and a link on every box.
 
-### R-DIAGRAM-004 Diagrams are drafts until the author reviews them
+### R-DIAGRAM-004 Diagrams are not indexed until the author reviews them
 
 Why: the author reviews each drawing, every box's link and every fact, and the parallel site must not show an unreviewed drawing as reviewed or hand it to search engines (the author, 2026-11-30: one review per drawing; 2026-12-01: reviews are one final batch).
 
@@ -102,14 +102,14 @@ Milestone: M4.5.
 
 - Given a diagram whose `reviewed` field in `diagram-map.json` is empty
 - When its page opens on the parallel site
-- Then it shows the word "Draft", carries `noindex`, and no menu, sitemap, `llms.txt` or search result lists it; on isvara.io it is not shown at all
+- Then it shows no remark about its review status (E1, 2026-12-07, in [round 10](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/author-input/interview-round-10.md): no draft remark shows), carries `noindex`, and no menu, sitemap, `llms.txt` or search result lists it; on isvara.io it is not shown at all
 - And the Book's pages no longer link to a diagram (E1, 2026-12-07, in [round 10](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/author-input/interview-round-10.md): the line of meta tags above the title goes); a diagram is reached from its own address, from `/learn` (the SP5 drawing only); the other five drawings have no link from a page until their text passes the page-writing check, which a link would put them under (E1's ruling leaves this gap)
 - And only the author's word, recorded in the project chat, sets a `reviewed` date, and the check fails a date without a line of the author's word in the interview rounds that names that diagram and says it is reviewed; the interview rounds are the files `spec/author-input/interview-round-*.md` of the workspace, which the check reads from the workspace clone that the cross-repo workflow checks out, or from the folder named by the variable `INTERVIEW_ROUNDS`, and the check fails when a `reviewed` date is set and the rounds cannot be read
 - And the review page for M4.5 lists the six diagrams for the final batch (R-CONTENT-018)
 
 Test scenarios:
-- T-DIAGRAM-004a (anywhere, page test and sitemap check; would fail if an unreviewed drawing were indexed): each of the six real pages shows "Draft" and `noindex`; none is in the sitemap, `llms.txt` or search results; a fixture diagram with a `reviewed` date is indexed.
-- T-DIAGRAM-004c (anywhere, page test; would fail if a draft showed on isvara.io or in the Book of the live site): built as isvara.io (`VERCEL_ENV` production for `isvara`), the six addresses answer 404 and no page links them; built as the parallel site, `/learn` links the SP5 drawing marked "Draft", the six addresses answer, and a fixture diagram with a `reviewed` date shows it unmarked; a Book page links no diagram.
+- T-DIAGRAM-004a (anywhere, page test and sitemap check; would fail if an unreviewed drawing were indexed): each of the six real pages shows no draft remark and carries `noindex`; none is in the sitemap, `llms.txt` or search results; a fixture diagram with a `reviewed` date is indexed.
+- T-DIAGRAM-004c (anywhere, page test; would fail if a draft showed on isvara.io or in the Book of the live site): built as isvara.io (`VERCEL_ENV` production for `isvara`), the six addresses answer 404 and no page links them; built as the parallel site, `/learn` links the SP5 drawing with no mark, the six addresses answer, and a fixture diagram with a `reviewed` date shows it the same way; a Book page links no diagram.
 - T-DIAGRAM-004b (anywhere, automated by `npm run check:book-map`, on fixture interview rounds; would fail if a date were set without the author's word): a `reviewed` date with no line of the author's word that names the diagram fails and names it; a line that names the diagram without saying it is reviewed (for example "the cadence map needs a second box") fails the same way; a line that names the diagram and says "reviewed" passes; with the rounds unreadable and a date set, the check fails and says so.
 
 ### R-DIAGRAM-006 Five text-heavy pages show a drawing in place of prose
@@ -135,7 +135,7 @@ The architect's choice of pages, by the amount of prose a reader meets before th
 - Then a drawing from the one component of R-DIAGRAM-001 comes before the prose it replaces, and that prose is removed, not kept beside the drawing
 - And every box opens a section or page that exists (R-DIAGRAM-002), and every number on it comes from the export (R-CONTENT-001)
 - And the drawing's text passes the page-writing check (R-WS-039) and names no one as the speaker (R-CONTENT-027)
-- And each drawing is a draft until the author reviews it (R-DIAGRAM-004)
+- And each drawing is left out of search engines until the author reviews it (R-DIAGRAM-004)
 
 Test scenarios:
 - T-DIAGRAM-006a (anywhere, page test, to write): on each of the five pages, the first drawing precedes the first paragraph of the replaced topic and its text holds every box name of the table's row.

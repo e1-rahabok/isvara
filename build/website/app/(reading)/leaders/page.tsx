@@ -4,10 +4,11 @@ import type { LeaderRow } from '@/user-interface/screens/LeaderRows';
 import leaders from '@/book/leaders.json';
 import { quoteNow } from '@/site-logic/practice/quotes';
 import { OG_IMAGE } from '@/site-logic/common/seo';
+import { readWording as wording } from '@/site-logic/wording/server';
 
 // CIO brief (R-SITE-014): the author's SP5 corrections on one page, from build/website/book/leaders.json.
-const TITLE = 'CIO brief: from reactive to proactive';
-const DESC = 'The author’s eleven SP5 corrections on one page, each with the Book section behind it where the Book has one: from reactive to proactive, from alert-driven to insight-driven.';
+const TITLE = wording('leaders', 'browser-title');
+const DESC = wording('leaders', 'browser-description');
 
 export const metadata: Metadata = {
   title: TITLE,

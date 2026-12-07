@@ -14,7 +14,7 @@ export const metadata: Metadata = {
   title: `${title} · Infographic`,
   description,
   alternates: { canonical: '/infographics/io-path' },
-  // A draft is not indexed: the author has not reviewed it (R-CONTENT-014).
+  // Not indexed until the author has reviewed it (R-CONTENT-014).
   ...(REVIEWED_BY_AUTHOR ? {} : { robots: { index: false, follow: true } }),
   openGraph: { images: OG_IMAGE, type: 'article', title, description, url: '/infographics/io-path' },
   twitter: { card: 'summary_large_image', title, description },
@@ -27,9 +27,6 @@ export default function Page() {
       <div style={kicker}>Infographic</div>
       <h1 style={{ margin: '8px 0 12px' }}>{title}</h1>
       <p style={{ margin: '0 0 20px', color: 'var(--mute)', lineHeight: 1.6 }}>{description}</p>
-      {!REVIEWED_BY_AUTHOR && (
-        <p data-draft style={{ margin: '0 0 20px', padding: '12px 14px', border: '1px solid rgba(var(--line-rgb),.18)', borderRadius: '10px', fontSize: '14px' }}>Draft: the author has not reviewed this infographic yet.</p>
-      )}
       {/* On a phone the drawing keeps a readable size and scrolls inside its own box; the text of every box is below it. */}
       <div data-io-scroll style={{ overflowX: 'auto', borderRadius: '12px' }}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
