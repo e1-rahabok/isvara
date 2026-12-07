@@ -174,7 +174,9 @@ expect(same(hrefs('memory chapter:resources'), ['/f/s10']), '004a: chapter:resou
   expect(g.some((x) => x.kind === 'without-filter' && x.filter === 'type:note' && x.count > 0), '008a: a filter that removes every result offers the query without it')
   const d = (run('cpux').suggestions ?? []).find((x) => x.kind === 'did-you-mean')
   expect(d?.word === 'cpu', '008a: a word of under five letters offers the nearest word of the index')
-  expect((run('drz').suggestions ?? []).some((x) => x.kind === 'glossary' && x.term === 'DRS'), '008a: a word one edit from a glossary term, under five letters, offers that term')
+  const withDrs = { ...fixture, sections: [...fixture.sections, sec('DRS', 'DRS moves a VM to a host with room.', '/f/s11', P3('7.1', '7', 'Placement'))] }
+  expect((run('drz', {}, withDrs).suggestions ?? []).some((x) => x.kind === 'glossary' && x.term === 'DRS' && x.href === '/f/s11'), '008a: a word one edit from a glossary term, under five letters, offers that term with the address of its section')
+  expect((run('drz').suggestions ?? []).every((x) => x.kind !== 'glossary'), '008a: a glossary term that has no section of the Book is not offered')
   expect((run('zzqxjvk').suggestions ?? []).length === 0, '008a: a nonsense word offers nothing else (the box adds the Ask row)')
   expect((run('cpu').suggestions ?? null) === null, '008a: a query with results offers nothing')
   expect((run('cpu -cpu -memory -ballooning -guest -host').suggestions ?? []).length <= 4, '008a: at most four suggestions')
@@ -187,6 +189,22 @@ expect(same(hrefs('memory chapter:resources'), ['/f/s10']), '004a: chapter:resou
   warm(real)
   const loaded = performance.now() - t0
   expect(real.sections.length > 100 && real.figures.length > 0 && real.notes.length > 0, '011a: the real index is built')
+
+  // T-SEARCH-008a on the real index: every glossary suggestion has an address.
+  {
+    let seen = 0
+    const bad = []
+    const words = new Set(['cpu', 'memory', 'contention', 'host', 'vm', 'latency', 'storage', 'network', 'cluster', 'datastore'])
+    for (const g of real.terms.glossary) for (const w of g.term.toLowerCase().split(/[^a-z0-9-]+/).filter((x) => x.length >= 3)) words.add(w)
+    for (const w of words) {
+      for (const x of run(`${w} -${w}`, {}, real).suggestions ?? []) {
+        if (x.kind !== 'glossary') continue
+        seen++
+        if (typeof x.href !== 'string' || !x.href.startsWith('/')) bad.push(`${w}: ${x.term}`)
+      }
+    }
+    expect(seen > 0 && bad.length === 0, `008a: every glossary suggestion on the real index has an address (${seen} seen; without: ${bad.slice(0, 5).join(', ')})`)
+  }
 
   // T-SEARCH-003c: every glossary term and metric name typed with one letter dropped finds its own entry among the first five results.
   const missed = []

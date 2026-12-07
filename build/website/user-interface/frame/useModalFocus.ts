@@ -9,7 +9,7 @@ export function useModalFocus(ref: React.RefObject<HTMLElement | null>) {
     const onKey = (e: KeyboardEvent) => {
       const box = ref.current;
       if (e.key !== 'Tab' || !box) return;
-      const items = [...box.querySelectorAll<HTMLElement>('a[href],button:not([disabled]),input,select,textarea,[tabindex]:not([tabindex="-1"])')];
+      const items = [...box.querySelectorAll<HTMLElement>('a[href],button:not([disabled]),input,select,textarea,[tabindex]:not([tabindex="-1"])')].filter((el) => el.getClientRects().length > 0 && el.tabIndex >= 0); // a hidden or tabindex -1 item is no stop of the loop
       if (!items.length) return;
       const first = items[0], last = items[items.length - 1];
       const inside = box.contains(document.activeElement);

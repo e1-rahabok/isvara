@@ -402,18 +402,18 @@ export function Palette() {
           <div id="sb-list" role="listbox" aria-label={wording('frame', 'box-title')}>{drawn}</div>
           {showHelp && (
             <div style={{ padding: '6px 6px 8px' }}>
-              <button type="button" aria-expanded={helpOpen} aria-controls="sb-help" onClick={() => setHelpOpen((v) => !v)} style={{ ...headStyle, width: '100%', border: '0', background: 'none', cursor: 'pointer', textAlign: 'left', justifyContent: 'flex-start' }}>
+              <button type="button" aria-expanded={helpOpen} aria-controls={helpOpen ? 'sb-help' : undefined} onClick={() => setHelpOpen((v) => !v)} style={{ ...headStyle, width: '100%', border: '0', background: 'none', cursor: 'pointer', textAlign: 'left', justifyContent: 'flex-start' }}>
                 <span aria-hidden="true">{helpOpen ? '▾' : '▸'}</span>
                 <span>{wording('frame', 'group-help')}</span>
               </button>
-              <div id="sb-help" hidden={!helpOpen} style={{ display: helpOpen ? 'grid' : 'none', gap: '2px' }}>
+              {helpOpen && <div id="sb-help" style={{ display: 'grid', gap: '2px' }}>
                 {helpRows.map(([code, what]) => (
                   <button key={code} type="button" data-example={code} onClick={() => { setQ(code); paletteRef.current?.focus(); }} className="h-soft06" style={{ display: 'flex', gap: '14px', alignItems: 'baseline', padding: '8px 12px', border: '0', borderRadius: '8px', background: 'transparent', textAlign: 'left', fontSize: '13px', color: 'var(--mute)', cursor: 'pointer' }}>
                     <code style={{ flex: 'none', width: '150px', fontFamily: MONO, fontSize: '12px', color: 'var(--ink)', overflowWrap: 'anywhere' }}>{code}</code>
                     <span style={{ flex: '1', minWidth: '0' }}>{what}</span>
                   </button>
                 ))}
-              </div>
+              </div>}
             </div>
           )}
         </div>

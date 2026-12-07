@@ -55,7 +55,7 @@ if (base) {
     await open(page)
 
     // T-SEARCH-012a: the closed section "How to search" lists six examples; a click on one fills the field and lists results.
-    expect((await page.$$('[data-example]')).length === 6 && !(await page.isVisible('[data-example]')), 'T-SEARCH-012a: the section "How to search" is closed and holds six examples')
+    expect((await page.$$('[data-example]')).length === 0, 'T-SEARCH-012a: the section "How to search" is closed, and its examples are not in the page')
     await page.click('text=How to search')
     expect(await page.$$eval('[data-example]', (b) => b.map((x) => x.dataset.example).join('|')) === 'cpu -memory|"ready time"|cpu OR ballooning|cpu*|part:3 memory|type:tool', 'T-SEARCH-012a: the six examples are cpu -memory, "ready time", cpu OR ballooning, cpu*, part:3 memory and type:tool')
     await page.click('[data-example="cpu -memory"]')
@@ -172,6 +172,35 @@ if (base) {
     await page.evaluate(() => { const i = document.createElement('input'); i.id = 'plain-field'; document.body.append(i); i.focus() })
     await page.keyboard.press('/')
     expect(!(await page.$(field)) && (await page.inputValue('#plain-field')) === '/', 'T-SEARCH-007a: / inside a text field does not open the box')
+
+    // T-SEARCH-007d: the box traps the focus in every state: Tab and Shift+Tab loop inside it.
+    {
+      const inside = () => page.evaluate(() => !!document.activeElement?.closest('[role=dialog]'))
+      const loops = async (label) => {
+        let ok = true
+        for (let i = 0; i < 14; i++) { await page.keyboard.press('Tab'); if (!(await inside())) ok = false }
+        for (let i = 0; i < 14; i++) { await page.keyboard.press('Shift+Tab'); if (!(await inside())) ok = false }
+        expect(ok, `T-SEARCH-007d: Tab and Shift+Tab stay inside the box (${label})`)
+      }
+      await open(page)
+      await loops('empty field')
+      await page.click('text=How to search'); await loops('empty field, help open')
+      await typeQuery(page, 'cpu -cpu'); await loops('no result')
+      await typeQuery(page, 'capacity'); await loops('results')
+    }
+
+    // T-SEARCH-008d: every glossary suggestion of the box has an address, and its row opens the term.
+    {
+      for (const q of ['cpu -cpu', 'contention -contention', 'drs -drs', 'memory -memory', 'host -host']) {
+        const res = await (await fetch(`${base}/api/search?q=${encodeURIComponent(q)}`)).json()
+        const bad = (res.suggestions ?? []).filter((x) => x.kind === 'glossary' && !(typeof x.href === 'string' && x.href.startsWith('/')))
+        expect(bad.length === 0, `T-SEARCH-008d: every glossary suggestion of "${q}" has an address (${bad.map((x) => x.term).join(', ')})`)
+      }
+      await open(page)
+      await typeQuery(page, 'cpu -cpu')
+      const rows = await options(page)
+      for (const g of rows.filter((x) => /^\s*Try\s*Glossary:/.test(x.text))) expect(g.href.startsWith('/'), `T-SEARCH-008d: the row "${g.text.trim()}" has an address`)
+    }
 
     // T-SEARCH-008b: a query with no result says why and offers a way on.
     await open(page)

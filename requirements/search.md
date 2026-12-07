@@ -159,6 +159,7 @@ Test scenarios:
 - T-SEARCH-007a (anywhere, page test, written in `qa/test-search-box.mjs`): ⌘K and Ctrl+K open the box, `/` opens it from the page body and does not open it inside a text field, Esc closes it and the focus returns to the opener.
 - T-SEARCH-007b (anywhere, page test, written in `qa/test-search-box.mjs`): with results, ↓ ↑ Home End Page down and Page up move the highlighted row as written, the highlighted row's id is the field's `aria-activedescendant`, and Enter opens its address; Ctrl+Enter opens a second tab.
 - T-SEARCH-007c (anywhere, page test, written in `qa/test-search-box.mjs`): the live region says the number of results; the roles combobox and listbox are present; an accessibility scan of the open box has no serious violation.
+- T-SEARCH-007d (anywhere, page test, written in `qa/test-search-box.mjs`): with an empty field, with the help open, with no result and with results, Tab and Shift+Tab stay inside the box.
 
 ### R-SEARCH-008 A search with no result says why and offers a way on
 
@@ -181,6 +182,7 @@ Test scenarios:
 - T-SEARCH-008a (anywhere, automated by a unit test of the search index, written in `qa/test-search-query.mjs`): a query whose exclusion removes every result returns the suggestion "without the exclusion" with its count; a query with a word one edit from a glossary term but under five letters returns that term as a suggestion; a nonsense word returns only the Ask row and the four sample questions.
 - T-SEARCH-008b (anywhere, page test, written in `qa/test-search-box.mjs`): type `cpu -cpu`, the line "No result for cpu -cpu" shows with the suggestion row; Enter on it runs `cpu` and lists results.
 - T-SEARCH-008c (anywhere, automated by a search of the code, written in `qa/test-search-box.mjs`): no suggestion text comes from a model call; the search route and the box import no model client.
+- T-SEARCH-008d (anywhere, unit test on the real index and page test, written in `qa/test-search-query.mjs` and `qa/test-search-box.mjs`): every glossary suggestion has the address of its section, so its row opens the term; a term with no section of the Book is not offered.
 
 ### R-SEARCH-009 Ask is offered under every search and answers on its own page
 

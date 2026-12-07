@@ -618,7 +618,7 @@ function suggest(index, parsed, kept, wordGroups, excl, filterNotes, limit) {
       if (out.length >= 4) break
       const names = [g.term, ...(g.also ?? [])].map((n) => n.toLowerCase())
       const hay = `${names.join(' ')} ${g.meaning}`.toLowerCase()
-      if (plain.some((w) => hay.includes(w) || names.some((n) => w.length >= 3 && edits(w, n)))) out.push({ kind: 'glossary', term: g.term, href: bestSectionOf(index, g.term)?.href ?? null })
+      if (plain.some((w) => hay.includes(w) || names.some((n) => w.length >= 3 && edits(w, n)))) { const sec = bestSectionOf(index, g.term); if (sec) out.push({ kind: 'glossary', term: g.term, href: sec.href }) } // a term with no section of the Book has nowhere to open: it is not offered, as it is not listed either
     }
   }
   return out.slice(0, 4)
