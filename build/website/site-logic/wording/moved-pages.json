@@ -38,6 +38,10 @@
     "user-interface/tools/DashboardBlueprint.tsx",
     "app/(tools)/tools/dashboard-blueprint/layout.tsx"
   ],
+  "tool-advanced-troubleshooting": [
+    "app/(tools)/tools/advanced-troubleshooting/page.tsx",
+    "app/(tools)/tools/advanced-troubleshooting/layout.tsx"
+  ],
   "tool-capacity-planner": [
     "user-interface/tools/CapacityPlanner.tsx"
   ],
