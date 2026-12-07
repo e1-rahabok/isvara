@@ -43,11 +43,12 @@ export const groupId = (lesson: number, gi: number) => `place-${lesson}-group-${
 export const notesId = (lesson: number) => `place-${lesson}-notes`;
 
 /** Sections of the Book as links to their headings, each with the headings inside it. With `lesson`, the group names are not shown: the left column outlines them and links to each group's anchor. */
-export function Sections({ sections, lesson }: { sections: SectionView[]; lesson?: number }) {
+export function Sections({ sections, lesson, course }: { sections: SectionView[]; lesson?: number; course?: string }) {
   const groups = groupsOf(sections);
-  // On the course page an entry whose title is repeated in the lesson, or is one word, shows where it sits (its caption without the Part), so that look-alike entries differ.
-  const alike = (s: SectionView) => lesson !== undefined && (sections.filter((o) => o.heading === s.heading).length > 1 || s.heading.trim().split(/\s+/).length === 1);
-  const under = (s: SectionView) => s.caption.split(' · ').slice(1).join(' · ');
+  // On the course page an entry whose title is repeated in the lesson, or is the course's own name, shows where it sits (its caption without the Part), so that look-alike entries differ.
+  const alike = (s: SectionView) => lesson !== undefined && (sections.filter((o) => o.heading === s.heading).length > 1 || (course !== undefined && s.heading.trim().toLowerCase() === course.trim().toLowerCase()));
+  // The caption without the book's title and without a part that repeats an earlier one.
+  const under = (s: SectionView) => s.caption.split(' · ').slice(1).filter((p, i, a) => a.indexOf(p) === i).join(' · ');
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
       {groups.map((g, gi) => (

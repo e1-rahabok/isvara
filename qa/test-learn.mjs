@@ -158,7 +158,7 @@ if (base) {
   // T-CONTENT-010e: the common topics are in no course, and the course page carries none of the filler the author struck (2026-12-07).
   for (const c of real.courses) for (const [i, l] of c.lessons.entries()) expect(!(l.readFirst ?? []).some((x) => /^Metrics? (Nuances|Mastery)$/.test(x.heading)), `T-CONTENT-010e: lesson ${i + 1} of course ${c.id} lists Metrics Nuances or Metric Mastery, which belong to every technology`)
   expect(real.readFirst.some((x) => x.page === 'the-world-of-metrics') && text(learn.html).includes('The World of Metrics'), 'T-CONTENT-010e: /learn no longer lists The World of Metrics under "Read first"')
-  for (const path of ['/learn/cpu', '/learn/memory', '/learn/storage', '/learn/network']) {
+  for (const path of real.courses.map((c) => `/learn/${c.id}`)) {
     const page = path === '/learn/cpu' ? cpu : await get(path)
     const t = text(page.html)
     for (const gone of ['A course', 'The Book’s own text, in a teaching order', 'Reads in the Book', 'Metrics Nuances', 'Metric Mastery']) expect(!t.includes(gone), `T-CONTENT-010e: ${path} still holds "${gone}"`)
@@ -166,8 +166,24 @@ if (base) {
     expect(!/<li id="lesson-\d+"[^>]*>\s*<div[^>]*>\s*<span/.test(page.html), `T-CONTENT-010e: ${path} still holds a number before a lesson heading`)
     // The lower headings sit in the left column as links to anchors on the page, and not as headings inside a lesson.
     expect(!/Technical notes that go deeper/.test(t) && !/>(VM|ESXi|Guest OS|Command line)<\/div><ol/.test(page.html), `T-CONTENT-010e: ${path} still holds a group name or "Technical notes that go deeper" inside a lesson`)
-    const dup = [...page.html.matchAll(/data-source="book">(Contention vs Consumption)<\/a>(<div data-under[^>]*>(.*?)<\/div>)?/g)]
-    if (dup.length > 1) expect(dup.every((m) => m[2]) && new Set(dup.map((m) => m[3])).size === dup.length, `T-CONTENT-010e: ${path} shows look-alike "Contention vs Consumption" entries without lines that tell them apart`)
+    // T-CONTENT-010e: a small line shows only under an entry whose title repeats in its lesson or equals the course's name, and never repeats a part of itself.
+    const course = /<h1[^>]*>(.*?): a course in/.exec(page.html)?.[1] ?? ''
+    for (const lessonHtml of page.html.split('<li id="lesson-').slice(1)) {
+      const entries = [...lessonHtml.matchAll(/data-source="book">([^<]*)<\/a>(<div data-under[^>]*>(.*?)<\/div>)?/g)].filter((m) => !/^Read lesson/.test(m[1]))
+      const count = (h) => entries.filter((m) => m[1] === h).length
+      for (const m of entries) {
+        const line = m[3] === undefined ? null : m[3].split(/<span data-source="book">|<\/span>/).filter((x) => x.trim() && x.trim() !== '·').join('|')
+        if (line !== null) {
+          expect(count(m[1]) > 1 || m[1].toLowerCase() === course.toLowerCase(), `T-CONTENT-010e: ${path} shows a line under "${m[1]}", which neither repeats in its lesson nor is the course's name`)
+          const parts = line.split('|')
+          expect(new Set(parts).size === parts.length, `T-CONTENT-010e: ${path} shows a line under "${m[1]}" that repeats a part of itself: ${line}`)
+        }
+      }
+      for (const h of new Set(entries.map((m) => m[1]))) if (count(h) > 1) {
+        const lines = entries.filter((m) => m[1] === h).map((m) => m[3])
+        expect(lines.every((x) => x !== undefined) && new Set(lines).size === lines.length, `T-CONTENT-010e: ${path} shows entries titled "${h}" without lines that tell them apart`)
+      }
+    }
     const outline = [...page.html.matchAll(/href="#(place-\d+-(?:group-\d+|notes))"/g)].map((m) => m[1])
     expect(outline.length > 0 && outline.every((id) => page.html.includes(`id="${id}"`)), `T-CONTENT-010e: ${path} has no outline of group names under the lessons, or a link of it has no anchor`)
     expect(hrefs(page.html, '/learn/').filter((h) => /\/lessons\/\d+$/.test(h)).length >= 3 && /Next lesson/.test(page.html) && /id="lesson-2"/.test(page.html), `T-CONTENT-010e: ${path} lost its "Read lesson" links, its "Next lesson" links or its anchors`)
