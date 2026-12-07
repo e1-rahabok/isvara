@@ -1,6 +1,6 @@
 # A page of the Book
 
-- Address: `/read/<book>/<chapter>/<section>`, and `/read/<book>/<page>` for a chapter and for a page without sections (R-CONTENT-031)
+- Address: `/read/<book>/<page>`, where the page is a chapter, `<chapter>`, or one of its sections, `<chapter>/<section>` (R-CONTENT-031)
 - For: Reader
 
 ## Purpose
