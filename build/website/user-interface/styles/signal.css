@@ -255,8 +255,8 @@ body:has(.sig){background:#0e1014}
 .sig .home-pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,3vw,48px);align-items:start}
 .sig .home-trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 .sig .home-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(18px,2.4vw,36px);align-items:start}
-.sig .home-top{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,3vw,48px);align-items:start}.sig .home-top-main{min-width:0}
-.sig .home-concept{box-sizing:border-box;margin-top:16px;max-width:560px;justify-self:end;width:100%;padding:16px 18px;border:1px solid rgba(var(--line-rgb),.12);border-radius:16px;background:var(--panel);min-width:0}
+.sig .home-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,3vw,48px);align-items:start}.sig .home-top-main{min-width:0}
+.sig .home-concept{box-sizing:border-box;margin-top:16px;justify-self:stretch;width:100%;padding:16px 18px;border:1px solid rgba(var(--line-rgb),.12);border-radius:16px;background:var(--panel);min-width:0}
 .sig .home-concept:hover{border-color:var(--accent)}
 .sig .home-concept:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .sig .hg-12{grid-column:1 / -1}.sig .hg-fill{align-self:stretch}.sig .hg-fill>*{flex:1}.sig .hg-8{grid-column:span 8}.sig .hg-7{grid-column:span 7}.sig .hg-5{grid-column:span 5}.sig .hg-6{grid-column:span 6}.sig .hg-4{grid-column:span 4}
@@ -264,6 +264,7 @@ body:has(.sig){background:#0e1014}
 .sig .hg-stack{display:flex;flex-direction:column;gap:clamp(18px,2.4vw,36px);min-width:0}.sig .hg-stack>.hg-continue:empty{display:none}
 .sig .home-grid>[data-home-first]{grid-column:1 / span 4}
 .sig .home-grid>[data-home-built]{grid-column:1 / -1}.sig .home-grid>[data-home-first]~[data-home-built]{grid-column:5 / span 8}
+@media (min-width:1200px){.sig .home-top{grid-template-columns:minmax(0,62ch) minmax(0,1fr)}}
 @media (max-width:900px){.sig .home-concept{justify-self:start}}
 @media (max-width:900px){.sig .home-grid>*{grid-column:1 / -1!important;grid-row:auto!important}.sig .home-grid>.hg-6{grid-column:span 6!important}.sig .home-main,.sig .home-pair,.sig .home-trio,.sig .home-top{grid-template-columns:minmax(0,1fr)}}
 
