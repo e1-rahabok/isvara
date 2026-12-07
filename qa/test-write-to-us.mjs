@@ -5,6 +5,7 @@
 //  003a: a page of the Book shows no "Report a mistake"; its footer offers "Write to us".
 //  004a: no page of the sitemap, llms.txt, robots.txt or MCP answer without a model holds the address or `mailto:`; a click on the email button builds the link.
 import { req } from './lib/website-modules.mjs'
+import { wordingEntry } from './lib/wording.mjs'
 const { chromium } = req('playwright-core')
 const base = process.env.BASE_URL
 if (!base) { console.error('test-write-to-us: set BASE_URL'); process.exit(2) }
@@ -48,9 +49,9 @@ const p = await ctx.newPage()
 
 await p.goto(base + '/team#write-to-us', { waitUntil: 'networkidle' })
 const team = await p.locator('#write-to-us').innerText()
-for (const k of ['Feedback:', 'Correction:', 'Addition:', 'Question:', 'Compliment:', 'Story:']) expect(team.includes(k), `002a: the kind ${k} is missing`)
-expect(team.includes('Remove customer names, host names and IP addresses before sending.'), '002a: the first sentence is missing')
-expect(team.includes('By sending, you agree that isvara.io may use what you send in Agent E2 and on the site, with credit only if you ask for it.'), '002a: the second sentence is missing')
+for (const k of ['feedback', 'correction', 'addition', 'question', 'compliment', 'story'].map((n) => wordingEntry('team', `kind-${n}`))) expect(team.includes(k), `002a: the kind ${k} is missing`)
+expect(team.includes(wordingEntry('team', 'write-rule-1')), '002a: the first sentence is missing')
+expect(team.includes(wordingEntry('team', 'write-rule-2')), '002a: the second sentence is missing')
 expect((await p.locator('#write-to-us [data-write-email]').count()) === 1, '002a: no email button (build with NEXT_PUBLIC_WRITE_TO_EMAIL=fixture@example.test)')
 expect((await p.locator('#write-to-us a[href*="linkedin.com/in/e1ang"]').count()) === 1, '002a: no LinkedIn button')
 await p.locator('#write-to-us [data-write-email]').click()

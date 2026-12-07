@@ -2,10 +2,12 @@ import type { Metadata } from 'next';
 import { TEAM } from '@/site-logic/common/team';
 import { Team } from '@/user-interface/screens/Team';
 import { OG_IMAGE } from '@/site-logic/common/seo';
+import { WordingProvider } from '@/site-logic/wording/WordingProvider';
+import { loadWording } from '@/site-logic/wording/load';
+import { readWording as wording } from '@/site-logic/wording/server';
 
-const TITLE = 'The Team: create, build, challenge';
-const DESC =
-  'Isvara is built by three people: Iwan drives the book’s content, Samir designs and builds the platform, and Vincent challenges, tests and checks it works.';
+const TITLE = wording('team', 'browser-title');
+const DESC = wording('team', 'browser-description');
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -16,9 +18,10 @@ export const metadata: Metadata = {
 };
 
 const SITE_URL = 'https://isvara.io';
+const ROLE = { Creator: wording('team', 'role-creator'), Builder: wording('team', 'role-builder'), Challenger: wording('team', 'role-challenger') } as const;
 
 // The same people the screen draws (site-logic/common/team.ts): name = initial + name, role, photo, LinkedIn and blog.
-const PEOPLE = TEAM.map((m) => ({ name: m.initial + m.name, role: m.role, image: `${SITE_URL}${m.photo}`, sameAs: [m.linkedin, ...(m.blog ? [m.blog] : [])] }));
+const PEOPLE = TEAM.map((m) => ({ name: m.initial + m.name, role: ROLE[m.role], image: `${SITE_URL}${m.photo}`, sameAs: [m.linkedin, ...(m.blog ? [m.blog] : [])] }));
 
 const ld = {
   '@context': 'https://schema.org',
@@ -26,8 +29,8 @@ const ld = {
     {
       '@type': 'BreadcrumbList',
       itemListElement: [
-        { '@type': 'ListItem', position: 1, name: 'Home', item: SITE_URL },
-        { '@type': 'ListItem', position: 2, name: 'The Team', item: `${SITE_URL}/team` },
+        { '@type': 'ListItem', position: 1, name: wording('team', 'breadcrumb-home'), item: SITE_URL },
+        { '@type': 'ListItem', position: 2, name: wording('team', 'breadcrumb-page'), item: `${SITE_URL}/team` },
       ],
     },
     {
@@ -54,7 +57,9 @@ export default function Page() {
   return (
     <>
       <script type="application/ld+json">{JSON.stringify(ld)}</script>
-      <Team />
+      <WordingProvider files={loadWording(['team'])}>
+        <Team />
+      </WordingProvider>
     </>
   );
 }
