@@ -88,6 +88,7 @@
     "mcp:smoke": "node ../../qa/mcp-smoke.mjs",
     "test:mcp-read": "node ../../qa/test-mcp-read.mjs && node ../../qa/test-mcp-terms.mjs",
     "check:mcp-page": "node ../../qa/check-mcp-page.mjs",
+    "check:search-entries": "node ../../qa/check-search-entries.mjs",
     "check:indexing": "node ../../qa/check-indexing.mjs",
     "check:measurement-scripts": "node ../../qa/check-measurement-scripts.mjs",
     "check:store-writes": "node ../../qa/check-store-writes.mjs",
