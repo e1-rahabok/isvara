@@ -11,7 +11,7 @@ import { useSig } from './store';
 import { useModalFocus } from './useModalFocus';
 import { MONO } from './ui';
 
-const KIND: Record<string, string> = { section: 'Text', glossary: 'Term', figure: 'Figure', misreading: 'Myth', metric: 'Metric', note: 'Note' };
+const KIND: Record<string, string> = { section: 'Text', glossary: 'Term', figure: 'Figure', misreading: 'Myth', metric: 'Metric', note: 'Note', tool: 'Tool', tutorial: 'Tutorial', app: 'App' };
 type Item = { kind: string; label: string; run: () => void };
 /** One palette row: a quick match (`Item`), a full-text passage from /api/search, or "ask". */
 type Row = Item & { key: string; hit?: SearchResult };

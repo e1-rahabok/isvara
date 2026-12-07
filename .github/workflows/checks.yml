@@ -266,6 +266,7 @@ jobs:
           BASE_URL=http://localhost:3000 npm run test:learn
           BASE_URL=http://localhost:3000 npm run test:leaders
           npm run check:seo
+          npm run check:search-entries
           # The phrase lists are the workspace's: its branch with this branch's name when it has one, else its main (R-WS-024).
           clone="$RUNNER_TEMP/workspace"
           if git -C "$clone" ls-remote --exit-code --heads origin "$BRANCH" > /dev/null; then git -C "$clone" fetch --quiet origin "$BRANCH" && git -C "$clone" checkout --quiet FETCH_HEAD; fi

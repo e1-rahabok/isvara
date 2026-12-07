@@ -230,5 +230,42 @@ expect(same(hrefs('memory chapter:resources'), ['/f/s10']), '004a: chapter:resou
   expect(p95 <= 150, `011a: the 95th percentile of 100 queries is at most 150 ms (was ${p95.toFixed(1)} ms)`)
 }
 
+// T-SEARCH-004a (type:tool alone), 004c (server part) and 005a: the tools, the tutorial and the applications.
+{
+  const ent = (kind, bookTitle, title, href, text) => ({ kind, bookTitle, title, href, text, textLower: `${title} ${text}`.toLowerCase(), titleLower: title.toLowerCase() })
+  const withEntries = {
+    ...fixture,
+    entries: [
+      ent('tool', 'Tool', 'Super Metric Builder', '/tools/super-metric', 'Compose a super metric.'),
+      ent('tool', 'Tool', 'Capacity Planner', '/tools/capacity-planner', 'Size classes on your hosts and plan capacity.'),
+      ent('tool', 'Tool', 'Failover Capacity', '/tools/failover-capacity', 'The capacity left after hosts fail.'),
+      ent('tutorial', 'Tutorial: The method', 'The interview', '/how-its-built/05#the-interview', 'The agent asks what capacity you need.'),
+      ent('app', 'Application', 'Private Cloud Manager', '/applications', 'A web application for capacity and performance.'),
+    ],
+  }
+  const tools = run('type:tool', {}, withEntries).results
+  expect(tools.length === 3 && tools.every((r) => r.kind === 'tool') && tools.map((r) => r.title).join() === 'Super Metric Builder,Capacity Planner,Failover Capacity', '004a: "type:tool" alone lists every tool, in the order of the list')
+  const cap = run('type:tool capacity', {}, withEntries).results
+  expect(cap.length === 2 && cap.every((r) => r.kind === 'tool') && cap[0].title === 'Capacity Planner', '004c: "type:tool capacity" lists only tools and the Capacity Planner first')
+  const kinds = run('capacity', {}, withEntries).results.map((r) => r.kind)
+  expect(['tool', 'tutorial', 'app'].every((k) => kinds.includes(k)), '005a: one query finds a tool, a tutorial heading and an application')
+  expect(run('capacity -failover type:tool', {}, withEntries).results.map((r) => r.title).join() === 'Capacity Planner', '005a: the language of R-SEARCH-001 to 004 works on the entries')
+  expect(run('capacity type:app', {}, withEntries).results.every((r) => r.kind === 'app'), '005a: type:app keeps the applications')
+
+  const real = loadCorpus('.')
+  warm(real)
+  const kindsOf = (q) => new Set(run(q, {}, real).results.map((r) => r.kind))
+  expect(kindsOf('capacity').has('tool') && kindsOf('capacity').has('section'), '005a: on the real index, capacity returns Book and Tools')
+  expect(kindsOf('spec-driven').has('tutorial'), '005a: on the real index, spec-driven returns Tutorial')
+  expect(kindsOf('vcenter').has('app'), '005a: on the real index, vcenter returns Applications')
+  expect(kindsOf('zzqxjvk').size === 0, '005a: a nonsense word returns no group')
+  const listed = run('type:tool', {}, real).results
+  expect(listed.length >= 6 && listed.every((r) => r.kind === 'tool'), '004a: on the real index, type:tool alone lists every tool')
+  const first = run('type:tool capacity', {}, real).results
+  expect(first.length > 0 && first.every((r) => r.kind === 'tool') && first[0].title === 'Capacity Planner', '004c: on the real index, type:tool capacity lists tools and the Capacity Planner first')
+  expect(run('type:app', {}, real).results.map((r) => r.title).join() === 'Private Cloud Manager,Your own vCenter,VCF vCommunity Adapter', '005a: type:app lists the three applications')
+  expect(run('type:tutorial interview', {}, real).results.length > 0, '005a: type:tutorial finds the sections of the tutorial')
+}
+
 if (problems.length) { console.error(problems.map((p) => `FAIL ${p}`).join('\n')); process.exit(1) }
 console.log('search query tests pass')
