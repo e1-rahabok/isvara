@@ -37,7 +37,7 @@ Source: Q-WS-142 (the Book's text is the author's Word book); DESIGN-3; CONSTRAI
 
 Test scenarios:
 - T-CONTENT-002a (anywhere, automated by `npm run check-links`): every hardcoded `/read/...` link and every link of the course map (R-CONTENT-009) resolves; a fixture link to a missing section fails and names it.
-- T-CONTENT-002b (anywhere, page test): `/read/part-3/cpu` opens with the title CPU and the section Architecture.
+- T-CONTENT-002b (anywhere, page test): `/read/part-3/cpu/architecture` opens with the title Architecture, and `/read/part-3/cpu` opens with the title CPU and lists its sections 2.1 to 2.3.
 - T-CONTENT-002d (anywhere, automated by `npm run check:page-sources`, which runs `qa/check-page-sources.mjs`): `build/website/book/book-pages.json` is keyed by book id and holds no file per page, so a page's file is the `file` of its key's entry in `build/website/book/books.json` (a Word book converted to Markdown) or in `build/website/book/book-notes.json` (a note, once R-CONTENT-025 writes it; a missing `book-notes.json` counts as no notes). The check fails and names the key when a key of the manifest is in neither list, when a listed file does not exist, and when a listed file lies outside `build/website/book/books/` and the notes' folder. It ships with a fixture run on a fixture `books.json`, `book-notes.json` and manifest: a key `stray` in neither list fails and is named; a key of a listed book passes; a key of a listed note passes once the note is in `book-notes.json`; a listed book whose file is absent fails and names the file.
 - T-CONTENT-002c (anywhere, page test): no `/read/part-4/...` page and no search result holds the sections Basic Functions or Advanced Examples of Super Metrics, or Why Automation? of Automation.
 
@@ -101,7 +101,7 @@ Source: SCOPE-9 (the trail and the neighbours of the plan); the author, 2026-11-
 
 Test scenarios:
 - T-CONTENT-006a (anywhere, page test, `BASE_URL=... npm run test:page-frame`): `/read/part-3/cpu` marks 2 · CPU in the left list of Part 3, shows previous The World of Metrics and next Memory, and holds no trail, no `data-courses`, `data-diagrams`, `data-report-mistake` or `data-changed` element; opened from the CPU course's lesson 1, it shows "Next lesson".
-- T-CONTENT-006c (anywhere, page test, `npm run test:page-frame`): on `/read/part-1/performance-management` at 1440, 1024, 768 and 375 px, light and dark: the page does not scroll sideways; the title is 1.2 to 1.8 times the first heading under it (1.5 on this page: 33 px over 22 px); the right column's right edge is within 8 px of the right edge of the page frame at 1440 px. Over every title that `/learn` lists, and every technical note of the list, at 1024 and 1440 px: none wraps to a second line in the left list. On every `/read/` address of the sitemap, the title is 1.2 to 1.8 times the first heading under it. The clause of the right column's right edge is replaced by T-CONTENT-031e.
+- T-CONTENT-006c (anywhere, page test, `npm run test:page-frame`): on `/read/part-1/performance-management` at 1440, 1024, 768 and 375 px, light and dark: the page does not scroll sideways; the title is 1.2 to 1.8 times the first heading under it (1.5 on this page: 33 px over 22 px); Over every title that `/learn` lists, and every technical note of the list, at 1024 and 1440 px: none wraps to a second line in the left list. On every `/read/` address of the sitemap, the title is 1.2 to 1.8 times the first heading under it.
 - T-CONTENT-006b (anywhere, automated by a unit test of the linker, `npm run test:page-frame`): a fixture sentence naming "Capacity Management" links to that chapter; a word that is not a title stays plain.
 
 ### R-CONTENT-007 Each page names its edition and links to the download
@@ -174,7 +174,7 @@ Test scenarios:
 - T-CONTENT-009e (anywhere, page test): `/learn/sp5-framework` shows the seven steps of the real map's `framework` list in that order, the Executive Summary first; each section the list names holds the Book's text (at least one block of it) and a link to `/read/<book>/<page>` at its heading; the page holds no "lesson" heading and no "Level 100" to "Level 400"; `/learn` links to it.
 - T-CONTENT-009d (anywhere, automated by the check of the course map and of `build/website/scripts/refresh-report.mjs`): a fixture with two sections of one heading, a map entry without `under` fails and names both sections, and one with `under` resolves to the section under that list of parents; the real map's two "Imbalance" entries carry `under`, and the refresh report names the section each entry resolves to.
 - T-CONTENT-009a (anywhere, automated by a check of the course map, to write): every section a course or a point of the grid names exists in the chapter index, or, for a heading of level 5 or deeper, in the Book's Markdown (T-CONTENT-011e); a fixture point naming a missing section fails and names it; a fixture map with no `courses` array, one with a section lacking `heading`, and one that is not JSON each fail and name the file (`build/website/scripts/refresh-report.mjs` included).
-- T-CONTENT-009b (anywhere, page test): open `/learn`, then CPU; the first lesson of its course links to `/read/part-3/cpu#architecture`.
+- T-CONTENT-009b (anywhere, page test): open `/learn`, then CPU; the first lesson of its course links to `/read/part-3/cpu/architecture`.
 - T-CONTENT-009c (anywhere, page test): `/learn` lists the Book in order and the SP5 framework in its order; outside the Book's own text, no page holds "Level 100", "Level 200", "Level 300" or "Level 400".
 
 ### R-CONTENT-010 A topic is a course of lessons, in teaching order
@@ -294,15 +294,15 @@ Why: links and bookmarks to today's pages must keep working after the rebuild.
 Source: Q-WS-100; answer to Q-WS-44; Q-WS-142 (the Book keeps today's pages and addresses); the books of 2026-11-29, which rename and move chapters ([book-structure.md](book-structure.md), section The Book in its own order).
 
 - Given today's addresses
-- When `/read/<book>/<page>` or `/read/<book>/<page>#<section>` is opened
-- Then the same page and section open, as today
+- When `/read/<book>/<page>` or `/read/<book>/<page>#<heading>` is opened
+- Then the page or the section that holds the heading opens, as R-CONTENT-031 sets
 - And when an edition of the Book renames or moves a chapter, its old address redirects to the page that holds the text now, from the list `build/website/book/book-moves.json`
 - And an address whose chapter the Book no longer holds, or that R-CONTENT-002 leaves out, redirects to its Part's opening page
 - And `/guide`, `/guide/<book>` and `/map` redirect to `/learn`, and `/read/<book>` without a page to the book's first page
 - And the address of a page that the section split moved, and an old `#anchor` of a heading that now sits on a section page, open the section page (R-CONTENT-031)
 
 Test scenarios:
-- T-CONTENT-015a (anywhere, page test): `/read/part-3/cpu#architecture` opens that section; `/guide` and `/map` answer 308 to `/learn`.
+- T-CONTENT-015a (anywhere, page test): with script on, `/read/part-3/cpu#architecture` opens `/read/part-3/cpu/architecture`; `/guide` and `/map` answer 308 to `/learn`.
 - T-CONTENT-015b (anywhere, automated by `qa/check-book-moves.mjs`, run as `npm run check:book-moves` in CI): every page address of the index before a refresh is in the new index or in `build/website/book/book-moves.json`; a fixture index that drops a page with no entry fails and names it.
 - T-CONTENT-015c (anywhere, page test): `/read/part-1/cost--price-management` answers 308 to `/read/part-1/value-management`; `/read/part-4/automation` answers 308 to Part 4's opening page.
 
@@ -661,15 +661,17 @@ Milestone: M4.
 - And the text takes the width the right column freed, up to 800 px; a table wider than the text scrolls inside its own box and the page never scrolls sideways
 - And the card "Ask about this chapter" is not drawn on a page of the Book until E1 decides; the question stays out of the page's code
 - And the canonical address, the sitemap, the page's structured data, the search index, the Ask citations, the MCP server's links, `llms.txt` and every link of the Book to a section use the section's address, and none uses `#<anchor>` for a section
-- And an old address keeps working: a flat address that the split moved answers 308 to the new one, and `/read/<book>/<chapter>#<heading>` opens the section page that holds the heading, scrolled to it (R-CONTENT-015)
+- And an old address keeps working: a flat address that the split moved answers 308 to the new one, from `build/website/book/book-moves.json` (R-CONTENT-015); a server never sees a `#` fragment, so for `/read/<book>/<chapter>#<heading>` the chapter page's small script finds the section page that holds the heading and opens it at that heading (the page shows no content flash of the wrong section), and where script is off the chapter page lists its sections as links
+- And a section's slug is the slug of its title within its chapter; when two sections of one chapter have one title, the second takes `-2`, the check lists it, and the Book has none today
 - And the build fails when a section has no page, two pages have one address, a heading has no page that holds it, or a link to `/read/` names no page (`npm run check-links`)
 
 Test scenarios:
 - T-CONTENT-031a (anywhere, automated by `qa/check-book-numbers.mjs` and `npm run check-links`): the built Book has a page for every numbered section at its nested address; Part 1 chapter 2 has the pages for 2.1 to 2.5; the address of 1.1 Overview and of 3.1 Overview differ; a fixture section with no page fails and is named.
 - T-CONTENT-031b (anywhere, page test, `npm run test:page-frame`): `/read/part-1/performance-management/baseline-profiling` shows the title Baseline Profiling and the headings Methodology and Consideration, holds no other section's text, and its canonical link is its own address; `/read/part-1/performance-management` lists 2.1 to 2.5 as links.
-- T-CONTENT-031c (anywhere, page test): `/read/part-1/purpose-driven-architecture` answers 308 to its nested address; `/read/part-1/performance-management#baseline-profiling` opens the Baseline Profiling page; `/read/part-1/performance-management#methodology` opens that page scrolled to Methodology.
+- T-CONTENT-031c (anywhere, page test): `/read/part-1/purpose-driven-architecture` answers 308 to `/read/part-1/your-private-cloud/purpose-driven-architecture`, with the server's own redirect; with script on, `/read/part-1/performance-management#baseline-profiling` opens the Baseline Profiling page and `/read/part-1/performance-management#methodology` opens that page scrolled to Methodology; with script off (a browser context with JavaScript disabled), `/read/part-1/performance-management#methodology` stays on the chapter page, which lists 2.1 to 2.5 as links, so the reader reaches the section by a click.
 - T-CONTENT-031d (anywhere, automated, built site): the sitemap, `llms.txt`, the search index and the MCP server's index list the section addresses and no address with `#` for a section; each address of the sitemap answers 200 and no two have the same text.
 - T-CONTENT-031e (anywhere, page test, `npm run test:page-frame`): on a section page at 1440, 1280, 1024, 768 and 375 px, light and dark, there is no sideways scroll; the page has no element with the text "On this page" and no "Ask about this chapter"; at 1280 px the text is at least 640 px wide, and wider than it was with the right column; no heading text appears twice among the visible elements of the list and the text, other than the heading itself in the text.
 - T-CONTENT-031f (anywhere, page test): a section with more than 8 headings below it has the button "Headings in this section" with `aria-expanded`; Tab reaches the button before the text, Enter opens and closes the list, and the list holds links to the headings.
+- T-CONTENT-031h (anywhere, automated by `qa/check-book-numbers.mjs`, fixture Part): a chapter with two sections titled Overview gives `<chapter>/overview` and `<chapter>/overview-2`, and the check names them; the real Book reports none.
 - T-CONTENT-031g (anywhere, page test): reading order in the accessibility tree is the header, the list, then the text; the list is a `nav` named "The guide".
 

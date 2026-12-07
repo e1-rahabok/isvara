@@ -71,7 +71,7 @@ Source: SCOPE-9 (practice: the quiz, the mastery map).
 - Then the explanation shows the correct option and a link to the section that explains it, the link opens that section of the Book, and the mastery map shows the round
 
 Test scenarios:
-- T-JOURNEY-005a (anywhere, journey test `practice.journey.mjs`, to write): `/practice` → Mastery map → the CPU cell; pick a wrong option; the link opens `/read/<book>/<page>#<section>` and the section exists; `/practice/mastery` shows the CPU cell changed.
+- T-JOURNEY-005a (anywhere, journey test `practice.journey.mjs`, to write): `/practice` → Mastery map → the CPU cell; pick a wrong option; the link opens `/read/<book>/<chapter>/<section>` and the section exists; `/practice/mastery` shows the CPU cell changed.
 
 ### R-JOURNEY-006 A vCommunity member corrects a page of the Book
 
