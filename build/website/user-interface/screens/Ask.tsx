@@ -28,9 +28,12 @@ function useTick(on: boolean) {
   }, [on]);
 }
 
-const mark = (
-  <span style={{ flex: 'none', width: '30px', height: '30px', borderRadius: '6px', background: 'var(--accent-fill)', color: '#0e1014', display: 'grid', placeItems: 'center', fontFamily: MONO, fontSize: '11px', fontWeight: '600' }}>E2</span>
-);
+function Mark() {
+  const wording = useWording();
+  return (
+    <span style={{ flex: 'none', width: '30px', height: '30px', borderRadius: '6px', background: 'var(--accent-fill)', color: '#0e1014', display: 'grid', placeItems: 'center', fontFamily: MONO, fontSize: '11px', fontWeight: '600' }}>{wording('ask', 'mark')}</span>
+  );
+}
 const LINE = '1px solid rgba(var(--line-rgb),.14)';
 const pill: React.CSSProperties = { display: 'inline-flex', alignItems: 'center', gap: '6px', height: '30px', padding: '0 12px', border: LINE, borderRadius: '999px', background: 'none', fontFamily: MONO, fontSize: '11.5px', color: 'var(--mute)', whiteSpace: 'nowrap' };
 const svgProps = { width: 13, height: 13, viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeLinecap: 'round', strokeLinejoin: 'round', 'aria-hidden': true } as const;
@@ -287,7 +290,7 @@ export function Ask() {
                 )}
 
                 <div data-bot-msg="" style={{ display: 'flex', flex: 'none', gap: '14px', animation: 'isv-rise .3s ease both' }}>
-                  {mark}
+                  <Mark />
                   <div style={{ flex: '1', minWidth: '0' }}>
                     {live ? <Working t={t} onRetry={() => retry(t.id)} /> : (
                       <>

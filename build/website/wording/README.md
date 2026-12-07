@@ -91,9 +91,13 @@ A visitor, a search engine or a person who shares a link reads each of these. No
 
 Moved in the second Home pull request: the tab-title ending, the keywords, and the structured data of the site and of the home page (`frame.md`, entries `tab-title-template`, `site-keyword-*`, `site-category`, `org-*`; `home.md`, entries `faq-*`, `product-*`, `guide-*`, `part-name`). A list is one entry for each item, so each keyword and each subject has its own heading. `npm run test:json-ld` compares the built data with a copy taken before the move.
 
-- The Ask page's stage names, notices and error messages, and its four suggested questions.
-  - Typed in `site-logic/answering/` and `site-logic/ask/`, in objects, or reported by Agent E2.
-  - Read by visitors.
+- The Ask page's text that code outside the page file types. Read by visitors. Server code also uses most of it, so each stays until a requirement moves it.
+  - The four suggested questions: `QUESTIONS` in `user-interface/frame/model.ts`, line 48.
+  - The stage names: `STAGE_WORDS` and `stageWords` in `site-logic/answering/agentE2.mjs`, lines 12 to 25, and 'Sending your question' and 'Waiting for Agent E2 to start' in `user-interface/ask/AgentProvider.tsx`, lines 113 and 164.
+  - The error messages when Agent E2 or the site fails: `user-interface/ask/AgentProvider.tsx`, lines 109, 110, 115, 133, 134 and 137; `site-logic/answering/agentE2.mjs`, lines 68 and 75; `site-logic/answering/askFlow.mjs`, lines 102, 118 and 139; `site-logic/answering/protection.mjs`, line 86.
+  - The reasons a file is refused: `site-logic/answering/attachments.mjs`, lines 31 to 40 and line 49.
+  - The provider sits outside the page's wording provider, and the same text is sent by the routes, so a move needs its own requirement.
+  - Agent E2's own text, such as the answer and its notices, is data and never moves.
 - The description of the SP5 drawing.
   - Typed in `site-logic/infographics/diagrams.mjs`, which a script also reads, so it cannot read the wording folder yet.
   - Holds the same definition of the SP5 Framework as `common.md`, entry `sp5-framework`. It moves with the drawings' pages.

@@ -1,6 +1,6 @@
 # Ask
 
-Address: `/ask`. This file holds the words of the Ask page: its title, its buttons, its labels and its messages. Change the text under a heading. Keep each heading, and keep any word in braces, such as {n}: the site fills it in. The four suggested questions, the stage names and notices that Agent E2 reports while it works, the error messages and the answers themselves are not here.
+Address: `/ask`. This file holds the words of the Ask page: its title, its buttons, its labels and its messages. Change the text under a heading. Keep each heading, and keep any word in braces, such as {n}: the site fills it in. The four suggested questions, the stage names, the error messages, the file refusals and the answers themselves are not here: the README lists where each is typed.
 
 ## browser-title
 <!-- Shown: the title of the browser tab and of search results -->
@@ -33,6 +33,10 @@ What are you trying to fix?
 ## intro
 <!-- Shown: the paragraph under the title, before the first question -->
 Agent E2 is the assistant that answers here. It reads the knowledge files behind this site and replies with the files it used.
+
+## mark
+<!-- Shown: the small square beside each answer, before the name of the assistant -->
+E2
 
 ## agent-name
 <!-- Shown: the name above an answer that has no count of sources, and above a failed answer -->
