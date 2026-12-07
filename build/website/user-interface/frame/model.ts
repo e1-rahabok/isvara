@@ -126,7 +126,7 @@ export const NUMBERED = PARTS.filter((p) => p.id !== 'exec-summary');
 export const CHAPTERS = NUMBERED.reduce((a, p) => a + p.chapters, 0);
 export const readTime = (words: number) => {
   const min = words / 240;
-  return min < 90 ? `about ${Math.round(min)} min` : `about ${(min / 60).toFixed(1)} h`;
+  return min < 90 ? `about ${Math.round(min)} min` : `about ${(min / 60).toFixed(1)} hours`;
 };
 
 // ---- Tools -------------------------------------------------------------------------------------
@@ -260,7 +260,7 @@ const BLOB_PATH: Record<string, string> = {
   'exec-summary': 'Executive Summary.pdf', 'part-1': 'PART 1 - Concepts.pdf', 'part-2': 'PART 2 - Consumption.pdf',
   'part-3': 'PART 3 - Counters.pdf', 'part-4': 'PART 4 - Miscellaneous.pdf',
   'capacity-planner': 'Capacity Planning worksheet.xlsx', 'cost-calculator': 'Cost and Price calculator.xlsx',
-  'diagram-capacity-framework': 'Diagrams/Capacity Management Framework.drawio', 'diagram-vm-cpu': 'Diagrams/Single VM CPU.drawio',
+  'diagram-capacity-framework': 'Diagrams/Capacity Management Framework.drawio', 'diagram-vm-cpu': 'Diagrams/Single VM CPU.drawio', 'diagram-cost-and-price': 'Diagrams/Cost and Price.drawio', 'diagram-ops-management': 'Diagrams/Ops Management.drawio',
   'diagram-vm-memory': 'Diagrams/Single VM Memory.drawio', 'diagram-two-realms': 'Diagrams/The 2 Realms.drawio',
   'diagram-vsphere-cluster': 'Diagrams/vSphere Cluster.drawio',
   'report-capacity': 'Reports/Capacity.pdf', 'report-configuration': 'Reports/Configuration.pdf', 'report-exec-summary': 'Reports/Executive Summary.pdf',

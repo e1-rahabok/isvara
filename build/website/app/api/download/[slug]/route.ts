@@ -40,6 +40,8 @@ const FILES: Record<string, { name: string; mime: string; dir: 'Books' | 'Tools'
   'diagram-vm-cpu': { name: 'Single VM CPU.drawio', mime: MIME_DRAWIO, dir: 'Tools', blob: 'Diagrams/Single VM CPU.drawio' },
   'diagram-vm-memory': { name: 'Single VM Memory.drawio', mime: MIME_DRAWIO, dir: 'Tools', blob: 'Diagrams/Single VM Memory.drawio' },
   'diagram-two-realms': { name: 'The 2 Realms.drawio', mime: MIME_DRAWIO, dir: 'Tools', blob: 'Diagrams/The 2 Realms.drawio' },
+  'diagram-cost-and-price': { name: 'Cost and Price.drawio', mime: MIME_DRAWIO, dir: 'Tools', blob: 'Diagrams/Cost and Price.drawio' },
+  'diagram-ops-management': { name: 'Ops Management.drawio', mime: MIME_DRAWIO, dir: 'Tools', blob: 'Diagrams/Ops Management.drawio' },
   'diagram-vsphere-cluster': { name: 'vSphere Cluster.drawio', mime: MIME_DRAWIO, dir: 'Tools', blob: 'Diagrams/vSphere Cluster.drawio' },
 
   'report-capacity': { name: 'Capacity.pdf', mime: MIME_PDF, dir: 'Books', blob: 'Reports/Capacity.pdf' },

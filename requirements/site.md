@@ -468,3 +468,26 @@ Test scenarios:
 - T-SITE-024a (anywhere, page test, to write): the context of T-SITE-009a, reopened with `iops:lastVisit` set 7 days back, sees at most three titles of the What's New entries of those 7 days, the date in plain words, no count, and a link to What's New from that date; a fresh context does not see the box.
 
 The wireframe of the box was removed from [home-return](../design/wireframes/home-return.svg) when it was deferred; it is redrawn with the box (the wireframe's source is `build/website/scripts/draw-wireframes.mjs`, in git history).
+
+### R-SITE-025 The Downloads page shows the files as they are in the store
+
+Why: the page showed dates and sizes from a list committed in this repository, which changes only when the weekly refresh runs where it is allowed; it listed 5 diagrams when the store holds 7.
+
+Source: the author, 2026-12-07 ([round 10](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/author-input/interview-round-10.md), section Downloads page); R-SITE-005.
+
+Milestone: M4.
+
+- Given the files of the media store under `downloads/`
+- When the Downloads page is built, and again once an hour
+- Then the size, the date and the count of files of each folder and of the complete pack are read from the files, and no number of files, size or date is typed in the code of the page
+- And a diagram or a report added to the store is listed with no change to the code
+- And a book shows its words, the pages of its PDF file and its reading time; a reading time of 90 minutes or more is written in hours ("about 4.6 hours")
+- And a book's date is the date of the Word file it is made from, because the store keeps no date of a PDF file
+- And the page draws no label, title, line of text or link above the pack card: its heading is read by a screen reader and the menu names the page
+- And the pack card stands at the left of the page, and the group of the sample reports is named "VCF Operations sample reports"
+- And no line repeats another line of the page
+- And when the store cannot be read, the page falls back to the list committed in `site-logic/common/downloads-version.json`
+
+Test scenarios:
+- T-SITE-025a (anywhere, automated by a unit test of `downloads-live.ts`, to write): the index of a planted zip with 7 diagrams gives 7 rows with the sizes and dates of the planted entries; a planted PDF header gives its page count; a planted store that fails gives the committed list.
+- T-SITE-025b (anywhere, page test, to write): at 1,280 and 375 pixels, in the light and dark theme, the page holds no "Or take one piece", no line above the pack card, "VCF Operations sample reports" as a group name, a page count on each book line, "hours" in a long reading time, and no sideways scroll.

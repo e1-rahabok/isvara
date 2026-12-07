@@ -22,21 +22,9 @@ Downloads
 <!-- Shown: not on the page: the description of the archive in the data that search engines read; keep {files} and {size} -->
 Every Isvara download in one archive: the field guide PDFs, the calculator spreadsheets, the draw.io diagrams and the sample VCF Operations reports. {files} files, {size}.
 
-## kicker
-<!-- Shown: the small line above the title -->
-Downloads
-
 ## title
-<!-- Shown: the big title at the top of the page -->
+<!-- Shown: not on the page: the page's main heading, which a screen reader reads; the name in the menu is the one a visitor sees -->
 Downloads
-
-## intro
-<!-- Shown: the paragraph under the title -->
-The guide, the calculator workbooks, editable diagrams and sample VCF Operations reports.
-
-## read-online
-<!-- Shown: the link under the paragraph that opens the guide -->
-Read online instead →
 
 ## updated
 <!-- Shown: the small line on the archive card with the date of the newest file; keep {date} -->
@@ -63,28 +51,24 @@ updated {date}
 {n} files
 
 ## download-all
-<!-- Shown: the big button that downloads the whole archive; keep {size} -->
-Download everything · {size}
-
-## one-piece
-<!-- Shown: the small line above the heading of the folder list -->
-Or take one piece
+<!-- Shown: the big button that downloads the whole archive -->
+Download everything
 
 ## archive-heading
 <!-- Shown: the heading of the folder list -->
 What is in the archive.
+
+## book-meta-no-pages
+<!-- Shown: the line under the name of a book when its page count cannot be read; keep {words} and {time} -->
+{words} words · {time}
 
 ## folder-tabs
 <!-- Shown: the name of the row of folder tabs, for a screen reader -->
 Folder
 
 ## book-meta
-<!-- Shown: the line under the name of a book; keep {words} and {time} -->
-{words} words · {time}
-
-## summary-meta
-<!-- Shown: the line under the name of the summary; keep {words} and {time} -->
-Summary · {words} words · {time}
+<!-- Shown: the line under the name of a book; keep {words}, {pages} and {time} -->
+{words} words · {pages} pages · {time}
 
 ## download-file
 <!-- Shown: the button at the end of a file's row -->
