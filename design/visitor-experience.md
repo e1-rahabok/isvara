@@ -119,7 +119,7 @@ isvara.io is built for the desktop (PRINCIPLE-8). Below 768 pixels a page offers
 | On a phone | What it holds |
 |---|---|
 | Home | The Ask box, search, this week, the invitation |
-| A page of the Book | The page in one column; "On this page" folded; Ask about this |
+| A page of the Book | The section in one column; its lower headings folded in the list above it |
 | The whole concept | One column; each drawing scaled to the screen |
 | Tutorial chapter | One column; the contents list opens from the top; previous and next at the end |
 | A course and `/learn` | The ways in as a list; a course's lessons in order |
@@ -298,12 +298,10 @@ The page a CIO reads in three minutes ([design-directions.md](design-directions.
 <details><summary>The parts, top to bottom</summary>
 
 1. **Header** (full width): isvara · Read · Ask · Applications · Practice · Tools · Downloads · Search ⌘K · theme
-2. **Left column: The Guide** (columns 1 to 3 of 12): Parts and chapters, wide enough for a section title on one line; The chapter in view is marked
-3. **Title** (columns 4 to 9 of 12): CPU, 33 px, 1.5 times the headings below it
-4. **Right column, against the right edge** (columns 10 to 12 of 12): On this page (scroll-spy); From a course: this lesson, Next lesson; Technical note: the NUMA guide →; Previous: The World of Metrics; Next: Memory
-5. **The page** (columns 4 to 9 of 12): The Book's text, with a link wherever it names another page; Its tables and figures, as in Word; a figure opens full size; Where it names another chapter, a link
-6. **Actions** (columns 10 to 12 of 12, to use): Ask about this; Download the book
-7. **Footer of the page** (columns 1 to 12 of 12): With thanks to: the senders of accepted corrections; Part 3 Counters, from the Word book · Downloads
+2. **Left column: The Guide** (columns 1 to 3 of 12): Parts, chapters and the sections of the open chapter, on one line each; Under the section in view: its lower headings, folded to "Headings in this section" above 8
+3. **Title** (columns 4 to 12 of 12): Baseline Profiling, 33 px, 1.5 times the headings below it
+4. **The page** (columns 4 to 12 of 12): The section's text, with a link wherever it names another page; Its tables and figures, as in Word; a figure opens full size; Previous and next section; the lesson and next lesson from a course
+5. **Footer of the page** (columns 1 to 12 of 12): With thanks to: the senders of accepted corrections; Part 1 Concepts, from the Word book · Downloads
 
 </details>
 <!-- end wireframe article -->

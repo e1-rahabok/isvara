@@ -29,7 +29,7 @@ Source: Q-WS-142 (the Book's text is the author's Word book); DESIGN-3; CONSTRAI
 - Given the Word books in the media store, converted to Markdown by Agent E2's converter (`project/tools/book_conversion.py` in agent-e2, R-E2-033 in agent-e2's [knowledge-export.md](https://github.com/e1-rahabok/agent-e2/blob/main/project/requirements/knowledge-export.md)), taken into `build/website/book/books/` through the knowledge export (`build/website/scripts/take-export.mjs`) and paged by the chapter index (`npm run reindex`)
 - When the site is built
 - Then every chapter of the Executive Summary and Parts 1 to 4 has one page at `/read/<book>/<page>`
-- And a chapter too long for one page has one page per section, as the chapter index cuts it today
+- And every numbered section of a chapter has its own page, `/read/<book>/<chapter>/<section>`, and the chapter's own page holds its opening text and the list of its sections (R-CONTENT-031)
 - And Part 4's Automation and Super Metrics chapters have no page, no place in the course map and no search result; the downloaded Word book keeps them
 - And where the Book's own text names one of these two chapters, the name stays as the author wrote it, with no link
 - And the only pages of the Book that come from no Word book are the technical notes of R-CONTENT-025 (CONSTRAINT-11)
@@ -93,14 +93,15 @@ Source: SCOPE-9 (the trail and the neighbours of the plan); the author, 2026-11-
 
 - Given a page of the Book
 - When it opens
-- Then it shows the previous and next page in the book's order, each a link, and the left list of the Part with the chapter in view marked
+- Then it shows the previous and next page in the book's order, each a link, and the left list of the Part with the chapter in view marked and, nested under the section in view, the headings below it (R-CONTENT-031)
+- And it has two columns, the list at the left and the text, with no third column: no "On this page" list, and no "Ask about this chapter" card until E1 decides (R-CONTENT-031)
 - And above the title it shows no trail, no line of courses, no line of diagrams, no "Report a mistake" and no date
 - And where its text names another chapter or section of the Book by title, the title is a link to it
 - And when the reader came from a course, the page shows that course's lesson and "Next lesson"
 
 Test scenarios:
 - T-CONTENT-006a (anywhere, page test, `BASE_URL=... npm run test:page-frame`): `/read/part-3/cpu` marks 2 · CPU in the left list of Part 3, shows previous The World of Metrics and next Memory, and holds no trail, no `data-courses`, `data-diagrams`, `data-report-mistake` or `data-changed` element; opened from the CPU course's lesson 1, it shows "Next lesson".
-- T-CONTENT-006c (anywhere, page test, `npm run test:page-frame`): on `/read/part-1/performance-management` at 1440, 1024, 768 and 375 px, light and dark: the page does not scroll sideways; the title is 1.2 to 1.8 times the first heading under it (1.5 on this page: 33 px over 22 px); the right column's right edge is within 8 px of the right edge of the page frame at 1440 px. Over every title that `/learn` lists, and every technical note of the list, at 1024 and 1440 px: none wraps to a second line in the left list. On every `/read/` address of the sitemap, the title is 1.2 to 1.8 times the first heading under it.
+- T-CONTENT-006c (anywhere, page test, `npm run test:page-frame`): on `/read/part-1/performance-management` at 1440, 1024, 768 and 375 px, light and dark: the page does not scroll sideways; the title is 1.2 to 1.8 times the first heading under it (1.5 on this page: 33 px over 22 px); the right column's right edge is within 8 px of the right edge of the page frame at 1440 px. Over every title that `/learn` lists, and every technical note of the list, at 1024 and 1440 px: none wraps to a second line in the left list. On every `/read/` address of the sitemap, the title is 1.2 to 1.8 times the first heading under it. The clause of the right column's right edge is replaced by T-CONTENT-031e.
 - T-CONTENT-006b (anywhere, automated by a unit test of the linker, `npm run test:page-frame`): a fixture sentence naming "Capacity Management" links to that chapter; a word that is not a title stays plain.
 
 ### R-CONTENT-007 Each page names its edition and links to the download
@@ -298,6 +299,7 @@ Source: Q-WS-100; answer to Q-WS-44; Q-WS-142 (the Book keeps today's pages and 
 - And when an edition of the Book renames or moves a chapter, its old address redirects to the page that holds the text now, from the list `build/website/book/book-moves.json`
 - And an address whose chapter the Book no longer holds, or that R-CONTENT-002 leaves out, redirects to its Part's opening page
 - And `/guide`, `/guide/<book>` and `/map` redirect to `/learn`, and `/read/<book>` without a page to the book's first page
+- And the address of a page that the section split moved, and an old `#anchor` of a heading that now sits on a section page, open the section page (R-CONTENT-031)
 
 Test scenarios:
 - T-CONTENT-015a (anywhere, page test): `/read/part-3/cpu#architecture` opens that section; `/guide` and `/map` answer 308 to `/learn`.
@@ -605,7 +607,7 @@ Milestone: M4.
 - And the panel "The Book, in its own order" lists the chapters of each Part with their numbers, and each chapter's sections under it, one level in; no section stands beside a chapter
 - And the title of a page, its trail, the previous and next links and the search results show the same numbers
 - And a heading that sits more than one level below its parent in the Markdown counts as one level below it, so "Do you need this whitepaper?", which sits two levels below Introduction in the Executive Summary, is its section 1.1
-- And no address changes: an address holds the names of the Book and the page (`/read/part-3/cpu`), never a number, so no redirect is needed (R-CONTENT-015)
+- And an address holds the names of the Book, the chapter and the section (`/read/part-1/performance-management/baseline-profiling`), never a number, so a renumbering needs no redirect (R-CONTENT-015, R-CONTENT-031)
 - And the build fails when a number shown differs from the number the heading depth gives
 
 Test scenarios:
@@ -637,3 +639,37 @@ Test scenarios:
 - T-CONTENT-029b (anywhere, same script, fixture): a fixture file with one changed chapter title fails and names the book and the title; a fixture whose files cannot be reached reports "not checked" and does not report 0 differences.
 - T-CONTENT-029c (anywhere, same script): the files give Part 1 five chapters and Part 3 eight, with Performance Management as Part 1 chapter 2 and Provider Objects as Part 3 chapter 7, Part 4's chapters 3 and 4 as SDDC vs IaaS and Epilogue, and the Executive Summary's five chapters; a title with the doubled "Part n Chapter k" words in front compares equal to the title without them.
 - T-CONTENT-029d (anywhere, same script, five fixture files made in the test): five files equal to the site's outline report 0 differences; a planted chapter title in the file of Part 3 fails and names `part-3` and the title; a file that cannot be reached, or no media base, gives "not checked". The words "Part n Chapter k" sit in a text box inside the heading in the files, so the reader leaves text boxes out and still removes the words when they lead a title.
+
+### R-CONTENT-031 A section is a page of its own, with a short address
+
+Why: a reader who wants to send one section to a colleague, or keep it as a bookmark, has an address that ends in `#baseline-profiling` and opens a chapter of 440 lines. The same page also showed the section headings twice, in the left list and in a right column, and the text was squeezed between them (E1, 2026-12-07, [round 10](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/author-input/interview-round-10.md)).
+
+Source: GOAL-4; DESIGN-3; E1, 2026-12-07, with a screenshot of `/read/part-1/performance-management#baseline-profiling` and red and green rectangles on the right column: "There are 2 problems on the book content.\n\n1. The HTML is deep. Sharing a specific page is not possible. It can't be bookmarked easily.\n2. This 3-column design for the book content is harder to understand than a simple 2 column. It results in duplicates headings. It's also wasting space, resulted in actual content become squeezed. Remove the 3rd column. Place the lower headings directly under the table of content. If the TOC is too long, add collapsible feature." E1, same day, on "Ask about this chapter": "Are you saying Agent E2 has a proper harness to answer it? It uses a small LLM, so unless it has a harness + agent, it can't answer. If no harness, defer to after Release 1."
+
+Milestone: M4.
+
+- Given a Part of the Book, whose chapters hold numbered sections (R-CONTENT-028)
+- When the site is built
+- Then every numbered section has its own page at `/read/<book>/<chapter>/<section>`, where `<chapter>` and `<section>` are the slugs of the chapter's and the section's titles, such as `/read/part-1/performance-management/baseline-profiling`
+- And the same section title under two chapters (Overview, Overall Design, Architecture, VM, ESXi) gives two addresses, and no slug carries a counter suffix
+- And the chapter's own page, `/read/<book>/<chapter>`, holds the text that stands before its first section and a list of its sections, each a link, so a chapter has no section text twice
+- And a section's page holds the section's text with every heading below it, and previous and next walk the sections in the book's order, then the chapters
+- And a page of a book with no sections (a Part's introduction, a chapter without sections) keeps its address `/read/<book>/<page>`
+- And the left list of the Book holds the Parts, the chapters of the open Part, the sections of the open chapter and, nested under the section in view, the headings below it, in one list with no heading shown twice on the page
+- And when the headings under a section number more than 8, that nested list is folded to a button "Headings in this section", which opens it, is reachable by keyboard, and states whether it is open to a screen reader; the section in view keeps its list open
+- And the page has two columns, the list and the text, in the order the list first, the text second, for the keyboard and the screen reader: no right column and no "On this page"
+- And the text takes the width the right column freed, up to 800 px; a table wider than the text scrolls inside its own box and the page never scrolls sideways
+- And the card "Ask about this chapter" is not drawn on a page of the Book until E1 decides; the question stays out of the page's code
+- And the canonical address, the sitemap, the page's structured data, the search index, the Ask citations, the MCP server's links, `llms.txt` and every link of the Book to a section use the section's address, and none uses `#<anchor>` for a section
+- And an old address keeps working: a flat address that the split moved answers 308 to the new one, and `/read/<book>/<chapter>#<heading>` opens the section page that holds the heading, scrolled to it (R-CONTENT-015)
+- And the build fails when a section has no page, two pages have one address, a heading has no page that holds it, or a link to `/read/` names no page (`npm run check-links`)
+
+Test scenarios:
+- T-CONTENT-031a (anywhere, automated by `qa/check-book-numbers.mjs` and `npm run check-links`): the built Book has a page for every numbered section at its nested address; Part 1 chapter 2 has the pages for 2.1 to 2.5; the address of 1.1 Overview and of 3.1 Overview differ; a fixture section with no page fails and is named.
+- T-CONTENT-031b (anywhere, page test, `npm run test:page-frame`): `/read/part-1/performance-management/baseline-profiling` shows the title Baseline Profiling and the headings Methodology and Consideration, holds no other section's text, and its canonical link is its own address; `/read/part-1/performance-management` lists 2.1 to 2.5 as links.
+- T-CONTENT-031c (anywhere, page test): `/read/part-1/purpose-driven-architecture` answers 308 to its nested address; `/read/part-1/performance-management#baseline-profiling` opens the Baseline Profiling page; `/read/part-1/performance-management#methodology` opens that page scrolled to Methodology.
+- T-CONTENT-031d (anywhere, automated, built site): the sitemap, `llms.txt`, the search index and the MCP server's index list the section addresses and no address with `#` for a section; each address of the sitemap answers 200 and no two have the same text.
+- T-CONTENT-031e (anywhere, page test, `npm run test:page-frame`): on a section page at 1440, 1280, 1024, 768 and 375 px, light and dark, there is no sideways scroll; the page has no element with the text "On this page" and no "Ask about this chapter"; at 1280 px the text is at least 640 px wide, and wider than it was with the right column; no heading text appears twice among the visible elements of the list and the text, other than the heading itself in the text.
+- T-CONTENT-031f (anywhere, page test): a section with more than 8 headings below it has the button "Headings in this section" with `aria-expanded`; Tab reaches the button before the text, Enter opens and closes the list, and the list holds links to the headings.
+- T-CONTENT-031g (anywhere, page test): reading order in the accessibility tree is the header, the list, then the text; the list is a `nav` named "The guide".
+
