@@ -167,7 +167,7 @@ if (base) {
     // The lower headings sit in the left column as links to anchors on the page, and not as headings inside a lesson.
     expect(!/Technical notes that go deeper/.test(t) && !/>(VM|ESXi|Guest OS|Command line)<\/div><ol/.test(page.html), `T-CONTENT-010e: ${path} still holds a group name or "Technical notes that go deeper" inside a lesson`)
     // T-CONTENT-010e: a small line shows only under an entry whose title repeats in its lesson or equals the course's name, and never repeats a part of itself.
-    const course = /<h1[^>]*>(.*?): a course in/.exec(page.html)?.[1] ?? ''
+    const course = (/<h1[^>]*>(.*?)<\/h1>/.exec(page.html)?.[1] ?? '').replace(/ Management$/, '')
     for (const lessonHtml of page.html.split('<li id="lesson-').slice(1)) {
       const entries = [...lessonHtml.matchAll(/data-source="book">([^<]*)<\/a>(<div data-under[^>]*>(.*?)<\/div>)?/g)].filter((m) => !/^Read lesson/.test(m[1]))
       const count = (h) => entries.filter((m) => m[1] === h).length
@@ -234,7 +234,12 @@ if (base) {
   const lt2 = text(cpu.html)
   const miss3 = inReadingOrder(lt2, ['How CPU works in a virtual world', 'How CPU is measured, at each layer', 'How CPU performance is managed', 'How CPU capacity is managed', 'When CPU goes wrong', 'Check yourself'])
   expect(miss3 === null, `T-CONTENT-010a: /learn/cpu does not list its lessons in order at "${miss3}"`)
-  expect(/A gap/.test(lt2) && /Know this area\? Write to us/.test(lt2), 'T-CONTENT-010a: /learn/cpu shows no gap with "Know this area? Write to us"')
+  expect(/The Book has no CPU walk-through/.test(lt2) && /Know this area\? Write to us/.test(lt2), 'T-CONTENT-010a: /learn/cpu shows no gap with "Know this area? Write to us"')
+  // R-CONTENT-010, R-WS-049: the title is the topic's plain name, an operation adds "Management", and no small line names the kind.
+  const titleOf = (html) => /<h1[^>]*>(.*?)<\/h1>/.exec(html)?.[1] ?? ''
+  expect(titleOf(cpu.html) === 'CPU', `T-CONTENT-010a: the title of /learn/cpu is "${titleOf(cpu.html)}", not "CPU"`)
+  expect(titleOf((await get('/learn/performance')).html) === 'Performance Management', 'T-CONTENT-010a: the title of /learn/performance is not "Performance Management"')
+  expect(!/a course in|lessons<\/h1>|A point of the grid|pick a topic at the left|, lesson \d+ of \d+/.test(cpu.html + (await get('/learn/cpu/vm')).html), 'T-CONTENT-010a: a course or point page still holds a kind label, a count or a layout sentence')
   // R-CONTENT-003, R-CONTENT-010: a lesson holds the Book's own text of its sections, not only their headings.
   const bookWords = (html) => { const bare = html.replace(/<script[\s\S]*?<\/script>/g, ''); return { blocks: [...bare.matchAll(/data-book-text/g)].length, chars: bare.length - withoutBookText(bare).length } }
   // T-CONTENT-010b: the lessons that name sections are read from the real map, never from a fixed list. Every built course is read; the text

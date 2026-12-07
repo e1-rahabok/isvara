@@ -87,6 +87,8 @@ export function courseModel(topic: string): CourseModel | null {
   const startName = START_NAME[startOf(bookMap, topic) as string] ?? '';
   return {
     name: c.name,
+    // The page's title is the topic's plain name; an operation's course adds "Management" (R-CONTENT-010, R-WS-049).
+    title: startOf(bookMap, topic) === 'operation' ? `${c.name} Management` : c.name,
     unreviewed: c.unreviewed,
     trail: [{ name: 'The Book', href: '/learn' }, { name: startName }, { name: c.name }],
     lessons: c.lessons,

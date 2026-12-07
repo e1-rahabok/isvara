@@ -46,6 +46,10 @@
   "concept": [
     "app/(about)/concept/page.tsx"
   ],
+  "ask": [
+    "user-interface/screens/Ask.tsx",
+    "app/(asking)/ask/page.tsx"
+  ],
   "download": [
     "user-interface/screens/Download.tsx",
     "app/(about)/download/page.tsx",

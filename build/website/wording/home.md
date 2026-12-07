@@ -128,11 +128,11 @@ Test your skills
 
 ## quiz-text
 <!-- Shown: the text of the quiz box -->
-The same five for every visitor this week. You get your score, the reasons, and a card to share.
+Just 5 questions. How fast can you knock them down?
 
 ## quiz-button
 <!-- Shown: the button of the quiz box -->
-Take the quiz
+Let's Go!
 
 ## book-title
 <!-- Shown: the heading of the Book box -->
@@ -140,7 +140,8 @@ The Book
 
 ## book-text
 <!-- Shown: the text of the Book box -->
-The material has been optimized for on-line consumption. You can consume in 3 different ways. If you prefer the traditional reading, go to "Read as a book". The Book is built on the SP5 Framework, the IT business strategy supported by five components: Policy, Pillars, Process, People, Platform.
+The material has been optimized for on-line consumption. You can consume in 3 different ways. 
+If you prefer the traditional reading, go to "Read as a book". 
 
 ## book-in-order
 <!-- Shown: the label above the list of Parts, in the narrow column of the Book box; one link to the Book's page -->
@@ -253,7 +254,7 @@ Capacity planner
 
 ## tools-capacity-text
 <!-- Shown: the line on the first card of the Tools row -->
-Size Gold, Silver and Bronze classes on your hosts.
+The calculator assumes you want to maximize consumption. Size Gold, Silver and Bronze workloads on the same cluster. 
 
 ## tools-tco-name
 <!-- Shown: the name on the second card of the Tools row -->
