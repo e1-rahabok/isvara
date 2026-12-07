@@ -12,7 +12,6 @@ const wording = (file: string, entry: string) => loadWording([file])[file][entry
 export type LearnModel = {
   framework: { line: string; sections: SectionView[] }[];
   diagram: { href: string; draft: boolean } | null;
-  drawings: { id: string; title: string; draft: boolean }[];
   starts: { id: string; name: string; topics: { id: string; name: string; href: string | null; draft?: boolean }[] }[];
   readFirst: SectionView[];
   tools: SectionView[];
@@ -126,19 +125,6 @@ export function Learn({ m }: { m: LearnModel }) {
           ))}
         </div>
       </section>
-
-      {m.drawings.length > 0 && (
-        <section id="drawings" data-drawings aria-labelledby="drawings-h" style={{ marginTop: 'clamp(40px,5vw,64px)', scrollMarginTop: '96px' }}>
-          <h2 id="drawings-h" style={h2}>{wording('learn', 'drawings-heading')}</h2>
-          <ul style={{ listStyle: 'none', margin: '16px 0 0', padding: '0', borderTop: '1px solid rgba(var(--line-rgb),.14)' }}>
-            {m.drawings.map((d) => (
-              <li key={d.id} style={{ padding: '10px 0', borderBottom: '1px solid rgba(var(--line-rgb),.1)', fontSize: '15px' }}>
-                <Link href={`/infographics/${d.id}`} className="h-text-accent" style={link}>{d.title}</Link>{d.draft ? <>{' '}{wording('learn', 'draft-mark')}</> : ''}
-              </li>
-            ))}
-          </ul>
-        </section>
-      )}
     </main>
   );
 }

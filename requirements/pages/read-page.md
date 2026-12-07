@@ -22,7 +22,7 @@ Shows one chapter of the Book as the author wrote it, with its place in the Book
 - Follow a link wherever the text names another chapter.
 - Open a technical note.
 
-The meta tags above the title (trail, "Report a mistake", courses, diagrams, "Last changed") are removed by E1's ruling of 2026-12-07 ([round 10](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/author-input/interview-round-10.md)); a correction goes through "Write to us" in the footer, the dates of a changed or corrected page are on `/whats-new`, and a page that has not changed shows no date anywhere (a gap that the ruling accepts), and the courses and diagrams are reached from `/learn` (the drawings in its last section).
+The meta tags above the title (trail, "Report a mistake", courses, diagrams, "Last changed") are removed by E1's ruling of 2026-12-07 ([round 10](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/author-input/interview-round-10.md)); a correction goes through "Write to us" in the footer, the dates of a changed or corrected page are on `/whats-new`, and a page that has not changed shows no date anywhere (a gap that the ruling accepts), and the the courses are reached from `/learn`, and the drawings only by their own address and, for the SP5 drawing, from `/learn` (a gap that the ruling accepts).
 
 ## Source of the content
 

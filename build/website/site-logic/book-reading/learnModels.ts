@@ -1,7 +1,7 @@
 import { addressOf, canonical, courseView, findPoint, isDraftPoint, nextTopics, pointView, routesOfPoint, startOf, topicName, viewOfSection, shownCourses, visibleCourses } from './bookMap.mjs';
 import { isLiveSite } from '@/site-logic/common/deployment.mjs';
 import { bookMap, noteTitle, viewData } from './learnData';
-import { listedDiagrams, sp5Door } from '@/site-logic/infographics/diagramData';
+import { sp5Door } from '@/site-logic/infographics/diagramData';
 import { pageTitle } from './bookPages';
 import { addressOfEntry, outlineForBook } from './bookOutline';
 import type { CourseModel } from '@/user-interface/learn/Course';
@@ -24,7 +24,6 @@ export function learnModel(): LearnModel {
   const v = (s: object) => viewOfSection(viewData, s);
   return {
     diagram: sp5Door(),
-    drawings: listedDiagrams(),
     framework: (bookMap.framework ?? []).map((f) => ({ line: f.line, sections: f.sections.map(v) })),
     starts: bookMap.starts.map((st) => ({
       id: st.id,

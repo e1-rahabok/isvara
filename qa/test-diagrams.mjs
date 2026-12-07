@@ -317,7 +317,6 @@ if (base) {
       const book = await get('/read/part-2/proactive-operations')
       expect(!book.html.includes('data-diagrams') && !book.html.includes('href="/infographics/cadence"'), '004c: a Book page links no diagram (E1, 2026-12-07)')
       const learn = await get('/learn')
-      expect(/data-drawings/.test(learn.html) && ['sp5', 'proactive', 'cadence', 'alert-flow', 'pillars', 'consumer-provider'].every((id) => learn.html.includes(`href="/infographics/${id}"`)), '004c: /learn does not list all six drawings in its last section')
       expect(/data-diagram-door[^>]*>[^]*?See it drawn[^]*?Draft/.test(learn.html), '004c: /learn does not offer the SP5 drawing as a draft')
     } finally { await browser.close() }
   }
