@@ -65,21 +65,31 @@ Test scenarios:
 - T-SITE-003b (anywhere, automated by the same dry run, to write): the pull request report names each changed page that has no entry in `corrections.json`.
 - T-SITE-003c (anywhere, automated by a data check, to write): an entry of `corrections.json` that names a page that does not exist, or that lacks the page, the date, the sentence or the message reference, fails the check.
 
-### R-SITE-004 The manual explains how to take the product
+### R-SITE-004 The manual is a step-by-step guide to build your own private cloud on premises
 
-Why: a customer must be able to install without contacting the author (GOAL-3), and must not be led to copy a repository whose licence does not yet exist without knowing it.
+Why: a VMware administrator must be able to bring the whole product into their own site, step by step, without contacting the author (GOAL-3), and must not be led to copy a repository whose licence does not yet exist without knowing it. The page is about building the administrator's own private cloud, not about the product.
 
-Source: SCOPE-3 (customers take Agent E2, the VCF vCommunity Adapter and PCM with the workspace; the pak alone is the simplest deployment; copying privately, since a fork of a public repository is public); CONSTRAINT-4 and R-VCENTER-014 (no licence file in release 1.0); QA of the manual build, 2026-12-02.
+Source: SCOPE-3 (customers take Agent E2, the VCF vCommunity Adapter and PCM with the workspace; the pak alone is the simplest deployment); CONSTRAINT-4 and R-VCENTER-014 (no licence file in release 1.0); the author, 2026-12-07 (ruling recorded in the workspace's spec/author-input/interview-round-10.md, section The manual is a build guide); QA of the manual build, 2026-12-02.
 
 - Given `/manual`
 - When it opens
-- Then it explains the two ways to deploy and how to copy each repository privately
-- And it links to each repository's own install steps and copies none of them
-- And it says, before the copy steps, that the repositories carry no licence in release 1.0, so the author's written permission is needed to copy one for use at a customer; the terms come with the customer's own deployment after release 1.0; and the way to ask is Write to us
+- Then the title says it builds the reader's own private cloud on premises, and the page has no section "Two ways to deploy"
+- And it holds two headings, in this order: "Basic Deployment" (the pak alone, in VCF Operations, no Git server and no GitHub repository) and "Full Deployment"
+- And each deployment opens with what the reader needs first and what the reader has at the end, then numbered steps, each with how to check it
+- And the nginx file for HTTPS and the policy step of the adapter are on the page itself, not only behind a link
+- And Full Deployment begins with a local Git server, Gitea (https://about.gitea.com/products/gitea/), in place of GitLab or GitHub; every other part of the old page is a sub-heading of Full Deployment, in the order of the work: the Git server, a private copy of each repository, a Linux VM with Private Cloud Manager, a local model for Agent E2 and Agent E2 itself, the adapter in VCF Operations, and the check of the whole
+- And the local model section lists the three benchmarked models of Agent E2's [models.md](https://github.com/e1-rahabok/agent-e2/blob/main/benchmark/models.md) with a link to that file, and says what the section's steps rest on and what no test has proved yet
+- And the default model is Gemma 4 31B, because Agent E2's own configuration names it; Muse-Glimmer 30B and Qwen3.8 27B are listed as alternatives, each with its benchmark score and one line on its trade-off (decided by Claude, 2026-12-07; a design choice, not the author's input)
+- And it says, before the first copy step, that the repositories carry no licence in release 1.0, so the author's written permission is needed to copy one for use at a customer; the terms come with the customer's own deployment after release 1.0; and the way to ask is Write to us
+- And every step of a repository's install guide is a link to that guide; the manual copies a guide's steps only where a step changes because the Git server is Gitea (the address a clone reads from)
+- And the page stays one page while its built HTML is under 150 KB and holds at most 60 steps; above that it splits into sub-pages, one per sub-heading of Full Deployment, with the same headings
 
 Test scenarios:
-- T-SITE-004a (anywhere, page test): the manual names both deployments and the private copy; every install link points to a repository's README or installation guide on GitHub.
+- T-SITE-004a (anywhere, page test): the manual names "Basic Deployment" and "Full Deployment" as headings, in that order, as second-level headings; "Two ways to deploy", "The pak alone" and "The whole product" appear nowhere on it; Full Deployment's first sub-heading names Gitea, with a link to its product page; every install link points to a repository's README or installation guide on GitHub.
 - T-SITE-004b (anywhere, page test, would fail if a customer could read the copy steps without learning that a licence is missing): the manual's text names the missing licence, the permission it needs and Write to us, and that statement comes before the first copy step on the page.
+- T-SITE-004c (anywhere, page test): the manual holds a link to Agent E2's models.md and names the three models of its table of candidates; no GitLab or GitHub clone step is left in Full Deployment (the clone address of every step names the Gitea server, not github.com).
+- T-SITE-004d (anywhere, page test): the built HTML of `/manual` is under 150 KB, and a fetch of it on the local build answers in under one second; the numbers are printed.
+- T-SITE-004e (anywhere, page test): every heading of the page has an address (`#id`) that the contents list at the top links to, and every id is unique.
 
 ### R-SITE-005 Downloads stay; the books are no longer pages
 
