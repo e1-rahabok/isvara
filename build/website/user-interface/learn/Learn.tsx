@@ -11,8 +11,8 @@ const wording = (file: string, entry: string) => loadWording([file])[file][entry
 // and no level label (R-SITE-001, T-CONTENT-009c).
 export type LearnModel = {
   framework: { line: string; sections: SectionView[] }[];
-  diagram: { href: string; draft: boolean } | null;
-  starts: { id: string; name: string; topics: { id: string; name: string; href: string | null; draft?: boolean }[] }[];
+  diagram: { href: string } | null;
+  starts: { id: string; name: string; topics: { id: string; name: string; href: string | null }[] }[];
   readFirst: SectionView[];
   tools: SectionView[];
   books: { id: string; name: string; first: string; intro: { slug: string; title: string }[]; chapters: { num: string; title: string; href: string; sections: { num: string; title: string; href: string }[] }[] }[];
@@ -50,7 +50,7 @@ export function Learn({ m }: { m: LearnModel }) {
         </p>
         {m.diagram && (
           <p data-diagram-door style={{ margin: '10px 0 0', fontSize: '14.5px' }}>
-            <Link href={m.diagram.href} className="h-text-accent" style={{ color: 'var(--accent)', fontWeight: '600' }}>{wording('learn', 'framework-drawn')}</Link>{m.diagram.draft ? <>{' '}{wording('learn', 'draft-mark')}</> : ''}
+            <Link href={m.diagram.href} className="h-text-accent" style={{ color: 'var(--accent)', fontWeight: '600' }}>{wording('learn', 'framework-drawn')}</Link>
           </p>
         )}
         <ol style={{ listStyle: 'none', margin: '20px 0 0', padding: '0', borderTop: '1px solid rgba(var(--line-rgb),.14)' }}>
@@ -76,7 +76,7 @@ export function Learn({ m }: { m: LearnModel }) {
                 {st.topics.map((t) => (
                   <li key={t.id}>
                     {t.href
-                      ? <><Link href={t.href} className="h-text-accent" style={{ color: 'var(--accent)', fontWeight: '500' }}>{t.name}</Link>{t.draft && <span style={{ fontFamily: MONO, fontSize: '11.5px', color: 'var(--mute)' }}>{' '}{wording('learn', 'topic-draft')}</span>}</>
+                      ? <><Link href={t.href} className="h-text-accent" style={{ color: 'var(--accent)', fontWeight: '500' }}>{t.name}</Link></>
                       : <span style={{ color: 'var(--mute)' }}>{t.name} <span style={{ fontFamily: MONO, fontSize: '11.5px' }}>{wording('learn', 'topic-soon')}</span></span>}
                   </li>
                 ))}

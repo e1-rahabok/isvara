@@ -9,7 +9,7 @@ Draws a topic of the Book as one picture. The ids are proactive, cadence, alert-
 
 ## Sections, in order
 
-1. Title, one sentence, a draft note until the author reviews it.
+1. Title, one sentence, no note about its review status.
 2. The drawing, in the layout of the author's original.
 3. The text of every box, for a reader without images.
 
@@ -25,7 +25,7 @@ The words: still in the code of the page. They move to `build/website/wording/in
 
 ## Notes
 
-Drafts are not indexed by search engines and are not built for isvara.io until reviewed.
+Drawings the author has not reviewed are not indexed by search engines and are not built for isvara.io until reviewed.
 
 ## More detail
 

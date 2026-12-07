@@ -222,10 +222,10 @@ const sameSection = (a, b) => a.book === b.book && a.heading === b.heading
   && (!a.page || !b.page || a.page === b.page) && (!a.under || !b.under || a.under === b.under);
 
 /**
- * Whether a point is a draft (R-CONTENT-012): its sections come only from courses with no review date. A point that a reviewed
- * course lists is not a draft, and a point no course lists has no course order to review.
+ * Whether a point is unreviewed (R-CONTENT-012): its sections come only from courses with no review date. A point that a reviewed
+ * course lists is not unreviewed, and a point no course lists has no course order to review.
  */
-export function isDraftPoint(map, point) {
+export function isUnreviewedPoint(map, point) {
   const own = sectionsOfPoint(map, point);
   const listing = (map.courses ?? []).filter((c) => (c.lessons ?? []).some((l) => (l.sections ?? []).some((s) => own.some((x) => sameSection(x, s)))));
   return listing.length > 0 && listing.every((c) => !(typeof c.reviewed === 'string' && DATE.test(c.reviewed)));
@@ -239,7 +239,7 @@ export function pointView(map, data, topics, noteTitle = (id) => id) {
   return {
     topics: order,
     address: addressOf(order),
-    draft: isDraftPoint(map, point),
+    unreviewed: isUnreviewedPoint(map, point),
     names: order.map((t) => topicName(map, t)),
     sections: sectionsOfPoint(map, point).map((s) => viewOfSection(data, s)),
     notes: (point.notes ?? []).map((id) => ({ id, title: noteTitle(id) })),

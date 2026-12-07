@@ -235,14 +235,14 @@ Source: DESIGN-3; the author, 2026-11-29 ("Shouldn't you have a plan so we can r
 - Given a course in [book-structure.md](book-structure.md)
 - When it enters the course map
 - Then its lessons and sections are in the order the author reviewed, and the course map records the date of that review
-- And a course with no review date is not shown on isvara.io; the parallel site shows it marked as a draft for the author's final batch review (R-CONTENT-018), and no page, line or date of a draft course says the author reviewed it
-- And every point page that at least one course lists is a draft while none of the courses that list its sections has a review date: it shows the word "draft", carries `noindex`, and is left out of the sitemap; one reviewed course is enough to index it
+- And a course with no review date is not shown on isvara.io; the parallel site shows it for the author's final batch review (R-CONTENT-018), with no remark about its review status (E1, 2026-12-07, in [round 10](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/author-input/interview-round-10.md): no draft remark shows), and no page, line or date of an unreviewed course says the author reviewed it
+- And every point page that at least one course lists is unreviewed while none of the courses that list its sections has a review date: it shows no remark, carries `noindex`, and is left out of the sitemap; one reviewed course is enough to index it
 - And the `reviewed` field of a built course stays empty until the author's review, and only the author's word, recorded in the project chat, sets its date
 
 Test scenarios:
 - T-CONTENT-012a (anywhere, automated by the check of the course map): a fixture course with no review date is left out of `/learn`; one with a date is shown.
-- T-CONTENT-012b (anywhere, automated by the check of the course map, to write; would fail if a draft course claimed the author's review): every course of the real map whose `reviewed` is empty renders its page with the word "draft" and no review date, and the check fails when a `reviewed` date is set without a line of the author's word in the project's interview rounds that names that course.
-- T-CONTENT-012c (anywhere, page test and sitemap check; would fail if an unreviewed point were indexed): every `/learn` point page whose courses all have an empty `reviewed` shows "draft" and `noindex`, and no such address is in the sitemap; a fixture point listed by one reviewed course is indexed and in the sitemap.
+- T-CONTENT-012b (anywhere, automated by the check of the course map, to write; would fail if a draft course claimed the author's review): every course of the real map whose `reviewed` is empty renders its page with no review date and no draft remark, and the check fails when a `reviewed` date is set without a line of the author's word in the project's interview rounds that names that course.
+- T-CONTENT-012c (anywhere, page test and sitemap check; would fail if an unreviewed point were indexed): every `/learn` point page whose courses all have an empty `reviewed` shows no draft remark and carries `noindex`, and no such address is in the sitemap; a fixture point listed by one reviewed course is indexed and in the sitemap.
 
 ## Search, infographics and old addresses
 
@@ -279,11 +279,11 @@ Source: SCOPE-9 (infographics as a core feature; first, the I/O path).
 - And the page is at `/infographics/io-path`
 - And every fact on it cites a section of the Book or of a note, as a link
 - And a layer that no section of the Book or note covers, such as a shared array behind the controller, is not drawn, and the page says where the drawing stops
-- And the author reviews it before it is published; until then the page shows the label "Draft" and is `noindex`, and no page of the Book, no menu, no sitemap, no `llms.txt` and no search result lists it
+- And the author reviews it before it is published; until then the page is `noindex` and shows no remark about it, and no page of the Book, no menu, no sitemap, no `llms.txt` and no search result lists it
 
 Test scenarios:
 - T-CONTENT-014a (anywhere, page test): the infographic shows the SVG and its text; every link under it opens a section of the Book or of a note.
-- T-CONTENT-014b (anywhere, page test): `/infographics/io-path` shows the label "Draft" and the line where the drawing stops; no other page, the sitemap, `llms.txt` or the search results list it. This fails when a layer without a source is drawn or the draft is linked.
+- T-CONTENT-014b (anywhere, page test): `/infographics/io-path` shows no draft remark, is `noindex`, and shows the line where the drawing stops; no other page, the sitemap, `llms.txt` or the search results list it. This fails when a layer without a source is drawn or the draft is linked.
 
 ### R-CONTENT-015 Old addresses keep working
 

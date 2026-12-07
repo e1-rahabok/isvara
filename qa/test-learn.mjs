@@ -10,7 +10,7 @@ const { createElement } = req('react')
 const { renderToStaticMarkup } = req('react-dom/server')
 import { deepOf } from '../build/website/scripts/lib/book-map-check.mjs'
 import { writeLink } from '../build/website/site-logic/book-reading/writeLink.mjs'
-import { canonical, courseView, findPoint, isDraftPoint, nextTopics, pointView, routesOfPoint, visibleCourses } from '../build/website/site-logic/book-reading/bookMap.mjs'
+import { canonical, courseView, findPoint, isUnreviewedPoint, nextTopics, pointView, routesOfPoint, visibleCourses } from '../build/website/site-logic/book-reading/bookMap.mjs'
 import { req } from './lib/website-modules.mjs'
 import { wordingEntry } from './lib/wording.mjs'
 
@@ -106,7 +106,7 @@ const fixture = {
   }
 }
 
-// T-CONTENT-012c on a fixture: a point built only from courses with no review date is a draft; one a reviewed course lists is not.
+// T-CONTENT-012c on a fixture: a point built only from courses with no review date is unreviewed; one a reviewed course lists is not.
 {
   const fx = {
     starts,
@@ -120,10 +120,10 @@ const fixture = {
       { topics: ['esxi', 'cpu'], sections: [S('Nobody Lists This')] },
     ],
   }
-  const [onlyDraft, reviewed, none] = fx.points
-  expect(isDraftPoint(fx, onlyDraft) === true, 'T-CONTENT-012c: a point listed only by a course with no review date is not a draft')
-  expect(isDraftPoint(fx, reviewed) === false, 'T-CONTENT-012c: a point a reviewed course lists is a draft')
-  expect(isDraftPoint(fx, none) === false, 'T-CONTENT-012c: a point no course lists is a draft')
+  const [onlyUnreviewed, reviewed, none] = fx.points
+  expect(isUnreviewedPoint(fx, onlyUnreviewed) === true, 'T-CONTENT-012c: a point listed only by a course with no review date is not unreviewed')
+  expect(isUnreviewedPoint(fx, reviewed) === false, 'T-CONTENT-012c: a point a reviewed course lists is unreviewed')
+  expect(isUnreviewedPoint(fx, none) === false, 'T-CONTENT-012c: a point no course lists is unreviewed')
 }
 
 // The pages of a running build.
@@ -288,7 +288,7 @@ if (base) {
     const vm = text((await get('/learn/vm/memory/capacity')).html)
     expect(vm.includes('Since the goal is to calculate the total footprint') && !vm.includes('Accuracy of Guest OS memory'), 'T-CONTENT-011d: /learn/vm/memory/capacity does not show the VM Footprint "Memory Sizing" alone')
   }
-  // T-CONTENT-012c: a point built only from draft courses is a draft, noindex and out of the sitemap; one a reviewed course lists is indexed.
+  // T-CONTENT-012c: a point built only from unreviewed courses shows no remark, is noindex and is out of the sitemap; one a reviewed course lists is indexed.
   {
     const sitemap = (await (await fetch(new URL('/sitemap.xml', base))).text())
     const listed = (path) => sitemap.includes(`${path}</loc>`)
@@ -297,12 +297,12 @@ if (base) {
       const path = `/learn/${canonical(real, pt.topics).join('/')}`
       const r = await get(path)
       if (r.status !== 200) { expect(false, `T-CONTENT-012c: ${path} does not open`); continue }
-      if (isDraftPoint(real, pt)) {
+      if (isUnreviewedPoint(real, pt)) {
         drafts++
-        expect(/Draft: the author has not reviewed/.test(text(r.html)) && /<meta name="robots" content="noindex/.test(r.html) && !listed(path), `T-CONTENT-012c: the draft point ${path} lacks the draft label or noindex, or is in the sitemap`)
+        expect(!/Draft|has not reviewed/.test(text(r.html)) && !/data-draft/.test(r.html) && /<meta name="robots" content="noindex/.test(r.html) && !listed(path), `T-CONTENT-012c: the unreviewed point ${path} shows a draft remark, lacks noindex, or is in the sitemap`)
       } else {
         indexed++
-        expect(!/<meta name="robots" content="noindex/.test(r.html) && !/Draft: the author has not reviewed/.test(text(r.html)) && listed(path), `T-CONTENT-012c: the point ${path} has a reviewed course and is marked draft, noindex or missing from the sitemap`)
+        expect(!/<meta name="robots" content="noindex/.test(r.html) && !/Draft|has not reviewed/.test(text(r.html)) && listed(path), `T-CONTENT-012c: the point ${path} has a reviewed course and is noindex, missing from the sitemap or shows a draft remark`)
       }
     }
     expect(drafts > 0 && indexed > 0, `T-CONTENT-012c: the real map has ${drafts} draft and ${indexed} indexed points, wanted both`)

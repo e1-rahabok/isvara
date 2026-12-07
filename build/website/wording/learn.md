@@ -38,10 +38,6 @@ Read it in order, with the Book’s text
 <!-- Shown: the second link under that heading, when the drawing exists -->
 See it drawn
 
-## draft-mark
-<!-- Shown: the mark after that link while the drawing is a draft -->
-(Draft)
-
 ## starts-heading
 <!-- Shown: the heading of the second section -->
 Three starts
@@ -57,10 +53,6 @@ Start from an object
 ## start-technology
 <!-- Shown: the small heading of the second column of starts -->
 Start from a technology
-
-## topic-draft
-<!-- Shown: the mark after a start whose course is a draft -->
-· draft
 
 ## topic-soon
 <!-- Shown: the mark after a start with no course yet -->

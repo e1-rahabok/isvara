@@ -92,7 +92,7 @@ Not yet compared: the Part 1 capacity "10 equal chunks" passage (the string no l
 
 E1, 2026-12-03: "Document as items to review for me as part of my manual side by side review. I'll review them as one integrated set as the big picture matters more than the details."
 
-These items were open questions. They are review items now: nothing blocks on them, and each drawing stays a draft until E1's review (R-DIAGRAM-004). Page links are on the parallel site, `https://isvara-next.vercel.app`.
+These items were open questions. They are review items now: nothing blocks on them, and each drawing stays out of search engines until E1's review (R-DIAGRAM-004). Page links are on the parallel site, `https://isvara-next.vercel.app`.
 
 ### B1. Text of six pillar boxes (was Q-ISVARA-19)
 
