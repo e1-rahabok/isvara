@@ -20,6 +20,7 @@ Move status: in progress
 | Applications | `/applications` | [applications.md](applications.md) |
 | The SP5 Framework in its order | `/learn/sp5-framework` | [learn-sp5-framework.md](learn-sp5-framework.md) |
 | Practice | `/practice` | [practice.md](practice.md) |
+| Downloads | `/download` | [download.md](download.md) |
 | CIO brief | `/leaders` | [leaders.md](leaders.md) |
 | Quote of the week | `/week/{week}` | [week.md](week.md) |
 | Header, menu and footer | every page | [frame.md](frame.md) |
@@ -36,7 +37,6 @@ The words of these pages are still in the site's code, except for a page that is
 - `2am`
 - `ask`
 - `concept`
-- `download`
 - `health-check`
 - `how-its-built-chapter`
 - `how-its-built-template`
@@ -91,6 +91,9 @@ A visitor, a search engine or a person who shares a link reads each of these. No
 
 Moved in the second Home pull request: the tab-title ending, the keywords, and the structured data of the site and of the home page (`frame.md`, entries `tab-title-template`, `site-keyword-*`, `site-category`, `org-*`; `home.md`, entries `faq-*`, `product-*`, `guide-*`, `part-name`). A list is one entry for each item, so each keyword and each subject has its own heading. `npm run test:json-ld` compares the built data with a copy taken before the move.
 
+- The names, notes and descriptions of the downloadable folders and files.
+  - Typed in `site-logic/common/downloads.ts`, in a list that the archive build also reads.
+  - Read by visitors.
 - The "Know this area? Write to us" links.
   - Typed in `user-interface/learn/WriteToUs.tsx`, shared by several pages, and not yet on the lint list.
   - Read by visitors.
