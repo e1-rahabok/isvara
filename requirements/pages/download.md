@@ -9,9 +9,8 @@ Lets a visitor take the books and the supporting files.
 
 ## Sections, in order
 
-1. Title and a link to read online instead.
-2. One zip of everything, with its size and date.
-3. Groups: Books (five PDFs, each with words, reading time, size and date), Reports, Spreadsheets, Diagrams.
+1. One zip of everything, with its size, count of files and date, at the left. The page's heading is read by a screen reader and is not drawn.
+2. The list of the files in the zip, in the groups Books (five PDFs, each with words, pages, reading time, size and date), VCF Operations sample reports, Spreadsheets and Diagrams.
 
 ## Actions of the visitor
 
@@ -19,9 +18,9 @@ Lets a visitor take the books and the supporting files.
 
 ## Source of the content
 
-Files in the site's media store.
+Files in the site's media store, read by the page itself (R-SITE-025 in [site.md](../site.md)).
 
-The words: still in the code of the page. They move to `build/website/wording/download.md` in their own pull request (R-WORDING-006).
+The words: `build/website/wording/download.md`.
 
 ## More detail
 

@@ -33,7 +33,7 @@ export const INVITATIONS = [
   { path: '/manual', name: 'The manual', shot: '/invite/manual.png',
     what: 'A step-by-step guide to build your own private cloud on premises: just the pak, or the full set with a local Git server, a Linux VM and a local model.' },
   { path: '/download', name: 'The downloads page', shot: '/invite/download.png',
-    what: 'The five books as PDF files, the calculator workbooks, the editable diagrams and the sample VCF Operations reports, each with its date.' },
+    what: 'The five books as PDF files, the spreadsheets, the draw.io diagrams and the sample reports, each with its date.' },
 ];
 
 /** The invitation for a path, or null when the page is of the phone set or is not listed. The address must match exactly. */
