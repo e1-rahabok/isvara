@@ -15,7 +15,7 @@
     "sources": ["public/applications/your-own-vcenter/index.html"]
   },
   {
-    "id": "vcf-vcommunity-adapter",
+    "id": "vcommunity-pak",
     "name": "VCF vCommunity Adapter",
     "href": "/manual",
     "description": "The management pack, one pak file, for VCF Operations. It computes key performance indicators and publishes them under the key prefix vCommunity.",

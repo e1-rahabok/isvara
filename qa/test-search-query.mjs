@@ -238,7 +238,7 @@ expect(same(hrefs('memory chapter:resources'), ['/f/s10']), '004a: chapter:resou
     entries: [
       ent('tool', 'Tool', 'Super Metric Builder', '/tools/super-metric', 'Compose a super metric.'),
       ent('tool', 'Tool', 'Capacity Planner', '/tools/capacity-planner', 'Size classes on your hosts and plan capacity.'),
-      ent('tool', 'Tool', 'Failover Capacity', '/tools/failover-capacity', 'The capacity left after hosts fail.'),
+      ent('tool', 'Tool', 'Failover Capacity', '/tools/failover-capacity', 'What is left after hosts fail, in a test.'),
       ent('tutorial', 'Tutorial: The method', 'The interview', '/how-its-built/05#the-interview', 'The agent asks what capacity you need.'),
       ent('app', 'Application', 'Private Cloud Manager', '/applications', 'A web application for capacity and performance.'),
     ],

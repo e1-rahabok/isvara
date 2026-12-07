@@ -19,7 +19,7 @@ export function wordingTexts(md) {
   for (const line of md.split('\n')) {
     const h = /^## (\S+)\s*$/.exec(line)
     if (h) { key = h[1]; out[key] = ''; continue }
-    if (key && !/^\s*<!--.*-->\s*$/.test(line)) out[key] += `${line}\n`
+    if (key && !(line.trim().startsWith('<!--') && line.trim().endsWith('-->'))) out[key] += `${line}\n`
   }
   for (const k of Object.keys(out)) out[k] = out[k].replace(/\s+/g, ' ').trim()
   return out
