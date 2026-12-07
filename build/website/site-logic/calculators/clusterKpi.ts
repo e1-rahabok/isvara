@@ -86,10 +86,10 @@ export const TECHDOCS_NOTE =
 
 // The chapters the tool cites, each verified against book/chapter-index.json.
 export const READS: { t: string; h: string }[] = [
-  { t: 'Cluster Performance (%): the KPI, its inputs and exclusions', h: '/read/part-3/performance#cluster-performance-' },
-  { t: 'Calculation: the four bands and progressive weightage', h: '/read/part-3/the-world-of-metrics#calculation' },
-  { t: 'Aggregation: depth vs breadth', h: '/read/part-3/the-world-of-metrics#aggregation' },
-  { t: 'VM Performance (%): the 20-second peak metrics', h: '/read/part-3/consumer-objects#performance-guest-os--vm' },
+  { t: 'Cluster Performance (%): the KPI, its inputs and exclusions', h: '/read/part-3/provider-objects/performance#cluster-performance-' },
+  { t: 'Calculation: the four bands and progressive weightage', h: '/read/part-3/the-world-of-metrics/modeling#calculation' },
+  { t: 'Aggregation: depth vs breadth', h: '/read/part-3/the-world-of-metrics/metric-mastery#aggregation' },
+  { t: 'VM Performance (%): the 20-second peak metrics', h: '/read/part-3/consumer-objects/performance-guest-os--vm' },
 ];
 
 // Progressive weightage: the band decides how loudly a signal counts.

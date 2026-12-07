@@ -65,14 +65,14 @@ const METHOD = {
   network: 'Transmit dropped packets only: the guide leaves receive drops out of the SLA because of false positives.',
   notThese: 'The 4/8/16% (CPU ready, memory) and 25/50/100 ms (disk) buckets in the guide are for profiling charts of VMs\' 99th-percentile values, not SLA thresholds.',
   cites: {
-    thresholds: 'https://isvara.io/read/exec-summary/service-level-agreements#performance-sla',
-    judging: 'https://isvara.io/read/part-1/service-level-agreement#the-metrics-of-slas',
-    classes: 'https://isvara.io/read/part-1/service-level-agreement#class-of-service',
-    percentile: 'https://isvara.io/read/part-1/performance-management#methodology',
-    profilingBuckets: 'https://isvara.io/read/part-2/performance#vm-perspective',
-    memory: 'https://isvara.io/read/part-3/memory#contention-metrics',
-    network: 'https://isvara.io/read/part-3/cpu#contention-metrics',
-    disk: 'https://isvara.io/read/part-3/consumer-objects#performance-guest-os--vm',
+    thresholds: 'https://isvara.io/read/exec-summary/service-level-agreements/performance-sla',
+    judging: 'https://isvara.io/read/part-1/your-private-cloud/service-level-agreement#the-metrics-of-slas',
+    classes: 'https://isvara.io/read/part-1/your-private-cloud/service-level-agreement#class-of-service',
+    percentile: 'https://isvara.io/read/part-1/performance-management/baseline-profiling#methodology',
+    profilingBuckets: 'https://isvara.io/read/part-2/performance/iaas-performance-profiling#vm-perspective',
+    memory: 'https://isvara.io/read/part-3/memory/vm#contention-metrics',
+    network: 'https://isvara.io/read/part-3/cpu/vm#contention-metrics',
+    disk: 'https://isvara.io/read/part-3/consumer-objects/performance-guest-os--vm',
   },
 };
 

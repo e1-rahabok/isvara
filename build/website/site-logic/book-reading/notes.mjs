@@ -50,7 +50,7 @@ export function sectionsOfNote(note, index, books) {
     const r = resolveSection(index, s)
     if (!r.entry) return []
     const e = r.entry
-    return [{ href: `/read/${e.book}/${e.page}#${e.anchor}`, title: e.title, caption: books.find((b) => b.id === e.book)?.title ?? e.book }]
+    return [{ href: e.href ?? `/read/${e.book}/${e.page}#${e.anchor}`, title: e.title, caption: books.find((b) => b.id === e.book)?.title ?? e.book }]
   })
 }
 

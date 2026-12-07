@@ -43,6 +43,13 @@
     "user-interface/learn/Framework.tsx",
     "app/(reading)/learn/sp5-framework/page.tsx"
   ],
+  "concept": [
+    "app/(about)/concept/page.tsx"
+  ],
+  "ask": [
+    "user-interface/screens/Ask.tsx",
+    "app/(asking)/ask/page.tsx"
+  ],
   "download": [
     "user-interface/screens/Download.tsx",
     "app/(about)/download/page.tsx",

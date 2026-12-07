@@ -423,7 +423,7 @@ Milestone: M4.
 - Given any page of the site, at any width
 - When the visitor scrolls or leaves the top of the page
 - Then no Ask button stays fixed on the screen, and nothing floats over the content
-- And Ask stays reachable as R-ASK-005 sets: the header entry (R-SITE-001), ⌘I, select-to-ask, and the Ask action in the right column of a page of the Book
+- And Ask stays reachable as R-ASK-005 sets: the header entry (R-SITE-001), ⌘I, and select-to-ask on a page of the Book (the card "Ask about this chapter" is not drawn until E1 decides, R-CONTENT-031)
 - And on the compact menu of a phone (R-SITE-008) the Ask entry stays
 
 Test scenarios:

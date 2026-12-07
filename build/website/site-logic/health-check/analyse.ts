@@ -173,7 +173,7 @@ const CHECKS: Check[] = [
   {
     id: 'mem-reclaim', lens: 'memory', label: 'Balloon, swap and compression', basis: 'principle', needs: ['vMemory'],
     rule: 'Any ballooned, swapped or compressed memory is worth a look: the guide wants balloon at 0 where performance matters, and treats swap and compression as the more serious (it gives balloon 4x their threshold). The guide sets no count, so the bands are Isvara\'s: the share of powered-on VMs affected, swap and compression counted 4x; green only at zero.',
-    cite: { label: 'Part 3 · Memory contention metrics', href: '/read/part-3/memory#contention-metrics' },
+    cite: { label: 'Part 3 · Memory contention metrics', href: '/read/part-3/memory/vm#contention-metrics' },
     run: ({ on }) => {
       const read = on.filter((v) => v.balloonedMiB != null);
       if (!read.length) return null;
@@ -197,7 +197,7 @@ const CHECKS: Check[] = [
   {
     id: 'host-memory', lens: 'memory', label: 'Host memory pressure', basis: 'threshold', needs: ['vHost'],
     rule: 'The guide\'s red condition for infrastructure memory: an ESXi host with more than 10 MB ballooned while more than 95% of its memory is consumed. The guide also asks for it to last 10 minutes, which one export cannot show. High consumed memory on its own is fine: the guide calls near 100% an ideal goal.',
-    cite: { label: 'Part 2 · Memory alerts', href: '/read/part-2/proactive-operations#memory-alerts' },
+    cite: { label: 'Part 2 · Memory alerts', href: '/read/part-2/proactive-operations/alert#memory-alerts' },
     run: ({ activeHosts }) => {
       const read = activeHosts.filter((h) => h.memUsagePct != null && h.vmBalloonedMiB != null);
       if (!read.length) return null;
@@ -219,7 +219,7 @@ const CHECKS: Check[] = [
   {
     id: 'n1-memory', lens: 'memory', label: 'Survive a host loss', basis: 'threshold', needs: ['vHost'],
     rule: 'With one host down, the survivors carry its load: average host memory consumed x N/(N-1). The guide\'s line is the balloon point, 99% (balloon only starts after at least 99% is used), so above 99% after a failure is red. The lower edges (90% and 95%) are Isvara\'s.',
-    cite: { label: 'Part 3 · Cluster capacity', href: '/read/part-3/capacity#cluster-capacity' },
+    cite: { label: 'Part 3 · Cluster capacity', href: '/read/part-3/provider-objects/capacity#cluster-capacity' },
     run: ({ activeHosts }) => {
       const read = activeHosts.filter((h) => h.memUsagePct != null);
       if (!read.length) return null;
@@ -238,7 +238,7 @@ const CHECKS: Check[] = [
   {
     id: 'mem-overcommit', lens: 'memory', label: 'Memory overcommit', basis: 'principle', needs: ['vInfo', 'vHost'],
     rule: 'Configured RAM of powered-on VMs against the hosts\' physical RAM. The guide\'s class-of-service examples run from 1:1 (Gold) to 2:1 (Bronze), and "you typically do not overcommit beyond 2 : 1". The band edges (1.5, 2, 2.5) are Isvara\'s reading of those classes.',
-    cite: { label: 'Part 1 · Class of service', href: '/read/part-1/service-level-agreement#class-of-service' },
+    cite: { label: 'Part 1 · Class of service', href: '/read/part-1/your-private-cloud/service-level-agreement#class-of-service' },
     run: ({ on, activeHosts, svc }) => {
       const phys = activeHosts.reduce((a, h) => a + h.memMiB, 0);
       if (!phys) return null;
@@ -248,7 +248,7 @@ const CHECKS: Check[] = [
         const c = CLASS_RATIO[svc].mem;
         return {
           score: scoreLower(r, [c, c * 1.25, c * 1.5]), value: ratio(r), basis: 'threshold',
-          cite: { label: 'Part 1 · Memory overcommit by class', href: '/read/part-1/performance-management#solution' },
+          cite: { label: 'Part 1 · Memory overcommit by class', href: '/read/part-1/performance-management/noisy-neighbor#solution' },
           rule: `Graded as a ${svcName(svc)} cluster: the guide's memory SLA table sets ${svcName(svc)} at ${ratio(c)} (Gold 1 : 1, Silver 1.5 : 1, Bronze 2 : 1). At or under it is green; the yellow and orange edges (1.25x and 1.5x the class ratio) are Isvara's.`,
           title: r > c ? `Memory overcommit ${ratio(r)}, over ${svcName(svc)}'s ${ratio(c)}` : `Memory overcommit ${ratio(r)}, within ${svcName(svc)}`,
           detail: `${fmtGiB(vram)} configured on powered-on VMs against ${fmtGiB(phys)} of physical memory; the ${svcName(svc)} class allows ${ratio(c)}.`,
@@ -266,7 +266,7 @@ const CHECKS: Check[] = [
   {
     id: 'cpu-overcommit', lens: 'cpu', label: 'CPU overcommit', basis: 'principle', needs: ['vInfo', 'vHost'],
     rule: 'vCPUs of powered-on VMs per hardware thread ("a VM vCPU maps to a thread, not core"). The guide\'s classes run from 1:1 to 1:4, and 4:1 to a thread (8:1 to a core) is "generally only suitable for lab, dev or simple VDI". Overcommit alone is not a problem if utilisation is low, so pair it with contention. Band edges (2, 3, 4 per thread) are Isvara\'s.',
-    cite: { label: 'Part 1 · Class of service', href: '/read/part-1/service-level-agreement#class-of-service' },
+    cite: { label: 'Part 1 · Class of service', href: '/read/part-1/your-private-cloud/service-level-agreement#class-of-service' },
     run: ({ on, activeHosts, svc }) => {
       const threads = activeHosts.reduce((a, h) => a + h.cores * (h.htActive === false ? 1 : 2), 0);
       if (!threads) return null;
@@ -295,7 +295,7 @@ const CHECKS: Check[] = [
   {
     id: 'vm-size', lens: 'cpu', label: 'VM size against the host', basis: 'threshold', needs: ['vInfo', 'vHost'],
     rule: 'From the guide: a VM wider than a host\'s cores per socket crosses the NUMA boundary; one above 45% of the host\'s threads is a monster VM (two cannot run at once); and a VM should not exceed the host\'s physical cores. Scored on the worst VM.',
-    cite: { label: 'Part 1 · Maximum VM size', href: '/read/part-1/performance-management#solution' },
+    cite: { label: 'Part 1 · Maximum VM size', href: '/read/part-1/performance-management/noisy-neighbor#solution' },
     run: ({ on, hosts }) => {
       const byName = new Map(hosts.map((h) => [h.name.toLowerCase(), h]));
       const rated = on.map((v) => {
@@ -322,7 +322,7 @@ const CHECKS: Check[] = [
   {
     id: 'datastore-space', lens: 'storage', label: 'Datastore space', basis: 'threshold', needs: ['vDatastore'],
     rule: 'The guide\'s red level for a datastore is used space over 90%. The lower edges (80% and 85%) are Isvara\'s. Provisioned space beyond capacity (thin provisioning) is the guide\'s leading indicator that you can run out sooner than expected. Scored on the fullest datastore.',
-    cite: { label: 'Part 2 · Storage alerts', href: '/read/part-2/proactive-operations#storage-alerts' },
+    cite: { label: 'Part 2 · Storage alerts', href: '/read/part-2/proactive-operations/alert#storage-alerts' },
     run: ({ datastores }) => {
       const read = datastores.filter((d) => d.freePct != null && d.capacityMiB > 0);
       if (!read.length) return null;
@@ -342,7 +342,7 @@ const CHECKS: Check[] = [
   {
     id: 'snapshots', lens: 'storage', label: 'Snapshot age', basis: 'threshold', needs: ['vSnapshot'],
     rule: 'The guide: remove a snapshot within one day of the change, and investigate any lasting beyond a few days; snapshots are not backups and hurt performance when kept. Green up to 1 day, yellow to 3 days, orange to 30; red beyond 30 days is Isvara\'s line. Aged from the export date. Scored on the oldest.',
-    cite: { label: 'Part 1 · Consumer objects', href: '/read/part-1/configuration-management#consumer-objects' },
+    cite: { label: 'Part 1 · Consumer objects', href: '/read/part-1/configuration-management/review-list#consumer-objects' },
     run: ({ snapshots, at, vms, inv }) => {
       if (!inv.tabs.includes('vSnapshot') || !vms.length) return null;
       const cons = vms.filter((v) => v.consolidationNeeded);
@@ -365,7 +365,7 @@ const CHECKS: Check[] = [
   {
     id: 'guest-disk', lens: 'storage', label: 'Guest disk space', basis: 'principle', needs: ['vPartition'],
     rule: 'The guide wants an alert before a guest partition runs out ("else the OS crashes"), in GB and %, but gives no number, so the bands are Isvara\'s: used over 85% yellow, over 90% orange, over 95% red. Swap partitions are left out, as the guide notes they sit near 100%.',
-    cite: { label: 'Part 3 · Guest OS storage', href: '/read/part-3/ms-windows#storage' },
+    cite: { label: 'Part 3 · Guest OS storage', href: '/read/part-3/ms-windows/storage' },
     run: ({ partitions }) => {
       const read = partitions.filter((p) => p.freePct != null && !/swap/i.test(p.disk));
       if (!read.length) return null;
@@ -384,7 +384,7 @@ const CHECKS: Check[] = [
   {
     id: 'ha-drs', lens: 'config', label: 'HA and DRS', basis: 'threshold', needs: ['vCluster'],
     rule: 'The guide\'s best practice: HA on, with admission control enabled (reservations are only respected with it), and DRS on and fully automated. HA or admission control off is red; DRS off or not fully automated is yellow.',
-    cite: { label: 'Part 2 · Cluster configuration', href: '/read/part-2/configuration#cluster-configuration' },
+    cite: { label: 'Part 2 · Cluster configuration', href: '/read/part-2/configuration/cluster-configuration' },
     run: ({ cfg }) => {
       if (!cfg) return null;
       const issues: [number, string][] = [];
@@ -406,7 +406,7 @@ const CHECKS: Check[] = [
   {
     id: 'tools', lens: 'config', label: 'VMware Tools', basis: 'principle', needs: ['vTools'],
     rule: 'The guide: Tools should be installed, running and up to date on every VM, with a daily list of outdated ones that should be empty, and no more than three Tools versions. It sets no share, so the bands are Isvara\'s: any VM yellow, over 5% orange, over 20% red.',
-    cite: { label: 'Part 1 · Consumer objects', href: '/read/part-1/configuration-management#consumer-objects' },
+    cite: { label: 'Part 1 · Consumer objects', href: '/read/part-1/configuration-management/review-list#consumer-objects' },
     run: ({ on }) => {
       const read = on.filter((v) => v.tools != null);
       if (!read.length) return null;
@@ -425,7 +425,7 @@ const CHECKS: Check[] = [
   {
     id: 'limits', lens: 'config', label: 'CPU and memory limits', basis: 'principle', needs: ['vCPU', 'vMemory'],
     rule: 'The guide: avoid limits ("CPU limit and memory limit can result in unpredictable performance. You should downsize the VM instead"). Any limit is yellow; over 5% of VMs orange. The share edge is Isvara\'s.',
-    cite: { label: 'Part 1 · Resource management', href: '/read/part-1/configuration-management#resource-management' },
+    cite: { label: 'Part 1 · Resource management', href: '/read/part-1/configuration-management/review-list#resource-management' },
     run: ({ on, inv }) => {
       if (!inv.tabs.includes('vCPU') && !inv.tabs.includes('vMemory')) return null;
       const read = on;
@@ -444,7 +444,7 @@ const CHECKS: Check[] = [
   {
     id: 'host-consistency', lens: 'config', label: 'Host consistency', basis: 'principle', needs: ['vHost'],
     rule: 'The guide: hosts in a cluster should be identical (CPU model, ESXi version and build, and more), and hosts in maintenance mode or disconnected need attention. Any mismatch is yellow; the guide does not grade it further.',
-    cite: { label: 'Part 1 · Compute configuration', href: '/read/part-1/configuration-management#compute' },
+    cite: { label: 'Part 1 · Compute configuration', href: '/read/part-1/configuration-management/review-list#compute' },
     run: ({ hosts }) => {
       if (!hosts.length) return null;
       const distinct = (f: (h: Host) => string) => [...new Set(hosts.map(f).filter(Boolean))];

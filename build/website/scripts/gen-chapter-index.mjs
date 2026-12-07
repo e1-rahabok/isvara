@@ -35,13 +35,15 @@ fs.writeFileSync('book/book-outline.json', JSON.stringify(outlines, null, 2) + '
 const jumpIndex = index
   .filter((e) => e.level <= 3)
   .map((e) => ({ title: e.title, bookTitle: e.bookTitle, href: e.href, level: e.level, book: e.book, ...(e.num ? { num: e.num } : {}) }));
+// An anchor that more than one page holds (Overview under several chapters) lists every page, in document order, so the resolver can
+// prefer the page under the chapter the link came from (R-CONTENT-031).
 const anchorPages = {};
-// First-wins: the per-page slugger reset means the same anchor slug legitimately recurs across pages,
-// so keep the FIRST (document-order) page that owns it. Last-wins would forward a stray
-// /read/<book>#anchor to the wrong (last) page. Matches the old chapters.find() resolver.
 for (const e of index) {
   const m = (anchorPages[e.book] ??= {});
-  if (!(e.anchor in m)) m[e.anchor] = e.page;
+  const cur = m[e.anchor];
+  if (cur === undefined) m[e.anchor] = e.page;
+  else if (typeof cur === 'string') { if (cur !== e.page) m[e.anchor] = [cur, e.page]; }
+  else if (!cur.includes(e.page)) cur.push(e.page);
 }
 fs.writeFileSync('book/jump-index.json', JSON.stringify(jumpIndex) + '\n');
 fs.writeFileSync('book/anchor-pages.json', JSON.stringify(anchorPages) + '\n');

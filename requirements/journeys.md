@@ -13,7 +13,7 @@ Source: SCOPE-9 (learning is the first return reason; the three paths are the na
 - Then each page answers 200, the trail names the Part and the chapter, and the course shows its lessons in order
 
 Test scenarios:
-- T-JOURNEY-001a (anywhere, journey test `first-visit.journey.mjs`, to write): on the preview at desktop width, open `/read/part-3/cpu`; follow Next to Memory; go back and open the CPU course from "In these courses"; the course holds its six lessons in order, and at least its first five are the ones of the course outline.
+- T-JOURNEY-001a (anywhere, journey test `first-visit.journey.mjs`, to write): on the preview at desktop width, open `/read/part-3/cpu/architecture`; follow Next to VM; open the CPU course from `/learn`; the course holds its six lessons in order, and at least its first five are the ones of the course outline.
 - T-JOURNEY-001b (anywhere, the same test at 375 pixels wide): the page reads in one column, Next opens, and the course shows its lessons in order with the invitation (PRINCIPLE-8).
 
 ### R-JOURNEY-002 A learner follows a course in its order
@@ -71,7 +71,7 @@ Source: SCOPE-9 (practice: the quiz, the mastery map).
 - Then the explanation shows the correct option and a link to the section that explains it, the link opens that section of the Book, and the mastery map shows the round
 
 Test scenarios:
-- T-JOURNEY-005a (anywhere, journey test `practice.journey.mjs`, to write): `/practice` → Mastery map → the CPU cell; pick a wrong option; the link opens `/read/<book>/<page>#<section>` and the section exists; `/practice/mastery` shows the CPU cell changed.
+- T-JOURNEY-005a (anywhere, journey test `practice.journey.mjs`, to write): `/practice` → Mastery map → the CPU cell; pick a wrong option; the link opens `/read/<book>/<chapter>/<section>` and the section exists; `/practice/mastery` shows the CPU cell changed.
 
 ### R-JOURNEY-006 A vCommunity member corrects a page of the Book
 

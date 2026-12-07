@@ -16,7 +16,9 @@ export async function run(j) {
   const delays = []
   for (let i = 0; i < TRIES; i++) {
     await j.step(`try ${i + 1}: search and open a result`, async () => {
-      await j.open('/read/part-3/cpu')
+      await j.open('/read/part-3/cpu/architecture')
+      // A section is a short page: the browser's load event can come before the page is interactive, and a key pressed then is lost. Wait for React to own the page, then measure.
+      await page.waitForFunction(() => Object.keys(document.querySelector('main') ?? {}).some((k) => k.startsWith('__reactFiber')), null, { timeout: 10000 })
       await page.evaluate(() => { window.__events = [] })
       await page.keyboard.press('Control+K')
       const box = page.locator('[role="dialog"] input[aria-label^="Search"]')

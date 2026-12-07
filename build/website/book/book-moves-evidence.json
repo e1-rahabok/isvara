@@ -14,6 +14,17 @@
     "part-3/introduction": "They use different names. It is also possible that they use different",
     "part-3/cpu-1": "Performance Monitor is still the main tool for Microsoft Windows, despite the",
     "part-3/memory-1": "Windows Performance Monitor provides many metrics, some are shown below.",
-    "part-3/storage-1": "This is the layer that application team care as it is what"
+    "part-3/storage-1": "This is the layer that application team care as it is what",
+    "part-1/purpose-driven-architecture": "When you architect your private cloud, what goals do you have in mind?",
+    "part-1/service-level-agreement": "The difference between an enterprise grade Cloud and non-enterprise gr",
+    "part-1/sp5-framework": "VCF as the core of your private cloud require a new IT operations mana",
+    "part-1/sp5-framework-pillars": "What do your CIO actually care? Because that is what you will manage.",
+    "part-1/sp5-framework-people": "There are many personas required to keep operations running well. Some",
+    "part-1/sp5-framework-process": "Day 0 & Day 1 are typically done by the Architecture team, and Day 2 i",
+    "part-1/performance--capacity": "Performance is more time sensitive and important than capacity. Manage",
+    "part-3/performance": "Operationally, you manage at cluster level, not at Resource Pool, ESXi",
+    "part-3/capacity": "Now that you’ve reviewed the raw metrics, let’s apply them into capaci",
+    "part-3/other-metrics": "Saturation is not contention, as there is no actual slowness yet. It i",
+    "part-3/esxtop": "Now that we have covered many of the metrics, the esxtop output would"
   }
 }

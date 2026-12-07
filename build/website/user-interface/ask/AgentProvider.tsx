@@ -106,7 +106,7 @@ export function AgentProvider({ children }: { children: React.ReactNode }) {
         escalate: false,
       });
       const j = await res.json().catch(() => ({}));
-      if (res.status === 403) return patch(t.id, { status: 'failed', error: { kind: 'bot', message: j.error ?? 'The check that you are not a bot did not pass. Reload the page and ask again.' } });
+      if (res.status === 403) return patch(t.id, { status: 'failed', error: { kind: 'bot', message: j.error ?? 'The bot check failed. Reload the page and ask again.' } });
       if (!res.ok) return patch(t.id, { status: 'failed', error: { kind: j.kind ?? (res.status === 429 ? 'limit' : 'unavailable'), message: j.error ?? 'Agent E2 is unavailable. Try again in a moment.', file: j.file } });
       if (j.kind === 'sample') return patch(t.id, { status: 'done', cached: true, answer: { type: 'answer', content: j.answer, questions: [], sources: [] }, payload: undefined });
       if (j.reply && !j.job) return patch(t.id, { status: 'done', notice: j.reply, payload: undefined });

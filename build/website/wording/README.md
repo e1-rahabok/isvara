@@ -21,6 +21,8 @@ Move status: in progress
 | The SP5 Framework in its order | `/learn/sp5-framework` | [learn-sp5-framework.md](learn-sp5-framework.md) |
 | Practice | `/practice` | [practice.md](practice.md) |
 | MCP server | `/mcp` | [mcp.md](mcp.md) |
+| The whole concept | `/concept` | [concept.md](concept.md) |
+| Ask | `/ask` | [ask.md](ask.md) |
 | Downloads | `/download` | [download.md](download.md) |
 | CIO brief | `/leaders` | [leaders.md](leaders.md) |
 | Quote of the week | `/week/{week}` | [week.md](week.md) |
@@ -36,8 +38,6 @@ Move status: in progress
 The words of these pages are still in the site's code, except for a page that is specified and not yet built: its draft is in `design/wording-drafts/` until the build moves it here (R-WORDING-006). Each moves in its own pull request (R-WORDING-006), and its file joins the table.
 
 - `2am`
-- `ask`
-- `concept`
 - `health-check`
 - `how-its-built-chapter`
 - `how-its-built-template`
@@ -94,6 +94,16 @@ Moved in the second Home pull request: the tab-title ending, the keywords, and t
 - The list of what the MCP server offers, shown on the MCP page.
   - Typed in `site-logic/mcp/serverList.mjs` (groups, names, inputs, example calls and samples), which the server also reads.
   - Read by visitors.
+- The name of the demo link, "Try the PCM demo".
+  - Typed in `site-logic/common/pcmDemo.ts`, shared by the menu, the manual and the concept page.
+  - Read by visitors.
+- The Ask page's text that code outside the page file types. Read by visitors. Server code also uses most of it, so each stays until a requirement moves it.
+  - The four suggested questions: `QUESTIONS` in `user-interface/frame/model.ts`, line 48.
+  - The stage names: `STAGE_WORDS` and `stageWords` in `site-logic/answering/agentE2.mjs`, lines 10 to 26, and 'Sending your question' and 'Waiting for Agent E2 to start' in `user-interface/ask/AgentProvider.tsx`, lines 113 and 164.
+  - The error messages when Agent E2 or the site fails: `user-interface/ask/AgentProvider.tsx`, lines 109, 110, 115, 133, 134 and 137; `site-logic/answering/agentE2.mjs`, lines 68 and 75; `site-logic/answering/askFlow.mjs`, lines 102, 118 and 139; `site-logic/answering/protection.mjs`, line 86.
+  - The reasons a file is refused: `site-logic/answering/attachments.mjs`, lines 31 to 40 and line 49.
+  - The provider sits outside the page's wording provider, and the same text is sent by the routes, so a move needs its own requirement.
+  - Agent E2's own text, such as the answer and its notices, is data and never moves.
 - The names, notes and descriptions of the downloadable folders and files.
   - Typed in `site-logic/common/downloads.ts`, in a list that the archive build also reads.
   - Read by visitors.

@@ -1,0 +1,337 @@
+{
+  "/": {
+    "long": 1
+  },
+  "/applications/your-own-vcenter": {
+    "long": 1
+  },
+  "/concept": {
+    "long": 1,
+    "repeat": 1
+  },
+  "/health-check": {
+    "long": 1
+  },
+  "/how-its-built": {
+    "long": 11,
+    "layout": 2
+  },
+  "/how-its-built/01-why-small-chats-fail": {
+    "repeat": 1
+  },
+  "/how-its-built/02-the-method": {
+    "long": 4,
+    "repeat": 1
+  },
+  "/how-its-built/03-map": {
+    "long": 1,
+    "repeat": 1
+  },
+  "/how-its-built/04-goals-and-scope": {
+    "long": 5
+  },
+  "/how-its-built/05-the-interview": {
+    "long": 5,
+    "repeat": 1
+  },
+  "/how-its-built/06-constraints-assumptions-risks-dependencies": {
+    "long": 3,
+    "repeat": 1
+  },
+  "/how-its-built/07-requirements-and-acceptance": {
+    "long": 2,
+    "repeat": 1
+  },
+  "/how-its-built/08-design": {
+    "long": 2
+  },
+  "/how-its-built/09-seams-and-owners": {
+    "long": 4,
+    "repeat": 1
+  },
+  "/how-its-built/10-test-plan-and-traceability": {
+    "long": 8,
+    "repeat": 1
+  },
+  "/how-its-built/11-checks": {
+    "long": 3,
+    "repeat": 1
+  },
+  "/how-its-built/12-slices-and-sessions": {
+    "long": 13,
+    "repeat": 1
+  },
+  "/how-its-built/13-working-with-the-agent": {
+    "long": 28,
+    "repeat": 1
+  },
+  "/how-its-built/14-names-and-vocabulary": {
+    "long": 3
+  },
+  "/how-its-built/15-trust-in-ai-written-content": {
+    "long": 1,
+    "repeat": 1
+  },
+  "/how-its-built/16-case-study": {
+    "long": 12
+  },
+  "/how-its-built/17-your-first-project": {
+    "long": 12,
+    "repeat": 1
+  },
+  "/how-its-built/19-from-two-agents-to-many": {
+    "long": 3,
+    "repeat": 1
+  },
+  "/how-its-built/20-making-it-public": {
+    "long": 5,
+    "repeat": 1
+  },
+  "/how-its-built/start-here": {
+    "layout": 2,
+    "long": 2,
+    "repeat": 1
+  },
+  "/how-its-built/teaching-guide": {
+    "long": 2
+  },
+  "/how-its-built/templates": {
+    "long": 3,
+    "layout": 1
+  },
+  "/infographics/io-path": {
+    "long": 1,
+    "layout": 1
+  },
+  "/learn/availability": {
+    "repeat": 2
+  },
+  "/learn/availability/lessons/3": {
+    "repeat": 1
+  },
+  "/learn/availability/lessons/4": {
+    "repeat": 1
+  },
+  "/learn/capacity": {
+    "repeat": 3
+  },
+  "/learn/capacity/lessons/3": {
+    "repeat": 1
+  },
+  "/learn/capacity/lessons/4": {
+    "repeat": 1
+  },
+  "/learn/capacity/lessons/5": {
+    "repeat": 1
+  },
+  "/learn/cluster": {
+    "repeat": 4
+  },
+  "/learn/cluster/lessons/1": {
+    "repeat": 1
+  },
+  "/learn/cluster/lessons/2": {
+    "repeat": 1
+  },
+  "/learn/cluster/lessons/3": {
+    "repeat": 1
+  },
+  "/learn/cluster/lessons/4": {
+    "repeat": 1
+  },
+  "/learn/cluster/lessons/5": {
+    "repeat": 1
+  },
+  "/learn/cluster/lessons/6": {
+    "repeat": 2
+  },
+  "/learn/cluster/lessons/7": {
+    "repeat": 3
+  },
+  "/learn/configuration": {
+    "repeat": 2
+  },
+  "/learn/configuration/lessons/4": {
+    "repeat": 1
+  },
+  "/learn/configuration/lessons/5": {
+    "repeat": 1
+  },
+  "/learn/cpu": {
+    "long": 2
+  },
+  "/learn/cpu/lessons/1": {
+    "long": 1
+  },
+  "/learn/cpu/lessons/2": {
+    "long": 1
+  },
+  "/learn/datastore": {
+    "repeat": 4
+  },
+  "/learn/datastore/lessons/1": {
+    "repeat": 1
+  },
+  "/learn/datastore/lessons/2": {
+    "repeat": 1
+  },
+  "/learn/datastore/lessons/3": {
+    "repeat": 1
+  },
+  "/learn/datastore/lessons/4": {
+    "repeat": 1
+  },
+  "/learn/datastore/lessons/5": {
+    "repeat": 1
+  },
+  "/learn/datastore/lessons/6": {
+    "repeat": 2
+  },
+  "/learn/datastore/lessons/7": {
+    "repeat": 3
+  },
+  "/learn/esxi": {
+    "repeat": 4
+  },
+  "/learn/esxi/lessons/1": {
+    "repeat": 1
+  },
+  "/learn/esxi/lessons/2": {
+    "repeat": 1
+  },
+  "/learn/esxi/lessons/3": {
+    "repeat": 1
+  },
+  "/learn/esxi/lessons/4": {
+    "repeat": 1
+  },
+  "/learn/esxi/lessons/5": {
+    "repeat": 1
+  },
+  "/learn/esxi/lessons/6": {
+    "repeat": 2
+  },
+  "/learn/esxi/lessons/7": {
+    "repeat": 3
+  },
+  "/learn/guest-os": {
+    "repeat": 4
+  },
+  "/learn/guest-os/lessons/1": {
+    "repeat": 1
+  },
+  "/learn/guest-os/lessons/2": {
+    "repeat": 1
+  },
+  "/learn/guest-os/lessons/3": {
+    "repeat": 1
+  },
+  "/learn/guest-os/lessons/4": {
+    "repeat": 1
+  },
+  "/learn/guest-os/lessons/5": {
+    "repeat": 1
+  },
+  "/learn/guest-os/lessons/6": {
+    "repeat": 2
+  },
+  "/learn/guest-os/lessons/7": {
+    "repeat": 3
+  },
+  "/learn/memory": {
+    "repeat": 1
+  },
+  "/learn/memory/lessons/5": {
+    "repeat": 1
+  },
+  "/learn/network": {
+    "repeat": 2
+  },
+  "/learn/network/lessons/4": {
+    "repeat": 1
+  },
+  "/learn/network/lessons/5": {
+    "repeat": 1
+  },
+  "/learn/performance": {
+    "repeat": 2
+  },
+  "/learn/performance/lessons/4": {
+    "repeat": 1
+  },
+  "/learn/performance/lessons/5": {
+    "repeat": 1
+  },
+  "/learn/sp5-framework": {
+    "long": 1
+  },
+  "/learn/storage": {
+    "repeat": 1
+  },
+  "/learn/storage/lessons/5": {
+    "repeat": 1
+  },
+  "/learn/vm": {
+    "repeat": 2
+  },
+  "/learn/vm/lessons/1": {
+    "repeat": 1
+  },
+  "/learn/vm/lessons/2": {
+    "repeat": 1
+  },
+  "/learn/vm/lessons/3": {
+    "repeat": 1
+  },
+  "/learn/vm/lessons/4": {
+    "repeat": 1
+  },
+  "/learn/vm/lessons/5": {
+    "repeat": 1
+  },
+  "/learn/vm/lessons/6": {
+    "repeat": 2
+  },
+  "/learn/vm/lessons/7": {
+    "repeat": 1
+  },
+  "/manual": {
+    "long": 5,
+    "layout": 1
+  },
+  "/mcp": {
+    "long": 2
+  },
+  "/practice/mastery": {
+    "long": 1
+  },
+  "/team": {
+    "long": 2
+  },
+  "/tools": {
+    "long": 2,
+    "kind": 1
+  },
+  "/tools/advanced-troubleshooting": {
+    "long": 1
+  },
+  "/tools/capacity-planner": {
+    "layout": 1,
+    "long": 1
+  },
+  "/tools/super-metric": {
+    "long": 2
+  },
+  "/tools/tco-calculator": {
+    "long": 17
+  },
+  "/week/2026-w50": {
+    "long": 1
+  },
+  "/whats-new": {
+    "long": 2
+  },
+  "/whats-new/2026-w49": {
+    "long": 2
+  }
+}

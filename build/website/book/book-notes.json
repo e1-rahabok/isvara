@@ -89,7 +89,7 @@
    },
    {
     "book": "part-3",
-    "page": "esxtop",
+    "page": "provider-objects/esxtop",
     "heading": "Storage"
    }
   ]
@@ -119,7 +119,7 @@
   "deepens": [
    {
     "book": "part-3",
-    "page": "capacity",
+    "page": "provider-objects/capacity",
     "heading": "Key Metrics"
    },
    {

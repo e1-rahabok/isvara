@@ -7,7 +7,7 @@ import { readFileSync } from 'node:fs'
 export const count = (html) => html.split('fig-image46').length - 1
 export const problems = (html) => {
   const n = count(html)
-  return n === 1 ? [] : [`/read/part-3/cpu: the first figure's id is in the page ${n} times; it must be once, so the text is sent once`]
+  return n === 1 ? [] : [`/read/part-3/cpu/architecture: the first figure's id is in the page ${n} times; it must be once, so the text is sent once`]
 }
 
 if (process.argv.includes('--selftest')) {
@@ -16,8 +16,8 @@ if (process.argv.includes('--selftest')) {
   if (problems(once).length || !problems(twice).length) { console.error('FAIL selftest: one copy must pass and two must fail'); process.exit(1) }
   console.log('check-book-text-once: selftest passes')
 } else {
-  const bad = problems(readFileSync(['.next', 'server', 'app', 'read', 'part-3', 'cpu.html'].join('/'), 'utf8'))
+  const bad = problems(readFileSync(['.next', 'server', 'app', 'read', 'part-3', 'cpu', 'architecture.html'].join('/'), 'utf8'))
   for (const p of bad) console.error(`FAIL ${p}`)
   if (bad.length) process.exit(1)
-  console.log('check-book-text-once: the text of /read/part-3/cpu is sent once')
+  console.log('check-book-text-once: the text of /read/part-3/cpu/architecture is sent once')
 }

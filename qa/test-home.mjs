@@ -129,7 +129,7 @@ try {
     const bk = page.locator('[data-home-paths]').first()
     const txt = await bk.textContent()
     expect(!/\bRead\b/.test((await bk.locator('h2').evaluate((e) => e.previousElementSibling?.textContent || ''))), '002a: the Book box has no small label above its title')
-    expect(await bk.locator('a', { hasText: 'The SP5 Framework' }).getAttribute('href') === '/read/part-1/sp5-framework#sp5-framework', '002a: The SP5 Framework opens /read/part-1/sp5-framework#sp5-framework directly')
+    expect(await bk.locator('a', { hasText: 'The SP5 Framework' }).getAttribute('href') === '/read/part-1/your-private-cloud/sp5-framework', '002a: The SP5 Framework opens /read/part-1/your-private-cloud/sp5-framework directly')
     expect(!txt.includes('Its steps, in order') && !txt.includes('From an object'), '002a: the old framework link and "From ..." labels are gone')
     expect(await bk.locator('a', { hasText: 'Read as a book' }).getAttribute('href') === '/learn', '002a: "Read as a book" is one link to /learn')
     expect(!txt.includes('Open the Book') && (await bk.locator('a.h-fill').count()) === 0, '002a: the Book box has no Open the Book button (the author, 2026-12-07)')

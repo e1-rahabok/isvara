@@ -17,7 +17,7 @@ export async function run(j) {
   if (local) await page.route('**/book-media/**', (route) => route.fulfill({ status: 200, contentType: 'image/png', body: PIXEL }))
   for (const [name, path] of [
     ['home', '/'],
-    ['a page of the Book', '/read/part-3/cpu'],
+    ['a page of the Book', '/read/part-3/cpu/architecture'],
     ['a note with an inline drawing', '/read/notes/vm-cpu-sizing-best-practices'],
     ['a course', '/learn/cpu'],
     ['a tool', '/tools/failover-capacity'],
