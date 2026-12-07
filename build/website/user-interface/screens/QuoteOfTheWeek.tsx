@@ -26,7 +26,7 @@ export function QuoteOfTheWeek({ items, initial }: { items: Item[]; initial: { i
   const wording = useWording();
   return (
     <Link href={`/week/${now.id}`} className="sig-btn" data-quote-of-the-week style={{ display: 'block', textAlign: 'left', textDecoration: 'none', color: 'var(--ink)' }}>
-      <span style={{ display: 'block', fontFamily: MONO, fontSize: '12px', letterSpacing: '.08em', textTransform: 'uppercase', color: 'var(--accent)', marginBottom: '10px' }}>Quote of the week</span>
+      <span style={{ display: 'block', fontFamily: MONO, fontSize: '12px', letterSpacing: '.08em', textTransform: 'uppercase', color: 'var(--accent)', marginBottom: '10px' }}>{wording('home', 'quote-label')}</span>
       {q.strike ? (
         <span data-quote data-wrong-line style={{ display: 'block', color: 'var(--red)', fontSize: 'clamp(18px,1.7vw,21px)', lineHeight: 1.4, fontWeight: 600 }}>“{q.strike}”</span>
       ) : (

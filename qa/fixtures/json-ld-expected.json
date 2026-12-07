@@ -1,0 +1,203 @@
+{
+  "site": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://isvara.io/#website",
+        "url": "https://isvara.io",
+        "name": "Isvara",
+        "description": "A Book on running a private cloud on VMware Cloud Foundation and vSphere, with an assistant that answers from it and tools that score your operations.",
+        "publisher": {
+          "@id": "https://isvara.io/#org"
+        },
+        "inLanguage": "en-GB"
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://isvara.io/#org",
+        "name": "Isvara",
+        "url": "https://isvara.io",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://isvara.io/icon.svg",
+          "width": 512,
+          "height": 512
+        },
+        "alternateName": "Isvara private cloud operations",
+        "description": "Isvara is a grounded reading site and AI co-pilot for running a private cloud on VMware Cloud Foundation and vSphere.",
+        "disambiguatingDescription": "Isvara is the private-cloud operations product and reading site for VMware Cloud Foundation and vSphere, not the Sanskrit term Ishvara / Isvara.",
+        "knowsAbout": [
+          "VMware Cloud Foundation",
+          "vSphere",
+          "vSAN",
+          "private cloud",
+          "private cloud operations",
+          "cloud operations management",
+          "capacity planning",
+          "performance management",
+          "service-level indicators",
+          "service-level agreements",
+          "vSphere performance metrics",
+          "CPU ready time",
+          "Broadcom"
+        ]
+      }
+    ]
+  },
+  "faq": {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "@id": "https://isvara.io/#faq",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Is a busy VM the same as a slow one?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. Utilisation is not contention. A VM can run hot at high CPU or memory usage and still be fast; slowness shows up as contention, for example CPU ready time above 2.5% or memory and disk latency past their thresholds."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What are the four SLI thresholds for a private cloud?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "CPU ready time 2.5%, memory latency 1.0%, disk latency 10 ms, and transmit-dropped packets 0. Crossing any one of these is a service-level breach."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What is the Isvara operations score?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "A four-band 0-100 score for a measured signal against the book thresholds: green is 75 or above, yellow 50 or above, orange 25 or above, and red below 25."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What is Ask?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Ask is the question page of Isvara. It sends your private-cloud operations question to Agent E2, the assistant built on the author's knowledge files, and shows the answer with the files it used. It does not search the web or call Broadcom's documentation."
+        }
+      }
+    ]
+  },
+  "product": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": [
+          "SoftwareApplication",
+          "WebApplication"
+        ],
+        "@id": "https://isvara.io/#app",
+        "name": "Isvara",
+        "alternateName": "Isvara private cloud operations guide and co-pilot",
+        "applicationCategory": "BusinessApplication",
+        "applicationSubCategory": "IT Operations Management",
+        "operatingSystem": "Web",
+        "url": "https://isvara.io/",
+        "description": "Isvara is a private cloud operations field guide and question page (Ask) for VMware Cloud Foundation, vSphere, ESXi and vSAN: service-level indicators and thresholds, capacity planning, dashboards, alerts, reports and performance metrics.",
+        "disambiguatingDescription": "Isvara here is the private-cloud operations product and reading site for VMware Cloud Foundation and vSphere, not the Sanskrit term Ishvara / Isvara.",
+        "isPartOf": {
+          "@id": "https://isvara.io/#website"
+        },
+        "publisher": {
+          "@id": "https://isvara.io/#org"
+        },
+        "isAccessibleForFree": true,
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "audience": {
+          "@type": "Audience",
+          "audienceType": "Cloud architects, platform and infrastructure engineers, VMware administrators, SREs and IT operations leaders"
+        },
+        "featureList": [
+          "Ask: answers from Agent E2 with the knowledge files it used",
+          "Capacity planning calculator",
+          "Failover capacity, super metric and dashboard blueprint tools",
+          "Full private-cloud field guide (Concepts, Consumption, Counters, Miscellaneous)"
+        ]
+      },
+      {
+        "@type": "Book",
+        "@id": "https://isvara.io/#guide",
+        "name": "The Isvara private-cloud field guide",
+        "about": [
+          "VMware Cloud Foundation",
+          "vSphere",
+          "vSAN",
+          "private cloud operations"
+        ],
+        "inLanguage": "en-GB",
+        "author": [
+          {
+            "@type": "Person",
+            "name": "Andrew Richardson"
+          },
+          {
+            "@type": "Person",
+            "name": "Iwan Rahabok"
+          }
+        ],
+        "publisher": {
+          "@id": "https://isvara.io/#org"
+        },
+        "isAccessibleForFree": true,
+        "url": "https://isvara.io/guide",
+        "hasPart": [
+          {
+            "@type": "Chapter",
+            "name": "Executive Summary",
+            "url": "https://isvara.io/read/exec-summary"
+          },
+          {
+            "@type": "Chapter",
+            "name": "Part 1: Concepts",
+            "url": "https://isvara.io/read/part-1"
+          },
+          {
+            "@type": "Chapter",
+            "name": "Part 2: Consumption",
+            "url": "https://isvara.io/read/part-2"
+          },
+          {
+            "@type": "Chapter",
+            "name": "Part 3: Counters",
+            "url": "https://isvara.io/read/part-3"
+          },
+          {
+            "@type": "Chapter",
+            "name": "Part 4: Miscellaneous",
+            "url": "https://isvara.io/read/part-4"
+          }
+        ]
+      }
+    ]
+  },
+  "meta": {
+    "keywords": [
+      "VMware Cloud Foundation",
+      "VCF",
+      "vSphere",
+      "private cloud",
+      "private cloud management",
+      "vSAN",
+      "cloud operations",
+      "SLI",
+      "SLA",
+      "vSphere metrics",
+      "CPU ready time",
+      "capacity planning",
+      "Broadcom",
+      "operations score",
+      "Agent E2"
+    ],
+    "template": "%s · Isvara"
+  }
+}

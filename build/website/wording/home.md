@@ -274,3 +274,120 @@ More tools
 ## tools-more-text
 <!-- Shown: the line on that card -->
 There are more tools. See all of them on one page.
+
+## quote-label
+<!-- Shown: the small label above the quote box of the home page -->
+Quote of the week
+
+## continue-reading
+<!-- Shown: the small label of the Continue reading card, with the percent of the page read; keep {pct} -->
+Continue reading · {pct}%
+
+## faq-1-question
+<!-- Shown: not on a page: question 1 of the home page, in the data that search engines and answer engines read -->
+Is a busy VM the same as a slow one?
+
+## faq-1-answer
+<!-- Shown: not on a page: the answer to question 1, in the same data -->
+No. Utilisation is not contention. A VM can run hot at high CPU or memory usage and still be fast; slowness shows up as contention, for example CPU ready time above 2.5% or memory and disk latency past their thresholds.
+
+## faq-2-question
+<!-- Shown: not on a page: question 2 of the home page, in the data that search engines and answer engines read -->
+What are the four SLI thresholds for a private cloud?
+
+## faq-2-answer
+<!-- Shown: not on a page: the answer to question 2, in the same data -->
+CPU ready time 2.5%, memory latency 1.0%, disk latency 10 ms, and transmit-dropped packets 0. Crossing any one of these is a service-level breach.
+
+## faq-3-question
+<!-- Shown: not on a page: question 3 of the home page, in the data that search engines and answer engines read -->
+What is the Isvara operations score?
+
+## faq-3-answer
+<!-- Shown: not on a page: the answer to question 3, in the same data -->
+A four-band 0-100 score for a measured signal against the book thresholds: green is 75 or above, yellow 50 or above, orange 25 or above, and red below 25.
+
+## faq-4-question
+<!-- Shown: not on a page: question 4 of the home page, in the data that search engines and answer engines read -->
+What is Ask?
+
+## faq-4-answer
+<!-- Shown: not on a page: the answer to question 4, in the same data -->
+Ask is the question page of Isvara. It sends your private-cloud operations question to Agent E2, the assistant built on the author's knowledge files, and shows the answer with the files it used. It does not search the web or call Broadcom's documentation.
+
+## product-alternate-name
+<!-- Shown: not on a page: the other name of the site as an application, in the data that search engines read -->
+Isvara private cloud operations guide and co-pilot
+
+## product-description
+<!-- Shown: not on a page: the description of the site as an application, in the data that search engines read -->
+Isvara is a private cloud operations field guide and question page (Ask) for VMware Cloud Foundation, vSphere, ESXi and vSAN: service-level indicators and thresholds, capacity planning, dashboards, alerts, reports and performance metrics.
+
+## product-disambiguation
+<!-- Shown: not on a page: the line that tells an answer engine this site is not the Sanskrit term -->
+Isvara here is the private-cloud operations product and reading site for VMware Cloud Foundation and vSphere, not the Sanskrit term Ishvara / Isvara.
+
+## product-audience
+<!-- Shown: not on a page: who the site is for, in the data that search engines read -->
+Cloud architects, platform and infrastructure engineers, VMware administrators, SREs and IT operations leaders
+
+## product-feature-1
+<!-- Shown: not on a page: what the site offers, in the data that search engines read (item 1) -->
+Ask: answers from Agent E2 with the knowledge files it used
+
+## product-feature-2
+<!-- Shown: not on a page: what the site offers, in the data that search engines read (item 2) -->
+Capacity planning calculator
+
+## product-feature-3
+<!-- Shown: not on a page: what the site offers, in the data that search engines read (item 3) -->
+Failover capacity, super metric and dashboard blueprint tools
+
+## product-feature-4
+<!-- Shown: not on a page: what the site offers, in the data that search engines read (item 4) -->
+Full private-cloud field guide (Concepts, Consumption, Counters, Miscellaneous)
+
+## guide-name
+<!-- Shown: not on a page: the name of the Book, in the data that search engines read -->
+The Isvara private-cloud field guide
+
+## guide-subject-1
+<!-- Shown: not on a page: the subjects of the Book, in the data that search engines read (item 1) -->
+VMware Cloud Foundation
+
+## guide-subject-2
+<!-- Shown: not on a page: the subjects of the Book, in the data that search engines read (item 2) -->
+vSphere
+
+## guide-subject-3
+<!-- Shown: not on a page: the subjects of the Book, in the data that search engines read (item 3) -->
+vSAN
+
+## guide-subject-4
+<!-- Shown: not on a page: the subjects of the Book, in the data that search engines read (item 4) -->
+private cloud operations
+
+## guide-part-1
+<!-- Shown: not on a page: the names of the Book's five parts, in the data that search engines read (item 1) -->
+Executive Summary
+
+## guide-part-2
+<!-- Shown: not on a page: the names of the Book's five parts, in the data that search engines read (item 2) -->
+Part 1: Concepts
+
+## guide-part-3
+<!-- Shown: not on a page: the names of the Book's five parts, in the data that search engines read (item 3) -->
+Part 2: Consumption
+
+## guide-part-4
+<!-- Shown: not on a page: the names of the Book's five parts, in the data that search engines read (item 4) -->
+Part 3: Counters
+
+## guide-part-5
+<!-- Shown: not on a page: the names of the Book's five parts, in the data that search engines read (item 5) -->
+Part 4: Miscellaneous
+
+
+## part-name
+<!-- Shown: the name of a Part of the Book on the Home page, such as Part 1 · Concepts; keep {title} and {altitude}, and the dot between them -->
+{title} · {altitude}
