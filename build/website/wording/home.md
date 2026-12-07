@@ -331,38 +331,63 @@ Isvara here is the private-cloud operations product and reading site for VMware 
 <!-- Shown: not on a page: who the site is for, in the data that search engines read -->
 Cloud architects, platform and infrastructure engineers, VMware administrators, SREs and IT operations leaders
 
-## product-features
-<!-- Shown: not on a page: what the site offers, in the data that search engines read; one feature in each paragraph -->
+## product-feature-1
+<!-- Shown: not on a page: what the site offers, in the data that search engines read (item 1) -->
 Ask: answers from Agent E2 with the knowledge files it used
 
+## product-feature-2
+<!-- Shown: not on a page: what the site offers, in the data that search engines read (item 2) -->
 Capacity planning calculator
 
+## product-feature-3
+<!-- Shown: not on a page: what the site offers, in the data that search engines read (item 3) -->
 Failover capacity, super metric and dashboard blueprint tools
 
+## product-feature-4
+<!-- Shown: not on a page: what the site offers, in the data that search engines read (item 4) -->
 Full private-cloud field guide (Concepts, Consumption, Counters, Miscellaneous)
 
 ## guide-name
 <!-- Shown: not on a page: the name of the Book, in the data that search engines read -->
 The Isvara private-cloud field guide
 
-## guide-about
-<!-- Shown: not on a page: the subjects of the Book, in the data that search engines read; one subject in each paragraph -->
+## guide-subject-1
+<!-- Shown: not on a page: the subjects of the Book, in the data that search engines read (item 1) -->
 VMware Cloud Foundation
 
+## guide-subject-2
+<!-- Shown: not on a page: the subjects of the Book, in the data that search engines read (item 2) -->
 vSphere
 
+## guide-subject-3
+<!-- Shown: not on a page: the subjects of the Book, in the data that search engines read (item 3) -->
 vSAN
 
+## guide-subject-4
+<!-- Shown: not on a page: the subjects of the Book, in the data that search engines read (item 4) -->
 private cloud operations
 
-## guide-chapters
-<!-- Shown: not on a page: the names of the Book's five parts, in the data that search engines read; one name in each paragraph, in the order of the Book -->
+## guide-part-1
+<!-- Shown: not on a page: the names of the Book's five parts, in the data that search engines read (item 1) -->
 Executive Summary
 
+## guide-part-2
+<!-- Shown: not on a page: the names of the Book's five parts, in the data that search engines read (item 2) -->
 Part 1: Concepts
 
+## guide-part-3
+<!-- Shown: not on a page: the names of the Book's five parts, in the data that search engines read (item 3) -->
 Part 2: Consumption
 
+## guide-part-4
+<!-- Shown: not on a page: the names of the Book's five parts, in the data that search engines read (item 4) -->
 Part 3: Counters
 
+## guide-part-5
+<!-- Shown: not on a page: the names of the Book's five parts, in the data that search engines read (item 5) -->
 Part 4: Miscellaneous
+
+
+## part-name
+<!-- Shown: the name of a Part of the Book on the Home page, such as Part 1 · Concepts; keep {title} and {altitude}, and the dot between them -->
+{title} · {altitude}

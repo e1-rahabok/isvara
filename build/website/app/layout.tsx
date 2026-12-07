@@ -9,7 +9,6 @@ import { SignalShell } from '@/user-interface/frame/Shell';
 import { WordingProvider } from '@/site-logic/wording/WordingProvider';
 import { loadWording } from '@/site-logic/wording/load';
 import { siteJsonLd } from '@/site-logic/common/siteJsonLd.mjs';
-import { list } from '@/site-logic/wording/list.mjs';
 import { builtLinks } from '@/site-logic/common/builtPages';
 import { Analytics } from '@vercel/analytics/next';
 import { SpeedInsights } from '@vercel/speed-insights/next';
@@ -57,11 +56,11 @@ export const metadata: Metadata = {
   title: { default: TAGLINE, template: wording('frame', 'tab-title-template') },
   description: SITE_DESC,
   applicationName: SITE_NAME,
-  keywords: list(wording('frame', 'site-keywords')),
+  keywords: [wording('frame', 'site-keyword-1'), wording('frame', 'site-keyword-2'), wording('frame', 'site-keyword-3'), wording('frame', 'site-keyword-4'), wording('frame', 'site-keyword-5'), wording('frame', 'site-keyword-6'), wording('frame', 'site-keyword-7'), wording('frame', 'site-keyword-8'), wording('frame', 'site-keyword-9'), wording('frame', 'site-keyword-10'), wording('frame', 'site-keyword-11'), wording('frame', 'site-keyword-12'), wording('frame', 'site-keyword-13'), wording('frame', 'site-keyword-14'), wording('frame', 'site-keyword-15')],
   authors: [{ name: 'Iwan Rahabok' }, { name: 'Andrew Richardson' }],
   creator: SITE_NAME,
   publisher: SITE_NAME,
-  category: 'technology',
+  category: wording('frame', 'site-category'),
   alternates: { canonical: '/' },
   robots: {
     index: true,

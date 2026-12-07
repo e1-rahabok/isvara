@@ -1,7 +1,6 @@
 // The data of the home page for search engines and answer engines (schema.org): the questions Ask is built to answer, and the site
 // as an application and as a Book. Its words are read from wording/home.md; `wording` is the read of that file's entries (R-WORDING-001).
 // Facts mirror site-logic/answering/tools.ts and the books.
-import { list } from '../wording/list.mjs';
 
 const SITE = 'https://isvara.io';
 
@@ -43,20 +42,20 @@ export function productJsonLd(wording, books) {
         isAccessibleForFree: true,
         offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
         audience: { '@type': 'Audience', audienceType: wording('home', 'product-audience') },
-        featureList: list(wording('home', 'product-features')),
+        featureList: [wording('home', 'product-feature-1'), wording('home', 'product-feature-2'), wording('home', 'product-feature-3'), wording('home', 'product-feature-4')],
       },
       {
         '@type': 'Book',
         '@id': `${SITE}/#guide`,
         name: wording('home', 'guide-name'),
-        about: list(wording('home', 'guide-about')),
+        about: [wording('home', 'guide-subject-1'), wording('home', 'guide-subject-2'), wording('home', 'guide-subject-3'), wording('home', 'guide-subject-4')],
         inLanguage: 'en-GB',
         // The people who wrote it (each book's byline), not an organisation: it is not an official Broadcom publication.
         author: [...new Set(books.flatMap((b) => b.byline.split(',')[0].split(' and ').map((n) => n.trim())))].map((name) => ({ '@type': 'Person', name })),
         publisher: { '@id': `${SITE}/#org` },
         isAccessibleForFree: true,
         url: `${SITE}/guide`,
-        hasPart: list(wording('home', 'guide-chapters')).map((name, i) => ({ '@type': 'Chapter', name, url: `${SITE}/read/${chapterUrls[i]}` })),
+        hasPart: [wording('home', 'guide-part-1'), wording('home', 'guide-part-2'), wording('home', 'guide-part-3'), wording('home', 'guide-part-4'), wording('home', 'guide-part-5')].map((name, i) => ({ '@type': 'Chapter', name, url: `${SITE}/read/${chapterUrls[i]}` })),
       },
     ],
   };

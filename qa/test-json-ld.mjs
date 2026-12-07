@@ -5,7 +5,6 @@ import { readFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseWording } from '../build/website/site-logic/wording/parse.mjs';
-import { list } from '../build/website/site-logic/wording/list.mjs';
 import { siteJsonLd } from '../build/website/site-logic/common/siteJsonLd.mjs';
 import { faqJsonLd, productJsonLd } from '../build/website/site-logic/common/homeJsonLd.mjs';
 
@@ -22,7 +21,7 @@ const build = (wording) => ({
   site: siteJsonLd(wording, { url: 'https://isvara.io', name: 'Isvara', description: wording('frame', 'site-description') }),
   faq: faqJsonLd(wording),
   product: productJsonLd(wording, books),
-  meta: { keywords: list(wording('frame', 'site-keywords')), template: wording('frame', 'tab-title-template') },
+  meta: { keywords: Array.from({ length: 15 }, (_, i) => wording('frame', `site-keyword-${i + 1}`)), template: wording('frame', 'tab-title-template') },
 });
 const diff = (a, b, path = '') => {
   if (JSON.stringify(a) === JSON.stringify(b)) return [];

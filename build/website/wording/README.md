@@ -89,7 +89,7 @@ A visitor, a search engine or a person who shares a link reads each of these. No
   - Typed in `site-logic/mcp/` and `app/llms.txt/`, in objects.
   - Read by programs.
 
-Moved in the second Home pull request: the tab-title ending, the keywords, and the structured data of the site and of the home page (`frame.md`, entries `tab-title-template`, `site-keywords`, `org-*`; `home.md`, entries `faq-*`, `product-*`, `guide-*`). `npm run test:json-ld` compares the built data with a copy taken before the move.
+Moved in the second Home pull request: the tab-title ending, the keywords, and the structured data of the site and of the home page (`frame.md`, entries `tab-title-template`, `site-keyword-*`, `site-category`, `org-*`; `home.md`, entries `faq-*`, `product-*`, `guide-*`, `part-name`). A list is one entry for each item, so each keyword and each subject has its own heading. `npm run test:json-ld` compares the built data with a copy taken before the move.
 
 ## Pages with no wording of their own
 

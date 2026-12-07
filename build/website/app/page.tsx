@@ -18,6 +18,8 @@ import { faqJsonLd, productJsonLd } from '@/site-logic/common/homeJsonLd.mjs';
 // The structured data of the home page is built in site-logic/common/homeJsonLd.mjs from wording/home.md.
 
 export default function Page() {
+  const words = loadWording(['home', 'common']);
+  const wording = (file: string, entry: string, values?: Record<string, string | number>) => words[file][entry].replace(/\{([a-zA-Z][a-zA-Z0-9]*)\}/g, (_m, key: string) => String(values?.[key]));
   // A topic of the Book's starts is a link only where its course exists; the Your own vCenter card shows only once its hosted copy is in the build.
   const courses = new Set(learnAddresses());
   const starts = (bookMap as { starts: { id: string; name: string; topics: { id: string; name: string }[] }[] }).starts.map((s) => ({
@@ -25,11 +27,9 @@ export default function Page() {
     name: s.name,
     topics: s.topics.map((t) => ({ id: t.id, name: t.name, href: courses.has(`/learn/${t.id}`) ? `/learn/${t.id}` : null })),
   }));
-  const parts = (books as { id: string; title: string; altitude: string }[]).map((b) => ({ id: b.id, name: b.id === 'exec-summary' ? b.title : `${b.title} · ${b.altitude}`, altitude: b.altitude }));
+  const parts = (books as { id: string; title: string; altitude: string }[]).map((b) => ({ id: b.id, name: b.id === 'exec-summary' ? b.title : wording('home', 'part-name', { title: b.title, altitude: b.altitude }), altitude: b.altitude }));
   const applications = { pcmDemo: PCM_DEMO_HREF, vcenter: vcenterLive() ? { hosted: VCENTER_PATH, source: VCENTER_SOURCE } : null };
   const now = quoteNow();
-  const words = loadWording(['home', 'common']);
-  const wording = (file: string, entry: string) => words[file][entry];
   return (
     <>
       <script type="application/ld+json">{JSON.stringify(faqJsonLd(wording))}</script>
