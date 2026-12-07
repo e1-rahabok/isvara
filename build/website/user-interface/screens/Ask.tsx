@@ -8,6 +8,7 @@ import { useAgent, type Turn, type Payload } from '@/user-interface/ask/AgentPro
 import { ATTACH, csvHasAddress, kindOf, refuseAttachments } from '@/site-logic/answering/attachments.mjs';
 import { QUESTIONS, citesOf, hrefFor } from '../frame/model';
 import { useSig } from '../frame/store';
+import { useWording } from '@/site-logic/wording/WordingProvider';
 import { Caret, MONO, PulseDot } from '../frame/ui';
 
 const Answer = dynamic(() => import('../ask/Answer'), { ssr: false });
@@ -38,6 +39,7 @@ const svgProps = { width: 13, height: 13, viewBox: '0 0 24 24', fill: 'none', st
 // syntax and /read link targets drop out and a citation copies as its label. The numbered chips
 // beside citations are hidden for the read, so they do not fuse onto the label ("CPU ready1").
 function CopyAnswer() {
+  const wording = useWording();
   const [copied, setCopied] = useState(false);
   const timer = useRef<number | undefined>(undefined);
   useEffect(() => () => clearTimeout(timer.current), []);
@@ -60,24 +62,26 @@ function CopyAnswer() {
     }
   };
   return (
-    <button type="button" onClick={onClick} aria-label={copied ? 'Answer copied' : 'Copy answer'} className="h-accent" style={{ ...pill, color: copied ? 'var(--accent)' : 'var(--mute)' }}>
+    <button type="button" onClick={onClick} aria-label={copied ? wording('ask', 'copied-label') : wording('ask', 'copy-label')} className="h-accent" style={{ ...pill, color: copied ? 'var(--accent)' : 'var(--mute)' }}>
       {copied ? <svg {...svgProps} strokeWidth="2.4"><path d="M20 6 9 17l-5-5" /></svg> : <svg {...svgProps} strokeWidth="2"><rect x="9" y="9" width="11" height="11" rx="2" /><path d="M5 15V5a2 2 0 0 1 2-2h10" /></svg>}
-      {copied ? 'Copied' : 'Copy'}
+      {copied ? wording('ask', 'copied') : wording('ask', 'copy')}
     </button>
   );
 }
 
 // Thumbs on a finished answer, as in the old panel: one vote per answer, the chosen thumb fills
 // and the other fades.
-const THUMB: Record<Vote, [label: string, path: string]> = {
-  up: ['Good answer', 'M7 10v12M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z'],
-  down: ['Poor answer', 'M17 14V2M9 18.12 10 14H4.17a2 2 0 0 1-1.92-2.56l2.33-8A2 2 0 0 1 6.5 2H20a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2.76a2 2 0 0 0-1.79 1.11L12 22a3.13 3.13 0 0 1-3-3.88Z'],
+const THUMB: Record<Vote, string> = {
+  up: 'M7 10v12M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z',
+  down: 'M17 14V2M9 18.12 10 14H4.17a2 2 0 0 1-1.92-2.56l2.33-8A2 2 0 0 1 6.5 2H20a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2.76a2 2 0 0 0-1.79 1.11L12 22a3.13 3.13 0 0 1-3-3.88Z',
 };
 function Thumbs({ voted, onVote }: { voted: Vote | undefined; onVote: (v: Vote) => void }) {
+  const wording = useWording();
   return (
     <>
       {(['up', 'down'] as const).map((v) => {
-        const [label, path] = THUMB[v];
+        const path = THUMB[v];
+        const label = v === 'up' ? wording('ask', 'vote-up') : wording('ask', 'vote-down');
         const on = voted === v;
         return (
           <button
@@ -87,7 +91,7 @@ function Thumbs({ voted, onVote }: { voted: Vote | undefined; onVote: (v: Vote) 
             disabled={!!voted}
             aria-label={label}
             aria-pressed={on}
-            title={voted ? 'Thanks for the feedback' : label}
+            title={voted ? wording('ask', 'vote-thanks') : label}
             className={voted ? undefined : 'h-accent'}
             style={{ display: 'inline-grid', placeItems: 'center', width: '30px', height: '30px', padding: '0', border: on ? '1px solid color-mix(in oklch, var(--accent-fill) 55%, transparent)' : LINE, borderRadius: '999px', background: 'none', color: on ? 'var(--accent)' : 'var(--mute)', opacity: voted && !on ? 0.35 : 1 }}
           >
@@ -95,7 +99,7 @@ function Thumbs({ voted, onVote }: { voted: Vote | undefined; onVote: (v: Vote) 
           </button>
         );
       })}
-      {voted && <span style={{ fontFamily: MONO, fontSize: '11.5px', color: 'var(--mute2)' }}>Thanks for the feedback</span>}
+      {voted && <span style={{ fontFamily: MONO, fontSize: '11.5px', color: 'var(--mute2)' }}>{wording('ask', 'vote-thanks')}</span>}
     </>
   );
 }
@@ -114,16 +118,17 @@ const toBase64 = (buf: ArrayBuffer) => {
 
 /** The line under a working answer: the stage in words and the time so far (R-ASK-002). */
 function Working({ t, onRetry }: { t: Turn; onRetry: () => void }) {
+  const wording = useWording();
   useTick(true);
   const secs = Math.max(0, Math.floor((Date.now() - t.startedAt) / 1000));
   return (
     <>
-      <div style={{ fontFamily: MONO, fontSize: '12px', color: 'var(--mute)' }} data-stage>{t.stage} · <span data-elapsed>{secs} s</span></div>
+      <div style={{ fontFamily: MONO, fontSize: '12px', color: 'var(--mute)' }} data-stage>{t.stage} {wording('ask', 'dot')} <span data-elapsed>{wording('ask', 'seconds', { n: secs })}</span></div>
       <div style={{ marginTop: '10px' }}><Caret /></div>
       {t.stale && (
         <div role="alert" data-stale style={{ marginTop: '12px' }}>
-          <p style={{ margin: '0 0 8px', fontSize: '15px', color: 'var(--ink3)' }}>Agent E2 is not responding.</p>
-          <button type="button" onClick={onRetry} className="h-tint10" style={{ padding: '8px 14px', border: '1px solid color-mix(in oklch, var(--accent-fill) 50%, transparent)', borderRadius: '999px', background: 'none', fontSize: '13.5px', fontWeight: '500', color: 'var(--accent)' }}>Try again</button>
+          <p style={{ margin: '0 0 8px', fontSize: '15px', color: 'var(--ink3)' }}>{wording('ask', 'not-responding')}</p>
+          <button type="button" onClick={onRetry} className="h-tint10" style={{ padding: '8px 14px', border: '1px solid color-mix(in oklch, var(--accent-fill) 50%, transparent)', borderRadius: '999px', background: 'none', fontSize: '13.5px', fontWeight: '500', color: 'var(--accent)' }}>{wording('ask', 'try-again')}</button>
         </div>
       )}
     </>
@@ -131,6 +136,7 @@ function Working({ t, onRetry }: { t: Turn; onRetry: () => void }) {
 }
 
 export function Ask() {
+  const wording = useWording();
   const { S, set, ask, busy, askRef, showRoute } = useSig();
   // Questions are stored as sent: with an estate's names swapped for stand-ins (site-logic/answering/aliases.ts).
   // Everything shown or put back in a field goes through showNames, so the reader sees their own.
@@ -151,6 +157,7 @@ export function Ask() {
   }, [S.focusAsk, askRef, set]);
 
   const last = turns[turns.length - 1];
+  const answeredFrom = (n: number) => (n === 0 ? wording('ask', 'agent-name') : n === 1 ? wording('ask', 'answered-one', { n }) : wording('ask', 'answered-many', { n }));
   // A new question scrolls its bubble to the top of the view, so the answer shows in below it.
   useEffect(() => {
     lastUserRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -221,10 +228,10 @@ export function Ask() {
           <div style={{ padding: 'clamp(24px,6vw,72px) 0 32px' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '10px', fontFamily: MONO, fontSize: '12.5px', color: 'var(--accent)' }}>
               <PulseDot />
-              Agent E2 · ready
+              {wording('ask', 'ready')}
             </div>
-            <h1 style={{ margin: '18px 0 0', fontSize: 'clamp(40px,5vw,64px)', fontWeight: '500', letterSpacing: '-.04em', lineHeight: '1' }}>What are you trying to fix?</h1>
-            <p data-agent-e2 style={{ margin: '14px 0 0', maxWidth: '620px', fontSize: '15px', lineHeight: 1.5, color: 'var(--ink3)' }}>Agent E2 is the assistant that answers here. It reads the knowledge files behind this site and replies with the files it used.</p>
+            <h1 style={{ margin: '18px 0 0', fontSize: 'clamp(40px,5vw,64px)', fontWeight: '500', letterSpacing: '-.04em', lineHeight: '1' }}>{wording('ask', 'title')}</h1>
+            <p data-agent-e2 style={{ margin: '14px 0 0', maxWidth: '620px', fontSize: '15px', lineHeight: 1.5, color: 'var(--ink3)' }}>{wording('ask', 'intro')}</p>
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(min(100%,200px),1fr))', gap: '10px', marginTop: '32px' }}>
               {QUESTIONS.map((q, i) => (
                 <button key={q} type="button" data-sample onClick={() => ask(q)} disabled={busy} className="h-tint-border60" style={{ display: 'flex', flexDirection: 'column', gap: '10px', padding: '18px', border: '1px solid rgba(var(--line-rgb),.12)', borderRadius: '10px', background: 'var(--panel)', fontSize: '15px', lineHeight: '1.45', textAlign: 'left' }}>
@@ -256,25 +263,25 @@ export function Ask() {
                         else if (e.key === 'Enter' && (e.metaKey || e.ctrlKey) && !e.nativeEvent.isComposing) { e.preventDefault(); saveEdit(); }
                       }}
                       rows={2}
-                      aria-label="Edit your question"
+                      aria-label={wording('ask', 'edit-field')}
                       style={{ width: '100%', boxSizing: 'border-box', minHeight: '56px', resize: 'vertical', padding: '14px 18px', border: '1px solid color-mix(in oklch, var(--accent-fill) 55%, transparent)', borderRadius: '14px 14px 4px 14px', outline: '0', background: 'var(--panel2)', color: 'var(--ink)', font: 'inherit', fontSize: '16px', lineHeight: '1.5' }}
                     />
                     <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'flex-end', gap: '8px' }}>
-                      <span style={{ marginRight: 'auto', ...small }}>Resends from here</span>
-                      <button type="button" onClick={() => setEditing(null)} className="h-accent" style={pill}>Cancel</button>
-                      <button type="button" onClick={saveEdit} disabled={busy || !editing.text.trim()} className="h-fill" style={fillBtn}>Update</button>
+                      <span style={{ marginRight: 'auto', ...small }}>{wording('ask', 'edit-resends')}</span>
+                      <button type="button" onClick={() => setEditing(null)} className="h-accent" style={pill}>{wording('ask', 'edit-cancel')}</button>
+                      <button type="button" onClick={saveEdit} disabled={busy || !editing.text.trim()} className="h-fill" style={fillBtn}>{wording('ask', 'edit-update')}</button>
                     </div>
                   </div>
                 ) : (
                   <div data-user-msg ref={isLast ? lastUserRef : undefined} style={{ alignSelf: 'flex-end', flex: 'none', display: 'flex', alignItems: 'center', gap: '8px', maxWidth: '96%', scrollMarginTop: '96px', animation: 'isv-rise .3s ease both' }}>
                     {!busy && (
-                      <button type="button" onClick={() => setEditing({ id: t.id, text: showNames(t.question) })} aria-label="Edit this question" title="Edit this question" className="h-accent" style={{ flex: 'none', display: 'grid', placeItems: 'center', width: '30px', height: '30px', padding: '0', border: LINE, borderRadius: '8px', background: 'none', color: 'var(--mute)' }}>
+                      <button type="button" onClick={() => setEditing({ id: t.id, text: showNames(t.question) })} aria-label={wording('ask', 'edit-question')} title={wording('ask', 'edit-question')} className="h-accent" style={{ flex: 'none', display: 'grid', placeItems: 'center', width: '30px', height: '30px', padding: '0', border: LINE, borderRadius: '8px', background: 'none', color: 'var(--mute)' }}>
                         <svg {...svgProps} strokeWidth="2"><path d="M12 20h9" /><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z" /></svg>
                       </button>
                     )}
                     <div style={{ minWidth: '0', maxWidth: '560px', boxSizing: 'border-box', padding: '14px 18px', borderRadius: '14px 14px 4px 14px', background: 'var(--raised)', fontSize: '16px', lineHeight: '1.5', whiteSpace: 'pre-wrap', overflowWrap: 'anywhere' }}>
                       {showNames(t.question)}
-                      {t.files.length > 0 && <div style={{ marginTop: '8px', ...small }} data-sent-files>{t.files.map((f) => f.name).join(' · ')}</div>}
+                      {t.files.length > 0 && <div style={{ marginTop: '8px', ...small }} data-sent-files>{t.files.map((f) => f.name).join(` ${wording('ask', 'dot')} `)}</div>}
                     </div>
                   </div>
                 )}
@@ -285,20 +292,20 @@ export function Ask() {
                     {live ? <Working t={t} onRetry={() => retry(t.id)} /> : (
                       <>
                         <div style={{ fontFamily: MONO, fontSize: '12px', color: 'var(--mute)' }}>
-                          {t.status === 'failed' ? 'Agent E2' : t.answer?.sources.length ? `Answered from ${t.answer.sources.length} ${t.answer.sources.length === 1 ? 'source' : 'sources'}` : cites.length ? `Answered from ${cites.length} ${cites.length === 1 ? 'source' : 'sources'}` : 'Agent E2'}
+                          {answeredFrom(t.status === 'failed' ? 0 : t.answer?.sources.length || cites.length)}
                         </div>
                         {t.notice && <p data-notice style={{ margin: '10px 0 0', fontSize: '15px', lineHeight: '1.55', color: 'var(--ink3)' }}>{t.notice}</p>}
                         {t.status === 'failed' && t.error && (
                           <div role="alert" data-failed style={{ marginTop: '10px' }}>
                             <p style={{ margin: '4px 0 0', fontSize: '15px', lineHeight: '1.55', color: 'var(--ink3)' }}>
-                              {t.error.file ? `${t.error.file}: ` : ''}{t.error.message}
+                              {t.error.file ? wording('ask', 'error-with-file', { file: t.error.file, message: t.error.message }) : t.error.message}
                             </p>
                             <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', marginTop: '10px' }}>
                               {t.error.kind === 'rejected' && t.error.file && (
-                                <button type="button" data-send-without onClick={() => retry(t.id, t.error?.file ?? undefined)} className="h-tint10" style={{ padding: '8px 14px', border: '1px solid color-mix(in oklch, var(--accent-fill) 50%, transparent)', borderRadius: '999px', background: 'none', fontSize: '13.5px', fontWeight: '500', color: 'var(--accent)' }}>Send again without {t.error.file}</button>
+                                <button type="button" data-send-without onClick={() => retry(t.id, t.error?.file ?? undefined)} className="h-tint10" style={{ padding: '8px 14px', border: '1px solid color-mix(in oklch, var(--accent-fill) 50%, transparent)', borderRadius: '999px', background: 'none', fontSize: '13.5px', fontWeight: '500', color: 'var(--accent)' }}>{wording('ask', 'send-without', { file: t.error.file })}</button>
                               )}
                               {t.error.kind !== 'bot' && t.error.kind !== 'limit' && (
-                                <button type="button" onClick={() => retry(t.id)} className="h-tint10" style={{ padding: '8px 14px', border: '1px solid color-mix(in oklch, var(--accent-fill) 50%, transparent)', borderRadius: '999px', background: 'none', fontSize: '13.5px', fontWeight: '500', color: 'var(--accent)' }}>Try again</button>
+                                <button type="button" onClick={() => retry(t.id)} className="h-tint10" style={{ padding: '8px 14px', border: '1px solid color-mix(in oklch, var(--accent-fill) 50%, transparent)', borderRadius: '999px', background: 'none', fontSize: '13.5px', fontWeight: '500', color: 'var(--accent)' }}>{wording('ask', 'try-again')}</button>
                               )}
                             </div>
                           </div>
@@ -311,7 +318,7 @@ export function Ask() {
                                 {t.answer.questions.map((q, i) => <li key={i}>{showNames(q)}</li>)}
                               </ul>
                             )}
-                            {t.answer.type === 'clarify' && <p style={{ margin: '12px 0 0', ...small }}>Reply below. You can attach a screenshot or a CSV file.</p>}
+                            {t.answer.type === 'clarify' && <p style={{ margin: '12px 0 0', ...small }}>{wording('ask', 'clarify-reply')}</p>}
                           </div>
                         )}
                         {t.answer && (t.answer.sources.length > 0 || cites.length > 0) && (
@@ -320,7 +327,7 @@ export function Ask() {
                               <span key={s.id} style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', maxWidth: '100%', padding: '7px 12px', border: '1px solid rgba(var(--line-rgb),.14)', borderRadius: '999px', fontSize: '13px', color: 'var(--ink3)' }}>
                                 <span style={{ fontFamily: MONO, fontSize: '11px', color: 'var(--accent)' }}>{i + 1}</span>
                                 <Link href={`/knowledge/${s.id}`} data-source-link className="h-text-accent" style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{s.title}</Link>
-                                {s.book && <Link href={s.book} data-source-book className="h-text-accent" style={{ whiteSpace: 'nowrap' }}>the Book</Link>}
+                                {s.book && <Link href={s.book} data-source-book className="h-text-accent" style={{ whiteSpace: 'nowrap' }}>{wording('ask', 'source-book')}</Link>}
                               </span>
                             ))}
                             {t.answer.sources.length === 0 && cites.map((c) => (
@@ -339,7 +346,7 @@ export function Ask() {
                         )}
                         {t.answer && qi >= 0 && (
                           <button type="button" onClick={() => showRoute('q' + qi)} className="h-ink" style={{ marginTop: '14px', padding: '0', border: '0', background: 'none', fontFamily: MONO, fontSize: '12px', color: 'var(--accent)' }}>
-                            See the route on the guide map →
+                            {wording('ask', 'route-link')}
                           </button>
                         )}
                       </>
@@ -359,16 +366,16 @@ export function Ask() {
                 {files.map((f) => (
                   <span key={f.name} style={{ ...pill, height: 'auto', padding: '6px 12px' }}>
                     {f.name}
-                    <button type="button" aria-label={`Remove ${f.name}`} onClick={() => { setFiles(files.filter((x) => x !== f)); setConfirmed(false); }} style={{ padding: '0', border: '0', background: 'none', color: 'var(--mute)' }}>×</button>
+                    <button type="button" aria-label={wording('ask', 'remove-file', { name: f.name })} onClick={() => { setFiles(files.filter((x) => x !== f)); setConfirmed(false); }} style={{ padding: '0', border: '0', background: 'none', color: 'var(--mute)' }}>×</button>
                   </span>
                 ))}
               </div>
               {files.filter((f) => f.address).map((f) => (
-                <p key={f.name} data-address-reminder style={{ margin: '0', fontSize: '13.5px', color: 'var(--ink3)' }}>{f.name} seems to hold an IP address. Remove IP addresses and host names before you send it.</p>
+                <p key={f.name} data-address-reminder style={{ margin: '0', fontSize: '13.5px', color: 'var(--ink3)' }}>{wording('ask', 'address-reminder', { name: f.name })}</p>
               ))}
               <label style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '13.5px', color: 'var(--ink3)' }}>
                 <input type="checkbox" data-confirm-files checked={confirmed} onChange={(e) => setConfirmed(e.target.checked)} />
-                IP addresses and host names are removed from these files.
+                {wording('ask', 'confirm-files')}
               </label>
             </div>
           )}
@@ -380,8 +387,8 @@ export function Ask() {
               value={S.draft}
               onChange={(e) => set({ draft: e.target.value })}
               onKeyDown={(e) => { if (e.key === 'Enter' && !e.nativeEvent.isComposing) submit(); }}
-              placeholder="Ask a question"
-              aria-label="Ask a question"
+              placeholder={wording('ask', 'ask-placeholder')}
+              aria-label={wording('ask', 'ask-label')}
               style={{ flex: '1', minWidth: '0', padding: '12px 0', border: '0', outline: '0', background: 'none', fontSize: '17px' }}
             />
             <input
@@ -390,11 +397,11 @@ export function Ask() {
               style={{ position: 'absolute', left: '-10000px', width: '1px', height: '1px', opacity: 0 }}
             />
             <input ref={fileRef} type="file" multiple accept="image/png,image/jpeg,.csv,text/csv" data-file-input onChange={(e) => { void pick(e.target.files); }} style={{ display: 'none' }} />
-            <button type="button" onClick={() => fileRef.current?.click()} disabled={busy} aria-label="Attach screenshots or CSV files" title={`Up to ${ATTACH.images} PNG or JPEG images of 5 MB and ${ATTACH.csvs} CSV files of 2 MB`} className="h-accent" style={pill}>Attach</button>
-            <button type="button" onClick={submit} disabled={!canSend} className="h-fill" style={{ padding: '12px 20px', border: '0', borderRadius: '7px', background: 'var(--accent-fill)', color: '#0e1014', fontSize: '15px', fontWeight: '600' }}>Ask</button>
+            <button type="button" onClick={() => fileRef.current?.click()} disabled={busy} aria-label={wording('ask', 'attach-label')} title={wording('ask', 'attach-title', { images: ATTACH.images, csvs: ATTACH.csvs })} className="h-accent" style={pill}>{wording('ask', 'attach')}</button>
+            <button type="button" onClick={submit} disabled={!canSend} className="h-fill" style={{ padding: '12px 20px', border: '0', borderRadius: '7px', background: 'var(--accent-fill)', color: '#0e1014', fontSize: '15px', fontWeight: '600' }}>{wording('ask', 'send')}</button>
           </div>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: '16px', justifyContent: 'flex-end', marginTop: '10px', ...small }}>
-            <button type="button" onClick={() => { newChat(); set({ draft: '' }); setEditing(null); setFiles([]); setConfirmed(false); setProblem(''); }} disabled={busy} className="h-ink" style={{ padding: '0', border: '0', background: 'none', color: 'var(--mute)', whiteSpace: 'nowrap' }}>New chat</button>
+            <button type="button" onClick={() => { newChat(); set({ draft: '' }); setEditing(null); setFiles([]); setConfirmed(false); setProblem(''); }} disabled={busy} className="h-ink" style={{ padding: '0', border: '0', background: 'none', color: 'var(--mute)', whiteSpace: 'nowrap' }}>{wording('ask', 'new-chat')}</button>
           </div>
         </div>
       </div>
