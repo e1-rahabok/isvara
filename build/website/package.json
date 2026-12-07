@@ -119,7 +119,7 @@
     "check:page-writing": "node ../../qa/check-page-writing.mjs",
     "check:security-txt": "node ../../qa/check-security-txt.mjs",
     "test:page-frame": "node ../../qa/test-page-frame.mjs",
-    "test:search": "node ../../qa/test-search.mjs && node ../../qa/test-search-query.mjs",
+    "test:search": "node ../../qa/test-search.mjs && node ../../qa/test-search-query.mjs && node ../../qa/test-search-box.mjs",
     "check:bundle-size": "node ../../qa/check-bundle-size.mjs",
     "test:bundle-size": "node ../../qa/check-bundle-size.mjs --fixtures",
     "test:defer-scripts": "node ../../qa/test-defer-scripts.mjs",

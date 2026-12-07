@@ -234,6 +234,12 @@ export function SigProvider({ children }: { children: React.ReactNode }) {
         if (k === 'k') { e.preventDefault(); openPalette(); }
         else if (k === 'i') { e.preventDefault(); go('ask', true); }
       } else if (k === 'escape') set({ palette: false, menu: false });
+      else if (e.key === '/' && !e.metaKey && !e.ctrlKey && !e.altKey && !e.isComposing) {
+        // `/` opens the search box from the page body, and never from inside a field (R-SEARCH-007).
+        const el = document.activeElement as HTMLElement | null;
+        const typing = !!el && (['INPUT', 'TEXTAREA', 'SELECT'].includes(el.tagName) || el.isContentEditable);
+        if (!typing) { e.preventDefault(); openPalette(); }
+      }
     }
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);

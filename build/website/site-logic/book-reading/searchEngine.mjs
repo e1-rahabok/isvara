@@ -618,7 +618,7 @@ function suggest(index, parsed, kept, wordGroups, excl, filterNotes, limit) {
       if (out.length >= 4) break
       const names = [g.term, ...(g.also ?? [])].map((n) => n.toLowerCase())
       const hay = `${names.join(' ')} ${g.meaning}`.toLowerCase()
-      if (plain.some((w) => hay.includes(w) || names.some((n) => w.length >= 3 && edits(w, n)))) out.push({ kind: 'glossary', term: g.term })
+      if (plain.some((w) => hay.includes(w) || names.some((n) => w.length >= 3 && edits(w, n)))) out.push({ kind: 'glossary', term: g.term, href: bestSectionOf(index, g.term)?.href ?? null })
     }
   }
   return out.slice(0, 4)

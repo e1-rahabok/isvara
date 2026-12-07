@@ -164,11 +164,11 @@ the same path without the prefix.
   chips, the ops-score pill for `tool-computeOpsScore` parts, a tool status line, copy, edit and
   resend, retry on error, new chat, the four cached sample questions, and **thumbs up/down**
   (`POST /api/feedback`, `{ q, vote }`, one vote per answer, remembered in the store).
-- **⌘K palette** (`Shell.tsx`): pages, Parts, tools, questions and chapter titles (`build/website/site-logic/book-reading/jumpIndex`),
-  plus **full-text passages** from **`build/website/app/api/search/route.ts`** → `build/website/site-logic/book-reading/search.ts` (debounced,
-  from 2 characters; a local keyword scan over the h1–h3 sections, the figures, and the glossary, misreadings and metric names of the export, parsed once per server instance; the regular-expression mode runs under a one-second limit (`timedRegex.mjs`);
-  no external service; results edge-cached per deployment), and an
-  explicit "Ask" row. ↑/↓ across all rows, ↵ opens.
+- **Search box** (`user-interface/frame/Palette.tsx`, opened by ⌘K, Ctrl+K or `/`; R-SEARCH-001 to R-SEARCH-012): "Go to" rows for the pages and the Parts, then the
+  results of **`app/api/search/route.ts`** → `site-logic/book-reading/search.ts` → `searchEngine.mjs` in four groups (Book, Tools, Tutorial, Applications; five rows
+  first, "Show all" for the rest), marked words, recent searches kept in the browser's local storage, a line for each problem of the query, suggestions when nothing is
+  found, a closed "How to search" section and an Ask row that hands the question to `/ask`. The box sends nothing but `/api/search` while the reader types. Its words are
+  in `wording/frame.md`. Keys: ↑ ↓ Home End Page down Page up Enter, Ctrl+Enter for a new tab, Esc.
 - **`build/website/user-interface/frame/ThemeProvider.tsx`** — dark default + light toggle, persisted to `localStorage`
   (`iops:theme`); the list in `build/website/site-logic/common/themes.ts` also feeds the no-flash whitelist. The four franchise
   themes that predated this design (it could not render them) were removed on 2026-10-12, with
