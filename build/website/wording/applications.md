@@ -24,7 +24,7 @@ Applications
 
 ## title-both
 <!-- Shown: the big title at the top of the page, when both applications are on the site -->
-Two applications for your private cloud
+Web applications for your private cloud
 
 ## title-one
 <!-- Shown: the big title at the top of the page, when only Private Cloud Manager is on the site -->
