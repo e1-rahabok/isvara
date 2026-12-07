@@ -8,7 +8,7 @@ Applications for your own private cloud
 
 ## browser-description
 <!-- Shown: the short description that search results show under the title -->
-Private Cloud Manager and Your own vCenter are web applications that run in your own private cloud. What each one is, what it reads and how to get it.
+Private Cloud Manager and Your own vCenter are web applications that run in your own private cloud.
 
 ## breadcrumb-home
 <!-- Shown: not on the page: the name of the first step of the page's path, in the data that search engines read -->
@@ -32,7 +32,8 @@ An application for your private cloud
 
 ## sentence-both
 <!-- Shown: the sentence under the title, when both applications are on the site -->
-isvara.io has two web applications that are meant to run in your own private cloud: Private Cloud Manager and Your own vCenter. Private Cloud Manager reads the performance data that VMware Cloud Foundation (VCF) collects.
+isvara.io has two demo web applications that are meant to run in your own private cloud: Private Cloud Manager and Your own vCenter. 
+Private Cloud Manager reads the performance data that VMware Cloud Foundation (VCF) collects.
 
 ## sentence-one
 <!-- Shown: the sentence under the title, when only Private Cloud Manager is on the site -->
@@ -60,11 +61,11 @@ isvara.io
 
 ## box-site-sub
 <!-- Shown: the small word under the name in the top box of the drawing -->
-outside
+Internet
 
 ## boundary-label
 <!-- Shown: the label of the dashed boundary in the drawing -->
-Your private cloud
+On-premise
 
 ## box-pcm-sub
 <!-- Shown: the small words under the name of Private Cloud Manager in the drawing -->
@@ -88,7 +89,8 @@ it imitates
 
 ## caption
 <!-- Shown: the line under the drawing -->
-isvara.io is outside the boundary. Inside your private cloud, Private Cloud Manager stands beside VCF Operations and Agent E2, which it reads from.
+isvara.io lives on the Internet. 
+Inside your private cloud, Private Cloud Manager stands beside VCF Operations and Agent E2, which it reads from.
 
 ## caption-both
 <!-- Shown: the second sentence of the line under the drawing, when both applications are on the site -->
@@ -128,7 +130,7 @@ Where it runs
 
 ## row-where-pcm
 <!-- Shown: the third row of the table, the Private Cloud Manager column -->
-On a Linux virtual machine in your private cloud.
+On a container, in a Linux virtual machine in your private cloud.
 
 ## row-where-vcenter
 <!-- Shown: the third row of the table, the Your own vCenter column -->
