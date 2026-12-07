@@ -100,7 +100,7 @@ export function Course({ c, topic }: { c: CourseModel; topic: string }) {
               )}
               {listed.length > 0 && (
                 <div style={{ marginTop: '20px' }}>
-                  <Sections sections={listed} lesson={l.n} />
+                  <Sections sections={listed} lesson={l.n} course={c.name} />
                 </div>
               )}
               {l.notes.length > 0 && <div style={{ marginTop: '28px' }}><Notes notes={l.notes} lesson={l.n} /></div>}
