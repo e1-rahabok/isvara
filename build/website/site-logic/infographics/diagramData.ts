@@ -2,7 +2,7 @@ import map from '@/book/diagram-map.json';
 import index from '@/book/chapter-index.json';
 import { drawCadence, CORRECTED } from './cadenceMap.mjs';
 import { DIAGRAMS, diagramOf, diagramTexts, drawDiagram, omitted } from './diagrams.mjs';
-import { diagramsOfPage, indexedDiagrams, isDraftDiagram, shownDiagrams } from './diagramRules.mjs';
+import { diagramsOfPage, indexedDiagrams, isUnreviewedDiagram, shownDiagrams } from './diagramRules.mjs';
 import { resolveSection, viewOfSection } from '../book-reading/bookMap.mjs';
 import { viewData } from '../book-reading/learnData';
 import { isLiveSite } from '@/site-logic/common/deployment.mjs';
@@ -18,14 +18,14 @@ export const diagramIds = (): string[] => shownDiagrams({ diagrams: entries }, {
 export function diagramModel(id: string) {
   const d = diagramOf(id);
   const entry = entries.find((e) => e.id === id);
-  if (!d || !entry || (live && isDraftDiagram(entry))) return null;
+  if (!d || !entry || (live && isUnreviewedDiagram(entry))) return null;
   const sections = Object.fromEntries(entry.boxes.map((b) => [b.box, b.sections.map((s) => viewOfSection(viewData, s))]));
   const links = Object.fromEntries(Object.entries(sections).filter(([, v]) => v.length > 0).map(([k, v]) => [k, v[0].href]));
   return {
     id,
     title: d.title as string,
     description: d.description as string,
-    draft: isDraftDiagram(entry),
+    unreviewed: isUnreviewedDiagram(entry),
     svg: d.html ? '' : (drawDiagram(d, links) as string),
     html: d.html ? (drawCadence(links, Object.fromEntries(Object.entries(sections).map(([k, v]) => [k, v[0]?.heading]))) as string) : null,
     corrected: d.html ? (CORRECTED as { what: string; why: string }[]) : (((d as { corrected?: { what: string; why: string }[] }).corrected ?? [])),
@@ -36,9 +36,9 @@ export function diagramModel(id: string) {
 }
 
 /** The diagrams that list a page of the Book, for its link: none on isvara.io until reviewed. */
-export function diagramsForPage(book: string, page: string): { id: string; title: string; draft: boolean }[] {
+export function diagramsForPage(book: string, page: string): { id: string; title: string; unreviewed: boolean }[] {
   const pageOf = (s: object) => { const r = resolveSection(index as never, s, viewData.deep); const e = r.entry as { book: string; page: string } | undefined; return e ? { book: e.book, page: e.page } : null; };
-  return (diagramsOfPage({ diagrams: entries }, book, page, pageOf, { live }) as { id: string; draft: boolean }[])
+  return (diagramsOfPage({ diagrams: entries }, book, page, pageOf, { live }) as { id: string; unreviewed: boolean }[])
     .map((x) => ({ ...x, title: diagramOf(x.id)?.title as string }));
 }
 
@@ -46,8 +46,8 @@ export function diagramsForPage(book: string, page: string): { id: string; title
 export const diagramAddresses = (): string[] => (indexedDiagrams({ diagrams: entries }) as { id: string }[]).map((d) => `/infographics/${d.id}`);
 export const allDiagramIds = (): string[] => DIAGRAMS.map((d: { id: string }) => d.id);
 
-/** The SP5 drawing is the front door of "the SP5 framework, in order" on /learn: the parallel site shows its link, marked while it is a draft. */
-export const sp5Door = (): { href: string; draft: boolean } | null => {
+/** The SP5 drawing is the front door of "the SP5 framework, in order" on /learn: the parallel site shows its link. */
+export const sp5Door = (): { href: string } | null => {
   const e = entries.find((x) => x.id === 'sp5');
-  return e && diagramIds().includes('sp5') ? { href: '/infographics/sp5', draft: isDraftDiagram(e) } : null;
+  return e && diagramIds().includes('sp5') ? { href: '/infographics/sp5' } : null;
 };

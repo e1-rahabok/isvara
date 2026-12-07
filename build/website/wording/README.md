@@ -17,8 +17,12 @@ Move status: in progress
 | --- | --- | --- |
 | Home | `/` | [home.md](home.md) |
 | The Book: start page | `/learn` | [learn.md](learn.md) |
+| Applications | `/applications` | [applications.md](applications.md) |
 | The SP5 Framework in its order | `/learn/sp5-framework` | [learn-sp5-framework.md](learn-sp5-framework.md) |
 | Practice | `/practice` | [practice.md](practice.md) |
+| Downloads | `/download` | [download.md](download.md) |
+| CIO brief | `/leaders` | [leaders.md](leaders.md) |
+| Quote of the week | `/week/{week}` | [week.md](week.md) |
 | Header, menu and footer | every page | [frame.md](frame.md) |
 | Common text | several pages | [common.md](common.md) |
 | Capacity planner | `/tools/capacity-planner` | [tool-capacity-planner.md](tool-capacity-planner.md) |
@@ -31,10 +35,8 @@ Move status: in progress
 The words of these pages are still in the site's code, except for a page that is specified and not yet built: its draft is in `design/wording-drafts/` until the build moves it here (R-WORDING-006). Each moves in its own pull request (R-WORDING-006), and its file joins the table.
 
 - `2am`
-- `applications`
 - `ask`
 - `concept`
-- `download`
 - `health-check`
 - `how-its-built-chapter`
 - `how-its-built-template`
@@ -42,7 +44,6 @@ The words of these pages are still in the site's code, except for a page that is
 - `infographic-io-path`
 - `infographic-other`
 - `knowledge-file`
-- `leaders`
 - `learn-lesson`
 - `learn-point`
 - `learn-topic`
@@ -58,7 +59,6 @@ The words of these pages are still in the site's code, except for a page that is
 - `tool-dashboard-blueprint`
 - `tool-failover-capacity`
 - `tool-super-metric`
-- `week`
 - `weekly-changes`
 - `weekly-changes-entry`
 
@@ -91,6 +91,12 @@ A visitor, a search engine or a person who shares a link reads each of these. No
 
 Moved in the second Home pull request: the tab-title ending, the keywords, and the structured data of the site and of the home page (`frame.md`, entries `tab-title-template`, `site-keyword-*`, `site-category`, `org-*`; `home.md`, entries `faq-*`, `product-*`, `guide-*`, `part-name`). A list is one entry for each item, so each keyword and each subject has its own heading. `npm run test:json-ld` compares the built data with a copy taken before the move.
 
+- The names, notes and descriptions of the downloadable folders and files.
+  - Typed in `site-logic/common/downloads.ts`, in a list that the archive build also reads.
+  - Read by visitors.
+- The "Know this area? Write to us" links.
+  - Typed in `user-interface/learn/WriteToUs.tsx`, shared by several pages, and not yet on the lint list.
+  - Read by visitors.
 - The description of the SP5 drawing.
   - Typed in `site-logic/infographics/diagrams.mjs`, which a script also reads, so it cannot read the wording folder yet.
   - Holds the same definition of the SP5 Framework as `common.md`, entry `sp5-framework`. It moves with the drawings' pages.

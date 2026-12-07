@@ -5,7 +5,7 @@
 //   BASE_URL=... LIVE=1 node ../../qa/test-diagrams.mjs             a build made as isvara.io: the six addresses answer 404 and no page links them
 import { readFileSync } from 'node:fs'
 import { DIAGRAMS, drawDiagram, ids } from '../build/website/site-logic/infographics/diagrams.mjs'
-import { diagramsOfPage, indexedDiagrams, isDraftDiagram, shownDiagrams } from '../build/website/site-logic/infographics/diagramRules.mjs'
+import { diagramsOfPage, indexedDiagrams, isUnreviewedDiagram, shownDiagrams } from '../build/website/site-logic/infographics/diagramRules.mjs'
 import { req } from './lib/website-modules.mjs'
 
 const problems = []
@@ -16,19 +16,19 @@ const PORTED = ['cadence']
 const PORTED_SVG = ['sp5', 'alert-flow', 'proactive', 'consumer-provider', 'pillars']   // drawings ported as SVG at the original's positions (R-DIAGRAM-005)
 const HTML = ['cadence']   // drawings whose original is a page in HTML, ported as HTML (R-DIAGRAM-005)
 
-// T-DIAGRAM-004a and T-DIAGRAM-004c on a fixture map: a draft is not indexed, a reviewed diagram is; isvara.io shows no draft.
+// T-DIAGRAM-004a and T-DIAGRAM-004c on a fixture map: an unreviewed diagram is not indexed, a reviewed one is; isvara.io shows no unreviewed diagram.
 {
   const map = { diagrams: [
-    { id: 'draft', boxes: [{ box: 'A', sections: [{ book: 'part-3', page: 'cpu', heading: 'Architecture' }] }] },
+    { id: 'unreviewed', boxes: [{ box: 'A', sections: [{ book: 'part-3', page: 'cpu', heading: 'Architecture' }] }] },
     { id: 'done', reviewed: '2026-12-01', boxes: [{ box: 'A', sections: [{ book: 'part-3', page: 'cpu', heading: 'Architecture' }] }] },
   ] }
-  expect(isDraftDiagram(map.diagrams[0]) && !isDraftDiagram(map.diagrams[1]), '004a: a diagram with no review date is not a draft, or one with a date is')
+  expect(isUnreviewedDiagram(map.diagrams[0]) && !isUnreviewedDiagram(map.diagrams[1]), '004a: a diagram with no review date is not unreviewed, or one with a date is')
   expect(indexedDiagrams(map).map((d) => d.id).join() === 'done', `004a: the indexed diagrams are ${indexedDiagrams(map).map((d) => d.id)}, wanted only the reviewed one`)
   const pageOf = (s) => ({ book: s.book, page: s.page })
   const onParallel = diagramsOfPage(map, 'part-3', 'cpu', pageOf, { live: false })
-  expect(onParallel.length === 2 && onParallel.find((x) => x.id === 'draft').draft === true && onParallel.find((x) => x.id === 'done').draft === false, '004c: on the parallel site a Book page lists both diagrams, the unreviewed one marked a draft and the reviewed one unmarked')
+  expect(onParallel.length === 2 && onParallel.find((x) => x.id === 'unreviewed').unreviewed === true && onParallel.find((x) => x.id === 'done').unreviewed === false, '004c: on the parallel site a Book page lists both diagrams, one flagged unreviewed for the page (noindex) and one not')
   expect(diagramsOfPage(map, 'part-3', 'cpu', pageOf, { live: true }).map((x) => x.id).join() === 'done', '004c: built as isvara.io, a Book page links only a reviewed diagram')
-  expect(shownDiagrams({ diagrams: map.diagrams.slice(0, 1) }, { live: true }).length === 0, '004c: built as isvara.io, a draft is not built')
+  expect(shownDiagrams({ diagrams: map.diagrams.slice(0, 1) }, { live: true }).length === 0, '004c: built as isvara.io, an unreviewed diagram is not built')
   expect(diagramsOfPage(map, 'part-3', 'memory', pageOf, { live: false }).length === 0, '004c: a page no diagram lists shows no link')
 }
 
@@ -79,7 +79,7 @@ if (base) {
         const list = html.split('data-diagram-text')[1] ?? ''
         for (const n of d.nodes) expect(text(list).includes(n.text.slice(0, 60)), `001b: the list under /infographics/${id} lacks the text of the box "${n.name}"`)
         expect(/Source: Private Cloud Management, 5th edition/.test(t) && /Not an official Broadcom or VMware publication/.test(t), `003b: /infographics/${id} lacks its source note or its not-official note`)
-        expect(/Draft: the author has not reviewed this diagram yet/.test(t) && /<meta name="robots" content="noindex/.test(html), `004a: /infographics/${id} is not marked Draft and noindex`)
+        expect(!/Draft|has not reviewed|not reviewed/.test(t) && !/data-draft/.test(html) && /<meta name="robots" content="noindex/.test(html), `004a: /infographics/${id} shows a draft remark, or is not noindex`)
         const [sitemap, llms] = [await (await fetch(new URL('/sitemap.xml', base))).text(), await (await fetch(new URL('/llms.txt', base))).text()]
         expect(!sitemap.includes(`/infographics/${id}`) && !llms.includes(`/infographics/${id}`), `004a: /infographics/${id} is in the sitemap or llms.txt`)
         // 002b: every link resolves to a page and an anchor of the built site.
@@ -89,7 +89,7 @@ if (base) {
         }
       }
       const search = await (await fetch(new URL('/api/search?q=infographic', base))).text()
-      expect(!/infographics\/(sp5|proactive|cadence|alert-flow|pillars|consumer-provider)/.test(search), '004a: a search result lists a draft diagram')
+      expect(!/infographics\/(sp5|proactive|cadence|alert-flow|pillars|consumer-provider)/.test(search), '004a: a search result lists an unreviewed diagram')
       expect(pages.sp5.html.match(/href="\/read\/part-1\/[^"]+"[^>]*data-box/g)?.length === DIAGRAMS[0].nodes.length, '003b: not every box of the SP5 drawing opens a chapter of Part 1')
 
       // T-DIAGRAM-003a: the figures Agent E2 corrects, and the pillar names.
@@ -313,11 +313,12 @@ if (base) {
         }
       }
 
-      // T-DIAGRAM-004c on the parallel site: a Book page that lists a diagram links it, marked Draft; /learn links the SP5 drawing.
+      // T-DIAGRAM-004c on the parallel site: a Book page that lists a diagram links no diagram; /learn links the SP5 drawing with no mark.
       const book = await get('/read/part-2/proactive-operations')
       expect(!book.html.includes('data-diagrams') && !book.html.includes('href="/infographics/cadence"'), '004c: a Book page links no diagram (E1, 2026-12-07)')
       const learn = await get('/learn')
-      expect(/data-diagram-door[^>]*>[^]*?See it drawn[^]*?Draft/.test(learn.html), '004c: /learn does not offer the SP5 drawing as a draft')
+      const door = learn.html.match(/data-diagram-door[^>]*>([^]*?)<\/p>/)?.[1] ?? ''
+      expect(/See it drawn/.test(door) && !/draft/i.test(door), '004c: /learn does not offer the SP5 drawing, or marks it')
     } finally { await browser.close() }
   }
 }

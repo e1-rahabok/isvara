@@ -22,7 +22,7 @@ export async function generateMetadata({ params }: { params: Promise<{ topic: st
     title,
     description: description.slice(0, 300),
     alternates: { canonical: url },
-    ...(c.draft ? { robots: { index: false, follow: true } } : {}),
+    ...(c.unreviewed ? { robots: { index: false, follow: true } } : {}),
     openGraph: { images: OG_IMAGE, type: 'article', title: `${title} · Isvara`, description, url },
     twitter: { card: 'summary_large_image', title: `${title} · Isvara`, description },
   };
