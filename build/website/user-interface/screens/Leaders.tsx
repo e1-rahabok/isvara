@@ -1,4 +1,5 @@
 import Link from '@/user-interface/frame/PageLink';
+import { readWording as wording } from '@/site-logic/wording/server';
 import { Trail, h1, h2, kicker, label } from '../learn/parts';
 import { LeaderActions } from './LeaderActions';
 import { LeaderRows, type LeaderRow } from './LeaderRows';
@@ -6,13 +7,14 @@ import { LeaderRows, type LeaderRow } from './LeaderRows';
 // /leaders (R-SITE-014): the author's answer, then the author's SP5 corrections, one row each. Every word of a correction is the
 // author's; a struck line, which Claude drafted, shows only on a row the author has accepted.
 export function Leaders({ rows, weekHref }: { rows: LeaderRow[]; weekHref: string }) {
+  const sp5 = wording('common', 'sp5-framework');
   return (
     <main style={{ maxWidth: '1100px', margin: '0 auto', padding: 'clamp(36px,5vw,64px) clamp(16px,4vw,56px) clamp(64px,8vw,104px)' }}>
       <Trail items={[{ name: 'Home', href: '/' }, { name: 'CIO brief' }]} />
       <div style={{ ...kicker, marginTop: '28px' }}>CIO brief</div>
       <h1 style={h1}>From reactive to proactive, from alert-driven to insight-driven.</h1>
       <p style={{ margin: '14px 0 0', maxWidth: '64ch', fontSize: '17px', lineHeight: '1.55', color: 'var(--ink3)' }}>
-        The author’s corrections to the SP5 Framework, the IT business strategy supported by five components: Policy, Pillars, Process, People, Platform. Each is a line to take to the team.
+        {wording('common', 'leaders-intro', { sp5 })}
       </p>
 
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: 'clamp(28px,4vw,64px)', marginTop: 'clamp(32px,4vw,52px)', alignItems: 'flex-start' }}>

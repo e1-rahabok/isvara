@@ -2,10 +2,9 @@ import Link from '@/user-interface/frame/PageLink';
 import { BookRef } from './BookRef';
 import { MONO } from '../frame/ui';
 import { Trail, h1, h2, kicker, label, wrap, type SectionView } from './parts';
-import { loadWording } from '@/site-logic/wording/load';
+import { readWording as wording } from '@/site-logic/wording/server';
 
 // The words of the page are in wording/learn.md (R-WORDING-001); this page is server code, so it reads the file here.
-const wording = (file: string, entry: string) => loadWording([file])[file][entry];
 
 // /learn (R-CONTENT-009): the Book in its order, the SP5 framework in its order, and three starts. The page holds no count of pages
 // and no level label (R-SITE-001, T-CONTENT-009c).
@@ -34,13 +33,14 @@ function Inline({ sections }: { sections: SectionView[] }) {
 }
 
 export function Learn({ m }: { m: LearnModel }) {
+  const sp5 = wording('common', 'sp5-framework');
   return (
     <main style={wrap}>
       <Trail items={[{ name: wording('learn', 'breadcrumb') }]} />
       <div style={{ ...kicker, marginTop: '28px' }}>{wording('learn', 'eyebrow')}</div>
       <h1 style={h1}>{wording('learn', 'title')}</h1>
       <p style={{ margin: '14px 0 0', maxWidth: '64ch', fontSize: '17px', lineHeight: '1.55', color: 'var(--ink3)' }}>
-        {wording('learn', 'intro')}
+        {wording('learn', 'intro', { sp5 })}
       </p>
 
       <section id="framework" aria-labelledby="framework-h" style={{ marginTop: 'clamp(40px,5vw,64px)', scrollMarginTop: '96px' }}>

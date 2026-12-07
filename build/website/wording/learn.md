@@ -23,8 +23,8 @@ Read
 The Book, by order or by starting point
 
 ## intro
-<!-- Shown: the paragraph under the title -->
-The Book is read in its order, with the SP5 Framework, the IT business strategy supported by five components: Policy, Pillars, Process, People, Platform first. The technical part is entered from an object, a technology or an operation, and each start branches into the other two. Every route opens the same pages of the Book.
+<!-- Shown: the paragraph under the title; keep {sp5}, which the site fills with the name and the definition of the framework (common.md, sp5-framework) -->
+The Book is read in its order, with {sp5} first. The technical part is entered from an object, a technology or an operation, and each start branches into the other two. Every route opens the same pages of the Book.
 
 ## framework-heading
 <!-- Shown: the heading of the first section -->
