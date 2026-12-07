@@ -39,8 +39,8 @@ export function groupsOf(sections: SectionView[]) {
 }
 
 /** The anchor of a group of a lesson on the course page, and of its technical notes. */
-export const groupId = (lesson: number, gi: number) => `lesson-${lesson}-group-${gi}`;
-export const notesId = (lesson: number) => `lesson-${lesson}-notes`;
+export const groupId = (lesson: number, gi: number) => `place-${lesson}-group-${gi}`;
+export const notesId = (lesson: number) => `place-${lesson}-notes`;
 
 /** Sections of the Book as links to their headings, each with the headings inside it. With `lesson`, the group names are not shown: the left column outlines them and links to each group's anchor. */
 export function Sections({ sections, lesson }: { sections: SectionView[]; lesson?: number }) {
