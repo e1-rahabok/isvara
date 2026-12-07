@@ -20,7 +20,7 @@ What each page does, in one short file per page, is in [pages/](pages), with its
 | `/guide` | The guide's node map. M4 redirects it. For: Reader. | live, M4 | R-CONTENT-009, R-CONTENT-015 |
 | `/guide/<book>` | A Part's overview. M4 replaces it with `/learn` and redirects it. For: Reader. | live, M4 | R-CONTENT-009, R-CONTENT-015 |
 | `/read/<book>` | A book's first page: it redirects to it. For: Reader. | live, M4 | R-CONTENT-002 |
-| `/read/<book>/<page>` | A chapter of the Book with the list of its sections, or one section with its own address, `/read/<book>/<chapter>/<section>`. For: Reader. | live, M4 | R-CONTENT-002, R-CONTENT-006, R-CONTENT-031 |
+| `/read/<book>/<page>` | A chapter of the Book, or one of its sections. For: Reader. | live, M4 | R-CONTENT-002, R-CONTENT-006, R-CONTENT-031 |
 | `/ask` | Ask: today AskIO over the books; M5 moves it to Agent E2. For: Reader. | live, M5 | R-ASK-001, R-ASK-002 |
 | `/tools` | The tools index. For: Practitioner. | live, M6 | R-TOOL-001 |
 | `/tools/capacity-planner` | Capacity planner. For: Practitioner. | live, M6 | R-TOOL-002 |
