@@ -374,7 +374,7 @@ Isvara: a field guide and assistant for running a private cloud
 
 ## site-description
 <!-- Shown: the description a search engine or a shared link shows for the site -->
-A Book on running a private cloud on VMware Cloud Foundation and vSphere, with an assistant that answers from it and tools that score your operations.
+A Book on running a private cloud on VMware Cloud Foundation and vSphere, with an assistant and tools to score your operations.
 
 ## tab-title-template
 <!-- Shown: the end of the browser tab title of a page that sets its own title; keep %s, which stands for that title -->
