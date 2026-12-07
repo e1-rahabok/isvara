@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from '@/user-interface/frame/PageLink';
 import { notFound } from 'next/navigation';
 import { OG_IMAGE } from '@/site-logic/common/seo';
+import { readWording as wording } from '@/site-logic/wording/server';
 import { quoteOfWeek } from '@/site-logic/practice/quotes';
 import { MONO } from '@/user-interface/frame/ui';
 
@@ -31,6 +32,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 // One week's quote and what it rests on (R-SITE-012): the sentence, the Book's paragraphs around it,
 // a figure of the Book, and links to the sections it rests on. Every sentence is the author's, from the Book.
 export default async function Week({ params }: Props) {
+  const sp5 = wording('common', 'sp5-framework');
   const { week } = await params;
   const w = quoteOfWeek(week);
   if (!w) notFound();
@@ -80,7 +82,7 @@ export default async function Week({ params }: Props) {
         </figure>
       )}
 
-      <p style={{ margin: '0 0 28px', fontSize: '16px' }}><Link href="/leaders" style={{ color: 'var(--accent)', fontWeight: 600 }}>All the author’s corrections to the SP5 Framework, the IT business strategy supported by five components: Policy, Pillars, Process, People, Platform, on one page for leaders →</Link></p>
+      <p style={{ margin: '0 0 28px', fontSize: '16px' }}><Link href="/leaders" style={{ color: 'var(--accent)', fontWeight: 600 }}>{wording('common', 'leaders-link', { sp5 })}</Link></p>
 
       <nav aria-labelledby="read-on">
         <h2 id="read-on" style={{ fontSize: '19px', margin: '0 0 12px', color: 'var(--ink)' }}>Read on in the Book</h2>

@@ -10,6 +10,7 @@ import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync, w
 import path from 'node:path'
 import { tmpdir } from 'node:os'
 import { pathToFileURL } from 'node:url'
+import { wordingEntry } from './lib/wording.mjs'
 import { createRequire } from 'node:module'
 import { alnum, decode, authorStrings, svgText, visibleText, checkHtml, knowledgeParts, knowledgeText, checkIncidents, checkSvg, parseLists, withoutScripts } from '../build/website/site-logic/writing/pageWriting.mjs'
 import { field, readExport } from '../build/website/scripts/lib/export-reader.mjs'
@@ -94,7 +95,7 @@ expect(checkSvg('<svg><text>The Site</text></svg>', lists).length === 0, 'the pa
 expect(checkSvg('<svg><text>PCM</text></svg>', lists, 'public/a.svg', { context: 'Private Cloud Manager (PCM) is a web app.' }).length === 0, 'a drawing abbreviation defined by its page passes')
 expect(checkSvg('<svg><text>PCM</text></svg>', lists, 'public/a.svg').some((p) => /PCM/.test(p.rule)), 'a drawing abbreviation defined nowhere fails')
 // T-WS-039j: abbreviations.
-const sp5 = 'the SP5 Framework, the IT business strategy supported by five components: Policy, Pillars, Process, People, Platform'
+const sp5 = wordingEntry('common', 'sp5-framework')
 expect(checkHtml(page('<p>The workshop uses SP5.</p>'), lists).some((p) => /SP5/.test(p.rule)), 'SP5 with no definition must fail')
 expect(checkHtml(page(`<p>It is built on ${sp5}.</p><p>Read the SP5 Framework in order.</p>`), lists).length === 0, 'the first-use wording then the later short form must pass')
 expect(checkHtml(page(`<p>Read SP5 Framework first.</p><p>It is built on ${sp5}.</p>`), lists).some((p) => /first use of SP5/.test(p.rule)), 'the short form before the first use must fail')

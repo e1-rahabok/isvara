@@ -45,3 +45,15 @@ Official Broadcom docs
 ## docs-host
 <!-- Shown: the small note at the right of that heading -->
 techdocs.broadcom.com
+
+## sp5-framework
+<!-- Shown: the name of the framework with its definition, wherever a page first names it: the Book's start page, the framework page, the CIO brief and the week page; it follows "the" in the sentence around it, so it starts with a small letter -->
+the SP5 Framework, the IT business strategy supported by five components: Policy, Pillars, Process, People, Platform
+
+## leaders-intro
+<!-- Shown: the paragraph under the title of the CIO brief page (/leaders); keep {sp5}, which the site fills with the name and the definition of the framework. This entry moves to the file of that page when the page moves -->
+The author’s corrections to {sp5}. Each is a line to take to the team.
+
+## leaders-link
+<!-- Shown: the link under a week's quote, to the CIO brief page; keep {sp5}, which the site fills with the name and the definition of the framework. This entry moves to the file of the week page when the page moves -->
+All the author’s corrections to {sp5}, on one page for leaders →
