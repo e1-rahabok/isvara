@@ -67,21 +67,30 @@ Each slice runs in three sessions, one for each role of [chapter 13](13-working-
 **The implementer:**
 
 6. Starts from its hand-off, builds on a branch, runs every check with the changed branches in place, and runs each repository's own tests.
-7. Lists each test scenario with its result and proof in the pull request, and asks for quality assurance (QA).
+7. Checks its own build before asking for quality assurance (QA), and lists the proof in the pull request:
+   - lint, type check, build and page tests, run locally before the first push;
+   - a search of every repository for each old wording the change replaces;
+   - a `Roadmap:` line that names an existing work line;
+   - each touched page, checked at the standard widths and themes;
+   - the checks green, and the default branch merged in.
 
-**QA** runs every scenario itself and reports. After QA passes, the implementer merges.
+   A pull request with an item missing goes back unread.
+8. Lists each test scenario with its result and proof in the pull request, and asks for QA.
+
+**QA** starts when the checks are green, runs every scenario itself and reports. It sends one numbered list of fixes, so the implementer fixes once and asks again. After QA passes, the implementer merges.
 
 **The architect, after the merge:**
 
-8. Marks the finished requirements in the roadmap with their pull request, links QA's report, and writes corrections back into the brief, the requirements and the design.
-9. Adds the lessons of the slice to the project's own log, and to the rules file when a lesson is a rule.
-10. When work remains, writes a prompt you can paste into the next session: the files to read, the scope already settled, the tasks, and how to report.
+9. Marks the finished requirements in the roadmap with their pull request, links QA's report, and writes corrections back into the brief, the requirements and the design.
+10. Adds the lessons of the slice to the project's own log, and to the rules file when a lesson is a rule.
+11. When work remains, writes a prompt you can paste into the next session: the files to read, the scope already settled, the tasks, and how to report.
 
 Before the architect asks you to review a milestone, it checks that every other item of the milestone is done. An open item can still change what you review.
 
 ## Order of work
 
 - **One milestone at a time.** Work only on the earliest milestone that is not done. A request that belongs to a later one is listed in one line as parked, and nothing in it is started.
+- **Rulings on one page go in one pull request.** Pull requests that edit the same files merge in turn: the first names the order, and the next rebases when the previous one merges.
 - **A suggestion gets a reply first.** Unless you say "do it" or "decide", the agent answers a suggestion with strengths, weaknesses, gaps and a recommendation, and changes a file only after you agree.
 - **A milestone is done when you have reviewed it,** from its review page. The agent writes `: done` on its heading only then.
 - **Every approved ask gets a milestone heading** in the roadmap before any work starts.
@@ -120,12 +129,14 @@ A milestone has four states, written at the end of its heading: not started, in 
 
 ## Ledger of merged pull requests
 
-The roadmap is also the ledger: each pull request that merges is named in it, by repository and number, on the line of the work it did. Four rules keep it complete.
+The roadmap is also the ledger: each pull request that merges is named in it, by repository and number, on the line of the work it did. Six rules keep it complete.
 
 - **A pull request names its line.** Its description holds one line, `Roadmap: M3, <the start of a work line>`, where M3 is the third milestone, or `Roadmap: none, <a reason>`. A check fails the pull request when the line is missing or names a line that does not exist, so a build cannot start before its line is written.
 - **A daily check reads the merges.** Every pull request merged more than 24 hours ago is named in the roadmap or carries `Roadmap: none` with its reason.
+- **A pull request starts with its attribution lines.** They name who asked for the work and which session did it, and sit above the `Roadmap:` line, so every merged change can be traced to its request.
+- **A ruling that moves work edits the roadmap.** When your answer moves, defers, adds or drops work, the same pull request edits the roadmap, with your words quoted. A check reads every requirement whose milestone line says "after the first release" and fails when the roadmap section for later work does not name it.
 - **A tick needs proof.** A line is ticked only with a link to QA's report, or with the words that it changes the specification alone.
-- **Why:** the rule "the architect updates the roadmap after each merge" has no trigger when each step runs in its own session, so it fails. Write such a rule as a check.
+- **Why:** a requirement that waits in its own file and sits in no plan is forgotten. The rule "the architect updates the roadmap after each merge" has no trigger when each step runs in its own session, so it fails. Write such a rule as a check.
 
 ## Tests still to write
 
@@ -176,6 +187,7 @@ Further habits:
 - A conversation that settles several questions produces several pull requests that touch the same files. Build each one on top of the one before it, so merging the last merges the stack.
 - What a requirement cites goes in before the requirement. Record your answers in a pull request of its own and merge it first, so the requirements that cite them pass the check.
 - A check that runs in one repository only sets the order too. If the check that every repository holds the same rules file runs in the parent, update the children first and the parent last.
+- Every branch ends with a pull request. The agent opens the pull request of each branch it pushes, a test branch included. When the work ends without a merge, it closes the pull request with a comment, and the cleanup then deletes the branch. The cleanup run fails and names a branch that is ahead of main, has no pull request and is a day old. The agent never deletes a branch itself and never asks you to.
 - Branches pile up. A branch whose commits main already holds only adds noise, and a branch ahead of main holds commits found nowhere else. Run a branch cleanup that deletes the first kind, keeps the second with the reason, and names each deleted branch with its last commit.
 
 ## Exercise

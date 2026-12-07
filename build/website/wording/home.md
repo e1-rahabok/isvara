@@ -1,0 +1,216 @@
+# Home
+
+Address: `/`. This file holds the words of the home page, on a desktop and on a phone. Change the text under a heading. Keep each heading, and keep any word in braces, such as {date}.
+
+## hero-title
+<!-- Shown: the big title at the top of the page -->
+Private Cloud Management
+
+## hero-intro
+<!-- Shown: the grey sentence under the title -->
+Best practices for running a VMware-based private cloud for enterprises.
+
+## hero-problem
+<!-- Shown: the dark sentence under the grey one, on the Book's approach -->
+This site offers tools, applications and an AI agent to help VMware professionals and IT leaders transform complaint-based, alert-driven IT operations. It gives practical steps to evolve to proactive operations, a necessary step toward automated, self-driving operations based on the four types of service level agreement (SLA).
+
+## search-button
+<!-- Shown: the wide search button on the left of the first screen -->
+Search the content of Private Cloud Management, 5th edition.
+
+## ask-placeholder
+<!-- Shown: the grey hint inside the Ask box, before you type -->
+Ask Agent E2 about content of Private Cloud Management, 5th edition
+
+## ask-label
+<!-- Shown: the name of the Ask box for a screen reader; not seen on the page -->
+Ask Agent E2 a question. Ask about VCF, vSphere, vSAN or capacity
+
+## ask-button
+<!-- Shown: the button at the right end of the Ask box -->
+Ask
+
+## continue-thread
+<!-- Shown: the link under the Ask box, for a returning visitor with an earlier thread -->
+Continue your last thread
+
+## picture-link-label
+<!-- Shown: the name of the drawing on the right of the first screen, for a screen reader; not seen on the page -->
+The whole concept: how the Book, the AI Brain, the Site, the Data, the Demo and the Workshop fit together
+
+## picture-book
+<!-- Shown: the first box of the drawing on the right of the first screen -->
+The Book
+
+## picture-workshop
+<!-- Shown: the last box of that drawing, at the bottom -->
+The Workshop
+
+## picture-brain
+<!-- Shown: the middle box of that drawing, with the coloured edge -->
+The AI Brain
+
+## picture-site
+<!-- Shown: the top box on the right of that drawing -->
+The Site
+
+## picture-data
+<!-- Shown: the middle box on the right of that drawing -->
+The Data
+
+## picture-demo
+<!-- Shown: the bottom box on the right of that drawing -->
+The Demo
+
+## apps-label
+<!-- Shown: the name of the area of the two application cards for a screen reader; not seen on the page -->
+The applications
+
+## main-section-label
+<!-- Shown: the name of the area below the first screen for a screen reader; not seen on the page -->
+The Book, the applications and the rest
+
+## cio-link
+<!-- Shown: the link under the quote of the week -->
+CIO brief: the eleven corrections on one page
+
+## quiz-label
+<!-- Shown: the small label of the quiz box -->
+Quiz of the week
+
+## quiz-title
+<!-- Shown: the heading of the quiz box -->
+Questions on this week's quote
+
+## quiz-text
+<!-- Shown: the text of the quiz box -->
+The same five for every visitor this week. You get your score, the reasons, and a card to share.
+
+## quiz-button
+<!-- Shown: the button of the quiz box -->
+Take the quiz
+
+## book-title
+<!-- Shown: the heading of the Book box -->
+The Book
+
+## book-text
+<!-- Shown: the text of the Book box -->
+The material has been optimized for on-line consumption. You can consume in 3 different ways. If you prefer the traditional reading, go to "Read as a book". The Book is built on the SP5 Framework, the IT business strategy supported by five components: Policy, Pillars, Process, People, Platform.
+
+## book-in-order
+<!-- Shown: the label above the list of Parts, in the narrow column of the Book box; one link to the Book's page -->
+Read as a book
+
+## book-framework
+<!-- Shown: the framework row of the Book box; the whole label is one link to the framework's page -->
+The SP5 Framework
+
+## book-by-operations
+<!-- Shown: the grey label at the left of the row of operations -->
+By Operations
+
+## book-by-objects
+<!-- Shown: the grey label at the left of the row of objects -->
+By Objects
+
+## book-by-technologies
+<!-- Shown: the grey label at the left of the row of technologies -->
+By Technologies
+
+## first-visit-text
+<!-- Shown: the box a first-time visitor sees beside the Book box -->
+Isvara is a Book on running a private cloud, and Agent E2 answers questions from it. Start with:
+
+## first-visit-search
+<!-- Shown: the first of the three links in that box -->
+Search
+
+## first-visit-ask
+<!-- Shown: the second of the three links in that box -->
+Ask
+
+## first-visit-read
+<!-- Shown: the third of the three links in that box -->
+Read
+
+## correction-tag
+<!-- Shown: the small word beside a change that corrects an earlier one, on the desktop and on the phone -->
+Correction
+
+
+## built-label
+<!-- Shown: the small label of the Spec-driven Development box -->
+Spec-driven Development
+
+## built-title
+<!-- Shown: the heading of that box -->
+A tutorial on building with an AI agent
+
+## built-text
+<!-- Shown: the text of that box -->
+Learn how a multi-repository system (Isvara, Agent E2, Private Cloud Manager, vCommunity adapter) were built using the specification-driven AI development.
+
+## phone-section-label
+<!-- Shown: the name of the phone's area below the Ask box for a screen reader; not seen on the page -->
+This week and the desktop
+
+## week-label
+<!-- Shown: the small label of the list of changes, on a phone -->
+This week
+
+## whats-new-link
+<!-- Shown: the link under that list, on a phone -->
+What's New
+
+## desktop-label
+<!-- Shown: the small label of the last box, on a phone -->
+On a desktop
+
+## desktop-text
+<!-- Shown: the text of that box, on a phone -->
+Tools, Practice and the health check are built for a desktop screen. Send this page to your desktop.
+
+## tools-label
+<!-- Shown: the name of the Tools row for a screen reader; not seen on the page -->
+Tools
+
+## tools-title
+<!-- Shown: the heading of the Tools row, on a desktop -->
+Tools
+
+## tools-capacity-name
+<!-- Shown: the name on the first card of the Tools row -->
+Capacity planner
+
+## tools-capacity-text
+<!-- Shown: the line on the first card of the Tools row -->
+Size Gold, Silver and Bronze classes on your hosts.
+
+## tools-capacity-link
+<!-- Shown: the link on the first card of the Tools row -->
+Open the planner
+
+## tools-tco-name
+<!-- Shown: the name on the second card of the Tools row -->
+TCO calculator
+
+## tools-tco-text
+<!-- Shown: the line on the second card of the Tools row -->
+TCO means total cost of ownership. What a VM costs in each class of service, and how it compares with the public cloud, step by step.
+
+## tools-tco-link
+<!-- Shown: the link on the second card of the Tools row, once its page is built -->
+Follow the flow
+
+## tools-tco-soon
+<!-- Shown: the note on the second card of the Tools row until its page is built -->
+Coming soon
+
+## tools-more
+<!-- Shown: the title of the third, half-width card of the Tools row, a link to the page of all tools -->
+More tools
+
+## tools-more-text
+<!-- Shown: the line on that card -->
+There are more tools. See all of them on one page.

@@ -36,7 +36,7 @@ Arrows: `-->` solid, `..>` dashed.
 | Kind | Meaning | Handling |
 |---|---|---|
 | Constraint | A limit set from outside the design | Design around it |
-| Assumption | Believed true, not yet verified | Verify it; limit the damage if false |
+| Assumption | Believed true but not yet verified | Verify it; limit the damage if false |
 | Risk | An uncertain event that would hurt a goal | A response and an owner |
 | Dependency | Something the work needs from outside | A date or a trigger |
 

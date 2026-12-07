@@ -11,7 +11,7 @@ import { useSig } from './store';
 import { useModalFocus } from './useModalFocus';
 import { MONO } from './ui';
 
-const KIND: Record<string, string> = { section: 'Text', glossary: 'Term', figure: 'Figure', misreading: 'Myth', metric: 'Metric', note: 'Note' };
+const KIND: Record<string, string> = { section: 'Text', glossary: 'Term', figure: 'Figure', misreading: 'Myth', metric: 'Metric', note: 'Note', tool: 'Tool', tutorial: 'Tutorial', app: 'App' };
 type Item = { kind: string; label: string; run: () => void };
 /** One palette row: a quick match (`Item`), a full-text passage from /api/search, or "ask". */
 type Row = Item & { key: string; hit?: SearchResult };
@@ -81,11 +81,11 @@ export function Palette() {
   // the full text of the guide (useFullText, below these quick matches).
   const items = useMemo<Item[]>(() => {
     const close = (fn: () => void) => () => { set({ palette: false }); fn(); };
-    const pages: [keyof typeof PATH, string][] = [['home', 'Home'], ['healthCheck', 'Health check'], ['map', 'Guide map'], ['ask', 'Ask'], ['guide', 'The Guide'], ['tools', 'Tools'], ['2am', '2am Game'], ['mcp', 'MCP server'], ['team', 'Team'], ['download', 'Download']];
+    const pages: [keyof typeof PATH, string][] = [['home', 'Home'], ['healthCheck', 'Health check'], ['map', 'Guide map'], ['ask', 'Ask'], ['guide', 'The Guide'], ['tools', 'Tools'], ['2am', '2am Game'], ['mcp', 'MCP server'], ['team', 'Team'], ['download', 'Downloads']];
     const all: Item[] = [
       ...pages.map(([p, label]) => ({ kind: 'Page', label, run: close(() => go(p, p === 'ask')) })),
       ...PARTS.map((p) => ({ kind: 'Guide', label: p.id === 'exec-summary' ? p.title : `${p.title} · ${p.altitude}`, run: close(() => follow(`book:${p.id}`)) })),
-      ...TOOL_GROUPS.flatMap((g) => g.tools).map((t) => ({ kind: 'Tool ' + t[0], label: t[2], run: close(() => follow(toolTarget(t[5]))) })),
+      ...TOOL_GROUPS.flatMap((g) => g.tools).map((t) => ({ kind: 'Tool ' + t[0], label: t[1], run: close(() => follow(toolTarget(t[2]))) })),
       ...QUESTIONS.map((q) => ({ kind: 'Ask', label: q, run: close(() => ask(q)) })),
     ];
     const needle = q.trim().toLowerCase();
@@ -199,5 +199,3 @@ export function Palette() {
   );
 }
 
-// "Powered by", in this design: the site's own stack list (STACK, from the live StackModal) drawn
-// as the palette's sibling overlay. Escape, a backdrop click or any navigation closes it.

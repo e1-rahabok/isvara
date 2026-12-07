@@ -1,6 +1,6 @@
 # Requirements: practice on isvara.io
 
-What the quiz, the quiz of the week, the mastery map, the daily question and the 2am game must do, and how each part is tested. There is one quiz and one set of questions: Agent E2's short Level 4 questions. Written from the Practice section of the [isvara.io plan](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/design/isvara-plan.md) and the [before and after](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/design/isvara-before-and-after.md). Every requirement here belongs to milestone M6 in the workspace's [ROADMAP.md](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/ROADMAP.md). IDs are explained in the [glossary](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/glossary.md); tests named "page test" are Playwright tests in `tests/`, to write.
+What the quiz rounds, the quiz of the week, the mastery map and the 2am game must do, and how each part is tested. There is one quiz and one set of questions: Agent E2's short Level 4 questions. Written from the Practice section of the [isvara.io plan](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/design/isvara-plan.md) and the [before and after](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/design/isvara-before-and-after.md). Every requirement here belongs to milestone M6 in the workspace's [ROADMAP.md](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/ROADMAP.md). IDs are explained in the [glossary](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/glossary.md); tests named "page test" are Playwright tests in `tests/`, to write.
 
 ### R-PRACTICE-001 Practice has one page
 
@@ -10,10 +10,10 @@ Source: SCOPE-9 (a quiz with a mastery map, and the 2am game); the author, 2026-
 
 - Given the header's Practice entry
 - When it opens `/practice`
-- Then the page offers the quiz, the quiz of the week, the mastery map, the daily question and the 2am game
+- Then the page offers the mastery map, the quiz of the week and the 2am game, and no daily question and no separate Quiz card: a round on a topic starts from the link on the topic's row of the mastery map, and a round on a topic and a lens from a cell of the map; no other page offers a round, and the bare address `/practice/quiz` is the round page, which nothing links to (the author, 2026-12-06: "The map can include the quiz content right?")
 
 Test scenarios:
-- T-PRACTICE-001a (anywhere, page test): from the home page, Practice opens `/practice` with five links that resolve.
+- T-PRACTICE-001a (anywhere, page test): from the home page, Practice opens `/practice` with three links that resolve.
 
 ### R-PRACTICE-002 A quiz round is short and drawn from a pool
 
@@ -48,13 +48,13 @@ Test scenarios:
 - T-PRACTICE-002a (anywhere, automated by a unit test of the round drawer, to write): with a pool of 20, two rounds hold 20 different questions; with a pool of 12, the second round holds the 2 questions the first left out and 8 repeats; with a pool of 7, a round holds all 7; with a pool of 3, a round has 3 questions; a crossing of one topic and one lens that holds 2 questions offers no round of its own and links to its topic's round; fixture questions with `main_knowledge` ids under `vsphere/technology/cpu/...` and `vsphere/technology/memory/...` land in the topics `vsphere/technology/cpu` and `vsphere/technology/memory`, and a question with no `main_knowledge` is left out of the quiz.
 - T-PRACTICE-002c (anywhere, automated by the quiz data check, to write): count the pool's questions per topic, the first three segments of each `main_knowledge` id, and the questions of each topic in each lens; a topic with fewer than 3 questions offers no round, and the check prints the count of every topic and of every topic-and-lens cell, and the topics the name table lacks, for the author; the build does not fail on a small topic.
 
-### R-PRACTICE-009 Quiz and daily questions come from Agent E2's question set
+### R-PRACTICE-009 Quiz questions come from Agent E2's question set
 
 Why: Agent E2 holds 167 reviewed Level 4 questions, so a second set written for the site costs tokens, drifts from the first and adds a review the author has already done (the author, 2026-12-02: "Why did you waste time and token to generate 20 questions when Agent E2 has 300?... Why did you ignore your own document?").
 
 Source: SCOPE-10; the author, 2026-12-02 ("pick Level 400 but short, as human can't read long questions"; the quiz uses Agent E2's Level 4 questions, short ones; no question is written fresh unless the author says so); R-E2-036 in agent-e2's [knowledge-export.md](https://github.com/e1-rahabok/agent-e2/blob/main/project/requirements/knowledge-export.md); the author, 2026-12-02 ("Just have 1 set of fun quiz, not 2."). The benchmark is an AI benchmark with no prize, so publishing its questions needs no protection (the author, 2026-12-02: "Even if VMware Admin knows the answer, he is only cheating himself. There is no prize here."). Claude's calls: the pool is every export question marked short (scenario and question at most 100 words, each option at most 25) that lists a knowledge file and has no attachment (the page shows text only), which is about 36 of the 167 today, counted as R-E2-036 counts; a play draws 10 of them (R-PRACTICE-002).
 
-- Given the quiz pool and the daily question's source
+- Given the quiz pool
 - When the site is built
 - Then every question in them names the identifier of one short Level 4 question of Agent E2's export, and its scenario, question, options, correct options and explanation equal that question's text word for word
 - And a question with a screenshot, chart or table, which the export counts as an attachment, is never in the pool in release 1.0: showing it and the export step that carries its images are after release 1.0 (the author, 2026-12-03: "If yes defer screenshot question to after release 1. Focus on delivering the new isvara site for my manual side by side comparison. I need to see the whole thing first. Details can follow later")
@@ -137,12 +137,12 @@ Source: SCOPE-8 ("same look and feel"); answer to Q-WS-44; PRINCIPLE-8 (the quiz
 - When `/practice/quiz` opens and a question is answered
 - Then the page uses the site's design in both themes
 - And on a screen 375 pixels wide `/practice/quiz` and `/practice/week` (the quiz of the week, R-PRACTICE-008, a round of the quiz) show the invitation of R-SITE-008
-- And a question shows as Agent E2 wrote it, on `/practice/quiz`, `/practice/week` and `/practice/daily`: a fenced block (three backticks), such as an esxtop table, shows as a code block in a monospace font with its spaces kept and no fence marks, scrolling inside its own box when it is wide; a word between single backticks shows in monospace with no backtick marks; a line that starts with a dash shows as a list item
+- And a question shows as Agent E2 wrote it, on `/practice/quiz` and `/practice/week`: a fenced block (three backticks), such as an esxtop table, shows as a code block in a monospace font with its spaces kept and no fence marks, scrolling inside its own box when it is wide; a word between single backticks shows in monospace with no backtick marks; a line that starts with a dash shows as a list item
 - And the question's options and the reasons after the answer follow the same rule
 
 Test scenarios:
 - T-PRACTICE-013a (anywhere, automated by a page test with screenshots, to write): open `/practice/quiz` at desktop width in both themes and answer one question; at 375 pixels the invitation shows, on `/practice/week` too; the screenshots are kept for review.
-- T-PRACTICE-013b (anywhere, automated by a page test with the question pinned, and by a unit check of the pool): the pool holds questions with a fenced block (12 of the export's 167 today, 3 of the 36 questions of the pool); on `/practice/quiz` and `/practice/week` such a question shows its block as monospace with `white-space: pre`, holds its lines as written, shows no three-backtick mark anywhere on the page and keeps the page inside a 375-pixel screen; a unit check, `npm run test:quiz-data`, lists every pool question whose fenced block never closes or whose option, explanation or scenario line holds a fence mark the screen cannot draw, and the list is empty. The daily question's test is T-PRACTICE-006e, which this one extends to the two other pages.
+- T-PRACTICE-013b (anywhere, automated by a page test with the question pinned, and by a unit check of the pool): the pool holds questions with a fenced block (12 of the export's 167 today, 3 of the 36 questions of the pool); on `/practice/quiz` and `/practice/week` such a question shows its block as monospace with `white-space: pre`, holds its lines as written, shows no three-backtick mark anywhere on the page and keeps the page inside a 375-pixel screen; a unit check, `npm run test:quiz-data`, lists every pool question whose fenced block never closes or whose option, explanation or scenario line holds a fence mark the screen cannot draw, and the list is empty.
 
 ### R-PRACTICE-014 Progress stays in the reader's browser
 
@@ -191,20 +191,20 @@ Test scenarios:
 - T-PRACTICE-005a (anywhere, automated by a unit test of the percentile store, to write): with 30 stored scores, a score's percentile is right; with 19 it says too few.
 - T-PRACTICE-005b (anywhere, page test with a stub store): a finished round shows the percentile and the share card, and no page offers a board of scores or a room code.
 
-### R-PRACTICE-006 One daily question for everyone
+### R-PRACTICE-006 There is no daily question
 
-Why: one question for everyone gives readers who come more often than weekly a reason to come back (GOAL-6); it stays off the home page, which is designed for a weekly visit ([design-directions.md](../design/design-directions.md), section The rhythm of a visit).
+Why: the daily question and the quiz of the week test the same topic, so one of them is a duplicate; the quiz of the week stays because it comes with the quote of the week and a score to share (the author, 2026-12-06: "Why do we have Quiz of the week, today question and quiz? They are redundant as the topic is the same. Just have quiz of the week.").
 
-Source: SCOPE-9 (one question a day, with how many visitors got it right).
+Source: the author, 2026-12-06 (above), recorded in the workspace's spec/author-input/interview-round-9.md. Claude's call: the quiz rounds (R-PRACTICE-002) stay, because a reader picks its topic and the mastery map (R-PRACTICE-004) is filled from its rounds, which the quiz of the week does not give. It replaces the former requirement of a daily question (SCOPE-9).
 
-- Given the quiz pool (R-PRACTICE-009)
-- When a visitor opens `/practice` on a UTC day
-- Then the same question shows to every visitor that day
-- And after answering, the visitor sees the share of visitors who got it right that day
+- Given the site
+- When any page, menu or link is read
+- Then none offers a daily question or "Today's question", and no store keeps daily counts
+- And `/practice/daily` answers with a permanent redirect to `/practice/week`
 
 Test scenarios:
-- T-PRACTICE-006a (anywhere, automated by a unit test, to write): the question picked for 2026-12-01 is the same in two runs and differs on 2026-12-02.
-- T-PRACTICE-006b (anywhere, page test with a stub store): answer it; the share right shows.
+- T-PRACTICE-006a (anywhere, automated by `qa/test-practice-page.mjs`): `/practice` has no link to `/practice/daily`, and `/practice/daily` answers 308 to `/practice/week`.
+- T-PRACTICE-006b (anywhere, automated by `qa/test-menu.mjs` and `qa/test-home.mjs`): the phone menu holds Learn, Ask and What's New before the desktop pages, and the phone home page holds no daily question box.
 
 ### R-PRACTICE-008 A quiz of the week on the quote of the week
 

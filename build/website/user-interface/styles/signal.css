@@ -4,7 +4,7 @@
 
 .sig{
   --bg:#0e1014;--bg-rgb:14,16,20;--panel:#13161b;--panel2:#15181e;--panel-deep:#101317;--raised:#232831;--card-a:#1a1f26;--card-b:#111418;
-  --ink:#eceee8;--ink2:#e1e4dd;--ink3:#c8ccd1;--mute:#9ba0a7;--mute2:#7d828a;--dim:#6b7078;--faint:#5a5f66;--faint2:#45494f;
+  --ink:#eceee8;--ink2:#e1e4dd;--ink3:#c8ccd1;--mute:#9ba0a7;--mute2:#92979e;--dim:#8a8f97;--faint:#5a5f66;--faint2:#45494f;
   --line-rgb:236,238,232;--shadow-rgb:0,0,0;--shadow-k:1;
   --accent:oklch(0.9 0.19 120);--accent-fill:oklch(0.9 0.19 120);--accent-hover:oklch(0.94 0.17 120);
   --alert:#ff8a6a;--green:#5fd39a;--yellow:#e5c454;--orange:#ee8a45;--red:#f0605a;
@@ -160,6 +160,10 @@ body:has(.sig){background:#0e1014}
   .sig .sig-foot>:first-child{justify-self:start}
   .sig .sig-foot-copy{justify-self:end;white-space:nowrap}
 }
+/* The footer links are told apart by a thin vertical line between them (the author, 2026-12-06): the line is on the left of every link but the first, so it shows in the light and the dark theme; below 600 pixels the links stand in two columns, with the line between the columns only, so no line starts or ends a row. */
+.sig .sig-foot-links>a{padding:0 16px!important;line-height:1.3}
+.sig .sig-foot-links>a+a{border-left:1px solid rgba(var(--line-rgb),.28)!important}
+@media (max-width:599.98px){.sig .sig-foot-links{display:grid!important;grid-template-columns:repeat(2,auto);justify-content:center}.sig .sig-foot-links>a{padding:0 14px!important}.sig .sig-foot-links>a+a{border-left:0!important}.sig .sig-foot-links>a:nth-child(even){border-left:1px solid rgba(var(--line-rgb),.28)!important}}
 /* The health check's matrix and cluster detail: side by side once the matrix fits without scrolling
    (later with the fifth, Contention, column), stacked before that. */
 .sig .est-split{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;align-items:start}
@@ -177,12 +181,13 @@ body:has(.sig){background:#0e1014}
 .sig .sig-prose li{margin-top:6px}
 .sig .sig-prose :is(td,th) :is(p,ul,ol,li){font-size:inherit;line-height:inherit;color:inherit}
 .sig .sig-prose h1,.sig .sig-prose h2,.sig .sig-prose h3,.sig .sig-prose h4{font-weight:500;letter-spacing:-.02em;color:var(--ink);scroll-margin-top:96px}
-.sig .sig-prose h1{font-size:clamp(30px,3.6vw,42px);letter-spacing:-.035em;margin-top:48px}
-.sig .sig-prose h2{font-size:clamp(24px,2.6vw,30px);margin-top:44px}
+.sig .sig-prose h1{font-size:33px;letter-spacing:-.035em;margin-top:48px}
+.sig .sig-prose h2{font-size:26px;margin-top:44px}
 .sig .sig-prose h3{font-size:22px;margin-top:36px}
 .sig .sig-prose h4{font-size:19px;margin-top:28px}
 /* The page's own heading opens the article at the design's headline size. */
-.sig .sig-prose > :is(h1,h2,h3):first-child{margin-top:20px;font-size:clamp(38px,5vw,60px);letter-spacing:-.04em;line-height:1.02}
+.sig .sig-prose > :is(h1,h2,h3):first-child{margin-top:20px;font-size:33px;letter-spacing:-.03em;line-height:1.1}
+/* Sizes of the page's headings (E1, 2026-12-07): the title is 33 px, 1.5 times the 22 px third-level headings most pages use under it, 1.27 times the 26 px second-level ones and 1.7 times the 19 px fourth-level ones. */
 .sig .sig-prose blockquote{margin:36px 0;padding:24px 26px;border:1px solid rgba(var(--line-rgb),.1);border-left:3px solid var(--accent-fill);border-radius:12px;background:var(--panel2);font-style:normal;font-size:20px;line-height:1.5;color:var(--ink)}
 .sig .sig-prose img{border-radius:10px}
 
@@ -237,6 +242,9 @@ body:has(.sig){background:#0e1014}
    nav sticks beside the article on wide screens; once the columns wrap it sits on its own line above
    the article, where sticking would float it over the text, so there it scrolls away instead. */
 @media (max-width:979.98px){.sig .sig-reader-nav{position:static!important}}
+/* The left list is wide enough for a section title such as "2.1 · A Day in the Life of a Cloud Admin" on one line (E1, 2026-12-07; 420 px holds the longest title, a technical note, on one line); the right column sits against the right edge. */
+@media (min-width:980px){.sig .sig-reader-wide{flex:0 1 300px!important}}
+@media (min-width:1024px){.sig .sig-reader-wide{flex:0 0 clamp(420px,30vw,440px)!important}}
 /* The reader's chapter list (reader/ChapterNav): the left rail when there is room for it, folded
    behind a "Chapters" line on narrower screens, where it would otherwise come before the chapter. */
 @media (min-width:980px){.sig .sig-toc-toggle{display:none!important}}
@@ -251,14 +259,24 @@ body:has(.sig){background:#0e1014}
 .sig .home-pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,3vw,48px);align-items:start}
 .sig .home-trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 .sig .home-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(18px,2.4vw,36px);align-items:start}
-.sig .home-top{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,3vw,48px);align-items:start}.sig .home-top-main{min-width:0}
-.sig .hg-8{grid-column:span 8}.sig .hg-7{grid-column:span 7}.sig .hg-5{grid-column:span 5}.sig .hg-6{grid-column:span 6}.sig .hg-4{grid-column:span 4}.sig .hg-dl{grid-column:5 / span 4}
+.sig .home-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,3vw,48px);align-items:start}.sig .home-top-main{min-width:0}
+.sig .home-concept{box-sizing:border-box;margin-top:16px;justify-self:stretch;width:100%;padding:16px 18px;border:1px solid rgba(var(--line-rgb),.12);border-radius:16px;background:var(--panel);min-width:0}
+.sig .home-concept:hover{border-color:var(--accent)}
+.sig .home-concept:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.sig .hg-12{grid-column:1 / -1}.sig .hg-fill{align-self:stretch}.sig .hg-fill>*{flex:1}.sig .hg-8{grid-column:span 8}.sig .hg-7{grid-column:span 7}.sig .hg-5{grid-column:span 5}.sig .hg-6{grid-column:span 6}.sig .hg-4{grid-column:span 4}
 /* The two columns of the home page's first row: the Book on the left (with "Continue reading" above it on a return), the answer, the quote and the quiz of the week on the right. */
-.sig .hg-stack{display:flex;flex-direction:column;gap:clamp(18px,2.4vw,36px);min-width:0}.sig .hg-stack>.hg-continue:empty{display:none}
-.sig .home-grid>[data-home-since],.sig .home-grid>[data-home-first]{grid-column:1 / span 4}
-.sig .home-grid>[data-home-built]{grid-column:9 / span 4}
-@media (max-width:900px){.sig .home-grid>*{grid-column:1 / -1!important;grid-row:auto!important}.sig .home-main,.sig .home-pair,.sig .home-trio,.sig .home-top{grid-template-columns:minmax(0,1fr)}}
+.sig .hg-book-cols{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(0,1fr);gap:0 clamp(24px,3vw,48px)}.sig .hg-book-order>div:first-child{padding-top:0}.sig .hg-book-main>div:first-child{border-top:0}.sig .hg-book-order>div:first-child{border-top:0}.sig .hg-stack{display:flex;flex-direction:column;gap:clamp(18px,2.4vw,36px);min-width:0}.sig .hg-stack>.hg-continue:empty{display:none}
+.sig .home-grid>[data-home-first]{grid-column:1 / span 4}
+.sig .home-grid>[data-home-built]{grid-column:1 / -1}.sig .home-grid>[data-home-first]~[data-home-built]{grid-column:5 / span 8}
+@media (min-width:1200px){.sig .home-top{grid-template-columns:minmax(0,62ch) minmax(0,1fr)}}
+@media (max-width:900px){.sig .home-concept{justify-self:start}}
+@media (max-width:900px){.sig .home-grid>*{grid-column:1 / -1!important;grid-row:auto!important}.sig .home-grid>.hg-6{grid-column:span 6!important}.sig .home-main,.sig .home-pair,.sig .home-trio,.sig .home-top{grid-template-columns:minmax(0,1fr)}}
 
-/* The phone's home page (R-SITE-008): the Ask box first, then search; this week, today's question and the invitation. Below 768 pixels only. */
+/* The phone's home page (R-SITE-008): the Ask box first, then search; this week and the invitation. Below 768 pixels only. */
 .home-phone{display:none}
 @media (max-width:767.98px){.home-phone{display:block}.sig .home-intro{display:none}.sig .home-hero{display:flex;flex-direction:column}.sig .home-ask{order:-1}}
+
+/* The TCO calculator (R-TOOL-011): a number that moved flashes once; a number reached from "Takes from" is outlined. */
+@keyframes tco-flash{from{background:color-mix(in oklch,var(--accent) 30%,transparent)}to{background:transparent}}
+.sig .tco-flash{animation:tco-flash 1.6s ease-out 1}
+.sig .tco-hl{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}

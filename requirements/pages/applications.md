@@ -21,6 +21,8 @@ Compares the two applications that run in the visitor's own private cloud.
 
 Fixed text; the hosted copy address is the PCM demo.
 
+The words: still in the code of the page. They move to `build/website/wording/applications.md` in their own pull request (R-WORDING-006).
+
 ## More detail
 
 - [Site requirements](../site.md)

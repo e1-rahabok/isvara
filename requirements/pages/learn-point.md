@@ -22,6 +22,8 @@ Shows what the Book says where two or three topics meet, for example VM, then CP
 
 The course map and the Book text.
 
+The words: still in the code of the page. They move to `build/website/wording/learn-point.md` in their own pull request (R-WORDING-006).
+
 ## More detail
 
 - [Content requirements](../content.md)

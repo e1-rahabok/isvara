@@ -5,7 +5,7 @@ import { readFileSync, existsSync, readdirSync } from 'node:fs';
 
 const problems = [];
 const expect = (ok, what) => { if (!ok) problems.push(what); };
-const DROPPED = ['/tools/ops-score', '/tools/cost-calculator', '/tools/sla-builder', '/tools/cluster-kpi', '/tools/maturity', '/assess', '/result'];
+const DROPPED = ['/tools/ops-score', '/tools/sla-builder', '/tools/cluster-kpi', '/tools/maturity', '/assess', '/result'];
 
 const { default: config } = await import('../build/website/next.config.mjs');
 const rules = await config.redirects();
@@ -25,11 +25,14 @@ for (const a of DROPPED) {
   expect(!sitemap.includes('`${SITE_URL}' + a + '`'), `the sitemap lists ${a}`);
   expect(!llms.includes('isvara.io' + a + ')'), `llms.txt lists ${a}`);
 }
-for (const slug of ['ops-score', 'cost-calculator', 'sla-builder', 'cluster-kpi', 'maturity']) {
+for (const slug of ['ops-score', 'sla-builder', 'cluster-kpi', 'maturity']) {
   expect(!model.includes(`'${slug}'`), `the tools index still lists ${slug}`);
 }
+// The cost calculator came back as the TCO calculator (R-TOOL-011): a permanent redirect, and a page.
+const back = rules.find((x) => x.source === '/tools/cost-calculator')
+expect(back?.destination === '/tools/tco-calculator' && back?.permanent === true, '/tools/cost-calculator does not redirect permanently to /tools/tco-calculator')
 // The tools that stay each still have a page.
-for (const slug of ['capacity-planner', 'super-metric', 'dashboard-blueprint', 'failover-capacity', 'advanced-troubleshooting']) {
+for (const slug of ['capacity-planner', 'super-metric', 'dashboard-blueprint', 'failover-capacity', 'advanced-troubleshooting', 'tco-calculator']) {
   expect(readdirSync('app/(tools)/tools').includes(slug), `the tool ${slug} has no page`);
   expect(model.includes(`'${slug}'`), `the tools index does not list ${slug}`);
 }

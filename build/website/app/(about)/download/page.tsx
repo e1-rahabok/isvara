@@ -11,7 +11,7 @@ const ld = {
       '@type': 'BreadcrumbList',
       itemListElement: [
         { '@type': 'ListItem', position: 1, name: 'Home', item: SITE_URL },
-        { '@type': 'ListItem', position: 2, name: 'Download', item: `${SITE_URL}/download` },
+        { '@type': 'ListItem', position: 2, name: 'Downloads', item: `${SITE_URL}/download` },
       ],
     },
     {

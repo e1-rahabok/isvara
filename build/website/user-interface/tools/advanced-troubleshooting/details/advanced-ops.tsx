@@ -67,7 +67,7 @@ export default function AdvancedOpsDetail() {
         </div>
       </div>
       <P size={26} style={{ marginTop: 20 }}>
-        {"Reactive resolves straight to the action. Proactive findings pass through the expert first — they're important, not urgent. Both land on the same closed set, and the same last resort: move the workload out."}
+        {"Reactive resolves straight to the action. Proactive findings pass through the expert first — they matter, and they can wait for the expert. Both land on the same closed set, and the same last resort: move the workload out."}
       </P>
     </Panel>
   );

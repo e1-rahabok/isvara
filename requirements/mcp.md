@@ -217,7 +217,7 @@ Source: R-PRACTICE-010 (the answer is shown after the reader answers); R-PROTECT
 
 - Given the MCP server
 - When its tools, resources and prompts are listed
-- Then none holds a quiz question or answer, a quiz key, a daily question's answer, a score board, a percentile, the question log, a vote, the usage counts or any other part of the admin digest
+- Then none holds a quiz question or answer, a quiz key, a score board, a percentile, the question log, a vote, the usage counts or any other part of the admin digest
 - And none offers a write: no feedback, no message to the author, no submission of a correction
 - And no tool returns the site's code, its settings or its deployment details
 - And the tools of the Tools page keep out until a requirement names them: the capacity planner, the failover calculator and the super metric builder read their numbers from the catalog (R-TOOL-002 to R-TOOL-005), and a tool is offered only when the page's own module serves it and its answer names the catalog row

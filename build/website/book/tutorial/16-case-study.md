@@ -91,7 +91,7 @@ Four connected repositories make one product. A knowledge service answers like a
 - **The question.** The author read the tutorial on the parallel site and wrote that it lacked pictures, repeated its list of steps on the contents page, held material that was no tutorial, and still read as generated text.
 - **What the review found.** Chapters held project history, one project's numbers and stories stood in for examples, and most chapters had no drawing. The contents page listed the chapters that the sidebar already listed.
 - **The fix.** One invented example for every chapter, 16 new drawings, a contents page that shows the method as one picture, and a check on the new text: history outside this chapter, sentence length and a list of filler phrases ([chapter 17](17-your-first-project.md)).
-- **Found by QA, not by the checks.** The first QA read of the rewrite found 15 defects that no script could see: project stories in different words, a role mix-up between two chapters, a rules template that was the project's own file, and slogans. A check catches a pattern; a reader catches a habit.
+- **QA found what the checks could not.** The first QA read of the rewrite found 15 defects that no script could see: project stories in different words, a role mix-up between two chapters, a rules template that was the project's own file, and slogans. A check catches a pattern; a reader catches a habit.
 - **Caught late by the site.** The site's own tagline check flagged one box of the method drawing after the text was merged. The text of a drawing is text, and every text check applies to it.
 
 ## Day ten: the headings in five Word files
@@ -123,6 +123,26 @@ Four connected repositories make one product. A knowledge service answers like a
 - **The fix.** Each term went into the chapter that holds its topic, with one analogy from infrastructure work, and a check fails when a term goes missing.
 - **Lesson.** Read the reports as a reader who does not know the field, and list each word that no chapter explains.
 
+## Day fourteen: fewer rounds with QA
+
+- **The question.** The author asked what else could speed delivery while the quality stays, and named changes already in mind. The builder lists every place a change touches. Rulings on the same page go into one pull request. Pull requests on the home page run one after another.
+- **What the record shows.** QA sent the first draft of the rules back with six fixes. Its description said no rule was removed, yet lines of the replies file and the project chat file had been dropped to fit the word budget. It also let QA merge and re-run only the failed rows, which contradicted the rule that QA runs every scenario and the implementer merges. A second round found two more dropped lines.
+- **The fix.** The builder runs the local checks before the first push and lists a self-check in the pull request. Rulings on one page go in one pull request, and pull requests on the same files merge in turn. The dropped lines came back, and the word budget was met by shortening the opening line of each method file.
+- **Lesson.** A speed rule that weakens a gate is a defect, and a word budget is met by tightening wording, never by dropping a rule. Compare each changed line with `main` before asking for QA.
+
+## Day fifteen: rulings that share one page
+
+- **The question.** The author looked at the Home page and ruled in seven messages. They are quoted in the author-input record, section "Home page: applications row, Tools row, quote and quiz row". Two application cards on their own row, and the quote and the quiz on another. The Tools row above the Book. The Book on a row of its own. A Tools heading with 2.5 cards. The Download card removed. The label Downloads, after the author answered "yes". A line between the footer links.
+- **What the record shows.** In CI, the roadmap-line check failed on both pull requests: the start of the line was 17 characters and 25 were needed. QA's second report found three faults. The last row had unequal heights, 126 against 202 pixels. The old label "Download" was left in drawings and design text. The gaps between rows differed, and no requirement stated them. Pull request 192 removed the box "Since your last visit" while this one was open. QA passed the third round, and both pull requests merged.
+- **Lesson.** Search every repository for each old label before the first push, and write the gaps between rows into the requirement.
+
+## Day sixteen: the tutorial follows the method
+
+- **The question.** The author asked whether the tutorial is updated each time the method improves, and whether it covers the rules of CLAUDE.md. The message is in the author's record, section "The tutorial follows each change of the method".
+- **What the record shows.** Before [the map change](https://github.com/e1-rahabok/private-cloud-workspace/pull/385), the only check on the rules template compared section headings, in [`tools/tutorial_check.py`](../tools/tutorial_check.py). The template kept 22 numbered rules while CLAUDE.md held 12. Rules merged since the last full pass of the tutorial were taught in no chapter; the requirements file for this work lists them. QA sent that change back once: [its report](https://github.com/e1-rahabok/private-cloud-workspace/pull/385#issuecomment-7459141178) found chapter 13 still saying 22 rules and three rule clauses taught nowhere. The site's check of short lines then failed on the heading "Day fifteen: one page, seven rulings" in the CI log of [the site's tutorial copy](https://github.com/e1-rahabok/isvara/pull/194), because the workspace did not read tutorial text by that rule. CI on [the short-line check](https://github.com/e1-rahabok/private-cloud-workspace/pull/388) failed once because a milestone review page was out of date.
+- **The fix.** [The map change](https://github.com/e1-rahabok/private-cloud-workspace/pull/385) adds a hash and the teaching phrases of each CLAUDE.md rule and each method file to a map. The check fails when a rule changes, a file is new, or a phrase leaves its chapter. [A one-line change](https://github.com/e1-rahabok/private-cloud-workspace/pull/387) rewords the heading. [The short-line check](https://github.com/e1-rahabok/private-cloud-workspace/pull/388) reads the site's rule on every tutorial file, and its tests plant the word limit and a long arrow chain.
+- **Lesson.** A promise to keep one file in step with another has no trigger, so write it as a check that fails when either changes. Run the rules of the site that shows a text on that text in its own repository.
+
 ## Lessons by chapter
 
 | Chapter | Lesson |
@@ -143,3 +163,10 @@ Four connected repositories make one product. A knowledge service answers like a
 | 7 | Name the unit of specification, and fail the build when a built thing has none |
 | 9 | Compare broken links with `main` before and after a move of files |
 | 11 | A word the agent's reports use and no chapter explains is a gap in the tutorial |
+| 7 | Check a new requirement ID against `main`: two threads took one number |
+| 12 | When a builder merges the same page first, drop your duplicate lines |
+| 12 | Meet a word budget by tightening, never by dropping a rule |
+| 12 | Search every repository for each old label before the first push |
+| 7 | Write the gaps between rows into the requirement, and measure them |
+| 12 | Keep two files in step with a check that fails when either changes |
+| 11 | Run the site's text rules on text in the repository that holds it |

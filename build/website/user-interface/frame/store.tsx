@@ -16,8 +16,6 @@ export type State = {
   draft: string;
   focusAsk: boolean;
   palette: boolean;
-  /** The "Powered by" overlay. */
-  stack: boolean;
   q: string;
   menu: boolean;
   copied: string | null;
@@ -58,7 +56,7 @@ export type State = {
 };
 
 const INITIAL: State = {
-  metric: 'disk_latency', values: {}, draft: '', focusAsk: false, palette: false, stack: false, q: '', menu: false, copied: null,
+  metric: 'disk_latency', values: {}, draft: '', focusAsk: false, palette: false, q: '', menu: false, copied: null,
   dq: 0, dp: false, dpUntil: 0,
   ar: {}, ap: {}, step: 1, rv: 1,
   estate: 'none', prog: 0, selC: null, report: null, stage: '', clusters: CLUSTERS, source: null, estateFiles: [], fleetFiles: null,
@@ -123,7 +121,7 @@ export function SigProvider({ children }: { children: React.ReactNode }) {
   }, [router]);
 
   // Overlays close on every navigation.
-  useEffect(() => { set({ menu: false, palette: false, stack: false }); }, [pathname, set]);
+  useEffect(() => { set({ menu: false, palette: false }); }, [pathname, set]);
 
   const go = useCallback((p: keyof typeof PATH, focus?: boolean) => {
     set({ menu: false, palette: false, ...(focus ? { focusAsk: true } : {}) });
@@ -235,7 +233,7 @@ export function SigProvider({ children }: { children: React.ReactNode }) {
       if ((e.metaKey || e.ctrlKey) && !e.shiftKey && !e.altKey) {
         if (k === 'k') { e.preventDefault(); openPalette(); }
         else if (k === 'i') { e.preventDefault(); go('ask', true); }
-      } else if (k === 'escape') set({ palette: false, menu: false, stack: false });
+      } else if (k === 'escape') set({ palette: false, menu: false });
     }
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);

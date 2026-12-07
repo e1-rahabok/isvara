@@ -12,10 +12,9 @@ const linkStyle: React.CSSProperties = { fontSize: '15px', fontWeight: '500', co
 
 export function ApplicationCards({ pcmDemo, vcenter }: CardsProps) {
   return (
-    <div data-applications style={{ display: 'grid', gridTemplateColumns: vcenter ? 'repeat(auto-fit,minmax(min(100%,300px),1fr))' : 'minmax(0,1fr)', gap: '14px', maxWidth: vcenter ? undefined : '520px' }}>
+    <div data-applications style={{ display: 'grid', gridTemplateColumns: vcenter ? 'repeat(auto-fit,minmax(min(100%,300px),1fr))' : 'minmax(0,1fr)', gap: 'var(--cards-gap,14px)', maxWidth: vcenter ? undefined : '520px' }}>
       <div data-app="pcm" style={card}>
-        <h3 style={{ margin: '0', fontSize: '24px', fontWeight: '500', letterSpacing: '-.025em' }}>PCM</h3>
-        <div style={{ fontFamily: MONO, fontSize: '12px', color: 'var(--mute)', marginTop: '4px' }}>Private Cloud Manager</div>
+        <h3 style={{ margin: '0', fontSize: '24px', fontWeight: '500', letterSpacing: '-.025em' }}>Private Cloud Manager</h3>
         <p style={{ margin: '12px 0 0', fontSize: '15px', lineHeight: '1.55', color: 'var(--mute)' }}>A rebuilt VCF Operations screen for performance and capacity, with Agent E2 explaining each score.</p>
         <div style={{ marginTop: '12px', fontFamily: MONO, fontSize: '12px', color: 'var(--ink3)' }}>Runs in your private cloud</div>
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px 20px', marginTop: 'auto', paddingTop: '16px' }}>
@@ -27,7 +26,6 @@ export function ApplicationCards({ pcmDemo, vcenter }: CardsProps) {
       {vcenter && (
         <div data-app="your-own-vcenter" style={card}>
           <h3 style={{ margin: '0', fontSize: '24px', fontWeight: '500', letterSpacing: '-.025em' }}>Your own vCenter</h3>
-          <div style={{ fontFamily: MONO, fontSize: '12px', color: 'var(--mute)', marginTop: '4px' }}>&nbsp;</div>
           <p style={{ margin: '12px 0 0', fontSize: '15px', lineHeight: '1.55', color: 'var(--mute)' }}>A rebuilt vCenter screen with an overview of all your vCenters above it, which you fork and change with an AI assistant.</p>
           <div style={{ marginTop: '12px', fontFamily: MONO, fontSize: '12px', color: 'var(--ink3)' }}>Runs in your private cloud</div>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px 20px', marginTop: 'auto', paddingTop: '16px' }}>

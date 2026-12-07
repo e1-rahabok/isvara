@@ -1,6 +1,6 @@
 # 19. From three roles to many agents
 
-Some teams run many agents at once: some plan, some build, some review, some test. The person behind them sets the direction and rarely touches the work. This chapter shows how to grow from the three sessions of [chapter 13](13-working-with-the-agent.md) towards that, and what must hold first.
+Some teams run many agents at once: some plan, some build, some review, some test. The person behind them sets the direction and rarely touches the work. This chapter shows how to grow from the three sessions of [chapter 13](13-working-with-the-agent.md) towards that, and what must hold first. Quality assurance (QA) is one of the checking roles.
 
 A report of "a thousand agents" gives a direction and no recipe. What makes many agents work is the same specification, checks and limits that the earlier chapters build.
 

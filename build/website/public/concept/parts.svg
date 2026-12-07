@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="560" viewBox="0 0 960 560" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" width="990" height="720" viewBox="0 0 990 720" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">
 <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#555555"/></marker></defs>
-<rect width="960" height="560" fill="#ffffff"/>
-<text x="20" y="30" font-size="16" font-weight="bold" fill="#222" text-anchor="start">One body of knowledge, six parts</text>
+<rect width="990" height="720" fill="#ffffff"/>
+<text x="20" y="30" font-size="16" font-weight="bold" fill="#222" text-anchor="start">The Book and five more parts, all fed by one knowledge base</text>
 <rect x="20" y="44" width="14" height="14" rx="3" fill="#e6f4e4" stroke="#2e7d32" stroke-width="1.4"/>
 <text x="40" y="56" font-size="11.5" font-weight="normal" fill="#333" text-anchor="start">By people, for people</text>
 <rect x="194.29999999999998" y="44" width="14" height="14" rx="3" fill="#e4edfa" stroke="#1f5fae" stroke-width="1.4"/>
@@ -16,12 +16,6 @@
 <text x="30" y="153" font-size="11.5" font-weight="normal" fill="#173a16" text-anchor="start">Executive Summary and 4 parts, with</text>
 <text x="30" y="168" font-size="11.5" font-weight="normal" fill="#173a16" text-anchor="start">spreadsheets, slides, diagrams.</text>
 <text x="30" y="138" font-size="12" font-weight="bold" fill="#222" text-anchor="start">Private Cloud Management, 5th edition</text>
-<rect x="355" y="100" width="250" height="100" rx="6" fill="#e6f4e4" stroke="#2e7d32" stroke-width="1.4"/>
-<text x="365" y="119" font-size="13" font-weight="bold" fill="#173a16" text-anchor="start">The Workshop</text>
-<text x="365" y="138" font-size="11.5" font-weight="normal" fill="#173a16" text-anchor="start"> </text>
-<text x="365" y="153" font-size="11.5" font-weight="normal" fill="#173a16" text-anchor="start">A 1-day workshop for VMware IT</text>
-<text x="365" y="168" font-size="11.5" font-weight="normal" fill="#173a16" text-anchor="start">practitioners, on the SP5 Framework.</text>
-<text x="365" y="138" font-size="12" font-weight="bold" fill="#222" text-anchor="start">Operationalize Your World</text>
 <rect x="690" y="100" width="250" height="100" rx="6" fill="#efe9f8" stroke="#5e35b1" stroke-width="1.4"/>
 <text x="700" y="119" font-size="13" font-weight="bold" fill="#2a1650" text-anchor="start">The Site</text>
 <text x="700" y="138" font-size="11.5" font-weight="normal" fill="#2a1650" text-anchor="start"> </text>
@@ -50,15 +44,15 @@
 <text x="700" y="508" font-size="11.5" font-weight="normal" fill="#2a1650" text-anchor="start">Shows the KPIs; Agent E2 explains</text>
 <text x="700" y="523" font-size="11.5" font-weight="normal" fill="#2a1650" text-anchor="start">them. A demo in release 1.0.</text>
 <text x="700" y="478" font-size="12" font-weight="bold" fill="#222" text-anchor="start">Private Cloud Manager (PCM)</text>
+<rect x="355" y="600" width="250" height="100" rx="6" fill="#e6f4e4" stroke="#2e7d32" stroke-width="1.4"/>
+<text x="365" y="619" font-size="13" font-weight="bold" fill="#173a16" text-anchor="start">The Workshop</text>
+<text x="365" y="638" font-size="11.5" font-weight="normal" fill="#173a16" text-anchor="start"> </text>
+<text x="365" y="653" font-size="11.5" font-weight="normal" fill="#173a16" text-anchor="start">A 1-day workshop for VMware IT</text>
+<text x="365" y="668" font-size="11.5" font-weight="normal" fill="#173a16" text-anchor="start">practitioners, on the SP5 Framework.</text>
+<text x="365" y="638" font-size="12" font-weight="bold" fill="#222" text-anchor="start">Operationalize Your World</text>
 <path d="M 145 100 L 145 78 L 815 78 L 815 100" fill="none" stroke="#555555" stroke-width="1.5" marker-end="url(#ah)"/>
-<rect x="415" y="60" width="130" height="15" fill="#ffffff" opacity="0.92"/>
-<text x="480" y="71" font-size="10.5" font-weight="normal" fill="#555555" text-anchor="middle">the Book to download</text>
-<path d="M 270 150 L 355 150" fill="none" stroke="#555555" stroke-width="1.5" marker-end="url(#ah)"/>
-<rect x="268" y="132" width="87" height="15" fill="#ffffff" opacity="0.92"/>
-<text x="312" y="143" font-size="10.5" font-weight="normal" fill="#555555" text-anchor="middle">SP5 Framework</text>
-<path d="M 605 150 L 690 150" fill="none" stroke="#555555" stroke-width="1.5" marker-end="url(#ah)"/>
-<rect x="604" y="132" width="87" height="15" fill="#ffffff" opacity="0.92"/>
-<text x="648" y="143" font-size="10.5" font-weight="normal" fill="#555555" text-anchor="middle">stands behind</text>
+<rect x="388" y="60" width="185" height="15" fill="#ffffff" opacity="0.92"/>
+<text x="480" y="71" font-size="10.5" font-weight="normal" fill="#555555" text-anchor="middle">the Book to read and download</text>
 <path d="M 145 200 L 145 320 L 355 320" fill="none" stroke="#555555" stroke-width="1.5" marker-end="url(#ah)"/>
 <rect x="56" y="249" width="179" height="15" fill="#ffffff" opacity="0.92"/>
 <text x="145" y="260" font-size="10.5" font-weight="normal" fill="#555555" text-anchor="middle">extracted; kept in agreement</text>
@@ -74,4 +68,13 @@
 <path d="M 270 520 L 690 520" fill="none" stroke="#555555" stroke-width="1.5" marker-end="url(#ah)"/>
 <rect x="384" y="502" width="191" height="15" fill="#ffffff" opacity="0.92"/>
 <text x="480" y="513" font-size="10.5" font-weight="normal" fill="#555555" text-anchor="middle">KPIs, read from VCF Operations</text>
+<path d="M 20 150 L 8 150 L 8 650 L 355 650" fill="none" stroke="#555555" stroke-width="1.5" marker-end="url(#ah)"/>
+<rect x="127" y="632" width="106" height="15" fill="#ffffff" opacity="0.92"/>
+<text x="180" y="643" font-size="10.5" font-weight="normal" fill="#555555" text-anchor="middle">teaches the Book</text>
+<path d="M 815 540 L 815 630 L 605 630" fill="none" stroke="#555555" stroke-width="1.5" marker-end="url(#ah)"/>
+<rect x="666" y="612" width="87" height="15" fill="#ffffff" opacity="0.92"/>
+<text x="710" y="623" font-size="10.5" font-weight="normal" fill="#555555" text-anchor="middle">uses the Demo</text>
+<path d="M 940 150 L 970 150 L 970 670 L 605 670" fill="none" stroke="#555555" stroke-width="1.5" marker-end="url(#ah)"/>
+<rect x="746" y="652" width="87" height="15" fill="#ffffff" opacity="0.92"/>
+<text x="790" y="663" font-size="10.5" font-weight="normal" fill="#555555" text-anchor="middle">uses the Site</text>
 </svg>

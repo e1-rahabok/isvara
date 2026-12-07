@@ -12,7 +12,7 @@ export function Leaders({ rows, weekHref }: { rows: LeaderRow[]; weekHref: strin
       <div style={{ ...kicker, marginTop: '28px' }}>CIO brief</div>
       <h1 style={h1}>From reactive to proactive, from alert-driven to insight-driven.</h1>
       <p style={{ margin: '14px 0 0', maxWidth: '64ch', fontSize: '17px', lineHeight: '1.55', color: 'var(--ink3)' }}>
-        The author’s SP5 corrections, on one page. Each is a line to take to the team.
+        The author’s corrections to the SP5 Framework, the IT business strategy supported by five components: Policy, Pillars, Process, People, Platform. Each is a line to take to the team.
       </p>
 
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: 'clamp(28px,4vw,64px)', marginTop: 'clamp(32px,4vw,52px)', alignItems: 'flex-start' }}>
@@ -36,7 +36,7 @@ export function Leaders({ rows, weekHref }: { rows: LeaderRow[]; weekHref: strin
 
       <nav aria-label="Next" style={{ marginTop: 'clamp(40px,5vw,64px)', paddingTop: '20px', borderTop: '1px solid rgba(var(--line-rgb),.14)', fontSize: '15px', display: 'flex', flexWrap: 'wrap', gap: '8px 24px' }}>
         <Link href={weekHref} className="h-text-accent" style={{ color: 'var(--accent)', fontWeight: '600' }}>This week’s quote</Link>
-        <Link href="/learn/sp5-framework" className="h-text-accent" style={{ color: 'var(--accent)', fontWeight: '600' }}>The SP5 framework, in order</Link>
+        <Link href="/learn/sp5-framework" className="h-text-accent" style={{ color: 'var(--accent)', fontWeight: '600' }}>The SP5 Framework, in order</Link>
         <Link href="/ask" className="h-text-accent" style={{ color: 'var(--accent)', fontWeight: '600' }}>Ask Agent E2</Link>
       </nav>
     </main>

@@ -20,6 +20,8 @@ Shows the author the questions visitors asked.
 
 The question store. No link leads here and search engines are told not to index it.
 
+The page has no wording of its own: it is an admin page, which the wording folder leaves out (R-WORDING-001).
+
 ## More detail
 
 - [Protection requirements](../protection.md)

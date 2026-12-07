@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Runs a round of ten multiple-choice questions on a topic, or a topic and a lens.
+Runs a round of up to ten multiple-choice questions on a topic, or a topic and a lens.
 
 ## Sections, in order
 
@@ -23,6 +23,8 @@ Runs a round of ten multiple-choice questions on a topic, or a topic and a lens.
 ## Source of the content
 
 Agent E2's short questions. Progress stays in the visitor's browser. Playing calls no service.
+
+The words: still in the code of the page. They move to `build/website/wording/practice-quiz.md` in their own pull request (R-WORDING-006).
 
 ## More detail
 

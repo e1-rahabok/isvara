@@ -21,14 +21,14 @@ The author, 2026-11-29, reviewing the whole experience: "A VMware Admin comes to
 - **First, the three ways to solve a problem:** search (results include figures), Ask Agent E2, Read.
 - **Second, what the visitor does not know:** Demo PCM, Demo Your own vCenter, and the big picture: the six parts and how they fit (`/concept`).
 - **Third, a reason to return each week:** the quote of the week, with a page of detail; the quiz of the week, with a score to share.
-- **Fourth, what the visitor takes away:** Download, the book and its files; How it's built, the tutorial on spec-driven development; About us.
-- **Kept, below the first screen and in the menus:** Practice (the quiz, the quiz of the week, the mastery map, the daily question, the 2am game), Tools (the calculators and the health check), What's New, Write to us, MCP. They serve readers who come back; none competes with the three ways.
+- **Fourth, what the visitor takes away:** Downloads, the book and its files (in the menu and the footer, not a box on the home page); Spec-driven Development, the tutorial on spec-driven development, which also shows how the site's technical parts work together; Team.
+- **Kept, below the first screen and in the menus:** Practice (the mastery map with its quiz rounds, the quiz of the week, the 2am game), Tools (the calculators and the health check), What's New, Write to us, MCP. They serve readers who come back; none competes with the three ways.
 
 ### Plan
 
 | Part | What it does | Milestone | The author's note, 2026-11-29 |
 |---|---|---|---|
-| Search | One box over the Book, figures, glossary, misreadings and metric names (R-CONTENT-013) | M4 | "Can it return image": yes, figures are results |
+| Search | One box over the Book, tools, tutorial and applications (R-CONTENT-013, R-SEARCH-001 to R-SEARCH-012) | M4 | "Can it return image": yes, figures are results |
 | Ask | Agent E2 answers, with sources (R-ASK-001) | M5 | Agent E2 |
 | Read | The Book, in its order, as the SP5 framework, or from three starts (R-CONTENT-009) | M4 | The main content, read as one book |
 | Demo PCM | A link to PCM's public demo (R-SITE-011) | M3.5 | Shown on the home page |
@@ -36,9 +36,9 @@ The author, 2026-11-29, reviewing the whole experience: "A VMware Admin comes to
 | The big picture | The six parts and how they fit (R-CONTENT-023) | M4 | Shown on the home page |
 | Quote of the week | A line to think over; a page of detail (R-SITE-012) | M6 | Text, infographics, links |
 | Quiz of the week | Five questions, a score to share (R-PRACTICE-008) | M6 | Fun |
-| Download | The book and its files (R-SITE-005) | M4 | Kept |
-| How it's built | The tutorial on spec-driven development (R-CONTENT-022) | M3.6 | Kept |
-| About us | `/team`, as it is today | M7 | "Keep the current one" |
+| Downloads | The book and its files (R-SITE-005) | M4 | Kept |
+| Spec-driven Development | The tutorial, with "How Isvara works" (R-CONTENT-022, R-CONTENT-030); in the footer only | M3.6 | Kept |
+| Team (before: About us) | `/team`, as it is today; in the footer only | M7 | "Keep the current one" |
 | Health check | The RVTools health check, as it is today | After 1.0 | Outdated; left as it is, changed later |
 | 2am game | The game, as it is today (R-PRACTICE-007 after 1.0) | After 1.0 | Outdated; left as it is, changed later |
 | Guest book, stories by email | Ideas for after release 1.0 ([design-directions.md](design-directions.md), section Ideas kept for later) | After 1.0 | Later |
@@ -54,7 +54,7 @@ The visitors are those of the brief's Users table, and the reasons are the plan'
 |---|---|---|---|
 | Administrator or architect learning the field | A page of the Book, from a search: one answer, then the next read | A bookmarked course: the next lesson | J1, J2 |
 | VMware administrator with a live problem | `/ask`: an answer about their screenshot, with sources | `/ask`: the kept thread, or a new question | J3 |
-| Weekly reader | The home page, from the author's post: what this site is | What's New: what changed since their last visit | J4 |
+| Weekly reader | The home page, from the author's post: what this site is | What's New, opened from the menu (R-SITE-024 waits) | J4 |
 | Learner testing themselves | The quiz of the week, from a share card: answer it at once | Practice or the mastery map: the topics not yet proven | J5 |
 | vCommunity member | A page with a mistake: send a correction | "With thanks to" on the page they corrected | J6 |
 | CIO or another leader | The home page: the answer and one correction, in three minutes | The quote of the week; the page for leaders, sent to the team | J8 |
@@ -69,7 +69,7 @@ isvara.io has no accounts and no forms that ask for an address (R-WRITE-001), so
 - **The trade-off:** the same person on a second browser or a private window is a first visitor there, and clearing the browser's data forgets them. That is accepted: an account or a cookie would know more, but asks for an address or a consent banner the site does not want, and a first visitor loses nothing, since every page works on a first visit.
 - **Same address, same page:** the server sends the home page the same way to everyone, so search engines, the cache and a shared link see one page; the browser then adds the first-visit or the return parts. A page never hides its main content until the browser has read its storage.
 - **The first visit:** the home page shows a one-line welcome with three doors (search, Ask, Read), and Ask shows four sample questions answered at once from a cache. Neither shows again once the visitor has used them.
-- **A return:** the home page shows "Since your last visit", with the titles of the newest changes since that date, a correction marked, as a link to What's New, and "Continue reading" with the last page at its section. Ask reopens the kept thread.
+- **A return:** the home page shows "Continue reading" with the last page at its section. Ask reopens the kept thread. The box "Since your last visit", with the titles of the newest changes since that date, waits until after release 1.0 (R-SITE-024).
 
 ## Addresses to bookmark
 
@@ -84,7 +84,7 @@ Every page a visitor may want again has an address of its own that keeps working
 | A week of What's New | `/whats-new/<year>-w<week>`, for example `/whats-new/2026-w48` | One address per week, never reused |
 | A tool with its inputs | `/tools/<tool>?…`, the inputs in the address | Opening it shows the same result |
 | A health check result from VCF Operations | `/health-check#live=…`, the link the MCP server returns | The data stays in the fragment and never reaches the server |
-| Today's question, the quiz of the week, the quiz, the 2am game | `/practice/daily`, `/practice/week`, `/practice/quiz`, `/2am` | Fixed |
+| The quiz of the week, the quiz, the 2am game | `/practice/week`, `/practice/quiz`, `/2am` | Fixed |
 | Ask | `/ask` | The thread itself stays in the browser, so it is not shared by a link |
 
 - An address that stops being true redirects with a 308 to the page that covers it (R-CONTENT-015); none answers 404. A chapter the Book leaves out, such as Automation, redirects to its Part's opening page, which names it and the download.
@@ -118,16 +118,16 @@ isvara.io is built for the desktop (PRINCIPLE-8). Below 768 pixels a page offers
 
 | On a phone | What it holds |
 |---|---|
-| Home | The Ask box, search, this week, today's question, the invitation |
+| Home | The Ask box, search, this week, the invitation |
 | A page of the Book | The page in one column; "On this page" folded; Ask about this |
 | The whole concept | One column; each drawing scaled to the screen |
 | Tutorial chapter | One column; the contents list opens from the top; previous and next at the end |
 | A course and `/learn` | The ways in as a list; a course's lessons in order |
 | Ask | A typed question and a photo; no CSV file |
-| Today's question | As on the desktop, one question per screen |
 | What's New and search | As on the desktop, in one column |
+| Advanced troubleshooting | The boxes in one column; a tap opens a box in place (R-TOOL-010) |
 
-Built for the desktop, shown on a phone as the invitation: the lessons of a course, the tools and the health check, the quiz and its rounds, the mastery map, the 2am game, the manual and the downloads.
+Built for the desktop, shown on a phone as the invitation: the lessons of a course, the tools other than Advanced troubleshooting and the health check, the quiz and its rounds, the mastery map, the 2am game, the manual and the downloads.
 
 
 <!-- wireframe phone-home: generated by build/website/scripts/draw-wireframes.mjs, do not edit -->
@@ -139,8 +139,7 @@ Built for the desktop, shown on a phone as the invitation: the lessons of a cour
 2. **Ask box** (columns 1 to 4 of 4, to use): A typed question or a photo
 3. **Search** (columns 1 to 4 of 4, to use)
 4. **This week** (columns 1 to 4 of 4): The three newest titles
-5. **Today's question** (columns 1 to 4 of 4, to use): One question, one screen
-6. **The invitation** (columns 1 to 4 of 4): Tools, Practice and the health check; are built for a desktop screen; Copy link · Share
+5. **The invitation** (columns 1 to 4 of 4): Tools, Practice and the health check; are built for a desktop screen; Copy link · Share
 
 </details>
 <!-- end wireframe phone-home -->
@@ -155,12 +154,12 @@ Built for the desktop, shown on a phone as the invitation: the lessons of a cour
 3. **Screenshot of the tool** (columns 1 to 4 of 4)
 4. **Copy link** (columns 1 to 2 of 4, to use)
 5. **Share** (columns 3 to 4 of 4, to use)
-6. **On this phone** (columns 1 to 4 of 4): Read the Book · Ask; Today's question
+6. **On this phone** (columns 1 to 4 of 4): Read the Book · Ask
 
 </details>
 <!-- end wireframe phone-invitation -->
 
-- The phone menu: Learn, Ask, Today's question, What's New, then "Best on a desktop": Tools, Practice, Write to us, Manual, Downloads. The tutorial chapters read on a phone (R-CONTENT-022), so "How it is built" sits with the phone set.
+- The phone menu: Learn, Ask, What's New, then "Best on a desktop": Tools, Practice, Write to us, Manual, Downloads. The tutorial chapters read on a phone (R-CONTENT-022), so "Spec-driven Development" sits with the phone set.
 - "Share" opens the phone's own share sheet, so a visitor can send the link to their desktop; isvara.io asks for no address (R-WRITE-001).
 
 
@@ -168,10 +167,10 @@ Built for the desktop, shown on a phone as the invitation: the lessons of a cour
 
 The header is the top band of every desktop wireframe below.
 
-- **Desktop, 1,300 pixels and wider:** isvara, then Read, Ask, Applications, Practice, Tools, How it's built, Download and About us, then Search (⌘K) and the theme switch. Read opens the three paths at `/learn`; Applications opens `/applications` (R-SITE-021) and lists PCM and, from the day its hosted copy is live, Your own vCenter (R-VCENTER-013).
-- **768 to 1,300 pixels:** isvara, Search and Menu. The menu holds Read, Ask, Applications, Practice, Tools, How it's built, Download, About us, then What's New, Write to us, Manual, The whole concept, How it is built, Try the PCM demo, Downloads, MCP and Team, then the theme switch.
+- **Desktop, 1,300 pixels and wider:** isvara, then Read, Ask, Applications, Practice, Tools and Downloads, then Search (⌘K) and the theme switch. Read opens the three paths at `/learn`; Applications opens `/applications` (R-SITE-021) and lists PCM and, from the day its hosted copy is live, Your own vCenter (R-VCENTER-013).
+- **768 to 1,300 pixels:** isvara, Search and Menu. The menu holds Read, Ask, Applications, Practice, Tools and Downloads, then What's New, Write to us, Manual, The whole concept, Try the PCM demo and MCP, then the theme switch.
 - **Below 768 pixels:** the phone menu of section On a phone.
-- **Footer, on every page:** Read · Ask · Practice · Tools · What's New; CIO brief · Write to us · Manual · The whole concept · How it is built · Try the PCM demo · Downloads · MCP · Team · How Ask is kept safe
+- **Footer, on every page:** Downloads · Manual · Spec-driven Development · Write to us · Team. The author, 2026-12-06, asked for these five and no more, so no link repeats the header's. "How Isvara works" is a section of the Spec-driven Development contents page, no longer a footer button.
 - The header holds the three ways a visitor solves a problem (search, Ask, Read), then what they may not know is there (R-SITE-001). Every entry is a link.
 - ⌘K opens search from any page; ⌘I and the header's Ask entry open Ask from any page, naming the page of the Book when the visitor is on one (R-ASK-005). No Ask button floats over a page (R-SITE-022).
 
@@ -189,16 +188,21 @@ The home page is one address for everyone. A first visit and a return differ onl
 
 <details><summary>The parts, top to bottom</summary>
 
-1. **Header** (full width): isvara · Read · Ask · Applications · Practice · Tools · How it's built · Download · About us · Search ⌘K · theme
-2. **Title, one sentence on the Book's approach and Search and Ask (most teams learn of a problem from a user complaint or an alert; the Book moves operations to a service level agreement measured on each virtual machine)** (columns 1 to 7 of 12, to use): Search box: the Book, figures, metrics, misreadings  ·  Ask box: "Ask Agent E2 about your environment"  [Ask]
-3. **The Big Picture (second column of the first part)** (columns 8 to 12 of 12): Parts of the product; Agent E2 holds the knowledge from the Book; isvara.io · PCM · VCF vCommunity Adapter read it. The whole concept →
-4. **Two applications** (columns 1 to 7 of 12): PCM (Private Cloud Manager): the KPIs of a lab, explained by Agent E2; Your own vCenter: a rebuilt vCenter, sample data; Each: Runs in your private cloud · Try the hosted copy · How to get it; Your own vCenter shows once its hosted copy is live
-5. **Quote of the week** (columns 8 to 12 of 12, to use): One of the author's lines, the mistake it corrects shown in red above it; Click: the detail; CIO brief: the eleven corrections on one page →
-6. **Quiz of the week** (columns 1 to 4 of 12, to use): Five questions for the week; A score to share
-7. **The Book** (columns 5 to 12 of 12): In order: Executive Summary · Part 1 · Part 2 · Part 3 · Part 4; The SP5 framework, in order; From an object: Guest OS · VM · ESXi · Cluster · Datastore; From a technology: CPU · Memory · Storage · Network; From an operation: Performance · Capacity · Availability · Configuration
-8. **What isvara.io is (first visit only)** (columns 1 to 4 of 12, only in that case): One line on what isvara.io is, then:; Search · Ask · Read
-9. **Download** (columns 5 to 8 of 12): The book and its files
-10. **How it's built** (columns 9 to 12 of 12): Tutorial on spec-driven development; with an AI agent
+1. **Header** (full width): isvara · Read · Ask · Applications · Practice · Tools · Downloads · Search ⌘K · theme
+2. **Title on one line** (columns 1 to 12 of 12): Private Cloud Management
+3. **Main text (the text is in requirements/pages/home.md)** (columns 1 to 7 of 12): Best practices for running a VMware-based private cloud for enterprises. This site offers tools, applications and an AI agent …
+4. **The Big Picture (second column, at the height of the main text)** (columns 8 to 12 of 12): One drawing: The Book · The AI Brain · The Site · The Data · The Demo · The Workshop, last, at the right end; the drawing is wider than tall; One link to the whole concept
+5. **Search and Ask, each across the full width** (columns 1 to 12 of 12, to use): Search box: the Book, figures, metrics, misreadings; Ask box: "Ask Agent E2 about your environment"  [Ask]
+6. **Application card: Private Cloud Manager (half the width)** (columns 1 to 6 of 12): The KPIs of a lab, explained by Agent E2; Runs in your private cloud · Try the hosted copy · How to get it
+7. **Application card: Your own vCenter (half the width, once its hosted copy is live)** (columns 7 to 12 of 12): A rebuilt vCenter, sample data; Runs in your private cloud · Try the hosted copy · How to get it
+8. **Tools: Capacity planner card (desktop only)** (columns 1 to 5 of 12): Heading "Tools" above the row, no small label; A name and one line
+9. **Tools: TCO calculator card (desktop only)** (columns 6 to 10 of 12): A name and one line
+10. **Tools: "More tools" card, half the width (desktop only)** (columns 11 to 12 of 12): Says there are more tools; One link to /tools
+11. **Quote of the week (half the width, as high as the quiz)** (columns 1 to 6 of 12, to use): One of the author's lines, the mistake it corrects shown in red above it; Click: the detail; CIO brief: the eleven corrections on one page →
+12. **Quiz of the week (half the width, as high as the quote)** (columns 7 to 12 of 12, to use): Five questions for the week; A score to share
+13. **The Book** (columns 1 to 12 of 12): Left, wide: The SP5 Framework · By Objects: Guest OS · VM · ESXi · Cluster · Datastore; By Technologies: CPU · Memory · Storage · Network · By Operations: Performance · Capacity · Availability · Configuration; Right, narrow: Read as a book (a link): Executive Summary · Part 1 · Part 2 · Part 3 · Part 4
+14. **What isvara.io is (first visit only)** (columns 1 to 4 of 12, only in that case): One line on what isvara.io is, then:; Search · Ask · Read
+15. **Spec-driven Development (the rest of the row, beside the welcome strip)** (columns 5 to 12 of 12): Tutorial on building; with an AI agent; The whole box is one link
 
 </details>
 <!-- end wireframe home-first-visit -->
@@ -208,17 +212,21 @@ The home page is one address for everyone. A first visit and a return differ onl
 
 <details><summary>The parts, top to bottom</summary>
 
-1. **Header** (full width): isvara · Read · Ask · Applications · Practice · Tools · How it's built · Download · About us · Search ⌘K · theme
-2. **Title, one sentence on the Book's approach and Search and Ask** (columns 1 to 7 of 12, to use): Search box  ·  Ask box, with "Continue your last thread" when one is kept
-3. **The Big Picture (second column of the first part)** (columns 8 to 12 of 12): Agent E2 holds the knowledge; the other parts read it. The whole concept →
-4. **Two applications** (columns 1 to 7 of 12): PCM · Your own vCenter (once its hosted copy is live) · Runs in your private cloud
-5. **Quote of the week** (columns 8 to 12 of 12, to use): One of the author's lines, the mistake it corrects shown in red above it; Click: the detail; CIO brief: the eleven corrections on one page →
-6. **Quiz of the week** (columns 1 to 4 of 12, to use): Five questions for the week; Your last score
-7. **Continue reading (return visit only)** (columns 5 to 12 of 12, only in that case): The last page of the Book read, at its section
-8. **The Book** (columns 5 to 12 of 12): In order · The SP5 framework · From an object · a technology · an operation
-9. **Since your last visit (return visit only)** (columns 1 to 4 of 12, only in that case): The three newest changes, a correction marked; Opens What's New →
-10. **Download** (columns 5 to 8 of 12): The book and its files
-11. **How it's built** (columns 9 to 12 of 12): The tutorial
+1. **Header** (full width): isvara · Read · Ask · Applications · Practice · Tools · Downloads · Search ⌘K · theme
+2. **Title on one line** (columns 1 to 12 of 12): Private Cloud Management
+3. **Main text** (columns 1 to 7 of 12): Best practices for running a VMware-based private cloud for enterprises. …
+4. **The Big Picture (second column, at the height of the main text)** (columns 8 to 12 of 12): One drawing of six names, one link to the whole concept
+5. **Search and Ask, each across the full width** (columns 1 to 12 of 12, to use): Search box  ·  Ask box, with "Continue your last thread" when one is kept
+6. **Application card: Private Cloud Manager (half the width)** (columns 1 to 6 of 12): Runs in your private cloud · Try the hosted copy · How to get it
+7. **Application card: Your own vCenter (half the width, once its hosted copy is live)** (columns 7 to 12 of 12): Runs in your private cloud · Try the hosted copy · How to get it
+8. **Tools: Capacity planner card (desktop only)** (columns 1 to 5 of 12): Heading "Tools" above the row, no small label; A name and one line
+9. **Tools: TCO calculator card (desktop only)** (columns 6 to 10 of 12): A name and one line
+10. **Tools: "More tools" card, half the width (desktop only)** (columns 11 to 12 of 12): Says there are more tools; One link to /tools
+11. **Quote of the week (half the width, as high as the quiz)** (columns 1 to 6 of 12, to use): One of the author's lines, the mistake it corrects shown in red above it; Click: the detail; CIO brief: the eleven corrections on one page →
+12. **Quiz of the week (half the width, as high as the quote)** (columns 7 to 12 of 12, to use): Five questions for the week; Your last score
+13. **Continue reading (return visit only)** (columns 1 to 12 of 12, only in that case): The last page of the Book read, at its section
+14. **The Book** (columns 1 to 12 of 12): The SP5 Framework · By Objects · By Technologies · By Operations · Read as a book (right)
+15. **Spec-driven Development (alone on its row, full width)** (columns 1 to 12 of 12): The tutorial; The whole box is one link
 
 </details>
 <!-- end wireframe home-return -->
@@ -230,7 +238,7 @@ The home page is one address for everyone. A first visit and a return differ onl
 
 <details><summary>The parts, top to bottom</summary>
 
-1. **Header** (full width): isvara · Read · Ask · Applications · Practice · Tools · How it's built · Download · About us · Search ⌘K · theme
+1. **Header** (full width): isvara · Read · Ask · Applications · Practice · Tools · Downloads · Search ⌘K · theme
 2. **Title and trail** (columns 1 to 12 of 12): The Book · in its order, the SP5 framework, or from three starts that branch into each other
 3. **The SP5 framework, in order** (columns 1 to 3 of 12): Executive Summary; Strategy, SLA, SP5 framework; Value management; Proactive operations, roles; SDDC vs IaaS, Epilogue
 4. **Start from an object** (columns 4 to 6 of 12): Guest OS; VM; ESXi; Cluster; Datastore
@@ -249,7 +257,7 @@ The home page is one address for everyone. A first visit and a return differ onl
 
 <details><summary>The parts, top to bottom</summary>
 
-1. **Header** (full width): isvara · Read · Ask · Applications · Practice · Tools · How it's built · Download · About us · Search ⌘K · theme
+1. **Header** (full width): isvara · Read · Ask · Applications · Practice · Tools · Downloads · Search ⌘K · theme
 2. **Trail and title** (columns 1 to 9 of 12): The Book / Technology / CPU: a course in six lessons
 3. **Ask about CPU** (columns 10 to 12 of 12, to use): Opens Ask about the topic
 4. **Branch to** (columns 1 to 12 of 12, to use): An object: Guest OS · VM · ESXi · Cluster · Datastore   An operation: Performance · Capacity …
@@ -272,7 +280,7 @@ The page a CIO reads in three minutes ([design-directions.md](design-directions.
 
 <details><summary>The parts, top to bottom</summary>
 
-1. **Header** (full width): isvara · Read · Ask · Applications · Practice · Tools · How it's built · Download · About us · Search ⌘K · theme
+1. **Header** (full width): isvara · Read · Ask · Applications · Practice · Tools · Downloads · Search ⌘K · theme
 2. **The answer** (columns 1 to 12 of 12): From reactive to proactive, from alert-driven to insight-driven; The author's SP5 corrections, on one page
 3. **The corrections, one row each** (columns 1 to 8 of 12): The mistake, struck through (a method shows none); The author's line, word for word; Read it in the Book →; … eleven rows, the SLA first
 4. **To take away** (columns 9 to 12 of 12, to use): Print this page; Send to my team: copy the link; Write to us
@@ -289,13 +297,13 @@ The page a CIO reads in three minutes ([design-directions.md](design-directions.
 
 <details><summary>The parts, top to bottom</summary>
 
-1. **Header** (full width): isvara · Read · Ask · Applications · Practice · Tools · How it's built · Download · About us · Search ⌘K · theme
-2. **Trail and chips** (columns 1 to 12 of 12): The Book / Part 3 Counters / CPU   in these courses: CPU · Performance · VM
-3. **Title** (columns 1 to 8 of 12): CPU · 25 min read; Last changed 21 Nov 2026 · Corrected on 14 Nov 2026
-4. **Right column** (columns 9 to 12 of 12): On this page (scroll-spy); From a course: this lesson, Next lesson; Technical note: the NUMA guide →; Previous: The World of Metrics; Next: Memory
-5. **The page** (columns 1 to 8 of 12): The Book's text, with a link wherever it names another page; Its tables and figures, as in Word; a figure opens full size; Where it names another chapter, a link
-6. **Actions** (columns 9 to 12 of 12, to use): Ask about this; Download the book; Report a mistake
-7. **Footer of the page** (columns 1 to 12 of 12): With thanks to: the senders of accepted corrections; Part 3 Counters, from the Word book · Download
+1. **Header** (full width): isvara · Read · Ask · Applications · Practice · Tools · Downloads · Search ⌘K · theme
+2. **Left column: The Guide** (columns 1 to 3 of 12): Parts and chapters, wide enough for a section title on one line; The chapter in view is marked
+3. **Title** (columns 4 to 9 of 12): CPU, 33 px, 1.5 times the headings below it
+4. **Right column, against the right edge** (columns 10 to 12 of 12): On this page (scroll-spy); From a course: this lesson, Next lesson; Technical note: the NUMA guide →; Previous: The World of Metrics; Next: Memory
+5. **The page** (columns 4 to 9 of 12): The Book's text, with a link wherever it names another page; Its tables and figures, as in Word; a figure opens full size; Where it names another chapter, a link
+6. **Actions** (columns 10 to 12 of 12, to use): Ask about this; Download the book
+7. **Footer of the page** (columns 1 to 12 of 12): With thanks to: the senders of accepted corrections; Part 3 Counters, from the Word book · Downloads
 
 </details>
 <!-- end wireframe article -->
@@ -309,7 +317,7 @@ The page a CIO reads in three minutes ([design-directions.md](design-directions.
 
 <details><summary>The parts, top to bottom</summary>
 
-1. **Header** (full width): isvara · Read · Ask · Applications · Practice · Tools · How it's built · Download · About us · Search ⌘K · theme
+1. **Header** (full width): isvara · Read · Ask · Applications · Practice · Tools · Downloads · Search ⌘K · theme
 2. **Title** (columns 1 to 9 of 12): Ask Agent E2 · Day 2 operations of VCF and vSphere
 3. **New thread** (columns 10 to 12 of 12, to use)
 4. **About: CPU Ready (opened from a page of the Book)** (columns 1 to 12 of 12, only in that case)
@@ -318,6 +326,7 @@ The page a CIO reads in three minutes ([design-directions.md](design-directions.
 7. **Question box** (columns 1 to 10 of 12, to use): Ask a question…
 8. **Send** (columns 11 to 12 of 12, to use)
 9. **Files and the privacy box** (columns 1 to 12 of 12, to use): + Screenshot (up to 5 × 5 MB) · + CSV (up to 3 × 2 MB); I removed IP addresses and host names (Send stays off until ticked)
+10. **Link under the page** (columns 1 to 12 of 12): How Ask is kept safe (shown once that page is built)
 
 </details>
 <!-- end wireframe ask -->
@@ -332,13 +341,11 @@ The page a CIO reads in three minutes ([design-directions.md](design-directions.
 
 <details><summary>The parts, top to bottom</summary>
 
-1. **Header** (full width): isvara · Read · Ask · Applications · Practice · Tools · How it's built · Download · About us · Search ⌘K · theme
+1. **Header** (full width): isvara · Read · Ask · Applications · Practice · Tools · Downloads · Search ⌘K · theme
 2. **Title** (columns 1 to 12 of 12): Practice · quizzes and a game on private cloud operations
-3. **Quiz** (columns 1 to 4 of 12, to use): A path or a crossing; 10 questions; Start a round
-4. **Mastery map** (columns 5 to 8 of 12, to use): Paths × lenses, filled as you prove each part; Open
-5. **Today's question** (columns 9 to 12 of 12, to use): One question for everyone; Answer
-6. **Quiz of the week** (columns 1 to 6 of 12, to use): Five questions for the week; Play
-7. **2am game** (columns 7 to 12 of 12, to use): Three incidents; Play
+3. **Mastery map** (columns 1 to 4 of 12, to use): Paths × lenses; pick a cell to play up to 10 questions; Open
+4. **Quiz of the week** (columns 5 to 8 of 12, to use): Five questions for the week; Play
+5. **2am game** (columns 9 to 12 of 12, to use): Three incidents; Play
 
 </details>
 <!-- end wireframe practice -->
@@ -347,7 +354,7 @@ The page a CIO reads in three minutes ([design-directions.md](design-directions.
 
 ### Tools
 
-- `/tools` lists the tools in three groups. Plan and prove: Capacity planner (first), Failover capacity. Measure and operate: Super metric builder, Dashboard blueprint, RVTools health check. Diagnose: Advanced troubleshooting (the author's talk).
+- `/tools` lists the tools in three groups. Plan and prove: Capacity planner (first), TCO calculator, Failover capacity. Measure and operate: Super metric builder, Dashboard blueprint, RVTools health check. Diagnose: Advanced troubleshooting (the author's talk).
 - Every tool page has its inputs on the left and its result on the right; each number cites the section of the Book and catalog row it comes from.
 
 <!-- wireframe tool: generated by build/website/scripts/draw-wireframes.mjs, do not edit -->
@@ -355,7 +362,7 @@ The page a CIO reads in three minutes ([design-directions.md](design-directions.
 
 <details><summary>The parts, top to bottom</summary>
 
-1. **Header** (full width): isvara · Read · Ask · Applications · Practice · Tools · How it's built · Download · About us · Search ⌘K · theme
+1. **Header** (full width): isvara · Read · Ask · Applications · Practice · Tools · Downloads · Search ⌘K · theme
 2. **Trail and title** (columns 1 to 12 of 12): Tools / Capacity planner
 3. **Inputs** (columns 1 to 5 of 12, to use): Hosts, cores, memory; Class of service; The values are kept in the address
 4. **Result** (columns 6 to 12 of 12): VMs per cluster, headroom, the verdict
@@ -363,6 +370,82 @@ The page a CIO reads in three minutes ([design-directions.md](design-directions.
 
 </details>
 <!-- end wireframe tool -->
+
+The Advanced troubleshooting page (R-TOOL-010):
+
+<!-- wireframe tool-advanced-troubleshooting: generated by build/website/scripts/draw-wireframes.mjs, do not edit -->
+![Advanced troubleshooting, desktop](wireframes/tool-advanced-troubleshooting.svg)
+
+<details><summary>The parts, top to bottom</summary>
+
+1. **Header** (full width): isvara · Read · Ask · Applications · Practice · Tools · Downloads · Search ⌘K · theme
+2. **Trail and title** (columns 1 to 12 of 12): Tools / Advanced Troubleshooting; Click a box to read more
+3. **The premise box** (columns 1 to 12 of 12, to use): Click to open the detail in place
+4. **Region 01, the incident: one box** (columns 1 to 4 of 12, to use): Click to open
+5. **Region 02, availability: two boxes** (columns 1 to 4 of 12, to use): Each with its link to the Book
+6. **Region 03, performance: nine boxes** (columns 5 to 8 of 12, to use): Three to a row
+7. **Region 04, the operating model: two boxes** (columns 9 to 12 of 12, to use): A box opens one at a time
+8. **The four regions in short, and the link to ask** (columns 1 to 12 of 12): No frame, no Present button, no timer, no bottom menu
+
+</details>
+<!-- end wireframe tool-advanced-troubleshooting -->
+
+- The TCO calculator at `/tools/tco-calculator` is a flow. A map of six steps stays at the top. Each step reads from the one before it: "Takes from" names the numbers it uses, as links to those numbers, and "Gives" names the numbers it hands on. Every number shows its formula with the values filled in.
+
+<!-- wireframe tool-flow: generated by build/website/scripts/draw-wireframes.mjs, do not edit -->
+![The TCO calculator, a flow of six steps, desktop](wireframes/tool-flow.svg)
+
+<details><summary>The parts, top to bottom</summary>
+
+1. **Header** (full width): isvara · Read · Ask · Applications · Practice · Tools · Downloads · Search ⌘K · theme
+2. **Trail and title** (columns 1 to 12 of 12): Tools / TCO calculator
+3. **The map** (columns 1 to 12 of 12): Your VMs → VMs per host → Cost of one host → Cost of one VM → Your private cloud → Public cloud and saving; Each box shows its headline number and scrolls to its step
+4. **Step 1, Your VMs** (columns 1 to 12 of 12, to use): Takes from: nothing; Number of VMs · split across Gold, Silver, Bronze · the standard VM · drop an RVTools export; Gives: VMs in each class, the standard VM
+5. **Step 2, VMs per host** (columns 1 to 12 of 12, to use): Takes from: VMs in each class, the standard VM (links to those numbers); Host cores, speed, memory, sockets · hosts in a cluster · spare hosts · open in the capacity planner; Gives: VMs per host in each class, and the limit that binds
+6. **Steps 3 to 5** (columns 1 to 12 of 12): Cost of one host, cost of one VM in each class, your private cloud; Each with Takes from, its inputs and Gives; each number shows its formula with the values filled in
+7. **Step 6, Public cloud, and the saving** (columns 1 to 12 of 12, to use): Takes from: the total cost of step 5, the standard VM; Public price, extras, discount · the saving as a range · what the comparison leaves out
+8. **Exports** (columns 1 to 12 of 12): Ask about this result · Copy as Markdown · Print report · Copy link
+
+</details>
+<!-- end wireframe tool-flow -->
+
+The Spec-driven Development contents page (R-CONTENT-022, R-CONTENT-030):
+
+<!-- wireframe how-its-built: generated by build/website/scripts/draw-wireframes.mjs, do not edit -->
+![Spec-driven Development contents, desktop](wireframes/how-its-built.svg)
+
+<details><summary>The parts, top to bottom</summary>
+
+1. **Header** (full width): isvara · Read · Ask · Applications · Practice · Tools · Downloads · Search ⌘K · theme
+2. **Title and introduction** (columns 1 to 12 of 12): Spec-driven Development; A tutorial on spec-driven development with an AI agent · Start here
+3. **The method: first the specification, then the loop for each piece of work** (columns 1 to 12 of 12, to use): Step cards; each links to its chapter; Also: links and Templates
+4. **How Isvara works: heading and one sentence** (columns 1 to 12 of 12): Replaces Powered by. Open a box to read more
+5. **Band Written (3 boxes)** (columns 1 to 3 of 12): The Book; Agent E2's knowledge; The specification
+6. **Band Built and checked (4 boxes)** (columns 4 to 7 of 12): The pinned copies; The site's code; Checks on every change; Hosting
+7. **Band Served and used (6 boxes)** (columns 8 to 12 of 12): Reading and search · Tools in your browser; Stores · MCP server; Ask: the guard · Agent E2 answers; Arrows join the boxes that pass something on
+8. **The same, as text (closed)** (columns 1 to 12 of 12, to use): Every box and every arrow as plain text
+9. **Built with** (columns 1 to 12 of 12): Next.js · React · Vercel · Upstash Redis · GitHub · SheetJS · Model Context Protocol SDK: owner, use, licence
+
+</details>
+<!-- end wireframe how-its-built -->
+
+On a phone, the page stacks the bands:
+
+<!-- wireframe phone-how-its-built: generated by build/website/scripts/draw-wireframes.mjs, do not edit -->
+![Spec-driven Development contents on a phone, phone](wireframes/phone-how-its-built.svg)
+
+<details><summary>The parts, top to bottom</summary>
+
+1. **Header** (full width): isvara · Search · Menu
+2. **Title and introduction** (columns 1 to 4 of 4): Spec-driven Development
+3. **The method, step cards in one column** (columns 1 to 4 of 4, to use): Each links to its chapter
+4. **How Isvara works** (columns 1 to 4 of 4): Open a box to read more
+5. **Band Written: 3 boxes, full width** (columns 1 to 4 of 4, to use): Arrow down
+6. **Band Built and checked: 4 boxes** (columns 1 to 4 of 4, to use): Arrow down
+7. **Band Served and used: 6 boxes** (columns 1 to 4 of 4, to use): The same, as text · Built with
+
+</details>
+<!-- end wireframe phone-how-its-built -->
 
 ### The smaller pages
 
@@ -397,12 +480,12 @@ J3 A live problem
    ends on: the source, in the Book or as a knowledge file
 J4 What changed
    home > "This week" > What's New > a corrected page
-   ends on: the page, showing "Corrected on"
+   ends on: What's New, showing the correction with its date and a link to the page
 J5 Testing myself
-   home > today's question > Practice > a quiz round on CPU > a wrong answer's link
+   home > Practice > a quiz round on CPU > a wrong answer's link
    ends on: the section that explains it, and the mastery map updated
 J6 Correcting a page
-   a page of the Book > "Report a mistake" > the visitor's own mail program, subject and address filled in
+   a page of the Book > footer "Write to us" > the visitor's own mail program
    ends on: the email sent by the visitor, with nothing stored by the site
 J7 A capacity question
    Tools > Capacity planner > a cluster entered > the result > its citation
@@ -417,13 +500,13 @@ J8 A leader's three minutes
 
 - **The header carries the four return reasons and Practice.** Why: a visitor returns for learning, an expert, tools and what changed (SCOPE-9), and Practice is the way back for learners. Rejected: one entry per feature, as today's header has seven, because the menu then lists features and the reasons disappear among them; a single "Explore" entry, because it hides the reasons. Serves: R-SITE-001, GOAL-6.
 - **The home page asks and searches first, and the three paths come next.** Why: the visitor with a live problem (J3) and the visitor with one question (J1) want the shortest way to an answer; the learner (J2) is one click lower. Rejected: the paths first and Ask below them, because the visitor with a problem then has to scroll. Serves: R-SITE-002, J1, J3.
-- **A topic is a course of six lessons in teaching order: how it works, how it is measured, how its performance is managed, how its capacity is managed, when it goes wrong, check yourself.** Why: the author asked for proper training material (2026-11-29); the four lenses give the order, with the lens of management taken as performance and capacity, and a lesson the Book lacks shows as a gap. Rejected: four lens columns of pages side by side, because they read as a catalogue with no order to follow. Serves: R-CONTENT-010, R-CONTENT-012, J2.
-- **A page of the Book puts its links to the rest of the site in a right column, and three actions under them: ask, download the book, report a mistake.** Why: the reader at the end of a section looks for the next step, and each action starts a journey (J3, J6). Rejected: the links at the end of the page only, because a reader of a long chapter never reaches them. Serves: R-CONTENT-006, R-ASK-005, J1, J6.
+- **A topic is a course of six lessons in teaching order: how it works, how it is measured, how its performance is managed, how its capacity is managed, when it goes wrong, check yourself.** Why: the Book needs proper training material; the four lenses give the order, with the lens of management taken as performance and capacity, and a lesson the Book lacks shows as a gap. Rejected: four lens columns of pages side by side, because they read as a catalogue with no order to follow. Serves: R-CONTENT-010, R-CONTENT-012, J2.
+- **A page of the Book puts its links to the rest of the site in a right column against the right edge, and two actions under them: ask and download the book. Nothing sits above the title.** Why: the reader at the end of a section looks for the next step, and each action starts a journey (J3); E1 removed the trail, "Report a mistake", the courses, the diagrams and the dates above the title (E1, 2026-12-07, round 10 of the author's input). Rejected: the links at the end of the page only, because a reader of a long chapter never reaches them. Serves: R-CONTENT-006, R-ASK-005, J1.
 - **Ask keeps one thread across pages, as AskIO does today.** Why: a visitor moves between pages while asking. Rejected: a new thread per page, because the context is lost. Serves: R-ASK-001, J3.
-- **Practice is one page of five tiles.** Why: one place to find every way to practise (R-PRACTICE-001). Rejected: separate header entries for the quiz and the 2am game, because the header is for return reasons. Serves: R-PRACTICE-001, J5.
+- **Practice is one page of four tiles.** Why: one place to find every way to practise (R-PRACTICE-001). Rejected: separate header entries for the quiz and the 2am game, because the header is for return reasons. Serves: R-PRACTICE-001, J5.
 - **The Book is one guide: the SP5 framework read in its order, and a technical grid entered from three starts.** Why: the author wrote one coherent book, and a reader keeps its thread when every page sits in the book's order and links to the pages it names; the framework is explained best one way, and a technical reader starts from an object, a technology or an operation and branches to the other two (the author, 2026-11-29). The grid is one map of points, each with one page, and the routes are ways through it, so a point reached six ways is written and indexed once. Rejected: separate articles, one per knowledge file, each standing alone, because the reader loses the book's argument; three separate trees, one per start, because the same point would get six pages that drift apart; a Product path, because the Book is written by object and technology, and the products fold into the objects they hold; Level 100 to 400 labels on pages, because the levels are Agent E2's check of its own knowledge and the Book is read as a whole. Serves: R-CONTENT-009, J1, J2.
-- **A leader reaches the corrections from the home page's first screen, through the quote of the week, and from the footer.** Why: a CIO decides in three minutes whether the site is credible and does not read the mechanism of a counter (design-directions.md, section A CIO's first three minutes); the answer and one correction on the first screen, then all eleven on one printable page, give that without typing. Rejected: a header entry, because the header is for the administrator's return reasons and the home page already leads to the page; a separate site or a sign-in for leaders, because the corrections link into the same Book; a quote of the day, because the author's corrections and the 20 quotes from the Book last 20 weeks at one a week and a few weeks at one a day, and a leader does not visit daily. Serves: R-SITE-014, R-JOURNEY-009, GOAL-6.
-- **Write to us is in the footer, the menu and on every page of the Book as "Report a mistake", and the header leaves it out.** Why: most corrections start from a page the visitor is reading (J6). Rejected: a header entry, because the header is for return reasons; a Contribute page with a form and a private queue, because the author expects few messages and a form is what bots attack. Serves: R-WRITE-001, R-WRITE-003, J6.
+- **A leader reaches the corrections from the home page's first screen, through the quote of the week.** Why: a CIO decides in three minutes whether the site is credible and does not read the mechanism of a counter (design-directions.md, section A CIO's first three minutes); the answer and one correction on the first screen, then all eleven on one printable page, give that without typing. Rejected: a header entry, because the header is for the administrator's return reasons and the home page already leads to the page; a separate site or a sign-in for leaders, because the corrections link into the same Book; a quote of the day, because the author's corrections and the 20 quotes from the Book last 20 weeks at one a week and a few weeks at one a day, and a leader does not visit daily. Serves: R-SITE-014, R-JOURNEY-009, GOAL-6.
+- **Write to us is in the footer and the compact menu, and the header leaves it out.** A page of the Book no longer carries "Report a mistake" (E1, 2026-12-07, round 10 of the author's input). Why: the footer is on every page, and a correction names its page in the visitor's own words (J6). Rejected: a header entry, because the header is for return reasons; a Contribute page with a form and a private queue, because the author expects few messages and a form is what bots attack. Serves: R-WRITE-001, R-WRITE-003, J6.
 - **A phone shows an invitation in place of a desktop page.** Why: the author asked for the desktop to be the product and the phone to invite visitors to it (PRINCIPLE-8); a calculator or the quiz squeezed into 375 pixels teaches less than a card that says what waits on the desktop. Rejected: a responsive layout of every page, because it puts the same features on a screen where they do not work; hiding the desktop pages from the phone, because a shared link would then lead nowhere. Serves: R-SITE-008, R-CONTENT-019.
 - **The entry pages are chosen by where a visitor comes from.** Why: each source brings a visitor with a different first need, and the page they land on must meet it alone (Q-ISVARA-2). Rejected: sending every visitor to the home page, because a search result that opens a home page loses the reader. Serves: R-JOURNEY-001, R-JOURNEY-004, R-JOURNEY-005, GOAL-6.
 - **The wireframes are drawn from one list of parts.** Why: a reviewer judges a layout by what lines up with what, which text art cannot show, and the author asked for drawn wireframes (round 6 in the workspace's [author input](https://github.com/e1-rahabok/private-cloud-workspace/tree/main/spec/author-input)). The list in [build/website/scripts/draw-wireframes.mjs](../build/website/scripts/draw-wireframes.mjs) places each part on the real screen grid, draws the SVG, and writes the same parts as text under it, and `node build/website/scripts/draw-wireframes.mjs --check` fails in CI when the two differ, so the drawing cannot drift from the text the page tests read. Rejected: text art in the file, because it cannot show alignment and reads as a puzzle; hand-drawn images or a design tool's export, because nothing checks them against the text; high-fidelity mock-ups, because they fix colours and copy that the look and the build decide, and invite surprise when the page differs. Serves: R-SITE-002, R-SITE-008, R-JOURNEY-001 to R-JOURNEY-008.

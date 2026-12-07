@@ -3,7 +3,8 @@
 //   BASE_URL=http://localhost:3000 node ../../qa/test-search.mjs   also 013b and 013c in a real browser against a running build
 import { readFileSync } from 'node:fs'
 import { timedTest } from '../build/website/site-logic/book-reading/timedRegex.mjs'
-import { extractFigures, safeRegex, searchIndex, variants } from '../build/website/site-logic/book-reading/searchIndex.mjs'
+import { extractFigures, safeRegex, variants } from '../build/website/site-logic/book-reading/searchIndex.mjs'
+import { searchIndex } from '../build/website/site-logic/book-reading/searchEngine.mjs'
 import { req } from './lib/website-modules.mjs'
 
 const problems = []

@@ -24,16 +24,17 @@ What each page does, in one short file per page, is in [pages/](pages), with its
 | `/ask` | Ask: today AskIO over the books; M5 moves it to Agent E2. For: Reader. | live, M5 | R-ASK-001, R-ASK-002 |
 | `/tools` | The tools index. For: Practitioner. | live, M6 | R-TOOL-001 |
 | `/tools/capacity-planner` | Capacity planner. For: Practitioner. | live, M6 | R-TOOL-002 |
+| `/tools/tco-calculator` | TCO calculator, a flow of six steps. For: Practitioner. | live, M6 | R-TOOL-011 |
 | `/tools/super-metric` | Super metric builder. For: Practitioner. | live, M6 | R-TOOL-004 |
 | `/tools/dashboard-blueprint` | Dashboard blueprint. For: Practitioner. | live, M6 | R-TOOL-005 |
 | `/tools/failover-capacity` | Failover capacity. For: Practitioner. | live, M6 | R-TOOL-003 |
-| `/tools/advanced-troubleshooting` | The Advanced Troubleshooting talk as an explorable canvas. For: Reader. | live, M6 | R-TOOL-003 |
+| `/tools/advanced-troubleshooting` | Advanced troubleshooting as an infographic: click a box to read more. For: Reader. | live, M6 | R-TOOL-003, R-TOOL-010 |
 | `/health-check` | The RVTools health check; it stays as it is in release 1.0. For: Practitioner. | live, after release 1.0 | R-TOOL-006 |
 | `/fleet` | The Fleet Console, framed; see the notes below. For: Practitioner. | live, M6 | R-TOOL-007 |
 | `/2am` | The 2am game; it stays as it is in release 1.0. For: Reader. | live, after release 1.0 | R-PRACTICE-007 |
 | `/download` | Downloads, and one zip of the Office files (the zip after release 1.0). For: Reader. | live, M7 | R-SITE-005, R-DEPLOY-007 |
 | `/mcp` | The page that documents the MCP server. For: Practitioner. | live, M7 | R-SITE-006, R-MCP-013 |
-| `/team` | About us; it also says how to write to the author. For: Every visitor. | live, M5 | R-WRITE-002 |
+| `/team` | Team; it also says how to write to the author. For: Every visitor. | live, M5 | R-WRITE-002 |
 | `/how-its-built` | The method as an infographic; each step links to its chapter. For: Reader. | parallel only, M3.6 | R-CONTENT-022 |
 | `/how-its-built/<chapter>` | One chapter of the tutorial. For: Reader. | parallel only, M3.6 | R-CONTENT-022 |
 | `/how-its-built/templates` | The tutorial's templates: the list. For: Reader. | parallel only, M3.6 | R-CONTENT-022 |
@@ -58,7 +59,6 @@ What each page does, in one short file per page, is in [pages/](pages), with its
 | `/practice` | Practice: the page that leads to every round. For: Reader. | parallel only, M6 | R-PRACTICE-001 |
 | `/practice/quiz` | A quiz round on a path or crossing. For: Reader. | parallel only, M6 | R-PRACTICE-002 |
 | `/practice/mastery` | The mastery map. For: Reader. | parallel only, M6 | R-PRACTICE-004 |
-| `/practice/daily` | The daily question. For: Reader. | parallel only, M6 | R-PRACTICE-006 |
 | `/practice/week` | The quiz of the week. For: Reader. | parallel only, M6 | R-PRACTICE-008 |
 | `/week/<week>` | The quote of the week and its detail. For: Reader. | parallel only, M6 | R-SITE-012 |
 | `/leaders` | CIO brief: the author’s SP5 corrections on one page. For: Leader. | parallel only, M7 | R-SITE-014 |
@@ -81,7 +81,7 @@ What each page does, in one short file per page, is in [pages/](pages), with its
 
 ## Links out and menus
 
-- **Try the PCM demo** is a link in the footer, in the Applications menu and on `/applications`. It opens PCM's public demo at its own address, in a new tab. The parallel site shows the link from M3.5 (R-SITE-011). It is no page of isvara.io.
+- **Try the PCM demo** is a link in the menu, in the Applications menu and on `/applications`. It opens PCM's public demo at its own address, in a new tab. The parallel site shows the link from M3.5 (R-SITE-011). It is no page of isvara.io.
 - **Applications** is a header entry that opens `/applications`, the page of the two on-premises applications. Its menu lists PCM and, from the day its hosted copy is live, Your own vCenter (R-SITE-001, R-SITE-021, R-VCENTER-013).
 - **Search** (⌘K) and Ask, both in the header, are on every page. They open no address of their own, and search uses the address `/api/search`, which the check leaves out because it serves no page.
 
@@ -90,7 +90,7 @@ What each page does, in one short file per page, is in [pages/](pages), with its
 Each redirects with a 308 to the page that covers it (R-CONTENT-015). The pages of the first group still exist on disk and sit in the first table until the milestone that removes them.
 
 - `/guide…` and `/map` redirect to `/learn` once M4 has built it. `/map` already redirects to `/guide`.
-- `/assess`, `/result`, `/tools/ops-score`, `/tools/sla-builder`, `/tools/cost-calculator`, `/tools/cluster-kpi` and `/tools/maturity` redirect to `/tools` once M6 removes them (R-TOOL-001).
+- `/assess`, `/result`, `/tools/ops-score`, `/tools/sla-builder`, `/tools/cluster-kpi` and `/tools/maturity` redirect to `/tools` once M6 removes them (R-TOOL-001). `/tools/cost-calculator` redirects to `/tools/tco-calculator` (R-TOOL-011).
 - `/estate` redirects to `/health-check`, and `/prototype/…` to the same path without the prefix.
 - `/fleet` answers 404 once M6 hides it (R-TOOL-007).
 - `/homelabs…` answers 404 and has no redirect, because the part is removed (R-REPO-011).
@@ -110,11 +110,11 @@ The same pages as the tables, by how a visitor moves down from the home page.
 ├── /knowledge/<id>                 A knowledge file, opened from a citation
 ├── /ask                            Ask Agent E2
 ├── /practice                       Practice
-│   ├── /practice/quiz  /practice/mastery  /practice/daily  /practice/week
+│   ├── /practice/quiz  /practice/mastery  /practice/week
 │   └── /2am
 ├── /tools                          The tools index
-│   ├── /tools/capacity-planner  /tools/failover-capacity  /tools/super-metric
-│   ├── /tools/dashboard-blueprint  /tools/advanced-troubleshooting
+│   ├── /tools/capacity-planner  /tools/tco-calculator  /tools/failover-capacity
+│   ├── /tools/super-metric  /tools/dashboard-blueprint  /tools/advanced-troubleshooting
 │   └── /health-check
 ├── /applications                   The two on-premises applications
 │   └── /applications/your-own-vcenter   added in M9

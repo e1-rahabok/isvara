@@ -169,7 +169,7 @@ What was checked: the maths of each tool in its code, against the Book, the new 
 
 ### Status of each finding against Agent E2
 
-Re-checked on 2026-11-30 against Agent E2's main branch, after E1 noted that Agent E2 holds the newest numbers. Every finding below is about isvara.io's tools. "Fixed in Agent E2" means Agent E2 already has the right model; isvara.io's tool still has the error, and the rebuild must read Agent E2 instead of keeping its own copy.
+Checked against Agent E2's main branch, which holds the newest numbers. Every finding below is about isvara.io's tools. "Fixed in Agent E2" means Agent E2 already has the right model; isvara.io's tool still has the error, and the rebuild must read Agent E2 instead of keeping its own copy.
 
 | Finding | Status |
 |---|---|
@@ -195,7 +195,7 @@ Re-checked on 2026-11-30 against Agent E2's main branch, after E1 noted that Age
 - Cause: each tool holds its own copy of the numbers. That is the drift the specification already forbids (every number from Agent E2's catalog). Fix once: every tool reads its ratios, overheads and limits from the catalog, and the tools share one host model.
 - Three tools score with old curves that Agent E2 has since replaced: the Operations Score, Cluster KPI and the health check. A reader who uses two of them gets two answers for one cluster.
 - The Operations Score is wired into more than its own page: the health check, the Ask screen's score pill, the site's agent tool for other AI clients, `/assess` and the home page all use it. Removing it means moving those first. E1's review did not list them.
-- No tool shows its workings as a flow. E1 asked for this on two tools. The architect applies it to every tool that computes: each result is traceable to its inputs.
+- No tool shows its workings as a flow. It applies to every tool that computes: each result is traceable to its inputs.
 
 ### 1. SLA Builder
 
@@ -331,7 +331,8 @@ Pages in PCM-Adapter's `docs/` that hold domain knowledge (limits, reasons, form
 
 The architect must settle these before a build. Nothing has been changed yet.
 
-- `requirements/tools.md`, R-TOOL-001, drops the Operations Score, the cost calculator, the SLA builder, Cluster KPI, Maturity and the self-assessment. This review keeps Cluster KPI (rebuilt), Maturity (combined) and the cost calculator (rebuilt). The scope item behind it, SCOPE-9 in the workspace brief, needs the same change.
+- Settled on 2026-12-06: the cost calculator is back as a guided flow (R-TOOL-011 to R-TOOL-014 in `requirements/tools.md`). R-TOOL-001 no longer lists it.
+- `requirements/tools.md`, R-TOOL-001, dropped the Operations Score, the cost calculator, the SLA builder, Cluster KPI, Maturity and the self-assessment. This review keeps Cluster KPI (rebuilt), Maturity (combined) and the cost calculator (rebuilt). The scope item behind it, SCOPE-9 in the workspace brief, needs the same change.
 - R-TOOL-005 says the dashboard blueprint comes from Agent E2's files. It must now also say it shows PCM screens.
 - No requirement yet covers the traceable calculation flow of the capacity planner and the cost calculator, the phone layout, or the new tools index without steps.
 - The workspace question Q-WS-41, the author's review of which tools stay, is answered by this review.
@@ -341,4 +342,4 @@ The architect must settle these before a build. Nothing has been changed yet.
 ## Open input for E1
 
 - Confirm the six Litmus Test questions are current in your Word book. The repository copy is an older edition.
-- For the Migration Project: answered by E1 on 2026-11-30: only kind 2 for release 1.0.
+- For the Migration Project: only kind 2 for release 1.0.

@@ -9,15 +9,14 @@ import { track, usageTool } from '@/site-logic/telemetry/usage';
 import { useShortcutLabel } from '@/site-logic/common/useShortcutLabel';
 import { PATH } from './model';
 import { PCM_DEMO_HREF, PCM_DEMO_LABEL } from '@/site-logic/common/pcmDemo';
-import { STACK } from './stack';
-import { MAIN, MORE, PHONE_DESKTOP, PHONE_SET, footerRows, isOn, type Entry } from './menus';
+import { frameWords, MAIN, MORE, PHONE_DESKTOP, PHONE_SET, footerRows, isOn, type Entry } from './menus';
 import type { BuiltLinks } from '@/site-logic/common/builtPages';
 import { invitationFor } from '@/site-logic/common/invitations.mjs';
 import { DesktopInvitation } from './DesktopInvitation';
 import { SigProvider, useSig } from './store';
+import { useWording } from '@/site-logic/wording/WordingProvider';
 import { MONO, SANS } from './ui';
 import dynamic from 'next/dynamic';
-import { useModalFocus } from './useModalFocus';
 
 // The palette is code of its own, fetched when it is opened or when the browser is idle (R-PERF-001).
 const Palette = dynamic(() => import('./Palette').then((m) => m.Palette), { ssr: false });
@@ -106,7 +105,6 @@ function Shell({ children, built }: { children: React.ReactNode; built: BuiltLin
       {/* Fleet Console fills the screen under the header; a footer below it would let the page scroll. */}
       {page !== 'fleet' && <Footer built={built} />}
       {S.palette && <Palette />}
-      {S.stack && <Stack />}
     </>
   );
 }
@@ -125,9 +123,10 @@ const menuLink: React.CSSProperties = { display: 'flex', justifyContent: 'space-
 const arrow: React.CSSProperties = { fontFamily: MONO, fontSize: '12px', color: 'var(--accent)' };
 
 function PhoneLink({ e, pathname }: { e: Entry; pathname: string | null }) {
+  const words = frameWords(useWording());
   return (
-    <Link href={e.href} aria-current={isOn(e, pathname) ? 'page' : undefined} data-write-link={e.label === 'Write to us' ? true : undefined} className="sig-btn" style={menuLink}>
-      {e.label}
+    <Link href={e.href} aria-current={isOn(e, pathname) ? 'page' : undefined} data-write-link={e.key === 'write-to-us' ? true : undefined} className="sig-btn" style={menuLink}>
+      {words[e.key]}
       <span style={arrow}>→</span>
     </Link>
   );
@@ -135,6 +134,8 @@ function PhoneLink({ e, pathname }: { e: Entry; pathname: string | null }) {
 
 function Header() {
   const { S, set, openPalette } = useSig();
+  const wording = useWording();
+  const words = frameWords(wording);
   const pathname = usePathname();
   const { theme, setTheme } = useTheme();
   const sc = useShortcutLabel();
@@ -147,15 +148,15 @@ function Header() {
 
   const dark = theme !== 'light';
   const themeIcon = dark ? '☀' : '☾';
-  const themeLabel = dark ? 'Switch to light theme' : 'Switch to dark theme';
+  const themeLabel = dark ? wording('frame', 'theme-to-light') : wording('frame', 'theme-to-dark');
   const toggleTheme = () => setTheme(dark ? 'light' : 'dark');
   const toggleMenu = () => set((s) => ({ menu: !s.menu }));
-  const nav = MAIN.map((e) => ({ label: e.label, href: e.href, active: isOn(e, pathname), inactive: !isOn(e, pathname) }));
+  const nav = MAIN.map((e) => ({ key: e.key, label: words[e.key], href: e.href, active: isOn(e, pathname), inactive: !isOn(e, pathname) }));
   const visitsPill = (pad: string) => (
-    <span title="Total visits to Isvara" className="sig-hide-phone" style={{ display: 'inline-flex', alignItems: 'center', gap: '7px', height: '40px', padding: pad, boxSizing: 'border-box', border: '1px solid rgba(var(--line-rgb),.14)', borderRadius: '7px', fontFamily: MONO, fontSize: '12px', whiteSpace: 'nowrap', flex: 'none' }}>
+    <span title={wording('frame', 'visits-title')} className="sig-hide-phone" style={{ display: 'inline-flex', alignItems: 'center', gap: '7px', height: '40px', padding: pad, boxSizing: 'border-box', border: '1px solid rgba(var(--line-rgb),.14)', borderRadius: '7px', fontFamily: MONO, fontSize: '12px', whiteSpace: 'nowrap', flex: 'none' }}>
       <span style={{ width: '7px', height: '7px', borderRadius: '50%', background: 'var(--accent)', animation: 'isv-pulse 2.4s infinite' }} />
       <b style={{ fontWeight: '600', color: 'var(--ink)', fontVariantNumeric: 'tabular-nums' }}>{visits == null ? '·' : visits.toLocaleString('en-GB')}</b>
-      <span style={{ color: 'var(--mute)' }}>visits</span>
+      <span style={{ color: 'var(--mute)' }}>{wording('frame', 'visits-label')}</span>
     </span>
   );
   const themeBtn = (
@@ -169,12 +170,12 @@ function Header() {
       <div style={{ display: 'flex', alignItems: 'center', gap: 'clamp(16px,3vw,40px)', maxWidth: '1360px', margin: '0 auto', padding: '14px clamp(18px,4vw,56px)' }}>
         <Link href={PATH.home} className="sig-btn" style={{ display: 'flex', alignItems: 'center', gap: '10px', padding: '0', border: '0', background: 'none' }}>
           <Mark size={28} />
-          <span style={{ fontSize: '21px', fontWeight: '600', letterSpacing: '-.02em' }}>Isvara</span>
+          <span style={{ fontSize: '21px', fontWeight: '600', letterSpacing: '-.02em' }}>{wording('frame', 'site-name')}</span>
         </Link>
         <div className="sig-hdr-wide" style={{ display: 'contents' }}>
           <nav style={{ display: 'flex', gap: '4px', flex: '1' }}>
             {nav.map((n) => (
-              <Fragment key={n.label}>
+              <Fragment key={n.key}>
                 {n.active && (
                   <Link href={n.href} aria-current="page" className="sig-btn" style={{ padding: '8px 10px', border: '0', borderRadius: '6px', background: 'rgba(var(--line-rgb),.08)', fontFamily: MONO, fontSize: '12px', letterSpacing: '.08em', textTransform: 'uppercase', color: 'var(--ink)', whiteSpace: 'nowrap' }}>
                     {n.label}
@@ -189,7 +190,7 @@ function Header() {
             ))}
           </nav>
           <button type="button" onClick={openPalette} className="h-line28" style={{ display: 'flex', alignItems: 'center', gap: '12px', padding: '8px 10px 8px 14px', border: '1px solid rgba(var(--line-rgb),.12)', borderRadius: '7px', background: 'var(--panel)', fontFamily: MONO, fontSize: '12.5px', color: 'var(--mute)', textAlign: 'left' }}>
-            <span style={{ flex: '1' }}>Search</span>
+            <span style={{ flex: '1' }}>{wording('frame', 'search')}</span>
             <span style={{ padding: '2px 6px', border: '1px solid rgba(var(--line-rgb),.14)', borderRadius: '4px', fontSize: '11px', color: 'var(--ink3)', whiteSpace: 'nowrap' }}>{sc('K')}</span>
           </button>
           {themeBtn}
@@ -197,28 +198,28 @@ function Header() {
         </div>
         <div className="sig-hdr-narrow" style={{ display: 'contents' }}>
           <span style={{ flex: '1' }} />
-          <button type="button" onClick={openPalette} style={{ padding: '10px 14px', border: '1px solid rgba(var(--line-rgb),.16)', borderRadius: '7px', background: 'none', fontFamily: MONO, fontSize: '12px' }}>
-            SEARCH
+          <button type="button" onClick={openPalette} style={{ padding: '10px 14px', border: '1px solid rgba(var(--line-rgb),.16)', borderRadius: '7px', background: 'none', fontFamily: MONO, fontSize: '12px', textTransform: 'uppercase' }}>
+            {wording('frame', 'search')}
           </button>
           {themeBtn}
-          <button type="button" onClick={toggleMenu} aria-expanded={S.menu} style={{ padding: '10px 14px', border: '1px solid rgba(var(--line-rgb),.16)', borderRadius: '7px', background: 'none', fontFamily: MONO, fontSize: '12px' }}>
-            {S.menu ? 'CLOSE' : 'MENU'}
+          <button type="button" onClick={toggleMenu} aria-expanded={S.menu} style={{ padding: '10px 14px', border: '1px solid rgba(var(--line-rgb),.16)', borderRadius: '7px', background: 'none', fontFamily: MONO, fontSize: '12px', textTransform: 'uppercase' }}>
+            {S.menu ? wording('frame', 'menu-close') : wording('frame', 'menu-open')}
           </button>
           {visitsPill('0 10px')}
         </div>
       </div>
       {S.menu && (
-        <nav className="sig-hdr-narrow" aria-label="Menu" style={{ display: 'flex', flexDirection: 'column', padding: '8px clamp(18px,4vw,56px) 20px', borderTop: '1px solid rgba(var(--line-rgb),.08)' }}>
+        <nav className="sig-hdr-narrow" aria-label={wording('frame', 'menu-label')} style={{ display: 'flex', flexDirection: 'column', padding: '8px clamp(18px,4vw,56px) 20px', borderTop: '1px solid rgba(var(--line-rgb),.08)' }}>
           <div className="m-tab" style={{ display: 'flex', flexDirection: 'column' }}>
             {nav.map((n) => (
-              <Link key={n.label} href={n.href} aria-current={n.active ? 'page' : undefined} className="sig-btn" style={menuLink}>
+              <Link key={n.key} href={n.href} aria-current={n.active ? 'page' : undefined} className="sig-btn" style={menuLink}>
                 {n.label}
                 <span style={arrow}>→</span>
               </Link>
             ))}
             {MORE.map((e) => (
-              <Link key={e.label} href={e.href} className="sig-btn" data-write-link={e.label === 'Write to us' ? true : undefined} style={menuLink}>
-                {e.label}
+              <Link key={e.key} href={e.href} className="sig-btn" data-write-link={e.key === 'write-to-us' ? true : undefined} style={menuLink}>
+                {words[e.key]}
                 <span style={arrow}>→</span>
               </Link>
             ))}
@@ -230,9 +231,9 @@ function Header() {
             )}
           </div>
           <div className="m-phone" style={{ display: 'flex', flexDirection: 'column' }}>
-            {PHONE_SET.map((e) => <PhoneLink key={e.label} e={e} pathname={pathname} />)}
-            <span style={{ margin: '22px 0 0', fontFamily: MONO, fontSize: '12px', letterSpacing: '.08em', textTransform: 'uppercase', color: 'var(--mute)' }}>Best on a desktop</span>
-            {PHONE_DESKTOP.map((e) => <PhoneLink key={e.label} e={e} pathname={pathname} />)}
+            {PHONE_SET.map((e) => <PhoneLink key={e.key} e={e} pathname={pathname} />)}
+            <span style={{ margin: '22px 0 0', fontFamily: MONO, fontSize: '12px', letterSpacing: '.08em', textTransform: 'uppercase', color: 'var(--mute)' }}>{wording('frame', 'best-on-desktop')}</span>
+            {PHONE_DESKTOP.map((e) => <PhoneLink key={e.key} e={e} pathname={pathname} />)}
           </div>
         </nav>
       )}
@@ -241,68 +242,25 @@ function Header() {
 }
 
 function Footer({ built }: { built: BuiltLinks }) {
-  const { set } = useSig();
+  const wording = useWording();
+  const words = frameWords(wording);
   const link: React.CSSProperties = { padding: '0', border: '0', background: 'none', font: 'inherit', color: 'var(--ink3)' };
-  const [first, second] = footerRows(built);
-  const cut = second.findIndex((e) => e.label === 'Downloads');
+  const [row] = footerRows(built);
   const one = (e: Entry) => (
-    <Link key={e.label} href={e.href} className="sig-btn h-text-accent" data-write-link={e.label === 'Write to us' ? true : undefined} style={link}>{e.label}</Link>
+    <Link key={e.key} href={e.href} className="sig-btn h-text-accent" data-write-link={e.key === 'write-to-us' ? true : undefined} style={link}>{words[e.key]}</Link>
   );
   return (
     <footer style={{ borderTop: '1px solid rgba(var(--line-rgb),.08)' }}>
       <div className="sig-foot" style={{ maxWidth: '1360px', margin: '0 auto', padding: '28px clamp(18px,4vw,56px)', fontFamily: MONO, fontSize: '12px', color: 'var(--mute2)' }}>
         <span style={{ display: 'flex', alignItems: 'center', gap: '8px', fontFamily: SANS, fontSize: '17px', fontWeight: '600', color: 'var(--ink)' }}>
           <Mark size={20} />
-          Isvara
+          {wording('frame', 'site-name')}
         </span>
-        <nav style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: '12px 18px', whiteSpace: 'nowrap' }}>
-          {first.map(one)}
-          {second.slice(0, cut).map(one)}
-          {PCM_DEMO_HREF && (
-            <a href={PCM_DEMO_HREF} target="_blank" rel="noopener" className="sig-btn h-text-accent" data-pcm-demo style={link}>{PCM_DEMO_LABEL}</a>
-          )}
-          {second.slice(cut).map(one)}
-          <button type="button" onClick={() => set({ stack: true })} className="h-text-accent" style={link}>Powered by</button>
+        <nav className="sig-foot-links" style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: '12px 0', whiteSpace: 'nowrap' }}>
+          {row.map(one)}
         </nav>
-        <span className="sig-foot-copy">© 2026 Isvara</span>
+        <span className="sig-foot-copy">{wording('frame', 'copyright')}</span>
       </div>
     </footer>
-  );
-}
-
-function Stack() {
-  const { set } = useSig();
-  const closeRef = useRef<HTMLButtonElement>(null);
-  const boxRef = useRef<HTMLDivElement>(null);
-  useModalFocus(boxRef);
-  useEffect(() => { closeRef.current?.focus(); }, []);
-  const close = () => set({ stack: false });
-  return (
-    <div onClick={close} style={{ position: 'fixed', inset: '0', zIndex: 60, display: 'flex', justifyContent: 'center', alignItems: 'flex-start', padding: 'min(10vh,96px) 16px 16px', background: 'rgba(6,7,9,.66)', backdropFilter: 'blur(4px)', overflowY: 'auto' }}>
-      <div ref={boxRef} role="dialog" aria-modal="true" aria-labelledby="sig-stack-title" onClick={(e) => e.stopPropagation()} style={{ width: 'min(760px,100%)', border: '1px solid rgba(var(--line-rgb),.14)', borderRadius: '18px', background: 'var(--panel2)', boxShadow: '0 40px 100px rgba(var(--shadow-rgb),calc(.6 * var(--shadow-k)))', overflow: 'hidden', animation: 'isv-rise .2s ease both' }}>
-        <div style={{ display: 'flex', alignItems: 'flex-start', gap: '16px', padding: '26px 26px 22px', borderBottom: '1px solid rgba(var(--line-rgb),.08)' }}>
-          <div style={{ flex: '1', minWidth: '0' }}>
-            <div style={{ fontFamily: MONO, fontSize: '12px', letterSpacing: '.08em', textTransform: 'uppercase', color: 'var(--accent)' }}>Powered by</div>
-            <h2 id="sig-stack-title" style={{ margin: '12px 0 0', fontSize: 'clamp(26px,3vw,34px)', fontWeight: 500, letterSpacing: '-.03em', lineHeight: 1.05 }}>The stack behind Isvara.</h2>
-            <p style={{ margin: '10px 0 0', maxWidth: '560px', fontSize: '15.5px', lineHeight: 1.6, color: 'var(--mute)' }}>A thin, modern stack: the platform, the model, live search, and the pipeline that keeps it current.</p>
-          </div>
-          <button ref={closeRef} type="button" onClick={close} aria-label="Close" className="h-line32" style={{ width: '36px', height: '36px', flex: 'none', display: 'grid', placeItems: 'center', border: '1px solid rgba(var(--line-rgb),.14)', borderRadius: '8px', background: 'none', fontSize: '15px', lineHeight: 1 }}>✕</button>
-        </div>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(min(100%,300px),1fr))', gap: '10px', padding: '20px 22px 22px' }}>
-          {STACK.map((s) => (
-            <a key={s.name} href={s.href} target="_blank" rel="noopener noreferrer" className="h-tint-border60" style={{ display: 'flex', alignItems: 'center', gap: '14px', padding: '14px 16px', border: '1px solid rgba(var(--line-rgb),.12)', borderRadius: '12px', background: 'var(--panel)', color: 'var(--ink)' }}>
-              <span style={{ width: '44px', height: '44px', flex: 'none', display: 'grid', placeItems: 'center', overflow: 'hidden', border: '1px solid rgba(var(--line-rgb),.1)', borderRadius: '10px', background: 'var(--bg)', color: 'var(--ink)' }}>
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                {s.img ? <img src={s.img} alt="" width={44} height={44} style={{ display: 'block', objectFit: 'cover' }} /> : s.mark}
-              </span>
-              <span style={{ minWidth: '0' }}>
-                <span style={{ display: 'block', fontSize: '16px', fontWeight: 600, letterSpacing: '-.01em' }}>{s.name}</span>
-                <span style={{ display: 'block', marginTop: '3px', fontSize: '13.5px', lineHeight: 1.45, color: 'var(--mute)' }}>{s.desc}</span>
-              </span>
-            </a>
-          ))}
-        </div>
-      </div>
-    </div>
   );
 }

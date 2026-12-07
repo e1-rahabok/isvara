@@ -4,17 +4,37 @@ import { BASE } from '@/site-logic/tutorial/tutorial.mjs';
 import { ALSO, LEADS, LOOP, SPECIFY } from '@/site-logic/tutorial/method.mjs';
 import { OG_IMAGE } from '@/site-logic/common/seo';
 import { MONO } from '@/user-interface/frame/ui';
+import { settings as answerService } from '@/site-logic/answering/agentE2.mjs';
+import { storeConnected } from '@/site-logic/common/redis';
+import { buildArchitecture } from '@/site-logic/infographics/architectureView';
+import { ArchitectureMap } from '@/user-interface/infographics/ArchitectureMap';
+import { BuiltWith } from '@/user-interface/infographics/BuiltWith';
+import { loadWording } from '@/site-logic/wording/load';
 
-const TITLE = 'How it is built: a tutorial';
-const DESC = 'A self-guided tutorial on spec-driven development with an AI agent: the method on one page, one chapter for each step, with drawings and templates.';
+export const dynamic = 'force-dynamic';
 
-export const metadata: Metadata = {
-  title: TITLE,
-  description: DESC,
-  alternates: { canonical: BASE },
-  openGraph: { images: OG_IMAGE, type: 'website', title: `${TITLE} · Isvara`, url: BASE },
-  twitter: { card: 'summary_large_image', title: `${TITLE} · Isvara`, description: DESC },
+const FILES = ['how-its-built'];
+const wordsOf = () => {
+  const files = loadWording(FILES);
+  return (file: string, entry: string): string => {
+    const value = files[file]?.[entry];
+    if (value === undefined) throw new Error(`wording/${file}.md has no entry ${entry}`);
+    return value;
+  };
 };
+
+export function generateMetadata(): Metadata {
+  const wording = wordsOf();
+  const TITLE = wording('how-its-built', 'browser-title');
+  const DESC = wording('how-its-built', 'browser-description');
+  return {
+    title: TITLE,
+    description: DESC,
+    alternates: { canonical: BASE },
+    openGraph: { images: OG_IMAGE, type: 'website', title: `${TITLE} · Isvara`, url: BASE },
+    twitter: { card: 'summary_large_image', title: `${TITLE} · Isvara`, description: DESC },
+  };
+}
 
 type Step = { name: string; ask: string; lead: keyof typeof LEADS; slug: string };
 
@@ -46,32 +66,38 @@ function Card({ step, n }: { step: Step; n: number }) {
 
 // The contents page of the tutorial (R-CONTENT-022, T-CONTENT-022e): the method as one picture. Each step opens its chapter.
 // The sidebar beside it lists the chapters, so this page holds no list of them.
-export default function HowItsBuilt() {
+export default function SpecDrivenDevelopment() {
+  const wording = wordsOf();
+  // What the deployment has connected is read when the page is served: the settings that Ask and the stores read (R-CONTENT-030).
+  const view = buildArchitecture(wording, { answer: Boolean(answerService()), store: storeConnected() });
   const kicker: React.CSSProperties = { fontFamily: MONO, fontSize: '12px', letterSpacing: '.08em', textTransform: 'uppercase', color: 'var(--mute)', margin: '36px 0 0' };
   return (
     <div className="sig-site prose sig-prose">
-      <h1>How it is built</h1>
-      <p>A tutorial on spec-driven development with an AI agent. You write down what the system is and must do. The agent builds from those files, and a separate quality assurance (QA) session tests the build before it merges. Open a step to read its chapter.</p>
-      <p><Link href={`${BASE}/start-here`} className="h-text-accent" style={{ textDecoration: "underline" }}>Start here</Link> for the steps in the order a first project takes them.</p>
+      <h1>{wording('how-its-built', 'page-title')}</h1>
+      <p>{wording('how-its-built', 'page-intro')}</p>
+      <p><Link href={`${BASE}/start-here`} className="h-text-accent" style={{ textDecoration: "underline" }}>{wording('how-its-built', 'start-here-link')}</Link> {wording('how-its-built', 'start-here')}</p>
 
-      <div style={kicker}>First, write the specification</div>
+      <div style={kicker}>{wording('how-its-built', 'specify-label')}</div>
       <div style={grid}>
         {SPECIFY.map((s, i) => <Card key={s.name} step={s as Step} n={i + 1} />)}
       </div>
 
-      <div style={kicker}>Then repeat for every piece of work</div>
+      <div style={kicker}>{wording('how-its-built', 'loop-label')}</div>
       <div style={grid}>
         {LOOP.map((s, i) => <Card key={s.name} step={s as Step} n={i + 1} />)}
       </div>
-      <p style={{ fontSize: '14.5px', color: 'var(--ink3)' }}><span aria-hidden="true">↺ </span>A failed test goes back to the build. A correction or a new answer starts the next piece of work, and it changes the specification before any code.</p>
+      <p style={{ fontSize: '14.5px', color: 'var(--ink3)' }}><span aria-hidden="true">↺ </span>{wording('how-its-built', 'loop-note')}</p>
 
-      <div style={kicker}>Also</div>
+      <div style={kicker}>{wording('how-its-built', 'also-label')}</div>
       <p style={{ marginTop: '10px' }}>
         {ALSO.map((a, i) => (
           <span key={a.slug}>{i > 0 ? ' · ' : ''}<Link href={`${BASE}/${a.slug}`} className="h-text-accent" style={{ textDecoration: "underline" }}>{a.name}</Link></span>
         ))}
-        {' · '}<Link href={`${BASE}/templates`} className="h-text-accent" style={{ textDecoration: "underline" }}>Templates</Link>
+        {' · '}<Link href={`${BASE}/templates`} className="h-text-accent" style={{ textDecoration: "underline" }}>{wording('how-its-built', 'templates-link')}</Link>
       </p>
+
+      <ArchitectureMap view={view} />
+      <BuiltWith view={view} />
     </div>
   );
 }

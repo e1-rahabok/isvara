@@ -10,14 +10,16 @@ Source: SCOPE-9 (return reasons: learning, an expert to ask, tools, knowing what
 
 - Given any page at desktop width
 - When the header shows
-- Then it holds Read, Ask, Applications, Practice, Tools, How it's built, Download and About us, then search, the visits counter (R-SITE-020) and the theme switch
-- And Read opens `/learn`, Applications opens `/applications` (R-SITE-021) and lists PCM and, from the day its hosted copy is live, Your own vCenter (R-VCENTER-013), and About us opens `/team`
-- And the footer and the compact menu hold What's New, Write to us, the manual, The whole concept and MCP
-- And no page shows a count of articles or pages (the author, 2026-11-29: counts "can get wrong" and "will only clutter the screen"); the one count the header keeps is the visits counter, which the author asked to keep on 2026-12-01 ([R-SITE-020](#r-site-020-the-header-keeps-a-visits-counter-with-the-countries-behind-it))
+- Then it holds Read, Ask, Applications, Practice, Tools and Downloads, then search, the visits counter (R-SITE-020) and the theme switch
+- And Read opens `/learn`, Applications opens `/applications` (R-SITE-021) and lists PCM and, from the day its hosted copy is live, Your own vCenter (R-VCENTER-013)
+- And the footer holds five links and no more: Downloads, Manual, Spec-driven Development, Write to us and Team, told apart by a thin vertical line between them (the author, 2026-12-06, round 9, "Add a divider or something so they are visually separated."; below 600 pixels the links stand in two columns, the line between the columns only), and the compact menu holds What's New, Write to us, the manual, The whole concept and MCP after the header's entries
+- And the Tools page links to MCP, and the Ask page links to How Ask is kept safe once that page is built, so no page loses its only link when the footer shrinks
+- And no page shows a count of articles or pages (a count can go wrong and clutters the screen); the one count the header keeps is the visits counter ([R-SITE-020](#r-site-020-the-header-keeps-a-visits-counter-with-the-countries-behind-it))
 - And every entry is a link, not a button
 
 Test scenarios:
 - T-SITE-001a (anywhere, page test): the header's entries are the ones listed, in order, each an `<a href>`; at 1,000 pixels the menu holds them all; at 375 pixels it holds the phone menu of R-SITE-008.
+- T-SITE-001c (anywhere, page test in `qa/test-menu.mjs`): `/tools` holds a link to `/mcp`; `/ask` holds a link to `/safety` exactly when that page is built.
 - T-SITE-001b (anywhere, page test): the home page, `/learn`, a course page, a page of the Book and the footer hold no count of articles or pages, and the only count in the header is the visits counter.
 
 ### R-SITE-002 The home page opens the three paths
@@ -28,15 +30,20 @@ Source: SCOPE-9 (the home page: the three paths, Ask, search, this week's change
 
 - Given the home page
 - When it opens
-- Then it shows the search box and the Ask box, the three paths to read, the author's answer (from reactive to proactive, from alert-driven to insight-driven) as a line under the title, and the quote of the week (R-SITE-012) in a box of its own, titled by itself, with a link titled "CIO brief: the eleven corrections on one page" to the page for CIOs (R-SITE-014), the quiz of the week (R-PRACTICE-008), the two applications (R-SITE-021), the big picture, Download and How it's built
+- Then it shows the search box and the Ask box, the three paths to read, the main text of [home.md](pages/home.md) under the title, and the quote of the week (R-SITE-012) in a box of its own, titled by itself, with a link titled "CIO brief: the eleven corrections on one page" to the page for CIOs (R-SITE-014), the quiz of the week (R-PRACTICE-008), the two applications (R-SITE-021), the big picture and Spec-driven Development
+- And the big picture is one drawing of six short names (The Book, The AI Brain, The Site, The Data, The Demo, The Workshop, last, at the right end, with an arrow into it from The Book, The Site and The Demo, and an arrow from The Book to The Site as well as from The AI Brain) that is one link to `/concept`, read by a screen reader as one link with a label of its own, reachable by keyboard with a visible focus, and readable in the light and the dark theme (the author, 2026-12-06, [round 8](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/author-input/interview-round-8.md), section Home page: one-line title, the big picture as one infographic, full-width Search and Ask)
+- And the title "Private Cloud Management" stands on one line at desktop widths, and the search box and the Ask box each span the full width of the page's content
 - And the whole box of the quote of the week is one link to the quote's page (R-SITE-012), with the "CIO brief" link above it as a second link
 - And the three paths take the most space on the screen, as the main content
-- And the parts come in the order of [requirements/pages/home.md](pages/home.md), set by the author on 2026-12-05: the title with search and Ask beside the big picture, the two applications beside the quote of the week, the quiz of the week beside the Book, then Download and How it's built; the order of the wireframes in [visitor-experience.md](../design/visitor-experience.md)
+- And the parts come in the order of [requirements/pages/home.md](pages/home.md): the title on one line, then the main text beside the big picture, then search and Ask across the full width, the two applications on a row of their own, each half the width, then the Tools row, then the quote of the week and the quiz of the week on one row, each half the width, then the Book, by itself on a row at the full width, then Spec-driven Development (one gap, 34 px at 1,440 pixels, between every two rows, the Tools heading counting as part of the Tools row; the welcome strip and Spec-driven Development on the last row of a first visit have one height where they share a row (below 900 pixels they stack); no Download box: Downloads is in the menu and the footer); the cards of a row are of equal height; the order of the wireframes in [visitor-experience.md](../design/visitor-experience.md)
+- And, directly under the two applications and above the quote of the week, on the desktop page, a Tools row across the full width has the heading "Tools" alone, with no small label above it, and two and a half cards on one row: the Capacity planner (`/tools/capacity-planner`) and the TCO calculator (`/tools/tco-calculator`, the Cost and Price calculator under its new name; `/tools/cost-calculator` redirects to it), then a third card at half the width of the others that says there are more tools and is one link to `/tools` (the author, 2026-12-06, round 9); a card whose page is not in the build shows without a link; the phone does not show the row
 - And each wireframe in [visitor-experience.md](../design/visitor-experience.md) is drawn by [build/website/scripts/draw-wireframes.mjs](../build/website/scripts/draw-wireframes.mjs) from the same list of parts that is written as text under it
 
 Test scenarios:
 - T-SITE-002a (anywhere, page test): each part of the home wireframes shows, in the wireframe's order, and its links resolve; at 1,440 pixels the three paths are the widest and tallest part.
 - T-SITE-002c (anywhere, page test): a click on the padding of the quote's box, outside its text, opens the quote's page; a click on the CIO brief link opens `/leaders`.
+- T-SITE-002f (anywhere, page test in `qa/test-home.mjs`): at 1,440, 1,024 and 768 pixels the title is one line; the big picture starts at the top of the main text, to its right, above the search box; it is one link to `/concept` with an accessible name, holds the six names in that order and no other text, is wider than tall with The Workshop as its rightmost box, fits inside its card, has no arrow through a box that is not its end, has an arrow from The Book to The Site and arrows from The Book, The Site and The Demo to The Workshop and none out of it, and takes focus from the keyboard; at 1,440 pixels its card starts no more than 60 pixels right of the main text and ends at the right edge of the content, and every gap between two boxes of the drawing is at least 40 drawing units wide, so the arrows and their heads show (the author, 2026-12-06); the search box and the Ask box each span the width of the page's content; at 375 pixels the big picture does not show and the page is no wider than the screen.
+- T-SITE-002g (anywhere, page test in `qa/test-home.mjs`): at 1,440 pixels the Tools row stands under the applications and above the quote and the Book, as wide as the content, with the heading "Tools" and no small label, and two and a half cards on one row, the third half the width of the second; the Capacity planner card opens `/tools/capacity-planner`; the third card, "More tools", opens `/tools`; the TCO card links to `/tools/tco-calculator` when that page is in the build and has no link when not; at 375 pixels the row is not shown.
 - T-SITE-002b (anywhere, automated by `npm run check:wireframes` in CI): every wireframe and the text under it match the list of parts; an edited SVG or text block fails.
 
 ### R-SITE-003 What's New lists each week's changes
@@ -49,7 +56,7 @@ Source: SCOPE-9 (a weekly summary of what changed, corrections marked); answer t
 - When it runs
 - Then it compares the new export with the pinned one and adds a draft entry to `/whats-new` in its pull request: the pages of the Book added, the site's own changes, and every changed page listed as "Updated" with its date, with no person involved
 - And a page is called a "Correction" only on the author's word in the project chat (the page and what was wrong); the architect thread then writes the entry into `build/website/book/corrections.json` in a pull request. An entry holds the page, the date, one plain sentence for the reader and the reference of the author's message; the file is `[]` until then, and `build/website/scripts/update-page-dates.mjs` reads its pages as the list of corrections
-- And a changed page with an entry shows as "Correction" with its sentence, and its "corrected on" date follows ([R-CONTENT-008](content.md#r-content-008-a-page-says-when-it-changed)); one without an entry shows as "Updated"
+- And a changed page with an entry shows as "Correction" with its sentence, and its "corrected on" date follows, on this page only ([R-CONTENT-008](content.md#r-content-008-a-page-says-when-it-changed)); one without an entry shows as "Updated"
 - And the refresh's pull request report names the changed pages that have no entry in `corrections.json`
 - And the pull request holds a short post for LinkedIn, X, Reddit and VMUG channels, for the author to post
 
@@ -138,10 +145,10 @@ Why: isvara.io is built for the desktop, and on a phone it offers only what suit
 Source: PRINCIPLE-8 (answer to Q-ISVARA-3: "Optimize for desktop not mobile"); the design in [visitor-experience.md](../design/visitor-experience.md), section On a phone.
 
 - Given a screen narrower than 768 pixels
-- When a page of the phone set opens (home, a page of the Book, a tutorial chapter, the whole concept, `/learn` and a course, Ask, today's question, What's New, search)
+- When a page of the phone set opens (home, a page of the Book, a tutorial chapter, the whole concept, `/learn` and a course, Ask, What's New, search, and the Advanced troubleshooting page, whose boxes stack in one column: R-TOOL-010)
 - Then it shows the parts listed for it in the section On a phone, in one column, with no sideways scrolling
 - And when any other page opens, the quiz round included, it shows only the invitation: what the page does, a screenshot, Copy link and Share, and links to the pages of the phone set that exist, so no What's New link shows until its page exists (R-SITE-003)
-- And the phone menu holds Learn, Ask, Today's question and What's New, then the desktop pages under "Best on a desktop"
+- And the phone menu holds Learn, Ask and What's New, then the desktop pages under "Best on a desktop"
 - And Ask on a phone takes a typed question and a photo, with no CSV file
 
 Test scenarios:
@@ -158,12 +165,13 @@ Source: SCOPE-9 (knowing what changed is a return reason); R-WRITE-001 (no form,
 - Given the home page, opened by a browser with no `iops:lastVisit` value in its local storage
 - When it opens
 - Then it shows the welcome strip of the first-visit wireframe, and writes today's date to `iops:lastVisit`
-- And given a browser whose `iops:lastVisit` holds an earlier date, the home page shows "Since your last visit" with the titles of the three newest changes since that date, a correction marked, linked to What's New from that date, and "Continue reading" when an article was read, then writes today's date
+- And given a browser whose `iops:lastVisit` holds an earlier date, the home page shows no welcome strip and shows "Continue reading" when an article was read, then writes today's date
+- And release 1.0 shows no box of the newest changes since the last visit: it moves after release 1.0 ([R-SITE-024](#r-site-024-a-returning-visitor-sees-the-changes-since-their-last-visit), the author, 2026-12-06: "Defer \"Since your last visit\" to after Release 1.0.")
 - And the server sends the same page to both, sets no cookie and receives no part of the browser's storage
 - And with storage blocked or cleared, the page shows the first visit and nothing fails
 
 Test scenarios:
-- T-SITE-009a (anywhere, page test, to write): a fresh browser context sees the welcome strip and not "Since your last visit"; the same context reopened with `iops:lastVisit` set 7 days back sees the three newest titles of the What's New entries of those 7 days, no count, and not the welcome strip.
+- T-SITE-009a (anywhere, page test, to write): a fresh browser context sees the welcome strip; the same context reopened with `iops:lastVisit` set 7 days back sees no welcome strip and no box of changes since the last visit.
 - T-SITE-009b (anywhere, the same test): the home page's responses set no cookie, and no request carries `lastVisit`; with storage blocked, the page renders the first visit and the console shows no error.
 
 ### R-SITE-010 Every page a visitor may want again has an address that keeps working
@@ -194,13 +202,13 @@ Milestone: M3.5.
 
 - Given the address of the public PCM demo, kept as one setting of the site
 - When any page of the parallel site is shown, in its design at the time (the live isvara.io gets the link at the switch-over)
-- Then the footer and the menu hold "Try the PCM demo", and the manual links to it where it names PCM
+- Then the menu holds "Try the PCM demo", and the manual links to it where it names PCM
 - And the link opens the demo in a new tab, and the demo keeps PCM's look and feel
 - And the site embeds no page of the demo and copies none of its text
 - And while the setting is empty, the link is absent and no page shows a broken one
 
 Test scenarios:
-- T-SITE-011a (anywhere, automated by [qa/test-pcm-demo-link.mjs](../qa/test-pcm-demo-link.mjs), `npm run test:pcm-link`): with the setting set to a test address, the footer and the menu link to it with `target=_blank`; with the setting empty or not an https address, no such link appears; the demo is never embedded. The manual's link waits for the manual (M7); the live site's link waits for the switch-over.
+- T-SITE-011a (anywhere, automated by [qa/test-pcm-demo-link.mjs](../qa/test-pcm-demo-link.mjs), `npm run test:pcm-link`): with the setting set to a test address, the menu links to it with `target=_blank`; with the setting empty or not an https address, no such link appears; the demo is never embedded. The manual's link waits for the manual (M7); the live site's link waits for the switch-over.
 
 ### R-SITE-012 The quote of the week opens a page of detail
 
@@ -215,7 +223,7 @@ Milestone: M6.
 - Then `/week/<year>-w<week>` opens, with the quote, the Book's paragraphs around it, one figure from the Book, links to the sections of the Book it rests on (R-CONTENT-024) and a link to the page for leaders (R-SITE-014)
 - And every text on the page is the author's, from the Book (CONSTRAINT-11); an infographic waits for the author's own (design-directions.md, section Ideas kept for later)
 - And each week's page keeps its address for good, like a What's New entry
-- And a quote that corrects a mistake opens with the mistake: first the wrong line, struck through, in quotation marks, then the word "Wrong" as a label, then the correction, which is the quote itself. The author asked for this order on 2026-12-04 and so accepted the wrong lines of the schedule for this page and the home page; R-SITE-014's own rule for `leaders.json` is unchanged. The wrong lines are Claude's wording and the page says so under the label "Wrong": "The common belief this quote corrects". A quote that states a method has no wrong line, shows no label and no strike, and opens with the quote as before. The home page's quote follows the same order, with the wrong line in red and no line through it (the author, 2026-12-05, in the project thread: "requirements/pages/home.md ... Quote of the week, with the mistake it corrects shown in red above it"; chosen on a card: "Red only, no strike")
+- And a quote that corrects a mistake opens with the mistake: first the wrong line, struck through, in quotation marks, then the word "Wrong" as a label, then the correction, which is the quote itself. The author accepted the wrong lines of the schedule for this page and the home page; R-SITE-014's own rule for `leaders.json` is unchanged. The wrong lines are Claude's wording and the page says so under the label "Wrong": "The common belief this quote corrects". A quote that states a method has no wrong line, shows no label and no strike, and opens with the quote as before. The home page's quote follows the same order, with the wrong line in red and no line through it (the author, 2026-12-05, in the project thread: "requirements/pages/home.md ... Quote of the week, with the mistake it corrects shown in red above it"; chosen on a card: "Red only, no strike")
 
 Test scenarios:
 - T-SITE-012a (anywhere, page test with a fixture week): click the quote on the home page; the week's page shows the quote, the text, one figure and at least one link to a section of the Book that resolves.
@@ -252,13 +260,13 @@ Milestone: M7.
 
 - Given the data file `build/website/book/leaders.json`, one row for each of the author's eleven SP5 corrections in design-directions.md, in the author's order: `{"n", "line", "strike", "accepted", "method", "section": {"title", "href"} | null}`
 - And `line` is the author's line word for word; `strike` is the struck mistake, which Claude drafted, and is null for a method; `accepted` is false until the author says so in the project chat, and the architect thread then sets it to true in a pull request (the author never edits the file)
-- When a visitor opens `/leaders`, from the home page's quote or the footer
+- When a visitor opens `/leaders`, from the home page's quote
 - Then the page opens with the author's answer, from reactive to proactive, from alert-driven to insight-driven
 - And it lists the eleven lines in the author's order, the SLA first: the author's line word for word, and above it the struck mistake only on a row whose `accepted` is true
 - And a row with a `section` shows a link that opens that section of the Book; a row without one shows the line with no link
 - And the page has nothing to type and no test; it prints on paper with each link followed by the title of its section, in words and with no address, and "Send to my team" copies its address
 - And no text on it is written by AI: a struck line, which Claude drafted, never shows before the author accepts it
-- And the rule holds for `/leaders` only: the home page and the pages of the weeks show a wrong line, struck or red, without the author's acceptance, because the author asked for that on 2026-12-04 (R-SITE-012). A test of R-SITE-014 never scans the home page or a week page for an unaccepted struck line
+- And the rule holds for `/leaders` only: the home page and the pages of the weeks show a wrong line, struck or red, without the author's acceptance (R-SITE-012). A test of R-SITE-014 never scans the home page or a week page for an unaccepted struck line
 - And the data check prints every row without a section; three have none today: "Is it up? Is it fast? Is it safe?", "You walk from where you stand" and "Performance & Capacity" (the yin and yang). They are on the author-action list of [OPEN-QUESTIONS.md](../OPEN-QUESTIONS.md) as "name the Book section for these three lines". No section is invented for them
 
 Test scenarios:
@@ -386,13 +394,13 @@ Source: the author, 2026-12-01 (project chat message cmsg_01X3UxyLa4XBDY98p6LoBN
 
 Milestone: M7 (the header and the home page are built there); the Your own vCenter card waits for that application's hosted copy (R-VCENTER-013).
 
-- Given the page `/applications`, the header entry Applications that opens it, and the home page's part Two applications
+- Given the page `/applications`, the header entry Applications that opens it, and the home page's applications part
 - When a visitor opens any of them
-- Then the home page's part shows two cards of equal size, in the order PCM, Your own vCenter; each card holds the application's full name, one sentence of what it does, the words "Runs in your private cloud", and two links: "Try the hosted copy" and "How to get it" (for Your own vCenter, "How to get it" opens the application's folder `build/your-own-vcenter/` and its README in the isvara repository once that repository is public (R-VCENTER-014), and until then the page's own text of the steps of R-VCENTER-011, with no link)
+- Then the home page's part shows two cards of equal size, in the order PCM, Your own vCenter, with no label and no heading above them (the author, 2026-12-06); each card holds the application's full name as its only title, with no second line under it, one sentence of what it does, the words "Runs in your private cloud", and two links: "Try the hosted copy" and "How to get it" (for Your own vCenter, "How to get it" opens the application's folder `build/your-own-vcenter/` and its README in the isvara repository once that repository is public (R-VCENTER-014), and until then the page's own text of the steps of R-VCENTER-011, with no link)
 - And the page `/applications` opens with one sentence that says there are two web applications meant to run in the visitor's own private cloud, and holds a drawing in which isvara.io is outside a boundary named "Your private cloud" and the two applications are inside it, each beside what it reads: PCM beside VCF Operations and Agent E2, Your own vCenter beside the vCenters it imitates
 - And under the drawing a table compares the two on the same rows, in this order: What it is (PCM: Private Cloud Manager, a rebuilt VCF Operations screen for performance and capacity with Agent E2's explanations; Your own vCenter: a rebuilt vCenter screen with a Fleet level above it); Who it is for; Where it runs; What it reads (PCM: VCF Operations through the VCF vCommunity Adapter; Your own vCenter: sample data, and RVTools exports dropped in the browser); How to get it (PCM: taken with the workspace as the manual says, SCOPE-3, R-SITE-004; Your own vCenter: fork the isvara repository, build, deploy, take updates, never an installer, R-VCENTER-011); and Try it online (the hosted copy, in a new tab)
 - And the two names are written the same on every page, in the menu, in the footer and in the tools: "PCM" with "Private Cloud Manager" on its first mention of a page, and "Your own vCenter"; no page calls either one a demo, a download, a tool or a calculator, and the word "demo" names only the hosted copy ("Try the hosted copy", "Try the PCM demo" in R-SITE-011)
-- And neither application sits under Tools, Download or Practice: the address of Your own vCenter's hosted copy is `/applications/your-own-vcenter` (R-VCENTER-013), and the Downloads page lists no file of either application (R-VCENTER-011)
+- And neither application sits under Tools, Downloads or Practice: the address of Your own vCenter's hosted copy is `/applications/your-own-vcenter` (R-VCENTER-013), and the Downloads page lists no file of either application (R-VCENTER-011)
 - And before the hosted copy of Your own vCenter is live, the page and the home part show PCM alone and say nothing of the other, so no card leads to a page that is not there
 
 Test scenarios:
@@ -438,3 +446,22 @@ Test scenarios:
 - T-SITE-023a (anywhere, automated by `npm run check:site-map`, run in CI): every page on disk has a row and a spec file with the four headings and its address.
 - T-SITE-023b (anywhere, automated by `npm run check:site-map -- --selftest`): four changed copies fail the check: a page with no spec, a spec file that is gone, a spec without its Purpose heading, and a spec with another address. This fails if the check read only the list of rows.
 - T-SITE-023c (anywhere, manual by QA): QA opens a page that the build changed, reads it beside its spec, and lists each section, order or action that differs; the list is empty, or the work goes back.
+
+### R-SITE-024 A returning visitor sees the changes since their last visit
+
+Milestone: after release 1.0.
+
+Why: a weekly visitor returns to know what changed, and the home page can show it without a click.
+
+Source: SCOPE-9 (knowing what changed; corrections marked); the author, 2026-12-06: "Defer \"Since your last visit\" to after Release 1.0." Release 1.0 keeps What's New, its weekly entries, and the phone's "This week"; it keeps `iops:lastVisit` for the welcome strip (R-SITE-009).
+
+- Given a browser whose `iops:lastVisit` holds an earlier date
+- When the home page opens on a desktop
+- Then it shows a box "Since your last visit" with the titles of the three newest changes since that date, a correction marked, linked to What's New from that date, and the date in plain words
+- And the server sends the same page to every visitor, sets no cookie and receives no part of the browser's storage
+- And the box never shows a count, and shows nothing when no change is newer than the date
+
+Test scenarios:
+- T-SITE-024a (anywhere, page test, to write): the context of T-SITE-009a, reopened with `iops:lastVisit` set 7 days back, sees at most three titles of the What's New entries of those 7 days, the date in plain words, no count, and a link to What's New from that date; a fresh context does not see the box.
+
+The wireframe of the box was removed from [home-return](../design/wireframes/home-return.svg) when it was deferred; it is redrawn with the box (the wireframe's source is `build/website/scripts/draw-wireframes.mjs`, in git history).

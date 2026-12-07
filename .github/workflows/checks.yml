@@ -21,7 +21,7 @@ jobs:
         working-directory: build/website
     steps:
       - uses: actions/checkout@v7
-      - uses: actions/setup-node@v6
+      - uses: actions/setup-node@v7
         with:
           node-version: "22"
           cache: npm
@@ -144,8 +144,6 @@ jobs:
           npm run check:tutorial
       - name: The overview of the whole concept against its pin (R-CONTENT-023, T-CONTENT-023a)
         run: npm run check:concept
-      - name: The daily question is one of Agent E2's short Level 4 questions, and the day's question holds (R-PRACTICE-006, R-PRACTICE-009)
-        run: npm run test:daily
       - name: The quiz of the week's draw and the topic of each week (R-PRACTICE-008, T-PRACTICE-008a, 008d to 008f)
         run: |
           npm run test:week-quiz
@@ -165,6 +163,15 @@ jobs:
           if [ "$status" = 0 ]; then ref="origin/$BRANCH"; elif [ "$status" != 2 ]; then echo "cannot look up the branch $BRANCH of the workspace"; exit 1; fi
           echo "workspace ref: $ref"
           npm run check:tutorial-pin -- "$clone" "$ref"
+      - name: The facts of the architecture infographic against their sources (R-CONTENT-030, T-CONTENT-030c)
+        env:
+          BRANCH: ${{ github.head_ref || github.ref_name }}
+        run: |
+          # The sources of Agent E2 and of the workspace are read at the commits the pins name (R-WS-024).
+          [ -d "$RUNNER_TEMP/workspace/.git" ] || git clone --quiet https://github.com/e1-rahabok/private-cloud-workspace.git "$RUNNER_TEMP/workspace"
+          git clone --quiet https://github.com/e1-rahabok/agent-e2.git "$RUNNER_TEMP/agent-e2"
+          AGENT_E2_DIR="$RUNNER_TEMP/agent-e2" WORKSPACE_DIR="$RUNNER_TEMP/workspace" npm run check:architecture
+          npm run check:architecture -- --selftest
       - name: No scenario of a milestone in review reads to write or to extend (R-WS-020, T-WS-020d)
         env:
           BRANCH: ${{ github.head_ref || github.ref_name }}
@@ -184,6 +191,15 @@ jobs:
           ln -sfn "$GITHUB_WORKSPACE" "$RUNNER_TEMP/isvara"
           python3 "$clone/tools/test_debt.py" --repos isvara | tee "$RUNNER_TEMP/test-debt.txt"
           if grep -q "not run: the requirements of isvara" "$RUNNER_TEMP/test-debt.txt"; then echo "the requirements of isvara were not read"; exit 1; fi
+      - name: The wording folder and the code keep step, and a typed sentence in a moved page fails the lint (R-WORDING-001 to 004)
+        run: |
+          # The flagged phrases are the workspace's: the clone of the step above (R-WS-024).
+          WORKSPACE_DIR="$RUNNER_TEMP/workspace" npm run check:wording
+          npm run check:wording -- --selftest
+          npm run check:wording-tests
+          npm run check:wording-tests -- --selftest
+          npm run test:wording-lint
+          node ../../qa/text-before-after.mjs --selftest
       - name: Production build
         env:
           NEXT_PUBLIC_WRITE_TO_EMAIL: fixture@example.test
@@ -250,18 +266,26 @@ jobs:
           BASE_URL=http://localhost:3000 npm run test:learn
           BASE_URL=http://localhost:3000 npm run test:leaders
           npm run check:seo
+          npm run check:search-entries
           # The phrase lists are the workspace's: its branch with this branch's name when it has one, else its main (R-WS-024).
           clone="$RUNNER_TEMP/workspace"
           if git -C "$clone" ls-remote --exit-code --heads origin "$BRANCH" > /dev/null; then git -C "$clone" fetch --quiet origin "$BRANCH" && git -C "$clone" checkout --quiet FETCH_HEAD; fi
           BASE_URL=http://localhost:3000 WORKSPACE_DIR="$clone" npm run check:page-taglines
+          BASE_URL=http://localhost:3000 WORKSPACE_DIR="$clone" npm run check:page-writing
           BASE_URL=http://localhost:3000 npm run check:security-txt
           BASE_URL=http://localhost:3000 npm run check:csp
           BASE_URL=http://localhost:3000 npm run test:page-frame
           BASE_URL=http://localhost:3000 npm run test:note-pages
           BASE_URL=http://localhost:3000 npm run test:search
           BASE_URL=http://localhost:3000 npm run test:concept
-          BASE_URL=http://localhost:3000 npm run test:tutorial-contents
+          # Two more servers for T-CONTENT-030i: one with no answer service, one with an answer service and a store.
+          env -u AGENT_E2_URL -u AGENT_E2_SECRET npx next start -p 3002 > /tmp/next-off.log 2>&1 &
+          UPSTASH_REDIS_REST_URL=http://127.0.0.1:4599 UPSTASH_REDIS_REST_TOKEN=stub npx next start -p 3003 > /tmp/next-both.log 2>&1 &
+          for i in $(seq 1 60); do curl -fs -o /dev/null http://localhost:3002/robots.txt && curl -fs -o /dev/null http://localhost:3003/robots.txt && break; sleep 1; done
+          BASE_URL=http://localhost:3000 BASE_URL_OFF=http://localhost:3002 BASE_URL_BOTH=http://localhost:3003 UPSTASH_REDIS_REST_URL= CHECK_EXTERNAL=1 npm run test:tutorial-contents
           BASE_URL=http://localhost:3000 npm run test:no-floating-ask
+          BASE_URL=http://localhost:3000 npm run test:advanced-troubleshooting
+          BASE_URL=http://localhost:3000 npm run test:tco-page
           BASE_URL=http://localhost:3000 npm run test:knowledge-page
           BASE_URL=http://localhost:3000 npm run test:io-path-page
           BASE_URL=http://localhost:3000 npm run test:diagrams
@@ -273,6 +297,12 @@ jobs:
           BASE_URL=http://localhost:3000 npm run test:practice-page
           BASE_URL=http://localhost:3000 STUB_URL=http://127.0.0.1:4599 npm run test:ask-page
           MCP_URL=http://localhost:3000/api/mcp EXPECT_ORIGIN=https://isvara-next.example npm run mcp:smoke
+      # Last: it runs the development server, which writes over the build that the steps above read.
+      - name: The home page shows a changed entry of its wording file at 1,280 and 375 pixels (T-WORDING-004b)
+        env:
+          NEXT_PUBLIC_WRITE_TO_EMAIL: fixture@example.test
+          NEXT_PUBLIC_BOTID_OFF: '1'
+        run: npm run test:wording-page
 
   your-own-vcenter:
     # The application Your own vCenter builds and tests with Python alone: no Node, no site packages (R-VCENTER-009).

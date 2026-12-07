@@ -21,6 +21,8 @@ Draws a topic of the Book as one picture. The ids are proactive, cadence, alert-
 
 The Book and Agent E2's files, drawn by one shared component.
 
+The words: still in the code of the page. They move to `build/website/wording/infographic-other.md` in their own pull request (R-WORDING-006).
+
 ## Notes
 
 Drafts are not indexed by search engines and are not built for isvara.io until reviewed.

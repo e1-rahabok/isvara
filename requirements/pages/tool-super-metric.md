@@ -23,6 +23,8 @@ Writes the VCF Operations super metric formula for a chosen function, object and
 
 Metric keys and presets from the knowledge files that name them.
 
+The words: still in the code of the page. They move to `build/website/wording/tool-super-metric.md` in their own pull request (R-WORDING-006).
+
 ## More detail
 
 - [Tool requirements](../tools.md)

@@ -143,7 +143,7 @@
      "id": "vsphere/technology/cpu/concepts/cpu-measurement-levels"
     },
     {
-     "fingerprint": "455ccb7da1dfef820ac2319d91bea072600b0a1ecb8148c6eb30a35f58ed8fe9",
+     "fingerprint": "e1e17fba33d4d35c1de060456f0570229032f0fb33d775cc96c25035766fcf95",
      "id": "sp5-framework/capacity/overcommit"
     },
     {
@@ -802,7 +802,7 @@
      "id": "vsphere/technology/storage/concepts/snapshot-impact"
     },
     {
-     "fingerprint": "455ccb7da1dfef820ac2319d91bea072600b0a1ecb8148c6eb30a35f58ed8fe9",
+     "fingerprint": "e1e17fba33d4d35c1de060456f0570229032f0fb33d775cc96c25035766fcf95",
      "id": "sp5-framework/capacity/overcommit"
     }
    ],
@@ -1076,7 +1076,7 @@
      "id": "sp5-framework/capacity/class-of-service-planning"
     },
     {
-     "fingerprint": "455ccb7da1dfef820ac2319d91bea072600b0a1ecb8148c6eb30a35f58ed8fe9",
+     "fingerprint": "e1e17fba33d4d35c1de060456f0570229032f0fb33d775cc96c25035766fcf95",
      "id": "sp5-framework/capacity/overcommit"
     },
     {

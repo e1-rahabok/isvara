@@ -4,9 +4,9 @@ export const id = 'first-visit'
 export async function run(j) {
   const { page } = j
   await j.step('open the CPU page by its address', () => j.open('/read/part-3/cpu'))
-  await j.step('the trail names the Book, the Part and the chapter', async () => {
-    const crumbs = (await page.textContent('article > div:first-child')) ?? ''
-    if (!/The Book\s*\/\s*Part 3[^/]*\/\s*(\d+\s*·\s*)?CPU/.test(crumbs)) throw new Error(`the trail reads "${crumbs.trim().slice(0, 80)}"`)
+  await j.step('the left list marks the chapter in view', async () => {
+    const here = await page.$$eval('nav.sig-reader-nav a[aria-current="page"]', (els) => els.map((e) => (e.textContent ?? '').trim()))
+    if (!here.some((t) => /CPU/.test(t))) throw new Error(`the list marks "${here.join('|')}"`)
   })
   await j.step('the page reads in one column (no sideways scroll)', async () => {
     const wide = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)
@@ -16,9 +16,9 @@ export async function run(j) {
     await j.follow(page.locator('article a[href="/read/part-3/memory"]').filter({ hasText: /Next/ }).first())
     if (!page.url().endsWith('/read/part-3/memory')) throw new Error(`opened ${page.url()}`)
   })
-  await j.step('back, then the CPU course from "In these courses"', async () => {
-    await page.goBack({ waitUntil: 'load' })
-    await j.follow(page.locator('[data-courses] a[href="/learn/cpu"]').first())
+  await j.step('the CPU course from Learn', async () => {
+    await j.open('/learn')
+    await j.follow(page.locator('a[href="/learn/cpu"]').first())
   })
   await j.step('the course shows its lessons in order', async () => {
     const ids = await page.$$eval('[id^="lesson-"]', (els) => els.map((e) => e.id))

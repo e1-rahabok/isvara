@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="763" viewBox="0 0 1000 763" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">
+<rect width="1000" height="763" fill="#ffffff"/>
+<text x="20" y="26" font-size="15" font-weight="bold" fill="#222">The TCO calculator, a flow of six steps</text>
+<text x="20" y="44" font-size="11.5" fill="#555">/tools/tco-calculator · desktop, 1,440 px wide</text>
+<text x="980" y="26" font-size="11" fill="#555" text-anchor="end">Dashed: shown only in the case it names</text>
+<text x="980" y="44" font-size="11" fill="#555" text-anchor="end">Darker: something the visitor uses</text>
+<rect x="20" y="60" width="960" height="666.6666666666666" rx="8" fill="#fafafa" stroke="#333" stroke-width="1.5"/>
+<rect x="20.0" y="60.0" width="960.0" height="42.7" rx="5" fill="#e6e6e6" stroke="#8a8a8a" stroke-width="1.2"/>
+<text x="28.0" y="77.0" font-size="12" font-weight="bold" fill="#222">Header</text>
+<text x="28.0" y="92.0" font-size="10.5" fill="#333">isvara · Read · Ask · Applications · Practice · Tools · Downloads · Search ⌘K · theme</text>
+<rect x="100.0" y="124.0" width="800.0" height="40.0" rx="5" fill="#f3f3f3" stroke="#8a8a8a" stroke-width="1.2"/>
+<text x="108.0" y="141.0" font-size="12" font-weight="bold" fill="#222">Trail and title</text>
+<text x="108.0" y="156.0" font-size="10.5" fill="#333">Tools / TCO calculator</text>
+<rect x="100.0" y="177.3" width="800.0" height="64.0" rx="5" fill="#f3f3f3" stroke="#8a8a8a" stroke-width="1.2"/>
+<text x="108.0" y="194.3" font-size="12" font-weight="bold" fill="#222">The map</text>
+<text x="108.0" y="209.3" font-size="10.5" fill="#333">Your VMs → VMs per host → Cost of one host → Cost of one VM → Your private cloud → Public cloud and saving</text>
+<text x="108.0" y="224.3" font-size="10.5" fill="#333">Each box shows its headline number and scrolls to its step</text>
+<rect x="100.0" y="254.7" width="800.0" height="100.0" rx="5" fill="#dcdcdc" stroke="#5c5c5c" stroke-width="1.2"/>
+<text x="108.0" y="271.7" font-size="12" font-weight="bold" fill="#222">Step 1, Your VMs</text>
+<text x="108.0" y="286.7" font-size="10.5" fill="#333">Takes from: nothing</text>
+<text x="108.0" y="301.7" font-size="10.5" fill="#333">Number of VMs · split across Gold, Silver, Bronze · the standard VM · drop an RVTools export</text>
+<text x="108.0" y="316.7" font-size="10.5" fill="#333">Gives: VMs in each class, the standard VM</text>
+<rect x="100.0" y="365.3" width="800.0" height="100.0" rx="5" fill="#dcdcdc" stroke="#5c5c5c" stroke-width="1.2"/>
+<text x="108.0" y="382.3" font-size="12" font-weight="bold" fill="#222">Step 2, VMs per host</text>
+<text x="108.0" y="397.3" font-size="10.5" fill="#333">Takes from: VMs in each class, the standard VM (links to those numbers)</text>
+<text x="108.0" y="412.3" font-size="10.5" fill="#333">Host cores, speed, memory, sockets · hosts in a cluster · spare hosts · open in the capacity planner</text>
+<text x="108.0" y="427.3" font-size="10.5" fill="#333">Gives: VMs per host in each class, and the limit that binds</text>
+<rect x="100.0" y="476.0" width="800.0" height="80.0" rx="5" fill="#f3f3f3" stroke="#8a8a8a" stroke-width="1.2"/>
+<text x="108.0" y="493.0" font-size="12" font-weight="bold" fill="#222">Steps 3 to 5</text>
+<text x="108.0" y="508.0" font-size="10.5" fill="#333">Cost of one host, cost of one VM in each class, your private cloud</text>
+<text x="108.0" y="523.0" font-size="10.5" fill="#333">Each with Takes from, its inputs and Gives; each number shows its formula with the values filled in</text>
+<rect x="100.0" y="566.7" width="800.0" height="100.0" rx="5" fill="#dcdcdc" stroke="#5c5c5c" stroke-width="1.2"/>
+<text x="108.0" y="583.7" font-size="12" font-weight="bold" fill="#222">Step 6, Public cloud, and the saving</text>
+<text x="108.0" y="598.7" font-size="10.5" fill="#333">Takes from: the total cost of step 5, the standard VM</text>
+<text x="108.0" y="613.7" font-size="10.5" fill="#333">Public price, extras, discount · the saving as a range · what the comparison leaves out</text>
+<rect x="100.0" y="677.3" width="800.0" height="37.3" rx="5" fill="#f3f3f3" stroke="#8a8a8a" stroke-width="1.2"/>
+<text x="108.0" y="694.3" font-size="12" font-weight="bold" fill="#222">Exports</text>
+<text x="108.0" y="709.3" font-size="10.5" fill="#333">Ask about this result · Copy as Markdown · Print report · Copy link</text>
+<text x="20" y="749" font-size="10.5" fill="#777">Drawn by build/website/scripts/draw-wireframes.mjs; the same parts are listed as text under the image.</text>
+</svg>

@@ -128,5 +128,5 @@ These items were open questions. They are review items now: nothing blocks on th
 ### B5. Note: two finding flows
 
 - Page: [alert-flow](https://isvara-next.vercel.app/infographics/alert-flow).
-- E1 ruled on 2026-12-03 that both are valid: the original is more detailed, and Agent E2's is higher level on purpose. The page shows the original, so what reaches Notification differs from Agent E2's version. Nothing to decide; listed so the review reads them together.
+- Both are valid: the original is more detailed, and Agent E2's is higher level on purpose. The page shows the original, so what reaches Notification differs from Agent E2's version. Nothing to decide; listed so the review reads them together.
 - Source: original `media/finding-flow.svg` in [private-cloud-explained](https://github.com/e1-rahabok/private-cloud-explained); Agent E2's [proactive-operations.md](https://github.com/e1-rahabok/agent-e2/blob/main/ai-knowledge/sp5-framework/concepts/proactive-operations.md), search `Notification`.

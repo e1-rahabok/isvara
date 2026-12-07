@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="696" viewBox="0 0 1000 696" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">
+<rect width="1000" height="696" fill="#ffffff"/>
+<text x="20" y="26" font-size="15" font-weight="bold" fill="#222">Advanced troubleshooting</text>
+<text x="20" y="44" font-size="11.5" fill="#555">/tools/advanced-troubleshooting · desktop, 1,440 px wide</text>
+<text x="980" y="26" font-size="11" fill="#555" text-anchor="end">Dashed: shown only in the case it names</text>
+<text x="980" y="44" font-size="11" fill="#555" text-anchor="end">Darker: something the visitor uses</text>
+<rect x="20" y="60" width="960" height="600" rx="8" fill="#fafafa" stroke="#333" stroke-width="1.5"/>
+<rect x="20.0" y="60.0" width="960.0" height="42.7" rx="5" fill="#e6e6e6" stroke="#8a8a8a" stroke-width="1.2"/>
+<text x="28.0" y="77.0" font-size="12" font-weight="bold" fill="#222">Header</text>
+<text x="28.0" y="92.0" font-size="10.5" fill="#333">isvara · Read · Ask · Applications · Practice · Tools · Downloads · Search ⌘K · theme</text>
+<rect x="100.0" y="124.0" width="800.0" height="64.0" rx="5" fill="#f3f3f3" stroke="#8a8a8a" stroke-width="1.2"/>
+<text x="108.0" y="141.0" font-size="12" font-weight="bold" fill="#222">Trail and title</text>
+<text x="108.0" y="156.0" font-size="10.5" fill="#333">Tools / Advanced Troubleshooting</text>
+<text x="108.0" y="171.0" font-size="10.5" fill="#333">Click a box to read more</text>
+<rect x="100.0" y="201.3" width="800.0" height="80.0" rx="5" fill="#dcdcdc" stroke="#5c5c5c" stroke-width="1.2"/>
+<text x="108.0" y="218.3" font-size="12" font-weight="bold" fill="#222">The premise box</text>
+<text x="108.0" y="233.3" font-size="10.5" fill="#333">Click to open the detail in place</text>
+<rect x="100.0" y="300.0" width="256.0" height="80.0" rx="5" fill="#dcdcdc" stroke="#5c5c5c" stroke-width="1.2"/>
+<text x="108.0" y="317.0" font-size="12" font-weight="bold" fill="#222">Region 01, the incident: one box</text>
+<text x="108.0" y="332.0" font-size="10.5" fill="#333">Click to open</text>
+<rect x="100.0" y="393.3" width="256.0" height="80.0" rx="5" fill="#dcdcdc" stroke="#5c5c5c" stroke-width="1.2"/>
+<text x="108.0" y="410.3" font-size="12" font-weight="bold" fill="#222">Region 02, availability: two boxes</text>
+<text x="108.0" y="425.3" font-size="10.5" fill="#333">Each with its link to the Book</text>
+<rect x="372.0" y="393.3" width="256.0" height="80.0" rx="5" fill="#dcdcdc" stroke="#5c5c5c" stroke-width="1.2"/>
+<text x="380.0" y="410.3" font-size="12" font-weight="bold" fill="#222">Region 03, performance: nine boxes</text>
+<text x="380.0" y="425.3" font-size="10.5" fill="#333">Three to a row</text>
+<rect x="644.0" y="393.3" width="256.0" height="80.0" rx="5" fill="#dcdcdc" stroke="#5c5c5c" stroke-width="1.2"/>
+<text x="652.0" y="410.3" font-size="12" font-weight="bold" fill="#222">Region 04, the operating model: two boxes</text>
+<text x="652.0" y="425.3" font-size="10.5" fill="#333">A box opens one at a time</text>
+<rect x="100.0" y="500.0" width="800.0" height="66.7" rx="5" fill="#f3f3f3" stroke="#8a8a8a" stroke-width="1.2"/>
+<text x="108.0" y="517.0" font-size="12" font-weight="bold" fill="#222">The four regions in short, and the link to ask</text>
+<text x="108.0" y="532.0" font-size="10.5" fill="#333">No frame, no Present button, no timer, no bottom menu</text>
+<text x="20" y="682" font-size="10.5" fill="#777">Drawn by build/website/scripts/draw-wireframes.mjs; the same parts are listed as text under the image.</text>
+</svg>

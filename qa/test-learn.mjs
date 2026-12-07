@@ -12,6 +12,7 @@ import { deepOf } from '../build/website/scripts/lib/book-map-check.mjs'
 import { writeLink } from '../build/website/site-logic/book-reading/writeLink.mjs'
 import { canonical, courseView, findPoint, isDraftPoint, nextTopics, pointView, routesOfPoint, visibleCourses } from '../build/website/site-logic/book-reading/bookMap.mjs'
 import { req } from './lib/website-modules.mjs'
+import { wordingEntry } from './lib/wording.mjs'
 
 const problems = []
 const expect = (ok, what) => { if (!ok) problems.push(what) }
@@ -156,9 +157,9 @@ if (base) {
   expect(hrefs(lesson1, '/read/').includes('/read/part-3/cpu#architecture'), 'T-CONTENT-009b: the first lesson of /learn/cpu does not link to /read/part-3/cpu#architecture')
   // T-CONTENT-009c: the Book in its order and the framework in its order; no Level 100 to 400 outside the Book's own text.
   const lt = text(learn.html)
-  const miss1 = inReadingOrder(lt.split('The Book, in its own order')[1] ?? '', ['Executive Summary', 'Part 1: Concepts', 'Part 2: Consumption', 'Part 3: Counters', 'Part 4: Miscellaneous'])
+  const miss1 = inReadingOrder(lt.split(wordingEntry('learn', 'book-heading'))[1] ?? '', ['Executive Summary', 'Part 1: Concepts', 'Part 2: Consumption', 'Part 3: Counters', 'Part 4: Miscellaneous'])
   expect(miss1 === null, `T-CONTENT-009c: the Book is not listed in its order at "${miss1}"`)
-  const fw = (lt.split('The SP5 framework, in order')[1] ?? '').split('Three starts')[0]
+  const fw = (lt.split(wordingEntry('learn', 'framework-heading'))[1] ?? '').split(wordingEntry('learn', 'starts-heading'))[0]
   const miss2 = inReadingOrder(fw, ['Executive Summary', 'Part 1, Your Private Cloud', 'Part 1, Value Management', 'Part 2, Proactive Operations', 'Part 2, Role-based Contents', 'Part 4, SDDC vs IaaS', 'Part 4, Epilogue'])
   expect(miss2 === null, `T-CONTENT-009c: the SP5 framework is not listed in its order at "${miss2}"`)
   const pointPages = real.points.map((p) => `/learn/${p.topics.join('/')}`)

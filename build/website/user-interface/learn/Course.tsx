@@ -1,4 +1,5 @@
 import Link from '@/user-interface/frame/PageLink';
+import { BookRef } from './BookRef';
 import { MONO } from '../frame/ui';
 import { Notes, SectionBlocks, Sections, Trail, h1, h2, kicker, label, type SectionView } from './parts';
 import { PathsNav, type PathsModel } from './PathsNav';
@@ -134,7 +135,7 @@ export function Lesson({ c, topic, n }: { c: CourseModel; topic: string; n: numb
             <div style={{ ...label, marginBottom: '8px' }}>Read first</div>
             {l.readFirst.map((s) => (
               <details key={s.href} style={{ borderTop: '1px solid rgba(var(--line-rgb),.1)', padding: '10px 0' }}>
-                <summary style={{ cursor: 'pointer', fontSize: '16px', fontWeight: '500' }}>{s.heading} <span style={{ fontFamily: MONO, fontSize: '11.5px', color: 'var(--mute)' }}>· {s.caption}</span></summary>
+                <summary style={{ cursor: 'pointer', fontSize: '16px', fontWeight: '500' }}><span data-source="book">{s.heading}</span> <span style={{ fontFamily: MONO, fontSize: '11.5px', color: 'var(--mute)' }}>· <BookRef text={s.caption} /></span></summary>
                 <div style={{ marginTop: '12px' }}>
                   <SectionText book={s.book} page={s.page} anchor={s.anchor} />
                   <p style={{ margin: '12px 0 0', fontSize: '14px' }}><Link href={s.href} className="h-text-accent" style={{ color: 'var(--accent)', fontWeight: '600' }}>Open in the Book →</Link></p>

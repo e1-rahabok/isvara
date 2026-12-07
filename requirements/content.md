@@ -89,16 +89,18 @@ Test scenarios:
 
 Why: the Book is read in many ways, so each page must show where it sits and let the reader move to any page it names (the author, 2026-11-29: "links everywhere so readers don't have to follow 1 path").
 
-Source: SCOPE-9 (the trail and the neighbours of the plan); the author, 2026-11-29.
+Source: SCOPE-9 (the trail and the neighbours of the plan); the author, 2026-11-29; E1, 2026-12-07, on the page of the Book, with a screenshot of `/read/part-1/performance-management` and red rectangles: "Shift the \"on this page\" to the right, as there is empty space. See red rectangle. Remove the meta tags entirely. See red rectangle. Widen the table of content so it does not wrap to 2 lines. There is space on the left as the whole website does not fully occupies the whole laptop screen. Reduce the size of the page heading. It's way too big relative to children headings" ([round 10](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/author-input/interview-round-10.md)). The ruling removes the trail above the title and the line of courses that use the page; the left list of the Book still shows the Part and the chapter, and the courses stay reachable from `/learn`.
 
 - Given a page of the Book
 - When it opens
-- Then it shows a trail (the Book, the Part, the chapter), the previous and next page in the book's order, and the courses that use it, each a link
+- Then it shows the previous and next page in the book's order, each a link, and the left list of the Part with the chapter in view marked
+- And above the title it shows no trail, no line of courses, no line of diagrams, no "Report a mistake" and no date
 - And where its text names another chapter or section of the Book by title, the title is a link to it
 - And when the reader came from a course, the page shows that course's lesson and "Next lesson"
 
 Test scenarios:
-- T-CONTENT-006a (anywhere, page test, `BASE_URL=... npm run test:page-frame`): `/read/part-3/cpu` shows the trail to Part 3, previous The World of Metrics and next Memory, and the CPU course among its courses; opened from the CPU course's lesson 1, it shows "Next lesson".
+- T-CONTENT-006a (anywhere, page test, `BASE_URL=... npm run test:page-frame`): `/read/part-3/cpu` marks 2 · CPU in the left list of Part 3, shows previous The World of Metrics and next Memory, and holds no trail, no `data-courses`, `data-diagrams`, `data-report-mistake` or `data-changed` element; opened from the CPU course's lesson 1, it shows "Next lesson".
+- T-CONTENT-006c (anywhere, page test, `npm run test:page-frame`): on `/read/part-1/performance-management` at 1440, 1024, 768 and 375 px, light and dark: the page does not scroll sideways; the title is 1.2 to 1.8 times the first heading under it (1.5 on this page: 33 px over 22 px); the right column's right edge is within 8 px of the right edge of the page frame at 1440 px. Over every title that `/learn` lists, and every technical note of the list, at 1024 and 1440 px: none wraps to a second line in the left list. On every `/read/` address of the sitemap, the title is 1.2 to 1.8 times the first heading under it.
 - T-CONTENT-006b (anywhere, automated by a unit test of the linker, `npm run test:page-frame`): a fixture sentence naming "Capacity Management" links to that chapter; a word that is not a title stays plain.
 
 ### R-CONTENT-007 Each page names its edition and links to the download
@@ -118,12 +120,12 @@ Test scenarios:
 
 Why: a reader trusts a page more when they can see it is current, and a correction must be visible to those who read the old text.
 
-Source: SCOPE-9 (each page shows "last changed" and "corrected on").
+Source: SCOPE-9 (each page shows "last changed" and "corrected on"); E1, 2026-12-07, on the page of the Book, with a screenshot of `/read/part-1/performance-management` and red rectangles: "Shift the \"on this page\" to the right, as there is empty space. See red rectangle. Remove the meta tags entirely. See red rectangle. Widen the table of content so it does not wrap to 2 lines. There is space on the left as the whole website does not fully occupies the whole laptop screen. Reduce the size of the page heading. It's way too big relative to children headings" ([round 10](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/author-input/interview-round-10.md)). The ruling takes the dates off the page of the Book. The index keeps them, and `/whats-new` shows them.
 
 - Given the page index, which keeps a hash of each page's text from one refresh to the next
 - When a page's text changes in a weekly refresh
-- Then the page shows that date as "last changed"
-- And when `build/website/book/corrections.json` has an entry for the page (R-SITE-003), the page also shows "corrected on" with the date
+- Then the index holds that date as the page's "last changed", and `/whats-new` shows it; the page of the Book does not
+- And when `build/website/book/corrections.json` has an entry for the page (R-SITE-003), the index also holds "corrected on" with the date, and `/whats-new` shows it
 
 Test scenarios:
 - T-CONTENT-008a (anywhere, automated by a unit test of the page index, `npm run test:page-frame`): with a fixture refresh that changes one page, only that page's date moves; with an entry in `corrections.json`, it shows both dates.
@@ -253,6 +255,7 @@ Source: SCOPE-9 (one box over the pages, the glossary, misreadings and metric na
 - And a result from a note is marked "Technical note", and opens the note's page at that heading
 - And a word people use maps to the Book's and Agent E2's term through the export's `user-terms` rows
 - And plain words are searched by default; with the regular-expression switch on, the text is read as a regular expression, and a help line gives three examples (Q-WS-131)
+- And the query language (exclusion, phrases, OR, stars, filters, spelling help), the four result groups, highlighting, the keyboard, the empty state, recent searches and the offer of Ask are set in [search.md](search.md), R-SEARCH-001 to R-SEARCH-012; the author ruled all of them into release 1.0 on 2026-12-06
 
 Test scenarios:
 - T-CONTENT-013a (anywhere, automated by a unit test of the search index, `npm run test:search`): "ready" finds a section of `/read/part-3/cpu`; a word from a `user-terms` match finds its term; `co-?stop` with the switch on finds Co-stop.
@@ -429,7 +432,8 @@ Milestone: M3.6.
 - When the parallel site is built (DESIGN-29); the live isvara.io gets the pages at the switch-over (M7)
 - Then `/how-its-built` shows the method as one infographic whose steps each link to their chapter, and holds no list of the chapters; each chapter is at `/how-its-built/<chapter>`, with the previous and next chapter linked at its end, and the contents beside it lists the chapters in order
 - And a reader finishes any chapter on the site, with no sign-in and no jump to GitHub for its text, images or the templates it names
-- And the footer and the menu link to `/how-its-built`, and the header does not (R-SITE-001)
+- And the footer and the compact phone menu link to `/how-its-built` as "Spec-driven Development", and the header does not (R-SITE-001)
+- And the contents page holds a section "How Isvara works" with one infographic of the site's technical parts (R-CONTENT-030); no overlay or footer button opens it
 - And the text of each chapter is the workspace's, shown unchanged: no rewrite by a model, no second copy kept by hand
 - And the build fails when the pinned tutorial has a chapter the site lacks, or the site has a chapter the pin lacks
 - And on a phone each chapter reads in one column, and the contents list opens from the chapter's top
@@ -438,8 +442,63 @@ Test scenarios:
 - T-CONTENT-022a (anywhere, automated by a check `qa/check-tutorial.mjs`, to write: the check runs on the real pin in CI, the fixture does not exist): with a fixture of 3 chapters and a site of 2, the check fails and names the missing one; the real pin and site pass; a page whose text differs from its chapter fails.
 - T-CONTENT-022b (anywhere, page test at 1,280 pixels): open `/how-its-built`; the contents beside it lists every chapter in order; follow "next" from the first chapter to the last; every image on each page loads; no link on a chapter page leaves the site except the ones the chapter itself names.
 - T-CONTENT-022c (anywhere, page test at 375 pixels): a chapter is no wider than the screen and its contents list opens.
-- T-CONTENT-022d (anywhere, page test): the footer and the menu hold "How it is built" and the header does not.
+- T-CONTENT-022d (anywhere, page test): the footer and the phone menu hold "Spec-driven Development" and the header does not.
+- T-CONTENT-022f (anywhere, page test, in `qa/test-tutorial-contents.mjs`): `/how-its-built` is titled "Spec-driven Development" and holds the section "How Isvara works" of R-CONTENT-030 and no "Powered by" section. The scenarios of R-CONTENT-030 replace the old check of the four stack links.
 - T-CONTENT-022e (anywhere, page test at 1,280 and 375 pixels, to write: the tutorial's contents page is built in the pull request that names this scenario): `/how-its-built` holds the infographic with one link from each step to a chapter that opens, holds no ordered list of the chapters in its main text, and is no wider than the screen at 375 pixels.
+
+### R-CONTENT-030 The tutorial's contents page shows how the site's technical parts work together
+
+Why: the contents page named four products under "Powered by" and said nothing of how they fit. A reader who trusts the Book asks how the site gets its text, how it answers a question and what checks it. One infographic answers that, and a reader who knows VMware but not web software can follow it.
+
+Source: DESIGN-4 (one master for each fact); PRINCIPLE-8 (desktop first); the author, 2026-12-06 ([round 9](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/author-input/interview-round-9.md), section Spec-driven Development page: a technical architecture infographic in place of "Powered by"): "add a section of the website technical architecture. Replace the "powered by" section with an informative infographics showing how technical components work together."; R-CONTENT-022; R-TOOL-010 (boxes that open on a click, no presentation mode); R-SITE-001 and R-SITE-008 (phone); R-WORDING-001; the facts in [architecture-facts.md](../design/architecture-facts.md).
+
+Milestone: M4.
+
+Design: the section replaces "Powered by" at the same place, after "Also". It follows the look of the home page's big picture and of Advanced troubleshooting: boxes that open on a click, drawn with the site's colours, with no presentation mode, no timer and no zoom. Thirteen boxes sit in three bands, left to right on a wide screen and top to bottom on a phone: Written (The Book, Agent E2's knowledge, The specification), Built and checked (The pinned copies, The site's code, Checks on every change, Hosting) and Served and used (Reading and search, Tools in your browser, Stores, MCP server, Ask: the guard, Agent E2 answers). Arrows join the boxes that pass something on. Boxes carry no logo or mark of a product: a product shows as its name in text. Inside a band the boxes stack in one column, in the order listed. An arrow is one drawn line between two boxes: a part that serves four parts draws four arrows. The drawing is built from the facts in order, and each arrow has one sentence of its own. Two parts of the drawing depend on what the deployment has connected, read when the page is served (the same settings that the Ask route and the stores read): an answer service (Agent E2) and a store (Redis). The page states what runs on that deployment and nothing else: with no answer service, the box "Agent E2 answers", the sentences that name Agent E2 as the answerer and the arrows to it are absent, and the guard box says "No answer service is connected to this deployment."; with no store, the Redis sentences and the arrow from the guard to the stores are absent, and the box Stores says "No store is connected to this deployment, so counts and the question log are off." The arrows then number 12 with neither connected, 13 with a store, 15 with an answer service, 16 with both. The facts, with the file that holds each, are in [architecture-facts.md](../design/architecture-facts.md); the wireframe is in [visitor-experience.md](../design/visitor-experience.md).
+
+- Given the page `/how-its-built`
+- When a visitor opens it
+- Then the section "How Isvara works" sits where "Powered by" sat, and the page has no "Powered by" heading and no card with a product mark
+- And the infographic shows its boxes in the three bands, each box with a title and one line, and an arrow wherever one box passes something to another
+- And a click, the Enter key or the Space key on a box opens its detail in place, below the box; a second click closes it; one box is open at a time; each box is a button that says whether it is open
+- And a detail says what the part does, what it takes in and from where, what it hands on and to where, and names the products it runs on, each as a link to the owner's site
+- And a detail links to the page or the file in this project that shows the part: a chapter of the tutorial, a page of the site or a file on GitHub
+- And under the drawing, a closed section "The same, as text" holds each box's title, line and detail and one sentence for each arrow that applies to the deployment, in the DOM, so a reader without scripts, a search and Agent E2 read all of it
+- And on a screen 1,000 pixels wide or more the three bands sit side by side, each a column of boxes, and the arrows are drawn as lines behind the boxes: straight down inside a band, across to the next band, and one line along the bottom edge from the answering box back to the knowledge box; below 1,000 pixels the bands stack in one column in the same order, each box is as wide as the screen, the only arrows drawn are one pointing down between two bands, and the closed text lists every arrow; no text is smaller than 14 pixels, and the page has no sideways scroll at 375 pixels, with every box open in turn
+- And arrows are hidden from assistive tools, since the text lists them; a box is at least 44 pixels tall, so a finger can open it; each band is named in words as well as in colour, the focus of each box is visible, and the text reads in the light and the dark theme at a contrast of at least 4.5 to 1
+- And the section shows only what exists on the deployment that serves it: no sentence says planned, soon, later or will, and a statement that Agent E2 answers a visitor's question, or that questions are logged in Redis, appears only where that part is connected
+- And every sentence of a box comes from a fact of [architecture-facts.md](../design/architecture-facts.md), and a check fails when a fact's source file no longer holds what the fact says
+- And a word of a box that a VMware reader may not know (MCP, TypeScript, lint, Lighthouse, BotID, embedding, CodeQL, pull request) is explained in plain words in the same box, and a box's title is readable alone
+- And under the drawing a short list "Built with" names each product and each model the boxes name, with the AI Gateway: the name as its owner writes it, its owner, what it does here, and its licence for code that ships or "service" for one that does not; the licence is the one in THIRD-PARTY-NOTICES.md, a model has the line "see the model's own terms" where the notices file holds none, and a name links to its owner's site
+- And the section's words are in `build/website/wording/how-its-built.md`, with the page's other words moved in the same pull request (R-WORDING-006), and no sentence of the section is typed in code
+
+Test scenarios:
+- T-CONTENT-030a (anywhere, page test at 1,280 pixels, to write): the page holds the heading "How Isvara works" and no "Powered by"; the section has no image and no inline mark of a product; it holds twelve box buttons, each `aria-expanded="false"`, and thirteen with an answer service connected (T-CONTENT-030i); a click opens a box and shows its detail, a click on a second box closes the first, Enter and Space do the same as a click; Tab shows an outline on each box.
+  - Why: this fails if the old cards stay or a box cannot be reached by keyboard.
+- T-CONTENT-030b (anywhere, page test at 375 and 1,000 pixels, both themes, to write): at 375 pixels the page is no wider than the screen with each box open in turn, the boxes sit in one column in the order of the bands, and the smallest text is at least 14 pixels; at 1,000 pixels the three bands sit side by side.
+  - Why: a drawing shrunk until its text cannot be read is the failure to catch.
+- T-CONTENT-030c (anywhere, automated by `npm run check:architecture`, to write): each fact of the data file names a source file and a text that file must hold; the check reads the files in this repository, at the pinned commit of Agent E2 and of the workspace for the files that live there, and fails and names the fact when a text is missing; a planted fact with a wrong text fails.
+  - Why: the architecture changes faster than a drawing is reviewed, and a drawing that states a gone part misleads.
+- T-CONTENT-030d (anywhere, page test, to write): the closed section "The same, as text" holds the title, line and detail of every box and one sentence for every arrow; at 1,000 pixels the number of sentences equals the number of arrows drawn, and at 375 pixels the text still holds every sentence; with scripts off, the same text is in the page's HTML.
+  - Why: a drawing whose text lives only in the picture cannot be read by a screen reader or searched.
+- T-CONTENT-030e (anywhere, automated by `npm run check:wording` and `npm run lint`, to write): the section's entries are all in `wording/how-its-built.md`, each read by code; a typed sentence in the page's code fails the lint; a section word of "planned", "soon", "coming", "later" or "will" fails, and so does "App Router" or "vector store", which a reader does not know.
+  - Why: this keeps the section true as it is edited, and its words findable by the author.
+- T-CONTENT-030f (anywhere, page test, to write): "Built with" names each product and each model that a box names under "Runs on", and Vercel's AI Gateway; each name links to a site outside isvara.io with `rel="noopener noreferrer"`; each licence equals the licence of the same package in THIRD-PARTY-NOTICES.md; the names Next.js, React, Vercel, Upstash Redis, GitHub, SheetJS and the Model Context Protocol SDK are present, and Gemma 4 31B when an answer service is connected; the page holds no `img` of a product mark.
+  - Why: this keeps names and licences accurate and the old logos out.
+- T-CONTENT-030g (anywhere, page test, both themes, to write): the colour of a box's title, line and detail and of a band's name against its background is at least 4.5 to 1.
+  - Why: the site has two themes, and a colour chosen in one fails in the other.
+- T-CONTENT-030h (anywhere, manual by QA): QA takes each row of [architecture-facts.md](../design/architecture-facts.md), opens its source, and marks the row true or false in the report; a false row fails the change. QA also lists each link of the section, opens it and notes where it lands.
+  - Why: a check that matches text proves the text is there, and QA judges whether the sentence says what the text means.
+- T-CONTENT-030i (anywhere, page test with a stub, to write): the page is served three times. With no answer service address and no store: twelve boxes, twelve arrows, no gated sentence, the guard box says "No answer service is connected to this deployment." and the box Stores says no store is connected. With the address of a stub answer service set: thirteen boxes, fifteen arrows, the sentences that name Agent E2 as the answerer. With a store set as well: sixteen arrows and the Redis sentences. Each count equals the number of sentences in the text version.
+  - Why: on 2026-12-06 the parallel site has no answer service address and no store, so the section would state something that does not run there; a test of the off state is the only proof that it does not.
+- T-CONTENT-030k (anywhere, manual by QA): with the answer service connected, a question typed on the deployment under test comes back from Agent E2, and the box "Agent E2 answers" is then true; without it the page's off line is true and Ask shows that Agent E2 is unavailable (R-ASK-002).
+  - Why: a stub proves the switch and a real question proves the claim.
+- T-CONTENT-030l (anywhere, page test, to write): every link inside an open box resolves: an address of the site opens a page, a file on GitHub answers 200.
+  - Why: a box that names a file must open it.
+- T-CONTENT-030m (anywhere, automated by `qa/text-before-after.mjs`, to write): the visible text of the page's other parts, read before and after the move to the wording folder, is the same (R-WORDING-006).
+  - Why: moving the page's words must not change them.
+- T-CONTENT-030j (anywhere, page test, to write): the tab order follows the reading order, bands left to right and boxes top to bottom, and the links of an opened detail are the next stops after its box.
+  - Why: a keyboard reader must meet the detail where it opens.
 
 ### R-CONTENT-023 One page explains the whole concept
 
@@ -461,14 +520,14 @@ Milestone: M4.
   - A list item is a line that, after any indentation of spaces or tabs, starts with a dash, an asterisk, a plus sign, a number followed by a full stop or by a closing bracket, or a vertical bar (a table row).
 - And it names the five parts: Agent E2, the VCF vCommunity Adapter, PCM, isvara.io and the workspace
 - And it links to the tutorial (`/how-its-built`), the manual and the PCM demo
-- And the footer and the menu hold "The whole concept", and the header does not (R-SITE-001)
+- And the compact menu holds "The whole concept", and the header and the footer do not (R-SITE-001)
 - And the build fails when the pinned overview lacks one of the five parts, when a part's section is a list or lacks one of the words "sends" and "reads" or the name of another part, or when the site text differs from the pin
 
 Test scenarios:
 - T-CONTENT-023a (anywhere, automated by a check `qa/check-concept.mjs`, `npm run check:concept`, also against the built page): with a pin whose overview lacks the PCM, the check fails and names it; a pin whose section for a part is a list of labelled items fails and names the part; a pin whose section for a part lacks the word "sends", lacks the word "reads", names no other part, or holds fewer than three sentences, fails and names the part and the missing item; a section of three sentences written as a dashed list fails, and the same text in plain lines passes; one plant for each counting rule: a part's text placed under the next part's heading fails; a section of two sentences with an "e.g." and a backticked file name between them fails, and the same section with a third sentence passes; "SENDS" in capitals passes and "sender" fails; a section that names only its own part fails, and one that says "the adapter" passes; a section of three sentences with one item written "1)" fails, and so does one with an indented dash; the real pin passes; a site page whose text differs from the pin fails.
 - T-CONTENT-023b (anywhere, page test `qa/test-concept-page.mjs`, `npm run test:concept`, at 1,280 pixels; the manual's link waits for the manual, M7): open `/concept`; every drawing loads and has its text under it; the five part names appear; each link named above resolves on the site, apart from the PCM demo, which opens its own address.
 - T-CONTENT-023c (anywhere, the same page test at 375 pixels): the page is no wider than the screen.
-- T-CONTENT-023d (anywhere, the same page test): the footer and the menu hold "The whole concept" and the header does not.
+- T-CONTENT-023d (anywhere, the same page test): the compact menu holds "The whole concept" and the header and the footer do not.
 
 ### R-CONTENT-024 Every citation opens the Book where it can
 
@@ -492,9 +551,9 @@ Source: Q-WS-142; answer to Q-WS-45 ("User must be able to click on the cited pa
 Test scenarios:
 - T-CONTENT-024a (anywhere, automated by `npm run check-links`, extended): every citation of the tools, the quiz and the game resolves to a section of the Book or to a knowledge file in the export; a fixture citation to neither fails.
 - T-CONTENT-024b (anywhere, page test): `/knowledge/<id>` of a fixture file shows its text and the note.
-- T-CONTENT-024c (anywhere, automated by `qa/check-page-writing.mjs`, to write; the workspace's T-WS-039g): the text of a knowledge file that `/knowledge/<id>` shows is out of scope of the page-writing check (R-WS-039), as the author's text written for an AI model. The code that renders it wraps it in an element with `data-source="knowledge"`, set by the rendering code, for whole files and for excerpts alike, and never by the author of a text. A fixture page whose file text holds "X, not Y" passes; the same text outside a marked element fails; a marked element whose text differs from the file's text in the pinned export fails; the page's note and frame, with a planted "R-WS-006", fail.
-- T-CONTENT-024d (anywhere, automated by `qa/check-page-writing.mjs`, to write; the workspace's T-WS-039h): on a fixture tool page, a marked element whose text equals one line of a fixture knowledge file and holds "X, not Y" passes; a marked element whose text equals one table cell of that file passes; the same line with one word changed fails; a builder sentence of the page that carries the mark and is in no knowledge file fails; the same sentence without the mark fails with its rule.
-- T-CONTENT-024e (anywhere, automated by `qa/check-page-writing.mjs`, to write; the workspace's T-WS-039k): a planted link whose text is a bare file ID such as `sp5-framework` fails with the rule "file ID"; the same link with the file's title as text passes; the same ID inside a marked element whose text equals a line of the file in the pinned export passes.
+- T-CONTENT-024c (anywhere, automated by `qa/check-page-writing.mjs`; the workspace's T-WS-039g): the text of a knowledge file that `/knowledge/<id>` shows is out of scope of the page-writing check (R-WS-039), as the author's text written for an AI model. The code that renders it wraps it in an element with `data-source="knowledge"`, set by the rendering code, for whole files and for excerpts alike, and never by the author of a text. A fixture page whose file text holds "X, not Y" passes; the same text outside a marked element fails; a marked element whose text differs from the file's text in the pinned export fails; the page's note and frame, with a planted "R-WS-006", fail.
+- T-CONTENT-024d (anywhere, automated by `qa/check-page-writing.mjs`; the workspace's T-WS-039h): on a fixture tool page, a marked element whose text equals one line of a fixture knowledge file and holds "X, not Y" passes; a marked element whose text equals one table cell of that file passes; the same line with one word changed fails; a builder sentence of the page that carries the mark and is in no knowledge file fails; the same sentence without the mark fails with its rule.
+- T-CONTENT-024e (anywhere, automated by `qa/check-page-writing.mjs`; the workspace's T-WS-039k): a planted link whose text is a bare file ID such as `sp5-framework` fails with the rule "file ID"; the same link with the file's title as text passes; the same ID inside a marked element whose text equals a line of the file in the pinned export passes.
 - T-CONTENT-024f (anywhere, automated by the same test, to write; the workspace's T-WS-039l): on a fixture tool page, an unmarked excerpt whose line holds a file ID fails; a page that drops the excerpt of a file with no line free of IDs and links the file by its title passes.
 - T-CONTENT-024g (anywhere, automated by the same test, to write; the workspace's T-WS-039i): a planted page with the node tag "n3" in a drawing label fails with the rule "node tag"; the label written as the part's name passes.
 - T-CONTENT-024h (anywhere, automated by the same test, to write; the workspace's T-WS-039j): a planted page that uses "SP5" with no definition fails; a page with the first-use wording above and later uses "SP5 Framework" passes; a use before the first-use wording fails; a planted abbreviation in no list and defined nowhere on its page fails; "VM" and "vCenter" with no definition pass.

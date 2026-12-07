@@ -70,10 +70,10 @@ The author, 2026-11-29, on what is unique in the rebuilt isvara.io:
 The author, 2026-11-29: "Does it make sense to encourage daily visit or weekly visit is more practical? I'm thinking weekly because we don't have enough content to keep them coming that changes frequently. [...] So the quote is deep and the quiz is fun."
 
 - **Weekly.** The site is designed for one visit a week. What is new changes weekly: the knowledge base is rebuilt weekly, What's New is a weekly edition, and the weekly LinkedIn post (R-SITE-003) is the reminder that brings readers back. Corrections are plenty (1,178); what changes each day is too little to reward a daily visit.
-- **Quote of the week, the deep part.** One line from the author, the eleven SP5 corrections first, then corrections from the knowledge files the author has reviewed. Named in the author's word, "quote" (2026-11-29); four of the eleven are methods, so "quote" fits all of them where "correction" fits seven. A click opens its page of detail: the text, an infographic and links (R-SITE-012). It shows the mistake struck, the author's correction, the reason in two lines, and one question for the reader to take to the team. It takes the place of a quote of the day: a quote from a famous person is generic and rests on no evidence; the author's correction is both deep and the site's own.
+- **Quote of the week, the deep part.** One line from the author, the eleven SP5 corrections first, then corrections from the knowledge files the author has reviewed. Named in the author's word, "quote"; four of the eleven are methods, so "quote" fits all of them where "correction" fits seven. A click opens its page of detail: the text, an infographic and links (R-SITE-012). It shows the mistake struck, the author's correction, the reason in two lines, and one question for the reader to take to the team. It takes the place of a quote of the day: a quote from a famous person is generic and rests on no evidence; the author's correction is both deep and the site's own.
 - **Quiz of the week, the fun part.** Five questions for the week, on the quote's topic when it has one, from reviewed files only. The reader gets a score to share and the share of readers who scored lower (R-PRACTICE-005 and R-PRACTICE-008 in [practice.md](../requirements/practice.md)).
 - **This week.** What was added or corrected, from What's New.
-- **The daily question leaves the home page.** It stays on the Practice page, small, for readers who come more often (R-PRACTICE-006). On the home page a daily item would promise daily change that the content cannot keep, and would compete with the quote of the week for the CIO's three minutes.
+- **There is no daily question.** The author, 2026-12-06, kept the quiz of the week alone (R-PRACTICE-006). A daily item would promise daily change that the content cannot keep, and would compete with the quote of the week for the CIO's three minutes.
 - **Test against the goal:** the quote of the week gives the CIO the answer and hope without a test; the quiz sits beside it, optional, for the operators who come back each week.
 
 ## A CIO's first three minutes
@@ -92,7 +92,7 @@ The author, 2026-11-29: "Does it make sense to encourage daily visit or weekly v
 
 <details><summary>The parts, top to bottom</summary>
 
-1. **Header** (full width): isvara · Read · Ask · Applications · Practice · Tools · How it's built · Download · About us · Search ⌘K · theme
+1. **Header** (full width): isvara · Read · Ask · Applications · Practice · Tools · How it's built · Downloads · About us · Search ⌘K · theme
 2. **Lead line** (columns 1 to 12 of 12): Every team sees one layer. The drawing shows all of them, and the path a problem takes.
 3. **The cross-section: layers down, resources across** (columns 1 to 9 of 12, the big idea)
 4. **Selected cell: VM × Storage** (columns 10 to 12 of 12): How it works: n articles; How it is measured: n; How it is managed: n; How it fails: n flows; Start here →
@@ -124,7 +124,7 @@ Drawn inside the parts:
 
 <details><summary>The parts, top to bottom</summary>
 
-1. **Header** (full width): isvara · Read · Ask · Applications · Practice · Tools · How it's built · Download · About us · Search ⌘K · theme
+1. **Header** (full width): isvara · Read · Ask · Applications · Practice · Tools · How it's built · Downloads · About us · Search ⌘K · theme
 2. **The answer** (columns 1 to 12 of 12, the big idea): Operations still run on complaints, alerts and firefighting. There is an answer: from reactive to proactive, from alert-driven to insight-driven.
 3. **Quote of the week** (columns 1 to 8 of 12, the big idea): "Our SLA is cluster availability 99.95%." (struck through); SLA is not measured on infrastructure.; A vSphere cluster running 1000 VM does not have 1 SLA. It has 1000 SLA.; To take to your team: how many of our VMs met their SLA this month?; Read why · Ask about it · Share
 4. **For a CIO: the SP5 corrections** (columns 9 to 12 of 12, to use): Eleven corrections on one page; Print · Send to my team
@@ -147,7 +147,7 @@ Drawn inside the parts:
 
 <details><summary>The parts, top to bottom</summary>
 
-1. **Header** (full width): isvara · Read · Ask · Applications · Practice · Tools · How it's built · Download · About us · Search ⌘K · theme
+1. **Header** (full width): isvara · Read · Ask · Applications · Practice · Tools · How it's built · Downloads · About us · Search ⌘K · theme
 2. **Trail** (columns 1 to 12 of 12): The Book / Technology / CPU · Part 3, CPU: Architecture
 3. **The page, at reading width** (columns 1 to 8 of 12): The Word book's text, unchanged; Links beside the paragraphs that name another page
 4. **Actions** (columns 9 to 12 of 12, to use): Ask about this; Download the book; Report a mistake
@@ -180,7 +180,7 @@ Drawn inside the parts:
 
 <details><summary>The parts, top to bottom</summary>
 
-1. **Header** (full width): isvara · Read · Ask · Applications · Practice · Tools · How it's built · Download · About us · Search ⌘K · theme
+1. **Header** (full width): isvara · Read · Ask · Applications · Practice · Tools · How it's built · Downloads · About us · Search ⌘K · theme
 2. **Label** (columns 1 to 12 of 12): Sample estate: 4 clusters, 21 hosts, 746 VMs, one recorded week. Sample data, labelled on every view.
 3. **What the dashboard shows** (columns 1 to 4 of 12): Cluster utilization 42%, all green; The usual view of a private cloud
 4. **Who waited** (columns 5 to 12 of 12, the big idea): One dot per VM, in its cluster; the colour is the band of its worst wait, from the catalog
@@ -213,7 +213,7 @@ Drawn inside the parts:
 
 <details><summary>The parts, top to bottom</summary>
 
-1. **Header** (full width): isvara · Read · Ask · Applications · Practice · Tools · How it's built · Download · About us · Search ⌘K · theme
+1. **Header** (full width): isvara · Read · Ask · Applications · Practice · Tools · How it's built · Downloads · About us · Search ⌘K · theme
 2. **Masthead** (columns 1 to 12 of 12, the big idea): isvara · the field reference for running a large private cloud; Edition of week 48, 2026 · 288 entries · n added · n corrected
 3. **Lead entry** (columns 1 to 7 of 12): A long read, set as a reference book sets it
 4. **Margin** (columns 8 to 9 of 12): Notes beside the text

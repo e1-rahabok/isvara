@@ -2,7 +2,7 @@
 // The site must be built with NEXT_PUBLIC_WRITE_TO_EMAIL=fixture@example.test: a deployment's own address never goes into a test.
 //  001a: no page of the sitemap holds a form or a file input, but those of the pages that need them (Ask, search, practice, tools).
 //  002a: /team#write-to-us shows the six kinds, both buttons and both sentences word for word; the footer's "Write to us" opens it.
-//  003a: "Report a mistake" on a page of the Book builds a mailto: link with the title and the address of the page.
+//  003a: a page of the Book shows no "Report a mistake"; its footer offers "Write to us".
 //  004a: no page of the sitemap, llms.txt, robots.txt or MCP answer without a model holds the address or `mailto:`; a click on the email button builds the link.
 import { req } from './lib/website-modules.mjs'
 const { chromium } = req('playwright-core')
@@ -65,12 +65,8 @@ await p.waitForURL(/\/team#write-to-us$/, { timeout: 10000 }).catch(() => {})
 expect(/\/team#write-to-us$/.test(p.url()), `002a: the footer's link opened ${p.url()}`)
 
 await p.goto(base + '/read/part-3/cpu', { waitUntil: 'networkidle' })
-await p.locator('[data-report-mistake] [data-write-email]').click()
-const m2 = await p.evaluate(() => window.__mail)
-const u = new URL(m2[m2.length - 1] ?? 'mailto:none')
-expect(u.pathname === FIXTURE, `003a: the mail goes to ${u.pathname}`)
-expect(u.searchParams.get('subject')?.startsWith('Correction: '), `003a: the subject is "${u.searchParams.get('subject')}"`)
-expect((u.searchParams.get('body') ?? '').includes('/read/part-3/cpu'), '003a: the body does not hold the address of the page')
+expect((await p.locator('[data-report-mistake]').count()) === 0, '003a: a page of the Book still shows "Report a mistake" (E1, 2026-12-07)')
+expect((await p.locator('footer [data-write-link]').count()) === 1, '003a: the footer of a page of the Book has no "Write to us"')
 await browser.close()
 
 if (bad) { console.error(`test-write-to-us: ${bad} failed`); process.exit(1) }

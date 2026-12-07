@@ -52,7 +52,7 @@ export default async function Week({ params }: Props) {
         </div>
       )}
       <h1 style={{ margin: '0 0 12px', fontSize: 'clamp(24px,3.4vw,36px)', lineHeight: 1.25, fontWeight: 600, color: 'var(--ink)' }}>
-        <blockquote style={{ margin: 0 }}>“{q.quote}”</blockquote>
+        <blockquote data-source="book" style={{ margin: 0 }}>“{q.quote}”</blockquote>
       </h1>
       <p style={{ margin: '0 0 32px', color: 'var(--mute)', fontSize: '14px', lineHeight: 1.5 }}>
         From {q.source}
@@ -62,7 +62,7 @@ export default async function Week({ params }: Props) {
         <section aria-labelledby="in-book" style={{ marginBottom: '32px' }}>
           <h2 id="in-book" style={{ fontSize: '19px', margin: '0 0 12px', color: 'var(--ink)' }}>In the Book</h2>
           {q.paragraphs.map((p, i) => (
-            <p key={i} style={{ margin: '0 0 14px', fontSize: '16px', lineHeight: 1.65, color: 'var(--ink2)' }}>{p}</p>
+            <p key={i} data-source="book" style={{ margin: '0 0 14px', fontSize: '16px', lineHeight: 1.65, color: 'var(--ink2)' }}>{p}</p>
           ))}
         </section>
       )}
@@ -80,7 +80,7 @@ export default async function Week({ params }: Props) {
         </figure>
       )}
 
-      <p style={{ margin: '0 0 28px', fontSize: '16px' }}><Link href="/leaders" style={{ color: 'var(--accent)', fontWeight: 600 }}>All the author’s SP5 corrections, on one page for leaders →</Link></p>
+      <p style={{ margin: '0 0 28px', fontSize: '16px' }}><Link href="/leaders" style={{ color: 'var(--accent)', fontWeight: 600 }}>All the author’s corrections to the SP5 Framework, the IT business strategy supported by five components: Policy, Pillars, Process, People, Platform, on one page for leaders →</Link></p>
 
       <nav aria-labelledby="read-on">
         <h2 id="read-on" style={{ fontSize: '19px', margin: '0 0 12px', color: 'var(--ink)' }}>Read on in the Book</h2>

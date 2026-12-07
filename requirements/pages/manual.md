@@ -21,6 +21,8 @@ A step-by-step guide for a VMware administrator to build their own private cloud
 
 Fixed text, links to the repositories and to the Gitea site, and Agent E2's models.md.
 
+The words: still in the code of the page. They move to `build/website/wording/manual.md` in their own pull request (R-WORDING-006).
+
 ## More detail
 
 - [Site requirements](../site.md)

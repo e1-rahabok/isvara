@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="771" viewBox="0 0 560 771" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">
+<rect width="560" height="771" fill="#ffffff"/>
+<text x="20" y="26" font-size="15" font-weight="bold" fill="#222">Spec-driven Development contents on a phone</text>
+<text x="20" y="44" font-size="11.5" fill="#555">/how-its-built · phone, 390 px wide</text>
+<text x="540" y="26" font-size="11" fill="#555" text-anchor="end">Dashed: shown only in the case it names</text>
+<text x="540" y="44" font-size="11" fill="#555" text-anchor="end">Darker: something the visitor uses</text>
+<rect x="20" y="60" width="312" height="675.2" rx="8" fill="#fafafa" stroke="#333" stroke-width="1.5"/>
+<rect x="20.0" y="60.0" width="312.0" height="44.8" rx="5" fill="#e6e6e6" stroke="#8a8a8a" stroke-width="1.2"/>
+<text x="28.0" y="77.0" font-size="12" font-weight="bold" fill="#222">Header</text>
+<text x="28.0" y="92.0" font-size="10.5" fill="#333">isvara · Search · Menu</text>
+<rect x="32.8" y="120.8" width="286.4" height="72.0" rx="5" fill="#f3f3f3" stroke="#8a8a8a" stroke-width="1.2"/>
+<text x="40.8" y="137.8" font-size="12" font-weight="bold" fill="#222">Title and introduction</text>
+<text x="40.8" y="152.8" font-size="10.5" fill="#333">Spec-driven Development</text>
+<rect x="32.8" y="204.0" width="286.4" height="88.0" rx="5" fill="#dcdcdc" stroke="#5c5c5c" stroke-width="1.2"/>
+<text x="40.8" y="221.0" font-size="12" font-weight="bold" fill="#222">The method, step cards in one column</text>
+<text x="40.8" y="236.0" font-size="10.5" fill="#333">Each links to its chapter</text>
+<rect x="32.8" y="303.2" width="286.4" height="48.0" rx="5" fill="#f3f3f3" stroke="#8a8a8a" stroke-width="1.2"/>
+<text x="40.8" y="320.2" font-size="12" font-weight="bold" fill="#222">How Isvara works</text>
+<text x="40.8" y="335.2" font-size="10.5" fill="#333">Open a box to read more</text>
+<rect x="32.8" y="360.8" width="286.4" height="104.0" rx="5" fill="#dcdcdc" stroke="#5c5c5c" stroke-width="1.2"/>
+<text x="40.8" y="377.8" font-size="12" font-weight="bold" fill="#222">Band Written: 3 boxes, full width</text>
+<text x="40.8" y="392.8" font-size="10.5" fill="#333">Arrow down</text>
+<rect x="32.8" y="476.0" width="286.4" height="128.0" rx="5" fill="#dcdcdc" stroke="#5c5c5c" stroke-width="1.2"/>
+<text x="40.8" y="493.0" font-size="12" font-weight="bold" fill="#222">Band Built and checked: 4 boxes</text>
+<text x="40.8" y="508.0" font-size="10.5" fill="#333">Arrow down</text>
+<rect x="32.8" y="615.2" width="286.4" height="104.0" rx="5" fill="#dcdcdc" stroke="#5c5c5c" stroke-width="1.2"/>
+<text x="40.8" y="632.2" font-size="12" font-weight="bold" fill="#222">Band Served and used: 6 boxes</text>
+<text x="40.8" y="647.2" font-size="10.5" fill="#333">The same, as text · Built with</text>
+<text x="20" y="757" font-size="10.5" fill="#777">Drawn by build/website/scripts/draw-wireframes.mjs; the same parts are listed as text under the image.</text>
+</svg>

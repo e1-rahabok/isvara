@@ -5,7 +5,7 @@
 //   node ../../qa/check-concept.mjs --built    also the built page in .next, run after `next build`
 import { createHash } from 'node:crypto'
 import { existsSync, readFileSync } from 'node:fs'
-import { FILES, PARTS, checkConcept, checkOverview } from '../build/website/site-logic/concept/concept.mjs'
+import { FILES, PARTS, checkConcept, checkOverview, checkPartsFlow } from '../build/website/site-logic/concept/concept.mjs'
 
 const sha = (b) => createHash('sha256').update(b).digest('hex')
 const problems = []
@@ -30,6 +30,14 @@ expect(checkOverview(whole.replace(/<details>[\s\S]*<\/details>/, ''), svgs).som
 expect(checkConcept({ pin: { a: '1' }, site: { a: '2' } }).length === 1, 'fixture: a copy that differs fails')
 expect(checkConcept({ pin: { 'spec/concept.md': '1' }, site: { 'spec/concept.md': '1' }, page: '2' }).length === 1, 'fixture: a page whose text differs fails')
 
+// The arrows of the parts drawing (the author, 2026-12-06): the Workshop is last, the Site also uses the Book.
+const FLOW = '- The Book --> The Site: a\n- The Book --> The Workshop: b\n- The Site --> The Workshop: c\n- The Demo --> The Workshop: d\n- The AI Brain --> The Site: e\n'
+expect(checkPartsFlow(FLOW).length === 0, 'fixture: the Workshop last, with the Book, the Site and the Demo into it, passes')
+expect(checkPartsFlow(FLOW.replace('- The Demo --> The Workshop: d\n', '')).some((p) => /The Demo to The Workshop/.test(p)), 'fixture: a Workshop without the Demo into it fails')
+expect(checkPartsFlow(FLOW + '- The Workshop --> The Site: stands behind\n').some((p) => /out of The Workshop/.test(p)), 'fixture: an arrow out of the Workshop fails')
+expect(checkPartsFlow(FLOW.replace('- The Book --> The Site: a\n', '')).some((p) => /The Book to The Site/.test(p)), 'fixture: a Site without the Book directly fails')
+expect(checkPartsFlow(FLOW + '- The Data --> The Workshop: x\n').some((p) => /The Data to The Workshop/.test(p)), 'fixture: an arrow into the Workshop from another part fails')
+
 // The real pin.
 const pin = JSON.parse(readFileSync('book/concept/pin.json', 'utf8')).files
 const site = {}
@@ -38,6 +46,7 @@ problems.push(...checkConcept({ pin, site }))
 const svgCopies = Object.fromEntries(Object.entries(FILES).filter(([f]) => f.endsWith('.svg')).map(([f, c]) => [f.replace('images/', ''), existsSync(c) ? readFileSync(c, 'utf8') : '']))
 const text = existsSync(FILES['spec/concept.md']) ? readFileSync(FILES['spec/concept.md'], 'utf8') : ''
 problems.push(...checkOverview(text, svgCopies))
+problems.push(...checkPartsFlow(text))
 
 let built
 if (process.argv.includes('--built')) {

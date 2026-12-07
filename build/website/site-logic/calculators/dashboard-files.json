@@ -1,5 +1,5 @@
 {
- "commit": "8bbdab9c22a7b176a973553a14f7da3e8eae9e49",
+ "commit": "7a0d116dbdd7c41f7c6e44b0197287f70ac09e22",
  "known": [
   "glossary",
   "guest-os/cpu/metrics/context-switch",
@@ -32,6 +32,7 @@
   "sp5-framework/capacity/vm-size",
   "sp5-framework/concepts/class-of-service",
   "sp5-framework/concepts/configuration-management",
+  "sp5-framework/concepts/cost-and-price",
   "sp5-framework/concepts/health-check",
   "sp5-framework/concepts/health-risk-efficiency",
   "sp5-framework/concepts/iaas-business",

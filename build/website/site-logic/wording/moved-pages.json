@@ -1,0 +1,34 @@
+{
+  "_": "The pages whose wording has moved to build/website/wording/ (R-WORDING-004, R-WORDING-006). A page joins in the pull request that moves it. Each page lists the code files that must hold no typed text.",
+  "home": [
+    "user-interface/screens/Home.tsx",
+    "user-interface/screens/HomePhone.tsx"
+  ],
+  "tool-tco-calculator": [
+    "user-interface/tools/TcoCalculator.tsx"
+  ],
+  "frame": [
+    "user-interface/frame/Shell.tsx",
+    "user-interface/frame/menus.ts"
+  ],
+  "how-its-built": [
+    "app/(about)/how-its-built/page.tsx",
+    "user-interface/infographics/ArchitectureMap.tsx",
+    "user-interface/infographics/BuiltWith.tsx"
+  ],
+  "tools": [
+    "user-interface/screens/Tools.tsx"
+  ],
+  "learn": [
+    "user-interface/learn/Learn.tsx"
+  ],
+  "tool-capacity-planner": [
+    "user-interface/tools/CapacityPlanner.tsx"
+  ],
+  "common": [
+    "user-interface/tools/kit.tsx"
+  ],
+  "practice": [
+    "app/(practice)/practice/page.tsx"
+  ]
+}

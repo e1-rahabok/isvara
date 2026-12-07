@@ -2,9 +2,11 @@ import type { Metadata } from 'next';
 import { Learn } from '@/user-interface/learn/Learn';
 import { learnModel } from '@/site-logic/book-reading/learnModels';
 import { OG_IMAGE } from '@/site-logic/common/seo';
+import { loadWording } from '@/site-logic/wording/load';
 
-const TITLE = 'Read the Book in its order';
-const DESC = 'The private-cloud field guide in its order: the SP5 framework, then CPU, memory, storage and network entered from an object, a technology or an operation.';
+const wording = (file: string, entry: string) => loadWording([file])[file][entry];
+const TITLE = wording('learn', 'browser-title');
+const DESC = wording('learn', 'browser-description');
 
 export const metadata: Metadata = {
   title: TITLE,

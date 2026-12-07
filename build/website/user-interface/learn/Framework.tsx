@@ -1,3 +1,4 @@
+import { BookRef } from './BookRef';
 import Link from '@/user-interface/frame/PageLink';
 import { MONO } from '../frame/ui';
 import { SectionBlocks, Trail, h1, h2, kicker, label, type SectionView } from './parts';
@@ -19,7 +20,7 @@ export function Framework({ m }: { m: FrameworkModel }) {
             {m.steps.map((s) => (
               <li key={s.n} style={{ display: 'flex', gap: '10px' }}>
                 <span style={{ flex: 'none', fontFamily: MONO, fontSize: '11.5px', color: 'var(--dim)', minWidth: '14px' }}>{s.n}</span>
-                <a href={`#step-${s.n}`} className="h-text-accent" style={{ color: 'var(--ink3)' }}>{s.line}</a>
+                <a href={`#step-${s.n}`} className="h-text-accent" style={{ color: 'var(--ink3)' }}><BookRef text={s.line} /></a>
               </li>
             ))}
           </ol>
@@ -27,9 +28,9 @@ export function Framework({ m }: { m: FrameworkModel }) {
       </aside>
 
       <div style={{ flex: '1 1 560px', minWidth: '0', maxWidth: '800px' }}>
-        <Trail items={[{ name: 'The Book', href: '/learn' }, { name: 'The SP5 framework' }]} />
+        <Trail items={[{ name: 'The Book', href: '/learn' }, { name: 'The IT business strategy' }]} />
         <div style={{ ...kicker, marginTop: '28px' }}>Read in order</div>
-        <h1 style={h1}>The SP5 framework, in its order.</h1>
+        <h1 style={h1}>The IT business strategy, in its order.</h1>
         <p style={{ margin: '14px 0 0', maxWidth: '62ch', fontSize: '17px', lineHeight: '1.55', color: 'var(--ink3)' }}>
           The Book’s own text of the SP5 Framework, the IT business strategy supported by five components: Policy, Pillars, Process, People, Platform, from the Executive Summary to the private cloud architect. The framework is the frame the technical part works inside, so read it first, one step after the other.
         </p>
@@ -45,10 +46,10 @@ export function Framework({ m }: { m: FrameworkModel }) {
               <li key={s.n} id={`step-${s.n}`} style={{ padding: 'clamp(24px,3vw,36px) 0', borderBottom: '1px solid rgba(var(--line-rgb),.14)', scrollMarginTop: '96px' }}>
                 <div style={{ display: 'flex', alignItems: 'baseline', gap: '14px' }}>
                   <span style={{ fontFamily: MONO, fontSize: '13px', color: 'var(--accent)' }}>{s.n}</span>
-                  <h2 style={h2}>{s.line}</h2>
+                  <h2 style={h2}><BookRef text={s.line} /></h2>
                 </div>
                 <SectionBlocks sections={s.sections} />
-                {next && <p style={{ margin: '28px 0 0' }}><a href={`#step-${next.n}`} className="h-text-accent" style={{ fontWeight: '600', color: 'var(--accent)' }}>Next: {next.line} →</a></p>}
+                {next && <p style={{ margin: '28px 0 0' }}><a href={`#step-${next.n}`} className="h-text-accent" style={{ fontWeight: '600', color: 'var(--accent)' }}>Next: <BookRef text={next.line} /> →</a></p>}
               </li>
             );
           })}
