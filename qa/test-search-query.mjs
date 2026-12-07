@@ -228,11 +228,18 @@ expect(same(hrefs('memory chapter:resources'), ['/f/s10']), '004a: chapter:resou
     expect(wrong.length === 0, `008a: no glossary term opens a stub, a review list or a section that lacks its name (${wrong.slice(0, 6).join('; ')})`)
     expect(withSection + lonely.length === real.terms.glossary.length && lonely.every((x) => !x.endsWith('holds its words)') || x.endsWith('no section holds its words)')), `008a: every glossary term has a section, or a true reason (${lonely.filter((x) => x.endsWith('a section holds its words)')).join(', ')})`)
     for (const [t, href] of Object.entries({
-      'Active (memory)': '/read/part-3/memory#vm', 'Physical CPU (esxtop)': '/read/part-3/cpu#architecture', 'Efficiency (CPU)': '/read/part-3/cpu#architecture',
+      'Active (memory)': '/read/part-3/memory#vm', 'Physical CPU (esxtop)': '/read/part-3/esxtop#esxtop', 'Efficiency (CPU)': '/read/part-3/cpu#architecture',
       'Efficacy (CPU)': '/read/part-3/cpu#architecture', 'Contention (VCF Operations)': '/read/part-3/cpu#vm', 'VM CPU Latency': '/read/part-3/cpu#vm',
       'Entitlement (memory)': '/read/part-3/the-world-of-metrics#metrics-nuances', 'Demand (capacity)': '/read/part-3/capacity#capacity',
       'Noisy neighbour': '/read/part-1/performance-management#noisy-neighbor', 'Crown jewels': '/read/part-1/purpose-driven-architecture#purpose-driven-architecture',
     })) expect(bestSectionOf(real, t)?.href === href, `008a: the term ${t} opens ${href} (got ${bestSectionOf(real, t)?.href})`)
+    for (const t of ['Green zone', 'Flow', 'Property', 'Enterprise Readiness', 'ESXi']) expect(Object.hasOwn(reviewed, t) && reviewed[t] === null && !bestSectionOf(real, t), `008a: the term ${t} has no section (reviewed: the Book's sections use the word in another sense)`)
+    // The text of each reviewed target holds a word that only the term's own subject uses.
+    const holds = { 'Physical CPU (esxtop)': ['pcpu'], 'Efficiency (CPU)': ['hyper-threading', 'efficiency'], 'Contention (VCF Operations)': ['contention'], 'VM CPU Latency': ['cpu latency'], 'Value (pillar)': ['price', 'cost'], 'Demand (capacity)': ['demand'], 'Noisy neighbour': ['noisy neighbor'], 'Crown jewels': ['crown jewel'], 'ESXi Memory Usage (%)': ['esxi memory'], 'VM Memory Latency': ['memory latency'], 'Model': ['model'] }
+    for (const [t, words] of Object.entries(holds)) {
+      const sec = bestSectionOf(real, t)
+      expect(!!sec && words.every((w) => whole(sec.textLower, w)), `008a: the section of ${t} holds ${words.join(' and ')} as whole words (${sec?.href})`)
+    }
     for (const [t, href] of Object.entries(reviewed)) if (t !== '_note' && typeof href === 'string') expect(real.sections.some((x) => x.href === href), `008a: the reviewed target of ${t} is a section of the Book (${href})`)
     console.log(`008a: ${withSection} of ${real.terms.glossary.length} glossary terms have a section; without: ${lonely.join(', ') || 'none'}`)
   }
