@@ -164,7 +164,8 @@ try {
   }
   // The part has no label and no heading, and the first card's title stands alone (the author, 2026-12-06).
   expect(await page.locator('[data-home-applications] h2').count() === 0, '002a: the application cards have no heading above them')
-  expect(!/Two applications|An application for your private cloud/.test(await page.textContent('[data-home-applications]')), '002a: the application cards carry no heading text')
+  const cardsText = await page.textContent('[data-home-applications]')
+  expect(!['title-both', 'title-one'].some((e) => cardsText.includes(wordingEntry('applications', e))), '002a: the application cards carry no heading text')
   expect((await page.locator('[data-app="pcm"]').first().innerText()).split('Private Cloud Manager').length - 1 === 1, '002a: the first card names Private Cloud Manager once, as its title')
   const t1 = await page.locator('[data-app="pcm"] h3').boundingBox(), ap0 = await page.locator('[data-home-applications]').boundingBox()
   expect(t1 && ap0 && t1.y - ap0.y < 40, '002a: no gap above the first card title')
