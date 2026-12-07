@@ -1,7 +1,6 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { MONO } from '../frame/ui';
 
 export type OutlineItem = { anchor: string; title: string; level: number };
 
@@ -10,11 +9,18 @@ export type OutlineItem = { anchor: string; title: string; level: number };
 // lights up straight away.
 const LINE = 128;
 
-// The reader's "On this page" outline with in-page scroll-spy (the Signal port of ReaderChrome's
-// outline): the current section is the last heading above the fold line. Entries stay plain #anchor
-// links, so the browser jumps natively and the URL can be shared.
+// The headings of the section in view, nested under it in the left list (R-CONTENT-031), with
+// in-page scroll-spy: the current heading is the last one above the fold line. Entries stay plain
+// #anchor links, so the browser jumps natively and the URL can be shared. Above FOLD_ABOVE headings
+// the list is folded behind "Headings in this section"; the fold is a button, and the links stay in
+// the page text for crawlers.
+const FOLD_ABOVE = 8;
+
 export function ReaderOutline({ items }: { items: OutlineItem[] }) {
   const [active, setActive] = useState('');
+  const folded = items.length > FOLD_ABOVE;
+  const top = Math.min(...items.map((o) => o.level));
+  const [open, setOpen] = useState(false);
   const listRef = useRef<HTMLDivElement>(null);
   const key = items.map((o) => o.anchor).join('|');
 
@@ -49,21 +55,26 @@ export function ReaderOutline({ items }: { items: OutlineItem[] }) {
     };
   }, [key]);
 
-  // Keep the current entry visible inside the outline's own scroll box on dense pages. The box is
+  // Keep the current entry visible inside the left list's scroll box on dense pages. The box is
   // scrolled directly (not scrollIntoView), so the window never moves under the reader.
   useEffect(() => {
-    const box = listRef.current;
-    if (!box || !active || box.scrollHeight <= box.clientHeight) return;
+    const box = listRef.current?.closest('nav');
+    if (!box || !active || (folded && !open) || box.scrollHeight <= box.clientHeight) return;
     const link = box.querySelector<HTMLElement>(`[data-anchor="${CSS.escape(active)}"]`);
     if (!link) return;
     const b = box.getBoundingClientRect(), l = link.getBoundingClientRect();
     if (l.top < b.top || l.bottom > b.bottom) box.scrollTop += l.top - b.top - box.clientHeight / 3;
-  }, [active]);
+  }, [active, folded, open]);
 
   return (
-    <>
-      <div style={{ fontFamily: MONO, fontSize: '12px', letterSpacing: '.08em', textTransform: 'uppercase', color: 'var(--mute)' }}>On this page</div>
-      <div ref={listRef} style={{ display: 'flex', flexDirection: 'column', gap: '3px', minHeight: '0', overflowY: 'auto', fontSize: '14px', borderLeft: '1px solid rgba(var(--line-rgb),.1)' }}>
+    <div style={{ margin: '4px 0 6px 10px' }}>
+      {folded && (
+        <button type="button" aria-expanded={open} onClick={() => setOpen((o) => !o)} className="h-text-accent" style={{ display: 'flex', alignItems: 'center', gap: '8px', width: '100%', padding: '5px 0 5px 12px', textAlign: 'left', fontSize: '13px', color: 'var(--mute2)' }}>
+          <span style={{ flex: '1' }}>Headings in this section ({items.length})</span>
+          <span aria-hidden="true" style={{ color: 'var(--accent)', transform: open ? 'rotate(180deg)' : 'none', transition: 'transform .2s' }}>▾</span>
+        </button>
+      )}
+      <div ref={listRef} hidden={folded && !open} style={{ display: folded && !open ? 'none' : 'flex', flexDirection: 'column', gap: '2px', fontSize: '13px', borderLeft: '1px solid rgba(var(--line-rgb),.1)' }}>
         {items.map((o) => {
           const on = o.anchor === active;
           return (
@@ -73,13 +84,13 @@ export function ReaderOutline({ items }: { items: OutlineItem[] }) {
               data-anchor={o.anchor}
               aria-current={on ? 'location' : undefined}
               className="h-text-accent"
-              style={{ display: 'block', marginLeft: '-1px', padding: `3px 0 3px ${12 + Math.max(0, o.level - 2) * 12}px`, borderLeft: `2px solid ${on ? 'var(--accent)' : 'transparent'}`, color: on ? 'var(--accent)' : 'var(--ink3)', lineHeight: 1.4, transition: 'color .2s,border-color .2s' }}
+              style={{ display: 'block', marginLeft: '-1px', padding: `3px 0 3px ${12 + Math.max(0, o.level - top) * 12}px`, borderLeft: `2px solid ${on ? 'var(--accent)' : 'transparent'}`, color: on ? 'var(--accent)' : 'var(--ink3)', lineHeight: 1.4, transition: 'color .2s,border-color .2s' }}
             >
               {o.title}
             </a>
           );
         })}
       </div>
-    </>
+    </div>
   );
 }

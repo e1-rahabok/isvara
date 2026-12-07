@@ -51,7 +51,7 @@ export function makeDeep({ books, pages, readLines }) {
     find(s) {
       const hits = [];
       for (const page of pages[s.book] ?? []) {
-        if (s.page && page.slug !== s.page) continue;
+        if (s.page && page.slug !== s.page && !page.slug.startsWith(`${s.page}/`)) continue; // a chapter's sections sit on pages under it (R-CONTENT-031)
         const heads = headings(s.book, page);
         for (let i = 0; i < heads.length; i++) {
           const h = heads[i];

@@ -65,8 +65,9 @@ for (const file of files) {
     for (const m of line.matchAll(LINK)) {
       const href = m[0].replace(/[.,)'"`\]]+$/, '');
       const [pathPart, anchor] = href.split('#');
-      const parts = pathPart.split('/').filter(Boolean); // ['read', book, page?]
-      const [, book, page] = parts;
+      const parts = pathPart.split('/').filter(Boolean); // ['read', book, page?, section?]
+      const [, book] = parts;
+      const page = parts.slice(2).join('/'); // a chapter, or a chapter and a section (R-CONTENT-031)
       // A bare "/read/" (or "/read/...") is prose or a prefix test, not a citation.
       if (!book || book === '...') continue;
       checked++;

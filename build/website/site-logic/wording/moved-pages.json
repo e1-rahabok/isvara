@@ -47,6 +47,11 @@
     "user-interface/screens/Ask.tsx",
     "app/(asking)/ask/page.tsx"
   ],
+  "download": [
+    "user-interface/screens/Download.tsx",
+    "app/(about)/download/page.tsx",
+    "app/(about)/download/layout.tsx"
+  ],
   "leaders": [
     "user-interface/screens/Leaders.tsx",
     "user-interface/screens/LeaderActions.tsx",

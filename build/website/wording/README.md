@@ -21,6 +21,7 @@ Move status: in progress
 | The SP5 Framework in its order | `/learn/sp5-framework` | [learn-sp5-framework.md](learn-sp5-framework.md) |
 | Practice | `/practice` | [practice.md](practice.md) |
 | Ask | `/ask` | [ask.md](ask.md) |
+| Downloads | `/download` | [download.md](download.md) |
 | CIO brief | `/leaders` | [leaders.md](leaders.md) |
 | Quote of the week | `/week/{week}` | [week.md](week.md) |
 | Header, menu and footer | every page | [frame.md](frame.md) |
@@ -36,7 +37,6 @@ The words of these pages are still in the site's code, except for a page that is
 
 - `2am`
 - `concept`
-- `download`
 - `health-check`
 - `how-its-built-chapter`
 - `how-its-built-template`
@@ -98,6 +98,9 @@ Moved in the second Home pull request: the tab-title ending, the keywords, and t
   - The reasons a file is refused: `site-logic/answering/attachments.mjs`, lines 31 to 40 and line 49.
   - The provider sits outside the page's wording provider, and the same text is sent by the routes, so a move needs its own requirement.
   - Agent E2's own text, such as the answer and its notices, is data and never moves.
+- The names, notes and descriptions of the downloadable folders and files.
+  - Typed in `site-logic/common/downloads.ts`, in a list that the archive build also reads.
+  - Read by visitors.
 - The "Know this area? Write to us" links.
   - Typed in `user-interface/learn/WriteToUs.tsx`, shared by several pages, and not yet on the lint list.
   - Read by visitors.

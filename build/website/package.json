@@ -120,6 +120,7 @@
     "check:page-taglines": "node ../../qa/check-page-taglines.mjs",
     "check:no-draft-remarks": "node ../../qa/check-no-draft-remarks.mjs",
     "check:page-writing": "node ../../qa/check-page-writing.mjs",
+    "check:page-brevity": "node ../../qa/check-page-brevity.mjs",
     "check:security-txt": "node ../../qa/check-security-txt.mjs",
     "test:page-frame": "node ../../qa/test-page-frame.mjs",
     "test:search": "node ../../qa/test-search.mjs && node ../../qa/test-search-query.mjs && node ../../qa/test-search-box.mjs",

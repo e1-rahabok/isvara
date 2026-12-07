@@ -35,7 +35,7 @@ export function registerPrompts(server: McpServer) {
       '1. Call search_book with the key words of the question. Look at the section IDs of the results.',
       '2. Call read_section for the one to three sections that fit best. Read the text, not only the snippet.',
       '3. Answer in your own words from what you read. Say when the Book does not cover the point.',
-      '4. After each claim, cite the section by its address, such as https://isvara.io/read/part-3/cpu#cpu-vs-vcpu. Use only addresses the tools returned.',
+      '4. After each claim, cite the section by its address, such as https://isvara.io/read/part-3/cpu/architecture#cpu-vs-vcpu. Use only addresses the tools returned.',
     ].join('\n')),
   );
 }

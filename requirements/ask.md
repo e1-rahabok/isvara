@@ -85,7 +85,7 @@ Source: Q-WS-97 (an optional `page` field); [R-E2-022](https://github.com/e1-rah
 - And the call leaves out `page`, which names a knowledge file, since no knowledge file stands behind a page of the Book
 
 Test scenarios:
-- T-ASK-005a (anywhere, page test): select a sentence on `/read/part-3/cpu` and ask; the stub receives the chapter and section titles and the sentence in the question, and no `page`.
+- T-ASK-005a (anywhere, page test): select a sentence on `/read/part-3/cpu/architecture` and ask; the stub receives the chapter and section titles and the sentence in the question, and no `page`.
 
 ### R-ASK-006 The injection guard sits before Agent E2
 

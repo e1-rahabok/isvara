@@ -32,7 +32,8 @@ const C = await import(pathToFileURL(path.join(OUT, 'capacityPlanner.mjs')).href
 const exp = readExport()
 const ids = new Set(exp.records.map((r) => r.id))
 const pages = JSON.parse(fs.readFileSync(path.join(ROOT, 'book/chapter-index.json'), 'utf8'))
-const anchors = new Set(JSON.stringify(pages).match(/\/read\/[a-z0-9-]+\/[a-z0-9-]+#[a-z0-9-]+/g) ?? [])
+// The address of every heading of the Book: a section's page, or a page with `#<heading>` (R-CONTENT-031).
+const anchors = new Set(pages.map((e) => e.href))
 
 let failed = 0
 const check = (name, ok, detail = '') => { console.log(`${ok ? 'ok  ' : 'FAIL'} ${name}${ok ? '' : ' ' + detail}`); if (!ok) failed++ }

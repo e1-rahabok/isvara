@@ -4,6 +4,7 @@ import index from '@/book/chapter-index.json';
 import books from '@/book/books.json';
 import pages from '@/book/book-pages.json';
 import booksVersion from '@/book/books-version.json';
+import moves from '@/book/book-moves.json';
 import exportPin from '@/book/export-pin.json';
 import edition from '@/book/edition.json';
 import { sectionMarkdown } from '@/site-logic/book-reading/sectionMarkdown';
@@ -50,7 +51,8 @@ export function editionOf(bookId?: string) {
   };
 }
 
-const sectionId = (e: Entry) => `${e.book}/${e.page}#${e.anchor}`;
+// A section's ID is its address without /read/: `<book>/<chapter>/<section>`, with `#<heading>` for a heading below a section (R-CONTENT-031).
+const sectionId = (e: Entry) => idOfHref(e.href);
 const byId = new Map(entries.map((e) => [sectionId(e), e]));
 const noteIds = () => noteEntries().map((n) => `notes/${n.id}`);
 const knownIds = () => [...byId.keys(), ...noteIds()];
@@ -70,11 +72,18 @@ function sectionText(e: Entry): string | null {
   return pg && file ? sectionMarkdown(file, pg, e.anchor) : null;
 }
 
-/** The section ID a page's first entry stands for: `part-3/cpu` reads the page's own heading. */
+/** The entry an ID names. An old ID still works (R-MCP-004): `<book>/<chapter>#<heading>` finds the section page that holds the heading, and a flat ID of a page that the section split moved leads to its new page. */
 function resolve(id: string): Entry | null {
+  const direct = byId.get(id);
+  if (direct) return direct;
   const [pagePart, anchor] = id.split('#');
-  if (anchor) return byId.get(`${pagePart}#${anchor}`) ?? null;
-  const [book, page] = pagePart.split('/');
+  const at = pagePart.indexOf('/');
+  if (at < 0) return null;
+  const book = pagePart.slice(0, at);
+  let page = pagePart.slice(at + 1);
+  const moved = (moves as Record<string, string>)[`${book}/${page}`];
+  if (moved) page = moved.slice(book.length + 1);
+  if (anchor) return entries.find((e) => e.book === book && e.anchor === anchor && (e.page === page || e.page.startsWith(`${page}/`))) ?? null;
   return entries.find((e) => e.book === book && e.page === page) ?? null;
 }
 

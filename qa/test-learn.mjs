@@ -69,7 +69,7 @@ const fixture = {
 {
   const c = courseView(fixture, data, 'cpu')
   expect(c && c.lessons.map((l) => l.title).join('|') === 'Works|Measured|Goes wrong', 'T-CONTENT-010a: the fixture course does not list its lessons in order')
-  expect(c.lessons[0].line === 'tell them apart' && c.lessons[0].sections[0].href === '/read/part-3/cpu#architecture', 'T-CONTENT-010a: a lesson lacks its line or its section')
+  expect(c.lessons[0].line === 'tell them apart' && c.lessons[0].sections[0].href === '/read/part-3/cpu/architecture', 'T-CONTENT-010a: a lesson lacks its line or its section')
   expect(c.lessons[2].sections.length === 0 && typeof c.lessons[2].gap === 'string' && c.lessons[2].gap.length > 0, 'T-CONTENT-010a: a lesson with no section does not show a gap')
   expect(c.lessons[0].gap === null, 'T-CONTENT-010a: a lesson with sections shows a gap')
 }
@@ -149,12 +149,12 @@ if (base) {
 
   const learn = await get('/learn')
   expect(learn.status === 200, `/learn answered ${learn.status}`)
-  // T-CONTENT-009b: open /learn, then CPU; the first lesson of its course links to /read/part-3/cpu#architecture.
+  // T-CONTENT-009b: open /learn, then CPU; the first lesson of its course links to /read/part-3/cpu/architecture.
   expect(hrefs(learn.html, '/learn/').includes('/learn/cpu'), 'T-CONTENT-009b: /learn has no link to the CPU course')
   const cpu = await get('/learn/cpu')
   expect(cpu.status === 200, `/learn/cpu answered ${cpu.status}`)
   const lesson1 = cpu.html.split('id="lesson-1"')[1]?.split('id="lesson-2"')[0] ?? ''
-  expect(hrefs(lesson1, '/read/').includes('/read/part-3/cpu#architecture'), 'T-CONTENT-009b: the first lesson of /learn/cpu does not link to /read/part-3/cpu#architecture')
+  expect(hrefs(lesson1, '/read/').includes('/read/part-3/cpu/architecture'), 'T-CONTENT-009b: the first lesson of /learn/cpu does not link to /read/part-3/cpu/architecture')
   // T-CONTENT-010e: the common topics are in no course, and the course page carries none of the filler the author struck (2026-12-07).
   for (const c of real.courses) for (const [i, l] of c.lessons.entries()) expect(!(l.readFirst ?? []).some((x) => /^Metrics? (Nuances|Mastery)$/.test(x.heading)), `T-CONTENT-010e: lesson ${i + 1} of course ${c.id} lists Metrics Nuances or Metric Mastery, which belong to every technology`)
   expect(real.readFirst.some((x) => x.page === 'the-world-of-metrics') && text(learn.html).includes('The World of Metrics'), 'T-CONTENT-010e: /learn no longer lists The World of Metrics under "Read first"')
@@ -209,7 +209,7 @@ if (base) {
   expect(real.framework.length === 7 && steps.every((s) => s.length > 0), 'T-CONTENT-009e: a step of the map has no block on the page')
   real.framework.forEach((f, i) => {
     expect((steps[i].match(/data-book-text/g) ?? []).length >= f.sections.length, `T-CONTENT-009e: step ${i + 1} (${f.line}) shows fewer blocks of the Book's text than it has sections`)
-    for (const s of f.sections) expect(hrefs(steps[i], '/read/').some((h) => h.startsWith(`/read/${s.book}/${s.page}#`)), `T-CONTENT-009e: step ${i + 1} has no link to ${s.book}/${s.page} (${s.heading})`)
+    for (const s of f.sections) expect(hrefs(steps[i], '/read/').some((h) => { const at = `/read/${s.book}/${s.page}`; return h === at || h.startsWith(`${at}#`) || h.startsWith(`${at}/`) }), `T-CONTENT-009e: step ${i + 1} has no link to ${s.book}/${s.page} (${s.heading})`)
   })
   expect(!/Lesson|Check yourself/i.test(text(withoutBookText(sp5.html))), 'T-CONTENT-009e: /learn/sp5-framework shows a lesson or a check yourself')
   expect(!/Level\s*[1-4]00/i.test(text(withoutBookText(sp5.html))), 'T-CONTENT-009e: /learn/sp5-framework holds a Level 100 to 400 label outside the Book\'s own text')
@@ -219,7 +219,7 @@ if (base) {
   expect(cv.status === 200 && hrefs(cv.html, '/learn/').includes('/learn/cpu/vm/performance'), 'T-CONTENT-011a: /learn/cpu/vm does not offer performance at /learn/cpu/vm/performance')
   const vcp = await get('/learn/vm/cpu/performance')
   const again = await get('/learn/vm/cpu/performance')
-  expect(vcp.status === 200 && hrefs(vcp.html, '/read/').join() === hrefs(again.html, '/read/').join() && hrefs(vcp.html, '/read/').some((h) => h.startsWith('/read/part-3/consumer-objects#latency-sensitivity')), 'T-CONTENT-011a: /learn/vm/cpu/performance does not show the same sections on a second load')
+  expect(vcp.status === 200 && hrefs(vcp.html, '/read/').join() === hrefs(again.html, '/read/').join() && hrefs(vcp.html, '/read/').some((h) => h.startsWith('/read/part-3/consumer-objects/performance-guest-os--vm#latency-sensitivity')), 'T-CONTENT-011a: /learn/vm/cpu/performance does not show the same sections on a second load')
   const route = await get('/learn/cpu/vm/performance')
   expect(route.status === 200 && hrefs(route.html, '/read/').join() === hrefs(vcp.html, '/read/').join(), 'T-CONTENT-011a: reloading /learn/cpu/vm/performance shows other sections than the canonical address')
   expect(canonicalOf(route.html)?.endsWith('/learn/vm/cpu/performance'), `T-CONTENT-011a: the route address /learn/cpu/vm/performance has the canonical link ${canonicalOf(route.html)}`)

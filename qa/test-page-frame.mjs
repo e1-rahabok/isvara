@@ -74,10 +74,10 @@ if (base) {
     expect(!/The Book\s*\/\s*Part 3/.test((await page.textContent('article')) ?? ''), '006a: the page shows no trail')
     expect((await page.$$eval('nav.sig-reader-nav a[aria-current="page"]', (e) => e.map((x) => x.textContent ?? ''))).some((t) => /CPU/.test(t)), '006a: the left list marks the chapter in view')
     const adj = (await page.textContent('article')) ?? ''
-    expect(/← Previous\s*1 · The World of Metrics/.test(adj) && /Next →\s*3 · Memory/.test(adj), '006a: the previous page is 1 The World of Metrics and the next is 3 Memory')
+    expect(/← Previous\s*1\.3 · Modeling/.test(adj) && /Next →\s*2\.1 · Architecture/.test(adj), '006a: the chapter page walks on section by section: the previous page is 1.3 Modeling and the next is 2.1 Architecture (R-CONTENT-031)')
     expect(await page.$('[data-course-trail]') === null, '006a: opened directly, the page shows no lesson')
     await page.goto(`${base}/learn/cpu`)
-    await page.locator('#lesson-1 a[href="/read/part-3/cpu#architecture"]').first().click()
+    await page.locator('#lesson-1 a[href="/read/part-3/cpu/architecture"]').first().click()
     await page.waitForURL(/\/read\//)
     await page.waitForSelector('[data-course-trail]')
     const trail = (await page.textContent('[data-course-trail]')) ?? ''
@@ -93,18 +93,37 @@ if (base) {
       for (const width of [1440, 1024, 768, 375]) {
         const ctx = await browser.newContext({ viewport: { width, height: 900 }, colorScheme: scheme })
         const p = await ctx.newPage()
-        await p.goto(`${base}/read/part-1/performance-management`, { waitUntil: 'networkidle' })
+        await p.goto(`${base}/read/part-1/performance-management/baseline-profiling`, { waitUntil: 'networkidle' })
         const m = await p.evaluate(() => {
           const aside = document.querySelector('aside.sig-reader-rail')
-          const main = document.querySelector('main')
-          const mr = main.getBoundingClientRect(), cs = getComputedStyle(main)
-          return { gap: aside ? (mr.right - parseFloat(cs.paddingRight)) - aside.getBoundingClientRect().right : 0, over: document.documentElement.scrollWidth - innerWidth }
+          const nav = document.querySelector('nav[aria-label="The guide"]')
+          const art = document.querySelector('main article')
+          const cur = nav && nav.querySelector('a[aria-current="page"]')
+          const nested = cur && cur.nextElementSibling
+          const heads = [...document.querySelectorAll('main article h2, main article h3, main article h4')].map((h) => h.textContent.trim())
+          const listed = nested ? [...nested.querySelectorAll('a[data-anchor]')].map((a) => a.textContent.trim()) : []
+          return {
+            aside: !!aside,
+            onThisPage: /On this page/i.test(document.body.innerText),
+            askCard: /Ask about this chapter/.test(document.body.innerText),
+            over: document.documentElement.scrollWidth - innerWidth,
+            nestedCount: listed.length,
+            articleWidth: art ? art.getBoundingClientRect().width : 0,
+            navRight: nav ? nav.getBoundingClientRect().right : 0,
+            artLeft: art ? art.getBoundingClientRect().left : 0,
+            columns: new Set([...document.querySelectorAll('main > *')].filter((e) => e.getBoundingClientRect().height > 0).map((e) => Math.round(e.getBoundingClientRect().left / 40))).size,
+          }
         })
         const ratio = await p.evaluate(ratioOf)
         const tag = `006c: ${scheme} ${width} px`
         expect(ratio >= 1.2 && ratio <= 1.8, `${tag}: the title is ${ratio.toFixed(2)} times the heading under it, not 1.2 to 1.8`)
         expect(m.over <= 1, `${tag}: the page is ${m.over} px wider than the screen`)
-        if (width >= 1440) expect(Math.abs(m.gap) <= 8, `${tag}: the right column is ${m.gap.toFixed(0)} px from the right edge of the frame`)
+        expect(!m.aside, `${tag}: the right column is still on the page`)
+        expect(!m.onThisPage, `${tag}: the text "On this page" is still on the page`)
+        expect(!m.askCard, `${tag}: the card "Ask about this chapter" is drawn before E1 decides`)
+        expect(m.nestedCount > 0, `${tag}: the headings of the section are not nested under it in the left list`)
+        if (width >= 1024) expect(m.artLeft >= m.navRight - 1 && m.columns <= 2, `${tag}: the page has more than two columns`)
+        if (width >= 1440) expect(m.articleWidth >= 760, `${tag}: the text is only ${m.articleWidth.toFixed(0)} px wide`)
         await ctx.close()
       }
     }
@@ -116,7 +135,7 @@ if (base) {
       for (const width of [1024, 1440]) {
         const ctx = await browser.newContext({ viewport: { width, height: 900 } })
         const p = await ctx.newPage()
-        await p.goto(`${base}/read/part-1/performance-management`, { waitUntil: 'networkidle' })
+        await p.goto(`${base}/read/part-1/performance-management/baseline-profiling`, { waitUntil: 'networkidle' })
         const bad = await p.evaluate((all) => {
           const nav = document.querySelector('nav.sig-reader-nav')
           const rows = [...nav.querySelectorAll('a')]

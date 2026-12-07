@@ -64,7 +64,7 @@ await foot.click()
 await p.waitForURL(/\/team#write-to-us$/, { timeout: 10000 }).catch(() => {})
 expect(/\/team#write-to-us$/.test(p.url()), `002a: the footer's link opened ${p.url()}`)
 
-await p.goto(base + '/read/part-3/cpu', { waitUntil: 'networkidle' })
+await p.goto(base + '/read/part-3/cpu/architecture', { waitUntil: 'networkidle' })
 expect((await p.locator('[data-report-mistake]').count()) === 0, '003a: a page of the Book still shows "Report a mistake" (E1, 2026-12-07)')
 expect((await p.locator('footer [data-write-link]').count()) === 1, '003a: the footer of a page of the Book has no "Write to us"')
 await browser.close()
