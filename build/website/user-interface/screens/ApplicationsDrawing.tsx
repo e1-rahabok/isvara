@@ -89,7 +89,7 @@ function Wide({ both, pcmDemo }: Props) {
       <Title both={both} id="apps-title-wide" />
       <Defs id={m} />
       <Zone x={8} y={8} w={936} h={588} title={wording('applications', 'zone-private')} tone="accent" />
-      <Zone x={966} y={8} w={246} h={476} title={wording('applications', 'zone-internet')} tone="mute" />
+      <Zone x={966} y={8} w={246} h={510} title={wording('applications', 'zone-internet')} tone="mute" />
       <Link mark={m} d="M238 132 H370" />
       <Label x={304} y={120} text={wording('applications', 'link-http')} size={L} />
       <Link mark={m} d="M582 132 H714" />
@@ -102,8 +102,8 @@ function Wide({ both, pcmDemo }: Props) {
       <Label x={832} y={352} text={wording('applications', 'link-reads')} anchor="start" size={L} />
       {both && <Link mark={m} d="M238 420 H714" dashed />}
       {both && <Label x={476} y={410} text={wording('applications', 'link-imitates')} size={L} />}
-      {pcmDemo && <Link mark={m} d="M1089 318 V374" />}
-      {pcmDemo && <Label x={1079} y={322} text={wording('applications', 'link-secret')} anchor="end" max={12} size={L} />}
+      {pcmDemo && <Link mark={m} d="M1089 318 V408" />}
+      {pcmDemo && <Label x={1079} y={338} text={wording('applications', 'link-secret')} anchor="end" max={12} size={L} />}
       <Box x={28} y={88} w={210} h={88} title={wording('applications', 'name-pcm')} sub={wording('applications', 'box-pcm-sub')} strong size={17} />
       <Box x={372} y={88} w={210} h={88} title={wording('applications', 'box-agent')} sub={wording('applications', 'box-agent-sub')} />
       <Box x={716} y={88} w={210} h={88} title={wording('applications', 'box-llm')} sub={wording('applications', 'box-llm-sub')} />
@@ -114,7 +114,7 @@ function Wide({ both, pcmDemo }: Props) {
       <Vcf x={28} y={510} w={898} h={70} />
       <Box x={984} y={88} w={210} h={88} title={wording('applications', 'box-site')} sub={wording('applications', 'box-site-sub')} />
       {pcmDemo && <Box x={984} y={230} w={210} h={88} title={wording('applications', 'box-pcm-demo')} sub={wording('applications', 'box-pcm-demo-sub')} />}
-      {pcmDemo && <Box x={984} y={376} w={210} h={88} title={wording('applications', 'box-agent')} sub={wording('applications', 'box-agent-public-sub')} />}
+      {pcmDemo && <Box x={984} y={410} w={210} h={88} title={wording('applications', 'box-agent')} sub={wording('applications', 'box-agent-public-sub')} />}
     </svg>
   );
 }
@@ -142,11 +142,11 @@ function Medium({ both, pcmDemo }: Props) {
       <Link mark={m} d={`M${c1 + BW + 2} ${r(0) + 32} H${c2 - 2}`} />
       <Label x={(c1 + BW + c2) / 2} y={r(0) + 22} text={wording('applications', 'link-http')} size={L} />
       <Link mark={m} d={`M169 ${r(0) + BH + 2} V${r(1) - 2}`} />
-      <Label x={181} y={r(0) + BH + 30} text={wording('applications', 'link-suite')} anchor="start" max={24} size={L} />
+      <Label x={181} y={r(0) + BH + 30} text={wording('applications', 'link-suite')} anchor="start" max={18} size={L} />
       <Link mark={m} d={`M531 ${r(0) + BH + 2} V${r(1) - 2}`} />
       <Label x={543} y={r(0) + BH + 30} text={wording('applications', 'link-llm')} anchor="start" max={17} size={L} />
       <Link mark={m} d={`M169 ${r(2) - 2} V${r(1) + BH + 2}`} />
-      <Label x={181} y={r(1) + BH + 30} text={wording('applications', 'link-publish')} anchor="start" max={24} size={L} />
+      <Label x={181} y={r(1) + BH + 30} text={wording('applications', 'link-publish')} anchor="start" max={18} size={L} />
       <Link mark={m} d={`M${c1 + BW + 2} ${r(2) + 32} H${c2 - 2}`} />
       <Label x={(c1 + BW + c2) / 2} y={r(2) + 22} text={wording('applications', 'link-reads')} size={L} />
       {both && <Link mark={m} d={`M531 ${r(3) - 2} V${r(2) + BH + 2}`} dashed />}
@@ -164,7 +164,7 @@ function Medium({ both, pcmDemo }: Props) {
       {pcmDemo && <Box x={c2} y={nY(0)} w={BW} h={BH} title={wording('applications', 'box-pcm-demo')} sub={wording('applications', 'box-pcm-demo-sub')} />}
       {pcmDemo && <Box x={c2} y={nY(1)} w={BW} h={BH} title={wording('applications', 'box-agent')} sub={wording('applications', 'box-agent-public-sub')} />}
       {pcmDemo && <Link mark={m} d={`M531 ${nY(0) + BH + 2} V${nY(1) - 2}`} />}
-      {pcmDemo && <Label x={543} y={nY(0) + BH + 30} text={wording('applications', 'link-secret')} anchor="start" max={24} size={L} />}
+      {pcmDemo && <Label x={543} y={nY(0) + BH + 30} text={wording('applications', 'link-secret')} anchor="start" max={18} size={L} />}
     </svg>
   );
 }
@@ -176,7 +176,7 @@ function Narrow({ both, pcmDemo }: Props) {
   const X = 44;
   const BW = 252;
   const BH = 60;
-  const STEP = 108;
+  const STEP = 118;
   const top = 64;
   const items: { title: string; sub?: string; strong?: boolean }[] = [
     { title: wording('applications', 'box-llm'), sub: wording('applications', 'box-llm-sub') },
@@ -214,7 +214,7 @@ function Narrow({ both, pcmDemo }: Props) {
         return (
           <g key={l.text}>
             <Link mark={m} d={d} dashed={l.dashed} />
-            <Label x={182} y={y1 + 28} text={l.text} anchor="start" max={22} size={L} />
+            <Label x={182} y={y1 + 28} text={l.text} anchor="start" max={18} size={L} />
           </g>
         );
       })}
@@ -226,7 +226,7 @@ function Narrow({ both, pcmDemo }: Props) {
           <Box x={X} y={nY(1)} w={BW} h={BH} title={wording('applications', 'box-pcm-demo')} sub={wording('applications', 'box-pcm-demo-sub')} size={16} subSize={13.5} />
           <Box x={X} y={nY(2)} w={BW} h={BH} title={wording('applications', 'box-agent')} sub={wording('applications', 'box-agent-public-sub')} size={16} subSize={13.5} />
           <Link mark={m} d={`M170 ${nY(1) + BH + 1} V${nY(2) - 1}`} />
-          <Label x={182} y={nY(1) + BH + 28} text={wording('applications', 'link-secret')} anchor="start" max={22} size={L} />
+          <Label x={182} y={nY(1) + BH + 28} text={wording('applications', 'link-secret')} anchor="start" max={18} size={L} />
         </>
       )}
     </svg>
