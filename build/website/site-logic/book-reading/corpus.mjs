@@ -7,9 +7,15 @@ import { extractFigures, figureAnchor } from './searchIndex.mjs'
 import { noteHtml } from './noteHtml.mjs'
 import { headingIds, noteHref, noteSections } from './notes.mjs'
 
+// Tags come out until none is left, so a tag built from the pieces of another does not survive.
+function stripTags(text, by) {
+  let out = text
+  for (let prev = ''; prev !== out;) { prev = out; out = out.replace(/<[^>]+>/g, by) }
+  return out
+}
+
 export function headingText(raw) {
-  return raw
-    .replace(/<[^>]+>/g, '')
+  return stripTags(raw, '')
     .replace(/!\[[^\]]*\]\([^)]*\)/g, '')
     .replace(/\[([^\]]*)\]\([^)]*\)/g, '$1')
     .replace(/[*_`~]/g, '')
@@ -21,8 +27,7 @@ export function headingText(raw) {
 // Strip Markdown/HTML down to readable prose for scoring and snippets. Backslashes are dropped too:
 // in this content they are almost all Markdown escapes (\|) or hard-line-break markers (trailing \).
 export function clean(md) {
-  return md
-    .replace(/<[^>]+>/g, ' ')
+  return stripTags(md, ' ')
     .replace(/!\[[^\]]*\]\([^)]*\)/g, ' ')
     .replace(/\[([^\]]*)\]\([^)]*\)/g, '$1')
     .replace(/[#>*_`~|\\]/g, ' ')

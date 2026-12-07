@@ -223,6 +223,17 @@ const filterTest = (a, kind, loc) => {
 function rawRanges(text, markers) {
   const out = []
   markers.forEach((m, id) => {
+    if (!m.global) {
+      // A reader's own pattern is run as it is, with no copy made of it: on the rest of the text after each match.
+      for (let from = 0, n = 0; from < text.length && n < 200; n++) {
+        const r = m.exec(text.slice(from))
+        if (!r) break
+        if (r[0].length === 0) { from += r.index + 1; continue }
+        out.push([from + r.index, from + r.index + r[0].length, id])
+        from += r.index + r[0].length
+      }
+      return
+    }
     m.lastIndex = 0
     let r
     while ((r = m.exec(text))) {
@@ -530,7 +541,7 @@ function scanRegex(index, raw, { limit, test }) {
   const re = safeRegex(q.slice(0, MAX_QUERY))
   if (!re) return base
   const hit = (title, text) => (test(re, title) || test(re, text) ? 10 : 0)
-  const mark = new RegExp(re.source, 'gi')
+  const mark = re
   const results = []
   const take = (kind, rows, make, cap) => {
     let n = 0
