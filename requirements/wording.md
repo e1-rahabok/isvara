@@ -32,9 +32,11 @@ Test scenarios:
 
 Why: the author edits the files in a browser, with no editor that checks syntax, and an edit must never stop the site. A file with braces, quotes or tags to keep, as the code files have, brings the same risk back.
 
-Source: the author, 2026-12-05 and 2026-12-06 (R-WORDING-001); DESIGN-4 (one place per fact).
+Source: the author, 2026-12-05 and 2026-12-06 (R-WORDING-001); DESIGN-4 (one place per fact). Long-prose entries are a design call, pending author confirmation: the author asked on 2026-12-07 for page words to live in editable wording files, and the Manual's about 45 paragraphs, lists, tables and 60 links cannot be edited in the plain-entry format. The implementer and the coordinator made this call; the author has given no ruling on long text or Markdown.
 
 Milestone: M4.
+
+Markdown is allowed only in entries marked as long prose, and raw HTML never. Every other entry stays plain text.
 
 Design: the format is the least that holds a page's words and tells the author where each one is shown.
 
