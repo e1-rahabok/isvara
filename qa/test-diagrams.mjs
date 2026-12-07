@@ -57,7 +57,7 @@ if (base) {
   if (process.env.LIVE) {
     // T-DIAGRAM-004c: built as isvara.io.
     for (const id of SIX) expect((await get(`/infographics/${id}`)).status === 404, `004c: /infographics/${id} answers on a build made as isvara.io`)
-    for (const path of ['/read/part-2/proactive-operations', '/read/part-1/sp5-framework', '/learn']) {
+    for (const path of ['/read/part-2/proactive-operations', '/read/part-1/your-private-cloud/sp5-framework', '/learn']) {
       const r = await get(path)
       expect(r.status === 200 && !/\/infographics\//.test(r.html), `004c: ${path}, built as isvara.io, links a diagram`)
     }

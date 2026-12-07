@@ -112,32 +112,32 @@
         },
         {
           "book": "part-1",
-          "page": "purpose-driven-architecture",
+          "page": "your-private-cloud/purpose-driven-architecture",
           "heading": "Purpose-Driven Architecture"
         },
         {
           "book": "part-1",
-          "page": "service-level-agreement",
+          "page": "your-private-cloud/service-level-agreement",
           "heading": "Service Level Agreement"
         },
         {
           "book": "part-1",
-          "page": "sp5-framework",
+          "page": "your-private-cloud/sp5-framework",
           "heading": "SP5 Framework"
         },
         {
           "book": "part-1",
-          "page": "sp5-framework-pillars",
+          "page": "your-private-cloud/sp5-framework-pillars",
           "heading": "SP5 Framework: Pillars"
         },
         {
           "book": "part-1",
-          "page": "sp5-framework-people",
+          "page": "your-private-cloud/sp5-framework-people",
           "heading": "SP5 Framework: People"
         },
         {
           "book": "part-1",
-          "page": "sp5-framework-process",
+          "page": "your-private-cloud/sp5-framework-process",
           "heading": "SP5 Framework: Process"
         }
       ]
@@ -288,7 +288,7 @@
     },
     {
       "book": "part-3",
-      "page": "esxtop",
+      "page": "provider-objects/esxtop",
       "heading": "Overview"
     }
   ],
@@ -365,7 +365,7 @@
             },
             {
               "book": "part-3",
-              "page": "esxtop",
+              "page": "provider-objects/esxtop",
               "heading": "CPU",
               "group": "Command line"
             }
@@ -378,14 +378,14 @@
           "readFirst": [
             {
               "book": "part-1",
-              "page": "service-level-agreement",
+              "page": "your-private-cloud/service-level-agreement",
               "heading": "Service Level Agreement"
             }
           ],
           "sections": [
             {
               "book": "part-1",
-              "page": "performance--capacity",
+              "page": "your-private-cloud/performance--capacity",
               "heading": "Contention vs Consumption"
             },
             {
@@ -401,17 +401,17 @@
             },
             {
               "book": "part-3",
-              "page": "performance",
+              "page": "provider-objects/performance",
               "heading": "Contention vs Consumption"
             },
             {
               "book": "part-3",
-              "page": "performance",
+              "page": "provider-objects/performance",
               "heading": "Cluster Performance (%)"
             },
             {
               "book": "part-3",
-              "page": "performance",
+              "page": "provider-objects/performance",
               "heading": "Service Level Metrics"
             },
             {
@@ -459,7 +459,7 @@
             },
             {
               "book": "part-3",
-              "page": "capacity",
+              "page": "provider-objects/capacity",
               "heading": "CPU"
             },
             {
@@ -484,7 +484,7 @@
             },
             {
               "book": "part-3",
-              "page": "performance",
+              "page": "provider-objects/performance",
               "heading": "Cluster Performance (%)"
             },
             {
@@ -598,7 +598,7 @@
             },
             {
               "book": "part-3",
-              "page": "esxtop",
+              "page": "provider-objects/esxtop",
               "heading": "Memory",
               "group": "Command line"
             }
@@ -614,14 +614,14 @@
           "readFirst": [
             {
               "book": "part-1",
-              "page": "service-level-agreement",
+              "page": "your-private-cloud/service-level-agreement",
               "heading": "Service Level Agreement"
             }
           ],
           "sections": [
             {
               "book": "part-1",
-              "page": "performance--capacity",
+              "page": "your-private-cloud/performance--capacity",
               "heading": "Contention vs Consumption"
             },
             {
@@ -637,17 +637,17 @@
             },
             {
               "book": "part-3",
-              "page": "performance",
+              "page": "provider-objects/performance",
               "heading": "Contention vs Consumption"
             },
             {
               "book": "part-3",
-              "page": "performance",
+              "page": "provider-objects/performance",
               "heading": "Cluster Performance (%)"
             },
             {
               "book": "part-3",
-              "page": "performance",
+              "page": "provider-objects/performance",
               "heading": "Service Level Metrics"
             },
             {
@@ -695,7 +695,7 @@
             },
             {
               "book": "part-3",
-              "page": "capacity",
+              "page": "provider-objects/capacity",
               "heading": "Memory"
             },
             {
@@ -718,7 +718,7 @@
             },
             {
               "book": "part-3",
-              "page": "performance",
+              "page": "provider-objects/performance",
               "heading": "Cluster Performance (%)"
             },
             {
@@ -823,7 +823,7 @@
             },
             {
               "book": "part-3",
-              "page": "esxtop",
+              "page": "provider-objects/esxtop",
               "heading": "Storage",
               "group": "Command line"
             }
@@ -840,14 +840,14 @@
           "readFirst": [
             {
               "book": "part-1",
-              "page": "service-level-agreement",
+              "page": "your-private-cloud/service-level-agreement",
               "heading": "Service Level Agreement"
             }
           ],
           "sections": [
             {
               "book": "part-1",
-              "page": "performance--capacity",
+              "page": "your-private-cloud/performance--capacity",
               "heading": "Contention vs Consumption"
             },
             {
@@ -863,17 +863,17 @@
             },
             {
               "book": "part-3",
-              "page": "performance",
+              "page": "provider-objects/performance",
               "heading": "Contention vs Consumption"
             },
             {
               "book": "part-3",
-              "page": "performance",
+              "page": "provider-objects/performance",
               "heading": "Cluster Performance (%)"
             },
             {
               "book": "part-3",
-              "page": "performance",
+              "page": "provider-objects/performance",
               "heading": "Service Level Metrics"
             },
             {
@@ -910,7 +910,7 @@
             },
             {
               "book": "part-3",
-              "page": "capacity",
+              "page": "provider-objects/capacity",
               "heading": "Storage"
             },
             {
@@ -938,7 +938,7 @@
             },
             {
               "book": "part-3",
-              "page": "performance",
+              "page": "provider-objects/performance",
               "heading": "Cluster Performance (%)"
             }
           ],
@@ -1010,7 +1010,7 @@
             },
             {
               "book": "part-3",
-              "page": "esxtop",
+              "page": "provider-objects/esxtop",
               "heading": "Network",
               "group": "Command line"
             }
@@ -1023,14 +1023,14 @@
           "readFirst": [
             {
               "book": "part-1",
-              "page": "service-level-agreement",
+              "page": "your-private-cloud/service-level-agreement",
               "heading": "Service Level Agreement"
             }
           ],
           "sections": [
             {
               "book": "part-1",
-              "page": "performance--capacity",
+              "page": "your-private-cloud/performance--capacity",
               "heading": "Contention vs Consumption"
             },
             {
@@ -1046,17 +1046,17 @@
             },
             {
               "book": "part-3",
-              "page": "performance",
+              "page": "provider-objects/performance",
               "heading": "Contention vs Consumption"
             },
             {
               "book": "part-3",
-              "page": "performance",
+              "page": "provider-objects/performance",
               "heading": "Cluster Performance (%)"
             },
             {
               "book": "part-3",
-              "page": "performance",
+              "page": "provider-objects/performance",
               "heading": "Service Level Metrics"
             },
             {
@@ -1090,7 +1090,7 @@
             },
             {
               "book": "part-3",
-              "page": "performance",
+              "page": "provider-objects/performance",
               "heading": "Cluster Performance (%)"
             }
           ],
@@ -1235,7 +1235,7 @@
             },
             {
               "book": "part-3",
-              "page": "performance",
+              "page": "provider-objects/performance",
               "heading": "Cluster Performance (%)"
             }
           ],
@@ -1443,7 +1443,7 @@
             },
             {
               "book": "part-3",
-              "page": "performance",
+              "page": "provider-objects/performance",
               "heading": "Cluster Performance (%)"
             }
           ],
@@ -1511,7 +1511,7 @@
             },
             {
               "book": "part-3",
-              "page": "esxtop",
+              "page": "provider-objects/esxtop",
               "heading": "CPU",
               "group": "CPU"
             },
@@ -1523,7 +1523,7 @@
             },
             {
               "book": "part-3",
-              "page": "esxtop",
+              "page": "provider-objects/esxtop",
               "heading": "Memory",
               "group": "Memory"
             },
@@ -1542,7 +1542,7 @@
             },
             {
               "book": "part-3",
-              "page": "esxtop",
+              "page": "provider-objects/esxtop",
               "heading": "Storage",
               "group": "Storage"
             },
@@ -1554,7 +1554,7 @@
             },
             {
               "book": "part-3",
-              "page": "esxtop",
+              "page": "provider-objects/esxtop",
               "heading": "Network",
               "group": "Network"
             }
@@ -1582,7 +1582,7 @@
           "sections": [
             {
               "book": "part-3",
-              "page": "capacity",
+              "page": "provider-objects/capacity",
               "heading": "Hypervisor",
               "group": "ESXi"
             },
@@ -1601,7 +1601,7 @@
           "sections": [
             {
               "book": "part-3",
-              "page": "other-metrics",
+              "page": "provider-objects/other-metrics",
               "heading": "Availability",
               "group": "Availability"
             },
@@ -1636,7 +1636,7 @@
             },
             {
               "book": "part-3",
-              "page": "performance",
+              "page": "provider-objects/performance",
               "heading": "Cluster Performance (%)"
             }
           ],
@@ -1681,31 +1681,31 @@
           "sections": [
             {
               "book": "part-3",
-              "page": "performance",
+              "page": "provider-objects/performance",
               "heading": "Contention vs Consumption",
               "group": "Counters"
             },
             {
               "book": "part-3",
-              "page": "performance",
+              "page": "provider-objects/performance",
               "heading": "Cluster Performance (%)",
               "group": "Counters"
             },
             {
               "book": "part-3",
-              "page": "performance",
+              "page": "provider-objects/performance",
               "heading": "Service Level Metrics",
               "group": "Counters"
             },
             {
               "book": "part-3",
-              "page": "other-metrics",
+              "page": "provider-objects/other-metrics",
               "heading": "Cluster Consumption (%)",
               "group": "Counters"
             },
             {
               "book": "part-3",
-              "page": "other-metrics",
+              "page": "provider-objects/other-metrics",
               "heading": "Cluster Risk (%)",
               "group": "Counters"
             }
@@ -1723,7 +1723,7 @@
             },
             {
               "book": "part-3",
-              "page": "performance",
+              "page": "provider-objects/performance",
               "heading": "Contention vs Consumption",
               "group": "Memory"
             }
@@ -1735,19 +1735,19 @@
           "sections": [
             {
               "book": "part-3",
-              "page": "capacity",
+              "page": "provider-objects/capacity",
               "heading": "Key Metrics",
               "group": "Cluster"
             },
             {
               "book": "part-3",
-              "page": "capacity",
+              "page": "provider-objects/capacity",
               "heading": "Implementation",
               "group": "Cluster"
             },
             {
               "book": "part-3",
-              "page": "capacity",
+              "page": "provider-objects/capacity",
               "heading": "Cluster Capacity",
               "group": "Cluster"
             },
@@ -1765,19 +1765,19 @@
             },
             {
               "book": "part-3",
-              "page": "capacity",
+              "page": "provider-objects/capacity",
               "heading": "CPU",
               "group": "CPU"
             },
             {
               "book": "part-3",
-              "page": "capacity",
+              "page": "provider-objects/capacity",
               "heading": "Memory",
               "group": "Memory"
             },
             {
               "book": "part-3",
-              "page": "capacity",
+              "page": "provider-objects/capacity",
               "heading": "Storage",
               "group": "Storage"
             }
@@ -1797,7 +1797,7 @@
             },
             {
               "book": "part-3",
-              "page": "other-metrics",
+              "page": "provider-objects/other-metrics",
               "heading": "Availability",
               "group": "Availability"
             },
@@ -1826,7 +1826,7 @@
             },
             {
               "book": "part-3",
-              "page": "performance",
+              "page": "provider-objects/performance",
               "heading": "Cluster Performance (%)"
             }
           ],
@@ -1942,7 +1942,7 @@
             },
             {
               "book": "part-3",
-              "page": "performance",
+              "page": "provider-objects/performance",
               "heading": "Cluster Performance (%)"
             }
           ],
@@ -1966,7 +1966,7 @@
           "sections": [
             {
               "book": "part-1",
-              "page": "performance--capacity",
+              "page": "your-private-cloud/performance--capacity",
               "heading": "Performance | Capacity"
             },
             {
@@ -1996,7 +1996,7 @@
             },
             {
               "book": "part-1",
-              "page": "sp5-framework-pillars",
+              "page": "your-private-cloud/sp5-framework-pillars",
               "heading": "Performance",
               "under": "SP5 Framework: Pillars"
             }
@@ -2045,31 +2045,31 @@
             },
             {
               "book": "part-3",
-              "page": "performance",
+              "page": "provider-objects/performance",
               "heading": "Contention vs Consumption",
               "group": "Cluster"
             },
             {
               "book": "part-3",
-              "page": "performance",
+              "page": "provider-objects/performance",
               "heading": "Cluster Performance (%)",
               "group": "Cluster"
             },
             {
               "book": "part-3",
-              "page": "performance",
+              "page": "provider-objects/performance",
               "heading": "Service Level Metrics",
               "group": "Cluster"
             },
             {
               "book": "part-3",
-              "page": "other-metrics",
+              "page": "provider-objects/other-metrics",
               "heading": "Cluster Consumption (%)",
               "group": "Cluster"
             },
             {
               "book": "part-3",
-              "page": "other-metrics",
+              "page": "provider-objects/other-metrics",
               "heading": "Cluster Risk (%)",
               "group": "Cluster"
             },
@@ -2163,7 +2163,7 @@
             },
             {
               "book": "part-3",
-              "page": "performance",
+              "page": "provider-objects/performance",
               "heading": "Contention vs Consumption",
               "group": "Cluster · Memory"
             }
@@ -2180,7 +2180,7 @@
             },
             {
               "book": "part-3",
-              "page": "performance",
+              "page": "provider-objects/performance",
               "heading": "Cluster Performance (%)"
             }
           ],
@@ -2204,7 +2204,7 @@
           "sections": [
             {
               "book": "part-1",
-              "page": "performance--capacity",
+              "page": "your-private-cloud/performance--capacity",
               "heading": "Performance | Capacity"
             },
             {
@@ -2229,7 +2229,7 @@
             },
             {
               "book": "part-1",
-              "page": "sp5-framework-pillars",
+              "page": "your-private-cloud/sp5-framework-pillars",
               "heading": "Capacity",
               "under": "SP5 Framework: Pillars"
             }
@@ -2297,7 +2297,7 @@
             },
             {
               "book": "part-3",
-              "page": "capacity",
+              "page": "provider-objects/capacity",
               "heading": "Hypervisor",
               "group": "ESXi"
             },
@@ -2310,19 +2310,19 @@
             },
             {
               "book": "part-3",
-              "page": "capacity",
+              "page": "provider-objects/capacity",
               "heading": "Key Metrics",
               "group": "Cluster"
             },
             {
               "book": "part-3",
-              "page": "capacity",
+              "page": "provider-objects/capacity",
               "heading": "Implementation",
               "group": "Cluster"
             },
             {
               "book": "part-3",
-              "page": "capacity",
+              "page": "provider-objects/capacity",
               "heading": "Cluster Capacity",
               "group": "Cluster"
             },
@@ -2372,19 +2372,19 @@
             },
             {
               "book": "part-3",
-              "page": "capacity",
+              "page": "provider-objects/capacity",
               "heading": "CPU",
               "group": "Cluster · CPU"
             },
             {
               "book": "part-3",
-              "page": "capacity",
+              "page": "provider-objects/capacity",
               "heading": "Memory",
               "group": "Cluster · Memory"
             },
             {
               "book": "part-3",
-              "page": "capacity",
+              "page": "provider-objects/capacity",
               "heading": "Storage",
               "group": "Cluster · Storage"
             }
@@ -2405,7 +2405,7 @@
             },
             {
               "book": "part-3",
-              "page": "performance",
+              "page": "provider-objects/performance",
               "heading": "Cluster Performance (%)"
             }
           ],
@@ -2434,12 +2434,12 @@
             },
             {
               "book": "part-3",
-              "page": "other-metrics",
+              "page": "provider-objects/other-metrics",
               "heading": "Availability"
             },
             {
               "book": "part-1",
-              "page": "sp5-framework-pillars",
+              "page": "your-private-cloud/sp5-framework-pillars",
               "heading": "Availability",
               "under": "SP5 Framework: Pillars"
             }
@@ -2457,7 +2457,7 @@
             },
             {
               "book": "part-3",
-              "page": "other-metrics",
+              "page": "provider-objects/other-metrics",
               "heading": "Availability",
               "group": "ESXi"
             },
@@ -2481,7 +2481,7 @@
             },
             {
               "book": "part-3",
-              "page": "performance",
+              "page": "provider-objects/performance",
               "heading": "Cluster Performance (%)"
             }
           ],
@@ -2607,7 +2607,7 @@
             },
             {
               "book": "part-3",
-              "page": "performance",
+              "page": "provider-objects/performance",
               "heading": "Cluster Performance (%)"
             }
           ],
@@ -2682,7 +2682,7 @@
         },
         {
           "book": "part-3",
-          "page": "esxtop",
+          "page": "provider-objects/esxtop",
           "heading": "CPU"
         }
       ]
@@ -2752,7 +2752,7 @@
       "sections": [
         {
           "book": "part-3",
-          "page": "capacity",
+          "page": "provider-objects/capacity",
           "heading": "CPU"
         }
       ]
@@ -3030,7 +3030,7 @@
         },
         {
           "book": "part-3",
-          "page": "esxtop",
+          "page": "provider-objects/esxtop",
           "heading": "Memory"
         }
       ],
@@ -3057,7 +3057,7 @@
         },
         {
           "book": "part-3",
-          "page": "esxtop",
+          "page": "provider-objects/esxtop",
           "heading": "Storage"
         }
       ],
@@ -3078,7 +3078,7 @@
         },
         {
           "book": "part-3",
-          "page": "esxtop",
+          "page": "provider-objects/esxtop",
           "heading": "Network"
         }
       ]
@@ -3105,7 +3105,7 @@
       "sections": [
         {
           "book": "part-3",
-          "page": "capacity",
+          "page": "provider-objects/capacity",
           "heading": "Hypervisor"
         },
         {
@@ -3124,7 +3124,7 @@
       "sections": [
         {
           "book": "part-3",
-          "page": "other-metrics",
+          "page": "provider-objects/other-metrics",
           "heading": "Availability"
         }
       ]
@@ -3160,27 +3160,27 @@
       "sections": [
         {
           "book": "part-3",
-          "page": "performance",
+          "page": "provider-objects/performance",
           "heading": "Contention vs Consumption"
         },
         {
           "book": "part-3",
-          "page": "performance",
+          "page": "provider-objects/performance",
           "heading": "Cluster Performance (%)"
         },
         {
           "book": "part-3",
-          "page": "performance",
+          "page": "provider-objects/performance",
           "heading": "Service Level Metrics"
         },
         {
           "book": "part-3",
-          "page": "other-metrics",
+          "page": "provider-objects/other-metrics",
           "heading": "Cluster Consumption (%)"
         },
         {
           "book": "part-3",
-          "page": "other-metrics",
+          "page": "provider-objects/other-metrics",
           "heading": "Cluster Risk (%)"
         },
         {
@@ -3198,17 +3198,17 @@
       "sections": [
         {
           "book": "part-3",
-          "page": "capacity",
+          "page": "provider-objects/capacity",
           "heading": "Key Metrics"
         },
         {
           "book": "part-3",
-          "page": "capacity",
+          "page": "provider-objects/capacity",
           "heading": "Implementation"
         },
         {
           "book": "part-3",
-          "page": "capacity",
+          "page": "provider-objects/capacity",
           "heading": "Cluster Capacity"
         },
         {
@@ -3239,7 +3239,7 @@
         },
         {
           "book": "part-3",
-          "page": "other-metrics",
+          "page": "provider-objects/other-metrics",
           "heading": "Availability"
         }
       ]
@@ -3469,7 +3469,7 @@
       "sections": [
         {
           "book": "part-3",
-          "page": "capacity",
+          "page": "provider-objects/capacity",
           "heading": "Memory"
         }
       ]
@@ -3483,7 +3483,7 @@
       "sections": [
         {
           "book": "part-3",
-          "page": "capacity",
+          "page": "provider-objects/capacity",
           "heading": "Storage"
         }
       ]
@@ -3497,7 +3497,7 @@
       "sections": [
         {
           "book": "part-3",
-          "page": "performance",
+          "page": "provider-objects/performance",
           "heading": "Contention vs Consumption"
         }
       ]

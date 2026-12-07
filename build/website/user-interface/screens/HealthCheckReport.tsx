@@ -251,7 +251,7 @@ export function HealthCheckReport({ report: r, source: from, onReset, onAdd, onT
                   ? `Overcommit graded at ${CLASS_RATIO[sel.svc].cpu}:1 vCPU and ${CLASS_RATIO[sel.svc].mem}:1 memory${sel.svcFromName ? ', from the cluster\'s name' : ''}.`
                   : 'Pick the class this cluster is sold as and overcommit is graded against it.'}
                 {' '}
-                <Link href="/read/part-1/service-level-agreement#class-of-service" className="sig-btn h-text-accent" style={{ color: 'var(--accent)' }}>Classes of service →</Link>
+                <Link href="/read/part-1/your-private-cloud/service-level-agreement#class-of-service" className="sig-btn h-text-accent" style={{ color: 'var(--accent)' }}>Classes of service →</Link>
               </p>
             </div>
           )}

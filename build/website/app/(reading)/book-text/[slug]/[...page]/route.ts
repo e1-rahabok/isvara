@@ -6,12 +6,12 @@ export const dynamic = 'force-static';
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return bookPageAddresses();
+  return bookPageAddresses().map((a) => ({ slug: a.slug, page: a.page.split('/') }));
 }
 
-export async function GET(_request: Request, { params }: { params: Promise<{ slug: string; page: string }> }) {
+export async function GET(_request: Request, { params }: { params: Promise<{ slug: string; page: string[] }> }) {
   const { slug, page } = await params;
-  const html = bookPageHtml(slug, page);
+  const html = bookPageHtml(slug, page.join('/'));
   if (html === null) return new Response('Not found', { status: 404 });
   return new Response(html, { headers: { 'content-type': 'text/html; charset=utf-8', 'x-robots-tag': 'noindex' } });
 }

@@ -102,7 +102,7 @@ expect((await p.locator('[data-bot-msg]').innerText()).includes('please ask agai
 
 // T-ASK-005a: asking from a page of the Book
 await fresh();
-await p.goto(`${base}/read/part-3/cpu`, { waitUntil: 'networkidle' });
+await p.goto(`${base}/read/part-3/cpu/architecture`, { waitUntil: 'networkidle' });
 await clear();
 const sentence = await p.evaluate(() => {
   const el = [...document.querySelectorAll('.prose p')].find((x) => x.textContent.trim().length > 60);

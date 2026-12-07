@@ -201,7 +201,7 @@ if (analyseMod) {
   ok(rep.clusters.length === 2, `2 clusters scored (got ${rep.clusters.length})`);
   for (const c of rep.clusters) ok(c.score >= 0 && c.score <= 100, `${c.name} score ${c.score} in 0..100`);
   ok(rep.findings.length > 0 && rep.findings.every((f, i, a) => i === 0 || a[i - 1].score <= f.score), 'findings ranked worst first');
-  ok(rep.findings.every((f) => /^\/read\/[a-z0-9-]+\/[a-z0-9-]+#[a-z0-9-]+$/.test(f.cite.href)), 'every finding cites a /read/ chapter anchor');
+  ok(rep.findings.every((f) => /^\/read\/[a-z0-9-]+\/[a-z0-9-]+(\/[a-z0-9-]+)?(#[a-z0-9-]+)?$/.test(f.cite.href)), 'every finding cites a /read/ chapter anchor');
   const dev = rep.clusters.find((c) => c.name === 'dev');
   ok(dev && rep.findings.some((f) => f.cluster === 'dev' && f.id === 'ha-drs' && f.score < 25), 'dev: HA off is a red finding');
   ok(rep.findings.some((f) => f.cluster === 'prod' && /balloon|swap/i.test(f.title)), 'prod: ballooning/swapping on app-02 is a finding');

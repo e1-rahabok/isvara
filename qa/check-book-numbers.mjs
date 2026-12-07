@@ -4,7 +4,8 @@
 // a section by its chapter), then compares that with the numbers of the generated pages, the chapter index and the outline, and with the
 // outline of the Word books in qa/fixtures/book-outline-word.json. It fails and names the page, or the heading, whose number differs.
 import fs from 'node:fs'
-import { buildBook } from '../build/website/scripts/lib/book-pages.mjs'
+
+import { buildBook, slugOf } from '../build/website/scripts/lib/book-pages.mjs'
 import { checkToc, compareToc, headingsOfDocx, makeDocx, outlineOfHeadings, stripPartChapter, TOC_FILES } from './lib/toc-docx.mjs'
 
 const clean = (s) => s.replace(/­/g, '').replace(/\s+/g, ' ').trim()
@@ -116,19 +117,27 @@ export async function main() {
   const built = buildBook(b, fixture, { threshold: 40 })
   const slugs = built.pages.map((p) => p.slug)
   const nums = built.pages.map((p) => p.num).join(',')
-  if (!(slugs.includes('b2') && built.pages.length === 5)) problems.push(`fixture: Beta was not cut into two pages (pages: ${slugs.join(', ')})`)
-  if (nums !== ',1,2,2.2,3') problems.push(`fixture: the pages are numbered "${nums}", wanted ",1,2,2.2,3": a page cut for length must not change a number`)
+  // Every section is a page of its own, at <chapter>/<section> (R-CONTENT-031, T-CONTENT-031a).
+  if (slugs.join(',') !== 'part-9,alpha,alpha/a1,beta,beta/b1,beta/b2,gamma,gamma/deep') problems.push(`fixture: the pages are ${slugs.join(', ')}, wanted one page for each chapter and each section under its chapter`)
+  if (nums !== ',1,1.1,2,2.1,2.2,3,3.1') problems.push(`fixture: the pages are numbered "${nums}", wanted ",1,1.1,2,2.1,2.2,3,3.1": a page cut for length must not change a number`)
   const ch = built.outline.map((c) => `${c.num}[${c.sections.map((s) => s.num).join(' ')}]`).join(' ')
   if (ch !== '1[1.1] 2[2.1 2.2] 3[3.1]') problems.push(`fixture: the outline is "${ch}", wanted "1[1.1] 2[2.1 2.2] 3[3.1]": a heading two levels below its chapter is its next section`)
   const good = problemsOfBook('fx', fixture, built)
   if (good.length) problems.push(`fixture: a good Part reports problems: ${good.join('; ')}`)
   // A page count in place of the heading: the second page of chapter 2 numbered as a chapter 3 fails and is named.
-  const bad = { ...built, pages: built.pages.map((p) => (p.slug === 'b2' ? { ...p, num: '3' } : p)) }
+  const bad = { ...built, pages: built.pages.map((p) => (p.slug === 'beta/b2' ? { ...p, num: '3' } : p)) }
   const caught = problemsOfBook('fx', fixture, bad)
-  if (!caught.some((m) => m.startsWith('fx/b2:') && m.includes('"3"'))) problems.push(`fixture: a second page of chapter 2 numbered 3 was not reported by page (got ${JSON.stringify(caught)})`)
+  if (!caught.some((m) => m.startsWith('fx/beta/b2:') && m.includes('"3"'))) problems.push(`fixture: a second page of chapter 2 numbered 3 was not reported by page (got ${JSON.stringify(caught)})`)
   // A wrong number in the outline fails too.
   const badOutline = { ...built, outline: built.outline.map((c) => (c.num === '3' ? { ...c, num: '4' } : c)) }
   if (!problemsOfBook('fx', fixture, badOutline).length) problems.push('fixture: a wrong chapter number in the outline was not reported')
+
+  // T-CONTENT-031h: two sections of one chapter with one title: the second takes -2; the same title under two chapters takes no suffix.
+  const clash = buildBook(b, ['# PART 9', '', '## One', '', '### Overview', '', 'x', '', '### Overview', '', 'y', '', '## Two', '', '### Overview', '', 'z'].join('\n'), {})
+  const clashSlugs = clash.pages.map((p) => p.slug).join(',')
+  if (clashSlugs !== 'part-9,one,one/overview,one/overview-2,two,two/overview') problems.push(`fixture: a repeated section title gave ${clashSlugs}, wanted part-9,one,one/overview,one/overview-2,two,two/overview`)
+  const repeated = Object.entries(pagesJson).flatMap(([id, pages]) => pages.filter((p) => p.slug.includes('/') && p.slug.split('/').pop() !== slugOf(p.title)).map((p) => `${id}/${p.slug}`))
+  if (repeated.length) problems.push(`two sections of one chapter share a title, and the second takes a counter (R-CONTENT-031): ${repeated.join(', ')}`)
 
   if (problems.length) { console.error(problems.map((p) => `FAIL ${p}`).join('\n')); process.exit(1) }
   console.log('book numbers check passes')

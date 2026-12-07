@@ -8,7 +8,7 @@
           "sections": [
             {
               "book": "part-1",
-              "page": "sp5-framework",
+              "page": "your-private-cloud/sp5-framework",
               "heading": "SP5 Framework"
             }
           ]
@@ -18,7 +18,7 @@
           "sections": [
             {
               "book": "part-1",
-              "page": "sp5-framework",
+              "page": "your-private-cloud/sp5-framework",
               "heading": "SP5 Framework"
             }
           ]
@@ -28,7 +28,7 @@
           "sections": [
             {
               "book": "part-1",
-              "page": "sp5-framework-people",
+              "page": "your-private-cloud/sp5-framework-people",
               "heading": "SP5 Framework: People"
             }
           ]
@@ -38,7 +38,7 @@
           "sections": [
             {
               "book": "part-1",
-              "page": "sp5-framework-process",
+              "page": "your-private-cloud/sp5-framework-process",
               "heading": "SP5 Framework: Process"
             }
           ]
@@ -48,7 +48,7 @@
           "sections": [
             {
               "book": "part-1",
-              "page": "sp5-framework-pillars",
+              "page": "your-private-cloud/sp5-framework-pillars",
               "heading": "Availability",
               "under": [
                 "SP5 Framework: Pillars"
@@ -61,7 +61,7 @@
           "sections": [
             {
               "book": "part-1",
-              "page": "sp5-framework-pillars",
+              "page": "your-private-cloud/sp5-framework-pillars",
               "heading": "Performance",
               "under": [
                 "SP5 Framework: Pillars"
@@ -74,7 +74,7 @@
           "sections": [
             {
               "book": "part-1",
-              "page": "sp5-framework-pillars",
+              "page": "your-private-cloud/sp5-framework-pillars",
               "heading": "Compliance and Security",
               "under": [
                 "SP5 Framework: Pillars"
@@ -87,7 +87,7 @@
           "sections": [
             {
               "book": "part-1",
-              "page": "sp5-framework-pillars",
+              "page": "your-private-cloud/sp5-framework-pillars",
               "heading": "Capacity",
               "under": [
                 "SP5 Framework: Pillars"
@@ -100,7 +100,7 @@
           "sections": [
             {
               "book": "part-1",
-              "page": "sp5-framework-pillars",
+              "page": "your-private-cloud/sp5-framework-pillars",
               "heading": "Cost and Price",
               "under": [
                 "SP5 Framework: Pillars"
@@ -113,7 +113,7 @@
           "sections": [
             {
               "book": "part-1",
-              "page": "sp5-framework-pillars",
+              "page": "your-private-cloud/sp5-framework-pillars",
               "heading": "Non-Pillars",
               "under": [
                 "SP5 Framework: Pillars"
@@ -126,7 +126,7 @@
           "sections": [
             {
               "book": "part-1",
-              "page": "purpose-driven-architecture",
+              "page": "your-private-cloud/purpose-driven-architecture",
               "heading": "Purpose-Driven Architecture"
             }
           ]
@@ -356,7 +356,7 @@
           "sections": [
             {
               "book": "part-1",
-              "page": "sp5-framework-people",
+              "page": "your-private-cloud/sp5-framework-people",
               "heading": "Day to Day Roles"
             }
           ]
@@ -366,7 +366,7 @@
           "sections": [
             {
               "book": "part-1",
-              "page": "sp5-framework-pillars",
+              "page": "your-private-cloud/sp5-framework-pillars",
               "heading": "Compliance and Security"
             }
           ]
@@ -386,7 +386,7 @@
           "sections": [
             {
               "book": "part-1",
-              "page": "sp5-framework-people",
+              "page": "your-private-cloud/sp5-framework-people",
               "heading": "Other Roles"
             }
           ]
@@ -396,7 +396,7 @@
           "sections": [
             {
               "book": "part-1",
-              "page": "sp5-framework-people",
+              "page": "your-private-cloud/sp5-framework-people",
               "heading": "Other Roles"
             }
           ]
@@ -560,7 +560,7 @@
           "sections": [
             {
               "book": "part-1",
-              "page": "sp5-framework-pillars",
+              "page": "your-private-cloud/sp5-framework-pillars",
               "heading": "Performance",
               "under": [
                 "SP5 Framework: Pillars"
@@ -573,7 +573,7 @@
           "sections": [
             {
               "book": "part-1",
-              "page": "sp5-framework-pillars",
+              "page": "your-private-cloud/sp5-framework-pillars",
               "heading": "Availability",
               "under": [
                 "SP5 Framework: Pillars"
@@ -586,7 +586,7 @@
           "sections": [
             {
               "book": "part-1",
-              "page": "sp5-framework-pillars",
+              "page": "your-private-cloud/sp5-framework-pillars",
               "heading": "Compliance and Security",
               "under": [
                 "SP5 Framework: Pillars"
@@ -625,7 +625,7 @@
           "sections": [
             {
               "book": "part-1",
-              "page": "sp5-framework-pillars",
+              "page": "your-private-cloud/sp5-framework-pillars",
               "heading": "Capacity",
               "under": [
                 "SP5 Framework: Pillars"
@@ -690,7 +690,7 @@
           "sections": [
             {
               "book": "part-1",
-              "page": "sp5-framework-pillars",
+              "page": "your-private-cloud/sp5-framework-pillars",
               "heading": "Non-Pillars",
               "under": [
                 "SP5 Framework: Pillars"
@@ -703,7 +703,7 @@
           "sections": [
             {
               "book": "part-1",
-              "page": "sp5-framework-pillars",
+              "page": "your-private-cloud/sp5-framework-pillars",
               "heading": "Compliance and Security",
               "under": [
                 "SP5 Framework: Pillars"
@@ -716,7 +716,7 @@
           "sections": [
             {
               "book": "part-1",
-              "page": "sp5-framework-pillars",
+              "page": "your-private-cloud/sp5-framework-pillars",
               "heading": "Non-Pillars",
               "under": [
                 "SP5 Framework: Pillars"
@@ -729,7 +729,7 @@
           "sections": [
             {
               "book": "part-1",
-              "page": "sp5-framework-pillars",
+              "page": "your-private-cloud/sp5-framework-pillars",
               "heading": "Non-Pillars",
               "under": [
                 "SP5 Framework: Pillars"
@@ -768,7 +768,7 @@
           "sections": [
             {
               "book": "part-1",
-              "page": "sp5-framework-pillars",
+              "page": "your-private-cloud/sp5-framework-pillars",
               "heading": "Cost and Price",
               "under": [
                 "SP5 Framework: Pillars"
@@ -819,7 +819,7 @@
           "sections": [
             {
               "book": "part-1",
-              "page": "sp5-framework-pillars",
+              "page": "your-private-cloud/sp5-framework-pillars",
               "heading": "Compliance and Security",
               "under": [
                 "SP5 Framework: Pillars"
@@ -832,7 +832,7 @@
           "sections": [
             {
               "book": "part-1",
-              "page": "purpose-driven-architecture",
+              "page": "your-private-cloud/purpose-driven-architecture",
               "heading": "Purpose-Driven Architecture"
             }
           ]

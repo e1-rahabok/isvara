@@ -7,6 +7,15 @@
       "num": "1",
       "chapter": "1",
       "startLine": 0,
+      "endLine": 19
+    },
+    {
+      "slug": "introduction/do-you-need-this-whitepaper",
+      "title": "Do you need this whitepaper?",
+      "level": 3,
+      "num": "1.1",
+      "chapter": "1",
+      "startLine": 20,
       "endLine": 65
     },
     {
@@ -25,6 +34,33 @@
       "num": "3",
       "chapter": "3",
       "startLine": 84,
+      "endLine": 87
+    },
+    {
+      "slug": "service-level-agreements/anatomy-of-an-sla",
+      "title": "Anatomy of an SLA",
+      "level": 2,
+      "num": "3.1",
+      "chapter": "3",
+      "startLine": 88,
+      "endLine": 129
+    },
+    {
+      "slug": "service-level-agreements/availability-sla",
+      "title": "Availability SLA",
+      "level": 2,
+      "num": "3.2",
+      "chapter": "3",
+      "startLine": 130,
+      "endLine": 143
+    },
+    {
+      "slug": "service-level-agreements/performance-sla",
+      "title": "Performance SLA",
+      "level": 2,
+      "num": "3.3",
+      "chapter": "3",
+      "startLine": 144,
       "endLine": 165
     },
     {
@@ -34,6 +70,33 @@
       "num": "4",
       "chapter": "4",
       "startLine": 166,
+      "endLine": 185
+    },
+    {
+      "slug": "operations-management/performance-management",
+      "title": "Performance Management",
+      "level": 2,
+      "num": "4.1",
+      "chapter": "4",
+      "startLine": 186,
+      "endLine": 279
+    },
+    {
+      "slug": "operations-management/capacity-management",
+      "title": "Capacity Management",
+      "level": 2,
+      "num": "4.2",
+      "chapter": "4",
+      "startLine": 280,
+      "endLine": 349
+    },
+    {
+      "slug": "operations-management/cost--price-management",
+      "title": "Cost & Price Management",
+      "level": 2,
+      "num": "4.3",
+      "chapter": "4",
+      "startLine": 350,
       "endLine": 397
     },
     {
@@ -63,10 +126,19 @@
       "num": "1",
       "chapter": "1",
       "startLine": 4,
+      "endLine": 7
+    },
+    {
+      "slug": "your-private-cloud/overview",
+      "title": "Overview",
+      "level": 3,
+      "num": "1.1",
+      "chapter": "1",
+      "startLine": 8,
       "endLine": 221
     },
     {
-      "slug": "purpose-driven-architecture",
+      "slug": "your-private-cloud/purpose-driven-architecture",
       "title": "Purpose-Driven Architecture",
       "level": 3,
       "num": "1.2",
@@ -75,7 +147,7 @@
       "endLine": 556
     },
     {
-      "slug": "service-level-agreement",
+      "slug": "your-private-cloud/service-level-agreement",
       "title": "Service Level Agreement",
       "level": 3,
       "num": "1.3",
@@ -84,7 +156,7 @@
       "endLine": 983
     },
     {
-      "slug": "sp5-framework",
+      "slug": "your-private-cloud/sp5-framework",
       "title": "SP5 Framework",
       "level": 3,
       "num": "1.4",
@@ -93,7 +165,7 @@
       "endLine": 1229
     },
     {
-      "slug": "sp5-framework-pillars",
+      "slug": "your-private-cloud/sp5-framework-pillars",
       "title": "SP5 Framework: Pillars",
       "level": 3,
       "num": "1.5",
@@ -102,7 +174,7 @@
       "endLine": 1418
     },
     {
-      "slug": "sp5-framework-people",
+      "slug": "your-private-cloud/sp5-framework-people",
       "title": "SP5 Framework: People",
       "level": 3,
       "num": "1.6",
@@ -111,7 +183,7 @@
       "endLine": 1462
     },
     {
-      "slug": "sp5-framework-process",
+      "slug": "your-private-cloud/sp5-framework-process",
       "title": "SP5 Framework: Process",
       "level": 3,
       "num": "1.7",
@@ -120,7 +192,7 @@
       "endLine": 1598
     },
     {
-      "slug": "performance--capacity",
+      "slug": "your-private-cloud/performance--capacity",
       "title": "Performance | Capacity",
       "level": 3,
       "num": "1.8",
@@ -135,6 +207,51 @@
       "num": "2",
       "chapter": "2",
       "startLine": 1677,
+      "endLine": 1680
+    },
+    {
+      "slug": "performance-management/a-day-in-the-life-of-a-cloud-admin",
+      "title": "A Day in the Life of a Cloud Admin",
+      "level": 3,
+      "num": "2.1",
+      "chapter": "2",
+      "startLine": 1681,
+      "endLine": 1714
+    },
+    {
+      "slug": "performance-management/the-3-realms",
+      "title": "The 3 Realms",
+      "level": 3,
+      "num": "2.2",
+      "chapter": "2",
+      "startLine": 1715,
+      "endLine": 1828
+    },
+    {
+      "slug": "performance-management/key-performance-indicator",
+      "title": "Key Performance Indicator",
+      "level": 3,
+      "num": "2.3",
+      "chapter": "2",
+      "startLine": 1829,
+      "endLine": 1884
+    },
+    {
+      "slug": "performance-management/baseline-profiling",
+      "title": "Baseline Profiling",
+      "level": 3,
+      "num": "2.4",
+      "chapter": "2",
+      "startLine": 1885,
+      "endLine": 1972
+    },
+    {
+      "slug": "performance-management/noisy-neighbor",
+      "title": "Noisy Neighbor",
+      "level": 3,
+      "num": "2.5",
+      "chapter": "2",
+      "startLine": 1973,
       "endLine": 2122
     },
     {
@@ -144,6 +261,51 @@
       "num": "3",
       "chapter": "3",
       "startLine": 2123,
+      "endLine": 2126
+    },
+    {
+      "slug": "capacity-management/overview",
+      "title": "Overview",
+      "level": 3,
+      "num": "3.1",
+      "chapter": "3",
+      "startLine": 2127,
+      "endLine": 2275
+    },
+    {
+      "slug": "capacity-management/capacity-model",
+      "title": "Capacity Model",
+      "level": 3,
+      "num": "3.2",
+      "chapter": "3",
+      "startLine": 2276,
+      "endLine": 2512
+    },
+    {
+      "slug": "capacity-management/reclamation",
+      "title": "Reclamation",
+      "level": 3,
+      "num": "3.3",
+      "chapter": "3",
+      "startLine": 2513,
+      "endLine": 2722
+    },
+    {
+      "slug": "capacity-management/rightsizing",
+      "title": "Rightsizing",
+      "level": 3,
+      "num": "3.4",
+      "chapter": "3",
+      "startLine": 2723,
+      "endLine": 2931
+    },
+    {
+      "slug": "capacity-management/migration",
+      "title": "Migration",
+      "level": 3,
+      "num": "3.5",
+      "chapter": "3",
+      "startLine": 2932,
       "endLine": 3151
     },
     {
@@ -153,6 +315,24 @@
       "num": "4",
       "chapter": "4",
       "startLine": 3152,
+      "endLine": 3157
+    },
+    {
+      "slug": "configuration-management/approach",
+      "title": "Approach",
+      "level": 3,
+      "num": "4.1",
+      "chapter": "4",
+      "startLine": 3158,
+      "endLine": 3428
+    },
+    {
+      "slug": "configuration-management/review-list",
+      "title": "Review List",
+      "level": 3,
+      "num": "4.2",
+      "chapter": "4",
+      "startLine": 3429,
       "endLine": 3646
     },
     {
@@ -162,6 +342,51 @@
       "num": "5",
       "chapter": "5",
       "startLine": 3647,
+      "endLine": 3650
+    },
+    {
+      "slug": "value-management/cost-versus-price",
+      "title": "Cost versus Price",
+      "level": 3,
+      "num": "5.1",
+      "chapter": "5",
+      "startLine": 3651,
+      "endLine": 3738
+    },
+    {
+      "slug": "value-management/cost--capacity",
+      "title": "Cost | Capacity",
+      "level": 3,
+      "num": "5.2",
+      "chapter": "5",
+      "startLine": 3739,
+      "endLine": 3750
+    },
+    {
+      "slug": "value-management/cost",
+      "title": "Cost",
+      "level": 3,
+      "num": "5.3",
+      "chapter": "5",
+      "startLine": 3751,
+      "endLine": 3922
+    },
+    {
+      "slug": "value-management/price",
+      "title": "Price",
+      "level": 3,
+      "num": "5.4",
+      "chapter": "5",
+      "startLine": 3923,
+      "endLine": 4006
+    },
+    {
+      "slug": "value-management/private-cloud--public-cloud",
+      "title": "Private Cloud | Public Cloud",
+      "level": 3,
+      "num": "5.5",
+      "chapter": "5",
+      "startLine": 4007,
       "endLine": 4063
     }
   ],
@@ -182,6 +407,51 @@
       "num": "1",
       "chapter": "1",
       "startLine": 14,
+      "endLine": 17
+    },
+    {
+      "slug": "proactive-operations/system-engagement",
+      "title": "System Engagement",
+      "level": 3,
+      "num": "1.1",
+      "chapter": "1",
+      "startLine": 18,
+      "endLine": 53
+    },
+    {
+      "slug": "proactive-operations/live-screen",
+      "title": "Live Screen",
+      "level": 3,
+      "num": "1.2",
+      "chapter": "1",
+      "startLine": 54,
+      "endLine": 103
+    },
+    {
+      "slug": "proactive-operations/daily-health-check",
+      "title": "Daily Health Check",
+      "level": 3,
+      "num": "1.3",
+      "chapter": "1",
+      "startLine": 104,
+      "endLine": 245
+    },
+    {
+      "slug": "proactive-operations/business-applications",
+      "title": "Business Applications",
+      "level": 3,
+      "num": "1.4",
+      "chapter": "1",
+      "startLine": 246,
+      "endLine": 357
+    },
+    {
+      "slug": "proactive-operations/alert",
+      "title": "Alert",
+      "level": 3,
+      "num": "1.5",
+      "chapter": "1",
+      "startLine": 358,
       "endLine": 695
     },
     {
@@ -191,6 +461,33 @@
       "num": "2",
       "chapter": "2",
       "startLine": 696,
+      "endLine": 699
+    },
+    {
+      "slug": "the-art-of-dashboard/design-consideration",
+      "title": "Design Consideration",
+      "level": 3,
+      "num": "2.1",
+      "chapter": "2",
+      "startLine": 700,
+      "endLine": 875
+    },
+    {
+      "slug": "the-art-of-dashboard/widgets",
+      "title": "Widgets",
+      "level": 3,
+      "num": "2.2",
+      "chapter": "2",
+      "startLine": 876,
+      "endLine": 1100
+    },
+    {
+      "slug": "the-art-of-dashboard/implementation",
+      "title": "Implementation",
+      "level": 3,
+      "num": "2.3",
+      "chapter": "2",
+      "startLine": 1101,
       "endLine": 1199
     },
     {
@@ -200,6 +497,33 @@
       "num": "3",
       "chapter": "3",
       "startLine": 1200,
+      "endLine": 1203
+    },
+    {
+      "slug": "inventory/overall-design",
+      "title": "Overall Design",
+      "level": 3,
+      "num": "3.1",
+      "chapter": "3",
+      "startLine": 1204,
+      "endLine": 1209
+    },
+    {
+      "slug": "inventory/vm-inventory",
+      "title": "VM Inventory",
+      "level": 3,
+      "num": "3.2",
+      "chapter": "3",
+      "startLine": 1210,
+      "endLine": 1333
+    },
+    {
+      "slug": "inventory/vsphere-inventory",
+      "title": "vSphere Inventory",
+      "level": 3,
+      "num": "3.3",
+      "chapter": "3",
+      "startLine": 1334,
       "endLine": 1397
     },
     {
@@ -209,6 +533,87 @@
       "num": "4",
       "chapter": "4",
       "startLine": 1398,
+      "endLine": 1401
+    },
+    {
+      "slug": "performance/overall-design",
+      "title": "Overall Design",
+      "level": 3,
+      "num": "4.1",
+      "chapter": "4",
+      "startLine": 1402,
+      "endLine": 1427
+    },
+    {
+      "slug": "performance/iaas-performance-profiling",
+      "title": "IaaS Performance Profiling",
+      "level": 3,
+      "num": "4.2",
+      "chapter": "4",
+      "startLine": 1428,
+      "endLine": 1653
+    },
+    {
+      "slug": "performance/guest-os-performance-profiling",
+      "title": "Guest OS Performance Profiling",
+      "level": 3,
+      "num": "4.3",
+      "chapter": "4",
+      "startLine": 1654,
+      "endLine": 1705
+    },
+    {
+      "slug": "performance/vm-performance",
+      "title": "VM Performance",
+      "level": 3,
+      "num": "4.4",
+      "chapter": "4",
+      "startLine": 1706,
+      "endLine": 1955
+    },
+    {
+      "slug": "performance/heavy-hitters-vm",
+      "title": "Heavy Hitters VM",
+      "level": 3,
+      "num": "4.5",
+      "chapter": "4",
+      "startLine": 1956,
+      "endLine": 1989
+    },
+    {
+      "slug": "performance/compute-performance",
+      "title": "Compute Performance",
+      "level": 3,
+      "num": "4.6",
+      "chapter": "4",
+      "startLine": 1990,
+      "endLine": 2279
+    },
+    {
+      "slug": "performance/storage-performance",
+      "title": "Storage Performance",
+      "level": 3,
+      "num": "4.7",
+      "chapter": "4",
+      "startLine": 2280,
+      "endLine": 2357
+    },
+    {
+      "slug": "performance/vsan-performance",
+      "title": "vSAN Performance",
+      "level": 3,
+      "num": "4.8",
+      "chapter": "4",
+      "startLine": 2358,
+      "endLine": 2491
+    },
+    {
+      "slug": "performance/network-performance",
+      "title": "Network Performance",
+      "level": 3,
+      "num": "4.9",
+      "chapter": "4",
+      "startLine": 2492,
       "endLine": 2559
     },
     {
@@ -218,6 +623,69 @@
       "num": "5",
       "chapter": "5",
       "startLine": 2560,
+      "endLine": 2563
+    },
+    {
+      "slug": "capacity/overall-design",
+      "title": "Overall Design",
+      "level": 3,
+      "num": "5.1",
+      "chapter": "5",
+      "startLine": 2564,
+      "endLine": 2579
+    },
+    {
+      "slug": "capacity/compute-capacity",
+      "title": "Compute Capacity",
+      "level": 3,
+      "num": "5.2",
+      "chapter": "5",
+      "startLine": 2580,
+      "endLine": 2717
+    },
+    {
+      "slug": "capacity/datastore-capacity",
+      "title": "Datastore Capacity",
+      "level": 3,
+      "num": "5.3",
+      "chapter": "5",
+      "startLine": 2718,
+      "endLine": 2805
+    },
+    {
+      "slug": "capacity/vsan-capacity",
+      "title": "­vSAN Capacity",
+      "level": 3,
+      "num": "5.4",
+      "chapter": "5",
+      "startLine": 2806,
+      "endLine": 2887
+    },
+    {
+      "slug": "capacity/vm-capacity",
+      "title": "VM Capacity",
+      "level": 3,
+      "num": "5.5",
+      "chapter": "5",
+      "startLine": 2888,
+      "endLine": 2951
+    },
+    {
+      "slug": "capacity/reclamation",
+      "title": "Reclamation",
+      "level": 3,
+      "num": "5.6",
+      "chapter": "5",
+      "startLine": 2952,
+      "endLine": 3040
+    },
+    {
+      "slug": "capacity/rightsizing",
+      "title": "Rightsizing",
+      "level": 3,
+      "num": "5.7",
+      "chapter": "5",
+      "startLine": 3041,
       "endLine": 3175
     },
     {
@@ -227,6 +695,69 @@
       "num": "6",
       "chapter": "6",
       "startLine": 3176,
+      "endLine": 3179
+    },
+    {
+      "slug": "configuration/overall-design",
+      "title": "Overall Design",
+      "level": 3,
+      "num": "6.1",
+      "chapter": "6",
+      "startLine": 3180,
+      "endLine": 3195
+    },
+    {
+      "slug": "configuration/resource-management",
+      "title": "Resource Management",
+      "level": 3,
+      "num": "6.2",
+      "chapter": "6",
+      "startLine": 3196,
+      "endLine": 3199
+    },
+    {
+      "slug": "configuration/consumer-dashboards",
+      "title": "Consumer Dashboards",
+      "level": 3,
+      "num": "6.3",
+      "chapter": "6",
+      "startLine": 3200,
+      "endLine": 3259
+    },
+    {
+      "slug": "configuration/esxi-configuration",
+      "title": "ESXi Configuration",
+      "level": 3,
+      "num": "6.4",
+      "chapter": "6",
+      "startLine": 3260,
+      "endLine": 3293
+    },
+    {
+      "slug": "configuration/cluster-configuration",
+      "title": "Cluster Configuration",
+      "level": 3,
+      "num": "6.5",
+      "chapter": "6",
+      "startLine": 3294,
+      "endLine": 3355
+    },
+    {
+      "slug": "configuration/network-configuration",
+      "title": "Network Configuration",
+      "level": 3,
+      "num": "6.6",
+      "chapter": "6",
+      "startLine": 3356,
+      "endLine": 3387
+    },
+    {
+      "slug": "configuration/storage-configuration",
+      "title": "Storage Configuration",
+      "level": 3,
+      "num": "6.7",
+      "chapter": "6",
+      "startLine": 3388,
       "endLine": 3413
     },
     {
@@ -236,6 +767,24 @@
       "num": "7",
       "chapter": "7",
       "startLine": 3414,
+      "endLine": 3417
+    },
+    {
+      "slug": "availability/vm-availability",
+      "title": "VM Availability",
+      "level": 3,
+      "num": "7.1",
+      "chapter": "7",
+      "startLine": 3418,
+      "endLine": 3479
+    },
+    {
+      "slug": "availability/vsphere-availability",
+      "title": "vSphere Availability",
+      "level": 3,
+      "num": "7.2",
+      "chapter": "7",
+      "startLine": 3480,
       "endLine": 3555
     },
     {
@@ -245,6 +794,51 @@
       "num": "8",
       "chapter": "8",
       "startLine": 3556,
+      "endLine": 3559
+    },
+    {
+      "slug": "role-based-contents/it-leadership-team",
+      "title": "IT Leadership Team",
+      "level": 3,
+      "num": "8.1",
+      "chapter": "8",
+      "startLine": 3560,
+      "endLine": 3661
+    },
+    {
+      "slug": "role-based-contents/level-1-team",
+      "title": "Level 1 Team",
+      "level": 3,
+      "num": "8.2",
+      "chapter": "8",
+      "startLine": 3662,
+      "endLine": 3855
+    },
+    {
+      "slug": "role-based-contents/storage-team",
+      "title": "Storage Team",
+      "level": 3,
+      "num": "8.3",
+      "chapter": "8",
+      "startLine": 3856,
+      "endLine": 3899
+    },
+    {
+      "slug": "role-based-contents/network-team",
+      "title": "Network Team",
+      "level": 3,
+      "num": "8.4",
+      "chapter": "8",
+      "startLine": 3900,
+      "endLine": 3989
+    },
+    {
+      "slug": "role-based-contents/migration-team",
+      "title": "Migration Team",
+      "level": 3,
+      "num": "8.5",
+      "chapter": "8",
+      "startLine": 3990,
       "endLine": 4131
     },
     {
@@ -254,6 +848,24 @@
       "num": "9",
       "chapter": "9",
       "startLine": 4132,
+      "endLine": 4137
+    },
+    {
+      "slug": "logs-analysis/vsphere",
+      "title": "vSphere",
+      "level": 3,
+      "num": "9.1",
+      "chapter": "9",
+      "startLine": 4138,
+      "endLine": 4271
+    },
+    {
+      "slug": "logs-analysis/aria-operations",
+      "title": "Aria Operations",
+      "level": 3,
+      "num": "9.2",
+      "chapter": "9",
+      "startLine": 4272,
       "endLine": 4473
     },
     {
@@ -263,6 +875,42 @@
       "num": "10",
       "chapter": "10",
       "startLine": 4474,
+      "endLine": 4477
+    },
+    {
+      "slug": "reports/report--dashboard",
+      "title": "Report | Dashboard",
+      "level": 3,
+      "num": "10.1",
+      "chapter": "10",
+      "startLine": 4478,
+      "endLine": 4510
+    },
+    {
+      "slug": "reports/target-audience",
+      "title": "Target Audience",
+      "level": 3,
+      "num": "10.2",
+      "chapter": "10",
+      "startLine": 4511,
+      "endLine": 4562
+    },
+    {
+      "slug": "reports/technical-considerations",
+      "title": "Technical Considerations",
+      "level": 3,
+      "num": "10.3",
+      "chapter": "10",
+      "startLine": 4563,
+      "endLine": 4606
+    },
+    {
+      "slug": "reports/functional-considerations",
+      "title": "Functional Considerations",
+      "level": 3,
+      "num": "10.4",
+      "chapter": "10",
+      "startLine": 4607,
       "endLine": 4683
     }
   ],
@@ -283,6 +931,33 @@
       "num": "1",
       "chapter": "1",
       "startLine": 10,
+      "endLine": 13
+    },
+    {
+      "slug": "the-world-of-metrics/metrics-nuances",
+      "title": "Metrics Nuances",
+      "level": 3,
+      "num": "1.1",
+      "chapter": "1",
+      "startLine": 14,
+      "endLine": 247
+    },
+    {
+      "slug": "the-world-of-metrics/metric-mastery",
+      "title": "Metric Mastery",
+      "level": 3,
+      "num": "1.2",
+      "chapter": "1",
+      "startLine": 248,
+      "endLine": 763
+    },
+    {
+      "slug": "the-world-of-metrics/modeling",
+      "title": "Modeling",
+      "level": 3,
+      "num": "1.3",
+      "chapter": "1",
+      "startLine": 764,
       "endLine": 933
     },
     {
@@ -292,6 +967,33 @@
       "num": "2",
       "chapter": "2",
       "startLine": 934,
+      "endLine": 935
+    },
+    {
+      "slug": "cpu/architecture",
+      "title": "Architecture",
+      "level": 3,
+      "num": "2.1",
+      "chapter": "2",
+      "startLine": 936,
+      "endLine": 1502
+    },
+    {
+      "slug": "cpu/vm",
+      "title": "VM",
+      "level": 3,
+      "num": "2.2",
+      "chapter": "2",
+      "startLine": 1503,
+      "endLine": 2293
+    },
+    {
+      "slug": "cpu/esxi",
+      "title": "ESXi",
+      "level": 3,
+      "num": "2.3",
+      "chapter": "2",
+      "startLine": 2294,
       "endLine": 2815
     },
     {
@@ -301,6 +1003,33 @@
       "num": "3",
       "chapter": "3",
       "startLine": 2816,
+      "endLine": 2817
+    },
+    {
+      "slug": "memory/architecture",
+      "title": "Architecture",
+      "level": 3,
+      "num": "3.1",
+      "chapter": "3",
+      "startLine": 2818,
+      "endLine": 2967
+    },
+    {
+      "slug": "memory/vm",
+      "title": "VM",
+      "level": 3,
+      "num": "3.2",
+      "chapter": "3",
+      "startLine": 2968,
+      "endLine": 3579
+    },
+    {
+      "slug": "memory/esxi",
+      "title": "ESXi",
+      "level": 3,
+      "num": "3.3",
+      "chapter": "3",
+      "startLine": 3580,
       "endLine": 3957
     },
     {
@@ -310,6 +1039,33 @@
       "num": "4",
       "chapter": "4",
       "startLine": 3958,
+      "endLine": 3959
+    },
+    {
+      "slug": "storage/architecture",
+      "title": "Architecture",
+      "level": 3,
+      "num": "4.1",
+      "chapter": "4",
+      "startLine": 3960,
+      "endLine": 4168
+    },
+    {
+      "slug": "storage/vm",
+      "title": "VM",
+      "level": 3,
+      "num": "4.2",
+      "chapter": "4",
+      "startLine": 4169,
+      "endLine": 4580
+    },
+    {
+      "slug": "storage/esxi",
+      "title": "ESXi",
+      "level": 3,
+      "num": "4.3",
+      "chapter": "4",
+      "startLine": 4581,
       "endLine": 4820
     },
     {
@@ -319,6 +1075,33 @@
       "num": "5",
       "chapter": "5",
       "startLine": 4821,
+      "endLine": 4822
+    },
+    {
+      "slug": "network/architecture",
+      "title": "Architecture",
+      "level": 3,
+      "num": "5.1",
+      "chapter": "5",
+      "startLine": 4823,
+      "endLine": 5042
+    },
+    {
+      "slug": "network/vm",
+      "title": "VM",
+      "level": 3,
+      "num": "5.2",
+      "chapter": "5",
+      "startLine": 5043,
+      "endLine": 5172
+    },
+    {
+      "slug": "network/esxi",
+      "title": "ESXi",
+      "level": 3,
+      "num": "5.3",
+      "chapter": "5",
+      "startLine": 5173,
       "endLine": 5450
     },
     {
@@ -328,6 +1111,24 @@
       "num": "6",
       "chapter": "6",
       "startLine": 5451,
+      "endLine": 5454
+    },
+    {
+      "slug": "consumer-objects/performance-guest-os--vm",
+      "title": "Performance: Guest OS & VM",
+      "level": 3,
+      "num": "6.1",
+      "chapter": "6",
+      "startLine": 5455,
+      "endLine": 5711
+    },
+    {
+      "slug": "consumer-objects/capacity-guest-os-and-vm",
+      "title": "Capacity: Guest OS and VM",
+      "level": 3,
+      "num": "6.2",
+      "chapter": "6",
+      "startLine": 5712,
       "endLine": 5873
     },
     {
@@ -337,10 +1138,19 @@
       "num": "7",
       "chapter": "7",
       "startLine": 5874,
+      "endLine": 5877
+    },
+    {
+      "slug": "provider-objects/overview",
+      "title": "Overview",
+      "level": 3,
+      "num": "7.1",
+      "chapter": "7",
+      "startLine": 5878,
       "endLine": 5995
     },
     {
-      "slug": "performance",
+      "slug": "provider-objects/performance",
       "title": "Performance",
       "level": 3,
       "num": "7.2",
@@ -349,7 +1159,7 @@
       "endLine": 6245
     },
     {
-      "slug": "capacity",
+      "slug": "provider-objects/capacity",
       "title": "Capacity",
       "level": 3,
       "num": "7.3",
@@ -358,7 +1168,7 @@
       "endLine": 6971
     },
     {
-      "slug": "other-metrics",
+      "slug": "provider-objects/other-metrics",
       "title": "Other Metrics",
       "level": 3,
       "num": "7.4",
@@ -367,7 +1177,7 @@
       "endLine": 7114
     },
     {
-      "slug": "esxtop",
+      "slug": "provider-objects/esxtop",
       "title": "esxtop",
       "level": 3,
       "num": "7.5",
@@ -382,6 +1192,42 @@
       "num": "8",
       "chapter": "8",
       "startLine": 7799,
+      "endLine": 7802
+    },
+    {
+      "slug": "ms-windows/introduction",
+      "title": "Introduction",
+      "level": 3,
+      "num": "8.1",
+      "chapter": "8",
+      "startLine": 7803,
+      "endLine": 7820
+    },
+    {
+      "slug": "ms-windows/cpu",
+      "title": "CPU",
+      "level": 3,
+      "num": "8.2",
+      "chapter": "8",
+      "startLine": 7821,
+      "endLine": 8222
+    },
+    {
+      "slug": "ms-windows/memory",
+      "title": "Memory",
+      "level": 3,
+      "num": "8.3",
+      "chapter": "8",
+      "startLine": 8223,
+      "endLine": 8499
+    },
+    {
+      "slug": "ms-windows/storage",
+      "title": "Storage",
+      "level": 3,
+      "num": "8.4",
+      "chapter": "8",
+      "startLine": 8500,
       "endLine": 8615
     }
   ],
@@ -402,6 +1248,24 @@
       "num": "3",
       "chapter": "3",
       "startLine": 12,
+      "endLine": 17
+    },
+    {
+      "slug": "sddc-vs-iaas/vm-it-is-not-what-you-think",
+      "title": "VM, it is not what you think!",
+      "level": 3,
+      "num": "3.1",
+      "chapter": "3",
+      "startLine": 18,
+      "endLine": 95
+    },
+    {
+      "slug": "sddc-vs-iaas/sddc-vs-hddc",
+      "title": "SDDC vs HDDC",
+      "level": 3,
+      "num": "3.2",
+      "chapter": "3",
+      "startLine": 96,
       "endLine": 153
     },
     {
@@ -411,6 +1275,24 @@
       "num": "4",
       "chapter": "4",
       "startLine": 154,
+      "endLine": 155
+    },
+    {
+      "slug": "epilogue/rise-of-the-private-cloud-architect",
+      "title": "Rise of The Private Cloud Architect",
+      "level": 3,
+      "num": "4.1",
+      "chapter": "4",
+      "startLine": 156,
+      "endLine": 197
+    },
+    {
+      "slug": "epilogue/history-of-the-books",
+      "title": "History of The Books",
+      "level": 3,
+      "num": "4.2",
+      "chapter": "4",
+      "startLine": 198,
       "endLine": 215
     }
   ]

@@ -7,7 +7,7 @@
     "method": false,
     "section": {
       "title": "Complaint-based Operations",
-      "href": "/read/part-1/your-private-cloud#complaint-based-operations"
+      "href": "/read/part-1/your-private-cloud/overview#complaint-based-operations"
     }
   },
   {
@@ -26,7 +26,7 @@
     "method": true,
     "section": {
       "title": "Observability",
-      "href": "/read/part-1/purpose-driven-architecture#observability"
+      "href": "/read/part-1/your-private-cloud/purpose-driven-architecture#observability"
     }
   },
   {
@@ -37,7 +37,7 @@
     "method": false,
     "section": {
       "title": "Implementation",
-      "href": "/read/part-2/the-art-of-dashboard#implementation"
+      "href": "/read/part-2/the-art-of-dashboard/implementation"
     }
   },
   {
@@ -48,7 +48,7 @@
     "method": false,
     "section": {
       "title": "Proactive Operations",
-      "href": "/read/part-1/sp5-framework-process#proactive-operations"
+      "href": "/read/part-1/your-private-cloud/sp5-framework-process#proactive-operations"
     }
   },
   {
@@ -59,7 +59,7 @@
     "method": true,
     "section": {
       "title": "Triple See Method",
-      "href": "/read/part-3/the-world-of-metrics#triple-see-method"
+      "href": "/read/part-3/the-world-of-metrics/metric-mastery#triple-see-method"
     }
   },
   {
@@ -78,7 +78,7 @@
     "method": false,
     "section": {
       "title": "Utilization vs Demand",
-      "href": "/read/part-1/performance--capacity#utilization-vs-demand"
+      "href": "/read/part-1/your-private-cloud/performance--capacity#utilization-vs-demand"
     }
   },
   {
@@ -97,7 +97,7 @@
     "method": false,
     "section": {
       "title": "Automate | Operate",
-      "href": "/read/part-1/purpose-driven-architecture#automate--operate"
+      "href": "/read/part-1/your-private-cloud/purpose-driven-architecture#automate--operate"
     }
   },
   {
@@ -108,7 +108,7 @@
     "method": false,
     "section": {
       "title": "Begin with The End in Mind",
-      "href": "/read/part-1/purpose-driven-architecture#begin-with-the-end-in-mind"
+      "href": "/read/part-1/your-private-cloud/purpose-driven-architecture#begin-with-the-end-in-mind"
     }
   }
 ]

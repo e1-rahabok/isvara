@@ -21,14 +21,14 @@ export type Persona = {
 
 // Which audience each file serves is a pointer, not dashboard text. Personas with no file in Agent E2 say so on the page.
 export const PERSONAS: Persona[] = [
-  { id: 'leaders', name: 'IT leaders', files: ['sp5-framework/outputs/it-leaders-dashboards', 'vcf-operations/dashboards/capacity-summary-dashboard', 'vcf-operations/dashboards/business-applications'], book: { label: 'IT leadership team in the Book', href: '/read/part-2/role-based-contents#it-leadership-team' } },
-  { id: 'noc', name: 'Level 1 and the NOC wall', files: ['sp5-framework/outputs/noc-live-screen'], book: { label: 'Level 1 team in the Book', href: '/read/part-2/role-based-contents#level-1-team' } },
+  { id: 'leaders', name: 'IT leaders', files: ['sp5-framework/outputs/it-leaders-dashboards', 'vcf-operations/dashboards/capacity-summary-dashboard', 'vcf-operations/dashboards/business-applications'], book: { label: 'IT leadership team in the Book', href: '/read/part-2/role-based-contents/it-leadership-team' } },
+  { id: 'noc', name: 'Level 1 and the NOC wall', files: ['sp5-framework/outputs/noc-live-screen'], book: { label: 'Level 1 team in the Book', href: '/read/part-2/role-based-contents/level-1-team' } },
   { id: 'daily', name: 'Daily health check', files: ['sp5-framework/outputs/daily-health-check-dashboards'] },
   { id: 'performance', name: 'Performance administrators', files: ['sp5-framework/outputs/performance-dashboards', 'vcf-operations/dashboards/vm-performance-dashboard'] },
   { id: 'capacity', name: 'Capacity team', files: ['sp5-framework/outputs/capacity-dashboards'] },
   { id: 'platform', name: 'Platform team', files: ['sp5-framework/outputs/inventory-and-configuration-dashboards', 'vcf-operations/dashboards/configuration-dashboards'] },
   // The migration the Book describes, old platform to new platform. Agent E2 holds no dashboard file for it yet.
-  { id: 'migration', name: 'Migration Project', files: [], book: { label: 'Migration sign-off in the Book', href: '/read/part-2/role-based-contents#migration-sign-off' } },
+  { id: 'migration', name: 'Migration Project', files: [], book: { label: 'Migration sign-off in the Book', href: '/read/part-2/role-based-contents/migration-team#migration-sign-off' } },
 ];
 
 /** Files that hold for every audience. */

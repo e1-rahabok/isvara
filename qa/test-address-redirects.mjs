@@ -1,6 +1,6 @@
 // T-CONTENT-015a and T-CONTENT-015c (R-CONTENT-015), as page tests on the redirect rules of
 // next.config.mjs and on the page index:
-//  - /read/part-3/cpu#architecture opens: the page and the section are in the index.
+//  - /read/part-3/cpu/architecture opens: the page and the section are in the index.
 //  - the old Part 1 Cost & Price Management page answers 308 to Value Management; the old Part 4 Automation page
 //    answers 308 to Part 4's opening page.
 //  - /guide, /guide/<book> and /map answer 308 to /learn once /learn exists; before that, nothing
@@ -20,14 +20,16 @@ const hasPage = (a) => { const [b, p] = a.split('/'); return (pages[b] ?? []).so
 
 // 015a, first half: a page and a section of today's address open.
 expect(hasPage('part-3/cpu'), '/read/part-3/cpu is not in the page index');
-expect(index.some((e) => e.book === 'part-3' && e.page === 'cpu' && e.anchor === 'architecture'), '#architecture is not a section of /read/part-3/cpu');
+expect(index.some((e) => e.book === 'part-3' && e.page === 'cpu/architecture' && e.href === '/read/part-3/cpu/architecture'), '/read/part-3/cpu/architecture is not a page of the Book (R-CONTENT-031)');
+// An old link to the heading Architecture on the CPU chapter page finds its section page through the anchor map (the chapter page's script, R-CONTENT-031).
+expect(index.some((e) => e.book === 'part-3' && e.page.startsWith('cpu/') && e.anchor === 'architecture'), '#architecture is held by no section page under /read/part-3/cpu');
 
 const { default: config } = await import('../build/website/next.config.mjs');
 const rules = await config.redirects();
 const rule = (source) => rules.find((r) => r.source === source);
 
 // 015c
-expect(rule(R + 'part-1/cost--price-management')?.destination === R + 'part-1/value-management' && rule(R + 'part-1/cost--price-management')?.permanent === true, 'cost--price-management does not 308 to value-management');
+expect(rule(R + 'part-1/cost--price-management')?.destination === R + 'part-1/value-management/cost-versus-price' && rule(R + 'part-1/cost--price-management')?.permanent === true, 'cost--price-management does not 308 to value-management/cost-versus-price');
 expect(rule(R + 'part-4/automation')?.destination === R + 'part-4/part-4' && rule(R + 'part-4/automation')?.permanent === true, 'part-4/automation does not 308 to Part 4\'s opening page');
 expect(pages['part-4'][0].slug === 'part-4', "Part 4's opening page is not part-4/part-4");
 
@@ -51,7 +53,7 @@ expect(rules.some((r) => r.destination === '/learn') === learnOnDisk, 'next.conf
 const evidence = read('book/book-moves-evidence.json');
 const moveMap = read('book/book-moves.json');
 const pageText = (address) => {
-  const [b, p] = address.split('/');
+  const at = address.indexOf('/'), b = address.slice(0, at), p = address.slice(at + 1); // a page is a chapter, or a chapter and a section (R-CONTENT-031)
   const page = pages[b].find((x) => x.slug === p);
   const file = read('book/books.json').find((x) => x.id === b).file;
   return readFileSync(file, 'utf8').split('\n').slice(page.startLine, page.endLine + 1).join(' ').split(/\s+/).join(' ');
@@ -75,7 +77,7 @@ expect(wrong.length === 1 && wrong[0].startsWith('part-3/vm leads to part-3/cons
 const base = process.env.BASE_URL;
 if (base) {
   const answer = async (p) => { const r = await fetch(base + p, { redirect: 'manual' }); return [r.status, r.headers.get('location')]; };
-  for (const [from, to] of [[R + 'part-1/cost--price-management', R + 'part-1/value-management'], [R + 'part-4/automation', R + 'part-4/part-4']]) {
+  for (const [from, to] of [[R + 'part-1/cost--price-management', R + 'part-1/value-management/cost-versus-price'], [R + 'part-4/automation', R + 'part-4/part-4']]) {
     const [status, loc] = await answer(from);
     expect(status === 308 && loc && new URL(loc, base).pathname === to, `${from} answered ${status} ${loc}, wanted 308 ${to}`);
   }
