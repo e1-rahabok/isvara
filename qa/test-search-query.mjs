@@ -1,6 +1,7 @@
 // The query language of the site search (R-SEARCH-001 to R-SEARCH-004, R-SEARCH-006 marks, R-SEARCH-008 suggestions, R-SEARCH-011 speed on the server):
 //   T-SEARCH-001a to 001e, 002a, 002b, 003a to 003c, 004a, 004b, 006a, 008a, 011a.
 //   node ../../qa/test-search-query.mjs        from build/website: the search on fixtures and on the real Book, no server
+import { readFileSync } from 'node:fs'
 import { loadCorpus } from '../build/website/site-logic/book-reading/corpus.mjs'
 import { bestSectionOf, parseQuery, searchDetailed, warm } from '../build/website/site-logic/book-reading/searchEngine.mjs'
 
@@ -174,7 +175,7 @@ expect(same(hrefs('memory chapter:resources'), ['/f/s10']), '004a: chapter:resou
   expect(g.some((x) => x.kind === 'without-filter' && x.filter === 'type:note' && x.count > 0), '008a: a filter that removes every result offers the query without it')
   const d = (run('cpux').suggestions ?? []).find((x) => x.kind === 'did-you-mean')
   expect(d?.word === 'cpu', '008a: a word of under five letters offers the nearest word of the index')
-  const withDrs = { ...fixture, sections: [...fixture.sections, sec('DRS', 'DRS moves a VM to a host with room.', '/f/s11', P3('7.1', '7', 'Placement'))] }
+  const withDrs = { ...fixture, sections: [...fixture.sections, sec('DRS', 'DRS moves a VM to a host with room. '.repeat(12), '/f/s11', P3('7.1', '7', 'Placement'))] }
   expect((run('drz', {}, withDrs).suggestions ?? []).some((x) => x.kind === 'glossary' && x.term === 'DRS' && x.href === '/f/s11'), '008a: a word one edit from a glossary term, under five letters, offers that term with the address of its section')
   expect((run('drz').suggestions ?? []).every((x) => x.kind !== 'glossary'), '008a: a glossary term that has no section of the Book is not offered')
   expect((run('zzqxjvk').suggestions ?? []).length === 0, '008a: a nonsense word offers nothing else (the box adds the Ask row)')
@@ -204,19 +205,35 @@ expect(same(hrefs('memory chapter:resources'), ['/f/s10']), '004a: chapter:resou
       }
     }
     expect(seen > 0 && bad.length === 0, `008a: every glossary suggestion on the real index has an address (${seen} seen; without: ${bad.slice(0, 5).join(', ')})`)
-    // Every glossary term is accounted for: it has a section, or no section of the Book holds all the words of its name.
+    // Every glossary term is accounted for, and its section is the right one (R-SEARCH-008, T-SEARCH-008d).
+    const reviewed = JSON.parse(readFileSync(new URL('../build/website/site-logic/book-reading/glossaryTargets.json', import.meta.url), 'utf8'))
+    const whole = (hay, name) => new RegExp(`(^|[^a-z0-9])${name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}($|[^a-z0-9])`).test(hay)
     const lonely = []
+    const wrong = []
     let withSection = 0
     for (const g of real.terms.glossary) {
-      if (bestSectionOf(real, g.term)) { withSection++; continue }
+      const sec = bestSectionOf(real, g.term)
+      const base = g.term.replace(/\s*\([^)]*\)\s*$/, '').toLowerCase()
       const words = g.term.toLowerCase().replace(/\([^)]*\)/g, ' ').split(/[^a-z0-9%-]+/).filter((w) => w.length >= 2)
-      const held = real.sections.some((x) => words.every((w) => x.textLower.includes(w)))
-      lonely.push(`${g.term}${held ? ' (a section holds its words)' : ''}`)
+      if (!sec) {
+        if (Object.hasOwn(reviewed, g.term) && reviewed[g.term] === null) { lonely.push(`${g.term} (reviewed: no section explains it)`); continue }
+        const held = real.sections.some((x) => x.text.length >= 300 && words.every((w) => whole(x.textLower, w)))
+        lonely.push(`${g.term}${held ? ' (a section holds its words)' : ' (no section holds its words)'}`)
+        continue
+      }
+      withSection++
+      if (sec.text.length < 300 || /review list/i.test(sec.title)) wrong.push(`${g.term} -> ${sec.title} (a stub or a review list)`)
+      else if (typeof reviewed[g.term] !== 'string' && !(whole(sec.textLower, base) || words.every((w) => whole(sec.textLower, w)))) wrong.push(`${g.term} -> ${sec.title} (the section lacks the name and its words)`)
     }
-    expect(withSection + lonely.length === real.terms.glossary.length && lonely.every((x) => !x.endsWith('words)')), `008a: every glossary term has a section, or no section holds all the words of its name (${withSection} of ${real.terms.glossary.length} have one; without a true reason: ${lonely.filter((x) => x.endsWith('words)')).join(', ')})`)
-    for (const t of ['Contention (VCF Operations)', 'Entitlement (memory)', 'Efficacy (CPU)', 'Active (memory)', 'VM CPU Latency']) {
-      expect(!!bestSectionOf(real, t), `008a: the term ${t} has a section, found by its base name or its words`)
-    }
+    expect(wrong.length === 0, `008a: no glossary term opens a stub, a review list or a section that lacks its name (${wrong.slice(0, 6).join('; ')})`)
+    expect(withSection + lonely.length === real.terms.glossary.length && lonely.every((x) => !x.endsWith('holds its words)') || x.endsWith('no section holds its words)')), `008a: every glossary term has a section, or a true reason (${lonely.filter((x) => x.endsWith('a section holds its words)')).join(', ')})`)
+    for (const [t, href] of Object.entries({
+      'Active (memory)': '/read/part-3/memory#vm', 'Physical CPU (esxtop)': '/read/part-3/cpu#architecture', 'Efficiency (CPU)': '/read/part-3/cpu#architecture',
+      'Efficacy (CPU)': '/read/part-3/cpu#architecture', 'Contention (VCF Operations)': '/read/part-3/cpu#vm', 'VM CPU Latency': '/read/part-3/cpu#vm',
+      'Entitlement (memory)': '/read/part-3/the-world-of-metrics#metrics-nuances', 'Demand (capacity)': '/read/part-3/capacity#capacity',
+      'Noisy neighbour': '/read/part-1/performance-management#noisy-neighbor', 'Crown jewels': '/read/part-1/purpose-driven-architecture#purpose-driven-architecture',
+    })) expect(bestSectionOf(real, t)?.href === href, `008a: the term ${t} opens ${href} (got ${bestSectionOf(real, t)?.href})`)
+    for (const [t, href] of Object.entries(reviewed)) if (t !== '_note' && typeof href === 'string') expect(real.sections.some((x) => x.href === href), `008a: the reviewed target of ${t} is a section of the Book (${href})`)
     console.log(`008a: ${withSection} of ${real.terms.glossary.length} glossary terms have a section; without: ${lonely.join(', ') || 'none'}`)
   }
 

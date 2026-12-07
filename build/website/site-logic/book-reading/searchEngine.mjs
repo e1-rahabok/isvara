@@ -1,5 +1,6 @@
 // The query language and the scan of the site search (R-SEARCH-001 to R-SEARCH-004, R-SEARCH-006, R-SEARCH-008, R-CONTENT-013).
 // Pure functions over plain data, so a unit test runs them on fixtures and on the real index (corpus.mjs). Nothing here calls a model.
+import targets from './glossaryTargets.json' with { type: 'json' }
 import { countOf, mappedRows, safeRegex, score, STOP, variants, weightOf } from './searchIndex.mjs'
 
 export const MAX_QUERY = 200
@@ -179,8 +180,25 @@ function termNames(title) {
   return [...new Set(names.map((n) => n.toLowerCase()))]
 }
 
+const WORD = /[a-z0-9]/
+/** How many times `name` stands in `hay` as whole words ("active" is not in "proactive"), up to `cap`. */
+function wholeWords(hay, name, cap = 30) {
+  let n = 0
+  let at = hay.indexOf(name)
+  while (at !== -1 && n < cap) {
+    const before = at === 0 ? '' : hay[at - 1]
+    const after = hay[at + name.length] ?? ''
+    if (!WORD.test(before) && !WORD.test(after)) n++
+    at = hay.indexOf(name, at + 1)
+  }
+  return n
+}
+
+const STUB = 300 // a section shorter than this is a stub: it explains nothing
+
 /**
- * The section that explains a term: the one that names it in its title, else the one that uses it most. A qualified name such as
+ * The section that explains a glossary term. A reviewed target (glossaryTargets.json) wins. Otherwise the rule: the section that
+ * names the term in its title as whole words, else the one that uses it most as whole words, never a stub. A qualified name such as
  * "Contention (VCF Operations)" is looked up by the whole name first, then by its base name; a name no section holds whole is looked up
  * by its words, in the section that holds all of them most often.
  */
@@ -188,7 +206,7 @@ export function bestSectionOf(index, title) {
   const p = prep(index)
   const key = title.toLowerCase()
   if (p.best.has(key)) return p.best.get(key)
-  const sections = index.sections ?? []
+  const sections = (index.sections ?? []).filter((s) => s.text.length >= STUB)
   const pick = (score) => {
     let best = null
     let bs = 0
@@ -196,17 +214,21 @@ export function bestSectionOf(index, title) {
     return best
   }
   let best = null
-  for (const name of termNames(title)) {
-    best = pick((s) => (s.titleLower.includes(name) ? 1000 : countOf(s.textLower, name, 30)))
-    if (best) break
+  const reviewed = Object.hasOwn(targets, title) ? targets[title] : undefined
+  if (typeof reviewed === 'string') best = (index.sections ?? []).find((s) => s.href === reviewed) ?? null
+  if (!best && reviewed !== null) {
+    for (const name of termNames(title)) {
+      best = pick((s) => (wholeWords(s.titleLower, name, 1) ? 1000 : wholeWords(s.textLower, name)))
+      if (best) break
+    }
   }
-  if (!best) {
+  if (!best && reviewed !== null) {
     const words = [...new Set(key.replace(/\([^)]*\)/g, ' ').split(/[^a-z0-9%-]+/).filter((w) => w.length >= 2))]
     if (words.length > 1) {
       best = pick((s) => {
         let total = 0
         for (const w of words) {
-          const c = countOf(s.textLower, w, 30) + (s.titleLower.includes(w) ? 20 : 0)
+          const c = wholeWords(s.textLower, w) + (wholeWords(s.titleLower, w, 1) ? 20 : 0)
           if (!c) return 0
           total += c
         }

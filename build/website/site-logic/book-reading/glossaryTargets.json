@@ -1,0 +1,12 @@
+{
+  "_note": "Reviewed sections for glossary terms that the rule of bestSectionOf in searchEngine.mjs picks wrongly or cannot find (R-SEARCH-008, T-SEARCH-008d). The key is the term as the glossary writes it. The value is the address of the section that explains it, or null for a term no section explains: such a term is neither listed nor suggested. A term not listed here is found by the rule.",
+  "Physical CPU (esxtop)": "/read/part-3/cpu#architecture",
+  "Efficiency (CPU)": "/read/part-3/cpu#architecture",
+  "Contention (VCF Operations)": "/read/part-3/cpu#vm",
+  "VM CPU Latency": "/read/part-3/cpu#vm",
+  "Noisy neighbour": "/read/part-1/performance-management#noisy-neighbor",
+  "Crown jewels": "/read/part-1/purpose-driven-architecture#purpose-driven-architecture",
+  "Value (pillar)": "/read/part-1/sp5-framework-pillars#sp5-framework-pillars",
+  "Demand (capacity)": "/read/part-3/capacity#capacity",
+  "Model": null
+}

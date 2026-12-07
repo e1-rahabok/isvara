@@ -10,7 +10,9 @@ import { req } from './lib/website-modules.mjs'
 const problems = []
 const expect = (ok, what) => { if (!ok) problems.push(what) }
 
-const sec = (title, text, href) => ({ bookTitle: 'Part 3', title, href, text, textLower: text.toLowerCase(), titleLower: title.toLowerCase() })
+// A section of a real chapter is longer than a stub (the lookup of a term's section skips the short ones): the filler holds no word the tests search for.
+const FILLER = ' The chapter goes on with other subjects for a while.'.repeat(8)
+const sec = (title, body, href) => { const text = body + FILLER; return { bookTitle: 'Part 3', title, href, text, textLower: text.toLowerCase(), titleLower: title.toLowerCase() } }
 const fig = (title, alt, around, href) => ({ bookTitle: 'Part 3', title, href, src: '/book-media/part-3/image1.png', alt, around, textLower: `${alt} ${around}`.toLowerCase() })
 const fixture = {
   sections: [
