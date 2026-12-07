@@ -41,9 +41,9 @@ const PAGES = [
       { c: 11, w: 2, y: 486, h: 130, t: 'Tools: "More tools" card, half the width (desktop only)', l: ['Says there are more tools', 'One link to /tools'] },
       { c: 1, w: 6, y: 632, h: 130, kind: 'input', t: 'Quote of the week (half the width, as high as the quiz)', l: ['One of the author\'s lines, the mistake it corrects shown in red above it', 'Click: the detail', 'CIO brief: the eleven corrections on one page →'] },
       { c: 7, w: 6, y: 632, h: 130, kind: 'input', t: 'Quiz of the week (half the width, as high as the quote)', l: ['Five questions for the week', 'A score to share'] },
-      { c: 1, w: 12, y: 778, h: 200, t: 'The Book', l: ['Left, wide: The SP5 Framework · By Objects: Guest OS · VM · ESXi · Cluster · Datastore', 'By Technologies: CPU · Memory · Storage · Network · By Operations: Performance · Capacity · Availability · Configuration', 'Right, narrow: In order: Executive Summary · Part 1 · Part 2 · Part 3 · Part 4'] },
+      { c: 1, w: 12, y: 778, h: 200, t: 'The Book', l: ['Left, wide: The SP5 Framework · By Objects: Guest OS · VM · ESXi · Cluster · Datastore', 'By Technologies: CPU · Memory · Storage · Network · By Operations: Performance · Capacity · Availability · Configuration', 'Right, narrow: Read as a book (a link): Executive Summary · Part 1 · Part 2 · Part 3 · Part 4'] },
       { c: 1, w: 4, y: 1010, h: 120, kind: 'when', t: 'What isvara.io is (first visit only)', l: ['One line on what isvara.io is, then:', 'Search · Ask · Read'] },
-      { c: 5, w: 8, y: 1010, h: 120, t: 'Spec-driven Development (the rest of the row, beside the welcome strip)', l: ['Tutorial on building', 'with an AI agent'] },
+      { c: 5, w: 8, y: 1010, h: 120, t: 'Spec-driven Development (the rest of the row, beside the welcome strip)', l: ['Tutorial on building', 'with an AI agent', 'The whole box is one link'] },
     ],
   },
   {
@@ -62,8 +62,8 @@ const PAGES = [
       { c: 1, w: 6, y: 632, h: 130, kind: 'input', t: 'Quote of the week (half the width, as high as the quiz)', l: ['One of the author\'s lines, the mistake it corrects shown in red above it', 'Click: the detail', 'CIO brief: the eleven corrections on one page →'] },
       { c: 7, w: 6, y: 632, h: 130, kind: 'input', t: 'Quiz of the week (half the width, as high as the quote)', l: ['Five questions for the week', 'Your last score'] },
       { c: 1, w: 12, y: 778, h: 60, kind: 'when', t: 'Continue reading (return visit only)', l: ['The last page of the Book read, at its section'] },
-      { c: 1, w: 12, y: 854, h: 140, t: 'The Book', l: ['The SP5 Framework · By Objects · By Technologies · By Operations · In order (right)'] },
-      { c: 1, w: 12, y: 1010, h: 120, t: 'Spec-driven Development (alone on its row, full width)', l: ['The tutorial'] },
+      { c: 1, w: 12, y: 854, h: 140, t: 'The Book', l: ['The SP5 Framework · By Objects · By Technologies · By Operations · Read as a book (right)'] },
+      { c: 1, w: 12, y: 1010, h: 120, t: 'Spec-driven Development (alone on its row, full width)', l: ['The tutorial', 'The whole box is one link'] },
     ],
   },
   {
