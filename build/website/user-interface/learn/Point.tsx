@@ -11,7 +11,7 @@ export type PointModel = {
   notes: { id: string; title: string }[];
   paths: PathsModel;
   courseHref: string | null;
-  draft?: boolean;
+  unreviewed?: boolean;
 };
 
 export function Point({ p }: { p: PointModel }) {
@@ -24,9 +24,6 @@ export function Point({ p }: { p: PointModel }) {
         <Trail items={p.trail} />
         <div style={{ ...kicker, marginTop: '28px' }}>A point of the grid</div>
         <h1 style={h1}>{p.title}</h1>
-        {p.draft && (
-          <p data-draft style={{ margin: '16px 0 0', padding: '12px 14px', border: '1px solid rgba(var(--line-rgb),.18)', borderRadius: '10px', fontSize: '14px' }}>Draft: the author has not reviewed the course this point comes from yet.</p>
-        )}
         <h2 style={{ ...h2, marginTop: 'clamp(24px,3vw,36px)', fontSize: '16px', color: 'var(--ink3)', fontWeight: '400' }}>The Book’s text at this point. To narrow it, pick a topic at the left.</h2>
         <SectionBlocks sections={p.sections} />
         {p.notes.length > 0 && <div style={{ marginTop: '32px' }}><Notes notes={p.notes} /></div>}

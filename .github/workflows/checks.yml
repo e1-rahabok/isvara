@@ -279,6 +279,7 @@ jobs:
           # The exceptions file only shrinks: a count higher than on main fails (R-WORDING-007).
           git fetch --quiet --depth=1 origin main
           node ../../qa/check-page-brevity-growth.mjs FETCH_HEAD
+          BASE_URL=http://localhost:3000 MCP_URL=http://localhost:3000/api/mcp npm run check:no-draft-remarks
           BASE_URL=http://localhost:3000 npm run check:security-txt
           BASE_URL=http://localhost:3000 npm run check:csp
           BASE_URL=http://localhost:3000 npm run test:page-frame

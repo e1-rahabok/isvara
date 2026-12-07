@@ -118,6 +118,7 @@
     "test:weekly-entry-draft": "node ../../qa/test-weekly-entry-draft.mjs",
     "check:seo": "node ../../qa/check-seo.mjs",
     "check:page-taglines": "node ../../qa/check-page-taglines.mjs",
+    "check:no-draft-remarks": "node ../../qa/check-no-draft-remarks.mjs",
     "check:page-writing": "node ../../qa/check-page-writing.mjs",
     "check:page-brevity": "node ../../qa/check-page-brevity.mjs",
     "check:security-txt": "node ../../qa/check-security-txt.mjs",
