@@ -23,9 +23,8 @@ export async function run(j) {
       await box.waitFor({ timeout: 10000 })
       await page.waitForFunction(() => document.activeElement?.getAttribute('aria-label')?.startsWith('Search'), null, { timeout: 10000 })
       await box.pressSequentially('co-stop', { delay: 40 })
-      await page.locator('[role="dialog"] >> text=In the text').waitFor({ timeout: 10000 })
-      // Enter would take the row that leads, which is "Ask" when no page matches, and sends a question to Agent E2: open the first passage.
-      const passage = page.locator('[role="dialog"] button[data-idx]').filter({ hasNotText: 'Ask “' }).first()
+      // Enter would take the row that leads, which can be a page or the Ask row, and the Ask row sends a question to Agent E2: open the first result of the Book.
+      const passage = page.locator('[role="dialog"] [role="option"][data-kind="book"]').first()
       await passage.waitFor({ timeout: 10000 })
       await Promise.all([page.waitForLoadState('load'), passage.click()])
       await page.waitForTimeout(300)

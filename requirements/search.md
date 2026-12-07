@@ -90,7 +90,7 @@ Milestone: M4.
 Test scenarios:
 - T-SEARCH-004a (anywhere, automated by a unit test of the search index, written in `qa/test-search-query.mjs`): `memory part:3` returns only Part 3 results; `memory chapter:2` returns only results of Chapter 2 of each Part by the numbers of the Book; `type:tool` alone lists every tool.
 - T-SEARCH-004b (anywhere, automated by the same unit test, written in `qa/test-search-query.mjs`): `type:figure balloon` returns only figures; `type:note blk-mq` returns the Linux storage note; `memory -type:figure` returns no figure; `memory type:fgure` answers with the unknown-value line and still returns the memory results.
-- T-SEARCH-004c (anywhere, page test, to write): type `type:tool capacity` in ⌘K; every listed result is in the group Tools and the Capacity planner is the first. The server part (`type:tool capacity` lists only tools, the Capacity Planner first) is in `qa/test-search-query.mjs`; the box part comes with the box.
+- T-SEARCH-004c (anywhere, page test, written in `qa/test-search-box.mjs`): type `type:tool capacity` in ⌘K; every listed result is in the group Tools and the Capacity planner is the first. The server part (`type:tool capacity` lists only tools, the Capacity Planner first) is in `qa/test-search-query.mjs`; the box part is in `qa/test-search-box.mjs`.
 
 ### R-SEARCH-005 Results come in four groups: Book, Tools, Tutorial, Applications
 
@@ -114,7 +114,7 @@ Milestone: M4.
 
 Test scenarios:
 - T-SEARCH-005a (anywhere, automated by a unit test of the search index and of the group builder, written in `qa/test-search-query.mjs`): on the real index, `capacity` returns results in Book and Tools; `spec-driven` returns Tutorial; `vcenter` returns Applications; a nonsense word returns no group.
-- T-SEARCH-005b (anywhere, page test, to write): type `capacity`; the headings Book, Tools appear in that order, each result opens its address, and "Show all" on a group with more than 5 results shows the rest.
+- T-SEARCH-005b (anywhere, page test, written in `qa/test-search-box.mjs`): type `capacity`; the headings Book, Tools appear in that order, each result opens its address, and "Show all" on a group with more than 5 results shows the rest.
 - T-SEARCH-005c (anywhere, automated by a check of the built site, written in `qa/check-search-entries.mjs`, run by `npm run check:search-entries`): every tool listed on `/tools`, every application on `/applications` and every chapter of `/how-its-built` has a search entry, and a page added to the lists gets one with no edit of the search code; this fails when one is missing. The Adapter has no card on `/applications`, so the check also names it: the registry must hold the VCF vCommunity Adapter entry, and the check fails when it is dropped or when its source file is missing.
 
 ### R-SEARCH-006 Every matched word is highlighted in the title and the snippet
@@ -135,8 +135,8 @@ Milestone: M4.
 
 Test scenarios:
 - T-SEARCH-006a (anywhere, automated by a unit test of the search index, written in `qa/test-search-query.mjs`): for each query of T-SEARCH-001 to T-SEARCH-004 the response lists the ranges of the title and the snippet to mark; a phrase marks its words in one range; an excluded word has none; a typo marks the replacement word.
-- T-SEARCH-006b (anywhere, page test, to write): type `cpu* "ready time"`; the marked text of the first result is the words that match, read from the page's `mark` elements, and the snippet holds the phrase.
-- T-SEARCH-006c (anywhere, page test, to write): the contrast of a `mark` against its background is at least 4.5 to 1 in the light and the dark theme.
+- T-SEARCH-006b (anywhere, page test, written in `qa/test-search-box.mjs`): type `cpu* "ready time"`; the marked text of the first result is the words that match, read from the page's `mark` elements, and the snippet holds the phrase.
+- T-SEARCH-006c (anywhere, page test, written in `qa/test-search-box.mjs`): the contrast of a `mark` against its background is at least 4.5 to 1 in the light and the dark theme.
 
 ### R-SEARCH-007 The box works from the keyboard
 
@@ -156,9 +156,10 @@ Milestone: M4.
 - And the box traps the focus while it is open, as today, and works at 375 pixels with no sideways scroll
 
 Test scenarios:
-- T-SEARCH-007a (anywhere, page test, to write): ⌘K and Ctrl+K open the box, `/` opens it from the page body and does not open it inside a text field, Esc closes it and the focus returns to the opener.
-- T-SEARCH-007b (anywhere, page test, to write): with results, ↓ ↑ Home End Page down and Page up move the highlighted row as written, the highlighted row's id is the field's `aria-activedescendant`, and Enter opens its address; Ctrl+Enter opens a second tab.
-- T-SEARCH-007c (anywhere, page test, to write): the live region says the number of results; the roles combobox and listbox are present; an accessibility scan of the open box has no serious violation.
+- T-SEARCH-007a (anywhere, page test, written in `qa/test-search-box.mjs`): ⌘K and Ctrl+K open the box, `/` opens it from the page body and does not open it inside a text field, Esc closes it and the focus returns to the opener.
+- T-SEARCH-007b (anywhere, page test, written in `qa/test-search-box.mjs`): with results, ↓ ↑ Home End Page down and Page up move the highlighted row as written, the highlighted row's id is the field's `aria-activedescendant`, and Enter opens its address; Ctrl+Enter opens a second tab.
+- T-SEARCH-007c (anywhere, page test, written in `qa/test-search-box.mjs`): the live region says the number of results; the roles combobox and listbox are present; an accessibility scan of the open box has no serious violation.
+- T-SEARCH-007d (anywhere, page test, written in `qa/test-search-box.mjs`): with an empty field, with the help open, with no result and with results, Tab and Shift+Tab stay inside the box.
 
 ### R-SEARCH-008 A search with no result says why and offers a way on
 
@@ -179,8 +180,9 @@ Milestone: M4.
 
 Test scenarios:
 - T-SEARCH-008a (anywhere, automated by a unit test of the search index, written in `qa/test-search-query.mjs`): a query whose exclusion removes every result returns the suggestion "without the exclusion" with its count; a query with a word one edit from a glossary term but under five letters returns that term as a suggestion; a nonsense word returns only the Ask row and the four sample questions.
-- T-SEARCH-008b (anywhere, page test, to write): type `cpu -cpu`, the line "No result for cpu -cpu" shows with the suggestion row; Enter on it runs `cpu` and lists results.
-- T-SEARCH-008c (anywhere, automated by a search of the code, to write): no suggestion text comes from a model call; the search route and the box import no model client.
+- T-SEARCH-008b (anywhere, page test, written in `qa/test-search-box.mjs`): type `cpu -cpu`, the line "No result for cpu -cpu" shows with the suggestion row; Enter on it runs `cpu` and lists results.
+- T-SEARCH-008c (anywhere, automated by a search of the code, written in `qa/test-search-box.mjs`): no suggestion text comes from a model call; the search route and the box import no model client.
+- T-SEARCH-008d (anywhere, unit test on the real index and page test, written in `qa/test-search-query.mjs` and `qa/test-search-box.mjs`): every glossary suggestion has the address of its section, so its row opens the term. A section is found, for a term not listed in `site-logic/book-reading/glossaryTargets.json`, by the whole name of the term as whole words, then by its name without the bracket and each part of "A, B", then by a section that holds all its words as whole words; a section under 300 characters is never chosen. The title of a section counts first, then the number of uses. The file lists the sections a reviewer fixed for the terms the rule picks wrongly (Physical CPU (esxtop), Efficiency (CPU), Contention (VCF Operations), VM CPU Latency, ESXi Memory Usage (%), VM Memory Latency, Value (pillar), Demand (capacity), Model, Noisy neighbour, Crown jewels), or no section for a term whose word the Book's sections use in another sense (ESXi, Flow, Green zone, Property, Enterprise Readiness). A term with no section is neither listed nor suggested: those five, and Decision tree and Prevention window, whose words no section holds together. The test checks that no term opens a stub or a review list, that the section holds the name or its words, that ten named terms open the expected section, that the section of each reviewed target holds words only its subject uses, that the five reviewed null terms have no section, and that each other term without a section has a true reason.
 
 ### R-SEARCH-009 Ask is offered under every search and answers on its own page
 
@@ -198,8 +200,8 @@ Milestone: M4 for the row, M5 for what Ask does with the question.
 - And the box shows no generated answer in release 1.0
 
 Test scenarios:
-- T-SEARCH-009a (anywhere, page test, to write): type `balloon`; the last row is the Ask row; type `why is my vm slow?`; the Ask row comes before the results; Enter on it opens `/ask` with that question.
-- T-SEARCH-009b (anywhere, automated by a stub that records outgoing requests, to write): typing ten queries in the box sends no request to the answer service, to the AI Gateway or to any host except the site's own `/api/search`.
+- T-SEARCH-009a (anywhere, page test, written in `qa/test-search-box.mjs`): type `balloon`; the last row is the Ask row; type `why is my vm slow?`; the Ask row comes before the results; Enter on it opens `/ask` with that question.
+- T-SEARCH-009b (anywhere, automated by a stub that records outgoing requests, written in `qa/test-search-box.mjs`): typing ten queries in the box sends no request to the answer service, to the AI Gateway or to any host except the site's own `/api/search`.
 
 ### R-SEARCH-010 Recent searches stay in the reader's browser
 
@@ -219,9 +221,9 @@ Milestone: M4.
 - And the box shows "Recent" before the sample "Go to" rows, and shows both when the list is empty
 
 Test scenarios:
-- T-SEARCH-010a (anywhere, page test, to write): search `balloon` and open a result; reopen the box; "balloon" is the first recent row; Enter on it fills the field and lists results; "Clear" empties the list after a reload.
-- T-SEARCH-010b (anywhere, page test, to write): nine different searches keep eight; a repeated search moves to the top and is not listed twice; a one-letter query is not saved; the browser context with storage blocked opens the box with no error.
-- T-SEARCH-010c (anywhere, automated by a stub that records outgoing requests, to write): no request, cookie or telemetry event holds a saved query.
+- T-SEARCH-010a (anywhere, page test, written in `qa/test-search-box.mjs`): search `balloon` and open a result; reopen the box; "balloon" is the first recent row; Enter on it fills the field and lists results; "Clear" empties the list after a reload.
+- T-SEARCH-010b (anywhere, page test, written in `qa/test-search-box.mjs`): nine different searches keep eight; a repeated search moves to the top and is not listed twice; a one-letter query is not saved; the browser context with storage blocked opens the box with no error.
+- T-SEARCH-010c (anywhere, automated by a stub that records outgoing requests, written in `qa/test-search-box.mjs`): no request, cookie or telemetry event holds a saved query.
 
 ### R-SEARCH-011 Search answers fast and the box shows the state it is in
 
@@ -240,7 +242,7 @@ Milestone: M4.
 
 Test scenarios:
 - T-SEARCH-011a (anywhere, automated by a unit test of the search index, written in `qa/test-search-query.mjs`): 100 queries that use AND, OR, exclusion, phrases, stars, filters and typos on the real index; the 95th percentile of the time is at most 150 milliseconds.
-- T-SEARCH-011b (anywhere, page test, to write): with the route stubbed to fail, the box shows the error line and the Ask row; with it delayed, it shows "searching…" and keeps the old results.
+- T-SEARCH-011b (anywhere, page test, written in `qa/test-search-box.mjs`): with the route stubbed to fail, the box shows the error line and the Ask row; with it delayed, it shows "searching…" and keeps the old results.
 - T-SEARCH-011c (anywhere, automated by `npm run check:bundle-size` and the Lighthouse pages of R-PERF-001): both still pass after the work.
 
 ### R-SEARCH-012 A short help line teaches the language
@@ -259,5 +261,5 @@ Milestone: M4.
 - And the words of the box, its headings, its help and its messages are in the wording folder's `frame.md`, and the page-writing check reads them
 
 Test scenarios:
-- T-SEARCH-012a (anywhere, page test, to write): open the box with an empty field; the section "How to search" lists six examples; a click on `cpu -memory` fills the field and lists results.
-- T-SEARCH-012b (anywhere, automated by `npm run check:wording`, to write): every sentence of the box is in `frame.md`, and none is in a code file.
+- T-SEARCH-012a (anywhere, page test, written in `qa/test-search-box.mjs`): open the box with an empty field; the section "How to search" lists six examples; a click on `cpu -memory` fills the field and lists results.
+- T-SEARCH-012b (anywhere, automated by `npm run check:wording`, which reads `wording/frame.md` and the code of the box): every sentence of the box is in `frame.md`, and none is in a code file.

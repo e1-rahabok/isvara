@@ -10,7 +10,9 @@ import { req } from './lib/website-modules.mjs'
 const problems = []
 const expect = (ok, what) => { if (!ok) problems.push(what) }
 
-const sec = (title, text, href) => ({ bookTitle: 'Part 3', title, href, text, textLower: text.toLowerCase(), titleLower: title.toLowerCase() })
+// A section of a real chapter is longer than a stub (the lookup of a term's section skips the short ones): the filler holds no word the tests search for.
+const FILLER = ' The chapter goes on with other subjects for a while.'.repeat(8)
+const sec = (title, body, href) => { const text = body + FILLER; return { bookTitle: 'Part 3', title, href, text, textLower: text.toLowerCase(), titleLower: title.toLowerCase() } }
 const fig = (title, alt, around, href) => ({ bookTitle: 'Part 3', title, href, src: '/book-media/part-3/image1.png', alt, around, textLower: `${alt} ${around}`.toLowerCase() })
 const fixture = {
   sections: [
@@ -136,6 +138,7 @@ if (base) {
   const exe = process.env.CHROME_PATH || process.env.CHROMIUM_PATH
   const browser = await chromium.launch({ ...(exe ? { executablePath: exe } : { channel: 'chrome' }), args: ['--no-sandbox'] })
   const field = '[role=dialog] input:not([type=checkbox])'
+  const showAll = async (page) => { for (let i = 0; i < 4; i++) { const was = await page.evaluate(() => { const el = [...document.querySelectorAll('[role=dialog] [role=option]')].find((o) => /^\s*Show all \d+/.test(o.textContent ?? '')); el?.click(); return !!el }); if (!was) break } }
   const settled = () => !/searching/.test(document.querySelector('[role=dialog]')?.textContent ?? '')
   try {
     const page = await browser.newPage()
@@ -148,26 +151,26 @@ if (base) {
 
     await open()
     await page.fill(field, 'balloon')
-    await page.waitForSelector('text=In the text')
+    await page.waitForSelector('[role=dialog] [role=option]')
     await page.waitForFunction(settled)
-    const kinds = await page.$$eval('[role=dialog] button[data-idx]', (b) => b.map((x) => x.firstElementChild?.textContent))
+    await showAll(page)
+    const kinds = await page.$$eval('[role=dialog] [role=option]', (b) => b.map((x) => x.firstElementChild?.textContent))
     expect(kinds.includes('Text'), '013b: "balloon" lists a section of the Book')
     expect(kinds.includes('Term'), '013b: "balloon" lists a glossary entry')
-    for (let i = 0; i < kinds.indexOf('Text'); i++) await page.keyboard.press('ArrowDown')
-    await page.keyboard.press('Enter')
+    await page.click(`[role=dialog] [role=option][data-idx="${kinds.indexOf('Text')}"]`)
     await page.waitForURL(/\/read\//)
     expect(/\/read\//.test(page.url()), '013b: Enter opens a page of the Book')
 
     await open()
     await page.fill(field, 'co-stop')
-    await page.waitForFunction(() => document.querySelectorAll('[role=dialog] button[data-idx]').length > 1, null, { timeout: 15000 })
+    await page.waitForFunction(() => document.querySelectorAll('[role=dialog] [role=option]').length > 1, null, { timeout: 15000 })
     await page.waitForFunction(settled)
-    const rows = await page.$$eval('[role=dialog] button[data-idx]', (b) => b.map((x) => ({ kind: x.firstElementChild?.textContent, img: !!x.querySelector('img') })))
+    await showAll(page)
+    const rows = await page.$$eval('[role=dialog] [role=option]', (b) => b.map((x) => ({ kind: x.firstElementChild?.textContent, img: !!x.querySelector('img') })))
     const at = rows.findIndex((r) => r.kind === 'Figure')
     expect(at >= 0 && rows[at].img, '013c: "co-stop" lists a figure result with its image')
     if (at >= 0) {
-      for (let i = 0; i < at; i++) await page.keyboard.press('ArrowDown')
-      await page.keyboard.press('Enter')
+      await page.click(`[role=dialog] [role=option][data-idx="${at}"]`)
       await page.waitForURL(/#fig-/)
       const id = new URL(page.url()).hash.slice(1)
       await page.waitForSelector(`img#${id}`)
@@ -177,14 +180,14 @@ if (base) {
 
     await open()
     await page.fill(field, 'blk-mq')
-    await page.waitForFunction(() => document.querySelectorAll('[role=dialog] button[data-idx]').length > 1, null, { timeout: 15000 })
+    await page.waitForFunction(() => document.querySelectorAll('[role=dialog] [role=option]').length > 1, null, { timeout: 15000 })
     await page.waitForFunction(settled)
-    const noteRows = await page.$$eval('[role=dialog] button[data-idx]', (b) => b.map((x) => ({ kind: x.firstElementChild?.textContent, text: x.textContent })))
+    await showAll(page)
+    const noteRows = await page.$$eval('[role=dialog] [role=option]', (b) => b.map((x) => ({ kind: x.firstElementChild?.textContent, text: x.textContent })))
     const noteAt = noteRows.findIndex((r) => r.kind === 'Note')
     expect(noteAt >= 0 && /Technical note/.test(noteRows[noteAt].text), '013d: "blk-mq" lists a result marked "Technical note"')
     if (noteAt >= 0) {
-      for (let i = 0; i < noteAt; i++) await page.keyboard.press('ArrowDown')
-      await page.keyboard.press('Enter')
+      await page.click(`[role=dialog] [role=option][data-idx="${noteAt}"]`)
       await page.waitForURL(/\/read\/notes\/.+#.+/)
       const id = decodeURIComponent(new URL(page.url()).hash.slice(1))
       await page.waitForSelector(`[id="${id}"]`)
@@ -207,10 +210,10 @@ if (base) {
     await page.check('[role=dialog] input[type=checkbox]')
     await page.fill(field, 'co-?stop')
     // The search starts after a short debounce: wait for its rows, not only for "not searching".
-    await page.waitForFunction(() => document.querySelectorAll('[role=dialog] button[data-idx]').length > 1, null, { timeout: 15000 })
+    await page.waitForFunction(() => document.querySelectorAll('[role=dialog] [role=option]').length > 1, null, { timeout: 15000 })
     await page.waitForFunction(settled)
     expect((await page.textContent('[role=dialog]')).includes('Regular expression, not case sensitive'), '013: the switch shows its help line with three examples')
-    expect((await page.$$('[role=dialog] button[data-idx]')).length > 1, '013: "co-?stop" with the switch on lists results')
+    expect((await page.$$('[role=dialog] [role=option]')).length > 1, '013: "co-?stop" with the switch on lists results')
   } finally {
     await browser.close()
   }

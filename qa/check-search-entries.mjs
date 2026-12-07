@@ -9,8 +9,15 @@ const root = process.cwd()
 const built = path.join(root, '.next/server/app')
 const html = (rel) => (fs.existsSync(path.join(built, rel)) ? fs.readFileSync(path.join(built, rel), 'utf8') : null)
 
-function problemsOf(entries) {
+const NAMED = 'VCF vCommunity Adapter'
+
+function problemsOf(entries, registry) {
   const problems = []
+  // The built /applications page lists two applications, so the entry that it does not list is guarded here: the registry must hold it and its page must exist.
+  const named = registry.find((a) => a.name === NAMED)
+  if (!named) problems.push(`the registry of applications has no entry named ${NAMED}`)
+  else if (!entries.some((e) => e.kind === 'app' && e.title === NAMED)) problems.push(`${NAMED} has no search entry`)
+  for (const a of registry) for (const f of a.sources ?? []) if (!fs.existsSync(path.join(root, f))) problems.push(`the source ${f} of ${a.name} is not a file`)
   const has = (kind, href) => entries.some((e) => e.kind === kind && e.href === href)
   const tools = html('tools.html')
   if (!tools) problems.push('the built page /tools is not in .next/server/app')
@@ -41,10 +48,15 @@ function problemsOf(entries) {
 }
 
 const entries = loadCorpus('.').entries
-const real = problemsOf(entries)
-const planted = problemsOf(entries.filter((e) => e.href !== '/tools/capacity-planner'))
+const registry = JSON.parse(fs.readFileSync(path.join(root, 'site-logic/common/applications.json'), 'utf8'))
+const real = problemsOf(entries, registry)
+const planted = problemsOf(entries.filter((e) => e.href !== '/tools/capacity-planner'), registry)
 const failures = []
 if (real.length) failures.push(...real)
 if (!planted.some((p) => p.includes('capacity-planner'))) failures.push('the check does not fail when a tool has no entry')
+const dropped = problemsOf(entries.filter((e) => e.title !== NAMED), registry.filter((a) => a.name !== NAMED))
+if (!dropped.some((p) => p.includes(NAMED))) failures.push(`the check does not fail when ${NAMED} is dropped from the registry`)
+const lost = problemsOf(entries, registry.map((a) => (a.name === NAMED ? { ...a, sources: ['app/(about)/manual/gone.tsx'] } : a)))
+if (!lost.some((p) => p.includes('gone.tsx'))) failures.push('the check does not fail when the source file of an application is missing')
 if (failures.length) { console.error(failures.map((p) => `FAIL ${p}`).join('\n')); process.exit(1) }
-console.log(`check:search-entries: ${entries.filter((e) => e.kind === 'tool').length} tools, ${entries.filter((e) => e.kind === 'app').length} applications and ${entries.filter((e) => e.kind === 'tutorial').length} tutorial headings all have a search entry; a planted missing entry fails`)
+console.log(`check:search-entries: ${entries.filter((e) => e.kind === 'tool').length} tools, ${entries.filter((e) => e.kind === 'app').length} applications and ${entries.filter((e) => e.kind === 'tutorial').length} tutorial headings all have a search entry; a planted missing entry, a dropped ${NAMED} and a missing source file fail`)
