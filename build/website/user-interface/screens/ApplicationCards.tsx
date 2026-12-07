@@ -21,9 +21,9 @@ export function ApplicationCards({ pcmDemo, vcenter }: CardsProps) {
   const pcmBody = (
     <>
       <Shot src="/home/pcm.webp" alt={wording('home', 'app-pcm-alt')} />
-      <h3 style={title}>Private Cloud Manager</h3>
-      <p style={text}>A rebuilt VCF Operations screen for performance and capacity, with Agent E2 explaining each score.</p>
-      {!pcmDemo && <p data-pcm-closed style={{ ...text, marginTop: '12px' }}>The hosted copy is not open yet.</p>}
+      <h3 style={title}>{wording('home', 'app-pcm-name')}</h3>
+      <p style={text}>{wording('home', 'app-pcm-text')}</p>
+      {!pcmDemo && <p data-pcm-closed style={{ ...text, marginTop: '12px' }}>{wording('home', 'app-pcm-closed')}</p>}
     </>
   );
   return (
@@ -34,8 +34,8 @@ export function ApplicationCards({ pcmDemo, vcenter }: CardsProps) {
       {vcenter && (
         <a href={vcenter.hosted} target="_blank" rel="noopener" data-app="your-own-vcenter" className="home-card" style={card}>
           <Shot src="/home/vcenter.webp" alt={wording('home', 'app-vcenter-alt')} />
-          <h3 style={title}>Your own vCenter</h3>
-          <p style={text}>A rebuilt vCenter screen with an overview of all your vCenters above it, which you fork and change with an AI assistant.</p>
+          <h3 style={title}>{wording('home', 'app-vcenter-name')}</h3>
+          <p style={text}>{wording('home', 'app-vcenter-text')}</p>
         </a>
       )}
     </div>
