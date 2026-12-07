@@ -96,7 +96,7 @@ The Book
 
 ## book-text
 <!-- Shown: the text of the Book box -->
-The Executive Summary and four Parts. Read them in order, or start from the object, the technology or the operation you work on.
+The Executive Summary and four Parts, built on the SP5 Framework, the IT business strategy supported by five components: Policy, Pillars, Process, People, Platform. Read them in order, or start from the object, the technology or the operation you work on.
 
 ## book-in-order
 <!-- Shown: the grey label above the list of Parts, in the narrow column of the Book box -->
