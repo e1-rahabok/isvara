@@ -100,7 +100,7 @@ Source: SCOPE-9 (the trail and the neighbours of the plan); the author, 2026-11-
 - And when the reader came from a course, the page shows that course's lesson and "Next lesson"
 
 Test scenarios:
-- T-CONTENT-006a (anywhere, page test, `BASE_URL=... npm run test:page-frame`): `/read/part-3/cpu` marks 2 · CPU in the left list of Part 3, shows previous The World of Metrics and next Memory, and holds no trail, no `data-courses`, `data-diagrams`, `data-report-mistake` or `data-changed` element; opened from the CPU course's lesson 1, it shows "Next lesson".
+- T-CONTENT-006a (anywhere, page test, `BASE_URL=... npm run test:page-frame`): `/read/part-3/cpu` marks 2 · CPU in the left list of Part 3, shows previous 1.3 Modeling and next 2.1 Architecture, and holds no trail, no `data-courses`, `data-diagrams`, `data-report-mistake` or `data-changed` element; opened from the CPU course's lesson 1, it shows "Next lesson".
 - T-CONTENT-006c (anywhere, page test, `npm run test:page-frame`): on `/read/part-1/performance-management` at 1440, 1024, 768 and 375 px, light and dark: the page does not scroll sideways; the title is 1.2 to 1.8 times the first heading under it (1.5 on this page: 33 px over 22 px); Over every title that `/learn` lists, and every technical note of the list, at 1024 and 1440 px: none wraps to a second line in the left list. On every `/read/` address of the sitemap, the title is 1.2 to 1.8 times the first heading under it.
 - T-CONTENT-006b (anywhere, automated by a unit test of the linker, `npm run test:page-frame`): a fixture sentence naming "Capacity Management" links to that chapter; a word that is not a title stays plain.
 

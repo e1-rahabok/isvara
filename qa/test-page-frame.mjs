@@ -74,7 +74,7 @@ if (base) {
     expect(!/The Book\s*\/\s*Part 3/.test((await page.textContent('article')) ?? ''), '006a: the page shows no trail')
     expect((await page.$$eval('nav.sig-reader-nav a[aria-current="page"]', (e) => e.map((x) => x.textContent ?? ''))).some((t) => /CPU/.test(t)), '006a: the left list marks the chapter in view')
     const adj = (await page.textContent('article')) ?? ''
-    expect(/← Previous\s*1 · The World of Metrics/.test(adj) && /Next →\s*3 · Memory/.test(adj), '006a: the previous page is 1 The World of Metrics and the next is 3 Memory')
+    expect(/← Previous\s*1\.3 · Modeling/.test(adj) && /Next →\s*2\.1 · Architecture/.test(adj), '006a: the chapter page walks on section by section: the previous page is 1.3 Modeling and the next is 2.1 Architecture (R-CONTENT-031)')
     expect(await page.$('[data-course-trail]') === null, '006a: opened directly, the page shows no lesson')
     await page.goto(`${base}/learn/cpu`)
     await page.locator('#lesson-1 a[href="/read/part-3/cpu/architecture"]').first().click()
@@ -93,7 +93,7 @@ if (base) {
       for (const width of [1440, 1024, 768, 375]) {
         const ctx = await browser.newContext({ viewport: { width, height: 900 }, colorScheme: scheme })
         const p = await ctx.newPage()
-        await p.goto(`${base}/read/part-1/performance-management`, { waitUntil: 'networkidle' })
+        await p.goto(`${base}/read/part-1/performance-management/baseline-profiling`, { waitUntil: 'networkidle' })
         const m = await p.evaluate(() => {
           const aside = document.querySelector('aside.sig-reader-rail')
           const main = document.querySelector('main')
@@ -116,7 +116,7 @@ if (base) {
       for (const width of [1024, 1440]) {
         const ctx = await browser.newContext({ viewport: { width, height: 900 } })
         const p = await ctx.newPage()
-        await p.goto(`${base}/read/part-1/performance-management`, { waitUntil: 'networkidle' })
+        await p.goto(`${base}/read/part-1/performance-management/baseline-profiling`, { waitUntil: 'networkidle' })
         const bad = await p.evaluate((all) => {
           const nav = document.querySelector('nav.sig-reader-nav')
           const rows = [...nav.querySelectorAll('a')]

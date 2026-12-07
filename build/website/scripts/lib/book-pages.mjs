@@ -19,6 +19,8 @@ export function headingText(raw) {
     .replace(/\s+/g, ' ')
     .trim();
 }
+/** The slug of a title, as a page address takes it. */
+export const slugOf = (title) => new GithubSlugger().slug(title);
 const words = (s) => (s.match(/\S+/g) || []).length;
 
 /** The headings of a book's lines (fence-aware), with their line index. */
@@ -155,10 +157,13 @@ export function buildBook(b, text, { threshold = THRESHOLD, exclude, firstChapte
   // A section's address sits under its chapter's: /read/<book>/<chapter>/<section> (R-CONTENT-031), so the same section title under two
   // chapters gives two addresses and no slug takes a counter. A page cut deeper (a section too long for one page) sits under its section.
   const pageSlugger = new GithubSlugger();
-  const childSluggers = new Map(); // parent slug -> slugger of the pages under it
+  const childSeen = new Map(); // parent slug -> { slug: count } of the pages under it
   const childSlug = (parent, title) => {
-    if (!childSluggers.has(parent)) childSluggers.set(parent, new GithubSlugger());
-    return `${parent}/${childSluggers.get(parent).slug(title)}`;
+    const base = slugOf(title);
+    const seen = childSeen.get(parent) ?? childSeen.set(parent, new Map()).get(parent);
+    const n = (seen.get(base) ?? 0) + 1;
+    seen.set(base, n);
+    return `${parent}/${n === 1 ? base : `${base}-${n}`}`; // the second page of a title in one chapter takes -2 (R-CONTENT-031)
   };
   let lastNum = '';
   let chapterSlug = '';
