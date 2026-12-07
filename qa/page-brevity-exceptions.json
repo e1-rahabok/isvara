@@ -1,0 +1,900 @@
+{
+  "/": {
+    "long": 1
+  },
+  "/applications/your-own-vcenter": {
+    "long": 1
+  },
+  "/concept": {
+    "long": 1,
+    "repeat": 1
+  },
+  "/health-check": {
+    "long": 1
+  },
+  "/how-its-built": {
+    "long": 11,
+    "layout": 2
+  },
+  "/how-its-built/01-why-small-chats-fail": {
+    "repeat": 1
+  },
+  "/how-its-built/02-the-method": {
+    "long": 4,
+    "repeat": 1
+  },
+  "/how-its-built/03-map": {
+    "long": 1,
+    "repeat": 1
+  },
+  "/how-its-built/04-goals-and-scope": {
+    "long": 5
+  },
+  "/how-its-built/05-the-interview": {
+    "long": 5,
+    "repeat": 1
+  },
+  "/how-its-built/06-constraints-assumptions-risks-dependencies": {
+    "long": 3,
+    "repeat": 1
+  },
+  "/how-its-built/07-requirements-and-acceptance": {
+    "long": 2,
+    "repeat": 1
+  },
+  "/how-its-built/08-design": {
+    "long": 2
+  },
+  "/how-its-built/09-seams-and-owners": {
+    "long": 4,
+    "repeat": 1
+  },
+  "/how-its-built/10-test-plan-and-traceability": {
+    "long": 8,
+    "repeat": 1
+  },
+  "/how-its-built/11-checks": {
+    "long": 3,
+    "repeat": 1
+  },
+  "/how-its-built/12-slices-and-sessions": {
+    "long": 13,
+    "repeat": 1
+  },
+  "/how-its-built/13-working-with-the-agent": {
+    "long": 28,
+    "repeat": 1
+  },
+  "/how-its-built/14-names-and-vocabulary": {
+    "long": 3
+  },
+  "/how-its-built/15-trust-in-ai-written-content": {
+    "long": 1,
+    "repeat": 1
+  },
+  "/how-its-built/16-case-study": {
+    "long": 12
+  },
+  "/how-its-built/17-your-first-project": {
+    "long": 12,
+    "repeat": 1
+  },
+  "/how-its-built/19-from-two-agents-to-many": {
+    "long": 3,
+    "repeat": 1
+  },
+  "/how-its-built/20-making-it-public": {
+    "long": 5,
+    "repeat": 1
+  },
+  "/how-its-built/start-here": {
+    "layout": 2,
+    "long": 2,
+    "repeat": 1
+  },
+  "/how-its-built/teaching-guide": {
+    "long": 2
+  },
+  "/how-its-built/templates": {
+    "long": 3,
+    "layout": 1
+  },
+  "/infographics/io-path": {
+    "long": 1,
+    "layout": 1
+  },
+  "/learn/availability": {
+    "title": 2,
+    "repeat": 2
+  },
+  "/learn/availability/cluster": {
+    "kind": 1,
+    "layout": 1,
+    "repeat": 1
+  },
+  "/learn/availability/esxi": {
+    "kind": 1,
+    "layout": 1,
+    "repeat": 1
+  },
+  "/learn/availability/lessons/3": {
+    "repeat": 1
+  },
+  "/learn/availability/lessons/4": {
+    "repeat": 1
+  },
+  "/learn/availability/vm": {
+    "kind": 1,
+    "layout": 1,
+    "repeat": 1
+  },
+  "/learn/capacity": {
+    "title": 2,
+    "repeat": 3
+  },
+  "/learn/capacity/cluster": {
+    "kind": 1,
+    "layout": 1,
+    "repeat": 1
+  },
+  "/learn/capacity/cluster/cpu": {
+    "kind": 1,
+    "layout": 1,
+    "repeat": 1
+  },
+  "/learn/capacity/cluster/memory": {
+    "kind": 1,
+    "layout": 1,
+    "repeat": 1
+  },
+  "/learn/capacity/cluster/storage": {
+    "kind": 1,
+    "layout": 1,
+    "repeat": 1
+  },
+  "/learn/capacity/datastore": {
+    "kind": 1,
+    "layout": 1,
+    "repeat": 1
+  },
+  "/learn/capacity/esxi": {
+    "kind": 1,
+    "layout": 1,
+    "repeat": 1
+  },
+  "/learn/capacity/guest-os": {
+    "kind": 1,
+    "layout": 1,
+    "repeat": 1
+  },
+  "/learn/capacity/guest-os/cpu": {
+    "kind": 1,
+    "layout": 1,
+    "repeat": 1
+  },
+  "/learn/capacity/guest-os/memory": {
+    "kind": 1,
+    "layout": 1,
+    "repeat": 1
+  },
+  "/learn/capacity/lessons/3": {
+    "repeat": 1
+  },
+  "/learn/capacity/lessons/4": {
+    "repeat": 1
+  },
+  "/learn/capacity/lessons/5": {
+    "repeat": 1
+  },
+  "/learn/capacity/vm": {
+    "kind": 1,
+    "layout": 1,
+    "repeat": 1
+  },
+  "/learn/capacity/vm/cpu": {
+    "kind": 1,
+    "layout": 1,
+    "repeat": 1
+  },
+  "/learn/capacity/vm/memory": {
+    "kind": 1,
+    "layout": 1,
+    "repeat": 1
+  },
+  "/learn/cluster": {
+    "title": 2,
+    "repeat": 4
+  },
+  "/learn/cluster/availability": {
+    "kind": 1,
+    "layout": 1,
+    "repeat": 1
+  },
+  "/learn/cluster/capacity": {
+    "kind": 1,
+    "layout": 1,
+    "repeat": 1
+  },
+  "/learn/cluster/capacity/cpu": {
+    "kind": 1,
+    "layout": 1,
+    "repeat": 1
+  },
+  "/learn/cluster/capacity/memory": {
+    "kind": 1,
+    "layout": 1,
+    "repeat": 1
+  },
+  "/learn/cluster/capacity/storage": {
+    "kind": 1,
+    "layout": 1,
+    "repeat": 1
+  },
+  "/learn/cluster/configuration": {
+    "kind": 1,
+    "layout": 1,
+    "repeat": 1
+  },
+  "/learn/cluster/cpu/capacity": {
+    "kind": 1,
+    "layout": 1,
+    "repeat": 1
+  },
+  "/learn/cluster/lessons/1": {
+    "repeat": 1
+  },
+  "/learn/cluster/lessons/2": {
+    "repeat": 1
+  },
+  "/learn/cluster/lessons/3": {
+    "repeat": 1
+  },
+  "/learn/cluster/lessons/4": {
+    "repeat": 1
+  },
+  "/learn/cluster/lessons/5": {
+    "repeat": 1
+  },
+  "/learn/cluster/lessons/6": {
+    "repeat": 2
+  },
+  "/learn/cluster/lessons/7": {
+    "repeat": 3
+  },
+  "/learn/cluster/memory/performance": {
+    "kind": 1,
+    "layout": 1,
+    "repeat": 1
+  },
+  "/learn/cluster/performance": {
+    "kind": 1,
+    "layout": 1,
+    "repeat": 1
+  },
+  "/learn/cluster/performance/memory": {
+    "kind": 1,
+    "layout": 1,
+    "repeat": 1
+  },
+  "/learn/configuration": {
+    "title": 2,
+    "repeat": 2
+  },
+  "/learn/configuration/cluster": {
+    "kind": 1,
+    "layout": 1,
+    "repeat": 1
+  },
+  "/learn/configuration/datastore": {
+    "kind": 1,
+    "layout": 1,
+    "repeat": 1
+  },
+  "/learn/configuration/esxi": {
+    "kind": 1,
+    "layout": 1,
+    "repeat": 1
+  },
+  "/learn/configuration/guest-os": {
+    "kind": 1,
+    "layout": 1,
+    "repeat": 1
+  },
+  "/learn/configuration/lessons/4": {
+    "repeat": 1
+  },
+  "/learn/configuration/lessons/5": {
+    "repeat": 1
+  },
+  "/learn/configuration/network": {
+    "kind": 1,
+    "layout": 1,
+    "repeat": 1
+  },
+  "/learn/configuration/vm": {
+    "kind": 1,
+    "layout": 1,
+    "repeat": 1
+  },
+  "/learn/cpu": {
+    "title": 2,
+    "long": 2
+  },
+  "/learn/cpu/esxi": {
+    "kind": 1,
+    "layout": 1,
+    "repeat": 1
+  },
+  "/learn/cpu/guest-os": {
+    "kind": 1,
+    "layout": 1,
+    "repeat": 1
+  },
+  "/learn/cpu/guest-os/capacity": {
+    "kind": 1,
+    "layout": 1,
+    "repeat": 1
+  },
+  "/learn/cpu/lessons/1": {
+    "long": 1
+  },
+  "/learn/cpu/lessons/2": {
+    "long": 1
+  },
+  "/learn/cpu/performance": {
+    "kind": 1,
+    "layout": 1,
+    "repeat": 1
+  },
+  "/learn/cpu/performance/vm": {
+    "kind": 1,
+    "layout": 1,
+    "repeat": 1
+  },
+  "/learn/cpu/vm": {
+    "kind": 1,
+    "layout": 1,
+    "repeat": 1
+  },
+  "/learn/cpu/vm/capacity": {
+    "kind": 1,
+    "layout": 1,
+    "repeat": 1
+  },
+  "/learn/cpu/vm/performance": {
+    "kind": 1,
+    "layout": 1,
+    "repeat": 1
+  },
+  "/learn/datastore": {
+    "title": 2,
+    "repeat": 4
+  },
+  "/learn/datastore/capacity": {
+    "kind": 1,
+    "layout": 1,
+    "repeat": 1
+  },
+  "/learn/datastore/configuration": {
+    "kind": 1,
+    "layout": 1,
+    "repeat": 1
+  },
+  "/learn/datastore/lessons/1": {
+    "repeat": 1
+  },
+  "/learn/datastore/lessons/2": {
+    "repeat": 1
+  },
+  "/learn/datastore/lessons/3": {
+    "repeat": 1
+  },
+  "/learn/datastore/lessons/4": {
+    "repeat": 1
+  },
+  "/learn/datastore/lessons/5": {
+    "repeat": 1
+  },
+  "/learn/datastore/lessons/6": {
+    "repeat": 2
+  },
+  "/learn/datastore/lessons/7": {
+    "repeat": 3
+  },
+  "/learn/datastore/performance": {
+    "kind": 1,
+    "layout": 1,
+    "repeat": 1
+  },
+  "/learn/datastore/storage": {
+    "kind": 1,
+    "layout": 1,
+    "repeat": 1
+  },
+  "/learn/esxi": {
+    "title": 2,
+    "repeat": 4
+  },
+  "/learn/esxi/availability": {
+    "kind": 1,
+    "layout": 1,
+    "repeat": 1
+  },
+  "/learn/esxi/capacity": {
+    "kind": 1,
+    "layout": 1,
+    "repeat": 1
+  },
+  "/learn/esxi/configuration": {
+    "kind": 1,
+    "layout": 1,
+    "repeat": 1
+  },
+  "/learn/esxi/cpu": {
+    "kind": 1,
+    "layout": 1,
+    "repeat": 1
+  },
+  "/learn/esxi/lessons/1": {
+    "repeat": 1
+  },
+  "/learn/esxi/lessons/2": {
+    "repeat": 1
+  },
+  "/learn/esxi/lessons/3": {
+    "repeat": 1
+  },
+  "/learn/esxi/lessons/4": {
+    "repeat": 1
+  },
+  "/learn/esxi/lessons/5": {
+    "repeat": 1
+  },
+  "/learn/esxi/lessons/6": {
+    "repeat": 2
+  },
+  "/learn/esxi/lessons/7": {
+    "repeat": 3
+  },
+  "/learn/esxi/memory": {
+    "kind": 1,
+    "layout": 1,
+    "repeat": 1
+  },
+  "/learn/esxi/network": {
+    "kind": 1,
+    "layout": 1,
+    "repeat": 1
+  },
+  "/learn/esxi/performance": {
+    "kind": 1,
+    "layout": 1,
+    "repeat": 1
+  },
+  "/learn/esxi/storage": {
+    "kind": 1,
+    "layout": 1,
+    "repeat": 1
+  },
+  "/learn/guest-os": {
+    "title": 2,
+    "repeat": 4
+  },
+  "/learn/guest-os/capacity": {
+    "kind": 1,
+    "layout": 1,
+    "repeat": 1
+  },
+  "/learn/guest-os/capacity/cpu": {
+    "kind": 1,
+    "layout": 1,
+    "repeat": 1
+  },
+  "/learn/guest-os/capacity/memory": {
+    "kind": 1,
+    "layout": 1,
+    "repeat": 1
+  },
+  "/learn/guest-os/configuration": {
+    "kind": 1,
+    "layout": 1,
+    "repeat": 1
+  },
+  "/learn/guest-os/cpu": {
+    "kind": 1,
+    "layout": 1,
+    "repeat": 1
+  },
+  "/learn/guest-os/cpu/capacity": {
+    "kind": 1,
+    "layout": 1,
+    "repeat": 1
+  },
+  "/learn/guest-os/lessons/1": {
+    "repeat": 1
+  },
+  "/learn/guest-os/lessons/2": {
+    "repeat": 1
+  },
+  "/learn/guest-os/lessons/3": {
+    "repeat": 1
+  },
+  "/learn/guest-os/lessons/4": {
+    "repeat": 1
+  },
+  "/learn/guest-os/lessons/5": {
+    "repeat": 1
+  },
+  "/learn/guest-os/lessons/6": {
+    "repeat": 2
+  },
+  "/learn/guest-os/lessons/7": {
+    "repeat": 3
+  },
+  "/learn/guest-os/memory": {
+    "kind": 1,
+    "layout": 1,
+    "repeat": 1
+  },
+  "/learn/guest-os/memory/capacity": {
+    "kind": 1,
+    "layout": 1,
+    "repeat": 1
+  },
+  "/learn/guest-os/performance": {
+    "kind": 1,
+    "layout": 1,
+    "repeat": 1
+  },
+  "/learn/guest-os/storage": {
+    "kind": 1,
+    "layout": 1,
+    "repeat": 1
+  },
+  "/learn/memory": {
+    "title": 2,
+    "repeat": 1
+  },
+  "/learn/memory/esxi": {
+    "kind": 1,
+    "layout": 1,
+    "repeat": 1
+  },
+  "/learn/memory/guest-os": {
+    "kind": 1,
+    "layout": 1,
+    "repeat": 1
+  },
+  "/learn/memory/guest-os/capacity": {
+    "kind": 1,
+    "layout": 1,
+    "repeat": 1
+  },
+  "/learn/memory/lessons/5": {
+    "repeat": 1
+  },
+  "/learn/memory/performance": {
+    "kind": 1,
+    "layout": 1,
+    "repeat": 1
+  },
+  "/learn/memory/performance/cluster": {
+    "kind": 1,
+    "layout": 1,
+    "repeat": 1
+  },
+  "/learn/memory/performance/vm": {
+    "kind": 1,
+    "layout": 1,
+    "repeat": 1
+  },
+  "/learn/memory/vm": {
+    "kind": 1,
+    "layout": 1,
+    "repeat": 1
+  },
+  "/learn/memory/vm/capacity": {
+    "kind": 1,
+    "layout": 1,
+    "repeat": 1
+  },
+  "/learn/memory/vm/performance": {
+    "kind": 1,
+    "layout": 1,
+    "repeat": 1
+  },
+  "/learn/network": {
+    "title": 2,
+    "repeat": 2
+  },
+  "/learn/network/configuration": {
+    "kind": 1,
+    "layout": 1,
+    "repeat": 1
+  },
+  "/learn/network/esxi": {
+    "kind": 1,
+    "layout": 1,
+    "repeat": 1
+  },
+  "/learn/network/lessons/4": {
+    "repeat": 1
+  },
+  "/learn/network/lessons/5": {
+    "repeat": 1
+  },
+  "/learn/network/performance": {
+    "kind": 1,
+    "layout": 1,
+    "repeat": 1
+  },
+  "/learn/network/vm": {
+    "kind": 1,
+    "layout": 1,
+    "repeat": 1
+  },
+  "/learn/performance": {
+    "title": 2,
+    "repeat": 2
+  },
+  "/learn/performance/cluster": {
+    "kind": 1,
+    "layout": 1,
+    "repeat": 1
+  },
+  "/learn/performance/cluster/memory": {
+    "kind": 1,
+    "layout": 1,
+    "repeat": 1
+  },
+  "/learn/performance/cpu": {
+    "kind": 1,
+    "layout": 1,
+    "repeat": 1
+  },
+  "/learn/performance/cpu/vm": {
+    "kind": 1,
+    "layout": 1,
+    "repeat": 1
+  },
+  "/learn/performance/datastore": {
+    "kind": 1,
+    "layout": 1,
+    "repeat": 1
+  },
+  "/learn/performance/esxi": {
+    "kind": 1,
+    "layout": 1,
+    "repeat": 1
+  },
+  "/learn/performance/guest-os": {
+    "kind": 1,
+    "layout": 1,
+    "repeat": 1
+  },
+  "/learn/performance/lessons/4": {
+    "repeat": 1
+  },
+  "/learn/performance/lessons/5": {
+    "repeat": 1
+  },
+  "/learn/performance/memory": {
+    "kind": 1,
+    "layout": 1,
+    "repeat": 1
+  },
+  "/learn/performance/memory/cluster": {
+    "kind": 1,
+    "layout": 1,
+    "repeat": 1
+  },
+  "/learn/performance/memory/vm": {
+    "kind": 1,
+    "layout": 1,
+    "repeat": 1
+  },
+  "/learn/performance/network": {
+    "kind": 1,
+    "layout": 1,
+    "repeat": 1
+  },
+  "/learn/performance/storage": {
+    "kind": 1,
+    "layout": 1,
+    "repeat": 1
+  },
+  "/learn/performance/vm": {
+    "kind": 1,
+    "layout": 1,
+    "repeat": 1
+  },
+  "/learn/performance/vm/cpu": {
+    "kind": 1,
+    "layout": 1,
+    "repeat": 1
+  },
+  "/learn/performance/vm/memory": {
+    "kind": 1,
+    "layout": 1,
+    "repeat": 1
+  },
+  "/learn/sp5-framework": {
+    "long": 1
+  },
+  "/learn/storage": {
+    "title": 2,
+    "repeat": 1
+  },
+  "/learn/storage/datastore": {
+    "kind": 1,
+    "layout": 1,
+    "repeat": 1
+  },
+  "/learn/storage/esxi": {
+    "kind": 1,
+    "layout": 1,
+    "repeat": 1
+  },
+  "/learn/storage/guest-os": {
+    "kind": 1,
+    "layout": 1,
+    "repeat": 1
+  },
+  "/learn/storage/lessons/5": {
+    "repeat": 1
+  },
+  "/learn/storage/performance": {
+    "kind": 1,
+    "layout": 1,
+    "repeat": 1
+  },
+  "/learn/storage/vm": {
+    "kind": 1,
+    "layout": 1,
+    "repeat": 1
+  },
+  "/learn/vm": {
+    "title": 2,
+    "repeat": 2
+  },
+  "/learn/vm/availability": {
+    "kind": 1,
+    "layout": 1,
+    "repeat": 1
+  },
+  "/learn/vm/capacity": {
+    "kind": 1,
+    "layout": 1,
+    "repeat": 1
+  },
+  "/learn/vm/capacity/cpu": {
+    "kind": 1,
+    "layout": 1,
+    "repeat": 1
+  },
+  "/learn/vm/capacity/memory": {
+    "kind": 1,
+    "layout": 1,
+    "repeat": 1
+  },
+  "/learn/vm/configuration": {
+    "kind": 1,
+    "layout": 1,
+    "repeat": 1
+  },
+  "/learn/vm/cpu": {
+    "kind": 1,
+    "layout": 1,
+    "repeat": 1
+  },
+  "/learn/vm/cpu/capacity": {
+    "kind": 1,
+    "layout": 1,
+    "repeat": 1
+  },
+  "/learn/vm/cpu/performance": {
+    "kind": 1,
+    "layout": 1,
+    "repeat": 1
+  },
+  "/learn/vm/lessons/1": {
+    "repeat": 1
+  },
+  "/learn/vm/lessons/2": {
+    "repeat": 1
+  },
+  "/learn/vm/lessons/3": {
+    "repeat": 1
+  },
+  "/learn/vm/lessons/4": {
+    "repeat": 1
+  },
+  "/learn/vm/lessons/5": {
+    "repeat": 1
+  },
+  "/learn/vm/lessons/6": {
+    "repeat": 2
+  },
+  "/learn/vm/lessons/7": {
+    "repeat": 1
+  },
+  "/learn/vm/memory": {
+    "kind": 1,
+    "layout": 1,
+    "repeat": 1
+  },
+  "/learn/vm/memory/capacity": {
+    "kind": 1,
+    "layout": 1,
+    "repeat": 1
+  },
+  "/learn/vm/memory/performance": {
+    "kind": 1,
+    "layout": 1,
+    "repeat": 1
+  },
+  "/learn/vm/network": {
+    "kind": 1,
+    "layout": 1,
+    "repeat": 1
+  },
+  "/learn/vm/performance": {
+    "kind": 1,
+    "layout": 1,
+    "repeat": 1
+  },
+  "/learn/vm/performance/cpu": {
+    "kind": 1,
+    "layout": 1,
+    "repeat": 1
+  },
+  "/learn/vm/performance/memory": {
+    "kind": 1,
+    "layout": 1,
+    "repeat": 1
+  },
+  "/learn/vm/storage": {
+    "kind": 1,
+    "layout": 1,
+    "repeat": 1
+  },
+  "/manual": {
+    "long": 5,
+    "layout": 1
+  },
+  "/mcp": {
+    "long": 2
+  },
+  "/practice/mastery": {
+    "long": 1
+  },
+  "/team": {
+    "long": 2
+  },
+  "/tools": {
+    "long": 2,
+    "kind": 1
+  },
+  "/tools/advanced-troubleshooting": {
+    "long": 1
+  },
+  "/tools/capacity-planner": {
+    "layout": 1,
+    "long": 1
+  },
+  "/tools/super-metric": {
+    "long": 2
+  },
+  "/tools/tco-calculator": {
+    "long": 17
+  },
+  "/week/2026-w50": {
+    "long": 1
+  },
+  "/whats-new": {
+    "long": 2
+  },
+  "/whats-new/2026-w49": {
+    "long": 2
+  }
+}
