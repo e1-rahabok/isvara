@@ -7,7 +7,7 @@ import { QUOTES } from '@/site-logic/practice/quotes';
 import { OG_IMAGE } from '@/site-logic/common/seo';
 
 const TITLE = 'Quiz of the week: five questions';
-const DESC = 'Five multiple-choice questions on running a private cloud, the same for every visitor each week, with a score to share.';
+const DESC = 'Five multiple-choice questions on running a private cloud, the same for every visitor each week.';
 
 export const metadata: Metadata = {
   title: TITLE,

@@ -27,7 +27,6 @@ const tiles = (): { href: string; name: string; text: string; action: string }[]
 export default function Page() {
   return (
     <main style={{ maxWidth: '1360px', margin: '0 auto', padding: 'clamp(40px,6vw,88px) clamp(18px,4vw,56px) clamp(64px,8vw,104px)' }}>
-      <div style={{ fontFamily: MONO, fontSize: '12px', letterSpacing: '.08em', textTransform: 'uppercase', color: 'var(--accent)' }}>{wording('practice', 'eyebrow')}</div>
       <h1 style={{ margin: '16px 0 0', fontSize: 'clamp(40px,6vw,80px)', fontWeight: 500, letterSpacing: '-.05em', lineHeight: 0.98 }}>{wording('practice', 'title')}</h1>
       <p style={{ maxWidth: '62ch', marginTop: '18px', fontSize: '17px', lineHeight: 1.6, color: 'var(--mute)' }}>
         {wording('practice', 'intro')}

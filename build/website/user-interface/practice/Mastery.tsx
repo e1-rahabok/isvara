@@ -28,7 +28,7 @@ export function Mastery({ pool }: { pool: { id: string; topic: string; lens: str
     <main style={{ maxWidth: '960px', margin: '0 auto', padding: 'clamp(36px,5vw,64px) clamp(16px,4vw,40px) clamp(64px,8vw,104px)' }}>
       <h1 style={{ margin: 0, fontSize: 'clamp(30px,4.5vw,56px)', fontWeight: 500, letterSpacing: '-.03em' }}>Mastery map</h1>
       <p style={{ margin: '14px 0 0', maxWidth: '640px', fontSize: '17px', lineHeight: 1.6, color: 'var(--mute)' }}>
-        Each row is a topic and each column is a lens: how it works, how it is measured, how it fails and how it is managed. A cell fills in as you answer quiz questions on it. Open a cell to play a round on it.
+        Pick a cell to play a round on it.
       </p>
       <p data-testid="sentence" style={{ margin: '18px 0 0', fontSize: '18px', fontWeight: 500 }}>{sentence || 'Answer some quiz questions and this page will say where you are strong and where to study next.'}</p>
       <div style={{ display: 'grid', gap: '12px', marginTop: '22px' }} data-testid="grid">

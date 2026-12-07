@@ -8,19 +8,15 @@ Practice: quizzes and a game
 
 ## browser-description
 <!-- Shown: the short description that search results show under the title -->
-The mastery map with its quiz rounds, the quiz of the week and the 2am game, to test what you know about running a private cloud.
-
-## eyebrow
-<!-- Shown: the small line above the title -->
-Practice
+The mastery map, the quiz of the week and the 2am game.
 
 ## title
 <!-- Shown: the big title at the top of the page -->
-Quizzes and a game on private cloud operations
+Practice
 
 ## intro
 <!-- Shown: the sentence under the title -->
-Every question comes from Agent E2’s reviewed set. Your answers stay in this browser.
+Your answers stay in this browser.
 
 ## mastery-name
 <!-- Shown: the name on the first card -->
@@ -28,7 +24,7 @@ Mastery map
 
 ## mastery-text
 <!-- Shown: the sentence on the first card -->
-Topics against the four lenses, filled in as you answer. Pick a cell to play a round of up to 10 questions on it.
+Topics against four lenses. Pick a cell for a round of up to 10 questions.
 
 ## mastery-action
 <!-- Shown: the line at the foot of the first card; an arrow follows -->
@@ -40,7 +36,7 @@ Quiz of the week
 
 ## week-text
 <!-- Shown: the sentence on the second card -->
-Five questions on the quote of the week, the same for everyone, with a score to share.
+Five questions on the quote of the week.
 
 ## week-action
 <!-- Shown: the line at the foot of the second card; an arrow follows -->

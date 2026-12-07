@@ -20,7 +20,7 @@ const plexSerif = localFont({
 export const metadata: Metadata = {
   title: 'The 2am incident game',
   description:
-    'Three private-cloud incidents, a pager and a counter board: find each cause in as few reads as you can, then post your shift score to tonight’s board.',
+    'Three private-cloud incidents. Find each cause in as few reads as you can, then post your shift score to tonight’s board.',
   alternates: { canonical: '/2am' },
   openGraph: { type: 'website', title: 'The 2am incident game · Isvara', url: '/2am' },
 };
