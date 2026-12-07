@@ -300,18 +300,6 @@
         {
           "title": "How CPU works in a virtual world",
           "line": "tell the Guest OS’s CPU from the VM’s and from the ESXi host’s, and name the states a vCPU can be in.",
-          "readFirst": [
-            {
-              "book": "part-3",
-              "page": "the-world-of-metrics",
-              "heading": "Metrics Nuances"
-            },
-            {
-              "book": "part-3",
-              "page": "the-world-of-metrics",
-              "heading": "Metric Mastery"
-            }
-          ],
           "sections": [
             {
               "book": "part-3",
@@ -545,18 +533,6 @@
         {
           "title": "How memory works in a virtual world",
           "line": "tell the Guest OS’s memory from the VM’s and from the ESXi host’s, and name the four layers a page passes through.",
-          "readFirst": [
-            {
-              "book": "part-3",
-              "page": "the-world-of-metrics",
-              "heading": "Metrics Nuances"
-            },
-            {
-              "book": "part-3",
-              "page": "the-world-of-metrics",
-              "heading": "Metric Mastery"
-            }
-          ],
           "sections": [
             {
               "book": "part-3",
@@ -780,18 +756,6 @@
         {
           "title": "How storage works in a virtual world",
           "line": "follow one request from the application to the disk, through the Guest OS, the VM, the ESXi host and the datastore.",
-          "readFirst": [
-            {
-              "book": "part-3",
-              "page": "the-world-of-metrics",
-              "heading": "Metrics Nuances"
-            },
-            {
-              "book": "part-3",
-              "page": "the-world-of-metrics",
-              "heading": "Metric Mastery"
-            }
-          ],
           "sections": [
             {
               "book": "part-3",
@@ -996,18 +960,6 @@
         {
           "title": "How network works in a virtual world",
           "line": "name what is unique about network counters, and how network is observed.",
-          "readFirst": [
-            {
-              "book": "part-3",
-              "page": "the-world-of-metrics",
-              "heading": "Metrics Nuances"
-            },
-            {
-              "book": "part-3",
-              "page": "the-world-of-metrics",
-              "heading": "Metric Mastery"
-            }
-          ],
           "sections": [
             {
               "book": "part-3",

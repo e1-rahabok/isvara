@@ -62,28 +62,21 @@ function Gap({ c, l }: { c: CourseModel; l: LessonView }) {
   );
 }
 
-/** The course page: the lessons in order, each with where it reads in the Book and a link to the lesson's own page. */
+/** The course page: the lessons in order, each with its sections of the Book and a link to the lesson's own page. */
 export function Course({ c, topic }: { c: CourseModel; topic: string }) {
   const taught = c.lessons.length;
   return (
     <Frame c={c} topic={topic} current={null}>
       <Trail items={c.trail} />
-      <div style={{ ...kicker, marginTop: '28px' }}>A course</div>
-      <h1 style={h1}>{c.name}: a course in {WORDS[taught] ?? taught} lessons</h1>
+      <h1 style={{ ...h1, marginTop: '28px' }}>{c.name}: a course in {WORDS[taught] ?? taught} lessons</h1>
       {c.draft && draftNote}
-      <p style={{ margin: '14px 0 0', maxWidth: '62ch', fontSize: '17px', lineHeight: '1.55', color: 'var(--ink3)' }}>
-        The Book’s own text, in a teaching order, one page for each lesson. To branch, pick a topic of another path at the left.
-      </p>
       <ol style={{ listStyle: 'none', margin: 'clamp(28px,4vw,44px) 0 0', padding: '0', borderTop: '1px solid rgba(var(--line-rgb),.14)' }}>
         {c.lessons.map((l, i) => {
           const next = c.lessons[i + 1];
           const listed = [...l.readFirst, ...l.sections];
           return (
             <li key={l.n} id={`lesson-${l.n}`} style={{ padding: 'clamp(24px,3vw,36px) 0', borderBottom: '1px solid rgba(var(--line-rgb),.14)', scrollMarginTop: '96px' }}>
-              <div style={{ display: 'flex', alignItems: 'baseline', gap: '14px' }}>
-                <span style={{ fontFamily: MONO, fontSize: '13px', color: 'var(--accent)' }}>{l.check ? '✓' : l.n}</span>
-                <h2 style={h2}>{l.title}</h2>
-              </div>
+              <h2 style={h2}>{l.title}</h2>
               {l.line && (
                 <p style={{ margin: '14px 0 0', fontSize: '16px', lineHeight: '1.55' }}>
                   <span style={label}>You will be able to </span>
@@ -92,7 +85,6 @@ export function Course({ c, topic }: { c: CourseModel; topic: string }) {
               )}
               {listed.length > 0 && (
                 <div style={{ marginTop: '20px' }}>
-                  <div style={{ ...label, marginBottom: '8px' }}>Reads in the Book</div>
                   <Sections sections={listed} />
                 </div>
               )}

@@ -27,7 +27,7 @@ export function Trail({ items }: { items: { name: string; href?: string }[] }) {
   );
 }
 
-/** Sections of the Book as links to their headings, each with where it sits and the headings inside it. */
+/** Sections of the Book as links to their headings, each with the headings inside it. */
 export function Sections({ sections }: { sections: SectionView[] }) {
   const groups: { name: string | null; items: SectionView[] }[] = [];
   for (const s of sections) {
@@ -44,7 +44,6 @@ export function Sections({ sections }: { sections: SectionView[] }) {
             {g.items.map((s) => (
               <li key={s.href}>
                 <Link href={s.href} className="h-text-accent" style={{ fontSize: '16px', fontWeight: '500', color: 'var(--ink)' }} data-source="book">{s.heading}</Link>
-                <div style={{ fontFamily: MONO, fontSize: '11.5px', color: 'var(--mute)', marginTop: '2px' }}><BookRef text={s.caption} /></div>
                 {s.inside.length > 0 && <div style={{ fontSize: '14px', lineHeight: '1.5', color: 'var(--ink3)', marginTop: '3px' }}>{s.inside.map((t, k) => <Fragment key={k}>{k > 0 && ' · '}<span data-source="book">{t}</span></Fragment>)}</div>}
               </li>
             ))}
