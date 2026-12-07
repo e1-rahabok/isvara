@@ -23,6 +23,7 @@ Move status: in progress
 | MCP server | `/mcp` | [mcp.md](mcp.md) |
 | The whole concept | `/concept` | [concept.md](concept.md) |
 | Ask | `/ask` | [ask.md](ask.md) |
+| The Team | `/team` | [team.md](team.md) |
 | Downloads | `/download` | [download.md](download.md) |
 | CIO brief | `/leaders` | [leaders.md](leaders.md) |
 | Quote of the week | `/week/{week}` | [week.md](week.md) |
@@ -54,7 +55,6 @@ The words of these pages are still in the site's code, except for a page that is
 - `practice-week`
 - `read-notes`
 - `read-page`
-- `team`
 - `tool-advanced-troubleshooting`
 - `tool-dashboard-blueprint`
 - `tool-failover-capacity`
@@ -104,6 +104,9 @@ Moved in the second Home pull request: the tab-title ending, the keywords, and t
   - The reasons a file is refused: `site-logic/answering/attachments.mjs`, lines 31 to 40 and line 49.
   - The provider sits outside the page's wording provider, and the same text is sent by the routes, so a move needs its own requirement.
   - Agent E2's own text, such as the answer and its notices, is data and never moves.
+- The words "or send a LinkedIn message" and "Send a LinkedIn message →".
+  - Typed in `user-interface/learn/WriteButtons.tsx`, shared by the team page's "Write to us" section and "Report a mistake" on a page of the Book.
+  - Read by visitors.
 - The names, notes and descriptions of the downloadable folders and files.
   - Typed in `site-logic/common/downloads.ts`, in a list that the archive build also reads.
   - Read by visitors.
