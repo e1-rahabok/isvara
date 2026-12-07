@@ -4,8 +4,8 @@ import { buildPool } from '@/site-logic/practice/quizPool.mjs';
 import { publishable } from '@/site-logic/practice/quizData.mjs';
 import { OG_IMAGE } from '@/site-logic/common/seo';
 
-const TITLE = 'Mastery map: which part to study next';
-const DESC = 'Your quiz answers by topic and by lens: how it works, how it is measured, how it fails and how it is managed. Kept only in this browser.';
+const TITLE = 'Mastery map';
+const DESC = 'Your quiz answers by topic and by lens. Kept only in this browser.';
 
 export const metadata: Metadata = {
   title: TITLE,

@@ -419,7 +419,7 @@ export class TwoAm extends React.Component<Record<string, never>, State> {
             </div>
             <h1 style={{ margin: '28px 0 0', fontSize: 'clamp(34px,4.4vw,58px)', fontWeight: 600, letterSpacing: '-.035em', lineHeight: 1.04 }}>Your phone is buzzing.</h1>
             <p style={{ margin: '16px 0 0', maxWidth: '520px', fontFamily: SERIF, fontSize: 'clamp(17px,1.5vw,19px)', lineHeight: 1.6, color: 'var(--mute)', textWrap: 'pretty' }}>
-              Three private-cloud incidents, a pager and a counter board. Find each cause in as few reads as you can, then post your shift score to tonight’s board.
+              Three private-cloud incidents. Find each cause in as few reads as you can, then post your shift score to tonight’s board.
             </p>
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px', marginTop: '32px', maxWidth: '520px' }}>
               <input value={S.nameInput} onChange={(e) => this.setState({ nameInput: e.target.value })} onKeyDown={(e) => { if (e.key === 'Enter') this.accept(); }} maxLength={24} placeholder="your handle" aria-label="Your handle" style={{ flex: '1 1 200px', minWidth: 0, padding: '15px 18px', border: '1px solid rgba(var(--line-rgb),.2)', borderRadius: '10px', background: 'var(--panel2)', outline: 0, fontFamily: MONO, fontSize: '15px' }} />
