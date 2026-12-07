@@ -32,9 +32,11 @@ Test scenarios:
 
 Why: the author edits the files in a browser, with no editor that checks syntax, and an edit must never stop the site. A file with braces, quotes or tags to keep, as the code files have, brings the same risk back.
 
-Source: the author, 2026-12-05 and 2026-12-06 (R-WORDING-001); DESIGN-4 (one place per fact).
+Source: the author, 2026-12-05 and 2026-12-06 (R-WORDING-001); DESIGN-4 (one place per fact). Long-prose entries are a design call, pending author confirmation: the author asked on 2026-12-07 for page words to live in editable wording files, and the Manual's about 45 paragraphs, lists, tables and 60 links cannot be edited in the plain-entry format. The implementer and the coordinator made this call; the author has given no ruling on long text or Markdown.
 
 Milestone: M4.
+
+Markdown is allowed only in entries marked as long prose, and raw HTML never. Every other entry stays plain text.
 
 Design: the format is the least that holds a page's words and tells the author where each one is shown.
 
@@ -54,10 +56,15 @@ Design: the format is the least that holds a page's words and tells the author w
 - When it is read
 - Then each second-level heading is the name of one entry, in lowercase letters, digits and hyphens, and the text under it, up to the next heading, is the entry's value
 - And a line that is an HTML comment is for the author only and is dropped, and every entry has a comment that starts with `Shown:` and says where the entry appears, in plain words, so the author finds the entry from the page
-- And the value is plain text: a blank line starts a new paragraph, there is no other markup, and quotes, apostrophes and accented characters are written as they are
+- And the value of an entry that is not long prose is plain text: a blank line starts a new paragraph, there is no other markup, and quotes, apostrophes and accented characters are written as they are
 - And a word in braces, such as `{count}`, is a placeholder that the code fills; a placeholder in a value is one that the code declares for that entry, and the check names a placeholder the code does not declare or a declared one the value lacks
 - And a sentence that changes with a count or a state is one entry for each form, such as `quiz-count-one` and `quiz-count-many`, and no rule for plurals sits in a file
-- And a link inside a sentence is built from entries around the link, never from markup inside a value: the words before the link, the link's own words, and the words after it are three entries
+- And a link inside a sentence is built from entries around the link, never from markup inside a value: the words before the link, the link's own words, and the words after it are three entries; a long-prose entry is the exception (below)
+- And a file may mark an entry as long prose, for text such as a manual page: its `Shown:` comment starts with `Long text.`, so the author sees it in the file
+- And a long-prose value may use Markdown: paragraphs, bold, italic, code marks, links, bulleted and numbered lists, tables and fenced code; it holds no raw HTML, and the site shows it with the Markdown reader it already uses
+- And a link inside long prose is written as a Markdown link, and this replaces the three-entry rule for long-prose entries only
+- And an angle bracket inside a code mark or a fenced block is allowed, so a command may hold `<version>`; outside code the tag rule stands, and a tag in a long-prose entry outside code fails
+- And the headings and anchor ids of a page stay in code; the words of a heading are an entry of their own
 - And the first line of the file, `# <Page name>`, and the line after it are for the author and are not shown
 
 Test scenarios:
@@ -65,6 +72,10 @@ Test scenarios:
   - Why: the parser is what keeps an edit from breaking the build.
 - T-WORDING-002b (anywhere, automated by `npm run check:wording`, to write): a value with a placeholder that the code does not declare fails, and an entry whose declared placeholder is missing from the value fails; both name the entry.
   - Why: a deleted `{count}` would show a sentence with no number.
+- T-WORDING-002c (anywhere, automated by `npm run check:wording -- --selftest`, to write): the parser accepts `<version>` in a code mark of a long-prose entry, refuses `<b>` outside a code mark, and refuses raw HTML in a long-prose entry; each failure names the file and the entry.
+  - Why: code needs angle brackets, and a stray tag must still fail.
+- T-WORDING-002d (anywhere, automated by `qa/text-before-after.mjs`, to write): for a page with a long-prose entry, the visible text of the built page is the same before and after the move, and every link of a long-prose entry keeps its target.
+  - Why: a move must change no word and break no link.
 
 ### R-WORDING-003 A check keeps the files and the code in step
 
