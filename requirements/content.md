@@ -253,6 +253,7 @@ Source: SCOPE-9 (one box over the pages, the glossary, misreadings and metric na
 - And a result from a note is marked "Technical note", and opens the note's page at that heading
 - And a word people use maps to the Book's and Agent E2's term through the export's `user-terms` rows
 - And plain words are searched by default; with the regular-expression switch on, the text is read as a regular expression, and a help line gives three examples (Q-WS-131)
+- And the query language (exclusion, phrases, OR, stars, filters, spelling help), the four result groups, highlighting, the keyboard, the empty state, recent searches and the offer of Ask are set in [search.md](search.md), R-SEARCH-001 to R-SEARCH-012; the author ruled all of them into release 1.0 on 2026-12-06
 
 Test scenarios:
 - T-CONTENT-013a (anywhere, automated by a unit test of the search index, `npm run test:search`): "ready" finds a section of `/read/part-3/cpu`; a word from a `user-terms` match finds its term; `co-?stop` with the switch on finds Co-stop.
