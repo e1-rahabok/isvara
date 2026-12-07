@@ -261,7 +261,7 @@ body:has(.sig){background:#0e1014}
 .sig .home-concept:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .sig .hg-12{grid-column:1 / -1}.sig .hg-fill{align-self:stretch}.sig .hg-fill>*{flex:1}.sig .hg-8{grid-column:span 8}.sig .hg-7{grid-column:span 7}.sig .hg-5{grid-column:span 5}.sig .hg-6{grid-column:span 6}.sig .hg-4{grid-column:span 4}
 /* The two columns of the home page's first row: the Book on the left (with "Continue reading" above it on a return), the answer, the quote and the quiz of the week on the right. */
-.sig .hg-stack{display:flex;flex-direction:column;gap:clamp(18px,2.4vw,36px);min-width:0}.sig .hg-stack>.hg-continue:empty{display:none}
+.sig .hg-book-cols{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(0,1fr);gap:0 clamp(24px,3vw,48px)}.sig .hg-book-order>div:first-child{padding-top:0}.sig .hg-book-main>div:first-child{border-top:0}.sig .hg-book-order>div:first-child{border-top:0}.sig .hg-stack{display:flex;flex-direction:column;gap:clamp(18px,2.4vw,36px);min-width:0}.sig .hg-stack>.hg-continue:empty{display:none}
 .sig .home-grid>[data-home-first]{grid-column:1 / span 4}
 .sig .home-grid>[data-home-built]{grid-column:1 / -1}.sig .home-grid>[data-home-first]~[data-home-built]{grid-column:5 / span 8}
 @media (min-width:1200px){.sig .home-top{grid-template-columns:minmax(0,62ch) minmax(0,1fr)}}

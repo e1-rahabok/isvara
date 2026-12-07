@@ -161,35 +161,37 @@ export function Home({ starts, parts, entries, applications, quote, built }: Hom
             </div>
           )}
                     <div className="hg-paths" data-home-paths style={box}>
-            <div style={label}>{wording('home', 'book-label')}</div>
-            <h2 style={h2}>{wording('home', 'book-title')}</h2>
+            <h2 style={{ ...h2, marginTop: '0' }}>{wording('home', 'book-title')}</h2>
             <p style={body}>{wording('home', 'book-text')}</p>
-            <div style={{ marginTop: '18px' }}>
-              <div style={row}>
-                <span style={rowLabel}>{wording('home', 'book-in-order')}</span>
-                <span>
-                  {parts.map((p, i) => (
-                    <span key={p.id}>{i > 0 && ' · '}<Link href={`/read/${p.id}`} className="h-text-accent" style={{ color: 'var(--ink3)' }}>{p.name}</Link></span>
-                  ))}
-                </span>
-              </div>
-              <div style={row}>
-                <span style={rowLabel}>{wording('home', 'book-framework')}</span>
-                <Link href="/learn#framework" className="h-text-accent" style={{ color: 'var(--ink3)' }}>{wording('home', 'book-framework-link')}</Link>
-              </div>
-              {starts.map((s) => (
-                <div key={s.id} style={row}>
-                  <span style={rowLabel}>{s.id === 'operation' ? wording('home', 'book-from-operation') : s.id === 'object' ? wording('home', 'book-from-object') : wording('home', 'book-from-technology')}</span>
-                  <span>
-                    {s.topics.map((t, i) => (
-                      <span key={t.id}>
-                        {i > 0 && ' · '}
-                        {t.href ? <Link href={t.href} className="h-text-accent" style={{ color: 'var(--ink3)' }}>{t.name}</Link> : <span style={{ color: 'var(--mute)' }}>{t.name}</span>}
-                      </span>
-                    ))}
-                  </span>
+            <div className="hg-book-cols" style={{ marginTop: '18px' }}>
+              <div className="hg-book-main">
+                <div style={row}>
+                  <Link href="/read/part-1/sp5-framework#sp5-framework" className="h-text-accent" style={{ color: 'var(--accent)', fontWeight: '500', textDecoration: 'underline', textUnderlineOffset: '3px' }}>{wording('home', 'book-framework')}</Link>
                 </div>
-              ))}
+                {starts.map((s) => (
+                  <div key={s.id} style={row}>
+                    <span style={rowLabel}>{s.id === 'operation' ? wording('home', 'book-by-operations') : s.id === 'object' ? wording('home', 'book-by-objects') : wording('home', 'book-by-technologies')}</span>
+                    <span>
+                      {s.topics.map((t, i) => (
+                        <span key={t.id}>
+                          {i > 0 && ' · '}
+                          {t.href ? <Link href={t.href} className="h-text-accent" style={{ color: 'var(--ink3)' }}>{t.name}</Link> : <span style={{ color: 'var(--mute)' }}>{t.name}</span>}
+                        </span>
+                      ))}
+                    </span>
+                  </div>
+                ))}
+              </div>
+              <div className="hg-book-order" data-home-book-order>
+                <div style={row}>
+                  <span style={rowLabel}>{wording('home', 'book-in-order')}</span>
+                </div>
+                <ol style={{ listStyle: 'none', margin: '0', padding: '0', fontSize: '15px', lineHeight: '1.5' }}>
+                  {parts.map((p) => (
+                    <li key={p.id} style={{ padding: '4px 0' }}><Link href={`/read/${p.id}`} className="h-text-accent" style={{ color: 'var(--ink3)' }}>{p.name}</Link></li>
+                  ))}
+                </ol>
+              </div>
             </div>
             <Link href="/learn" className="h-fill" style={{ display: 'inline-block', marginTop: '20px', padding: '12px 20px', borderRadius: '9px', background: 'var(--accent-fill)', color: '#0e1014', fontSize: '15px', fontWeight: '600' }}>{wording('home', 'book-open')}</Link>
           </div>

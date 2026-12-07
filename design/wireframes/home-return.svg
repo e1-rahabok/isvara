@@ -50,7 +50,7 @@
 <text x="108.0" y="610.7" font-size="10.5" fill="#333">The last page of the Book read, at its section</text>
 <rect x="100.0" y="629.3" width="800.0" height="93.3" rx="5" fill="#f3f3f3" stroke="#8a8a8a" stroke-width="1.2"/>
 <text x="108.0" y="646.3" font-size="12" font-weight="bold" fill="#222">The Book</text>
-<text x="108.0" y="661.3" font-size="10.5" fill="#333">In order · The SP5 framework · From an object · a technology · an operation</text>
+<text x="108.0" y="661.3" font-size="10.5" fill="#333">The SP5 Framework · By Objects · By Technologies · By Operations · In order (right)</text>
 <rect x="100.0" y="733.3" width="800.0" height="80.0" rx="5" fill="#f3f3f3" stroke="#8a8a8a" stroke-width="1.2"/>
 <text x="108.0" y="750.3" font-size="12" font-weight="bold" fill="#222">Spec-driven Development (alone on its row, full width)</text>
 <text x="108.0" y="765.3" font-size="10.5" fill="#333">The tutorial</text>

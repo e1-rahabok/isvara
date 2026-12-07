@@ -200,7 +200,7 @@ The home page is one address for everyone. A first visit and a return differ onl
 10. **Tools: "More tools" card, half the width (desktop only)** (columns 11 to 12 of 12): Says there are more tools; One link to /tools
 11. **Quote of the week (half the width, as high as the quiz)** (columns 1 to 6 of 12, to use): One of the author's lines, the mistake it corrects shown in red above it; Click: the detail; CIO brief: the eleven corrections on one page →
 12. **Quiz of the week (half the width, as high as the quote)** (columns 7 to 12 of 12, to use): Five questions for the week; A score to share
-13. **The Book** (columns 1 to 12 of 12): In order: Executive Summary · Part 1 · Part 2 · Part 3 · Part 4; The SP5 framework, in order; From an object: Guest OS · VM · ESXi · Cluster · Datastore; From a technology: CPU · Memory · Storage · Network; From an operation: Performance · Capacity · Availability · Configuration
+13. **The Book** (columns 1 to 12 of 12): Left, wide: The SP5 Framework · By Objects: Guest OS · VM · ESXi · Cluster · Datastore; By Technologies: CPU · Memory · Storage · Network · By Operations: Performance · Capacity · Availability · Configuration; Right, narrow: In order: Executive Summary · Part 1 · Part 2 · Part 3 · Part 4
 14. **What isvara.io is (first visit only)** (columns 1 to 4 of 12, only in that case): One line on what isvara.io is, then:; Search · Ask · Read
 15. **Spec-driven Development (the rest of the row, beside the welcome strip)** (columns 5 to 12 of 12): Tutorial on building; with an AI agent
 
@@ -225,7 +225,7 @@ The home page is one address for everyone. A first visit and a return differ onl
 11. **Quote of the week (half the width, as high as the quiz)** (columns 1 to 6 of 12, to use): One of the author's lines, the mistake it corrects shown in red above it; Click: the detail; CIO brief: the eleven corrections on one page →
 12. **Quiz of the week (half the width, as high as the quote)** (columns 7 to 12 of 12, to use): Five questions for the week; Your last score
 13. **Continue reading (return visit only)** (columns 1 to 12 of 12, only in that case): The last page of the Book read, at its section
-14. **The Book** (columns 1 to 12 of 12): In order · The SP5 framework · From an object · a technology · an operation
+14. **The Book** (columns 1 to 12 of 12): The SP5 Framework · By Objects · By Technologies · By Operations · In order (right)
 15. **Spec-driven Development (alone on its row, full width)** (columns 1 to 12 of 12): The tutorial
 
 </details>

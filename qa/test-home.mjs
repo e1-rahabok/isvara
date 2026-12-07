@@ -125,7 +125,18 @@ try {
   await pf.context().close()
   const hrefs = await page.$$eval('main a[href^="/"]', (l) => [...new Set(l.map((a) => a.getAttribute('href').split('#')[0]))])
   for (const h of hrefs) expect((await page.request.get(base + h)).status() === 200, `002a: ${h} resolves`)
-  for (const t of ['Executive Summary', 'The five-area framework', 'From an object', 'From a technology', 'From an operation']) expect((await page.textContent('[data-home-paths]')).includes(t), `002a: the paths name "${t}"`)
+  {
+    const bk = page.locator('[data-home-paths]').first()
+    const txt = await bk.textContent()
+    expect(!/\bRead\b/.test((await bk.locator('h2').evaluate((e) => e.previousElementSibling?.textContent || ''))), '002a: the Book box has no small label above its title')
+    expect(await bk.locator('a', { hasText: 'The SP5 Framework' }).getAttribute('href') === '/read/part-1/sp5-framework#sp5-framework', '002a: The SP5 Framework opens /read/part-1/sp5-framework#sp5-framework directly')
+    expect(!txt.includes('Its steps, in order') && !txt.includes('From an object'), '002a: the old framework link and "From ..." labels are gone')
+    if ((await page.viewportSize()).width >= 768) {
+      const m = await bk.locator('.hg-book-main').boundingBox(), o = await bk.locator('.hg-book-order').boundingBox()
+      expect(o.x >= m.x + m.width - 1 && o.width < m.width && (await bk.locator('.hg-book-order').textContent()).includes('Executive Summary'), `002a: the Book box has two columns; the right one, with the Parts in order, is narrower (${Math.round(m.width)} and ${Math.round(o.width)})`)
+    }
+  }
+  for (const t of ['Executive Summary', 'The SP5 Framework', 'By Objects', 'By Technologies', 'By Operations']) expect((await page.textContent('[data-home-paths]')).includes(t), `002a: the paths name "${t}"`)
   // The two applications: PCM first; the Your own vCenter card exactly when the hosted copy is in the build.
   const cards = await page.$$eval('[data-app]', (l) => l.map((e) => e.getAttribute('data-app')))
   const live = existsSync(new URL('../build/website/public/applications/your-own-vcenter/index.html', import.meta.url))
