@@ -4,7 +4,7 @@ import { OG_IMAGE } from '@/site-logic/common/seo';
 export const metadata: Metadata = {
   title: 'Super Metric Builder',
   description:
-    'Compose VCF Operations super-metric syntax: pick a function, metric and scope, then copy the exact formula. The same depth and breadth patterns the guide uses.',
+    'Compose VCF Operations super-metric syntax from a function, a metric and a scope, then copy it.',
   alternates: { canonical: '/tools/super-metric' },
   openGraph: { images: OG_IMAGE, type: 'website', title: 'Super Metric Builder · Isvara', url: '/tools/super-metric' },
 };

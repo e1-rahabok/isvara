@@ -305,15 +305,10 @@
   "/team": {
     "long": 2
   },
-  "/tools": {
-    "long": 2,
-    "kind": 1
-  },
   "/tools/advanced-troubleshooting": {
     "long": 1
   },
   "/tools/capacity-planner": {
-    "layout": 1,
     "long": 1
   },
   "/tools/super-metric": {

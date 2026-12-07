@@ -4,19 +4,15 @@ Address: `/tools`. This file holds the words of the tools page, on a desktop and
 
 ## browser-title
 <!-- Shown: the title of the browser tab and of search results -->
-Private-cloud tools
+Tools
 
 ## browser-description
 <!-- Shown: the short description that search results show under the title; {count} is the number of tools, in words -->
-{count} interactive private-cloud tools grounded in the guide: define good, measure and operate, plan, cost and prove, then diagnose what is still slow.
-
-## eyebrow
-<!-- Shown: the small line above the big title -->
-The instruments
+{count} tools: super metric, dashboards, capacity, cost, failover and troubleshooting.
 
 ## title
 <!-- Shown: the big title at the top of the page; {count} is the number of tools, in words -->
-{count} tools for private cloud operations
+Tools
 
 ## step-metrics-name
 <!-- Shown: the name of the first step, on its button and above each card of its tools -->
@@ -24,7 +20,7 @@ Metrics and dashboards
 
 ## step-metrics-line
 <!-- Shown: the sentence under the name of the first step -->
-Build the super metric, then the dashboards, alerts and reports that show it.
+The super metric and the dashboards, alerts and reports that show it.
 
 ## step-capacity-name
 <!-- Shown: the name of the second step, on its button and above each card of its tools -->
@@ -32,7 +28,7 @@ Capacity, cost and failover
 
 ## step-capacity-line
 <!-- Shown: the sentence under the name of the second step -->
-Size the classes of service, work out what a VM costs, then check the capacity left after a host fails.
+Class sizes, cost per VM and capacity after a host fails.
 
 ## step-troubleshooting-name
 <!-- Shown: the name of the third step, on its button and above its card -->
@@ -48,15 +44,11 @@ step {number}
 
 ## instruments-one
 <!-- Shown: the count at the top right of a step button that holds one tool -->
-{count} instrument
+{count} tool
 
 ## instruments-many
 <!-- Shown: the count at the top right of a step button that holds several tools -->
-{count} instruments
-
-## filter-hint
-<!-- Shown: the line under the step buttons, before a step is picked -->
-Pick a step to filter.
+{count} tools
 
 ## step-selected
 <!-- Shown: the line under the step buttons, after a step is picked; {number} is 01, 02 or 03 and {name} is the step's name -->
@@ -92,7 +84,7 @@ Capacity plan
 
 ## card-tco-calculator
 <!-- Shown: the sentence on the card of the TCO Calculator -->
-What a VM costs in each class of service, and how it compares with the public cloud, step by step.
+What a VM costs in each class of service, against the public cloud.
 
 ## output-tco-calculator
 <!-- Shown: the end of the "you get" label at the foot of the TCO Calculator card -->
@@ -116,7 +108,7 @@ Troubleshooting map
 
 ## you-get
 <!-- Shown: the label at the foot of each tool card; {output} is what the tool gives, from the entries above -->
-you get · {output}
+Result: {output}
 
 ## mcp-before
 <!-- Shown: the line at the foot of the page, before the link -->
