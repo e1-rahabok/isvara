@@ -7,8 +7,8 @@ Address: `/tools`. This file holds the words of the tools page, on a desktop and
 Tools
 
 ## browser-description
-<!-- Shown: the short description that search results show under the title; {count} is the number of tools, in words -->
-{count} tools: super metric, dashboards, capacity, cost, failover and troubleshooting.
+<!-- Shown: the short description that search results show under the title -->
+Super metric, dashboard blueprint, capacity planner, cost calculator, failover capacity and troubleshooting.
 
 ## title
 <!-- Shown: the big title at the top of the page; {count} is the number of tools, in words -->

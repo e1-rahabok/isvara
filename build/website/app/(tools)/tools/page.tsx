@@ -4,7 +4,7 @@ import { Tools } from '@/user-interface/screens/Tools';
 import { OG_IMAGE } from '@/site-logic/common/seo';
 import { WordingProvider } from '@/site-logic/wording/WordingProvider';
 import { loadWording } from '@/site-logic/wording/load';
-import { COUNT_WORDS, toolCardWords } from '@/site-logic/common/toolWords';
+import { toolCardWords } from '@/site-logic/common/toolWords';
 
 const wording = (file: string, entry: string, values?: Record<string, string | number>) => {
   const value = loadWording([file])[file][entry];
@@ -17,7 +17,7 @@ export const metadata: Metadata = {
   // "Private-cloud tools", not "Tools": with the "%s · Isvara" template the bare word renders a
   // 14-char title, under Bing Webmaster's 15-character minimum (its "Title too short" flag).
   title: wording('tools', 'browser-title'),
-  description: wording('tools', 'browser-description', { count: COUNT_WORDS[ALL.length] ?? ALL.length }),
+  description: wording('tools', 'browser-description'),
   alternates: { canonical: '/tools' },
   openGraph: { images: OG_IMAGE, type: 'website', title: `${wording('tools', 'browser-title')} · Isvara`, url: '/tools' },
 };
