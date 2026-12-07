@@ -1,7 +1,7 @@
 import Link from '@/user-interface/frame/PageLink';
 import { BookRef } from './BookRef';
 import { MONO } from '../frame/ui';
-import { Notes, SectionBlocks, Sections, Trail, groupId, groupsOf, h1, h2, kicker, label, notesId, type SectionView } from './parts';
+import { Notes, SectionBlocks, Sections, Trail, groupId, groupsOf, h1, h2, label, notesId, type SectionView } from './parts';
 import { PathsNav, type PathsModel } from './PathsNav';
 import { SectionText } from './SectionText';
 import { WriteToUs } from './WriteToUs';
@@ -14,13 +14,12 @@ import { RememberCourse } from './RememberCourse';
 export type LessonView = { n: number; title: string; line: string | null; check?: boolean; readFirst: SectionView[]; sections: SectionView[]; notes: { id: string; title: string }[]; gap: string | null };
 export type CourseModel = {
   name: string;
+  title: string;
   unreviewed?: boolean;
   trail: { name: string; href?: string }[];
   lessons: LessonView[];
   paths: PathsModel;
 };
-
-const WORDS = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'];
 
 const lessonHref = (topic: string, n: number) => `/learn/${topic}/lessons/${n}`;
 
@@ -66,7 +65,6 @@ function Outline({ l }: { l: LessonView }) {
 function Gap({ c, l }: { c: CourseModel; l: LessonView }) {
   return (
     <div style={{ marginTop: '24px', border: '1px dashed rgba(var(--line-rgb),.3)', borderRadius: '8px', padding: '14px 16px', fontSize: '15px', lineHeight: '1.55' }}>
-      <div style={{ ...label, marginBottom: '4px' }}>A gap</div>
       <p style={{ margin: '0 0 8px', color: 'var(--ink3)' }}>{l.gap}</p>
       <WriteToUs subject={`Addition: ${c.name}, ${l.title}`} section={`${c.name}, lesson ${l.n}: ${l.title}`} />
     </div>
@@ -75,11 +73,10 @@ function Gap({ c, l }: { c: CourseModel; l: LessonView }) {
 
 /** The course page: the lessons in order, each with its sections of the Book and a link to the lesson's own page. */
 export function Course({ c, topic }: { c: CourseModel; topic: string }) {
-  const taught = c.lessons.length;
   return (
     <Frame c={c} topic={topic} current={null}>
       <Trail items={c.trail} />
-      <h1 style={{ ...h1, marginTop: '28px' }}>{c.name}: a course in {WORDS[taught] ?? taught} lessons</h1>
+      <h1 style={{ ...h1, marginTop: '28px' }}>{c.title}</h1>
       <ol style={{ listStyle: 'none', margin: 'clamp(28px,4vw,44px) 0 0', padding: '0', borderTop: '1px solid rgba(var(--line-rgb),.14)' }}>
         {c.lessons.map((l, i) => {
           const next = c.lessons[i + 1];
@@ -123,8 +120,7 @@ export function Lesson({ c, topic, n }: { c: CourseModel; topic: string; n: numb
     <Frame c={c} topic={topic} current={n}>
       <Trail items={trail} />
       <article id={`lesson-${l.n}`}>
-        <div style={{ ...kicker, marginTop: '28px' }}>{c.name}, lesson {l.n} of {c.lessons.length}</div>
-        <h1 style={h1}>{l.title}</h1>
+        <h1 style={{ ...h1, marginTop: '28px' }}>{l.title}</h1>
         {l.line && (
           <p style={{ margin: '14px 0 0', fontSize: '16px', lineHeight: '1.55' }}>
             <span style={label}>You will be able to </span>

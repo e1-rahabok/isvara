@@ -12,8 +12,8 @@ export async function generateMetadata({ params }: { params: Promise<{ topic: st
   const { topic, point } = await params;
   const p = pointModel([topic, ...point]);
   if (!p) return {};
-  const title = `${p.title}: where the Book covers it`;
-  const description = `The sections of the private-cloud guide on ${p.title}, with the technical notes that go deeper and the topics to narrow it by.`;
+  const title = p.title;
+  const description = `${p.title}: the Book's sections and technical notes.`;
   return {
     title,
     description,
