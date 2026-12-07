@@ -131,6 +131,10 @@ try {
     expect(!/\bRead\b/.test((await bk.locator('h2').evaluate((e) => e.previousElementSibling?.textContent || ''))), '002a: the Book box has no small label above its title')
     expect(await bk.locator('a', { hasText: 'The SP5 Framework' }).getAttribute('href') === '/read/part-1/sp5-framework#sp5-framework', '002a: The SP5 Framework opens /read/part-1/sp5-framework#sp5-framework directly')
     expect(!txt.includes('Its steps, in order') && !txt.includes('From an object'), '002a: the old framework link and "From ..." labels are gone')
+    expect(await bk.locator('a', { hasText: 'Read as a book' }).getAttribute('href') === '/learn', '002a: "Read as a book" is one link to /learn')
+    expect(!txt.includes('Open the Book') && (await bk.locator('a.h-fill').count()) === 0, '002a: the Book box has no Open the Book button (the author, 2026-12-07)')
+    const bt = page.locator('a[data-home-built]')
+    expect((await bt.count()) === 1 && (await bt.getAttribute('href')) === '/how-its-built' && !(await bt.textContent()).includes('Read the tutorial'), '002a: Spec-driven Development is one link to /how-its-built, with no link line (the author, 2026-12-07)')
     if ((await page.viewportSize()).width >= 768) {
       const m = await bk.locator('.hg-book-main').boundingBox(), o = await bk.locator('.hg-book-order').boundingBox()
       expect(o.x >= m.x + m.width - 1 && o.width < m.width && (await bk.locator('.hg-book-order').textContent()).includes('Executive Summary'), `002a: the Book box has two columns; the right one, with the Parts in order, is narrower (${Math.round(m.width)} and ${Math.round(o.width)})`)

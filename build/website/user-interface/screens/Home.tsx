@@ -184,7 +184,7 @@ export function Home({ starts, parts, entries, applications, quote, built }: Hom
               </div>
               <div className="hg-book-order" data-home-book-order>
                 <div style={row}>
-                  <span style={rowLabel}>{wording('home', 'book-in-order')}</span>
+                  <Link href="/learn" className="h-text-accent" style={{ ...rowLabel, textDecoration: 'underline', textUnderlineOffset: '3px' }}>{wording('home', 'book-in-order')}</Link>
                 </div>
                 <ol style={{ listStyle: 'none', margin: '0', padding: '0', fontSize: '15px', lineHeight: '1.5' }}>
                   {parts.map((p) => (
@@ -193,7 +193,6 @@ export function Home({ starts, parts, entries, applications, quote, built }: Hom
                 </ol>
               </div>
             </div>
-            <Link href="/learn" className="h-fill" style={{ display: 'inline-block', marginTop: '20px', padding: '12px 20px', borderRadius: '9px', background: 'var(--accent-fill)', color: '#0e1014', fontSize: '15px', fontWeight: '600' }}>{wording('home', 'book-open')}</Link>
           </div>
           </div>
           {visit?.kind === 'first' && (
@@ -206,12 +205,12 @@ export function Home({ starts, parts, entries, applications, quote, built }: Hom
               </span>
             </div>
           )}
-                    <div data-home-built className="hg-built" style={{ ...box, alignSelf: 'stretch' }}>
+                    <Link href="/how-its-built" data-home-built className="hg-built h-text-accent" style={{ ...box, alignSelf: 'stretch', display: 'block', textDecoration: 'none', color: 'var(--ink)' }}>
             <div style={label}>{wording('home', 'built-label')}</div>
             <h2 style={h2}>{wording('home', 'built-title')}</h2>
             <p style={body}>{wording('home', 'built-text')}</p>
-            <Link href="/how-its-built" className="h-text-accent" style={{ display: 'inline-block', marginTop: '14px', fontSize: '15px', fontWeight: '500', color: 'var(--accent)' }}>{wording('home', 'built-link')}</Link>
-          </div>
+            <span style={{ display: 'inline-block', marginTop: '14px', fontSize: '15px', fontWeight: '500', color: 'var(--accent)' }} aria-hidden="true">→</span>
+          </Link>
         </div>
       </section>
     </main>
