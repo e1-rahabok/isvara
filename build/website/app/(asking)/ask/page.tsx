@@ -3,10 +3,12 @@ import { Ask } from '@/user-interface/screens/Ask';
 import { OG_IMAGE } from '@/site-logic/common/seo';
 import Link from '@/user-interface/frame/PageLink';
 import { pageBuilt } from '@/site-logic/common/builtPages';
+import { WordingProvider } from '@/site-logic/wording/WordingProvider';
+import { loadWording } from '@/site-logic/wording/load';
+import { readWording as wording } from '@/site-logic/wording/server';
 
-const TITLE = 'Ask, the private-cloud co-pilot';
-const DESC =
-  'Ask how to run a private cloud on VMware Cloud Foundation and vSphere. It answers from the field guide and cites each section it draws on.';
+const TITLE = wording('ask', 'browser-title');
+const DESC = wording('ask', 'browser-description');
 
 // Its own canonical: without it the route inherits the root layout's canonical ('/') and tells
 // search engines this page is a duplicate of the homepage.
@@ -24,8 +26,8 @@ const ld = {
   '@context': 'https://schema.org',
   '@type': 'BreadcrumbList',
   itemListElement: [
-    { '@type': 'ListItem', position: 1, name: 'Home', item: SITE_URL },
-    { '@type': 'ListItem', position: 2, name: 'Ask', item: `${SITE_URL}/ask` },
+    { '@type': 'ListItem', position: 1, name: wording('ask', 'breadcrumb-home'), item: SITE_URL },
+    { '@type': 'ListItem', position: 2, name: wording('ask', 'breadcrumb-page'), item: `${SITE_URL}/ask` },
   ],
 };
 
@@ -33,10 +35,12 @@ export default function Page() {
   return (
     <>
       <script type="application/ld+json">{JSON.stringify(ld)}</script>
-      <Ask />
+      <WordingProvider files={loadWording(['ask'])}>
+        <Ask />
+      </WordingProvider>
       {pageBuilt('/safety') && (
         <p style={{ margin: '0', padding: '0 clamp(18px,4vw,56px) 28px', textAlign: 'center', fontSize: '15px' }}>
-          <Link href="/safety" className="h-text-accent" style={{ color: 'var(--accent)' }}>How Ask is kept safe</Link>
+          <Link href="/safety" className="h-text-accent" style={{ color: 'var(--accent)' }}>{wording('ask', 'safety-link')}</Link>
         </p>
       )}
     </>
