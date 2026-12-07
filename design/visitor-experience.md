@@ -458,8 +458,8 @@ On a phone, the page stacks the bands:
              Addition, Question, Compliment, Story), [Email] [LinkedIn message], and two sentences:
              remove customer names, host names and IP addresses; credit only if you ask.
              No form. The address is put together by the browser on click (R-WRITE-004).
-/manual      The product's three parts, the two ways to deploy, copying a repository privately,
-             each with a link to that repository's own install steps.
+/manual      Build your own private cloud on premises: Basic Deployment (just the pak) and Full
+             Deployment (Gitea, a Linux VM, a local model), numbered steps with a check for each.
 /download    The books, the spreadsheets, the diagrams and the sample reports, each with its date.
 ```
 

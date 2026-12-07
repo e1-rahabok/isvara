@@ -2,8 +2,8 @@
 //   node ../../qa/test-site-pages.mjs                                  the part that needs no server
 //   BASE_URL=http://localhost:3000 node ../../qa/test-site-pages.mjs   also the browser part (CHROME_PATH names a Chrome for Playwright)
 // What's New: the list shows each entry newest first, each entry's page opens at /whats-new/<week>, every change links to
-// a page that resolves, a correction is marked, and the footer holds the manual. The manual names both ways
-// to deploy and the private copy, and each install link points to a repository's README or installation guide on GitHub.
+// a page that resolves, a correction is marked, and the footer holds the manual. The manual names both deployments
+// and the copy into Gitea, and each install link points to a repository's README or installation guide on GitHub.
 import { readFileSync } from 'node:fs'
 import { newestChanges, sortEntries } from '../build/website/site-logic/weekly-changes/entries.mjs'
 import { req } from './lib/website-modules.mjs'
@@ -65,12 +65,30 @@ try {
   await page.goto(`${base}/manual`, { waitUntil: 'networkidle' })
   // The manual's own main part: below 768 pixels the page shows an invitation (R-SITE-008) in a main part of its own.
   const m = (await page.textContent('main:not([data-testid="desktop-invitation"])')).toLowerCase()
-  expect(m.includes('the pak alone') && m.includes('the whole product'), '004a: both ways to deploy are named')
-  const lic = m.indexOf('no licence'), step = m.indexOf('git clone --bare')
+  const heads = await page.$$eval('main:not([data-testid="desktop-invitation"]) h2', (h) => h.map((x) => x.textContent.trim()))
+  expect(heads.indexOf('Basic Deployment') >= 0 && heads.indexOf('Full Deployment') > heads.indexOf('Basic Deployment'), `004a: Basic Deployment and Full Deployment are second-level headings, in order (${heads.join(' | ')})`)
+  const old = ['two ways to deploy', 'the pak alone', 'the whole product'].filter((w) => m.includes(w))
+  expect(old.length === 0, `004a: the old headings are gone (${old.join(', ')})`)
+  const gitea = new Set(await page.$$eval('main a', (l) => l.map((a) => a.getAttribute('href'))))
+  expect(gitea.has('https://about.gitea.com/products/gitea/'), '004a: Gitea links to its product page')
+  const full = m.slice(m.indexOf('full deployment', m.indexOf('on this page') + 20))
+  expect(full.indexOf('local git server with gitea') >= 0, '004a: Full Deployment begins with the Git server')
+  const lic = m.indexOf('no licence'), step = m.indexOf('new migration')
   expect(lic >= 0 && m.includes("author's written permission") && m.includes('write to us') && step > lic, '004b: the missing licence, the permission and Write to us come before the first copy step')
-  expect(m.includes('copying a repository privately') && m.includes('git push --mirror'), '004a: the private copy is explained')
+  expect(m.includes('pull mirror') && m.includes('this repository will be a mirror'), '004a: the copy into Gitea is explained')
   expect(m.includes('fork of a public repository') && m.includes('always public'), '004a: the page says a fork of a public repository is public')
-  const installs = await page.$$eval('main table tbody tr', (rows) => rows.map((r) => r.querySelectorAll('td')[2]?.querySelector('a')?.getAttribute('href') ?? ''))
+  expect(gitea.has('https://github.com/e1-rahabok/agent-e2/blob/main/benchmark/models.md'), '004c: the page links to Agent E2 models.md')
+  for (const name of ['gemma 4 31b', 'qwen3.8 27b', 'muse-glimmer 30b']) expect(m.includes(name), `004c: the model ${name} is named`)
+  expect(m.includes('default: gemma 4 31b') && m.includes('alternative, muse-glimmer') && m.includes('alternative, qwen3.8'), '004c: the default model and the two alternatives are named')
+  expect(m.includes('proxy_pass http://127.0.0.1:8080') && m.includes('set the policy before you create an instance') && m.includes('gitea:28.4.0'), '004c: the nginx file, the policy step and the Gitea tag are on the page')
+  expect(!/git clone https:\/\/github\.com/.test(m) && /git clone https:\/\/<gitea-address>/.test(m), '004c: the clone steps read from the Gitea server, not from github.com')
+  const ids = await page.$$eval('main h2[id], main h3[id]', (h) => h.map((x) => x.id))
+  const hrefs = await page.$$eval('main a[href^="#"]', (l) => l.map((a) => a.getAttribute('href').slice(1)))
+  expect(new Set(ids).size === ids.length && hrefs.length >= 9 && hrefs.every((h) => ids.includes(h)), `004e: every contents link reaches a heading with a unique id (${hrefs.filter((h) => !ids.includes(h)).join(',')})`)
+  const t0 = Date.now(); const res = await page.request.get(`${base}/manual`); const html = await res.text(); const ms = Date.now() - t0
+  console.log(`manual: ${html.length} bytes of HTML, answered in ${ms} ms`)
+  expect(html.length < 150 * 1024 && ms < 1000, `004d: /manual is ${html.length} bytes and answered in ${ms} ms (limits 153600 bytes, 1000 ms)`)
+  const installs = await page.$$eval('main table', (ts) => [...ts[ts.length - 1].querySelectorAll('tbody tr')].map((r) => r.querySelectorAll('td')[2]?.querySelector('a')?.getAttribute('href') ?? ''))
   const okLink = /^https:\/\/github\.com\/e1-rahabok\/[^/]+(\/blob\/main\/(docs\/installation-guide\/installation\.md|deploy\/README\.md)(#[a-z0-9-]+)?|#readme)$/
   expect(installs.length === 4 && installs.every((h) => okLink.test(h)), `004a: each install link points to a README or installation guide (${installs.join(' ')})`)
   // The same test fails on a page whose install link points elsewhere: the pattern refuses a link to a source file.

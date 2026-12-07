@@ -31,7 +31,7 @@ export const INVITATIONS = [
   { path: '/practice/mastery', name: 'The mastery map', shot: '/invite/mastery.png',
     what: 'Your quiz answers by topic and by lens, so you see which part to study next. The map is kept only in this browser.' },
   { path: '/manual', name: 'The manual', shot: '/invite/manual.png',
-    what: 'The two ways to deploy Agent E2, the VCF vCommunity Adapter and Private Cloud Manager, how to copy each repository privately, and where each install guide is.' },
+    what: 'A step-by-step guide to build your own private cloud on premises: just the pak, or the full set with a local Git server, a Linux VM and a local model.' },
   { path: '/download', name: 'The downloads page', shot: '/invite/download.png',
     what: 'The five books as PDF files, the calculator workbooks, the editable diagrams and the sample VCF Operations reports, each with its date.' },
 ];

@@ -65,7 +65,7 @@ What each page does, in one short file per page, is in [pages/](pages), with its
 | `/whats-new` | What's New: one entry a week. For: Reader. | parallel only, M7 | R-SITE-003 |
 | `/whats-new/<week>` | One week of What's New, an address never reused. For: Reader. | parallel only, M7 | R-SITE-003 |
 | `/applications` | PCM and Your own vCenter, compared. For: Practitioner. | parallel only, M7 | R-SITE-021 |
-| `/manual` | How to take the product and copy it privately. For: Practitioner. | parallel only, M7 | R-SITE-004 |
+| `/manual` | Step-by-step guide to build your own private cloud on premises. For: Practitioner. | parallel only, M7 | R-SITE-004 |
 | `/applications/your-own-vcenter` | Your own vCenter, a standalone app (hosted copy). For: Practitioner. | planned, M9 | R-VCENTER-001 |
 
 ## Notes on single rows
