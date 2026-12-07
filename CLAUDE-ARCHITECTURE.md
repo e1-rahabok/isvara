@@ -95,7 +95,7 @@ surfaces, everything grounded in the books.
   actually uses** (the Parts open with h1; the Executive Summary's chapters are h2s), sub-split one
   level below that, and recorded `level`s are **normalised so the top level is always 1**. Anything
   that pairs raw Markdown heading depth against an index `level` must normalise the same way —
-  `build/website/site-logic/book-reading/search.ts` does, and a raw-vs-normalised mismatch there silently mislabels every result for a
+  `build/website/site-logic/book-reading/corpus.mjs` does, and a raw-vs-normalised mismatch there silently mislabels every result for a
   book whose top level is not h1.
   **Regenerate all four with `npm run reindex`** (`build/website/scripts/gen-chapter-index.mjs`) whenever the book
   Markdown changes; it then runs **`qa/check-read-links.mjs --warn`**, which validates every

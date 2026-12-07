@@ -65,7 +65,7 @@ Sources are paths in a repository: `isvara` is this repository, `agent-e2` and `
 - **F29**: A regular-expression mode stops after a time limit.
   - Source: `isvara:build/website/site-logic/book-reading/timedRegex.mjs`
 - **F30**: Search uses no vector store and no model.
-  - Source: `isvara:CLAUDE-PROJECT.md`: "Search is a local keyword scan ... A vector store or retrieval service needs a requirement that names it first."; `app/api/search/route.ts` calls only `searchBooks`
+  - Source: `isvara:CLAUDE-PROJECT.md`: "Search is a local keyword scan ... A vector store or retrieval service needs a requirement that names it first."; `app/api/search/route.ts` calls only `searchAnswer`
 - **F31**: The health check reads an RVTools export in the browser and sends nothing to a server.
   - Source: `isvara:requirements/tools.md` R-TOOL-008: "reads the files in the browser and uploads nothing"
 - **F32**: The TCO calculator reads the same export the same way.
