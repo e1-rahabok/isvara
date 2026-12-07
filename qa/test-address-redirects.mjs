@@ -21,7 +21,7 @@ const hasPage = (a) => { const [b, p] = a.split('/'); return (pages[b] ?? []).so
 // 015a, first half: a page and a section of today's address open.
 expect(hasPage('part-3/cpu'), '/read/part-3/cpu is not in the page index');
 expect(index.some((e) => e.book === 'part-3' && e.page === 'cpu/architecture' && e.href === '/read/part-3/cpu/architecture'), '/read/part-3/cpu/architecture is not a page of the Book (R-CONTENT-031)');
-// An old /read/part-3/cpu#architecture finds its section page through the anchor map (the chapter page's script, R-CONTENT-031).
+// An old link to the heading Architecture on the CPU chapter page finds its section page through the anchor map (the chapter page's script, R-CONTENT-031).
 expect(index.some((e) => e.book === 'part-3' && e.page.startsWith('cpu/') && e.anchor === 'architecture'), '#architecture is held by no section page under /read/part-3/cpu');
 
 const { default: config } = await import('../build/website/next.config.mjs');
