@@ -50,8 +50,8 @@ for (const f of ['user-interface', 'app', 'site-logic'].flatMap(walk).filter((p)
   })
 }
 
-const bp = readFileSync('user-interface/tools/DashboardBlueprint.tsx', 'utf8')
-if (!bp.includes('Dashboards for {p.name}')) { console.log('FAIL the blueprint heading is not "Dashboards for" and the persona name'); failed++ }
+const bp = readFileSync('wording/tool-dashboard-blueprint.md', 'utf8')
+if (!/^Dashboards for \{name\}$/m.test(bp)) { console.log('FAIL the blueprint heading is not "Dashboards for" and the persona name'); failed++ }
 
 if (built) {
   const pages = existsSync('.next/server/app') ? walk('.next/server/app').filter((p) => p.endsWith('.html')) : []
