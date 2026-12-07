@@ -12,7 +12,7 @@ Best practices for running a VMware-based private cloud for enterprises.
 
 ## hero-problem
 <!-- Shown: the dark sentence under the grey one, on the Book's approach -->
-This site offers tools, applications and an AI agent to help VMware professionals and IT leaders transform complaint-based, alert-driven IT operations. It gives practical steps to evolve to proactive operations, a necessary step toward automated, self-driving operations based on the four types of service level agreement (SLA).
+Tools, applications and an AI agent for VMware professionals and IT leaders. They take IT operations from complaints and alerts to proactive operations, the step before automated, self-driving operations, based on the four types of service level agreement (SLA).
 
 ## search-button
 <!-- Shown: the wide search button on the left of the first screen -->
@@ -88,7 +88,7 @@ Private Cloud Manager
 
 ## app-pcm-text
 <!-- Shown: the sentence on the Private Cloud Manager card -->
-A rebuilt VCF Operations screen for performance and capacity, with Agent E2 explaining each score.
+VCF Operations screens for performance and capacity, with Agent E2's explanation of each score.
 
 ## app-pcm-closed
 <!-- Shown: the line at the foot of the Private Cloud Manager card while its hosted copy is not open -->
@@ -100,7 +100,7 @@ Your own vCenter
 
 ## app-vcenter-text
 <!-- Shown: the sentence on the Your own vCenter card -->
-A rebuilt vCenter screen with an overview of all your vCenters above it, which you fork and change with an AI assistant.
+A vCenter screen and an overview of all your vCenters. Fork it and change it with an AI assistant.
 
 ## tools-capacity-alt
 <!-- Shown: the description of the picture on the Capacity planner card, for a screen reader -->
@@ -112,7 +112,7 @@ The TCO calculator: the six steps from your VMs to the saving.
 
 ## tools-more-alt
 <!-- Shown: the description of the picture on the More tools card, for a screen reader -->
-A drawing of six icons, one for each tool: a line chart, bars, a stacked bar, a coin, a host with an arrow and a magnifier.
+Six tool icons.
 
 ## cio-link
 <!-- Shown: the link under the quote of the week -->
@@ -128,7 +128,7 @@ Test your skills
 
 ## quiz-text
 <!-- Shown: the text of the quiz box -->
-Just 5 questions. How fast can you knock them down?
+Five questions, the same for everyone this week.
 
 ## quiz-button
 <!-- Shown: the button of the quiz box -->
@@ -140,8 +140,7 @@ The Book
 
 ## book-text
 <!-- Shown: the text of the Book box -->
-The material has been optimized for on-line consumption. You can consume in 3 different ways. 
-If you prefer the traditional reading, go to "Read as a book". 
+Three ways to read the Book: by operation, by object, by technology. Or read it as a book.
 
 ## book-in-order
 <!-- Shown: the label above the list of Parts, in the narrow column of the Book box; one link to the Book's page -->
@@ -190,11 +189,11 @@ Spec-driven Development
 
 ## built-title
 <!-- Shown: the heading of that box -->
-A tutorial on building with an AI agent
+Spec-driven development
 
 ## built-text
 <!-- Shown: the text of that box -->
-Learn how a multi-repository system (Isvara, Agent E2, Private Cloud Manager, vCommunity adapter) were built using the specification-driven AI development.
+How Isvara, Agent E2, Private Cloud Manager and the vCommunity adapter were built with an AI agent.
 
 ## built-diagram-label
 <!-- Shown: the description of the diagram on the Spec-driven Development card, for a screen reader -->
@@ -274,7 +273,7 @@ More tools
 
 ## tools-more-text
 <!-- Shown: the line on that card -->
-There are more tools. See all of them on one page.
+All tools on one page.
 
 ## quote-label
 <!-- Shown: the small label above the quote box of the home page -->
@@ -290,7 +289,7 @@ Is a busy VM the same as a slow one?
 
 ## faq-1-answer
 <!-- Shown: not on a page: the answer to question 1, in the same data -->
-No. Utilisation is not contention. A VM can run hot at high CPU or memory usage and still be fast; slowness shows up as contention, for example CPU ready time above 2.5% or memory and disk latency past their thresholds.
+No. A VM can run hot at high CPU or memory usage and still be fast; slowness shows up as contention, for example CPU ready time above 2.5% or memory and disk latency past their thresholds.
 
 ## faq-2-question
 <!-- Shown: not on a page: question 2 of the home page, in the data that search engines and answer engines read -->

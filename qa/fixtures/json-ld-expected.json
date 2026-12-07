@@ -55,7 +55,7 @@
         "name": "Is a busy VM the same as a slow one?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "No. Utilisation is not contention. A VM can run hot at high CPU or memory usage and still be fast; slowness shows up as contention, for example CPU ready time above 2.5% or memory and disk latency past their thresholds."
+          "text": "No. A VM can run hot at high CPU or memory usage and still be fast; slowness shows up as contention, for example CPU ready time above 2.5% or memory and disk latency past their thresholds."
         }
       },
       {
