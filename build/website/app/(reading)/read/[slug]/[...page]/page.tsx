@@ -273,7 +273,6 @@ export default async function Page({ params }: { params: Promise<{ slug: string;
       </nav>
 
       <article style={{ flex: '1 1 480px', minWidth: '0', maxWidth: '1000px' }}>
-        <CourseTrail uses={uses} lessons={courseLessons} />
         {chapterSections.length > 0 && (
           <nav aria-label={`Sections of ${pg.title}`} data-chapter-sections style={{ margin: '28px 0 0' }}>
             <div style={kicker}>In this chapter</div>
@@ -283,6 +282,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string;
           </nav>
         )}
         <BookText key={textId} id={textId} src={`/book-text/${slug}/${page}`} className="sig-site prose sig-prose" />
+        <CourseTrail uses={uses} lessons={courseLessons} />
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(min(100%,240px),1fr))', gap: '12px', marginTop: '56px' }}>
           {prev ? (
             <Link href={prev.href} className="h-line30" style={adjCard}>
