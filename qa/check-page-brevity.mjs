@@ -33,9 +33,23 @@ const ENT = { '&amp;': '&', '&lt;': '<', '&gt;': '>', '&quot;': '"', '&#x27;': "
 const decode = (s) => s.replace(/&(?:amp|lt|gt|quot|apos|rsquo|#x27|#39);/g, (e) => ENT[e])
 const alnum = (t) => t.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '')
 
+/** The page with its HTML comments cut out, found by position so that no pattern leaves half a comment behind. */
+function withoutComments(source) {
+  let out = ''
+  let at = 0
+  for (;;) {
+    const open = source.indexOf('<!--', at)
+    if (open < 0) return out + source.slice(at)
+    out += source.slice(at, open)
+    const close = source.indexOf('-->', open + 4)
+    if (close < 0) return out
+    at = close + 3
+  }
+}
+
 /** The lines of a page's own text, in order: { text, tag }, with the text of marked, code and drawing elements left out. */
 export function linesOf(source) {
-  const html = source.replace(/<!--[\s\S]*?-->/g, '')
+  const html = withoutComments(source)
   const lines = []
   let line = ''
   let tag = ''
