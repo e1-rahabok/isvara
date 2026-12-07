@@ -161,7 +161,7 @@ Part 3, after: Part 3 introduction; 1 The World of Metrics (1.1 Metrics Nuances,
 
 ## The sidebar and the panel
 
-- The sidebar lists the chapters of the open Part with their numbers. The open chapter lists its sections under it, each with its number, whether the section has a page of its own or sits on the chapter's page. A section that sits on the chapter's page links to its anchor. Page cuts for length (the page splitter's 22,000-word limit) stay, and a page never changes a number.
+- The sidebar lists the chapters of the open Part with their numbers. The open chapter lists its sections under it, each with its number. Every section has a page of its own (R-CONTENT-031) and links to it, and a page never changes a number.
 - The panel "The Book, in its own order" lists each Part's chapters with their numbers and, under each chapter, its sections one level in. It no longer lists a section beside a chapter.
 - A page's title line, its trail, the previous and next links and the search results use the same numbers.
 - The numbers come from the heading depth in the Markdown, never from a count of pages.
