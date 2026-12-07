@@ -11,7 +11,6 @@ import { keepBookText } from '@/site-logic/book-reading/bookTextRegistry';
 import { BookText } from '@/user-interface/reader/BookText';
 import { PARTS } from '@/user-interface/frame/model';
 import { MONO } from '@/user-interface/frame/ui';
-import { ReaderActions } from '@/user-interface/screens/ReaderActions';
 import { HashResolver } from '@/user-interface/reader/HashResolver';
 import { ChapterNav } from '@/user-interface/reader/ChapterNav';
 import { ReaderLightbox } from '@/user-interface/reader/Lightbox';
@@ -227,9 +226,12 @@ export default async function Page({ params }: { params: Promise<{ slug: string;
                     {pages.filter((x) => !x.num).map((x) => {
                       const on = x.slug === page;
                       return (
-                        <Link key={x.slug} href={read(slug, x.slug)} aria-current={on ? 'page' : undefined} className={on ? undefined : 'h-text-accent'} style={{ padding: '6px 10px', borderRadius: '6px', background: on ? 'color-mix(in oklch, var(--accent-fill) 10%, transparent)' : 'none', color: on ? 'var(--accent)' : 'var(--mute2)' }}>
-                          {x.title}
-                        </Link>
+                        <Fragment key={x.slug}>
+                          <Link href={read(slug, x.slug)} aria-current={on ? 'page' : undefined} className={on ? undefined : 'h-text-accent'} style={{ padding: '6px 10px', borderRadius: '6px', background: on ? 'color-mix(in oklch, var(--accent-fill) 10%, transparent)' : 'none', color: on ? 'var(--accent)' : 'var(--mute2)' }}>
+                            {x.title}
+                          </Link>
+                          {on && outline.length > 0 && <ReaderOutline items={outline} />}
+                        </Fragment>
                       );
                     })}
                     {chapters.map((c) => {
@@ -237,9 +239,12 @@ export default async function Page({ params }: { params: Promise<{ slug: string;
                       const row = (e: { num: string; title: string; page: string; anchor: string }, deep: boolean) => {
                         const on = e.num === pg.num && e.page === page;
                         return (
-                          <Link key={e.num} href={addressOfEntry(slug, e)} aria-current={on ? 'page' : undefined} data-num={e.num} className={on ? undefined : 'h-text-accent'} style={{ padding: '6px 10px', paddingLeft: deep ? '24px' : '10px', borderRadius: '6px', background: on ? 'color-mix(in oklch, var(--accent-fill) 10%, transparent)' : 'none', color: on ? 'var(--accent)' : open ? 'var(--ink3)' : 'var(--mute2)' }}>
-                            {numbered(e.num, e.title)}
-                          </Link>
+                          <Fragment key={e.num}>
+                            <Link href={addressOfEntry(slug, e)} aria-current={on ? 'page' : undefined} data-num={e.num} className={on ? undefined : 'h-text-accent'} style={{ padding: '6px 10px', paddingLeft: deep ? '24px' : '10px', borderRadius: '6px', background: on ? 'color-mix(in oklch, var(--accent-fill) 10%, transparent)' : 'none', color: on ? 'var(--accent)' : open ? 'var(--ink3)' : 'var(--mute2)' }}>
+                              {numbered(e.num, e.title)}
+                            </Link>
+                            {on && outline.length > 0 && <ReaderOutline items={outline} />}
+                          </Fragment>
                         );
                       };
                       return (
@@ -267,8 +272,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string;
         </ChapterNav>
       </nav>
 
-      <article style={{ flex: '1 1 480px', minWidth: '0', maxWidth: '800px' }}>
-        <CourseTrail uses={uses} lessons={courseLessons} />
+      <article style={{ flex: '1 1 480px', minWidth: '0', maxWidth: '1000px' }}>
         {chapterSections.length > 0 && (
           <nav aria-label={`Sections of ${pg.title}`} data-chapter-sections style={{ margin: '28px 0 0' }}>
             <div style={kicker}>In this chapter</div>
@@ -278,6 +282,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string;
           </nav>
         )}
         <BookText key={textId} id={textId} src={`/book-text/${slug}/${page}`} className="sig-site prose sig-prose" />
+        <CourseTrail uses={uses} lessons={courseLessons} />
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(min(100%,240px),1fr))', gap: '12px', marginTop: '56px' }}>
           {prev ? (
             <Link href={prev.href} className="h-line30" style={adjCard}>
@@ -298,13 +303,6 @@ export default async function Page({ params }: { params: Promise<{ slug: string;
         </footer>
       </article>
 
-      <aside className="sig-reader-rail" style={{ flex: '0 1 240px', minWidth: 'min(100%,220px)', marginLeft: 'auto', position: 'sticky', top: '96px', display: 'flex', flexDirection: 'column', gap: '14px', maxHeight: 'calc(100vh - 120px)' }}>
-        {outline.length > 1 && <ReaderOutline items={outline} />}
-        <ReaderActions
-          question={`What are the key points of "${pg.title}" in ${book.title}, and how do I apply them?`}
-          chapter={chapter}
-        />
-      </aside>
     </main>
     </>
   );
