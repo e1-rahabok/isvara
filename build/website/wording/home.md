@@ -96,7 +96,7 @@ The Book
 
 ## book-text
 <!-- Shown: the text of the Book box -->
-The Executive Summary and four Parts, built on the SP5 Framework, the IT business strategy supported by five components: Policy, Pillars, Process, People, Platform. Read them in order, or start from the object, the technology or the operation you work on.
+The material has been optimized for on-line consumption. You can consume in 3 different ways. If you prefer the traditional reading, go to "Read as a book"
 
 ## book-in-order
 <!-- Shown: the grey label above the list of Parts, in the narrow column of the Book box -->
@@ -120,7 +120,7 @@ By Technologies
 
 ## book-open
 <!-- Shown: the button at the bottom of the Book box -->
-Open the Book
+Remove this line as it's not necessary. Each text above should be individual links.
 
 ## first-visit-text
 <!-- Shown: the box a first-time visitor sees beside the Book box -->
@@ -153,11 +153,11 @@ A tutorial on building with an AI agent
 
 ## built-text
 <!-- Shown: the text of that box -->
-How Isvara, Agent E2 and Private Cloud Manager were built with an AI agent. Each chapter is one page, and the templates are included.
+Learn how a multi-repository system (Isvara, Agent E2, Private Cloud Manager, vCommunity adapter) were built using the specification-driven AI development.
 
 ## built-link
 <!-- Shown: the link of that box -->
-Read the tutorial
+Remove this line as it's not necessary. The whole card is the link. 
 
 ## phone-section-label
 <!-- Shown: the name of the phone's area below the Ask box for a screen reader; not seen on the page -->
