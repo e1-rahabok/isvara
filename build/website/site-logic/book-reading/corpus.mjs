@@ -6,6 +6,7 @@ import path from 'node:path'
 import { extractFigures, figureAnchor } from './searchIndex.mjs'
 import { noteHtml } from './noteHtml.mjs'
 import { headingIds, noteHref, noteSections } from './notes.mjs'
+import { loadEntries } from './entries.mjs'
 
 // Tags come out until none is left, so a tag built from the pieces of another does not survive.
 function stripTags(text, by) {
@@ -109,5 +110,5 @@ export function loadCorpus(root = process.cwd()) {
       notes.push({ bookTitle: s.noteTitle, noteTitle: s.noteTitle, title: s.title, href: `${noteHref(s.id)}#${s.anchor}`, text, textLower: text.toLowerCase(), titleLower: s.title.toLowerCase() })
     }
   }
-  return { sections, notes, figures, terms: json('book/search-terms.json') }
+  return { sections, notes, figures, entries: loadEntries(root), terms: json('book/search-terms.json') }
 }

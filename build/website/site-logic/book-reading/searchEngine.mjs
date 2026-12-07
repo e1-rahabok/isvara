@@ -7,7 +7,7 @@ export const MAX_ITEMS = 8
 export const FILTER_NAMES = ['chapter', 'part', 'type']
 export const TYPE_VALUES = ['section', 'note', 'figure', 'term', 'myth', 'metric', 'tool', 'tutorial', 'app']
 const TYPE_OF = { section: 'section', note: 'note', figure: 'figure', glossary: 'term', misreading: 'myth', metric: 'metric', tool: 'tool', tutorial: 'tutorial', app: 'app' }
-const CAPS = { section: 12, note: 4, glossary: 3, figure: 3, misreading: 2, metric: 2 }
+const CAPS = { section: 12, note: 4, glossary: 3, figure: 3, misreading: 2, metric: 2, tool: 20, tutorial: 20, app: 20 }
 const FILTER_CAP = 20
 
 const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')

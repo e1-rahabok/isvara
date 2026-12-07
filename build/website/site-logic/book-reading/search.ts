@@ -53,8 +53,11 @@ export function searchAnswer(query: string, limit = 12, regex = false): SearchAn
   return { ...answer, results: answer.results.map((r) => (r.image ? { ...r, image: figureUrl(MEDIA_BASE, r.image) } : r)) };
 }
 
+// The Book's own kinds: the tools, the tutorial and the applications are groups of the search box, not of the MCP tool (R-SEARCH-005).
+const BOOK_KINDS = new Set(['section', 'note', 'glossary', 'figure', 'misreading', 'metric']);
+
 export function searchBooks(query: string, limit = 12, regex = false): SearchResult[] {
-  return searchAnswer(query, limit, regex).results;
+  return searchAnswer(query, limit, regex).results.filter((r) => BOOK_KINDS.has(r.kind));
 }
 
 // Warm the corpus at module load so the ~60ms parse is off the first search request's critical path.

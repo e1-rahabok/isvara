@@ -90,7 +90,7 @@ Milestone: M4.
 Test scenarios:
 - T-SEARCH-004a (anywhere, automated by a unit test of the search index, written in `qa/test-search-query.mjs`): `memory part:3` returns only Part 3 results; `memory chapter:2` returns only results of Chapter 2 of each Part by the numbers of the Book; `type:tool` alone lists every tool.
 - T-SEARCH-004b (anywhere, automated by the same unit test, written in `qa/test-search-query.mjs`): `type:figure balloon` returns only figures; `type:note blk-mq` returns the Linux storage note; `memory -type:figure` returns no figure; `memory type:fgure` answers with the unknown-value line and still returns the memory results.
-- T-SEARCH-004c (anywhere, page test, to write): type `type:tool capacity` in ⌘K; every listed result is in the group Tools and the Capacity planner is the first.
+- T-SEARCH-004c (anywhere, page test, to write): type `type:tool capacity` in ⌘K; every listed result is in the group Tools and the Capacity planner is the first. The server part (`type:tool capacity` lists only tools, the Capacity Planner first) is in `qa/test-search-query.mjs`; the box part comes with the box.
 
 ### R-SEARCH-005 Results come in four groups: Book, Tools, Tutorial, Applications
 
@@ -113,9 +113,9 @@ Milestone: M4.
 - And the row "Ask Agent E2" stays last (R-SEARCH-009)
 
 Test scenarios:
-- T-SEARCH-005a (anywhere, automated by a unit test of the search index and of the group builder, to write): on the real index, `capacity` returns results in Book and Tools; `spec-driven` returns Tutorial; `vcenter` returns Applications; a nonsense word returns no group.
+- T-SEARCH-005a (anywhere, automated by a unit test of the search index and of the group builder, written in `qa/test-search-query.mjs`): on the real index, `capacity` returns results in Book and Tools; `spec-driven` returns Tutorial; `vcenter` returns Applications; a nonsense word returns no group.
 - T-SEARCH-005b (anywhere, page test, to write): type `capacity`; the headings Book, Tools appear in that order, each result opens its address, and "Show all" on a group with more than 5 results shows the rest.
-- T-SEARCH-005c (anywhere, automated by a check of the built site, to write): every tool listed on `/tools`, every application on `/applications` and every chapter of `/how-its-built` has a search entry, and a page added to the lists gets one with no edit of the search code; this fails when one is missing.
+- T-SEARCH-005c (anywhere, automated by a check of the built site, written in `qa/check-search-entries.mjs`, run by `npm run check:search-entries`): every tool listed on `/tools`, every application on `/applications` and every chapter of `/how-its-built` has a search entry, and a page added to the lists gets one with no edit of the search code; this fails when one is missing.
 
 ### R-SEARCH-006 Every matched word is highlighted in the title and the snippet
 

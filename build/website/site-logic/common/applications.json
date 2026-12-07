@@ -1,0 +1,24 @@
+[
+  {
+    "id": "private-cloud-manager",
+    "name": "Private Cloud Manager",
+    "href": "/applications",
+    "description": "A web application for performance and capacity that runs on a Linux virtual machine in your own private cloud. It reads VCF Operations through the VCF vCommunity Adapter, and Agent E2 explains each score.",
+    "sources": ["user-interface/screens/ApplicationsContent.tsx"]
+  },
+  {
+    "id": "your-own-vcenter",
+    "name": "Your own vCenter",
+    "href": "/applications/your-own-vcenter",
+    "description": "A rebuilt vCenter screen with an overview of all your vCenters above it, in a browser. It reads sample data and RVTools files that you drop into the browser.",
+    "needs": "public/applications/your-own-vcenter/index.html",
+    "sources": ["public/applications/your-own-vcenter/index.html"]
+  },
+  {
+    "id": "vcommunity-pak",
+    "name": "VCF vCommunity Adapter",
+    "href": "/manual",
+    "description": "The management pack, one pak file, for VCF Operations. It computes key performance indicators and publishes them under the key prefix vCommunity.",
+    "sources": ["app/(about)/manual/page.tsx"]
+  }
+]
