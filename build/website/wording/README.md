@@ -20,6 +20,7 @@ Move status: in progress
 | Applications | `/applications` | [applications.md](applications.md) |
 | The SP5 Framework in its order | `/learn/sp5-framework` | [learn-sp5-framework.md](learn-sp5-framework.md) |
 | Practice | `/practice` | [practice.md](practice.md) |
+| MCP server | `/mcp` | [mcp.md](mcp.md) |
 | The whole concept | `/concept` | [concept.md](concept.md) |
 | Ask | `/ask` | [ask.md](ask.md) |
 | The Team | `/team` | [team.md](team.md) |
@@ -49,7 +50,6 @@ The words of these pages are still in the site's code, except for a page that is
 - `learn-point`
 - `learn-topic`
 - `manual`
-- `mcp`
 - `practice-mastery`
 - `practice-quiz`
 - `practice-week`
@@ -91,6 +91,9 @@ A visitor, a search engine or a person who shares a link reads each of these. No
 
 Moved in the second Home pull request: the tab-title ending, the keywords, and the structured data of the site and of the home page (`frame.md`, entries `tab-title-template`, `site-keyword-*`, `site-category`, `org-*`; `home.md`, entries `faq-*`, `product-*`, `guide-*`, `part-name`). A list is one entry for each item, so each keyword and each subject has its own heading. `npm run test:json-ld` compares the built data with a copy taken before the move.
 
+- The list of what the MCP server offers, shown on the MCP page.
+  - Typed in `site-logic/mcp/serverList.mjs` (groups, names, inputs, example calls and samples), which the server also reads.
+  - Read by visitors.
 - The name of the demo link, "Try the PCM demo".
   - Typed in `site-logic/common/pcmDemo.ts`, shared by the menu, the manual and the concept page.
   - Read by visitors.
