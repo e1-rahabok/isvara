@@ -37,7 +37,7 @@ export default function Page() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
-      <SitePage kicker={wording('applications', 'kicker')} title={vcenter ? wording('applications', 'title-both') : wording('applications', 'title-one')} wide>
+      <SitePage title={vcenter ? wording('applications', 'title-both') : wording('applications', 'title-one')} wide>
         <ApplicationsContent pcmDemo={PCM_DEMO_HREF} vcenter={vcenter} />
       </SitePage>
     </>

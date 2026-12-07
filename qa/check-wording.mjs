@@ -142,12 +142,12 @@ function readRepo() {
 
 // ---- the self-test: each planted copy must fail with its own message ----
 function selftest() {
-  const home = '# Home\n\nAddress: `/`.\n\n## title\n<!-- Shown: the title -->\nA title\n\n## count\n<!-- Shown: a count -->\nThere are {n} items\n';
+  const home = '# Home\n\nAddress: `/`.\n\n## title\n<!-- Shown: the title -->\nA title\n\n## count\n<!-- Shown: a count -->\nThere are {n} items\n\n## manual\n<!-- Shown: Long text. a page -->\nRun `vCommunity_<version>.pak`, then:\n\n```\nserver {\n  listen 443;\n}\n```\n';
   const readme = '# Wording\n\nMove status: in progress\n\n## Files\n\n| Page | Address | File |\n| --- | --- | --- |\n| Home | `/` | [home.md](home.md) |\n| Frame | every page | [frame.md](frame.md) |\n| Common | several pages | [common.md](common.md) |\n\n## Pages not yet moved\n\n- `about`\n\n## Pages with no wording of their own\n\n- `fleet`: shown only to the author\n';
   const good = () => ({
     files: { home, frame: '# Frame\n\nNo entries yet.\n', common: '# Common\n\nNo entries yet.\n' },
     readme, specs: ['home', 'about', 'fleet'],
-    code: [{ path: 'build/website/app/page.tsx', text: "wording('home', 'title'); wording('home', 'count', { n: 3 });" }],
+    code: [{ path: 'build/website/app/page.tsx', text: "wording('home', 'title'); wording('home', 'count', { n: 3 }); wording('home', 'manual');" }],
     moved: { home: ['x.tsx'] }, flagged: [[/\bseamless\b/i, 'drop it']],
   });
   const cases = [
@@ -158,10 +158,12 @@ function selftest() {
     ['an entry with no Shown comment (T-WORDING-002a)', (c) => { c.files.home += '\n## bare\nbare text\n'; c.code[0].text += " wording('home', 'bare');"; }, 'no "<!-- Shown'],
     ['a comment that never ends (T-WORDING-002a)', (c) => { c.files.home += '\n## open\n<!-- Shown: x -->\n<!-- never closed\nvalue\n'; c.code[0].text += " wording('home', 'open');"; }, 'never ends'],
     ['a tag in a value (T-WORDING-002a)', (c) => { c.files.home = c.files.home.replace('A title', 'A <b>title</b>'); }, 'holds a tag'],
-    ['a placeholder the read does not declare (T-WORDING-002b)', (c) => { c.code[0].text = "wording('home', 'title'); wording('home', 'count');"; }, 'holds {n}'],
-    ['a declared placeholder the value lacks (T-WORDING-002b)', (c) => { c.code[0].text = "wording('home', 'title', { z: 1 }); wording('home', 'count', { n: 3 });"; }, 'lacks'],
+    ['a tag outside a code mark in a long-prose value (T-WORDING-002c)', (c) => { c.files.home = c.files.home.replace('then:', 'then <b>stop</b>:'); }, 'holds a tag outside a code mark'],
+    ['a tag in a plain value even inside a code mark (T-WORDING-002c)', (c) => { c.files.home = c.files.home.replace('A title', 'Run `<version>`'); }, 'holds a tag'],
+    ['a placeholder the read does not declare (T-WORDING-002b)', (c) => { c.code[0].text = "wording('home', 'title'); wording('home', 'count'); wording('home', 'manual');"; }, 'holds {n}'],
+    ['a declared placeholder the value lacks (T-WORDING-002b)', (c) => { c.code[0].text = "wording('home', 'title', { z: 1 }); wording('home', 'count', { n: 3 }); wording('home', 'manual');"; }, 'lacks'],
     ['an empty entry (T-WORDING-003a)', (c) => { c.files.home = c.files.home.replace('A title', ''); }, 'is empty'],
-    ['an entry no code reads (T-WORDING-003a)', (c) => { c.code[0].text = "wording('home', 'count', { n: 3 });"; }, 'is read by no code'],
+    ['an entry no code reads (T-WORDING-003a)', (c) => { c.code[0].text = "wording('home', 'count', { n: 3 }); wording('home', 'manual');"; }, 'is read by no code'],
     ['a read of a name no file holds (T-WORDING-003a)', (c) => { c.code[0].text += " wording('home', 'missing');"; }, 'does not hold'],
     ['a read of a file that does not exist (T-WORDING-003a)', (c) => { c.code[0].text += " wording('nofile', 'x');"; }, 'does not exist'],
     ['a read that does not name the entry as plain text (T-WORDING-003a)', (c) => { c.code[0].text += ' wording(file, name);'; }, 'plain text'],

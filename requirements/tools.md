@@ -202,6 +202,7 @@ Design: the author named the tool the TCO calculator on 2026-12-06 ("the TCO cal
 - And the saving is a result: no input of the page holds a saving or a target saving, and the result may be negative and then reads "the private cloud costs more"
 - And each step can be opened or closed, and all six are open on first load at desktop width
 - And the tools index lists the calculator as a card after the capacity planner, in the group that holds the planner and the failover capacity, now named "Capacity, cost and failover", with the line "What a VM costs in each class of service, and how it compares with the public cloud, step by step." and the action "Follow the flow"; the card, the list's structured data, the sitemap, `llms.txt` and the downloads list name it, and `/tools/cost-calculator` redirects permanently to `/tools/tco-calculator`
+- And the Tools page lists the six tools, including the TCO calculator; its heading and its description are plain and carry no count and no phrase that sorts the tools (R-WS-049; E1's request of 2026-12-07 for plain, short page text)
 - And every word a visitor reads on the page comes from `build/website/wording/tool-tco-calculator.md`, which the build creates from the draft in [design/wording-drafts](../design/wording-drafts/tool-tco-calculator.md) (R-WORDING-001); the draft's example prices are marked as examples in its entries
 
 Test scenarios:
@@ -211,6 +212,8 @@ Test scenarios:
   - Why: this proves that the steps feed each other on the page, and not by a copy.
 - T-TOOL-011f (anywhere, page test and `node qa/test-dropped-tools.mjs`, changed so that its list of dropped addresses no longer holds this one): `/tools` lists the card and links to `/tools/tco-calculator`; that address answers 200 with the page; `/tools/cost-calculator` answers 308 to it; the sitemap, `llms.txt` and the tools index's structured data hold it.
   - Why: the old redirect and the dropped-tools test are the two places that would keep the page out.
+- T-TOOL-011g (anywhere, page test, `qa/test-tco-page.mjs` check D6): the Tools page lists the six tools by their addresses `/tools/advanced-troubleshooting`, `/tools/capacity-planner`, `/tools/dashboard-blueprint`, `/tools/failover-capacity`, `/tools/super-metric` and `/tools/tco-calculator`, counting a link only when it points to one of those six tool pages, so a script path under `/tools/` is not counted; the heading and the description hold no number word (one, two, three, four, five, six and the digits) and none of the phrases "interactive", "for private cloud operations" and "private-cloud tools".
+
 - T-TOOL-011c (anywhere, automated by a unit test of the module, to write): for every number the module returns, its formula text holds each of its inputs' values; a planted change of one input changes the text.
   - Why: a formula shown with stale values is worse than none.
 - T-TOOL-011d (anywhere, manual by QA): QA, as a VMware administrator, follows one number from the result back to the first step with no help but the page, and writes the chain down; QA recalculates the total by hand from the page's own formulas and gets the page's figure.
