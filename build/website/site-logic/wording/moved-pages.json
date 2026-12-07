@@ -45,7 +45,23 @@
   "tool-advanced-troubleshooting": [
     "app/(tools)/tools/advanced-troubleshooting/page.tsx",
     "app/(tools)/tools/advanced-troubleshooting/layout.tsx",
-    "user-interface/tools/advanced-troubleshooting/talkNotes.ts"
+    "user-interface/tools/advanced-troubleshooting/talkNotes.ts",
+    "user-interface/tools/advanced-troubleshooting/details/advanced-ops.tsx",
+    "user-interface/tools/advanced-troubleshooting/details/alerts.tsx",
+    "user-interface/tools/advanced-troubleshooting/details/availability.tsx",
+    "user-interface/tools/advanced-troubleshooting/details/capacity-management.tsx",
+    "user-interface/tools/advanced-troubleshooting/details/capacity.tsx",
+    "user-interface/tools/advanced-troubleshooting/details/cluster-imbalance.tsx",
+    "user-interface/tools/advanced-troubleshooting/details/codifying-incident.tsx",
+    "user-interface/tools/advanced-troubleshooting/details/configuration.tsx",
+    "user-interface/tools/advanced-troubleshooting/details/incident.tsx",
+    "user-interface/tools/advanced-troubleshooting/details/performance-metrics.tsx",
+    "user-interface/tools/advanced-troubleshooting/details/performance-troubleshooting.tsx",
+    "user-interface/tools/advanced-troubleshooting/details/performance.tsx",
+    "user-interface/tools/advanced-troubleshooting/details/premise.tsx",
+    "user-interface/tools/advanced-troubleshooting/details/risk-metrics.tsx",
+    "user-interface/tools/advanced-troubleshooting/details/stop-provisioning.tsx",
+    "user-interface/tools/advanced-troubleshooting/details/index.ts"
   ],
   "tool-capacity-planner": [
     "user-interface/tools/CapacityPlanner.tsx"

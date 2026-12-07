@@ -1,30 +1,30 @@
 import { Panel, P, Rule, Box, Arrow, Flow, D, SEV } from '../shared';
+import { useWording } from '@/site-logic/wording/WordingProvider';
 
 export default function CodifyingIncidentDetail() {
+  const wording = useWording();
   return (
     <Panel>
       <Flow>
-        <Box tone="alert">Incident!</Box>
+        <Box tone="alert">{wording('tool-advanced-troubleshooting', 'detail-codifying-incident-01')}</Box>
         <Arrow />
-        <Box>Vendor Recommendation</Box>
+        <Box>{wording('tool-advanced-troubleshooting', 'detail-codifying-incident-02')}</Box>
         <Arrow />
-        <Box tone="accent">Holistic Review</Box>
+        <Box tone="accent">{wording('tool-advanced-troubleshooting', 'detail-codifying-incident-03')}</Box>
       </Flow>
 
       <P style={{ marginTop: 22 }}>
-        The vendor scopes their fix to the object that broke. If it happened on VM 007, nobody
-        analysed your other thousand VMs.
+        {wording('tool-advanced-troubleshooting', 'detail-codifying-incident-04')}
       </P>
 
       <Rule />
 
       <div style={{ fontFamily: D, fontSize: 28, fontWeight: 600, color: SEV.red }}>
-        Watch for alert storms
+        {wording('tool-advanced-troubleshooting', 'detail-codifying-incident-05')}
       </div>
 
       <P style={{ marginTop: 10 }}>
-        Review the whole alert set top-down, as one integrated system, whenever you add something
-        new — and make sure remediation actions never conflict.
+        {wording('tool-advanced-troubleshooting', 'detail-codifying-incident-06')}
       </P>
     </Panel>
   );

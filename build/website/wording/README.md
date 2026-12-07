@@ -88,7 +88,7 @@ A visitor, a search engine or a person who shares a link reads each of these. No
 - The dashboard blueprint's audience names and Book link labels, and its copied and printed blueprint.
   - Typed in `site-logic/calculators/dashboardBlueprint.ts`, in objects and functions; the knowledge file text is Agent E2's.
   - Read by visitors.
-- The words inside the advanced troubleshooting map: its box fronts, detail panels, region names and link labels (the speaker notes have moved).
+- The words inside the advanced troubleshooting map: its box fronts, region names and link labels (the speaker notes and the detail panels have moved).
   - Typed in `user-interface/tools/advanced-troubleshooting/`, in components and data files; the page around it has moved.
   - Read by visitors.
 - The text of drawings that a script makes, and the weekly changes.
