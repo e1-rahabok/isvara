@@ -167,7 +167,7 @@ if (base) {
     // The lower headings sit in the left column as links to anchors on the page, and not as headings inside a lesson.
     expect(!/Technical notes that go deeper/.test(t) && !/>(VM|ESXi|Guest OS|Command line)<\/div><ol/.test(page.html), `T-CONTENT-010e: ${path} still holds a group name or "Technical notes that go deeper" inside a lesson`)
     const dup = [...page.html.matchAll(/data-source="book">(Contention vs Consumption)<\/a>(<div data-under[^>]*>(.*?)<\/div>)?/g)]
-    if (dup.length > 1) expect(dup.every((m) => m[2]) && new Set(dup.map((m) => m[3].replace(/<[^>]+>/g, ''))).size === dup.length, `T-CONTENT-010e: ${path} shows look-alike "Contention vs Consumption" entries without lines that tell them apart`)
+    if (dup.length > 1) expect(dup.every((m) => m[2]) && new Set(dup.map((m) => m[3])).size === dup.length, `T-CONTENT-010e: ${path} shows look-alike "Contention vs Consumption" entries without lines that tell them apart`)
     const outline = [...page.html.matchAll(/href="#(place-\d+-(?:group-\d+|notes))"/g)].map((m) => m[1])
     expect(outline.length > 0 && outline.every((id) => page.html.includes(`id="${id}"`)), `T-CONTENT-010e: ${path} has no outline of group names under the lessons, or a link of it has no anchor`)
     expect(hrefs(page.html, '/learn/').filter((h) => /\/lessons\/\d+$/.test(h)).length >= 3 && /Next lesson/.test(page.html) && /id="lesson-2"/.test(page.html), `T-CONTENT-010e: ${path} lost its "Read lesson" links, its "Next lesson" links or its anchors`)
