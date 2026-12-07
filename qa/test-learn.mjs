@@ -164,6 +164,10 @@ if (base) {
     for (const gone of ['A course', 'The Book’s own text, in a teaching order', 'Reads in the Book', 'Metrics Nuances', 'Metric Mastery']) expect(!t.includes(gone), `T-CONTENT-010e: ${path} still holds "${gone}"`)
     expect(!/\bPart \d ·/.test(t), `T-CONTENT-010e: ${path} still holds a line that starts "Part <n> ·" under an entry`)
     expect(!/<li id="lesson-\d+"[^>]*>\s*<div[^>]*>\s*<span/.test(page.html), `T-CONTENT-010e: ${path} still holds a number before a lesson heading`)
+    // The lower headings sit in the left column as links to anchors on the page, and not as headings inside a lesson.
+    expect(!/Technical notes that go deeper/.test(t) && !/>(VM|ESXi|Guest OS|Command line)<\/div><ol/.test(page.html), `T-CONTENT-010e: ${path} still holds a group name or "Technical notes that go deeper" inside a lesson`)
+    const outline = [...page.html.matchAll(/href="#(lesson-\d+-(?:group-\d+|notes))"/g)].map((m) => m[1])
+    expect(outline.length > 0 && outline.every((id) => page.html.includes(`id="${id}"`)), `T-CONTENT-010e: ${path} has no outline of group names under the lessons, or a link of it has no anchor`)
     expect(hrefs(page.html, '/learn/').filter((h) => /\/lessons\/\d+$/.test(h)).length >= 3 && /Next lesson/.test(page.html) && /id="lesson-2"/.test(page.html), `T-CONTENT-010e: ${path} lost its "Read lesson" links, its "Next lesson" links or its anchors`)
   }
   // T-CONTENT-009c: the Book in its order and the framework in its order; no Level 100 to 400 outside the Book's own text.

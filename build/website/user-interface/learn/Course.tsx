@@ -1,7 +1,7 @@
 import Link from '@/user-interface/frame/PageLink';
 import { BookRef } from './BookRef';
 import { MONO } from '../frame/ui';
-import { Notes, SectionBlocks, Sections, Trail, h1, h2, kicker, label, type SectionView } from './parts';
+import { Notes, SectionBlocks, Sections, Trail, groupId, groupsOf, h1, h2, kicker, label, notesId, type SectionView } from './parts';
 import { PathsNav, type PathsModel } from './PathsNav';
 import { SectionText } from './SectionText';
 import { WriteToUs } from './WriteToUs';
@@ -35,9 +35,12 @@ function Frame({ c, topic, current, children }: { c: CourseModel; topic: string;
             {c.lessons.map((l) => (
               <li key={l.n} style={{ display: 'flex', gap: '10px' }}>
                 <span style={{ flex: 'none', fontFamily: MONO, fontSize: '11.5px', color: 'var(--dim)', minWidth: '14px' }}>{l.check ? '✓' : l.n}</span>
-                {current === null
-                  ? <a href={`#lesson-${l.n}`} className="h-text-accent" style={{ color: 'var(--ink3)' }}>{l.title}</a>
-                  : <Link href={lessonHref(topic, l.n)} aria-current={l.n === current ? 'page' : undefined} className="h-text-accent" style={{ color: l.n === current ? 'var(--ink)' : 'var(--ink3)' }}>{l.title}</Link>}
+                <div>
+                  {current === null
+                    ? <a href={`#lesson-${l.n}`} className="h-text-accent" style={{ color: 'var(--ink3)' }}>{l.title}</a>
+                    : <Link href={lessonHref(topic, l.n)} aria-current={l.n === current ? 'page' : undefined} className="h-text-accent" style={{ color: l.n === current ? 'var(--ink)' : 'var(--ink3)' }}>{l.title}</Link>}
+                  {current === null && <Outline l={l} />}
+                </div>
               </li>
             ))}
           </ol>
@@ -45,6 +48,18 @@ function Frame({ c, topic, current, children }: { c: CourseModel; topic: string;
       </aside>
       <div style={{ flex: '1 1 560px', minWidth: '0', maxWidth: '800px' }}><RememberCourse topic={topic} />{children}</div>
     </main>
+  );
+}
+
+/** Under a lesson of the course page's left column: the group names and the technical notes of the lesson, each linking to its place in the lesson. */
+function Outline({ l }: { l: LessonView }) {
+  const names = groupsOf([...l.readFirst, ...l.sections]).map((g, gi) => ({ name: g.name, gi })).filter((g): g is { name: string; gi: number } => g.name !== null);
+  if (names.length === 0 && l.notes.length === 0) return null;
+  return (
+    <ul style={{ listStyle: 'none', margin: '4px 0 0', padding: '0', display: 'flex', flexDirection: 'column', gap: '3px', fontSize: '13px' }}>
+      {names.map((g) => <li key={g.gi}><a href={`#${groupId(l.n, g.gi)}`} className="h-text-accent" style={{ color: 'var(--mute)' }}>{g.name}</a></li>)}
+      {l.notes.length > 0 && <li><a href={`#${notesId(l.n)}`} className="h-text-accent" style={{ color: 'var(--mute)' }}>Technical notes</a></li>}
+    </ul>
   );
 }
 
@@ -85,10 +100,10 @@ export function Course({ c, topic }: { c: CourseModel; topic: string }) {
               )}
               {listed.length > 0 && (
                 <div style={{ marginTop: '20px' }}>
-                  <Sections sections={listed} />
+                  <Sections sections={listed} lesson={l.n} />
                 </div>
               )}
-              {l.notes.length > 0 && <div style={{ marginTop: '28px' }}><Notes notes={l.notes} /></div>}
+              {l.notes.length > 0 && <div style={{ marginTop: '28px' }}><Notes notes={l.notes} lesson={l.n} /></div>}
               {l.gap && <Gap c={c} l={l} />}
               <p style={{ margin: '24px 0 0', display: 'flex', flexWrap: 'wrap', gap: '8px 24px' }}>
                 {listed.length > 0 && <Link href={lessonHref(topic, l.n)} className="h-text-accent" style={{ fontWeight: '600', color: 'var(--accent)' }}>Read lesson {l.n} →</Link>}

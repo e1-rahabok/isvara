@@ -85,7 +85,7 @@ const PAGES = [
       HEADER,
       { c: 1, w: 9, y: 96, h: 60, t: 'Trail and title', l: ['The Book / Technology / CPU: a course in six lessons'] },
       { c: 10, w: 3, y: 96, h: 60, kind: 'input', t: 'Ask about CPU', l: ['Opens Ask about the topic'] },
-      { c: 1, w: 12, y: 172, h: 56, kind: 'input', t: 'Branch to', l: ['An object: Guest OS · VM · ESXi · Cluster · Datastore   An operation: Performance · Capacity …'] },
+      { c: 1, w: 12, y: 172, h: 56, kind: 'input', t: 'Branch to', l: ['An object: Guest OS · VM · ESXi · Cluster · Datastore   An operation: Performance · Capacity …', 'Lessons: each with its group names and technical notes as links into the lesson'] },
       { c: 1, w: 12, y: 244, h: 76, t: 'How CPU works in a virtual world', l: ['You will be able to: tell the Guest OS CPU from the VM and the host', 'Part 3, CPU: Architecture  ·  Technical note: NUMA →'] },
       { c: 1, w: 12, y: 330, h: 76, t: 'How CPU is measured, at each layer', l: ['You will be able to: read contention, wait and consumption counters', 'Part 3, CPU: VM, ESXi  ·  MS Windows: CPU  ·  esxtop →'] },
       { c: 1, w: 12, y: 416, h: 76, t: 'How CPU performance is managed', l: ['You will be able to: set and score a CPU promise per class of service', 'Part 1, Performance Management  ·  Part 3, Consumer Objects, Provider Objects →'] },

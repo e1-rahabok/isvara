@@ -260,7 +260,7 @@ The home page is one address for everyone. A first visit and a return differ onl
 1. **Header** (full width): isvara · Read · Ask · Applications · Practice · Tools · Downloads · Search ⌘K · theme
 2. **Trail and title** (columns 1 to 9 of 12): The Book / Technology / CPU: a course in six lessons
 3. **Ask about CPU** (columns 10 to 12 of 12, to use): Opens Ask about the topic
-4. **Branch to** (columns 1 to 12 of 12, to use): An object: Guest OS · VM · ESXi · Cluster · Datastore   An operation: Performance · Capacity …
+4. **Branch to** (columns 1 to 12 of 12, to use): An object: Guest OS · VM · ESXi · Cluster · Datastore   An operation: Performance · Capacity …; Lessons: each with its group names and technical notes as links into the lesson
 5. **How CPU works in a virtual world** (columns 1 to 12 of 12): You will be able to: tell the Guest OS CPU from the VM and the host; Part 3, CPU: Architecture  ·  Technical note: NUMA →
 6. **How CPU is measured, at each layer** (columns 1 to 12 of 12): You will be able to: read contention, wait and consumption counters; Part 3, CPU: VM, ESXi  ·  MS Windows: CPU  ·  esxtop →
 7. **How CPU performance is managed** (columns 1 to 12 of 12): You will be able to: set and score a CPU promise per class of service; Part 1, Performance Management  ·  Part 3, Consumer Objects, Provider Objects →
