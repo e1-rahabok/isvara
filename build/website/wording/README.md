@@ -33,6 +33,7 @@ Move status: in progress
 | Capacity planner | `/tools/capacity-planner` | [tool-capacity-planner.md](tool-capacity-planner.md) |
 | Tools | `/tools` | [tools.md](tools.md) |
 | Super metric builder | `/tools/super-metric` | [tool-super-metric.md](tool-super-metric.md) |
+| Dashboard blueprint | `/tools/dashboard-blueprint` | [tool-dashboard-blueprint.md](tool-dashboard-blueprint.md) |
 | Failover capacity | `/tools/failover-capacity` | [tool-failover-capacity.md](tool-failover-capacity.md) |
 | TCO calculator | `/tools/tco-calculator` | [tool-tco-calculator.md](tool-tco-calculator.md) |
 | Spec-driven Development contents | `/how-its-built` | [how-its-built.md](how-its-built.md) |
@@ -58,7 +59,6 @@ The words of these pages are still in the site's code, except for a page that is
 - `read-notes`
 - `read-page`
 - `tool-advanced-troubleshooting`
-- `tool-dashboard-blueprint`
 - `weekly-changes`
 - `weekly-changes-entry`
 
@@ -84,6 +84,9 @@ A visitor, a search engine or a person who shares a link reads each of these. No
   - Read by visitors.
 - The super metric builder's worked examples, function names, object names, metric notes, sources, the sentence that says what a formula reads, and its copied and printed result.
   - Typed in `site-logic/calculators/superMetric.ts`, in objects and functions.
+  - Read by visitors.
+- The dashboard blueprint's audience names and Book link labels, and its copied and printed blueprint.
+  - Typed in `site-logic/calculators/dashboardBlueprint.ts`, in objects and functions; the knowledge file text is Agent E2's.
   - Read by visitors.
 - The text of drawings that a script makes, and the weekly changes.
   - Typed in `site-logic/infographics/` and `site-logic/weekly-changes/`, in data files and scripts.

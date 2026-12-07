@@ -38,6 +38,10 @@
     "user-interface/tools/SuperMetric.tsx",
     "app/(tools)/tools/super-metric/layout.tsx"
   ],
+  "tool-dashboard-blueprint": [
+    "user-interface/tools/DashboardBlueprint.tsx",
+    "app/(tools)/tools/dashboard-blueprint/layout.tsx"
+  ],
   "tool-capacity-planner": [
     "user-interface/tools/CapacityPlanner.tsx"
   ],
