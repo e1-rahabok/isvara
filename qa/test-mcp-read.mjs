@@ -59,7 +59,7 @@ expect(clip('  short   text ') === 'short text', '002b: a short snippet is kept,
   expect(editionLine(ed).includes('0123456789') && editionLine(ed).includes('b539eea'), '009c: the edition line names the Word book and the export')
 }
 
-expect(idOfHref('/read/part-3/cpu/architecture#cpu-vs-vcpu') === 'part-3/cpu#cpu-vs-vcpu', 'idOfHref drops /read/')
+expect(idOfHref('/read/part-3/cpu/architecture#cpu-vs-vcpu') === 'part-3/cpu/architecture#cpu-vs-vcpu', 'idOfHref drops /read/')
 
 if (problems.length) {
   console.error(`MCP read rules: ${problems.length} problem(s)`)

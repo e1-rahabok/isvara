@@ -83,7 +83,7 @@ Source: Q-WS-43 ("It should fully take advantage of web experience"); the reader
 - And every figure has alt text from its caption or the sentence before it
 
 Test scenarios:
-- T-CONTENT-005a (anywhere, page test): on `/read/part-3/cpu`, open the first figure; it shows larger with its caption; Escape closes it; every `<img>` of the page has alt text.
+- T-CONTENT-005a (anywhere, page test): on `/read/part-3/cpu/architecture`, open the first figure; it shows larger with its caption; Escape closes it; every `<img>` of the page has alt text.
 
 ### R-CONTENT-006 A page shows where the reader is, and links everywhere
 
@@ -152,7 +152,7 @@ Source: the author, 2026-11-30 ("include files from https://github.com/e1-rahabo
 Test scenarios:
 - T-CONTENT-025a (anywhere, automated by the check of the page index, to write): with a fixture export of two notes and a list that names one, one page is built and the other is listed as not placed; a list that names a note the export lacks fails and names it.
 - T-CONTENT-025b (anywhere, automated by a unit test of the page builder, to write): a fixture note's words appear on its page in order; its Mermaid block becomes an SVG and its formula MathML; the page holds no Mermaid or LaTeX source as text.
-- T-CONTENT-025c (anywhere, page test): the section CPU vs vCPU of `/read/part-3/cpu`, which holds the two paragraphs on NUMA, shows the link to the note on NUMA; the note's page links back to that section; lesson 4 of the CPU course lists the note.
+- T-CONTENT-025c (anywhere, page test): the section CPU vs vCPU of `/read/part-3/cpu/architecture`, which holds the two paragraphs on NUMA, shows the link to the note on NUMA; the note's page links back to that section; lesson 4 of the CPU course lists the note.
 
 ## Ways into the Book
 
@@ -304,7 +304,7 @@ Source: Q-WS-100; answer to Q-WS-44; Q-WS-142 (the Book keeps today's pages and 
 Test scenarios:
 - T-CONTENT-015a (anywhere, page test): with script on, `/read/part-3/cpu#architecture` opens `/read/part-3/cpu/architecture`; `/guide` and `/map` answer 308 to `/learn`.
 - T-CONTENT-015b (anywhere, automated by `qa/check-book-moves.mjs`, run as `npm run check:book-moves` in CI): every page address of the index before a refresh is in the new index or in `build/website/book/book-moves.json`; a fixture index that drops a page with no entry fails and names it.
-- T-CONTENT-015c (anywhere, page test): `/read/part-1/cost--price-management` answers 308 to `/read/part-1/value-management`; `/read/part-4/automation` answers 308 to Part 4's opening page.
+- T-CONTENT-015c (anywhere, page test): `/read/part-1/cost--price-management` answers 308 to `/read/part-1/value-management/cost-versus-price`; `/read/part-4/automation` answers 308 to Part 4's opening page.
 
 ## How the Book is kept current
 

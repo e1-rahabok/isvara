@@ -209,7 +209,7 @@ if (base) {
   expect(real.framework.length === 7 && steps.every((s) => s.length > 0), 'T-CONTENT-009e: a step of the map has no block on the page')
   real.framework.forEach((f, i) => {
     expect((steps[i].match(/data-book-text/g) ?? []).length >= f.sections.length, `T-CONTENT-009e: step ${i + 1} (${f.line}) shows fewer blocks of the Book's text than it has sections`)
-    for (const s of f.sections) expect(hrefs(steps[i], '/read/').some((h) => h.startsWith(`/read/${s.book}/${s.page}#`)), `T-CONTENT-009e: step ${i + 1} has no link to ${s.book}/${s.page} (${s.heading})`)
+    for (const s of f.sections) expect(hrefs(steps[i], '/read/').some((h) => { const at = `/read/${s.book}/${s.page}`; return h === at || h.startsWith(`${at}#`) || h.startsWith(`${at}/`) }), `T-CONTENT-009e: step ${i + 1} has no link to ${s.book}/${s.page} (${s.heading})`)
   })
   expect(!/Lesson|Check yourself/i.test(text(withoutBookText(sp5.html))), 'T-CONTENT-009e: /learn/sp5-framework shows a lesson or a check yourself')
   expect(!/Level\s*[1-4]00/i.test(text(withoutBookText(sp5.html))), 'T-CONTENT-009e: /learn/sp5-framework holds a Level 100 to 400 label outside the Book\'s own text')

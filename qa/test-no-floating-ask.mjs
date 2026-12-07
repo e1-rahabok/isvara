@@ -8,7 +8,7 @@ const expect = (ok, name) => { if (!ok) problems.push(name) }
 const { chromium } = req('playwright-core')
 const exe = process.env.CHROME_PATH || process.env.CHROMIUM_PATH
 const browser = await chromium.launch({ ...(exe ? { executablePath: exe } : { channel: 'chrome' }), args: ['--no-sandbox'] })
-const PAGES = ['/', '/learn', '/read/part-3/cpu', '/how-its-built']
+const PAGES = ['/', '/learn', '/read/part-3/cpu/architecture', '/how-its-built']
 const ASK = 'Ask'
 try {
   for (const [width, height] of [[1280, 800], [375, 667]]) {

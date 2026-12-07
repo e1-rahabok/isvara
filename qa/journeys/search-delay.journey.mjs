@@ -16,7 +16,7 @@ export async function run(j) {
   const delays = []
   for (let i = 0; i < TRIES; i++) {
     await j.step(`try ${i + 1}: search and open a result`, async () => {
-      await j.open('/read/part-3/cpu')
+      await j.open('/read/part-3/cpu/architecture')
       await page.evaluate(() => { window.__events = [] })
       await page.keyboard.press('Control+K')
       const box = page.locator('[role="dialog"] input[aria-label^="Search"]')

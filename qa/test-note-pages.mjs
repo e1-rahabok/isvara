@@ -30,9 +30,9 @@ if (base) {
   const browser = await chromium.launch({ ...(exe ? { executablePath: exe } : { channel: 'chrome' }), args: ['--no-sandbox'] })
   try {
     const page = await browser.newPage()
-    await page.goto(`${base}/read/part-3/cpu`)
+    await page.goto(`${base}/read/part-3/cpu/architecture`)
     const link = page.locator('a[href="/read/notes/vmware-vsphere-numa-architecture-and-sizing-guide"]').first()
-    expect(await link.count() > 0, '025c: the section "CPU vs vCPU" of /read/part-3/cpu links to the note on NUMA')
+    expect(await link.count() > 0, '025c: the section "CPU vs vCPU" of /read/part-3/cpu/architecture links to the note on NUMA')
     expect(/Technical note/.test((await page.textContent('[data-note-link]')) ?? ''), '025c: the section shows "Technical note"')
     await page.goto(`${base}/read/notes/vmware-vsphere-numa-architecture-and-sizing-guide`)
     expect(await page.locator('a[href^="/read/part-3/cpu/architecture#cpu-vs-vcpu"]').count() > 0, '025c: the note links back to the section')

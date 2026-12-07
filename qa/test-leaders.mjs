@@ -17,8 +17,8 @@ const index = JSON.parse(readFileSync('book/chapter-index.json', 'utf8'))
 expect(rows.length === 11 && rows.every((r, i) => r.n === i + 1), 'T-SITE-014a: leaders.json does not hold eleven rows numbered in order')
 for (const r of rows) {
   if (!r.section) continue
-  const [, , book, page, anchor] = /^\/read\/([^/]+)\/([^/#]+)#(.+)$/.exec(r.section.href) ? ['', '', ...r.section.href.match(/^\/read\/([^/]+)\/([^/#]+)#(.+)$/).slice(1)] : []
-  expect(index.some((e) => e.book === book && e.page === page && e.anchor === anchor), `T-SITE-014a: row ${r.n} links to ${r.section.href}, which is not a section of the Book`)
+  // A section's address is its page, with `#<heading>` only for a heading below it (R-CONTENT-031): it is the href of an entry of the index.
+  expect(index.some((e) => e.href === r.section.href), `T-SITE-014a: row ${r.n} links to ${r.section.href}, which is not a section of the Book`)
 }
 const none = rows.filter((r) => !r.section)
 console.log(`leaders: ${none.length} rows have no section and show no link: ${none.map((r) => r.n).join(', ')}`)
