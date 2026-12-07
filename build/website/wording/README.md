@@ -23,6 +23,7 @@ Move status: in progress
 | MCP server | `/mcp` | [mcp.md](mcp.md) |
 | The whole concept | `/concept` | [concept.md](concept.md) |
 | Ask | `/ask` | [ask.md](ask.md) |
+| The manual | `/manual` | [manual.md](manual.md) |
 | The Team | `/team` | [team.md](team.md) |
 | Downloads | `/download` | [download.md](download.md) |
 | CIO brief | `/leaders` | [leaders.md](leaders.md) |
@@ -49,7 +50,6 @@ The words of these pages are still in the site's code, except for a page that is
 - `learn-lesson`
 - `learn-point`
 - `learn-topic`
-- `manual`
 - `practice-mastery`
 - `practice-quiz`
 - `practice-week`
