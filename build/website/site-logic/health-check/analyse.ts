@@ -172,7 +172,7 @@ const CHECKS: Check[] = [
   ...METRICS.map(contention),
   {
     id: 'mem-reclaim', lens: 'memory', label: 'Balloon, swap and compression', basis: 'principle', needs: ['vMemory'],
-    rule: 'Any ballooned, swapped or compressed memory is worth a look: the guide wants balloon at 0 where performance matters, and treats swap and compression as the more serious (it gives balloon 4x their threshold). The guide sets no count, so the bands are Isvara\'s: the share of powered-on VMs affected, swap and compression counted 4x; green only at zero.',
+    rule: 'Balloon should be 0 where performance matters; swap and compression are more serious, with a balloon threshold 4x theirs. The guide sets no count, so the bands are Isvara\'s: the share of powered-on VMs affected, swap and compression counted 4x, green only at zero.',
     cite: { label: 'Part 3 · Memory contention metrics', href: '/read/part-3/memory/vm#contention-metrics' },
     run: ({ on }) => {
       const read = on.filter((v) => v.balloonedMiB != null);
@@ -364,7 +364,7 @@ const CHECKS: Check[] = [
   },
   {
     id: 'guest-disk', lens: 'storage', label: 'Guest disk space', basis: 'principle', needs: ['vPartition'],
-    rule: 'The guide wants an alert before a guest partition runs out ("else the OS crashes"), in GB and %, but gives no number, so the bands are Isvara\'s: used over 85% yellow, over 90% orange, over 95% red. Swap partitions are left out, as the guide notes they sit near 100%.',
+    rule: 'The guide wants an alert before a guest partition runs out ("else the OS crashes"). It gives no number, so the bands are Isvara\'s: used over 85% yellow, over 90% orange, over 95% red. Swap partitions are left out; the guide notes they sit near 100%.',
     cite: { label: 'Part 3 · Guest OS storage', href: '/read/part-3/ms-windows/storage' },
     run: ({ partitions }) => {
       const read = partitions.filter((p) => p.freePct != null && !/swap/i.test(p.disk));
@@ -405,7 +405,7 @@ const CHECKS: Check[] = [
   },
   {
     id: 'tools', lens: 'config', label: 'VMware Tools', basis: 'principle', needs: ['vTools'],
-    rule: 'The guide: Tools should be installed, running and up to date on every VM, with a daily list of outdated ones that should be empty, and no more than three Tools versions. It sets no share, so the bands are Isvara\'s: any VM yellow, over 5% orange, over 20% red.',
+    rule: 'The guide wants Tools installed, running and up to date on every VM, a daily list of outdated ones that stays empty, and at most three Tools versions. It sets no share, so the bands are Isvara\'s: any VM yellow, over 5% orange, over 20% red.',
     cite: { label: 'Part 1 · Consumer objects', href: '/read/part-1/configuration-management/review-list#consumer-objects' },
     run: ({ on }) => {
       const read = on.filter((v) => v.tools != null);

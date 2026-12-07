@@ -21,7 +21,7 @@ export const countersFrom = (r: Report) => {
 };
 const scopeNote = (r: Report) => r.contention
   ? `Contention (CPU ready, memory and disk latency, dropped packets) is scored on the Operations Score curve from the counters for ${r.contention.vms.toLocaleString('en-GB')} VMs, ${countersFrom(r)}. RVTools figures are read at export time.`
-  : 'RVTools is one snapshot of inventory and configuration, read at export time. It carries no contention counters (CPU ready, memory and disk latency, dropped packets), so this is not an Operations Score: add a VCF Operations export of the four counters for that.';
+  : 'RVTools is one snapshot of inventory and configuration. It carries no contention counters (CPU ready, memory and disk latency, dropped packets), so this is not an Operations Score. Add a VCF Operations export of the four counters for that.';
 
 /** A spreadsheet treats a cell starting with = + - @ (or a tab/CR) as a formula. Values here come from
  *  an uploaded file, so a VM named "=HYPERLINK(...)" must stay text: prefix it with a quote. */
