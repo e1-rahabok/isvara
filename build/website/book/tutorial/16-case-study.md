@@ -143,6 +143,13 @@ Four connected repositories make one product. A knowledge service answers like a
 - **The fix.** [The map change](https://github.com/e1-rahabok/private-cloud-workspace/pull/385) adds a hash and the teaching phrases of each CLAUDE.md rule and each method file to a map. The check fails when a rule changes, a file is new, or a phrase leaves its chapter. [A one-line change](https://github.com/e1-rahabok/private-cloud-workspace/pull/387) rewords the heading. [The short-line check](https://github.com/e1-rahabok/private-cloud-workspace/pull/388) reads the site's rule on every tutorial file, and its tests plant the word limit and a long arrow chain.
 - **Lesson.** A promise to keep one file in step with another has no trigger, so write it as a check that fails when either changes. Run the rules of the site that shows a text on that text in its own repository.
 
+## Day seventeen: a page for each section
+
+- **The question.** The author found that a page of the Book could not be shared at the level of a section, and that three columns squeezed the text. The rulings are in the author's record, section "The page of the Book: two columns, and a link for each section".
+- **What the record shows.** The work went in the order the method sets: the specification and the wireframe first, then one pull request for the addresses, then one for the layout. The first pull request failed in CI three times, each time on something the local run had not covered. The roadmap line in the description did not match the line of the roadmap. A list of technical notes still named two old page addresses. A test comment held an old address that the link check read as a link. Then a test of the search box failed twice. A section is a short page, so the browser's load event came before the page could take a key press, and the test pressed too early. The first failure was called a flake; the second showed it was not.
+- **The fix.** The notes list names the new pages, the comment no longer holds an address, and the test waits until the page is interactive before it measures; its limit and number of tries did not change.
+- **Lesson.** Run every check that CI runs before the first push, not those that seem to touch the change. A change that makes pages shorter can break a test that relied on a slow page. A failure that comes back is not a flake: find its cause.
+
 ## Lessons by chapter
 
 | Chapter | Lesson |
@@ -171,3 +178,5 @@ Four connected repositories make one product. A knowledge service answers like a
 | 7 | Write the gaps between rows into the requirement, and measure them |
 | 12 | Keep two files in step with a check that fails when either changes |
 | 11 | Run the site's text rules on text in the repository that holds it |
+| 11 | Run every check of CI before the first push |
+| 10 | Wait until a short page is interactive before a test presses a key |
