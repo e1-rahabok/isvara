@@ -21,7 +21,7 @@ const META: Record<string, { title: string; description: string }> = {
   'part-1': {
     title: 'Part 1: Concepts of private-cloud operations',
     description:
-      'Part 1, Concepts: the pillars of IT operations management for a private cloud on VMware Cloud Foundation, and a paradigm that corrects old best practice.',
+      'Part 1, Concepts: the pillars of IT operations management for a private cloud. A paradigm that corrects old best practice.',
   },
   'part-2': {
     title: 'Part 2: Consumption, dashboards and alerts',

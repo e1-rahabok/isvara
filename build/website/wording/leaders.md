@@ -8,7 +8,7 @@ CIO brief: from reactive to proactive
 
 ## browser-description
 <!-- Shown: the short description that search results show under the title -->
-The author’s eleven SP5 corrections on one page, each with the Book section behind it where the Book has one: from reactive to proactive, from alert-driven to insight-driven.
+Eleven corrections, each with its Book section.
 
 ## trail-home
 <!-- Shown: the first step of the path above the title -->

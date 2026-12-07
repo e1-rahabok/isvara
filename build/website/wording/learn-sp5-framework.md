@@ -8,7 +8,7 @@ The SP5 framework, in its order
 
 ## browser-description
 <!-- Shown: the short description that search results show under the title -->
-The SP5 framework as the Book reads it: the Executive Summary, the service level agreement, the pillars, people and process, value, proactive operations, roles and the private cloud architect.
+What the SP5 Framework holds: the Executive Summary, the service level agreement, the pillars, people and process, value, proactive operations, roles and the private cloud architect.
 
 ## steps-label
 <!-- Shown: the label of the list of steps at the left, for a screen reader -->
