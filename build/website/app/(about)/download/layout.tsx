@@ -1,13 +1,15 @@
 import type { Metadata } from 'next';
 import { OG_IMAGE } from '@/site-logic/common/seo';
+import { readWording as wording } from '@/site-logic/wording/server';
+
+const TITLE = wording('download', 'browser-title');
 
 export const metadata: Metadata = {
-  title: 'Downloads',
-  description:
-    // 25-160 characters, per the SEO bounds in CLAUDE.md.
-    'The private-cloud field guide offline: Part PDFs, calculator spreadsheets, editable draw.io diagrams and sample VCF Operations reports, in one archive.',
+  title: TITLE,
+  // 25-160 characters, per the SEO bounds in CLAUDE.md.
+  description: wording('download', 'browser-description'),
   alternates: { canonical: '/download' },
-  openGraph: { images: OG_IMAGE, type: 'website', title: 'Downloads · Isvara', url: '/download' },
+  openGraph: { images: OG_IMAGE, type: 'website', title: `${TITLE} · Isvara`, url: '/download' },
 };
 
 export default function DownloadLayout({ children }: { children: React.ReactNode }) {

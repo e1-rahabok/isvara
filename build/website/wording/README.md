@@ -19,6 +19,7 @@ Move status: in progress
 | The Book: start page | `/learn` | [learn.md](learn.md) |
 | The SP5 Framework in its order | `/learn/sp5-framework` | [learn-sp5-framework.md](learn-sp5-framework.md) |
 | Practice | `/practice` | [practice.md](practice.md) |
+| Downloads | `/download` | [download.md](download.md) |
 | Header, menu and footer | every page | [frame.md](frame.md) |
 | Common text | several pages | [common.md](common.md) |
 | Capacity planner | `/tools/capacity-planner` | [tool-capacity-planner.md](tool-capacity-planner.md) |
@@ -34,7 +35,6 @@ The words of these pages are still in the site's code, except for a page that is
 - `applications`
 - `ask`
 - `concept`
-- `download`
 - `health-check`
 - `how-its-built-chapter`
 - `how-its-built-template`
@@ -91,6 +91,9 @@ A visitor, a search engine or a person who shares a link reads each of these. No
 
 Moved in the second Home pull request: the tab-title ending, the keywords, and the structured data of the site and of the home page (`frame.md`, entries `tab-title-template`, `site-keyword-*`, `site-category`, `org-*`; `home.md`, entries `faq-*`, `product-*`, `guide-*`, `part-name`). A list is one entry for each item, so each keyword and each subject has its own heading. `npm run test:json-ld` compares the built data with a copy taken before the move.
 
+- The names, notes and descriptions of the downloadable folders and files.
+  - Typed in `site-logic/common/downloads.ts`, in a list that the archive build also reads.
+  - Read by visitors.
 - The description of the SP5 drawing.
   - Typed in `site-logic/infographics/diagrams.mjs`, which a script also reads, so it cannot read the wording folder yet.
   - Holds the same definition of the SP5 Framework as `common.md`, entry `sp5-framework`. It moves with the drawings' pages.
