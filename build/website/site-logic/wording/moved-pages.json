@@ -50,6 +50,11 @@
     "user-interface/screens/Ask.tsx",
     "app/(asking)/ask/page.tsx"
   ],
+  "team": [
+    "user-interface/screens/Team.tsx",
+    "user-interface/learn/WriteToUsSection.tsx",
+    "app/(about)/team/page.tsx"
+  ],
   "download": [
     "user-interface/screens/Download.tsx",
     "app/(about)/download/page.tsx",
