@@ -1,7 +1,8 @@
 'use client';
 
 import Link from '@/user-interface/frame/PageLink';
-import { useEffect, useState } from 'react';
+import { Fragment, useEffect, useState } from 'react';
+import { useWording } from '@/site-logic/wording/WordingProvider';
 import { MCP_CFG, MCP_URL, hrefFor } from '../frame/model';
 import { useSig } from '../frame/store';
 import { MONO } from '../frame/ui';
@@ -16,8 +17,6 @@ const card: React.CSSProperties = { display: 'flex', flexDirection: 'column', pa
 const body: React.CSSProperties = { margin: '12px 0 0', fontSize: '15px', lineHeight: '1.6', color: 'var(--ink3)' };
 // The guide's measure: a month of 5-minute values per VM, summed up by the 99th percentile (not the peak).
 // The whole estate, opened in Fleet Console (the fleet_view tool), the same counters measured the same way.
-const ASK_FLEET = 'Read every vCenter, cluster, host, VM and datastore from VCF Operations, with the four counters for each VM (the 99th percentile of its 5-minute values over the last 30 days), and open them in the Isvara fleet view.';
-const ASK_VCF = 'Read CPU ready, memory contention, disk latency and transmit dropped packets for every VM over the last 30 days from VCF Operations, take the 99th percentile of each VM\'s 5-minute values, and run the Isvara health check on them.';
 // The VCF Operations setup, step by step, for the community VMware-Aria server (its README:
 // github.com/zw008/VMware-Aria). The password lives in .env, never in config.yaml.
 const VCF_YAML = 'targets:\n  prod:\n    host: vcf-ops.example.com\n    username: readonly-user\n    port: 443\n    verify_ssl: true\n    auth_source: LOCAL\ndefault_target: prod';
@@ -31,13 +30,28 @@ const DESKTOP_BOTH = JSON.stringify({
     'vmware-aria': { command: 'vmware-aria', args: ['mcp'] },
   },
 }, null, 2);
+// Names of files, commands and tools: code, not words of the page.
+const PATH_CONFIG = '~/.vmware-aria/config.yaml';
+const PATH_ENV = '~/.vmware-aria/.env';
+const CMD_DOCTOR = 'vmware-aria doctor';
+const FILE_DESKTOP = 'claude_desktop_config.json';
+const TOOL_ASK = 'ask_isvara';
+const EXAMPLE_ID = 'part-3/cpu#cpu-vs-vcpu';
+const CMD_BRIDGE = `npx mcp-remote ${MCP_URL}`;
+const NAME_UV = 'uv';
 const pathCode: React.CSSProperties = { fontFamily: MONO, fontSize: '13px', color: 'var(--ink)' };
-/** `kind?` read as "kind (optional)". */
-const inputsText = (inputs: string) => inputs.replace(/(\w+)\?/g, '$1 (optional)');
+/** A wording entry read with each {name} filled as [name], then swapped for a piece of the page, such as a link. */
+const rich = (text: string, parts: Record<string, React.ReactNode>) =>
+  text.split(/(\[\w+\])/).map((p, i) => <Fragment key={i}>{parts[p.slice(1, -1)] ?? p}</Fragment>);
 
 export function Mcp() {
   const { S, copy } = useSig();
-  const label = (k: string) => (S.copied === k ? 'Copied ✓' : 'Copy');
+  const wording = useWording();
+  const ASK_FLEET = wording('mcp', 'ask-fleet');
+  const ASK_VCF = wording('mcp', 'ask-vcf');
+  const label = (k: string) => (S.copied === k ? wording('mcp', 'copied') : wording('mcp', 'copy'));
+  // `kind?` is read as "kind (optional)".
+  const inputsText = (inputs: string) => inputs.replace(/(\w+)\?/g, (_m, name: string) => wording('mcp', 'optional', { name }));
   // The health check's "Connect" lands on #vcf-operations: open the steps for it.
   const [steps, setSteps] = useState(false);
   useEffect(() => {
@@ -54,59 +68,59 @@ export function Mcp() {
     </div>
   );
   const SETUP: [title: string, how: React.ReactNode, blocks: React.ReactNode][] = [
-    ['Install the VCF Operations connector',
-      <>On a machine that can reach VCF Operations. It needs <a href="https://docs.astral.sh/uv/" target="_blank" rel="noopener noreferrer" className="h-text-accent" style={{ color: 'var(--accent)' }}>uv</a>.</>,
+    [wording('mcp', 'setup-1-title'),
+      <>{rich(wording('mcp', 'setup-1-how', { uv: '[uv]' }), { uv: <a href="https://docs.astral.sh/uv/" target="_blank" rel="noopener noreferrer" className="h-text-accent" style={{ color: 'var(--accent)' }}>{NAME_UV}</a> })}</>,
       code('s-install', 'uv tool install vmware-aria')],
-    ['Give it your login',
-      <>Save this as <code style={pathCode}>~/.vmware-aria/config.yaml</code>, with your VCF Operations address and a read-only user:</>,
+    [wording('mcp', 'setup-2-title'),
+      <>{rich(wording('mcp', 'setup-2-how', { path: '[path]' }), { path: <code style={pathCode}>{PATH_CONFIG}</code> })}</>,
       <>
         {code('s-yaml', VCF_YAML)}
-        <p style={{ margin: '14px 0 0' }}>Put the password in <code style={pathCode}>~/.vmware-aria/.env</code>:</p>
+        <p style={{ margin: '14px 0 0' }}>{rich(wording('mcp', 'setup-2-password', { path: '[path]' }), { path: <code style={pathCode}>{PATH_ENV}</code> })}</p>
         {code('s-env', VCF_ENV)}
-        <p style={{ margin: '14px 0 0' }}>Then run <code style={pathCode}>vmware-aria doctor</code> to check it connects.</p>
+        <p style={{ margin: '14px 0 0' }}>{rich(wording('mcp', 'setup-2-doctor', { command: '[command]' }), { command: <code style={pathCode}>{CMD_DOCTOR}</code> })}</p>
       </>],
-    ['Add both servers to your agent',
-      'In Claude Code, run:',
+    [wording('mcp', 'setup-3-title'),
+      wording('mcp', 'setup-3-how'),
       <>
         {code('s-cc', CLAUDE_CODE)}
         <p style={{ margin: '14px 0 0' }}>
-          In Claude Desktop, put both in <code style={pathCode}>claude_desktop_config.json</code> instead{' '}
-          <button type="button" onClick={() => copy('s-desk', DESKTOP_BOTH)} style={{ ...copyBtn, marginLeft: '6px' }}>{S.copied === 's-desk' ? 'Copied ✓' : 'Copy config'}</button>
+          {rich(wording('mcp', 'setup-3-desktop', { file: '[file]' }), { file: <code style={pathCode}>{FILE_DESKTOP}</code> })}{' '}
+          <button type="button" onClick={() => copy('s-desk', DESKTOP_BOTH)} style={{ ...copyBtn, marginLeft: '6px' }}>{S.copied === 's-desk' ? wording('mcp', 'copied') : wording('mcp', 'copy-config')}</button>
         </p>
-        <p style={{ margin: '10px 0 0' }}>Restart the agent.</p>
+        <p style={{ margin: '10px 0 0' }}>{wording('mcp', 'setup-3-restart')}</p>
       </>],
-    ['Ask it',
-      'Paste this, then open the link it returns to see every cluster scored:',
+    [wording('mcp', 'setup-4-title'),
+      wording('mcp', 'setup-4-how'),
       <>
         {code('s-ask', ASK_VCF, true)}
-        <p style={{ margin: '14px 0 0' }}>Or, for the whole estate in Fleet Console, every vCenter as if from RVTools:</p>
+        <p style={{ margin: '14px 0 0' }}>{wording('mcp', 'setup-4-fleet')}</p>
         {code('s-fleet', ASK_FLEET, true)}
       </>],
   ];
 
   return (
     <main style={{ maxWidth: '1360px', margin: '0 auto', padding: 'clamp(48px,7vw,96px) clamp(18px,4vw,56px)' }}>
-      <div style={{ fontFamily: MONO, fontSize: '12px', letterSpacing: '.08em', textTransform: 'uppercase', color: 'var(--accent)' }}>Model Context Protocol</div>
-      <h1 style={{ margin: '16px 0 0', fontSize: 'clamp(46px,6.5vw,88px)', fontWeight: '500', letterSpacing: '-.045em', lineHeight: '.98' }}>Isvara, in your agent.</h1>
+      <div style={{ fontFamily: MONO, fontSize: '12px', letterSpacing: '.08em', textTransform: 'uppercase', color: 'var(--accent)' }}>{wording('mcp', 'kicker')}</div>
+      <h1 style={{ margin: '16px 0 0', fontSize: 'clamp(46px,6.5vw,88px)', fontWeight: '500', letterSpacing: '-.045em', lineHeight: '.98' }}>{wording('mcp', 'title')}</h1>
       <p style={{ margin: '24px 0 0', maxWidth: '720px', fontSize: 'clamp(16px,1.4vw,18px)', lineHeight: '1.6', color: 'var(--mute)', textWrap: 'pretty' }}>
-        Add one URL and any MCP client can ask, run the health check on live counters and read the guide.
+        {wording('mcp', 'intro')}
       </p>
       <div style={{ ...panel, maxWidth: '720px', marginTop: '40px', border: '1px solid color-mix(in oklch, var(--accent-fill) 40%, transparent)' }}>
-        <div style={{ fontFamily: MONO, fontSize: '12px', color: 'var(--mute)' }}>Add as a custom connector in Claude, or in any MCP client</div>
+        <div style={{ fontFamily: MONO, fontSize: '12px', color: 'var(--mute)' }}>{wording('mcp', 'connector-label')}</div>
         <div style={{ ...line, marginTop: '12px' }}>
           <span style={{ flex: '1', minWidth: '0', overflowWrap: 'anywhere' }}>{MCP_URL}</span>
           <button type="button" onClick={() => copy('url', MCP_URL)} style={copyBtn}>{label('url')}</button>
         </div>
         <details style={{ marginTop: '14px' }}>
-          <summary className="h-text-accent" style={{ cursor: 'pointer', fontSize: '14px', color: 'var(--ink3)' }}>Client without remote servers?</summary>
-          <p style={{ margin: '10px 0 0', fontSize: '14px', lineHeight: '1.6', color: 'var(--mute)' }}>Bridge it locally with mcp-remote:</p>
+          <summary className="h-text-accent" style={{ cursor: 'pointer', fontSize: '14px', color: 'var(--ink3)' }}>{wording('mcp', 'bridge-summary')}</summary>
+          <p style={{ margin: '10px 0 0', fontSize: '14px', lineHeight: '1.6', color: 'var(--mute)' }}>{wording('mcp', 'bridge-text')}</p>
           <div style={{ ...line, marginTop: '10px' }}>
             <span style={{ color: 'var(--dim)' }}>$</span>
-            <span style={{ flex: '1', minWidth: '0', overflowWrap: 'anywhere' }}>npx mcp-remote {MCP_URL}</span>
+            <span style={{ flex: '1', minWidth: '0', overflowWrap: 'anywhere' }}>{CMD_BRIDGE}</span>
             <button type="button" onClick={() => copy('npx', 'npx mcp-remote ' + MCP_URL)} style={copyBtn}>{label('npx')}</button>
           </div>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: '12px', marginTop: '14px' }}>
-            <span style={{ minWidth: '0', fontFamily: MONO, fontSize: '12px', color: 'var(--mute)', overflowWrap: 'anywhere' }}>claude_desktop_config.json</span>
+            <span style={{ minWidth: '0', fontFamily: MONO, fontSize: '12px', color: 'var(--mute)', overflowWrap: 'anywhere' }}>{FILE_DESKTOP}</span>
             <button type="button" onClick={() => copy('cfg', MCP_CFG)} style={copyBtn}>{label('cfg')}</button>
           </div>
           <pre style={{ margin: '10px 0 0', padding: '16px', borderRadius: '8px', background: 'var(--bg)', fontFamily: MONO, fontSize: '13px', lineHeight: '1.7', color: 'var(--ink3)', overflow: 'auto' }}>{MCP_CFG}</pre>
@@ -114,12 +128,12 @@ export function Mcp() {
       </div>
 
       <section style={section}>
-        <h2 style={h2}>What the server offers.</h2>
+        <h2 style={h2}>{wording('mcp', 'offers-heading')}</h2>
         <p style={{ ...body, maxWidth: '720px' }}>
-          Only <code style={pathCode}>ask_isvara</code> calls a model, and it is the only one that can take minutes. Every other entry reads the Book or does plain maths, at no model cost. The server keeps only how many times each tool was called, and nothing a caller sends.
+          {rich(wording('mcp', 'offers-model', { tool: '[tool]' }), { tool: <code style={pathCode}>{TOOL_ASK}</code> })}
         </p>
         <p style={{ ...body, maxWidth: '720px' }}>
-          Agent E2 answers the questions asked on this site. Its knowledge is a set of notes, called knowledge files, that are written for an AI model to read. A section ID is the address of a section of the Book without the site name, such as <code style={pathCode}>part-3/cpu#cpu-vs-vcpu</code>. An input marked optional can be left out.
+          {rich(wording('mcp', 'offers-terms', { example: '[example]' }), { example: <code style={pathCode}>{EXAMPLE_ID}</code> })}
         </p>
         {GROUPS.map((g) => (
           <div key={g} style={{ marginTop: '32px' }}>
@@ -129,9 +143,9 @@ export function Mcp() {
                 <div key={e.name} style={card}>
                   <code style={{ fontFamily: MONO, fontSize: '14px', color: 'var(--accent)', overflowWrap: 'anywhere' }}>{e.name}</code>
                   <span style={{ marginTop: '6px', fontFamily: MONO, fontSize: '11.5px', letterSpacing: '.06em', textTransform: 'uppercase', color: 'var(--mute)' }}>
-                    {e.kind === 'template' ? 'resource template' : e.kind}{e.model ? ', uses a model' : ', no model'}
+                    {e.kind === 'template' ? wording('mcp', 'kind-template') : e.kind}, {e.model ? wording('mcp', 'uses-model') : wording('mcp', 'no-model')}
                   </span>
-                  <p style={body}>Inputs: {inputsText(e.inputs)}.</p>
+                  <p style={body}>{wording('mcp', 'inputs', { inputs: inputsText(e.inputs) })}</p>
                   <pre style={{ margin: '10px 0 0', padding: '10px 12px', borderRadius: '8px', background: 'var(--bg)', fontFamily: MONO, fontSize: '12.5px', lineHeight: '1.6', color: 'var(--ink3)', whiteSpace: 'pre-wrap', overflowWrap: 'anywhere' }}>{e.call}</pre>
                   <p style={body}>{e.sample}</p>
                 </div>
@@ -142,28 +156,26 @@ export function Mcp() {
       </section>
 
       <section id="vcf-operations" style={{ ...section, scrollMarginTop: '96px' }}>
-        <h2 style={h2}>Connect VCF Operations.</h2>
+        <h2 style={h2}>{wording('mcp', 'vcf-heading')}</h2>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(min(100%,300px),1fr))', gap: '12px', marginTop: '24px' }}>
           <div style={card}>
             <span style={{ fontFamily: MONO, fontSize: '12px', color: 'var(--accent)' }}>01</span>
-            <p style={body}>Add Isvara to your agent with the URL above.</p>
+            <p style={body}>{wording('mcp', 'step-1')}</p>
           </div>
           <div style={card}>
             <span style={{ fontFamily: MONO, fontSize: '12px', color: 'var(--accent)' }}>02</span>
             <p style={body}>
-              Add a VCF Operations MCP server to the same agent, such as the community{' '}
-              <a href="https://github.com/zw008/VMware-Aria" target="_blank" rel="noopener noreferrer" className="h-text-accent" style={{ color: 'var(--accent)' }}>VMware-Aria</a>{' '}
-              (not a Broadcom product).
+              {rich(wording('mcp', 'step-2', { link: '[link]' }), { link: <a href="https://github.com/zw008/VMware-Aria" target="_blank" rel="noopener noreferrer" className="h-text-accent" style={{ color: 'var(--accent)' }}>{wording('mcp', 'step-2-link')}</a> })}
             </p>
           </div>
           <div style={card}>
             <span style={{ fontFamily: MONO, fontSize: '12px', color: 'var(--accent)' }}>03</span>
-            <p style={body}>Ask it: &ldquo;{ASK_VCF}&rdquo;</p>
+            <p style={body}>{wording('mcp', 'step-3', { prompt: ASK_VCF })}</p>
             <button type="button" onClick={() => copy('vcf', ASK_VCF)} style={{ ...copyBtn, alignSelf: 'flex-start', marginTop: '14px' }}>{label('vcf')}</button>
           </div>
         </div>
         <details open={steps} onToggle={(e) => setSteps(e.currentTarget.open)} style={{ ...panel, marginTop: '12px', padding: '0' }}>
-          <summary className="h-text-accent" style={{ padding: '18px 22px', cursor: 'pointer', fontSize: '15px', fontWeight: '500' }}>Step-by-step setup</summary>
+          <summary className="h-text-accent" style={{ padding: '18px 22px', cursor: 'pointer', fontSize: '15px', fontWeight: '500' }}>{wording('mcp', 'setup-summary')}</summary>
           <ol style={{ margin: '0', padding: '0 22px 22px', listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '24px' }}>
             {SETUP.map(([title, how, blocks], i) => (
               <li key={title} style={{ display: 'grid', gridTemplateColumns: '28px minmax(0,1fr)', gap: '0 8px', maxWidth: '760px' }}>
@@ -177,12 +189,11 @@ export function Mcp() {
             ))}
           </ol>
           <p style={{ margin: '0', padding: '16px 22px 20px', borderTop: '1px solid rgba(var(--line-rgb),.08)', fontSize: '14px', lineHeight: '1.6', color: 'var(--mute)' }}>
-            No agent? Export the four counters per VM (each one’s 99th percentile over the last month) from a VCF Operations list view as CSV and drop it on the{' '}
-            <Link href={hrefFor('healthCheck')} className="sig-btn h-text-accent" style={{ display: 'inline', color: 'var(--accent)' }}>health check</Link>.
+            {rich(wording('mcp', 'no-agent', { link: '[link]' }), { link: <Link href={hrefFor('healthCheck')} className="sig-btn h-text-accent" style={{ display: 'inline', color: 'var(--accent)' }}>{wording('mcp', 'no-agent-link')}</Link> })}
           </p>
         </details>
         <p style={{ margin: '16px 0 0', fontSize: '14px', lineHeight: '1.6', color: 'var(--mute)' }}>
-          Your credentials stay with your agent. Isvara only sees the counters and stores nothing.
+          {wording('mcp', 'credentials')}
         </p>
       </section>
     </main>
