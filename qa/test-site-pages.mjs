@@ -80,6 +80,7 @@ try {
   expect(gitea.includes('https://github.com/e1-rahabok/agent-e2/blob/main/benchmark/models.md'), '004c: the page links to Agent E2 models.md')
   for (const name of ['gemma 4 31b', 'qwen3.8 27b', 'muse-glimmer 30b']) expect(m.includes(name), `004c: the model ${name} is named`)
   expect(m.includes('default: gemma 4 31b') && m.includes('alternative, muse-glimmer') && m.includes('alternative, qwen3.8'), '004c: the default model and the two alternatives are named')
+  expect(m.includes('proxy_pass http://127.0.0.1:8080') && m.includes('set the policy before you create an instance') && m.includes('gitea:28.4.0'), '004c: the nginx file, the policy step and the Gitea tag are on the page')
   expect(!/git clone https:\/\/github\.com/.test(m) && /git clone https:\/\/<gitea-address>/.test(m), '004c: the clone steps read from the Gitea server, not from github.com')
   const ids = await page.$$eval('main h2[id], main h3[id]', (h) => h.map((x) => x.id))
   const hrefs = await page.$$eval('main a[href^="#"]', (l) => l.map((a) => a.getAttribute('href').slice(1)))

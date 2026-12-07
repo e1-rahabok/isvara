@@ -44,9 +44,26 @@ const GITEA_DOCKER = 'https://docs.gitea.com/installation/install-with-docker';
 const GITEA_MIRROR = 'https://docs.gitea.com/usage/repo-mirror';
 
 
+const NGINX = `server {
+    listen 443 ssl;
+    server_name _;
+
+    ssl_certificate     /etc/ssl/certs/pcm.crt;
+    ssl_certificate_key /etc/ssl/private/pcm.key;
+    ssl_protocols       TLSv1.2 TLSv1.3;
+
+    location / {
+        proxy_pass http://127.0.0.1:8080;
+        proxy_set_header Host $host;
+        proxy_set_header X-Forwarded-For $remote_addr;
+        proxy_set_header X-Forwarded-Proto https;
+        proxy_read_timeout 200s;
+    }
+}`;
+
 const COMPOSE = `services:
   server:
-    image: docker.gitea.com/gitea:<tag>
+    image: docker.gitea.com/gitea:28.4.0
     container_name: gitea
     environment:
       - USER_UID=1000
@@ -93,12 +110,12 @@ export default function Page() {
         </ul>
 
         <h2 id="basic-deployment">Basic Deployment</h2>
-        <p>This deployment is just the pak. You install one file in VCF Operations. You need no Git server, no GitHub repository, no Linux VM, no Private Cloud Manager and no Agent E2. The metrics, KPIs, properties, dashboards, reports and alerts then run in your own VCF Operations.</p>
+        <p>This deployment is just the pak, the package file of a management pack (PAK). You install one file in VCF Operations. You need no Git server, no GitHub repository, no Linux VM, no Private Cloud Manager and no Agent E2. The metrics, KPIs, properties, dashboards, reports and alerts then run in your own VCF Operations.</p>
         <h3 id="basic-before">Before you start</h3>
         <ul>
           <li>VCF Operations 8.18 or later, and vCenter Server 8 or later, including VCF 9.x.</li>
           <li>A VCF Operations Cloud Proxy that can reach the vCenter Server.</li>
-          <li>Each Cloud Proxy can reach the container registry <code>ghcr.io</code> over HTTPS. If it cannot, follow the <a href={`${ADAPTER_DOCS}/installation-guide/dark-site.md`} target="_blank" rel="noopener">dark site installation</a> to use a private registry.</li>
+          <li>Each Cloud Proxy can reach the container registry <code>ghcr.io</code> over an encrypted connection (HTTPS). If it cannot, follow the <a href={`${ADAPTER_DOCS}/installation-guide/dark-site.md`} target="_blank" rel="noopener">dark site installation</a> to use a private registry.</li>
           <li>A vCenter account with the Read-only role, with Propagate to children selected, and the <code>Host.Configuration.ImageConfiguration</code> privilege. <a href={`${ADAPTER_DOCS}/installation-guide/system-requirements.md`} target="_blank" rel="noopener">System requirements</a> lists the rest.</li>
         </ul>
         <h3 id="basic-end">What you have at the end</h3>
@@ -108,6 +125,7 @@ export default function Page() {
           <li><b>Get the pak.</b> Download <code>vCommunity_&lt;version&gt;.pak</code> from the <a href={`${GH}/PCM-Adapter/releases`} target="_blank" rel="noopener">Releases page</a> of the adapter. You clone nothing. <i>Check: the file name holds a version number.</i></li>
           <li><b>Allow unsigned paks, once for each VCF Operations instance.</b> The pak is not signed by VMware or Broadcom. Open <code>https://&lt;VCF_Ops&gt;/admin</code>, go to Administrator Settings, then Security Settings, and turn on Activate Unsigned PAK Installation. <i>Check: the installation wizard in the next step shows the checkbox &quot;Ignore the PAK file signature checking&quot;.</i></li>
           <li><b>Install the pak.</b> Go to Administration, Integrations, Repository and click Add. Browse to the pak and select &quot;Ignore the PAK file signature checking&quot;. Upload, click Next, accept the End User License Agreement, click Next, then Finish. <i>Check: VCF vCommunity Adapter is listed on the Repository tab.</i></li>
+          <li><b>Set the policy before you create an instance.</b> Some host network metrics the adapter reads are off by default in VCF Operations, so features that use them show no data. Follow <a href={`${ADAPTER_DOCS}/configuration-guide/policy.md`} target="_blank" rel="noopener">Policy</a>: under Administration, Configurations, Policy Definition, edit the policy that applies to your ESXi hosts, activate the metrics the guide lists under Host System, Network, and save. <i>Check: the metrics have data from the next collection cycle.</i></li>
           <li><b>Create an adapter instance for each vCenter.</b> Installing the pak does not start collection. Follow <a href={`${ADAPTER_DOCS}/configuration-guide/adapter-instance.md`} target="_blank" rel="noopener">Adapter Instance</a>. <i>Check: under Administration, Integrations, Accounts, the instance shows Collecting after about 5 minutes, and its tooltip says &quot;Status: Data receiving&quot;.</i></li>
           <li><b>After each upgrade, restart collection.</b> An instance can stop collecting after an upgrade. Stop it and start it again, as the <a href={ADAPTER_INSTALL} target="_blank" rel="noopener">installation guide</a> describes under &quot;After an Upgrade: Restart Collection&quot;.</li>
         </ol>
@@ -133,7 +151,7 @@ export default function Page() {
         <p><a href={GITEA} target="_blank" rel="noopener">Gitea</a> is a Git server that you run yourself. It replaces GitLab and GitHub for the rest of this guide, so no code leaves your site after the first copy. These steps follow Gitea&apos;s own <a href={GITEA_DOCKER} target="_blank" rel="noopener">Docker installation</a> page, with SQLite and no separate database.</p>
         <ol>
           <li>Create a folder and enter it: <code>mkdir gitea &amp;&amp; cd gitea</code></li>
-          <li>Save this as <code>docker-compose.yml</code> in it. Replace <code>&lt;tag&gt;</code> with the image tag that Gitea&apos;s Docker page shows.
+          <li>Save this as <code>docker-compose.yml</code> in it. The image tag <code>28.4.0</code> is the one Gitea&apos;s Docker page shows on the day of writing, 7 December 2026. Before you start, check that page for a newer tag.
             <pre><code>{COMPOSE}</code></pre>
           </li>
           <li>Give the <code>./gitea</code> folder to the user and group IDs 1000 and 1000, the ones in the file. Gitea&apos;s page warns that the container may not start otherwise.</li>
@@ -158,7 +176,7 @@ export default function Page() {
         <p>A fork of a public repository on GitHub is always public. The Gitea copy lives on your site and is as private as that server.</p>
 
         <h3 id="full-pcm">3. Install Private Cloud Manager on a Linux VM</h3>
-        <p>The steps are the repository&apos;s own <a href={PCM_INSTALL} target="_blank" rel="noopener">deployment guide</a>. One command changes: it clones from your Gitea, not from GitHub. Run everything as root, or with sudo. The commands below are for Debian and Ubuntu.</p>
+        <p>The steps are the repository&apos;s own <a href={PCM_INSTALL} target="_blank" rel="noopener">deployment guide</a>. One command changes: it clones from your Gitea. Run everything as root, or with sudo. The commands below are for Debian and Ubuntu.</p>
         <ol>
           <li>Install the packages: <code>apt-get update &amp;&amp; apt-get install -y python3 python3-yaml git</code></li>
           <li>Create the service user: <code>useradd --system --home /opt/pcm --shell /usr/sbin/nologin pcm</code></li>
@@ -166,11 +184,17 @@ export default function Page() {
           <li>Create the folders: <code>install -d -o pcm -g pcm -m 750 /var/lib/pcm &amp;&amp; install -d -m 750 -g pcm /etc/pcm</code></li>
           <li>Copy the settings file: <code>install -m 640 -g pcm /opt/pcm/deploy/pcm.env.example /etc/pcm/pcm.env</code></li>
           <li>Install and start the service: <code>cp /opt/pcm/deploy/pcm.service /etc/systemd/system/pcm.service &amp;&amp; systemctl daemon-reload &amp;&amp; systemctl enable --now pcm</code> <i>Check: <code>systemctl status pcm --no-pager</code> shows it running.</i></li>
-          <li>Put nginx in front for HTTPS, as the guide&apos;s section HTTPS with nginx says, and set <code>PCM_ALLOWED_HOSTS</code> in <code>/etc/pcm/pcm.env</code> to the names your browsers use. <i>Check: <code>curl -sk https://127.0.0.1/api/exec/summary | head -c 200</code> answers from Private Cloud Manager.</i></li>
+          <li>Install nginx: <code>apt-get install -y nginx</code></li>
+          <li>Put a certificate and its key on the VM: your own certificate authority&apos;s, or a self-signed pair for a trial. The guide&apos;s example paths are <code>/etc/ssl/certs/pcm.crt</code> and <code>/etc/ssl/private/pcm.key</code>. The key is mode 600 and owned by root.</li>
+          <li>Create <code>/etc/nginx/sites-available/pcm</code> with this content. The timeout must be longer than the 180 seconds Private Cloud Manager waits for Agent E2, or the panel shows a gateway error. The guide recommends the headers and the timeout and has not confirmed them on its lab VM.
+            <pre><code>{NGINX}</code></pre>
+          </li>
+          <li>Enable it, test the file and reload: <code>ln -s /etc/nginx/sites-available/pcm /etc/nginx/sites-enabled/pcm &amp;&amp; rm -f /etc/nginx/sites-enabled/default</code>, then <code>nginx -t &amp;&amp; systemctl reload nginx</code></li>
+          <li>Set <code>PCM_ALLOWED_HOSTS</code> in <code>/etc/pcm/pcm.env</code> to the names your browsers use. <i>Check: <code>curl -sk https://127.0.0.1/api/exec/summary | head -c 200</code> answers from Private Cloud Manager. <code>-k</code> skips trust of a self-signed certificate.</i></li>
         </ol>
         <ul>
           <li>Private Cloud Manager has no sign-in yet. Limit its port to your lab network with the VM&apos;s firewall before you open it.</li>
-          <li>The guide also lists the unit tests to run; each must say OK.</li>
+          <li>The guide also lists the unit tests to run; each must report success.</li>
         </ul>
 
         <h3 id="full-model">4. Choose and serve a local model</h3>
@@ -188,7 +212,7 @@ export default function Page() {
         <ul>
           <li><b>Default: Gemma 4 31B.</b> Agent E2 ships configured for it, and it needs no reasoning setting.</li>
           <li>Alternative, Muse-Glimmer 30B: the highest score in the benchmark, but it is a reasoning model. It thinks before each answer, so it is slower and can be cut off at the answer limit unless you allow more room.</li>
-          <li>Alternative, Qwen3.8 27B: the lowest score of the three in the benchmark, and it was run with reasoning off. Turning thinking on raised its score on plain questions, and the effect on Agent E2 is not measured.</li>
+          <li>Alternative, Qwen3.8 27B: the lowest score of the three in the benchmark, and it was run with reasoning off. In a test without the knowledge base (Base mode), turning thinking on raised its score; the effect with Agent E2 is not measured.</li>
           <li>The scores come from runs through a hosting provider&apos;s gateway. Precision, model version and speed can differ on your GPU (models.md, section 2).</li>
           <li><b>Not proved yet:</b> Agent E2 answering from a local server with the network blocked. That live test is planned after release 1.0 (<a href={LIVE_TEST} target="_blank" rel="noopener">live-test.md</a>). Treat steps 4 and 5 as the intended setup, and run your own check.</li>
         </ul>
