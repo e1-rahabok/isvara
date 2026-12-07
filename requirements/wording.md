@@ -173,8 +173,11 @@ Milestone: M4.
 - Then it reads each route of the site map and each route a page links to, except `/read`, `/knowledge` and `/admin`, and skips text marked as the Book's, the author's, a quote or a knowledge file, code and drawings
 - And it fails with the route, the line and the rule for a title that gives a kind and a count, a line that only names its kind or equals the title above it, a sentence about the page's own layout, a sentence of more than 25 words, and a sentence of 8 words or more that stands on 3 routes or more
 - And [qa/page-brevity-exceptions.json](../qa/page-brevity-exceptions.json) holds the count of each rule for each route that fails today; a count above the file fails, and a count below the file fails too, so that the pull request that fixes a page lowers the file, and the file ends empty
+- And a second check, `qa/check-page-brevity-growth.mjs`, fails when the file has a route, a rule or a count that is higher than on main, so the file only shrinks
 - And the filler words are the list `page_phrases` of the workspace's `flagged-phrases.yaml`, read by `check:page-taglines`
 
 Test scenarios:
 - T-WORDING-007a (anywhere, automated by the fixtures of `qa/check-page-brevity.mjs`): each planted page of T-WS-049a fails with its rule, and the plain page, a Book block, code and a sentence of exactly 25 words pass.
   - Why: each kind of line the author marked must fail, and the plain case must pass.
+- T-WORDING-007b (anywhere, automated by the fixtures of `qa/check-page-brevity-growth.mjs`): a higher count, a new route and a new rule on a route each fail; a lower count, an equal count and a removed route pass.
+  - Why: a file that may only shrink cannot hide a new wordy page.

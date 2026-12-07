@@ -276,6 +276,9 @@ jobs:
           BASE_URL=http://localhost:3000 WORKSPACE_DIR="$clone" npm run check:page-taglines
           BASE_URL=http://localhost:3000 WORKSPACE_DIR="$clone" npm run check:page-writing
           BASE_URL=http://localhost:3000 npm run check:page-brevity
+          # The exceptions file only shrinks: a count higher than on main fails (R-WORDING-007).
+          git fetch --quiet --depth=1 origin main
+          node ../../qa/check-page-brevity-growth.mjs FETCH_HEAD
           BASE_URL=http://localhost:3000 npm run check:security-txt
           BASE_URL=http://localhost:3000 npm run check:csp
           BASE_URL=http://localhost:3000 npm run test:page-frame

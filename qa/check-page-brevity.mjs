@@ -139,6 +139,7 @@ function fixtures() {
   want('text after a book block is read', rules(page(`<div data-source="book"><p>Plain.</p></div><p>${words(40)}.</p>`)).includes('long'))
   want('code is skipped', rules(page(`<pre>${words(40)}.</pre><code>at the left</code>`)).length === 0)
   want('a comment inside a title is dropped', rules(page('<h1>CPU<!-- -->: a course in <!-- -->six<!-- --> lessons</h1>')).includes('title'))
+  want('a sentence of 20 words that holds the word "actually" is left to check:page-taglines', rules(page(`<p>${words(19)} actually.</p>`)).length === 0)
   want('a plain page passes', rules(page('<h1>Cluster check</h1><p>The score is the mean of the four counters.</p>')).length === 0)
   want('a route of the Book text is skipped', checkPage({ path: '/read/x', html: `<p>${words(40)}.</p>` }).length === 0)
   const three = ['/a', '/b', '/c'].map((path) => ({ path, html: '<p>This sentence has exactly nine words and stands on pages.</p>' }))
