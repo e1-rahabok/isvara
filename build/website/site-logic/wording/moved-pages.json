@@ -46,5 +46,9 @@
   "applications": [
     "user-interface/screens/ApplicationsContent.tsx",
     "app/(about)/applications/page.tsx"
+  ],
+  "mcp": [
+    "user-interface/screens/Mcp.tsx",
+    "app/(asking)/mcp/page.tsx"
   ]
 }
