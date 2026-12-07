@@ -1,6 +1,6 @@
 {
   "repo": "e1-rahabok/private-cloud-workspace",
-  "commit": "4ad646deb488f4d696d039d147f01ea62fde8fde",
+  "commit": "efd6a4963c768464e802868267b45aa8fd3c8612",
   "files": {
     "tutorial/01-why-small-chats-fail.md": "a3a21dd6679641e52171c7b52623bef6061d3c1c1bc5c3b1e700659e06021669",
     "tutorial/02-the-method.md": "1bb75ee56c2852af60a691b7d023f201611e1ee2de2914640fd4ec6ca7a3e635",
@@ -17,7 +17,7 @@
     "tutorial/13-working-with-the-agent.md": "ab383c5e324622eb370abf5d4857766ed6a64a6aed6299dcb1d286e8ee869238",
     "tutorial/14-names-and-vocabulary.md": "7cea77f299be26a3985ed428624d745a3e9da875b955927b3e65d8e9a4b8079c",
     "tutorial/15-trust-in-ai-written-content.md": "2d001f857ff9762dbdb7d2072b1ac97152a35bd25f2f36af8f3d768dc10bb2e5",
-    "tutorial/16-case-study.md": "a6b534e4d8a7f60755794d69810861ed328963fc8b6c9956c85698fd1b6d27f3",
+    "tutorial/16-case-study.md": "ddc6aebd0d1085b52edd39238787a4ca98e035407f091af25531f01a41b506a4",
     "tutorial/17-your-first-project.md": "50800227d8d79427bd8e224c66c3d019ee15508302a021b92982c092f0bcc824",
     "tutorial/18-signs-of-failure.md": "7a86492cd3d60a1810b5dd2958b6d4219fa9ab1613d3100d35a42c049943e57b",
     "tutorial/19-from-two-agents-to-many.md": "956410186ec1aad7ad1b9db767b5f3c51bcf4757b2cc4d91a68bf9da048d5434",
