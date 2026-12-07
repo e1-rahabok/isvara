@@ -54,10 +54,11 @@ Source: SCOPE-9 (knowing what changed; corrections marked); Q-WS-16.
 
 - Given a What's New entry with one corrected page of the Book
 - When the visitor opens What's New from the menu, then the corrected page
-- Then What's New marks the correction, and the page shows its "Corrected on" date
+- Then What's New marks the correction with its sentence and its "corrected on" date, and links the page
+- And the page itself shows no date (E1, 2026-12-07, [round 10](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/author-input/interview-round-10.md))
 
 Test scenarios:
-- T-JOURNEY-004a (anywhere, journey test `whats-new.journey.mjs`, to write): on a preview built with a fixture week, the menu's What's New → the corrected page; the page's header holds "Corrected on" with the fixture's date.
+- T-JOURNEY-004a (anywhere, journey test `whats-new.journey.mjs`, to write): on a preview built with a fixture week, the menu's What's New → the corrected page; the entry holds "corrected on" with the fixture's date and a link to the page, and the page holds no date.
 
 ### R-JOURNEY-005 A learner tests themselves and lands on the explanation
 

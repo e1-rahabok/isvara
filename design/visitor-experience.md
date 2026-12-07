@@ -299,7 +299,7 @@ The page a CIO reads in three minutes ([design-directions.md](design-directions.
 
 1. **Header** (full width): isvara · Read · Ask · Applications · Practice · Tools · Downloads · Search ⌘K · theme
 2. **Left column: The Guide** (columns 1 to 3 of 12): Parts and chapters, wide enough for a section title on one line; The chapter in view is marked
-3. **Title** (columns 4 to 9 of 12): CPU, at 1.4 times the size of the headings below it
+3. **Title** (columns 4 to 9 of 12): CPU, 33 px, 1.5 times the headings below it
 4. **Right column, against the right edge** (columns 10 to 12 of 12): On this page (scroll-spy); From a course: this lesson, Next lesson; Technical note: the NUMA guide →; Previous: The World of Metrics; Next: Memory
 5. **The page** (columns 4 to 9 of 12): The Book's text, with a link wherever it names another page; Its tables and figures, as in Word; a figure opens full size; Where it names another chapter, a link
 6. **Actions** (columns 10 to 12 of 12, to use): Ask about this; Download the book
@@ -480,7 +480,7 @@ J3 A live problem
    ends on: the source, in the Book or as a knowledge file
 J4 What changed
    home > "This week" > What's New > a corrected page
-   ends on: the page, showing "Corrected on"
+   ends on: What's New, showing the correction with its date and a link to the page
 J5 Testing myself
    home > Practice > a quiz round on CPU > a wrong answer's link
    ends on: the section that explains it, and the mastery map updated

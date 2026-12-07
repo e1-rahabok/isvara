@@ -9,8 +9,8 @@ Shows one chapter of the Book as the author wrote it, with its place in the Book
 
 ## Sections, in order
 
-1. Left column, wide enough for "2.1 · A Day in the Life of a Cloud Admin" on one line: The Guide, with the Part and the chapter in view marked.
-2. Title, the first heading of the page text, at 1.4 times the size of the headings below it (E1, 2026-12-07, [round 10](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/author-input/interview-round-10.md)). No trail, no line of courses or diagrams, no "Report a mistake", no dates above it.
+1. Left column, 420 to 440 px wide from 1024 px up, so that no title of the Book or of a technical note wraps: The Guide, with the Part and the chapter in view marked.
+2. Title, the first heading of the page text, at 33 px, against 26, 22 and 19 px for the headings under it at the second, third and fourth level: 1.5 times the third-level headings that most pages use under it (E1, 2026-12-07, [round 10](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/author-input/interview-round-10.md)). No trail, no line of courses or diagrams, no "Report a mistake", no dates above it.
 3. The page text, with its tables and figures as in Word; a figure opens full size.
 4. Right column, against the right edge of the page: On this page (contents), the lesson and next lesson when the reader came from a course, a technical note, previous and next chapter.
 5. Actions: Ask about this, download the Book.
@@ -22,7 +22,7 @@ Shows one chapter of the Book as the author wrote it, with its place in the Book
 - Follow a link wherever the text names another chapter.
 - Open a technical note.
 
-The meta tags above the title (trail, "Report a mistake", courses, diagrams, "Last changed") are removed by E1's ruling of 2026-12-07 ([round 10](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/author-input/interview-round-10.md)); a correction goes through "Write to us" in the footer, the dates are on `/whats-new`, and the courses and diagrams are reached from `/learn`.
+The meta tags above the title (trail, "Report a mistake", courses, diagrams, "Last changed") are removed by E1's ruling of 2026-12-07 ([round 10](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/author-input/interview-round-10.md)); a correction goes through "Write to us" in the footer, the dates of a changed or corrected page are on `/whats-new`, and a page that has not changed shows no date anywhere (a gap that the ruling accepts), and the courses and diagrams are reached from `/learn` (the drawings in its last section).
 
 ## Source of the content
 

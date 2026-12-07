@@ -46,6 +46,9 @@ export function diagramsForPage(book: string, page: string): { id: string; title
 export const diagramAddresses = (): string[] => (indexedDiagrams({ diagrams: entries }) as { id: string }[]).map((d) => `/infographics/${d.id}`);
 export const allDiagramIds = (): string[] => DIAGRAMS.map((d: { id: string }) => d.id);
 
+/** Every drawing the build shows, for the list on /learn: the parallel site marks a draft, isvara.io shows none until reviewed. */
+export const listedDiagrams = (): { id: string; title: string; draft: boolean }[] => diagramIds().map((id) => ({ id, title: diagramOf(id)?.title as string, draft: isDraftDiagram(entries.find((e) => e.id === id) as Entry) }));
+
 /** The SP5 drawing is the front door of "the SP5 framework, in order" on /learn: the parallel site shows its link, marked while it is a draft. */
 export const sp5Door = (): { href: string; draft: boolean } | null => {
   const e = entries.find((x) => x.id === 'sp5');

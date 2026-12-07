@@ -79,5 +79,9 @@ Read first, before any route
 The tools, in order
 
 ## book-heading
-<!-- Shown: the heading of the last section, the list of the Book -->
+<!-- Shown: the heading of the section that lists the Book -->
 The Book, in its own order
+
+## drawings-heading
+<!-- Shown: the heading of the last section, the list of the drawings -->
+The drawings

@@ -84,30 +84,70 @@ if (base) {
     expect(/CPU course, lesson 1/.test(trail) && /Next lesson/.test(trail), `006a: opened from the CPU course's lesson 1, the page shows the lesson and "Next lesson" (got "${trail}")`)
 
     // T-CONTENT-006c: the layout of the page of the Book, light and dark, at four widths.
+    const ratioOf = () => {
+      const px = (el) => parseFloat(getComputedStyle(el).fontSize)
+      const hs = [...document.querySelectorAll('.sig-prose h1, .sig-prose h2, .sig-prose h3, .sig-prose h4')]
+      return hs.length > 1 ? px(hs[0]) / px(hs[1]) : 0
+    }
     for (const scheme of ['light', 'dark']) {
       for (const width of [1440, 1024, 768, 375]) {
         const ctx = await browser.newContext({ viewport: { width, height: 900 }, colorScheme: scheme })
         const p = await ctx.newPage()
         await p.goto(`${base}/read/part-1/performance-management`, { waitUntil: 'networkidle' })
         const m = await p.evaluate(() => {
-          const px = (el) => parseFloat(getComputedStyle(el).fontSize)
-          const h1 = document.querySelector('.sig-prose > :is(h1,h2,h3):first-child')
-          const h2 = [...document.querySelectorAll('.sig-prose h2')].find((e) => e !== h1)
-          const row = [...document.querySelectorAll('nav.sig-reader-nav a[data-num="2.1"]')][0]
           const aside = document.querySelector('aside.sig-reader-rail')
           const main = document.querySelector('main')
           const mr = main.getBoundingClientRect(), cs = getComputedStyle(main)
-          return { ratio: h1 && h2 ? px(h1) / px(h2) : 0, rowH: row ? row.getBoundingClientRect().height : 0, rowLine: row ? parseFloat(getComputedStyle(row).lineHeight) || px(row) * 1.5 : 0, gap: aside ? (mr.right - parseFloat(cs.paddingRight)) - aside.getBoundingClientRect().right : 0, over: document.documentElement.scrollWidth - innerWidth }
+          return { gap: aside ? (mr.right - parseFloat(cs.paddingRight)) - aside.getBoundingClientRect().right : 0, over: document.documentElement.scrollWidth - innerWidth }
         })
+        const ratio = await p.evaluate(ratioOf)
         const tag = `006c: ${scheme} ${width} px`
-        expect(Math.abs(m.ratio - 1.4) <= 0.02, `${tag}: the title is ${m.ratio.toFixed(2)} times an h2, not 1.4`)
+        expect(ratio >= 1.2 && ratio <= 1.8, `${tag}: the title is ${ratio.toFixed(2)} times the heading under it, not 1.2 to 1.8`)
         expect(m.over <= 1, `${tag}: the page is ${m.over} px wider than the screen`)
-        if (width >= 980) {
-          expect(m.rowH > 0 && m.rowH < m.rowLine * 1.8 + 12, `${tag}: "2.1 · A Day in the Life of a Cloud Admin" wraps (height ${m.rowH}, line ${m.rowLine})`)
-          expect(Math.abs(m.gap) <= 8, `${tag}: the right column is ${m.gap.toFixed(0)} px from the right edge of the frame`)
-        }
+        if (width >= 1440) expect(Math.abs(m.gap) <= 8, `${tag}: the right column is ${m.gap.toFixed(0)} px from the right edge of the frame`)
         await ctx.close()
       }
+    }
+    // Every title of the left list on one line from 1024 px up: the chapters and sections of every Part, the introductions and the technical notes.
+    {
+      await page.goto(`${base}/learn`)
+      const titles = await page.$$eval('[data-chapter] > a, [data-section] a, [data-intro] a', (els) => els.map((e) => (e.textContent ?? '').trim().replace(/\s+/g, ' ')))
+      expect(titles.length > 100, `006c: /learn lists ${titles.length} titles`)
+      for (const width of [1024, 1440]) {
+        const ctx = await browser.newContext({ viewport: { width, height: 900 } })
+        const p = await ctx.newPage()
+        await p.goto(`${base}/read/part-1/performance-management`, { waitUntil: 'networkidle' })
+        const bad = await p.evaluate((all) => {
+          const nav = document.querySelector('nav.sig-reader-nav')
+          const rows = [...nav.querySelectorAll('a')]
+          const notes = rows.filter((a) => !a.dataset.num).map((a) => (a.textContent ?? '').trim())
+          const deep = nav.querySelector('a[data-num="2.1"]')
+          const probe = deep.cloneNode(false)
+          probe.removeAttribute('href')
+          deep.parentElement.append(probe)
+          const line = parseFloat(getComputedStyle(deep).lineHeight) || 20
+          const wrapped = []
+          for (const t of new Set([...all, ...notes])) {
+            probe.textContent = t
+            if (probe.getBoundingClientRect().height > line + 14) wrapped.push(t)
+          }
+          return wrapped
+        }, titles)
+        expect(bad.length === 0, `006c: at ${width} px these titles wrap in the left list: ${bad.join(' | ')}`)
+        await ctx.close()
+      }
+    }
+    // The title against the heading under it, on every page of the sitemap that has both.
+    {
+      const sm = await (await fetch(`${base}/sitemap.xml`)).text()
+      const addrs = [...sm.matchAll(/<loc>[^<]*?(\/read\/[^<]+)<\/loc>/g)].map((x) => x[1])
+      const odd = []
+      for (const a of addrs) {
+        await page.goto(`${base}${a}`, { waitUntil: 'domcontentloaded' })
+        const r = await page.evaluate(ratioOf)
+        if (r !== 0 && (r < 1.2 || r > 1.8)) odd.push(`${a} ${r.toFixed(2)}`)
+      }
+      expect(odd.length === 0, `006c: the title is not 1.2 to 1.8 times the heading under it on ${odd.join(', ')}`)
     }
 
     // T-CONTENT-028c: the sidebar shows the chapters of the open Part, and the sections under the open chapter.

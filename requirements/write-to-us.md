@@ -32,9 +32,9 @@ Source: the author, 2026-11-29 (the kinds of message); ASSUMPTION-5 (visitors re
 Test scenarios:
 - T-WRITE-002a (anywhere, page test): `/team#write-to-us` shows the six kinds, both buttons and both sentences word for word; the footer's "Write to us" opens it.
 
-### R-WRITE-003 A page of the Book opens a correction with its address filled in
+### R-WRITE-003 A lesson the Book does not cover opens an addition with its address filled in
 
-Why: most corrections start from the page being read, and a correction must arrive with its page named.
+Why: an addition starts from the lesson being read, and it must arrive with its lesson named. Corrections of a page of the Book go through "Write to us" in the footer, since E1 took "Report a mistake" off the page (E1, 2026-12-07).
 
 Source: DESIGN-11 ("Report a mistake" opens the visitor's mail program); J6 in [visitor-experience.md](../design/visitor-experience.md); the author, 2026-11-29 (errata by email); E1, 2026-12-07, on the page of the Book, with a screenshot of `/read/part-1/performance-management` and red rectangles: "Shift the \"on this page\" to the right, as there is empty space. See red rectangle. Remove the meta tags entirely. See red rectangle. Widen the table of content so it does not wrap to 2 lines. There is space on the left as the whole website does not fully occupies the whole laptop screen. Reduce the size of the page heading. It's way too big relative to children headings" ([round 10](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/author-input/interview-round-10.md)). The ruling removes "Report a mistake" from the page of the Book; the footer's "Write to us" (`/team#write-to-us`) is the way to report one. The lesson's "Know this area? Write to us" stays.
 

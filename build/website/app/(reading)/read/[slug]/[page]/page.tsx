@@ -202,7 +202,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string;
     <ReaderLightbox />
     <ReaderSelectToAsk pageTitle={pg.title} />
     <main style={{ display: 'flex', flexWrap: 'wrap', gap: 'clamp(28px,4vw,64px)', maxWidth: '1720px', margin: '0 auto', padding: 'clamp(28px,4vw,56px) clamp(18px,3vw,48px) clamp(64px,8vw,104px)', alignItems: 'flex-start' }}>
-      <nav aria-label="The guide" className="sig-reader-nav" style={{ flex: '0 1 260px', minWidth: 'min(100%,220px)', position: 'sticky', top: '96px', maxHeight: 'calc(100vh - 120px)', overflowY: 'auto' }}>
+      <nav aria-label="The guide" className="sig-reader-nav sig-reader-wide" style={{ flex: '0 1 260px', minWidth: 'min(100%,220px)', position: 'sticky', top: '96px', maxHeight: 'calc(100vh - 120px)', overflowY: 'auto' }}>
         <ChapterNav here={`${label(book)} · ${numbered(pg.num, pg.title)}`}>
         <div style={kicker}>The guide</div>
         <div style={{ display: 'flex', flexDirection: 'column', marginTop: '14px', borderTop: '1px solid rgba(var(--line-rgb),.1)' }}>
@@ -260,7 +260,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string;
         </ChapterNav>
       </nav>
 
-      <article style={{ flex: '1 1 520px', minWidth: '0', maxWidth: '800px' }}>
+      <article style={{ flex: '1 1 480px', minWidth: '0', maxWidth: '800px' }}>
         <CourseTrail uses={uses} lessons={courseLessons} />
         <BookText key={textId} id={textId} src={`/read/${slug}/${page}/text`} className="sig-site prose sig-prose" />
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(min(100%,240px),1fr))', gap: '12px', marginTop: '56px' }}>
