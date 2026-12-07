@@ -31,7 +31,7 @@ and dropped packets. Answers are written in British English and may quote the gu
 - [Advanced Troubleshooting](https://isvara.io/tools/advanced-troubleshooting): an explorable map of the five checks any slowness reduces to.
 
 ## Key facts Agent E2 grounds in
-- Utilisation is not contention: a busy VM (high CPU or memory usage) is not the same as a slow one. Slowness shows up as contention.
+- A busy VM (high CPU or memory usage) can still be fast. Slowness shows up as contention.
 - The four service-level indicator (SLI) thresholds: CPU ready time 2.5%, memory latency 1.0%, disk latency 10 ms, transmit-dropped packets 0. Crossing any one is a service-level breach.
 - The operations score is a four-band 0-100 score: green is 75 or above, yellow 50 or above, orange 25 or above, red below 25.
 - The guide is one book in four Parts (Concepts, Consumption, Counters, Miscellaneous), with an executive summary.

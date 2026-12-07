@@ -20,7 +20,7 @@ const HEADLINE = 'Ask how to run your private cloud well.';
 const LEDE = 'The field guide for VMware Cloud Foundation and vSphere, with an agent that answers and cites the section.';
 const KICKER = 'PRIVATE CLOUD OPERATIONS';
 const QUESTION = 'Is a busy VM the same as a slow one?';
-const ANSWER = 'No. Utilisation is not contention: read CPU ready first.';
+const ANSWER = 'No. A busy VM can still be fast. Read CPU ready first.';
 const CHIP = 'cited · Part 1 · Contention vs Consumption';
 
 export default async function OgImage() {
