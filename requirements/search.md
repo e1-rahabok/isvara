@@ -106,9 +106,9 @@ Milestone: M4.
 - And Book holds the Book's sections, the technical notes, the figures, the glossary terms, the misreadings and the metric names (R-CONTENT-013), each marked with its kind
 - And Tools holds each tool of the Tools page, found by its name, its one-line description and its page's headings, and links to the tool's page
 - And Tutorial holds the sections of the method tutorial under `/how-its-built`, found by their heading and text, and links to the section
-- And Applications holds each application, Private Cloud Manager, Your own vCenter and the vCommunity Management Pack, found by name, description and the headings of its page, and links to its page
+- And Applications holds each application, Private Cloud Manager, Your own vCenter and the VCF vCommunity Adapter (CONSTRAINT-2), found by name, description and the headings of its page, and links to its page; the Adapter has no page of its own and links to the Manual, which describes it
 - And each group shows up to 5 results first and a line "Show all <n>" that shows the rest, up to 20 for the group, and nothing else in the list moves
-- And the groups of tools, tutorial and applications are searched with the same query language as the Book (R-SEARCH-001 to R-SEARCH-004), and a page of these groups needs no change to appear: they are read from the pages' own text and the registry the site already keeps
+- And the groups of tools, tutorial and applications are searched with the same query language as the Book (R-SEARCH-001 to R-SEARCH-004), and a page of these groups needs no change to appear: they are read from the pages' own text and from one registry file for each group that keeps no copy of a page's text; a check fails when a page of the group names an item the registry lacks, or the registry names a source that does not exist
 - And the quick matches of pages (Home, Ask, Downloads and the others) stay above the groups under a heading "Go to", and a Part of the Book stays there too
 - And the row "Ask Agent E2" stays last (R-SEARCH-009)
 
