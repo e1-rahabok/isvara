@@ -1,5 +1,5 @@
 // The page tests of /learn (R-CONTENT-009 to R-CONTENT-012, R-CONTENT-018):
-//   T-CONTENT-009b, T-CONTENT-009c, T-CONTENT-009e, T-CONTENT-010a, T-CONTENT-010b, T-CONTENT-010c, T-CONTENT-010d, T-CONTENT-011a, T-CONTENT-011b, T-CONTENT-011c, T-CONTENT-012a, T-CONTENT-018a.
+//   T-CONTENT-009b, T-CONTENT-009c, T-CONTENT-009e, T-CONTENT-010a, T-CONTENT-010b, T-CONTENT-010c, T-CONTENT-010d, T-CONTENT-010e, T-CONTENT-011a, T-CONTENT-011b, T-CONTENT-011c, T-CONTENT-012a, T-CONTENT-018a.
 //   node ../../qa/test-learn.mjs                                   the rules on fixture maps, and the real map's points, no server
 //   BASE_URL=http://localhost:3000 node ../../qa/test-learn.mjs    also the pages of a running build, as a reader gets them
 // The fixture maps are small and written here; the pages are read as HTML from the server, never from the source.
@@ -155,6 +155,21 @@ if (base) {
   expect(cpu.status === 200, `/learn/cpu answered ${cpu.status}`)
   const lesson1 = cpu.html.split('id="lesson-1"')[1]?.split('id="lesson-2"')[0] ?? ''
   expect(hrefs(lesson1, '/read/').includes('/read/part-3/cpu#architecture'), 'T-CONTENT-009b: the first lesson of /learn/cpu does not link to /read/part-3/cpu#architecture')
+  // T-CONTENT-010e: the common topics are in no course, and the course page carries none of the filler the author struck (2026-12-07).
+  for (const c of real.courses) for (const [i, l] of c.lessons.entries()) expect(!(l.readFirst ?? []).some((x) => /^Metrics? (Nuances|Mastery)$/.test(x.heading)), `T-CONTENT-010e: lesson ${i + 1} of course ${c.id} lists Metrics Nuances or Metric Mastery, which belong to every technology`)
+  expect(real.readFirst.some((x) => x.page === 'the-world-of-metrics') && text(learn.html).includes('The World of Metrics'), 'T-CONTENT-010e: /learn no longer lists The World of Metrics under "Read first"')
+  for (const path of ['/learn/cpu', '/learn/memory', '/learn/storage', '/learn/network']) {
+    const page = path === '/learn/cpu' ? cpu : await get(path)
+    const t = text(page.html)
+    for (const gone of ['A course', 'The Book’s own text, in a teaching order', 'Reads in the Book', 'Metrics Nuances', 'Metric Mastery']) expect(!t.includes(gone), `T-CONTENT-010e: ${path} still holds "${gone}"`)
+    expect(!/\bPart \d ·/.test(t), `T-CONTENT-010e: ${path} still holds a line that starts "Part <n> ·" under an entry`)
+    expect(!/<li id="lesson-\d+"[^>]*>\s*<div[^>]*>\s*<span/.test(page.html), `T-CONTENT-010e: ${path} still holds a number before a lesson heading`)
+    // The lower headings sit in the left column as links to anchors on the page, and not as headings inside a lesson.
+    expect(!/Technical notes that go deeper/.test(t) && !/>(VM|ESXi|Guest OS|Command line)<\/div><ol/.test(page.html), `T-CONTENT-010e: ${path} still holds a group name or "Technical notes that go deeper" inside a lesson`)
+    const outline = [...page.html.matchAll(/href="#(lesson-\d+-(?:group-\d+|notes))"/g)].map((m) => m[1])
+    expect(outline.length > 0 && outline.every((id) => page.html.includes(`id="${id}"`)), `T-CONTENT-010e: ${path} has no outline of group names under the lessons, or a link of it has no anchor`)
+    expect(hrefs(page.html, '/learn/').filter((h) => /\/lessons\/\d+$/.test(h)).length >= 3 && /Next lesson/.test(page.html) && /id="lesson-2"/.test(page.html), `T-CONTENT-010e: ${path} lost its "Read lesson" links, its "Next lesson" links or its anchors`)
+  }
   // T-CONTENT-009c: the Book in its order and the framework in its order; no Level 100 to 400 outside the Book's own text.
   const lt = text(learn.html)
   const miss1 = inReadingOrder(lt.split(wordingEntry('learn', 'book-heading'))[1] ?? '', ['Executive Summary', 'Part 1: Concepts', 'Part 2: Consumption', 'Part 3: Counters', 'Part 4: Miscellaneous'])

@@ -27,24 +27,33 @@ export function Trail({ items }: { items: { name: string; href?: string }[] }) {
   );
 }
 
-/** Sections of the Book as links to their headings, each with where it sits and the headings inside it. */
-export function Sections({ sections }: { sections: SectionView[] }) {
+/** The runs of sections that share a group name, in order. */
+export function groupsOf(sections: SectionView[]) {
   const groups: { name: string | null; items: SectionView[] }[] = [];
   for (const s of sections) {
     const last = groups[groups.length - 1];
     if (last && last.name === s.group) last.items.push(s);
     else groups.push({ name: s.group, items: [s] });
   }
+  return groups;
+}
+
+/** The anchor of a group of a lesson on the course page, and of its technical notes. */
+export const groupId = (lesson: number, gi: number) => `lesson-${lesson}-group-${gi}`;
+export const notesId = (lesson: number) => `lesson-${lesson}-notes`;
+
+/** Sections of the Book as links to their headings, each with the headings inside it. With `lesson`, the group names are not shown: the left column outlines them and links to each group's anchor. */
+export function Sections({ sections, lesson }: { sections: SectionView[]; lesson?: number }) {
+  const groups = groupsOf(sections);
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
       {groups.map((g, gi) => (
-        <div key={gi}>
-          {g.name && <div style={{ ...label, marginBottom: '6px' }}>{g.name}</div>}
+        <div key={gi} id={lesson === undefined ? undefined : groupId(lesson, gi)} style={{ scrollMarginTop: '96px' }}>
+          {g.name && lesson === undefined && <div style={{ ...label, marginBottom: '6px' }}>{g.name}</div>}
           <ol style={{ listStyle: 'none', margin: '0', padding: '0', display: 'flex', flexDirection: 'column', gap: '10px' }}>
             {g.items.map((s) => (
               <li key={s.href}>
                 <Link href={s.href} className="h-text-accent" style={{ fontSize: '16px', fontWeight: '500', color: 'var(--ink)' }} data-source="book">{s.heading}</Link>
-                <div style={{ fontFamily: MONO, fontSize: '11.5px', color: 'var(--mute)', marginTop: '2px' }}><BookRef text={s.caption} /></div>
                 {s.inside.length > 0 && <div style={{ fontSize: '14px', lineHeight: '1.5', color: 'var(--ink3)', marginTop: '3px' }}>{s.inside.map((t, k) => <Fragment key={k}>{k > 0 && ' · '}<span data-source="book">{t}</span></Fragment>)}</div>}
               </li>
             ))}
@@ -56,11 +65,11 @@ export function Sections({ sections }: { sections: SectionView[] }) {
 }
 
 /** Technical notes that go deeper. A note's own page comes with R-CONTENT-025, so for now its title shows as text. */
-export function Notes({ notes }: { notes: { id: string; title: string }[] }) {
+export function Notes({ notes, lesson }: { notes: { id: string; title: string }[]; lesson?: number }) {
   if (notes.length === 0) return null;
   return (
-    <div>
-      <div style={{ ...label, marginBottom: '6px' }}>Technical notes that go deeper</div>
+    <div id={lesson === undefined ? undefined : notesId(lesson)} style={{ scrollMarginTop: '96px' }}>
+      {lesson === undefined && <div style={{ ...label, marginBottom: '6px' }}>Technical notes that go deeper</div>}
       <ul style={{ margin: '0', padding: '0 0 0 18px', fontSize: '15px', lineHeight: '1.55', color: 'var(--ink3)' }}>
         {notes.map((n) => <li key={n.id} data-source="book">{n.title}</li>)}
       </ul>
