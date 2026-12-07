@@ -30,6 +30,10 @@
     "user-interface/learn/Learn.tsx",
     "app/(reading)/learn/page.tsx"
   ],
+  "tool-failover-capacity": [
+    "user-interface/tools/FailoverCapacity.tsx",
+    "app/(tools)/tools/failover-capacity/layout.tsx"
+  ],
   "tool-capacity-planner": [
     "user-interface/tools/CapacityPlanner.tsx"
   ],
