@@ -367,3 +367,11 @@ Memory in Part 3 only
 ## help-type
 <!-- Shown: what the sixth example of the help does -->
 Every tool
+
+## site-tagline
+<!-- Shown: the title of the browser tab on the pages that set none, and the title of a link to the site shared in a message or on social media -->
+Isvara: a field guide and assistant for running a private cloud
+
+## site-description
+<!-- Shown: the description a search engine or a shared link shows for the site -->
+A Book on running a private cloud on VMware Cloud Foundation and vSphere, with an assistant that answers from it and tools that score your operations.

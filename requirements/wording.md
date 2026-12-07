@@ -100,6 +100,7 @@ Milestone: M4.
 - When a pull request changes the page's code and the lint runs
 - Then the lint fails on a line of text, or on a text attribute (a placeholder, an accessible label, a title, an alternative text), that is typed in the code of that page instead of read from the wording
 - And the list of pages whose wording has moved is kept in the check's own settings, and a page joins the list in the pull request that moves it
+- And the page's list holds every code file that shows its text, shared components included (the quote box, the Continue reading card, the layout), so a sentence typed into one of them fails the lint; the lint reads text and text attributes of a page, so the text of a page's metadata, which sits in strings of an object, is read from the wording by the same rule and checked by T-WORDING-001c
 - And the page tests and the journey tests take the text they expect from the wording files, so a change of a sentence by the author changes no result
 - And a page test with a fixture wording folder shows that a changed entry changes the page: a fixture value of the title appears on the page, with no change of code
 

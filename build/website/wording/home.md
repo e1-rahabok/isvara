@@ -274,3 +274,11 @@ More tools
 ## tools-more-text
 <!-- Shown: the line on that card -->
 There are more tools. See all of them on one page.
+
+## quote-label
+<!-- Shown: the small label above the quote box of the home page -->
+Quote of the week
+
+## continue-reading
+<!-- Shown: the small label of the Continue reading card, with the percent of the page read; keep {pct} -->
+Continue reading · {pct}%

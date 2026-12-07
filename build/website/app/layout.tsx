@@ -40,13 +40,15 @@ const SITE_NAME = 'Isvara';
 // connection on every route so clicking into a chapter starts the image fetch sooner. Unset in
 // local dev (figures served same-origin from public/), where these render nothing.
 const MEDIA_BASE = process.env.NEXT_PUBLIC_BOOK_MEDIA_BASE ?? '';
+// The words come from wording/frame.md; the server reads them here because the metadata is built before any page renders.
+const words = loadWording(['frame', 'common']);
+const wording = (file: string, entry: string) => words[file][entry];
 // Kept to 25-160 characters: search engines truncate longer meta descriptions and flag them
 // (Bing Webmaster "Meta Description too long"). Same bound applies to every page description.
-const SITE_DESC =
-  'A Book on running a private cloud on VMware Cloud Foundation and vSphere, with an assistant that answers from it and tools that score your operations.';
+const SITE_DESC = wording('frame', 'site-description');
 // The site tagline: the page <title> default and the og:title (which X also uses) shown alongside
 // the opengraph-image social card (app/opengraph-image.png).
-const TAGLINE = 'Isvara: a field guide and assistant for running a private cloud';
+const TAGLINE = wording('frame', 'site-tagline');
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -155,7 +157,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             {/* The whole site is the Signal design: its tokens are scoped to .sig, and the shell draws the
                 header, footer, palette (Cmd/Ctrl K) around every route. */}
             <div className={`sig ${plexSans.variable} ${plexMono.variable}`}>
-              <WordingProvider files={loadWording(['frame', 'common'])}>
+              <WordingProvider files={words}>
                 <SignalShell built={builtLinks()}>{children}</SignalShell>
               </WordingProvider>
             </div>
