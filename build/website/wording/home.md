@@ -142,6 +142,7 @@ The Book
 <!-- Shown: the text of the Book box -->
 The material has been optimized for on-line consumption. You can consume in 3 different ways. 
 If you prefer the traditional reading, go to "Read as a book". 
+The Book is built on the SP5 Framework, the IT business strategy supported by five components: Policy, Pillars, Process, People, Platform.
 
 ## book-in-order
 <!-- Shown: the label above the list of Parts, in the narrow column of the Book box; one link to the Book's page -->
