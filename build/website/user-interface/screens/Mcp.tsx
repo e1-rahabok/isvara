@@ -30,10 +30,19 @@ const DESKTOP_BOTH = JSON.stringify({
     'vmware-aria': { command: 'vmware-aria', args: ['mcp'] },
   },
 }, null, 2);
+// Names of files, commands and tools: code, not words of the page.
+const PATH_CONFIG = '~/.vmware-aria/config.yaml';
+const PATH_ENV = '~/.vmware-aria/.env';
+const CMD_DOCTOR = 'vmware-aria doctor';
+const FILE_DESKTOP = 'claude_desktop_config.json';
+const TOOL_ASK = 'ask_isvara';
+const EXAMPLE_ID = 'part-3/cpu#cpu-vs-vcpu';
+const CMD_BRIDGE = `npx mcp-remote ${MCP_URL}`;
+const NAME_UV = 'uv';
 const pathCode: React.CSSProperties = { fontFamily: MONO, fontSize: '13px', color: 'var(--ink)' };
-/** A wording entry with each {name} swapped for a piece of the page, such as a link. */
+/** A wording entry read with each {name} filled as [name], then swapped for a piece of the page, such as a link. */
 const rich = (text: string, parts: Record<string, React.ReactNode>) =>
-  text.split(/(\{\w+\})/).map((p, i) => <Fragment key={i}>{parts[p.slice(1, -1)] ?? p}</Fragment>);
+  text.split(/(\[\w+\])/).map((p, i) => <Fragment key={i}>{parts[p.slice(1, -1)] ?? p}</Fragment>);
 
 export function Mcp() {
   const { S, copy } = useSig();
@@ -60,22 +69,22 @@ export function Mcp() {
   );
   const SETUP: [title: string, how: React.ReactNode, blocks: React.ReactNode][] = [
     [wording('mcp', 'setup-1-title'),
-      <>{rich(wording('mcp', 'setup-1-how', { uv: '{uv}' }), { uv: <a href="https://docs.astral.sh/uv/" target="_blank" rel="noopener noreferrer" className="h-text-accent" style={{ color: 'var(--accent)' }}>uv</a> })}</>,
+      <>{rich(wording('mcp', 'setup-1-how', { uv: '[uv]' }), { uv: <a href="https://docs.astral.sh/uv/" target="_blank" rel="noopener noreferrer" className="h-text-accent" style={{ color: 'var(--accent)' }}>{NAME_UV}</a> })}</>,
       code('s-install', 'uv tool install vmware-aria')],
     [wording('mcp', 'setup-2-title'),
-      <>{rich(wording('mcp', 'setup-2-how', { path: '{path}' }), { path: <code style={pathCode}>~/.vmware-aria/config.yaml</code> })}</>,
+      <>{rich(wording('mcp', 'setup-2-how', { path: '[path]' }), { path: <code style={pathCode}>{PATH_CONFIG}</code> })}</>,
       <>
         {code('s-yaml', VCF_YAML)}
-        <p style={{ margin: '14px 0 0' }}>{rich(wording('mcp', 'setup-2-password', { path: '{path}' }), { path: <code style={pathCode}>~/.vmware-aria/.env</code> })}</p>
+        <p style={{ margin: '14px 0 0' }}>{rich(wording('mcp', 'setup-2-password', { path: '[path]' }), { path: <code style={pathCode}>{PATH_ENV}</code> })}</p>
         {code('s-env', VCF_ENV)}
-        <p style={{ margin: '14px 0 0' }}>{rich(wording('mcp', 'setup-2-doctor', { command: '{command}' }), { command: <code style={pathCode}>vmware-aria doctor</code> })}</p>
+        <p style={{ margin: '14px 0 0' }}>{rich(wording('mcp', 'setup-2-doctor', { command: '[command]' }), { command: <code style={pathCode}>{CMD_DOCTOR}</code> })}</p>
       </>],
     [wording('mcp', 'setup-3-title'),
       wording('mcp', 'setup-3-how'),
       <>
         {code('s-cc', CLAUDE_CODE)}
         <p style={{ margin: '14px 0 0' }}>
-          {rich(wording('mcp', 'setup-3-desktop', { file: '{file}' }), { file: <code style={pathCode}>claude_desktop_config.json</code> })}{' '}
+          {rich(wording('mcp', 'setup-3-desktop', { file: '[file]' }), { file: <code style={pathCode}>{FILE_DESKTOP}</code> })}{' '}
           <button type="button" onClick={() => copy('s-desk', DESKTOP_BOTH)} style={{ ...copyBtn, marginLeft: '6px' }}>{S.copied === 's-desk' ? wording('mcp', 'copied') : wording('mcp', 'copy-config')}</button>
         </p>
         <p style={{ margin: '10px 0 0' }}>{wording('mcp', 'setup-3-restart')}</p>
@@ -107,11 +116,11 @@ export function Mcp() {
           <p style={{ margin: '10px 0 0', fontSize: '14px', lineHeight: '1.6', color: 'var(--mute)' }}>{wording('mcp', 'bridge-text')}</p>
           <div style={{ ...line, marginTop: '10px' }}>
             <span style={{ color: 'var(--dim)' }}>$</span>
-            <span style={{ flex: '1', minWidth: '0', overflowWrap: 'anywhere' }}>npx mcp-remote {MCP_URL}</span>
+            <span style={{ flex: '1', minWidth: '0', overflowWrap: 'anywhere' }}>{CMD_BRIDGE}</span>
             <button type="button" onClick={() => copy('npx', 'npx mcp-remote ' + MCP_URL)} style={copyBtn}>{label('npx')}</button>
           </div>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: '12px', marginTop: '14px' }}>
-            <span style={{ minWidth: '0', fontFamily: MONO, fontSize: '12px', color: 'var(--mute)', overflowWrap: 'anywhere' }}>claude_desktop_config.json</span>
+            <span style={{ minWidth: '0', fontFamily: MONO, fontSize: '12px', color: 'var(--mute)', overflowWrap: 'anywhere' }}>{FILE_DESKTOP}</span>
             <button type="button" onClick={() => copy('cfg', MCP_CFG)} style={copyBtn}>{label('cfg')}</button>
           </div>
           <pre style={{ margin: '10px 0 0', padding: '16px', borderRadius: '8px', background: 'var(--bg)', fontFamily: MONO, fontSize: '13px', lineHeight: '1.7', color: 'var(--ink3)', overflow: 'auto' }}>{MCP_CFG}</pre>
@@ -121,10 +130,10 @@ export function Mcp() {
       <section style={section}>
         <h2 style={h2}>{wording('mcp', 'offers-heading')}</h2>
         <p style={{ ...body, maxWidth: '720px' }}>
-          {rich(wording('mcp', 'offers-model', { tool: '{tool}' }), { tool: <code style={pathCode}>ask_isvara</code> })}
+          {rich(wording('mcp', 'offers-model', { tool: '[tool]' }), { tool: <code style={pathCode}>{TOOL_ASK}</code> })}
         </p>
         <p style={{ ...body, maxWidth: '720px' }}>
-          {rich(wording('mcp', 'offers-terms', { example: '{example}' }), { example: <code style={pathCode}>part-3/cpu#cpu-vs-vcpu</code> })}
+          {rich(wording('mcp', 'offers-terms', { example: '[example]' }), { example: <code style={pathCode}>{EXAMPLE_ID}</code> })}
         </p>
         {GROUPS.map((g) => (
           <div key={g} style={{ marginTop: '32px' }}>
@@ -156,7 +165,7 @@ export function Mcp() {
           <div style={card}>
             <span style={{ fontFamily: MONO, fontSize: '12px', color: 'var(--accent)' }}>02</span>
             <p style={body}>
-              {rich(wording('mcp', 'step-2', { link: '{link}' }), { link: <a href="https://github.com/zw008/VMware-Aria" target="_blank" rel="noopener noreferrer" className="h-text-accent" style={{ color: 'var(--accent)' }}>{wording('mcp', 'step-2-link')}</a> })}
+              {rich(wording('mcp', 'step-2', { link: '[link]' }), { link: <a href="https://github.com/zw008/VMware-Aria" target="_blank" rel="noopener noreferrer" className="h-text-accent" style={{ color: 'var(--accent)' }}>{wording('mcp', 'step-2-link')}</a> })}
             </p>
           </div>
           <div style={card}>
@@ -180,7 +189,7 @@ export function Mcp() {
             ))}
           </ol>
           <p style={{ margin: '0', padding: '16px 22px 20px', borderTop: '1px solid rgba(var(--line-rgb),.08)', fontSize: '14px', lineHeight: '1.6', color: 'var(--mute)' }}>
-            {rich(wording('mcp', 'no-agent', { link: '{link}' }), { link: <Link href={hrefFor('healthCheck')} className="sig-btn h-text-accent" style={{ display: 'inline', color: 'var(--accent)' }}>{wording('mcp', 'no-agent-link')}</Link> })}
+            {rich(wording('mcp', 'no-agent', { link: '[link]' }), { link: <Link href={hrefFor('healthCheck')} className="sig-btn h-text-accent" style={{ display: 'inline', color: 'var(--accent)' }}>{wording('mcp', 'no-agent-link')}</Link> })}
           </p>
         </details>
         <p style={{ margin: '16px 0 0', fontSize: '14px', lineHeight: '1.6', color: 'var(--mute)' }}>
