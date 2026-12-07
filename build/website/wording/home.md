@@ -90,10 +90,6 @@ The same five for every visitor this week. You get your score, the reasons, and 
 <!-- Shown: the button of the quiz box -->
 Take the quiz
 
-## book-label
-<!-- Shown: the small label of the Book box -->
-Read
-
 ## book-title
 <!-- Shown: the heading of the Book box -->
 The Book
@@ -103,28 +99,24 @@ The Book
 The Executive Summary and four Parts. Read them in order, or start from the object, the technology or the operation you work on.
 
 ## book-in-order
-<!-- Shown: the grey label at the left of the row of Parts -->
+<!-- Shown: the grey label above the list of Parts, in the narrow column of the Book box -->
 In order
 
 ## book-framework
-<!-- Shown: the grey label at the left of the framework row -->
-The five-area framework
+<!-- Shown: the framework row of the Book box; the whole label is one link to the framework's page -->
+The SP5 Framework
 
-## book-framework-link
-<!-- Shown: the link in the framework row -->
-Its steps, in order
-
-## book-from-operation
+## book-by-operations
 <!-- Shown: the grey label at the left of the row of operations -->
-From an operation
+By Operations
 
-## book-from-object
+## book-by-objects
 <!-- Shown: the grey label at the left of the row of objects -->
-From an object
+By Objects
 
-## book-from-technology
+## book-by-technologies
 <!-- Shown: the grey label at the left of the row of technologies -->
-From a technology
+By Technologies
 
 ## book-open
 <!-- Shown: the button at the bottom of the Book box -->
