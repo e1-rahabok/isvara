@@ -47,5 +47,9 @@
     "user-interface/screens/Download.tsx",
     "app/(about)/download/page.tsx",
     "app/(about)/download/layout.tsx"
+  ],
+  "applications": [
+    "user-interface/screens/ApplicationsContent.tsx",
+    "app/(about)/applications/page.tsx"
   ]
 }
