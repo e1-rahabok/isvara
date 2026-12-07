@@ -181,12 +181,13 @@ body:has(.sig){background:#0e1014}
 .sig .sig-prose li{margin-top:6px}
 .sig .sig-prose :is(td,th) :is(p,ul,ol,li){font-size:inherit;line-height:inherit;color:inherit}
 .sig .sig-prose h1,.sig .sig-prose h2,.sig .sig-prose h3,.sig .sig-prose h4{font-weight:500;letter-spacing:-.02em;color:var(--ink);scroll-margin-top:96px}
-.sig .sig-prose h1{font-size:clamp(30px,3.6vw,42px);letter-spacing:-.035em;margin-top:48px}
-.sig .sig-prose h2{font-size:clamp(24px,2.6vw,30px);margin-top:44px}
+.sig .sig-prose h1{font-size:33px;letter-spacing:-.035em;margin-top:48px}
+.sig .sig-prose h2{font-size:26px;margin-top:44px}
 .sig .sig-prose h3{font-size:22px;margin-top:36px}
 .sig .sig-prose h4{font-size:19px;margin-top:28px}
 /* The page's own heading opens the article at the design's headline size. */
-.sig .sig-prose > :is(h1,h2,h3):first-child{margin-top:20px;font-size:clamp(38px,5vw,60px);letter-spacing:-.04em;line-height:1.02}
+.sig .sig-prose > :is(h1,h2,h3):first-child{margin-top:20px;font-size:33px;letter-spacing:-.03em;line-height:1.1}
+/* Sizes of the page's headings (E1, 2026-12-07): the title is 33 px, 1.5 times the 22 px third-level headings most pages use under it, 1.27 times the 26 px second-level ones and 1.7 times the 19 px fourth-level ones. */
 .sig .sig-prose blockquote{margin:36px 0;padding:24px 26px;border:1px solid rgba(var(--line-rgb),.1);border-left:3px solid var(--accent-fill);border-radius:12px;background:var(--panel2);font-style:normal;font-size:20px;line-height:1.5;color:var(--ink)}
 .sig .sig-prose img{border-radius:10px}
 
@@ -241,6 +242,9 @@ body:has(.sig){background:#0e1014}
    nav sticks beside the article on wide screens; once the columns wrap it sits on its own line above
    the article, where sticking would float it over the text, so there it scrolls away instead. */
 @media (max-width:979.98px){.sig .sig-reader-nav{position:static!important}}
+/* The left list is wide enough for a section title such as "2.1 · A Day in the Life of a Cloud Admin" on one line (E1, 2026-12-07; 420 px holds the longest title, a technical note, on one line); the right column sits against the right edge. */
+@media (min-width:980px){.sig .sig-reader-wide{flex:0 1 300px!important}}
+@media (min-width:1024px){.sig .sig-reader-wide{flex:0 0 clamp(420px,30vw,440px)!important}}
 /* The reader's chapter list (reader/ChapterNav): the left rail when there is room for it, folded
    behind a "Chapters" line on narrower screens, where it would otherwise come before the chapter. */
 @media (min-width:980px){.sig .sig-toc-toggle{display:none!important}}

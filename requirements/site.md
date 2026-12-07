@@ -56,7 +56,7 @@ Source: SCOPE-9 (a weekly summary of what changed, corrections marked); answer t
 - When it runs
 - Then it compares the new export with the pinned one and adds a draft entry to `/whats-new` in its pull request: the pages of the Book added, the site's own changes, and every changed page listed as "Updated" with its date, with no person involved
 - And a page is called a "Correction" only on the author's word in the project chat (the page and what was wrong); the architect thread then writes the entry into `build/website/book/corrections.json` in a pull request. An entry holds the page, the date, one plain sentence for the reader and the reference of the author's message; the file is `[]` until then, and `build/website/scripts/update-page-dates.mjs` reads its pages as the list of corrections
-- And a changed page with an entry shows as "Correction" with its sentence, and its "corrected on" date follows ([R-CONTENT-008](content.md#r-content-008-a-page-says-when-it-changed)); one without an entry shows as "Updated"
+- And a changed page with an entry shows as "Correction" with its sentence, and its "corrected on" date follows, on this page only ([R-CONTENT-008](content.md#r-content-008-a-page-says-when-it-changed)); one without an entry shows as "Updated"
 - And the refresh's pull request report names the changed pages that have no entry in `corrections.json`
 - And the pull request holds a short post for LinkedIn, X, Reddit and VMUG channels, for the author to post
 

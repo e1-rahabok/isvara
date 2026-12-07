@@ -89,16 +89,18 @@ Test scenarios:
 
 Why: the Book is read in many ways, so each page must show where it sits and let the reader move to any page it names (the author, 2026-11-29: "links everywhere so readers don't have to follow 1 path").
 
-Source: SCOPE-9 (the trail and the neighbours of the plan); the author, 2026-11-29.
+Source: SCOPE-9 (the trail and the neighbours of the plan); the author, 2026-11-29; E1, 2026-12-07, on the page of the Book, with a screenshot of `/read/part-1/performance-management` and red rectangles: "Shift the \"on this page\" to the right, as there is empty space. See red rectangle. Remove the meta tags entirely. See red rectangle. Widen the table of content so it does not wrap to 2 lines. There is space on the left as the whole website does not fully occupies the whole laptop screen. Reduce the size of the page heading. It's way too big relative to children headings" ([round 10](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/author-input/interview-round-10.md)). The ruling removes the trail above the title and the line of courses that use the page; the left list of the Book still shows the Part and the chapter, and the courses stay reachable from `/learn`.
 
 - Given a page of the Book
 - When it opens
-- Then it shows a trail (the Book, the Part, the chapter), the previous and next page in the book's order, and the courses that use it, each a link
+- Then it shows the previous and next page in the book's order, each a link, and the left list of the Part with the chapter in view marked
+- And above the title it shows no trail, no line of courses, no line of diagrams, no "Report a mistake" and no date
 - And where its text names another chapter or section of the Book by title, the title is a link to it
 - And when the reader came from a course, the page shows that course's lesson and "Next lesson"
 
 Test scenarios:
-- T-CONTENT-006a (anywhere, page test, `BASE_URL=... npm run test:page-frame`): `/read/part-3/cpu` shows the trail to Part 3, previous The World of Metrics and next Memory, and the CPU course among its courses; opened from the CPU course's lesson 1, it shows "Next lesson".
+- T-CONTENT-006a (anywhere, page test, `BASE_URL=... npm run test:page-frame`): `/read/part-3/cpu` marks 2 · CPU in the left list of Part 3, shows previous The World of Metrics and next Memory, and holds no trail, no `data-courses`, `data-diagrams`, `data-report-mistake` or `data-changed` element; opened from the CPU course's lesson 1, it shows "Next lesson".
+- T-CONTENT-006c (anywhere, page test, `npm run test:page-frame`): on `/read/part-1/performance-management` at 1440, 1024, 768 and 375 px, light and dark: the page does not scroll sideways; the title is 1.2 to 1.8 times the first heading under it (1.5 on this page: 33 px over 22 px); the right column's right edge is within 8 px of the right edge of the page frame at 1440 px. Over every title that `/learn` lists, and every technical note of the list, at 1024 and 1440 px: none wraps to a second line in the left list. On every `/read/` address of the sitemap, the title is 1.2 to 1.8 times the first heading under it.
 - T-CONTENT-006b (anywhere, automated by a unit test of the linker, `npm run test:page-frame`): a fixture sentence naming "Capacity Management" links to that chapter; a word that is not a title stays plain.
 
 ### R-CONTENT-007 Each page names its edition and links to the download
@@ -118,12 +120,12 @@ Test scenarios:
 
 Why: a reader trusts a page more when they can see it is current, and a correction must be visible to those who read the old text.
 
-Source: SCOPE-9 (each page shows "last changed" and "corrected on").
+Source: SCOPE-9 (each page shows "last changed" and "corrected on"); E1, 2026-12-07, on the page of the Book, with a screenshot of `/read/part-1/performance-management` and red rectangles: "Shift the \"on this page\" to the right, as there is empty space. See red rectangle. Remove the meta tags entirely. See red rectangle. Widen the table of content so it does not wrap to 2 lines. There is space on the left as the whole website does not fully occupies the whole laptop screen. Reduce the size of the page heading. It's way too big relative to children headings" ([round 10](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/author-input/interview-round-10.md)). The ruling takes the dates off the page of the Book. The index keeps them, and `/whats-new` shows them.
 
 - Given the page index, which keeps a hash of each page's text from one refresh to the next
 - When a page's text changes in a weekly refresh
-- Then the page shows that date as "last changed"
-- And when `build/website/book/corrections.json` has an entry for the page (R-SITE-003), the page also shows "corrected on" with the date
+- Then the index holds that date as the page's "last changed", and `/whats-new` shows it; the page of the Book does not
+- And when `build/website/book/corrections.json` has an entry for the page (R-SITE-003), the index also holds "corrected on" with the date, and `/whats-new` shows it
 
 Test scenarios:
 - T-CONTENT-008a (anywhere, automated by a unit test of the page index, `npm run test:page-frame`): with a fixture refresh that changes one page, only that page's date moves; with an entry in `corrections.json`, it shows both dates.

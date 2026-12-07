@@ -54,10 +54,11 @@ Source: SCOPE-9 (knowing what changed; corrections marked); Q-WS-16.
 
 - Given a What's New entry with one corrected page of the Book
 - When the visitor opens What's New from the menu, then the corrected page
-- Then What's New marks the correction, and the page shows its "Corrected on" date
+- Then What's New marks the correction with its sentence and its "corrected on" date, and links the page
+- And the page itself shows no date (E1, 2026-12-07, [round 10](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/author-input/interview-round-10.md))
 
 Test scenarios:
-- T-JOURNEY-004a (anywhere, journey test `whats-new.journey.mjs`, to write): on a preview built with a fixture week, the menu's What's New → the corrected page; the page's header holds "Corrected on" with the fixture's date.
+- T-JOURNEY-004a (anywhere, journey test `whats-new.journey.mjs`, to write): on a preview built with a fixture week, the menu's What's New → the corrected page; the entry holds "corrected on" with the fixture's date and a link to the page, and the page holds no date.
 
 ### R-JOURNEY-005 A learner tests themselves and lands on the explanation
 
@@ -76,15 +77,15 @@ Test scenarios:
 
 Why: most corrections start from the page being read, and a correction must arrive with its page named.
 
-Source: SCOPE-11 (corrections from the vCommunity); R-WRITE-003 holds the email it opens.
+Source: SCOPE-11 (corrections from the vCommunity); R-WRITE-003 holds the email it opens; E1, 2026-12-07, on the page of the Book, with a screenshot of `/read/part-1/performance-management` and red rectangles: "Shift the \"on this page\" to the right, as there is empty space. See red rectangle. Remove the meta tags entirely. See red rectangle. Widen the table of content so it does not wrap to 2 lines. There is space on the left as the whole website does not fully occupies the whole laptop screen. Reduce the size of the page heading. It's way too big relative to children headings" ([round 10](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/author-input/interview-round-10.md)). The page of the Book no longer offers "Report a mistake", so the journey starts from the footer.
 
-- Given a page of the Book
-- When the visitor picks "Report a mistake"
-- Then their own mail program opens with the subject "Correction: <page title>" and the page's address in the body
+- Given any page
+- When the visitor picks "Write to us" in the footer
+- Then `/team#write-to-us` opens with the email button and the LinkedIn message
 - And nothing is sent to or stored by the site
 
 Test scenarios:
-- T-JOURNEY-006a (anywhere, journey test `correction.journey.mjs`, to write): page of the Book → "Report a mistake"; the `mailto:` link holds the subject "Correction: <page title>" and the page's address; the site's network log shows no request carrying the message.
+- T-JOURNEY-006a (anywhere, journey test `correction.journey.mjs`, to write): page of the Book → footer "Write to us" → the email button builds a `mailto:` link; the site's network log shows no request carrying the message.
 
 ### R-JOURNEY-007 An administrator answers a capacity question with a tool
 

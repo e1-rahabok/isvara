@@ -315,7 +315,7 @@ if (base) {
 
       // T-DIAGRAM-004c on the parallel site: a Book page that lists a diagram links it, marked Draft; /learn links the SP5 drawing.
       const book = await get('/read/part-2/proactive-operations')
-      expect(/data-diagrams[^>]*>[^]*?Draft/.test(book.html) && book.html.includes('href="/infographics/cadence"'), '004c: a Book page that lists a diagram shows no link marked Draft')
+      expect(!book.html.includes('data-diagrams') && !book.html.includes('href="/infographics/cadence"'), '004c: a Book page links no diagram (E1, 2026-12-07)')
       const learn = await get('/learn')
       expect(/data-diagram-door[^>]*>[^]*?See it drawn[^]*?Draft/.test(learn.html), '004c: /learn does not offer the SP5 drawing as a draft')
     } finally { await browser.close() }
