@@ -32,7 +32,7 @@ The words: still in the code of the page. They move to `build/website/wording/le
 
 The topics common to every technology are not in any course. They stand once under "Read first" on `/learn` (R-CONTENT-010).
 
-Only CPU is a full course today; the other topics are marked draft.
+Only CPU is a reviewed course today; the other courses show no mark about review (R-CONTENT-012).
 
 ## More detail
 

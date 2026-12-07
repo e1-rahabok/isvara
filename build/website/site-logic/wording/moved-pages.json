@@ -48,6 +48,15 @@
     "app/(about)/download/page.tsx",
     "app/(about)/download/layout.tsx"
   ],
+  "leaders": [
+    "user-interface/screens/Leaders.tsx",
+    "user-interface/screens/LeaderActions.tsx",
+    "user-interface/screens/LeaderRows.tsx",
+    "app/(reading)/leaders/page.tsx"
+  ],
+  "week": [
+    "app/(reading)/week/[week]/page.tsx"
+  ],
   "applications": [
     "user-interface/screens/ApplicationsContent.tsx",
     "app/(about)/applications/page.tsx"

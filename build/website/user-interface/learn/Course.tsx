@@ -14,7 +14,7 @@ import { RememberCourse } from './RememberCourse';
 export type LessonView = { n: number; title: string; line: string | null; check?: boolean; readFirst: SectionView[]; sections: SectionView[]; notes: { id: string; title: string }[]; gap: string | null };
 export type CourseModel = {
   name: string;
-  draft?: boolean;
+  unreviewed?: boolean;
   trail: { name: string; href?: string }[];
   lessons: LessonView[];
   paths: PathsModel;
@@ -63,10 +63,6 @@ function Outline({ l }: { l: LessonView }) {
   );
 }
 
-const draftNote = (
-  <p data-draft style={{ margin: '0 0 20px', padding: '12px 14px', border: '1px solid rgba(var(--line-rgb),.18)', borderRadius: '10px', fontSize: '14px' }}>Draft: the author has not reviewed this course yet.</p>
-);
-
 function Gap({ c, l }: { c: CourseModel; l: LessonView }) {
   return (
     <div style={{ marginTop: '24px', border: '1px dashed rgba(var(--line-rgb),.3)', borderRadius: '8px', padding: '14px 16px', fontSize: '15px', lineHeight: '1.55' }}>
@@ -84,7 +80,6 @@ export function Course({ c, topic }: { c: CourseModel; topic: string }) {
     <Frame c={c} topic={topic} current={null}>
       <Trail items={c.trail} />
       <h1 style={{ ...h1, marginTop: '28px' }}>{c.name}: a course in {WORDS[taught] ?? taught} lessons</h1>
-      {c.draft && draftNote}
       <ol style={{ listStyle: 'none', margin: 'clamp(28px,4vw,44px) 0 0', padding: '0', borderTop: '1px solid rgba(var(--line-rgb),.14)' }}>
         {c.lessons.map((l, i) => {
           const next = c.lessons[i + 1];
@@ -130,7 +125,6 @@ export function Lesson({ c, topic, n }: { c: CourseModel; topic: string; n: numb
       <article id={`lesson-${l.n}`}>
         <div style={{ ...kicker, marginTop: '28px' }}>{c.name}, lesson {l.n} of {c.lessons.length}</div>
         <h1 style={h1}>{l.title}</h1>
-        {c.draft && <div style={{ marginTop: '20px' }}>{draftNote}</div>}
         {l.line && (
           <p style={{ margin: '14px 0 0', fontSize: '16px', lineHeight: '1.55' }}>
             <span style={label}>You will be able to </span>

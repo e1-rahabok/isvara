@@ -18,8 +18,8 @@ export async function generateMetadata({ params }: { params: Promise<{ topic: st
     title,
     description,
     alternates: { canonical: p.canonical },
-    // A point built only from draft courses is not for search engines until the author has reviewed them (R-CONTENT-012).
-    ...(p.draft ? { robots: { index: false, follow: true } } : {}),
+    // A point built only from unreviewed courses is not for search engines until the author has reviewed them (R-CONTENT-012).
+    ...(p.unreviewed ? { robots: { index: false, follow: true } } : {}),
     openGraph: { images: OG_IMAGE, type: 'article', title: `${title} · Isvara`, description, url: p.canonical },
     twitter: { card: 'summary_large_image', title: `${title} · Isvara`, description },
   };

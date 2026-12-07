@@ -136,9 +136,9 @@ if (base) {
       })
       if (weeks[i].strike) {
         const t = order.text, i1 = t.indexOf(weeks[i].strike), i2 = t.indexOf('Wrong'), i3 = t.indexOf(weeks[i].quote)
-        expect(order.strikes === 1 && order.s === `“${weeks[i].strike}”` && order.label === 'Wrong' && order.sBeforeLabel && order.labelBeforeQuote && i1 >= 0 && i1 < i2 && i2 < i3 && order.caption.includes('The common belief this quote corrects'), `012c: week ${i + 1} shows the wrong line, then "Wrong", then the quote (${JSON.stringify({ i1, i2, i3 })})`)
+        expect(order.strikes === 1 && order.s === `“${weeks[i].strike}”` && order.label === 'Wrong' && order.sBeforeLabel && order.labelBeforeQuote && i1 >= 0 && i1 < i2 && i2 < i3 && order.caption.includes(wordingEntry('week', 'wrong-note')), `012c: week ${i + 1} shows the wrong line, then "Wrong", then the quote (${JSON.stringify({ i1, i2, i3 })})`)
       } else {
-        expect(order.strikes === 0 && order.label === null && !/Wrong/.test(order.text) && !/common belief/.test(order.text), `012c: week ${i + 1} has no wrong line and shows the quote alone`)
+        expect(order.strikes === 0 && order.label === null && !/Wrong/.test(order.text) && !order.text.includes(wordingEntry('week', 'wrong-note')), `012c: week ${i + 1} has no wrong line and shows the quote alone`)
       }
       const imgs = await page.$$eval('main img', (l) => l.map((x) => x.getAttribute('src')))
       const frames = (await page.$$('main figure')).length

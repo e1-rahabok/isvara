@@ -17,7 +17,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { week } = await params;
   const w = quoteOfWeek(week);
   if (!w) return {};
-  const title = `Quote of the week: ${w.quote.subject}`;
+  const title = wording('week', 'browser-title', { subject: w.quote.subject });
   const description = clip(w.quote.quote, 158);
   const url = `/week/${w.id}`;
   return {
@@ -40,7 +40,7 @@ export default async function Week({ params }: Props) {
   return (
     <main style={{ maxWidth: '820px', margin: '0 auto', padding: 'clamp(28px,4vw,56px) clamp(18px,4vw,40px) clamp(64px,8vw,104px)' }}>
       <p style={{ fontFamily: MONO, fontSize: '12px', letterSpacing: '.08em', textTransform: 'uppercase', color: 'var(--accent)', margin: '0 0 18px' }}>
-        Quote of the week · week of {dayLabel(w.monday)}
+        {wording('week', 'kicker', { date: dayLabel(w.monday) })}
       </p>
       {q.strike && (
         <div data-wrong-line style={{ margin: '0 0 18px' }}>
@@ -48,8 +48,8 @@ export default async function Week({ params }: Props) {
             <s>“{q.strike}”</s>
           </p>
           <p style={{ margin: 0, fontSize: '14px', lineHeight: 1.5, color: 'var(--mute)' }}>
-            <strong data-wrong-label style={{ fontFamily: MONO, fontSize: '13px', letterSpacing: '.08em', textTransform: 'uppercase', color: 'var(--accent)', marginRight: '10px' }}>Wrong</strong>
-            The common belief this quote corrects
+            <strong data-wrong-label style={{ fontFamily: MONO, fontSize: '13px', letterSpacing: '.08em', textTransform: 'uppercase', color: 'var(--accent)', marginRight: '10px' }}>{wording('week', 'wrong-label')}</strong>
+            {wording('week', 'wrong-note')}
           </p>
         </div>
       )}
@@ -57,12 +57,12 @@ export default async function Week({ params }: Props) {
         <blockquote data-source="book" style={{ margin: 0 }}>“{q.quote}”</blockquote>
       </h1>
       <p style={{ margin: '0 0 32px', color: 'var(--mute)', fontSize: '14px', lineHeight: 1.5 }}>
-        From {q.source}
+        {wording('week', 'source-line', { source: q.source })}
       </p>
 
       {q.paragraphs.length > 0 && (
         <section aria-labelledby="in-book" style={{ marginBottom: '32px' }}>
-          <h2 id="in-book" style={{ fontSize: '19px', margin: '0 0 12px', color: 'var(--ink)' }}>In the Book</h2>
+          <h2 id="in-book" style={{ fontSize: '19px', margin: '0 0 12px', color: 'var(--ink)' }}>{wording('week', 'in-book-heading')}</h2>
           {q.paragraphs.map((p, i) => (
             <p key={i} data-source="book" style={{ margin: '0 0 14px', fontSize: '16px', lineHeight: 1.65, color: 'var(--ink2)' }}>{p}</p>
           ))}
@@ -74,20 +74,20 @@ export default async function Week({ params }: Props) {
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={`${MEDIA_BASE}${q.figure.src}`}
-            alt={q.figure.alt || `A figure from the Book section ${q.section.title}`}
+            alt={q.figure.alt || wording('week', 'figure-alt', { title: q.section.title })}
             loading="lazy"
             style={{ maxWidth: '100%', height: 'auto', borderRadius: '8px', background: '#fff' }}
           />
-          <figcaption style={{ marginTop: '8px', fontSize: '13px', color: 'var(--mute)' }}>From the Book section {q.section.title}</figcaption>
+          <figcaption style={{ marginTop: '8px', fontSize: '13px', color: 'var(--mute)' }}>{wording('week', 'figure-caption', { title: q.section.title })}</figcaption>
         </figure>
       )}
 
-      <p style={{ margin: '0 0 28px', fontSize: '16px' }}><Link href="/leaders" style={{ color: 'var(--accent)', fontWeight: 600 }}>{wording('common', 'leaders-link', { sp5 })}</Link></p>
+      <p style={{ margin: '0 0 28px', fontSize: '16px' }}><Link href="/leaders" style={{ color: 'var(--accent)', fontWeight: 600 }}>{wording('week', 'leaders-link', { sp5 })}</Link></p>
 
       <nav aria-labelledby="read-on">
-        <h2 id="read-on" style={{ fontSize: '19px', margin: '0 0 12px', color: 'var(--ink)' }}>Read on in the Book</h2>
+        <h2 id="read-on" style={{ fontSize: '19px', margin: '0 0 12px', color: 'var(--ink)' }}>{wording('week', 'read-on-heading')}</h2>
         <ul style={{ margin: 0, paddingLeft: '20px', lineHeight: 1.9, fontSize: '16px' }}>
-          <li><Link href={q.section.href} style={{ color: 'var(--accent)' }}>{q.section.title}</Link>, the section of this quote</li>
+          <li><Link href={q.section.href} style={{ color: 'var(--accent)' }}>{q.section.title}</Link>, {wording('week', 'section-of-quote')}</li>
           {q.links.filter((l) => l.href !== q.section.href).map((l) => (
             <li key={l.href}><Link href={l.href} style={{ color: 'var(--accent)' }}>{l.title}</Link></li>
           ))}

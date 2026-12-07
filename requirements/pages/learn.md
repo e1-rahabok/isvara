@@ -11,7 +11,7 @@ Shows the Book as one set of pages with several ways in, so a reader starts from
 
 1. Title and a short note on the Book.
 2. The SP5 framework, in order: seven steps, with a link to read it and a link to see it drawn.
-3. Three starts: from an object (Guest OS, VM, ESXi, Cluster, Datastore), from a technology (CPU, Memory, Storage, Network), from an operation (Performance, Capacity, Availability, Configuration). A start with no course yet is marked draft.
+3. Three starts: from an object (Guest OS, VM, ESXi, Cluster, Datastore), from a technology (CPU, Memory, Storage, Network), from an operation (Performance, Capacity, Availability, Configuration). A start with no course yet is not linked.
 4. Read first: The World of Metrics and VM, it is not what you think.
 5. The tools in order: dashboards, reports, log analysis.
 6. The Book in its own order: the Executive Summary and Parts 1 to 4, then the technical notes.
