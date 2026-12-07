@@ -128,7 +128,7 @@ Test your skills
 
 ## quiz-text
 <!-- Shown: the text of the quiz box -->
-Five questions, the same for everyone this week.
+Just 5 questions. How fast can you knock them down?
 
 ## quiz-button
 <!-- Shown: the button of the quiz box -->
@@ -140,7 +140,8 @@ The Book
 
 ## book-text
 <!-- Shown: the text of the Book box -->
-Three ways to read the Book: by operation, by object, by technology. Or read it as a book.
+The material has been optimized for on-line consumption. You can consume in 3 different ways. 
+If you prefer the traditional reading, go to "Read as a book". The Book is built on the SP5 Framework, the IT business strategy supported by five components: Policy, Pillars, Process, People, Platform.
 
 ## book-in-order
 <!-- Shown: the label above the list of Parts, in the narrow column of the Book box; one link to the Book's page -->
@@ -189,7 +190,7 @@ Spec-driven Development
 
 ## built-title
 <!-- Shown: the heading of that box -->
-Spec-driven development
+Building with an AI agent
 
 ## built-text
 <!-- Shown: the text of that box -->
