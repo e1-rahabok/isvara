@@ -473,7 +473,7 @@ The wireframe of the box was removed from [home-return](../design/wireframes/hom
 
 Why: the page showed dates and sizes from a list committed in this repository, which changes only when the weekly refresh runs where it is allowed; it listed 5 diagrams when the store holds 7.
 
-Source: the author, 2026-12-07 ([round 10](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/author-input/interview-round-10.md), section Downloads page); R-SITE-005.
+Source: the author, 2026-12-07 ([round 10](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/author-input/interview-round-10.md), section Downloads page); R-SITE-005; DESIGN-29.
 
 Milestone: M4.
 
