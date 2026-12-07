@@ -51,7 +51,7 @@ The words: [`build/website/wording/home.md`](../../build/website/wording/home.md
 
 No card of the home page has a link line or an arrow: the whole card is the link, with an accessible name and a visible focus (the author, 2026-12-07: "On each card, remove the line with a little arrow as it's redundant, because the whole card is the link."). The book box is not a link as a whole: it holds several links.
 
-The screenshots and pictures are real: the Private Cloud Manager picture is a screen of the application's synthetic demo (its own repository's test screenshots); the Your own vCenter picture is its Fleet screen; the tool pictures are the tools' own pages. Every picture has alt text, a stated width and height, loads lazily and is a small file. Taken with `build/website/scripts/take-home-pictures.mjs`.
+The screenshots are real: the Private Cloud Manager picture is a screen of the application's synthetic demo (its own repository's test screenshots); the Your own vCenter picture is its Fleet screen; the Capacity planner and TCO calculator pictures are those tools' own pages; the More tools picture is a drawing of six icons, one for each tool, not a screenshot. Every picture has alt text, a stated width and height, loads lazily and is a small file. Taken with `build/website/scripts/take-home-pictures.mjs`.
 
 On a phone the page shows a shorter set with an invitation to the desktop.
 

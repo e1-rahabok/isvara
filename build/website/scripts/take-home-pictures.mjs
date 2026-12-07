@@ -1,7 +1,8 @@
 // Takes the pictures of the home page's cards into public/home/ (R-SITE-002, T-SITE-002i):
 //   - Private Cloud Manager: a crop of a screen of the application's own synthetic demo (its repository's test screenshot), given as PCM_SHOT;
 //   - Your own vCenter: its Fleet screen, from the built copy in public/applications/your-own-vcenter/;
-//   - the three tools: the tools' own pages, in the light and the dark theme.
+//   - the Capacity planner and the TCO calculator: the tools' own pages, in the light and the dark theme;
+//   - More tools: a drawing of six icons, in the light and the dark theme.
 // Run against a running site:  BASE_URL=http://localhost:3000 PCM_SHOT=/path/l2-agent-e2-panel.png node scripts/take-home-pictures.mjs
 //   (More tools is drawn, not photographed.)
 // Every picture is a WebP of 640 pixels wide, under 40 kB; the home page shows each with its width and height.

@@ -92,7 +92,7 @@ The TCO calculator: the six steps from your VMs to the saving.
 
 ## tools-more-alt
 <!-- Shown: the description of the picture on the More tools card, for a screen reader -->
-The tools page: the steps and the tools of each step.
+A drawing of six icons, one for each tool: a line chart, bars, a stacked bar, a coin, a host with an arrow and a magnifier.
 
 ## cio-link
 <!-- Shown: the link under the quote of the week -->
