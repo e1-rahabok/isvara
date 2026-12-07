@@ -8,7 +8,7 @@ Dashboard Blueprint
 
 ## browser-description
 <!-- Shown: the short description that search results show under the title -->
-Pick a persona and get the guide recommended VCF Operations dashboard set: dashboards, widgets, design rules, alerts and reports, with docs to build from.
+The recommended VCF Operations dashboards, alerts and reports for a persona.
 
 ## page-name
 <!-- Shown: the name of the tool at the top left, after its number, in the line above the title -->

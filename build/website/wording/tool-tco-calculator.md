@@ -8,7 +8,7 @@ TCO calculator
 
 ## browser-description
 <!-- Shown: the short description that search results show under the title -->
-What a VM costs in your private cloud, in each class of service, and how that compares with the public cloud. Six steps, and each step shows the numbers it takes from the one before.
+What a VM costs in each class of service, against the public cloud.
 
 ## page-title
 <!-- Shown: the heading at the top of the page -->

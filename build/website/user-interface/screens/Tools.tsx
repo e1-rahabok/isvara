@@ -3,7 +3,7 @@
 import Link from '@/user-interface/frame/PageLink';
 import { TOOL_GROUPS, toolTarget, hrefFor } from '../frame/model';
 import { useWording } from '@/site-logic/wording/WordingProvider';
-import { COUNT_WORDS, toolCardWords, toolStepWords } from '@/site-logic/common/toolWords';
+import { toolCardWords, toolStepWords } from '@/site-logic/common/toolWords';
 import { useSig } from '../frame/store';
 import { MONO } from '../frame/ui';
 
@@ -22,8 +22,7 @@ export function Tools() {
     <main style={{ maxWidth: '1360px', margin: '0 auto', padding: 'clamp(40px,6vw,88px) clamp(18px,4vw,56px) clamp(64px,8vw,104px)' }}>
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(min(100%,440px),1fr))', gap: 'clamp(20px,4vw,64px)', alignItems: 'end' }}>
         <div>
-          <div style={{ fontFamily: MONO, fontSize: '12px', letterSpacing: '.08em', textTransform: 'uppercase', color: 'var(--accent)' }}>{wording('tools', 'eyebrow')}</div>
-          <h1 style={{ margin: '16px 0 0', fontSize: 'clamp(48px,7vw,96px)', fontWeight: '500', letterSpacing: '-.05em', lineHeight: '.95' }}>{wording('tools', 'title', { count: COUNT_WORDS[count] ?? count })}</h1>
+          <h1 style={{ margin: '16px 0 0', fontSize: 'clamp(48px,7vw,96px)', fontWeight: '500', letterSpacing: '-.05em', lineHeight: '.95' }}>{wording('tools', 'title')}</h1>
         </div>
       </div>
 
@@ -48,7 +47,7 @@ export function Tools() {
       </div>
       <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: '10px', marginTop: '14px', fontFamily: MONO, fontSize: '12px', color: 'var(--dim)' }}>
         <span style={{ flex: '1 1 auto' }}>
-          {st == null ? wording('tools', 'filter-hint') : wording('tools', 'step-selected', { number: '0' + (st + 1), name: stepWords[st].name })}
+          {st != null && wording('tools', 'step-selected', { number: '0' + (st + 1), name: stepWords[st].name })}
         </span>
         {st != null && <button type="button" onClick={() => set({ toolStage: null })} style={{ padding: '0', border: '0', background: 'none', font: 'inherit', color: 'var(--accent)', whiteSpace: 'nowrap' }}>{wording('tools', 'show-all', { count })}</button>}
       </div>
