@@ -217,11 +217,12 @@ A course is one route of the grid walked in a teaching order: one topic, then ea
 
 ## Course: CPU
 
+The World of Metrics (Metrics Nuances, Metric Mastery, Modeling) is common to every technology and belongs to no course: it is read first, once, from `/learn` (the author, 2026-12-07).
+
 Mapped from the Book's headings and the opening words of each section. Claude has not yet checked each section's full text against its lesson; the review does that.
 
 1. **How CPU works in a virtual world**
    - You will be able to: tell the Guest OS's CPU from the VM's and from the ESXi host's, and name the states a vCPU can be in.
-   - Read first: Part 3, The World of Metrics: Metrics Nuances, Metric Mastery.
    - The Book: Part 3, CPU, Architecture: Guest OS vs VM; ESXi ≠ VM + Kernel; CPU vs vCPU; vCPU 0; State of a VM vCPU; 2 Metrics Not 1; Frequency | Efficiency | Efficacy.
    - Technical note: vSphere NUMA Architecture and Sizing Guide.
 2. **How CPU is measured, at each layer**
