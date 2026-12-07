@@ -8,6 +8,8 @@ import { AgentProvider } from '@/user-interface/ask/AgentProvider';
 import { SignalShell } from '@/user-interface/frame/Shell';
 import { WordingProvider } from '@/site-logic/wording/WordingProvider';
 import { loadWording } from '@/site-logic/wording/load';
+import { siteJsonLd } from '@/site-logic/common/siteJsonLd.mjs';
+import { list } from '@/site-logic/wording/list.mjs';
 import { builtLinks } from '@/site-logic/common/builtPages';
 import { Analytics } from '@vercel/analytics/next';
 import { SpeedInsights } from '@vercel/speed-insights/next';
@@ -52,14 +54,10 @@ const TAGLINE = wording('frame', 'site-tagline');
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: { default: TAGLINE, template: '%s · Isvara' },
+  title: { default: TAGLINE, template: wording('frame', 'tab-title-template') },
   description: SITE_DESC,
   applicationName: SITE_NAME,
-  keywords: [
-    'VMware Cloud Foundation', 'VCF', 'vSphere', 'private cloud', 'private cloud management',
-    'vSAN', 'cloud operations', 'SLI', 'SLA', 'vSphere metrics', 'CPU ready time',
-    'capacity planning', 'Broadcom', 'operations score', 'Agent E2',
-  ],
+  keywords: list(wording('frame', 'site-keywords')),
   authors: [{ name: 'Iwan Rahabok' }, { name: 'Andrew Richardson' }],
   creator: SITE_NAME,
   publisher: SITE_NAME,
@@ -92,43 +90,8 @@ export const viewport: Viewport = {
   ],
 };
 
-// Site-wide structured data: the site itself and the organisation behind it. Reading pages add
-// their own Article + breadcrumb graph; the home adds an FAQ graph.
-const siteJsonLd = {
-  '@context': 'https://schema.org',
-  '@graph': [
-    {
-      '@type': 'WebSite',
-      '@id': `${SITE_URL}/#website`,
-      url: SITE_URL,
-      name: SITE_NAME,
-      description: SITE_DESC,
-      publisher: { '@id': `${SITE_URL}/#org` },
-      inLanguage: 'en-GB',
-    },
-    {
-      '@type': 'Organization',
-      '@id': `${SITE_URL}/#org`,
-      name: SITE_NAME,
-      url: SITE_URL,
-      logo: { '@type': 'ImageObject', url: `${SITE_URL}/icon.svg`, width: 512, height: 512 },
-      alternateName: 'Isvara private cloud operations',
-      description:
-        'Isvara is a grounded reading site and AI co-pilot for running a private cloud on VMware Cloud Foundation and vSphere.',
-      // Entity disambiguation for answer engines: separate this brand from the Sanskrit term Ishvara.
-      disambiguatingDescription:
-        'Isvara is the private-cloud operations product and reading site for VMware Cloud Foundation and vSphere, not the Sanskrit term Ishvara / Isvara.',
-      // Entity/topic signals for AI answer-engines and knowledge graphs (E-E-A-T, AIEO): what this
-      // site is authoritative about. Invisible to readers.
-      knowsAbout: [
-        'VMware Cloud Foundation', 'vSphere', 'vSAN', 'private cloud', 'private cloud operations',
-        'cloud operations management', 'capacity planning', 'performance management',
-        'service-level indicators', 'service-level agreements', 'vSphere performance metrics',
-        'CPU ready time', 'Broadcom',
-      ],
-    },
-  ],
-};
+// Site-wide structured data, built in site-logic/common/siteJsonLd.mjs from wording/frame.md. Reading pages add their own Article and breadcrumb graph; the home adds an FAQ graph.
+const siteJsonLdData = siteJsonLd(wording, { url: SITE_URL, name: SITE_NAME, description: SITE_DESC });
 
 // Apply the stored theme before paint to avoid a dark→light flash for light-mode users.
 // Static, trusted literal (no user input), rendered as a plain parser-blocking inline <script> at
@@ -151,7 +114,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           </>
         )}
         <script id="iops-noflash" dangerouslySetInnerHTML={{ __html: noFlash }} />
-        <script type="application/ld+json">{JSON.stringify(siteJsonLd)}</script>
+        <script type="application/ld+json">{JSON.stringify(siteJsonLdData)}</script>
         <ThemeProvider>
           <AgentProvider>
             {/* The whole site is the Signal design: its tokens are scoped to .sig, and the shell draws the

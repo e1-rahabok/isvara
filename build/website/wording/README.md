@@ -62,6 +62,22 @@ The words of these pages are still in the site's code, except for a page that is
 - `weekly-changes`
 - `weekly-changes-entry`
 
+## Text still typed in code
+
+A visitor, a search engine or a person who shares a link reads each of these. None is in the folder yet; each moves in a pull request of its own. The lint of R-WORDING-004 reads the text and the text attributes of a page's component, so it cannot see a string inside an object, a data file or a script.
+
+| Text | Where it is typed | Why the lint does not see it | Who reads it |
+| --- | --- | --- | --- |
+| The social card: headline, lede, question, answer, footer line, alternative text | `app/opengraph-image.tsx` | strings in constants | a person who shares a link, as a picture |
+| The authors' names in the page head | `app/layout.tsx` (`authors`) | a string in an object | search engines |
+| Every page's browser title and description | the `metadata` of each page file, for the pages not yet moved | strings in an object | search engines, the tab, a shared link |
+| The questions and answers of the home page's data hold figures (2.5%, 1.0%, 10 ms, 75, 50, 25) typed in the wording | `wording/home.md`, entries `faq-2-answer` and `faq-3-answer` | not a lint matter: R-WORDING-002 asks for a placeholder filled from Agent E2's export | search engines and answer engines |
+| The text of the pages not yet moved, listed above under Pages not yet moved | the page's component | the page is not on the lint list | visitors |
+| The text of drawings that a script makes, and the weekly changes | `site-logic/infographics/`, `site-logic/weekly-changes/` | data files and scripts | visitors |
+| The text that models read: the MCP tool descriptions, `llms.txt` | `site-logic/mcp/`, `app/llms.txt/` | strings in objects | programs |
+
+Moved in the second Home pull request: the tab-title ending, the keywords, and the structured data of the site and of the home page (`frame.md`, entries `tab-title-template`, `site-keywords`, `org-*`; `home.md`, entries `faq-*`, `product-*`, `guide-*`). `npm run test:json-ld` compares the built data with a copy taken before the move.
+
 ## Pages with no wording of their own
 
 - `admin-questions`: an admin page; the folder leaves out admin pages

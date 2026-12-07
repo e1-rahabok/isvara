@@ -375,3 +375,79 @@ Isvara: a field guide and assistant for running a private cloud
 ## site-description
 <!-- Shown: the description a search engine or a shared link shows for the site -->
 A Book on running a private cloud on VMware Cloud Foundation and vSphere, with an assistant that answers from it and tools that score your operations.
+
+## tab-title-template
+<!-- Shown: the end of the browser tab title of a page that sets its own title; keep %s, which stands for that title -->
+%s · Isvara
+
+## site-keywords
+<!-- Shown: not on a page: the keywords in the head of every page, for search engines; one keyword in each paragraph -->
+VMware Cloud Foundation
+
+VCF
+
+vSphere
+
+private cloud
+
+private cloud management
+
+vSAN
+
+cloud operations
+
+SLI
+
+SLA
+
+vSphere metrics
+
+CPU ready time
+
+capacity planning
+
+Broadcom
+
+operations score
+
+Agent E2
+
+## org-alternate-name
+<!-- Shown: not on a page: the other name of the site in the data that search engines and answer engines read -->
+Isvara private cloud operations
+
+## org-description
+<!-- Shown: not on a page: the description of the site in the data that search engines and answer engines read -->
+Isvara is a grounded reading site and AI co-pilot for running a private cloud on VMware Cloud Foundation and vSphere.
+
+## org-disambiguation
+<!-- Shown: not on a page: the line that tells an answer engine this site is not the Sanskrit term -->
+Isvara is the private-cloud operations product and reading site for VMware Cloud Foundation and vSphere, not the Sanskrit term Ishvara / Isvara.
+
+## org-knows-about
+<!-- Shown: not on a page: the subjects the site is about, in the data that search engines read; one subject in each paragraph -->
+VMware Cloud Foundation
+
+vSphere
+
+vSAN
+
+private cloud
+
+private cloud operations
+
+cloud operations management
+
+capacity planning
+
+performance management
+
+service-level indicators
+
+service-level agreements
+
+vSphere performance metrics
+
+CPU ready time
+
+Broadcom
