@@ -2,6 +2,7 @@ import Infographic from '@/user-interface/tools/advanced-troubleshooting/Infogra
 import { ToolFrame } from '@/user-interface/screens/ToolFrame';
 import { Actions, AskButton, Cites, Columns, Note, Panel, ToolScreen } from '@/user-interface/tools/kit';
 import { MONO } from '@/user-interface/frame/ui';
+import { readWording as wording } from '@/site-logic/wording/server';
 
 // The Advanced Troubleshooting map. Unlike the other nine tools this one computes nothing: it is the
 // guide's troubleshooting argument laid out as a walkable map, ported from the conference talk. The
@@ -37,31 +38,30 @@ const ld = {
   ],
 };
 
-const ACT_NOTES: { act: string; blurb: string }[] = [
-  { act: 'The incident', blurb: 'The unit of cost. Only the first outage is forgiven, and the RCA has exactly one required output: an alert.' },
-  { act: 'Availability', blurb: 'Up or down, input is a log message. Three maturity levels, and the rails get shorter as you climb them.' },
-  { act: 'Performance', blurb: 'Up but slow, input is a metric. Any slowness reduces to five checks, and two of them carry the whole branch.' },
-  { act: 'The operating model', blurb: 'Reactive and proactive tracks landing on the same finite set of remediations. Each pass moves work out of the reactive track.' },
-];
-
 export default function AdvancedTroubleshootingPage() {
+  const ACT_NOTES: { act: string; blurb: string }[] = [
+    { act: wording('tool-advanced-troubleshooting', 'region-incident'), blurb: wording('tool-advanced-troubleshooting', 'region-incident-note') },
+    { act: wording('tool-advanced-troubleshooting', 'region-availability'), blurb: wording('tool-advanced-troubleshooting', 'region-availability-note') },
+    { act: wording('tool-advanced-troubleshooting', 'region-performance'), blurb: wording('tool-advanced-troubleshooting', 'region-performance-note') },
+    { act: wording('tool-advanced-troubleshooting', 'region-model'), blurb: wording('tool-advanced-troubleshooting', 'region-model-note') },
+  ];
   return (
     <>
       <script type="application/ld+json">{JSON.stringify(ld)}</script>
       <ToolScreen
-        no="10" name="Advanced Troubleshooting"
-        title="Advanced Troubleshooting."
-        lede="The best troubleshooting is not having to. Click a box to read more."
+        no="10" name={wording('tool-advanced-troubleshooting', 'page-name')}
+        title={wording('tool-advanced-troubleshooting', 'page-title')}
+        lede={wording('tool-advanced-troubleshooting', 'page-intro')}
       >
         <ToolFrame>
           <Infographic />
         </ToolFrame>
         <p style={{ margin: '14px 0 0', fontFamily: MONO, fontSize: '12px', lineHeight: 1.6, color: 'var(--mute)' }}>
-          Click a box to read more, and click it again to close it. The link under a box opens that section of the guide.
+          {wording('tool-advanced-troubleshooting', 'map-hint')}
         </p>
 
         <div style={{ marginTop: 'clamp(36px,5vw,56px)' }}>
-          <Panel title="The four regions" note="one argument, left to right">
+          <Panel title={wording('tool-advanced-troubleshooting', 'regions-title')} note={wording('tool-advanced-troubleshooting', 'regions-tag')}>
             <Columns min={230}>
               {ACT_NOTES.map((a, i) => (
                 <div key={a.act} style={{ minWidth: 0 }}>
@@ -76,9 +76,9 @@ export default function AdvancedTroubleshootingPage() {
 
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: '20px 32px', alignItems: 'flex-end', marginTop: '24px' }}>
           <Actions>
-            <AskButton primary seed="Walk me through the five checks for a slow VM, and tell me which one to start with." label="Ask about the five checks" />
+            <AskButton primary seed="Walk me through the five checks for a slow VM, and tell me which one to start with." label={wording('tool-advanced-troubleshooting', 'ask-label')} />
           </Actions>
-          <Cites links={[{ label: 'The performance chapter', href: '/read/part-2/performance' }]} label="Read in the guide" />
+          <Cites links={[{ label: 'The performance chapter', href: '/read/part-2/performance' }]} label={wording('tool-advanced-troubleshooting', 'cites-label')} />
         </div>
       </ToolScreen>
     </>
