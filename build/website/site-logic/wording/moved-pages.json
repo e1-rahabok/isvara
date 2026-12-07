@@ -42,5 +42,14 @@
   "learn-sp5-framework": [
     "user-interface/learn/Framework.tsx",
     "app/(reading)/learn/sp5-framework/page.tsx"
+  ],
+  "leaders": [
+    "user-interface/screens/Leaders.tsx",
+    "user-interface/screens/LeaderActions.tsx",
+    "user-interface/screens/LeaderRows.tsx",
+    "app/(reading)/leaders/page.tsx"
+  ],
+  "week": [
+    "app/(reading)/week/[week]/page.tsx"
   ]
 }
