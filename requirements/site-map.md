@@ -54,7 +54,7 @@ What each page does, in one short file per page, is in [pages/](pages), with its
 | `/knowledge/<id>` | A knowledge file as the model reads it, opened from a citation. For: Reader. | parallel only, M4 | R-CONTENT-024 |
 | `/concept` | The whole product explained as one design. For: Leader. | parallel only, M4 | R-CONTENT-023 |
 | `/infographics/io-path` | The storage I/O path as a drawing, with links to the Book. For: Reader. | parallel only, M4 | R-CONTENT-014 |
-| `/infographics/<id>` | Six drawings, drafts until reviewed. For: Reader. | parallel only, M4.5 | R-DIAGRAM-003 |
+| `/infographics/<id>` | Six drawings, not indexed until reviewed. For: Reader. | parallel only, M4.5 | R-DIAGRAM-003 |
 | `/safety` | How the guard and the evals keep Ask safe. For: Leader. | planned, M5 | R-ASK-012 |
 | `/practice` | Practice: the page that leads to every round. For: Reader. | parallel only, M6 | R-PRACTICE-001 |
 | `/practice/quiz` | A quiz round on a path or crossing. For: Reader. | parallel only, M6 | R-PRACTICE-002 |

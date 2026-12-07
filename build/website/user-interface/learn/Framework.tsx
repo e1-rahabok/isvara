@@ -7,7 +7,7 @@ import { SectionBlocks, Trail, h1, h2, kicker, label, type SectionView } from '.
 // /learn/sp5-framework (R-CONTENT-009): the steps of the framework in the order of the course map, each with the Book's own text of its
 // sections. Read in its order; it is not a course, so it has no lessons and no count (T-CONTENT-009e).
 export type FrameworkModel = {
-  diagram: { href: string; draft: boolean } | null;
+  diagram: { href: string } | null;
   steps: { n: number; line: string; sections: SectionView[] }[];
 };
 
@@ -38,7 +38,7 @@ export function Framework({ m }: { m: FrameworkModel }) {
         </p>
         {m.diagram && (
           <p data-diagram-door style={{ margin: '12px 0 0', fontSize: '14.5px' }}>
-            <Link href={m.diagram.href} className="h-text-accent" style={{ color: 'var(--accent)', fontWeight: '600' }}>{wording('learn-sp5-framework', 'drawn-link')}</Link>{m.diagram.draft ? <>{' '}{wording('learn-sp5-framework', 'draft-mark')}</> : ''}
+            <Link href={m.diagram.href} className="h-text-accent" style={{ color: 'var(--accent)', fontWeight: '600' }}>{wording('learn-sp5-framework', 'drawn-link')}</Link>
           </p>
         )}
         <ol style={{ listStyle: 'none', margin: 'clamp(28px,4vw,44px) 0 0', padding: '0', borderTop: '1px solid rgba(var(--line-rgb),.14)' }}>
