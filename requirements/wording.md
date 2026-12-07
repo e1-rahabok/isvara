@@ -162,7 +162,9 @@ Test scenarios:
 
 ### R-WORDING-007 The page-brevity check holds the site to R-WS-049
 
-Source: the author, 2026-12-07 ([round 10](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/author-input/interview-round-10.md), section Plain text on every page); R-WS-049 in the workspace's [workspace.md](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/requirements/workspace.md).
+Why: the word list finds only the strings it lists, so a new wordy line of the same kind passed the build; a check that reads the kind of line keeps the pages plain after the fix.
+
+Source: the author, 2026-12-07 ([round 10](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/author-input/interview-round-10.md), section Plain text on every page); R-WS-049 in the workspace's [workspace.md](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/requirements/workspace.md); DESIGN-7.
 
 Milestone: M4.
 
