@@ -1,6 +1,6 @@
 // T-CONTENT-015a and T-CONTENT-015c (R-CONTENT-015), as page tests on the redirect rules of
 // next.config.mjs and on the page index:
-//  - /read/part-3/cpu#architecture opens: the page and the section are in the index.
+//  - /read/part-3/cpu/architecture opens: the page and the section are in the index.
 //  - the old Part 1 Cost & Price Management page answers 308 to Value Management; the old Part 4 Automation page
 //    answers 308 to Part 4's opening page.
 //  - /guide, /guide/<book> and /map answer 308 to /learn once /learn exists; before that, nothing

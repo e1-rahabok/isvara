@@ -34,8 +34,8 @@ export const LATENCIES = [
 
 /** The Book's sections on the storage path, for the page. */
 export const BOOK_SECTIONS = [
-  { label: 'Part 3, Storage', href: '/read/part-3/storage#storage' },
-  { label: 'Part 2, Storage Performance', href: '/read/part-2/performance#storage-performance' },
+  { label: 'Part 3, Storage', href: '/read/part-3/storage' },
+  { label: 'Part 2, Storage Performance', href: '/read/part-2/performance/storage-performance' },
 ]
 
 /** The short forms on the drawing, each said in full once, so a reader who does not know them can follow the boxes. */

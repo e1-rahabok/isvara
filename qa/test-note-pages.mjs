@@ -35,7 +35,7 @@ if (base) {
     expect(await link.count() > 0, '025c: the section "CPU vs vCPU" of /read/part-3/cpu links to the note on NUMA')
     expect(/Technical note/.test((await page.textContent('[data-note-link]')) ?? ''), '025c: the section shows "Technical note"')
     await page.goto(`${base}/read/notes/vmware-vsphere-numa-architecture-and-sizing-guide`)
-    expect(await page.locator('a[href^="/read/part-3/cpu#cpu-vs-vcpu"]').count() > 0, '025c: the note links back to the section')
+    expect(await page.locator('a[href^="/read/part-3/cpu/architecture#cpu-vs-vcpu"]').count() > 0, '025c: the note links back to the section')
     await page.goto(`${base}/learn/cpu`)
     expect(((await page.textContent('#lesson-4')) ?? '').includes('NUMA'), '025c: lesson 4 of the CPU course lists the note')
     await page.goto(`${base}/read/notes/windows-disk-queue-architecture-i-o-data-path`)

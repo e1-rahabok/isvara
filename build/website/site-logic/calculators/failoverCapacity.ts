@@ -9,8 +9,8 @@ import { NOT_OFFICIAL } from '../common/notOfficial';
 
 /** The sections of the Book this tool cites (R-TOOL-003). */
 export const READS = [
-  { label: 'vSphere Availability dashboard', href: '/read/part-2/availability#vsphere-availability' },
-  { label: 'Cluster configuration: HA admission control', href: '/read/part-2/configuration#cluster-configuration' },
+  { label: 'vSphere Availability dashboard', href: '/read/part-2/availability/vsphere-availability' },
+  { label: 'Cluster configuration: HA admission control', href: '/read/part-2/configuration/cluster-configuration' },
 ];
 
 export const TECHDOCS: { label: string; url: string }[] = [

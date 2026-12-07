@@ -1,5 +1,5 @@
 {
-  "part-1/performance-vs-capacity": "part-1/performance--capacity",
+  "part-1/performance-vs-capacity": "part-1/your-private-cloud/performance--capacity",
   "part-1/cost--price-management": "part-1/value-management",
   "part-3/vm": "part-3/network",
   "part-3/performance-vm": "part-3/consumer-objects",
@@ -11,5 +11,16 @@
   "part-3/memory-1": "part-3/ms-windows",
   "part-3/storage-1": "part-3/ms-windows",
   "part-4/automation": "part-4/part-4",
-  "part-4/terminology": "part-4/part-4"
+  "part-4/terminology": "part-4/part-4",
+  "part-1/purpose-driven-architecture": "part-1/your-private-cloud/purpose-driven-architecture",
+  "part-1/service-level-agreement": "part-1/your-private-cloud/service-level-agreement",
+  "part-1/sp5-framework": "part-1/your-private-cloud/sp5-framework",
+  "part-1/sp5-framework-pillars": "part-1/your-private-cloud/sp5-framework-pillars",
+  "part-1/sp5-framework-people": "part-1/your-private-cloud/sp5-framework-people",
+  "part-1/sp5-framework-process": "part-1/your-private-cloud/sp5-framework-process",
+  "part-1/performance--capacity": "part-1/your-private-cloud/performance--capacity",
+  "part-3/performance": "part-3/provider-objects/performance",
+  "part-3/capacity": "part-3/provider-objects/capacity",
+  "part-3/other-metrics": "part-3/provider-objects/other-metrics",
+  "part-3/esxtop": "part-3/provider-objects/esxtop"
 }

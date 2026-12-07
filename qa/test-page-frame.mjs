@@ -77,7 +77,7 @@ if (base) {
     expect(/← Previous\s*1 · The World of Metrics/.test(adj) && /Next →\s*3 · Memory/.test(adj), '006a: the previous page is 1 The World of Metrics and the next is 3 Memory')
     expect(await page.$('[data-course-trail]') === null, '006a: opened directly, the page shows no lesson')
     await page.goto(`${base}/learn/cpu`)
-    await page.locator('#lesson-1 a[href="/read/part-3/cpu#architecture"]').first().click()
+    await page.locator('#lesson-1 a[href="/read/part-3/cpu/architecture"]').first().click()
     await page.waitForURL(/\/read\//)
     await page.waitForSelector('[data-course-trail]')
     const trail = (await page.textContent('[data-course-trail]')) ?? ''

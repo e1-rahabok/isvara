@@ -82,7 +82,9 @@ function chapterMeta(slug: string, page: string, bookTitle: string, pgTitle: str
   const topic = PART_TOPIC[slug] ?? 'private cloud operations';
   const title = `${pgTitle} · ${topic} · Isvara`;
   // Sub-section headings on this page, minus the page's own heading (so it does not list itself).
-  const subs = sectionsForPage(slug, page).map((s) => s.title).filter((t) => t && t !== pgTitle).slice(0, 4);
+  const here = sectionsForPage(slug, page).map((s) => s.title);
+  const own = outlineForBook(slug).find((c) => c.page === page)?.sections.map((s) => s.title) ?? []; // a chapter's own page lists its sections
+  const subs = (here.length ? here : own).filter((t) => t && t !== pgTitle).slice(0, 4);
   const description = clip(
     subs.length
       ? `${pgTitle} in the Isvara guide to private cloud operations on VMware Cloud Foundation and vSphere. Covers ${subs.join(', ')}.`
@@ -94,12 +96,14 @@ function chapterMeta(slug: string, page: string, bookTitle: string, pgTitle: str
 
 export const dynamicParams = false;
 
+// A page's address is its slug: a chapter, or a chapter and a section (R-CONTENT-031), so the route takes one or two segments.
 export function generateStaticParams() {
-  return (books as Book[]).flatMap((b) => pagesForBook(b.id).map((p) => ({ slug: b.id, page: p.slug })));
+  return (books as Book[]).flatMap((b) => pagesForBook(b.id).map((p) => ({ slug: b.id, page: p.slug.split('/') })));
 }
 
-export async function generateMetadata({ params }: { params: Promise<{ slug: string; page: string }> }): Promise<Metadata> {
-  const { slug, page } = await params;
+export async function generateMetadata({ params }: { params: Promise<{ slug: string; page: string[] }> }): Promise<Metadata> {
+  const { slug, page: parts } = await params;
+  const page = parts.join('/');
   const book = (books as Book[]).find((b) => b.id === slug);
   const pg = pagesForBook(slug).find((p) => p.slug === page);
   if (!book || !pg) return {};
@@ -117,8 +121,9 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 const read = (book: string, page: string) => `/read/${book}/${page}`;
 const label = (b: { id: string; title: string; altitude: string }) => (b.id === 'exec-summary' ? b.title : `${b.title} · ${b.altitude}`);
 
-export default async function Page({ params }: { params: Promise<{ slug: string; page: string }> }) {
-  const { slug, page } = await params;
+export default async function Page({ params }: { params: Promise<{ slug: string; page: string[] }> }) {
+  const { slug, page: parts } = await params;
+  const page = parts.join('/');
   const bookList = books as Book[];
   const bIdx = bookList.findIndex((b) => b.id === slug);
   const book = bookList[bIdx];
@@ -128,7 +133,9 @@ export default async function Page({ params }: { params: Promise<{ slug: string;
   if (idx === -1) notFound();
   const pg = pages[idx];
   const chapters = outlineForBook(slug);
-  const textId = `book-text-${slug}-${page}`;
+  // A chapter's own page holds its opening text and the list of its sections, which have pages of their own (R-CONTENT-031).
+  const chapterSections = chapters.find((c) => c.page === page && c.num === pg.num)?.sections ?? [];
+  const textId = `book-text-${slug}-${page.replace(/\//g, '-')}`;
   keepBookText(textId, bookPageHtml(slug, page) ?? '');
   const outline = sectionsForPage(slug, page).map((o) => ({ anchor: o.anchor, title: o.title, level: o.level }));
   // Ask's grounding hint for this page, in the same form the old reader registered.
@@ -262,7 +269,15 @@ export default async function Page({ params }: { params: Promise<{ slug: string;
 
       <article style={{ flex: '1 1 480px', minWidth: '0', maxWidth: '800px' }}>
         <CourseTrail uses={uses} lessons={courseLessons} />
-        <BookText key={textId} id={textId} src={`/read/${slug}/${page}/text`} className="sig-site prose sig-prose" />
+        {chapterSections.length > 0 && (
+          <nav aria-label={`Sections of ${pg.title}`} data-chapter-sections style={{ margin: '28px 0 0' }}>
+            <div style={kicker}>In this chapter</div>
+            <ul style={{ listStyle: 'none', margin: '12px 0 0', padding: 0, display: 'flex', flexDirection: 'column', gap: '6px', fontSize: '17px' }}>
+              {chapterSections.map((e) => <li key={e.num}><Link href={addressOfEntry(slug, e)} className="h-text-accent">{numbered(e.num, e.title)}</Link></li>)}
+            </ul>
+          </nav>
+        )}
+        <BookText key={textId} id={textId} src={`/book-text/${slug}/${page}`} className="sig-site prose sig-prose" />
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(min(100%,240px),1fr))', gap: '12px', marginTop: '56px' }}>
           {prev ? (
             <Link href={prev.href} className="h-line30" style={adjCard}>

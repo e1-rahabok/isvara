@@ -41,14 +41,15 @@ export function resolveSection(index, s, deep) {
   for (let i = 0; i < inBook.length; i++) {
     const e = inBook[i];
     if (e.title !== s.heading) continue;
-    if (s.page && e.page !== s.page) continue;
+    // `page` names the chapter's page; its sections sit on pages under it (R-CONTENT-031), so a page under it matches too.
+    if (s.page && e.page !== s.page && !e.page.startsWith(`${s.page}/`)) continue;
     if (s.under) {
-      // The heading above it: the nearest earlier entry of the page with a lower level; a list names the headings above it, outermost first (R-CONTENT-009).
+      // The heading above it: the nearest earlier entry of the book with a lower level, which may sit on the chapter's page (R-CONTENT-031); a list names the headings above it, outermost first (R-CONTENT-009).
       const chain = (Array.isArray(s.under) ? [...s.under] : [s.under]).reverse();
       let at = i, level = e.level, ok = true;
       for (const name of chain) {
         let parent = -1;
-        for (let j = at - 1; j >= 0 && inBook[j].page === e.page; j--) if (inBook[j].level < level) { parent = j; break; }
+        for (let j = at - 1; j >= 0; j--) if (inBook[j].level < level) { parent = j; break; }
         if (parent < 0 || inBook[parent].title !== name) { ok = false; break; }
         at = parent; level = inBook[parent].level;
       }
@@ -193,7 +194,7 @@ export function viewOfSection(data, s) {
   }
   const pageTitle = page && page.title !== e.title ? page.title : null;
   const caption = [book?.id === 'exec-summary' ? book.title : book?.title, pageTitle, s.under].filter(Boolean).join(' · ');
-  return { href: `/read/${e.book}/${e.page}#${e.anchor}`, book: e.book, page: e.page, anchor: e.anchor, heading: e.title, level: e.level, caption, inside, group: s.group ?? null };
+  return { href: e.href ?? `/read/${e.book}/${e.page}#${e.anchor}`, book: e.book, page: e.page, anchor: e.anchor, heading: e.title, level: e.level, caption, inside, group: s.group ?? null };
 }
 
 /** A course as the page shows it (R-CONTENT-010): its lessons in order, each with its line, its sections, its notes and its gap. */

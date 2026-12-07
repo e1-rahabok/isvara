@@ -110,6 +110,8 @@ export function buildBook(b, text, { threshold = THRESHOLD, exclude, firstChapte
   // Page boundaries: every h1; plus its h2s when the h1 either exceeds the threshold OR is a "PART n" section. A PART splits at
   // EVERY h2; a non-PART oversized h1 keeps its first h2 on the h1 page.
   const boundaryLines = new Set(h1s.map((h) => h.line));
+  // Every numbered section is a page of its own (R-CONTENT-031).
+  for (const h of headings) if (h.kind === 'section') boundaryLines.add(h.line);
   let curH1 = null;
   let curH1IsPart = false;
   let firstH2Seen = false;
@@ -150,10 +152,22 @@ export function buildBook(b, text, { threshold = THRESHOLD, exclude, firstChapte
 
   // Pages: book-unique url-slug, the number of the page's own heading (never a count of pages), and the line range to slice.
   // A page cut at a heading with no number of its own takes the number of the heading it sits in.
+  // A section's address sits under its chapter's: /read/<book>/<chapter>/<section> (R-CONTENT-031), so the same section title under two
+  // chapters gives two addresses and no slug takes a counter. A page cut deeper (a section too long for one page) sits under its section.
   const pageSlugger = new GithubSlugger();
+  const childSluggers = new Map(); // parent slug -> slugger of the pages under it
+  const childSlug = (parent, title) => {
+    if (!childSluggers.has(parent)) childSluggers.set(parent, new GithubSlugger());
+    return `${parent}/${childSluggers.get(parent).slug(title)}`;
+  };
   let lastNum = '';
+  let chapterSlug = '';
+  let sectionSlug = '';
   const pages = boundaries.map((h, idx) => {
-    const slug = pageSlugger.slug(h.title);
+    let slug;
+    if (h.kind === 'section') { slug = childSlug(chapterSlug, h.title); sectionSlug = slug; }
+    else if (h.kind === 'deeper' && chapterSlug) slug = childSlug(sectionSlug || chapterSlug, h.title);
+    else { slug = pageSlugger.slug(h.title); if (h.kind === 'chapter') { chapterSlug = slug; sectionSlug = ''; } }
     const num = h.num || (h.kind === 'deeper' ? lastNum : '');
     lastNum = h.num || lastNum;
     const startLine = idx === 0 ? startCut : h.line;
@@ -179,7 +193,8 @@ export function buildBook(b, text, { threshold = THRESHOLD, exclude, firstChapte
         title: h.title,
         anchor,
         page: page.slug,
-        href: `/read/${b.id}/${page.slug}#${anchor}`,
+        // The heading a page starts with is the page itself: its address has no fragment (R-CONTENT-031).
+        href: `/read/${b.id}/${page.slug}${h.line === page.startLine || (page.startLine === startCut && h.line === boundaries[0].line) ? '' : `#${anchor}`}`,
       };
       if (h.num) e.num = h.num;
       entries.push(e);
