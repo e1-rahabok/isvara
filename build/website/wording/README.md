@@ -17,6 +17,7 @@ Move status: in progress
 | --- | --- | --- |
 | Home | `/` | [home.md](home.md) |
 | The Book: start page | `/learn` | [learn.md](learn.md) |
+| Applications | `/applications` | [applications.md](applications.md) |
 | The SP5 Framework in its order | `/learn/sp5-framework` | [learn-sp5-framework.md](learn-sp5-framework.md) |
 | Practice | `/practice` | [practice.md](practice.md) |
 | CIO brief | `/leaders` | [leaders.md](leaders.md) |
@@ -33,7 +34,6 @@ Move status: in progress
 The words of these pages are still in the site's code, except for a page that is specified and not yet built: its draft is in `design/wording-drafts/` until the build moves it here (R-WORDING-006). Each moves in its own pull request (R-WORDING-006), and its file joins the table.
 
 - `2am`
-- `applications`
 - `ask`
 - `concept`
 - `download`

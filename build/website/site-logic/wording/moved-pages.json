@@ -51,5 +51,9 @@
   ],
   "week": [
     "app/(reading)/week/[week]/page.tsx"
+  ],
+  "applications": [
+    "user-interface/screens/ApplicationsContent.tsx",
+    "app/(about)/applications/page.tsx"
   ]
 }

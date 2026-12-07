@@ -20,7 +20,7 @@ export function Leaders({ rows, weekHref }: { rows: LeaderRow[]; weekHref: strin
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: 'clamp(28px,4vw,64px)', marginTop: 'clamp(32px,4vw,52px)', alignItems: 'flex-start' }}>
         <section aria-labelledby="corrections-h" style={{ flex: '2 1 460px', minWidth: '0' }}>
           <h2 id="corrections-h" style={{ ...h2, marginBottom: '18px' }}>{wording('leaders', 'corrections-heading')}</h2>
-          <LeaderRows rows={rows} />
+          <LeaderRows rows={rows} readBook={wording('leaders', 'read-book')} />
         </section>
         <aside style={{ flex: '1 1 240px', minWidth: 'min(100%,220px)', display: 'flex', flexDirection: 'column', gap: '36px' }}>
           <div>
