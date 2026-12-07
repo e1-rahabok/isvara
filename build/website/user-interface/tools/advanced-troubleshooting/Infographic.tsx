@@ -1,9 +1,10 @@
 'use client';
 
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
-import { CARDS, PremiseCard } from './cards';
+import { cards, PremiseCard } from './cards';
+import { useWording } from '@/site-logic/wording/WordingProvider';
 import { DETAILS } from './details';
-import { CITES } from './cites';
+import { cites } from './cites';
 import { TALK_NOTES } from './talkNotes';
 import { D, INK } from './shared';
 import { ALL_IDS, BEAT_BOX, REGIONS, type NodeId } from './story';
@@ -51,6 +52,7 @@ function Scaled({ design, min, children }: { design: number; min: number; childr
 }
 
 function Front({ id }: { id: NodeId }) {
+  const wording = useWording();
   if (id === 'premise') {
     return (
       <div style={{ padding: '44px 46px 40px' }}>
@@ -58,7 +60,7 @@ function Front({ id }: { id: NodeId }) {
       </div>
     );
   }
-  const c = CARDS[id];
+  const c = cards(wording)[id];
   return (
     <div style={{ padding: '34px 36px 32px' }}>
       <div style={{ fontFamily: D, fontSize: 27, fontWeight: 600, letterSpacing: '.16em', textTransform: 'uppercase', color: c.kickerColor }}>{c.kicker}</div>
@@ -70,10 +72,11 @@ function Front({ id }: { id: NodeId }) {
 }
 
 function Box({ id, open, onToggle }: { id: NodeId; open: boolean; onToggle: (id: NodeId) => void }) {
-  const cite = CITES[id];
+  const wording = useWording();
+  const cite = cites(wording)[id];
   const Detail = DETAILS[id];
   const isPremise = id === 'premise';
-  const border = isPremise ? 'rgba(var(--at-accent-rgb, 53,227,161),.35)' : CARDS[id].border;
+  const border = isPremise ? 'rgba(var(--at-accent-rgb, 53,227,161),.35)' : cards(wording)[id].border;
   const notes = TALK_NOTES[id];
   return (
     <article
@@ -103,7 +106,7 @@ function Box({ id, open, onToggle }: { id: NodeId; open: boolean; onToggle: (id:
               fontFamily: D, fontSize: 13, letterSpacing: '.1em', textTransform: 'uppercase', color: INK.text2,
             }}
           >
-            <span>{open ? 'Close' : 'Read more'}</span>
+            <span>{open ? wording('tool-advanced-troubleshooting', 'box-close') : wording('tool-advanced-troubleshooting', 'box-open')}</span>
             <span>{open ? '−' : '+'}</span>
           </span>
         </button>
@@ -112,7 +115,7 @@ function Box({ id, open, onToggle }: { id: NodeId; open: boolean; onToggle: (id:
             <Detail />
           </Scaled>
           <div style={{ marginTop: 14, fontSize: 14, lineHeight: 1.55, color: INK.text2 }}>
-            <div style={{ fontFamily: D, fontSize: 12, fontWeight: 600, letterSpacing: '.14em', textTransform: 'uppercase', color: INK.text3 }}>From the talk</div>
+            <div style={{ fontFamily: D, fontSize: 12, fontWeight: 600, letterSpacing: '.14em', textTransform: 'uppercase', color: INK.text3 }}>{wording('tool-advanced-troubleshooting', 'talk-heading')}</div>
             <ul style={{ margin: '8px 0 0', paddingLeft: 18 }}>
               {notes.map((n) => (
                 <li key={n.title + n.note} style={{ marginTop: 4 }}>
@@ -129,7 +132,7 @@ function Box({ id, open, onToggle }: { id: NodeId; open: boolean; onToggle: (id:
           className="hov-accent"
           style={{ fontFamily: D, fontSize: 13, color: INK.text2, textDecoration: 'none', borderBottom: `1px solid ${LINE}` }}
         >
-          Read in the guide: {cite.label} ↗
+          {wording('tool-advanced-troubleshooting', 'guide-link', { label: cite.label })}
         </a>
       </div>
     </article>
@@ -146,6 +149,13 @@ function boxFromHash(): NodeId | null {
 }
 
 export default function Infographic() {
+  const wording = useWording();
+  const regionNames: Record<string, string> = {
+    '01': wording('tool-advanced-troubleshooting', 'region-01-name'),
+    '02': wording('tool-advanced-troubleshooting', 'region-02-name'),
+    '03': wording('tool-advanced-troubleshooting', 'region-03-name'),
+    '04': wording('tool-advanced-troubleshooting', 'region-04-name'),
+  };
   const [open, setOpen] = useState<NodeId | null>(null);
   const wrap = useRef<HTMLDivElement | null>(null);
 
@@ -182,7 +192,7 @@ export default function Infographic() {
       {REGIONS.map((r) => (
         <section key={r.no} aria-labelledby={`region-${r.no}`} style={{ marginTop: 'clamp(28px,4vw,44px)' }}>
           <h2 id={`region-${r.no}`} style={{ margin: '0 0 14px', fontFamily: D, fontSize: 13, fontWeight: 600, letterSpacing: '.16em', textTransform: 'uppercase', color: INK.text3 }}>
-            {r.no} · {r.name}
+            {r.no} · {regionNames[r.no]}
           </h2>
           <div style={{ display: 'grid', gap: 16, gridTemplateColumns: 'repeat(auto-fill,minmax(min(100%,300px),1fr))', alignItems: 'start' }}>
             {r.ids.map((id) => <Box key={id} id={id} open={open === id} onToggle={toggle} />)}

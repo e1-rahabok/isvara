@@ -1,5 +1,7 @@
 import type { ReactNode } from 'react';
+import { Fragment } from 'react';
 import { Chip, BlockGrid, SEV, INK, D } from './shared';
+import { useWording, type Wording } from '@/site-logic/wording/WordingProvider';
 import type { NodeId } from './story';
 
 // The card fronts. Every card shares one shape (kicker + guide link, title, lede, footer), so they
@@ -58,6 +60,10 @@ const IMBALANCE_CELLS: Sev[] = [
   G, X, X, X, X, X,
 ];
 
+/** A wording entry read with each {name} filled as [name], then swapped for a piece of the card. */
+const rich = (text: string, parts: Record<string, ReactNode>) =>
+  text.split(/(\[\w+\])/).map((p, i) => <Fragment key={i}>{parts[p.slice(1, -1)] ?? p}</Fragment>);
+
 const chips = (items: (string | { t: string; c: { color: string; border: string } })[]) => (
   <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', marginTop: 24 }}>
     {items.map((it) =>
@@ -66,116 +72,115 @@ const chips = (items: (string | { t: string; c: { color: string; border: string 
   </div>
 );
 
-export const CARDS: Record<Exclude<NodeId, 'premise'>, CardDef> = {
-  incident: {
-    kicker: 'The Problem', kickerColor: SEV.red, border: 'rgba(var(--at-red-rgb, 255,111,100),.3)',
-    title: 'Incident', titleSize: 58,
-    lede: 'Only the first outage is forgiven.',
-    footer: chips([{ t: '1st: troubleshoot + RCA', c: { color: INK.text2, border: INK.edge } }, { t: '2nd: alert → minutes', c: accentChip }]),
-  },
-  availability: {
-    kicker: 'Type of problem · input: logs', kickerColor: INK.accent2, border: 'rgba(var(--at-accent2-rgb, 92,234,208),.28)',
-    title: 'Availability', titleSize: 58,
-    lede: 'Up or down. Black and white, even when it flips intermittently.',
-    footer: chips([{ t: 'Manual · 6', c: redChip }, { t: 'Optimized · 4', c: amberChip }, { t: 'Ideal · 2', c: accentChip }]),
-  },
-  'codifying-incident': {
-    kicker: 'Availability → Codifying', kickerColor: INK.accent2, border: 'rgba(var(--at-accent2-rgb, 92,234,208),.22)',
-    title: 'Codifying an Incident', titleSize: 52, titleLead: 1.06,
-    lede: <>A lesson only counts once it&rsquo;s closed with an alert <em style={{ fontStyle: 'italic', color: INK.text }}>and</em> a health check.</>,
-    footer: chips([{ t: 'Alert set-up', c: accentChip }, { t: 'Health check', c: accentChip }]),
-  },
-  'performance-troubleshooting': {
-    kicker: 'Type of problem · input: metric', kickerColor: SEV.orange, border: 'rgba(var(--at-orange-rgb, 255,166,77),.28)',
-    title: 'Performance', titleSize: 58,
-    lede: 'Up, just slow. Random, may not reproduce — and within your control.',
-    footer: chips([{ t: 'Manual · no RCA', c: redChip }, { t: 'Optimized · 5', c: amberChip }, { t: 'Ideal · no incident', c: accentChip }]),
-  },
-  performance: {
-    kicker: 'Deep dive', kickerColor: SEV.orange, border: 'rgba(var(--at-orange-rgb, 255,166,77),.34)',
-    title: 'The Five Checks', titleSize: 58,
-    lede: 'Any slowness reduces to five checks.',
-    footer: chips([{ t: 'Contention', c: accentChip }, 'Consumption', 'Configuration', 'Availability', 'Bugs']),
-  },
-  'performance-metrics': {
-    kicker: 'Check 01 · Contention', kickerColor: INK.accent, border: 'rgba(var(--at-accent-rgb, 53,227,161),.3)',
-    title: 'Performance (%)', titleSize: 58,
-    lede: 'How deep? How broad? Green → yellow → orange → red.',
-    footer: <Ramp />,
-  },
-  capacity: {
-    kicker: 'Check 02 · Consumption', kickerColor: SEV.orange, border: 'rgba(var(--at-orange-rgb, 255,166,77),.28)',
-    title: 'Capacity', titleSize: 58,
-    lede: <>Consumption explains <em style={{ fontStyle: 'italic', color: INK.text }}>why</em> contention happens — four shapes.</>,
-    footer: chips(['High consumption', 'Imbalance', 'Concurrent peak', 'Monster consumer']),
-  },
-  configuration: {
-    kicker: 'Check 03 · Configuration', kickerColor: SEV.orange, border: 'rgba(var(--at-orange-rgb, 255,166,77),.22)',
-    title: 'Configuration', titleSize: 58,
-    lede: 'Three kinds, and some are harder to see than others.',
-    footer: chips(['Incorrect', 'Outdated', 'Complex']),
-  },
-  'capacity-management': {
-    kicker: 'Capacity → Management', kickerColor: SEV.orange, border: 'rgba(var(--at-orange-rgb, 255,166,77),.28)',
-    title: 'Capacity Management', titleSize: 52, titleLead: 1.06,
-    lede: <><span style={{ color: INK.accent }}>Maximize consumption.</span> <span style={{ color: SEV.red }}>Minimize contention.</span> Stay under the SLA.</>,
-    footer: chips([
-      { t: 'Capacity remaining', c: accentChip }, { t: 'Time remaining', c: accentChip },
-      { t: 'Performance %', c: redChip }, { t: 'Risk %', c: redChip },
-    ]),
-  },
-  'stop-provisioning': {
-    kicker: 'The Decision', kickerColor: SEV.red, border: 'rgba(var(--at-red-rgb, 255,111,100),.3)',
-    title: 'Stop Provisioning', titleSize: 52, titleLead: 1.06,
-    lede: 'Is this cluster full? Production is held to a stricter bar.',
-    footer: <BlockGrid cells={STOP_CELLS} cols={4} rowHeight={26} gap={4} width={230} alpha={{ red: 0.85, orange: 0.8, yellow: 0.75, green: 0.8 }} />,
-  },
-  'risk-metrics': {
-    kicker: 'Leading indicator', kickerColor: SEV.orange, border: 'rgba(var(--at-orange-rgb, 255,166,77),.28)',
-    title: 'Risk (%)', titleSize: 58,
-    lede: 'Reality vs. risk. Read early enough, you never troubleshoot at all.',
-    footer: chips(['Utilization', 'Allocation', 'Monster VM', { t: 'Cluster balance', c: accentChip }]),
-  },
-  'cluster-imbalance': {
-    kicker: 'Risk → Cluster balance', kickerColor: SEV.pink, border: 'rgba(var(--at-pink-rgb, 255,92,196),.3)',
-    title: 'Cluster Imbalance', titleSize: 52, titleLead: 1.06,
-    lede: 'High hosts vs. low hosts, collapsed to one score — any cluster size.',
-    footer: <BlockGrid cells={IMBALANCE_CELLS} cols={6} rowHeight={20} gap={3} width={230} alpha={{ red: 0.85, pink: 0.65, orange: 0.8, yellow: 0.75, green: 0.85, grey: 0.5 }} />,
-  },
-  'advanced-ops': {
-    kicker: 'The Solution', kickerColor: INK.accent, border: 'rgba(var(--at-accent-rgb, 53,227,161),.32)',
-    title: 'Advanced Operations', titleSize: 52, titleLead: 1.06,
-    lede: 'Two tracks, same endpoint — reactive shrinks as proactive grows.',
-    footer: chips([{ t: 'Reactive · complaint-driven', c: redChip }, { t: 'Proactive · scheduled', c: accentChip }]),
-  },
-  alerts: {
-    kicker: 'Operating model → Alerts', kickerColor: INK.accent, border: 'rgba(var(--at-accent-rgb, 53,227,161),.24)',
-    title: 'Alerts', titleSize: 58,
-    lede: 'The backstop at the end of the line.',
-    footer: chips(['NOC: now', 'Daily check: 2×', 'Business app: 4×', { t: 'Alerts: negative', c: redChip }]),
-  },
-};
+export function cards(wording: Wording): Record<Exclude<NodeId, 'premise'>, CardDef> {
+  return {
+    incident: {
+      kicker: wording('tool-advanced-troubleshooting', 'card-incident-kicker'), kickerColor: SEV.red, border: 'rgba(var(--at-red-rgb, 255,111,100),.3)',
+      title: wording('tool-advanced-troubleshooting', 'card-incident-title'), titleSize: 58,
+      lede: wording('tool-advanced-troubleshooting', 'card-incident-lede'),
+      footer: chips([{ t: wording('tool-advanced-troubleshooting', 'card-incident-chip-1'), c: { color: INK.text2, border: INK.edge } }, { t: wording('tool-advanced-troubleshooting', 'card-incident-chip-2'), c: accentChip }]),
+    },
+    availability: {
+      kicker: wording('tool-advanced-troubleshooting', 'card-availability-kicker'), kickerColor: INK.accent2, border: 'rgba(var(--at-accent2-rgb, 92,234,208),.28)',
+      title: wording('tool-advanced-troubleshooting', 'card-availability-title'), titleSize: 58,
+      lede: wording('tool-advanced-troubleshooting', 'card-availability-lede'),
+      footer: chips([{ t: wording('tool-advanced-troubleshooting', 'card-availability-chip-1'), c: redChip }, { t: wording('tool-advanced-troubleshooting', 'card-availability-chip-2'), c: amberChip }, { t: wording('tool-advanced-troubleshooting', 'card-availability-chip-3'), c: accentChip }]),
+    },
+    'codifying-incident': {
+      kicker: wording('tool-advanced-troubleshooting', 'card-codifying-incident-kicker'), kickerColor: INK.accent2, border: 'rgba(var(--at-accent2-rgb, 92,234,208),.22)',
+      title: wording('tool-advanced-troubleshooting', 'card-codifying-incident-title'), titleSize: 52, titleLead: 1.06,
+      lede: rich(wording('tool-advanced-troubleshooting', 'card-codifying-incident-lede', { emphasis: '[emphasis]' }), { emphasis: <em style={{ fontStyle: 'italic', color: INK.text }}>{wording('tool-advanced-troubleshooting', 'card-codifying-incident-lede-emphasis')}</em> }),
+      footer: chips([{ t: wording('tool-advanced-troubleshooting', 'card-codifying-incident-chip-1'), c: accentChip }, { t: wording('tool-advanced-troubleshooting', 'card-codifying-incident-chip-2'), c: accentChip }]),
+    },
+    'performance-troubleshooting': {
+      kicker: wording('tool-advanced-troubleshooting', 'card-performance-troubleshooting-kicker'), kickerColor: SEV.orange, border: 'rgba(var(--at-orange-rgb, 255,166,77),.28)',
+      title: wording('tool-advanced-troubleshooting', 'card-performance-troubleshooting-title'), titleSize: 58,
+      lede: wording('tool-advanced-troubleshooting', 'card-performance-troubleshooting-lede'),
+      footer: chips([{ t: wording('tool-advanced-troubleshooting', 'card-performance-troubleshooting-chip-1'), c: redChip }, { t: wording('tool-advanced-troubleshooting', 'card-performance-troubleshooting-chip-2'), c: amberChip }, { t: wording('tool-advanced-troubleshooting', 'card-performance-troubleshooting-chip-3'), c: accentChip }]),
+    },
+    performance: {
+      kicker: wording('tool-advanced-troubleshooting', 'card-performance-kicker'), kickerColor: SEV.orange, border: 'rgba(var(--at-orange-rgb, 255,166,77),.34)',
+      title: wording('tool-advanced-troubleshooting', 'card-performance-title'), titleSize: 58,
+      lede: wording('tool-advanced-troubleshooting', 'card-performance-lede'),
+      footer: chips([{ t: wording('tool-advanced-troubleshooting', 'card-performance-chip-1'), c: accentChip }, wording('tool-advanced-troubleshooting', 'card-performance-chip-2'), wording('tool-advanced-troubleshooting', 'card-performance-chip-3'), wording('tool-advanced-troubleshooting', 'card-performance-chip-4'), wording('tool-advanced-troubleshooting', 'card-performance-chip-5')]),
+    },
+    'performance-metrics': {
+      kicker: wording('tool-advanced-troubleshooting', 'card-performance-metrics-kicker'), kickerColor: INK.accent, border: 'rgba(var(--at-accent-rgb, 53,227,161),.3)',
+      title: wording('tool-advanced-troubleshooting', 'card-performance-metrics-title'), titleSize: 58,
+      lede: wording('tool-advanced-troubleshooting', 'card-performance-metrics-lede'),
+      footer: <Ramp />,
+    },
+    capacity: {
+      kicker: wording('tool-advanced-troubleshooting', 'card-capacity-kicker'), kickerColor: SEV.orange, border: 'rgba(var(--at-orange-rgb, 255,166,77),.28)',
+      title: wording('tool-advanced-troubleshooting', 'card-capacity-title'), titleSize: 58,
+      lede: rich(wording('tool-advanced-troubleshooting', 'card-capacity-lede', { emphasis: '[emphasis]' }), { emphasis: <em style={{ fontStyle: 'italic', color: INK.text }}>{wording('tool-advanced-troubleshooting', 'card-capacity-lede-emphasis')}</em> }),
+      footer: chips([wording('tool-advanced-troubleshooting', 'card-capacity-chip-1'), wording('tool-advanced-troubleshooting', 'card-capacity-chip-2'), wording('tool-advanced-troubleshooting', 'card-capacity-chip-3'), wording('tool-advanced-troubleshooting', 'card-capacity-chip-4')]),
+    },
+    configuration: {
+      kicker: wording('tool-advanced-troubleshooting', 'card-configuration-kicker'), kickerColor: SEV.orange, border: 'rgba(var(--at-orange-rgb, 255,166,77),.22)',
+      title: wording('tool-advanced-troubleshooting', 'card-configuration-title'), titleSize: 58,
+      lede: wording('tool-advanced-troubleshooting', 'card-configuration-lede'),
+      footer: chips([wording('tool-advanced-troubleshooting', 'card-configuration-chip-1'), wording('tool-advanced-troubleshooting', 'card-configuration-chip-2'), wording('tool-advanced-troubleshooting', 'card-configuration-chip-3')]),
+    },
+    'capacity-management': {
+      kicker: wording('tool-advanced-troubleshooting', 'card-capacity-management-kicker'), kickerColor: SEV.orange, border: 'rgba(var(--at-orange-rgb, 255,166,77),.28)',
+      title: wording('tool-advanced-troubleshooting', 'card-capacity-management-title'), titleSize: 52, titleLead: 1.06,
+      lede: rich(wording('tool-advanced-troubleshooting', 'card-capacity-management-lede', { first: '[first]', second: '[second]' }), { first: <span style={{ color: INK.accent }}>{wording('tool-advanced-troubleshooting', 'card-capacity-management-lede-first')}</span>, second: <span style={{ color: SEV.red }}>{wording('tool-advanced-troubleshooting', 'card-capacity-management-lede-second')}</span> }),
+      footer: chips([{ t: wording('tool-advanced-troubleshooting', 'card-capacity-management-chip-1'), c: accentChip }, { t: wording('tool-advanced-troubleshooting', 'card-capacity-management-chip-2'), c: accentChip }, { t: wording('tool-advanced-troubleshooting', 'card-capacity-management-chip-3'), c: redChip }, { t: wording('tool-advanced-troubleshooting', 'card-capacity-management-chip-4'), c: redChip }]),
+    },
+    'stop-provisioning': {
+      kicker: wording('tool-advanced-troubleshooting', 'card-stop-provisioning-kicker'), kickerColor: SEV.red, border: 'rgba(var(--at-red-rgb, 255,111,100),.3)',
+      title: wording('tool-advanced-troubleshooting', 'card-stop-provisioning-title'), titleSize: 52, titleLead: 1.06,
+      lede: wording('tool-advanced-troubleshooting', 'card-stop-provisioning-lede'),
+      footer: <BlockGrid cells={STOP_CELLS} cols={4} rowHeight={26} gap={4} width={230} alpha={{ red: 0.85, orange: 0.8, yellow: 0.75, green: 0.8 }} />,
+    },
+    'risk-metrics': {
+      kicker: wording('tool-advanced-troubleshooting', 'card-risk-metrics-kicker'), kickerColor: SEV.orange, border: 'rgba(var(--at-orange-rgb, 255,166,77),.28)',
+      title: wording('tool-advanced-troubleshooting', 'card-risk-metrics-title'), titleSize: 58,
+      lede: wording('tool-advanced-troubleshooting', 'card-risk-metrics-lede'),
+      footer: chips([wording('tool-advanced-troubleshooting', 'card-risk-metrics-chip-1'), wording('tool-advanced-troubleshooting', 'card-risk-metrics-chip-2'), wording('tool-advanced-troubleshooting', 'card-risk-metrics-chip-3'), { t: wording('tool-advanced-troubleshooting', 'card-risk-metrics-chip-4'), c: accentChip }]),
+    },
+    'cluster-imbalance': {
+      kicker: wording('tool-advanced-troubleshooting', 'card-cluster-imbalance-kicker'), kickerColor: SEV.pink, border: 'rgba(var(--at-pink-rgb, 255,92,196),.3)',
+      title: wording('tool-advanced-troubleshooting', 'card-cluster-imbalance-title'), titleSize: 52, titleLead: 1.06,
+      lede: wording('tool-advanced-troubleshooting', 'card-cluster-imbalance-lede'),
+      footer: <BlockGrid cells={IMBALANCE_CELLS} cols={6} rowHeight={20} gap={3} width={230} alpha={{ red: 0.85, pink: 0.65, orange: 0.8, yellow: 0.75, green: 0.85, grey: 0.5 }} />,
+    },
+    'advanced-ops': {
+      kicker: wording('tool-advanced-troubleshooting', 'card-advanced-ops-kicker'), kickerColor: INK.accent, border: 'rgba(var(--at-accent-rgb, 53,227,161),.32)',
+      title: wording('tool-advanced-troubleshooting', 'card-advanced-ops-title'), titleSize: 52, titleLead: 1.06,
+      lede: wording('tool-advanced-troubleshooting', 'card-advanced-ops-lede'),
+      footer: chips([{ t: wording('tool-advanced-troubleshooting', 'card-advanced-ops-chip-1'), c: redChip }, { t: wording('tool-advanced-troubleshooting', 'card-advanced-ops-chip-2'), c: accentChip }]),
+    },
+    alerts: {
+      kicker: wording('tool-advanced-troubleshooting', 'card-alerts-kicker'), kickerColor: INK.accent, border: 'rgba(var(--at-accent-rgb, 53,227,161),.24)',
+      title: wording('tool-advanced-troubleshooting', 'card-alerts-title'), titleSize: 58,
+      lede: wording('tool-advanced-troubleshooting', 'card-alerts-lede'),
+      footer: chips([wording('tool-advanced-troubleshooting', 'card-alerts-chip-1'), wording('tool-advanced-troubleshooting', 'card-alerts-chip-2'), wording('tool-advanced-troubleshooting', 'card-alerts-chip-3'), { t: wording('tool-advanced-troubleshooting', 'card-alerts-chip-4'), c: redChip }]),
+    },
+  };
+}
 
 /** The opening card: wider, taller type, and it carries the talk's thesis rather than chips. */
 export function PremiseCard({ link }: { link: ReactNode }) {
+  const wording = useWording();
   return (
     <>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: 20 }}>
         <div style={{ fontFamily: D, fontSize: 27, fontWeight: 600, letterSpacing: '.16em', textTransform: 'uppercase', color: INK.accent }}>
-          VMware Cloud Foundation 9
+          {wording('tool-advanced-troubleshooting', 'premise-kicker')}
         </div>
         {link}
       </div>
       <div style={{ fontFamily: D, fontSize: 76, fontWeight: 600, letterSpacing: '-.03em', lineHeight: 1.02, color: INK.text, marginTop: 20 }}>
-        Advanced Troubleshooting
+        {wording('tool-advanced-troubleshooting', 'premise-title')}
       </div>
       <div style={{ fontFamily: D, fontSize: 30, fontWeight: 500, color: INK.text3, marginTop: 14 }}>
-        How to architect a self-driving private cloud
+        {wording('tool-advanced-troubleshooting', 'premise-subtitle')}
       </div>
       <div style={{ height: 1, background: 'rgba(var(--at-line, 255,255,255),.12)', margin: '30px 0 26px' }} />
       <div style={{ fontSize: 38, lineHeight: 1.3, color: INK.text }}>
-        The best practice for troubleshooting turns out to be{' '}
-        <em style={{ color: INK.accent, fontStyle: 'italic' }}>not to troubleshoot</em> in the first place.
+        {rich(wording('tool-advanced-troubleshooting', 'premise-thesis', { emphasis: '[emphasis]' }), { emphasis: <em style={{ color: INK.accent, fontStyle: 'italic' }}>{wording('tool-advanced-troubleshooting', 'premise-thesis-emphasis')}</em> })}
       </div>
     </>
   );

@@ -9,15 +9,15 @@ export type NodeId =
   | 'risk-metrics' | 'cluster-imbalance' | 'advanced-ops' | 'alerts';
 
 /** The regions in reading order. The premise box stands above them. */
-export const REGIONS: { no: string; name: string; ids: NodeId[] }[] = [
-  { no: '01', name: 'The incident', ids: ['incident'] },
-  { no: '02', name: 'Availability', ids: ['availability', 'codifying-incident'] },
+export const REGIONS: { no: string; ids: NodeId[] }[] = [
+  { no: '01', ids: ['incident'] },
+  { no: '02', ids: ['availability', 'codifying-incident'] },
   {
-    no: '03', name: 'Performance',
+    no: '03',
     ids: ['performance-troubleshooting', 'performance', 'performance-metrics', 'capacity', 'configuration',
       'capacity-management', 'stop-provisioning', 'risk-metrics', 'cluster-imbalance'],
   },
-  { no: '04', name: 'The operating model', ids: ['advanced-ops', 'alerts'] },
+  { no: '04', ids: ['advanced-ops', 'alerts'] },
 ];
 
 export const ALL_IDS: NodeId[] = ['premise', ...REGIONS.flatMap((r) => r.ids)];
