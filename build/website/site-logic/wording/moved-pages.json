@@ -27,7 +27,8 @@
     "user-interface/screens/Tools.tsx"
   ],
   "learn": [
-    "user-interface/learn/Learn.tsx"
+    "user-interface/learn/Learn.tsx",
+    "app/(reading)/learn/page.tsx"
   ],
   "tool-capacity-planner": [
     "user-interface/tools/CapacityPlanner.tsx"
@@ -37,5 +38,9 @@
   ],
   "practice": [
     "app/(practice)/practice/page.tsx"
+  ],
+  "learn-sp5-framework": [
+    "user-interface/learn/Framework.tsx",
+    "app/(reading)/learn/sp5-framework/page.tsx"
   ]
 }
