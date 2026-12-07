@@ -1,14 +1,17 @@
 import type { Metadata } from 'next';
 import { OG_IMAGE } from '@/site-logic/common/seo';
+import { WordingProvider } from '@/site-logic/wording/WordingProvider';
+import { loadWording } from '@/site-logic/wording/load';
+
+const wording = (file: string, entry: string) => loadWording([file])[file][entry];
 
 export const metadata: Metadata = {
-  title: 'Failover Capacity',
-  description:
-    'Can you lose a host at peak? Model vSphere HA admission control for N+1 or N+2: the reserve, the post-failure headroom, and the verdict.',
+  title: wording('tool-failover-capacity', 'browser-title'),
+  description: wording('tool-failover-capacity', 'browser-description'),
   alternates: { canonical: '/tools/failover-capacity' },
-  openGraph: { images: OG_IMAGE, type: 'website', title: 'Failover Capacity · Isvara', url: '/tools/failover-capacity' },
+  openGraph: { images: OG_IMAGE, type: 'website', title: `${wording('tool-failover-capacity', 'browser-title')} · Isvara`, url: '/tools/failover-capacity' },
 };
 
 export default function FailoverCapacityLayout({ children }: { children: React.ReactNode }) {
-  return children;
+  return <WordingProvider files={loadWording(['tool-failover-capacity', 'common'])}>{children}</WordingProvider>;
 }
