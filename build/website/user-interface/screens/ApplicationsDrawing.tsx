@@ -103,7 +103,7 @@ function Wide({ both, pcmDemo }: Props) {
       {both && <Link mark={m} d="M238 420 H714" dashed />}
       {both && <Label x={476} y={410} text={wording('applications', 'link-imitates')} size={L} />}
       {pcmDemo && <Link mark={m} d="M1089 318 V374" />}
-      {pcmDemo && <Label x={1079} y={340} text={wording('applications', 'link-secret')} anchor="end" max={13} size={L} />}
+      {pcmDemo && <Label x={1079} y={322} text={wording('applications', 'link-secret')} anchor="end" max={12} size={L} />}
       <Box x={28} y={88} w={210} h={88} title={wording('applications', 'name-pcm')} sub={wording('applications', 'box-pcm-sub')} strong size={17} />
       <Box x={372} y={88} w={210} h={88} title={wording('applications', 'box-agent')} sub={wording('applications', 'box-agent-sub')} />
       <Box x={716} y={88} w={210} h={88} title={wording('applications', 'box-llm')} sub={wording('applications', 'box-llm-sub')} />

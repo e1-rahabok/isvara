@@ -28,12 +28,12 @@ An application for your private cloud
 
 ## sentence-both
 <!-- Shown: the sentence under the title, when both applications are on the site -->
-isvara.io has two demo web applications that are meant to run in your own private cloud: Private Cloud Manager and Your own vCenter. 
+isvara.io has two demo web applications that are meant to run in your own private cloud: Private Cloud Manager (PCM) and Your own vCenter. 
 Private Cloud Manager reads the performance data that VMware Cloud Foundation (VCF) collects.
 
 ## sentence-one
 <!-- Shown: the sentence under the title, when only Private Cloud Manager is on the site -->
-isvara.io has a web application that is meant to run in your own private cloud: Private Cloud Manager.
+isvara.io has a web application that is meant to run in your own private cloud: Private Cloud Manager (PCM).
 
 ## name-pcm
 <!-- Shown: the name Private Cloud Manager, in the drawing and above its column of the table -->
@@ -129,7 +129,7 @@ OpenAI-compatible API
 
 ## link-suite
 <!-- Shown: the label of the arrow from Private Cloud Manager to VCF Operations -->
-HTTPS, Suite API
+Encrypted HTTP, Suite API
 
 ## link-publish
 <!-- Shown: the label of the arrow from the adapter to VCF Operations -->
@@ -145,11 +145,11 @@ Imitates
 
 ## link-secret
 <!-- Shown: the label of the arrow from the PCM demo to the public Agent E2 -->
-HTTPS, shared secret
+Encrypted HTTP, shared secret
 
 ## caption
 <!-- Shown: the line under the drawing -->
-In your private cloud, everything stands on VMware Cloud Foundation. On the Internet, isvara.io links to the PCM demo.
+In your private cloud, everything stands on VMware Cloud Foundation. Agent E2 can use a local large language model (LLM). On the Internet, isvara.io links to the PCM demo.
 
 ## box-pcm-sub
 <!-- Shown: the small words under the name of Private Cloud Manager in the drawing -->
