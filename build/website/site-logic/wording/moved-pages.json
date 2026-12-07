@@ -44,7 +44,8 @@
   ],
   "tool-advanced-troubleshooting": [
     "app/(tools)/tools/advanced-troubleshooting/page.tsx",
-    "app/(tools)/tools/advanced-troubleshooting/layout.tsx"
+    "app/(tools)/tools/advanced-troubleshooting/layout.tsx",
+    "user-interface/tools/advanced-troubleshooting/talkNotes.ts"
   ],
   "tool-capacity-planner": [
     "user-interface/tools/CapacityPlanner.tsx"
