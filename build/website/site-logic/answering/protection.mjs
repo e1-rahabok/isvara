@@ -11,7 +11,7 @@ export const REPLIES = {
   empty: 'Type a question first.',
   short: 'That is too short to answer. Ask with at least three letters.',
   long: `That question is over ${LIMITS.maxChars} characters. Shorten it and ask again.`,
-  repeated: 'You asked this three times in a row. Change the question, or read the answer you have.',
+  repeated: 'You asked this three times in a row. Change the question, or read the earlier answer.',
 };
 
 /** The fixed reply for a question that never reaches Agent E2, or null when the question may go on. */
