@@ -5,7 +5,7 @@ What the Model Context Protocol (MCP) server at `/api/mcp` offers an agent, what
 Words used below:
 
 - **Read tool:** a tool that reads the Book, its notes or Agent E2's export from the build, calls no model and stores nothing.
-- **Section ID:** the address of a section without the host, such as `part-3/cpu#co-stop`; a note's ID is `notes/<note>` (R-CONTENT-025). The IDs are the ones the pages use, so a citation from a tool opens on the site.
+- **Section ID:** the address of a section without the host, such as `part-3/cpu/vm`, or `part-3/cpu/vm#co-stop` for a heading below it; a note's ID is `notes/<note>` (R-CONTENT-025). The IDs are the ones the pages use, so a citation from a tool opens on the site.
 - **Edition:** the Word book's fingerprint and the agent-e2 commit the site was built from (R-CONTENT-016); every answer of a read tool names it.
 
 ## The list
