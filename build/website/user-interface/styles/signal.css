@@ -186,7 +186,7 @@ body:has(.sig){background:#0e1014}
 .sig .sig-prose h3{font-size:22px;margin-top:36px}
 .sig .sig-prose h4{font-size:19px;margin-top:28px}
 /* The page's own heading opens the article at the design's headline size. */
-.sig .sig-prose > :is(h1,h2,h3):first-child{margin-top:20px;font-size:clamp(38px,5vw,60px);letter-spacing:-.04em;line-height:1.02}
+.sig .sig-prose > :is(h1,h2,h3):first-child{margin-top:20px;font-size:clamp(33.6px,3.64vw,42px);letter-spacing:-.03em;line-height:1.1}
 .sig .sig-prose blockquote{margin:36px 0;padding:24px 26px;border:1px solid rgba(var(--line-rgb),.1);border-left:3px solid var(--accent-fill);border-radius:12px;background:var(--panel2);font-style:normal;font-size:20px;line-height:1.5;color:var(--ink)}
 .sig .sig-prose img{border-radius:10px}
 
@@ -241,6 +241,8 @@ body:has(.sig){background:#0e1014}
    nav sticks beside the article on wide screens; once the columns wrap it sits on its own line above
    the article, where sticking would float it over the text, so there it scrolls away instead. */
 @media (max-width:979.98px){.sig .sig-reader-nav{position:static!important}}
+/* The left list is wide enough for a section title such as "2.1 · A Day in the Life of a Cloud Admin" on one line (E1, 2026-12-07); the right column sits against the right edge. */
+@media (min-width:980px){.sig .sig-reader-nav{flex:0 1 clamp(300px,26vw,380px)!important}}
 /* The reader's chapter list (reader/ChapterNav): the left rail when there is room for it, folded
    behind a "Chapters" line on narrower screens, where it would otherwise come before the chapter. */
 @media (min-width:980px){.sig .sig-toc-toggle{display:none!important}}

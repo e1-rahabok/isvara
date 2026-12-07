@@ -4,7 +4,6 @@ import Link from '@/user-interface/frame/PageLink';
 import { notFound } from 'next/navigation';
 import books from '@/book/books.json';
 import edition from '@/book/edition.json';
-import pageDates from '@/book/page-dates.json';
 import { pagesForBook, sectionsForPage } from '@/site-logic/book-reading/chapterIndex';
 import { addressOfEntry, numbered, outlineForBook } from '@/site-logic/book-reading/bookOutline';
 import { bookPageHtml } from '@/site-logic/book-reading/bookPageHtml';
@@ -16,7 +15,6 @@ import { ReaderActions } from '@/user-interface/screens/ReaderActions';
 import { HashResolver } from '@/user-interface/reader/HashResolver';
 import { ChapterNav } from '@/user-interface/reader/ChapterNav';
 import { ReaderLightbox } from '@/user-interface/reader/Lightbox';
-import { WriteButtons } from '@/user-interface/learn/WriteButtons';
 import { ReaderOutline } from '@/user-interface/reader/Outline';
 import { ReaderSelectToAsk } from '@/user-interface/reader/SelectToAsk';
 import { ReaderSession } from '@/user-interface/reader/ReaderSession';
@@ -24,7 +22,6 @@ import { noteEntries } from '@/site-logic/book-reading/notesData';
 import { noteHref } from '@/site-logic/book-reading/notes.mjs';
 import { CourseTrail } from '@/user-interface/reader/CourseTrail';
 import { courseModel, courseTopics } from '@/site-logic/book-reading/learnModels';
-import { diagramsForPage } from '@/site-logic/infographics/diagramData';
 import { coursesOfPage } from '@/site-logic/book-reading/pageFrame.mjs';
 import { OG_IMAGE } from '@/site-logic/common/seo';
 
@@ -117,7 +114,6 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   };
 }
 
-const fmtDate = (iso: string) => new Date(`${iso}T00:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 const read = (book: string, page: string) => `/read/${book}/${page}`;
 const label = (b: { id: string; title: string; altitude: string }) => (b.id === 'exec-summary' ? b.title : `${b.title} · ${b.altitude}`);
 
@@ -156,11 +152,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string;
   type UseLesson = { n: number; title: string; readFirst: { book: string; page: string; anchor: string }[]; sections: { book: string; page: string; anchor: string }[] };
   const courses = courseTopics().flatMap((id) => { const m = courseModel(id); return m ? [{ id, name: m.name, lessons: m.lessons as UseLesson[] }] : []; });
   const uses = coursesOfPage(courses, slug, page);
-  // R-DIAGRAM-004: a diagram that lists this page is linked on the parallel site, marked as a draft; isvara.io shows none until the author has reviewed it.
-  const diagrams = diagramsForPage(slug, page);
   const courseLessons = Object.fromEntries(courses.map((c) => [c.id, c.lessons.map((l) => ({ n: l.n, title: l.title }))]));
-  // R-CONTENT-008: when the page's text last changed, and when a correction was made.
-  const dates = (pageDates as Record<string, { changed: string; corrected?: string }>)[`${slug}/${page}`];
 
   const url = `${SITE_URL}/read/${slug}/${page}`;
   const { description } = chapterMeta(slug, page, book.title, pg.title);
@@ -209,7 +201,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string;
     <ReaderSession href={read(slug, page)} bookTitle={book.title} pageTitle={pg.title} chapter={chapter} />
     <ReaderLightbox />
     <ReaderSelectToAsk pageTitle={pg.title} />
-    <main style={{ display: 'flex', flexWrap: 'wrap', gap: 'clamp(28px,4vw,64px)', maxWidth: '1360px', margin: '0 auto', padding: 'clamp(28px,4vw,56px) clamp(18px,4vw,56px) clamp(64px,8vw,104px)', alignItems: 'flex-start' }}>
+    <main style={{ display: 'flex', flexWrap: 'wrap', gap: 'clamp(28px,4vw,64px)', maxWidth: '1720px', margin: '0 auto', padding: 'clamp(28px,4vw,56px) clamp(18px,3vw,48px) clamp(64px,8vw,104px)', alignItems: 'flex-start' }}>
       <nav aria-label="The guide" className="sig-reader-nav" style={{ flex: '0 1 260px', minWidth: 'min(100%,220px)', position: 'sticky', top: '96px', maxHeight: 'calc(100vh - 120px)', overflowY: 'auto' }}>
         <ChapterNav here={`${label(book)} · ${numbered(pg.num, pg.title)}`}>
         <div style={kicker}>The guide</div>
@@ -268,37 +260,8 @@ export default async function Page({ params }: { params: Promise<{ slug: string;
         </ChapterNav>
       </nav>
 
-      <article style={{ flex: '1 1 560px', minWidth: '0', maxWidth: '760px' }}>
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', fontFamily: MONO, fontSize: '12px', color: 'var(--mute)' }}>
-          <Link href="/learn" className="h-text-accent" style={{ color: 'var(--mute)' }}>The Book</Link>
-          <span>/</span>
-          <Link href={read(slug, pages[0].slug)} className="h-text-accent" style={{ color: 'var(--mute)' }}>{label(book)}</Link>
-          <span>/</span>
-          <span style={{ color: 'var(--ink)' }}>{numbered(pg.num, pg.title)}</span>
-        </div>
-        <p data-report-mistake style={{ margin: '8px 0 0', fontFamily: MONO, fontSize: '12.5px', color: 'var(--mute)' }}>
-          <WriteButtons subject={`Correction: ${pg.title}`} section={`${label(book)}, ${pg.title}`} label="Report a mistake" quiet />
-        </p>
+      <article style={{ flex: '1 1 520px', minWidth: '0', maxWidth: '800px' }}>
         <CourseTrail uses={uses} lessons={courseLessons} />
-        {uses.length > 0 && (
-          <p data-courses style={{ margin: '8px 0 0', fontFamily: MONO, fontSize: '12.5px', color: 'var(--mute)' }}>
-            In the {uses.map((c, i) => (
-              <span key={c.id}>{i ? ', ' : ''}<Link href={`/learn/${c.id}`} className="h-text-accent">{c.name} course</Link> (lesson{c.lessons.length > 1 ? 's' : ''} {c.lessons.map((l) => l.n).join(', ')})</span>
-            ))}
-          </p>
-        )}
-        {diagrams.length > 0 && (
-          <p data-diagrams style={{ margin: '8px 0 0', fontFamily: MONO, fontSize: '12.5px', color: 'var(--mute)' }}>
-            Diagram: {diagrams.map((x, i) => (
-              <span key={x.id}>{i ? ', ' : ''}<Link href={`/infographics/${x.id}`} className="h-text-accent">{x.title}</Link>{x.draft ? ' (Draft)' : ''}</span>
-            ))}
-          </p>
-        )}
-        {dates && (
-          <p data-changed style={{ margin: '8px 0 0', fontFamily: MONO, fontSize: '12.5px', color: 'var(--mute)' }}>
-            Last changed {fmtDate(dates.changed)}{dates.corrected ? ` · Corrected on ${fmtDate(dates.corrected)}` : ''}
-          </p>
-        )}
         <BookText key={textId} id={textId} src={`/read/${slug}/${page}/text`} className="sig-site prose sig-prose" />
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(min(100%,240px),1fr))', gap: '12px', marginTop: '56px' }}>
           {prev ? (
@@ -320,7 +283,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string;
         </footer>
       </article>
 
-      <aside style={{ flex: '0 1 240px', minWidth: 'min(100%,220px)', position: 'sticky', top: '96px', display: 'flex', flexDirection: 'column', gap: '14px', maxHeight: 'calc(100vh - 120px)' }}>
+      <aside className="sig-reader-rail" style={{ flex: '0 1 240px', minWidth: 'min(100%,220px)', marginLeft: 'auto', position: 'sticky', top: '96px', display: 'flex', flexDirection: 'column', gap: '14px', maxHeight: 'calc(100vh - 120px)' }}>
         {outline.length > 1 && <ReaderOutline items={outline} />}
         <ReaderActions
           question={`What are the key points of "${pg.title}" in ${book.title}, and how do I apply them?`}

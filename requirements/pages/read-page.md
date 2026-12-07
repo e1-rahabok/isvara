@@ -9,11 +9,11 @@ Shows one chapter of the Book as the author wrote it, with its place in the Book
 
 ## Sections, in order
 
-1. Trail: the Book, the Part, the chapter; chips for the courses that use the page.
-2. Title, reading time, date of last change and date of correction.
+1. Left column, wide enough for "2.1 · A Day in the Life of a Cloud Admin" on one line: The Guide, with the Part and the chapter in view marked.
+2. Title, the first heading of the page text, at 1.4 times the size of the headings below it (E1, 2026-12-07, [round 10](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/author-input/interview-round-10.md)). No trail, no line of courses or diagrams, no "Report a mistake", no dates above it.
 3. The page text, with its tables and figures as in Word; a figure opens full size.
-4. Right column: On this page (contents), the lesson and next lesson when the reader came from a course, a technical note, previous and next chapter.
-5. Actions: Ask about this, download the Book, report a mistake.
+4. Right column, against the right edge of the page: On this page (contents), the lesson and next lesson when the reader came from a course, a technical note, previous and next chapter.
+5. Actions: Ask about this, download the Book.
 6. Footer: the edition, the download, and thanks to people whose corrections were accepted.
 
 ## Actions of the visitor
@@ -21,7 +21,8 @@ Shows one chapter of the Book as the author wrote it, with its place in the Book
 - Select text and choose Ask about this.
 - Follow a link wherever the text names another chapter.
 - Open a technical note.
-- Report a mistake: an email opens with the page address filled in.
+
+The meta tags above the title (trail, "Report a mistake", courses, diagrams, "Last changed") are removed by E1's ruling of 2026-12-07 ([round 10](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/author-input/interview-round-10.md)); a correction goes through "Write to us" in the footer, the dates are on `/whats-new`, and the courses and diagrams are reached from `/learn`.
 
 ## Source of the content
 

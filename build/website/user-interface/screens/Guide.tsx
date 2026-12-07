@@ -29,7 +29,7 @@ export function Guide({ book }: { book: string }) {
   const h2: React.CSSProperties = { margin: '48px 0 0', fontSize: '26px', fontWeight: '500', letterSpacing: '-.02em', scrollMarginTop: '96px' };
 
   return (
-    <main style={{ display: 'flex', flexWrap: 'wrap', gap: 'clamp(28px,4vw,64px)', maxWidth: '1360px', margin: '0 auto', padding: 'clamp(28px,4vw,56px) clamp(18px,4vw,56px) clamp(64px,8vw,104px)', alignItems: 'flex-start' }}>
+    <main style={{ display: 'flex', flexWrap: 'wrap', gap: 'clamp(28px,4vw,64px)', maxWidth: '1720px', margin: '0 auto', padding: 'clamp(28px,4vw,56px) clamp(18px,3vw,48px) clamp(64px,8vw,104px)', alignItems: 'flex-start' }}>
       <nav aria-label="The guide" className="sig-reader-nav" style={{ flex: '0 1 260px', minWidth: 'min(100%,220px)', position: 'sticky', top: '96px', maxHeight: 'calc(100vh - 120px)', overflowY: 'auto' }}>
         <ChapterNav here={`${part.name} · overview`}>
         <div style={{ fontFamily: MONO, fontSize: '12px', letterSpacing: '.08em', textTransform: 'uppercase', color: 'var(--mute)' }}>The guide</div>
@@ -135,7 +135,7 @@ export function Guide({ book }: { book: string }) {
         </div>
       </article>
 
-      <aside style={{ flex: '0 1 240px', minWidth: 'min(100%,220px)', position: 'sticky', top: '96px', display: 'flex', flexDirection: 'column', gap: '14px' }}>
+      <aside className="sig-reader-rail" style={{ flex: '0 1 240px', minWidth: 'min(100%,220px)', marginLeft: 'auto', position: 'sticky', top: '96px', display: 'flex', flexDirection: 'column', gap: '14px' }}>
         <div style={{ fontFamily: MONO, fontSize: '12px', letterSpacing: '.08em', textTransform: 'uppercase', color: 'var(--mute)' }}>On this page</div>
         <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: '10px', fontSize: '14px', color: 'var(--ink3)' }}>
           <button type="button" onClick={() => scrollToId('sig-chapters')} className="h-text-accent" style={{ padding: '0', border: '0', background: 'none', color: 'var(--ink3)' }}>Chapters</button>

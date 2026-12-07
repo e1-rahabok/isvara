@@ -70,11 +70,11 @@ if (base) {
 
     // T-CONTENT-006a in the browser.
     await page.goto(`${base}/read/part-3/cpu`)
-    const crumbs = (await page.textContent('article > div:first-child')) ?? ''
-    expect(/The Book\s*\/\s*Part 3[^/]*\/\s*2 · CPU/.test(crumbs), '006a: the trail shows the Book, the Part and the numbered chapter')
+    expect(await page.$('[data-report-mistake], [data-courses], [data-diagrams], [data-changed]') === null, '006a: nothing above the title: no trail line, courses, diagrams, report a mistake or date (E1, 2026-12-07)')
+    expect(!/The Book\s*\/\s*Part 3/.test((await page.textContent('article')) ?? ''), '006a: the page shows no trail')
+    expect((await page.$$eval('nav.sig-reader-nav a[aria-current="page"]', (e) => e.map((x) => x.textContent ?? ''))).some((t) => /CPU/.test(t)), '006a: the left list marks the chapter in view')
     const adj = (await page.textContent('article')) ?? ''
     expect(/← Previous\s*1 · The World of Metrics/.test(adj) && /Next →\s*3 · Memory/.test(adj), '006a: the previous page is 1 The World of Metrics and the next is 3 Memory')
-    expect((await page.textContent('[data-courses]'))?.includes('CPU course'), '006a: the CPU course is among the courses of the page')
     expect(await page.$('[data-course-trail]') === null, '006a: opened directly, the page shows no lesson')
     await page.goto(`${base}/learn/cpu`)
     await page.locator('#lesson-1 a[href="/read/part-3/cpu#architecture"]').first().click()
@@ -82,6 +82,33 @@ if (base) {
     await page.waitForSelector('[data-course-trail]')
     const trail = (await page.textContent('[data-course-trail]')) ?? ''
     expect(/CPU course, lesson 1/.test(trail) && /Next lesson/.test(trail), `006a: opened from the CPU course's lesson 1, the page shows the lesson and "Next lesson" (got "${trail}")`)
+
+    // T-CONTENT-006c: the layout of the page of the Book, light and dark, at four widths.
+    for (const scheme of ['light', 'dark']) {
+      for (const width of [1440, 1024, 768, 375]) {
+        const ctx = await browser.newContext({ viewport: { width, height: 900 }, colorScheme: scheme })
+        const p = await ctx.newPage()
+        await p.goto(`${base}/read/part-1/performance-management`, { waitUntil: 'networkidle' })
+        const m = await p.evaluate(() => {
+          const px = (el) => parseFloat(getComputedStyle(el).fontSize)
+          const h1 = document.querySelector('.sig-prose > :is(h1,h2,h3):first-child')
+          const h2 = [...document.querySelectorAll('.sig-prose h2')].find((e) => e !== h1)
+          const row = [...document.querySelectorAll('nav.sig-reader-nav a[data-num="2.1"]')][0]
+          const aside = document.querySelector('aside.sig-reader-rail')
+          const main = document.querySelector('main')
+          const mr = main.getBoundingClientRect(), cs = getComputedStyle(main)
+          return { ratio: h1 && h2 ? px(h1) / px(h2) : 0, rowH: row ? row.getBoundingClientRect().height : 0, rowLine: row ? parseFloat(getComputedStyle(row).lineHeight) || px(row) * 1.5 : 0, gap: aside ? (mr.right - parseFloat(cs.paddingRight)) - aside.getBoundingClientRect().right : 0, over: document.documentElement.scrollWidth - innerWidth }
+        })
+        const tag = `006c: ${scheme} ${width} px`
+        expect(Math.abs(m.ratio - 1.4) <= 0.02, `${tag}: the title is ${m.ratio.toFixed(2)} times an h2, not 1.4`)
+        expect(m.over <= 1, `${tag}: the page is ${m.over} px wider than the screen`)
+        if (width >= 980) {
+          expect(m.rowH > 0 && m.rowH < m.rowLine * 1.8 + 12, `${tag}: "2.1 · A Day in the Life of a Cloud Admin" wraps (height ${m.rowH}, line ${m.rowLine})`)
+          expect(Math.abs(m.gap) <= 8, `${tag}: the right column is ${m.gap.toFixed(0)} px from the right edge of the frame`)
+        }
+        await ctx.close()
+      }
+    }
 
     // T-CONTENT-028c: the sidebar shows the chapters of the open Part, and the sections under the open chapter.
     const sidebar = async (path) => {
