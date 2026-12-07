@@ -45,6 +45,9 @@ export const notesId = (lesson: number) => `place-${lesson}-notes`;
 /** Sections of the Book as links to their headings, each with the headings inside it. With `lesson`, the group names are not shown: the left column outlines them and links to each group's anchor. */
 export function Sections({ sections, lesson }: { sections: SectionView[]; lesson?: number }) {
   const groups = groupsOf(sections);
+  // On the course page an entry whose title is repeated in the lesson, or is one word, shows where it sits (its caption without the Part), so that look-alike entries differ.
+  const alike = (s: SectionView) => lesson !== undefined && (sections.filter((o) => o.heading === s.heading).length > 1 || s.heading.trim().split(/\s+/).length === 1);
+  const under = (s: SectionView) => s.caption.split(' · ').slice(1).join(' · ');
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
       {groups.map((g, gi) => (
@@ -54,6 +57,7 @@ export function Sections({ sections, lesson }: { sections: SectionView[]; lesson
             {g.items.map((s) => (
               <li key={s.href}>
                 <Link href={s.href} className="h-text-accent" style={{ fontSize: '16px', fontWeight: '500', color: 'var(--ink)' }} data-source="book">{s.heading}</Link>
+                {alike(s) && under(s) && <div data-under style={{ fontFamily: MONO, fontSize: '11.5px', color: 'var(--mute)', marginTop: '2px' }}><BookRef text={under(s)} /></div>}
                 {s.inside.length > 0 && <div style={{ fontSize: '14px', lineHeight: '1.5', color: 'var(--ink3)', marginTop: '3px' }}>{s.inside.map((t, k) => <Fragment key={k}>{k > 0 && ' · '}<span data-source="book">{t}</span></Fragment>)}</div>}
               </li>
             ))}
