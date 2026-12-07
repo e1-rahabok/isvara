@@ -42,5 +42,8 @@
   "learn-sp5-framework": [
     "user-interface/learn/Framework.tsx",
     "app/(reading)/learn/sp5-framework/page.tsx"
+  ],
+  "concept": [
+    "app/(about)/concept/page.tsx"
   ]
 }
