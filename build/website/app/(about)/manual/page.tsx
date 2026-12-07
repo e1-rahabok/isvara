@@ -186,7 +186,9 @@ export default function Page() {
         </table>
         </div>
         <ul>
-          <li>Agent E2 ships configured for Gemma 4 31B, so start with it.</li>
+          <li><b>Default: Gemma 4 31B.</b> Agent E2 ships configured for it, and it needs no reasoning setting.</li>
+          <li>Alternative, Muse-Glimmer 30B: the highest score in the benchmark, but it is a reasoning model. It thinks before each answer, so it is slower and can be cut off at the answer limit unless you allow more room.</li>
+          <li>Alternative, Qwen3.8 27B: the lowest score of the three in the benchmark, and it was run with reasoning off. Turning thinking on raised its score on plain questions, and the effect on Agent E2 is not measured.</li>
           <li>The scores come from runs through a hosting provider&apos;s gateway. Precision, model version and speed can differ on your GPU (models.md, section 2).</li>
           <li><b>Not proved yet:</b> Agent E2 answering from a local server with the network blocked. That live test is planned after release 1.0 (<a href={LIVE_TEST} target="_blank" rel="noopener">live-test.md</a>). Treat steps 4 and 5 as the intended setup, and run your own check.</li>
         </ul>
