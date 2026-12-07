@@ -311,6 +311,15 @@ try {
     if (qz) expect(Math.abs(qa.y - qz.y) < 1 && Math.abs(qa.height - qz.height) < 2, `002h: at ${w} px the quote and the quiz share a row and a height (${Math.round(qa.y)} ${Math.round(qz.y)})`)
     const g = [a1 && a2 ? a2.x - (a1.x + a1.width) : null, tc && tt ? tt.x - (tc.x + tc.width) : null, qz ? qz.x - (qa.x + qa.width) : null].filter((v) => v !== null)
     expect(g.length > 1 && Math.max(...g) - Math.min(...g) < 2, `002h: at ${w} px the gutters between the cards of the rows are one width (${g.map(Math.round).join(' ')})`)
+    for (const c of ['pcm', 'your-own-vcenter']) {
+      if (!(await p3.locator(`[data-app="${c}"]`).count())) continue
+      const g = await p3.locator(`[data-app="${c}"]`).first().evaluate((e) => { const r = e.getBoundingClientRect(), i = e.querySelector('img').getBoundingClientRect(); return { onRight: i.left >= r.left + r.width / 2 - 1 && i.right <= r.right + 0.5, w: i.width } })
+      expect(g.onRight && g.w >= 111, `002i: at ${w} px the ${c} picture stays on the right half of its card and is at least 112 px wide (${JSON.stringify(g)})`)
+    }
+    if (w === 1440) {
+      const mw = (await p3.locator('[data-home-tools-more] img').evaluateAll((l) => l.map((i) => i.getBoundingClientRect().width))).find((x) => x > 0)
+      expect(mw >= 150, `002i: at 1,440 px the More tools picture is at least 150 px wide (${mw})`)
+    }
     const hb = async (s) => (await p3.locator(s).first().boundingBox())
     const apps3 = await hb('[data-home-applications]'), th = await hb('[data-home-tools-panel]'), tcards = await hb('[data-home-tools-panel]'), bk = await hb('[data-home-paths]'), lastrow = await hb('[data-home-built]')
     const lf0 = (await p3.locator('[data-home-first]').count()) ? await hb('[data-home-first]') : null
