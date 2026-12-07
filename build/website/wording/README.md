@@ -31,6 +31,7 @@ Move status: in progress
 | Common text | several pages | [common.md](common.md) |
 | Capacity planner | `/tools/capacity-planner` | [tool-capacity-planner.md](tool-capacity-planner.md) |
 | Tools | `/tools` | [tools.md](tools.md) |
+| Failover capacity | `/tools/failover-capacity` | [tool-failover-capacity.md](tool-failover-capacity.md) |
 | TCO calculator | `/tools/tco-calculator` | [tool-tco-calculator.md](tool-tco-calculator.md) |
 | Spec-driven Development contents | `/how-its-built` | [how-its-built.md](how-its-built.md) |
 
@@ -57,7 +58,6 @@ The words of these pages are still in the site's code, except for a page that is
 - `read-page`
 - `tool-advanced-troubleshooting`
 - `tool-dashboard-blueprint`
-- `tool-failover-capacity`
 - `tool-super-metric`
 - `weekly-changes`
 - `weekly-changes-entry`
@@ -106,6 +106,9 @@ Moved in the second Home pull request: the tab-title ending, the keywords, and t
   - Agent E2's own text, such as the answer and its notices, is data and never moves.
 - The words "or send a LinkedIn message" and "Send a LinkedIn message →".
   - Typed in `user-interface/learn/WriteButtons.tsx`, shared by the team page's "Write to us" section and "Report a mistake" on a page of the Book.
+  - Read by visitors.
+- The failover capacity calculator's verdict words and notes, the names of the Book chapters it cites, the vendor page titles, the text of the copied and printed results, and its structured data.
+  - Typed in `site-logic/calculators/failoverCapacity.ts` and `app/(tools)/tools/failover-capacity/page.tsx`; the maths and the exports read them.
   - Read by visitors.
 - The names, notes and descriptions of the downloadable folders and files.
   - Typed in `site-logic/common/downloads.ts`, in a list that the archive build also reads.
