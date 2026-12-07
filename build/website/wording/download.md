@@ -8,7 +8,7 @@ Downloads
 
 ## browser-description
 <!-- Shown: the short description that search results show under the title -->
-The private-cloud field guide offline: Part PDFs, calculator spreadsheets, editable draw.io diagrams and sample VCF Operations reports, in one archive.
+The field guide offline: Part PDFs, calculator spreadsheets, draw.io diagrams and sample VCF Operations reports, in one archive.
 
 ## breadcrumb-home
 <!-- Shown: not on the page: the name of the first step of the page's path, in the data that search engines read -->

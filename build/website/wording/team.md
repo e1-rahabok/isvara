@@ -8,7 +8,7 @@ The Team: create, build, challenge
 
 ## browser-description
 <!-- Shown: the short description that search results show under the title -->
-Isvara is built by three people: Iwan drives the book’s content, Samir designs and builds the platform, and Vincent challenges, tests and checks it works.
+Three people build Isvara. Iwan writes the content, Samir designs and builds the platform, and Vincent tests it and challenges assumptions.
 
 ## breadcrumb-home
 <!-- Shown: the first step of the page's trail in search results -->
@@ -121,7 +121,7 @@ The {letters} in {name}.
 
 ## privacy
 <!-- Shown: the third paragraph -->
-This site sets no cookie, and its visitor counter keeps one count for each country and one total, and no address or identifier of a visitor.
+This site sets no cookie. Its visitor counter keeps one count for each country and one total, with no address or identifier of a visitor.
 
 ## write-heading
 <!-- Shown: the heading of the last section; the footer's "Write to us" link opens it -->

@@ -13,7 +13,7 @@ export const INVITATIONS = [
   { path: '/tools/tco-calculator', name: 'The TCO calculator', shot: '/invite/tco-calculator.png',
     what: 'It takes you through six steps, from your VMs to the saving, and shows the arithmetic of each number. TCO means total cost of ownership.' },
   { path: '/tools/super-metric', name: 'The super metric builder', shot: '/invite/super-metric.png',
-    what: 'You pick a function, a metric and a scope, and it writes the exact VCF Operations super metric syntax, using the depth and breadth patterns of the Book.' },
+    what: 'Pick a function, a metric and a scope to get the exact VCF Operations super metric syntax.' },
   { path: '/tools/dashboard-blueprint', name: 'The dashboard blueprint', shot: '/invite/dashboard-blueprint.png',
     what: 'You pick a persona and it lists the dashboards, widgets, alerts and reports the Book recommends for that persona, with citations.' },
   { path: '/tools/failover-capacity', name: 'The failover capacity model', shot: '/invite/failover-capacity.png',
@@ -31,7 +31,7 @@ export const INVITATIONS = [
   { path: '/practice/mastery', name: 'The mastery map', shot: '/invite/mastery.png',
     what: 'Your quiz answers by topic and by lens, so you see which part to study next. The map is kept only in this browser.' },
   { path: '/manual', name: 'The manual', shot: '/invite/manual.png',
-    what: 'A step-by-step guide to build your own private cloud on premises: just the pak, or the full set with a local Git server, a Linux VM and a local model.' },
+    what: 'Build your own private cloud on premises, step by step: the pak alone, or the full set with a local Git server, a Linux VM and a local model.' },
   { path: '/download', name: 'The downloads page', shot: '/invite/download.png',
     what: 'The five books as PDF files, the spreadsheets, the draw.io diagrams and the sample reports, each with its date.' },
 ];

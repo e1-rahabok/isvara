@@ -173,7 +173,7 @@ Private Cloud Manager: a rebuilt VCF Operations screen for performance and capac
 
 ## row-what-vcenter
 <!-- Shown: the first row of the table, the Your own vCenter column -->
-A rebuilt vCenter screen with an overview of all your vCenters above it.
+A vCenter screen and an overview of all your vCenters.
 
 ## row-who-label
 <!-- Shown: the label of the second row of the table -->

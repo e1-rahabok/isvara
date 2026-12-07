@@ -8,7 +8,7 @@ Manual: build your own private cloud on premises
 
 ## browser-description
 <!-- Shown: the short description that search results show under the title -->
-A step-by-step guide for a VMware administrator: Basic Deployment installs just the pak; Full Deployment adds a local Git server (Gitea), a Linux VM with Private Cloud Manager and Agent E2, and a local model.
+A step-by-step guide for a VMware administrator. Basic Deployment installs the pak. Full Deployment adds a local Git server (Gitea), a Linux VM with Private Cloud Manager and Agent E2, and a local model.
 
 ## breadcrumb-home
 <!-- Shown: the first step of the page's trail in search results -->

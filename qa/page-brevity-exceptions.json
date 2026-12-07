@@ -100,7 +100,6 @@
     "layout": 1
   },
   "/infographics/io-path": {
-    "long": 1,
     "layout": 1
   },
   "/learn/availability": {
@@ -303,7 +302,7 @@
     "long": 2
   },
   "/team": {
-    "long": 2
+    "long": 1
   },
   "/tools/advanced-troubleshooting": {
     "long": 1
@@ -312,7 +311,7 @@
     "long": 1
   },
   "/tools/super-metric": {
-    "long": 2
+    "long": 1
   },
   "/tools/tco-calculator": {
     "long": 17

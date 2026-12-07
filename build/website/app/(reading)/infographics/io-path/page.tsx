@@ -9,7 +9,7 @@ import { MONO } from '@/user-interface/frame/ui';
 const REVIEWED_BY_AUTHOR = false;
 
 const title = 'The I/O path of one write';
-const description = 'One write from an application in a VM to the storage hardware: eleven layers, the virtualization boundary and the esxtop latencies, each with its section of the Book.';
+const description = 'One write from an application in a VM to the storage hardware, in eleven layers. The virtualization boundary and the esxtop latencies each have a section of the Book.';
 export const metadata: Metadata = {
   title: `${title} · Infographic`,
   description,
