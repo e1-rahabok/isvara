@@ -1,8 +1,11 @@
 // Test T-CONTENT-014a: the page of the I/O path infographic shows the SVG and the text of every box, and every link under it opens a section of the Book or of a note.
 //   BASE_URL=http://localhost:3000 node ../../qa/test-io-path-page.mjs     (CHROME_PATH names a Chrome for Playwright)
-import { STOPS, ioPathText } from '../build/website/site-logic/infographics/ioPath.mjs'
+import { ioPathText } from '../build/website/site-logic/infographics/ioPath.mjs'
+import { wordingEntry } from './lib/wording.mjs'
 import { req } from './lib/website-modules.mjs'
 
+const wording = (file, entry) => wordingEntry(file, entry)
+const STOPS = wording('infographic-io-path', 'stops')
 const base = process.env.BASE_URL
 if (!base) { console.log('test:io-path-page: no BASE_URL; nothing run'); process.exit(0) }
 const problems = []
@@ -18,7 +21,7 @@ try {
   expect(img.ok && img.src.endsWith('.svg'), `014a: the SVG loads (${JSON.stringify(img)})`)
   const svg = await page.request.get(`${base}${img.src}`)
   const svgText = await svg.text()
-  const lines = ioPathText()
+  const lines = ioPathText(wording)
   const text = (await page.textContent('[data-io-text]')).replace(/\s+/g, ' ')
   for (const l of lines) {
     const [head] = l.split(':')

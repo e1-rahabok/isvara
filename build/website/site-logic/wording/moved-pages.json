@@ -128,6 +128,10 @@
     "user-interface/screens/Mcp.tsx",
     "app/(asking)/mcp/page.tsx"
   ],
+  "infographic-io-path": [
+    "app/(reading)/infographics/io-path/page.tsx",
+    "site-logic/infographics/ioPath.mjs"
+  ],
   "how-its-built-chapter": [
     "app/(about)/how-its-built/[chapter]/page.tsx"
   ],
