@@ -158,5 +158,12 @@
   ],
   "read-notes": [
     "app/(reading)/read/notes/[note]/page.tsx"
+  ],
+  "weekly-changes": [
+    "app/(about)/whats-new/page.tsx"
+  ],
+  "weekly-changes-entry": [
+    "app/(about)/whats-new/[week]/page.tsx",
+    "user-interface/screens/WhatsNewWeek.tsx"
   ]
 }

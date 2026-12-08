@@ -21,7 +21,7 @@ Shows one week's entry on its own address, which is never reused.
 
 The same entry as the list.
 
-The words: still in the code of the page. They move to `build/website/wording/weekly-changes-entry.md` in their own pull request (R-WORDING-006).
+The words: `build/website/wording/weekly-changes-entry.md` (R-WORDING-006).
 
 ## More detail
 

@@ -10,12 +10,6 @@ export type Change = { kind: ChangeKind; title: string; text: string; href: stri
 export type Entry = { week: string; from: string; to: string; title: string; summary: string; changes: Change[] };
 export type Recent = { title: string; href: string; correction: boolean; week: string };
 
-export const KIND_LABEL: Record<ChangeKind, string> = {
-  added: 'Added',
-  changed: 'Changed',
-  corrected: 'Correction',
-  site: 'On the site',
-};
 /** The order the kinds are listed in under one week. */
 export const KIND_ORDER: ChangeKind[] = ['added', 'changed', 'corrected', 'site'];
 
