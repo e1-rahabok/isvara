@@ -1519,3 +1519,19 @@ Eighteen boxes and 32 arrows cross each other. Lighting the arrows of one box le
 ## box-link-label
 <!-- Shown: the name for screen readers of a box that opens a section of the Book; {label} is the name of the box -->
 {label}: open its section of the Book
+
+## corrected-8-what
+<!-- Shown: the first part of an item in the list of what differs from the author's original; its first words are a sentence that says what differs -->
+The popup of the Live card says that L1 staff "can perform" L1 analysis
+
+## corrected-8-why
+<!-- Shown: the reason for that item in the list of what differs from the author's original -->
+The original uses a longer word than "can". The author, 2026-12-08: a word that the writing rules flag is replaced by a plain one.
+
+## corrected-9-what
+<!-- Shown: the first part of an item in the list of what differs from the author's original; its first words are a sentence that says what differs -->
+The Export panel says to "teach users to use a dashboard"
+
+## corrected-9-why
+<!-- Shown: the reason for that item in the list of what differs from the author's original -->
+The original says "educate" and uses a longer word than "teach" for the second verb of the sentence. The author, 2026-12-08: a word that the writing rules flag is replaced by a plain one.
