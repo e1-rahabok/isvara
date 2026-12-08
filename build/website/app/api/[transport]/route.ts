@@ -211,7 +211,7 @@ const handler = createMcpHandler(
         // A cluster none of whose VMs carries a counter has nothing to score; the page drops it too.
         const clusters = summariseByCluster(readings).filter((c) => Object.keys(c.metrics).length);
         // The same path the page takes when it opens the link, so the scores cannot differ.
-        const r = analyse(parseInventory([]), { contention: clusters, live: { at, source: from } });
+        const r = analyse(parseInventory([]), { contention: clusters, live: { at, source: from } }, serverWording(['health-check']));
         const link = liveLink({ v: 1, at, source: from, clusters });
 
         const lines = [
@@ -295,7 +295,7 @@ const handler = createMcpHandler(
         const input = parseFleet({ ...args, at: new Date().toISOString() }, words);
         const exports = fleetExports(input, words);
         const readings = exports.flatMap((x) => x.readings);
-        const r = analyse(parseInventory(exports.flatMap((x) => x.tables)), { readings });
+        const r = analyse(parseInventory(exports.flatMap((x) => x.tables)), { readings }, words);
         const enc = `${SITE}/fleet${FLEET_PREFIX}${zlib.deflateRawSync(Buffer.from(JSON.stringify(input))).toString('base64url')}`;
         const link = enc.length <= FLEET_LINK_MAX ? enc : null;
         const lines = [

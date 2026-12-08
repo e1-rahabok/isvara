@@ -1053,3 +1053,223 @@ About this report
 ## report-pdf-about
 <!-- Shown: the last section of the PDF; {scope} is the sentence that says whether contention was scored -->
 Each check applies a rule from the guide; "guide's principle" means the guide gives the rule but not the number, and the band edges are Isvara's. {scope}
+
+## lens-contention
+<!-- Shown: the name of the Contention area, in the matrix and the filters -->
+Contention
+
+## lens-memory
+<!-- Shown: the name of the Memory area -->
+Memory
+
+## lens-cpu
+<!-- Shown: the name of the CPU area -->
+CPU
+
+## lens-storage
+<!-- Shown: the name of the Storage area -->
+Storage
+
+## lens-config
+<!-- Shown: the name of the Configuration area -->
+Configuration
+
+## unit-vm-one
+<!-- Shown: the noun after a count of one VM, in findings -->
+VM
+
+## unit-vm-many
+<!-- Shown: the noun after a count of VMs, in findings -->
+VMs
+
+## unit-host-one
+<!-- Shown: the noun after a count of one host, in findings -->
+host
+
+## unit-host-many
+<!-- Shown: the noun after a count of hosts, in findings -->
+hosts
+
+## unit-powered-off-vm-one
+<!-- Shown: the noun after a count of one powered-off VM, in the items to review -->
+powered-off VM
+
+## unit-powered-off-vm-many
+<!-- Shown: the noun after a count of powered-off VMs, in the items to review -->
+powered-off VMs
+
+## unit-orphan-one
+<!-- Shown: the noun after a count of one orphaned file, in the items to review -->
+orphaned file
+
+## unit-orphan-many
+<!-- Shown: the noun after a count of orphaned files, in the items to review -->
+orphaned files
+
+## needs-one-tab
+<!-- Shown: the reason a check could not run when it needs one RVTools tab; {tab} is the tab name -->
+Needs the {tab} tab.
+
+## needs-two-tabs
+<!-- Shown: the reason a check could not run when it needs two RVTools tabs; {first} and {second} are the tab names -->
+Needs the {first} and {second} tabs.
+
+## skipped-one-tab
+<!-- Shown: a line of the list of checks that could not run, for a check that needs one tab; {label} is the check, {tab} the tab -->
+{label}: needs the {tab} tab
+
+## skipped-two-tabs
+<!-- Shown: a line of the list of checks that could not run, for a check that needs two tabs -->
+{label}: needs the {first} and {second} tabs
+
+## value-not-applicable
+<!-- Shown: the short reading of a check that does not apply to hosts outside a cluster -->
+n/a
+
+## value-no-data
+<!-- Shown: the short reading of a check that the export lacks the data for -->
+no data
+
+## check-standalone-title
+<!-- Shown: the title of a check that does not apply to hosts outside a cluster; {label} is the check -->
+{label}: not for standalone hosts
+
+## check-standalone-detail
+<!-- Shown: the detail of a check that does not apply to hosts outside a cluster -->
+Hosts outside a cluster cannot fail over to one another, so this check does not apply.
+
+## check-not-in-export-title
+<!-- Shown: the title of a check that the export lacks the data for; {label} is the check -->
+{label}: not in this export
+
+## cluster-standalone
+<!-- Shown: the name of the group of hosts that belong to no cluster -->
+Standalone hosts
+
+## cluster-label-where
+<!-- Shown: a cluster name that repeats, with its vCenter or datacenter; {name} is the cluster, {where} the place -->
+{name} ({where})
+
+## finding-ask
+<!-- Shown: the question sent to Ask for a finding; {cluster} is the cluster, {source} says where the check came from, {title} and {detail} are the finding -->
+In {cluster} (from {source}): {title}. {detail} What does the guide say I should check or change?
+
+## contention-name-cpu-ready
+<!-- Shown: the name of the CPU ready counter in findings and checks -->
+CPU ready
+
+## contention-name-mem-latency
+<!-- Shown: the name of the memory latency counter in findings and checks -->
+Memory latency
+
+## contention-name-disk-latency
+<!-- Shown: the name of the disk latency counter in findings and checks -->
+Disk latency
+
+## contention-name-dropped-packets
+<!-- Shown: the name of the dropped packets counter in findings and checks -->
+Dropped packets
+
+## reading-packets
+<!-- Shown: a counter reading in packets; {value} is the number -->
+{value} packets
+
+## reading-ms
+<!-- Shown: a counter reading in milliseconds; {value} is the number -->
+{value} ms
+
+## contention-missing
+<!-- Shown: the reason a contention check could not run -->
+Needs the four counters per VM from VCF Operations: RVTools does not carry them.
+
+## contention-rule
+<!-- Shown: the rule of a contention check; {name} is the counter in lower case, {limit} the guide's threshold -->
+The guide's service-level threshold for {name} is {limit}. Scored on the Operations Score curve (the same one as the dial): a reading at the threshold scores 75, the floor of green, and 4x the threshold scores 0. The cluster's depth is the guide's average of worsts, the mean of its worst 5% of VMs (just the worst VM in a cluster of 20 or fewer), so one outlier VM does not set it; the count over the threshold is the breadth.
+
+## contention-cite
+<!-- Shown: the label of the link a contention check points to; {name} is the counter -->
+Part 3 · {name}
+
+## contention-title-dropping
+<!-- Shown: the title of a finding when VMs drop packets; {count} is the number of VMs with their noun, {value} the worst reading, {vm} the VM -->
+{count} dropping packets, worst {value} on {vm}
+
+## contention-title-over
+<!-- Shown: the title of a finding when VMs are over a counter's threshold; {name} is the counter, {limit} the threshold -->
+{name}: {count} over {limit}, worst {value} on {vm}
+
+## contention-title-none-dropping
+<!-- Shown: the title of the check when no VM drops packets -->
+No VM dropping packets
+
+## contention-title-within
+<!-- Shown: the title of the check when every VM is within a counter's threshold -->
+{name} within {limit} on every VM
+
+## contention-detail-dropping
+<!-- Shown: the detail of a finding when VMs drop packets; {count} is the VMs over, {of} the VMs read -->
+{count} of {of} dropped packets; the worst, {vm}, dropped {value}.
+
+## contention-detail-dropping-none
+<!-- Shown: the detail of the check when no VM drops packets; {count} is the VMs read, with their noun -->
+None of the {count} dropped a packet.
+
+## contention-detail-tolerates-none
+<!-- Shown: the last sentence of the dropped packets detail -->
+The guide tolerates none.
+
+## contention-detail-worst
+<!-- Shown: the first sentence of the detail of a counter check; {vm} is the worst VM -->
+The worst VM, {vm}, reads {value} against the guide's threshold of {limit}.
+
+## contention-detail-over
+<!-- Shown: the sentence that counts the VMs over a counter's threshold -->
+{count} of {of} are over it.
+
+## contention-detail-over-none
+<!-- Shown: the sentence that says no VM is over a counter's threshold; {count} is the VMs read, with their noun -->
+None of the {count} is over it.
+
+## contention-detail-average
+<!-- Shown: the sentence that says what the depth averages when it is more than the worst VM; {top} is how many VMs, {depth} the average -->
+The worst {top} average {depth}, which is what scores.
+
+## cite-compute-configuration
+<!-- Shown: the label of the link to the compute configuration of the Book -->
+Part 1 · Compute configuration
+
+## review-powered-off-title
+<!-- Shown: the title of the powered-off VMs to review; {count} is the VMs with their noun, {size} the space they hold -->
+{count} holding {size}
+
+## review-powered-off-detail
+<!-- Shown: the detail of the powered-off VMs to review -->
+Powered-off VMs still take datastore capacity. The guide: the longer one has been off, the lower the risk of deleting it, ideally with the owner's confirmation.
+
+## review-powered-off-cite
+<!-- Shown: the label of the link of the powered-off VMs to review -->
+Part 1 · Powered off VM
+
+## review-ha-overhead-title
+<!-- Shown: the title of the small cluster to review; {count} is the hosts with their noun, {share} the share held for HA -->
+{count}: {share} of the cluster held for HA
+
+## review-ha-overhead-detail
+<!-- Shown: the detail of the small cluster to review -->
+Small clusters pay a high HA overhead (the guide: "a three-node cluster has 33% overhead while a 10-node cluster has 10%").
+
+## review-cluster-estate
+<!-- Shown: the place named for items to review that belong to the whole estate -->
+Estate
+
+## review-orphans-title
+<!-- Shown: the title of the orphaned files to review; {count} is the files with their noun -->
+{count} flagged by RVTools
+
+## review-orphans-detail
+<!-- Shown: the detail of the orphaned files to review -->
+Files on a datastore no longer associated with any VM. The guide expects orphaned disks to be 0: reclaim them.
+
+## review-orphans-cite
+<!-- Shown: the label of the link of the orphaned files to review -->
+Part 2 · Datastore analysis

@@ -6,7 +6,7 @@ import {
   type ExampleKey, type Formula, type Num, type TcoInput, type TcoResult,
 } from '@/site-logic/calculators/tcoCalculator';
 import { esc } from '@/site-logic/calculators/format';
-import { useWording } from '@/site-logic/wording/WordingProvider';
+import { useWording, useWordingFiles } from '@/site-logic/wording/WordingProvider';
 import Link from '@/user-interface/frame/PageLink';
 import { MONO } from '../frame/ui';
 import { Actions, AskButton, CopyButton, Instrument, Kicker, Note, Panel, PdfButton, Stack, ToolScreen } from './kit';
@@ -27,6 +27,7 @@ const anchor = (id: string) => `n-${id}`;
 
 export default function TcoCalculator() {
   const wording = useWording();
+  const words = useWordingFiles();
   const [inp, setInp] = useState<TcoInput>(() => exampleInput());
   const [origin, setOrigin] = useState<Partial<Record<keyof TcoInput, Origin>>>({});
   const [open, setOpen] = useState<boolean[]>(() => STEPS.map(() => true));
@@ -157,7 +158,7 @@ export default function TcoCalculator() {
     setStatus(wording('tool-tco-calculator', 'drop-reading'));
     try {
       const [{ readFiles }, { classFromName }] = await Promise.all([import('@/user-interface/health-check/readFiles'), import('@/site-logic/health-check/analyse')]);
-      const report = await readFiles(files, () => {}, wording);
+      const report = await readFiles(files, () => {}, words);
       const read = (fb: (typeof CLASS_KEYS)[number]) => estateFromInventory(report.inventory, classFromName, fb);
       const next: Estates = { gold: read('gold'), silver: read('silver'), bronze: read('bronze') };
       setEstates(next);

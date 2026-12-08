@@ -180,7 +180,7 @@ const dup = parseInventory([
 ]);
 ok(dup.vms.find((v) => v.cluster === 'a')?.balloonedMiB === 0 && dup.vms.find((v) => v.cluster === 'b')?.balloonedMiB === 900, 'each "web" gets its own vMemory row');
 if (analyseMod) {
-  const r = analyseMod.analyse(dup);
+  const r = analyseMod.analyse(dup, {}, wording);
   const snapsIn = (c) => r.clusters.find((x) => x.name === c).checks.find((k) => k.id === 'snapshots');
   ok(snapsIn('a').title === 'No snapshots' && /older than a day/.test(snapsIn('b').title), "b's snapshot is not counted against a");
 }
@@ -197,7 +197,7 @@ ok(/broken\.xlsx could not be opened as an Excel workbook/.test(damaged), 'a dam
 if (analyseMod) {
   console.log('\nanalyse');
   const inv = parseInventory(workbookTables(XLSX, new Uint8Array(XLSX.write(book(), { type: 'buffer', bookType: 'xlsx' })), 'x.xlsx'));
-  const rep = analyseMod.analyse(inv);
+  const rep = analyseMod.analyse(inv, {}, wording);
   globalThis.__report = rep;
   ok(rep.clusters.length === 2, `2 clusters scored (got ${rep.clusters.length})`);
   for (const c of rep.clusters) ok(c.score >= 0 && c.score <= 100, `${c.name} score ${c.score} in 0..100`);
@@ -213,7 +213,7 @@ if (sampleMod && analyseMod) {
   const inv = parseInventory(sampleMod.sampleTables(wording));
   const hosts = inv.hosts.length, vms = inv.vms.length;
   ok(inv.clusters.length === 4 && hosts === 21 && vms === 746, `4 clusters, 21 hosts, 746 VMs (got ${inv.clusters.length}, ${hosts}, ${vms})`);
-  const rep = analyseMod.analyse(inv);
+  const rep = analyseMod.analyse(inv, {}, wording);
   ok(rep.findings.length >= 6, `the sample shows a spread of findings (got ${rep.findings.length})`);
   ok(new Set(rep.clusters.map((c) => c.band)).size >= 3, `the sample spans at least three bands (got ${rep.clusters.map((c) => c.name + ':' + c.band).join(', ')})`);
 }
@@ -235,7 +235,7 @@ if (reportMod && analyseMod) {
   const hostile = analyseMod.analyse(parseInventory([
     { name: 'vInfo', rows: [['VM', 'Powerstate', 'CPUs', 'Memory', 'Cluster', 'Host'], [evil, 'poweredOn', 2, 4096, 'c', 'h']] },
     { name: 'vMemory', rows: [['VM', 'Size MiB', 'Ballooned', 'Swapped', 'Cluster', 'Host'], [evil, 4096, 512, 0, 'c', 'h']] },
-  ]));
+  ]), {}, wording);
   const hcsv = reportMod.findingsCsv(hostile, wording);
   ok(hcsv.includes(`"'=HYPERLINK`) || hcsv.includes(`'=HYPERLINK`), 'a VM named "=HYPERLINK(...)" is written as text in the CSV');
   const vmSheet = reportMod.reportSheets(hostile, wording).find((s) => s.name === 'VMs');
@@ -263,14 +263,14 @@ const twoVc = parseInventory([
   ...workbookTables(XLSX, vcBook('vc-b.lab', 2, 10, 'False'), 'b.xlsx'),
 ]);
 ok(twoVc.servers.length === 2, `both vCenters read (got ${twoVc.servers.join(', ')})`);
-const vcRep = analyseMod.analyse(twoVc);
+const vcRep = analyseMod.analyse(twoVc, {}, wording);
 const names = vcRep.clusters.map((c) => c.name).sort();
 ok(vcRep.clusters.length === 2, `two clusters, not one merged (got ${vcRep.clusters.length})`);
 ok(names[0] === 'Cluster01 (vc-a.lab)' && names[1] === 'Cluster01 (vc-b.lab)', `labelled by vCenter when the names collide (got ${names.join(' | ')})`);
 const vcA = vcRep.clusters.find((c) => c.server === 'vc-a.lab'), vcB = vcRep.clusters.find((c) => c.server === 'vc-b.lab');
 ok(vcA?.hosts === 4 && vcA?.vms === 40 && vcB?.hosts === 2 && vcB?.vms === 10, `each keeps its own hosts and VMs (got ${vcA?.hosts}/${vcA?.vms} and ${vcB?.hosts}/${vcB?.vms})`);
 ok(vcB?.checks.find((k) => k.id === 'ha-drs')?.score < 25 && vcA?.checks.find((k) => k.id === 'ha-drs')?.score >= 75, "vc-b's HA-off does not leak into vc-a");
-ok(analyseMod.analyse(parseInventory(workbookTables(XLSX, vcBook('vc-a.lab', 4, 40, 'True'), 'a.xlsx'))).clusters[0].name === 'Cluster01', 'a single vCenter keeps the plain name');
+ok(analyseMod.analyse(parseInventory(workbookTables(XLSX, vcBook('vc-a.lab', 4, 40, 'True'), 'a.xlsx')), {}, wording).clusters[0].name === 'Cluster01', 'a single vCenter keeps the plain name');
 
 console.log('\nthe four counters');
 const countersCsv = [
@@ -285,32 +285,32 @@ ok(!looksLikeCounters(FIXTURE.vInfo[0]), 'an RVTools vInfo header is not');
 const { rows: readings } = parseCounters(countersCsv, wording);
 ok(readings.length === 4 && readings[0].cpu_ready === 6.2 && readings[1].disk_latency === 31, `four VMs parsed with loose headers (got ${readings.length})`);
 const base = parseInventory(workbookTables(XLSX, new Uint8Array(XLSX.write(book(), { type: 'buffer', bookType: 'xlsx' })), 'x.xlsx'));
-const both = analyseMod.analyse(base, { readings });
+const both = analyseMod.analyse(base, { readings }, wording);
 ok(both.contention?.vms === 4 && both.contention?.matched === 3, `3 of 4 readings matched to an RVTools VM (got ${both.contention?.matched})`);
 ok(both.contention?.onlyInCounters.join() === 'edge', `"edge" is only in the counters (got ${both.contention?.onlyInCounters.join()})`);
 const prodC = both.clusters.find((c) => c.name === 'prod');
 ok(prodC?.lenses.contention && prodC.checks.find((k) => k.id === 'contention-cpu_ready')?.score < 50, 'prod: 6.2% CPU ready scores below yellow on the Operations Score curve');
 ok(prodC?.signals.find((g) => g.metric === 'disk_latency')?.vm === 'app-02', "prod's worst disk latency is app-02");
 ok(both.findings.some((f) => f.cluster === 'prod' && f.id === 'contention-cpu_ready' && /VCF Operations/.test(f.ask)), 'a contention finding, asked about as VCF Operations data');
-ok(analyseMod.lensesIn(both).map((l) => l.id).join() === 'contention,memory,cpu,storage,config', 'the Contention area shows when the counters are loaded');
-ok(!analyseMod.lensesIn(analyseMod.analyse(base)).some((l) => l.id === 'contention'), 'and not when they are not');
-const alone = analyseMod.analyse(parseInventory([]), { readings });
+ok(analyseMod.lensesIn(both, wording).map((l) => l.id).join() === 'contention,memory,cpu,storage,config', 'the Contention area shows when the counters are loaded');
+ok(!analyseMod.lensesIn(analyseMod.analyse(base, {}, wording), wording).some((l) => l.id === 'contention'), 'and not when they are not');
+const alone = analyseMod.analyse(parseInventory([]), { readings }, wording);
 ok(alone.clusters.length === 3 && alone.totals.vms === 4 && alone.skipped.length === 0, `the counters alone score three clusters, nothing listed as skipped (got ${alone.clusters.length}, ${alone.skipped.length})`);
-ok(analyseMod.withReadings(analyseMod.analyse(base), readings).contention?.matched === 3, 'counters added to a report already showing');
+ok(analyseMod.withReadings(analyseMod.analyse(base, {}, wording), readings, wording).contention?.matched === 3, 'counters added to a report already showing');
 
 console.log('\nclasses of service');
 ok(analyseMod.classFromName('prod-gold-01') === 'gold' && analyseMod.classFromName('Silver') === 'silver' && analyseMod.classFromName('golden-gate') === null && analyseMod.classFromName('BRZ-SGP-DEV-1') === 'bronze', 'a class is read from a cluster name (the guide\'s GLD/SLV/BRZ too), whole words only');
-const sampleRep = analyseMod.analyse(parseInventory(sampleMod.sampleTables(wording)));
+const sampleRep = analyseMod.analyse(parseInventory(sampleMod.sampleTables(wording)), {}, wording);
 const devKey = sampleRep.clusters.find((c) => c.name === 'dev-01').key;
 const cpuOf = (r) => r.clusters.find((c) => c.key === devKey).checks.find((k) => k.id === 'cpu-overcommit');
-const asGold = cpuOf(analyseMod.withClass(sampleRep, devKey, 'gold')), asBronze = cpuOf(analyseMod.withClass(sampleRep, devKey, 'bronze'));
+const asGold = cpuOf(analyseMod.withClass(sampleRep, devKey, 'gold', wording)), asBronze = cpuOf(analyseMod.withClass(sampleRep, devKey, 'bronze', wording));
 ok(asGold.score < 25 && asGold.basis === 'threshold' && /Gold/.test(asGold.rule), `dev-01 (${asGold.value}) is red as Gold (got ${asGold.score})`);
 ok(asBronze.score >= 50 && asBronze.score > asGold.score, `and better graded as Bronze (got ${asBronze.score})`);
-ok(analyseMod.withClass(sampleRep, devKey, 'gold').clusters.find((c) => c.key === devKey).svc === 'gold', 'the chosen class is kept on the cluster');
+ok(analyseMod.withClass(sampleRep, devKey, 'gold', wording).clusters.find((c) => c.key === devKey).svc === 'gold', 'the chosen class is kept on the cluster');
 
 console.log('\nthe sample with its counters');
 const sReadings = sampleMod.sampleReadings(wording);
-const sBoth = analyseMod.analyse(parseInventory(sampleMod.sampleTables(wording)), { readings: sReadings });
+const sBoth = analyseMod.analyse(parseInventory(sampleMod.sampleTables(wording)), { readings: sReadings }, wording);
 ok(sBoth.contention?.matched === sReadings.length, `every sample reading matches a sample VM (${sBoth.contention?.matched} of ${sReadings.length})`);
 const sig = (c, m) => sBoth.clusters.find((x) => x.name === c).signals.find((g) => g.metric === m);
 ok(sig('dev-01', 'cpu_ready')?.value === 7.8 && sig('prod-02', 'disk_latency')?.value === 38 && sig('edge-01', 'cpu_ready')?.score >= 75, 'the story holds: dev-01 7.8% ready, prod-02 38 ms disk, edge-01 clean');
@@ -320,62 +320,62 @@ const sInv = parseInventory(sampleMod.sampleTables(wording));
 const anon = anonymisedTables(sInv, wording);
 const text = JSON.stringify(anon);
 ok(!/prod-0|dev-0|edge-0|DC-LON|vcenter\.sample|esx-|ds-prod/.test(text), 'no original VM, host, cluster, datacenter, vCenter or datastore name survives');
-const back = analyseMod.analyse(parseInventory(workbookTables(XLSX, xlsxOf(anon), 'anon.xlsx')));
-const orig = analyseMod.analyse(sInv);
+const back = analyseMod.analyse(parseInventory(workbookTables(XLSX, xlsxOf(anon), 'anon.xlsx')), {}, wording);
+const orig = analyseMod.analyse(sInv, {}, wording);
 const scores = (r) => r.clusters.map((c) => c.score).sort((a, b) => a - b).join();
 ok(back.estateScore === orig.estateScore && scores(back) === scores(orig), `dropped back in, it scores the same (estate ${back.estateScore} vs ${orig.estateScore}; clusters ${scores(back)} vs ${scores(orig)})`);
 ok(back.findings.length === orig.findings.length && back.totals.vms === orig.totals.vms, `same findings and VM count (${back.findings.length}/${orig.findings.length}, ${back.totals.vms}/${orig.totals.vms})`);
 const gold = analyseMod.analyse(parseInventory(anonymisedTables(parseInventory([
   { name: 'vInfo', rows: [['VM', 'Powerstate', 'CPUs', 'Memory', 'Cluster', 'Host'], ['a', 'poweredOn', 2, 4096, 'Gold-Prod', 'h1']] },
   { name: 'vHost', rows: [['Host', 'Cluster', '# Cores', '# Memory'], ['h1', 'Gold-Prod', 8, 65536]] },
-]), wording))).clusters[0];
+]), wording)), {}, wording).clusters[0];
 ok(gold.svc === 'gold' && gold.svcFromName, `a class in a cluster name survives anonymising (got ${gold.name})`);
 const withCounters = reportMod.reportSheets(both, wording);
 ok(withCounters.some((x) => x.name === 'Contention by cluster') && withCounters.some((x) => x.name === 'Contention by VM') && reportMod.reportHtml(both, wording, 'x').html.includes('<th>Contention</th>'), 'the downloads carry the contention when it was loaded');
 
 console.log('\nlive counters (the MCP health_check tool and its link)');
 const scoresOf = (r) => r.clusters.map((c) => `${c.name}:${c.score}`).sort().join();
-const viaRows = analyseMod.analyse(parseInventory([]), { readings: sReadings });
-const viaSummary = analyseMod.analyse(parseInventory([]), { contention: summariseByCluster(sReadings), live: { at: '2026-10-06T10:00:00Z', source: 'VCF Operations' } });
+const viaRows = analyseMod.analyse(parseInventory([]), { readings: sReadings }, wording);
+const viaSummary = analyseMod.analyse(parseInventory([]), { contention: summariseByCluster(sReadings), live: { at: '2026-10-06T10:00:00Z', source: 'VCF Operations' } }, wording);
 ok(scoresOf(viaRows) === scoresOf(viaSummary) && viaRows.estateScore === viaSummary.estateScore, `per-cluster summaries score exactly as the per-VM rows (${scoresOf(viaSummary)})`);
 ok(viaSummary.findings.length === viaRows.findings.length && viaSummary.contention?.live?.source === 'VCF Operations', 'the same findings, marked as live');
-const partial = analyseMod.analyse(parseInventory([]), { readings: [{ vm: 'a', cluster: 'c', host: '', cpu_ready: 6, mem_latency: NaN, disk_latency: NaN, dropped_packets: NaN }] });
+const partial = analyseMod.analyse(parseInventory([]), { readings: [{ vm: 'a', cluster: 'c', host: '', cpu_ready: 6, mem_latency: NaN, disk_latency: NaN, dropped_packets: NaN }] }, wording);
 const pc = partial.clusters[0];
 ok(pc.checks.find((k) => k.id === 'contention-cpu_ready')?.score < 50 && pc.checks.find((k) => k.id === 'contention-dropped_packets')?.score == null, 'a counter the agent could not read is not scored, rather than read as a perfect 0');
 // The link: what the route writes (deflate-raw, base64url) and what the page reads back.
 const payload = { v: 1, at: '2026-10-06T10:00:00.000Z', source: 'VCF Operations', clusters: summariseByCluster(sReadings) };
 const frag = LIVE_PREFIX + zlib.deflateRawSync(Buffer.from(JSON.stringify(payload))).toString('base64url');
 const back2 = parseLive(JSON.parse(zlib.inflateRawSync(Buffer.from(frag.slice(LIVE_PREFIX.length), 'base64url')).toString()), wording);
-ok(scoresOf(analyseMod.analyse(parseInventory([]), { contention: back2.clusters, live: back2 })) === scoresOf(viaSummary), `the link round-trips (${frag.length} characters for ${sReadings.length} VMs)`);
+ok(scoresOf(analyseMod.analyse(parseInventory([]), { contention: back2.clusters, live: back2 }, wording)) === scoresOf(viaSummary), `the link round-trips (${frag.length} characters for ${sReadings.length} VMs)`);
 let crafted = '';
 try { parseLive({ v: 1, clusters: [{ cluster: 'x', metrics: { cpu_ready: { value: 'lots' } } }] }, wording); } catch (e) { crafted = e.message; }
 ok(/not a health-check result/.test(crafted), 'a crafted link with no usable counters is refused');
 const evil2 = parseLive({ v: 1, at: 'nonsense', source: 'x'.repeat(500), clusters: [{ cluster: 'c', vms: 3, metrics: { cpu_ready: { value: 9, vm: 'v', of: 3, over: 2, examples: [['v', 9], ['bad', 'x']] } } }] }, wording);
 ok(evil2.at === '' && evil2.source.length === 80 && evil2.clusters[0].metrics.cpu_ready.examples.length === 1, 'link fields are bounded and type-checked');
-const merged = analyseMod.analyse(sInv, { contention: summariseByCluster(sReadings), live: { at: payload.at, source: 'VCF Operations' } });
+const merged = analyseMod.analyse(sInv, { contention: summariseByCluster(sReadings), live: { at: payload.at, source: 'VCF Operations' } }, wording);
 ok(merged.clusters.length === 4 && merged.clusters.every((c) => c.signals.length === 4) && merged.contention?.onlyInCounters.length === 0, 'a live result joins an RVTools export by cluster name');
-ok(analyseMod.withReadings(merged, []).contention?.live != null, 'and survives adding more files');
+ok(analyseMod.withReadings(merged, [], wording).contention?.live != null, 'and survives adding more files');
 
 console.log('\nreview fixes (2026-10-09)');
 const euroCtr = parseCounters(['Cluster;Host;VM;CPU Ready (%);Memory Latency (%);Disk Latency (ms);Dropped Packets', 'prod;esx-01;app-01;2,1;0,4;9,5;0', 'prod;esx-02;app-02;;N/A;12 ms;1.234.567', 'prod;esx-03;app-03;0.125;1,5%;7;2'].join('\n'), wording).rows;
 ok(euroCtr[0].cpu_ready === 2.1 && euroCtr[0].mem_latency === 0.4 && euroCtr[0].disk_latency === 9.5, `decimal commas are read as decimals (got ${euroCtr[0].cpu_ready}, ${euroCtr[0].mem_latency}, ${euroCtr[0].disk_latency})`);
 ok(Number.isNaN(euroCtr[1].cpu_ready) && Number.isNaN(euroCtr[1].mem_latency) && euroCtr[1].disk_latency === 12 && euroCtr[1].dropped_packets === 1234567, 'a blank or N/A counter is NaN, not a perfect 0; units and thousands are read');
 ok(euroCtr[2].cpu_ready === 0.125 && euroCtr[2].mem_latency === 1.5, `0.125 stays 0.125 (got ${euroCtr[2].cpu_ready})`);
-const bare = analyseMod.analyse(parseInventory([{ name: 'vInfo', rows: [['VM', 'Powerstate', 'CPUs', 'Memory', 'Cluster', 'Host'], ['a', 'poweredOn', 2, 4096, 'c1', 'h1']] }]));
+const bare = analyseMod.analyse(parseInventory([{ name: 'vInfo', rows: [['VM', 'Powerstate', 'CPUs', 'Memory', 'Cluster', 'Host'], ['a', 'poweredOn', 2, 4096, 'c1', 'h1']] }]), {}, wording);
 ok(bare.clusters.length === 1 && bare.clusters[0].scored === 0, `a cluster no check could score says so (scored ${bare.clusters[0]?.scored})`);
 const twinDc = analyseMod.analyse(parseInventory([
   { name: 'vInfo', rows: [['VM', 'Powerstate', 'CPUs', 'Memory', 'Datacenter', 'Cluster', 'Host'], ['l1', 'poweredOn', 2, 4096, 'DC-LON', 'Cluster01', 'hl'], ['n1', 'poweredOn', 2, 4096, 'DC-NYC', 'Cluster01', 'hn']] },
   { name: 'vHost', rows: [['Host', 'Datacenter', 'Cluster', '# Cores', '# Memory'], ['hl', 'DC-LON', 'Cluster01', 16, 131072], ['hn', 'DC-NYC', 'Cluster01', 16, 131072]] },
   { name: 'vCluster', rows: [['Name', 'HA enabled', 'AdmissionControlEnabled', 'DRS enabled'], ['Cluster01', 'False', 'False', 'False']] },
-]));
+]), {}, wording);
 ok(twinDc.clusters.length === 2 && twinDc.clusters.every((c) => c.checks.find((k) => k.id === 'ha-drs').score == null), 'a vCluster row that fits two same-named clusters (no Datacenter column) is placed in neither');
 const loose = analyseMod.analyse(parseInventory([
   { name: 'vInfo', rows: [['VM', 'Powerstate', 'CPUs', 'Memory', 'Cluster', 'Host'], ['a', 'poweredOn', 2, 4096, 'prod', 'h1'], ['w', 'poweredOn', 2, 4096, '', 'witness']] },
   { name: 'vHost', rows: [['Host', 'Cluster', '# Cores', '# Memory', 'Memory usage %'], ['h1', 'prod', 16, 131072, 40], ['h2', 'prod', 16, 131072, 40], ['witness', '', 4, 16384, 30]] },
-]));
+]), {}, wording);
 const sa = loose.clusters.find((c) => c.name === 'Standalone hosts');
 ok(sa && sa.checks.find((k) => k.id === 'n1-memory').score == null && !loose.review.some((x) => x.cluster === 'Standalone hosts' && x.kind === 'ha-overhead'), 'standalone hosts get no failover check and no HA-overhead line');
-const elsewhere = analyseMod.analyse(parseInventory(sampleMod.sampleTables(wording)), { readings: [{ vm: sampleMod.sampleReadings(wording)[0].vm, cluster: 'dr-site', host: '', cpu_ready: 1, mem_latency: 0, disk_latency: 1, dropped_packets: 0 }] });
+const elsewhere = analyseMod.analyse(parseInventory(sampleMod.sampleTables(wording)), { readings: [{ vm: sampleMod.sampleReadings(wording)[0].vm, cluster: 'dr-site', host: '', cpu_ready: 1, mem_latency: 0, disk_latency: 1, dropped_packets: 0 }] }, wording);
 ok(elsewhere.contention?.matched === 0 && elsewhere.contention?.onlyInCounters.length === 1, 'a reading for a cluster the export lacks is not matched to a same-named VM elsewhere');
 const ukDates = parseInventory([
   { name: 'vSnapshot', rows: [['VM', 'Name', 'Date / time', 'Cluster'], ['a', 's1', '01/07/2026 10:00', 'c'], ['a', 's2', '13/07/2026 10:00', 'c']] },
@@ -387,13 +387,13 @@ const swapInv = parseInventory([
   { name: 'vPartition', rows: [['VM', 'Disk', 'Capacity MiB', 'Free MiB', 'Free %', 'Cluster'], ['a', '/', 10000, 6000, 60, 'c'], ['a', '/swap', 4000, 40, 1, 'c']] },
 ]);
 const disk = (r) => r.clusters[0].checks.find((k) => k.id === 'guest-disk').score;
-ok(disk(analyseMod.analyse(parseInventory(anonymisedTables(swapInv, wording)))) === disk(analyseMod.analyse(swapInv)), 'a swap partition stays out of the guest-disk check after anonymising');
-const ctrOnly = analyseMod.analyse(parseInventory(sampleMod.sampleTables(wording)), { readings: [{ vm: 'x', cluster: 'dr-site', host: '', cpu_ready: 1, mem_latency: 0, disk_latency: 1, dropped_packets: 0 }] });
+ok(disk(analyseMod.analyse(parseInventory(anonymisedTables(swapInv, wording)), {}, wording)) === disk(analyseMod.analyse(swapInv, {}, wording)), 'a swap partition stays out of the guest-disk check after anonymising');
+const ctrOnly = analyseMod.analyse(parseInventory(sampleMod.sampleTables(wording)), { readings: [{ vm: 'x', cluster: 'dr-site', host: '', cpu_ready: 1, mem_latency: 0, disk_latency: 1, dropped_packets: 0 }] }, wording);
 ok(ctrOnly.clusters.find((c) => c.name === 'dr-site').checks.find((k) => k.id === 'snapshots').score == null, 'a cluster known only from the counters gets no snapshot verdict');
 
 console.log('\nnames stay in the browser (what Ask sends)');
 const nb = nameBook();
-const named = analyseMod.analyse(parseInventory(sampleMod.sampleTables(wording)), { readings: sampleMod.sampleReadings(wording) });
+const named = analyseMod.analyse(parseInventory(sampleMod.sampleTables(wording)), { readings: sampleMod.sampleReadings(wording) }, wording);
 nb.add(estateNames(named));
 const realNames = [...new Set([...named.inventory.vms.map((v) => v.name), ...named.inventory.hosts.map((h) => h.name), ...named.inventory.datastores.map((d) => d.name), ...named.clusters.map((c) => c.name)])];
 const asks = named.findings.map((f) => f.ask);
@@ -435,7 +435,7 @@ const fa = fx.find((x) => x.vcenter === 'vc-a');
 ok(['vInfo', 'vHost', 'vCluster', 'vDatastore', 'vMetaData', 'vSource'].every((t) => fa.raw.sheets[t]) && fa.raw.sheets.vInfo.cols.includes('Powerstate') && fa.raw.sheets.vHost.cols.includes('# Cores'), 'each export carries RVTools-shaped tabs, with the headers both engines read');
 const fInv = parseInventory(fa.tables);
 ok(fInv.vms.length === 2 && fInv.hosts.length === 2 && fInv.datastores[0].freePct === 5 && fInv.vms.find((v) => v.name === 'old').poweredOn === false, `the health check reads them back (${fInv.vms.length} VMs, ${fInv.hosts.length} hosts, datastore ${fInv.datastores[0]?.freePct}% free)`);
-const fRep = analyseMod.analyse(parseInventory(fx.flatMap((x) => x.tables)), { readings: fx.flatMap((x) => x.readings) });
+const fRep = analyseMod.analyse(parseInventory(fx.flatMap((x) => x.tables)), { readings: fx.flatMap((x) => x.readings) }, wording);
 const fProd = fRep.clusters.find((c) => c.name === 'prod');
 ok(fRep.contention?.vms === 1 && fProd.checks.find((k) => k.id === 'contention-cpu_ready').score < 50 && fProd.checks.find((k) => k.id === 'ha-drs').score < 25 && fProd.checks.find((k) => k.id === 'datastore-space').score < 25, 'and scores them: contention from the counters, HA off and a full datastore from the inventory');
 ok(fx.find((x) => x.vcenter === 'vc-b').readings.length === 0 && fa.readings[0].mem_latency !== fa.readings[0].mem_latency, 'a counter not sent is NaN (not scored), and a vCenter without counters has no readings');
@@ -448,7 +448,7 @@ const aow = summariseByCluster(aowRows)[0].metrics.cpu_ready;
 ok(aow.value === 9 && aow.vm === 'v0' && aow.depth === 6, `depth averages the worst 5% of VMs, and the worst VM is still named (worst ${aow.value} on ${aow.vm}, depth ${aow.depth})`);
 const small = summariseByCluster(aowRows.slice(0, 20))[0].metrics.cpu_ready;
 ok(small.depth === 9, 'a cluster of 20 VMs or fewer takes its worst VM, as before');
-const aowRep = analyseMod.analyse(parseInventory([]), { readings: aowRows });
+const aowRep = analyseMod.analyse(parseInventory([]), { readings: aowRows }, wording);
 const aowCheck = aowRep.clusters[0].checks.find((k) => k.id === 'contention-cpu_ready');
 ok(aowCheck.score === scoreFor('cpu_ready', 6).score && aowCheck.score > scoreFor('cpu_ready', 9).score && /worst 9% on v0/.test(aowCheck.title) && /The worst 2 average 6%/.test(aowCheck.detail), 'the check scores the depth and says so, naming the worst VM');
 const oldLink = parseLive({ v: 1, clusters: [{ cluster: 'c', vms: 3, metrics: { cpu_ready: { value: 9, vm: 'v', of: 3, over: 2, examples: [] } } }] }, wording);

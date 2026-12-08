@@ -80,7 +80,7 @@ export function HealthCheckReport({ report: r, source: from, onReset, onAdd, onT
   const [allChecks, setAllChecks] = useState(false);
   const addRef = useRef<HTMLInputElement>(null);
   const C = r.clusters;
-  const areas = lensesIn(r);
+  const areas = lensesIn(r, wording);
   const cols = `128px repeat(${areas.length},minmax(0,1fr)) 52px`;
   const sel = C.find((c) => c.key === S.selC) ?? C[0];
   const [estBand, estColor] = bandOf(r.estateScore);
@@ -148,7 +148,7 @@ export function HealthCheckReport({ report: r, source: from, onReset, onAdd, onT
     set({ selC: key });
     try { document.getElementById('cluster-detail')?.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch { /* old browsers */ }
   };
-  const setClass = (svc: ServiceClass | null) => set({ report: withClass(r, sel.key, svc), selC: sel.key });
+  const setClass = (svc: ServiceClass | null) => set({ report: withClass(r, sel.key, svc, wording), selC: sel.key });
   type Kind = 'xlsx' | 'csv' | 'pdf' | 'anon';
   const downloads: [Kind, string][] = [['xlsx', wording('health-check', 'download-report')], ['csv', wording('health-check', 'download-findings')], ['pdf', wording('health-check', 'download-pdf')]];
   if (hasInventory) downloads.push(['anon', wording('health-check', 'download-anonymised')]);

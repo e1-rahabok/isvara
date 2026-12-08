@@ -2,7 +2,7 @@
 // browser writes them with SheetJS), and the HTML body of the printable PDF. Pure: rows and strings.
 import { esc } from '@/site-logic/calculators/format';
 import { NOT_OFFICIAL } from '@/site-logic/common/notOfficial';
-import { CONTENTION_NAME, METRICS } from './counters';
+import { contentionNames, METRICS } from './counters';
 import type { Wording } from '@/site-logic/wording/WordingProvider';
 import { lensesIn, type Report } from './analyse';
 
@@ -113,13 +113,14 @@ export function reportSheets(r: Report, wording: Wording, source = wording('heal
     ['VM', 'vCenter', 'Cluster', 'Snapshot', 'Taken', 'Age (days)', 'Size GiB'],
     ...inv.snapshots.map((s) => [s.vm, s.server, s.cluster, s.name, day(s.date), s.date ? Math.floor((at.getTime() - s.date.getTime()) / 86400000) : null, gib(s.sizeMiB)]),
   ];
+  const names = contentionNames(wording);
   // Each cluster per counter: its worst VM and its depth (the average of worsts, which scores).
   const byCluster: Cell[][] = [
     ['Cluster', 'Counter', 'Worst VM', 'Reading', 'Depth (average of worsts)', 'Score', 'VMs over the threshold', 'VMs with the counter'],
-    ...r.clusters.flatMap((c) => c.signals.map((g) => [c.name, CONTENTION_NAME[g.metric], g.vm, g.value, Math.round(g.depth * 100) / 100, g.score, g.over, g.of])),
+    ...r.clusters.flatMap((c) => c.signals.map((g) => [c.name, names[g.metric], g.vm, g.value, Math.round(g.depth * 100) / 100, g.score, g.over, g.of])),
   ];
   const counters: Cell[][] = [
-    ['VM', 'Cluster (as read)', 'Host', ...METRICS.map((m) => CONTENTION_NAME[m])],
+    ['VM', 'Cluster (as read)', 'Host', ...METRICS.map((m) => names[m])],
     ...r.readings.map((x) => [x.vm, x.cluster, x.host, ...METRICS.map((m) => x[m])]),
   ];
   const clean = (rows: Cell[][]) => rows.map((row) => row.map(safe));
@@ -141,7 +142,7 @@ export function reportHtml(r: Report, wording: Wording, source: string): { title
   const exported = r.exportedAt ? wording('health-check', 'report-pdf-exported', { date }) : wording('health-check', 'report-pdf-no-date');
   const na = `<span style="color:#858a92">${wording('health-check', 'report-na')}</span>`;
   const chip = (score: number | null, band: string | null) => (score == null ? na : `<b style="color:${BAND_INK[band ?? 'green']}">${score}</b>`);
-  const areas = lensesIn(r);
+  const areas = lensesIn(r, wording);
   const clusterRows = r.clusters.map((c) => {
     const size = c.vms || c.hosts ? wording('health-check', 'report-pdf-size', { hosts: c.hosts, vms: c.vms }) : wording('health-check', 'report-pdf-size-counters', { readings: c.readings });
     return `<tr><td><b>${esc(c.name)}</b><br><span style="color:#5a5f68">${size}${c.svc ? ` · ${svcLabel(c.svc)}` : ''}</span></td>${areas.map((l) => {

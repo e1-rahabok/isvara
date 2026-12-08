@@ -15,12 +15,17 @@
 // labelled apart only when the names collide.
 import { THRESHOLDS, band, scoreFor, type Band, type Metric } from '@/site-logic/calculators/opsScore';
 import { WEIGHT } from '@/site-logic/calculators/clusterKpi';
-import { CONTENTION_NAME, CONTENTION_READ, DEPTH_SHARE, METRICS, summarise, type ClusterContention, type ContentionSummary, type VmReading } from './counters';
+import { contentionNames, CONTENTION_READ, DEPTH_SHARE, METRICS, summarise, type ClusterContention, type ContentionSummary, type VmReading } from './counters';
 import type { ClusterCfg, Datastore, Host, Inventory, Partition, Snapshot, Vm } from './parse';
+import type { Wording } from '@/site-logic/wording/WordingProvider';
 
 export type Lens = 'contention' | 'memory' | 'cpu' | 'storage' | 'config';
-export const LENSES: { id: Lens; label: string }[] = [
-  { id: 'contention', label: 'Contention' }, { id: 'memory', label: 'Memory' }, { id: 'cpu', label: 'CPU' }, { id: 'storage', label: 'Storage' }, { id: 'config', label: 'Configuration' },
+export const LENS_IDS: Lens[] = ['contention', 'memory', 'cpu', 'storage', 'config'];
+/** The areas, with the names the page shows. */
+export const lenses = (wording: Wording): { id: Lens; label: string }[] => [
+  { id: 'contention', label: wording('health-check', 'lens-contention') }, { id: 'memory', label: wording('health-check', 'lens-memory') },
+  { id: 'cpu', label: wording('health-check', 'lens-cpu') }, { id: 'storage', label: wording('health-check', 'lens-storage') },
+  { id: 'config', label: wording('health-check', 'lens-config') },
 ];
 /** The guide's classes of service. Overcommit is graded against the cluster's class when it has one. */
 export type ServiceClass = 'gold' | 'silver' | 'bronze';
@@ -114,6 +119,13 @@ const fmtGiB = (mib: number) => (mib >= 1024 * 1024 ? `${(mib / 1048576).toFixed
 const pct = (n: number) => `${Math.round(n)}%`;
 const ratio = (n: number) => `${n.toFixed(1)}:1`;
 const plural = (n: number, one: string, many = one + 's') => `${n.toLocaleString('en-GB')} ${n === 1 ? one : many}`;
+/** A count with its noun, as the checks write it ("1 VM", "3 VMs"); the nouns are the page's words. */
+const nouns = (wording: Wording) => ({
+  vm: (n: number) => plural(n, wording('health-check', 'unit-vm-one'), wording('health-check', 'unit-vm-many')),
+  host: (n: number) => plural(n, wording('health-check', 'unit-host-one'), wording('health-check', 'unit-host-many')),
+  poweredOffVm: (n: number) => plural(n, wording('health-check', 'unit-powered-off-vm-one'), wording('health-check', 'unit-powered-off-vm-many')),
+  orphan: (n: number) => plural(n, wording('health-check', 'unit-orphan-one'), wording('health-check', 'unit-orphan-many')),
+});
 const top = <T,>(xs: T[], by: (x: T) => number, n = 5) => xs.slice().sort((a, b) => by(b) - by(a)).slice(0, n);
 
 // ---- the checks -----------------------------------------------------------------------------------
@@ -129,47 +141,68 @@ type Check = {
   missing?: string;
   run: (c: Ctx) => Run | null;
 };
-const needsText = (c: Check) => c.missing ?? `Needs the ${c.needs.join(' and ')} tab${c.needs.length > 1 ? 's' : ''}.`;
+const needsText = (c: Check, wording: Wording) => {
+  if (c.missing) return c.missing;
+  const [first, second] = c.needs;
+  return c.needs.length > 1 ? wording('health-check', 'needs-two-tabs', { first, second }) : wording('health-check', 'needs-one-tab', { tab: first });
+};
+/** The same, for the list of checks that could not run. */
+const skippedText = (c: Check, wording: Wording) => {
+  const [first, second] = c.needs;
+  const label = c.label;
+  return c.needs.length > 1 ? wording('health-check', 'skipped-two-tabs', { label, first, second }) : wording('health-check', 'skipped-one-tab', { label, tab: first });
+};
 const svcName = (c: ServiceClass) => c[0].toUpperCase() + c.slice(1);
 
-const unitText = (m: Metric, v: number) => {
+const unitText = (m: Metric, v: number, wording: Wording) => {
   const u = THRESHOLDS[m].unit;
-  const n = Number.isInteger(v) ? v.toLocaleString('en-GB') : v.toFixed(1);
-  return u === 'count' ? `${n} packets` : u === 'ms' ? `${n} ms` : `${n}${u}`;
+  const value = Number.isInteger(v) ? v.toLocaleString('en-GB') : v.toFixed(1);
+  return u === 'count' ? wording('health-check', 'reading-packets', { value }) : u === 'ms' ? wording('health-check', 'reading-ms', { value }) : `${value}${u}`;
 };
-const contention = (m: Metric): Check => ({
-  id: `contention-${m}`, lens: 'contention', label: CONTENTION_NAME[m], basis: 'threshold', needs: [],
-  missing: 'Needs the four counters per VM from VCF Operations: RVTools does not carry them.',
-  rule: `The guide's service-level threshold for ${CONTENTION_NAME[m].toLowerCase()} is ${unitText(m, THRESHOLDS[m].limit)}. Scored on the Operations Score curve (the same one as the dial): a reading at the threshold scores 75, the floor of green, and 4x the threshold scores 0. The cluster's depth is the guide's average of worsts, the mean of its worst 5% of VMs (just the worst VM in a cluster of 20 or fewer), so one outlier VM does not set it; the count over the threshold is the breadth.`,
-  cite: { label: `Part 3 · ${CONTENTION_NAME[m]}`, href: CONTENTION_READ[m] },
-  run: ({ contention }) => {
-    const s = contention?.[m];
-    if (!s) return null;
-    const c = { ...s, limit: THRESHOLDS[m].limit, score: scoreFor(m, s.depth).score };
-    // When the depth is more than the worst VM alone, say what it averages.
-    const top = Math.max(1, Math.ceil(c.of * DEPTH_SHARE));
-    const avg = top > 1 ? ` The worst ${top} average ${unitText(m, c.depth)}, which is what scores.` : '';
-    const over = c.over;
-    // Dropped packets has a threshold of zero: "over 0 packets" reads as nonsense, so say it plainly.
-    const zero = c.limit === 0;
-    return {
-      score: c.score, value: unitText(m, c.depth),
-      title: over
-        ? zero
-          ? `${plural(over, 'VM')} dropping packets, worst ${unitText(m, c.value)} on ${c.vm}`
-          : `${CONTENTION_NAME[m]}: ${plural(over, 'VM')} over ${unitText(m, c.limit)}, worst ${unitText(m, c.value)} on ${c.vm}`
-        : zero ? 'No VM dropping packets' : `${CONTENTION_NAME[m]} within ${unitText(m, c.limit)} on every VM`,
-      detail: zero
-        ? `${over ? `${plural(over, 'VM')} of ${c.of.toLocaleString('en-GB')} dropped packets; the worst, ${c.vm}, dropped ${unitText(m, c.value)}.${avg}` : `None of the ${plural(c.of, 'VM')} dropped a packet.`} The guide tolerates none.`
-        : `The worst VM, ${c.vm}, reads ${unitText(m, c.value)} against the guide's threshold of ${unitText(m, c.limit)}. ${over ? `${plural(over, 'VM')} of ${c.of.toLocaleString('en-GB')} are over it.` : `None of the ${plural(c.of, 'VM')} is over it.`}${avg}`,
-      affected: over, of: c.of,
-      examples: c.examples.map(([vm, v]) => `${vm} (${unitText(m, v)})`),
-    };
-  },
-});
+const contention = (m: Metric, wording: Wording): Check => {
+  const name = contentionNames(wording)[m];
+  const n = nouns(wording);
+  const reading = (v: number) => unitText(m, v, wording);
+  const limitText = reading(THRESHOLDS[m].limit);
+  const lower = name.toLowerCase();
+  return {
+    id: `contention-${m}`, lens: 'contention', label: name, basis: 'threshold', needs: [],
+    missing: wording('health-check', 'contention-missing'),
+    rule: wording('health-check', 'contention-rule', { name: lower, limit: limitText }),
+    cite: { label: wording('health-check', 'contention-cite', { name }), href: CONTENTION_READ[m] },
+    run: ({ contention }) => {
+      const s = contention?.[m];
+      if (!s) return null;
+      const c = { ...s, limit: THRESHOLDS[m].limit, score: scoreFor(m, s.depth).score };
+      // When the depth is more than the worst VM alone, say what it averages.
+      const top = Math.max(1, Math.ceil(c.of * DEPTH_SHARE));
+      const depth = reading(c.depth);
+      const avg = top > 1 ? wording('health-check', 'contention-detail-average', { top, depth }) : '';
+      const over = c.over;
+      const overCount = n.vm(over), ofCount = n.vm(c.of), of = c.of.toLocaleString('en-GB');
+      const worst = reading(c.value), limit = reading(c.limit), vm = c.vm;
+      // Dropped packets has a threshold of zero: "over 0 packets" reads as nonsense, so say it plainly.
+      const zero = c.limit === 0;
+      return {
+        score: c.score, value: depth,
+        title: over
+          ? zero
+            ? wording('health-check', 'contention-title-dropping', { count: overCount, value: worst, vm })
+            : wording('health-check', 'contention-title-over', { name, count: overCount, limit, value: worst, vm })
+          : zero ? wording('health-check', 'contention-title-none-dropping') : wording('health-check', 'contention-title-within', { name, limit }),
+        detail: (zero
+          ? [over ? wording('health-check', 'contention-detail-dropping', { count: overCount, of, vm, value: worst }) : wording('health-check', 'contention-detail-dropping-none', { count: ofCount }), over ? avg : '', wording('health-check', 'contention-detail-tolerates-none')]
+          : [wording('health-check', 'contention-detail-worst', { vm, value: worst, limit }), over ? wording('health-check', 'contention-detail-over', { count: overCount, of }) : wording('health-check', 'contention-detail-over-none', { count: ofCount }), avg]
+        ).filter(Boolean).join(' '),
+        affected: over, of: c.of,
+        examples: c.examples.map(([exampleVm, v]) => `${exampleVm} (${reading(v)})`),
+      };
+    },
+  };
+};
 
-const CHECKS: Check[] = [
-  ...METRICS.map(contention),
+const checksOf = (wording: Wording): Check[] => [
+  ...METRICS.map((m) => contention(m, wording)),
   {
     id: 'mem-reclaim', lens: 'memory', label: 'Balloon, swap and compression', basis: 'principle', needs: ['vMemory'],
     rule: 'Balloon should be 0 where performance matters; swap and compression are more serious, with a balloon threshold 4x theirs. The guide sets no count, so the bands are Isvara\'s: the share of powered-on VMs affected, swap and compression counted 4x, green only at zero.',
@@ -463,10 +496,10 @@ const CHECKS: Check[] = [
     },
   },
 ];
-export const CHECK_INFO = CHECKS.map(({ id, lens, label, basis, rule, cite, needs }) => ({ id, lens, label, basis, rule, cite, needs }));
+/** What each check is, for the pages that list the checks without a report. */
+export const checkInfo = (wording: Wording) => checksOf(wording).map(({ id, lens, label, basis, rule, cite, needs }) => ({ id, lens, label, basis, rule, cite, needs }));
 
 // ---- the report -----------------------------------------------------------------------------------
-const NO_CLUSTER = 'Standalone hosts';
 const low = (x: string) => x.toLowerCase();
 type Ref = { server: string; datacenter: string; cluster: string };
 type Id = { key: string; server: string; datacenter: string; name: string };
@@ -502,15 +535,15 @@ function clusterIndex(refs: Ref[]) {
 
 /** A cluster's display name: its own, with the vCenter or datacenter only when another cluster
  *  shares the name. */
-function labels(ids: Id[]): Map<string, string> {
+function labels(ids: Id[], wording: Wording): Map<string, string> {
   const out = new Map<string, string>();
   for (const id of ids) {
-    const name = id.name || NO_CLUSTER;
+    const name = id.name || wording('health-check', 'cluster-standalone');
     const twins = ids.filter((i) => low(i.name) === low(id.name));
     if (twins.length < 2) { out.set(id.key, name); continue; }
     const differs = (f: 'server' | 'datacenter') => new Set(twins.map((t) => low(t[f]))).size > 1;
     const where = [differs('server') ? id.server : '', differs('datacenter') ? id.datacenter : ''].filter(Boolean).join(' / ');
-    out.set(id.key, where ? `${name} (${where})` : name);
+    out.set(id.key, where ? wording('health-check', 'cluster-label-where', { name, where }) : name);
   }
   return out;
 }
@@ -529,7 +562,10 @@ function groupBy<T>(xs: T[], key: (x: T) => string | undefined): Map<string, T[]
   return m;
 }
 
-export function analyse(inv: Inventory, options: Options = {}): Report {
+export function analyse(inv: Inventory, options: Options, wording: Wording): Report {
+  const CHECKS = checksOf(wording);
+  const n = nouns(wording);
+  const noCluster = wording('health-check', 'cluster-standalone');
   const at = inv.exportedAt ?? new Date();
   const readings = options.readings ?? [];
   const ref = (x: Ref): Ref => ({ server: x.server, datacenter: x.datacenter, cluster: x.cluster });
@@ -594,7 +630,7 @@ export function analyse(inv: Inventory, options: Options = {}): Report {
     const k = keyOf({ server: c.server, datacenter: c.datacenter, cluster: c.name });
     if (k && !cfgOf.has(k)) cfgOf.set(k, c);
   }
-  const label = labels(index.ids);
+  const label = labels(index.ids, wording);
 
   // Hosts outside any cluster cannot fail over to one another: the failover checks do not apply.
   const CLUSTER_ONLY = new Set(['n1-memory', 'ha-drs']);
@@ -607,7 +643,7 @@ export function analyse(inv: Inventory, options: Options = {}): Report {
     const set = options.classes?.[id.key];
     const named = classFromName(id.name);
     const svc = set !== undefined ? set : named;
-    const name = label.get(id.key) ?? (id.name || NO_CLUSTER);
+    const name = label.get(id.key) ?? (id.name || noCluster);
     const sum = summaries.get(id.key);
     const ctx: Ctx = {
       name, vms, on, hosts, activeHosts, at, inv, cfg: cfgOf.get(id.key),
@@ -617,16 +653,16 @@ export function analyse(inv: Inventory, options: Options = {}): Report {
     const checks: CheckResult[] = CHECKS.map((c) => {
       const base = { id: c.id, lens: c.lens, label: c.label, basis: c.basis, rule: c.rule, cite: c.cite };
       if (standalone.has(id.key) && CLUSTER_ONLY.has(c.id)) {
-        return { ...base, score: null, band: null, value: 'n/a', title: `${c.label}: not for standalone hosts`, detail: 'Hosts outside a cluster cannot fail over to one another, so this check does not apply.', affected: 0, of: 0, examples: [] };
+        return { ...base, score: null, band: null, value: wording('health-check', 'value-not-applicable'), title: wording('health-check', 'check-standalone-title', { label: c.label }), detail: wording('health-check', 'check-standalone-detail'), affected: 0, of: 0, examples: [] };
       }
       const r = c.run(ctx);
       return r
         ? { ...base, ...r, band: r.score == null ? null : band(r.score) }
-        : { ...base, score: null, band: null, value: 'no data', title: `${c.label}: not in this export`, detail: needsText(c), affected: 0, of: 0, examples: [] };
+        : { ...base, score: null, band: null, value: wording('health-check', 'value-no-data'), title: wording('health-check', 'check-not-in-export-title', { label: c.label }), detail: needsText(c, wording), affected: 0, of: 0, examples: [] };
     });
     const scored = checks.filter((c) => c.score != null);
     const score = weighted(scored.map((c) => c.score as number));
-    const lenses = Object.fromEntries(LENSES.map(({ id: lens }) => {
+    const byLens = Object.fromEntries(LENS_IDS.map((lens) => {
       const inLens = scored.filter((c) => c.lens === lens);
       return [lens, inLens.length ? inLens.reduce((a, b) => ((b.score as number) < (a.score as number) ? b : a)) : null];
     })) as Record<Lens, CheckResult | null>;
@@ -641,15 +677,16 @@ export function analyse(inv: Inventory, options: Options = {}): Report {
       hosts: hosts.length, vms: vms.length, vmsOn: on.length, templates: vms.filter((v) => v.template).length,
       vcpusOn: on.reduce((a, v) => a + v.cpus, 0), threads: activeHosts.reduce((a, h) => a + h.cores * (h.htActive === false ? 1 : 2), 0),
       vramOnGiB: Math.round(gib(on.reduce((a, v) => a + v.memMiB, 0))), physGiB: Math.round(gib(activeHosts.reduce((a, h) => a + h.memMiB, 0))),
-      checks, lenses, score, band: band(score), worst, scored: scored.length,
+      checks, lenses: byLens, score, band: band(score), worst, scored: scored.length,
     };
   }).filter((c) => c.vms || c.hosts || c.readings || c.checks.some((k) => k.score != null))
     .sort((a, b) => a.score - b.score);
 
+  const sourceOps = wording('health-check', 'source-ops-export'), sourceRvtools = wording('health-check', 'source-rvtools-export');
   const findings: Finding[] = clusters
     .flatMap((c) => c.checks.filter((k) => k.score != null && k.score < 75).map((k) => ({
       ...k, cluster: c.name, clusterKey: c.key,
-      ask: `In ${c.name} (from ${k.lens === 'contention' ? 'a VCF Operations export' : 'an RVTools export'}): ${k.title}. ${k.detail} What does the guide say I should check or change?`,
+      ask: wording('health-check', 'finding-ask', { cluster: c.name, source: k.lens === 'contention' ? sourceOps : sourceRvtools, title: k.title, detail: k.detail }),
     })))
     .sort((a, b) => (a.score as number) - (b.score as number) || b.affected - a.affected);
 
@@ -659,22 +696,25 @@ export function analyse(inv: Inventory, options: Options = {}): Report {
     const off = (byVm.get(c.key) ?? []).filter((v) => !v.poweredOn && !v.template);
     if (off.length) {
       const held = off.reduce((a, v) => a + (v.provisionedMiB || v.inUseMiB), 0);
-      review.push({ kind: 'powered-off', cluster: c.name, count: off.length, title: `${plural(off.length, 'powered-off VM')} holding ${fmtGiB(held)}`, detail: 'Powered-off VMs still take datastore capacity. The guide: the longer one has been off, the lower the risk of deleting it, ideally with the owner\'s confirmation.', cite: { label: 'Part 1 · Powered off VM', href: '/read/part-1/capacity-management#powered-off-vm' } });
+      const count = n.poweredOffVm(off.length), size = fmtGiB(held);
+      review.push({ kind: 'powered-off', cluster: c.name, count: off.length, title: wording('health-check', 'review-powered-off-title', { count, size }), detail: wording('health-check', 'review-powered-off-detail'), cite: { label: wording('health-check', 'review-powered-off-cite'), href: '/read/part-1/capacity-management#powered-off-vm' } });
     }
     if (c.hosts > 0 && c.hosts < 5 && !standalone.has(c.key)) {
-      review.push({ kind: 'ha-overhead', cluster: c.name, count: c.hosts, title: `${plural(c.hosts, 'host')}: ${pct(100 / c.hosts)} of the cluster held for HA`, detail: 'Small clusters pay a high HA overhead (the guide: "a three-node cluster has 33% overhead while a 10-node cluster has 10%").', cite: { label: 'Part 1 · Compute configuration', href: '/read/part-1/configuration-management#compute' } });
+      const count = n.host(c.hosts), share = pct(100 / c.hosts);
+      review.push({ kind: 'ha-overhead', cluster: c.name, count: c.hosts, title: wording('health-check', 'review-ha-overhead-title', { count, share }), detail: wording('health-check', 'review-ha-overhead-detail'), cite: { label: wording('health-check', 'cite-compute-configuration'), href: '/read/part-1/configuration-management#compute' } });
     }
   }
   const orphans = inv.health.filter((h) => /zombie|orphan/i.test(h.message) || /zombie|orphan/i.test(h.type));
   if (orphans.length) {
-    review.push({ kind: 'orphans', cluster: 'Estate', count: orphans.length, title: `${plural(orphans.length, 'orphaned file')} flagged by RVTools`, detail: 'Files on a datastore no longer associated with any VM. The guide expects orphaned disks to be 0: reclaim them.', cite: { label: 'Part 2 · Datastore analysis', href: '/read/part-2/capacity#datastore-analyzis' } });
+    const count = n.orphan(orphans.length);
+    review.push({ kind: 'orphans', cluster: wording('health-check', 'review-cluster-estate'), count: orphans.length, title: wording('health-check', 'review-orphans-title', { count }), detail: wording('health-check', 'review-orphans-detail'), cite: { label: wording('health-check', 'review-orphans-cite'), href: '/read/part-2/capacity#datastore-analyzis' } });
   }
 
   // The contention checks are a second, optional input: the screen offers it rather than listing it.
   const hasInventory = inventoryKeys.size > 0;
   const skipped = hasInventory
     ? CHECKS.filter((c) => c.lens !== 'contention' && clusters.every((cl) => cl.checks.find((k) => k.id === c.id)?.score == null))
-      .map((c) => `${c.label}: ${needsText(c).replace(/^Needs/, 'needs').replace(/\.$/, '')}`)
+      .map((c) => skippedText(c, wording))
     : [];
   // VM-weighted; a cluster known only from the counters weighs by its readings.
   const weight = (c: ClusterReport) => c.vms || c.readings;
@@ -696,14 +736,14 @@ export function analyse(inv: Inventory, options: Options = {}): Report {
 }
 
 /** The areas any cluster has a reading for: Contention only when the counters were loaded. */
-export const lensesIn = (r: Report) => LENSES.filter((l) => r.clusters.some((c) => c.lenses[l.id]));
+export const lensesIn = (r: Report, wording: Wording) => lenses(wording).filter((l) => r.clusters.some((c) => c.lenses[l.id]));
 
 /** The same report with a cluster's class of service set (null = none, overriding its name). */
-export function withClass(r: Report, key: string, svc: ServiceClass | null): Report {
-  return analyse(r.inventory, { ...r.options, classes: { ...r.options.classes, [key]: svc } });
+export function withClass(r: Report, key: string, svc: ServiceClass | null, wording: Wording): Report {
+  return analyse(r.inventory, { ...r.options, classes: { ...r.options.classes, [key]: svc } }, wording);
 }
 
 /** The same report with the four counters added (or replaced). */
-export function withReadings(r: Report, readings: VmReading[]): Report {
-  return analyse(r.inventory, { ...r.options, readings });
+export function withReadings(r: Report, readings: VmReading[], wording: Wording): Report {
+  return analyse(r.inventory, { ...r.options, readings }, wording);
 }

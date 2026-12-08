@@ -1,6 +1,7 @@
 'use client';
 
 import { createContext, useContext, type ReactNode } from 'react';
+import { wordingOf } from './fill';
 import type { WordingFiles } from './load';
 
 // The client's side of the wording folder (R-WORDING-001). A page's server code loads the files and wraps its page in the provider;
@@ -17,14 +18,11 @@ export function WordingProvider({ files, children }: { files: WordingFiles; chil
 
 export type Wording = (file: string, entry: string, values?: Record<string, string | number>) => string;
 
+/** The files the page was given, merged as the provider nests them: for code that sends the words to a worker. */
+export function useWordingFiles(): WordingFiles {
+  return useContext(Context);
+}
+
 export function useWording(): Wording {
-  const files = useContext(Context);
-  return (file, entry, values) => {
-    const value = files[file]?.[entry];
-    if (value === undefined) throw new Error(`wording/${file}.md has no entry ${entry}`);
-    return value.replace(/\{([a-zA-Z][a-zA-Z0-9]*)\}/g, (_m, key: string) => {
-      if (!values || !(key in values)) throw new Error(`wording/${file}.md, entry ${entry}: no value for {${key}}`);
-      return String(values[key]);
-    });
-  };
+  return wordingOf(useContext(Context));
 }

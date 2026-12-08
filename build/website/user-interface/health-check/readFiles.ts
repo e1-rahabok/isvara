@@ -9,12 +9,16 @@ import { withReadings, type Options, type Report } from '@/site-logic/health-che
 import { looksLikeCounters, parseCounters, type VmReading } from '@/site-logic/health-check/counters';
 import { csvRows } from '@/site-logic/health-check/csv';
 import { tabFromHeaders, tabFromName } from '@/site-logic/health-check/schema';
+import { wordingOf } from '@/site-logic/wording/fill';
+import type { WordingFiles } from '@/site-logic/wording/load';
 import type { Wording } from '@/site-logic/wording/WordingProvider';
 import { decodeText, isBook, isCsv } from './files';
 
 const MAX_BYTES = 200 * 1024 * 1024;
 
-export async function readFiles(files: File[], onStage: (s: string) => void, wording: Wording, base?: Report | null): Promise<Report> {
+/** `words` is the wording the page was given: the health check's entries are read here and copied to the worker. */
+export async function readFiles(files: File[], onStage: (s: string) => void, words: WordingFiles, base?: Report | null): Promise<Report> {
+  const wording = wordingOf(words);
   if (!files.length) throw new Error(wording('health-check', 'read-no-file'));
   const unknown = files.filter((f) => !isBook(f.name) && !isCsv(f.name));
   if (unknown.length) {
@@ -47,9 +51,9 @@ export async function readFiles(files: File[], onStage: (s: string) => void, wor
 
   if (!rvtools.length) {
     // Counters only: added to the report on screen, or scored on their own.
-    if (base) return withReadings(base, [...base.readings, ...readings]);
+    if (base) return withReadings(base, [...base.readings, ...readings], wording);
     const [{ parseInventory }, { analyse }] = await Promise.all([import('@/site-logic/health-check/parse'), import('@/site-logic/health-check/analyse')]);
-    return analyse(parseInventory([]), { readings });
+    return analyse(parseInventory([]), { readings }, wording);
   }
 
   // One RVTools export per report: several are combined by dropping them together, not added later.
@@ -61,7 +65,7 @@ export async function readFiles(files: File[], onStage: (s: string) => void, wor
   // Each path reads the files itself: the worker takes ownership of the buffers it is sent, so a
   // fallback after a failed worker needs fresh ones.
   const read = () => Promise.all(rvtools.map(async (f) => ({ name: f.name, data: await f.arrayBuffer() })));
-  const report = await inWorker(await read(), options, onStage, wording).catch(async (err: unknown) => {
+  const report = await inWorker(await read(), options, onStage, words).catch(async (err: unknown) => {
     if (!(err instanceof WorkerUnavailable)) throw err;
     return onMainThread(await read(), options, onStage, wording);
   });
@@ -73,7 +77,8 @@ export async function readFiles(files: File[], onStage: (s: string) => void, wor
 
 class WorkerUnavailable extends Error {}
 
-function inWorker(files: { name: string; data: ArrayBuffer }[], options: Options, onStage: (s: string) => void, wording: Wording): Promise<Report> {
+function inWorker(files: { name: string; data: ArrayBuffer }[], options: Options, onStage: (s: string) => void, words: WordingFiles): Promise<Report> {
+  const wording = wordingOf(words);
   return new Promise((resolve, reject) => {
     let w: Worker;
     try {
@@ -91,7 +96,7 @@ function inWorker(files: { name: string; data: ArrayBuffer }[], options: Options
       else reject(new Error(m.error || wording('health-check', 'error-file')));
     };
     w.onerror = (e) => { w.terminate(); e.preventDefault(); reject(new WorkerUnavailable(e.message)); };
-    w.postMessage({ files, options }, files.map((f) => f.data));
+    w.postMessage({ files, options, words: { 'health-check': words['health-check'] } }, files.map((f) => f.data));
   });
 }
 
@@ -106,5 +111,5 @@ async function onMainThread(files: { name: string; data: ArrayBuffer }[], option
     if (isBook(f.name)) tables.push(...workbookTables(XLSX, new Uint8Array(f.data), f.name));
     else tables.push({ name: f.name, rows: csvRows(decodeText(f.data)) });
   }
-  return analyse(parseInventory(tables), options);
+  return analyse(parseInventory(tables), options, wording);
 }
