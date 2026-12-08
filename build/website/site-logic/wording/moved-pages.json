@@ -152,5 +152,8 @@
   "learn-point": [
     "app/(reading)/learn/[topic]/[...point]/page.tsx",
     "user-interface/learn/Point.tsx"
+  ],
+  "knowledge-file": [
+    "app/(reading)/knowledge/[...id]/page.tsx"
   ]
 }
