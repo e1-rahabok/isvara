@@ -64,7 +64,7 @@ export function ReaderSelectToAsk({ pageTitle }: { pageTitle: string }) {
         const q = textRef.current;
         const quote = q.length > 320 ? q.slice(0, 320).trimEnd() + '…' : q;
         setPos(null);
-        set({ draft: wording('read-page', 'ask-draft', { title: pageTitle, quote }) });
+        set({ draft: wording('read-page', 'ask-question', { title: pageTitle, quote }) });
         go('ask', true);
       }}
       aria-label={wording('read-page', 'ask-button-label')}

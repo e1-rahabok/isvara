@@ -122,6 +122,6 @@ Ask about this
 <!-- Shown: the name of that button for screen readers -->
 Ask about the selected passage
 
-## ask-draft
+## ask-question
 <!-- Shown: the question that the button puts in the Ask screen; {title} is the title of the page and {quote} the selected passage, cut at 320 characters -->
 Explain this passage from {title}: "{quote}"
