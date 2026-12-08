@@ -704,7 +704,7 @@ export const lensesIn = (r: Report) => LENSES.filter((l) => r.clusters.some((c) 
 
 /** The same report with a cluster's class of service set (null = none, overriding its name). */
 export function withClass(r: Report, key: string, svc: ServiceClass | null): Report {
-  return analyse(r.inventory, { ...r.options, classes: { ...r.options.classes, [key]: svc } });
+  return { ...analyse(r.inventory, { ...r.options, classes: { ...r.options.classes, [key]: svc } }), notes: r.notes };
 }
 
 /** The same report with the four counters added (or replaced). */

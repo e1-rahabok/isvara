@@ -296,6 +296,12 @@ ok(analyseMod.lensesIn(both).map((l) => l.id).join() === 'contention,memory,cpu,
 ok(!analyseMod.lensesIn(analyseMod.analyse(base)).some((l) => l.id === 'contention'), 'and not when they are not');
 const alone = analyseMod.analyse(parseInventory([]), { readings });
 ok(alone.clusters.length === 3 && alone.totals.vms === 4 && alone.skipped.length === 0, `the counters alone score three clusters, nothing listed as skipped (got ${alone.clusters.length}, ${alone.skipped.length})`);
+{
+  const noted = analyseMod.withNotes(analyseMod.analyse(parseInventory([{ name: 'RVTools_tabvInfo.csv', rows: [['VM', 'Powerstate', 'CPUs', 'Memory', 'Cluster'], ['vm1', 'poweredOn', 2, 4096, 'c1']] }])), wording);
+  ok(noted.notes.length > 0, 'a missing column is noted in words');
+  ok(analyseMod.withClass(noted, 'c1', 'gold').notes.length === noted.notes.length, 'choosing a class of service keeps the notes');
+  ok(analyseMod.withReadings(noted, []).notes.length === noted.notes.length, 'adding counters keeps the notes');
+}
 ok(analyseMod.withReadings(analyseMod.analyse(base), readings).contention?.matched === 3, 'counters added to a report already showing');
 
 console.log('\nclasses of service');
