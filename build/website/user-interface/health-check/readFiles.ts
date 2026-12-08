@@ -38,7 +38,7 @@ export async function readFiles(files: File[], onStage: (s: string) => void, wor
     if (!looksLikeCounters(head)) throw new Error(wording('health-check', 'read-unrecognised-csv', { name: f.name }));
     onStage(wording('health-check', 'stage-reading', { name: f.name }));
     try {
-      readings.push(...parseCounters(text).rows);
+      readings.push(...parseCounters(text, wording).rows);
     } catch (e) {
       const reason = e instanceof Error ? e.message : String(e);
       throw new Error(wording('health-check', 'read-counters-error', { name: f.name, reason }));

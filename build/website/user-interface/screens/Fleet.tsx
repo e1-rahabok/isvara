@@ -62,7 +62,7 @@ export function Fleet() {
   useEffect(() => {
     const win = () => frame.current?.contentWindow ?? null;
     const post = (msg: unknown) => win()?.postMessage(msg, window.location.origin);
-    const fromJson = (json: unknown): Ready => fleetExports(parseFleet(json)).map((x) => {
+    const fromJson = (json: unknown): Ready => fleetExports(parseFleet(json, wording.current), wording.current).map((x) => {
       readings.current.set(x.file, x.readings);
       return { file: x.file, raw: x.raw };
     });

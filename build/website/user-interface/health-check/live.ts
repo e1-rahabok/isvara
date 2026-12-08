@@ -46,5 +46,5 @@ export async function readDeflatedHash(hash: string, prefix: string, what: strin
 }
 
 export async function readLiveHash(hash: string, wording: Wording): Promise<LivePayload> {
-  return parseLive(await readDeflatedHash(hash, LIVE_PREFIX, wording('health-check', 'link-name-live'), wording));
+  return parseLive(await readDeflatedHash(hash, LIVE_PREFIX, wording('health-check', 'link-name-live'), wording), wording);
 }

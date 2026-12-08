@@ -88,8 +88,8 @@ A visitor, a search engine or a person who shares a link reads each of these. No
 - The dashboard blueprint's audience names and Book link labels, and its copied and printed blueprint.
   - Typed in `site-logic/calculators/dashboardBlueprint.ts`, in objects and functions; the knowledge file text is Agent E2's.
   - Read by visitors.
-- The health check's checks and downloads: the title, detail and rule of each check and finding, the report workbook, CSV and PDF, the sample estate, and the template. The error messages of dropping a file or opening a link, and the steps shown while reading, have moved.
-  - Typed in `site-logic/health-check/` and `user-interface/health-check/`; the screens have moved.
+- The health check's checks: the title, detail and rule of each check and finding, and the names of the workbook files' columns and sheets. The error messages of dropping a file or opening a link, the steps shown while reading, the sentences and labels of the report downloads, the sample estate's descriptive words and the error messages of the counters, the live link and the fleet view have moved.
+  - Typed in `site-logic/health-check/` (`analyse.ts`, `schema.ts`, and the column and sheet names in `report.ts`); the screens have moved.
   - Read by visitors.
 - The 2am game's made-up handles: the word lists that build a name such as quiet-pager-12, and the sample board's names.
   - Typed in `user-interface/screens/TwoAm.tsx`.

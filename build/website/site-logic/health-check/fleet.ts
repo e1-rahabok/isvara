@@ -6,6 +6,7 @@
 // there just as an RVTools export does. The data reaches the browser in a link's fragment when it fits
 // (never sent to or kept by the server), else as the same JSON saved to a file and dropped on /fleet.
 // Untrusted either way, so parseFleet is strict. Pure: no I/O.
+import type { Wording } from '@/site-logic/wording/WordingProvider';
 import type { VmReading } from './counters';
 import type { Table } from './parse';
 
@@ -48,7 +49,7 @@ const obj = (v: unknown) => (v && typeof v === 'object' && !Array.isArray(v) ? (
 const where = (o: Record<string, unknown>) => ({ vcenter: str(o.vcenter), datacenter: str(o.datacenter), cluster: str(o.cluster) });
 
 /** A fleet payload, typed and bounded; anything unreadable is dropped, never guessed. */
-export function parseFleet(json: unknown): FleetInput {
+export function parseFleet(json: unknown, wording: Wording): FleetInput {
   const o = obj(json);
   const vms: FleetVm[] = list(o.vms, FLEET_LIMITS.vms).map(obj).flatMap((v) => {
     const name = str(v.name);
@@ -59,7 +60,7 @@ export function parseFleet(json: unknown): FleetInput {
       cpu_ready: num(v.cpu_ready), mem_latency: num(v.mem_latency), disk_latency: num(v.disk_latency), dropped_packets: num(v.dropped_packets),
     }] : [];
   });
-  if (!vms.length) throw new Error('No VMs in this fleet view.');
+  if (!vms.length) throw new Error(wording('health-check', 'fleet-no-vms'));
   const hosts: FleetHost[] = list(o.hosts, FLEET_LIMITS.hosts).map(obj).flatMap((h) => {
     const name = str(h.name);
     return name ? [{
@@ -108,10 +109,10 @@ export type FleetExport = {
 
 /** One export per vCenter, in both engines' shapes. Rows that name no vCenter belong to the only one
  *  given, or to one named after the source. */
-export function fleetExports(input: FleetInput): FleetExport[] {
+export function fleetExports(input: FleetInput, wording: Wording): FleetExport[] {
   const at = input.at ?? new Date().toISOString();
-  const source = input.source || 'VCF Operations';
-  const fallback = input.vcenters?.length === 1 ? input.vcenters[0].name : 'vCenter';
+  const source = input.source || wording('health-check', 'default-source');
+  const fallback = input.vcenters?.length === 1 ? input.vcenters[0].name : wording('health-check', 'fleet-default-vcenter');
   const vcOf = (x: { vcenter?: string }) => x.vcenter || fallback;
   const names = [...new Set([...(input.vcenters ?? []).map((v) => v.name), ...input.vms.map(vcOf), ...(input.hosts ?? []).map(vcOf), ...(input.clusters ?? []).map(vcOf), ...(input.datastores ?? []).map(vcOf)])];
   const nan = (v: number | undefined) => (v == null ? NaN : v);
@@ -127,8 +128,9 @@ export function fleetExports(input: FleetInput): FleetExport[] {
     for (const x of [...hosts, ...vms]) if (x.cluster && x.datacenter && !dcOfCluster.has(x.cluster)) dcOfCluster.set(x.cluster, x.datacenter);
     const dc = (x: { datacenter?: string; cluster?: string }) => x.datacenter || (x.cluster ? dcOfCluster.get(x.cluster) : '') || '';
 
+    const product = wording('health-check', 'fleet-vcenter-product');
     const sheets: FleetExport['raw']['sheets'] = {};
-    sheets.vSource = { cols: ['Name', 'Version', 'Build', 'Fullname', 'Product name'], rows: [[vc, cell(info?.version), cell(info?.build), 'VMware vCenter Server', 'VMware vCenter Server']] };
+    sheets.vSource = { cols: ['Name', 'Version', 'Build', 'Fullname', 'Product name'], rows: [[vc, cell(info?.version), cell(info?.build), product, product]] };
     sheets.vMetaData = { cols: ['Server', 'xlsx creation datetime', 'RVTools version'], rows: [[vc, stamp(at), source]] };
     sheets.vInfo = {
       cols: ['VM', 'Powerstate', 'Template', 'CPUs', 'Memory', 'Provisioned MiB', 'In Use MiB', 'OS according to the VMware Tools', 'HW version', 'Host', 'Cluster', 'Datacenter', 'VI SDK Server'],
@@ -140,7 +142,8 @@ export function fleetExports(input: FleetInput): FleetExport[] {
         rows: hosts.map((h) => {
           const here = vms.filter((v) => v.host === h.name && on(v));
           const vcpus = here.reduce((a, v) => a + (v.vcpus ?? 0), 0);
-          const esx = h.esxi_version ? `VMware ESXi ${h.esxi_version}${h.esxi_build ? ` build-${h.esxi_build}` : ''}` : '';
+          const version = h.esxi_version ?? '', build = h.esxi_build ?? '';
+          const esx = !version ? '' : build ? wording('health-check', 'fleet-esxi-version-build', { version, build }) : wording('health-check', 'fleet-esxi-version', { version });
           return [h.name, dc(h), cell(h.cluster), esx, cell(h.cpu_model), cell(h.cpu_mhz), cell(h.sockets), h.cores && h.sockets ? Math.round(h.cores / h.sockets) : '', cell(h.cores),
             tf(h.ht_active), cell(h.cpu_usage_pct), MiB(h.memory_gb), cell(h.memory_usage_pct), vms.filter((v) => v.host === h.name).length, vcpus,
             h.cores ? Math.round((vcpus / h.cores) * 100) / 100 : '', here.reduce((a, v) => a + Number(MiB(v.memory_gb) || 0), 0), cell(h.vendor), cell(h.model), tf(h.maintenance ?? false), vc];
@@ -168,7 +171,7 @@ export function fleetExports(input: FleetInput): FleetExport[] {
         }),
       };
     }
-    const file = `${vc} (${source})`;
+    const file = wording('health-check', 'fleet-file-name', { vcenter: vc, source });
     const tables: Table[] = Object.entries(sheets).map(([name, s]) => ({ name, rows: [s.cols, ...s.rows], server: vc }));
     const readings: VmReading[] = vms
       .filter((v) => [v.cpu_ready, v.mem_latency, v.disk_latency, v.dropped_packets].some((x) => x != null))
