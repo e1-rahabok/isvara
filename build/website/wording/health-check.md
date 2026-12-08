@@ -649,3 +649,15 @@ That {what} is too large to be one Isvara made.
 ## link-name-live
 <!-- Shown: the name of a live link inside the link messages -->
 live link
+
+## note-missing-column
+<!-- Shown: a note under "From this export" when a tab of the export lacks a column that checks need -->
+{tab} has no {columns} column, so the checks that use it are partial.
+
+## note-no-tab
+<!-- Shown: the note when no dropped file looks like an RVTools tab -->
+None of {names} looks like an RVTools tab.
+
+## error-workbook-unreadable
+<!-- Shown: the message when a workbook cannot be opened -->
+{name} could not be opened as an Excel workbook: it may be damaged, password-protected or not really a spreadsheet. Export it again from RVTools, or export the tabs as .csv.

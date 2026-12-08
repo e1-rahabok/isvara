@@ -9,6 +9,7 @@ import { pathToFileURL } from 'node:url';
 const ts = req('typescript');
 import zlib from 'node:zlib';
 import { req } from './lib/website-modules.mjs'
+import { fileWording as wording } from '../build/website/site-logic/infographics/diagramWords.mjs';
 const XLSX = req('xlsx');
 
 const ROOT = process.cwd();
@@ -47,8 +48,8 @@ for (const f of ['site-logic/health-check/parse.ts', 'site-logic/health-check/wo
   if (fs.existsSync(path.join(ROOT, f))) build(f);
 }
 const load = (rel) => import(pathToFileURL(path.join(OUT, rel.replace(/\.ts$/, '.mjs'))).href);
-const { parseInventory } = await load('site-logic/health-check/parse.ts');
-const { workbookTables } = await load('site-logic/health-check/workbook.ts');
+const { parseInventory, noteText } = await load('site-logic/health-check/parse.ts');
+const { workbookTables, ReadError, readErrorText } = await load('site-logic/health-check/workbook.ts');
 const { csvRows } = await load('site-logic/health-check/csv.ts');
 const analyseMod = fs.existsSync(path.join(OUT, 'site-logic/health-check/analyse.mjs')) ? await load('site-logic/health-check/analyse.ts') : null;
 const sampleMod = fs.existsSync(path.join(OUT, 'site-logic/health-check/sample.mjs')) ? await load('site-logic/health-check/sample.ts') : null;
@@ -187,10 +188,10 @@ if (analyseMod) {
 // 6. things that are not RVTools
 console.log('\nnot RVTools');
 const junk = parseInventory([{ name: 'budget.csv', rows: [['Item', 'Cost'], ['Servers', 1000]] }]);
-ok(junk.vms.length === 0 && junk.notes.some((n) => /does not|looks like/i.test(n)), 'an unrelated CSV is reported, not misread');
+ok(junk.vms.length === 0 && junk.notes.some((n) => /does not|looks like/i.test(noteText(wording, n))), 'an unrelated CSV is reported, not misread');
 let damaged = '';
-try { workbookTables(XLSX, new TextEncoder().encode('PK\x03\x04garbage'), 'broken.xlsx'); } catch (e) { damaged = e.message; }
-ok(/broken\.xlsx could not be opened as an Excel workbook/.test(damaged), 'a damaged workbook gets a plain-English error');
+try { workbookTables(XLSX, new TextEncoder().encode('PK\x03\x04garbage'), 'broken.xlsx'); } catch (e) { damaged = e instanceof ReadError ? readErrorText(wording, e) : e.message; }
+ok(/^broken\.xlsx could not be opened/.test(damaged) && /Excel workbook/.test(damaged), 'a damaged workbook gets a plain-English error');
 
 // ---- the analysis, the sample and the report, once they exist ------------------------------------------
 if (analyseMod) {

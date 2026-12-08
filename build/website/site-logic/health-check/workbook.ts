@@ -2,10 +2,22 @@
 // passed in rather than imported, so the browser can load it on demand (it is ~400 kB) and the
 // tests can hand in the Node build: both run exactly this code.
 import type * as SheetJsModule from 'xlsx';
+import type { Wording } from '@/site-logic/wording/WordingProvider';
 import type { Table } from './parse';
 import { TABS } from './schema';
 
 type SheetJs = Pick<typeof SheetJsModule, 'read' | 'utils'>;
+
+/** A file the engine cannot read, as an id of the wording file and its values: the engine may run in a worker, which carries
+ *  no words, so the main thread writes the message with readErrorText. */
+export class ReadError extends Error {
+  constructor(readonly id: 'error-workbook-unreadable', readonly values: { name: string }) { super(id); }
+}
+
+export function readErrorText(wording: Wording, e: ReadError): string {
+  const { name } = e.values;
+  return wording('health-check', 'error-workbook-unreadable', { name });
+}
 
 /** Read only the tabs the engine uses (a big RVTools workbook has ~25), with real dates. */
 export function workbookTables(XLSX: SheetJs, data: ArrayBuffer | Uint8Array, fileName: string): Table[] {
@@ -16,7 +28,7 @@ export function workbookTables(XLSX: SheetJs, data: ArrayBuffer | Uint8Array, fi
     try {
       return XLSX.read(data, { type: 'array', cellDates: true, dense: true, ...opts });
     } catch {
-      throw new Error(`${fileName} could not be opened as an Excel workbook: it may be damaged, password-protected or not really a spreadsheet. Export it again from RVTools, or export the tabs as .csv.`);
+      throw new ReadError('error-workbook-unreadable', { name: fileName });
     }
   };
   let wb = read({ sheets: [...TABS] });

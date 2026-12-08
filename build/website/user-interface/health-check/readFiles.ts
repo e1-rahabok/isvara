@@ -5,9 +5,10 @@
 // Both go into one report: the counters add a Contention area to the clusters RVTools describes. The
 // counters on their own score clusters too, and dropped onto a report already showing, they are added
 // to it.
-import { withReadings, type Options, type Report } from '@/site-logic/health-check/analyse';
+import { withNotes, withReadings, type Options, type Report } from '@/site-logic/health-check/analyse';
 import { looksLikeCounters, parseCounters, type VmReading } from '@/site-logic/health-check/counters';
 import { csvRows } from '@/site-logic/health-check/csv';
+import { ReadError, readErrorText } from '@/site-logic/health-check/workbook';
 import { tabFromHeaders, tabFromName } from '@/site-logic/health-check/schema';
 import type { Wording } from '@/site-logic/wording/WordingProvider';
 import { decodeText, isBook, isCsv } from './files';
@@ -61,10 +62,12 @@ export async function readFiles(files: File[], onStage: (s: string) => void, wor
   // Each path reads the files itself: the worker takes ownership of the buffers it is sent, so a
   // fallback after a failed worker needs fresh ones.
   const read = () => Promise.all(rvtools.map(async (f) => ({ name: f.name, data: await f.arrayBuffer() })));
-  const report = await inWorker(await read(), options, onStage, wording).catch(async (err: unknown) => {
+  const report = withNotes(await inWorker(await read(), options, onStage, wording).catch(async (err: unknown) => {
     if (!(err instanceof WorkerUnavailable)) throw err;
     return onMainThread(await read(), options, onStage, wording);
-  });
+  }).catch((err: unknown) => {
+    throw err instanceof ReadError ? new Error(readErrorText(wording, err)) : err;
+  }), wording);
   if (!report.inventory.vms.length && !report.inventory.hosts.length) {
     throw new Error(report.notes[0] ?? wording('health-check', 'read-empty'));
   }
@@ -82,12 +85,13 @@ function inWorker(files: { name: string; data: ArrayBuffer }[], options: Options
       reject(new WorkerUnavailable());
       return;
     }
-    w.onmessage = (e: MessageEvent<{ stage?: 'read' | 'check'; name?: string; ok?: boolean; report?: Report; error?: string }>) => {
+    w.onmessage = (e: MessageEvent<{ stage?: 'read' | 'check'; name?: string; ok?: boolean; report?: Report; error?: string; readError?: { id: ReadError['id']; values: ReadError['values'] } }>) => {
       const m = e.data;
       if (m.stage === 'read') { onStage(wording('health-check', 'stage-reading', { name: m.name ?? '' })); return; }
       if (m.stage === 'check') { onStage(wording('health-check', 'stage-checking')); return; }
       w.terminate();
       if (m.ok && m.report) resolve(m.report);
+      else if (m.readError) reject(new ReadError(m.readError.id, m.readError.values));
       else reject(new Error(m.error || wording('health-check', 'error-file')));
     };
     w.onerror = (e) => { w.terminate(); e.preventDefault(); reject(new WorkerUnavailable(e.message)); };
