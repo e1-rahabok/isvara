@@ -606,7 +606,7 @@ export default function TcoCalculator() {
                   type="button" data-map-box={n} aria-current={step === n ? 'step' : undefined} aria-label={`${short[n - 1]}: ${headline(n)}`}
                   onClick={() => go(n)}
                   className="h-soft12"
-                  style={{ flex: 1, minWidth: 0, display: 'block', alignSelf: 'stretch', verticalAlign: 'top', textAlign: 'left', color: 'inherit', cursor: 'pointer', padding: '12px 14px', border: `${step === n ? 2 : 1}px solid ${step === n || lastStep === n ? 'var(--accent)' : hair}`, borderRadius: '12px', background: 'var(--panel)' }}
+                  style={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column', justifyContent: 'flex-start', alignItems: 'stretch', alignSelf: 'stretch', textAlign: 'left', color: 'inherit', cursor: 'pointer', padding: '12px 14px', border: `2px solid ${step === n || lastStep === n ? 'var(--accent)' : hair}`, borderRadius: '12px', background: 'var(--panel)' }}
                 >
                   <span style={{ display: 'block', fontFamily: MONO, fontSize: '10.5px', color: 'var(--mute)' }}>{n} · {short[n - 1]}</span>
                   <span style={{ display: 'block', marginTop: '4px', fontSize: '19px', fontWeight: 500, fontVariantNumeric: 'tabular-nums', overflowWrap: 'anywhere' }}>{headline(n)}</span>

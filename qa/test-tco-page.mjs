@@ -59,7 +59,8 @@ try {
         if (n < 6) await page.locator('[data-next]').click()
       }
       for (let n = 5; n >= 1; n--) await page.locator('[data-back]').click()
-      { const boxes = await page.locator('[data-map-box]').evaluateAll((els) => els.map((e) => { const r = e.getBoundingClientRect(); return [Math.round(r.top), Math.round(r.height)] })); const rowTops = [...new Set(boxes.map((b) => b[0]))]; expect(new Set(boxes.map((b) => b[1])).size === 1, `011a at ${at}: the six boxes have one height`); expect(rowTops.length >= 1 && boxes.length === 6, `011a at ${at}: six boxes in rows with one top each`) }
+      { const boxes = await page.locator('[data-map-box]').evaluateAll((els) => els.map((e) => { const r = e.getBoundingClientRect(); return [Math.round(r.top), Math.round(r.height)] })); const rowTops = [...new Set(boxes.map((b) => b[0]))]; expect(new Set(boxes.map((b) => b[1])).size === 1, `011a at ${at}: the six boxes have one height`); expect(rowTops.length >= 1 && boxes.length === 6, `011a at ${at}: six boxes in rows with one top each`)
+        const offsets = await page.locator('[data-map-box]').evaluateAll((els) => els.map((e) => { const t = e.firstElementChild.getBoundingClientRect().top - e.getBoundingClientRect().top; return Math.round(t) })); expect(new Set(offsets).size === 1, `011a at ${at}: the text starts at the same offset in all six boxes (${offsets.join(', ')})`) }
       // the number of the Excel's defaults: no word "example", no cell reference, no file input
       const text = await page.locator('main:not(.desktop-invite)').innerText()
       expect(!/\bexample\b/i.test(text), `rule: no word example on the page at ${at}`)
