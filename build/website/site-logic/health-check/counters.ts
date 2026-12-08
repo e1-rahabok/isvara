@@ -7,6 +7,7 @@
 // Operations and which hands back a link carrying each cluster's summary (`LivePayload`). Pure: the
 // scoring is site-logic/calculators/opsScore.ts, the one curve Ask, the dial and the MCP server share.
 import { scoreFor, type Metric } from '@/site-logic/calculators/opsScore';
+import type { Wording } from '@/site-logic/wording/WordingProvider';
 import { csvRows } from './csv';
 
 /** One VM's four counters. A counter the source did not carry is NaN, and is left out of that
@@ -26,14 +27,14 @@ export const CONTENTION_NAME: Record<Metric, string> = {
 };
 
 type Role = Metric | 'cluster' | 'host' | 'vm';
-const ROLES: [Role, (n: string) => boolean, string][] = [
-  ['cpu_ready', (n) => n.includes('ready'), 'CPU ready (%)'],
-  ['mem_latency', (n) => n.includes('mem') && (n.includes('latency') || n.includes('contention')), 'memory latency (%)'],
-  ['disk_latency', (n) => (n.includes('disk') || n.includes('storage')) && n.includes('latency'), 'disk latency (ms)'],
-  ['dropped_packets', (n) => n.includes('drop'), 'dropped packets (count)'],
-  ['cluster', (n) => n.includes('cluster'), 'cluster'],
-  ['host', (n) => n.includes('host') || n.includes('esxi'), 'host'],
-  ['vm', (n) => n === 'vm' || n === 'name' || n === 'object' || n.includes('vmname') || n.includes('virtualmachine'), 'VM name'],
+const ROLES: [Role, (n: string) => boolean][] = [
+  ['cpu_ready', (n) => n.includes('ready')],
+  ['mem_latency', (n) => n.includes('mem') && (n.includes('latency') || n.includes('contention'))],
+  ['disk_latency', (n) => (n.includes('disk') || n.includes('storage')) && n.includes('latency')],
+  ['dropped_packets', (n) => n.includes('drop')],
+  ['cluster', (n) => n.includes('cluster')],
+  ['host', (n) => n.includes('host') || n.includes('esxi')],
+  ['vm', (n) => n === 'vm' || n === 'name' || n === 'object' || n.includes('vmname') || n.includes('virtualmachine')],
 ];
 const REQUIRED: Role[] = ['cluster', 'vm', 'cpu_ready', 'mem_latency', 'disk_latency', 'dropped_packets'];
 
@@ -64,17 +65,25 @@ export function looksLikeCounters(header: unknown[]): boolean {
   return METRICS.every((m) => n.some((x) => ROLES.find(([r]) => r === m)![1](x)));
 }
 
-export function parseCounters(text: string): { rows: VmReading[]; skipped: number } {
+export function parseCounters(text: string, wording: Wording): { rows: VmReading[]; skipped: number } {
   const all = csvRows(text);
-  if (all.length < 2) throw new Error('The file has no data rows.');
+  if (all.length < 2) throw new Error(wording('health-check', 'counters-no-rows'));
   const col = new Map<Role, number>();
   all[0].forEach((h, i) => {
     const n = h.toLowerCase().replace(/[^a-z0-9]/g, '');
     const role = ROLES.find(([r, match]) => !col.has(r) && match(n));
     if (role) col.set(role[0], i);
   });
-  const missing = REQUIRED.filter((r) => !col.has(r)).map((r) => ROLES.find(([x]) => x === r)![2]);
-  if (missing.length) throw new Error(`No column for ${missing.join(', ')}. The template shows the expected headers.`);
+  const named: Record<Role, string> = {
+    cpu_ready: wording('health-check', 'counters-column-cpu-ready'), mem_latency: wording('health-check', 'counters-column-mem-latency'),
+    disk_latency: wording('health-check', 'counters-column-disk-latency'), dropped_packets: wording('health-check', 'counters-column-dropped-packets'),
+    cluster: wording('health-check', 'counters-column-cluster'), host: wording('health-check', 'counters-column-host'), vm: wording('health-check', 'counters-column-vm'),
+  };
+  const missing = REQUIRED.filter((r) => !col.has(r)).map((r) => named[r]);
+  if (missing.length) {
+    const columns = missing.join(', ');
+    throw new Error(wording('health-check', 'counters-missing-columns', { columns }));
+  }
   const at = (r: string[], role: Role) => (col.has(role) ? r[col.get(role)!]?.trim() ?? '' : '');
   let skipped = 0;
   const rows: VmReading[] = [];
@@ -87,7 +96,7 @@ export function parseCounters(text: string): { rows: VmReading[]; skipped: numbe
       disk_latency: num(at(r, 'disk_latency')), dropped_packets: num(at(r, 'dropped_packets')),
     });
   }
-  if (!rows.length) throw new Error('No rows had both a cluster and a VM name.');
+  if (!rows.length) throw new Error(wording('health-check', 'counters-no-matching-rows'));
   return { rows, skipped };
 }
 
@@ -140,12 +149,12 @@ export const LIVE_PREFIX = '#live=';
 /** The most clusters a live result carries: the MCP tool refuses more, and the page rejects more. */
 export const MAX_LIVE_CLUSTERS = 2000;
 
-export function parseLive(json: unknown): LivePayload {
-  const bad = (why: string): never => { throw new Error(`That live link is not a health-check result (${why}).`); };
+export function parseLive(json: unknown, wording: Wording): LivePayload {
+  const bad = (why: string): never => { throw new Error(wording('health-check', 'live-link-bad', { why })); };
   const o = json as Partial<LivePayload>;
-  if (!o || typeof o !== 'object' || o.v !== 1) bad('unknown version');
-  if (!Array.isArray(o.clusters) || !o.clusters.length) bad('no clusters');
-  if (o.clusters!.length > MAX_LIVE_CLUSTERS) bad('too many clusters');
+  if (!o || typeof o !== 'object' || o.v !== 1) bad(wording('health-check', 'live-link-why-version'));
+  if (!Array.isArray(o.clusters) || !o.clusters.length) bad(wording('health-check', 'live-link-why-no-clusters'));
+  if (o.clusters!.length > MAX_LIVE_CLUSTERS) bad(wording('health-check', 'live-link-why-too-many'));
   const text = (v: unknown, max = 200) => (typeof v === 'string' ? v.slice(0, max) : '');
   const n = (v: unknown) => (typeof v === 'number' && Number.isFinite(v) && v >= 0 ? v : NaN);
   const clusters = o.clusters!.map((c): ClusterContention => {
@@ -160,9 +169,9 @@ export function parseLive(json: unknown): LivePayload {
           .map((e) => [text(e[0]), n(e[1])]),
       };
     }
-    return { cluster: text(c?.cluster) || 'Unnamed cluster', vms: Math.round(n(c?.vms)) || 0, metrics };
+    return { cluster: text(c?.cluster) || wording('health-check', 'live-unnamed-cluster'), vms: Math.round(n(c?.vms)) || 0, metrics };
   }).filter((c) => Object.keys(c.metrics).length);
-  if (!clusters.length) bad('no counters');
+  if (!clusters.length) bad(wording('health-check', 'live-link-why-no-counters'));
   const at = text(o.at, 40);
-  return { v: 1, at: Number.isFinite(Date.parse(at)) ? at : '', source: text(o.source, 80) || 'VCF Operations', clusters };
+  return { v: 1, at: Number.isFinite(Date.parse(at)) ? at : '', source: text(o.source, 80) || wording('health-check', 'default-source'), clusters };
 }

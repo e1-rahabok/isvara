@@ -10,6 +10,7 @@ import { analyse } from '@/site-logic/health-check/analyse';
 import { LIVE_PREFIX, MAX_LIVE_CLUSTERS, METRICS, summariseByCluster, type LivePayload, type VmReading } from '@/site-logic/health-check/counters';
 import { parseInventory } from '@/site-logic/health-check/parse';
 import { FLEET_LIMITS, FLEET_LINK_MAX, FLEET_PREFIX, fleetExports, parseFleet } from '@/site-logic/health-check/fleet';
+import { serverWording } from '@/site-logic/wording/server';
 import { after } from 'next/server';
 import { recordUse } from '@/site-logic/telemetry/usageLog';
 import { NOT_OFFICIAL } from '@/site-logic/common/notOfficial';
@@ -290,8 +291,9 @@ const handler = createMcpHandler(
       },
       async (args) => {
         counted('fleet_view');
-        const input = parseFleet({ ...args, at: new Date().toISOString() });
-        const exports = fleetExports(input);
+        const words = serverWording(['health-check']);
+        const input = parseFleet({ ...args, at: new Date().toISOString() }, words);
+        const exports = fleetExports(input, words);
         const readings = exports.flatMap((x) => x.readings);
         const r = analyse(parseInventory(exports.flatMap((x) => x.tables)), { readings });
         const enc = `${SITE}/fleet${FLEET_PREFIX}${zlib.deflateRawSync(Buffer.from(JSON.stringify(input))).toString('base64url')}`;

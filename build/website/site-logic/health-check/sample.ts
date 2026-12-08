@@ -4,6 +4,7 @@
 // healthy, prod-02 is running out of datastore space and keeps old snapshots, dev-01 is overcommitted
 // to the point of ballooning and swapping with HA off, edge-01 is small and clean.
 import { THRESHOLDS, type Metric } from '@/site-logic/calculators/opsScore';
+import type { Wording } from '@/site-logic/wording/WordingProvider';
 import { METRICS, type VmReading } from './counters';
 import type { Table } from './parse';
 
@@ -37,7 +38,9 @@ const SPECS: Spec[] = [
 export const SAMPLE_SIZE = { clusters: SPECS.length, hosts: SPECS.reduce((a, s) => a + s.hosts, 0), vms: SPECS.reduce((a, s) => a + s.vms, 0) };
 const ROLES = ['app', 'web', 'db', 'api', 'svc', 'batch', 'ci-runner', 'build'];
 
-export function sampleTables(): Table[] {
+export function sampleTables(wording: Wording): Table[] {
+  const dcName = wording('health-check', 'sample-datacenter');
+  const windows = wording('health-check', 'sample-os-windows');
   const r = rng(746);
   const pick = <T,>(a: T[]) => a[Math.floor(r() * a.length)];
   const between = (lo: number, hi: number) => lo + r() * (hi - lo);
@@ -70,9 +73,9 @@ export function sampleTables(): Table[] {
       const prov = Math.round(between(60, 400)) * 1024;
       const used = Math.round(prov * between(0.35, 0.85));
       const hw = pick(['vmx-19', 'vmx-19', 'vmx-20', 'vmx-17']);
-      const os = pick(['Microsoft Windows Server 2022 (64-bit)', 'Red Hat Enterprise Linux 9 (64-bit)', 'Ubuntu Linux (64-bit)']);
+      const os = pick([windows, wording('health-check', 'sample-os-rhel'), wording('health-check', 'sample-os-ubuntu')]);
       const consolidation = on && cons > 0 ? (cons--, true) : false;
-      vInfo.push([name, on ? 'poweredOn' : 'poweredOff', 'False', 'connected', on ? 'green' : 'gray', consolidation ? 'True' : 'False', cpus, mem, prov, used, hw, 'DC-LON', s.name, host, on ? os : '']);
+      vInfo.push([name, on ? 'poweredOn' : 'poweredOff', 'False', 'connected', on ? 'green' : 'gray', consolidation ? 'True' : 'False', cpus, mem, prov, used, hw, dcName, s.name, host, on ? os : '']);
       const cpuLimit = on && lim > 0 ? (lim--, cpus * 1000) : -1;
       vCPU.push([name, on ? 'poweredOn' : 'poweredOff', cpus, 0, cpuLimit, s.name, host]);
       const balloon = on && r() < s.balloonShare ? Math.round(mem * between(0.05, 0.25)) : 0;
@@ -85,17 +88,17 @@ export function sampleTables(): Table[] {
         const cap = Math.round(between(60, 200)) * 1024;
         const freePct = lowDisk > 0 && r() < 0.3 ? (lowDisk--, between(2, 9)) : between(18, 70);
         const free = Math.round(cap * (freePct / 100));
-        vPartition.push([name, 'poweredOn', role === 'db' ? '/var/lib/data' : os.startsWith('Microsoft') ? 'C:\\' : '/', cap, cap - free, free, Math.round(freePct * 10) / 10, s.name]);
+        vPartition.push([name, 'poweredOn', role === 'db' ? '/var/lib/data' : os === windows ? 'C:\\' : '/', cap, cap - free, free, Math.round(freePct * 10) / 10, s.name]);
         perHost[hi].vms++; perHost[hi].vcpus += cpus; perHost[hi].vram += mem; perHost[hi].balloon += balloon; perHost[hi].swap += swap;
       }
       if (on && snapsLeft.length && i % 17 === 5) {
         const [days, gib] = snapsLeft.shift()!;
-        vSnapshot.push([name, 'poweredOn', days > 60 ? 'before-upgrade' : 'pre-patch', '', new Date(EXPORTED.getTime() - days * DAY), `[ds-${s.name}-01] ${name}/${name}-Snapshot1.vmsn`, 10, gib * 1024, 'False', 'poweredOn', s.name, host]);
+        vSnapshot.push([name, 'poweredOn', days > 60 ? wording('health-check', 'sample-snapshot-old') : wording('health-check', 'sample-snapshot-recent'), '', new Date(EXPORTED.getTime() - days * DAY), `[ds-${s.name}-01] ${name}/${name}-Snapshot1.vmsn`, 10, gib * 1024, 'False', 'poweredOn', s.name, host]);
       }
     }
     hosts.forEach((h, i) => {
       const p = perHost[i];
-      vHost.push([h, 'DC-LON', s.name, 'green', 'False', s.coresPerHost >= 40 ? 'Intel(R) Xeon(R) Gold 6338' : 'AMD EPYC 7343', 2600, 2, s.coresPerHost / 2, s.coresPerHost, Math.round(between(...s.cpuPct)), s.memGiB * 1024, Math.round(between(...s.memPct)), p.vms, p.vcpus, Math.round((p.vcpus / s.coresPerHost) * 100) / 100, p.vram, p.swap, p.balloon, 'VMware ESXi 8.0.3 build-24280767']);
+      vHost.push([h, dcName, s.name, 'green', 'False', s.coresPerHost >= 40 ? wording('health-check', 'sample-cpu-intel') : wording('health-check', 'sample-cpu-amd'), 2600, 2, s.coresPerHost / 2, s.coresPerHost, Math.round(between(...s.cpuPct)), s.memGiB * 1024, Math.round(between(...s.memPct)), p.vms, p.vcpus, Math.round((p.vcpus / s.coresPerHost) * 100) / 100, p.vram, p.swap, p.balloon, wording('health-check', 'sample-esxi')]);
     });
     vCluster.push([s.name, 'green', s.ha ? 'green' : 'yellow', s.hosts, s.hosts, s.hosts * s.coresPerHost * 2600, s.hosts * s.coresPerHost, s.hosts * s.coresPerHost * 2, s.hosts * s.memGiB * 1073741824, s.ha ? 'True' : 'False', s.ha ? 1 : 0, s.ac ? 'True' : 'False', s.drs !== 'manual' ? 'True' : 'False', s.drs]);
     s.datastores.forEach(([tib, freePct, provPct], i) => {
@@ -109,7 +112,7 @@ export function sampleTables(): Table[] {
     { name: 'vInfo', rows: vInfo }, { name: 'vCPU', rows: vCPU }, { name: 'vMemory', rows: vMemory }, { name: 'vPartition', rows: vPartition },
     { name: 'vSnapshot', rows: vSnapshot }, { name: 'vTools', rows: vTools }, { name: 'vHost', rows: vHost }, { name: 'vCluster', rows: vCluster },
     { name: 'vDatastore', rows: vDatastore },
-    { name: 'vMetaData', rows: [['RVTools major version', 'RVTools version', 'xlsx creation datetime', 'Server'], ['4', '4.6.1', EXPORTED, 'vcenter.sample.isvara.io']] },
+    { name: 'vMetaData', rows: [['RVTools major version', 'RVTools version', 'xlsx creation datetime', 'Server'], ['4', '4.6.1', EXPORTED, wording('health-check', 'sample-vcenter')]] },
   ];
 }
 
@@ -126,9 +129,9 @@ const STORY: Record<string, Story> = {
   'edge-01': { cpu_ready: [0.6, 0, ''], mem_latency: [0, 0, ''], disk_latency: [4, 0, ''], dropped_packets: [0, 0, ''] },
 };
 
-export function sampleReadings(): VmReading[] {
+export function sampleReadings(wording: Wording): VmReading[] {
   const r = rng(4);
-  const tables = sampleTables();
+  const tables = sampleTables(wording);
   const rows = (t: string) => tables.find((x) => x.name === t)!.rows.slice(1) as unknown[][];
   const swapping = new Set(rows('vMemory').filter((m) => Number(m[6]) > 0).map((m) => String(m[0])));
   const vms = rows('vInfo').filter((v) => v[1] === 'poweredOn').map((v) => ({ vm: String(v[0]), cluster: String(v[12]), host: String(v[13]) }));

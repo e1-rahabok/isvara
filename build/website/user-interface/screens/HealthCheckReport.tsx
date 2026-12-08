@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useWording } from '@/site-logic/wording/WordingProvider';
 import { useAgent } from '@/user-interface/ask/AgentProvider';
 import { estateNames } from '@/site-logic/health-check/names';
-import { ANONYMISED_NOTE, anonymisedTables } from '@/site-logic/health-check/anonymise';
+import { anonymisedNote, anonymisedTables } from '@/site-logic/health-check/anonymise';
 import { CLASSES, CLASS_RATIO, lensesIn, withClass, type CheckResult, type ClusterReport, type Finding, type Report, type ReviewItem, type ReviewKind, type ServiceClass } from '@/site-logic/health-check/analyse';
 import { countersFrom, findingsCsv, reportHtml, reportSheets } from '@/site-logic/health-check/report';
 import { bandOf } from '../frame/model';
@@ -107,7 +107,7 @@ export function HealthCheckReport({ report: r, source: from, onReset, onAdd, onT
   const askFinding = (f: Finding) => ask(f.ask);
   const stamp = (r.exportedAt ?? new Date().toISOString()).slice(0, 10);
   const clusterCount = r.totals.clusters, hostCount = r.totals.hosts, vmCount = r.totals.vms.toLocaleString('en-GB'), vcenterCount = r.servers.length;
-  const countersSource = r.contention ? countersFrom(r) : '';
+  const countersSource = r.contention ? countersFrom(r, wording) : '';
   const meta = [
     clusterCount === 1 ? wording('health-check', 'meta-cluster-one', { count: clusterCount }) : wording('health-check', 'meta-clusters', { count: clusterCount }),
     hostCount ? wording('health-check', 'meta-hosts', { count: hostCount }) : '',
@@ -121,16 +121,16 @@ export function HealthCheckReport({ report: r, source: from, onReset, onAdd, onT
     setSaving(kind);
     track('estate', `dl-${kind}`);
     try {
-      if (kind === 'csv') save(`isvara-health-check-findings-${stamp}.csv`, '﻿' + findingsCsv(r), 'text/csv;charset=utf-8');
+      if (kind === 'csv') save(`isvara-health-check-findings-${stamp}.csv`, '﻿' + findingsCsv(r, wording), 'text/csv;charset=utf-8');
       else if (kind === 'pdf') {
-        const p = reportHtml(r, from);
+        const p = reportHtml(r, wording, from);
         printReport(p.title, p.subtitle, p.html, new Date().toLocaleDateString('en-GB', { year: 'numeric', month: 'long', day: 'numeric' }), NOT_OFFICIAL);
       } else {
         const XLSX = await import('xlsx');
         const wb = XLSX.utils.book_new();
         const sheets = kind === 'anon'
-          ? [{ name: 'About', rows: ANONYMISED_NOTE as unknown[][] }, ...anonymisedTables(r.inventory)]
-          : reportSheets(r, from);
+          ? [{ name: 'About', rows: anonymisedNote(wording) as unknown[][] }, ...anonymisedTables(r.inventory, wording)]
+          : reportSheets(r, wording, from);
         for (const s of sheets) {
           const ws = XLSX.utils.aoa_to_sheet(s.rows, { cellDates: true });
           ws['!cols'] = (s.rows[0] ?? []).map((_, i) => ({ wch: Math.min(60, Math.max(8, ...s.rows.slice(0, 200).map((row) => String(row[i] ?? '').length))) }));

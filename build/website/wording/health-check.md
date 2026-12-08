@@ -1,6 +1,6 @@
 # Health check
 
-Address: `/health-check`. This file holds the words of the health check page: the start screen, the reading screen, the report, and the buttons, counts and hints around them. A word in braces, such as {count}, is filled in by the page: keep it. Change the text under a heading. Keep each heading. The text of each check and finding, the report downloads and the error messages are not here yet; the README lists where they are typed.
+Address: `/health-check`. This file holds the words of the health check page: the start screen, the reading screen, the report, and the buttons, counts and hints around them. A word in braces, such as {count}, is filled in by the page: keep it. Change the text under a heading. Keep each heading. The text of each check and finding is not here yet, and neither are the column and sheet names of the downloads; the README lists where they are typed.
 
 ## browser-title
 <!-- Shown: the title of the browser tab and of the share link -->
@@ -649,3 +649,407 @@ That {what} is too large to be one Isvara made.
 ## link-name-live
 <!-- Shown: the name of a live link inside the link messages -->
 live link
+
+## counters-no-rows
+<!-- Shown: the message when a counters file has no data rows -->
+The file has no data rows.
+
+## counters-missing-columns
+<!-- Shown: the message when a counters file lacks columns; {columns} lists them -->
+No column for {columns}. The template shows the expected headers.
+
+## counters-no-matching-rows
+<!-- Shown: the message when no row of a counters file has both a cluster and a VM name -->
+No rows had both a cluster and a VM name.
+
+## counters-column-cpu-ready
+<!-- Shown: the name of the CPU ready column in the message about missing columns -->
+CPU ready (%)
+
+## counters-column-mem-latency
+<!-- Shown: the name of the memory latency column in the message about missing columns -->
+memory latency (%)
+
+## counters-column-disk-latency
+<!-- Shown: the name of the disk latency column in the message about missing columns -->
+disk latency (ms)
+
+## counters-column-dropped-packets
+<!-- Shown: the name of the dropped packets column in the message about missing columns -->
+dropped packets (count)
+
+## counters-column-cluster
+<!-- Shown: the name of the cluster column in the message about missing columns -->
+cluster
+
+## counters-column-host
+<!-- Shown: the name of the host column in the message about missing columns -->
+host
+
+## counters-column-vm
+<!-- Shown: the name of the VM column in the message about missing columns -->
+VM name
+
+## live-link-bad
+<!-- Shown: the message when a live link is not a health check result; {why} is one of the reasons below -->
+That live link is not a health-check result ({why}).
+
+## live-link-why-version
+<!-- Shown: the reason a live link is refused: its version is unknown -->
+unknown version
+
+## live-link-why-no-clusters
+<!-- Shown: the reason a live link is refused: it holds no clusters -->
+no clusters
+
+## live-link-why-too-many
+<!-- Shown: the reason a live link is refused: it holds too many clusters -->
+too many clusters
+
+## live-link-why-no-counters
+<!-- Shown: the reason a live link is refused: it holds no counters -->
+no counters
+
+## live-unnamed-cluster
+<!-- Shown: the name of a cluster in a live link that gives none -->
+Unnamed cluster
+
+## default-source
+<!-- Shown: the name of the source when a live link or a fleet view names none -->
+VCF Operations
+
+## fleet-no-vms
+<!-- Shown: the message when a fleet view holds no VMs -->
+No VMs in this fleet view.
+
+## fleet-default-vcenter
+<!-- Shown: the name of the vCenter when a fleet view names none -->
+vCenter
+
+## fleet-vcenter-product
+<!-- Shown: the product name that a fleet view gives each vCenter -->
+VMware vCenter Server
+
+## fleet-file-name
+<!-- Shown: the name of one vCenter's export of a fleet view; {vcenter} is the vCenter and {source} where the data came from -->
+{vcenter} ({source})
+
+## fleet-esxi-version
+<!-- Shown: the ESXi version of a host in a fleet view; {version} is the release -->
+VMware ESXi {version}
+
+## fleet-esxi-version-build
+<!-- Shown: the ESXi version of a host in a fleet view when the build is known; {version} is the release and {build} the build -->
+VMware ESXi {version} build-{build}
+
+## sample-datacenter
+<!-- Shown: the datacenter of every host and VM of the sample estate -->
+DC-LON
+
+## sample-vcenter
+<!-- Shown: the vCenter of the sample estate -->
+vcenter.sample.isvara.io
+
+## sample-snapshot-old
+<!-- Shown: the name of the older snapshots of the sample estate -->
+before-upgrade
+
+## sample-snapshot-recent
+<!-- Shown: the name of the newer snapshots of the sample estate -->
+pre-patch
+
+## sample-os-windows
+<!-- Shown: the Windows guest system of VMs in the sample estate -->
+Microsoft Windows Server 2022 (64-bit)
+
+## sample-os-rhel
+<!-- Shown: the Red Hat guest system of VMs in the sample estate -->
+Red Hat Enterprise Linux 9 (64-bit)
+
+## sample-os-ubuntu
+<!-- Shown: the Ubuntu guest system of VMs in the sample estate -->
+Ubuntu Linux (64-bit)
+
+## sample-cpu-intel
+<!-- Shown: the processor of the larger hosts of the sample estate -->
+Intel(R) Xeon(R) Gold 6338
+
+## sample-cpu-amd
+<!-- Shown: the processor of the smaller hosts of the sample estate -->
+AMD EPYC 7343
+
+## sample-esxi
+<!-- Shown: the ESXi version of every host of the sample estate -->
+VMware ESXi 8.0.3 build-24280767
+
+## anonymised-note-title
+<!-- Shown: the first line of the About sheet of an anonymised workbook -->
+Anonymised by the Isvara health check (isvara.io/health-check)
+
+## anonymised-note-names
+<!-- Shown: the second line of the About sheet of an anonymised workbook -->
+Every VM, host, cluster, datacenter, vCenter, datastore, snapshot and disk name is replaced; the same original always gets the same replacement.
+
+## anonymised-note-columns
+<!-- Shown: the third line of the About sheet of an anonymised workbook -->
+Only the columns the health check reads are kept: no IP addresses, DNS names, annotations, folders, paths or custom attributes.
+
+## anonymised-note-reuse
+<!-- Shown: the fourth line of the About sheet of an anonymised workbook -->
+Drop this workbook on the health check to get the same scores as the original.
+
+## anonymised-zombie-message
+<!-- Shown: the message of a zombie file in the vHealth sheet of an anonymised workbook -->
+Possibly a zombie file
+
+## anonymised-zombie-type
+<!-- Shown: the type of a zombie file in the vHealth sheet of an anonymised workbook -->
+Zombie
+
+## anonymised-message-removed
+<!-- Shown: the message of any other health entry in the vHealth sheet of an anonymised workbook -->
+Message removed
+
+## counters-from-live
+<!-- Shown: the source of the counters in a report that was read live; {source} is where it was read from -->
+read live from {source}
+
+## counters-from-live-at
+<!-- Shown: the source of the counters in a report that was read live, with its time; {source} is where it was read from and {at} the time -->
+read live from {source} at {at} UTC
+
+## counters-from-export
+<!-- Shown: the source of the counters in a report that was read from a file -->
+from a VCF Operations export
+
+## report-scope-contention
+<!-- Shown: the sentence in the downloads that says contention was scored; {vms} is the number of VMs and {where} where the counters came from -->
+Contention (CPU ready, memory and disk latency, dropped packets) is scored on the Operations Score curve from the counters for {vms} VMs, {where}. RVTools figures are read at export time.
+
+## report-scope-snapshot
+<!-- Shown: the sentence in the downloads that says contention was not scored -->
+RVTools is one snapshot of inventory and configuration. It carries no contention counters (CPU ready, memory and disk latency, dropped packets), so this is not an Operations Score. Add a VCF Operations export of the four counters for that.
+
+## report-basis-threshold
+<!-- Shown: the basis of a finding whose number the guide gives -->
+guide's threshold
+
+## report-basis-principle
+<!-- Shown: the basis of a finding whose number is Isvara's reading of a principle -->
+guide's principle, Isvara's bands
+
+## report-default-source
+<!-- Shown: the name of the source in the downloads when none is given -->
+RVTools export
+
+## report-utc
+<!-- Shown: a time in the downloads; {time} is the date and the hour -->
+{time} UTC
+
+## report-not-in-export
+<!-- Shown: the value in the downloads for a fact that the export does not hold -->
+not in the export
+
+## report-none
+<!-- Shown: the value in the downloads for an empty list -->
+none
+
+## report-na
+<!-- Shown: the value in the downloads and the PDF for a score that does not apply -->
+n/a
+
+## report-not-scored
+<!-- Shown: the band of a cluster that is not scored, in the workbook and the PDF -->
+not scored
+
+## report-title
+<!-- Shown: the name of the report, on the first row of the workbook and at the top of the PDF -->
+Health check
+
+## report-summary-title
+<!-- Shown: the first row of the Summary sheet of the workbook -->
+Isvara health check
+
+## report-label-exported
+<!-- Shown: the label of the export date on the Summary sheet -->
+Exported (vMetaData)
+
+## report-label-rvtools-version
+<!-- Shown: the label of the RVTools version on the Summary sheet -->
+RVTools version
+
+## report-label-vcenter
+<!-- Shown: the label of the vCenter on the Summary sheet when there is one -->
+vCenter
+
+## report-label-vcenters
+<!-- Shown: the label of the vCenters on the Summary sheet when there are several -->
+vCenters
+
+## report-label-tabs
+<!-- Shown: the label of the tabs read on the Summary sheet -->
+Tabs read
+
+## report-label-counters
+<!-- Shown: the label of the contention counters on the Summary sheet -->
+Contention counters
+
+## report-counters-live
+<!-- Shown: the contention counters on the Summary sheet when they were read live; {vms} is the number of VMs and {where} where they came from -->
+{vms} VMs, {where}
+
+## report-counters-matched
+<!-- Shown: the contention counters on the Summary sheet when they came from a file; {vms} is the number of VMs, {where} where they came from and {matched} how many match the inventory -->
+{vms} VMs, {where}, {matched} matched to the RVTools inventory
+
+## report-label-estate-score
+<!-- Shown: the label of the estate score on the Summary sheet -->
+Estate score (VM-weighted)
+
+## report-label-estate-band
+<!-- Shown: the label of the estate band on the Summary sheet -->
+Estate band
+
+## report-label-clusters
+<!-- Shown: the label of the number of clusters on the Summary sheet -->
+Clusters
+
+## report-label-hosts
+<!-- Shown: the label of the number of hosts on the Summary sheet -->
+Hosts
+
+## report-label-vms
+<!-- Shown: the label of the number of VMs on the Summary sheet -->
+VMs
+
+## report-label-powered-on
+<!-- Shown: the label of the number of powered-on VMs on the Summary sheet -->
+Powered on
+
+## report-label-templates
+<!-- Shown: the label of the number of templates on the Summary sheet -->
+Templates
+
+## report-label-datastores
+<!-- Shown: the label of the number of datastores on the Summary sheet -->
+Datastores
+
+## report-label-snapshots
+<!-- Shown: the label of the number of snapshots on the Summary sheet -->
+Snapshots
+
+## report-label-findings
+<!-- Shown: the label of the number of findings on the Summary sheet -->
+Findings
+
+## report-how-title
+<!-- Shown: the heading of the explanation on the Summary sheet -->
+How to read this
+
+## report-how-checks
+<!-- Shown: the first line of the explanation on the Summary sheet -->
+Each check applies a rule from the private-cloud guide at isvara.io. Scores use the site's four bands: green 75-100, yellow 50-74, orange 25-49, red 0-24.
+
+## report-how-weightage
+<!-- Shown: the second line of the explanation on the Summary sheet -->
+A cluster's score combines its checks with the guide's progressive weightage (green x1, yellow x2, orange x4, red x8). The estate score weights clusters by VM count.
+
+## report-how-overcommit
+<!-- Shown: the third line of the explanation on the Summary sheet -->
+Overcommit is graded against the cluster's class of service when it has one (Gold, Silver or Bronze, set on the screen or read from the cluster's name); otherwise against the guide's general levels.
+
+## report-how-basis
+<!-- Shown: the fourth line of the explanation on the Summary sheet -->
+"Basis" says whether the guide gives the number used for red, or only the principle (the band edges are then Isvara's).
+
+## report-not-checked
+<!-- Shown: the heading of the list of checks skipped for want of a tab on the Summary sheet -->
+Not checked (tab missing from the export)
+
+## report-notes-title
+<!-- Shown: the heading of the notes from reading the file on the Summary sheet -->
+Notes from reading the file
+
+## report-area-contention
+<!-- Shown: the name of the contention area in the Area column of the findings -->
+Contention
+
+## report-area-memory
+<!-- Shown: the name of the memory area in the Area column of the findings -->
+Memory
+
+## report-area-cpu
+<!-- Shown: the name of the CPU area in the Area column of the findings -->
+CPU
+
+## report-area-storage
+<!-- Shown: the name of the storage area in the Area column of the findings -->
+Storage
+
+## report-area-config
+<!-- Shown: the name of the configuration area in the Area column of the findings -->
+Configuration
+
+## report-pdf-exported
+<!-- Shown: the export date in the subtitle of the PDF; {date} is the day -->
+exported {date}
+
+## report-pdf-no-date
+<!-- Shown: the export date in the subtitle of the PDF when the export holds none -->
+export date not recorded
+
+## report-pdf-size
+<!-- Shown: the size of a cluster in the PDF; {hosts} and {vms} are the counts -->
+{hosts} hosts · {vms} VMs
+
+## report-pdf-size-counters
+<!-- Shown: the size of a cluster in the PDF that only has counters; {readings} is the number of VMs -->
+{readings} VMs (counters)
+
+## report-pdf-score
+<!-- Shown: the score of a finding in the PDF; {score} is the number and {band} its band -->
+{score}/100 {band}
+
+## report-pdf-totals
+<!-- Shown: the counts after the file name at the top of the PDF -->
+{clusters} clusters, {hosts} hosts, {vms} VMs
+
+## report-pdf-estate
+<!-- Shown: the estate score line of the PDF; {score} is the score with its band and {findings} the number of findings -->
+Estate score {score}, VM-weighted. {findings} findings, worst first below.
+
+## report-pdf-clusters
+<!-- Shown: the heading of the clusters table in the PDF -->
+Clusters
+
+## report-pdf-th-cluster
+<!-- Shown: the heading of the first column of the clusters table in the PDF -->
+Cluster
+
+## report-pdf-th-score
+<!-- Shown: the heading of the last column of the clusters table in the PDF -->
+Score
+
+## report-pdf-fix-order
+<!-- Shown: the heading of the findings in the PDF -->
+Fix in this order
+
+## report-pdf-no-findings
+<!-- Shown: the line of the PDF when there is no finding -->
+No findings: every check is green.
+
+## report-pdf-more
+<!-- Shown: the line of the PDF when more findings exist than it shows; {count} is how many more -->
+{count} more in the workbook download.
+
+## report-pdf-review
+<!-- Shown: the heading of the items to review in the PDF -->
+To review
+
+## report-pdf-about-title
+<!-- Shown: the heading of the last section of the PDF -->
+About this report
+
+## report-pdf-about
+<!-- Shown: the last section of the PDF; {scope} is the sentence that says whether contention was scored -->
+Each check applies a rule from the guide; "guide's principle" means the guide gives the rule but not the number, and the band edges are Isvara's. {scope}
