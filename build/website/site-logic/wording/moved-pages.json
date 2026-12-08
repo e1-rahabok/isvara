@@ -146,5 +146,11 @@
   ],
   "read-notes": [
     "app/(reading)/read/notes/[note]/page.tsx"
+  ],
+  "read-page": [
+    "app/(reading)/read/[slug]/[...page]/page.tsx",
+    "user-interface/reader/ChapterNav.tsx",
+    "user-interface/reader/CourseTrail.tsx",
+    "user-interface/reader/SelectToAsk.tsx"
   ]
 }

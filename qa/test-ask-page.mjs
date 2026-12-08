@@ -4,6 +4,7 @@
 //   BASE_URL=http://localhost:3000 STUB_URL=http://127.0.0.1:4599 CHROME_PATH=... node ../../qa/test-ask-page.mjs
 // T-ASK-001a, 002a, 002b, 003a, 003b, 003d, 004a, 005a, 007a, 008a, 010a, 011a, 013b (page parts).
 import { req } from './lib/website-modules.mjs'
+import { wordingEntry } from './lib/wording.mjs';
 const { chromium } = req('playwright-core');
 
 const base = process.env.BASE_URL ?? 'http://localhost:3000';
@@ -109,7 +110,7 @@ const sentence = await p.evaluate(() => {
   const r = document.createRange(); r.selectNodeContents(el); const s = getSelection(); s.removeAllRanges(); s.addRange(r);
   return el.textContent.replace(/\s+/g, ' ').trim().slice(0, 40);
 });
-await p.getByLabel('Ask about the selected passage').click({ timeout: 5000 });
+await p.getByLabel(wordingEntry('read-page', 'ask-button-label')).click({ timeout: 5000 });
 await p.getByRole('button', { name: 'Ask', exact: true }).click();
 await p.locator('[data-source-link]').first().waitFor({ timeout: 40000 });
 const [fromBook] = await answers();

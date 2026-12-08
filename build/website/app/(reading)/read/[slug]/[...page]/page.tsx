@@ -23,6 +23,9 @@ import { CourseTrail } from '@/user-interface/reader/CourseTrail';
 import { courseModel, courseTopics } from '@/site-logic/book-reading/learnModels';
 import { coursesOfPage } from '@/site-logic/book-reading/pageFrame.mjs';
 import { OG_IMAGE } from '@/site-logic/common/seo';
+import { readWording as wording } from '@/site-logic/wording/server';
+import { loadWording } from '@/site-logic/wording/load';
+import { WordingProvider } from '@/site-logic/wording/WordingProvider';
 
 /** The chapters of the four counters, where the reader can score a reading of that counter. */
 
@@ -40,18 +43,16 @@ const MEDIA_BASE = process.env.NEXT_PUBLIC_BOOK_MEDIA_BASE ?? '';
 // lastModified at build the same way. Invisible to readers.
 const BUILT_ISO = new Date().toISOString();
 
-const DESCRIPTIONS: Record<string, string> = {
-  'exec-summary':
-    'The whole idea of running a private cloud on VMware Cloud Foundation and vSphere: what good operations looks like, SLAs, and the operations score. The executive summary of the Isvara guide.',
-  'part-1':
-    'The concepts of private-cloud operations on VMware Cloud Foundation and vSphere: the pillars of operations management and a new paradigm for multi-cloud. Part 1 of the Isvara guide.',
-  'part-2':
-    'Putting the concepts to work: the dashboards, alerts and reports that operate a private cloud on VMware Cloud Foundation and vSphere, for each persona. Part 2 of the Isvara guide.',
-  'part-3':
-    'The reference counters: every vSphere performance metric across the consumer and provider realms, with the SLI thresholds and the operations score. Part 3 of the Isvara guide.',
-  'part-4':
-    'Supporting material for private-cloud operations: query techniques for building your own metrics and views, plus the terminology. Part 4 of the Isvara guide.',
-};
+// The summary of each part of the Book, which a page without sections shows in its search description. Read inside a function, because the words are read when a page is built.
+function summaries(): Record<string, string> {
+  return {
+    'exec-summary': wording('read-page', 'summary-exec-summary'),
+    'part-1': wording('read-page', 'summary-part-1'),
+    'part-2': wording('read-page', 'summary-part-2'),
+    'part-3': wording('read-page', 'summary-part-3'),
+    'part-4': wording('read-page', 'summary-part-4'),
+  };
+}
 
 // Search-intent metadata per chapter page. The title carries the Part's domain keyword (PART_TOPIC)
 // in place of the bare "Part N", and the description is built from the chapter's own sub-section
@@ -59,13 +60,15 @@ const DESCRIPTIONS: Record<string, string> = {
 // a page has no sub-sections (the Part landing pages). This is head/JSON-LD metadata ONLY: the reader
 // UI, sidebar, in-page anchors and Ask citations use pg.title and the page/anchor slugs directly, so
 // tuning these strings changes nothing a reader interacts with.
-const PART_TOPIC: Record<string, string> = {
-  'exec-summary': 'private cloud operations',
-  'part-1': 'operations concepts',
-  'part-2': 'dashboards and alerts',
-  'part-3': 'vSphere metrics',
-  'part-4': 'operations reference',
-};
+function topics(): Record<string, string> {
+  return {
+    'exec-summary': wording('read-page', 'topic-exec-summary'),
+    'part-1': wording('read-page', 'topic-part-1'),
+    'part-2': wording('read-page', 'topic-part-2'),
+    'part-3': wording('read-page', 'topic-part-3'),
+    'part-4': wording('read-page', 'topic-part-4'),
+  };
+}
 
 // 155 keeps the finished string (plus the ellipsis) inside the 25-160 character meta-description
 // bound the site holds itself to — Bing Webmaster flags anything longer, and both branches below
@@ -78,16 +81,19 @@ function clip(s: string, n = 155): string {
 }
 
 function chapterMeta(slug: string, page: string, bookTitle: string, pgTitle: string): { title: string; description: string } {
-  const topic = PART_TOPIC[slug] ?? 'private cloud operations';
-  const title = `${pgTitle} · ${topic} · Isvara`;
+  const topic = topics()[slug] ?? wording('read-page', 'topic-default');
+  const title = wording('read-page', 'browser-title', { title: pgTitle, topic });
   // Sub-section headings on this page, minus the page's own heading (so it does not list itself).
   const here = sectionsForPage(slug, page).map((s) => s.title);
   const own = outlineForBook(slug).find((c) => c.page === page)?.sections.map((s) => s.title) ?? []; // a chapter's own page lists its sections
   const subs = (here.length ? here : own).filter((t) => t && t !== pgTitle).slice(0, 4);
+  const sections = subs.join(', ');
+  const fallback = wording('read-page', 'summary-default', { book: bookTitle });
+  const summary = summaries()[slug] ?? fallback;
   const description = clip(
     subs.length
-      ? `${pgTitle} in the Isvara guide to private cloud operations on VMware Cloud Foundation and vSphere. Covers ${subs.join(', ')}.`
-      : `${pgTitle} — ${DESCRIPTIONS[slug] ?? `part of ${bookTitle}, the Isvara private-cloud guide.`}`,
+      ? wording('read-page', 'browser-description-sections', { title: pgTitle, sections })
+      : wording('read-page', 'browser-description-plain', { title: pgTitle, summary }),
   );
   return { title, description };
 }
@@ -141,17 +147,19 @@ export default async function Page({ params }: { params: Promise<{ slug: string;
   const chapter = `${book.title} — ${pg.title} (${book.altitude})`;
 
   // Previous and next: the adjacent pages, then the adjacent books at a book's ends.
+  const previousLabel = wording('read-page', 'previous');
+  const nextLabel = wording('read-page', 'next');
   type Adj = { href: string; title: string; kicker: string } | null;
   let prev: Adj = null, next: Adj = null;
-  if (idx > 0) prev = { href: read(slug, pages[idx - 1].slug), title: numbered(pages[idx - 1].num, pages[idx - 1].title), kicker: '← Previous' };
+  if (idx > 0) prev = { href: read(slug, pages[idx - 1].slug), title: numbered(pages[idx - 1].num, pages[idx - 1].title), kicker: previousLabel };
   else if (bIdx > 0) {
     const pb = bookList[bIdx - 1], pp = pagesForBook(pb.id);
-    if (pp.length) prev = { href: read(pb.id, pp[pp.length - 1].slug), title: label(pb), kicker: '← Previous' };
+    if (pp.length) prev = { href: read(pb.id, pp[pp.length - 1].slug), title: label(pb), kicker: previousLabel };
   }
-  if (idx < pages.length - 1) next = { href: read(slug, pages[idx + 1].slug), title: numbered(pages[idx + 1].num, pages[idx + 1].title), kicker: 'Next →' };
+  if (idx < pages.length - 1) next = { href: read(slug, pages[idx + 1].slug), title: numbered(pages[idx + 1].num, pages[idx + 1].title), kicker: nextLabel };
   else if (bIdx < bookList.length - 1) {
     const nb = bookList[bIdx + 1], np = pagesForBook(nb.id);
-    if (np.length) next = { href: read(nb.id, np[0].slug), title: label(nb), kicker: 'Next →' };
+    if (np.length) next = { href: read(nb.id, np[0].slug), title: label(nb), kicker: nextLabel };
   }
 
   // R-CONTENT-006: the courses that use this page, and every lesson's title for "Next lesson".
@@ -162,6 +170,8 @@ export default async function Page({ params }: { params: Promise<{ slug: string;
 
   const url = `${SITE_URL}/read/${slug}/${page}`;
   const { description } = chapterMeta(slug, page, book.title, pg.title);
+  const trailHome = wording('read-page', 'trail-home');
+  const trailGuide = wording('read-page', 'trail-guide');
   const articleLd = {
     '@context': 'https://schema.org',
     '@graph': [
@@ -187,8 +197,8 @@ export default async function Page({ params }: { params: Promise<{ slug: string;
       {
         '@type': 'BreadcrumbList',
         itemListElement: [
-          { '@type': 'ListItem', position: 1, name: 'Home', item: SITE_URL },
-          { '@type': 'ListItem', position: 2, name: 'The Guide', item: `${SITE_URL}/guide` },
+          { '@type': 'ListItem', position: 1, name: trailHome, item: SITE_URL },
+          { '@type': 'ListItem', position: 2, name: trailGuide, item: `${SITE_URL}/guide` },
           { '@type': 'ListItem', position: 3, name: book.title, item: `${SITE_URL}/read/${slug}/${pages[0].slug}` },
           { '@type': 'ListItem', position: 4, name: pg.title, item: url },
         ],
@@ -196,11 +206,20 @@ export default async function Page({ params }: { params: Promise<{ slug: string;
     ],
   };
 
+  const navLabel = wording('read-page', 'nav-label');
+  const chaptersButton = wording('read-page', 'chapters-button');
+  const technicalNotes = wording('read-page', 'technical-notes');
+  const inThisChapter = wording('read-page', 'in-this-chapter');
+  const sectionsLabel = wording('read-page', 'sections-label', { title: pg.title });
+  const downloadLabel = wording('read-page', 'download');
+  const editionName = `${edition.name}, ${edition.edition}`;
+  const firstAuthor = book.byline.split(',')[0];
+  const footerLine = wording('read-page', 'footer-line', { book: label(book), edition: editionName, author: firstAuthor });
   const kicker: React.CSSProperties = { fontFamily: MONO, fontSize: '12px', letterSpacing: '.08em', textTransform: 'uppercase', color: 'var(--mute)' };
   const adjCard: React.CSSProperties = { display: 'block', padding: '18px 20px', border: '1px solid rgba(var(--line-rgb),.12)', borderRadius: '10px' };
 
   return (
-    <>
+    <WordingProvider files={loadWording(['read-page'])}>
     {MEDIA_BASE && <link rel="preconnect" href={MEDIA_BASE} />}
     <script type="application/ld+json">{JSON.stringify(articleLd)}</script>
     <HashResolver book={slug} page={page} />
@@ -208,9 +227,9 @@ export default async function Page({ params }: { params: Promise<{ slug: string;
     <ReaderLightbox />
     <ReaderSelectToAsk pageTitle={pg.title} />
     <main style={{ display: 'flex', flexWrap: 'wrap', gap: 'clamp(28px,4vw,64px)', maxWidth: '1720px', margin: '0 auto', padding: 'clamp(28px,4vw,56px) clamp(18px,3vw,48px) clamp(64px,8vw,104px)', alignItems: 'flex-start' }}>
-      <nav aria-label="The guide" className="sig-reader-nav sig-reader-wide" style={{ flex: '0 1 260px', minWidth: 'min(100%,220px)', position: 'sticky', top: '96px', maxHeight: 'calc(100vh - 120px)', overflowY: 'auto' }}>
-        <ChapterNav here={`${label(book)} · ${numbered(pg.num, pg.title)}`}>
-        <div style={kicker}>The guide</div>
+      <nav aria-label={navLabel} className="sig-reader-nav sig-reader-wide" style={{ flex: '0 1 260px', minWidth: 'min(100%,220px)', position: 'sticky', top: '96px', maxHeight: 'calc(100vh - 120px)', overflowY: 'auto' }}>
+        <ChapterNav here={`${label(book)} · ${numbered(pg.num, pg.title)}`} label={chaptersButton}>
+        <div style={kicker}>{navLabel}</div>
         <div style={{ display: 'flex', flexDirection: 'column', marginTop: '14px', borderTop: '1px solid rgba(var(--line-rgb),.1)' }}>
           {PARTS.map((p) => {
             const current = p.id === slug;
@@ -262,7 +281,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string;
           <div style={{ padding: '12px 0', borderBottom: '1px solid rgba(var(--line-rgb),.08)' }}>
             <div style={{ display: 'flex', gap: '12px', alignItems: 'baseline', fontSize: '14.5px', color: 'var(--ink3)' }}>
               <span style={{ fontFamily: MONO, fontSize: '11.5px', color: 'var(--dim)' }}>+</span>
-              <span style={{ flex: '1' }}>Technical notes</span>
+              <span style={{ flex: '1' }}>{technicalNotes}</span>
             </div>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '2px', margin: '10px 0 0 28px', fontSize: '13.5px' }}>
               {noteEntries().map((n) => <Link key={n.id} href={noteHref(n.id)} className="h-text-accent" style={{ padding: '6px 10px', color: 'var(--mute2)' }}>{n.title}</Link>)}
@@ -274,8 +293,8 @@ export default async function Page({ params }: { params: Promise<{ slug: string;
 
       <article style={{ flex: '1 1 480px', minWidth: '0', maxWidth: '1000px' }}>
         {chapterSections.length > 0 && (
-          <nav aria-label={`Sections of ${pg.title}`} data-chapter-sections style={{ margin: '28px 0 0' }}>
-            <div style={kicker}>In this chapter</div>
+          <nav aria-label={sectionsLabel} data-chapter-sections style={{ margin: '28px 0 0' }}>
+            <div style={kicker}>{inThisChapter}</div>
             <ul style={{ listStyle: 'none', margin: '12px 0 0', padding: 0, display: 'flex', flexDirection: 'column', gap: '6px', fontSize: '17px' }}>
               {chapterSections.map((e) => <li key={e.num}><Link href={addressOfEntry(slug, e)} className="h-text-accent">{numbered(e.num, e.title)}</Link></li>)}
             </ul>
@@ -298,12 +317,12 @@ export default async function Page({ params }: { params: Promise<{ slug: string;
           )}
         </div>
         <footer data-edition style={{ marginTop: '40px', paddingTop: '16px', borderTop: '1px solid rgba(var(--line-rgb),.1)', fontFamily: MONO, fontSize: '12.5px', lineHeight: 1.7, color: 'var(--mute)' }}>
-          {label(book)} of {edition.name}, {edition.edition}, by {book.byline.split(',')[0]}.{' '}
-          <a href={`/api/download/${slug}`} className="h-text-accent" style={{ color: 'var(--accent)' }}>Download this book (PDF)</a>
+          {footerLine}{' '}
+          <a href={`/api/download/${slug}`} className="h-text-accent" style={{ color: 'var(--accent)' }}>{downloadLabel}</a>
         </footer>
       </article>
 
     </main>
-    </>
+    </WordingProvider>
   );
 }

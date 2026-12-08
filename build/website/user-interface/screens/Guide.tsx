@@ -31,7 +31,7 @@ export function Guide({ book }: { book: string }) {
   return (
     <main style={{ display: 'flex', flexWrap: 'wrap', gap: 'clamp(28px,4vw,64px)', maxWidth: '1720px', margin: '0 auto', padding: 'clamp(28px,4vw,56px) clamp(18px,3vw,48px) clamp(64px,8vw,104px)', alignItems: 'flex-start' }}>
       <nav aria-label="The guide" className="sig-reader-nav sig-reader-wide" style={{ flex: '0 1 260px', minWidth: 'min(100%,220px)', position: 'sticky', top: '96px', maxHeight: 'calc(100vh - 120px)', overflowY: 'auto' }}>
-        <ChapterNav here={`${part.name} · overview`}>
+        <ChapterNav here={`${part.name} · overview`} label="Chapters">
         <div style={{ fontFamily: MONO, fontSize: '12px', letterSpacing: '.08em', textTransform: 'uppercase', color: 'var(--mute)' }}>The guide</div>
         <div style={{ display: 'flex', flexDirection: 'column', marginTop: '14px', borderTop: '1px solid rgba(var(--line-rgb),.1)' }}>
           {PARTS.map((p) => {

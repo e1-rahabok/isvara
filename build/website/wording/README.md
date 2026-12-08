@@ -45,6 +45,7 @@ Move status: in progress
 | The templates page | `/how-its-built/templates` | [how-its-built-templates.md](how-its-built-templates.md) |
 | One template | `/how-its-built/templates/<name>` | [how-its-built-template.md](how-its-built-template.md) |
 | A technical note | `/read/notes/<note>` | [read-notes.md](read-notes.md) |
+| A page of the Book | `/read/<book>/<page>` | [read-page.md](read-page.md) |
 | A knowledge file | `/knowledge/<id>` | [knowledge-file.md](knowledge-file.md) |
 
 ## Pages not yet moved
@@ -58,7 +59,6 @@ The words of these pages are still in the site's code, except for a page that is
 - `practice-mastery`
 - `practice-quiz`
 - `practice-week`
-- `read-page`
 - `weekly-changes`
 - `weekly-changes-entry`
 
