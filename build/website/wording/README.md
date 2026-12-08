@@ -48,6 +48,7 @@ Move status: in progress
 | The templates page | `/how-its-built/templates` | [how-its-built-templates.md](how-its-built-templates.md) |
 | One template | `/how-its-built/templates/<name>` | [how-its-built-template.md](how-its-built-template.md) |
 | A technical note | `/read/notes/<note>` | [read-notes.md](read-notes.md) |
+| The five other infographics | `/infographics/<id>` | [infographic-other.md](infographic-other.md) |
 | What's New | `/whats-new` | [weekly-changes.md](weekly-changes.md) |
 | One week of What's New | `/whats-new/<week>` | [weekly-changes-entry.md](weekly-changes-entry.md) |
 | A knowledge file | `/knowledge/<id>` | [knowledge-file.md](knowledge-file.md) |
@@ -56,7 +57,6 @@ Move status: in progress
 
 The words of these pages are still in the site's code, except for a page that is specified and not yet built: its draft is in `design/wording-drafts/` until the build moves it here (R-WORDING-006). Each moves in its own pull request (R-WORDING-006), and its file joins the table.
 
-- `infographic-other`
 - `practice-mastery`
 - `practice-quiz`
 - `practice-week`
@@ -128,10 +128,9 @@ Moved in the second Home pull request: the tab-title ending, the keywords, and t
 - The "Know this area? Write to us" links.
   - Typed in `user-interface/learn/WriteToUs.tsx`, shared by several pages, and not yet on the lint list.
   - Read by visitors.
-- The description of the SP5 drawing.
-  - Typed in `site-logic/infographics/diagrams.mjs`, which a script also reads, so it cannot read the wording folder yet.
-  - Holds the same definition of the SP5 Framework as `common.md`, entry `sp5-framework`. It moves with the drawings' pages.
-  - Read by visitors and search engines.
+- The words in the boxes of five drawings, and in the author's originals.
+  - Typed in `site-logic/infographics/` (`diagrams.mjs`, `originals.mjs`, `pillarsBody.mjs`, `cadenceMap.mjs`): the boxes of the drawings of proactive operations, alert flow, the pillars, and the consumer and the provider are replaced by the author's original, and the cadence map has its own file. They move in later pull requests; the SP5 drawing's boxes have moved.
+  - Read by visitors.
 
 ## Pages with no wording of their own
 
