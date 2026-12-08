@@ -48,7 +48,7 @@ export function HealthCheck() {
     const back = S.estate;
     set({ estate: 'reading', stage: wording('health-check', 'stage-opening', { name: named }) });
     try {
-      const r = await readFiles(files, (stage) => set({ stage }), base);
+      const r = await readFiles(files, (stage) => set({ stage }), wording, base);
       loadReport(r, source);
       // Fleet Console reads workbooks; kept in memory so "Open in Fleet Console" can hand them over.
       const books = files.filter((f) => /\.(xlsx|xlsm|xls)$/i.test(f.name));
@@ -72,7 +72,7 @@ export function HealthCheck() {
       setErr(null);
       set({ estate: 'reading', stage: wording('health-check', 'stage-live') });
       try {
-        const p = await readLiveHash(window.location.hash);
+        const p = await readLiveHash(window.location.hash, wording);
         const from = p.source;
         loadReport(analyse(parseInventory([]), { contention: p.clusters, live: { at: p.at, source: from } }), wording('health-check', 'source-live', { source: from }));
         track('estate', 'live');

@@ -3,6 +3,7 @@
 // estate, site-logic/health-check/fleet.ts), each JSON deflated and base64url-encoded. The fragment never reaches
 // the server; it is decoded here, in the browser, and parsed strictly, since anyone can craft a link.
 import { LIVE_PREFIX, parseLive, type LivePayload } from '@/site-logic/health-check/counters';
+import type { Wording } from '@/site-logic/wording/WordingProvider';
 
 export const isLiveHash = (hash: string) => hash.startsWith(LIVE_PREFIX);
 // The MCP tools never write a link over 60k characters; a crafted one is refused before it is
@@ -11,9 +12,9 @@ const MAX_LINK = 100_000;
 const MAX_JSON = 8 * 1024 * 1024;
 
 /** The JSON a link's fragment carries after `prefix`; `what` names it in the errors ("live link"). */
-export async function readDeflatedHash(hash: string, prefix: string, what: string): Promise<unknown> {
-  if (hash.length > MAX_LINK) throw new Error(`That ${what} is too long to be one Isvara made.`);
-  const damaged = `That ${what} is damaged: it may have been cut short when it was copied.`;
+export async function readDeflatedHash(hash: string, prefix: string, what: string, wording: Wording): Promise<unknown> {
+  if (hash.length > MAX_LINK) throw new Error(wording('health-check', 'link-too-long', { what }));
+  const damaged = wording('health-check', 'link-damaged', { what });
   const b64 = hash.slice(prefix.length).replace(/-/g, '+').replace(/_/g, '/');
   let bytes: Uint8Array<ArrayBuffer>;
   try {
@@ -22,7 +23,7 @@ export async function readDeflatedHash(hash: string, prefix: string, what: strin
   } catch {
     throw new Error(damaged);
   }
-  if (typeof DecompressionStream === 'undefined') throw new Error(`This browser cannot open a ${what}. Try a current Chrome, Edge, Firefox or Safari.`);
+  if (typeof DecompressionStream === 'undefined') throw new Error(wording('health-check', 'link-no-inflate', { what }));
   let text = '';
   let tooBig = false;
   try {
@@ -40,10 +41,10 @@ export async function readDeflatedHash(hash: string, prefix: string, what: strin
   } catch {
     throw new Error(damaged);
   }
-  if (tooBig) throw new Error(`That ${what} is too large to be one Isvara made.`);
+  if (tooBig) throw new Error(wording('health-check', 'link-too-large', { what }));
   try { return JSON.parse(text); } catch { throw new Error(damaged); }
 }
 
-export async function readLiveHash(hash: string): Promise<LivePayload> {
-  return parseLive(await readDeflatedHash(hash, LIVE_PREFIX, 'live link'));
+export async function readLiveHash(hash: string, wording: Wording): Promise<LivePayload> {
+  return parseLive(await readDeflatedHash(hash, LIVE_PREFIX, wording('health-check', 'link-name-live'), wording));
 }

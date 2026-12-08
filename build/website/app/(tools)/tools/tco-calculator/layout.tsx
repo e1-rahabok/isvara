@@ -13,5 +13,5 @@ export const metadata: Metadata = {
 };
 
 export default function TcoCalculatorLayout({ children }: { children: React.ReactNode }) {
-  return <WordingProvider files={loadWording(['tool-tco-calculator', 'common'])}>{children}</WordingProvider>;
+  return <WordingProvider files={loadWording(['tool-tco-calculator', 'health-check', 'common'])}>{children}</WordingProvider>;
 }

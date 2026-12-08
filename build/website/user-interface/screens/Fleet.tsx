@@ -5,6 +5,7 @@ import type { VmReading } from '@/site-logic/health-check/counters';
 import { FLEET_PREFIX, fleetExports, parseFleet } from '@/site-logic/health-check/fleet';
 import { readDeflatedHash } from '../health-check/live';
 import { useSig } from '../frame/store';
+import { useWording } from '@/site-logic/wording/WordingProvider';
 
 // Fleet Console (build/your-own-vcenter/, built into public/fleet-console/ by a build that no longer exists: the page waits for its removal (R-TOOL-007)): every
 // vCenter from a set of RVTools exports in a vSphere-style console. It stays self-contained and owns
@@ -48,6 +49,7 @@ async function isvaraReport(d: Ask, readings: VmReading[]) {
 }
 
 export function Fleet() {
+  const wording = useRef(useWording());
   const { S, set } = useSig();
   const frame = useRef<HTMLIFrameElement>(null);
   // The workbooks from the health check, taken once; the store lets go of them straight away.
@@ -65,7 +67,7 @@ export function Fleet() {
       return { file: x.file, raw: x.raw };
     });
     if (window.location.hash.startsWith(FLEET_PREFIX)) {
-      pending.current = readDeflatedHash(window.location.hash, FLEET_PREFIX, 'fleet view link').then(fromJson);
+      pending.current = readDeflatedHash(window.location.hash, FLEET_PREFIX, 'fleet view link', wording.current).then(fromJson);
     }
     const onMessage = async (e: MessageEvent) => {
       if (e.origin !== window.location.origin || !win() || e.source !== win() || !e.data) return;
