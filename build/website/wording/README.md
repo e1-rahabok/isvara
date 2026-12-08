@@ -40,6 +40,7 @@ Move status: in progress
 | Failover capacity | `/tools/failover-capacity` | [tool-failover-capacity.md](tool-failover-capacity.md) |
 | TCO calculator | `/tools/tco-calculator` | [tool-tco-calculator.md](tool-tco-calculator.md) |
 | Spec-driven Development contents | `/how-its-built` | [how-its-built.md](how-its-built.md) |
+| The I/O path infographic | `/infographics/io-path` | [infographic-io-path.md](infographic-io-path.md) |
 
 ## Pages not yet moved
 
@@ -48,7 +49,6 @@ The words of these pages are still in the site's code, except for a page that is
 - `how-its-built-chapter`
 - `how-its-built-template`
 - `how-its-built-templates`
-- `infographic-io-path`
 - `infographic-other`
 - `knowledge-file`
 - `learn-lesson`

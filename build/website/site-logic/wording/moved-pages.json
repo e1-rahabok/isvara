@@ -127,5 +127,9 @@
   "mcp": [
     "user-interface/screens/Mcp.tsx",
     "app/(asking)/mcp/page.tsx"
+  ],
+  "infographic-io-path": [
+    "app/(reading)/infographics/io-path/page.tsx",
+    "site-logic/infographics/ioPath.mjs"
   ]
 }

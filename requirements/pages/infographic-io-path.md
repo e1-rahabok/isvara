@@ -22,7 +22,7 @@ Draws one storage write from an application in a VM to the storage hardware, wit
 
 The technical notes of Agent E2 and the Book. It stops at controller memory and media; no array is drawn.
 
-The words: still in the code of the page. They move to `build/website/wording/infographic-io-path.md` in their own pull request (R-WORDING-006).
+The words: `build/website/wording/infographic-io-path.md` (R-WORDING-006). The drawing's words are there too: `node scripts/draw-io-path.mjs` draws the SVG again from that file.
 
 ## More detail
 

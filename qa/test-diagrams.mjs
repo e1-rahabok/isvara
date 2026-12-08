@@ -96,7 +96,7 @@ if (base) {
       // The review times are the four cards and the lines of the list for the four cadences. The author's panels hold other figures in their own
       // words ("Think 1 minute, not 10 minutes" in the NOC screen panel), and the corrections list quotes the original's "0.5 day": none of that is a review time.
       const cards = [...pages.cadence.html.matchAll(/<span class="val">(?:<svg[\s\S]*?<\/svg>)?([^<]+)<\/span>/g)].map((m) => m[1])
-      const cadList = text((pages.cadence.html.split('data-diagram-text')[1] ?? '').split('The text of every box')[1] ?? '')
+      const cadList = text((pages.cadence.html.split('data-diagram-text')[1] ?? '').split('</h2>')[1] ?? '')
       const cad = `${cards.join(' ')} ${(cadList.match(/(Live|Daily|Weekly|Monthly), review time [^.]*\./g) ?? []).join(' ')}`
       expect(cards.length === 4, `003a: the cadence drawing has ${cards.length} review times on its cards, wanted 4`)
       for (const w of ['5 seconds', '5 minutes', '1 hour', '1 day']) expect(cad.includes(w), `003a: the cadence drawing lacks "${w}"`)
