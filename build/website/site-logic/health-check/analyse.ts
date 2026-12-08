@@ -16,7 +16,7 @@
 import { THRESHOLDS, band, scoreFor, type Band, type Metric } from '@/site-logic/calculators/opsScore';
 import { WEIGHT } from '@/site-logic/calculators/clusterKpi';
 import { contentionNames, CONTENTION_READ, DEPTH_SHARE, METRICS, summarise, type ClusterContention, type ContentionSummary, type VmReading } from './counters';
-import type { ClusterCfg, Datastore, Host, Inventory, Partition, Snapshot, Vm } from './parse';
+import { noteText, type ClusterCfg, type Datastore, type Host, type Inventory, type Partition, type Snapshot, type Vm } from './parse';
 import type { Wording } from '@/site-logic/wording/WordingProvider';
 
 export type Lens = 'contention' | 'memory' | 'cpu' | 'storage' | 'config';
@@ -83,7 +83,10 @@ export type Report = {
   estateScore: number; estateBand: Band;
   clusters: ClusterReport[]; findings: Finding[]; review: ReviewItem[];
   /** Checks that could not run, and why (a tab missing from the export). */
-  skipped: string[]; notes: string[];
+  skipped: string[];
+  /** What reading the file noted, in words. Empty from analyse, which may run in a worker that carries no words: the main thread
+   *  fills it with withNotes from the inventory's notes. */
+  notes: string[];
   /** The contention input, when loaded: how many VM readings, how many matched an inventory VM, and
    *  any clusters that appear only in the counters. */
   contention: { vms: number; matched: number; onlyInCounters: string[]; live: { at: string; source: string } | null } | null;
@@ -729,7 +732,7 @@ export function analyse(inv: Inventory, options: Options, wording: Wording): Rep
       vmsOn: inv.vms.filter((v) => v.poweredOn && !v.template).length,
       templates: inv.vms.filter((v) => v.template).length, datastores: inv.datastores.length, snapshots: inv.snapshots.length,
     },
-    estateScore, estateBand: band(estateScore), clusters, findings, review, skipped, notes: inv.notes,
+    estateScore, estateBand: band(estateScore), clusters, findings, review, skipped, notes: [],
     contention: summaries.size ? { vms: counted, matched, onlyInCounters: onlyInCounters.map((k) => label.get(k) ?? k), live: options.live ?? null } : null,
     inventory: inv, readings, options,
   };
@@ -740,10 +743,15 @@ export const lensesIn = (r: Report, wording: Wording) => lenses(wording).filter(
 
 /** The same report with a cluster's class of service set (null = none, overriding its name). */
 export function withClass(r: Report, key: string, svc: ServiceClass | null, wording: Wording): Report {
-  return analyse(r.inventory, { ...r.options, classes: { ...r.options.classes, [key]: svc } }, wording);
+  return { ...analyse(r.inventory, { ...r.options, classes: { ...r.options.classes, [key]: svc } }, wording), notes: r.notes };
 }
 
 /** The same report with the four counters added (or replaced). */
 export function withReadings(r: Report, readings: VmReading[], wording: Wording): Report {
-  return analyse(r.inventory, { ...r.options, readings }, wording);
+  return { ...analyse(r.inventory, { ...r.options, readings }, wording), notes: r.notes };
+}
+
+/** The report with the notes of reading the file written in words (main thread). */
+export function withNotes(r: Report, wording: Wording): Report {
+  return { ...r, notes: r.inventory.notes.map((n) => noteText(wording, n)) };
 }

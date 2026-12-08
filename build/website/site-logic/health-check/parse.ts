@@ -4,6 +4,7 @@
 //
 // Every record carries its vCenter (RVTools' "VI SDK Server") and datacenter: cluster names repeat
 // across vCenters and datacenters ("Cluster01" everywhere), so analyse.ts keys clusters by all three.
+import type { Wording } from '@/site-logic/wording/WordingProvider';
 import { FIELDS, NEEDED, norm, tabFromHeaders, tabFromName, type Tab } from './schema';
 
 /** One sheet or CSV file: a name (sheet or file name) and its rows, the first being the header.
@@ -50,9 +51,27 @@ export type Inventory = {
   rvtoolsVersion: string | null;
   /** The vCenters in the export (one per file, or several when exports are combined). */
   servers: string[];
-  /** Things worth telling the reader: unrecognised files, tabs missing a needed column, ... */
-  notes: string[];
+  /** Things worth telling the reader: unrecognised files, tabs missing a needed column, ... Ids and values; noteText writes them. */
+  notes: Note[];
 };
+
+/** A thing worth telling the reader, as an id of the wording file and its values. The engine runs in a worker, so it
+ *  carries no words: the main thread writes each note with noteText. */
+export type Note =
+  | { id: 'note-missing-column'; values: { tab: string; columns: string } }
+  | { id: 'note-no-tab'; values: { names: string } };
+
+export function noteText(wording: Wording, note: Note): string {
+  if (note.id === 'note-no-tab') {
+    const { names } = note.values;
+    return wording('health-check', 'note-no-tab', { names });
+  }
+  const { tab, columns } = note.values;
+  return wording('health-check', 'note-missing-column', { tab, columns });
+}
+
+type Notes = Map<string, Note>;
+const addNote = (notes: Notes, note: Note) => notes.set(JSON.stringify(note), note);
 
 // ---- value parsing ---------------------------------------------------------------------------------
 const str = (v: unknown) => (v == null ? '' : v instanceof Date ? v.toISOString() : String(v).trim());
@@ -118,7 +137,7 @@ type Picked<T extends Tab> = Record<keyof (typeof FIELDS)[T], unknown>;
 /** Read one table as records of the tab's fields, finding the header row (RVTools puts it first,
  *  but a hand-edited CSV may carry a title line) and each field's column by its aliases. Each table
  *  is read under its own header, so two exports with different column orders combine correctly. */
-function records<T extends Tab>(tab: T, table: Table, notes: Set<string>): Picked<T>[] {
+function records<T extends Tab>(tab: T, table: Table, notes: Notes): Picked<T>[] {
   const rows = table.rows;
   const spec = FIELDS[tab] as Record<string, readonly string[]>;
   const want = Object.values(spec).flat().map(norm);
@@ -141,13 +160,13 @@ function records<T extends Tab>(tab: T, table: Table, notes: Set<string>): Picke
     out.push(rec as Picked<T>);
   }
   const missing = (NEEDED[tab] ?? []).filter((f) => col[f] < 0);
-  if (missing.length && out.length) notes.add(`${tab} has no ${missing.map((f) => (spec[f] ?? [f])[0]).join(', ')} column, so the checks that use it are partial.`);
+  if (missing.length && out.length) addNote(notes, { id: 'note-missing-column', values: { tab, columns: missing.map((f) => (spec[f] ?? [f])[0]).join(', ') } });
   return out;
 }
 
 /** Recognise each table's tab (by sheet/file name, else by its headers) and keep the ones the
  *  engine reads, grouped by tab (a tab may come from several files). */
-export function classify(tables: Table[], notes: Set<string> = new Set()): Map<Tab, Table[]> {
+export function classify(tables: Table[], notes: Notes = new Map()): Map<Tab, Table[]> {
   const byTab = new Map<Tab, Table[]>();
   for (const t of tables) {
     const header = t.rows.find((r) => r && r.some((c) => str(c) !== '')) ?? [];
@@ -155,7 +174,7 @@ export function classify(tables: Table[], notes: Set<string> = new Set()): Map<T
     if (!tab) continue;
     byTab.set(tab, [...(byTab.get(tab) ?? []), t]);
   }
-  if (!byTab.size && tables.length) notes.add(`None of ${tables.map((t) => t.name).join(', ')} looks like an RVTools tab.`);
+  if (!byTab.size && tables.length) addNote(notes, { id: 'note-no-tab', values: { names: tables.map((t) => t.name).join(', ') } });
   return byTab;
 }
 
@@ -164,7 +183,7 @@ const key = (s: string) => s.toLowerCase();
 const where = (r: { server?: unknown; datacenter?: unknown }): Where => ({ server: str(r.server), datacenter: str(r.datacenter) });
 
 export function parseInventory(tables: Table[]): Inventory {
-  const notes = new Set<string>();
+  const notes: Notes = new Map();
   const byTab = classify(tables, notes);
   const get = <T extends Tab>(t: T) => (byTab.get(t) ?? []).flatMap((table) => records(t, table, notes));
 
@@ -253,6 +272,6 @@ export function parseInventory(tables: Table[]): Inventory {
     // Several exports combined: measure ages from the latest.
     exportedAt: exported.length ? new Date(Math.max(...exported.map((d) => d.getTime()))) : null,
     rvtoolsVersion: metas.length ? str(metas[0].version) || null : null,
-    servers, notes: [...notes],
+    servers, notes: [...notes.values()],
   };
 }
