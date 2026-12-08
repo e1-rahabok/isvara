@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { Lesson } from '@/user-interface/learn/Course';
 import { courseModel, courseTopics } from '@/site-logic/book-reading/learnModels';
+import { readWording as wording } from '@/site-logic/wording/server';
 import { OG_IMAGE } from '@/site-logic/common/seo';
 
 // One lesson of a course, a page of its own so that no page carries a whole course (R-CONTENT-010, R-PERF-001). A lesson that names
@@ -15,8 +16,11 @@ export async function generateMetadata({ params }: { params: Promise<{ topic: st
   const c = courseModel(topic);
   const l = c?.lessons.find((x) => String(x.n) === n);
   if (!c || !l) return {};
-  const title = `${l.title} · ${c.name}`;
-  const description = l.line ? `You will be able to ${l.line}` : `${c.name}: ${l.title}, from the Book's own sections.`;
+  const course = c.name;
+  const lessonTitle = l.title;
+  const line = l.line ?? '';
+  const title = wording('learn-lesson', 'browser-title', { title: lessonTitle, course });
+  const description = l.line ? wording('learn-lesson', 'description-with-line', { line }) : wording('learn-lesson', 'description-plain', { course, title: lessonTitle });
   const url = `/learn/${topic}/lessons/${l.n}`;
   return {
     title,

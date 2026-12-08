@@ -3,6 +3,7 @@ import Link from '@/user-interface/frame/PageLink';
 import { BookRef } from './BookRef';
 import { MONO } from '../frame/ui';
 import { SectionText } from './SectionText';
+import { readWording as wording } from '@/site-logic/wording/server';
 
 // Pieces shared by the pages of /learn (R-CONTENT-009 to R-CONTENT-011): server components, so a page ships no script of its own.
 export type SectionView = { href: string; book: string; page: string; anchor: string; heading: string; caption: string; inside: string[]; group: string | null };
@@ -16,7 +17,7 @@ export const label: React.CSSProperties = { fontFamily: MONO, fontSize: '11.5px'
 /** The trail above a title: each crumb a link, the last one plain. */
 export function Trail({ items }: { items: { name: string; href?: string }[] }) {
   return (
-    <nav aria-label="Trail" style={{ display: 'flex', flexWrap: 'wrap', gap: '4px 10px', fontFamily: MONO, fontSize: '12.5px', color: 'var(--mute)' }}>
+    <nav aria-label={wording('common', 'learn-trail-label')} style={{ display: 'flex', flexWrap: 'wrap', gap: '4px 10px', fontFamily: MONO, fontSize: '12.5px', color: 'var(--mute)' }}>
       {items.map((c, i) => (
         <span key={`${i}-${c.name}`} style={{ display: 'inline-flex', gap: '10px' }}>
           {c.href ? <Link href={c.href} className="h-text-accent" style={{ color: 'var(--ink3)' }}>{c.name}</Link> : <span aria-current={i === items.length - 1 ? 'page' : undefined}>{c.name}</span>}
@@ -74,7 +75,7 @@ export function Notes({ notes, lesson }: { notes: { id: string; title: string }[
   if (notes.length === 0) return null;
   return (
     <div id={lesson === undefined ? undefined : notesId(lesson)} style={{ scrollMarginTop: '96px' }}>
-      {lesson === undefined && <div style={{ ...label, marginBottom: '6px' }}>Technical notes that go deeper</div>}
+      {lesson === undefined && <div style={{ ...label, marginBottom: '6px' }}>{wording('common', 'learn-notes-heading')}</div>}
       <ul style={{ margin: '0', padding: '0 0 0 18px', fontSize: '15px', lineHeight: '1.55', color: 'var(--ink3)' }}>
         {notes.map((n) => <li key={n.id} data-source="book">{n.title}</li>)}
       </ul>
@@ -95,7 +96,7 @@ export function SectionBlocks({ sections }: { sections: SectionView[] }) {
         <div style={{ fontFamily: MONO, fontSize: '11.5px', color: 'var(--mute)', margin: '4px 0 12px' }}><BookRef text={s.caption} /></div>
         <SectionText book={s.book} page={s.page} anchor={s.anchor} />
         <p style={{ margin: '12px 0 0', fontSize: '14px' }}>
-          <Link href={s.href} className="h-text-accent" style={{ color: 'var(--accent)', fontWeight: '600' }}>Open in the Book →</Link>
+          <Link href={s.href} className="h-text-accent" style={{ color: 'var(--accent)', fontWeight: '600' }}>{wording('common', 'learn-open-in-book')}</Link>
         </p>
       </section>,
     );

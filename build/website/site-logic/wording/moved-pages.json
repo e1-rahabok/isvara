@@ -140,5 +140,17 @@
   ],
   "how-its-built-template": [
     "app/(about)/how-its-built/templates/[name]/page.tsx"
+  ],
+  "learn-topic": [
+    "app/(reading)/learn/[topic]/page.tsx",
+    "user-interface/learn/Course.tsx",
+    "user-interface/learn/PathsNav.tsx"
+  ],
+  "learn-lesson": [
+    "app/(reading)/learn/[topic]/lessons/[n]/page.tsx"
+  ],
+  "learn-point": [
+    "app/(reading)/learn/[topic]/[...point]/page.tsx",
+    "user-interface/learn/Point.tsx"
   ]
 }

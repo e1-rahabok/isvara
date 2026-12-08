@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { Point } from '@/user-interface/learn/Point';
 import { pointModel, pointRoutes } from '@/site-logic/book-reading/learnModels';
+import { readWording as wording } from '@/site-logic/wording/server';
 import { OG_IMAGE } from '@/site-logic/common/seo';
 
 // A point of the grid (R-CONTENT-011): one page whatever the order of its topics; its canonical address is object, technology, operation.
@@ -13,7 +14,7 @@ export async function generateMetadata({ params }: { params: Promise<{ topic: st
   const p = pointModel([topic, ...point]);
   if (!p) return {};
   const title = p.title;
-  const description = `${p.title}: the Book's sections and technical notes.`;
+  const description = wording('learn-point', 'browser-description', { title });
   return {
     title,
     description,
