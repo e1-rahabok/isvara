@@ -297,3 +297,13 @@ body:has(.sig){background:#0e1014}
 [data-theme=light] .sig .shot-light{display:block}
 .sig .home-tools-panel{padding:clamp(18px,2.4vw,32px);border:1px solid rgba(var(--line-rgb),.22);border-radius:20px;background:var(--panel-deep)}
 .sig .home-correction{margin-top:14px;padding-top:12px;border-top:1px solid rgba(var(--line-rgb),.12);font-size:15px;line-height:1.55;color:var(--ink)}
+
+/* Capacity planner: the map of five steps (R-TOOL-015). Boxes in a row with an arrow between; one column with a down arrow on a phone. */
+.sig .cap-flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0 28px;list-style:none;margin:12px 0 0;padding:0}
+.sig .cap-flow li{position:relative;min-width:0}
+.sig .cap-flow li>a{display:block;height:100%;box-sizing:border-box;padding:12px 14px;border:1px solid rgba(var(--line-rgb),.14);border-radius:12px;background:var(--panel)}
+.sig .cap-flow li:not(:last-child)::after{content:"\2192";position:absolute;top:50%;right:-22px;width:16px;transform:translateY(-50%);text-align:center;font-family:ui-monospace,monospace;color:var(--mute)}
+@media (max-width:900px){
+  .sig .cap-flow{grid-template-columns:minmax(0,1fr);gap:22px 0}
+  .sig .cap-flow li:not(:last-child)::after{content:"\2193";top:auto;right:auto;bottom:-20px;left:50%;transform:translateX(-50%)}
+}

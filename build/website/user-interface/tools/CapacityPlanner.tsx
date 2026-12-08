@@ -9,7 +9,7 @@ import {
 import Link from '@/user-interface/frame/PageLink';
 import { useWording } from '@/site-logic/wording/WordingProvider';
 import { MONO } from '../frame/ui';
-import { Actions, AskButton, Cites, CopyButton, PdfButton, Columns, Instrument, Kicker, Note, NumberRow, OutRow, Panel, Stack, StatGrid, TONE, ToolScreen, Verdict, bandTone } from './kit';
+import { Actions, AskButton, Cites, CopyButton, PdfButton, Columns, Instrument, Kicker, Note, NumberRow, OutRow, Panel, StatGrid, TONE, ToolScreen, Verdict, bandTone } from './kit';
 
 // Tool 07 in the Signal design. The maths is Agent E2’s planning calculator (site-logic/calculators/capacityPlanner); every
 // default is a row of Agent E2’s capacity catalog (R-TOOL-002). Laid out as the dial is: how many VMs fit is the
@@ -134,6 +134,24 @@ function Pair({ a, au, b, bu }: { a: string; au: string; b: string; bu: string }
   );
 }
 
+
+/** The example mixes of the author's workbook: its three planning scenarios (Gold, Silver, Bronze VMs). */
+const PRESETS: { key: 'gold' | 'silver' | 'bronze'; counts: number[] }[] = [
+  { key: 'gold', counts: [6, 4, 2] },
+  { key: 'silver', counts: [2, 18, 3] },
+  { key: 'bronze', counts: [1, 5, 33] },
+];
+const STEPS = [1, 2, 3, 4, 5];
+
+/** The line under a step's title: what it takes from the steps before, or what it hands on. */
+function FlowLine({ label, children, data }: { label: string; children: React.ReactNode; data: 'takes' | 'gives' }) {
+  return (
+    <p data-flow-line={data} style={{ margin: '6px 0 0', fontSize: '13px', lineHeight: 1.5, color: 'var(--mute)' }}>
+      <b style={{ fontFamily: MONO, fontSize: '10.5px', fontWeight: 400, letterSpacing: '.06em', textTransform: 'uppercase', color: 'var(--dim)' }}>{label}</b>{' '}{children}
+    </p>
+  );
+}
+
 export default function CapacityPlanner() {
   const wording = useWording();
   const [inp, setInp] = useState<CapacityInput>(DEFAULTS);
@@ -152,6 +170,23 @@ export default function CapacityPlanner() {
   const commit = CATALOG_COMMIT.slice(0, 7);
   const reads = [wording('tool-capacity-planner', 'read-mixed'), wording('tool-capacity-planner', 'read-dimensions'), wording('tool-capacity-planner', 'read-cloud')].map((label, i) => ({ label, href: READ_HREFS[i] }));
   const modelDescs = [wording('tool-capacity-planner', 'model-alloc-desc'), wording('tool-capacity-planner', 'model-res-desc'), wording('tool-capacity-planner', 'model-util-desc')];
+
+  const stepTitle = (n: number, title: string) => (
+    <span style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'baseline', gap: '4px 12px' }}>
+      <span data-step-badge={n} style={{ fontFamily: MONO, fontSize: '11.5px', fontWeight: 400, color: 'var(--accent)', whiteSpace: 'nowrap' }}>{wording('tool-capacity-planner', 'step-number', { n })}</span>
+      <span>{title}</span>
+    </span>
+  );
+  const presetWords = { gold: wording('tool-capacity-planner', 'preset-gold'), silver: wording('tool-capacity-planner', 'preset-silver'), bronze: wording('tool-capacity-planner', 'preset-bronze') };
+  const jump = (n: number) => document.getElementById(`step-${n}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  const mapShort = [wording('tool-capacity-planner', 'step-1-short'), wording('tool-capacity-planner', 'step-2-short'), wording('tool-capacity-planner', 'step-3-short'), wording('tool-capacity-planner', 'step-4-short'), wording('tool-capacity-planner', 'step-5-short')];
+  const mapHead = [
+    wording('tool-capacity-planner', 'map-1', { threads: fmt.int(m.usableCpuUtil), memory: fmt.int(m.usableMem) }),
+    wording('tool-capacity-planner', 'map-2', { vcpu: fmt.int(m.configCpu[1]), memory: fmt.int(m.configMem[1]) }),
+    wording('tool-capacity-planner', 'map-3', { total: fmt.int(m.totalVMs) }),
+    key ? wording('tool-capacity-planner', 'map-4', { limit, percent: fmt.pct(m.binding) }) : wording('tool-capacity-planner', 'map-4-none'),
+    key ? wording('tool-capacity-planner', 'map-5', { n: fmt.int(m.fitWhole) }) : wording('tool-capacity-planner', 'map-5-none'),
+  ];
 
   return (
     <ToolScreen
@@ -188,9 +223,29 @@ export default function CapacityPlanner() {
         </Instrument>
       }
     >
+      <nav aria-label={wording('tool-capacity-planner', 'map-label')} data-flow-map>
+        <Kicker>{wording('tool-capacity-planner', 'map-label')}</Kicker>
+        <p style={{ margin: '8px 0 0', maxWidth: '820px', fontSize: '15px', lineHeight: 1.6, color: 'var(--ink3)', textWrap: 'pretty' }}>{wording('tool-capacity-planner', 'flow-how')}</p>
+        <ol className="cap-flow">
+          {STEPS.map((n) => (
+            <li key={n}>
+              <a href={`#step-${n}`} data-map-box={n} aria-label={`${wording('tool-capacity-planner', 'step-number', { n })}: ${mapShort[n - 1]}: ${mapHead[n - 1]}`} onClick={(e) => { e.preventDefault(); jump(n); }} className="h-soft12">
+                <span style={{ display: 'block', fontFamily: MONO, fontSize: '10.5px', color: 'var(--mute)' }}>{n} · {mapShort[n - 1]}</span>
+                <span style={{ display: 'block', marginTop: '4px', fontSize: '17px', fontWeight: 500, fontVariantNumeric: 'tabular-nums', overflowWrap: 'anywhere' }}>{mapHead[n - 1]}</span>
+              </a>
+            </li>
+          ))}
+        </ol>
+        <p style={{ margin: '8px 0 0', fontSize: '12.5px', color: 'var(--dim)' }}>{wording('tool-capacity-planner', 'map-hint')}</p>
+      </nav>
+
+      <div style={{ marginTop: '24px' }}>
       <Columns min={420}>
-        <Panel title={wording('tool-capacity-planner', 'host-title')} note={wording('tool-capacity-planner', 'host-note')}>
+        <div id="step-1" data-step={1} style={{ scrollMarginTop: '90px', minWidth: 0 }}>
+        <Panel title={stepTitle(1, wording('tool-capacity-planner', 'host-title'))} note={wording('tool-capacity-planner', 'host-note')}>
           <Note style={{ marginBottom: '6px', fontSize: '13.5px' }}>{wording('tool-capacity-planner', 'host-intro')}</Note>
+          <FlowLine data="takes" label={wording('tool-capacity-planner', 'takes-from')}>{wording('tool-capacity-planner', 'step-1-takes')}</FlowLine>
+          <FlowLine data="gives" label={wording('tool-capacity-planner', 'gives')}>{wording('tool-capacity-planner', 'step-1-gives')}</FlowLine>
           <NumberRow label={wording('tool-capacity-planner', 'cpu-cores')} value={inp.cores} onChange={set('cores')} min={0} unit={wording('tool-capacity-planner', 'unit-cores')} />
           <NumberRow label={wording('tool-capacity-planner', 'cpu-speed')} value={inp.cpuSpeed} onChange={set('cpuSpeed')} min={0} step={0.1} unit={wording('tool-capacity-planner', 'unit-ghz')} />
           <NumberRow label={wording('tool-capacity-planner', 'physical-memory')} value={inp.memoryGB} onChange={set('memoryGB')} min={0} unit={wording('tool-capacity-planner', 'unit-gb')} />
@@ -205,22 +260,36 @@ export default function CapacityPlanner() {
           <OutRow label={wording('tool-capacity-planner', 'out-max-res')} value={fmt.int(m.maxCpuRes)} unit={wording('tool-capacity-planner', 'unit-ghz')} strong />
           <OutRow label={wording('tool-capacity-planner', 'usable-memory')} value={fmt.int(m.usableMem)} unit={wording('tool-capacity-planner', 'unit-gb')} strong />
         </Panel>
+        </div>
 
-        <Panel title={wording('tool-capacity-planner', 'sizing-title')} note={wording('tool-capacity-planner', 'sizing-note')}>
+        <div id="step-2" data-step={2} style={{ scrollMarginTop: '90px', minWidth: 0 }}>
+        <Panel title={stepTitle(2, wording('tool-capacity-planner', 'sizing-title'))} note={wording('tool-capacity-planner', 'sizing-note')}>
           <Note style={{ marginBottom: '6px', fontSize: '13.5px' }}>{wording('tool-capacity-planner', 'sizing-intro')}</Note>
+          <FlowLine data="takes" label={wording('tool-capacity-planner', 'takes-from')}>{wording('tool-capacity-planner', 'step-2-takes')}</FlowLine>
+          <FlowLine data="gives" label={wording('tool-capacity-planner', 'gives')}>{wording('tool-capacity-planner', 'step-2-gives')}</FlowLine>
           <NumberRow label={wording('tool-capacity-planner', 'ram-per-vcpu')} value={inp.ramPerVcpu} onChange={set('ramPerVcpu')} min={0} unit={wording('tool-capacity-planner', 'unit-gb')} />
           <div style={{ marginTop: '18px' }}><Kicker>{wording('tool-capacity-planner', 'one-vm-kicker')}</Kicker></div>
           {CLASSES.map((c, i) => (
             <OutRow key={c} label={<span style={{ display: 'inline-flex', alignItems: 'center', gap: '9px' }}><Swatch i={i} />{wording('tool-capacity-planner', 'vm-label', { class: c })}</span>} value={wording('tool-capacity-planner', 'vm-size', { vcpu: fmt.int(m.configCpu[i]), memory: fmt.int(m.configMem[i]) })} />
           ))}
         </Panel>
+        </div>
       </Columns>
+      </div>
 
       <div style={{ marginTop: '16px' }}>
         <Columns min={420}>
-          <Stack>
-            <Panel title={wording('tool-capacity-planner', 'classes-title')} note={wording('tool-capacity-planner', 'classes-note')}>
+          <div id="step-3" data-step={3} style={{ scrollMarginTop: '90px', minWidth: 0 }}>
+            <Panel title={stepTitle(3, wording('tool-capacity-planner', 'classes-title'))} note={wording('tool-capacity-planner', 'classes-note')}>
               <Note style={{ marginBottom: '8px', fontSize: '13.5px' }}>{wording('tool-capacity-planner', 'classes-intro')}</Note>
+              <FlowLine data="takes" label={wording('tool-capacity-planner', 'takes-from')}>{wording('tool-capacity-planner', 'step-3-takes')}</FlowLine>
+              <FlowLine data="gives" label={wording('tool-capacity-planner', 'gives')}>{wording('tool-capacity-planner', 'step-3-gives')}</FlowLine>
+              <div role="group" aria-label={wording('tool-capacity-planner', 'presets-label')} data-presets style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '8px', margin: '14px 0 8px' }}>
+                <span style={{ fontFamily: MONO, fontSize: '11px', color: 'var(--dim)' }}>{wording('tool-capacity-planner', 'presets-label')}</span>
+                {PRESETS.map((pr) => (
+                  <button key={pr.key} type="button" data-preset={pr.key} onClick={() => setInp((st) => ({ ...st, counts: pr.counts }))} className="h-soft12" style={{ padding: '7px 12px', border: 0, borderRadius: '8px', background: 'rgba(var(--line-rgb),.07)', fontSize: '13px', fontWeight: 500 }}>{presetWords[pr.key]}</button>
+                ))}
+              </div>
               {/* Scrolls inside its own box if a phone is narrower than the matrix. */}
               <div style={{ overflowX: 'auto' }}>
                 <div style={{ minWidth: '300px' }}>
@@ -266,14 +335,13 @@ export default function CapacityPlanner() {
                 </div>
               </div>
             </Panel>
-            <StatGrid items={[
-              { label: wording('tool-capacity-planner', 'stat-vms'), value: fmt.int(m.totalVMs), unit: wording('tool-capacity-planner', 'unit-vms'), sub: wording('tool-capacity-planner', 'stat-vms-sub', { vcpu: fmt.int(m.totalVcpu), vram: fmt.int(m.totalVram) }) },
-              { label: wording('tool-capacity-planner', 'stat-fits'), value: fmt.int(m.fitWhole), unit: wording('tool-capacity-planner', 'unit-vms'), sub: wording('tool-capacity-planner', 'stat-fits-sub', { exact }) },
-              { label: wording('tool-capacity-planner', 'stat-binding'), value: fmt.pct(m.binding), tone, sub: key ? wording('tool-capacity-planner', 'stat-binding-sub', { limit }) : wording('tool-capacity-planner', 'stat-binding-none') },
-            ]} />
-          </Stack>
+          </div>
 
-          <Panel title={wording('tool-capacity-planner', 'cons-title')} note={wording('tool-capacity-planner', 'cons-note')}>
+          <div id="step-4" data-step={4} style={{ scrollMarginTop: '90px', minWidth: 0 }}>
+          <Panel title={stepTitle(4, wording('tool-capacity-planner', 'cons-title'))} note={wording('tool-capacity-planner', 'cons-note')}>
+            <FlowLine data="takes" label={wording('tool-capacity-planner', 'takes-from')}>{wording('tool-capacity-planner', 'step-4-takes')}</FlowLine>
+            <FlowLine data="gives" label={wording('tool-capacity-planner', 'gives')}>{wording('tool-capacity-planner', 'step-4-gives')}</FlowLine>
+            <div style={{ height: '14px' }} />
             {MODEL_KEYS.map((modKey, idx) => {
               const r = rows[idx];
               const cpuKey = `${modKey}Cpu` as ConsKey;
@@ -293,6 +361,26 @@ export default function CapacityPlanner() {
                 </div>
               );
             })}
+            <Note style={{ marginTop: '12px', fontSize: '13px' }}>
+              {wording('tool-capacity-planner', 'cons-footnote')}
+            </Note>
+          </Panel>
+          </div>
+        </Columns>
+      </div>
+
+      <div id="step-5" data-step={5} style={{ marginTop: '16px', scrollMarginTop: '90px' }}>
+        <Panel title={stepTitle(5, wording('tool-capacity-planner', 'result-title'))} note={wording('tool-capacity-planner', 'result-note')}>
+          <Note style={{ fontSize: '13.5px' }}>{wording('tool-capacity-planner', 'result-intro')}</Note>
+          <FlowLine data="takes" label={wording('tool-capacity-planner', 'takes-from')}>{wording('tool-capacity-planner', 'step-5-takes')}</FlowLine>
+          <FlowLine data="gives" label={wording('tool-capacity-planner', 'gives')}>{wording('tool-capacity-planner', 'step-5-gives')}</FlowLine>
+          <div style={{ marginTop: '16px' }}>
+            <StatGrid items={[
+              { label: wording('tool-capacity-planner', 'stat-vms'), value: fmt.int(m.totalVMs), unit: wording('tool-capacity-planner', 'unit-vms'), sub: wording('tool-capacity-planner', 'stat-vms-sub', { vcpu: fmt.int(m.totalVcpu), vram: fmt.int(m.totalVram) }) },
+              { label: wording('tool-capacity-planner', 'stat-fits'), value: fmt.int(m.fitWhole), unit: wording('tool-capacity-planner', 'unit-vms'), sub: wording('tool-capacity-planner', 'stat-fits-sub', { exact }) },
+              { label: wording('tool-capacity-planner', 'stat-binding'), value: fmt.pct(m.binding), tone, sub: key ? wording('tool-capacity-planner', 'stat-binding-sub', { limit }) : wording('tool-capacity-planner', 'stat-binding-none') },
+            ]} />
+          </div>
             <div style={{ marginTop: '18px' }}>
               <Verdict tone={tone} title={key ? <>{wording('tool-capacity-planner', 'verdict-title', { limit, percent: fmt.pct(m.binding), word })}</> : <>{wording('tool-capacity-planner', 'verdict-none')}</>}>
                 {!key ? wording('tool-capacity-planner', 'verdict-none-detail')
@@ -301,9 +389,6 @@ export default function CapacityPlanner() {
                   : wording('tool-capacity-planner', 'verdict-red')}
               </Verdict>
             </div>
-            <Note style={{ marginTop: '12px', fontSize: '13px' }}>
-              {wording('tool-capacity-planner', 'cons-footnote')}
-            </Note>
             <div style={{ marginTop: '18px' }}>
               <Actions>
                 <AskButton primary seed={capacitySeed(inp, m)} label={wording('tool-capacity-planner', 'action-ask')} />
@@ -311,8 +396,7 @@ export default function CapacityPlanner() {
                 <PdfButton get={() => ({ title: wording('tool-capacity-planner', 'report-title'), subtitle: wording('tool-capacity-planner', 'report-subtitle', { cores: inp.cores, memory: inp.memoryGB }), html: `<pre>${capacityMarkdown(inp, m).replace(/&/g, '&amp;').replace(/</g, '&lt;')}</pre>` })} label={wording('tool-capacity-planner', 'action-print')} />
               </Actions>
             </div>
-          </Panel>
-        </Columns>
+        </Panel>
       </div>
 
       <div style={{ marginTop: '16px' }}>
