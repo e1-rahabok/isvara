@@ -732,17 +732,17 @@ export function analyse(inv: Inventory, options: Options, wording: Wording): Rep
     if (off.length) {
       const held = off.reduce((a, v) => a + (v.provisionedMiB || v.inUseMiB), 0);
       const count = n.poweredOffVm(off.length), size = fmtGiB(held);
-      review.push({ kind: 'powered-off', cluster: c.name, count: off.length, title: wording('health-check', 'review-powered-off-title', { count, size }), detail: wording('health-check', 'review-powered-off-detail'), cite: { label: wording('health-check', 'review-powered-off-cite'), href: '/read/part-1/capacity-management#powered-off-vm' } });
+      review.push({ kind: 'powered-off', cluster: c.name, count: off.length, title: wording('health-check', 'review-powered-off-title', { count, size }), detail: wording('health-check', 'review-powered-off-detail'), cite: { label: wording('health-check', 'review-powered-off-cite'), href: '/read/part-1/capacity-management' } });
     }
     if (c.hosts > 0 && c.hosts < 5 && !standalone.has(c.key)) {
       const count = n.host(c.hosts), share = pct(100 / c.hosts);
-      review.push({ kind: 'ha-overhead', cluster: c.name, count: c.hosts, title: wording('health-check', 'review-ha-overhead-title', { count, share }), detail: wording('health-check', 'review-ha-overhead-detail'), cite: { label: wording('health-check', 'cite-compute-configuration'), href: '/read/part-1/configuration-management#compute' } });
+      review.push({ kind: 'ha-overhead', cluster: c.name, count: c.hosts, title: wording('health-check', 'review-ha-overhead-title', { count, share }), detail: wording('health-check', 'review-ha-overhead-detail'), cite: { label: wording('health-check', 'cite-compute-configuration'), href: '/read/part-1/configuration-management' } });
     }
   }
   const orphans = inv.health.filter((h) => /zombie|orphan/i.test(h.message) || /zombie|orphan/i.test(h.type));
   if (orphans.length) {
     const count = n.orphan(orphans.length);
-    review.push({ kind: 'orphans', cluster: wording('health-check', 'review-cluster-estate'), count: orphans.length, title: wording('health-check', 'review-orphans-title', { count }), detail: wording('health-check', 'review-orphans-detail'), cite: { label: wording('health-check', 'review-orphans-cite'), href: '/read/part-2/capacity#datastore-analyzis' } });
+    review.push({ kind: 'orphans', cluster: wording('health-check', 'review-cluster-estate'), count: orphans.length, title: wording('health-check', 'review-orphans-title', { count }), detail: wording('health-check', 'review-orphans-detail'), cite: { label: wording('health-check', 'review-orphans-cite'), href: '/read/part-2/capacity' } });
   }
 
   // The contention checks are a second, optional input: the screen offers it rather than listing it.
