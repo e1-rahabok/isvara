@@ -1,4 +1,5 @@
 import Link from '@/user-interface/frame/PageLink';
+import { readWording as wording } from '@/site-logic/wording/server';
 import { Notes, SectionBlocks, Trail, h1, type SectionView } from './parts';
 import { PathsNav, type PathsModel } from './PathsNav';
 
@@ -25,7 +26,7 @@ export function Point({ p }: { p: PointModel }) {
         <h1 style={{ ...h1, marginTop: '28px' }}>{p.title}</h1>
         <SectionBlocks sections={p.sections} />
         {p.notes.length > 0 && <div style={{ marginTop: '32px' }}><Notes notes={p.notes} /></div>}
-        {p.courseHref && <p style={{ marginTop: '36px', fontSize: '15px' }}><Link href={p.courseHref} className="h-text-accent" style={{ color: 'var(--ink3)' }}>← Back to the course</Link></p>}
+        {p.courseHref && <p style={{ marginTop: '36px', fontSize: '15px' }}><Link href={p.courseHref} className="h-text-accent" style={{ color: 'var(--ink3)' }}>{wording('learn-point', 'back-to-course')}</Link></p>}
       </div>
     </main>
   );

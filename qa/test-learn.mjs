@@ -165,7 +165,7 @@ if (base) {
     expect(!/\bPart \d ·/.test(t), `T-CONTENT-010e: ${path} still holds a line that starts "Part <n> ·" under an entry`)
     expect(!/<li id="lesson-\d+"[^>]*>\s*<div[^>]*>\s*<span/.test(page.html), `T-CONTENT-010e: ${path} still holds a number before a lesson heading`)
     // The lower headings sit in the left column as links to anchors on the page, and not as headings inside a lesson.
-    expect(!/Technical notes that go deeper/.test(t) && !/>(VM|ESXi|Guest OS|Command line)<\/div><ol/.test(page.html), `T-CONTENT-010e: ${path} still holds a group name or "Technical notes that go deeper" inside a lesson`)
+    expect(!t.includes(wordingEntry('common', 'learn-notes-heading')) && !/>(VM|ESXi|Guest OS|Command line)<\/div><ol/.test(page.html), `T-CONTENT-010e: ${path} still holds a group name or the heading of the technical notes inside a lesson`)
     // T-CONTENT-010e: a small line shows only under an entry whose title repeats in its lesson or equals the course's name, and never repeats a part of itself.
     const course = (/<h1[^>]*>(.*?)<\/h1>/.exec(page.html)?.[1] ?? '').replace(/ Management$/, '')
     for (const lessonHtml of page.html.split('<li id="lesson-').slice(1)) {

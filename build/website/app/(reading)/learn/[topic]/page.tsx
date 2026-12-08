@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { Course } from '@/user-interface/learn/Course';
 import { courseModel, courseTopics } from '@/site-logic/book-reading/learnModels';
+import { readWording as wording } from '@/site-logic/wording/server';
 import { OG_IMAGE } from '@/site-logic/common/seo';
 
 // A course of the grid (R-CONTENT-010). A course the author has not reviewed is built on the parallel site only, with no mark (R-CONTENT-012, R-CONTENT-018).
@@ -13,7 +14,8 @@ export async function generateMetadata({ params }: { params: Promise<{ topic: st
   const c = courseModel(topic);
   if (!c) return {};
   const title = c.title;
-  const description = `The ${c.lessons.length} lessons on ${c.title}, from the Book's own sections.`;
+  const count = c.lessons.length;
+  const description = wording('learn-topic', 'browser-description', { count, title });
   const url = `/learn/${topic}`;
   return {
     title,

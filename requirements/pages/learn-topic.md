@@ -26,7 +26,7 @@ Teaches one topic (for example CPU) in lessons, in teaching order, using the Boo
 
 Book text and technical notes, placed by the course map. The topics are Guest OS, VM, ESXi, Cluster, Datastore, CPU, Memory, Storage, Network, Performance, Capacity, Availability and Configuration.
 
-The words: still in the code of the page. They move to `build/website/wording/learn-topic.md` in their own pull request (R-WORDING-006).
+The words: `build/website/wording/learn-topic.md` (R-WORDING-006).
 
 ## Notes
 
