@@ -128,8 +128,8 @@ Moved in the second Home pull request: the tab-title ending, the keywords, and t
 - The "Know this area? Write to us" links.
   - Typed in `user-interface/learn/WriteToUs.tsx`, shared by several pages, and not yet on the lint list.
   - Read by visitors.
-- The words in the boxes of five drawings, and in the author's originals.
-  - Typed in `site-logic/infographics/` (`diagrams.mjs`, `originals.mjs`, `pillarsBody.mjs`): the boxes of the pillars drawing and the SVG bodies of the SP5 and alert flow drawings, and the notes of the SP5 and pillars drawings. The words of the proactive operations, alert flow and consumer and provider drawings have moved. The rest moves in later pull requests; the SP5 drawing's boxes have moved.
+- The words inside the author's original drawing files.
+  - Typed in `site-logic/infographics/pillarsBody.mjs` (the box words and tips of the pillars drawing) and `originalSvgs.mjs` (the SP5 and alert flow drawings). Both are generated from the author's own drawing files and hold the drawing as the author made it; the generator is not in this repository, and a generated file is never edited by hand. They stay in code until a script that splits the words out is written.
   - Read by visitors.
 
 ## Pages with no wording of their own
