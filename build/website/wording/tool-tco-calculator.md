@@ -140,7 +140,7 @@ Public price
 
 ## step-1-blurb
 <!-- Shown: the lines under the name of step 1 in its box of the map -->
-Average the price of AWS, Azure and Google for 1 vCPU, 1 GB of RAM and 1 TB of disk. These vendors price in a straight line, so this works. Your price needs to be lower, and your cost covered.
+Average the price of Amazon Web Services (AWS), Azure and Google for 1 vCPU, 1 GB of RAM and 1 TB of disk. These vendors price in a straight line, so this works. Your price needs to be lower, and your cost covered.
 
 ## step-2-title
 <!-- Shown: the title of step 2 -->
@@ -276,7 +276,7 @@ Extras are a share of compute and disk for network and support, in percent. The 
 
 ## s1-cpu-note
 <!-- Shown: the note under the table of prices about the CPU generation -->
-The CPU is not the latest generation: Intel Xeon 5th generation or AMD EPYC 4th generation. ARM is cheaper, but most applications do not support it.
+The CPU is not the latest generation: Intel Xeon of the 5th generation, or Advanced Micro Devices Epyc of the 4th generation. Chips of the Arm type are cheaper, but most applications do not support them.
 
 ## s1-average-title
 <!-- Shown: the heading above the average price -->
@@ -376,7 +376,7 @@ Cores in a host
 
 ## s2-cores-hint
 <!-- Shown: the hint under the cores -->
-64 is a common number for Intel and AMD.
+64 is a common number for current server CPUs.
 
 ## s2-memory
 <!-- Shown: the label of the memory of a host -->
