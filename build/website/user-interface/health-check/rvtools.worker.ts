@@ -6,7 +6,7 @@ import * as XLSX from 'xlsx';
 import { analyse, type Options } from '@/site-logic/health-check/analyse';
 import { csvRows } from '@/site-logic/health-check/csv';
 import { parseInventory, type Table } from '@/site-logic/health-check/parse';
-import { workbookTables } from '@/site-logic/health-check/workbook';
+import { ReadError, workbookTables } from '@/site-logic/health-check/workbook';
 import { decodeText, isBook } from './files';
 
 type In = { files: { name: string; data: ArrayBuffer }[]; options: Options };
@@ -23,6 +23,7 @@ ctx.onmessage = (e) => {
     ctx.postMessage({ stage: 'check' });
     ctx.postMessage({ ok: true, report: analyse(parseInventory(tables), e.data.options) });
   } catch (err) {
-    ctx.postMessage({ ok: false, error: err instanceof Error ? err.message : String(err) });
+    if (err instanceof ReadError) ctx.postMessage({ ok: false, readError: { id: err.id, values: err.values } });
+    else ctx.postMessage({ ok: false, error: err instanceof Error ? err.message : String(err) });
   }
 };
