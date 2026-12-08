@@ -49,6 +49,7 @@ Move status: in progress
 | One template | `/how-its-built/templates/<name>` | [how-its-built-template.md](how-its-built-template.md) |
 | A technical note | `/read/notes/<note>` | [read-notes.md](read-notes.md) |
 | The five other infographics | `/infographics/<id>` | [infographic-other.md](infographic-other.md) |
+| A page of the Book | `/read/<book>/<page>` | [read-page.md](read-page.md) |
 | What's New | `/whats-new` | [weekly-changes.md](weekly-changes.md) |
 | One week of What's New | `/whats-new/<week>` | [weekly-changes-entry.md](weekly-changes-entry.md) |
 | A knowledge file | `/knowledge/<id>` | [knowledge-file.md](knowledge-file.md) |
@@ -60,7 +61,6 @@ The words of these pages are still in the site's code, except for a page that is
 - `practice-mastery`
 - `practice-quiz`
 - `practice-week`
-- `read-page`
 
 ## Text still typed in code
 

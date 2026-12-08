@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { useSig } from '../frame/store';
 import { MONO } from '../frame/ui';
+import { useWording } from '@/site-logic/wording/WordingProvider';
 
 // Select-to-ask for the reader (the Signal port of components/SelectToAsk.tsx): highlight a passage
 // in the article and a small "Ask about this" button floats above the selection. Like the original
@@ -11,6 +12,7 @@ import { MONO } from '../frame/ui';
 // Scoped to selections inside the article (.prose) only.
 export function ReaderSelectToAsk({ pageTitle }: { pageTitle: string }) {
   const { S, set, go } = useSig();
+  const wording = useWording();
   const overlay = S.palette;
   const [pos, setPos] = useState<{ x: number; y: number } | null>(null);
   const textRef = useRef('');
@@ -62,10 +64,10 @@ export function ReaderSelectToAsk({ pageTitle }: { pageTitle: string }) {
         const q = textRef.current;
         const quote = q.length > 320 ? q.slice(0, 320).trimEnd() + '…' : q;
         setPos(null);
-        set({ draft: `Explain this passage from ${pageTitle}: "${quote}"` });
+        set({ draft: wording('read-page', 'ask-question', { title: pageTitle, quote }) });
         go('ask', true);
       }}
-      aria-label="Ask about the selected passage"
+      aria-label={wording('read-page', 'ask-button-label')}
       className="h-fill"
       style={{
         position: 'fixed', left: `${pos.x}px`, top: `${pos.y}px`, translate: '-50% 0', zIndex: 45, // translate, not transform: isv-rise animates transform
@@ -76,7 +78,7 @@ export function ReaderSelectToAsk({ pageTitle }: { pageTitle: string }) {
       }}
     >
       <span style={{ width: '22px', height: '22px', borderRadius: '50%', background: 'rgba(14,16,20,.14)', display: 'grid', placeItems: 'center', fontFamily: MONO, fontSize: '9.5px', fontWeight: '600' }}>›</span>
-      Ask about this
+      {wording('read-page', 'ask-button')}
     </button>
   );
 }
