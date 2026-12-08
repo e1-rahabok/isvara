@@ -114,6 +114,8 @@ export function cadenceMap(wording) {
     { what: wording('infographic-other', 'corrected-5-what'), why: wording('infographic-other', 'corrected-5-why') },
     { what: wording('infographic-other', 'corrected-6-what'), why: wording('infographic-other', 'corrected-6-why') },
     { what: wording('infographic-other', 'corrected-7-what'), why: wording('infographic-other', 'corrected-7-why') },
+    { what: wording('infographic-other', 'corrected-8-what'), why: wording('infographic-other', 'corrected-8-why') },
+    { what: wording('infographic-other', 'corrected-9-what'), why: wording('infographic-other', 'corrected-9-why') },
   ];
   const CN = Object.fromEntries(CADENCES.map((c) => [c.name, c.title]));
   const RN = Object.fromEntries(ROWS.map((r) => [r.name, r.title]));

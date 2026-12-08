@@ -1427,3 +1427,19 @@ The drawing is a page of its own
 ## consumer-note-the-drawing-is-a-page-why
 <!-- Shown: a note on how the drawing differs from the original, why it differs -->
 The author, 2026-12-03: the gallery is for the Book pages of the SP5 framework part. This drawing is one of the six doors into the Book.
+
+## corrected-8-what
+<!-- Shown: the first part of an item in the list of what differs from the author's original; its first words are a sentence that says what differs -->
+The popup of the Live card says that L1 staff "can perform" L1 analysis
+
+## corrected-8-why
+<!-- Shown: the reason for that item in the list of what differs from the author's original -->
+The original uses a longer word than "can". The author, 2026-12-08: a word that the writing rules flag is replaced by a plain one.
+
+## corrected-9-what
+<!-- Shown: the first part of an item in the list of what differs from the author's original; its first words are a sentence that says what differs -->
+The Export panel says to "teach users to use a dashboard"
+
+## corrected-9-why
+<!-- Shown: the reason for that item in the list of what differs from the author's original -->
+The original says "educate" and uses a longer word than "teach" for the second verb of the sentence. The author, 2026-12-08: a word that the writing rules flag is replaced by a plain one.
