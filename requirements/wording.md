@@ -171,7 +171,7 @@ Test scenarios:
 - T-WORDING-006c (anywhere, automated by `npm run check:wording`, to write): the check prints the pages not yet moved, and exits 0 while a page is on that list and the move is in progress; at the end of the move the list is empty and the check fails if a page returns to it.
   - Why: the progress is visible, and the end state is held.
 
-### R-WORDING-007 The page-brevity check holds the site to R-WS-049
+### R-WORDING-007 The page-brevity check holds the site to the plain-text rule
 
 Why: the word list finds only the strings it lists, so a new wordy line of the same kind passed the build; a check that reads the kind of line keeps the pages plain after the fix.
 
