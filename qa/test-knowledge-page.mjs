@@ -1,7 +1,7 @@
 // Test T-CONTENT-024b: /knowledge/<id> of a file of the export shows the file's text and the note that it is written for an AI model.
 //   BASE_URL=http://localhost:3000 node ../../qa/test-knowledge-page.mjs     (CHROME_PATH names a Chrome for Playwright)
 import { field, readExport } from '../build/website/scripts/lib/export-reader.mjs'
-import { KNOWLEDGE_NOTE } from '../build/website/site-logic/book-reading/knowledgeFile.mjs'
+import { wordingEntry } from './lib/wording.mjs'
 import { req } from './lib/website-modules.mjs'
 
 const base = process.env.BASE_URL
@@ -20,7 +20,7 @@ try {
   const res = await page.goto(`${base}/knowledge/${rec.id}`, { waitUntil: 'networkidle' })
   expect(res.status() === 200, `024b: /knowledge/${rec.id} answers 200 (${res.status()})`)
   const note = await page.textContent('[data-knowledge-note]')
-  expect(note.includes(KNOWLEDGE_NOTE), '024b: the page carries the note that the file is written for an AI model')
+  expect(note.includes(wordingEntry('knowledge-file', 'note')), '024b: the page carries the note that the file is written for an AI model')
   expect((await page.textContent('h1')).trim() === rec.title, `024b: the page names the file "${rec.title}"`)
   const text = await page.textContent('main')
   for (const w of words) expect(text.includes(w), `024b: the text of the file shows "${w}"`)

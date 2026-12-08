@@ -43,6 +43,7 @@ Move status: in progress
 | A tutorial chapter | `/how-its-built/<chapter>` | [how-its-built-chapter.md](how-its-built-chapter.md) |
 | The templates page | `/how-its-built/templates` | [how-its-built-templates.md](how-its-built-templates.md) |
 | One template | `/how-its-built/templates/<name>` | [how-its-built-template.md](how-its-built-template.md) |
+| A knowledge file | `/knowledge/<id>` | [knowledge-file.md](knowledge-file.md) |
 
 ## Pages not yet moved
 
@@ -50,7 +51,6 @@ The words of these pages are still in the site's code, except for a page that is
 
 - `infographic-io-path`
 - `infographic-other`
-- `knowledge-file`
 - `learn-lesson`
 - `learn-point`
 - `learn-topic`
