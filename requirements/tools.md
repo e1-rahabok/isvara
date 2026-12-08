@@ -175,133 +175,111 @@ Test scenarios:
 - T-TOOL-010d (anywhere, page test): at 375 pixels wide, in both themes, the page shows the boxes and no invitation, and with each box open in turn its scroll width equals its client width.
 - T-TOOL-010e (anywhere, page test): each of the fifteen box details shows its "From the talk" list, and the text of every note of the old walk appears on the page once its box is open.
 
-### R-TOOL-011 The TCO calculator is a flow of six steps that shows how its numbers connect
+### R-TOOL-011 The TCO calculator is a flow of six steps that follows the author's one workbook
 
-Why: the old calculator was one page of inputs and results. The saving was typed in as an input and reported back as a result, so the page proved nothing, and a reader could not tell which number came from which. An administrator who must defend a cost figure to a finance team needs to see each number, the numbers it was made from, and the arithmetic between them.
+Why: the calculator mixed two workbooks, the Cost and Price calculator and the Capacity Planning worksheet, so it differed from the workbook the author wrote and it confused the reader. An administrator who must defend a cost figure to a finance team needs each number, the numbers it was made from and the arithmetic between them, in the order of one method.
 
-Source: SCOPE-9 (revised on the author's word); the author, 2026-12-06: "https://isvara-next.vercel.app/tools is missing the Cost and Price calculator. Add it back. The current tool is confusing, not user friendly. It should use a flow to guide, so the widgets are related. VMware Admin must be able to see how the numbers are connected." ([round 8](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/author-input/interview-round-8.md), section The TCO calculator comes back, as a guided flow); the architect's review of the old tool, section 9 of [tools-review.md](tools-review.md); the author's workbook `Cost and Price calculator.xlsx` (`build/website/site-logic/calculators/workbooks/`), which is the source of the method.
+Source: SCOPE-9; the author, 2026-12-06 ([round 8](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/author-input/interview-round-8.md)); the author, 2026-12-08, word for word in [round 10](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/author-input/interview-round-10.md), section The TCO calculator follows one workbook, with live infographics and monthly cloud prices; the author's workbook `Cost and Price calculator.xlsx` (`build/website/site-logic/calculators/workbooks/`), the only source of the method, the figures and the defaults.
 
 Milestone: M6.
 
-Design: the author named the tool the TCO calculator on 2026-12-06 ("the TCO calculator card, which is a renamed cost and price"), so its address is `/tools/tco-calculator`, and the old address `/tools/cost-calculator` redirects to it with a 308, so old links keep working. The page says once what TCO stands for: total cost of ownership. It is one column of six steps, read from the top, and a map of the six steps stays at the top of the page.
+Design: the address is `/tools/tco-calculator`; `/tools/cost-calculator` redirects to it with a 308. The page says once what TCO stands for: total cost of ownership. One step shows at a time, with Back and Next, and a map of the six steps stays at the top. The method is the workbook's: one standard VM priced at the public cloud, one host, the VMs that fit on it, the budget of a host, the cost of a host split into CPU, memory and disk, the price of a VM in Gold, Silver and Bronze, and the saving for the estate.
 
-1. **Your VMs.** How many VMs, how they split across Gold, Silver and Bronze, and the size of the standard VM (vCPU, memory, disk). Optional: start from an RVTools export (R-TOOL-013).
-2. **VMs per host.** The host (cores, speed, memory, sockets, hosts per cluster, spare hosts for HA). The capacity planner's module (R-TOOL-002) gives how many VMs of each class fit on one host and which of its six limits binds.
-3. **Cost of one host.** The host's cost over the years you set: licence, hardware, network, staff, support and install, data centre.
-4. **Cost of one VM.** The cost of one VM a year in each class, and Agent E2's price guideline beside it.
-5. **Your private cloud.** Hosts to buy, and the total cost over the period.
-6. **Public cloud, and the saving.** The public cloud price of the same VM, the saving or the extra cost, shown as a range, and what the comparison leaves out.
+1. **What the public cloud charges.** The price of the reference VM (4 vCPU, 16 GB, 0.5 TB of disk) at three providers, the extras and the service plan of each, and the standard VM of the private cloud.
+2. **How much of one host you can sell.** Cores, memory, memory tiering, the hypervisor's own threads and memory, HA and buffer.
+3. **How many standard VMs fit on one host.** The overcommit ratio; the CPU limit and the memory limit; the one that decides.
+4. **How much one host can cost over the years.** Years, other costs, discount, the saving target, the licence, then server, network, admin, support and facility, and the balance.
+5. **What one VM costs, and what it should sell for.** The cost of a CPU thread, a GB of memory and a TB of disk, and the price of a VM in each class.
+6. **What you save.** The number of VMs, the hosts, the public and the private cost, and the saving.
 
 - Given the page
 - When a visitor reads it from the top
-- Then the map shows the six steps as boxes joined by arrows, each box with its headline number once the step has one, and a box scrolls to its step
-- And each step has the same four parts, in this order: a question as its title, "Takes from" (the numbers from earlier steps that it uses, each a link that highlights that number in its own step), the inputs of the step, and "Gives" (the number or numbers it hands to the next step, named)
-- And every number the page computes shows its formula in words with the values filled in, for example "51 VMs per host = the memory limit, 704 GB usable ÷ 13.6 GB per VM, rounded down", so the visitor can check it by hand
-- And a number that depends on an input shows, when the visitor changes that input, which numbers moved: they flash once, and the map shows an arrow to the last step that changed
-- And an input shows where its value comes from and who must supply it: "from your server quote", "from your finance team", "from Agent E2's capacity rows", "example, replace it"
-- And the saving is a result: no input of the page holds a saving or a target saving, and the result may be negative and then reads "the private cloud costs more"
-- And each step can be opened or closed, and all six are open on first load at desktop width
-- And the tools index lists the calculator as a card after the capacity planner, in the group that holds the planner and the failover capacity, now named "Capacity, cost and failover", with the line "What a VM costs in each class of service, and how it compares with the public cloud, step by step." and the action "Follow the flow"; the card, the list's structured data, the sitemap, `llms.txt` and the downloads list name it, and `/tools/cost-calculator` redirects permanently to `/tools/tco-calculator`
-- And the Tools page lists the six tools, including the TCO calculator; its heading and its description are plain and carry no count and no phrase that sorts the tools (R-WS-049; E1's request of 2026-12-07 for plain, short page text)
-- And every word a visitor reads on the page comes from `build/website/wording/tool-tco-calculator.md`, which the build creates from the draft in [design/wording-drafts](../design/wording-drafts/tool-tco-calculator.md) (R-WORDING-001); the draft's example prices are marked as examples in its entries
+- Then the map shows six boxes joined by arrows, each with its headline number once the step has one, and a box opens its step
+- And each step has the same parts, in this order: a title that is a question, a short guide that says what to do and why, "Takes from" (the numbers of earlier steps that it uses, as links that highlight each number), the inputs, and "Gives"
+- And every number the page computes shows its formula in words with the values filled in
+- And a number that depends on an input shows, when the input changes, which numbers moved
+- And the infographics of the workbook are drawings whose every figure is computed from the inputs on the page and none is typed: the capacity of a host, the VMs that fit, the flow of the budget of a host, the split of the cost, the price of a VM in each class, the two sides of the saving and the total bars
+- And the saving is a result: no input holds a saving, and it may be negative and then reads "the private cloud costs more"
+- And no word "example" follows a field, no cell reference of the workbook appears anywhere, and no sentence names the workbook
+- And the page holds nothing from the Capacity Planning worksheet: no Agent E2 capacity row, no capacity planner module and no per-class overcommit of its own
+- And every word a visitor reads comes from `build/website/wording/tool-tco-calculator.md` (R-WORDING-001)
 
 Test scenarios:
-- T-TOOL-011a (anywhere, page test, to write): the page at 1,280 pixels has the map with six boxes and five arrows, and six steps in the order above; each step has "Takes from", inputs and "Gives"; the first step's "Takes from" says it takes nothing.
-  - Why: the flow is the author's ask; a page of loose widgets fails it.
-- T-TOOL-011b (anywhere, page test, to write): changing the number of hosts kept for HA in step 2 changes the hosts to buy in step 5 and the total in step 6, and the changed numbers carry the mark; a "Takes from" link scrolls to and highlights its source number.
-  - Why: this proves that the steps feed each other on the page, and not by a copy.
-- T-TOOL-011f (anywhere, page test and `node qa/test-dropped-tools.mjs`, changed so that its list of dropped addresses no longer holds this one): `/tools` lists the card and links to `/tools/tco-calculator`; that address answers 200 with the page; `/tools/cost-calculator` answers 308 to it; the sitemap, `llms.txt` and the tools index's structured data hold it.
-  - Why: the old redirect and the dropped-tools test are the two places that would keep the page out.
-- T-TOOL-011g (anywhere, page test, `qa/test-tco-page.mjs` check D6): the Tools page lists the six tools by their addresses `/tools/advanced-troubleshooting`, `/tools/capacity-planner`, `/tools/dashboard-blueprint`, `/tools/failover-capacity`, `/tools/super-metric` and `/tools/tco-calculator`, counting a link only when it points to one of those six tool pages, so a script path under `/tools/` is not counted; the heading and the description hold no number word (one, two, three, four, five, six and the digits) and none of the phrases "interactive", "for private cloud operations" and "private-cloud tools".
-
-- T-TOOL-011c (anywhere, automated by a unit test of the module, to write): for every number the module returns, its formula text holds each of its inputs' values; a planted change of one input changes the text.
+- T-TOOL-011a (anywhere, page test): at 1,280 pixels the page has the map with six boxes and five arrows and shows one step at a time, in the order above, each with "Takes from", inputs and "Gives"; the first step takes nothing.
+  - Why: the flow is the author's ask.
+- T-TOOL-011b (anywhere, page test): a change of the number of cores in step 2 changes the VMs per host, the hosts and the saving, and the changed numbers carry the mark; a drawing's figure changes with it.
+  - Why: this proves that the steps feed each other and that the drawings are alive.
+- T-TOOL-011c (anywhere, `npm run test:tco`): for every number the module returns, its formula entry exists and its placeholders match its values; a planted change of one input changes the formula text.
   - Why: a formula shown with stale values is worse than none.
-- T-TOOL-011d (anywhere, manual by QA): QA, as a VMware administrator, follows one number from the result back to the first step with no help but the page, and writes the chain down; QA recalculates the total by hand from the page's own formulas and gets the page's figure.
+- T-TOOL-011d (anywhere, manual by QA): QA, as a VMware administrator, reproduces the workbook's figures on the page from the workbook's own prices (44 VMs for each host, US$169,000 to invest in a host, 23 hosts, US$758,000 saved a year) and follows one number from the result back to the first step.
   - Why: "can the administrator see how the numbers connect" is a judgement a script cannot make.
-- T-TOOL-011e (anywhere, unit test, to write): no input of the module is named saving or target, and a fixture whose private cost is above the public cost gives a negative saving and the sentence "the private cloud costs more".
+- T-TOOL-011e (anywhere, `npm run test:tco`): no input of the module is named saving, and a fixture with a host too small for the VM is a problem and not a number.
   - Why: the old tool's circular saving must not return.
+- T-TOOL-011f (anywhere, page test and `node qa/test-dropped-tools.mjs`): `/tools` lists the card; `/tools/tco-calculator` answers 200; `/tools/cost-calculator` answers 308 to it; the sitemap and `llms.txt` hold it.
+  - Why: the old redirect and the dropped-tools test are the two places that would keep the page out.
+- T-TOOL-011g (anywhere, page test): the Tools page lists the six tools by address, and its heading and description hold no number word and no filler.
 
-### R-TOOL-012 Each number comes from Agent E2's rows, from a labelled input or from arithmetic
+### R-TOOL-012 The public cloud prices come from the providers' price lists and are renewed each month
 
-Why: a number of the tool's own drifts from the knowledge (DESIGN-2), and a price with no source reads as a fact. The old calculator held three bare public cloud prices with no date, and a hypervisor of 12 threads where Agent E2 says 14.
+Why: the workbook held a screenshot of public cloud prices, which goes stale and cannot be checked. A price with no source and no date reads as a fact.
 
-Source: R-CONTENT-001; DESIGN-2; the architect's review, section 9 of [tools-review.md](tools-review.md): "Its host model must be Agent E2's: 14 hypervisor threads, not 12; DRAM only, not memory doubled by tiering; per-class overcommit, not one 2 to 1."
+Source: the author, 2026-12-08: "The excel has screenshot of public cloud price. Replace them with API call. Update the number once a month, at the start of the month. So next update is 1 Jan 2027. Add the date last update in the calculator." (round 10).
 
 Milestone: M6.
 
-Design: three kinds of number, and the page marks which kind each one is. Agent E2's rows are read from the export at the pinned commit (R-CONTENT-001). The page names the rows it needs, and agent-e2 adds the rows it lacks (R-E2-037 in agent-e2's [knowledge-export.md](https://github.com/e1-rahabok/agent-e2/blob/main/project/requirements/knowledge-export.md)): the planning rows the capacity planner reads, the price of each class relative to Gold (1.00, 0.50, 0.33) and the licence minimum of 16 cores for each CPU. An input holds a number the visitor knows and the page does not: a price, a quote, a salary. Its default is an example, shown in a lighter style with the word "example" beside it and a line that names its source: the author's workbook. An arithmetic number is computed from the others and is never typed.
-
-The example defaults, from the workbook, are: 1,000 VMs, all Silver; a standard VM of 4 vCPU, 16 GB and 0.5 TB; a host of 64 cores in 2 sockets at 2.5 GHz with 768 GB (the capacity planner's own example host); 10 hosts in a cluster with 1 spare; 5 years; a paid licence of US$250 for a core for a year; hardware US$40,000 and network US$15,000 for a host; staff US$3,000 and data centre US$2,000 for a host for a year; support and install US$5,000 for a host; a public cloud VM of US$2,009 a year, extras of 10% and a commitment discount of 30.5%. The workbook lists the staff and data centre figures as US$15,000 and US$10,000 for a host over 5 years; the page shows them for a year, so that a change of the period scales them.
+Design: `build/website/scripts/refresh-cloud-prices.mjs` reads the public price lists for a reference VM of 4 vCPU, 16 GB and 500 GB of disk, for one year paid in advance: AWS Price List bulk file (m7a.xlarge, gp3, US East), Azure Retail Prices API (D4s v6, Standard SSD E20, East US) and the Google Cloud Billing catalog (c4-standard-4, balanced disk, us-central1). Google's official interface needs a key, so the script reads a public copy of its catalog. It writes `site-logic/calculators/cloud-prices.json` with the date and the date of the next update. `.github/workflows/refresh-cloud-prices.yml` runs on the 1st of each month and opens a pull request; it runs only in e1-rahabok/isvara. The first next update is 1 January 2027. The page shows the date of the last update and of the next one, and the source of each price. The prices are the page's defaults; the visitor may replace them.
 
 - Given the page
-- When a number is shown
-- Then each ratio, overhead, limit, class price step and licence minimum comes from a row of the export, with its row named in the step's "Where this comes from" line, and the module holds no such value of its own
-- And the hypervisor share is the catalog's 14 threads and 64 GB, memory is DRAM only, and each class has its own overcommit
-- And each input with a default carries the word "example" and its source, and no input carries a default without one
-- And a licence line counts cores as the number of sockets times the larger of the cores in a socket and the licence minimum, and says so
-- And no price, rate or licence figure is typed in the code or the wording of the page, apart from the example defaults, which sit in one file of the calculators folder with their source named beside each
-- And beside the worked example the page says that it differs from the author's workbook, and where: the workbook's remaining balance, its 12 hypervisor threads, its memory tiering, and the VMs for each host that follow
-- And the public cloud price is a figure for one standard VM for a year, with a line for the provider, the region and the date that the visitor can fill in, empty by default; the example is the workbook's average of AWS, Azure and GCP for a one-year commitment (sheet Public Cloud), and the workbook records no region and no date, which the page says
+- When it shows the public cloud prices
+- Then each provider's price shows its machine, its disk and its source, and the page shows the date of the last update and of the next
+- And the script refuses a result with a missing or a zero price, so a bad run changes no file
 
 Test scenarios:
-- T-TOOL-012a (anywhere, automated by a unit test of the module, to write): with a fixture catalog whose hypervisor threads change to 12, the VMs per host change; the module has no ratio, no overhead and no class price of its own; every catalog row it reads exists in the export.
-  - Why: the same test as the planner's (T-TOOL-002a), so the two tools cannot disagree again.
-- T-TOOL-012b (anywhere, automated by a unit test, to write): the example defaults file names a source for each value; a planted default with no source fails; the build fails when the page shows a default with no "example" mark.
-  - Why: a price with no label reads as a fact.
-- T-TOOL-012c (anywhere, unit test, to write): 64 cores in 2 sockets are 64 licensed cores; 8 cores in 1 socket are 16 licensed cores.
-  - Why: the licence rule of Agent E2's host specification file; it is the one rule that moves the licence cost for a small host.
-- T-TOOL-012d (anywhere, manual by QA): QA finds each Agent E2 row behind a number in the export, and each example default in the workbook; QA records one row for each VMware fact the page states (rule 3 of the method).
-  - Why: this is the check of the fact, row by row.
+- T-TOOL-012a (anywhere, `npm run test:cloud-prices`): the script's self-test passes: each provider's row is picked right, a multi-AZ disk row is skipped and a bad file is refused.
+  - Why: a wrong row gives a wrong price with no sign.
+- T-TOOL-012b (anywhere, `npm run test:tco`): the file holds a date, a next date on the first of a later month, and for each provider a price, a disk price and a source.
+  - Why: the page's dates come from this file.
+- T-TOOL-012c (anywhere, manual by QA): QA runs the script, and compares each price with the provider's own price page.
+  - Why: this is the check of the fact.
 
-### R-TOOL-013 A visitor can start from an RVTools export, read in the browser
+### R-TOOL-013 The page has no file upload; the administrator replaces the defaults
 
-Why: an administrator knows the estate better than any default. The health check already reads RVTools exports in the browser (R-TOOL-008), so the same drop saves typing the first two steps and sends nothing anywhere.
+Why: the RVTools reading was wrong for this calculator. Its defaults are the workbook's, and the administrator replaces them by hand.
 
-Source: the author's ask of 2026-12-06 (the flow starts from the administrator's own numbers); PRINCIPLE-3 (the customer's data stays with the customer); R-TOOL-008.
+Source: the author, 2026-12-08: "It should not have file upload. The RVTools is completely wrong. Remove it. VMware Admin has to replace the default values manually." (round 10).
 
 Milestone: M6.
 
-- Given step 1 and an RVTools export (`.xlsx`, `.xls` or `.csv`, as R-TOOL-008 accepts)
-- When a visitor drops it on step 1
-- Then the page reads it in the browser with the health check's reader and uploads nothing
-- And the powered-on VMs that are not templates give the number of VMs, the average vCPU, memory and provisioned disk for the standard VM, and the split by class where a cluster name holds Gold, Silver or Bronze (as the health check reads it), with the rest counted in the class the visitor picks, Silver by default
-- And the most common host of the hosts sheet gives the cores, the cores in a socket and the memory of step 2's host as defaults, and the speed stays the example's, because the export holds none
-- And each value filled this way carries the mark "read from your export" in place of "example", and the visitor can change it
-- And no name from the export is shown or kept; only the counts and averages reach the page and the address
-- And the page works as well with no export
+- Given the page
+- When a visitor wants their own numbers
+- Then they type them; the page has no file input, no drop zone and no reader of an inventory
+- And a button resets every input to its default
 
 Test scenarios:
-- T-TOOL-013a (anywhere, automated by `npm run test:rvtools`, extended, to write): the sample export gives the powered-on VM count, the three averages, the class split and the common host; a template and a powered-off VM are not counted; a VM in a cluster named "silver-02" is counted as Silver.
-  - Why: the reader is shared with the health check, so the two cannot count differently.
-- T-TOOL-013b (anywhere, page test, to write): with the network blocked after load, dropping the fixture file fills step 1 and step 2 and no request carries its content; the address holds no VM name.
-  - Why: the same promise as R-TOOL-008.
+- T-TOOL-013a (anywhere, `npm run test:tco`): the page and the module hold no file input, no drop zone and no reader of an inventory.
+  - Why: the removal must hold.
+- T-TOOL-013b (anywhere, page test): the page has no file input, and Reset restores the defaults.
 
-### R-TOOL-014 The result is a range, says what it leaves out, and keeps the tools' exports
+### R-TOOL-014 The page names what the comparison leaves out and keeps the tools' exports
 
-Why: one saving percentage reads as a promise. The inputs that move the answer most are the ones the page cannot know, and a reader trusts the rest more when the page says what the comparison leaves out.
+Why: a reader trusts the saving more when the page says what it leaves out.
 
-Source: SCOPE-9; the architect's review, section 9 of [tools-review.md](tools-review.md): "Inputs that change the answer most (VMs per host, years, staff) are shown with a range", "Show what the comparison leaves out"; the workbook's sheets Approach, Savings and Total Budget (potential savings in place of ROI, per year, on the total); R-TOOL-009; R-SITE-018; Agent E2's `iaas-business.md` (customers usually aim at half the public cloud price: a target).
+Source: SCOPE-9; the workbook's sheet Approach; R-TOOL-009; R-SITE-018.
 
 Milestone: M6.
 
 - Given step 6
 - When the visitor has valid inputs
-- Then the saving is shown for the whole period and for a year, in money and as a percentage of the public cloud cost, with the word "potential": it is the difference between two estimates, which is no cash and no return on investment
-- And beside it, a range: the saving with VMs per host 20% lower, private costs 20% higher and the public price 20% lower, and the saving with each moved the other way; the 20% is an input, and the page lists the three moved inputs
-- And a line says that customers usually aim at half the public cloud price, from Agent E2, and shows that half as a mark on the saving's bar, not as an input
-- And a table shows the saving of each class of service for one VM
-- And a list "What this comparison leaves out" holds: the Guest OS, security software and applications, assumed the same on both sides; network egress; disaster recovery, which needs twice the resource on both sides; pay-per-use flexibility, because private cloud suits the steady part of a load; what a host is worth after the period; Kubernetes; memory tiering, which Agent E2 does not plan on; and the cost of the people between the two
+- Then the saving is shown for the whole period and for a year, in money and as a percentage of the public cloud cost, as a difference between two estimates and no cash
+- And a list says what the comparison leaves out: Kubernetes, Guest OS, security and the like, which the private cloud price includes; network egress; disaster recovery; the flexibility of the public cloud
 - And the page offers "Copy as Markdown", a print report and "Ask about this result" (R-TOOL-009), and the line of R-SITE-018 where it gives a verdict
-- And the page cites the Book's section "Is your IaaS cheaper than public cloud?" and the Agent E2 files it rests on, as links (R-TOOL-003)
-- And, when a class costs more for a VM than the class above it, a line says so and why, for example "Bronze costs more per VM than Silver here: its expected peak use of 65% sets the limit before its overcommit does", with a link to the capacity planner
+- And the page cites the Book's section and the capacity planner as links
 
 Test scenarios:
-- T-TOOL-014a (anywhere, automated by a unit test, to write): with the example defaults, the saving over 5 years is positive and the range's low case is below the base case and the high case above it; with the public price set below the private cost, the saving is negative and the page's sentence says the private cloud costs more.
+- T-TOOL-014a (anywhere, `npm run test:tco`): with the workbook's prices the saving is US$758,000 a year; with the public price set below the private cost the saving is negative.
   - Why: the saving is a result and can fail.
-- T-TOOL-014b (anywhere, page test, to write): the list of what the comparison leaves out holds the eight items; "Copy as Markdown" puts the six steps' headline numbers on the clipboard; the print report holds the title, the citations and the line of R-SITE-018.
+- T-TOOL-014b (anywhere, page test): the list of what the comparison leaves out holds four items; "Copy as Markdown" puts the six steps' headline numbers on the clipboard; the sources are links.
   - Why: R-TOOL-009 for this tool.
-- T-TOOL-014c (anywhere, manual by QA): QA works the example by hand from the page's formulas: 51 VMs for each Silver host, 20 hosts for the load, 3 clusters and 3 spare hosts, 23 hosts, a cost of US$165,000 for each host over 5 years; the total and the saving match the page. The figures are those of the defaults at the pinned commit and are recomputed when the catalog changes. The example departs from the workbook on purpose, and the page says so beside the example: the workbook's host costs US$169,000 over 5 years against the page's US$165,000, because the workbook keeps US$4,000 as a remaining balance and the page has no balance; its total for 23 hosts is US$3,887,000 against the page's US$3,795,000; the workbook plans 12 hypervisor threads, memory tiering and 44 VMs for each host, where Agent E2 says 14 threads, DRAM only and, with the class limits of its capacity rows, 51 VMs for a Silver host (R-TOOL-012).
-  - Why: a worked example is the quickest proof that the arithmetic is the one described.
 
 ### R-TOOL-015 The capacity planner is a flow of five steps that shows what feeds what
 

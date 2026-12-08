@@ -1,47 +1,68 @@
 'use client';
 
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useId, useMemo, useRef, useState } from 'react';
 import {
-  CATALOG_COMMIT, CATALOG_ROWS, EXAMPLES, LIMIT_NAME, PLANNER_BASE, computeTco, estateFromInventory, exampleInput, show, tcoMarkdown, usable,
-  type ExampleKey, type Formula, type Num, type TcoInput, type TcoResult,
+  CLOUD_PRICES, PROVIDERS, computeTco, defaultInput, dec, int, pct1, show, tcoMarkdown, usable,
+  type Formula, type Num, type ProviderId, type TcoInput,
 } from '@/site-logic/calculators/tcoCalculator';
 import { esc } from '@/site-logic/calculators/format';
-import { useWording, useWordingFiles } from '@/site-logic/wording/WordingProvider';
+import { useWording } from '@/site-logic/wording/WordingProvider';
 import Link from '@/user-interface/frame/PageLink';
 import { MONO } from '../frame/ui';
-import { Actions, AskButton, CopyButton, Instrument, Kicker, Note, Panel, PdfButton, Stack, ToolScreen } from './kit';
+import { Actions, AskButton, CopyButton, Instrument, Kicker, Panel, PdfButton, Stack, ToolScreen } from './kit';
+import {
+  BudgetFlow, BudgetSplit, CapacityDrawings, FitBars, HostRow, PriceBars, ProviderBars, SidesDrawing, TotalBars,
+} from './TcoDrawings';
 
-// The TCO calculator (R-TOOL-011 to R-TOOL-014): six steps over the maths of site-logic/calculators/tcoCalculator.ts. Every word a
-// visitor reads is an entry of wording/tool-tco-calculator.md; the code holds no typed text (R-WORDING-004). The page has no
-// state outside the browser: an RVTools export is read here and sends nothing anywhere.
+// The TCO calculator (R-TOOL-011 to R-TOOL-014): six steps over the maths of site-logic/calculators/tcoCalculator.ts, which
+// follows the author's workbook and no other source. Every word a visitor reads is an entry of wording/tool-tco-calculator.md;
+// the code holds no typed text (R-WORDING-004). The page has no state outside the browser.
 
-type Origin = 'example' | 'read' | 'yours';
-type Estates = Record<'gold' | 'silver' | 'bronze', ReturnType<typeof estateFromInventory>>;
-const CLASS_KEYS = ['gold', 'silver', 'bronze'] as const;
-const UNIT = { usd: 'US$', gb: 'GB', tb: 'TB', ghz: 'GHz', pct: '%', cores: 'cores', years: 'years', hosts: 'hosts' };
+const UNIT = { usd: 'US$', gb: 'GB', tb: 'TB', pct: '%', cores: 'cores', years: 'years', threads: 'threads', vcpu: 'vCPU' };
 const STEPS = [1, 2, 3, 4, 5, 6];
 const hair = 'rgba(var(--line-rgb),.12)';
-
-/** The id of the element that shows a number: a "Takes from" link scrolls to it and marks it. */
 const anchor = (id: string) => `n-${id}`;
+const TAKES: Record<number, string[]> = {
+  1: [], 2: [], 3: ['sellable-threads', 'sellable-memory-tiered'], 4: ['standard-vm-year', 'fit'],
+  5: ['invest-host', 'sellable-threads', 'sellable-memory', 'fit', 'standard-vm-year'], 6: ['standard-vm-year', 'fit', 'invest-host'],
+};
+const GIVES: Record<number, string[]> = {
+  1: ['standard-vm-year', 'unit-cpu', 'unit-ram', 'unit-disk'], 2: ['sellable-threads', 'sellable-memory-tiered'], 3: ['fit'], 4: ['invest-host'],
+  5: ['price-vm-gold', 'price-vm-silver', 'price-vm-bronze'], 6: ['saving-total', 'saving-year', 'saving-pct'],
+};
+const HEADLINE: Record<number, string> = { 1: 'standard-vm-year', 2: 'buffer-total', 3: 'fit', 4: 'invest-host', 5: 'price-vm-silver', 6: 'saving-year' };
+
+const fmtDate = (iso: string) => new Date(`${iso}T00:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+
+/** A bare number input that keeps what the visitor types until the field is left. */
+function NumInput({ value, onChange, label, step = 1, min = 0, id, width = 120 }: { value: number; onChange: (n: number) => void; label?: string; step?: number; min?: number; id?: string; width?: number }) {
+  const [draft, setDraft] = useState<string | null>(null);
+  return (
+    <input
+      id={id} type="number" inputMode="decimal" min={min} step={step} aria-label={label}
+      value={draft ?? (Number.isFinite(value) ? String(value) : '')}
+      onChange={(e) => { setDraft(e.target.value); onChange(e.target.value === '' ? NaN : Number(e.target.value)); }}
+      onBlur={() => setDraft(null)}
+      className="sig-num"
+      style={{ width: `${width}px`, maxWidth: '100%', boxSizing: 'border-box', padding: '9px 11px', border: '1px solid rgba(var(--line-rgb),.16)', borderRadius: '8px', background: 'var(--bg)', fontFamily: MONO, fontSize: '14.5px', textAlign: 'right' }}
+    />
+  );
+}
 
 export default function TcoCalculator() {
   const wording = useWording();
-  const words = useWordingFiles();
-  const [inp, setInp] = useState<TcoInput>(() => exampleInput());
-  const [origin, setOrigin] = useState<Partial<Record<keyof TcoInput, Origin>>>({});
-  const [open, setOpen] = useState<boolean[]>(() => STEPS.map(() => true));
+  const [inp, setInp] = useState<TcoInput>(() => defaultInput());
+  const [step, setStep] = useState(1);
   const [moved, setMoved] = useState<Set<string>>(new Set());
   const [lastStep, setLastStep] = useState<number | null>(null);
   const [mark, setMark] = useState<string | null>(null);
-  const [provider, setProvider] = useState('');
-  const [status, setStatus] = useState<string | null>(null);
-  const [fallback, setFallback] = useState<(typeof CLASS_KEYS)[number]>('silver');
-  const [estates, setEstates] = useState<Estates | null>(null);
   const res = useMemo(() => computeTco(inp), [inp]);
   const ok = usable(res);
+  const headingRef = useRef<HTMLHeadingElement>(null);
+  const first = useRef(true);
+  const uid = useId();
 
-  // Which numbers moved, and the last step that changed (R-TOOL-011).
+  // Which numbers moved, and the last step that changed.
   const prev = useRef<Record<string, number> | null>(null);
   useEffect(() => {
     const now = Object.fromEntries(Object.values(res.nums).map((n) => [n.id, n.value]));
@@ -59,182 +80,150 @@ export default function TcoCalculator() {
     return () => { if (timer) clearTimeout(timer); };
   }, [res]);
 
-  const years = int(inp.years);
-  const set = (k: keyof TcoInput) => (v: number) => { setInp((s) => ({ ...s, [k]: v })); setOrigin((o) => ({ ...o, [k]: 'yours' })); };
-  const originOf = (k: keyof TcoInput): Origin => origin[k] ?? (k in EXAMPLES ? 'example' : 'yours');
-  const toggle = (i: number) => setOpen((o) => o.map((x, j) => (j === i ? !x : x)));
+  useEffect(() => {
+    if (first.current) { first.current = false; return; }
+    headingRef.current?.focus({ preventScroll: true });
+  }, [step]);
 
-  // The wording of a number or an input, by its id: each read names its file and its entry as plain text (R-WORDING-003).
-  const label: Record<string, string> = {
-    vms: wording('tool-tco-calculator', 'step-1-vms'), vcpu: wording('tool-tco-calculator', 'step-1-vcpu'),
-    memory: wording('tool-tco-calculator', 'step-1-memory'), disk: wording('tool-tco-calculator', 'step-1-disk'),
-    cores: wording('tool-tco-calculator', 'step-2-cores'), sockets: wording('tool-tco-calculator', 'step-2-sockets'),
-    cluster: wording('tool-tco-calculator', 'step-2-cluster'), spare: wording('tool-tco-calculator', 'step-2-spare'),
-    years: wording('tool-tco-calculator', 'step-3-years'), spread: wording('tool-tco-calculator', 'step-6-range-spread'),
-    'count-gold': wording('tool-tco-calculator', 'number-count-gold'), 'count-silver': wording('tool-tco-calculator', 'number-count-silver'),
-    'count-bronze': wording('tool-tco-calculator', 'number-count-bronze'),
-    'fit-gold': wording('tool-tco-calculator', 'number-fit-gold'), 'fit-silver': wording('tool-tco-calculator', 'number-fit-silver'),
-    'fit-bronze': wording('tool-tco-calculator', 'number-fit-bronze'),
-    'licensed-cores': wording('tool-tco-calculator', 'number-licensed-cores'), 'host-cost': wording('tool-tco-calculator', 'number-host-cost'),
-    'host-cost-year': wording('tool-tco-calculator', 'number-host-cost-year'),
-    'cost-vm-gold': wording('tool-tco-calculator', 'number-cost-vm-gold'), 'cost-vm-silver': wording('tool-tco-calculator', 'number-cost-vm-silver'),
-    'cost-vm-bronze': wording('tool-tco-calculator', 'number-cost-vm-bronze'), breakeven: wording('tool-tco-calculator', 'number-breakeven'),
-    'load-hosts': wording('tool-tco-calculator', 'step-5-load-hosts'), clusters: wording('tool-tco-calculator', 'number-clusters'),
-    'spare-hosts': wording('tool-tco-calculator', 'step-5-spare-hosts'), hosts: wording('tool-tco-calculator', 'step-5-hosts'),
-    total: wording('tool-tco-calculator', 'step-5-total', { years }),
-    'public-year-vm': wording('tool-tco-calculator', 'number-public-year-vm'), 'public-total': wording('tool-tco-calculator', 'number-public-total'),
-    'saving-total': wording('tool-tco-calculator', 'step-6-saving-total', { years }), 'saving-year': wording('tool-tco-calculator', 'step-6-saving-year'),
-    'saving-pct': wording('tool-tco-calculator', 'number-saving-pct'), 'private-share': wording('tool-tco-calculator', 'number-private-share'),
+  const set = (k: keyof TcoInput) => (v: number) => setInp((s) => ({ ...s, [k]: v }));
+  const go = (n: number) => {
+    setStep(Math.min(6, Math.max(1, n)));
+    setTimeout(() => document.getElementById('tco-map')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 30);
   };
-  const className = [wording('tool-tco-calculator', 'step-4-class-gold'), wording('tool-tco-calculator', 'step-4-class-silver'), wording('tool-tco-calculator', 'step-4-class-bronze')];
-  const limitName: Record<string, string> = {
-    allocCpu: wording('tool-tco-calculator', 'limit-alloc-cpu'), allocMem: wording('tool-tco-calculator', 'limit-alloc-mem'),
-    resCpu: wording('tool-tco-calculator', 'limit-res-cpu'), resMem: wording('tool-tco-calculator', 'limit-res-mem'),
-    utilCpu: wording('tool-tco-calculator', 'limit-util-cpu'), utilMem: wording('tool-tco-calculator', 'limit-util-mem'), disk: wording('tool-tco-calculator', 'limit-disk'),
+
+  const label: Record<string, string> = {
+    'price-aws': wording('tool-tco-calculator', 'num-price-aws'),
+    'price-azure': wording('tool-tco-calculator', 'num-price-azure'),
+    'price-google': wording('tool-tco-calculator', 'num-price-google'),
+    'vm-year': wording('tool-tco-calculator', 'num-vm-year'),
+    'unit-cpu': wording('tool-tco-calculator', 'num-unit-cpu'),
+    'unit-ram': wording('tool-tco-calculator', 'num-unit-ram'),
+    'unit-disk': wording('tool-tco-calculator', 'num-unit-disk'),
+    'standard-vm-year': wording('tool-tco-calculator', 'num-standard-vm-year'),
+    'threads': wording('tool-tco-calculator', 'num-threads'),
+    'usable-threads': wording('tool-tco-calculator', 'num-usable-threads'),
+    'sellable-threads': wording('tool-tco-calculator', 'num-sellable-threads'),
+    'buffer-total': wording('tool-tco-calculator', 'num-buffer-total'),
+    'sellable-memory': wording('tool-tco-calculator', 'num-sellable-memory'),
+    'sellable-memory-tiered': wording('tool-tco-calculator', 'num-sellable-memory-tiered'),
+    'vcpu-capacity': wording('tool-tco-calculator', 'num-vcpu-capacity'),
+    'fit-cpu': wording('tool-tco-calculator', 'num-fit-cpu'),
+    'fit-memory': wording('tool-tco-calculator', 'num-fit-memory'),
+    'fit': wording('tool-tco-calculator', 'num-fit'),
+    'overcommit-actual': wording('tool-tco-calculator', 'num-overcommit-actual'),
+    'public-per-host': wording('tool-tco-calculator', 'num-public-per-host'),
+    'budget-host': wording('tool-tco-calculator', 'num-budget-host'),
+    'invest-host': wording('tool-tco-calculator', 'num-invest-host'),
+    'vcf-cost': wording('tool-tco-calculator', 'num-vcf-cost'),
+    'remaining': wording('tool-tco-calculator', 'num-remaining'),
+    'balance': wording('tool-tco-calculator', 'num-balance'),
+    'cost-year': wording('tool-tco-calculator', 'num-cost-year'),
+    'cost-unit-cpu': wording('tool-tco-calculator', 'num-cost-unit-cpu'),
+    'cost-unit-ram': wording('tool-tco-calculator', 'num-cost-unit-ram'),
+    'cost-unit-disk': wording('tool-tco-calculator', 'num-cost-unit-disk'),
+    'price-vm-gold': wording('tool-tco-calculator', 'num-price-vm-gold'),
+    'price-vm-silver': wording('tool-tco-calculator', 'num-price-vm-silver'),
+    'price-vm-bronze': wording('tool-tco-calculator', 'num-price-vm-bronze'),
+    'cheaper-gold': wording('tool-tco-calculator', 'num-cheaper-gold'),
+    'cheaper-silver': wording('tool-tco-calculator', 'num-cheaper-silver'),
+    'cheaper-bronze': wording('tool-tco-calculator', 'num-cheaper-bronze'),
+    'hosts': wording('tool-tco-calculator', 'num-hosts'),
+    'public-total': wording('tool-tco-calculator', 'num-public-total'),
+    'private-total': wording('tool-tco-calculator', 'num-private-total'),
+    'saving-total': wording('tool-tco-calculator', 'num-saving-total'),
+    'saving-year': wording('tool-tco-calculator', 'num-saving-year'),
+    'saving-pct': wording('tool-tco-calculator', 'num-saving-pct'),
   };
   const problemText: Record<string, string> = {
-    'problem-vms': wording('tool-tco-calculator', 'problem-vms'), 'problem-mix': wording('tool-tco-calculator', 'problem-mix'),
+    'problem-prices': wording('tool-tco-calculator', 'problem-prices'), 'problem-shares': wording('tool-tco-calculator', 'problem-shares'),
     'problem-vm-size': wording('tool-tco-calculator', 'problem-vm-size'), 'problem-host': wording('tool-tco-calculator', 'problem-host'),
-    'problem-cluster': wording('tool-tco-calculator', 'problem-cluster'), 'problem-years': wording('tool-tco-calculator', 'problem-years'),
-    'problem-fit': wording('tool-tco-calculator', 'problem-fit'), 'problem-price': wording('tool-tco-calculator', 'problem-price'),
+    'problem-fit': wording('tool-tco-calculator', 'problem-fit'), 'problem-years': wording('tool-tco-calculator', 'problem-years'),
+    'problem-vms': wording('tool-tco-calculator', 'problem-vms'), 'problem-saving-target': wording('tool-tco-calculator', 'problem-saving-target'),
   };
-  void LIMIT_NAME;
+  const providerName: Record<ProviderId, string> = {
+    aws: wording('tool-tco-calculator', 'provider-aws'), azure: wording('tool-tco-calculator', 'provider-azure'), google: wording('tool-tco-calculator', 'provider-google'),
+  };
 
   /** A formula in words with the visitor's values filled in. */
   const formula = (f: Formula): string => {
     const v = f.values;
     switch (f.entry) {
-      case 'formula-count-gold': return wording('tool-tco-calculator', 'formula-count-gold', { count: v.count, vms: v.vms, share: v.share, total: v.total });
-      case 'formula-count-bronze': return wording('tool-tco-calculator', 'formula-count-bronze', { count: v.count, vms: v.vms, share: v.share, total: v.total });
-      case 'formula-count-silver': return wording('tool-tco-calculator', 'formula-count-silver', { count: v.count, vms: v.vms, gold: v.gold, bronze: v.bronze });
-      case 'formula-fit-alloc-cpu': return wording('tool-tco-calculator', 'formula-fit-alloc-cpu', { fit: v.fit, overcommit: v.overcommit, threads: v.threads, vcpu: v.vcpu });
-      case 'formula-fit-alloc-mem': return wording('tool-tco-calculator', 'formula-fit-alloc-mem', { fit: v.fit, usable: v.usable, overcommit: v.overcommit, memory: v.memory });
-      case 'formula-fit-res-cpu': return wording('tool-tco-calculator', 'formula-fit-res-cpu', { fit: v.fit, ghz: v.ghz, vcpu: v.vcpu, reserved: v.reserved, speed: v.speed });
-      case 'formula-fit-res-mem': return wording('tool-tco-calculator', 'formula-fit-res-mem', { fit: v.fit, usable: v.usable, memory: v.memory, reserved: v.reserved });
-      case 'formula-fit-util-cpu': return wording('tool-tco-calculator', 'formula-fit-util-cpu', { fit: v.fit, threads: v.threads, perVm: v.perVm, vcpu: v.vcpu, peak: v.peak });
-      case 'formula-fit-util-mem': return wording('tool-tco-calculator', 'formula-fit-util-mem', { fit: v.fit, usable: v.usable, perVm: v.perVm, memory: v.memory, peak: v.peak });
-      case 'formula-fit-disk': return wording('tool-tco-calculator', 'formula-fit-disk', { fit: v.fit, disk: v.disk, vmDisk: v.vmDisk });
-      case 'step-3-licensed-cores': return wording('tool-tco-calculator', 'step-3-licensed-cores', { cores: v.cores, sockets: v.sockets, minimum: v.minimum });
-      case 'formula-host-cost': return wording('tool-tco-calculator', 'formula-host-cost', { total: v.total, years: v.years, licence: v.licence, hardware: v.hardware, network: v.network, support: v.support, staff: v.staff, facility: v.facility });
-      case 'formula-host-cost-year': return wording('tool-tco-calculator', 'formula-host-cost-year', { year: v.year, total: v.total, years: v.years });
-      case 'formula-cost-vm': return wording('tool-tco-calculator', 'formula-cost-vm', { cost: v.cost, host: v.host, fit: v.fit });
-      case 'formula-cost-ratio': return wording('tool-tco-calculator', 'formula-cost-ratio', { ratio: v.ratio, cost: v.cost, gold: v.gold });
-      case 'formula-breakeven': return wording('tool-tco-calculator', 'formula-breakeven', { price: v.price, fleet: v.fleet, weighted: v.weighted, silverRatio: v.silverRatio, bronzeRatio: v.bronzeRatio });
-      case 'formula-load-hosts': return wording('tool-tco-calculator', 'formula-load-hosts', { hosts: v.hosts, gold: v.gold, fitGold: v.fitGold, silver: v.silver, fitSilver: v.fitSilver, bronze: v.bronze, fitBronze: v.fitBronze, exact: v.exact });
-      case 'formula-clusters': return wording('tool-tco-calculator', 'formula-clusters', { clusters: v.clusters, load: v.load, size: v.size, spare: v.spare, exact: v.exact });
-      case 'formula-spare-hosts': return wording('tool-tco-calculator', 'formula-spare-hosts', { spareHosts: v.spareHosts, clusters: v.clusters, spare: v.spare });
-      case 'formula-hosts': return wording('tool-tco-calculator', 'formula-hosts', { hosts: v.hosts, load: v.load, spareHosts: v.spareHosts });
-      case 'formula-total': return wording('tool-tco-calculator', 'formula-total', { total: v.total, hosts: v.hosts, hostCost: v.hostCost, years: v.years });
-      case 'formula-public-year': return wording('tool-tco-calculator', 'formula-public-year', { net: v.net, price: v.price, extras: v.extras, discount: v.discount });
-      case 'formula-public-total': return wording('tool-tco-calculator', 'formula-public-total', { total: v.total, vms: v.vms, net: v.net, years: v.years });
+      case 'formula-label': return wording('tool-tco-calculator', 'formula-label', {  });
+      case 'formula-provider-year': return wording('tool-tco-calculator', 'formula-provider-year', { year: v.year, compute: v.compute, disk: v.disk, extras: v.extras, extrasAmount: v.extrasAmount, planShare: v.planShare, plan: v.plan });
+      case 'formula-average': return wording('tool-tco-calculator', 'formula-average', { average: v.average, aws: v.aws, azure: v.azure, google: v.google });
+      case 'formula-unit-cpu': return wording('tool-tco-calculator', 'formula-unit-cpu', { unit: v.unit, year: v.year, share: v.share, size: v.size });
+      case 'formula-unit-ram': return wording('tool-tco-calculator', 'formula-unit-ram', { unit: v.unit, year: v.year, share: v.share, size: v.size });
+      case 'formula-unit-disk': return wording('tool-tco-calculator', 'formula-unit-disk', { unit: v.unit, year: v.year, share: v.share, size: v.size });
+      case 'formula-standard-vm': return wording('tool-tco-calculator', 'formula-standard-vm', { year: v.year, vcpu: v.vcpu, cpu: v.cpu, memory: v.memory, ram: v.ram, disk: v.disk, diskUnit: v.diskUnit });
+      case 'formula-threads': return wording('tool-tco-calculator', 'formula-threads', { threads: v.threads, cores: v.cores });
+      case 'formula-usable-threads': return wording('tool-tco-calculator', 'formula-usable-threads', { usable: v.usable, threads: v.threads, hypervisor: v.hypervisor, ha: v.ha });
+      case 'formula-sellable-threads': return wording('tool-tco-calculator', 'formula-sellable-threads', { sellable: v.sellable, usable: v.usable, buffer: v.buffer });
+      case 'formula-buffer-total': return wording('tool-tco-calculator', 'formula-buffer-total', { total: v.total, sellable: v.sellable, threads: v.threads });
+      case 'formula-sellable-memory': return wording('tool-tco-calculator', 'formula-sellable-memory', { sellable: v.sellable, memory: v.memory, ha: v.ha, buffer: v.buffer, hypervisor: v.hypervisor });
+      case 'formula-sellable-memory-tiered': return wording('tool-tco-calculator', 'formula-sellable-memory-tiered', { tiered: v.tiered, sellable: v.sellable, tiering: v.tiering });
+      case 'formula-vcpu-capacity': return wording('tool-tco-calculator', 'formula-vcpu-capacity', { capacity: v.capacity, sellable: v.sellable, overcommit: v.overcommit });
+      case 'formula-fit-cpu': return wording('tool-tco-calculator', 'formula-fit-cpu', { fit: v.fit, capacity: v.capacity, size: v.size });
+      case 'formula-fit-memory': return wording('tool-tco-calculator', 'formula-fit-memory', { fit: v.fit, capacity: v.capacity, size: v.size });
+      case 'formula-fit-min': return wording('tool-tco-calculator', 'formula-fit-min', { fit: v.fit, cpu: v.cpu, memory: v.memory });
+      case 'formula-overcommit-actual': return wording('tool-tco-calculator', 'formula-overcommit-actual', { actual: v.actual, fit: v.fit, vcpu: v.vcpu, threads: v.threads, perCore: v.perCore });
+      case 'formula-public-per-host': return wording('tool-tco-calculator', 'formula-public-per-host', { total: v.total, year: v.year, years: v.years, fit: v.fit });
+      case 'formula-budget-host': return wording('tool-tco-calculator', 'formula-budget-host', { budget: v.budget, total: v.total, other: v.other, discount: v.discount });
+      case 'formula-invest-host': return wording('tool-tco-calculator', 'formula-invest-host', { invest: v.invest, budget: v.budget, target: v.target });
+      case 'formula-vcf-cost': return wording('tool-tco-calculator', 'formula-vcf-cost', { cost: v.cost, paid: v.paid, cores: v.cores, years: v.years });
+      case 'formula-remaining': return wording('tool-tco-calculator', 'formula-remaining', { remaining: v.remaining, invest: v.invest, vcf: v.vcf });
+      case 'formula-balance': return wording('tool-tco-calculator', 'formula-balance', { balance: v.balance, remaining: v.remaining, spent: v.spent });
+      case 'formula-cost-year': return wording('tool-tco-calculator', 'formula-cost-year', { year: v.year, invest: v.invest, years: v.years });
+      case 'formula-cost-unit-cpu': return wording('tool-tco-calculator', 'formula-cost-unit-cpu', { unit: v.unit, year: v.year, share: v.share, capacity: v.capacity });
+      case 'formula-cost-unit-ram': return wording('tool-tco-calculator', 'formula-cost-unit-ram', { unit: v.unit, year: v.year, share: v.share, capacity: v.capacity });
+      case 'formula-cost-unit-disk': return wording('tool-tco-calculator', 'formula-cost-unit-disk', { unit: v.unit, year: v.year, share: v.share, capacity: v.capacity });
+      case 'formula-price-vm': return wording('tool-tco-calculator', 'formula-price-vm', { price: v.price, vcpu: v.vcpu, cpu: v.cpu, memory: v.memory, ram: v.ram, disk: v.disk, diskUnit: v.diskUnit });
+      case 'formula-cheaper': return wording('tool-tco-calculator', 'formula-cheaper', { cheaper: v.cheaper, price: v.price, publicPrice: v.publicPrice });
+      case 'formula-hosts': return wording('tool-tco-calculator', 'formula-hosts', { hosts: v.hosts, vms: v.vms, fit: v.fit });
+      case 'formula-public-total': return wording('tool-tco-calculator', 'formula-public-total', { total: v.total, year: v.year, years: v.years, vms: v.vms, other: v.other, discount: v.discount });
+      case 'formula-private-total': return wording('tool-tco-calculator', 'formula-private-total', { total: v.total, invest: v.invest, hosts: v.hosts });
       case 'formula-saving-total': return wording('tool-tco-calculator', 'formula-saving-total', { saving: v.saving, public: v.public, private: v.private });
       case 'formula-saving-year': return wording('tool-tco-calculator', 'formula-saving-year', { year: v.year, saving: v.saving, years: v.years });
       case 'formula-saving-pct': return wording('tool-tco-calculator', 'formula-saving-pct', { pct: v.pct, saving: v.saving, public: v.public });
-      case 'formula-class-saving': return wording('tool-tco-calculator', 'formula-class-saving', { saving: v.saving, net: v.net, cost: v.cost });
-      case 'formula-private-share': return wording('tool-tco-calculator', 'formula-private-share', { share: v.share, total: v.total, public: v.public });
-      case 'formula-range-low': return wording('tool-tco-calculator', 'formula-range-low', { value: v.value, spread: v.spread, years: v.years });
-      case 'formula-range-high': return wording('tool-tco-calculator', 'formula-range-high', { value: v.value, spread: v.spread, years: v.years });
       default: throw new Error(`no wording read for the formula ${f.entry}`);
     }
   };
 
-  /** Scroll to a number, open its step and mark it for a moment. */
+  /** Open the step of a number, scroll to it and mark it for a moment. */
   const jump = (id: string) => {
-    const el = document.getElementById(anchor(id));
-    const step = Number(el?.closest('[data-step]')?.getAttribute('data-step') ?? 0);
-    if (step) setOpen((o) => o.map((x, j) => (j === step - 1 ? true : x)));
+    const n = res.nums[id];
+    if (n) setStep(n.step);
     setMark(id);
-    setTimeout(() => { document.getElementById(anchor(id))?.scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 30);
+    setTimeout(() => { document.getElementById(anchor(id))?.scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 60);
     setTimeout(() => setMark((m) => (m === id ? null : m)), 2600);
   };
-  const jumpStep = (n: number) => {
-    setOpen((o) => o.map((x, j) => (j === n - 1 ? true : x)));
-    setTimeout(() => { document.getElementById(`step-${n}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 30);
-  };
 
-  // ---- an RVTools export, read in this browser (R-TOOL-013) ----
-  const readExport = async (files: File[]) => {
-    if (!files.length) return;
-    setStatus(wording('tool-tco-calculator', 'drop-reading'));
-    try {
-      const [{ readFiles }, { classFromName }] = await Promise.all([import('@/user-interface/health-check/readFiles'), import('@/site-logic/health-check/analyse')]);
-      const report = await readFiles(files, () => {}, words);
-      const read = (fb: (typeof CLASS_KEYS)[number]) => estateFromInventory(report.inventory, classFromName, fb);
-      const next: Estates = { gold: read('gold'), silver: read('silver'), bronze: read('bronze') };
-      setEstates(next);
-      applyEstate(next[fallback]);
-    } catch (e) {
-      setStatus(e instanceof Error ? e.message : String(e));
-    }
-  };
-  const applyEstate = (est: ReturnType<typeof estateFromInventory>) => {
-    if (!est) return;
-    const [g, s, b] = est.counts;
-    setInp((cur) => ({
-      ...cur, vms: est.vms, goldShare: g, silverShare: s, bronzeShare: b, vcpu: est.vcpu, memoryGB: est.memoryGB, diskTB: est.diskTB,
-      ...(est.host ? { cores: est.host.cores, sockets: est.host.sockets, memoryHostGB: est.host.memoryGB } : {}),
-    }));
-    const read: Origin = 'read';
-    setOrigin((o) => ({
-      ...o, vms: read, goldShare: read, silverShare: read, bronzeShare: read, vcpu: read, memoryGB: read, diskTB: read,
-      ...(est.host ? { cores: read, sockets: read, memoryHostGB: read } : {}),
-    }));
-    setStatus(est.host
-      ? wording('tool-tco-calculator', 'drop-done', { vms: int(est.vms), cores: int(est.host.cores) })
-      : wording('tool-tco-calculator', 'drop-no-host'));
-  };
+  // ---- pieces (called as functions, so an input keeps its focus while the visitor types) ----
+  const field = (p: { k: keyof TcoInput; id: string; text: string; hint?: string; unit?: string; min?: number; step?: number }) => (
+    <label key={p.id} id={anchor(p.id)} data-number={p.id} className={mark === p.id ? 'tco-hl' : undefined} style={{ display: 'grid', gridTemplateColumns: 'minmax(0,1fr) 120px 52px', gap: '4px 12px', alignItems: 'center', padding: '10px 0', borderBottom: '1px solid rgba(var(--line-rgb),.07)' }}>
+      <span style={{ minWidth: 0 }}>
+        <span style={{ display: 'block', fontSize: '14.5px', color: 'var(--ink3)', lineHeight: 1.35 }}>{p.text}</span>
+        {p.hint && <span style={{ display: 'block', marginTop: '3px', fontSize: '12.5px', color: 'var(--mute)', lineHeight: 1.45 }}>{p.hint}</span>}
+      </span>
+      <NumInput value={inp[p.k]} onChange={set(p.k)} step={p.step} min={p.min} />
+      <span style={{ fontFamily: MONO, fontSize: '11.5px', color: 'var(--mute)' }}>{p.unit ?? ''}</span>
+    </label>
+  );
 
-  // ---- pieces ----
-  const Field = ({ k, id, text, source, unit, min = 0, step = 1 }: { k: keyof TcoInput; id: string; text: string; source?: string; unit?: string; min?: number; step?: number }) => {
-    const o = originOf(k);
-    return (
-      <label id={anchor(id)} data-number={id} className={mark === id ? 'tco-hl' : undefined} style={{ display: 'grid', gridTemplateColumns: 'minmax(0,1fr) 120px 52px', gap: '4px 12px', alignItems: 'center', padding: '10px 0', borderBottom: '1px solid rgba(var(--line-rgb),.07)' }}>
-        <span style={{ minWidth: 0 }}>
-          <span style={{ display: 'block', fontSize: '14.5px', color: 'var(--ink3)', lineHeight: 1.35 }}>{text}</span>
-          {source && (
-            <span style={{ display: 'block', marginTop: '3px', fontSize: '12px', color: 'var(--dim)', lineHeight: 1.4 }}>
-              {wording('tool-tco-calculator', 'source-label')}: {o === 'read' ? wording('tool-tco-calculator', 'read-mark') : source}
-              {o === 'example' && k in EXAMPLES && <span> · {EXAMPLES[k as ExampleKey].source}</span>}
-            </span>
-          )}
-        </span>
-        <input
-          type="number" inputMode="decimal" min={min} step={step} value={Number.isFinite(inp[k]) ? inp[k] : ''}
-          onChange={(e) => set(k)(e.target.value === '' ? NaN : Number(e.target.value))}
-          className="sig-num"
-          style={{ width: '100%', boxSizing: 'border-box', padding: '9px 11px', border: '1px solid rgba(var(--line-rgb),.16)', borderRadius: '8px', background: 'var(--bg)', fontFamily: MONO, fontSize: '14.5px', textAlign: 'right', opacity: o === 'example' ? 0.72 : 1, fontStyle: o === 'example' ? 'italic' : 'normal' }}
-        />
-        <span style={{ fontFamily: MONO, fontSize: '11.5px', color: 'var(--mute)' }}>
-          {unit ?? ''}
-          {o !== 'yours' && <span style={{ display: 'block', fontSize: '10.5px', color: o === 'read' ? 'var(--accent)' : 'var(--dim)' }}>{o === 'read' ? wording('tool-tco-calculator', 'read-mark') : wording('tool-tco-calculator', 'example-mark')}</span>}
-        </span>
-      </label>
-    );
-  };
-
-  /** A number the page computes: its name, its value, the mark when it moved, and its formula with the values filled in. */
-  const NumberLine = ({ id, big, compact }: { id: string; big?: boolean; compact?: boolean }) => {
+  /** A number the page computes: its name, its value, the mark when it moved, and its arithmetic with the values filled in. */
+  const line = (id: string, opts: { big?: boolean } = {}) => {
     const n: Num | undefined = res.nums[id];
     if (!n) return null;
     const flash = moved.has(id);
     return (
-      <div id={anchor(id)} data-number={id} className={`${mark === id ? 'tco-hl ' : ''}${flash ? 'tco-flash' : ''}`} style={{ padding: compact ? '4px 0' : '10px 0', borderBottom: compact ? undefined : '1px solid rgba(var(--line-rgb),.07)' }}>
-        {!compact && (
-          <div style={{ display: 'flex', alignItems: 'baseline', gap: '12px' }}>
-            <span style={{ flex: 1, minWidth: 0, fontSize: '14.5px', color: 'var(--ink3)' }}>{label[id]}</span>
-            <span style={{ fontFamily: MONO, fontSize: big ? '20px' : '15px', fontWeight: big ? 600 : 500, fontVariantNumeric: 'tabular-nums', whiteSpace: 'nowrap' }}>
-              {show(n)}
-              {flash && <span data-moved style={{ marginLeft: '8px', fontSize: '10.5px', fontWeight: 400, color: 'var(--accent)' }}>{wording('tool-tco-calculator', 'moved-mark')}</span>}
-            </span>
-          </div>
-        )}
-        {compact && (
-          <span style={{ fontFamily: MONO, fontSize: '14px', fontVariantNumeric: 'tabular-nums' }}>
+      <div key={id} id={anchor(id)} data-number={id} className={`${mark === id ? 'tco-hl ' : ''}${flash ? 'tco-flash' : ''}`} style={{ padding: '10px 0', borderBottom: '1px solid rgba(var(--line-rgb),.07)' }}>
+        <div style={{ display: 'flex', alignItems: 'baseline', gap: '12px' }}>
+          <span style={{ flex: 1, minWidth: 0, fontSize: '14.5px', color: 'var(--ink3)' }}>{label[id]}</span>
+          <span style={{ fontFamily: MONO, fontSize: opts.big ? '20px' : '15px', fontWeight: opts.big ? 600 : 500, fontVariantNumeric: 'tabular-nums', whiteSpace: 'nowrap' }}>
             {show(n)}
-            {flash && <span data-moved style={{ marginLeft: '6px', fontSize: '10.5px', color: 'var(--accent)' }}>{wording('tool-tco-calculator', 'moved-mark')}</span>}
+            {flash && <span data-moved style={{ marginLeft: '8px', fontSize: '10.5px', fontWeight: 400, color: 'var(--accent)' }}>{wording('tool-tco-calculator', 'moved-mark')}</span>}
           </span>
-        )}
-        <div style={{ marginTop: '3px', fontSize: '12.5px', lineHeight: 1.5, color: 'var(--dim)' }}>
+        </div>
+        <div style={{ marginTop: '3px', fontSize: '12.5px', lineHeight: 1.5, color: 'var(--mute)' }}>
           <span className="sr-only" style={srOnly}>{wording('tool-tco-calculator', 'formula-label')}: </span>
           <span data-formula={id}>{formula(n.formula)}</span>
         </div>
@@ -242,11 +231,16 @@ export default function TcoCalculator() {
     );
   };
 
-  /** "Takes from": each number a step uses from an earlier step, as a link that marks it in its own step. */
-  const Takes = ({ ids }: { ids: string[] }) => (
+  const note = (text: string, key?: string) => <p key={key ?? text} style={{ margin: '10px 0 0', fontSize: '13.5px', lineHeight: 1.6, color: 'var(--mute)' }}>{text}</p>;
+  const guide = (texts: string[]) => <div style={{ display: 'grid', gap: '6px' }} data-guidance>{texts.map((t) => <p key={t} style={{ margin: 0, fontSize: '14.5px', lineHeight: 1.6, color: 'var(--ink3)' }}>{t}</p>)}</div>;
+  const sub = (text: string) => <h3 style={h3}>{text}</h3>;
+  const block = (children: React.ReactNode, key?: string) => <div key={key} style={{ marginTop: '18px' }}>{children}</div>;
+  const row = (name: string, value: string) => <div style={{ display: 'flex', justifyContent: 'space-between', gap: '12px' }}><span>{name}</span><span style={{ fontFamily: MONO }}>{value}</span></div>;
+
+  const takes = (n: number) => (
     <p style={lineStyle} data-takes>
       <b style={lineLabel}>{wording('tool-tco-calculator', 'takes-from')}</b>{' '}
-      {ids.length === 0 ? wording('tool-tco-calculator', 'takes-from-nothing') : ids.map((id, i) => (
+      {TAKES[n].length === 0 ? wording('tool-tco-calculator', 'takes-from-nothing') : TAKES[n].map((id, i) => (
         <span key={id}>
           {i > 0 && ' · '}
           <a href={`#${anchor(id)}`} onClick={(e) => { e.preventDefault(); jump(id); }} style={{ color: 'var(--accent)' }}>{label[id]}</a>
@@ -254,51 +248,14 @@ export default function TcoCalculator() {
       ))}
     </p>
   );
-  const Gives = ({ items }: { items: { id: string; value: string }[] }) => (
+  const gives = (n: number) => (
     <p style={lineStyle} data-gives>
       <b style={lineLabel}>{wording('tool-tco-calculator', 'gives')}</b>{' '}
-      {items.map((g, i) => <span key={g.id}>{i > 0 && ' · '}{label[g.id]}: <span style={{ fontFamily: MONO, color: 'var(--ink)' }}>{g.value}</span></span>)}
-    </p>
-  );
-  const WhereFrom = ({ text }: { text: string }) => (
-    <p style={{ ...lineStyle, marginTop: '12px', fontSize: '12.5px', color: 'var(--dim)' }}>
-      <b style={lineLabel}>{wording('tool-tco-calculator', 'where-from-label')}</b> {text}
+      {GIVES[n].map((id, i) => <span key={id}>{i > 0 && ' · '}{label[id]}: <span style={{ fontFamily: MONO, color: 'var(--ink)' }}>{res.nums[id] ? show(res.nums[id]) : '·'}</span></span>)}
     </p>
   );
 
-  const Step = ({ n, title, short, children }: { n: number; title: string; short: string; children: React.ReactNode }) => (
-    <section id={`step-${n}`} data-step={n} aria-labelledby={`step-title-${n}`} style={{ border: `1px solid ${hair}`, borderRadius: '18px', background: 'var(--panel)', overflow: 'hidden', scrollMarginTop: '90px' }}>
-      <h2 id={`step-title-${n}`} style={{ margin: 0 }}>
-        <button
-          type="button" aria-expanded={open[n - 1]} aria-controls={`step-body-${n}`} onClick={() => toggle(n - 1)}
-          style={{ display: 'flex', width: '100%', alignItems: 'baseline', gap: '14px', padding: '18px 22px', border: 0, background: 'none', color: 'inherit', textAlign: 'left', fontSize: '18px', fontWeight: 600, letterSpacing: '-.01em' }}
-        >
-          <span style={{ fontFamily: MONO, fontSize: '11.5px', fontWeight: 400, color: 'var(--accent)', whiteSpace: 'nowrap' }}>{wording('tool-tco-calculator', 'step-number', { n })}</span>
-          <span style={{ flex: 1, minWidth: 0 }}>{title}</span>
-          <span style={{ fontFamily: MONO, fontSize: '11.5px', fontWeight: 400, color: 'var(--mute)', whiteSpace: 'nowrap' }}>
-            <span className="sr-only" style={srOnly}>{short}: </span>
-            {open[n - 1] ? wording('tool-tco-calculator', 'step-close') : wording('tool-tco-calculator', 'step-open')}
-          </span>
-        </button>
-      </h2>
-      <div id={`step-body-${n}`} hidden={!open[n - 1]} style={{ padding: '0 22px 22px' }}>{children}</div>
-    </section>
-  );
-
-  // ---- the headline numbers of the map ----
-  const lead = res.lead;
-  const leadKey = CLASS_KEYS[lead];
-  const headline = (n: number): string => {
-    if (!ok) return '·';
-    switch (n) {
-      case 1: return int(inp.vms);
-      case 2: return show(res.nums[`fit-${leadKey}`]);
-      case 3: return show(res.nums['host-cost']);
-      case 4: return show(res.nums[`cost-vm-${leadKey}`]);
-      case 5: return show(res.nums.total);
-      default: return show(res.nums['saving-total']);
-    }
-  };
+  // ---- the step texts ----
   const short = [
     wording('tool-tco-calculator', 'step-1-short'), wording('tool-tco-calculator', 'step-2-short'), wording('tool-tco-calculator', 'step-3-short'),
     wording('tool-tco-calculator', 'step-4-short'), wording('tool-tco-calculator', 'step-5-short'), wording('tool-tco-calculator', 'step-6-short'),
@@ -307,71 +264,396 @@ export default function TcoCalculator() {
     wording('tool-tco-calculator', 'step-1-title'), wording('tool-tco-calculator', 'step-2-title'), wording('tool-tco-calculator', 'step-3-title'),
     wording('tool-tco-calculator', 'step-4-title'), wording('tool-tco-calculator', 'step-5-title'), wording('tool-tco-calculator', 'step-6-title'),
   ];
+  const blurb = [
+    wording('tool-tco-calculator', 'step-1-blurb'), wording('tool-tco-calculator', 'step-2-blurb'), wording('tool-tco-calculator', 'step-3-blurb'),
+    wording('tool-tco-calculator', 'step-4-blurb'), wording('tool-tco-calculator', 'step-5-blurb'), wording('tool-tco-calculator', 'step-6-blurb'),
+  ];
+  const headline = (n: number): string => (ok && res.nums[HEADLINE[n]] ? show(res.nums[HEADLINE[n]]) : '·');
+  const updated = fmtDate(CLOUD_PRICES.updated);
+  const nextUpdate = fmtDate(CLOUD_PRICES.next);
+  const th: React.CSSProperties = { textAlign: 'left', padding: '8px 10px 8px 0', borderBottom: '1px solid rgba(var(--line-rgb),.14)', fontFamily: MONO, fontSize: '11px', fontWeight: 500, color: 'var(--mute)', verticalAlign: 'bottom' };
+  const thr: React.CSSProperties = { ...th, textAlign: 'right' };
+  const money = (value: number) => show({ value, kind: 'usd' });
+  const num = (text: string) => <td style={{ ...td, textAlign: 'right', fontFamily: MONO }}>{text}</td>;
+
+  const classNames = [wording('tool-tco-calculator', 's5-class-gold'), wording('tool-tco-calculator', 's5-class-silver'), wording('tool-tco-calculator', 's5-class-bronze')];
+  const overcommitNames = [wording('tool-tco-calculator', 's5-overcommit-gold'), wording('tool-tco-calculator', 's5-overcommit-silver'), wording('tool-tco-calculator', 's5-overcommit-bronze')];
+  const whyNames = [wording('tool-tco-calculator', 's5-why-gold'), wording('tool-tco-calculator', 's5-why-silver'), wording('tool-tco-calculator', 's5-why-bronze')];
+
+  // Step 1: the prices of the three providers are editable cells of one table.
+  const priceKeys: Record<ProviderId, { compute: keyof TcoInput; disk: keyof TcoInput; extras: keyof TcoInput; plan: keyof TcoInput }> = {
+    aws: { compute: 'computeAws', disk: 'diskAws', extras: 'extrasAws', plan: 'servicePlanAws' },
+    azure: { compute: 'computeAzure', disk: 'diskAzure', extras: 'extrasAzure', plan: 'servicePlanAzure' },
+    google: { compute: 'computeGoogle', disk: 'diskGoogle', extras: 'extrasGoogle', plan: 'servicePlanGoogle' },
+  };
+  const step1 = (
+    <>
+      {guide([wording('tool-tco-calculator', 's1-q1'), wording('tool-tco-calculator', 's1-q2'), wording('tool-tco-calculator', 's1-q3')])}
+      {block(<>
+        {sub(wording('tool-tco-calculator', 's1-prices-title'))}
+        <p style={lineStyle} data-price-date>{wording('tool-tco-calculator', 's1-prices-date', { date: updated, next: nextUpdate })}</p>
+        <p style={{ ...lineStyle, marginTop: '4px' }}>{wording('tool-tco-calculator', 's1-prices-source')} {wording('tool-tco-calculator', 's1-prices-edit')}</p>
+        <div style={{ overflowX: 'auto', marginTop: '8px' }}>
+          <table style={tableStyle} data-provider-table>
+            <thead><tr>
+              <th scope="col" style={th}>{wording('tool-tco-calculator', 's1-col-provider')}</th>
+              <th scope="col" style={th}>{wording('tool-tco-calculator', 's1-col-machine')}</th>
+              <th scope="col" style={thr}>{wording('tool-tco-calculator', 's1-col-compute')}</th>
+              <th scope="col" style={thr}>{wording('tool-tco-calculator', 's1-col-disk')}</th>
+              <th scope="col" style={thr}>{wording('tool-tco-calculator', 's1-col-extras')}</th>
+              <th scope="col" style={thr}>{wording('tool-tco-calculator', 's1-col-plan')}</th>
+              <th scope="col" style={thr}>{wording('tool-tco-calculator', 's1-col-total')}</th>
+            </tr></thead>
+            <tbody>
+              {PROVIDERS.map((id) => {
+                const c = CLOUD_PRICES.providers[id];
+                const k = priceKeys[id];
+                return (
+                  <tr key={id}>
+                    <th scope="row" style={{ ...td, textAlign: 'left', fontWeight: 500 }}>{providerName[id]}</th>
+                    <td style={{ ...td, fontSize: '12.5px', color: 'var(--mute)' }}>{c.machine}, {c.disk}</td>
+                    <td style={{ ...td, textAlign: 'right' }}><NumInput value={inp[k.compute]} onChange={set(k.compute)} label={`${providerName[id]}: ${wording('tool-tco-calculator', 's1-col-compute')}`} width={104} /></td>
+                    <td style={{ ...td, textAlign: 'right' }}><NumInput value={inp[k.disk]} onChange={set(k.disk)} label={`${providerName[id]}: ${wording('tool-tco-calculator', 's1-col-disk')}`} step={0.01} width={92} /></td>
+                    <td style={{ ...td, textAlign: 'right' }}><NumInput value={inp[k.extras]} onChange={set(k.extras)} label={`${providerName[id]}: ${wording('tool-tco-calculator', 's1-col-extras')}`} width={70} /></td>
+                    <td style={{ ...td, textAlign: 'right' }}><NumInput value={inp[k.plan]} onChange={set(k.plan)} label={`${providerName[id]}: ${wording('tool-tco-calculator', 's1-col-plan')}`} width={92} /></td>
+                    <td style={{ ...td, textAlign: 'right', fontFamily: MONO }} id={anchor(`price-${id}`)} data-number={`price-${id}`}>{res.nums[`price-${id}`] ? show(res.nums[`price-${id}`]) : '·'}</td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
+        {note(wording('tool-tco-calculator', 's1-extras-note'))}
+        {note(wording('tool-tco-calculator', 's1-cpu-note'))}
+      </>)}
+      {block(<ProviderBars wording={wording} res={res} />)}
+      {block(<>
+        {sub(wording('tool-tco-calculator', 's1-average-title'))}
+        {line('vm-year', { big: true })}
+      </>)}
+      {block(<>
+        {sub(wording('tool-tco-calculator', 's1-split-title'))}
+        {note(wording('tool-tco-calculator', 's1-split-text', { vcpu: '4', memory: '16', disk: '0.5' }))}
+        {field({ k: 'cpuShare', id: 'cpu-share', text: wording('tool-tco-calculator', 's1-split-cpu'), unit: UNIT.pct })}
+        {field({ k: 'ramShare', id: 'ram-share', text: wording('tool-tco-calculator', 's1-split-ram'), unit: UNIT.pct })}
+        <div style={lineStyle}>{row(wording('tool-tco-calculator', 's1-split-disk'), `${dec(100 - inp.cpuShare - inp.ramShare)}%`)}</div>
+      </>)}
+      {block(<>
+        {sub(wording('tool-tco-calculator', 's1-unit-title'))}
+        {note(wording('tool-tco-calculator', 's1-unit-text'))}
+        {line('unit-cpu')}{line('unit-ram')}{line('unit-disk')}
+      </>)}
+      {block(<>
+        {sub(wording('tool-tco-calculator', 's1-vm-title'))}
+        {note(wording('tool-tco-calculator', 's1-vm-text'))}
+        {field({ k: 'vcpu', id: 'vcpu', text: wording('tool-tco-calculator', 's1-vcpu'), unit: UNIT.vcpu, min: 1 })}
+        {field({ k: 'memoryGB', id: 'memory', text: wording('tool-tco-calculator', 's1-memory'), unit: UNIT.gb, min: 1 })}
+        {field({ k: 'diskTB', id: 'disk', text: wording('tool-tco-calculator', 's1-disk'), unit: UNIT.tb, step: 0.1 })}
+        {line('standard-vm-year', { big: true })}
+      </>)}
+    </>
+  );
+
+  const step2 = (
+    <>
+      {guide([wording('tool-tco-calculator', 's2-q1'), wording('tool-tco-calculator', 's2-q2'), wording('tool-tco-calculator', 's2-q3'), wording('tool-tco-calculator', 's2-q4'), wording('tool-tco-calculator', 's2-q5'), wording('tool-tco-calculator', 's2-q6')])}
+      {block(<>
+        {sub(wording('tool-tco-calculator', 's2-host-title'))}
+        {note(wording('tool-tco-calculator', 's2-host-text'))}
+        {field({ k: 'cores', id: 'cores', text: wording('tool-tco-calculator', 's2-cores'), hint: wording('tool-tco-calculator', 's2-cores-hint'), unit: UNIT.cores, min: 1 })}
+        {line('threads')}
+        {note(wording('tool-tco-calculator', 's2-threads-note'))}
+        {field({ k: 'memoryHostGB', id: 'host-memory', text: wording('tool-tco-calculator', 's2-memory'), unit: UNIT.gb, min: 1 })}
+        {field({ k: 'tiering', id: 'tiering', text: wording('tool-tco-calculator', 's2-tiering'), hint: wording('tool-tco-calculator', 's2-tiering-hint'), min: 1, step: 0.5 })}
+      </>)}
+      {block(<>
+        {sub(wording('tool-tco-calculator', 's2-hyp-title'))}
+        {note(wording('tool-tco-calculator', 's2-hyp-text'))}
+        {field({ k: 'hypervisorThreads', id: 'hyp-threads', text: wording('tool-tco-calculator', 's2-hyp-threads'), unit: UNIT.threads })}
+        {field({ k: 'hypervisorGB', id: 'hyp-memory', text: wording('tool-tco-calculator', 's2-hyp-memory'), unit: UNIT.gb })}
+      </>)}
+      {block(<>
+        {sub(wording('tool-tco-calculator', 's2-buffers-title'))}
+        {field({ k: 'haPct', id: 'ha', text: wording('tool-tco-calculator', 's2-ha'), hint: wording('tool-tco-calculator', 's2-ha-hint'), unit: UNIT.pct })}
+        {line('usable-threads')}
+        {field({ k: 'bufferPct', id: 'buffer', text: wording('tool-tco-calculator', 's2-buffer'), hint: wording('tool-tco-calculator', 's2-buffer-hint'), unit: UNIT.pct })}
+        {line('sellable-threads', { big: true })}
+        {line('buffer-total')}
+        {note(wording('tool-tco-calculator', 's2-buffer-note'))}
+        {line('sellable-memory')}
+        {line('sellable-memory-tiered', { big: true })}
+        {note(wording('tool-tco-calculator', 's2-tiered-note'))}
+      </>)}
+      {block(<CapacityDrawings wording={wording} res={res} inp={inp} />)}
+    </>
+  );
+
+  const step3 = (
+    <>
+      {guide([wording('tool-tco-calculator', 's3-q1')])}
+      {block(<>
+        {sub(wording('tool-tco-calculator', 's3-vm-title'))}
+        {field({ k: 'vcpu', id: 'vcpu-3', text: wording('tool-tco-calculator', 's1-vcpu'), unit: UNIT.vcpu, min: 1 })}
+        {field({ k: 'memoryGB', id: 'memory-3', text: wording('tool-tco-calculator', 's1-memory'), unit: UNIT.gb, min: 1 })}
+      </>)}
+      {block(<>
+        {sub(wording('tool-tco-calculator', 's3-cpu-title'))}
+        {field({ k: 'overcommit', id: 'overcommit', text: wording('tool-tco-calculator', 's3-overcommit'), hint: wording('tool-tco-calculator', 's3-overcommit-hint'), step: 0.5, min: 0.5 })}
+        {line('vcpu-capacity')}{line('fit-cpu')}{line('overcommit-actual')}
+      </>)}
+      {block(<>
+        {sub(wording('tool-tco-calculator', 's3-memory-title'))}
+        {line('fit-memory')}
+      </>)}
+      {block(<>
+        {sub(wording('tool-tco-calculator', 's3-summary-title'))}
+        {line('fit', { big: true })}
+        <p style={lineStyle} data-binding>{res.limit === 'cpu' ? wording('tool-tco-calculator', 's3-binding-cpu') : wording('tool-tco-calculator', 's3-binding-memory')}</p>
+        {note(wording('tool-tco-calculator', 's3-next'))}
+      </>)}
+      {block(<FitBars wording={wording} res={res} />)}
+    </>
+  );
+
+  const balanceText = !ok ? '' : Math.abs(res.balance) < 1000 ? wording('tool-tco-calculator', 's4-balance-zero') : res.balance > 0 ? wording('tool-tco-calculator', 's4-balance-positive') : wording('tool-tco-calculator', 's4-balance-negative');
+  const step4 = (
+    <>
+      {guide([wording('tool-tco-calculator', 's4-q1'), wording('tool-tco-calculator', 's4-q2'), wording('tool-tco-calculator', 's4-q3')])}
+      {block(<>
+        {field({ k: 'years', id: 'years', text: wording('tool-tco-calculator', 's4-years'), hint: wording('tool-tco-calculator', 's4-years-hint'), unit: UNIT.years, min: 1 })}
+        {line('public-per-host')}
+        {field({ k: 'otherPct', id: 'other', text: wording('tool-tco-calculator', 's4-other'), hint: wording('tool-tco-calculator', 's4-other-hint'), unit: UNIT.pct })}
+        {field({ k: 'discountPct', id: 'discount', text: wording('tool-tco-calculator', 's4-discount'), hint: wording('tool-tco-calculator', 's4-discount-hint'), unit: UNIT.pct, step: 0.5 })}
+        {line('budget-host')}
+        {field({ k: 'savingTargetPct', id: 'target', text: wording('tool-tco-calculator', 's4-target'), hint: wording('tool-tco-calculator', 's4-target-hint'), unit: UNIT.pct })}
+        {line('invest-host', { big: true })}
+      </>)}
+      {block(<BudgetFlow wording={wording} res={res} inp={inp} />)}
+      {block(<>
+        {sub(wording('tool-tco-calculator', 's4-vcf-title'))}
+        <div style={lineStyle}>{row(wording('tool-tco-calculator', 's4-vcf-cores'), int(inp.cores))}</div>
+        {field({ k: 'licenceList', id: 'licence-list', text: wording('tool-tco-calculator', 's4-vcf-list'), unit: UNIT.usd })}
+        {field({ k: 'licencePaid', id: 'licence', text: wording('tool-tco-calculator', 's4-vcf-paid'), hint: wording('tool-tco-calculator', 's4-vcf-paid-hint'), unit: UNIT.usd })}
+        {line('vcf-cost')}{line('remaining')}
+      </>)}
+      {block(<>
+        {sub(wording('tool-tco-calculator', 's4-split-title'))}
+        {field({ k: 'server', id: 'server', text: wording('tool-tco-calculator', 's4-server'), hint: wording('tool-tco-calculator', 's4-server-hint'), unit: UNIT.usd })}
+        {field({ k: 'network', id: 'network', text: wording('tool-tco-calculator', 's4-network'), unit: UNIT.usd })}
+        {field({ k: 'admin', id: 'admin', text: wording('tool-tco-calculator', 's4-admin'), hint: wording('tool-tco-calculator', 's4-admin-hint'), unit: UNIT.usd })}
+        {field({ k: 'support', id: 'support', text: wording('tool-tco-calculator', 's4-support'), hint: wording('tool-tco-calculator', 's4-support-hint'), unit: UNIT.usd })}
+        {field({ k: 'facility', id: 'facility', text: wording('tool-tco-calculator', 's4-facility'), hint: wording('tool-tco-calculator', 's4-facility-hint'), unit: UNIT.usd })}
+        {line('balance', { big: true })}
+        <p style={lineStyle} data-balance>{balanceText}</p>
+        {note(wording('tool-tco-calculator', 's4-balance-note'))}
+      </>)}
+      <BudgetSplit wording={wording} res={res} inp={inp} />
+    </>
+  );
+
+  const step5 = (
+    <>
+      {guide([wording('tool-tco-calculator', 's5-q1'), wording('tool-tco-calculator', 's5-q2'), wording('tool-tco-calculator', 's5-q3'), wording('tool-tco-calculator', 's5-q4')])}
+      {block(<>
+        {line('cost-year', { big: true })}
+        {sub(wording('tool-tco-calculator', 's5-capacity-title'))}
+        <div style={{ ...lineStyle, display: 'grid', gap: '4px' }}>
+          {row(wording('tool-tco-calculator', 's5-capacity-threads'), dec(res.sellableThreads))}
+          {row(wording('tool-tco-calculator', 's5-capacity-memory'), dec(res.sellableMemory))}
+          {row(wording('tool-tco-calculator', 's5-capacity-disk'), dec(inp.diskTB * res.fit))}
+        </div>
+        {note(wording('tool-tco-calculator', 's5-capacity-memory-note'))}
+      </>)}
+      {block(<>
+        {sub(wording('tool-tco-calculator', 's5-share-title'))}
+        {note(wording('tool-tco-calculator', 's5-share-text'))}
+        {field({ k: 'costCpuShare', id: 'cost-cpu-share', text: wording('tool-tco-calculator', 's5-share-cpu'), unit: UNIT.pct })}
+        {field({ k: 'costRamShare', id: 'cost-ram-share', text: wording('tool-tco-calculator', 's5-share-ram'), unit: UNIT.pct })}
+        <div style={lineStyle}>{row(wording('tool-tco-calculator', 's5-share-disk'), `${dec(100 - inp.costCpuShare - inp.costRamShare)}%`)}</div>
+        {note(wording('tool-tco-calculator', 's5-share-hint'))}
+      </>)}
+      {block(<>
+        {sub(wording('tool-tco-calculator', 's5-unit-title'))}
+        {note(wording('tool-tco-calculator', 's5-unit-text'))}
+        {line('cost-unit-cpu')}{line('cost-unit-ram')}{line('cost-unit-disk')}
+      </>)}
+      {block(<>
+        {sub(wording('tool-tco-calculator', 's5-price-title'))}
+        {note(wording('tool-tco-calculator', 's5-price-text'))}
+        <div style={{ overflowX: 'auto', marginTop: '8px' }}>
+          <table style={tableStyle} data-class-table>
+            <thead><tr>
+              <th scope="col" style={th}>{wording('tool-tco-calculator', 's5-col-class')}</th>
+              <th scope="col" style={th}>{wording('tool-tco-calculator', 's5-col-overcommit')}</th>
+              <th scope="col" style={thr}>{wording('tool-tco-calculator', 's5-col-cpu')}</th>
+              <th scope="col" style={thr}>{wording('tool-tco-calculator', 's5-col-memory')}</th>
+              <th scope="col" style={thr}>{wording('tool-tco-calculator', 's5-col-disk')}</th>
+              <th scope="col" style={thr}>{wording('tool-tco-calculator', 's5-col-vm')}</th>
+              <th scope="col" style={thr}>{wording('tool-tco-calculator', 's5-col-cheaper')}</th>
+            </tr></thead>
+            <tbody>
+              {res.classes.map((c, k) => (
+                <tr key={c.name}>
+                  <th scope="row" style={{ ...td, textAlign: 'left', fontWeight: 600 }}>{classNames[k]}</th>
+                  <td style={td}>{overcommitNames[k]}</td>
+                  {num(money(c.cpu))}{num(money(c.ram))}{num(money(c.disk))}{num(money(c.vmYear))}{num(show({ value: c.cheaper, kind: 'pct' }))}
+                </tr>
+              ))}
+              <tr>
+                <th scope="row" style={{ ...td, textAlign: 'left', fontWeight: 600 }}>{wording('tool-tco-calculator', 's5-public-row')}</th>
+                <td style={td} />
+                {num(money(res.unit.cpu))}{num(money(res.unit.ram))}{num(money(res.unit.disk))}{num(money(res.standardVmYear))}
+                <td style={td} />
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        {note(wording('tool-tco-calculator', 's5-price-note-1'))}
+        {note(wording('tool-tco-calculator', 's5-price-note-2'))}
+        {note(wording('tool-tco-calculator', 's5-price-note-3'))}
+        <ul style={{ margin: '10px 0 0', paddingLeft: '20px', fontSize: '13.5px', lineHeight: 1.6, color: 'var(--mute)' }}>{whyNames.map((w) => <li key={w}>{w}</li>)}</ul>
+        {line('price-vm-gold')}{line('price-vm-silver')}{line('price-vm-bronze')}
+        {line('cheaper-gold')}{line('cheaper-silver')}{line('cheaper-bronze')}
+      </>)}
+      {block(<>
+        {sub(wording('tool-tco-calculator', 's5-compare-title'))}
+        <table style={tableStyle} data-compare-table>
+          <thead><tr>
+            <th scope="col" style={th} />
+            <th scope="col" style={thr}>{wording('tool-tco-calculator', 's5-compare-public')}</th>
+            <th scope="col" style={thr}>{wording('tool-tco-calculator', 's5-compare-cost')}</th>
+          </tr></thead>
+          <tbody>
+            <tr><th scope="row" style={{ ...td, textAlign: 'left', fontWeight: 500 }}>{wording('tool-tco-calculator', 's5-compare-cpu')}</th>{num(money(res.unit.cpu))}{num(money(res.costUnit.cpu))}</tr>
+            <tr><th scope="row" style={{ ...td, textAlign: 'left', fontWeight: 500 }}>{wording('tool-tco-calculator', 's5-compare-memory')}</th>{num(money(res.unit.ram))}{num(money(res.costUnit.ram))}</tr>
+            <tr><th scope="row" style={{ ...td, textAlign: 'left', fontWeight: 500 }}>{wording('tool-tco-calculator', 's5-compare-disk')}</th>{num(money(res.unit.disk))}{num(money(res.costUnit.disk))}</tr>
+          </tbody>
+        </table>
+      </>)}
+      {block(<PriceBars wording={wording} res={res} />)}
+    </>
+  );
+
+  const negative = ok && res.saving < 0;
+  const step6 = (
+    <>
+      {guide([wording('tool-tco-calculator', 's6-q1'), wording('tool-tco-calculator', 's6-q2'), wording('tool-tco-calculator', 's6-q3'), wording('tool-tco-calculator', 's6-q4'), wording('tool-tco-calculator', 's6-q5')])}
+      {block(<>
+        {field({ k: 'vms', id: 'vms', text: wording('tool-tco-calculator', 's6-vms'), hint: wording('tool-tco-calculator', 's6-vms-hint'), min: 1 })}
+        {note(wording('tool-tco-calculator', 's6-years-note', { years: int(inp.years) }))}
+      </>)}
+      {block(<>
+        {sub(wording('tool-tco-calculator', 's6-public-title'))}
+        {line('public-total')}
+        {note(wording('tool-tco-calculator', 's6-public-note'))}
+        {sub(wording('tool-tco-calculator', 's6-private-title'))}
+        {line('hosts')}
+        {note(wording('tool-tco-calculator', 's6-private-note'))}
+        {line('private-total')}
+      </>)}
+      {block(<>
+        {sub(wording('tool-tco-calculator', 's6-saving-title'))}
+        {line('saving-total', { big: true })}{line('saving-year', { big: true })}{line('saving-pct', { big: true })}
+        {note(wording('tool-tco-calculator', 's6-saving-note'))}
+        <div style={{ marginTop: '14px' }} role="status" data-verdict={negative ? 'negative' : 'positive'}>
+          <Instrument>
+            {negative
+              ? <b style={{ fontSize: '17px' }}>{wording('tool-tco-calculator', 's6-negative')}</b>
+              : <span style={{ fontSize: '16px' }}>{ok ? wording('tool-tco-calculator', 's6-positive', { saving: int(res.saving), years: int(inp.years), pct: pct1(res.savingPct) }) : '·'}</span>}
+          </Instrument>
+        </div>
+      </>)}
+      {block(
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(min(100%,340px),1fr))', gap: '28px' }}>
+          <SidesDrawing wording={wording} res={res} />
+          <div style={{ display: 'grid', gap: '22px', alignContent: 'start' }}><TotalBars wording={wording} res={res} /><HostRow wording={wording} res={res} /></div>
+        </div>,
+      )}
+    </>
+  );
+  const stepBody = [step1, step2, step3, step4, step5, step6][step - 1];
 
   // ---- the exports of R-TOOL-009 ----
   const markdown = () => tcoMarkdown(
     wording('tool-tco-calculator', 'page-title'),
     STEPS.map((n) => ({ title: short[n - 1], headline: headline(n) })),
-    wording('tool-tco-calculator', 'markdown-source', { commit: commit7 }),
+    wording('tool-tco-calculator', 'markdown-source', { date: updated }),
   );
   const leftOut = [
-    wording('tool-tco-calculator', 'leaves-out-guest'), wording('tool-tco-calculator', 'leaves-out-egress'), wording('tool-tco-calculator', 'leaves-out-dr'),
-    wording('tool-tco-calculator', 'leaves-out-flexibility'), wording('tool-tco-calculator', 'leaves-out-residual'), wording('tool-tco-calculator', 'leaves-out-kubernetes'),
-    wording('tool-tco-calculator', 'leaves-out-tiering'), wording('tool-tco-calculator', 'leaves-out-people'),
+    wording('tool-tco-calculator', 'leaves-out-1'), wording('tool-tco-calculator', 'leaves-out-2'), wording('tool-tco-calculator', 'leaves-out-3'), wording('tool-tco-calculator', 'leaves-out-4'),
   ];
   const sources = [
     { href: '/read/part-1/your-private-cloud', text: wording('tool-tco-calculator', 'sources-book') },
-    { href: '/knowledge/sp5-framework/concepts/class-of-service', text: wording('tool-tco-calculator', 'sources-class-of-service') },
-    { href: '/knowledge/sp5-framework/capacity/class-of-service-planning', text: wording('tool-tco-calculator', 'sources-planning') },
-    { href: '/knowledge/sp5-framework/capacity/host-spec-from-class-of-service', text: wording('tool-tco-calculator', 'sources-host-spec') },
-    { href: '/knowledge/sp5-framework/concepts/cost-and-price', text: wording('tool-tco-calculator', 'sources-cost-price') },
     { href: '/tools/capacity-planner', text: wording('tool-tco-calculator', 'sources-planner') },
   ];
   const report = () => ({
     title: wording('tool-tco-calculator', 'page-title'),
-    subtitle: wording('tool-tco-calculator', 'print-subtitle', { vms: int(inp.vms), years }),
-    html: `<table><tbody>${STEPS.map((n) => `<tr><td>${esc(short[n - 1])}</td><td>${esc(headline(n))}</td></tr>`).join('')}</tbody></table>`
+    subtitle: wording('tool-tco-calculator', 'print-subtitle', { vms: int(inp.vms), years: int(inp.years) }),
+    html: `<table><tbody>${Object.values(res.nums).map((n) => `<tr><td>${esc(label[n.id] ?? n.id)}</td><td>${esc(show(n))}</td></tr>`).join('')}</tbody></table>`
       + `<h2>${esc(wording('tool-tco-calculator', 'leaves-out-title'))}</h2><ul>${leftOut.map((l) => `<li>${esc(l)}</li>`).join('')}</ul>`
-      + `<h2>${esc(wording('tool-tco-calculator', 'sources-title'))}</h2><ul>${sources.map((s) => `<li>${esc(s.text)}: ${esc(s.href)}</li>`).join('')}</ul>`
+      + `<p>${esc(wording('tool-tco-calculator', 'last-update', { date: updated, next: nextUpdate }))}</p>`
       + `<p>${esc(wording('tool-tco-calculator', 'not-official'))}</p>`,
   });
   const seed = wording('tool-tco-calculator', 'ask-seed', {
-    vms: int(inp.vms), years, cores: int(inp.cores), memory: int(inp.memoryHostGB), hosts: int(res.hosts), total: ok ? int(res.total) : '·', saving: ok ? int(res.saving) : '·',
+    vms: int(inp.vms), years: int(inp.years), fit: int(res.fit), hosts: int(res.hosts), saving: ok ? int(res.saving) : '·',
   });
-
-  const negative = ok && res.saving < 0;
-  const commit7 = CATALOG_COMMIT.slice(0, 7);
-  const peakText = (x: number) => `${Math.round(x * 100)}%`;
-  const exampleMark = wording('tool-tco-calculator', 'example-mark');
 
   return (
     <ToolScreen
       no="08" name={wording('tool-tco-calculator', 'page-title')}
       title={wording('tool-tco-calculator', 'page-title')}
-      lede={<>{wording('tool-tco-calculator', 'page-intro')} <span style={{ display: 'block', marginTop: '10px', fontSize: '15px' }}>{wording('tool-tco-calculator', 'example-note')}</span></>}
+      lede={wording('tool-tco-calculator', 'page-intro')}
     >
       <div data-tco-flow>
-        {/* The map: six boxes joined by arrows, each with its main number; a box scrolls to its step (R-TOOL-011). */}
-        <nav aria-label={wording('tool-tco-calculator', 'map-label')} data-map>
+        <section data-method aria-labelledby={`${uid}-method`} style={{ border: `1px solid ${hair}`, borderRadius: '18px', background: 'var(--panel)', padding: '20px 22px' }}>
+          <h2 id={`${uid}-method`} style={{ margin: 0, fontSize: '18px', fontWeight: 600 }}>{wording('tool-tco-calculator', 'method-title')}</h2>
+          <ol style={{ margin: '10px 0 0', paddingLeft: '20px', display: 'grid', gap: '4px', fontSize: '14.5px', lineHeight: 1.6, color: 'var(--ink3)' }}>
+            <li>{wording('tool-tco-calculator', 'method-1')}</li>
+            <li>{wording('tool-tco-calculator', 'method-2')}</li>
+            <li>{wording('tool-tco-calculator', 'method-3')}</li>
+          </ol>
+          <div style={{ marginTop: '18px', display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(min(100%,420px),1fr))', gap: '24px' }}>
+            <div>
+              <h3 style={h3}>{wording('tool-tco-calculator', 'method-fit-title')}</h3>
+              <p style={{ ...lineStyle, color: 'var(--ink3)' }}>{wording('tool-tco-calculator', 'method-fit-lead')} {wording('tool-tco-calculator', 'method-fit-case')}</p>
+              <dl style={{ margin: '8px 0 0', display: 'grid', gridTemplateColumns: 'auto auto 1fr', gap: '6px 14px', fontSize: '14px' }}>
+                <dt style={{ fontWeight: 600 }}>{wording('tool-tco-calculator', 'method-fit-private-name')}</dt><dd style={{ margin: 0, fontFamily: MONO }}>{wording('tool-tco-calculator', 'method-fit-private-size')}</dd><dd style={{ margin: 0, color: 'var(--mute)' }}>{wording('tool-tco-calculator', 'method-fit-private-text')}</dd>
+                <dt style={{ fontWeight: 600 }}>{wording('tool-tco-calculator', 'method-fit-public-name')}</dt><dd style={{ margin: 0, fontFamily: MONO }}>{wording('tool-tco-calculator', 'method-fit-public-size')}</dd><dd style={{ margin: 0, color: 'var(--mute)' }}>{wording('tool-tco-calculator', 'method-fit-public-text')}</dd>
+              </dl>
+            </div>
+            <div>
+              <h3 style={h3}>{wording('tool-tco-calculator', 'method-covers-title')}</h3>
+              <ul style={{ margin: '8px 0 0', paddingLeft: '20px', fontSize: '14px', lineHeight: 1.6, color: 'var(--ink3)' }}>
+                <li>{wording('tool-tco-calculator', 'method-covers-1')}</li>
+                <li>{wording('tool-tco-calculator', 'method-covers-2')}</li>
+                <li>{wording('tool-tco-calculator', 'method-covers-3')}</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        {/* The map: six boxes joined by arrows, each with its main number; a box opens its step (R-TOOL-011). */}
+        <nav id="tco-map" aria-label={wording('tool-tco-calculator', 'map-label')} data-map style={{ marginTop: '24px', scrollMarginTop: '80px' }}>
           <Kicker>{wording('tool-tco-calculator', 'map-label')}</Kicker>
           <ol style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'stretch', gap: '8px', listStyle: 'none', margin: '10px 0 0', padding: 0 }}>
             {STEPS.map((n) => (
               <li key={n} style={{ display: 'flex', alignItems: 'center', gap: '8px', flex: '1 1 150px', minWidth: 0 }}>
-                <a
-                  href={`#step-${n}`} data-map-box={n} aria-label={`${short[n - 1]}: ${headline(n)}`}
-                  onClick={(e) => { e.preventDefault(); jumpStep(n); }}
+                <button
+                  type="button" data-map-box={n} aria-current={step === n ? 'step' : undefined} aria-label={`${short[n - 1]}: ${headline(n)}`}
+                  onClick={() => go(n)}
                   className="h-soft12"
-                  style={{ flex: 1, minWidth: 0, display: 'block', padding: '12px 14px', border: `1px solid ${lastStep === n ? 'var(--accent)' : hair}`, borderRadius: '12px', background: 'var(--panel)' }}
+                  style={{ flex: 1, minWidth: 0, display: 'block', textAlign: 'left', color: 'inherit', cursor: 'pointer', padding: '12px 14px', border: `${step === n ? 2 : 1}px solid ${step === n || lastStep === n ? 'var(--accent)' : hair}`, borderRadius: '12px', background: 'var(--panel)' }}
                 >
                   <span style={{ display: 'block', fontFamily: MONO, fontSize: '10.5px', color: 'var(--mute)' }}>{n} · {short[n - 1]}</span>
                   <span style={{ display: 'block', marginTop: '4px', fontSize: '19px', fontWeight: 500, fontVariantNumeric: 'tabular-nums', overflowWrap: 'anywhere' }}>{headline(n)}</span>
+                  <span style={{ display: 'block', marginTop: '2px', fontSize: '11.5px', color: 'var(--mute)', lineHeight: 1.3 }}>{label[HEADLINE[n]]}</span>
                   {lastStep === n && <span data-last-changed style={{ display: 'block', marginTop: '4px', fontFamily: MONO, fontSize: '10.5px', color: 'var(--accent)' }}>↑ {wording('tool-tco-calculator', 'moved-mark')}</span>}
-                </a>
+                </button>
                 {n < 6 && <span aria-hidden data-map-arrow style={{ color: 'var(--mute)', fontFamily: MONO }}>→</span>}
               </li>
             ))}
           </ol>
-          <p style={{ margin: '8px 0 0', fontSize: '12.5px', color: 'var(--dim)' }} aria-live="polite">
+          <p style={{ margin: '8px 0 0', fontSize: '12.5px', color: 'var(--mute)' }} aria-live="polite">
             {wording('tool-tco-calculator', 'map-hint')}{lastStep ? ` ${wording('tool-tco-calculator', 'moved-since', { n: lastStep })}` : ''}
           </p>
         </nav>
@@ -384,283 +666,57 @@ export default function TcoCalculator() {
 
         <div style={{ marginTop: '20px' }}>
           <Stack gap={16}>
-            {/* Step 1 */}
-            <Step n={1} title={title[0]} short={short[0]}>
-              <Takes ids={[]} />
-              <div style={{ marginTop: '10px' }}>
-                <label
-                  data-drop onDragOver={(e) => e.preventDefault()} onDrop={(e) => { e.preventDefault(); void readExport(Array.from(e.dataTransfer.files)); }}
-                  style={{ display: 'block', padding: '14px 16px', border: '1px dashed rgba(var(--line-rgb),.3)', borderRadius: '12px' }}
-                >
-                  <b style={{ display: 'block', fontSize: '15px' }}>{wording('tool-tco-calculator', 'drop-title')}</b>
-                  <span style={{ display: 'block', marginTop: '4px', fontSize: '13.5px', color: 'var(--mute)' }}>{wording('tool-tco-calculator', 'drop-text')}</span>
-                  <input
-                    type="file" accept=".xlsx,.xls,.csv" multiple data-drop-input aria-label={wording('tool-tco-calculator', 'drop-button')}
-                    onChange={(e) => { void readExport(Array.from(e.target.files ?? [])); e.target.value = ''; }}
-                    style={{ display: 'block', marginTop: '10px', fontSize: '13.5px' }}
-                  />
-                </label>
-                <label style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '10px', marginTop: '10px', fontSize: '13.5px', color: 'var(--ink3)' }}>
-                  {wording('tool-tco-calculator', 'drop-class-picker')}
-                  <select
-                    value={fallback} data-drop-class
-                    onChange={(e) => { const v = e.target.value as (typeof CLASS_KEYS)[number]; setFallback(v); if (estates) applyEstate(estates[v]); }}
-                    style={{ padding: '6px 10px', border: '1px solid rgba(var(--line-rgb),.2)', borderRadius: '8px', background: 'var(--bg)', color: 'inherit' }}
-                  >
-                    {CLASS_KEYS.map((k, i) => <option key={k} value={k}>{className[i]}</option>)}
-                  </select>
-                </label>
-                {status && <p role="status" data-drop-status style={{ margin: '10px 0 0', fontSize: '13.5px', color: 'var(--ink3)' }}>{status}</p>}
+            <section id={`step-${step}`} data-step={step} aria-labelledby={`step-title-${step}`} style={{ border: `1px solid ${hair}`, borderRadius: '18px', background: 'var(--panel)', padding: '22px', scrollMarginTop: '90px' }}>
+              <div style={{ fontFamily: MONO, fontSize: '11.5px', color: 'var(--accent)' }}>{wording('tool-tco-calculator', 'step-number', { n: step })}</div>
+              <h2 id={`step-title-${step}`} ref={headingRef} tabIndex={-1} style={{ margin: '4px 0 0', fontSize: '22px', fontWeight: 600, letterSpacing: '-.01em', outline: 'none' }}>{title[step - 1]}</h2>
+              <p style={{ margin: '8px 0 0', fontSize: '14.5px', color: 'var(--mute)' }}>{blurb[step - 1]}</p>
+              {takes(step)}
+              <div style={{ marginTop: '14px' }}>{stepBody}</div>
+              {gives(step)}
+              <div style={{ marginTop: '18px', display: 'flex', justifyContent: 'space-between', gap: '12px' }}>
+                <button type="button" data-back onClick={() => go(step - 1)} disabled={step === 1} className="h-soft12" style={navButton(step === 1)}>{wording('tool-tco-calculator', 'back')}</button>
+                <button type="button" data-next onClick={() => go(step + 1)} disabled={step === 6} className="h-soft12" style={navButton(step === 6, true)}>{wording('tool-tco-calculator', 'next')}</button>
               </div>
-              <div style={{ marginTop: '8px' }}>
-                <Field k="vms" id="vms" text={label.vms} source={wording('tool-tco-calculator', 'step-1-vms-source')} min={1} />
-                <Field k="goldShare" id="share-gold" text={`${wording('tool-tco-calculator', 'step-1-mix')}: ${className[0]}`} source={wording('tool-tco-calculator', 'step-1-mix-source')} unit={UNIT.pct} />
-                <Field k="silverShare" id="share-silver" text={`${wording('tool-tco-calculator', 'step-1-mix')}: ${className[1]}`} unit={UNIT.pct} />
-                <Field k="bronzeShare" id="share-bronze" text={`${wording('tool-tco-calculator', 'step-1-mix')}: ${className[2]}`} unit={UNIT.pct} />
-                <Field k="vcpu" id="vcpu" text={label.vcpu} source={wording('tool-tco-calculator', 'step-1-vm-source')} min={1} />
-                <Field k="memoryGB" id="memory" text={label.memory} unit={UNIT.gb} min={1} />
-                <Field k="diskTB" id="disk" text={label.disk} unit={UNIT.tb} step={0.1} />
-              </div>
-              <div style={{ marginTop: '10px' }}>
-                {['count-gold', 'count-silver', 'count-bronze'].map((id) => <NumberLine key={id} id={id} />)}
-              </div>
-              <Gives items={[...['count-gold', 'count-silver', 'count-bronze'].map((id) => ({ id, value: show(res.nums[id]) })), { id: 'vcpu', value: int(inp.vcpu) }, { id: 'memory', value: `${int(inp.memoryGB)} ${UNIT.gb}` }]} />
-              <WhereFrom text={wording('tool-tco-calculator', 'step-1-rows')} />
-            </Step>
+            </section>
 
-            {/* Step 2 */}
-            <Step n={2} title={title[1]} short={short[1]}>
-              <Takes ids={inp.diskHostTB > 0 ? ['vcpu', 'memory', 'disk'] : ['vcpu', 'memory']} />
-              <div style={{ marginTop: '8px' }}>
-                <Field k="cores" id="cores" text={label.cores} source={wording('tool-tco-calculator', 'step-2-source')} unit={UNIT.cores} min={1} />
-                <Field k="sockets" id="sockets" text={label.sockets} min={1} />
-                <Field k="speedGHz" id="speed" text={wording('tool-tco-calculator', 'step-2-speed')} unit={UNIT.ghz} step={0.1} />
-                <Field k="memoryHostGB" id="host-memory" text={wording('tool-tco-calculator', 'step-2-memory')} unit={UNIT.gb} min={1} />
-                <Field k="hostsPerCluster" id="cluster" text={label.cluster} unit={UNIT.hosts} min={1} />
-                <Field k="spareHosts" id="spare" text={label.spare} unit={UNIT.hosts} />
-                <Field k="diskHostTB" id="host-disk" text={wording('tool-tco-calculator', 'step-2-disk')} unit={UNIT.tb} step={0.5} />
-                <Note style={{ marginTop: '6px', fontSize: '12.5px' }}>{wording('tool-tco-calculator', 'step-2-disk-hint')}</Note>
-              </div>
-              <div style={{ marginTop: '12px', overflowX: 'auto' }}>
-                <table style={tableStyle} data-fit-table>
-                  <thead><tr>
-                    <th scope="col" style={th}>{wording('tool-tco-calculator', 'step-2-column-class')}</th>
-                    <th scope="col" style={{ ...th, textAlign: 'right' }}>{wording('tool-tco-calculator', 'step-2-column-fit')}</th>
-                    <th scope="col" style={th}>{wording('tool-tco-calculator', 'step-2-column-limit')}</th>
-                  </tr></thead>
-                  <tbody>
-                    {res.classes.map((c, k) => (
-                      <tr key={c.name}>
-                        <th scope="row" style={{ ...td, textAlign: 'left', fontWeight: 500 }}>{className[k]}</th>
-                        <td style={{ ...td, textAlign: 'right', fontFamily: MONO }}>{ok ? int(c.fit) : '·'}</td>
-                        <td style={td}>{limitName[c.limit]}</td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-              <p style={{ ...lineStyle, marginTop: '8px' }} data-binding>{wording('tool-tco-calculator', 'step-2-binding', { limit: limitName[res.classes[lead].limit] })}</p>
-              <div style={{ marginTop: '6px' }}>
-                {['fit-gold', 'fit-silver', 'fit-bronze'].map((id) => <NumberLine key={id} id={id} />)}
-              </div>
-              <Link href="/tools/capacity-planner" className="h-text-accent" style={{ display: 'inline-block', marginTop: '10px', fontSize: '14.5px', color: 'var(--accent)' }}>{wording('tool-tco-calculator', 'step-2-open-planner')}</Link>
-              <Gives items={['fit-gold', 'fit-silver', 'fit-bronze'].map((id) => ({ id, value: show(res.nums[id]) }))} />
-              <WhereFrom text={wording('tool-tco-calculator', 'step-2-rows', { threads: int(PLANNER_BASE.hypCpu), memory: int(PLANNER_BASE.hypMem), commit: commit7 })} />
-            </Step>
-
-            {/* Step 3 */}
-            <Step n={3} title={title[2]} short={short[2]}>
-              <Takes ids={['cores', 'sockets']} />
-              <div style={{ marginTop: '8px' }}>
-                <Field k="years" id="years" text={label.years} source={wording('tool-tco-calculator', 'step-3-years-source')} unit={UNIT.years} min={1} />
-                <Field k="licencePerCore" id="licence" text={wording('tool-tco-calculator', 'step-3-licence')} source={wording('tool-tco-calculator', 'step-3-licence-source')} />
-                <Field k="hardware" id="hardware" text={wording('tool-tco-calculator', 'step-3-hardware')} source={wording('tool-tco-calculator', 'step-3-hardware-source')} />
-                <Field k="network" id="network" text={wording('tool-tco-calculator', 'step-3-network')} source={wording('tool-tco-calculator', 'step-3-network-source')} />
-                <Field k="supportInstall" id="support" text={wording('tool-tco-calculator', 'step-3-support')} source={wording('tool-tco-calculator', 'step-3-support-source')} />
-                <Field k="staffYear" id="staff" text={wording('tool-tco-calculator', 'step-3-staff')} source={wording('tool-tco-calculator', 'step-3-staff-source')} />
-                <Field k="facilityYear" id="facility" text={wording('tool-tco-calculator', 'step-3-facility')} source={wording('tool-tco-calculator', 'step-3-facility-source')} />
-              </div>
-              <div style={{ marginTop: '10px' }}>
-                {['licensed-cores', 'host-cost', 'host-cost-year'].map((id) => <NumberLine key={id} id={id} big={id === 'host-cost'} />)}
-              </div>
-              <Gives items={['licensed-cores', 'host-cost', 'host-cost-year'].map((id) => ({ id, value: show(res.nums[id]) }))} />
-              <WhereFrom text={wording('tool-tco-calculator', 'step-3-rows', { minimum: int(res.rows.minCoresPerCpu) })} />
-            </Step>
-
-            {/* Step 4 */}
-            <Step n={4} title={title[3]} short={short[3]}>
-              <Takes ids={['host-cost-year', 'fit-gold', 'fit-silver', 'fit-bronze']} />
-              <div style={{ marginTop: '10px', overflowX: 'auto' }}>
-                <table style={tableStyle} data-cost-table>
-                  <thead><tr>
-                    <th scope="col" style={th}>{wording('tool-tco-calculator', 'step-2-column-class')}</th>
-                    <th scope="col" style={{ ...th, textAlign: 'right' }}>{wording('tool-tco-calculator', 'step-4-column-cost')}</th>
-                    <th scope="col" style={{ ...th, textAlign: 'right' }}>{wording('tool-tco-calculator', 'step-4-column-cost-ratio')}</th>
-                    <th scope="col" style={{ ...th, textAlign: 'right' }}>{wording('tool-tco-calculator', 'step-4-column-guideline')}</th>
-                  </tr></thead>
-                  <tbody>
-                    {res.classes.map((c, k) => (
-                      <tr key={c.name}>
-                        <th scope="row" style={{ ...td, textAlign: 'left', fontWeight: 500 }}>{className[k]}</th>
-                        <td style={{ ...td, textAlign: 'right' }}><NumberLine id={`cost-vm-${CLASS_KEYS[k]}`} compact /></td>
-                        <td style={{ ...td, textAlign: 'right' }}><NumberLine id={`cost-ratio-${CLASS_KEYS[k]}`} compact /></td>
-                        <td style={{ ...td, textAlign: 'right', fontFamily: MONO }}>{Number.isFinite(c.guideline) ? c.guideline.toLocaleString('en-GB', { maximumFractionDigits: 2 }) : '·'}</td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-              <p style={lineStyle}>{wording('tool-tco-calculator', 'step-4-guideline-source')}</p>
-              {res.orderNotes.map((o) => (
-                <p key={o.lower} data-order-note style={{ ...lineStyle, color: 'var(--ink)' }}>
-                  {o.peak !== null
-                    ? wording('tool-tco-calculator', 'step-4-order-note', { lower: className[o.lower], upper: className[o.upper], peak: peakText(o.peak) })
-                    : wording('tool-tco-calculator', 'step-4-order-note-other', { lower: className[o.lower], upper: className[o.upper], limit: limitName[o.limit] })}{' '}
-                  <Link href="/tools/capacity-planner" style={{ color: 'var(--accent)' }}>{wording('tool-tco-calculator', 'step-2-open-planner')}</Link>
-                </p>
-              ))}
-              <div style={{ marginTop: '10px' }}><NumberLine id="breakeven" /></div>
-              <p style={lineStyle} data-breakeven>{wording('tool-tco-calculator', 'step-4-breakeven', { price: int(res.nums.breakeven.value) })}</p>
-              <Gives items={[...['cost-vm-gold', 'cost-vm-silver', 'cost-vm-bronze'].map((id) => ({ id, value: show(res.nums[id]) })), { id: 'breakeven', value: show(res.nums.breakeven) }]} />
-              <WhereFrom text={wording('tool-tco-calculator', 'step-4-rows', { gold: res.rows.classPrice[0], silver: res.rows.classPrice[1], bronze: res.rows.classPrice[2] })} />
-            </Step>
-
-            {/* Step 5 */}
-            <Step n={5} title={title[4]} short={short[4]}>
-              <Takes ids={['count-gold', 'count-silver', 'count-bronze', 'fit-gold', 'fit-silver', 'fit-bronze', 'cluster', 'spare', 'host-cost']} />
-              <div style={{ marginTop: '10px' }}>
-                {['load-hosts', 'clusters', 'spare-hosts', 'hosts', 'total'].map((id) => <NumberLine key={id} id={id} big={id === 'hosts' || id === 'total'} />)}
-              </div>
-              <Gives items={['load-hosts', 'clusters', 'spare-hosts', 'hosts', 'total'].map((id) => ({ id, value: show(res.nums[id]) }))} />
-              <WhereFrom text={wording('tool-tco-calculator', 'step-5-rows')} />
-            </Step>
-
-            {/* Step 6 */}
-            <Step n={6} title={title[5]} short={short[5]}>
-              <Takes ids={['total', 'vms', 'years']} />
-              <div style={{ marginTop: '8px' }}>
-                <Field k="publicPrice" id="public-price" text={wording('tool-tco-calculator', 'step-6-public-price')} source={wording('tool-tco-calculator', 'step-6-public-source')} />
-                <Field k="extrasPct" id="extras" text={wording('tool-tco-calculator', 'step-6-extras')} source={wording('tool-tco-calculator', 'step-6-extras-source')} unit={UNIT.pct} />
-                <Field k="discountPct" id="discount" text={wording('tool-tco-calculator', 'step-6-discount')} source={wording('tool-tco-calculator', 'step-6-discount-source')} unit={UNIT.pct} step={0.5} />
-                <label style={{ display: 'block', padding: '10px 0', borderBottom: '1px solid rgba(var(--line-rgb),.07)' }}>
-                  <span style={{ display: 'block', fontSize: '14.5px', color: 'var(--ink3)' }}>{wording('tool-tco-calculator', 'step-6-provider')}</span>
-                  <input
-                    type="text" value={provider} onChange={(e) => setProvider(e.target.value)} data-provider
-                    style={{ width: '100%', boxSizing: 'border-box', marginTop: '6px', padding: '9px 11px', border: '1px solid rgba(var(--line-rgb),.16)', borderRadius: '8px', background: 'var(--bg)', fontSize: '14.5px', color: 'inherit' }}
-                  />
-                </label>
-              </div>
-              <div style={{ marginTop: '10px' }}>
-                {['public-year-vm', 'public-total', 'saving-total', 'saving-year', 'saving-pct'].map((id) => <NumberLine key={id} id={id} big={id === 'saving-total'} />)}
-              </div>
-
-              <div style={{ marginTop: '14px' }} role="status" data-verdict={negative ? 'negative' : 'positive'}>
-                <Instrument>
-                  {negative
-                    ? <b style={{ fontSize: '17px' }}>{wording('tool-tco-calculator', 'step-6-negative')}</b>
-                    : <span style={{ fontSize: '16px' }}>{ok ? wording('tool-tco-calculator', 'step-6-positive', { saving: int(res.saving), years, pct: pct1(res.savingPct) }) : '·'}</span>}
-                  <p style={{ margin: '8px 0 0', fontSize: '13px', color: 'var(--mute)' }}>{wording('tool-tco-calculator', 'step-6-saving-note')}</p>
-                  {/* The bar: private cost against the public cost, with half of the public cost marked (R-TOOL-014). */}
-                  <div style={{ marginTop: '16px' }} data-bar>
-                    <Bar name={wording('tool-tco-calculator', 'step-6-bar-private')} share={ok ? res.privateShare : 0} target={wording('tool-tco-calculator', 'step-6-target-mark')} />
-                    <Bar name={wording('tool-tco-calculator', 'step-6-bar-public')} share={ok ? 1 : 0} />
-                    <p style={{ margin: '8px 0 0', fontSize: '13px', color: 'var(--mute)' }}>{wording('tool-tco-calculator', 'step-6-target')}</p>
-                  </div>
-                </Instrument>
-              </div>
-
-              <div style={{ marginTop: '16px' }} data-range>
-                <h3 style={h3}>{wording('tool-tco-calculator', 'step-6-range-title')}</h3>
-                <Field k="spreadPct" id="spread" text={label.spread} source={wording('tool-tco-calculator', 'step-6-spread-source')} unit={UNIT.pct} />
-                <div style={{ marginTop: '8px', display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(min(100%,260px),1fr))', gap: '12px' }}>
-                  <div><Kicker>{wording('tool-tco-calculator', 'step-6-range-low')}</Kicker><NumberLine id="range-low" big /></div>
-                  <div><Kicker>{wording('tool-tco-calculator', 'step-6-range-high')}</Kicker><NumberLine id="range-high" big /></div>
-                </div>
-                <Note style={{ marginTop: '8px' }}>{wording('tool-tco-calculator', 'step-6-range-note', { spread: dec(inp.spreadPct) })}</Note>
-              </div>
-
-              <div style={{ marginTop: '16px', overflowX: 'auto' }}>
-                <h3 style={h3}>{wording('tool-tco-calculator', 'step-6-classes-title')}</h3>
-                <table style={tableStyle} data-class-table>
-                  <thead><tr>
-                    <th scope="col" style={th}>{wording('tool-tco-calculator', 'step-6-classes-column-class')}</th>
-                    <th scope="col" style={{ ...th, textAlign: 'right' }}>{wording('tool-tco-calculator', 'step-6-classes-column-saving')}</th>
-                  </tr></thead>
-                  <tbody>
-                    {res.classes.map((c, k) => (
-                      <tr key={c.name}>
-                        <th scope="row" style={{ ...td, textAlign: 'left', fontWeight: 500 }}>{className[k]}</th>
-                        <td style={{ ...td, textAlign: 'right' }}><NumberLine id={`class-saving-${CLASS_KEYS[k]}`} compact /></td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-
-              <div style={{ marginTop: '16px' }} data-leaves-out>
-                <h3 style={h3}>{wording('tool-tco-calculator', 'leaves-out-title')}</h3>
-                <ul style={{ margin: '6px 0 0', paddingLeft: '20px', fontSize: '14.5px', lineHeight: 1.6, color: 'var(--ink3)' }}>
-                  {leftOut.map((l) => <li key={l}>{l}</li>)}
-                </ul>
-              </div>
-
-              <Gives items={['saving-total', 'saving-year', 'saving-pct'].map((id) => ({ id, value: show(res.nums[id]) }))} />
-              <WhereFrom text={wording('tool-tco-calculator', 'step-6-rows')} />
-            </Step>
-
-            <Panel title={wording('tool-tco-calculator', 'sources-title')}>
-              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }} data-sources>
+            <Panel title={wording('tool-tco-calculator', 'leaves-out-title')}>
+              <ul style={{ margin: 0, paddingLeft: '20px', fontSize: '14.5px', lineHeight: 1.6, color: 'var(--ink3)' }} data-leaves-out>
+                {leftOut.map((l) => <li key={l}>{l}</li>)}
+              </ul>
+              <p style={{ ...lineStyle, marginTop: '14px' }} data-last-update>{wording('tool-tco-calculator', 'last-update', { date: updated, next: nextUpdate })}</p>
+              <div style={{ marginTop: '12px' }}><Kicker>{wording('tool-tco-calculator', 'sources-title')}</Kicker></div>
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', marginTop: '8px' }} data-sources>
                 {sources.map((s) => (
                   <Link key={s.href} href={s.href} className="h-accent" style={{ padding: '7px 12px', border: '1px solid rgba(var(--line-rgb),.14)', borderRadius: '999px', fontSize: '13px', color: 'var(--ink3)' }}>{s.text}</Link>
                 ))}
               </div>
-              <Note style={{ marginTop: '12px', fontSize: '13px' }} >{wording('tool-tco-calculator', 'example-differs', { threads: int(PLANNER_BASE.hypCpu), hostCost: int(workedExample.hostCost), hosts: int(workedExample.hosts), total: int(workedExample.total), fit: int(workedExample.classes[1].fit) })}</Note>
               <div style={{ marginTop: '16px' }}>
                 <Actions>
                   <AskButton primary seed={seed} label={wording('tool-tco-calculator', 'action-ask')} />
                   <CopyButton text={markdown()} label={wording('tool-tco-calculator', 'action-copy')} />
                   <PdfButton get={report} label={wording('tool-tco-calculator', 'action-print')} />
-                  <button type="button" data-reset onClick={() => { setInp(exampleInput()); setOrigin({}); setStatus(null); setEstates(null); }} className="h-soft12" style={{ display: 'inline-flex', padding: '12px 18px', border: 0, borderRadius: '9px', background: 'rgba(var(--line-rgb),.07)', fontSize: '14.5px', fontWeight: 500, color: 'inherit' }}>
+                  <button type="button" data-reset onClick={() => setInp(defaultInput())} className="h-soft12" style={{ display: 'inline-flex', padding: '12px 18px', border: 0, borderRadius: '9px', background: 'rgba(var(--line-rgb),.08)', color: 'inherit', fontSize: '14px', cursor: 'pointer' }}>
                     {wording('tool-tco-calculator', 'reset-label')}
                   </button>
                 </Actions>
               </div>
-              <p style={{ margin: '14px 0 0', fontFamily: MONO, fontSize: '11.5px', color: 'var(--dim)' }}>{wording('tool-tco-calculator', 'not-official')}</p>
+              <p style={{ margin: '14px 0 0', fontFamily: MONO, fontSize: '11.5px', color: 'var(--mute)' }}>{wording('tool-tco-calculator', 'not-official')}</p>
             </Panel>
           </Stack>
         </div>
       </div>
-      <span hidden data-example-word>{exampleMark}</span>
-      <span hidden data-catalog-rows>{Object.keys(CATALOG_ROWS).length}</span>
     </ToolScreen>
   );
 }
 
 // ---- small shared pieces ----
-const workedExample = computeTco(exampleInput());
-const int = (x: number) => (Number.isFinite(x) ? Math.round(x).toLocaleString('en-GB') : '·');
-const dec = (x: number) => (Number.isFinite(x) ? x.toLocaleString('en-GB', { maximumFractionDigits: 2 }) : '·');
-const pct1 = (x: number) => (Number.isFinite(x) ? (x * 100).toLocaleString('en-GB', { maximumFractionDigits: 1 }) : '·');
 const srOnly: React.CSSProperties = { position: 'absolute', width: 1, height: 1, margin: -1, padding: 0, overflow: 'hidden', clip: 'rect(0 0 0 0)', whiteSpace: 'nowrap', border: 0 };
 const lineStyle: React.CSSProperties = { margin: '10px 0 0', fontSize: '13.5px', lineHeight: 1.6, color: 'var(--mute)' };
 const lineLabel: React.CSSProperties = { fontFamily: MONO, fontSize: '11px', letterSpacing: '.06em', textTransform: 'uppercase', color: 'var(--accent)', fontWeight: 500 };
 const tableStyle: React.CSSProperties = { width: '100%', borderCollapse: 'collapse', fontSize: '14px' };
-const th: React.CSSProperties = { textAlign: 'left', padding: '8px 10px 8px 0', borderBottom: '1px solid rgba(var(--line-rgb),.14)', fontFamily: MONO, fontSize: '11px', fontWeight: 500, color: 'var(--mute)' };
-const td: React.CSSProperties = { padding: '8px 10px 8px 0', borderBottom: '1px solid rgba(var(--line-rgb),.07)', verticalAlign: 'top' };
+const td: React.CSSProperties = { padding: '8px 10px 8px 0', borderBottom: '1px solid rgba(var(--line-rgb),.07)', verticalAlign: 'middle' };
 const h3: React.CSSProperties = { margin: 0, fontSize: '16px', fontWeight: 600 };
-
-/** A bar of a cost against the public cost, with an optional mark at half. */
-function Bar({ name, share, target }: { name: string; share: number; target?: string }) {
-  const w = `${Math.min(100, Math.max(0, share * 100))}%`;
-  return (
-    <div style={{ display: 'grid', gridTemplateColumns: '120px minmax(0,1fr)', alignItems: 'center', gap: '12px', marginTop: '8px' }}>
-      <span style={{ fontSize: '13.5px', color: 'var(--ink3)' }}>{name}</span>
-      <div style={{ position: 'relative', height: '14px', borderRadius: '999px', background: 'rgba(var(--line-rgb),.08)' }}>
-        <span style={{ position: 'absolute', inset: '0 auto 0 0', width: w, borderRadius: '999px', background: 'var(--accent)', transition: 'width .3s' }} />
-        {target && <span data-target-mark title={target} role="img" aria-label={target} style={{ position: 'absolute', top: '-4px', bottom: '-4px', left: '50%', width: '2px', background: 'var(--ink)' }} />}
-      </div>
-    </div>
-  );
-}
-
-export type { TcoResult };
+const navButton = (disabled: boolean, primary = false): React.CSSProperties => ({
+  padding: '11px 20px', border: 0, borderRadius: '9px', fontSize: '14.5px', cursor: disabled ? 'default' : 'pointer', opacity: disabled ? 0.4 : 1,
+  background: primary ? 'var(--accent)' : 'rgba(var(--line-rgb),.08)', color: primary ? 'var(--bg)' : 'inherit',
+});
