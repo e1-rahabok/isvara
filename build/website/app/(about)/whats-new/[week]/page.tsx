@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from '@/user-interface/frame/PageLink';
 import { notFound } from 'next/navigation';
 import { OG_IMAGE } from '@/site-logic/common/seo';
+import { readWording as wording } from '@/site-logic/wording/server';
 import { entries, entryOf } from '@/site-logic/weekly-changes/whatsNew';
 import { SitePage } from '@/user-interface/screens/SitePage';
 import { WhatsNewWeek } from '@/user-interface/screens/WhatsNewWeek';
@@ -18,8 +19,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { week } = await params;
   const e = entryOf(week);
   if (!e) return {};
-  const title = `${e.title}, week ${week}`;
-  const desc = e.summary.length >= 25 ? e.summary.slice(0, 160) : `What's New on Isvara in week ${week}.`;
+  const title = wording('weekly-changes-entry', 'browser-title', { title: e.title, week });
+  const desc = e.summary.length >= 25 ? e.summary.slice(0, 160) : wording('weekly-changes-entry', 'browser-description-short', { week });
   return {
     title,
     description: desc,
@@ -33,10 +34,12 @@ export default async function Page({ params }: Props) {
   const { week } = await params;
   const e = entryOf(week);
   if (!e) notFound();
+  const number = Number(week.slice(6));
+  const year = week.slice(0, 4);
   return (
-    <SitePage kicker={`Week ${Number(week.slice(6))} of ${week.slice(0, 4)}`} title={e.title}>
+    <SitePage kicker={wording('weekly-changes-entry', 'kicker', { number, year })} title={e.title}>
       <WhatsNewWeek e={e} onOwnPage />
-      <p><Link href="/whats-new">All weeks</Link></p>
+      <p><Link href="/whats-new">{wording('weekly-changes-entry', 'all-weeks')}</Link></p>
     </SitePage>
   );
 }

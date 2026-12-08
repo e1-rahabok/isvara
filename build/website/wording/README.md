@@ -48,6 +48,8 @@ Move status: in progress
 | The templates page | `/how-its-built/templates` | [how-its-built-templates.md](how-its-built-templates.md) |
 | One template | `/how-its-built/templates/<name>` | [how-its-built-template.md](how-its-built-template.md) |
 | A technical note | `/read/notes/<note>` | [read-notes.md](read-notes.md) |
+| What's New | `/whats-new` | [weekly-changes.md](weekly-changes.md) |
+| One week of What's New | `/whats-new/<week>` | [weekly-changes-entry.md](weekly-changes-entry.md) |
 | A knowledge file | `/knowledge/<id>` | [knowledge-file.md](knowledge-file.md) |
 
 ## Pages not yet moved
@@ -59,8 +61,6 @@ The words of these pages are still in the site's code, except for a page that is
 - `practice-quiz`
 - `practice-week`
 - `read-page`
-- `weekly-changes`
-- `weekly-changes-entry`
 
 ## Text still typed in code
 
@@ -94,8 +94,8 @@ A visitor, a search engine or a person who shares a link reads each of these. No
 - The 2am game's made-up handles: the word lists that build a name such as quiet-pager-12, and the sample board's names.
   - Typed in `user-interface/screens/TwoAm.tsx`.
   - Read by visitors.
-- The text of drawings that a script makes, and the weekly changes.
-  - Typed in `site-logic/infographics/` and `site-logic/weekly-changes/`, in data files and scripts.
+- The text of drawings that a script makes, and the entries of What's New.
+  - Typed in `site-logic/infographics/` and in `site-logic/weekly-changes/changes.json`, in data files and scripts. The weekly run writes the entries.
   - Read by visitors.
 - The text that models read: the MCP tool descriptions and `llms.txt`.
   - Typed in `site-logic/mcp/` and `app/llms.txt/`, in objects.
