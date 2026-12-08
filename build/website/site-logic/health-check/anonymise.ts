@@ -8,6 +8,7 @@
 import { FIELDS, type Tab } from './schema';
 import type { Inventory, Table } from './parse';
 import { classFromName } from './analyse';
+import type { Wording } from '@/site-logic/wording/WordingProvider';
 
 /** One consistent pseudonym per original value (case-insensitive), numbered in order of first use. */
 function namer(prefix: string, width: number) {
@@ -29,7 +30,7 @@ function table<T extends Tab>(tab: T, fields: Field<T>[], rows: unknown[][]): Ta
 const yes = (b: boolean | null) => (b == null ? '' : b ? 'True' : 'False');
 const n = (v: number | null) => (v == null ? '' : v);
 
-export function anonymisedTables(inv: Inventory): Table[] {
+export function anonymisedTables(inv: Inventory, wording: Wording): Table[] {
   const server = namer('vcenter', 1), dc = namer('datacenter', 1), host = namer('host', 3), vm = namer('vm', 4);
   const ds = namer('datastore', 2), snap = namer('snapshot', 3), uuid = namer('uuid', 6);
   // The guest-disk check leaves swap partitions out by name, so a swap disk keeps the word.
@@ -69,16 +70,16 @@ export function anonymisedTables(inv: Inventory): Table[] {
     inv.partitions.map((p) => [...at(p), vm(p.vm), disk(p.disk), n(p.capacityMiB), n(p.freeMiB), n(p.freePct), cluster(p.cluster)])));
   // Health messages carry file paths and names: keep only whether RVTools flagged a zombie file.
   if (has('vHealth')) out.push(table('vHealth', ['name', 'message', 'type'],
-    inv.health.map((h) => (/zombie|orphan/i.test(h.message) || /zombie|orphan/i.test(h.type) ? ['', 'Possibly a zombie file', 'Zombie'] : ['', 'Message removed', h.type]))));
+    inv.health.map((h) => (/zombie|orphan/i.test(h.message) || /zombie|orphan/i.test(h.type) ? ['', wording('health-check', 'anonymised-zombie-message'), wording('health-check', 'anonymised-zombie-type')] : ['', wording('health-check', 'anonymised-message-removed'), h.type]))));
   const servers = inv.servers.length ? inv.servers : [''];
   out.push(table('vMetaData', ['version', 'created', 'server'], servers.map((s) => [inv.rvtoolsVersion ?? '', inv.exportedAt ?? '', server(s)])));
   return out;
 }
 
 /** The note at the front of the anonymised workbook. */
-export const ANONYMISED_NOTE = [
-  ['Anonymised by the Isvara health check (isvara.io/health-check)'],
-  ['Every VM, host, cluster, datacenter, vCenter, datastore, snapshot and disk name is replaced; the same original always gets the same replacement.'],
-  ['Only the columns the health check reads are kept: no IP addresses, DNS names, annotations, folders, paths or custom attributes.'],
-  ['Drop this workbook on the health check to get the same scores as the original.'],
+export const anonymisedNote = (wording: Wording) => [
+  [wording('health-check', 'anonymised-note-title')],
+  [wording('health-check', 'anonymised-note-names')],
+  [wording('health-check', 'anonymised-note-columns')],
+  [wording('health-check', 'anonymised-note-reuse')],
 ];

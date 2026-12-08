@@ -93,14 +93,14 @@ export function HealthCheck() {
   };
   const loadSample = () => {
     set({ estateFiles: [] });
-    loadReport(analyse(parseInventory(sampleTables()), { readings: sampleReadings() }), wording('health-check', 'source-sample'));
+    loadReport(analyse(parseInventory(sampleTables(wording)), { readings: sampleReadings(wording) }), wording('health-check', 'source-sample'));
     track('estate', 'sample');
   };
   /** The sample estate as the RVTools workbook it stands for. */
   async function sampleBook(): Promise<File> {
     const XLSX = await import('xlsx');
     const wb = XLSX.utils.book_new();
-    for (const t of sampleTables()) XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(t.rows, { cellDates: true }), t.name);
+    for (const t of sampleTables(wording)) XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(t.rows, { cellDates: true }), t.name);
     return new File([XLSX.write(wb, { type: 'array', bookType: 'xlsx' })], 'isvara-sample-rvtools.xlsx', { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
   }
   async function sampleWorkbook() {
