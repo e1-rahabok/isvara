@@ -20,7 +20,7 @@ How many VMs fit on a host?
 
 ## page-intro
 <!-- Shown: the sentence under the title -->
-Set the host and the class mix, and aim for 90 to 110% on the binding model.
+Five steps: describe the host, size one VM for each class, set your mix, read the six limits, and see how many VMs fit. Aim for 90 to 110% on the limit that binds.
 
 ## fits-kicker
 <!-- Shown: the small heading at the top of the result card -->
@@ -521,3 +521,143 @@ Open the knowledge file
 ## reset
 <!-- Shown: the second button of that panel -->
 Reset to the catalog numbers
+
+## map-label
+<!-- Shown: the label above the row of five boxes at the top, under the title -->
+The five steps
+
+## flow-how
+<!-- Shown: the sentence under that label, which says the logic of the whole page -->
+Three things decide how many VMs fit: what each VM is allocated, what it reserves and what it uses. Each is tested against the CPU and the memory of the host, which gives six numbers. The host is full when the first of the six reaches 100%.
+
+## map-hint
+<!-- Shown: the small line under the row of five boxes -->
+Each step feeds the next. Select a box to go to its step.
+
+## step-number
+<!-- Shown: the small number above the title of each step; {n} is the number of the step -->
+Step {n} of 5
+
+## step-1-short
+<!-- Shown: the name of step 1 in its box of the map -->
+Host
+
+## step-2-short
+<!-- Shown: the name of step 2 in its box of the map -->
+VM size
+
+## step-3-short
+<!-- Shown: the name of step 3 in its box of the map -->
+Mix and rules
+
+## step-4-short
+<!-- Shown: the name of step 4 in its box of the map -->
+Six limits
+
+## step-5-short
+<!-- Shown: the name of step 5 in its box of the map -->
+Result
+
+## map-1
+<!-- Shown: the number in the box of step 1; {threads} and {memory} are numbers -->
+{threads} threads · {memory} GB usable
+
+## map-2
+<!-- Shown: the number in the box of step 2, the size of one Silver VM; {vcpu} and {memory} are numbers -->
+Silver VM {vcpu} vCPU · {memory} GB
+
+## map-3
+<!-- Shown: the number in the box of step 3; {total} is the number of VMs planned -->
+{total} VMs planned
+
+## map-4
+<!-- Shown: the number in the box of step 4; {limit} is the name of the binding model and {percent} its figure -->
+{limit} at {percent}
+
+## map-4-none
+<!-- Shown: the same, when the inputs give no valid constraint -->
+no valid constraint
+
+## map-5
+<!-- Shown: the number in the box of step 5; {n} is the number of VMs that fit -->
+{n} VMs fit
+
+## map-5-none
+<!-- Shown: the same, when the inputs give no valid constraint -->
+no answer yet
+
+## takes-from
+<!-- Shown: the label of the line in each step that lists what it uses from earlier steps -->
+Takes from
+
+## gives
+<!-- Shown: the label of the line in each step that lists what it hands to the next step -->
+Gives
+
+## step-1-takes
+<!-- Shown: the line of step 1, which uses no earlier number -->
+Nothing. This is where you start.
+
+## step-1-gives
+<!-- Shown: the line of step 1 that names what it hands on -->
+The usable threads, the max CPU reservation and the usable memory of one host.
+
+## step-2-takes
+<!-- Shown: the line of step 2 -->
+The CPU speed from step 1, to turn a CPU reservation into GHz.
+
+## step-2-gives
+<!-- Shown: the line of step 2 -->
+The size of one VM in each class.
+
+## step-3-takes
+<!-- Shown: the line of step 3 -->
+The VM sizes from step 2.
+
+## step-3-gives
+<!-- Shown: the line of step 3 -->
+What one VM of each class is allocated, reserves and is expected to use, and the number of VMs in the mix.
+
+## step-4-takes
+<!-- Shown: the line of step 4 -->
+The usable capacity of the host from step 1, and the numbers of step 3.
+
+## step-4-gives
+<!-- Shown: the line of step 4 -->
+Six percentages: the allocation, reservation and utilisation models, each for CPU and for memory.
+
+## step-5-takes
+<!-- Shown: the line of step 5 -->
+The six percentages from step 4.
+
+## step-5-gives
+<!-- Shown: the line of step 5 -->
+How many VMs of this mix fit, and which limit stops you first.
+
+## presets-label
+<!-- Shown: the label before the three buttons above the class table -->
+Start from an example mix
+
+## preset-gold
+<!-- Shown: the first of those buttons -->
+Mostly Gold
+
+## preset-silver
+<!-- Shown: the second of those buttons -->
+Mostly Silver
+
+## preset-bronze
+<!-- Shown: the third of those buttons -->
+Mostly Bronze
+
+## result-title
+<!-- Shown: the title of the panel of step 5 -->
+How many VMs fit
+
+## result-note
+<!-- Shown: the small note at the right of that title -->
+the answer
+
+## result-intro
+<!-- Shown: the sentence at the top of the panel of step 5 -->
+The host is full at the highest of the six numbers of step 4. That limit sets the answer at the top of the page.
