@@ -73,6 +73,11 @@
     "app/(practice)/2am/incidents.ts",
     "user-interface/screens/TwoAm.tsx"
   ],
+  "health-check": [
+    "app/(tools)/health-check/page.tsx",
+    "user-interface/screens/HealthCheck.tsx",
+    "user-interface/screens/HealthCheckReport.tsx"
+  ],
   "tool-capacity-planner": [
     "user-interface/tools/CapacityPlanner.tsx"
   ],

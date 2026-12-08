@@ -1,10 +1,12 @@
 import type { Metadata } from 'next';
 import { HealthCheck } from '@/user-interface/screens/HealthCheck';
 import { OG_IMAGE } from '@/site-logic/common/seo';
+import { readWording as wording } from '@/site-logic/wording/server';
+import { WordingProvider } from '@/site-logic/wording/WordingProvider';
+import { loadWording } from '@/site-logic/wording/load';
 
-const TITLE = 'Estate health check';
-const DESC =
-  'Check every cluster in an RVTools export (.xlsx, .xls or .csv) against the guide: findings ranked worst first, downloadable. Read in your browser.';
+const TITLE = wording('health-check', 'browser-title');
+const DESC = wording('health-check', 'browser-description');
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -26,8 +28,7 @@ const ld = {
       applicationCategory: 'BusinessApplication',
       operatingSystem: 'Web',
       browserRequirements: 'Requires JavaScript',
-      description:
-        'Load an RVTools export (.xlsx, .xls or its per-tab .csv files): every cluster is checked against the guide’s rules for memory pressure, overcommit, VM size, datastores, snapshots, HA, VMware Tools and limits, with findings ranked worst first and downloadable as a workbook, CSV or PDF. A per-VM export of the four contention counters is scored on the Operations Score. Files are read in the browser and never uploaded.',
+      description: wording('health-check', 'schema-description'),
       isPartOf: { '@id': `${SITE_URL}/#website` },
       isAccessibleForFree: true,
       offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
@@ -35,8 +36,8 @@ const ld = {
     {
       '@type': 'BreadcrumbList',
       itemListElement: [
-        { '@type': 'ListItem', position: 1, name: 'Home', item: SITE_URL },
-        { '@type': 'ListItem', position: 2, name: 'Health check', item: `${SITE_URL}/health-check` },
+        { '@type': 'ListItem', position: 1, name: wording('health-check', 'schema-home'), item: SITE_URL },
+        { '@type': 'ListItem', position: 2, name: wording('health-check', 'schema-health-check'), item: `${SITE_URL}/health-check` },
       ],
     },
   ],
@@ -46,7 +47,9 @@ export default function Page() {
   return (
     <>
       <script type="application/ld+json">{JSON.stringify(ld)}</script>
-      <HealthCheck />
+      <WordingProvider files={loadWording(['health-check', 'common'])}>
+        <HealthCheck />
+      </WordingProvider>
     </>
   );
 }

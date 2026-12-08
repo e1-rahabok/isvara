@@ -36,6 +36,7 @@ Move status: in progress
 | The 2am game | `/2am` | [2am.md](2am.md) |
 | Dashboard blueprint | `/tools/dashboard-blueprint` | [tool-dashboard-blueprint.md](tool-dashboard-blueprint.md) |
 | Advanced troubleshooting | `/tools/advanced-troubleshooting` | [tool-advanced-troubleshooting.md](tool-advanced-troubleshooting.md) |
+| Health check | `/health-check` | [health-check.md](health-check.md) |
 | Failover capacity | `/tools/failover-capacity` | [tool-failover-capacity.md](tool-failover-capacity.md) |
 | TCO calculator | `/tools/tco-calculator` | [tool-tco-calculator.md](tool-tco-calculator.md) |
 | Spec-driven Development contents | `/how-its-built` | [how-its-built.md](how-its-built.md) |
@@ -44,7 +45,6 @@ Move status: in progress
 
 The words of these pages are still in the site's code, except for a page that is specified and not yet built: its draft is in `design/wording-drafts/` until the build moves it here (R-WORDING-006). Each moves in its own pull request (R-WORDING-006), and its file joins the table.
 
-- `health-check`
 - `how-its-built-chapter`
 - `how-its-built-template`
 - `how-its-built-templates`
@@ -87,6 +87,9 @@ A visitor, a search engine or a person who shares a link reads each of these. No
   - Read by visitors.
 - The dashboard blueprint's audience names and Book link labels, and its copied and printed blueprint.
   - Typed in `site-logic/calculators/dashboardBlueprint.ts`, in objects and functions; the knowledge file text is Agent E2's.
+  - Read by visitors.
+- The health check's checks and downloads: the title, detail and rule of each check and finding, the report workbook, CSV and PDF, the sample estate, the template, and the error messages of reading a file or a live link.
+  - Typed in `site-logic/health-check/` and `user-interface/health-check/`; the screens have moved.
   - Read by visitors.
 - The 2am game's made-up handles: the word lists that build a name such as quiet-pager-12, and the sample board's names.
   - Typed in `user-interface/screens/TwoAm.tsx`.
