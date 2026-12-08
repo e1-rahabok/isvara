@@ -47,7 +47,6 @@ export default function TcoCalculator() {
   const [step, setStep] = useState(1);
   const [moved, setMoved] = useState<Set<string>>(new Set());
   const [lastStep, setLastStep] = useState<number | null>(null);
-  const [mark, setMark] = useState<string | null>(null);
   const res = useMemo(() => computeTco(inp), [inp]);
   const ok = usable(res);
   const headingRef = useRef<HTMLHeadingElement>(null);
@@ -182,7 +181,7 @@ export default function TcoCalculator() {
 
   // ---- pieces (called as functions, so an input keeps its focus while the visitor types) ----
   const field = (p: { k: keyof TcoInput; id: string; text: string; hint?: string; unit?: string; min?: number; step?: number }) => (
-    <label key={p.id} id={anchor(p.id)} data-number={p.id} className={mark === p.id ? 'tco-hl' : undefined} style={{ display: 'grid', gridTemplateColumns: 'minmax(0,1fr) 120px 52px', gap: '4px 12px', alignItems: 'center', padding: '10px 0', borderBottom: '1px solid rgba(var(--line-rgb),.07)' }}>
+    <label key={p.id} id={anchor(p.id)} data-number={p.id} style={{ display: 'grid', gridTemplateColumns: 'minmax(0,1fr) 120px 52px', gap: '4px 12px', alignItems: 'center', padding: '10px 0', borderBottom: '1px solid rgba(var(--line-rgb),.07)' }}>
       <span style={{ minWidth: 0 }}>
         <span style={{ display: 'block', fontSize: '14.5px', color: 'var(--ink3)', lineHeight: 1.35 }}>{p.text}</span>
         {p.hint && <span style={{ display: 'block', marginTop: '3px', fontSize: '12.5px', color: 'var(--mute)', lineHeight: 1.45 }}>{p.hint}</span>}
@@ -198,7 +197,7 @@ export default function TcoCalculator() {
     if (!n) return null;
     const flash = moved.has(id);
     return (
-      <div key={id} id={anchor(id)} data-number={id} className={`${mark === id ? 'tco-hl ' : ''}${flash ? 'tco-flash' : ''}`} style={{ padding: '10px 0', borderBottom: '1px solid rgba(var(--line-rgb),.07)' }}>
+      <div key={id} id={anchor(id)} data-number={id} className={flash ? 'tco-flash' : undefined} style={{ padding: '10px 0', borderBottom: '1px solid rgba(var(--line-rgb),.07)' }}>
         <div style={{ display: 'flex', alignItems: 'baseline', gap: '12px' }}>
           <span style={{ flex: 1, minWidth: 0, fontSize: '14.5px', color: 'var(--ink3)' }}>{label[id]}</span>
           <span style={{ fontFamily: MONO, fontSize: opts.big ? '20px' : '15px', fontWeight: opts.big ? 600 : 500, fontVariantNumeric: 'tabular-nums', whiteSpace: 'nowrap' }}>
