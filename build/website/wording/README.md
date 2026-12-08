@@ -129,7 +129,7 @@ Moved in the second Home pull request: the tab-title ending, the keywords, and t
   - Typed in `user-interface/learn/WriteToUs.tsx`, shared by several pages, and not yet on the lint list.
   - Read by visitors.
 - The words in the boxes of five drawings, and in the author's originals.
-  - Typed in `site-logic/infographics/` (`diagrams.mjs`, `originals.mjs`, `pillarsBody.mjs`, `cadenceMap.mjs`): the boxes of the drawings of proactive operations, alert flow, the pillars, and the consumer and the provider are replaced by the author's original, and the cadence map has its own file. They move in later pull requests; the SP5 drawing's boxes have moved.
+  - Typed in `site-logic/infographics/` (`diagrams.mjs`, `originals.mjs`, `pillarsBody.mjs`): the boxes of the drawings of proactive operations, alert flow, the pillars, and the consumer and the provider are replaced by the author's original. They move in later pull requests; the SP5 drawing's boxes have moved.
   - Read by visitors.
 
 ## Pages with no wording of their own

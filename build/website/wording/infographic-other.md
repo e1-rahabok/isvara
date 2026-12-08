@@ -177,3 +177,693 @@ Compute, storage, network, security, management
 ## sp5-platform-text
 <!-- Shown: what a tap on the box "Platform" shows, and the line for it in the list of the text of every box -->
 The system architecture, implemented with a product such as VCF: compute, storage, network, security, management and the portal.
+
+## pop-cadence-live
+<!-- Shown: the popup of the Live cadence card, and its line in the list of the text of every box -->
+NOC wall display, auto-refreshing. Shows big picture, not just alerts, as the goal is proactive and not waiting for alerts. Using a purpose built dashboard, L1 Staff is able to perform L1 analysis to reduce escalation to L2
+
+## pop-cadence-daily
+<!-- Shown: the popup of the Daily cadence card, and its line in the list of the text of every box -->
+Quick 5 minutes else human will fall back to reactive. Focus on insight with the sole goal to prevent alerts coming during the next 24 hours. Defer deep analysis to the weekly review.
+
+## pop-cadence-weekly
+<!-- Shown: the popup of the Weekly cadence card, and its line in the list of the text of every box -->
+About 1 hour at start of week. Review last week's alerts and insight to ensure the week will be fine. Confirm next week's maintenance windows and changes. Output: actions with named owners and due dates.
+
+## pop-cadence-monthly
+<!-- Shown: the popup of the Monthly cadence card, and its line in the list of the text of every box -->
+Full team meeting to ensure cross team collaboration. Review the 4 SLA types (Availability, Performance, Security, Service). Review major, recurring incidents, capacity forecast against headroom. Output: actions for the next month with named owners and due dates.
+
+## pop-noc-live
+<!-- Shown: the popup of the NOC and Help Desk bar on the Live Screen and Alerts rows -->
+Watches the live screen and AI alerts. Acknowledges each alert, confirms severity, and opens or updates an incident. Runs the first-line runbook for known alerts. Triggers API-driven for L2 escalation. Also logs and routes help desk requests.
+
+## pop-noc-dashboard
+<!-- Shown: the popup of the NOC and Help Desk bar on the Dashboard row -->
+Shift handover record for AI analysis. Using the Shift Handover dashboard, the outgoing shift explains open incidents, acknowledged alerts, pending changes, and watch items. The incoming shift confirms receipt.
+
+## pop-escalation-note
+<!-- Shown: the popup of the escalation note on the Dashboard row -->
+API-driven escalation, with L1 Exit Criteria and L2 Entry Criteria form filled. This captures knowledge for AI analysis.
+
+## pop-team-l2
+<!-- Shown: the popup of the L2 Team bar -->
+Diagnoses and resolves incidents escalated from NOC across platform, storage, network, Kubernetes, AI workloads, and QA of changes. Owns the change plan and post-change checks for its domains. Opens a problem record when an incident recurs.
+
+## pop-team-capacity
+<!-- Shown: the popup of the Capacity and FinOps Team bar -->
+Tracks utilization and headroom for clusters, hosts, datastores, and networks against defined usable capacity. Forecasts when expansion is needed. Reviews cloud cost reports and assigns cost drivers to owners.
+
+## pop-team-l3
+<!-- Shown: the popup of the L3 Team bar -->
+Handles escalations L2 cannot resolve: product defects, design faults, and deep troubleshooting. Opens and tracks vendor support cases with Broadcom. Owns root cause analysis for major incidents.
+
+## pop-team-security
+<!-- Shown: the popup of the Security and Compliance Team bar -->
+Monitors security events from vDefend and NSX and responds to security incidents. Checks firewall rules and access configuration against policy. Validates infrastructure compliance against MAS TRM and AI risk guidelines using continuous drift detection.
+
+## pop-team-dr
+<!-- Shown: the popup of the Backup and DR Team bar -->
+Checks backup job results each day and resolves failed jobs. Manages VMware Site Recovery Manager (SRM). Validates RPO/RTO SLA compliance via automated non-disruptive DR testing.
+
+## pop-dash-sample
+<!-- Shown: the words that appear over the link to a sample dashboard, beside the IT Leaders bar -->
+Try a sample dashboard
+
+## pop-team-it-dashboard
+<!-- Shown: the popup of the IT Leaders bar on the Dashboard row -->
+Using the Executive Dashboard, reviews service availability, major incidents, and capacity risks. Approves changes with significant business risk and sets priorities for the next period.
+
+## pop-team-it-reports
+<!-- Shown: the popup of the IT Leaders bar on the Reports row -->
+Automated reporting on infrastructure ROI, hardware lifecycle milestones, aggregated security posture, availability against target, incident and change summary, capacity forecast, cost against budget, and open risks
+
+## panel-alert-title
+<!-- Shown: the heading of the panel that opens from the Alerts row, and the line for it in the list of the text of every box -->
+Why 3 colors?
+
+## panel-alert-yellow-label
+<!-- Shown: the label of a row of the panel that opens from the Alerts row -->
+Yellow
+
+## panel-alert-yellow-text
+<!-- Shown: the text of the row "Yellow" in the panel that opens from the Alerts row; each paragraph is one paragraph on the page -->
+Symptom. Non-urgent. Leading indicators. Symptoms. Could be important, could also be a false positive
+
+## panel-alert-orange-label
+<!-- Shown: the label of a row of the panel that opens from the Alerts row -->
+Orange
+
+## panel-alert-orange-text
+<!-- Shown: the text of the row "Orange" in the panel that opens from the Alerts row; each paragraph is one paragraph on the page -->
+Alert. Urgent, but importance is not high. Attend by end of day, do not delay until tomorrow.
+
+## panel-alert-red-label
+<!-- Shown: the label of a row of the panel that opens from the Alerts row -->
+Red
+
+## panel-alert-red-text
+<!-- Shown: the text of the row "Red" in the panel that opens from the Alerts row; each paragraph is one paragraph on the page -->
+Alert. Urgent and important. However, it does not always mean you must drop everything you do and start firefighting in seconds. Attend within 1-2 hours.
+
+There is a small subset of Red where you need to drop everything. Think of it as an emergency. It may not be important, but it is definitely urgent. If you get the alert at 0200 hours, you attend to it at 02:00, as each minute matters.
+
+An analogy we can relate to in life is that you accidentally cut yourself. Even though it is not life-threatening, you want to stop the bleeding immediately, not 1 minute later. The good part is that such emergency situations rarely happen. There is no alert defined for it in VCF yet. I am keen to hear a real-world suggestion!
+
+## panel-dash-title
+<!-- Shown: the heading of the panel that opens from the Dashboard row, and the line for it in the list of the text of every box -->
+Design Best Practices
+
+## panel-dash-intro
+<!-- Shown: the sentence under the heading of the panel that opens from the Dashboard row -->
+Answer these five questions for each dashboard before building it.
+
+## panel-dash-who-label
+<!-- Shown: the label of a row of the panel that opens from the Dashboard row -->
+Who
+
+## panel-dash-who-text
+<!-- Shown: the text of the row "Who" in the panel that opens from the Dashboard row; each paragraph is one paragraph on the page -->
+Begin with the end in mind. Who are actually using the dashboards you create? What specific role and persona is going to use it?
+
+Start by creating a list of all users who would be accessing and using information in the dashboard.
+
+Against this list mention the kind of information they would find useful for the specific persona.
+
+## panel-dash-what-label
+<!-- Shown: the label of a row of the panel that opens from the Dashboard row -->
+What
+
+## panel-dash-what-text
+<!-- Shown: the text of the row "What" in the panel that opens from the Dashboard row; each paragraph is one paragraph on the page -->
+What is the type of activity (granular vs. high level) they will perform?
+
+List next to the task if the information needs to be granular or high level. Sometimes users are looking for just a KPI number, sometimes they are looking for trends. Sometimes users might want to interact with the information, create drill downs etc.
+
+The complexity of the activity will help you identify if you need a complex widget or a simple one.
+
+## panel-dash-how-label
+<!-- Shown: the label of a row of the panel that opens from the Dashboard row -->
+How
+
+## panel-dash-how-text
+<!-- Shown: the text of the row "How" in the panel that opens from the Dashboard row; each paragraph is one paragraph on the page -->
+How (workflow) will they use the dashboard?
+
+List down what happens after they view the information, do they need to use another application, another visualization. Plan accordingly and place navigation to enable this to happen.
+
+## panel-dash-when-label
+<!-- Shown: the label of a row of the panel that opens from the Dashboard row -->
+When
+
+## panel-dash-when-text
+<!-- Shown: the text of the row "When" in the panel that opens from the Dashboard row; each paragraph is one paragraph on the page -->
+How often (hourly, daily, weekly, monthly, quarterly) will they use the dashboard?
+
+Think about the usage of the dashboard, is it a frequent use case needed for daily use to perform work, or is it for monitoring on an irregular basis.
+
+## panel-dash-why-label
+<!-- Shown: the label of a row of the panel that opens from the Dashboard row -->
+Why
+
+## panel-dash-why-text
+<!-- Shown: the text of the row "Why" in the panel that opens from the Dashboard row; each paragraph is one paragraph on the page -->
+Why (outcome) do they need the dashboard?
+
+Also list down outcomes from the dashboard usage. What is the usefulness of using the dashboard and what goals or outcomes the user is likely to achieve.
+
+## panel-live-title
+<!-- Shown: the heading of the panel that opens from the Live Screen row, and the line for it in the list of the text of every box -->
+Best practice for a NOC screen
+
+## panel-live-intro
+<!-- Shown: the sentence under the heading of the panel that opens from the Live Screen row -->
+Many NOC screens display static and non-urgent content, so people stop looking at them after a while. Follow these rules:
+
+## panel-live-0-interaction-label
+<!-- Shown: the label of a row of the panel that opens from the Live Screen row -->
+0 interaction
+
+## panel-live-0-interaction-text
+<!-- Shown: the text of the row "0 interaction" in the panel that opens from the Live Screen row; each paragraph is one paragraph on the page -->
+Think of TV, not monitor. NOC screen does not have keyboard and mouse for user to click and type. So the information is auto-refresh and auto-rotate.
+
+If your TV has a touch screen, that's a bonus. This should not replace the basic need of being useful from afar.
+
+Toolbars & buttons on screen should not be used. They add confusion, plus there is no way to use them from afar.
+
+Most widgets are not suitable as a result.
+
+## panel-live-large-number-label
+<!-- Shown: the label of a row of the panel that opens from the Live Screen row -->
+Large number
+
+## panel-live-large-number-text
+<!-- Shown: the text of the row "Large number" in the panel that opens from the Live Screen row; each paragraph is one paragraph on the page -->
+As the information is seen from a distance, the font used is much larger than the standard font used in laptop or desktop monitor. This also means the screen real estate is relatively less. When designing, use a 14" screen instead of 24" screen.
+
+## panel-live-now-label
+<!-- Shown: the label of a row of the panel that opens from the Live Screen row -->
+Now
+
+## panel-live-now-text
+<!-- Shown: the text of the row "Now" in the panel that opens from the Live Screen row; each paragraph is one paragraph on the page -->
+It is placed strategically because it displays a time sensitive information. As such, many operational use cases are actually not suitable for these. For examples, Capacity, Cost, and Sustainability management are not highly time sensitive. They tend to stay static for hours, rendering them unsuitable for live screen.
+
+It's showing the latest 5-minute data. The past is less relevant. Ideally, project the next 1 hour.
+
+The information auto-refresh frequently. Think 1 minute, not 10 minutes. If the display is static for 300 seconds, users will not be drawn into it.
+
+The information presented is more urgent in nature than alerts (otherwise you simply use alerts!) and is used to complement alerts.
+
+## panel-live-color-label
+<!-- Shown: the label of a row of the panel that opens from the Live Screen row -->
+Color
+
+## panel-live-color-text
+<!-- Shown: the text of the row "Color" in the panel that opens from the Live Screen row; each paragraph is one paragraph on the page -->
+Heavy use of color. Color is easier to digest than text, as you don't even need to read. Lots of text can confuse viewers. Text can be hard to read from afar.
+
+Use key colors (green, yellow, amber, and red) to classify the severity of the issue.
+
+By default, all should be green. If you display something that is red most of the time, after a while the viewer will ignore it. This defeats the very purpose of displaying on the big screen. Use alerts for something less urgent.
+
+Ideally, all the numbers are in %, with 0 being bad and 100 being perfect.
+
+## panel-live-5-second-label
+<!-- Shown: the label of a row of the panel that opens from the Live Screen row -->
+5 second
+
+## panel-live-5-second-text
+<!-- Shown: the text of the row "5 second" in the panel that opens from the Live Screen row; each paragraph is one paragraph on the page -->
+KISS (Keep It Simple Show). Remember the 5-second test.
+
+The screen should be easy to interpret, user friendly and do not require an explanation.
+
+## panel-reports-title
+<!-- Shown: the heading of the panel that opens from the Reports row, and the line for it in the list of the text of every box -->
+Where a report beats a dashboard
+
+## panel-reports-intro
+<!-- Shown: the sentence under the heading of the panel that opens from the Reports row -->
+The nature of report means it is better than dashboards in certain situations or use cases, such as:
+
+## panel-reports-offline-label
+<!-- Shown: the label of a row of the panel that opens from the Reports row -->
+Offline
+
+## panel-reports-offline-text
+<!-- Shown: the text of the row "Offline" in the panel that opens from the Reports row; each paragraph is one paragraph on the page -->
+A typical example is the user is travelling, such as in a plane.
+
+If the user is not offline, but has limited network bandwidth, a text-based AI-powered chat could be better than report.
+
+Typical audience: Senior IT Leaders.
+
+## panel-reports-no-access-label
+<!-- Shown: the label of a row of the panel that opens from the Reports row -->
+No access
+
+## panel-reports-no-access-text
+<!-- Shown: the text of the row "No access" in the panel that opens from the Reports row; each paragraph is one paragraph on the page -->
+The users don't have network access or security clearance to login to VCF Operations.
+
+Typical audience: external users who cannot reach VCF Operations.
+
+## panel-reports-casual-user-label
+<!-- Shown: the label of a row of the panel that opens from the Reports row -->
+Casual user
+
+## panel-reports-casual-user-text
+<!-- Shown: the text of the row "Casual user" in the panel that opens from the Reports row; each paragraph is one paragraph on the page -->
+Both PDF files and CSV files require less training to users than a system. There is no login required, and usage is generally much simpler.
+
+## panel-reports-export-label
+<!-- Shown: the label of a row of the panel that opens from the Reports row -->
+Export
+
+## panel-reports-export-text
+<!-- Shown: the text of the row "Export" in the panel that opens from the Reports row; each paragraph is one paragraph on the page -->
+Export into spreadsheet for further analysis & reporting. Typically, the Finance team or Audit Team want the data as part of their spreadsheet report or PowerPoint presentation.
+
+If it makes sense, educate users to use a dashboard instead. They will need to know how to filter a table and do data transformation.
+
+## panel-reports-legal-requirement-label
+<!-- Shown: the label of a row of the panel that opens from the Reports row -->
+Legal requirement
+
+## panel-reports-legal-requirement-text
+<!-- Shown: the text of the row "Legal requirement" in the panel that opens from the Reports row; each paragraph is one paragraph on the page -->
+Legal requirement may dictate that the information is pushed to the user.
+
+Politically, in some situations you can say you've done your job when the report is delivered to the user inbox, regardless whether the user actually reads it or not.
+
+Typical audience: different legal entity. Paying customer.
+
+## panel-reports-printed-document-label
+<!-- Shown: the label of a row of the panel that opens from the Reports row -->
+Printed document
+
+## panel-reports-printed-document-text
+<!-- Shown: the text of the row "Printed document" in the panel that opens from the Reports row; each paragraph is one paragraph on the page -->
+In some meetings, stack of printed documents can complement laptop as it's easier to pass around.
+
+In some situations, government policy may require the report to be signed.
+
+Limitation: you need to manually design the widget size to fit the paper.
+
+## panel-reports-historical-copies-label
+<!-- Shown: the label of a row of the panel that opens from the Reports row -->
+Historical copies
+
+## panel-reports-historical-copies-text
+<!-- Shown: the text of the row "Historical copies" in the panel that opens from the Reports row; each paragraph is one paragraph on the page -->
+You need to keep an external copy of the data. This is applicable for functions such as capacity management and compliance management.
+
+If you want to compare at fixed and regular intervals, such as every week from Monday 00:00 hours to Sunday 00:00 hours, then it's more convenient via report. Comparing a specific date (e.g. each month of the year) is also easier on a report.
+
+This is best done via a simple CSV file as files can be compared in a spreadsheet if they have identical layout. Since many historical data is stored, be specific on the information as changing the format makes comparison difficult.
+
+## panel-reports-attachment-label
+<!-- Shown: the label of a row of the panel that opens from the Reports row -->
+Attachment
+
+## panel-reports-attachment-text
+<!-- Shown: the text of the row "Attachment" in the panel that opens from the Reports row; each paragraph is one paragraph on the page -->
+A file can easily be attached to email or other system.
+
+## header-title
+<!-- Shown: the heading of the cadence map -->
+Private Cloud Management
+
+## header-lead-1
+<!-- Shown: the first sentence under the heading of the cadence map -->
+Who does what when, and how. Transforming from reactive to proactive operations management.
+
+## header-lead-2
+<!-- Shown: the second sentence under the heading of the cadence map -->
+Beyond role-based, each person has a personalized AI dashboard that is tailored. Daily, Weekly, and Monthly follow different SOPs, as different questions are answered.
+
+## header-timeline
+<!-- Shown: the line over the timeline of the cadence map -->
+Cadence with Standard Operating Procedure
+
+## header-footer-1
+<!-- Shown: the first sentence of the note at the foot of the cadence map -->
+Empty cells mean no defined use case at that cadence.
+
+## header-footer-2
+<!-- Shown: the second sentence of the note at the foot of the cadence map -->
+Note: Ad hoc tasks are not shown. Longer cadences, such as quarterly, are not shown.
+
+## cadence-live-title
+<!-- Shown: the name of the Live cadence, on its card and in the stacked view on a phone -->
+Live
+
+## cadence-daily-title
+<!-- Shown: the name of the Daily cadence, on its card and in the stacked view on a phone -->
+Daily
+
+## cadence-weekly-title
+<!-- Shown: the name of the Weekly cadence, on its card and in the stacked view on a phone -->
+Weekly
+
+## cadence-monthly-title
+<!-- Shown: the name of the Monthly cadence, on its card and in the stacked view on a phone -->
+Monthly
+
+## row-live-screen-title
+<!-- Shown: the name of the row Live Screen, at the left of the grid, and in the stacked view on a phone -->
+Live Screen
+
+## row-live-screen-control
+<!-- Shown: the name for screen readers of the button on the row Live Screen that opens its panel -->
+Show best practice for a NOC screen
+
+## row-alerts-title
+<!-- Shown: the name of the row Alerts, at the left of the grid, and in the stacked view on a phone -->
+Alerts
+
+## row-alerts-control
+<!-- Shown: the name for screen readers of the button on the row Alerts that opens its panel -->
+Show how to handle an alert
+
+## row-dashboard-title
+<!-- Shown: the name of the row Dashboard, at the left of the grid, and in the stacked view on a phone -->
+Dashboard
+
+## row-dashboard-control
+<!-- Shown: the name for screen readers of the button on the row Dashboard that opens its panel -->
+Show how to design a dashboard
+
+## row-reports-title
+<!-- Shown: the name of the row Reports, at the left of the grid, and in the stacked view on a phone -->
+Reports
+
+## row-reports-control
+<!-- Shown: the name for screen readers of the button on the row Reports that opens its panel -->
+Show where a report beats a dashboard
+
+## team-noc-and-help-desk-label
+<!-- Shown: the name of the NOC and Help Desk bar, and of its box in the list of the text of every box -->
+NOC + Help Desk
+
+## team-l2-team-label
+<!-- Shown: the name of the L2 Team bar, and of its box in the list of the text of every box -->
+L2 Team (Platform, Storage, Network, Kubernetes, AI, QA)
+
+## team-security-and-compliance-team-label
+<!-- Shown: the name of the Security and Compliance Team bar, and of its box in the list of the text of every box -->
+Security + Compliance Team
+
+## team-capacity-and-finops-team-label
+<!-- Shown: the name of the Capacity and FinOps Team bar, and of its box in the list of the text of every box -->
+Capacity + FinOps Team
+
+## team-l3-team-label
+<!-- Shown: the name of the L3 Team bar, and of its box in the list of the text of every box -->
+L3 Team (Engineering)
+
+## team-backup-and-dr-team-label
+<!-- Shown: the name of the Backup and DR Team bar, and of its box in the list of the text of every box -->
+Backup + DR Team
+
+## team-it-leaders-label
+<!-- Shown: the name of the IT Leaders bar, and of its box in the list of the text of every box -->
+IT Leaders
+
+## corrected-1-what
+<!-- Shown: the first part of an item in the list of what differs from the author's original; its first words are a sentence that says what differs; {monthly} is a review time -->
+The Monthly review time reads "{monthly}"
+
+## corrected-1-why
+<!-- Shown: the reason for that item in the list of what differs from the author's original -->
+The original card shows half a day. Agent E2, the knowledge base that answers questions on this site, says the monthly review takes about 1 day. The author confirmed it on 2026-12-03, and the knowledge base wins over the original.
+
+## corrected-2-what
+<!-- Shown: the first part of an item in the list of what differs from the author's original; its first words are a sentence that says what differs; {live}, {daily} is a review time -->
+The Live and Daily review times read "{live}" and "{daily}"
+
+## corrected-2-why
+<!-- Shown: the reason for that item in the list of what differs from the author's original -->
+The original card says "5 sec" and "5 min". The values are the same and are written in full, as the knowledge base writes them.
+
+## corrected-3-what
+<!-- Shown: the first part of an item in the list of what differs from the author's original; its first words are a sentence that says what differs -->
+A small book icon sits on the corner of every box
+
+## corrected-3-why
+<!-- Shown: the reason for that item in the list of what differs from the author's original -->
+It opens the section of the Book that the box is about. It takes no room in the layout.
+
+## corrected-4-what
+<!-- Shown: the first part of an item in the list of what differs from the author's original; its first words are a sentence that says what differs -->
+The word "Source" at the foot links to the Book of this site
+
+## corrected-4-why
+<!-- Shown: the reason for that item in the list of what differs from the author's original -->
+The original links to isvara.io, which is this site once the author has switched over.
+
+## corrected-5-what
+<!-- Shown: the first part of an item in the list of what differs from the author's original; its first words are a sentence that says what differs -->
+The alert panel draws its decision flow and its colour legend as SVG
+
+## corrected-5-why
+<!-- Shown: the reason for that item in the list of what differs from the author's original -->
+The original holds them as two bitmaps. This site draws no bitmap in a diagram; the words, shapes and colours are the same.
+
+## corrected-6-what
+<!-- Shown: the first part of an item in the list of what differs from the author's original; its first words are a sentence that says what differs -->
+Below 720 pixels the cadences stack, each with the teams that start there
+
+## corrected-6-why
+<!-- Shown: the reason for that item in the list of what differs from the author's original -->
+The drawing is 1,280 pixels wide and its text would be unreadable on a phone.
+
+## corrected-7-what
+<!-- Shown: the first part of an item in the list of what differs from the author's original; its first words are a sentence that says what differs -->
+The gallery "Technical details" under the original is not on this page
+
+## corrected-7-why
+<!-- Shown: the reason for that item in the list of what differs from the author's original -->
+The author, 2026-12-03: the gallery is for the Book pages of the SP5 framework part, not a part of this page.
+
+## flow-1
+<!-- Shown: a word or a line in the decision flow picture of the alert panel; each line is its own entry because the picture sets it on its own line -->
+Something
+
+## flow-2
+<!-- Shown: a word or a line in the decision flow picture of the alert panel; each line is its own entry because the picture sets it on its own line -->
+happened or
+
+## flow-3
+<!-- Shown: a word or a line in the decision flow picture of the alert panel; each line is its own entry because the picture sets it on its own line -->
+changed
+
+## flow-4
+<!-- Shown: a word or a line in the decision flow picture of the alert panel; each line is its own entry because the picture sets it on its own line -->
+Above is about an object. It
+
+## flow-5
+<!-- Shown: a word or a line in the decision flow picture of the alert panel; each line is its own entry because the picture sets it on its own line -->
+may have its metric crossed
+
+## flow-6
+<!-- Shown: a word or a line in the decision flow picture of the alert panel; each line is its own entry because the picture sets it on its own line -->
+a threshold, its
+
+## flow-7
+<!-- Shown: a word or a line in the decision flow picture of the alert panel; each line is its own entry because the picture sets it on its own line -->
+configuration changed, or its
+
+## flow-8
+<!-- Shown: a word or a line in the decision flow picture of the alert panel; each line is its own entry because the picture sets it on its own line -->
+state changed.
+
+## flow-9
+<!-- Shown: a word or a line in the decision flow picture of the alert panel; each line is its own entry because the picture sets it on its own line -->
+Urgent?
+
+## flow-10
+<!-- Shown: a word or a line in the decision flow picture of the alert panel; each line is its own entry because the picture sets it on its own line -->
+Do you need to act on
+
+## flow-11
+<!-- Shown: a word or a line in the decision flow picture of the alert panel; each line is its own entry because the picture sets it on its own line -->
+it today?
+
+## flow-12
+<!-- Shown: a word or a line in the decision flow picture of the alert panel; each line is its own entry because the picture sets it on its own line -->
+Yes.
+
+## flow-13
+<!-- Shown: a word or a line in the decision flow picture of the alert panel; each line is its own entry because the picture sets it on its own line -->
+Buzz me now
+
+## flow-14
+<!-- Shown: a word or a line in the decision flow picture of the alert panel; each line is its own entry because the picture sets it on its own line -->
+ACK.
+
+## flow-15
+<!-- Shown: a word or a line in the decision flow picture of the alert panel; each line is its own entry because the picture sets it on its own line -->
+When do I
+
+## flow-16
+<!-- Shown: a word or a line in the decision flow picture of the alert panel; each line is its own entry because the picture sets it on its own line -->
+act on it?
+
+## flow-17
+<!-- Shown: a word or a line in the decision flow picture of the alert panel; each line is its own entry because the picture sets it on its own line -->
+The wider the impact,
+
+## flow-18
+<!-- Shown: a word or a line in the decision flow picture of the alert panel; each line is its own entry because the picture sets it on its own line -->
+the higher the
+
+## flow-19
+<!-- Shown: a word or a line in the decision flow picture of the alert panel; each line is its own entry because the picture sets it on its own line -->
+importance.
+
+## flow-20
+<!-- Shown: a word or a line in the decision flow picture of the alert panel; each line is its own entry because the picture sets it on its own line -->
+ASAP
+
+## flow-21
+<!-- Shown: a word or a line in the decision flow picture of the alert panel; each line is its own entry because the picture sets it on its own line -->
+Sometimes
+
+## flow-22
+<!-- Shown: a word or a line in the decision flow picture of the alert panel; each line is its own entry because the picture sets it on its own line -->
+today
+
+## flow-23
+<!-- Shown: a word or a line in the decision flow picture of the alert panel; each line is its own entry because the picture sets it on its own line -->
+High
+
+## flow-24
+<!-- Shown: a word or a line in the decision flow picture of the alert panel; each line is its own entry because the picture sets it on its own line -->
+Importance
+
+## flow-25
+<!-- Shown: a word or a line in the decision flow picture of the alert panel; each line is its own entry because the picture sets it on its own line -->
+Medium
+
+## flow-26
+<!-- Shown: a word or a line in the decision flow picture of the alert panel; each line is its own entry because the picture sets it on its own line -->
+Importance
+
+## flow-27
+<!-- Shown: a word or a line in the decision flow picture of the alert panel; each line is its own entry because the picture sets it on its own line -->
+No. Next Business Day is better.
+
+## flow-28
+<!-- Shown: a word or a line in the decision flow picture of the alert panel; each line is its own entry because the picture sets it on its own line -->
+Don't buzz me as it's better for me to see them as
+
+## flow-29
+<!-- Shown: a word or a line in the decision flow picture of the alert panel; each line is its own entry because the picture sets it on its own line -->
+a group as part of Daily Health Check.
+
+## flow-30
+<!-- Shown: a word or a line in the decision flow picture of the alert panel; each line is its own entry because the picture sets it on its own line -->
+Low Importance
+
+## flow-label
+<!-- Shown: the name of the decision flow picture for screen readers -->
+Alert decision flow: urgent, act now, importance
+
+## legend-1
+<!-- Shown: a line in the colour legend of the alert panel -->
+Review it today (the sooner the better)
+
+## legend-2
+<!-- Shown: a line in the colour legend of the alert panel -->
+Review it today
+
+## legend-3
+<!-- Shown: a line in the colour legend of the alert panel -->
+Review it tomorrow (could be a false positive)
+
+## legend-4
+<!-- Shown: a line in the colour legend of the alert panel -->
+Great!
+
+## legend-label
+<!-- Shown: the name of the colour legend picture for screen readers -->
+Colour legend: red, orange, yellow, green
+
+## book-link-label
+<!-- Shown: the name for screen readers of the small book icon on a box; {heading} is the heading of the section of the Book that it opens -->
+Open in the Book: {heading}
+
+## book-link-title
+<!-- Shown: the words that appear over the small book icon on a box -->
+Open in the Book
+
+## read-more
+<!-- Shown: the link at the end of a panel to its section of the Book; {heading} is the heading of that section -->
+Read more in the Book: {heading}
+
+## node-cadence-text
+<!-- Shown: the line for a cadence in the list of the text of every box; {time} is its review time and {pop} its popup -->
+Review time {time}. {pop}
+
+## node-row-text
+<!-- Shown: the line for a row in the list of the text of every box; {teams} lists the teams on it -->
+A surface the teams watch. Teams on it: {teams}.
+
+## node-team-from
+<!-- Shown: one team in the line for a row; {label} is the team and {cadence} the cadence where its bar starts -->
+{label}, from the {cadence} cadence
+
+## node-team-starts
+<!-- Shown: the first sentence of the line for a team in the list of the text of every box; {cadence} is the cadence where its bar starts -->
+Starts at the {cadence} cadence.
+
+## node-team-starts-two
+<!-- Shown: the first sentence of the line for a team whose bars start at two cadences; {first} and {second} are the cadences, {firstRow} and {secondRow} the rows -->
+Starts at the {first} cadence on the {firstRow} row and at the {second} cadence on the {secondRow} row.
+
+## node-panel-row
+<!-- Shown: a row of a panel in the line for the panel in the list of the text of every box; {label} is the row and {text} its words -->
+{label}: {text}
+
+## review-time
+<!-- Shown: the small label above the review time of a cadence, on its card and in the stacked view on a phone -->
+Review time
+
+## show-details
+<!-- Shown: the name for screen readers of the small information button on a cadence and on a bar -->
+Show details
+
+## show-escalation
+<!-- Shown: the name for screen readers of the small information button on the escalation note -->
+Show escalation note
+
+## open-executive-dashboard
+<!-- Shown: the name for screen readers of the link to the sample executive dashboard -->
+Open executive dashboard
+
+## footer-source
+<!-- Shown: the first word of the line at the foot of the cadence map, before the link to the Book -->
+Source:
+
+## footer-source-link
+<!-- Shown: the link to the Book at the foot of the cadence map -->
+Private Cloud Management, 5th edition
+
+## vcf-title
+<!-- Shown: the label of the bracket at the right of the grid that marks the bars as parts of VCF Operations -->
+VCF Operations
+
+## stack-on
+<!-- Shown: the line under a team in the stacked view on a phone; {rows} names the rows that its bar is on -->
+On: {rows}.
+
+## stack-noc-flag
+<!-- Shown: the sentence added to the NOC and Help Desk team in the stacked view on a phone -->
+It sends alerts to the L2 Team and to the Security + Compliance Team.
+
+## stack-surfaces
+<!-- Shown: the line above the list of rows in the stacked view on a phone -->
+Surfaces:
