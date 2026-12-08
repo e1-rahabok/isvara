@@ -163,6 +163,8 @@ Four connected repositories make one product. A knowledge service answers like a
 - **What happened.** The builder rebuilt the page as a flow of six steps. The drawings compute their figures. The prices come from the three providers' price lists and refresh on the first of each month. QA failed the first build on six rows. Three were real mistakes. A source line had no ID. An old sentence on another page still named the removed file upload. A drawing hid a negative balance. One test accepted two answers, so it could not fail. The roadmap check could not pass until the roadmap line was on the workspace's main branch. The author also edited a note in one repository only. The note must equal its master in another repository, so main went red until the same edit reached the master.
 - **The fix.** The line went to main first. The test now checks one exact figure, and QA proved it by breaking the formula. The page says why the first view may not balance. The choices where the page departs from the workbook went into the requirement.
 - **Lesson.** Read the one source the author names, and reproduce its figures with its own inputs before changing any default. A test that accepts two answers proves nothing. Search every page for a feature you remove. When a file has a master elsewhere, edit the master.
+- **The follow-up.** The author asked for six boxes of one size, a corrected price sentence and no "Takes from" or "Gives" lines. The sentence named 1 TB of disk and a flat 15% for services. The workbook holds 500 GB and 15%, 5% and 5%. The builder left the maths alone and asked. The author kept the workbook, and the sentence now says so.
+- **Lesson of the follow-up.** Ask before the author's wording changes a number. Isvara's page checks read the tutorial text, and the workspace does not run them: write out each abbreviation at its first use and keep each sentence short. Read the bill before moving a job: the monthly price refresh took one minute and the cost sat in the checks run on every push. A check allowance file belongs to one route, so an instruction to lower it names the route that holds the sentence.
 
 ## Lessons by chapter
 
@@ -201,3 +203,7 @@ Four connected repositories make one product. A knowledge service answers like a
 | 7 | A test that accepts two answers cannot fail: assert one exact figure |
 | 12 | Put the roadmap line on main before the pull request that names it |
 | 9 | When the author edits a copy, make the same edit in the master |
+| 12 | When the author's sentence disagrees with the workbook, ask before changing the maths |
+| 11 | Tutorial text is checked by the site's page checks: define each abbreviation and keep sentences short |
+| 12 | Read the bill before moving a job to another place |
+| 12 | A check allowance belongs to one route: name the route that holds the sentence |
