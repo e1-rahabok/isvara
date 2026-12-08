@@ -143,5 +143,8 @@
   ],
   "knowledge-file": [
     "app/(reading)/knowledge/[...id]/page.tsx"
+  ],
+  "read-notes": [
+    "app/(reading)/read/notes/[note]/page.tsx"
   ]
 }
