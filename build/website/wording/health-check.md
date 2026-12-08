@@ -1,6 +1,6 @@
 # Health check
 
-Address: `/health-check`. This file holds the words of the health check page: the start screen, the reading screen, the report, and the buttons, counts and hints around them. A word in braces, such as {count}, is filled in by the page: keep it. Change the text under a heading. Keep each heading. The text of each check and finding is not here yet, and neither are the column and sheet names of the downloads; the README lists where they are typed.
+Address: `/health-check`. This file holds the words of the health check page: the start screen, the reading screen, the report, and the buttons, counts and hints around them. A word in braces, such as {count}, is filled in by the page: keep it. Change the text under a heading. Keep each heading. The column and sheet names of the downloads are not here; the README lists where they are typed.
 
 ## browser-title
 <!-- Shown: the title of the browser tab and of the share link -->
@@ -1558,3 +1558,359 @@ over 45% of {host}'s {threads} threads
 ## vm-size-why-numa
 <!-- Shown: the reason a VM is too wide: wider than a NUMA node -->
 wider than {host}'s {perSocket} cores per socket (NUMA node)
+
+## unit-datastore-one
+<!-- Shown: the noun after a count of one datastore, in findings -->
+datastore
+
+## unit-datastore-many
+<!-- Shown: the noun after a count of datastores, in findings -->
+datastores
+
+## unit-snapshot-one
+<!-- Shown: the noun after a count of one snapshot, in findings -->
+snapshot
+
+## unit-snapshot-many
+<!-- Shown: the noun after a count of snapshots, in findings -->
+snapshots
+
+## unit-partition-one
+<!-- Shown: the noun after a count of one guest partition, in findings -->
+guest partition
+
+## unit-partition-many
+<!-- Shown: the noun after a count of guest partitions, in findings -->
+guest partitions
+
+## unit-powered-on-vm-one
+<!-- Shown: the noun after a count of one powered-on VM, in findings -->
+powered-on VM
+
+## unit-powered-on-vm-many
+<!-- Shown: the noun after a count of powered-on VMs, in findings -->
+powered-on VMs
+
+## cite-consumer-objects
+<!-- Shown: the label of the link to the consumer objects of the Book -->
+Part 1 · Consumer objects
+
+## datastore-space-label
+<!-- Shown: the name of the datastore space check -->
+Datastore space
+
+## datastore-space-rule
+<!-- Shown: the rule of the datastore space check -->
+The guide's red level for a datastore is used space over 90%. The lower edges (80% and 85%) are Isvara's. Provisioned space beyond capacity (thin provisioning) is the guide's leading indicator that you can run out sooner than expected. Scored on the fullest datastore.
+
+## datastore-space-cite
+<!-- Shown: the label of the link of the datastore space check -->
+Part 2 · Storage alerts
+
+## datastore-space-value
+<!-- Shown: the short reading of the datastore space check; {percent} is the used space of the fullest datastore -->
+{percent} used
+
+## datastore-space-title-full
+<!-- Shown: the title when the fullest datastore is over 90% used -->
+Datastore {name} is {percent} full
+
+## datastore-space-title
+<!-- Shown: the title of the datastore space check -->
+Fullest datastore: {name} at {percent}
+
+## datastore-space-detail
+<!-- Shown: the detail of the datastore space check; {free} and {capacity} are sizes -->
+{name}: {free} free of {capacity}.
+
+## datastore-space-detail-over
+<!-- Shown: the sentence added when datastores are provisioned beyond capacity; {count} is the datastores with their noun -->
+{count} provisioned beyond capacity (thin provisioning), which the guide says can run out sooner than expected.
+
+## snapshots-label
+<!-- Shown: the name of the snapshot age check -->
+Snapshot age
+
+## snapshots-rule
+<!-- Shown: the rule of the snapshot age check -->
+The guide: remove a snapshot within one day of the change, and investigate any lasting beyond a few days; snapshots are not backups and hurt performance when kept. Green up to 1 day, yellow to 3 days, orange to 30; red beyond 30 days is Isvara's line. Aged from the export date. Scored on the oldest.
+
+## snapshots-consolidation
+<!-- Shown: the sentence on VMs that need disk consolidation; {count} is the VMs with their noun -->
+RVTools also flags {count} as needing disk consolidation.
+
+## snapshots-title-none
+<!-- Shown: the title when there is no snapshot -->
+No snapshots
+
+## snapshots-detail-none
+<!-- Shown: the detail when there is no snapshot -->
+No snapshots at export time.
+
+## snapshots-value
+<!-- Shown: the short reading of the snapshot age check; {days} is the age of the oldest -->
+{days} days
+
+## snapshots-title-stale
+<!-- Shown: the title when snapshots are older than a day -->
+{count} older than a day; oldest {days} days
+
+## snapshots-title-fresh
+<!-- Shown: the title when no snapshot is older than a day -->
+{count}, none older than a day
+
+## snapshots-unnamed
+<!-- Shown: the name shown for a snapshot that has none -->
+unnamed
+
+## snapshots-detail-oldest
+<!-- Shown: the first sentence of the snapshot detail; {vm} is the VM, {name} the snapshot -->
+Oldest: {vm} ({name}), {days} days old.
+
+## snapshots-detail-oldest-size
+<!-- Shown: the first sentence of the snapshot detail when the size is known -->
+Oldest: {vm} ({name}), {days} days old, {size}.
+
+## snapshots-detail-total
+<!-- Shown: the sentence on the size of all snapshots; {count} is the snapshots with their noun -->
+{count} hold {size} in all.
+
+## guest-disk-label
+<!-- Shown: the name of the guest disk space check -->
+Guest disk space
+
+## guest-disk-rule
+<!-- Shown: the rule of the guest disk space check -->
+The guide wants an alert before a guest partition runs out ("else the OS crashes"). It gives no number, so the bands are Isvara's: used over 85% yellow, over 90% orange, over 95% red. Swap partitions are left out; the guide notes they sit near 100%.
+
+## guest-disk-cite
+<!-- Shown: the label of the link of the guest disk space check -->
+Part 3 · Guest OS storage
+
+## guest-disk-value
+<!-- Shown: the short reading of the guest disk space check; {percent} is the free space of the fullest partition -->
+{percent} free
+
+## guest-disk-title
+<!-- Shown: the title when guest partitions are over 85% full; {count} is the partitions with their noun -->
+{count} over 85% full
+
+## guest-disk-title-none
+<!-- Shown: the title when guest partitions have room -->
+Guest partitions have room
+
+## guest-disk-detail
+<!-- Shown: the detail of the guest disk space check; {vm} is the VM, {disk} the partition -->
+Fullest: {vm} {disk}, {percent} free.
+
+## guest-disk-detail-size
+<!-- Shown: the detail when the free size is known -->
+Fullest: {vm} {disk}, {percent} free ({size}).
+
+## guest-disk-example
+<!-- Shown: one partition in the list of examples -->
+{vm} {disk} ({percent} free)
+
+## ha-drs-label
+<!-- Shown: the name of the HA and DRS check -->
+HA and DRS
+
+## ha-drs-rule
+<!-- Shown: the rule of the HA and DRS check -->
+The guide's best practice: HA on, with admission control enabled (reservations are only respected with it), and DRS on and fully automated. HA or admission control off is red; DRS off or not fully automated is yellow.
+
+## ha-drs-cite
+<!-- Shown: the label of the link of the HA and DRS check -->
+Part 2 · Cluster configuration
+
+## ha-drs-issue-ha-off
+<!-- Shown: an issue of the HA and DRS check -->
+HA is off
+
+## ha-drs-issue-ac-off
+<!-- Shown: an issue of the HA and DRS check -->
+HA admission control is off
+
+## ha-drs-issue-drs-off
+<!-- Shown: an issue of the HA and DRS check -->
+DRS is off
+
+## ha-drs-issue-drs-behaviour
+<!-- Shown: an issue of the HA and DRS check; {behaviour} is the DRS automation level -->
+DRS is {behaviour}, not fully automated
+
+## ha-drs-value-ha-off
+<!-- Shown: the short reading when HA is off -->
+HA off
+
+## ha-drs-value-ac-off
+<!-- Shown: the short reading when admission control is off -->
+AC off
+
+## ha-drs-value-drs-off
+<!-- Shown: the short reading when DRS is off -->
+DRS off
+
+## ha-drs-value-drs-behaviour
+<!-- Shown: the short reading when DRS is not fully automated -->
+DRS {behaviour}
+
+## ha-drs-value-on
+<!-- Shown: the short reading when HA and DRS are on -->
+on
+
+## ha-drs-title-on
+<!-- Shown: the title when HA and DRS are on -->
+HA with admission control, and DRS, are on
+
+## ha-drs-detail-without-ha
+<!-- Shown: the sentence added when HA is off -->
+Without HA, a host failure leaves its VMs down until someone restarts them.
+
+## ha-drs-detail-on
+<!-- Shown: the detail when HA and DRS are on; {drs} is the DRS automation level -->
+HA is on with admission control, and DRS is {drs}.
+
+## ha-drs-detail-on-level
+<!-- Shown: the detail when HA and DRS are on and the failover level is known -->
+HA is on with admission control (failover level {level}), and DRS is {drs}.
+
+## ha-drs-drs-default
+<!-- Shown: the word for DRS when its automation level is not known -->
+on
+
+## tools-label
+<!-- Shown: the name of the VMware Tools check -->
+VMware Tools
+
+## tools-rule
+<!-- Shown: the rule of the VMware Tools check -->
+The guide wants Tools installed, running and up to date on every VM, a daily list of outdated ones that stays empty, and at most three Tools versions. It sets no share, so the bands are Isvara's: any VM yellow, over 5% orange, over 20% red.
+
+## tools-kind-not-installed
+<!-- Shown: a state of VMware Tools -->
+not installed
+
+## tools-kind-not-running
+<!-- Shown: a state of VMware Tools -->
+not running
+
+## tools-kind-out-of-date
+<!-- Shown: a state of VMware Tools -->
+out of date
+
+## tools-value-ok
+<!-- Shown: the short reading when Tools are fine everywhere -->
+all OK
+
+## tools-title
+<!-- Shown: the title when Tools need attention; {list} counts the states -->
+VMware Tools {list}
+
+## tools-title-part
+<!-- Shown: one state in the title -->
+{kind} on {count}
+
+## tools-title-ok
+<!-- Shown: the title when Tools are fine everywhere -->
+VMware Tools OK on every powered-on VM
+
+## tools-detail
+<!-- Shown: the detail when Tools need attention; {count} is the VMs with their noun -->
+{count} of {of} need Tools attention: {list}. The guide treats "not installed" as an availability risk as well as a configuration one.
+
+## tools-detail-part
+<!-- Shown: one state in the detail -->
+{count} {kind}
+
+## tools-detail-ok
+<!-- Shown: the detail when Tools are fine everywhere -->
+Tools are installed, running and current on every powered-on VM.
+
+## limits-label
+<!-- Shown: the name of the limits check -->
+CPU and memory limits
+
+## limits-rule
+<!-- Shown: the rule of the limits check -->
+The guide: avoid limits ("CPU limit and memory limit can result in unpredictable performance. You should downsize the VM instead"). Any limit is yellow; over 5% of VMs orange. The share edge is Isvara's.
+
+## limits-cite
+<!-- Shown: the label of the link of the limits check -->
+Part 1 · Resource management
+
+## limits-title
+<!-- Shown: the title when VMs have limits; {count} is the VMs with their noun -->
+{count} with a CPU or memory limit
+
+## limits-title-none
+<!-- Shown: the title when no VM has a limit -->
+No CPU or memory limits
+
+## limits-detail
+<!-- Shown: the detail when up to three VMs have limits; {names} lists them -->
+Limits on {names}. A memory limit also explains ballooning on a host that is not under pressure.
+
+## limits-detail-others
+<!-- Shown: the detail when more than three VMs have limits; {names} lists the first three -->
+Limits on {names} and others. A memory limit also explains ballooning on a host that is not under pressure.
+
+## limits-detail-none
+<!-- Shown: the detail when no VM has a limit -->
+No powered-on VM has a CPU or memory limit set.
+
+## limits-example-cpu
+<!-- Shown: a CPU limit in the list of examples; {mhz} is the limit -->
+CPU {mhz} MHz
+
+## limits-example-ram
+<!-- Shown: a memory limit in the list of examples; {size} is the limit -->
+RAM {size}
+
+## host-consistency-label
+<!-- Shown: the name of the host consistency check -->
+Host consistency
+
+## host-consistency-rule
+<!-- Shown: the rule of the host consistency check -->
+The guide: hosts in a cluster should be identical (CPU model, ESXi version and build, and more), and hosts in maintenance mode or disconnected need attention. Any mismatch is yellow; the guide does not grade it further.
+
+## host-consistency-issue-builds
+<!-- Shown: a difference between hosts -->
+{count} ESXi builds
+
+## host-consistency-issue-models
+<!-- Shown: a difference between hosts -->
+{count} CPU models
+
+## host-consistency-issue-maintenance
+<!-- Shown: a difference between hosts; {count} is the hosts with their noun -->
+{count} in maintenance mode
+
+## host-consistency-value-same
+<!-- Shown: the short reading when the hosts are identical -->
+identical
+
+## host-consistency-title
+<!-- Shown: the title when hosts differ; {list} names the differences -->
+Hosts differ: {list}
+
+## host-consistency-title-none
+<!-- Shown: the title when the hosts are consistent -->
+Hosts are consistent
+
+## host-consistency-detail-esxi
+<!-- Shown: the ESXi builds in the detail; {list} names them -->
+ESXi: {list}.
+
+## host-consistency-detail-cpu
+<!-- Shown: the CPU models in the detail -->
+CPU: {list}.
+
+## host-consistency-detail-maintenance
+<!-- Shown: the hosts in maintenance in the detail -->
+In maintenance: {list}.
+
+## host-consistency-detail-same
+<!-- Shown: the detail when the hosts are consistent; {count} is the hosts with their noun -->
+{count} on one ESXi build and one CPU model.
