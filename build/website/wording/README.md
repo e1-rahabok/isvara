@@ -129,7 +129,7 @@ Moved in the second Home pull request: the tab-title ending, the keywords, and t
   - Typed in `user-interface/learn/WriteToUs.tsx`, shared by several pages, and not yet on the lint list.
   - Read by visitors.
 - The words inside the author's original drawing files.
-  - Typed in `site-logic/infographics/pillarsBody.mjs` (the box words and tips of the pillars drawing) and `originalSvgs.mjs` (the SP5 and alert flow drawings). Both are generated from the author's own drawing files and hold the drawing as the author made it; the generator is not in this repository, and a generated file is never edited by hand. They stay in code until a script that splits the words out is written.
+  - Typed in `site-logic/infographics/pillarsBody.mjs` (the box words and tips of the pillars drawing) and `originalSvgs.mjs` (the SP5 and alert flow drawings). `pillarsBody.mjs` is generated from the author's file Ops Management.drawio; the generator is not in this repository, and a generated file is never edited by hand. `originalSvgs.mjs` holds the author's two SVG files as the author made them; `originals.mjs` lists each correction. Both stay in code until a script that splits the words out is written.
   - Read by visitors.
 
 ## Pages with no wording of their own

@@ -21,7 +21,7 @@ Draws a topic of the Book as one picture. The ids are proactive, cadence, alert-
 
 The Book and Agent E2's files, drawn by one shared component.
 
-The words: `build/website/wording/infographic-other.md` (R-WORDING-006). The words of every drawing are in that file, except the words inside the author's original drawing files `pillarsBody.mjs` and `originalSvgs.mjs`: they are generated from the author's files, and the generator is not in the repository.
+The words: `build/website/wording/infographic-other.md` (R-WORDING-006). The words of every drawing are in that file, except the words inside two files of the author's originals. `pillarsBody.mjs` is generated from the author's file Ops Management.drawio, and the generator is not in the repository. `originalSvgs.mjs` holds the author's two SVG files as the author made them, with corrections listed in `originals.mjs`.
 
 ## Notes
 
