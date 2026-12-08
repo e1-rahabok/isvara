@@ -127,5 +127,14 @@
   "mcp": [
     "user-interface/screens/Mcp.tsx",
     "app/(asking)/mcp/page.tsx"
+  ],
+  "how-its-built-chapter": [
+    "app/(about)/how-its-built/[chapter]/page.tsx"
+  ],
+  "how-its-built-templates": [
+    "app/(about)/how-its-built/templates/page.tsx"
+  ],
+  "how-its-built-template": [
+    "app/(about)/how-its-built/templates/[name]/page.tsx"
   ]
 }

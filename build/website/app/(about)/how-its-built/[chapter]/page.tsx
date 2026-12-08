@@ -5,6 +5,7 @@ import { chapters, pin, pinnedFiles } from '@/site-logic/tutorial/load';
 import { BASE } from '@/site-logic/tutorial/tutorial.mjs';
 import { OG_IMAGE } from '@/site-logic/common/seo';
 import { TutorialText } from '@/user-interface/reader/TutorialText';
+import { readWording as wording } from '@/site-logic/wording/server';
 import { MONO } from '@/user-interface/frame/ui';
 
 export const dynamicParams = false;
@@ -19,7 +20,7 @@ export async function generateMetadata({ params }: { params: Promise<{ chapter: 
   if (!c) return {};
   const url = `${BASE}/${c.slug}`;
   // The site's title template adds " · Isvara"; a title needs at least 15 characters without it.
-  const title = c.title.length >= 15 ? c.title : `${c.title} · Spec-driven Development`;
+  const title = c.title.length >= 15 ? c.title : wording('how-its-built-chapter', 'short-title', { title: c.title });
   return {
     title,
     description: c.description,
@@ -47,13 +48,13 @@ export default async function Chapter({ params }: { params: Promise<{ chapter: s
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(min(100%,240px),1fr))', gap: '12px', marginTop: '56px' }}>
         {prev ? (
           <Link href={`${BASE}/${prev.slug}`} className="h-line30" style={card}>
-            <span style={small}>← Previous</span>
+            <span style={small}>{wording('how-its-built-chapter', 'previous')}</span>
             <span style={{ display: 'block', marginTop: '6px', fontSize: '16px' }}>{prev.title}</span>
           </Link>
         ) : <span />}
         {next && (
           <Link href={`${BASE}/${next.slug}`} className="h-line30" style={{ ...card, textAlign: 'right' }}>
-            <span style={small}>Next →</span>
+            <span style={small}>{wording('how-its-built-chapter', 'next')}</span>
             <span style={{ display: 'block', marginTop: '6px', fontSize: '16px' }}>{next.title}</span>
           </Link>
         )}
