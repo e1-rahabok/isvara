@@ -4,7 +4,7 @@
 // Review times and pillar names come from facts.json, which `npm run check:diagram-facts` compares with Agent E2's export (R-DIAGRAM-003).
 import facts from './facts.json' with { type: 'json' };
 import { cadenceNodes } from './cadenceMap.mjs';
-import { ORIGINALS, drawOriginal } from './originals.mjs';
+import { originals, drawOriginal } from './originals.mjs';
 import { fileWording } from './diagramWords.mjs';
 
 const W = 440;           // the width of every drawing: at 375 px it shows at 78%, so a 15-unit font reads at 11.7 px
@@ -152,6 +152,7 @@ const DIAGRAMS = [
 ];
 
 // The drawings ported from their originals at the original's positions (originals.mjs): their boxes and words are the original's.
+const ORIGINALS = originals(wording);
 for (const d of DIAGRAMS) {
   const o = ORIGINALS[d.id];
   if (!o) continue;
