@@ -201,7 +201,9 @@ Choices that depart from the workbook, recorded on QA's finding:
 - Given the page
 - When a visitor reads it from the top
 - Then the map shows six boxes joined by arrows, each with its headline number once the step has one, and a box opens its step
-- And each step has the same parts, in this order: a title that is a question, a short guide that says what to do and why, "Takes from" (the numbers of earlier steps that it uses, as links that highlight each number), the inputs, and "Gives"
+- And each step has the same parts, in this order: a title that is a question, a short guide that says what to do and why, and the inputs. No step has a "Takes from" line or a "Gives" line (the author's ruling of 2026-12-08)
+- And the six boxes of the map have one height, and their text starts at the same top edge, whatever the length of a caption
+- And the guide of step 1 says the average price is of a typical VM of 4 vCPU, 16 GB of RAM and about 500 GB of disk, plus 5 to 15% for services, taken from AWS, Azure and Google, and that these vendors price in a straight line with no discount for a larger or smaller size
 - And every number the page computes shows its formula in words with the values filled in
 - And a number that depends on an input shows, when the input changes, which numbers moved
 - And the infographics of the workbook are drawings whose every figure is computed from the inputs on the page and none is typed: the capacity of a host, the VMs that fit, the flow of the budget of a host, the split of the cost, the price of a VM in each class, the two sides of the saving and the total bars
@@ -211,7 +213,7 @@ Choices that depart from the workbook, recorded on QA's finding:
 - And every word a visitor reads comes from `build/website/wording/tool-tco-calculator.md` (R-WORDING-001)
 
 Test scenarios:
-- T-TOOL-011a (anywhere, page test): at 1,280 pixels the page has the map with six boxes and five arrows and shows one step at a time, in the order above, each with "Takes from", inputs and "Gives"; the first step takes nothing.
+- T-TOOL-011a (anywhere, page test): at 1,280 pixels the page has the map with six boxes and five arrows and shows one step at a time, in the order above, each with its inputs and with no "Takes from" or "Gives" line; the six boxes have one height and one top edge.
   - Why: the flow is the author's ask.
 - T-TOOL-011b (anywhere, page test): a change of the number of cores in step 2 changes the VMs per host, the hosts and the saving, and the changed numbers carry the mark; a drawing's figure changes with it.
   - Why: this proves that the steps feed each other and that the drawings are alive.

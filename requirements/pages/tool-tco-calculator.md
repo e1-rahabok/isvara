@@ -19,12 +19,11 @@ Shows what a VM costs in your private cloud, in each class of service, and how t
 8. Step 6, what you save.
 9. What the comparison leaves out, the date of the last price update and of the next, and the links.
 
-One step shows at a time, with Back and Next. Each step has a question as its title, a short guide, "Takes from", its inputs, drawings and "Gives".
+One step shows at a time, with Back and Next. Each step has a question as its title, a short guide, its inputs and drawings. It has no "Takes from" line and no "Gives" line.
 
 ## Actions of the visitor
 
 - Change any input; every number and drawing after it follows, and the numbers that moved are marked.
-- Follow a "Takes from" link to the number it names.
 - Reset every input to its default.
 - Ask Agent E2 about the result, copy the result as Markdown, or print the report.
 

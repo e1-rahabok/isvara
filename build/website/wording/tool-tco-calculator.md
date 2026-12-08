@@ -114,18 +114,6 @@ Back
 <!-- Shown: the button that goes to the next step -->
 Next step
 
-## takes-from
-<!-- Shown: the label of the line that lists the numbers a step takes from the steps before -->
-Takes from
-
-## takes-from-nothing
-<!-- Shown: what the first step says it takes -->
-nothing: this step starts the flow
-
-## gives
-<!-- Shown: the label of the line that lists the numbers a step hands on -->
-Gives
-
 ## formula-label
 <!-- Shown: a hidden label for the screen reader before the arithmetic of a number -->
 Arithmetic
@@ -140,7 +128,7 @@ Public price
 
 ## step-1-blurb
 <!-- Shown: the lines under the name of step 1 in its box of the map -->
-Average the price of Amazon Web Services (AWS), Azure and Google for 1 vCPU, 1 GB of RAM and 1 TB of disk. These vendors price in a straight line, so this works. Your price needs to be lower, and your cost covered.
+The average price of a typical VM: 4 vCPU, 16 GB of RAM and about 500 GB of disk, plus 5 to 15% for services. Taken from Amazon Web Services (AWS), Azure and Google. These vendors price in a straight line. There is no discount for a larger or smaller size.
 
 ## step-2-title
 <!-- Shown: the title of step 2 -->
