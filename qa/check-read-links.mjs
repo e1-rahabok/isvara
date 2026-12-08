@@ -63,6 +63,8 @@ for (const file of files) {
   lines.forEach((line, i) => {
     if (line.includes('${')) return; // dynamic href construction
     for (const m of line.matchAll(LINK)) {
+      // A file path of a page, such as app/(reading)/read/notes/[note]/page.tsx in the list of moved pages, is not a link: a route group's ")" comes before it.
+      if (line[m.index - 1] === ')') continue;
       const href = m[0].replace(/[.,)'"`\]]+$/, '');
       const [pathPart, anchor] = href.split('#');
       const parts = pathPart.split('/').filter(Boolean); // ['read', book, page?, section?]
