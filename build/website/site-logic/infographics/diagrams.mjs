@@ -5,33 +5,39 @@
 import facts from './facts.json' with { type: 'json' };
 import { cadenceNodes } from './cadenceMap.mjs';
 import { ORIGINALS, drawOriginal } from './originals.mjs';
+import { fileWording } from './diagramWords.mjs';
 
-export const SOURCE = 'Source: Private Cloud Management, 5th edition. Not an official Broadcom or VMware publication.';
 const W = 440;           // the width of every drawing: at 375 px it shows at 78%, so a 15-unit font reads at 11.7 px
 const PAD = 14, GAP = 12, ROW_GAP = 36, TOP = 44;
 const LINE = 20;
 
 const { cadence, pillars: P } = facts;
 
-/** name: the box as the author's review and diagram-map.json call it. label: the lines drawn in the box. text: what a tap shows and the list repeats. */
-export const DIAGRAMS = [
+/**
+ * The diagrams as data. `wording` reads the words of wording/infographic-other.md (R-WORDING-001): the title and the sentence of each
+ * drawing, and the words of the boxes of the SP5 drawing. The other boxes are replaced by the author's original (originals.mjs) and move
+ * with it. name: the box as the author's review and diagram-map.json call it. label: the lines drawn in the box. text: what a tap shows and the list repeats.
+ */
+export function diagrams(wording) {
+const pillars = P.join(', ');
+const DIAGRAMS = [
   {
     id: 'sp5',
-    title: 'The IT business strategy',
-    description: 'The SP5 Framework, the IT business strategy supported by five components: Policy, Pillars, Process, People, Platform. The drawing puts strategy, policy, people and process on one timeline, the five pillars, inventory and configuration under them, and the platform. The figure of the five pillars is the Book’s, for the software-defined data center (SDDC).',
+    title: wording('infographic-other', 'sp5-title'),
+    description: wording('infographic-other', 'sp5-description'),
     cols: 6,
     nodes: [
-      { name: 'Strategy', label: ['Strategy', 'SLA-backed enterprise private cloud'], row: 0, col: 0, span: 6, tone: 'a', text: 'The IT private cloud business strategy: an SLA-backed enterprise private cloud, which the framework implements with five Ps: policy, pillars, process, people, platform.' },
-      { name: 'Policy', label: ['Policy'], row: 1, col: 0, span: 2, tone: 'b', text: 'Business and IT policy, set along one timeline with process and people. A full set of policies and SOPs answers who does what, when, where and how.' },
-      { name: 'People', label: ['People'], row: 1, col: 2, span: 2, tone: 'b', text: 'Users, application teams, the infrastructure team and leadership. People are organized around the pillars.' },
-      { name: 'Process', label: ['Process'], row: 1, col: 4, span: 2, tone: 'b', text: 'The process runs Day 2, then Day 0, then Day 1, on the same timeline as policy and people.' },
-      { name: 'Availability', label: ['Availability'], row: 2, col: 0, span: 2, tone: 'c', text: `${P[0]}: a unit of management with its own discipline. Each extra nine shrinks the margin of error tenfold.` },
-      { name: 'Performance', label: ['Performance'], row: 2, col: 2, span: 2, tone: 'c', text: `${P[1]}: the most important pillar in day-to-day operations.` },
-      { name: 'Security', label: ['Security'], row: 2, col: 4, span: 2, tone: 'c', text: `${P[2]}: operational, proactive and dynamic. Compliance is part of what Security covers.` },
-      { name: 'Capacity', label: ['Capacity'], row: 3, col: 0, span: 3, tone: 'c', text: `${P[3]}: is there enough supply for the demand to come, in two stages (planning, running) and two horizons (short term, long term).` },
-      { name: 'Value', label: ['Value'], row: 3, col: 3, span: 3, tone: 'c', text: `${P[4]}: cost and price, which allocation, reservation, commitment and share justify.` },
-      { name: 'Inventory and Configuration', label: ['Inventory and Configuration'], row: 4, col: 0, span: 6, tone: 'd', text: 'Not pillars: they sit under all five, and the pillars feed them.' },
-      { name: 'Platform', label: ['Platform', 'Compute, storage, network, security, management'], row: 5, col: 0, span: 6, tone: 'e', text: 'The system architecture, implemented with a product such as VCF: compute, storage, network, security, management and the portal.' },
+      { name: 'Strategy', label: [wording('infographic-other', 'sp5-strategy-label'), wording('infographic-other', 'sp5-strategy-label-second')], row: 0, col: 0, span: 6, tone: 'a', text: wording('infographic-other', 'sp5-strategy-text') },
+      { name: 'Policy', label: wording('infographic-other', 'sp5-policy-label').split('\n'), row: 1, col: 0, span: 2, tone: 'b', text: wording('infographic-other', 'sp5-policy-text') },
+      { name: 'People', label: wording('infographic-other', 'sp5-people-label').split('\n'), row: 1, col: 2, span: 2, tone: 'b', text: wording('infographic-other', 'sp5-people-text') },
+      { name: 'Process', label: wording('infographic-other', 'sp5-process-label').split('\n'), row: 1, col: 4, span: 2, tone: 'b', text: wording('infographic-other', 'sp5-process-text') },
+      { name: 'Availability', label: wording('infographic-other', 'sp5-availability-label').split('\n'), row: 2, col: 0, span: 2, tone: 'c', text: wording('infographic-other', 'sp5-availability-text', { pillar: P[0] }) },
+      { name: 'Performance', label: wording('infographic-other', 'sp5-performance-label').split('\n'), row: 2, col: 2, span: 2, tone: 'c', text: wording('infographic-other', 'sp5-performance-text', { pillar: P[1] }) },
+      { name: 'Security', label: wording('infographic-other', 'sp5-security-label').split('\n'), row: 2, col: 4, span: 2, tone: 'c', text: wording('infographic-other', 'sp5-security-text', { pillar: P[2] }) },
+      { name: 'Capacity', label: wording('infographic-other', 'sp5-capacity-label').split('\n'), row: 3, col: 0, span: 3, tone: 'c', text: wording('infographic-other', 'sp5-capacity-text', { pillar: P[3] }) },
+      { name: 'Value', label: wording('infographic-other', 'sp5-value-label').split('\n'), row: 3, col: 3, span: 3, tone: 'c', text: wording('infographic-other', 'sp5-value-text', { pillar: P[4] }) },
+      { name: 'Inventory and Configuration', label: wording('infographic-other', 'sp5-inventory-and-configuration-label').split('\n'), row: 4, col: 0, span: 6, tone: 'd', text: wording('infographic-other', 'sp5-inventory-and-configuration-text') },
+      { name: 'Platform', label: [wording('infographic-other', 'sp5-platform-label'), wording('infographic-other', 'sp5-platform-label-second')], row: 5, col: 0, span: 6, tone: 'e', text: wording('infographic-other', 'sp5-platform-text') },
     ],
     arrows: [
       { from: 'Strategy', to: 'Policy' }, { from: 'Strategy', to: 'People' }, { from: 'Strategy', to: 'Process' },
@@ -41,8 +47,8 @@ export const DIAGRAMS = [
   },
   {
     id: 'proactive',
-    title: 'Reactive and proactive operations',
-    description: 'The reactive path beside the proactive path, in the author\'s words: a complaint or an alert goes through the manual process to remediation; the automated process, insight, modelling and the monthly baselining go to a human expert, who decides the remediation.',
+    title: wording('infographic-other', 'proactive-title'),
+    description: wording('infographic-other', 'proactive-description'),
     cols: 6,
     nodes: [
       { name: 'Complaint or alert', label: ['Reactive:', 'complaint or alert'], row: 0, col: 0, span: 3, tone: 'f', text: 'Reactive operations start from a complaint or an alert, at random times, day and night.' },
@@ -64,16 +70,16 @@ export const DIAGRAMS = [
   },
   {
     id: 'cadence',
-    title: 'The cadence map',
-    description: 'Who reviews what, and when each team starts: the cadences Live, Daily, Weekly and Monthly, the teams under them and the surfaces they watch. The author\'s own page, with its four panels.',
+    title: wording('infographic-other', 'cadence-title'),
+    description: wording('infographic-other', 'cadence-description'),
     html: true,
     nodes: cadenceNodes(),
     arrows: [],
   },
   {
     id: 'alert-flow',
-    title: 'From a finding to an alert',
-    description: 'How a finding becomes an alert, in the author\'s drawing: finding, insight, issue, alert, notification and the daily check.',
+    title: wording('infographic-other', 'alert-flow-title'),
+    description: wording('infographic-other', 'alert-flow-description'),
     cols: 6,
     nodes: [
       { name: 'Finding', label: ['Finding'], row: 0, col: 0, span: 6, tone: 'a', text: 'What monitoring turns up: a symptom, a deviation, a change.' },
@@ -94,8 +100,8 @@ export const DIAGRAMS = [
   },
   {
     id: 'pillars',
-    title: 'How the pillars relate',
-    description: `The five pillars (${P.join(', ')}), what feeds them and what sits under them, as the author drew them. Pick a box to light its arrows.`,
+    title: wording('infographic-other', 'pillars-title'),
+    description: wording('infographic-other', 'pillars-description', { pillars }),
     cols: 6,
     nodes: [
       { name: 'Share', label: ['Share'], row: 0, col: 0, span: 2, tone: 'd', text: 'Share leads to contention, the quality of service. Reservation in the planning stage becomes share in the running stage.' },
@@ -125,8 +131,8 @@ export const DIAGRAMS = [
   },
   {
     id: 'consumer-provider',
-    title: 'The consumer and the provider',
-    description: 'Tenants consume IaaS through a portal; the provider runs IaaS management, private cloud operations, the cloud platform, security operations and virtualization.',
+    title: wording('infographic-other', 'consumer-provider-title'),
+    description: wording('infographic-other', 'consumer-provider-description'),
     cols: 6,
     nodes: [
       { name: 'Tenant portal', label: ['Tenant portal', 'The consumer side'], row: 0, col: 0, span: 6, tone: 'a', text: 'Tenants consume and pay for IaaS through a self-service portal and API: SLA Monitoring, inventory, projects, troubleshooting, security, team and bill.' },
@@ -153,6 +159,12 @@ for (const d of DIAGRAMS) {
   d.corrected = o.corrected;
   if (o.nodes) { d.nodes = o.nodes; d.arrows = []; }
 }
+
+return DIAGRAMS;
+}
+
+/** The diagrams with the words of the wording file, for the checks and the scripts that read them from the folder. */
+export const DIAGRAMS = diagrams(fileWording);
 
 export const ids = () => DIAGRAMS.map((d) => d.id);
 export const diagramOf = (id) => DIAGRAMS.find((d) => d.id === id);

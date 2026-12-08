@@ -171,5 +171,8 @@
   "weekly-changes-entry": [
     "app/(about)/whats-new/[week]/page.tsx",
     "user-interface/screens/WhatsNewWeek.tsx"
+  ],
+  "infographic-other": [
+    "app/(reading)/infographics/[id]/page.tsx"
   ]
 }

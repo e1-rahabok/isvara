@@ -21,7 +21,7 @@ Draws a topic of the Book as one picture. The ids are proactive, cadence, alert-
 
 The Book and Agent E2's files, drawn by one shared component.
 
-The words: still in the code of the page. They move to `build/website/wording/infographic-other.md` in their own pull request (R-WORDING-006).
+The words: `build/website/wording/infographic-other.md` (R-WORDING-006). The words of the drawings' boxes other than the SP5 framework's are still in the code of `site-logic/infographics/` and move in later pull requests.
 
 ## Notes
 
