@@ -192,7 +192,7 @@ Why: a question in a sentence is better answered by Agent E2 than by a list of p
 
 Source: the author, 2026-12-06: the capability "answers from the AI agent" is in release 1.0 only if it fits the agent's scope for release 1.0. Claude's call: it fits as a hand-off and does not fit as an answer inside the box, because an Ask answer is a job of seconds to minutes with a guard in front (R-ASK-001), costs money for each question (CONSTRAINT-1), and is held to the citation and injection checks of M5, none of which a call for each keystroke can meet. The preview of the answer inside the box is listed after release 1.0 in the workspace's ROADMAP.md.
 
-Milestone: M4 for the row, M5 for what Ask does with the question.
+Milestone: M4. What Ask does with the question is the work of R-ASK-001.
 
 - Given any query in the box
 - When the list is drawn
