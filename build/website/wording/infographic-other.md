@@ -1428,6 +1428,98 @@ The drawing is a page of its own
 <!-- Shown: a note on how the drawing differs from the original, why it differs -->
 The author, 2026-12-03: the gallery is for the Book pages of the SP5 framework part. This drawing is one of the six doors into the Book.
 
+## consumer-provider-label-tenant-portal
+<!-- Shown: the name of a box of the consumer and provider drawing, and its line in the list of the text of every box -->
+Tenant portal
+
+## consumer-provider-label-the-consumer-side
+<!-- Shown: the name of a box of the consumer and provider drawing, and its line in the list of the text of every box -->
+The consumer side
+
+## consumer-provider-label-iaas-management
+<!-- Shown: the name of a box of the consumer and provider drawing, and its line in the list of the text of every box -->
+IaaS management
+
+## consumer-provider-label-private-cloud
+<!-- Shown: the name of a box of the consumer and provider drawing, and its line in the list of the text of every box -->
+Private cloud
+
+## consumer-provider-label-operations
+<!-- Shown: the name of a box of the consumer and provider drawing, and its line in the list of the text of every box -->
+operations
+
+## consumer-provider-label-security
+<!-- Shown: the name of a box of the consumer and provider drawing, and its line in the list of the text of every box -->
+Security
+
+## consumer-provider-label-operations-2
+<!-- Shown: the name of a box of the consumer and provider drawing, and its line in the list of the text of every box -->
+operations
+
+## consumer-provider-label-cloud-platform-management
+<!-- Shown: the name of a box of the consumer and provider drawing, and its line in the list of the text of every box -->
+Cloud platform management
+
+## consumer-provider-label-virtualization
+<!-- Shown: the name of a box of the consumer and provider drawing, and its line in the list of the text of every box -->
+Virtualization
+
+## consumer-provider-label-servers-storage-and-network
+<!-- Shown: the name of a box of the consumer and provider drawing, and its line in the list of the text of every box -->
+Servers, storage and network
+
+## consumer-provider-text-tenants-consume-and-pay-for
+<!-- Shown: what a tap on a box of the consumer and provider drawing shows, and its line in the list of the text of every box -->
+Tenants consume and pay for IaaS through a self-service portal and API: SLA Monitoring, inventory, projects, troubleshooting, security, team and bill.
+
+## consumer-provider-text-the-services-above-the-platform
+<!-- Shown: what a tap on a box of the consumer and provider drawing shows, and its line in the list of the text of every box -->
+The services above the platform (Kubernetes, database, desktop, private AI, VM), each managed by its persona: SRE, DBA, the VDI team.
+
+## consumer-provider-text-day-to-day-running-noc
+<!-- Shown: what a tap on a box of the consumer and provider drawing shows, and its line in the list of the text of every box -->
+Day-to-day running (NOC live screen, alerts, tasks, events, health check, SLA), operations management and inventory management.
+
+## consumer-provider-text-threat-compliance-audit-and-events
+<!-- Shown: what a tap on a box of the consumer and provider drawing shows, and its line in the list of the text of every box -->
+Threat, compliance, audit and events.
+
+## consumer-provider-text-vcf-as-a-broadcom-product
+<!-- Shown: what a tap on a box of the consumer and provider drawing shows, and its line in the list of the text of every box -->
+VCF as a Broadcom product: identity (users, roles, single sign-on) and platform (licenses, certificates, life cycle, appliances).
+
+## consumer-provider-text-the-virtualization-manager-over-servers
+<!-- Shown: what a tap on a box of the consumer and provider drawing shows, and its line in the list of the text of every box -->
+The virtualization manager over servers, storage and network, integrated with hardware management: top-of-rack switches, racks, backup, arrays.
+
+## sp5-note-the-fourth-pillar-is-named
+<!-- Shown: a note on how the SP5 drawing differs from the original, what changed -->
+The fourth pillar is named "Security"
+
+## sp5-note-the-fourth-pillar-is-named-why
+<!-- Shown: a note on how the SP5 drawing differs from the original, why -->
+The original names it "Compliance". The author, 2026-12-03: the pillars are Availability, Performance, Security, Capacity and Value, in the drawings, the quiz and all text. Compliance belongs to the description of Security.
+
+## pillars-note-the-drawing-is-drawn-from
+<!-- Shown: a note on how the pillars drawing differs from the original, what changed -->
+The drawing is drawn from the author's file Ops Management.drawio
+
+## pillars-note-the-drawing-is-drawn-from-why
+<!-- Shown: a note on how the pillars drawing differs from the original, why -->
+The file replaces the earlier picture of the pillars, which lacked Share. Its boxes, colour groups and arrows are the file's, in the file's positions.
+
+## pillars-note-a-box-lights-its-arrows
+<!-- Shown: a note on how the pillars drawing differs from the original, what changed -->
+A box lights its arrows when it is picked
+
+## pillars-note-a-box-lights-its-arrows-why
+<!-- Shown: a note on how the pillars drawing differs from the original, why -->
+Eighteen boxes and 32 arrows cross each other. Lighting the arrows of one box lets the reader follow them. The arrows keep their routes.
+
+## box-link-label
+<!-- Shown: the name for screen readers of a box that opens a section of the Book; {label} is the name of the box -->
+{label}: open its section of the Book
+
 ## corrected-8-what
 <!-- Shown: the first part of an item in the list of what differs from the author's original; its first words are a sentence that says what differs -->
 The popup of the Live card says that L1 staff "can perform" L1 analysis

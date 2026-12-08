@@ -11,7 +11,7 @@ const W = 440;           // the width of every drawing: at 375 px it shows at 78
 const PAD = 14, GAP = 12, ROW_GAP = 36, TOP = 44;
 const LINE = 20;
 
-const { cadence, pillars: P } = facts;
+const { pillars: P } = facts;
 
 /**
  * The diagrams as data. `wording` reads the words of wording/infographic-other.md (R-WORDING-001): the title and the sentence of each
@@ -50,23 +50,8 @@ const DIAGRAMS = [
     title: wording('infographic-other', 'proactive-title'),
     description: wording('infographic-other', 'proactive-description'),
     cols: 6,
-    nodes: [
-      { name: 'Complaint or alert', label: ['Reactive:', 'complaint or alert'], row: 0, col: 0, span: 3, tone: 'f', text: 'Reactive operations start from a complaint or an alert, at random times, day and night.' },
-      { name: 'Manual process', label: ['Manual process:', 'down, slow or', 'breached'], row: 1, col: 0, span: 3, tone: 'f', text: 'Three types of problem, each with its own order of checks, the what before the why. Down and slow are troubleshooting; breached is a forensic investigation.' },
-      { name: 'Live Screen', label: ['Live Screen'], row: 0, col: 3, span: 3, tone: 'b', text: 'Real-time data on the NOC wall, always on. It covers the hours after the morning check.' },
-      { name: 'Daily check', label: ['Daily check'], row: 1, col: 3, span: 3, tone: 'b', text: `A morning health check of configuration and state, about ${cadence.daily} when there is no problem, with remediation by rules IT sets.` },
-      { name: 'Weekly check', label: ['Weekly check'], row: 2, col: 3, span: 3, tone: 'b', text: `Deeper analysis over a longer data range, about ${cadence.weekly}.` },
-      { name: 'Monthly review', label: ['Monthly review'], row: 3, col: 3, span: 3, tone: 'b', text: `Overall performance analysis and baselining of consumer and provider, about ${cadence.monthly}.` },
-      { name: 'Human expert', label: ['Human expert'], row: 4, col: 3, span: 3, tone: 'a', text: 'Proactive findings go to a human expert, who knows the business context and decides the remediation.' },
-      { name: 'Remediation', label: ['Remediation'], row: 5, col: 0, span: 6, tone: 'e', text: 'For example vMotion a VM, reboot Windows, restart a pod. Reactive findings go straight to remediation.' },
-    ],
-    arrows: [
-      { from: 'Complaint or alert', to: 'Manual process' },
-      { from: 'Manual process', to: 'Remediation', via: 'left' },
-      { from: 'Live Screen', to: 'Human expert', via: 'right' }, { from: 'Daily check', to: 'Human expert', via: 'right' },
-      { from: 'Weekly check', to: 'Human expert', via: 'right' }, { from: 'Monthly review', to: 'Human expert', via: 'right' },
-      { from: 'Human expert', to: 'Remediation' },
-    ],
+    nodes: [],   // the boxes are the author's original (originals.mjs)
+    arrows: [],
   },
   {
     id: 'cadence',
@@ -81,53 +66,16 @@ const DIAGRAMS = [
     title: wording('infographic-other', 'alert-flow-title'),
     description: wording('infographic-other', 'alert-flow-description'),
     cols: 6,
-    nodes: [
-      { name: 'Finding', label: ['Finding'], row: 0, col: 0, span: 6, tone: 'a', text: 'What monitoring turns up: a symptom, a deviation, a change.' },
-      { name: 'Insight or issue', label: ['Insight or issue'], row: 1, col: 0, span: 6, tone: 'b', text: 'A finding is an insight (an opportunity, not yet a problem) or an issue. Insight is the main driver of operations; the alert plays the secondary role.' },
-      { name: 'Alert', label: ['Alert'], row: 2, col: 0, span: 6, tone: 'f', text: 'A better name for an alert is guard rail: it catches what a person forgets or what fails without warning. A well-run operation has a low number of alerts.' },
-      { name: 'Urgent or not', label: ['Urgent or not?', 'Act today?'], row: 3, col: 0, span: 6, tone: 'b', text: 'The question asked of each alert: urgent, and must it be acted on today.' },
-      { name: 'High importance', label: ['High', 'importance'], row: 4, col: 0, span: 2, tone: 'c', text: 'High importance: notify at once.' },
-      { name: 'Medium importance', label: ['Medium', 'importance'], row: 4, col: 2, span: 2, tone: 'c', text: 'Medium importance: notify.' },
-      { name: 'Low importance', label: ['Low', 'importance'], row: 4, col: 4, span: 2, tone: 'c', text: 'Low importance: no notification; it waits for the Daily Health Check.' },
-      { name: 'Notification', label: ['Notification'], row: 5, col: 0, span: 4, tone: 'e', text: 'The alert reaches the person or the team who acts on it.' },
-      { name: 'Daily Health Check', label: ['Daily Health', 'Check'], row: 5, col: 4, span: 2, tone: 'e', text: 'The low-importance alerts are reviewed top down by someone who knows the environment, in the morning check.' },
-    ],
-    arrows: [
-      { from: 'Finding', to: 'Insight or issue' }, { from: 'Insight or issue', to: 'Alert' }, { from: 'Alert', to: 'Urgent or not' },
-      { from: 'Urgent or not', to: 'High importance' }, { from: 'Urgent or not', to: 'Medium importance' }, { from: 'Urgent or not', to: 'Low importance' },
-      { from: 'High importance', to: 'Notification' }, { from: 'Medium importance', to: 'Notification' }, { from: 'Low importance', to: 'Daily Health Check' },
-    ],
+    nodes: [],   // the boxes are the author's original (originals.mjs)
+    arrows: [],
   },
   {
     id: 'pillars',
     title: wording('infographic-other', 'pillars-title'),
     description: wording('infographic-other', 'pillars-description', { pillars }),
     cols: 6,
-    nodes: [
-      { name: 'Share', label: ['Share'], row: 0, col: 0, span: 2, tone: 'd', text: 'Share leads to contention, the quality of service. Reservation in the planning stage becomes share in the running stage.' },
-      { name: 'Reservation', label: ['Reservation'], row: 0, col: 2, span: 2, tone: 'd', text: 'Reservation and commitment feed capacity, and justify cost and price.' },
-      { name: 'Commitment', label: ['Commitment'], row: 0, col: 4, span: 2, tone: 'd', text: 'Commitment and reservation feed capacity, and justify cost and price.' },
-      { name: 'Contention', label: ['Contention'], row: 1, col: 0, span: 2, tone: 'd', text: 'Contention is what the VM waits for. It leads to the performance pillar.' },
-      { name: 'Utilization', label: ['Utilization'], row: 1, col: 2, span: 2, tone: 'd', text: 'Utilization feeds capacity, and causes contention.' },
-      { name: 'Allocation', label: ['Allocation'], row: 1, col: 4, span: 2, tone: 'd', text: 'Allocation feeds capacity only in the plan, and justifies cost and price.' },
-      { name: 'Availability', label: ['Availability'], row: 2, col: 0, span: 2, tone: 'c', text: `${P[0]} feeds performance, capacity and cost and price.` },
-      { name: 'Performance', label: ['Performance'], row: 2, col: 2, span: 2, tone: 'c', text: `${P[1]} depends on capacity, and on cost and price.` },
-      { name: 'Capacity', label: ['Capacity'], row: 2, col: 4, span: 2, tone: 'c', text: `${P[3]} affects performance in a non-linear way: the more it fills, the faster performance falls.` },
-      { name: 'Security', label: ['Security'], row: 3, col: 0, span: 3, tone: 'c', text: `${P[2]} feeds cost and price. Compliance is in its description, not its name.` },
-      { name: 'Value', label: ['Value'], row: 3, col: 3, span: 3, tone: 'c', text: `${P[4]} is cost and price, which feed performance and capacity.` },
-      { name: 'Cost', label: ['Cost'], row: 4, col: 0, span: 3, tone: 'e', text: 'Cost sits under the value pillar.' },
-      { name: 'Price', label: ['Price'], row: 4, col: 3, span: 3, tone: 'e', text: 'Price sits under the value pillar.' },
-      { name: 'Inventory', label: ['Inventory'], row: 5, col: 0, span: 2, tone: 'e', text: 'Not a pillar: it sits under all five and the pillars feed it.' },
-      { name: 'Configuration', label: ['Configuration'], row: 5, col: 2, span: 2, tone: 'e', text: 'Not a pillar: it sits under all five. A performance problem can come from configuration.' },
-      { name: 'Sustainability', label: ['Sustain-', 'ability'], row: 5, col: 4, span: 2, tone: 'e', text: 'Not a pillar. Configuration impacts sustainability.' },
-    ],
-    arrows: [
-      { from: 'Share', to: 'Contention' }, { from: 'Utilization', to: 'Contention' }, { from: 'Contention', to: 'Performance' },
-      { from: 'Utilization', to: 'Capacity' }, { from: 'Reservation', to: 'Capacity' }, { from: 'Commitment', to: 'Capacity' },
-      { from: 'Capacity', to: 'Performance', tone: 'alert' }, { from: 'Availability', to: 'Performance' }, { from: 'Availability', to: 'Value' },
-      { from: 'Security', to: 'Value' }, { from: 'Value', to: 'Performance' }, { from: 'Value', to: 'Capacity' },
-      { from: 'Value', to: 'Cost' }, { from: 'Value', to: 'Price' }, { from: 'Configuration', to: 'Sustainability' },
-    ],
+    nodes: [],   // the boxes are the author's original (originals.mjs)
+    arrows: [],
   },
   {
     id: 'consumer-provider',
@@ -135,12 +83,12 @@ const DIAGRAMS = [
     description: wording('infographic-other', 'consumer-provider-description'),
     cols: 6,
     nodes: [
-      { name: 'Tenant portal', label: ['Tenant portal', 'The consumer side'], row: 0, col: 0, span: 6, tone: 'a', text: 'Tenants consume and pay for IaaS through a self-service portal and API: SLA Monitoring, inventory, projects, troubleshooting, security, team and bill.' },
-      { name: 'IaaS management', label: ['IaaS management'], row: 1, col: 0, span: 6, tone: 'b', text: 'The services above the platform (Kubernetes, database, desktop, private AI, VM), each managed by its persona: SRE, DBA, the VDI team.' },
-      { name: 'Private cloud operations', label: ['Private cloud', 'operations'], row: 2, col: 0, span: 4, tone: 'c', text: 'Day-to-day running (NOC live screen, alerts, tasks, events, health check, SLA), operations management and inventory management.' },
-      { name: 'Security operations', label: ['Security', 'operations'], row: 2, col: 4, span: 2, tone: 'c', text: 'Threat, compliance, audit and events.' },
-      { name: 'Cloud platform management', label: ['Cloud platform management'], row: 3, col: 0, span: 6, tone: 'd', text: 'VCF as a Broadcom product: identity (users, roles, single sign-on) and platform (licenses, certificates, life cycle, appliances).' },
-      { name: 'Virtualization', label: ['Virtualization', 'Servers, storage and network'], row: 4, col: 0, span: 6, tone: 'e', text: 'The virtualization manager over servers, storage and network, integrated with hardware management: top-of-rack switches, racks, backup, arrays.' },
+      { name: 'Tenant portal', label: [wording('infographic-other', 'consumer-provider-label-tenant-portal'), wording('infographic-other', 'consumer-provider-label-the-consumer-side')], row: 0, col: 0, span: 6, tone: 'a', text: wording('infographic-other', 'consumer-provider-text-tenants-consume-and-pay-for') },
+      { name: 'IaaS management', label: [wording('infographic-other', 'consumer-provider-label-iaas-management')], row: 1, col: 0, span: 6, tone: 'b', text: wording('infographic-other', 'consumer-provider-text-the-services-above-the-platform') },
+      { name: 'Private cloud operations', label: [wording('infographic-other', 'consumer-provider-label-private-cloud'), wording('infographic-other', 'consumer-provider-label-operations')], row: 2, col: 0, span: 4, tone: 'c', text: wording('infographic-other', 'consumer-provider-text-day-to-day-running-noc') },
+      { name: 'Security operations', label: [wording('infographic-other', 'consumer-provider-label-security'), wording('infographic-other', 'consumer-provider-label-operations-2')], row: 2, col: 4, span: 2, tone: 'c', text: wording('infographic-other', 'consumer-provider-text-threat-compliance-audit-and-events') },
+      { name: 'Cloud platform management', label: [wording('infographic-other', 'consumer-provider-label-cloud-platform-management')], row: 3, col: 0, span: 6, tone: 'd', text: wording('infographic-other', 'consumer-provider-text-vcf-as-a-broadcom-product') },
+      { name: 'Virtualization', label: [wording('infographic-other', 'consumer-provider-label-virtualization'), wording('infographic-other', 'consumer-provider-label-servers-storage-and-network')], row: 4, col: 0, span: 6, tone: 'e', text: wording('infographic-other', 'consumer-provider-text-the-virtualization-manager-over-servers') },
     ],
     arrows: [
       { from: 'Tenant portal', to: 'IaaS management' }, { from: 'IaaS management', to: 'Private cloud operations' },
@@ -216,6 +164,7 @@ function arrowPath(a, A, B) {
  * The SVG of one diagram. `links` maps a box name to the href of its section; a box with no link is not drawn (R-DIAGRAM-002), and
  * neither is an arrow to it. Every word is SVG text. Colours are the site's variables, so both themes follow.
  */
+const wording = fileWording;
 export function drawDiagram(d, links) {
   if (d.original) return drawOriginal(d, links);
   const drawn = d.nodes.filter((n) => links[n.name]);
@@ -232,7 +181,8 @@ export function drawDiagram(d, links) {
   }
   for (const n of Object.values(boxes)) {
     const lines = n.label.map((t, i) => `<text x="${f(n.x + n.w / 2)}" y="${f(n.y + 22 + i * LINE)}" text-anchor="middle" font-size="${i === 0 ? 16 : 15}" font-weight="${i === 0 ? 700 : 400}" fill="var(--ink)">${esc(t)}</text>`).join('');
-    out.push(`<a href="${esc(links[n.name])}" data-box="${esc(n.name)}" tabindex="0" aria-label="${esc(n.label.join(' '))}: open its section of the Book" class="dg-box"><rect x="${f(n.x)}" y="${f(n.y)}" width="${f(n.w)}" height="${f(n.h)}" rx="8" fill="var(--panel2)" stroke="${TONE[n.tone] ?? 'var(--mute)'}" stroke-width="1.6"/>${lines}</a>`);
+    const label = n.label.join(' ');
+    out.push(`<a href="${esc(links[n.name])}" data-box="${esc(n.name)}" tabindex="0" aria-label="${esc(wording('infographic-other', 'box-link-label', { label }))}" class="dg-box"><rect x="${f(n.x)}" y="${f(n.y)}" width="${f(n.w)}" height="${f(n.h)}" rx="8" fill="var(--panel2)" stroke="${TONE[n.tone] ?? 'var(--mute)'}" stroke-width="1.6"/>${lines}</a>`);
   }
   out.push('</svg>');
   return out.join('\n') + '\n';
