@@ -21,7 +21,7 @@ Draws a topic of the Book as one picture. The ids are proactive, cadence, alert-
 
 The Book and Agent E2's files, drawn by one shared component.
 
-The words: `build/website/wording/infographic-other.md` (R-WORDING-006). The words of the SP5, proactive operations, alert flow, and consumer and provider drawings are in that file. The words of the pillars drawing and the SVG bodies of the SP5 and alert flow drawings are still in the code of `site-logic/infographics/` and move in later pull requests.
+The words: `build/website/wording/infographic-other.md` (R-WORDING-006). The words of the SP5, cadence map, proactive operations, alert flow, and consumer and provider drawings are in that file. The words of the pillars drawing and the SVG bodies of the SP5 and alert flow drawings are still in the code of `site-logic/infographics/` and move in later pull requests.
 
 ## Notes
 
