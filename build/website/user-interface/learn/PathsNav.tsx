@@ -2,6 +2,7 @@ import { Fragment } from 'react';
 import Link from '@/user-interface/frame/PageLink';
 import { MONO } from '../frame/ui';
 import { label } from './parts';
+import { readWording as wording } from '@/site-logic/wording/server';
 
 // The three paths, kept in view on a course and on a point of the grid (R-CONTENT-009, R-CONTENT-011): where the reader is, and which
 // topic each path can branch to from here. A topic is a link only where the Book lists the point it makes.
@@ -11,8 +12,8 @@ export type PathsModel = {
 
 export function PathsNav({ m }: { m: PathsModel }) {
   return (
-    <nav aria-label="The three paths" style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
-      <div style={{ ...label }}>The three paths</div>
+    <nav aria-label={wording('common', 'learn-paths-label')} style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
+      <div style={{ ...label }}>{wording('common', 'learn-paths-label')}</div>
       {m.starts.map((st) => (
         <div key={st.id}>
           <div style={{ fontFamily: MONO, fontSize: '11.5px', color: 'var(--dim)', marginBottom: '4px' }}>{st.name}</div>
@@ -30,7 +31,7 @@ export function PathsNav({ m }: { m: PathsModel }) {
           </div>
         </div>
       ))}
-      <Link href="/learn" className="h-text-accent" style={{ fontFamily: MONO, fontSize: '12px', color: 'var(--mute)' }}>Start again from the Learn page</Link>
+      <Link href="/learn" className="h-text-accent" style={{ fontFamily: MONO, fontSize: '12px', color: 'var(--mute)' }}>{wording('common', 'learn-start-again')}</Link>
     </nav>
   );
 }

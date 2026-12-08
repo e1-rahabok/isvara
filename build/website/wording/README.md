@@ -40,6 +40,9 @@ Move status: in progress
 | Failover capacity | `/tools/failover-capacity` | [tool-failover-capacity.md](tool-failover-capacity.md) |
 | TCO calculator | `/tools/tco-calculator` | [tool-tco-calculator.md](tool-tco-calculator.md) |
 | Spec-driven Development contents | `/how-its-built` | [how-its-built.md](how-its-built.md) |
+| A course on one topic | `/learn/<topic>` | [learn-topic.md](learn-topic.md) |
+| A lesson of a course | `/learn/<topic>/lessons/<n>` | [learn-lesson.md](learn-lesson.md) |
+| A point of the grid | `/learn/<topic>/<point>` | [learn-point.md](learn-point.md) |
 | The I/O path infographic | `/infographics/io-path` | [infographic-io-path.md](infographic-io-path.md) |
 | A tutorial chapter | `/how-its-built/<chapter>` | [how-its-built-chapter.md](how-its-built-chapter.md) |
 | The templates page | `/how-its-built/templates` | [how-its-built-templates.md](how-its-built-templates.md) |
@@ -52,9 +55,6 @@ Move status: in progress
 The words of these pages are still in the site's code, except for a page that is specified and not yet built: its draft is in `design/wording-drafts/` until the build moves it here (R-WORDING-006). Each moves in its own pull request (R-WORDING-006), and its file joins the table.
 
 - `infographic-other`
-- `learn-lesson`
-- `learn-point`
-- `learn-topic`
 - `practice-mastery`
 - `practice-quiz`
 - `practice-week`

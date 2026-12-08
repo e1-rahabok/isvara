@@ -25,7 +25,7 @@ Teaches one lesson of a course with the Book's own text, so that no page carries
 
 The course map and the Book text.
 
-The words: still in the code of the page. They move to `build/website/wording/learn-lesson.md` in their own pull request (R-WORDING-006).
+The words: `build/website/wording/learn-lesson.md` (R-WORDING-006).
 
 ## More detail
 

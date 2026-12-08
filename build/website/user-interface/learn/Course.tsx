@@ -5,6 +5,7 @@ import { Notes, SectionBlocks, Sections, Trail, groupId, groupsOf, h1, h2, label
 import { PathsNav, type PathsModel } from './PathsNav';
 import { SectionText } from './SectionText';
 import { WriteToUs } from './WriteToUs';
+import { readWording as wording } from '@/site-logic/wording/server';
 import { RememberCourse } from './RememberCourse';
 
 // A course (R-CONTENT-010): its lessons in teaching order. The course page (/learn/<topic>) lists each lesson with what the reader will be
@@ -28,8 +29,8 @@ function Frame({ c, topic, current, children }: { c: CourseModel; topic: string;
     <main style={{ display: 'flex', flexWrap: 'wrap', gap: 'clamp(28px,4vw,64px)', maxWidth: '1280px', margin: '0 auto', padding: 'clamp(28px,4vw,56px) clamp(16px,4vw,56px) clamp(64px,8vw,104px)', alignItems: 'flex-start' }}>
       <aside style={{ flex: '0 1 260px', minWidth: 'min(100%,220px)', position: 'sticky', top: '96px', display: 'flex', flexDirection: 'column', gap: '28px', maxHeight: 'calc(100vh - 120px)', overflowY: 'auto' }} className="sig-reader-nav">
         <PathsNav m={c.paths} />
-        <nav aria-label="Lessons">
-          <div style={{ ...label, marginBottom: '8px' }}>Lessons</div>
+        <nav aria-label={wording('common', 'learn-lessons-label')}>
+          <div style={{ ...label, marginBottom: '8px' }}>{wording('common', 'learn-lessons-label')}</div>
           <ol style={{ listStyle: 'none', margin: '0', padding: '0', display: 'flex', flexDirection: 'column', gap: '6px', fontSize: '14px' }}>
             {c.lessons.map((l) => (
               <li key={l.n} style={{ display: 'flex', gap: '10px' }}>
@@ -57,7 +58,7 @@ function Outline({ l }: { l: LessonView }) {
   return (
     <ul style={{ listStyle: 'none', margin: '4px 0 0', padding: '0', display: 'flex', flexDirection: 'column', gap: '3px', fontSize: '13px' }}>
       {names.map((g) => <li key={g.gi}><a href={`#${groupId(l.n, g.gi)}`} className="h-text-accent" style={{ color: 'var(--mute)' }}>{g.name}</a></li>)}
-      {l.notes.length > 0 && <li><a href={`#${notesId(l.n)}`} className="h-text-accent" style={{ color: 'var(--mute)' }}>Technical notes</a></li>}
+      {l.notes.length > 0 && <li><a href={`#${notesId(l.n)}`} className="h-text-accent" style={{ color: 'var(--mute)' }}>{wording('learn-topic', 'outline-notes')}</a></li>}
     </ul>
   );
 }
@@ -66,7 +67,7 @@ function Gap({ c, l }: { c: CourseModel; l: LessonView }) {
   return (
     <div style={{ marginTop: '24px', border: '1px dashed rgba(var(--line-rgb),.3)', borderRadius: '8px', padding: '14px 16px', fontSize: '15px', lineHeight: '1.55' }}>
       <p style={{ margin: '0 0 8px', color: 'var(--ink3)' }}>{l.gap}</p>
-      <WriteToUs subject={`Addition: ${c.name}, ${l.title}`} section={`${c.name}, lesson ${l.n}: ${l.title}`} />
+      <WriteToUs subject={wording('common', 'learn-gap-subject', { course: c.name, title: l.title })} section={wording('common', 'learn-gap-section', { course: c.name, n: l.n, title: l.title })} />
     </div>
   );
 }
@@ -86,7 +87,7 @@ export function Course({ c, topic }: { c: CourseModel; topic: string }) {
               <h2 style={h2}>{l.title}</h2>
               {l.line && (
                 <p style={{ margin: '14px 0 0', fontSize: '16px', lineHeight: '1.55' }}>
-                  <span style={label}>You will be able to </span>
+                  <span style={label}>{wording('common', 'learn-able-to')} </span>
                   {l.line}
                 </p>
               )}
@@ -98,8 +99,8 @@ export function Course({ c, topic }: { c: CourseModel; topic: string }) {
               {l.notes.length > 0 && <div style={{ marginTop: '28px' }}><Notes notes={l.notes} lesson={l.n} /></div>}
               {l.gap && <Gap c={c} l={l} />}
               <p style={{ margin: '24px 0 0', display: 'flex', flexWrap: 'wrap', gap: '8px 24px' }}>
-                {listed.length > 0 && <Link href={lessonHref(topic, l.n)} className="h-text-accent" style={{ fontWeight: '600', color: 'var(--accent)' }}>Read lesson {l.n} →</Link>}
-                {next && <a href={`#lesson-${next.n}`} className="h-text-accent" style={{ fontWeight: '600', color: 'var(--ink3)' }}>Next lesson →</a>}
+                {listed.length > 0 && <Link href={lessonHref(topic, l.n)} className="h-text-accent" style={{ fontWeight: '600', color: 'var(--accent)' }}>{wording('learn-topic', 'read-lesson', { n: l.n })}</Link>}
+                {next && <a href={`#lesson-${next.n}`} className="h-text-accent" style={{ fontWeight: '600', color: 'var(--ink3)' }}>{wording('learn-topic', 'next-lesson')}</a>}
               </p>
             </li>
           );
@@ -115,7 +116,7 @@ export function Lesson({ c, topic, n }: { c: CourseModel; topic: string; n: numb
   if (!l) return null;
   const prev = c.lessons.find((x) => x.n === n - 1);
   const next = c.lessons.find((x) => x.n === n + 1);
-  const trail = [...c.trail.slice(0, -1), { name: c.name, href: `/learn/${topic}` }, { name: `Lesson ${n}` }];
+  const trail = [...c.trail.slice(0, -1), { name: c.name, href: `/learn/${topic}` }, { name: wording('learn-lesson', 'trail-lesson', { n }) }];
   return (
     <Frame c={c} topic={topic} current={n}>
       <Trail items={trail} />
@@ -123,19 +124,19 @@ export function Lesson({ c, topic, n }: { c: CourseModel; topic: string; n: numb
         <h1 style={{ ...h1, marginTop: '28px' }}>{l.title}</h1>
         {l.line && (
           <p style={{ margin: '14px 0 0', fontSize: '16px', lineHeight: '1.55' }}>
-            <span style={label}>You will be able to </span>
+            <span style={label}>{wording('common', 'learn-able-to')} </span>
             {l.line}
           </p>
         )}
         {l.readFirst.length > 0 && (
           <div style={{ marginTop: '20px' }}>
-            <div style={{ ...label, marginBottom: '8px' }}>Read first</div>
+            <div style={{ ...label, marginBottom: '8px' }}>{wording('learn-lesson', 'read-first')}</div>
             {l.readFirst.map((s) => (
               <details key={s.href} style={{ borderTop: '1px solid rgba(var(--line-rgb),.1)', padding: '10px 0' }}>
                 <summary style={{ cursor: 'pointer', fontSize: '16px', fontWeight: '500' }}><span data-source="book">{s.heading}</span> <span style={{ fontFamily: MONO, fontSize: '11.5px', color: 'var(--mute)' }}>· <BookRef text={s.caption} /></span></summary>
                 <div style={{ marginTop: '12px' }}>
                   <SectionText book={s.book} page={s.page} anchor={s.anchor} />
-                  <p style={{ margin: '12px 0 0', fontSize: '14px' }}><Link href={s.href} className="h-text-accent" style={{ color: 'var(--accent)', fontWeight: '600' }}>Open in the Book →</Link></p>
+                  <p style={{ margin: '12px 0 0', fontSize: '14px' }}><Link href={s.href} className="h-text-accent" style={{ color: 'var(--accent)', fontWeight: '600' }}>{wording('common', 'learn-open-in-book')}</Link></p>
                 </div>
               </details>
             ))}
@@ -145,8 +146,8 @@ export function Lesson({ c, topic, n }: { c: CourseModel; topic: string; n: numb
         {l.notes.length > 0 && <div style={{ marginTop: '28px' }}><Notes notes={l.notes} /></div>}
         {l.gap && <Gap c={c} l={l} />}
         <p style={{ margin: '40px 0 0', display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', gap: '12px', fontWeight: '600' }}>
-          {prev ? <Link href={lessonHref(topic, prev.n)} className="h-text-accent" style={{ color: 'var(--ink3)' }}>← Lesson {prev.n}: {prev.title}</Link> : <Link href={`/learn/${topic}`} className="h-text-accent" style={{ color: 'var(--ink3)' }}>← All lessons of the course</Link>}
-          {next && <Link href={lessonHref(topic, next.n)} className="h-text-accent" style={{ color: 'var(--accent)' }}>Next lesson {next.n}: {next.title} →</Link>}
+          {prev ? <Link href={lessonHref(topic, prev.n)} className="h-text-accent" style={{ color: 'var(--ink3)' }}>{wording('learn-lesson', 'previous-lesson', { n: prev.n, title: prev.title })}</Link> : <Link href={`/learn/${topic}`} className="h-text-accent" style={{ color: 'var(--ink3)' }}>{wording('learn-lesson', 'all-lessons')}</Link>}
+          {next && <Link href={lessonHref(topic, next.n)} className="h-text-accent" style={{ color: 'var(--accent)' }}>{wording('learn-lesson', 'next-lesson', { n: next.n, title: next.title })}</Link>}
         </p>
       </article>
     </Frame>
