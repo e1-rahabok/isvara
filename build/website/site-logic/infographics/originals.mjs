@@ -10,6 +10,7 @@ import { PILLARS_SIZE, PILLARS_BOXES, PILLARS_BODY } from './pillarsBody.mjs';
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const FONT = "'Segoe UI', Helvetica, Arial, sans-serif";
 
+const wording = fileWording;
 const BOOK_PATH = '<path d="M5 4.5A2.5 2.5 0 0 1 7.5 2H19v17H7.5A2.5 2.5 0 0 0 5 21.5z"/><path d="M5 4.5v17M9 7h6"/>';
 
 /** Shared words of the differences every drawing has. */
@@ -90,7 +91,7 @@ export function originals(wording) {
       { name: 'Platform', x: 157, y: 458, w: 823, h: 198 },
     ],
     corrected: [
-      { what: 'The fourth pillar is named "Security"', why: 'The original names it "Compliance". The author, 2026-12-03: the pillars are Availability, Performance, Security, Capacity and Value, in the drawings, the quiz and all text. Compliance belongs to the description of Security.' },
+      { what: wording('infographic-other', 'sp5-note-the-fourth-pillar-is-named'), why: wording('infographic-other', 'sp5-note-the-fourth-pillar-is-named-why') },
       ICONS, NARROW,
     ],
   },
@@ -120,8 +121,8 @@ export function originals(wording) {
       Value: { book: 'part-1', page: 'your-private-cloud/sp5-framework-pillars', heading: 'Cost and Price', under: ['SP5 Framework: Pillars'] },
     },
     corrected: [
-      { what: 'The drawing is drawn from the author\'s file Ops Management.drawio', why: 'The file replaces the earlier picture of the pillars, which lacked Share. Its boxes, colour groups and arrows are the file\'s, in the file\'s positions.' },
-      { what: 'A box lights its arrows when it is picked', why: 'Eighteen boxes and 32 arrows cross each other. Lighting the arrows of one box lets the reader follow them. The arrows keep their routes.' },
+      { what: wording('infographic-other', 'pillars-note-the-drawing-is-drawn-from'), why: wording('infographic-other', 'pillars-note-the-drawing-is-drawn-from-why') },
+      { what: wording('infographic-other', 'pillars-note-a-box-lights-its-arrows'), why: wording('infographic-other', 'pillars-note-a-box-lights-its-arrows-why') },
       ICONS, NARROW,
     ],
   },
@@ -214,7 +215,7 @@ const fitWords = (body, widths) => !widths ? body : body.replace(/<text ([^>]*)>
 
 /** The pillars drawing: each box of the file, between its markers, becomes a link to its section of the Book, so a pick on the box lights its arrows. */
 const pboxLinks = (body, links, d) => body.replace(/<!--pbox:([^>]*?)-->([\s\S]*?)<!--\/pbox-->/g, (m, name, inner) => links[name]
-  ? `<a href="${esc(links[name])}" data-box="${esc(name)}" tabindex="0" aria-label="${esc(name)}: open its section of the Book" class="dg-pbox">${inner}</a>`
+  ? `<a href="${esc(links[name])}" data-box="${esc(name)}" tabindex="0" aria-label="${esc(wording('infographic-other', 'box-link-label', { label: name }))}" class="dg-pbox">${inner}</a>`
   : inner);
 
 /** The drawing of an original, as one SVG: its markup as the original has it, then a book icon at the corner of each linked box. */
@@ -226,7 +227,7 @@ export function drawOriginal(d, links) {
     const edge = d.id === 'sp5' && b.h === 40 && b.y === 341;
     const cx = Math.min(small ? b.x + b.w : b.x + b.w - r - 4, o.width - r - 2), cy = edge ? b.y + b.h / 2 : small ? b.y : b.y + r + 4;
     const label = (d.nodes.find((n) => n.name === b.name)?.label ?? [b.name]).join(' ');
-    return `<a href="${esc(links[b.name])}" data-box="${esc(b.name)}" tabindex="0" aria-label="${esc(label)}: open its section of the Book" class="dg-icon"><circle cx="${cx}" cy="${cy}" r="${r}" fill="#FFFFFF" stroke="#0F7B8A" stroke-width="1.5"/><g transform="translate(${cx} ${cy}) scale(${r / 14}) translate(-12 -12)" fill="none" stroke="#0F7B8A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${BOOK_PATH}</g></a>`;
+    return `<a href="${esc(links[b.name])}" data-box="${esc(b.name)}" tabindex="0" aria-label="${esc(wording('infographic-other', 'box-link-label', { label }))}" class="dg-icon"><circle cx="${cx}" cy="${cy}" r="${r}" fill="#FFFFFF" stroke="#0F7B8A" stroke-width="1.5"/><g transform="translate(${cx} ${cy}) scale(${r / 14}) translate(-12 -12)" fill="none" stroke="#0F7B8A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${BOOK_PATH}</g></a>`;
   });
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${o.width} ${o.height}" width="${o.width}" height="${o.height}" role="group" aria-label="${esc(d.title)}" font-family="${esc(o.font)}" class="dg dg-original" data-diagram="${esc(d.id)}" data-original="${o.width}">
 <rect x="0" y="0" width="${o.width}" height="${o.height}" fill="#FFFFFF"/>
