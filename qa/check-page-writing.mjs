@@ -12,6 +12,7 @@ import { tmpdir } from 'node:os'
 import { pathToFileURL } from 'node:url'
 import { wordingEntry } from './lib/wording.mjs'
 import { createRequire } from 'node:module'
+import { loadIncidents } from './lib/incidents.mjs'
 import { alnum, decode, authorStrings, svgText, visibleText, checkHtml, knowledgeParts, knowledgeText, checkIncidents, checkSvg, parseLists, withoutScripts } from '../build/website/site-logic/writing/pageWriting.mjs'
 import { field, readExport } from '../build/website/scripts/lib/export-reader.mjs'
 
@@ -165,12 +166,7 @@ const bookText = alnum(readdirSync('book/books').filter((f) => f.endsWith('.md')
 const fileIds = readExport().records.map((r) => String(field(r, 'id') ?? ''))
 const knowledgeLines = knowledgeRecs.flatMap(knowledgeParts)
 {
-  const dir = mkdtempSync(path.join(tmpdir(), 'incidents-'))
-  const ts = createRequire(path.resolve('package.json'))('typescript')
-  const src = readFileSync('app/(practice)/2am/incidents.ts', 'utf8')
-  writeFileSync(path.join(dir, 'incidents.mjs'), ts.transpileModule(src, { compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022 } }).outputText)
-  const { INCIDENTS } = await import(pathToFileURL(path.join(dir, 'incidents.mjs')).href)
-  rmSync(dir, { recursive: true, force: true })
+  const INCIDENTS = await loadIncidents()
   authorTexts = authorStrings(INCIDENTS)
   // The author's corrections on /leaders are his own lines (R-SITE-014): `line` of book/leaders.json (the struck lines are Claude's and are read).
   for (const r of JSON.parse(readFileSync('book/leaders.json', 'utf8'))) authorTexts.push(r.line)

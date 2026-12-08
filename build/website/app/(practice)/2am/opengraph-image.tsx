@@ -1,12 +1,13 @@
 import { ImageResponse } from 'next/og';
 import { ogFont } from '@/site-logic/common/ogFont';
+import { readWording as wording } from '@/site-logic/wording/server';
 
 // Bespoke share card for /2am (og:image + twitter:image via the file convention): the dark cover
 // distilled to 1200x630 — mark, PAGER LIVE chip, the buzzing-phone headline and the amber incident
 // scroll. Colours are the site's dark palette (user-interface/styles/signal.css, the 2am screen in
 // user-interface/screens/TwoAm.tsx); the share card always shows the night-shift look.
 
-export const alt = 'The 2am incident game: a game by Isvara';
+export const alt = wording('2am', 'card-alt');
 export const size = { width: 1200, height: 630 };
 export const contentType = 'image/png';
 
@@ -22,13 +23,13 @@ function Mark({ size: s, opacity = 1 }: { size: number; opacity?: number }) {
   );
 }
 
-const TOP = '2AM · A GAME BY ISVARA';
-const LIVE = 'PAGER LIVE';
-const SHIFT = 'NIGHT SHIFT // 02:07';
-const HEADLINE = 'Your phone is buzzing.';
-const BODY = 'Three incidents, a pager and a counter board. Find each cause in as few reads as you can, then post your shift to tonight’s board.';
-const TICKER = 'INC-40817 · VDI-FIN crawling · P2 /// INC-40611 · payroll at 06:00 · P2 ///';
-const URL_TEXT = 'isvara.io/2am';
+const TOP = wording('2am', 'card-top');
+const LIVE = wording('2am', 'card-live');
+const SHIFT = wording('2am', 'card-shift');
+const HEADLINE = wording('2am', 'card-headline');
+const BODY = wording('2am', 'card-body');
+const TICKER = wording('2am', 'card-ticker');
+const URL_TEXT = wording('2am', 'card-address');
 
 export default async function OgImage() {
   // The site's type, as on the site card: IBM Plex Sans for the story, Plex Mono for the HUD lines.

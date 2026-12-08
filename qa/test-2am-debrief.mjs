@@ -10,13 +10,13 @@ const ts = req('typescript')
 import { readExport, field } from '../build/website/scripts/lib/export-reader.mjs'
 import { CITE_HREF, citeHref } from '../build/website/site-logic/practice/twoAmCites.mjs'
 import { req } from './lib/website-modules.mjs'
+import { loadIncidents } from './lib/incidents.mjs'
+import { wordingEntry } from './lib/wording.mjs'
 
 const problems = []
 const expect = (ok, what) => { if (!ok) problems.push(what) }
 const notes = []
-const src = readFileSync('app/(practice)/2am/incidents.ts', 'utf8')
-const js = ts.transpileModule(src, { compilerOptions: { module: 'ESNext', target: 'ES2022' } }).outputText
-const { INCIDENTS } = await import(`data:text/javascript;base64,${Buffer.from(js).toString('base64')}`)
+const INCIDENTS = await loadIncidents()
 
 // T-PRACTICE-007a
 const index = JSON.parse(readFileSync('book/chapter-index.json', 'utf8'))
@@ -142,7 +142,7 @@ if (base) {
         await page.click('button.h-tile')
         const dx = await page.$$('button.h-border-accent')
         await dx[incident.dx.findIndex((o) => o.ok)].click()
-        await page.waitForSelector('text=Right culprit. Now the action.')
+        await page.waitForSelector(`text=${wordingEntry('2am', 'ui-right-culprit-now-the-action')}`)
         const all = await page.$$('button.h-border-accent')
         await all[incident.dx.length + incident.act.findIndex((o) => o.ok)].click()
         await page.click('button:has-text("Debrief")')

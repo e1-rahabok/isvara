@@ -67,6 +67,12 @@
     "user-interface/tools/advanced-troubleshooting/cites.ts",
     "user-interface/tools/advanced-troubleshooting/story.ts"
   ],
+  "2am": [
+    "app/(practice)/2am/layout.tsx",
+    "app/(practice)/2am/opengraph-image.tsx",
+    "app/(practice)/2am/incidents.ts",
+    "user-interface/screens/TwoAm.tsx"
+  ],
   "tool-capacity-planner": [
     "user-interface/tools/CapacityPlanner.tsx"
   ],
