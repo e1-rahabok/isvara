@@ -2,7 +2,7 @@
 
 import Link from '@/user-interface/frame/PageLink';
 import { useEffect, useRef, useState } from 'react';
-import { useWording } from '@/site-logic/wording/WordingProvider';
+import { useWording, useWordingFiles } from '@/site-logic/wording/WordingProvider';
 import { analyse, type Report } from '@/site-logic/health-check/analyse';
 import { TEMPLATE } from '@/site-logic/health-check/counters';
 import { parseInventory } from '@/site-logic/health-check/parse';
@@ -29,6 +29,7 @@ const panel: React.CSSProperties = { border: '1px solid rgba(var(--line-rgb),.12
 
 export function HealthCheck() {
   const wording = useWording();
+  const words = useWordingFiles();
   const wordingRef = useRef(wording);
   wordingRef.current = wording;
   const { S, set, loadReport } = useSig();
@@ -48,7 +49,7 @@ export function HealthCheck() {
     const back = S.estate;
     set({ estate: 'reading', stage: wording('health-check', 'stage-opening', { name: named }) });
     try {
-      const r = await readFiles(files, (stage) => set({ stage }), wording, base);
+      const r = await readFiles(files, (stage) => set({ stage }), words, base);
       loadReport(r, source);
       // Fleet Console reads workbooks; kept in memory so "Open in Fleet Console" can hand them over.
       const books = files.filter((f) => /\.(xlsx|xlsm|xls)$/i.test(f.name));
@@ -74,7 +75,7 @@ export function HealthCheck() {
       try {
         const p = await readLiveHash(window.location.hash, wording);
         const from = p.source;
-        loadReport(analyse(parseInventory([]), { contention: p.clusters, live: { at: p.at, source: from } }), wording('health-check', 'source-live', { source: from }));
+        loadReport(analyse(parseInventory([]), { contention: p.clusters, live: { at: p.at, source: from } }, wording), wording('health-check', 'source-live', { source: from }));
         track('estate', 'live');
       } catch (e) {
         set({ estate: 'none' });
@@ -93,7 +94,7 @@ export function HealthCheck() {
   };
   const loadSample = () => {
     set({ estateFiles: [] });
-    loadReport(analyse(parseInventory(sampleTables(wording)), { readings: sampleReadings(wording) }), wording('health-check', 'source-sample'));
+    loadReport(analyse(parseInventory(sampleTables(wording)), { readings: sampleReadings(wording) }, wording), wording('health-check', 'source-sample'));
     track('estate', 'sample');
   };
   /** The sample estate as the RVTools workbook it stands for. */

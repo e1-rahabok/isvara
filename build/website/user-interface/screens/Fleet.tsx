@@ -5,7 +5,7 @@ import type { VmReading } from '@/site-logic/health-check/counters';
 import { FLEET_PREFIX, fleetExports, parseFleet } from '@/site-logic/health-check/fleet';
 import { readDeflatedHash } from '../health-check/live';
 import { useSig } from '../frame/store';
-import { useWording } from '@/site-logic/wording/WordingProvider';
+import { useWording, type Wording } from '@/site-logic/wording/WordingProvider';
 
 // Fleet Console (build/your-own-vcenter/, built into public/fleet-console/ by a build that no longer exists: the page waits for its removal (R-TOOL-007)): every
 // vCenter from a set of RVTools exports in a vSphere-style console. It stays self-contained and owns
@@ -25,17 +25,17 @@ const MAX_FILE = 32 * 1024 * 1024;
 
 /** One export through the health check engine, slimmed to what Fleet Console shows. Contention
  *  scores only where counters came with it (a VCF Operations fleet view); RVTools carries none. */
-async function isvaraReport(d: Ask, readings: VmReading[]) {
+async function isvaraReport(d: Ask, readings: VmReading[], wording: Wording) {
   const reply = { type: 'isvara:report', id: d.id };
   try {
-    const [{ parseInventory }, { analyse, CHECK_INFO }] = await Promise.all([import('@/site-logic/health-check/parse'), import('@/site-logic/health-check/analyse')]);
+    const [{ parseInventory }, { analyse, checkInfo }] = await Promise.all([import('@/site-logic/health-check/parse'), import('@/site-logic/health-check/analyse')]);
     const tables = Object.entries(d.sheets ?? {}).map(([name, s]) => ({ name, rows: [s.cols, ...s.rows] }));
-    const r = analyse(parseInventory(tables), { readings });
+    const r = analyse(parseInventory(tables), { readings }, wording);
     if (!r.inventory.vms.length && !r.inventory.hosts.length) return { ...reply, ok: false, error: 'No VMs or hosts the health check could read.' };
     const shown = <T extends { lens: string }>(x: T) => x.lens !== 'contention' || !!r.contention;
     return {
       ...reply, ok: true, estate: r.estateScore, band: r.estateBand, skipped: r.skipped,
-      checks: CHECK_INFO.filter(shown).map(({ id, label, rule, cite }) => ({ id, label, rule, cite })),
+      checks: checkInfo(wording).filter(shown).map(({ id, label, rule, cite }) => ({ id, label, rule, cite })),
       clusters: r.clusters.map((c) => ({
         // The cluster's own name (the key is vCenter|datacenter|name), which Fleet Console matches on.
         match: c.key.split('|').slice(2).join('|'),
@@ -86,7 +86,7 @@ export function Fleet() {
           post({ type: 'isvara:error', message: err instanceof SyntaxError ? `${d.name} is not a fleet view (it is not JSON).` : err instanceof Error ? err.message : `${d.name} could not be read.` });
         }
       } else if (d.type === 'isvara:analyse') {
-        post(await isvaraReport(d as Ask, readings.current.get((d as Ask).file ?? '') ?? []));
+        post(await isvaraReport(d as Ask, readings.current.get((d as Ask).file ?? '') ?? [], wording.current));
       }
     };
     window.addEventListener('message', onMessage);

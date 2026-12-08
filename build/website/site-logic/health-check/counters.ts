@@ -22,9 +22,11 @@ export const CONTENTION_READ: Record<Metric, `/read/${string}`> = {
   disk_latency: '/read/part-3/storage',
   dropped_packets: '/read/part-3/network',
 };
-export const CONTENTION_NAME: Record<Metric, string> = {
-  cpu_ready: 'CPU ready', mem_latency: 'Memory latency', disk_latency: 'Disk latency', dropped_packets: 'Dropped packets',
-};
+/** What each indicator is called on the page. */
+export const contentionNames = (wording: Wording): Record<Metric, string> => ({
+  cpu_ready: wording('health-check', 'contention-name-cpu-ready'), mem_latency: wording('health-check', 'contention-name-mem-latency'),
+  disk_latency: wording('health-check', 'contention-name-disk-latency'), dropped_packets: wording('health-check', 'contention-name-dropped-packets'),
+});
 
 type Role = Metric | 'cluster' | 'host' | 'vm';
 const ROLES: [Role, (n: string) => boolean][] = [
