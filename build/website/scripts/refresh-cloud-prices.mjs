@@ -12,7 +12,7 @@
 //   Google the Cloud Billing catalog, read through the public copy that Cyclenerd/google-cloud-pricing-cost-calculator builds
 //          from it every day: c4-standard-4, us-central1, 1 year committed use; and the balanced persistent disk, one GB a month.
 //          Google's own catalog API needs an API key; this copy needs none.
-// The run is monthly (.github/workflows/refresh-cloud-prices.yml) on the first day of the month; a run that cannot read a price
+// The run is monthly (a scheduled task of Claude, R-TOOL-012) on the first day of the month; a run that cannot read a price
 // stops and writes nothing, so the page keeps the last good file and its date.
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { createInterface } from 'node:readline';

@@ -233,7 +233,7 @@ Source: SCOPE-9; the author, 2026-12-08: "The excel has screenshot of public clo
 
 Milestone: M6.
 
-Design: `build/website/scripts/refresh-cloud-prices.mjs` reads the public price lists for a reference VM of 4 vCPU, 16 GB and 500 GB of disk, for one year paid in advance: AWS Price List bulk file (m7a.xlarge, gp3, US East), Azure Retail Prices API (D4s v6, Standard SSD E20, East US) and the Google Cloud Billing catalog (c4-standard-4, balanced disk, us-central1). Google's official interface needs a key, so the script reads a public copy of its catalog. It writes `site-logic/calculators/cloud-prices.json` with the date and the date of the next update. `.github/workflows/refresh-cloud-prices.yml` runs on the 1st of each month and opens a pull request; it runs only in e1-rahabok/isvara. The first next update is 1 January 2027. The page shows the date of the last update and of the next one, and the source of each price. The prices are the page's defaults; the visitor may replace them. The workbook's AWS price is the one-year all-upfront convertible price (US$1,393); the page reads the standard one-year all-upfront price, about 10% lower, because it is the plain commitment. Google bills its one-year commitment by the month; the page treats it as the year's price.
+Design: `build/website/scripts/refresh-cloud-prices.mjs` reads the public price lists for a reference VM of 4 vCPU, 16 GB and 500 GB of disk, for one year paid in advance: AWS Price List bulk file (m7a.xlarge, gp3, US East), Azure Retail Prices API (D4s v6, Standard SSD E20, East US) and the Google Cloud Billing catalog (c4-standard-4, balanced disk, us-central1). Google's official interface needs a key, so the script reads a public copy of its catalog. It writes `site-logic/calculators/cloud-prices.json` with the date and the date of the next update. A scheduled task of Claude (a fresh session on the 1st of each month, 05:17 UTC) runs the script in e1-rahabok/isvara and opens one pull request with the new file; no GitHub Actions workflow does this, because the author does not want to pay for Actions minutes (author, 2026-12-08, see the TCO calculator ruling in the workspace's author input). The task's instructions are the steps under "Monthly run" below. The first next update is 1 January 2027. The page shows the date of the last update and of the next one, and the source of each price. The prices are the page's defaults; the visitor may replace them. The workbook's AWS price is the one-year all-upfront convertible price (US$1,393); the page reads the standard one-year all-upfront price, about 10% lower, because it is the plain commitment. Google bills its one-year commitment by the month; the page treats it as the year's price.
 
 - Given the page
 - When it shows the public cloud prices
@@ -247,6 +247,14 @@ Test scenarios:
   - Why: the page's dates come from this file.
 - T-TOOL-012c (anywhere, manual by QA): QA runs the script, and compares each price with the provider's own price page.
   - Why: this is the check of the fact.
+- T-TOOL-012d (anywhere, manual by QA): no file under `.github/workflows/` names `refresh-cloud-prices`, and the list of Claude's scheduled tasks holds one monthly task for this run, next run 2027-01-01.
+  - Why: the monthly refresh must not cost Actions minutes, and it must still be scheduled.
+
+Monthly run (steps of the scheduled task):
+1. Check out `main` of e1-rahabok/isvara; from `build/website/` run `npm ci` and `node scripts/refresh-cloud-prices.mjs`.
+2. If the script fails, or `site-logic/calculators/cloud-prices.json` is unchanged, stop and open nothing; the page keeps the last good file and its date.
+3. Run `npm run test:cloud-prices` and `npm run test:tco`.
+4. Open one branch `refresh-cloud-prices-<YYYYMM>` and one pull request titled "Refresh the public cloud prices of the TCO calculator", with the line `Roadmap: none, monthly refresh of cloud prices` and the changed prices. Merge it when its checks pass.
 
 ### R-TOOL-013 The page has no file upload; the administrator replaces the defaults
 
