@@ -1285,3 +1285,276 @@ Files on a datastore no longer associated with any VM. The guide expects orphane
 ## review-orphans-cite
 <!-- Shown: the label of the link of the orphaned files to review -->
 Part 2 · Datastore analysis
+
+
+## value-none
+<!-- Shown: the short reading of a check with nothing to report -->
+none
+
+## value-vms
+<!-- Shown: the short reading of a check that counts VMs; {count} is the number -->
+{count} VMs
+
+## value-host-one
+<!-- Shown: the short reading of a check that counts one host -->
+{count} host
+
+## value-host-many
+<!-- Shown: the short reading of a check that counts hosts -->
+{count} hosts
+
+## overcommit-set-class
+<!-- Shown: the last sentence of an overcommit detail when the cluster has no class of service -->
+Set the cluster's class of service to grade it against that class.
+
+## cite-class-of-service
+<!-- Shown: the label of the link to the class of service of the Book -->
+Part 1 · Class of service
+
+## mem-reclaim-label
+<!-- Shown: the name of the balloon, swap and compression check -->
+Balloon, swap and compression
+
+## mem-reclaim-rule
+<!-- Shown: the rule of the balloon, swap and compression check -->
+Balloon should be 0 where performance matters; swap and compression are more serious, with a balloon threshold 4x theirs. The guide sets no count, so the bands are Isvara's: the share of powered-on VMs affected, swap and compression counted 4x, green only at zero.
+
+## mem-reclaim-cite
+<!-- Shown: the label of the link of the balloon, swap and compression check -->
+Part 3 · Memory contention metrics
+
+## mem-reclaim-title
+<!-- Shown: the title when VMs balloon, swap or compress memory; {count} is the VMs with their noun -->
+{count} ballooning, swapping or compressing memory
+
+## mem-reclaim-title-none
+<!-- Shown: the title when no VM balloons, swaps or compresses memory -->
+No ballooned, swapped or compressed memory
+
+## mem-reclaim-detail
+<!-- Shown: the detail when VMs balloon, swap or compress memory; {balloon} and {swap} are VMs with their noun, {size} the memory in all -->
+{balloon} had ballooned memory and {swap} swapped or compressed memory at export time ({size} in all). Balloon is a warning of capacity rather than contention by itself; swap or compression means the host could not satisfy the VM's memory, or the VM hit a limit. These counters are sticky, so they can reflect pressure in the past.
+
+## mem-reclaim-detail-none
+<!-- Shown: the detail when no VM balloons, swaps or compresses memory -->
+Every powered-on VM shows zero ballooned, swapped and compressed memory at export time.
+
+## host-memory-label
+<!-- Shown: the name of the host memory pressure check -->
+Host memory pressure
+
+## host-memory-rule
+<!-- Shown: the rule of the host memory pressure check -->
+The guide's red condition for infrastructure memory: an ESXi host with more than 10 MB ballooned while more than 95% of its memory is consumed. The guide also asks for it to last 10 minutes, which one export cannot show. High consumed memory on its own is fine: the guide calls near 100% an ideal goal.
+
+## host-memory-cite
+<!-- Shown: the label of the link of the host memory pressure check -->
+Part 2 · Memory alerts
+
+## host-memory-title
+<!-- Shown: the title when hosts balloon above 95% consumed; {count} is the hosts with their noun -->
+{count} ballooning above 95% consumed
+
+## host-memory-title-none
+<!-- Shown: the title when no host meets the memory red condition -->
+No host meets the memory red condition
+
+## host-memory-item
+<!-- Shown: one host in the detail; {name} is the host, {consumed} its consumed memory, {ballooned} its ballooned memory -->
+{name} ({consumed} consumed, {ballooned} ballooned)
+
+## host-memory-detail
+<!-- Shown: the detail when hosts balloon above 95% consumed; {list} names the hosts -->
+{list}. This is the guide's red condition for infrastructure memory, read at export time.
+
+## host-memory-detail-limits
+<!-- Shown: the detail when no host is red but some balloon under 90% consumed; {count} is the hosts with their noun -->
+No host is above 95% consumed while ballooning. {count} balloon while under 90% consumed, which the guide reads as VM memory limits rather than host pressure.
+
+## host-memory-detail-none
+<!-- Shown: the detail when no host balloons above 95% consumed -->
+No host is above 95% consumed while ballooning at export time.
+
+## n1-memory-label
+<!-- Shown: the name of the host loss check -->
+Survive a host loss
+
+## n1-memory-rule
+<!-- Shown: the rule of the host loss check -->
+With one host down, the survivors carry its load: average host memory consumed x N/(N-1). The guide's line is the balloon point, 99% (balloon only starts after at least 99% is used), so above 99% after a failure is red. The lower edges (90% and 95%) are Isvara's.
+
+## n1-memory-cite
+<!-- Shown: the label of the link of the host loss check -->
+Part 3 · Cluster capacity
+
+## n1-memory-value-single
+<!-- Shown: the short reading when the cluster has one host -->
+1 host
+
+## n1-memory-title-single
+<!-- Shown: the title when the cluster has one host -->
+A single host cannot survive its own loss
+
+## n1-memory-detail-single
+<!-- Shown: the detail when the cluster has one host -->
+One active host: losing it takes every VM in the cluster down; there is no N+1.
+
+## n1-memory-value
+<!-- Shown: the short reading of the host loss check; {percent} is the memory after a loss -->
+{percent} after
+
+## n1-memory-title-over
+<!-- Shown: the title when losing a host passes 99% -->
+Losing a host leaves memory at {percent}
+
+## n1-memory-title
+<!-- Shown: the title of the host loss check -->
+Memory after losing a host: {percent}
+
+## n1-memory-detail
+<!-- Shown: the detail of the host loss check; {average} is the average now, {hosts} the hosts, {others} the hosts left -->
+Average host memory consumed is {average} across {hosts} hosts; with one host down the other {others} would sit at about {percent}.
+
+## n1-memory-detail-over
+<!-- Shown: the sentence added when losing a host passes 99% -->
+That is past the 99% balloon point, so a host failure would put the cluster under memory pressure.
+
+## mem-overcommit-label
+<!-- Shown: the name of the memory overcommit check -->
+Memory overcommit
+
+## mem-overcommit-rule
+<!-- Shown: the rule of the memory overcommit check when the cluster has no class of service -->
+Configured RAM of powered-on VMs against the hosts' physical RAM. The guide's class-of-service examples run from 1:1 (Gold) to 2:1 (Bronze), and "you typically do not overcommit beyond 2 : 1". The band edges (1.5, 2, 2.5) are Isvara's reading of those classes.
+
+## mem-overcommit-class-cite
+<!-- Shown: the label of the link of the memory overcommit check when the cluster has a class -->
+Part 1 · Memory overcommit by class
+
+## mem-overcommit-class-rule
+<!-- Shown: the rule of the memory overcommit check when the cluster has a class; {class} is its name, {ratio} the ratio it allows -->
+Graded as a {class} cluster: the guide's memory SLA table sets {class} at {ratio} (Gold 1 : 1, Silver 1.5 : 1, Bronze 2 : 1). At or under it is green; the yellow and orange edges (1.25x and 1.5x the class ratio) are Isvara's.
+
+## mem-overcommit-class-title-over
+<!-- Shown: the title when memory overcommit is over the class; {now} is the ratio now -->
+Memory overcommit {now}, over {class}'s {ratio}
+
+## mem-overcommit-class-title-within
+<!-- Shown: the title when memory overcommit is within the class -->
+Memory overcommit {now}, within {class}
+
+## mem-overcommit-class-detail
+<!-- Shown: the detail of the memory overcommit check when the cluster has a class -->
+{configured} configured on powered-on VMs against {physical} of physical memory; the {class} class allows {ratio}.
+
+## mem-overcommit-title
+<!-- Shown: the title of the memory overcommit check when the cluster has no class -->
+Memory overcommit {now}
+
+## mem-overcommit-detail
+<!-- Shown: the first sentence of the memory overcommit detail when the cluster has no class -->
+{configured} configured on powered-on VMs against {physical} of physical memory.
+
+## mem-overcommit-note-beyond
+<!-- Shown: the note when memory overcommit is beyond 2:1 -->
+That is beyond the 2:1 the guide says you typically do not exceed.
+
+## mem-overcommit-note-bronze
+<!-- Shown: the note when memory overcommit is between 1.5:1 and 2:1 -->
+Within the guide's classes, at the Bronze end.
+
+## mem-overcommit-note-gold-silver
+<!-- Shown: the note when memory overcommit is at most 1.5:1 -->
+Within the guide's Gold to Silver classes.
+
+## cpu-overcommit-label
+<!-- Shown: the name of the CPU overcommit check -->
+CPU overcommit
+
+## cpu-overcommit-rule
+<!-- Shown: the rule of the CPU overcommit check when the cluster has no class of service -->
+vCPUs of powered-on VMs per hardware thread ("a VM vCPU maps to a thread, not core"). The guide's classes run from 1:1 to 1:4, and 4:1 to a thread (8:1 to a core) is "generally only suitable for lab, dev or simple VDI". Overcommit alone is not a problem if utilisation is low, so pair it with contention. Band edges (2, 3, 4 per thread) are Isvara's.
+
+## cpu-overcommit-class-rule
+<!-- Shown: the rule of the CPU overcommit check when the cluster has a class; {class} is its name, {one} the vCPUs per thread it allows -->
+Graded as a {class} cluster: the guide's class-of-service table sets {class} overcommit at 1:{one} (Gold 1:1, Silver 1:2, Bronze 1:4), counted per thread. At or under it is green; the yellow and orange edges (1.25x and 1.5x the class ratio) are Isvara's.
+
+## cpu-overcommit-class-title-over
+<!-- Shown: the title when CPU overcommit is over the class -->
+CPU overcommit {now} per thread, over {class}'s {ratio}
+
+## cpu-overcommit-class-title-within
+<!-- Shown: the title when CPU overcommit is within the class -->
+CPU overcommit {now} per thread, within {class}
+
+## cpu-overcommit-class-detail
+<!-- Shown: the detail of the CPU overcommit check when the cluster has a class -->
+{vcpus} vCPUs on powered-on VMs over {threads} threads; the {class} class allows {ratio}.
+
+## cpu-overcommit-usage
+<!-- Shown: the sentence on average host CPU usage; {percent} is the usage -->
+Hosts averaged {percent} CPU usage at export time.
+
+## cpu-overcommit-title
+<!-- Shown: the title of the CPU overcommit check when the cluster has no class -->
+CPU overcommit {now} per thread
+
+## cpu-overcommit-detail
+<!-- Shown: the first sentence of the CPU overcommit detail when the cluster has no class -->
+{vcpus} vCPUs on powered-on VMs over {threads} threads.
+
+## cpu-overcommit-detail-assumed
+<!-- Shown: the first sentence when the export does not say whether hyper-threading is on -->
+{vcpus} vCPUs on powered-on VMs over {threads} threads (hyper-threading assumed on where the export does not say).
+
+## cpu-overcommit-beyond
+<!-- Shown: the note when CPU overcommit is beyond 4:1 per thread -->
+Beyond the guide's lab and dev level.
+
+## cpu-overcommit-fine
+<!-- Shown: the note when CPU overcommit is at most 4:1 per thread -->
+The guide: a high overcommit by itself is fine if utilisation is low; contention decides.
+
+## vm-size-label
+<!-- Shown: the name of the VM size check -->
+VM size against the host
+
+## vm-size-rule
+<!-- Shown: the rule of the VM size check -->
+From the guide: a VM wider than a host's cores per socket crosses the NUMA boundary; one above 45% of the host's threads is a monster VM (two cannot run at once); and a VM should not exceed the host's physical cores. Scored on the worst VM.
+
+## vm-size-cite
+<!-- Shown: the label of the link of the VM size check -->
+Part 1 · Maximum VM size
+
+## vm-size-value-fit
+<!-- Shown: the short reading when every VM fits its host -->
+all fit
+
+## vm-size-title
+<!-- Shown: the title when VMs are too wide; {count} is the VMs with their noun -->
+{count} too wide for their host
+
+## vm-size-title-none
+<!-- Shown: the title when every VM fits -->
+Every VM fits its host
+
+## vm-size-detail
+<!-- Shown: the detail when VMs are too wide; {vm} is the widest, {cpus} its vCPUs, {why} the reason -->
+Widest: {vm} at {cpus} vCPUs, {why}.
+
+## vm-size-detail-none
+<!-- Shown: the detail when every VM fits -->
+No VM is wider than its host's cores per socket.
+
+## vm-size-why-cores
+<!-- Shown: the reason a VM is too wide: more vCPUs than cores -->
+more vCPUs than {host}'s {cores} physical cores
+
+## vm-size-why-threads
+<!-- Shown: the reason a VM is too wide: over 45% of the threads -->
+over 45% of {host}'s {threads} threads
+
+## vm-size-why-numa
+<!-- Shown: the reason a VM is too wide: wider than a NUMA node -->
+wider than {host}'s {perSocket} cores per socket (NUMA node)

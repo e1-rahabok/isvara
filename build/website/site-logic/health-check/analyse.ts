@@ -204,12 +204,14 @@ const contention = (m: Metric, wording: Wording): Check => {
   };
 };
 
-const checksOf = (wording: Wording): Check[] => [
+const checksOf = (wording: Wording): Check[] => {
+  const noun = nouns(wording);
+  return [
   ...METRICS.map((m) => contention(m, wording)),
   {
-    id: 'mem-reclaim', lens: 'memory', label: 'Balloon, swap and compression', basis: 'principle', needs: ['vMemory'],
-    rule: 'Balloon should be 0 where performance matters; swap and compression are more serious, with a balloon threshold 4x theirs. The guide sets no count, so the bands are Isvara\'s: the share of powered-on VMs affected, swap and compression counted 4x, green only at zero.',
-    cite: { label: 'Part 3 · Memory contention metrics', href: '/read/part-3/memory/vm#contention-metrics' },
+    id: 'mem-reclaim', lens: 'memory', label: wording('health-check', 'mem-reclaim-label'), basis: 'principle', needs: ['vMemory'],
+    rule: wording('health-check', 'mem-reclaim-rule'),
+    cite: { label: wording('health-check', 'mem-reclaim-cite'), href: '/read/part-3/memory/vm#contention-metrics' },
     run: ({ on }) => {
       const read = on.filter((v) => v.balloonedMiB != null);
       if (!read.length) return null;
@@ -219,90 +221,102 @@ const checksOf = (wording: Wording): Check[] => [
       const share = ((balloonOnly.length + 4 * swap.length) / read.length) * 100;
       const hit = [...new Set([...balloon, ...swap])];
       const total = hit.reduce((a, v) => a + (v.balloonedMiB ?? 0) + (v.swappedMiB ?? 0) + (v.compressedMiB ?? 0), 0);
+      const hitCount = noun.vm(hit.length), balloonCount = noun.vm(balloon.length), swapCount = noun.vm(swap.length), size = fmtGiB(total);
       return {
-        score: scoreLower(share, [0, 5, 20]), value: hit.length ? `${hit.length} VMs` : 'none',
-        title: hit.length ? `${plural(hit.length, 'VM')} ballooning, swapping or compressing memory` : 'No ballooned, swapped or compressed memory',
-        detail: hit.length
-          ? `${plural(balloon.length, 'VM')} had ballooned memory and ${plural(swap.length, 'VM')} swapped or compressed memory at export time (${fmtGiB(total)} in all). Balloon is a warning of capacity rather than contention by itself; swap or compression means the host could not satisfy the VM's memory, or the VM hit a limit. These counters are sticky, so they can reflect pressure in the past.`
-          : 'Every powered-on VM shows zero ballooned, swapped and compressed memory at export time.',
+        score: scoreLower(share, [0, 5, 20]), value: hit.length ? wording('health-check', 'value-vms', { count: hit.length }) : wording('health-check', 'value-none'),
+        title: hit.length ? wording('health-check', 'mem-reclaim-title', { count: hitCount }) : wording('health-check', 'mem-reclaim-title-none'),
+        detail: hit.length ? wording('health-check', 'mem-reclaim-detail', { balloon: balloonCount, swap: swapCount, size }) : wording('health-check', 'mem-reclaim-detail-none'),
         affected: hit.length, of: read.length,
         examples: top(hit, (v) => (v.balloonedMiB ?? 0) + 4 * ((v.swappedMiB ?? 0) + (v.compressedMiB ?? 0))).map((v) => `${v.name} (${fmtGiB((v.balloonedMiB ?? 0) + (v.swappedMiB ?? 0) + (v.compressedMiB ?? 0))})`),
       };
     },
   },
   {
-    id: 'host-memory', lens: 'memory', label: 'Host memory pressure', basis: 'threshold', needs: ['vHost'],
-    rule: 'The guide\'s red condition for infrastructure memory: an ESXi host with more than 10 MB ballooned while more than 95% of its memory is consumed. The guide also asks for it to last 10 minutes, which one export cannot show. High consumed memory on its own is fine: the guide calls near 100% an ideal goal.',
-    cite: { label: 'Part 2 · Memory alerts', href: '/read/part-2/proactive-operations/alert#memory-alerts' },
+    id: 'host-memory', lens: 'memory', label: wording('health-check', 'host-memory-label'), basis: 'threshold', needs: ['vHost'],
+    rule: wording('health-check', 'host-memory-rule'),
+    cite: { label: wording('health-check', 'host-memory-cite'), href: '/read/part-2/proactive-operations/alert#memory-alerts' },
     run: ({ activeHosts }) => {
       const read = activeHosts.filter((h) => h.memUsagePct != null && h.vmBalloonedMiB != null);
       if (!read.length) return null;
       const red = read.filter((h) => (h.vmBalloonedMiB ?? 0) > 10 && (h.memUsagePct ?? 0) > 95);
       const limits = read.filter((h) => (h.vmBalloonedMiB ?? 0) > 10 && (h.memUsagePct ?? 0) < 90);
+      const hostLine = (h: Host) => {
+        const consumed = pct(h.memUsagePct ?? 0), ballooned = fmtGiB(h.vmBalloonedMiB ?? 0), name = h.name;
+        return wording('health-check', 'host-memory-item', { name, consumed, ballooned });
+      };
+      const list = red.map(hostLine).slice(0, 3).join('; ') + (red.length > 3 ? '; …' : '');
+      const redCount = noun.host(red.length), limitCount = noun.host(limits.length);
       return {
         score: red.length ? fixed(Math.max(0, 20 - 2 * (red.length - 1))) : 100,
-        value: red.length ? `${red.length} ${red.length === 1 ? 'host' : 'hosts'}` : 'none',
-        title: red.length ? `${plural(red.length, 'host')} ballooning above 95% consumed` : 'No host meets the memory red condition',
+        value: red.length ? (red.length === 1 ? wording('health-check', 'value-host-one', { count: red.length }) : wording('health-check', 'value-host-many', { count: red.length })) : wording('health-check', 'value-none'),
+        title: red.length ? wording('health-check', 'host-memory-title', { count: redCount }) : wording('health-check', 'host-memory-title-none'),
         detail: red.length
-          ? `${red.map((h) => `${h.name} (${pct(h.memUsagePct ?? 0)} consumed, ${fmtGiB(h.vmBalloonedMiB ?? 0)} ballooned)`).slice(0, 3).join('; ')}${red.length > 3 ? '; …' : ''}. This is the guide's red condition for infrastructure memory, read at export time.`
+          ? wording('health-check', 'host-memory-detail', { list })
           : limits.length
-            ? `No host is above 95% consumed while ballooning. ${plural(limits.length, 'host')} balloon while under 90% consumed, which the guide reads as VM memory limits rather than host pressure.`
-            : 'No host is above 95% consumed while ballooning at export time.',
+            ? wording('health-check', 'host-memory-detail-limits', { count: limitCount })
+            : wording('health-check', 'host-memory-detail-none'),
         affected: red.length, of: read.length, examples: red.map((h) => h.name).slice(0, 5),
       };
     },
   },
   {
-    id: 'n1-memory', lens: 'memory', label: 'Survive a host loss', basis: 'threshold', needs: ['vHost'],
-    rule: 'With one host down, the survivors carry its load: average host memory consumed x N/(N-1). The guide\'s line is the balloon point, 99% (balloon only starts after at least 99% is used), so above 99% after a failure is red. The lower edges (90% and 95%) are Isvara\'s.',
-    cite: { label: 'Part 3 · Cluster capacity', href: '/read/part-3/provider-objects/capacity#cluster-capacity' },
+    id: 'n1-memory', lens: 'memory', label: wording('health-check', 'n1-memory-label'), basis: 'threshold', needs: ['vHost'],
+    rule: wording('health-check', 'n1-memory-rule'),
+    cite: { label: wording('health-check', 'n1-memory-cite'), href: '/read/part-3/provider-objects/capacity#cluster-capacity' },
     run: ({ activeHosts }) => {
       const read = activeHosts.filter((h) => h.memUsagePct != null);
       if (!read.length) return null;
       const n = read.length;
-      if (n < 2) return { score: 10, value: '1 host', title: 'A single host cannot survive its own loss', detail: 'One active host: losing it takes every VM in the cluster down; there is no N+1.', affected: 1, of: 1, examples: read.map((h) => h.name) };
+      if (n < 2) return { score: 10, value: wording('health-check', 'n1-memory-value-single'), title: wording('health-check', 'n1-memory-title-single'), detail: wording('health-check', 'n1-memory-detail-single'), affected: 1, of: 1, examples: read.map((h) => h.name) };
       const avg = read.reduce((a, h) => a + (h.memUsagePct ?? 0), 0) / n;
       const post = (avg * n) / (n - 1);
+      const average = pct(avg), after = pct(post), others = n - 1;
       return {
-        score: scoreLower(post, [90, 95, 99]), value: `${pct(post)} after`,
-        title: post > 99 ? `Losing a host leaves memory at ${pct(post)}` : `Memory after losing a host: ${pct(post)}`,
-        detail: `Average host memory consumed is ${pct(avg)} across ${n} hosts; with one host down the other ${n - 1} would sit at about ${pct(post)}.${post > 99 ? ' That is past the 99% balloon point, so a host failure would put the cluster under memory pressure.' : ''}`,
+        score: scoreLower(post, [90, 95, 99]), value: wording('health-check', 'n1-memory-value', { percent: after }),
+        title: post > 99 ? wording('health-check', 'n1-memory-title-over', { percent: after }) : wording('health-check', 'n1-memory-title', { percent: after }),
+        detail: [wording('health-check', 'n1-memory-detail', { average, hosts: n, others, percent: after }), post > 99 ? wording('health-check', 'n1-memory-detail-over') : ''].filter(Boolean).join(' '),
         affected: post > 90 ? n : 0, of: n, examples: top(read, (h) => h.memUsagePct ?? 0, 3).map((h) => `${h.name} (${pct(h.memUsagePct ?? 0)})`),
       };
     },
   },
   {
-    id: 'mem-overcommit', lens: 'memory', label: 'Memory overcommit', basis: 'principle', needs: ['vInfo', 'vHost'],
-    rule: 'Configured RAM of powered-on VMs against the hosts\' physical RAM. The guide\'s class-of-service examples run from 1:1 (Gold) to 2:1 (Bronze), and "you typically do not overcommit beyond 2 : 1". The band edges (1.5, 2, 2.5) are Isvara\'s reading of those classes.',
-    cite: { label: 'Part 1 · Class of service', href: '/read/part-1/your-private-cloud/service-level-agreement#class-of-service' },
+    id: 'mem-overcommit', lens: 'memory', label: wording('health-check', 'mem-overcommit-label'), basis: 'principle', needs: ['vInfo', 'vHost'],
+    rule: wording('health-check', 'mem-overcommit-rule'),
+    cite: { label: wording('health-check', 'cite-class-of-service'), href: '/read/part-1/your-private-cloud/service-level-agreement#class-of-service' },
     run: ({ on, activeHosts, svc }) => {
       const phys = activeHosts.reduce((a, h) => a + h.memMiB, 0);
       if (!phys) return null;
       const vram = on.reduce((a, v) => a + v.memMiB, 0);
       const r = vram / phys;
+      const configured = fmtGiB(vram), physical = fmtGiB(phys), now = ratio(r);
       if (svc) {
         const c = CLASS_RATIO[svc].mem;
+        const cls = svcName(svc), allowed = ratio(c);
         return {
-          score: scoreLower(r, [c, c * 1.25, c * 1.5]), value: ratio(r), basis: 'threshold',
-          cite: { label: 'Part 1 · Memory overcommit by class', href: '/read/part-1/performance-management/noisy-neighbor#solution' },
-          rule: `Graded as a ${svcName(svc)} cluster: the guide's memory SLA table sets ${svcName(svc)} at ${ratio(c)} (Gold 1 : 1, Silver 1.5 : 1, Bronze 2 : 1). At or under it is green; the yellow and orange edges (1.25x and 1.5x the class ratio) are Isvara's.`,
-          title: r > c ? `Memory overcommit ${ratio(r)}, over ${svcName(svc)}'s ${ratio(c)}` : `Memory overcommit ${ratio(r)}, within ${svcName(svc)}`,
-          detail: `${fmtGiB(vram)} configured on powered-on VMs against ${fmtGiB(phys)} of physical memory; the ${svcName(svc)} class allows ${ratio(c)}.`,
+          score: scoreLower(r, [c, c * 1.25, c * 1.5]), value: now, basis: 'threshold',
+          cite: { label: wording('health-check', 'mem-overcommit-class-cite'), href: '/read/part-1/performance-management/noisy-neighbor#solution' },
+          rule: wording('health-check', 'mem-overcommit-class-rule', { class: cls, ratio: allowed }),
+          title: r > c ? wording('health-check', 'mem-overcommit-class-title-over', { now, class: cls, ratio: allowed }) : wording('health-check', 'mem-overcommit-class-title-within', { now, class: cls }),
+          detail: wording('health-check', 'mem-overcommit-class-detail', { configured, physical, class: cls, ratio: allowed }),
           affected: 0, of: on.length, examples: [],
         };
       }
       return {
-        score: scoreLower(r, [1.5, 2, 2.5]), value: ratio(r),
-        title: `Memory overcommit ${ratio(r)}`,
-        detail: `${fmtGiB(vram)} configured on powered-on VMs against ${fmtGiB(phys)} of physical memory. ${r > 2 ? 'That is beyond the 2:1 the guide says you typically do not exceed.' : r > 1.5 ? 'Within the guide\'s classes, at the Bronze end.' : 'Within the guide\'s Gold to Silver classes.'} Set the cluster's class of service to grade it against that class.`,
+        score: scoreLower(r, [1.5, 2, 2.5]), value: now,
+        title: wording('health-check', 'mem-overcommit-title', { now }),
+        detail: [
+          wording('health-check', 'mem-overcommit-detail', { configured, physical }),
+          r > 2 ? wording('health-check', 'mem-overcommit-note-beyond') : r > 1.5 ? wording('health-check', 'mem-overcommit-note-bronze') : wording('health-check', 'mem-overcommit-note-gold-silver'),
+          wording('health-check', 'overcommit-set-class'),
+        ].join(' '),
         affected: 0, of: on.length, examples: [],
       };
     },
   },
   {
-    id: 'cpu-overcommit', lens: 'cpu', label: 'CPU overcommit', basis: 'principle', needs: ['vInfo', 'vHost'],
-    rule: 'vCPUs of powered-on VMs per hardware thread ("a VM vCPU maps to a thread, not core"). The guide\'s classes run from 1:1 to 1:4, and 4:1 to a thread (8:1 to a core) is "generally only suitable for lab, dev or simple VDI". Overcommit alone is not a problem if utilisation is low, so pair it with contention. Band edges (2, 3, 4 per thread) are Isvara\'s.',
-    cite: { label: 'Part 1 · Class of service', href: '/read/part-1/your-private-cloud/service-level-agreement#class-of-service' },
+    id: 'cpu-overcommit', lens: 'cpu', label: wording('health-check', 'cpu-overcommit-label'), basis: 'principle', needs: ['vInfo', 'vHost'],
+    rule: wording('health-check', 'cpu-overcommit-rule'),
+    cite: { label: wording('health-check', 'cite-class-of-service'), href: '/read/part-1/your-private-cloud/service-level-agreement#class-of-service' },
     run: ({ on, activeHosts, svc }) => {
       const threads = activeHosts.reduce((a, h) => a + h.cores * (h.htActive === false ? 1 : 2), 0);
       if (!threads) return null;
@@ -310,47 +324,64 @@ const checksOf = (wording: Wording): Check[] => [
       const r = vcpus / threads;
       const used = activeHosts.filter((h) => h.cpuUsagePct != null);
       const avgCpu = used.length ? used.reduce((a, h) => a + (h.cpuUsagePct ?? 0), 0) / used.length : null;
+      const vcpuText = vcpus.toLocaleString('en-GB'), threadText = threads.toLocaleString('en-GB'), now = ratio(r);
+      const usage = avgCpu != null ? wording('health-check', 'cpu-overcommit-usage', { percent: pct(avgCpu) }) : '';
       if (svc) {
         const c = CLASS_RATIO[svc].cpu;
+        const cls = svcName(svc), allowed = ratio(c);
         return {
-          score: scoreLower(r, [c, c * 1.25, c * 1.5]), value: ratio(r), basis: 'threshold',
-          rule: `Graded as a ${svcName(svc)} cluster: the guide's class-of-service table sets ${svcName(svc)} overcommit at 1:${c} (Gold 1:1, Silver 1:2, Bronze 1:4), counted per thread. At or under it is green; the yellow and orange edges (1.25x and 1.5x the class ratio) are Isvara's.`,
-          title: r > c ? `CPU overcommit ${ratio(r)} per thread, over ${svcName(svc)}'s ${ratio(c)}` : `CPU overcommit ${ratio(r)} per thread, within ${svcName(svc)}`,
-          detail: `${vcpus.toLocaleString('en-GB')} vCPUs on powered-on VMs over ${threads.toLocaleString('en-GB')} threads; the ${svcName(svc)} class allows ${ratio(c)}.${avgCpu != null ? ` Hosts averaged ${pct(avgCpu)} CPU usage at export time.` : ''}`,
+          score: scoreLower(r, [c, c * 1.25, c * 1.5]), value: now, basis: 'threshold',
+          rule: wording('health-check', 'cpu-overcommit-class-rule', { class: cls, one: c }),
+          title: r > c ? wording('health-check', 'cpu-overcommit-class-title-over', { now, class: cls, ratio: allowed }) : wording('health-check', 'cpu-overcommit-class-title-within', { now, class: cls }),
+          detail: [wording('health-check', 'cpu-overcommit-class-detail', { vcpus: vcpuText, threads: threadText, class: cls, ratio: allowed }), usage].filter(Boolean).join(' '),
           affected: 0, of: on.length, examples: [],
         };
       }
+      const assumed = activeHosts.some((h) => h.htActive == null);
       return {
-        score: scoreLower(r, [2, 3, 4]), value: ratio(r),
-        title: `CPU overcommit ${ratio(r)} per thread`,
-        detail: `${vcpus.toLocaleString('en-GB')} vCPUs on powered-on VMs over ${threads.toLocaleString('en-GB')} threads${activeHosts.some((h) => h.htActive == null) ? ' (hyper-threading assumed on where the export does not say)' : ''}.${avgCpu != null ? ` Hosts averaged ${pct(avgCpu)} CPU usage at export time.` : ''} ${r > 4 ? 'Beyond the guide\'s lab and dev level.' : 'The guide: a high overcommit by itself is fine if utilisation is low; contention decides.'} Set the cluster's class of service to grade it against that class.`,
+        score: scoreLower(r, [2, 3, 4]), value: now,
+        title: wording('health-check', 'cpu-overcommit-title', { now }),
+        detail: [
+          assumed ? wording('health-check', 'cpu-overcommit-detail-assumed', { vcpus: vcpuText, threads: threadText }) : wording('health-check', 'cpu-overcommit-detail', { vcpus: vcpuText, threads: threadText }),
+          usage,
+          r > 4 ? wording('health-check', 'cpu-overcommit-beyond') : wording('health-check', 'cpu-overcommit-fine'),
+          wording('health-check', 'overcommit-set-class'),
+        ].filter(Boolean).join(' '),
         affected: 0, of: on.length, examples: [],
       };
     },
   },
   {
-    id: 'vm-size', lens: 'cpu', label: 'VM size against the host', basis: 'threshold', needs: ['vInfo', 'vHost'],
-    rule: 'From the guide: a VM wider than a host\'s cores per socket crosses the NUMA boundary; one above 45% of the host\'s threads is a monster VM (two cannot run at once); and a VM should not exceed the host\'s physical cores. Scored on the worst VM.',
-    cite: { label: 'Part 1 · Maximum VM size', href: '/read/part-1/performance-management/noisy-neighbor#solution' },
+    id: 'vm-size', lens: 'cpu', label: wording('health-check', 'vm-size-label'), basis: 'threshold', needs: ['vInfo', 'vHost'],
+    rule: wording('health-check', 'vm-size-rule'),
+    cite: { label: wording('health-check', 'vm-size-cite'), href: '/read/part-1/performance-management/noisy-neighbor#solution' },
     run: ({ on, hosts }) => {
       const byName = new Map(hosts.map((h) => [h.name.toLowerCase(), h]));
+      type Why = 'cores' | 'threads' | 'numa' | '';
       const rated = on.map((v) => {
         const h = byName.get(v.host.toLowerCase());
         if (!h || !h.cores) return null;
         const threads = h.cores * (h.htActive === false ? 1 : 2);
-        const [s, why] = v.cpus > h.cores ? [10, `more vCPUs than ${h.name}'s ${h.cores} physical cores`]
-          : v.cpus > 0.45 * threads ? [35, `over 45% of ${h.name}'s ${threads} threads`]
-            : h.coresPerSocket && v.cpus > h.coresPerSocket ? [60, `wider than ${h.name}'s ${h.coresPerSocket} cores per socket (NUMA node)`]
+        const [s, why]: [number, Why] = v.cpus > h.cores ? [10, 'cores']
+          : v.cpus > 0.45 * threads ? [35, 'threads']
+            : h.coresPerSocket && v.cpus > h.coresPerSocket ? [60, 'numa']
               : [100, ''];
-        return { v, s, why };
-      }).filter((x): x is { v: Vm; s: number; why: string } => x != null);
+        return { v, h, threads, s, why };
+      }).filter((x): x is { v: Vm; h: Host; threads: number; s: number; why: Why } => x != null);
       if (!rated.length) return null;
       const bad = rated.filter((x) => x.s < 100).sort((a, b) => a.s - b.s);
       const worst = bad[0];
+      // The reason is written for the widest VM only: it is the one the detail names.
+      const reason = (x: (typeof rated)[number]) => {
+        const host = x.h.name, cores = x.h.cores, threads = x.threads, perSocket = x.h.coresPerSocket ?? 0;
+        return x.why === 'cores' ? wording('health-check', 'vm-size-why-cores', { host, cores }) : x.why === 'threads' ? wording('health-check', 'vm-size-why-threads', { host, threads }) : wording('health-check', 'vm-size-why-numa', { host, perSocket });
+      };
+      const badCount = noun.vm(bad.length);
+      const worstWhy = worst ? reason(worst) : '';
       return {
-        score: worst ? worst.s : 100, value: bad.length ? `${bad.length} VMs` : 'all fit',
-        title: worst ? `${plural(bad.length, 'VM')} too wide for their host` : 'Every VM fits its host',
-        detail: worst ? `Widest: ${worst.v.name} at ${worst.v.cpus} vCPUs, ${worst.why}.` : 'No VM is wider than its host\'s cores per socket.',
+        score: worst ? worst.s : 100, value: bad.length ? wording('health-check', 'value-vms', { count: bad.length }) : wording('health-check', 'vm-size-value-fit'),
+        title: worst ? wording('health-check', 'vm-size-title', { count: badCount }) : wording('health-check', 'vm-size-title-none'),
+        detail: worst ? wording('health-check', 'vm-size-detail', { vm: worst.v.name, cpus: worst.v.cpus, why: worstWhy }) : wording('health-check', 'vm-size-detail-none'),
         affected: bad.length, of: rated.length, examples: bad.slice(0, 5).map((x) => `${x.v.name} (${x.v.cpus} vCPU)`),
       };
     },
@@ -499,6 +530,7 @@ const checksOf = (wording: Wording): Check[] => [
     },
   },
 ];
+};
 /** What each check is, for the pages that list the checks without a report. */
 export const checkInfo = (wording: Wording) => checksOf(wording).map(({ id, lens, label, basis, rule, cite, needs }) => ({ id, lens, label, basis, rule, cite, needs }));
 
