@@ -22,14 +22,6 @@ const UNIT = { usd: 'US$', gb: 'GB', tb: 'TB', pct: '%', cores: 'cores', years: 
 const STEPS = [1, 2, 3, 4, 5, 6];
 const hair = 'rgba(var(--line-rgb),.12)';
 const anchor = (id: string) => `n-${id}`;
-const TAKES: Record<number, string[]> = {
-  1: [], 2: [], 3: ['sellable-threads', 'sellable-memory-tiered'], 4: ['standard-vm-year', 'fit'],
-  5: ['invest-host', 'sellable-threads', 'sellable-memory', 'fit', 'standard-vm-year'], 6: ['standard-vm-year', 'fit', 'invest-host'],
-};
-const GIVES: Record<number, string[]> = {
-  1: ['standard-vm-year', 'unit-cpu', 'unit-ram', 'unit-disk'], 2: ['sellable-threads', 'sellable-memory-tiered'], 3: ['fit'], 4: ['invest-host'],
-  5: ['price-vm-gold', 'price-vm-silver', 'price-vm-bronze'], 6: ['saving-total', 'saving-year', 'saving-pct'],
-};
 const HEADLINE: Record<number, string> = { 1: 'standard-vm-year', 2: 'buffer-total', 3: 'fit', 4: 'invest-host', 5: 'price-vm-silver', 6: 'saving-year' };
 
 const fmtDate = (iso: string) => new Date(`${iso}T00:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
@@ -55,7 +47,6 @@ export default function TcoCalculator() {
   const [step, setStep] = useState(1);
   const [moved, setMoved] = useState<Set<string>>(new Set());
   const [lastStep, setLastStep] = useState<number | null>(null);
-  const [mark, setMark] = useState<string | null>(null);
   const res = useMemo(() => computeTco(inp), [inp]);
   const ok = usable(res);
   const headingRef = useRef<HTMLHeadingElement>(null);
@@ -188,18 +179,9 @@ export default function TcoCalculator() {
     }
   };
 
-  /** Open the step of a number, scroll to it and mark it for a moment. */
-  const jump = (id: string) => {
-    const n = res.nums[id];
-    if (n) setStep(n.step);
-    setMark(id);
-    setTimeout(() => { document.getElementById(anchor(id))?.scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 60);
-    setTimeout(() => setMark((m) => (m === id ? null : m)), 2600);
-  };
-
   // ---- pieces (called as functions, so an input keeps its focus while the visitor types) ----
   const field = (p: { k: keyof TcoInput; id: string; text: string; hint?: string; unit?: string; min?: number; step?: number }) => (
-    <label key={p.id} id={anchor(p.id)} data-number={p.id} className={mark === p.id ? 'tco-hl' : undefined} style={{ display: 'grid', gridTemplateColumns: 'minmax(0,1fr) 120px 52px', gap: '4px 12px', alignItems: 'center', padding: '10px 0', borderBottom: '1px solid rgba(var(--line-rgb),.07)' }}>
+    <label key={p.id} id={anchor(p.id)} data-number={p.id} style={{ display: 'grid', gridTemplateColumns: 'minmax(0,1fr) 120px 52px', gap: '4px 12px', alignItems: 'center', padding: '10px 0', borderBottom: '1px solid rgba(var(--line-rgb),.07)' }}>
       <span style={{ minWidth: 0 }}>
         <span style={{ display: 'block', fontSize: '14.5px', color: 'var(--ink3)', lineHeight: 1.35 }}>{p.text}</span>
         {p.hint && <span style={{ display: 'block', marginTop: '3px', fontSize: '12.5px', color: 'var(--mute)', lineHeight: 1.45 }}>{p.hint}</span>}
@@ -215,7 +197,7 @@ export default function TcoCalculator() {
     if (!n) return null;
     const flash = moved.has(id);
     return (
-      <div key={id} id={anchor(id)} data-number={id} className={`${mark === id ? 'tco-hl ' : ''}${flash ? 'tco-flash' : ''}`} style={{ padding: '10px 0', borderBottom: '1px solid rgba(var(--line-rgb),.07)' }}>
+      <div key={id} id={anchor(id)} data-number={id} className={flash ? 'tco-flash' : undefined} style={{ padding: '10px 0', borderBottom: '1px solid rgba(var(--line-rgb),.07)' }}>
         <div style={{ display: 'flex', alignItems: 'baseline', gap: '12px' }}>
           <span style={{ flex: 1, minWidth: 0, fontSize: '14.5px', color: 'var(--ink3)' }}>{label[id]}</span>
           <span style={{ fontFamily: MONO, fontSize: opts.big ? '20px' : '15px', fontWeight: opts.big ? 600 : 500, fontVariantNumeric: 'tabular-nums', whiteSpace: 'nowrap' }}>
@@ -236,24 +218,6 @@ export default function TcoCalculator() {
   const sub = (text: string) => <h3 style={h3}>{text}</h3>;
   const block = (children: React.ReactNode, key?: string) => <div key={key} style={{ marginTop: '18px' }}>{children}</div>;
   const row = (name: string, value: string) => <div style={{ display: 'flex', justifyContent: 'space-between', gap: '12px' }}><span>{name}</span><span style={{ fontFamily: MONO }}>{value}</span></div>;
-
-  const takes = (n: number) => (
-    <p style={lineStyle} data-takes>
-      <b style={lineLabel}>{wording('tool-tco-calculator', 'takes-from')}</b>{' '}
-      {TAKES[n].length === 0 ? wording('tool-tco-calculator', 'takes-from-nothing') : TAKES[n].map((id, i) => (
-        <span key={id}>
-          {i > 0 && ' · '}
-          <a href={`#${anchor(id)}`} onClick={(e) => { e.preventDefault(); jump(id); }} style={{ color: 'var(--accent)' }}>{label[id]}</a>
-        </span>
-      ))}
-    </p>
-  );
-  const gives = (n: number) => (
-    <p style={lineStyle} data-gives>
-      <b style={lineLabel}>{wording('tool-tco-calculator', 'gives')}</b>{' '}
-      {GIVES[n].map((id, i) => <span key={id}>{i > 0 && ' · '}{label[id]}: <span style={{ fontFamily: MONO, color: 'var(--ink)' }}>{res.nums[id] ? show(res.nums[id]) : '·'}</span></span>)}
-    </p>
-  );
 
   // ---- the step texts ----
   const short = [
@@ -635,21 +599,23 @@ export default function TcoCalculator() {
         {/* The map: six boxes joined by arrows, each with its main number; a box opens its step (R-TOOL-011). */}
         <nav id="tco-map" aria-label={wording('tool-tco-calculator', 'map-label')} data-map style={{ marginTop: '24px', scrollMarginTop: '80px' }}>
           <Kicker>{wording('tool-tco-calculator', 'map-label')}</Kicker>
-          <ol style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'stretch', gap: '8px', listStyle: 'none', margin: '10px 0 0', padding: 0 }}>
+          <ol style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))', gridAutoRows: '1fr', alignItems: 'stretch', gap: '8px', listStyle: 'none', margin: '10px 0 0', padding: 0 }}>
             {STEPS.map((n) => (
-              <li key={n} style={{ display: 'flex', alignItems: 'center', gap: '8px', flex: '1 1 150px', minWidth: 0 }}>
+              <li key={n} style={{ display: 'flex', alignItems: 'stretch', gap: '8px', minWidth: 0 }}>
                 <button
                   type="button" data-map-box={n} aria-current={step === n ? 'step' : undefined} aria-label={`${short[n - 1]}: ${headline(n)}`}
                   onClick={() => go(n)}
                   className="h-soft12"
-                  style={{ flex: 1, minWidth: 0, display: 'block', textAlign: 'left', color: 'inherit', cursor: 'pointer', padding: '12px 14px', border: `${step === n ? 2 : 1}px solid ${step === n || lastStep === n ? 'var(--accent)' : hair}`, borderRadius: '12px', background: 'var(--panel)' }}
+                  style={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column', justifyContent: 'flex-start', alignItems: 'stretch', alignSelf: 'stretch', textAlign: 'left', color: 'inherit', cursor: 'pointer', padding: '12px 14px', border: `2px solid ${step === n || lastStep === n ? 'var(--accent)' : hair}`, borderRadius: '12px', background: 'var(--panel)' }}
                 >
                   <span style={{ display: 'block', fontFamily: MONO, fontSize: '10.5px', color: 'var(--mute)' }}>{n} · {short[n - 1]}</span>
                   <span style={{ display: 'block', marginTop: '4px', fontSize: '19px', fontWeight: 500, fontVariantNumeric: 'tabular-nums', overflowWrap: 'anywhere' }}>{headline(n)}</span>
                   <span style={{ display: 'block', marginTop: '2px', fontSize: '11.5px', color: 'var(--mute)', lineHeight: 1.3 }}>{label[HEADLINE[n]]}</span>
                   {lastStep === n && <span data-last-changed style={{ display: 'block', marginTop: '4px', fontFamily: MONO, fontSize: '10.5px', color: 'var(--accent)' }}>↑ {wording('tool-tco-calculator', 'moved-mark')}</span>}
                 </button>
-                {n < 6 && <span aria-hidden data-map-arrow style={{ color: 'var(--mute)', fontFamily: MONO }}>→</span>}
+                {n < 6
+                  ? <span aria-hidden data-map-arrow style={{ color: 'var(--mute)', fontFamily: MONO, alignSelf: 'center' }}>→</span>
+                  : <span aria-hidden style={{ visibility: 'hidden', fontFamily: MONO, alignSelf: 'center' }}>→</span>}
               </li>
             ))}
           </ol>
@@ -670,9 +636,7 @@ export default function TcoCalculator() {
               <div style={{ fontFamily: MONO, fontSize: '11.5px', color: 'var(--accent)' }}>{wording('tool-tco-calculator', 'step-number', { n: step })}</div>
               <h2 id={`step-title-${step}`} ref={headingRef} tabIndex={-1} style={{ margin: '4px 0 0', fontSize: '22px', fontWeight: 600, letterSpacing: '-.01em', outline: 'none' }}>{title[step - 1]}</h2>
               <p style={{ margin: '8px 0 0', fontSize: '14.5px', color: 'var(--mute)' }}>{blurb[step - 1]}</p>
-              {takes(step)}
               <div style={{ marginTop: '14px' }}>{stepBody}</div>
-              {gives(step)}
               <div style={{ marginTop: '18px', display: 'flex', justifyContent: 'space-between', gap: '12px' }}>
                 <button type="button" data-back onClick={() => go(step - 1)} disabled={step === 1} className="h-soft12" style={navButton(step === 1)}>{wording('tool-tco-calculator', 'back')}</button>
                 <button type="button" data-next onClick={() => go(step + 1)} disabled={step === 6} className="h-soft12" style={navButton(step === 6, true)}>{wording('tool-tco-calculator', 'next')}</button>
@@ -712,7 +676,6 @@ export default function TcoCalculator() {
 // ---- small shared pieces ----
 const srOnly: React.CSSProperties = { position: 'absolute', width: 1, height: 1, margin: -1, padding: 0, overflow: 'hidden', clip: 'rect(0 0 0 0)', whiteSpace: 'nowrap', border: 0 };
 const lineStyle: React.CSSProperties = { margin: '10px 0 0', fontSize: '13.5px', lineHeight: 1.6, color: 'var(--mute)' };
-const lineLabel: React.CSSProperties = { fontFamily: MONO, fontSize: '11px', letterSpacing: '.06em', textTransform: 'uppercase', color: 'var(--accent)', fontWeight: 500 };
 const tableStyle: React.CSSProperties = { width: '100%', borderCollapse: 'collapse', fontSize: '14px' };
 const td: React.CSSProperties = { padding: '8px 10px 8px 0', borderBottom: '1px solid rgba(var(--line-rgb),.07)', verticalAlign: 'middle' };
 const h3: React.CSSProperties = { margin: 0, fontSize: '16px', fontWeight: 600 };

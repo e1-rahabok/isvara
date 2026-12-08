@@ -49,17 +49,18 @@ try {
         expect(!(await page.locator('[data-tco-flow]').isVisible()), `on a phone at ${at}: the flow is hidden`)
         await ctx.close(); continue
       }
-      // 011a: the map has six boxes and five arrows; one step shows at a time, in order, with Takes from and Gives
+      // 011a: the map has six boxes and five arrows; one step shows at a time, in order, with no Takes from or Gives line
       expect(await page.locator('[data-map-box]').count() === 6 && await page.locator('[data-map-arrow]').count() === 5, `011a at ${at}: the map has six boxes and five arrows`)
       for (let n = 1; n <= 6; n++) {
         expect(await page.locator('section[data-step]').count() === 1 && await page.locator(`section[data-step="${n}"]`).count() === 1, `011a at ${at}: step ${n} shows alone`)
         const s = page.locator(`section[data-step="${n}"]`)
-        expect(await s.locator('[data-takes]').count() === 1 && await s.locator('[data-gives]').count() === 1, `011a at ${at}: step ${n} has Takes from and Gives`)
+        expect(await s.locator('[data-takes]').count() === 0 && await s.locator('[data-gives]').count() === 0, `011a at ${at}: step ${n} has no Takes from and no Gives`)
         expect((await s.locator('h2').innerText()).includes(W(`step-${n}-title`)), `011a at ${at}: step ${n} has its question as its title`)
         if (n < 6) await page.locator('[data-next]').click()
       }
       for (let n = 5; n >= 1; n--) await page.locator('[data-back]').click()
-      expect((await page.locator('section[data-step="1"] [data-takes]').innerText()).includes(W('takes-from-nothing')), `011a at ${at}: step 1 takes nothing`)
+      { const boxes = await page.locator('[data-map-box]').evaluateAll((els) => els.map((e) => { const r = e.getBoundingClientRect(); return [Math.round(r.top), Math.round(r.height)] })); const rowTops = [...new Set(boxes.map((b) => b[0]))]; expect(new Set(boxes.map((b) => b[1])).size === 1, `011a at ${at}: the six boxes have one height`); expect(rowTops.length >= 1 && boxes.length === 6, `011a at ${at}: six boxes in rows with one top each`)
+        const offsets = await page.locator('[data-map-box]').evaluateAll((els) => els.map((e) => { const t = e.firstElementChild.getBoundingClientRect().top - e.getBoundingClientRect().top; return Math.round(t) })); expect(new Set(offsets).size === 1, `011a at ${at}: the text starts at the same offset in all six boxes (${offsets.join(', ')})`) }
       // the number of the Excel's defaults: no word "example", no cell reference, no file input
       const text = await page.locator('main:not(.desktop-invite)').innerText()
       expect(!/\bexample\b/i.test(text), `rule: no word example on the page at ${at}`)
