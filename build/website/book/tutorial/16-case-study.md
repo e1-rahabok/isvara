@@ -157,6 +157,13 @@ Four connected repositories make one product. A knowledge service answers like a
 - **The fix.** Each check was met as written. The line in the roadmap stays unticked until QA marks it.
 - **Lesson.** Before a domain move, list what the old project holds that the new one lacks: stores, keys and the rule that decides indexing. A hidden value cannot be copied, so plan a new one. Ask the author for the one click an agent cannot make, and say exactly where.
 
+## Day nineteen: one workbook
+
+- **The question.** The author found that the TCO calculator mixed two Excel workbooks and said to use only the attached one. The ruling is in the author's record, section "The TCO calculator follows one workbook, with live infographics and monthly cloud prices". The message was cut off in the middle of a sentence. The coordinator wrote its reading of the missing part beside the ruling, marked as a reading.
+- **What happened.** The builder rebuilt the page as a flow of six steps, with drawings that compute their figures, and prices from the three providers' price lists, refreshed on the first of each month. QA failed the first build on six rows. Three were real mistakes: a source line without an ID, an old sentence on another page that still named the removed file upload, and a drawing that hid a negative balance. One test accepted two answers, so it could not fail. The roadmap check could not pass until the roadmap line was on the workspace's main branch. The author also edited a note in one repository only. The note must equal its master in another repository, so main went red until the same edit reached the master.
+- **The fix.** The line went to main first. The test now checks one exact figure, and QA proved it by breaking the formula. The page says why the first view may not balance. The choices where the page departs from the workbook went into the requirement.
+- **Lesson.** Read the one source the author names, and reproduce its figures with its own inputs before changing any default. A test that accepts two answers proves nothing. Search every page for a feature you remove. When a file has a master elsewhere, edit the master.
+
 ## Lessons by chapter
 
 | Chapter | Lesson |
@@ -191,3 +198,6 @@ Four connected repositories make one product. A knowledge service answers like a
 | 12 | A yes or no prompt stops an agent: name the exact click for the author |
 | 7 | A list rule can empty another caller's list: test every caller |
 | 12 | One repository owns a requirement; others link to it |
+| 7 | A test that accepts two answers cannot fail: assert one exact figure |
+| 12 | Put the roadmap line on main before the pull request that names it |
+| 9 | When the author edits a copy, make the same edit in the master |
