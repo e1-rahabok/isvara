@@ -11,7 +11,8 @@
     "app/page.tsx"
   ],
   "tool-tco-calculator": [
-    "user-interface/tools/TcoCalculator.tsx"
+    "user-interface/tools/TcoCalculator.tsx",
+    "user-interface/tools/TcoDrawings.tsx"
   ],
   "frame": [
     "user-interface/frame/Shell.tsx",

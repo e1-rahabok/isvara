@@ -44,7 +44,7 @@ function build(entry) {
   }
 }
 fs.rmSync(OUT, { recursive: true, force: true });
-for (const f of ['site-logic/health-check/parse.ts', 'site-logic/health-check/workbook.ts', 'site-logic/health-check/csv.ts', 'site-logic/health-check/counters.ts', 'site-logic/health-check/analyse.ts', 'site-logic/health-check/sample.ts', 'site-logic/health-check/report.ts', 'site-logic/health-check/anonymise.ts', 'site-logic/health-check/names.ts', 'site-logic/answering/aliases.ts', 'site-logic/health-check/fleet.ts', 'site-logic/calculators/tcoEstate.ts']) {
+for (const f of ['site-logic/health-check/parse.ts', 'site-logic/health-check/workbook.ts', 'site-logic/health-check/csv.ts', 'site-logic/health-check/counters.ts', 'site-logic/health-check/analyse.ts', 'site-logic/health-check/sample.ts', 'site-logic/health-check/report.ts', 'site-logic/health-check/anonymise.ts', 'site-logic/health-check/names.ts', 'site-logic/answering/aliases.ts', 'site-logic/health-check/fleet.ts']) {
   if (fs.existsSync(path.join(ROOT, f))) build(f);
 }
 const load = (rel) => import(pathToFileURL(path.join(OUT, rel.replace(/\.ts$/, '.mjs'))).href);
@@ -460,21 +460,6 @@ ok(aowCheck.score === scoreFor('cpu_ready', 6).score && aowCheck.score > scoreFo
 const oldLink = parseLive({ v: 1, clusters: [{ cluster: 'c', vms: 3, metrics: { cpu_ready: { value: 9, vm: 'v', of: 3, over: 2, examples: [] } } }] }, wording);
 ok(oldLink.clusters[0].metrics.cpu_ready.depth === 9, 'a live link from before depth existed scores on its worst VM');
 
-
-// T-TOOL-013a (R-TOOL-013): the TCO calculator reads the estate with the health check's reader and its class-from-name rule
-const { estateFromInventory } = await load('site-logic/calculators/tcoEstate.ts');
-const estateInv = parseInventory([
-  { name: 'vInfo', rows: [['VM', 'Powerstate', 'Template', 'CPUs', 'Memory', 'Provisioned MiB', 'Cluster', 'Host'],
-    ['a', 'poweredOn', 'False', 4, 16384, 524288, 'silver-02', 'h1'], ['b', 'poweredOn', 'False', 2, 8192, 524288, 'gold-01', 'h1'],
-    ['c', 'poweredOn', 'False', 6, 24576, 524288, 'prod', 'h2'], ['d', 'poweredOff', 'False', 8, 32768, 524288, 'prod', 'h2'], ['t', 'poweredOn', 'True', 8, 32768, 524288, 'prod', 'h2']] },
-  { name: 'vHost', rows: [['Host', 'Cluster', '# CPU', 'Cores per CPU', '# Cores', '# Memory'], ['h1', 'prod', 2, 32, 64, 786432], ['h2', 'prod', 2, 32, 64, 786432], ['h3', 'prod', 1, 16, 16, 131072]] },
-]);
-const est = estateFromInventory(estateInv, analyseMod.classFromName, 'silver');
-ok(est.vms === 3, `the powered-on VMs that are not templates are counted (got ${est?.vms})`);
-ok(est.counts.join() === '1,2,0', `a cluster "silver-02" is Silver, "gold-01" is Gold, the rest take the chosen class (got ${est.counts})`);
-ok(est.vcpu === 4 && est.memoryGB === 16 && est.diskTB === 0.5, `the averages: 4 vCPU, 16 GB, 0.5 TB (got ${est.vcpu}, ${est.memoryGB}, ${est.diskTB})`);
-ok(est.host && est.host.cores === 64 && est.host.sockets === 2 && est.host.memoryGB === 768, 'the most common host: 64 cores in 2 sockets, 768 GB');
-ok(estateFromInventory(estateInv, analyseMod.classFromName, 'bronze').counts.join() === '1,1,1', 'the chosen class for VMs with no class in the cluster name changes the split');
 
 console.log(failed ? `\n${failed} check(s) FAILED` : '\nall checks passed');
 process.exit(failed ? 1 : 0);

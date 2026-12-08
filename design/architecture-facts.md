@@ -68,7 +68,7 @@ Sources are paths in a repository: `isvara` is this repository, `agent-e2` and `
   - Source: `isvara:CLAUDE-PROJECT.md`: "Search is a local keyword scan ... A vector store or retrieval service needs a requirement that names it first."; `app/api/search/route.ts` calls only `searchAnswer`
 - **F31**: The health check reads an RVTools export in the browser and sends nothing to a server.
   - Source: `isvara:requirements/tools.md` R-TOOL-008: "reads the files in the browser and uploads nothing"
-- **F32**: The TCO calculator reads the same export the same way.
+- **F32**: The TCO calculator has no file upload.
   - Source: `isvara:requirements/tools.md` R-TOOL-013; `build/website/user-interface/tools/TcoCalculator.tsx`
 - **F33**: SheetJS opens the workbook; it is open source.
   - Source: `isvara:THIRD-PARTY-NOTICES.md`: `xlsx` 0.20.3, SheetJS, Apache-2.0, "reading RVTools workbooks in the browser"

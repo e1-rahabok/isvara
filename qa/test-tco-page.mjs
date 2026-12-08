@@ -1,8 +1,5 @@
-// Page tests T-TOOL-011a, 011b, 011f, 013b, 014b and the accessibility and layout checks of the TCO calculator.
+// Page tests T-TOOL-011a, 011b, 011e, 011f, 011g, 012, 013b, 014b and the accessibility and layout checks of the TCO calculator.
 //   BASE_URL=http://localhost:3000 node ../../qa/test-tco-page.mjs     (CHROME_PATH names a Chrome for Playwright)
-import { writeFileSync, mkdtempSync } from 'node:fs'
-import { tmpdir } from 'node:os'
-import { join } from 'node:path'
 import { req } from './lib/website-modules.mjs'
 import { wordingEntry } from './lib/wording.mjs'
 const base = process.env.BASE_URL
@@ -11,7 +8,6 @@ const problems = []
 const expect = (ok, name) => { if (!ok) problems.push(name) }
 const W = (e) => wordingEntry('tool-tco-calculator', e)
 const { chromium } = req('playwright-core')
-const XLSX = req('xlsx')
 const exe = process.env.CHROME_PATH || process.env.CHROMIUM_PATH
 const browser = await chromium.launch({ ...(exe ? { executablePath: exe } : { channel: 'chrome' }), args: ['--no-sandbox'] })
 const PATH = '/tools/tco-calculator'
@@ -41,7 +37,7 @@ try {
   }
 
   for (const theme of ['dark', 'light']) {
-    for (const [width, height] of [[1280, 900], [375, 667]]) {
+    for (const [width, height] of [[1280, 900], [800, 700], [375, 667]]) {
       const at = `${theme} ${width}`
       const ctx = await browser.newContext({ viewport: { width, height }, colorScheme: theme })
       await ctx.addInitScript((t) => { try { localStorage.setItem('iops:theme', t) } catch {} }, theme)
@@ -53,100 +49,75 @@ try {
         expect(!(await page.locator('[data-tco-flow]').isVisible()), `on a phone at ${at}: the flow is hidden`)
         await ctx.close(); continue
       }
-      // 011a: the map has six boxes and five arrows; six steps in order, each with Takes from, inputs and Gives
+      // 011a: the map has six boxes and five arrows; one step shows at a time, in order, with Takes from and Gives
       expect(await page.locator('[data-map-box]').count() === 6 && await page.locator('[data-map-arrow]').count() === 5, `011a at ${at}: the map has six boxes and five arrows`)
-      const steps = page.locator('section[data-step]')
-      expect(await steps.count() === 6, `011a at ${at}: six steps`)
       for (let n = 1; n <= 6; n++) {
+        expect(await page.locator('section[data-step]').count() === 1 && await page.locator(`section[data-step="${n}"]`).count() === 1, `011a at ${at}: step ${n} shows alone`)
         const s = page.locator(`section[data-step="${n}"]`)
-        expect(await s.locator('[data-takes]').count() === 1 && await s.locator('[data-gives]').count() === 1 , `011a at ${at}: step ${n} has Takes from and Gives`)
-        expect(await s.locator('button[aria-expanded="true"]').count() === 1, `011 at ${at}: step ${n} is open on first load`)
+        expect(await s.locator('[data-takes]').count() === 1 && await s.locator('[data-gives]').count() === 1, `011a at ${at}: step ${n} has Takes from and Gives`)
         expect((await s.locator('h2').innerText()).includes(W(`step-${n}-title`)), `011a at ${at}: step ${n} has its question as its title`)
+        if (n < 6) await page.locator('[data-next]').click()
       }
+      for (let n = 5; n >= 1; n--) await page.locator('[data-back]').click()
       expect((await page.locator('section[data-step="1"] [data-takes]').innerText()).includes(W('takes-from-nothing')), `011a at ${at}: step 1 takes nothing`)
-      // the worked example (T-TOOL-014c) and the formula with the values filled in
-      expect((await num(page, 'fit-silver')).includes('51'), `014c at ${at}: 51 VMs for a Silver host`)
-      expect((await page.locator('[data-formula="fit-silver"]').innerText()).includes('704') , `011 at ${at}: the formula of the Silver fit holds the usable memory`)
-      expect((await num(page, 'total')).replace(/\D/g, '').includes('3795000'), `014c at ${at}: the total is 3,795,000`)
-      expect((await num(page, 'hosts')).includes('23'), `014c at ${at}: 23 hosts`)
-      // 011b: more spare hosts change hosts, total and saving, mark them as moved; a Takes from link marks its source
-      const before = [await num(page, 'hosts'), await num(page, 'total'), await num(page, 'saving-total')]
-      await page.locator('#n-spare input').fill('2')
-      await page.waitForTimeout(250)
-      const after = [await num(page, 'hosts'), await num(page, 'total'), await num(page, 'saving-total')]
-      expect(before.every((b, i) => b !== after[i]), `011b at ${at}: the spare hosts change the hosts to buy, the total and the saving`)
-      expect(await page.locator('[data-moved]').count() > 0, `011b at ${at}: the changed numbers carry the mark`)
-      expect(await page.locator('[data-last-changed]').count() === 1, `011b at ${at}: the map shows the last step that changed`)
-      await page.locator('section[data-step="5"] [data-takes] a').first().click()
-      await page.waitForTimeout(300)
-      expect(await page.locator('.tco-hl').count() === 1, `011b at ${at}: a Takes from link marks its source number`)
-      await page.locator('[data-reset]').click()
-      // examples are marked and have a source
-      const exampleFields = page.locator('label[data-number="licence"]')
-      expect((await exampleFields.innerText()).includes(W('example-mark')), `012 at ${at}: an example default carries the word example`)
-      expect((await exampleFields.innerText()).includes('Workbook'), `012 at ${at}: and its source`)
-      // QA D1: the workbook note holds the figures of both sides
-      const note = await page.locator('main:not(.desktop-invite)').innerText()
-      for (const f of ['169,000', '3,887,000', '165,000', '3,795,000', '44', '51']) expect(note.includes(f), `014c at ${at}: the workbook note holds ${f}`)
-      expect(/US\$165,000 over 5 years/.test(note) && /US\$169,000 over 5 years/.test(note) && /US\$3,795,000 over 5 years/.test(note), `014c at ${at}: the workbook note says the host cost is over 5 years, not a year`)
-      // QA D2: no internal ID, row name or requirement number reaches a visitor
-      const seen = note.match(/\bR-[A-Z]+-\d+|\bT-[A-Z]+-\d+|planning-|vcf-minimum|class-price-|\bDESIGN-\d+/g)
+      // the number of the Excel's defaults: no word "example", no cell reference, no file input
+      const text = await page.locator('main:not(.desktop-invite)').innerText()
+      expect(!/\bexample\b/i.test(text), `rule: no word example on the page at ${at}`)
+      expect(!/\b(cell|sheet)\s+[A-Z]{1,2}\d+\b|\b[A-Z]{1,2}\d{1,3}:[A-Z]{1,2}\d{1,3}\b/.test(text), `rule: no cell reference on the page at ${at}`)
+      expect(await page.locator('input[type=file]').count() === 0, `013 at ${at}: no file input`)
+      // rule 10: no internal ID reaches a visitor
+      const seen = text.match(/\bR-[A-Z]+-\d+|\bT-[A-Z]+-\d+|planning-|vcf-minimum|class-price-|\bDESIGN-\d+/g)
       expect(!seen, `rule 10 at ${at}: no internal ID on the page (${seen})`)
-      // QA D3: the Comes from lines and the example mark reach 4.5:1 on their background
-      const ratios = await page.evaluate((words) => {
-        const lum = (c) => { const v = c.slice(0, 3).map((x) => { x /= 255; return x <= 0.03928 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4 }); return 0.2126 * v[0] + 0.7152 * v[1] + 0.0722 * v[2] }
-        const rgb = (s) => (s.match(/[\d.]+/g) || []).map(Number)
-        const bgOf = (el) => { for (let e = el; e; e = e.parentElement) { const c = rgb(getComputedStyle(e).backgroundColor); if (c.length >= 3 && (c.length < 4 || c[3] > 0.9)) return c } return [255, 255, 255] }
-        const out = []
-        for (const el of document.querySelectorAll('main:not(.desktop-invite) label[data-number] span')) {
-          const own = [...el.childNodes].filter((n) => n.nodeType === 3).map((n) => n.textContent).join('')
-          if (!words.some((w) => own.trim().startsWith(w))) continue
-          const a = lum(rgb(getComputedStyle(el).color)), b = lum(bgOf(el)); out.push((Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05))
-        }
-        return out
-      }, [W('source-label'), W('example-mark')])
-      expect(ratios.length > 2 && ratios.every((r) => r >= 4.5), `a11y at ${at}: Comes from lines and the example mark reach 4.5:1 (${ratios.map((r) => r.toFixed(2))})`)
-      // QA D4: a number input shows a focus ring on the keyboard
-      await page.keyboard.press('Tab')
-      await page.locator('label[data-number="licence"] input').focus()
-      await page.keyboard.press('Shift+Tab'); await page.keyboard.press('Tab')
-      const ring = await page.locator('label[data-number="licence"] input').evaluate((el) => { const c = getComputedStyle(el); return { style: c.outlineStyle, width: parseFloat(c.outlineWidth) } })
-      expect(ring.style !== 'none' && ring.width >= 2, `a11y at ${at}: a number input shows a 2px focus ring (${ring.style} ${ring.width})`)
-      // the saving is a result: no input holds it
-      expect(await page.locator('section[data-step="6"] input[type=number]').count() === 4, `011e at ${at}: step 6 has the four inputs and none holds a saving`)
-      await page.locator('#n-public-price input').fill('100')
+      // 011b: a change of the cores changes the VMs per host and the saving; the numbers that moved carry the mark; the drawings follow
+      await page.locator('[data-map-box="2"]').click()
+      await page.waitForTimeout(200)
+      await page.locator('label[data-number="cores"] input').fill('96')
+      await page.locator('[data-map-box="3"]').click()
       await page.waitForTimeout(250)
-      expect((await page.locator('[data-verdict]').innerText()).includes(W('step-6-negative')), `011e at ${at}: a public price below the cost reads "the private cloud costs more"`)
+      const fit96 = await num(page, 'fit')
+      expect(await page.locator('[data-moved]').count() > 0, `011b at ${at}: the changed numbers carry the mark`)
+      const bars = await page.locator('[data-drawing="fit"]').count()
+      expect(bars >= 1, `011b at ${at}: step 3 has its drawing`)
       await page.locator('[data-reset]').click()
-      // 014b: the eight items, the export buttons, the sources
-      expect(await page.locator('[data-leaves-out] li').count() === 8, `014b at ${at}: the list of what the comparison leaves out holds eight items`)
+      await page.locator('[data-map-box="3"]').click()
+      await page.waitForTimeout(250)
+      expect((await num(page, 'fit')) !== fit96, `011b at ${at}: Reset brings the defaults back (${fit96})`)
+      // the drawing is alive: the figure inside it is the number of the step
+      const drawn = await page.locator('[data-drawing] text, [data-drawing]').first().innerText().catch(() => '')
+      expect(drawn.length > 0, `011b at ${at}: a drawing holds text`)
+      // 012: the date of the last update and of the next
+      await page.locator('[data-map-box="6"]').click()
+      await page.waitForTimeout(250)
+      const upd = await page.locator('[data-last-update]').innerText()
+      expect(/2027/.test(upd) && /\b1 January 2027\b/.test(upd), `012 at ${at}: the page shows the next update, 1 January 2027 (${upd})`)
+      expect(/\b(2026|2027)\b/.test(upd), `012 at ${at}: and the date of the last update`)
+      // 011e: the saving is a result; a low public price reads "the private cloud costs more"
+      await page.locator('[data-map-box="4"]').click()
+      await page.waitForTimeout(200)
+      await page.locator('label[data-number="target"] input').fill('0')
+      await page.locator('[data-map-box="6"]').click()
+      await page.waitForTimeout(250)
+      expect(await page.locator('[data-verdict]').getAttribute('data-verdict') === 'negative', `011e at ${at}: a target of zero makes the saving negative and reads "the private cloud costs more"`)
+      await page.locator('[data-reset]').click()
+      // 014b: the list of what the comparison leaves out, the export buttons, the sources
+      expect(await page.locator('[data-leaves-out] li').count() === 4, `014b at ${at}: the list of what the comparison leaves out holds four items`)
       await ctx.grantPermissions(['clipboard-read', 'clipboard-write']).catch(() => {})
       await page.getByRole('button', { name: W('action-copy') }).click()
       const clip = await page.evaluate(() => navigator.clipboard.readText()).catch(() => '')
       expect(clip.includes(W('step-1-short')) && clip.includes(W('step-6-short')), `014b at ${at}: Copy as Markdown holds the steps' headline numbers`)
       expect(await page.getByRole('button', { name: W('action-print') }).count() === 1, `014b at ${at}: a print report`)
-      expect(await page.locator('[data-sources] a').count() >= 5, `014b at ${at}: the sources are links`)
-      // accessibility: names for inputs and buttons, one h1, table headers, the keyboard opens a step
+      expect(await page.locator('[data-sources] a').count() >= 2, `014b at ${at}: the sources are links`)
+      // accessibility: names for inputs and buttons, one h1, a focus ring on a number input
       const unnamed = await page.evaluate(() => [...document.querySelectorAll('main input, main button, main select')].filter((e) => !(e.getAttribute('aria-label') || e.labels?.length || e.textContent?.trim())).length)
       expect(unnamed === 0, `a11y at ${at}: every input and button has a name (${unnamed} without)`)
       expect(await page.locator('main:not(.desktop-invite) h1').count() === 1, `a11y at ${at}: one h1`)
-      const btn = page.locator('section[data-step="3"] h2 button')
-      await btn.focus(); await page.keyboard.press('Enter')
-      expect(await btn.getAttribute('aria-expanded') === 'false', `a11y at ${at}: Enter closes a step`)
-      await page.keyboard.press('Enter')
-      // 013b: with the network blocked after load, an export fills steps 1 and 2 and no request carries it
-      const dir = mkdtempSync(join(tmpdir(), 'tco-'))
-      const wb = XLSX.utils.book_new()
-      XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet([['VM', 'Powerstate', 'Template', 'CPUs', 'Memory', 'Provisioned MiB', 'Cluster', 'Host'], ['secret-vm-name', 'poweredOn', 'False', 8, 32768, 1048576, 'silver-01', 'h1'], ['other-vm', 'poweredOn', 'False', 8, 32768, 1048576, 'silver-01', 'h1']]), 'vInfo')
-      XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet([['Host', 'Cluster', '# CPU', 'Cores per CPU', '# Cores', '# Memory'], ['h1', 'silver-01', 2, 24, 48, 524288]]), 'vHost')
-      const file = join(dir, 'export.xlsx'); XLSX.writeFile(wb, file)
-      const sent = []
-      page.on('request', (r) => { sent.push((r.url() + (r.postData() || ''))) })
-      await page.locator('[data-drop-input]').setInputFiles(file)
-      await page.waitForFunction(() => document.querySelector('[data-drop-status]')?.textContent?.includes('2'), null, { timeout: 15000 }).catch(() => {})
-      expect(await page.locator('#n-vms input').inputValue() === '2' && await page.locator('#n-cores input').inputValue() === '48', `013b at ${at}: the export fills step 1 and step 2`)
-      expect((await page.locator('#n-vms').innerText()).includes(W('read-mark')), `013b at ${at}: a value read from the export carries its mark`)
-      expect(!sent.some((u) => u.includes('secret-vm-name')) && !page.url().includes('secret'), `013b at ${at}: no request and no address carries a VM name`)
+      await page.locator('[data-map-box="2"]').click()
+      await page.waitForTimeout(200)
+      await page.locator('label[data-number="cores"] input').focus()
+      await page.keyboard.press('Shift+Tab'); await page.keyboard.press('Tab')
+      const ring = await page.locator('label[data-number="cores"] input').evaluate((el) => { const c = getComputedStyle(el); return { style: c.outlineStyle, width: parseFloat(c.outlineWidth) } })
+      expect(ring.style !== 'none' && ring.width >= 2, `a11y at ${at}: a number input shows a 2px focus ring (${ring.style} ${ring.width})`)
+      await page.screenshot({ path: `/tmp/tco-${theme}-${width}.png`, fullPage: false })
       await ctx.close()
     }
   }

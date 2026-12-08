@@ -546,7 +546,7 @@
   {
    "id": "F32",
    "gate": null,
-   "text": "The TCO calculator reads the same export the same way.",
+   "text": "The TCO calculator has no file upload.",
    "sources": [
     {
      "repo": "isvara",

@@ -1,0 +1,33 @@
+{
+  "updated": "2026-12-08",
+  "next": "2027-01-01",
+  "vm": {
+    "vcpu": 4,
+    "memoryGB": 16,
+    "diskGB": 500,
+    "term": "1 year, paid in advance"
+  },
+  "providers": {
+    "aws": {
+      "computeYear": 1254,
+      "diskMonth": 40,
+      "source": "AWS Price List bulk file, Amazon EC2, US East (N. Virginia)",
+      "machine": "m7a.xlarge",
+      "disk": "gp3"
+    },
+    "azure": {
+      "computeYear": 1095,
+      "diskMonth": 38.4,
+      "source": "Azure Retail Prices API, East US",
+      "machine": "D4s v6",
+      "disk": "Standard SSD E20 (512 GiB)"
+    },
+    "google": {
+      "computeYear": 1090.93,
+      "diskMonth": 50,
+      "source": "Google Cloud Billing catalog, us-central1",
+      "machine": "c4-standard-4",
+      "disk": "Balanced persistent disk"
+    }
+  }
+}

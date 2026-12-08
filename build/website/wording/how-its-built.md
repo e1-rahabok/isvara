@@ -184,7 +184,7 @@ Your files stay on your computer.
 
 ## box-tools-detail
 <!-- Shown: the text of the box Tools in your browser when it is open -->
-The health check reads an RVTools export in your browser and sends nothing to a server. The total cost of ownership (TCO) calculator reads the same export the same way. The open-source library SheetJS opens the workbook.
+The health check reads an RVTools export in your browser and sends nothing to a server. The open-source library SheetJS opens the workbook.
 
 ## box-stores-title
 <!-- Shown: the title of the box Stores -->

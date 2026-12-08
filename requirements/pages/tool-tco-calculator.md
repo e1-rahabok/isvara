@@ -5,27 +5,27 @@
 
 ## Purpose
 
-Shows what a VM costs in your private cloud, in each class of service, and how that compares with the public cloud, as a flow of six steps in which each step shows the numbers it takes from the step before.
+Shows what a VM costs in your private cloud, in each class of service, and how that compares with the public cloud, as a flow of six steps. It follows the author's one workbook. Its drawings update with every number.
 
 ## Sections, in order
 
-1. The map: the six steps as boxes joined by arrows, each with its headline number.
-2. Step 1, Your VMs: how many, the split across Gold, Silver and Bronze, the standard VM, and a drop zone for an RVTools export.
-3. Step 2, VMs per host: the host, the cluster, and how many VMs of each class fit on one host and which limit binds.
-4. Step 3, Cost of one host: licence, hardware, network, staff, support and install, data centre, over the years you set.
-5. Step 4, Cost of one VM: the cost of one VM a year in each class, beside Agent E2's price guideline.
-6. Step 5, Your private cloud: hosts to buy and the total cost.
-7. Step 6, Public cloud, and the saving: the public price, the saving as a range, and what the comparison leaves out.
-8. Where each number comes from, as links to the Book and to the knowledge files.
+1. How the method works, and what the page compares.
+2. The map: the six steps as boxes joined by arrows, each with its headline number.
+3. Step 1, what the public cloud charges: the price of the reference VM at three providers and the standard VM.
+4. Step 2, how much of one host you can sell.
+5. Step 3, how many standard VMs fit on one host.
+6. Step 4, how much one host can cost over the years.
+7. Step 5, what one VM costs, and what it should sell for.
+8. Step 6, what you save.
+9. What the comparison leaves out, the date of the last price update and of the next, and the links.
 
-Each step has a question as its title, "Takes from", its inputs, and "Gives".
+One step shows at a time, with Back and Next. Each step has a question as its title, a short guide, "Takes from", its inputs, drawings and "Gives".
 
 ## Actions of the visitor
 
-- Change any input; every step after it follows, and the numbers that moved are marked.
+- Change any input; every number and drawing after it follows, and the numbers that moved are marked.
 - Follow a "Takes from" link to the number it names.
-- Drop an RVTools export on step 1; nothing leaves the browser.
-- Open the host in the capacity planner.
+- Reset every input to its default.
 - Ask Agent E2 about the result, copy the result as Markdown, or print the report.
 
 ## On a phone
@@ -34,9 +34,9 @@ The page shows an invitation to the desktop instead, with Copy link and Share.
 
 ## Source of the content
 
-Ratios, overheads, limits, the price of each class relative to Gold and the licence minimum from Agent E2's rows; the method from the author's workbook; each price is an input with an example default.
+The method, the figures and the defaults are the author's workbook. The public cloud prices come from the providers' price lists, renewed on the 1st of each month (R-TOOL-012).
 
-The words: `build/website/wording/tool-tco-calculator.md` (R-WORDING-001), moved from the draft in `design/wording-drafts/` by the build. The page has no word typed in its code.
+The words: `build/website/wording/tool-tco-calculator.md` (R-WORDING-001). The page has no word typed in its code.
 
 ## More detail
 

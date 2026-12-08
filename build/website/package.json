@@ -145,6 +145,8 @@
     "test:applications": "node ../../qa/test-applications.mjs",
     "test:leaders": "node ../../qa/test-leaders.mjs",
     "test:tco": "node ../../qa/test-tco.mjs",
+    "test:cloud-prices": "node scripts/refresh-cloud-prices.mjs --selftest",
+    "check:cloud-prices": "node scripts/refresh-cloud-prices.mjs --check",
     "test:tco-page": "node ../../qa/test-tco-page.mjs"
   },
   "dependencies": {

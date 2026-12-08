@@ -81,6 +81,8 @@ jobs:
         run: npm run test:note-pages
       - name: Limits that differ from the catalog are listed (T-CONTENT-004a)
         run: npm run test:limits
+      - name: The cloud price refresh reads each provider's row right (T-TOOL-012a)
+        run: npm run test:cloud-prices
       - name: The refresh report on a fixture book (T-CONTENT-016a)
         run: npm run test:refresh-report
       - name: A quiz round draws its questions as the specification says (T-PRACTICE-002a)
