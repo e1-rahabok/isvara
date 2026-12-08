@@ -2,10 +2,11 @@ import type { Metadata } from 'next';
 import { pin, pinnedFiles, templates } from '@/site-logic/tutorial/load';
 import { BASE } from '@/site-logic/tutorial/tutorial.mjs';
 import { OG_IMAGE } from '@/site-logic/common/seo';
+import { readWording as wording } from '@/site-logic/wording/server';
 import { TutorialText } from '@/user-interface/reader/TutorialText';
 
-const TITLE = 'Templates for spec-driven development';
-const DESC = 'Empty versions of the files the method produces, to copy into your own project: the brief, the requirements, the design, the test plan and the working rules.';
+const TITLE = wording('how-its-built-templates', 'browser-title');
+const DESC = wording('how-its-built-templates', 'browser-description');
 
 export const metadata: Metadata = {
   title: TITLE,

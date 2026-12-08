@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation';
 import { templates } from '@/site-logic/tutorial/load';
 import { BASE } from '@/site-logic/tutorial/tutorial.mjs';
 import { OG_IMAGE } from '@/site-logic/common/seo';
+import { readWording as wording } from '@/site-logic/wording/server';
 import { MONO } from '@/user-interface/frame/ui';
 
 export const dynamicParams = false;
@@ -17,8 +18,8 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ name: string }> }): Promise<Metadata> {
   const { name } = await params;
   if (!others().some((t) => t.name === name)) return {};
-  const title = `Template ${name}.md for spec-driven development`;
-  const description = `The empty ${name}.md of the method, to copy into your own project and fill in with your agent.`;
+  const title = wording('how-its-built-template', 'browser-title', { name });
+  const description = wording('how-its-built-template', 'browser-description', { name });
   const url = `${BASE}/templates/${name}`;
   return { title, description, alternates: { canonical: url }, openGraph: { images: OG_IMAGE, type: 'article', title: `${title} · Isvara`, description, url }, twitter: { card: 'summary_large_image', title: `${title} · Isvara`, description } };
 }
@@ -30,9 +31,9 @@ export default async function Template({ params }: { params: Promise<{ name: str
   if (!t) notFound();
   return (
     <div className="sig-site prose sig-prose" data-source-file={t.file} data-source-sha256={t.sha}>
-      <p style={{ fontFamily: MONO, fontSize: '12px', color: 'var(--mute)' }}><Link href={`${BASE}/templates`} className="h-text-accent">Templates</Link> / {name}.md</p>
+      <p style={{ fontFamily: MONO, fontSize: '12px', color: 'var(--mute)' }}><Link href={`${BASE}/templates`} className="h-text-accent">{wording('how-its-built-template', 'templates-link')}</Link> / {name}.md</p>
       <h1>{name}.md</h1>
-      <p><a href={`/tutorial/templates/${name}.md`} download>Download {name}.md</a></p>
+      <p><a href={`/tutorial/templates/${name}.md`} download>{wording('how-its-built-template', 'download-link', { name })}</a></p>
       <pre style={{ whiteSpace: 'pre-wrap', overflowX: 'auto' }}><code>{t.text}</code></pre>
     </div>
   );
