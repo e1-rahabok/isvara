@@ -7,6 +7,7 @@ import { readFileSync } from 'node:fs'
 import { DIAGRAMS, drawDiagram, ids } from '../build/website/site-logic/infographics/diagrams.mjs'
 import { diagramsOfPage, indexedDiagrams, isUnreviewedDiagram, shownDiagrams } from '../build/website/site-logic/infographics/diagramRules.mjs'
 import { req } from './lib/website-modules.mjs'
+import { wordingEntry } from './lib/wording.mjs'
 
 const problems = []
 const expect = (ok, what) => { if (!ok) problems.push(what) }
@@ -78,7 +79,7 @@ if (base) {
         expect((HTML.includes(id) ? /data-cadence-canvas/.test(html) : /<svg[^>]*data-diagram=/.test(html)) && !/<img[^>]*infographics/.test(html), `003b: /infographics/${id} shows no inline drawing`)
         const list = html.split('data-diagram-text')[1] ?? ''
         for (const n of d.nodes) expect(text(list).includes(n.text.slice(0, 60)), `001b: the list under /infographics/${id} lacks the text of the box "${n.name}"`)
-        expect(/Source: Private Cloud Management, 5th edition/.test(t) && /Not an official Broadcom or VMware publication/.test(t), `003b: /infographics/${id} lacks its source note or its not-official note`)
+        expect(t.includes('Source: ' + wordingEntry('infographic-other', 'footer-source-link')) && /Not an official Broadcom or VMware publication/.test(t), `003b: /infographics/${id} lacks its source note or its not-official note`)
         expect(!/Draft|has not reviewed|not reviewed/.test(t) && !/data-draft/.test(html) && /<meta name="robots" content="noindex/.test(html), `004a: /infographics/${id} shows a draft remark, or is not noindex`)
         const [sitemap, llms] = [await (await fetch(new URL('/sitemap.xml', base))).text(), await (await fetch(new URL('/llms.txt', base))).text()]
         expect(!sitemap.includes(`/infographics/${id}`) && !llms.includes(`/infographics/${id}`), `004a: /infographics/${id} is in the sitemap or llms.txt`)
@@ -224,12 +225,12 @@ if (base) {
           const p = await ctx.newPage()
           await p.goto(`${base}/infographics/${id}`, { waitUntil: 'networkidle' })
           await p.waitForTimeout(500)
-          const got = await p.evaluate((elements) => {
+          const got = await p.evaluate(([elements, timelineText]) => {
             const canvas = document.querySelector('[data-cadence-canvas]'), c = canvas.getBoundingClientRect()
             const own = (e) => [...e.childNodes].filter((n) => n.nodeType === 3).map((n) => n.textContent).join('').trim()
             const all = (sel, f) => [...canvas.querySelectorAll(sel)].map((e) => ({ label: f(e), e }))
             const sets = {
-              heading: all('header h1', (e) => e.textContent.trim()), timeline: all('.tl-track', () => 'Cadence with Standard Operating Procedure'),
+              heading: all('header h1', (e) => e.textContent.trim()), timeline: all('.tl-track', () => timelineText),
               cadence: all('.cadence', (e) => e.querySelector('h2').textContent), row: all('.rowlabel', (e) => e.textContent.replace(/\s+/g, ' ').trim()),
               team: all('.tag', own), band: all('.dash', () => 'Dashboard band'), cell: all('.grid > .cell', (e, i) => ''),
               'alert arrow': all('#esc path', () => ''), bracket: all('#vcf .vcf-line', () => 'VCF Operations'), footer: all('footer', () => 'Source'),
@@ -245,7 +246,7 @@ if (base) {
             }
             const extra = Object.entries(sets).filter(([k]) => ['cadence', 'row', 'team', 'cell', 'alert arrow'].includes(k)).map(([k, v]) => [k, v.length, elements.filter((o) => o.kind === k).length]).filter(([, a, b]) => a !== b)
             return { out, extra, height: c.height / c.width * 1280 }
-          }, orig.elements)
+          }, [orig.elements, wordingEntry('infographic-other', 'header-timeline')])
           for (const o of got.out) {
             if (o.missing) { expect(false, `005a: ${id} at ${width} px lacks the ${o.kind} "${o.label}"`); continue }
             for (const k of ['x', 'y', 'w', 'h']) expect(Math.abs(o.got[k] - o[k]) <= 3, `005a: ${id} at ${width} px, the ${o.kind} "${o.label}" is at ${k} ${o.got[k].toFixed(1)}% of the drawing, the original at ${o[k]}%`)
@@ -277,7 +278,7 @@ if (base) {
         expect(c.cards.map((x) => `${x.name} ${x.time}`).join() === 'Live 5 seconds,Daily 5 minutes,Weekly 1 hour,Monthly 1 day', `005c: the cards read ${c.cards.map((x) => `${x.name} ${x.time}`).join()}`)
         expect(c.rows.map((x) => x.t).join() === 'Live Screen,Alerts,Dashboard,Reports' && c.rows.every((x) => x.linked), `005c: the four row labels, each linked, read ${JSON.stringify(c.rows)}`)
         expect(c.arrows === 2 && c.panels === 4 && c.cardsLinked, `005c: ${c.arrows} alert arrows, ${c.panels} panels, cards linked ${c.cardsLinked}; wanted 2, 4 and true`)
-        const starts = { 'NOC + Help Desk': 'Live', 'L2 Team (Platform, Storage, Network, Kubernetes, AI, QA)': 'Daily', 'Security + Compliance Team': 'Daily', 'Capacity + FinOps Team': 'Weekly', 'L3 Team (Engineering)': 'Weekly', 'Backup + DR Team': 'Weekly', 'IT Leaders': 'Monthly' }
+        const starts = { 'NOC + Help Desk': 'Live', [wordingEntry('infographic-other', 'team-l2-team-label')]: 'Daily', 'Security + Compliance Team': 'Daily', 'Capacity + FinOps Team': 'Weekly', 'L3 Team (Engineering)': 'Weekly', 'Backup + DR Team': 'Weekly', 'IT Leaders': 'Monthly' }
         const colX = Object.fromEntries(c.cards.map((x) => [x.name, x.x]))
         const dashTeams = c.teams.slice(2, 9)   // the Dashboard band: NOC, L2, Security, Capacity, L3, Backup and DR, IT Leaders
         expect(new Set(c.teams.map((t) => t.label)).size === 7 && c.teams.length === 10, `005c: ${c.teams.length} team bars with ${new Set(c.teams.map((t) => t.label)).size} names, wanted 10 and 7`)
