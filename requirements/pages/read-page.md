@@ -29,7 +29,7 @@ The right column ("On this page", "Ask about this chapter") is removed by E1's r
 
 The Word book converted by Agent E2. The words are the author's; no page is written by a model. A bare `/read/<book>` redirects to the first page of that book.
 
-The words: still in the code of the page. They move to `build/website/wording/read-page.md` in their own pull request (R-WORDING-006).
+The words: `build/website/wording/read-page.md` (R-WORDING-006).
 
 ## More detail
 
