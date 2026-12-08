@@ -33,6 +33,7 @@ Move status: in progress
 | Capacity planner | `/tools/capacity-planner` | [tool-capacity-planner.md](tool-capacity-planner.md) |
 | Tools | `/tools` | [tools.md](tools.md) |
 | Super metric builder | `/tools/super-metric` | [tool-super-metric.md](tool-super-metric.md) |
+| The 2am game | `/2am` | [2am.md](2am.md) |
 | Dashboard blueprint | `/tools/dashboard-blueprint` | [tool-dashboard-blueprint.md](tool-dashboard-blueprint.md) |
 | Advanced troubleshooting | `/tools/advanced-troubleshooting` | [tool-advanced-troubleshooting.md](tool-advanced-troubleshooting.md) |
 | Failover capacity | `/tools/failover-capacity` | [tool-failover-capacity.md](tool-failover-capacity.md) |
@@ -43,7 +44,6 @@ Move status: in progress
 
 The words of these pages are still in the site's code, except for a page that is specified and not yet built: its draft is in `design/wording-drafts/` until the build moves it here (R-WORDING-006). Each moves in its own pull request (R-WORDING-006), and its file joins the table.
 
-- `2am`
 - `health-check`
 - `how-its-built-chapter`
 - `how-its-built-template`
@@ -87,6 +87,9 @@ A visitor, a search engine or a person who shares a link reads each of these. No
   - Read by visitors.
 - The dashboard blueprint's audience names and Book link labels, and its copied and printed blueprint.
   - Typed in `site-logic/calculators/dashboardBlueprint.ts`, in objects and functions; the knowledge file text is Agent E2's.
+  - Read by visitors.
+- The 2am game's made-up handles: the word lists that build a name such as quiet-pager-12, and the sample board's names.
+  - Typed in `user-interface/screens/TwoAm.tsx`.
   - Read by visitors.
 - The text of drawings that a script makes, and the weekly changes.
   - Typed in `site-logic/infographics/` and `site-logic/weekly-changes/`, in data files and scripts.

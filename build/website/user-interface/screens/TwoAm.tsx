@@ -2,7 +2,8 @@
 
 import React from 'react';
 import Link from '@/user-interface/frame/PageLink';
-import { INCIDENTS, type Counter, type Incident, type Opt } from '@/app/(practice)/2am/incidents';
+import { incidents, INCIDENT_TIMES, type Counter, type Incident, type Opt } from '@/app/(practice)/2am/incidents';
+import { useWording, type Wording } from '@/site-logic/wording/WordingProvider';
 import { MONO } from '../frame/ui';
 import { citeHref } from '@/site-logic/practice/twoAmCites.mjs';
 
@@ -27,9 +28,9 @@ const hm = (m: number) => String(Math.floor(m / 60) % 24).padStart(2, '0') + ':'
 function pick(salt: number): number[] {
   let x = (salt % 2147483646) + 1;
   const rnd = () => (x = (x * 48271) % 2147483647) / 2147483647;
-  const ids = INCIDENTS.map((_, i) => i);
+  const ids = INCIDENT_TIMES.map((_, i) => i);
   for (let i = ids.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [ids[i], ids[j]] = [ids[j], ids[i]]; }
-  return ids.slice(0, 3).sort((a, b) => toMin(INCIDENTS[a].time) - toMin(INCIDENTS[b].time));
+  return ids.slice(0, 3).sort((a, b) => toMin(INCIDENT_TIMES[a]) - toMin(INCIDENT_TIMES[b]));
 }
 const band = (s: number): [string, string] => (s >= 75 ? ['green', 'var(--green)'] : s >= 50 ? ['yellow', 'var(--yellow)'] : s >= 25 ? ['orange', 'var(--orange)'] : ['red', 'var(--red)']);
 const clean = (raw: string) => (raw || '').replace(/[\u0000-\u001f<>{}|\\`]/g, '').replace(/\s+/g, ' ').trim().slice(0, 24);
@@ -85,7 +86,7 @@ const fresh = (i: number): Round => ({
   res: null, disp: 0, showPar: false, ioShown: false, ioLines: [], ioTyping: false, debriefShown: false, typed: 0, typing: false,
 });
 
-export class TwoAm extends React.Component<Record<string, never>, State> {
+class TwoAmGame extends React.Component<{ wording: Wording }, State> {
   state: State = { ...fresh(0), phase: 'cover', run: null, shiftDone: [], playerName: '', nameInput: '', sound: false, toast: '', sec: 0, shDisp: 0, shift: null, finalClock: '', board: { status: 'idle' } };
   resRef = React.createRef<HTMLDivElement>();
   actRef = React.createRef<HTMLDivElement>();
@@ -102,7 +103,14 @@ export class TwoAm extends React.Component<Record<string, never>, State> {
   shiftText = '';
   postSeq = 0;
 
-  inc(i?: number): Incident { const run = this.state.run ?? pick(1); return INCIDENTS[run[i ?? this.state.idx]]; }
+  private bankOf: { source: Wording; list: Incident[] } | null = null;
+  /** The ten incidents, read from the wording once for each wording the page was given. */
+  bank(): Incident[] {
+    const source = this.props.wording;
+    if (!this.bankOf || this.bankOf.source !== source) this.bankOf = { source, list: incidents(source) };
+    return this.bankOf.list;
+  }
+  inc(i?: number): Incident { const run = this.state.run ?? pick(1); return this.bank()[run[i ?? this.state.idx]]; }
   clockAt(reads: number, nudged: boolean) { return hm(toMin(this.inc().time) + reads * 4 + (nudged ? 8 : 0)); }
   later(fn: () => void, ms: number) { this.timers.push(window.setTimeout(fn, ms)); }
   clearTimers() { this.timers.forEach(clearTimeout); this.timers = []; clearInterval(this.typT); cancelAnimationFrame(this.raf); }
@@ -131,7 +139,11 @@ export class TwoAm extends React.Component<Record<string, never>, State> {
   };
 
   toastMsg(m: string) { this.setState({ toast: m }); clearTimeout(this.toastT); this.toastT = window.setTimeout(() => this.setState({ toast: '' }), 1600); }
-  copy(t: string) { navigator.clipboard?.writeText(t).catch(() => {}); this.toastMsg('Copied'); }
+  copy(t: string) {
+    const wording = this.props.wording;
+    navigator.clipboard?.writeText(t).catch(() => {});
+    this.toastMsg(wording('2am', 'toast-copied'));
+  }
 
   beep(f: number, t0: number, d: number, type: OscillatorType, v: number) {
     const ac = this.ac; if (!ac) return;
@@ -179,7 +191,8 @@ export class TwoAm extends React.Component<Record<string, never>, State> {
     this.clearTimers();
     this.setState({ ...fresh(0), phase: 'play', playerName: name, shiftDone: [], board: { status: 'idle' } });
     try { window.scrollTo({ top: 0 }); } catch {}
-    if (announce) this.toastMsg('on shift as ' + name);
+    const wording = this.props.wording;
+    if (announce) this.toastMsg(wording('2am', 'toast-on-shift', { name }));
     this.sfx('accept');
     this.startTyping(0);
   }
@@ -204,7 +217,9 @@ export class TwoAm extends React.Component<Record<string, never>, State> {
     const s = this.state;
     if (s.done || s.nudgeUsed) return;
     const reads = s.reads + 2, fr = this.escFor(s.reads, reads, true);
-    this.setState({ nudgeUsed: true, nudged: true, reads, escal: s.escal.concat(fr), nudgeText: 'Hint: ' + this.inc().hint });
+    const wording = this.props.wording;
+    const hint = this.inc().hint;
+    this.setState({ nudgeUsed: true, nudged: true, reads, escal: s.escal.concat(fr), nudgeText: wording('2am', 'nudge-hint', { hint }) });
     if (fr.length) this.sfx('esc');
   };
   pickDx(k: number) {
@@ -223,14 +238,17 @@ export class TwoAm extends React.Component<Record<string, never>, State> {
   }
   finish(dx: Opt, act: Opt | null) {
     const s = this.state, I = this.inc(), reads = s.reads;
+    const wording = this.props.wording;
+    const unitRead = wording('2am', 'unit-read'), unitReads = wording('2am', 'unit-reads');
+    const countText = reads + ' ' + (reads === 1 ? unitRead : unitReads);
+    const named = dx.t.toLowerCase(), par = I.par;
     let score: number, title: string, sub: string;
-    if (!dx.ok) { score = 16; title = 'Wrong culprit.'; sub = 'You named ' + dx.t.toLowerCase() + '. The debrief shows the ' + I.par + '-read line that settles tonight.'; }
-    else if (act && !act.ok) { score = 40; title = 'Right culprit, wrong medicine.'; sub = 'The diagnosis held. The action treated a symptom, and the cause was cheaper to fix.'; }
+    if (!dx.ok) { score = 16; title = wording('2am', 'result-wrong-culprit'); sub = wording('2am', 'result-wrong-culprit-sub', { named, par }); }
+    else if (act && !act.ok) { score = 40; title = wording('2am', 'result-wrong-action'); sub = wording('2am', 'result-wrong-action-sub'); }
     else {
-      const rw = reads + (reads === 1 ? ' read' : ' reads');
       score = reads <= I.par + 1 ? 96 : reads <= I.par + 3 ? 64 : 40;
-      title = reads <= I.par + 1 ? 'Solved in ' + rw + '. The quiet kind of good.' : reads <= I.par + 3 ? 'Solved in ' + rw + '.' : 'Solved, eventually.';
-      sub = reads <= I.par + 1 ? 'You read the queue, found the cause, and spent nothing you didn’t need.' : 'The diagnosis was right. The extra reads were the tax for trusting the wallboard first.';
+      title = reads <= I.par + 1 ? wording('2am', 'result-solved-quiet', { reads: countText }) : reads <= I.par + 3 ? wording('2am', 'result-solved', { reads: countText }) : wording('2am', 'result-solved-late');
+      sub = reads <= I.par + 1 ? wording('2am', 'result-solved-quiet-sub') : wording('2am', 'result-solved-sub');
     }
     const ok = dx.ok && !!act && act.ok;
     const cells: string[] = s.order.map((c) => c.cls);
@@ -239,7 +257,9 @@ export class TwoAm extends React.Component<Record<string, never>, State> {
     const shiftDone = s.shiftDone.slice();
     shiftDone[s.idx] = { score, reads, ok, cells, name: I.chapter, par: I.par, kind: !dx.ok ? 'wrongdx' : act && !act.ok ? 'wrongact' : 'solved', nudged: s.nudged, first: s.order[0]?.cls === 'culprit' };
     const sq = cells.map((c) => (c === 'culprit' ? '🟩' : c === 'support' ? '🟨' : c === 'fail' ? '🟥' : '⬛')).join('');
-    this.shareText = '2am #' + I.no + ' · ' + (ok ? 'solved in ' + reads + (reads === 1 ? ' read' : ' reads') : 'unsolved') + ' · clock ' + clock + '\n' + sq + '\n' + window.location.origin + '/2am';
+    const no = I.no;
+    const head = ok ? wording('2am', 'share-solved', { no, reads: countText, clock }) : wording('2am', 'share-unsolved', { no, clock });
+    this.shareText = head + '\n' + sq + '\n' + window.location.origin + '/2am';
     this.setState({ done: true, res: { score, title, sub, ok }, disp: 0, showPar: false, shiftDone, finalClock: clock });
     this.sfx(score >= 50 ? 'good' : 'bad');
     this.later(() => this.scrollTo(this.resRef.current), 40);
@@ -280,30 +300,31 @@ export class TwoAm extends React.Component<Record<string, never>, State> {
     } else this.endShift();
   };
   endShift() {
+    const wording = this.props.wording;
     this.clearTimers();
     const s = this.state, done = s.shiftDone.filter((d): d is Done => !!d);
     const total = done.reduce((a, d) => a + d.reads, 0), avg = Math.round(done.reduce((a, d) => a + d.score, 0) / Math.max(1, done.length));
     const solved = done.filter((d) => d.ok).length, allok = solved === 3;
-    const hard = (s.run ?? []).map((ix) => INCIDENTS[ix]).filter((x) => x.hard).length;
+    const hard = (s.run ?? []).map((ix) => this.bank()[ix]).filter((x) => x.hard).length;
     let g: string, gl: string;
-    if (solved === 3 && avg >= 90 && hard >= 2) { g = 'Systems Architect'; gl = '3 of 3 on a hard draw, near par. The bank has nothing harder to ask.'; }
-    else if (solved === 3 && avg >= 90) { g = 'Principal operator'; gl = '3 of 3 solved, near par. You measured first and spent nothing you did not need.'; }
-    else if (solved === 3) { g = 'Senior operator'; gl = '3 of 3 solved. The extra reads were the only tax.'; }
-    else if (solved === 2) { g = 'Operator'; gl = '2 of 3 solved. One ticket got past you; its debrief shows the two-read line.'; }
-    else if (solved === 1) { g = 'Junior operator'; gl = '1 of 3 solved. Next shift, read the queue before the wallboard.'; }
-    else { g = 'Trainee'; gl = '0 of 3 solved. Each debrief shows a two-read line; tomorrow costs nothing.'; }
+    if (solved === 3 && avg >= 90 && hard >= 2) { g = wording('2am', 'grade-architect'); gl = wording('2am', 'grade-architect-line'); }
+    else if (solved === 3 && avg >= 90) { g = wording('2am', 'grade-principal'); gl = wording('2am', 'grade-principal-line'); }
+    else if (solved === 3) { g = wording('2am', 'grade-senior'); gl = wording('2am', 'grade-senior-line'); }
+    else if (solved === 2) { g = wording('2am', 'grade-operator'); gl = wording('2am', 'grade-operator-line'); }
+    else if (solved === 1) { g = wording('2am', 'grade-junior'); gl = wording('2am', 'grade-junior-line'); }
+    else { g = wording('2am', 'grade-trainee'); gl = wording('2am', 'grade-trainee-line'); }
     const badges: string[] = [];
-    if (solved === 3) badges.push('clean sweep');
-    if (hard >= 2 && solved === 3) badges.push('hard board');
-    if (done.some((d) => d.kind === 'solved' && d.reads <= d.par)) badges.push('at par');
-    if (done.some((d) => d.first)) badges.push('first strike');
-    if (done.every((d) => !d.nudged)) badges.push('no nudges');
-    if (total <= 8) badges.push('lean shift');
+    if (solved === 3) badges.push(wording('2am', 'badge-clean-sweep'));
+    if (hard >= 2 && solved === 3) badges.push(wording('2am', 'badge-hard-board'));
+    if (done.some((d) => d.kind === 'solved' && d.reads <= d.par)) badges.push(wording('2am', 'badge-at-par'));
+    if (done.some((d) => d.first)) badges.push(wording('2am', 'badge-first-strike'));
+    if (done.every((d) => !d.nudged)) badges.push(wording('2am', 'badge-no-nudges'));
+    if (total <= 8) badges.push(wording('2am', 'badge-lean-shift'));
     const sq = done.map((d) => { const b = band(d.score)[0]; return b === 'green' ? '🟩' : b === 'yellow' ? '🟨' : b === 'orange' ? '🟧' : '🟥'; }).join('');
-    this.shiftText = '2am · night shift ' + sq + ' · ' + total + ' reads · shift score ' + avg + '\n' + window.location.origin + '/2am';
+    this.shiftText = wording('2am', 'share-shift', { squares: sq, total, avg }) + '\n' + window.location.origin + '/2am';
     this.setState({
       phase: 'shift', shDisp: 0, board: { status: 'loading' },
-      shift: { avg, total, solved, grade: g, gline: gl, badges, sub: allok ? 'Three tickets, three causes, and nothing bought that the rack did not already hold. Hand the pager over and go back to bed.' : 'The night got some of you. The debriefs show the short lines; tomorrow’s shift is a fresh pager.' },
+      shift: { avg, total, solved, grade: g, gline: gl, badges, sub: allok ? wording('2am', 'report-all-solved') : wording('2am', 'report-some-solved') },
     });
     try { window.scrollTo({ top: 0 }); } catch {}
     this.later(() => this.countUp('shDisp', avg), 200);
@@ -348,23 +369,24 @@ export class TwoAm extends React.Component<Record<string, never>, State> {
 
   // The game's own bar, under the site header: the shift HUD while playing, the sound toggle always.
   renderBar(playing: boolean) {
+    const wording = this.props.wording;
     const S = this.state;
     const tier = (i: number) => (i <= 3 ? 'var(--green)' : i <= 5 ? 'var(--yellow)' : 'var(--orange)');
     return (
       <div style={{ position: 'sticky', top: '69px', zIndex: 25, background: 'rgba(var(--bg-rgb),.86)', backdropFilter: 'blur(14px)', WebkitBackdropFilter: 'blur(14px)', borderBottom: '1px solid rgba(var(--line-rgb),.08)' }}>
         <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '8px clamp(12px,2.4vw,28px)', maxWidth: '1360px', margin: '0 auto', padding: '10px clamp(18px,4vw,56px)' }}>
           <span style={{ display: 'flex', flexDirection: 'column', lineHeight: 1.1 }}>
-            <span style={{ fontSize: '17px', fontWeight: 600, letterSpacing: '-.02em' }}>2am</span>
-            <span style={{ fontFamily: MONO, fontSize: '9.5px', letterSpacing: '.16em', textTransform: 'uppercase', color: 'var(--mute2)' }}>a game by Isvara</span>
+            <span style={{ fontSize: '17px', fontWeight: 600, letterSpacing: '-.02em' }}>{wording('2am', 'ui-2am')}</span>
+            <span style={{ fontFamily: MONO, fontSize: '9.5px', letterSpacing: '.16em', textTransform: 'uppercase', color: 'var(--mute2)' }}>{wording('2am', 'ui-a-game-by-isvara')}</span>
           </span>
           <span style={{ flex: 1 }} />
           {playing && (
             <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'flex-end', gap: '8px 18px', fontFamily: MONO, fontSize: '11.5px', color: 'var(--mute)' }}>
-              {S.playerName && <span style={{ whiteSpace: 'nowrap' }}>op <b style={{ fontWeight: 500, color: 'var(--ink3)' }}>{S.playerName}</b></span>}
-              <span style={{ whiteSpace: 'nowrap' }}>incident <b style={{ fontWeight: 500, color: 'var(--accent)' }}>{S.idx + 1}</b>/3</span>
+              {S.playerName && <span style={{ whiteSpace: 'nowrap' }}>{wording('2am', 'ui-op')} <b style={{ fontWeight: 500, color: 'var(--ink3)' }}>{S.playerName}</b></span>}
+              <span style={{ whiteSpace: 'nowrap' }}>{wording('2am', 'ui-incident')} <b style={{ fontWeight: 500, color: 'var(--accent)' }}>{S.idx + 1}</b>/3</span>
               <span style={{ fontSize: '17px', color: 'var(--ink)', fontVariantNumeric: 'tabular-nums' }}>{this.clockAt(S.reads, S.nudged)}</span>
               <span style={{ display: 'flex', alignItems: 'center', gap: '7px', whiteSpace: 'nowrap' }}>
-                reads <b style={{ fontWeight: 500, color: 'var(--accent)' }}>{String(S.reads).padStart(2, '0')}</b>
+                {wording('2am', 'ui-reads')} <b style={{ fontWeight: 500, color: 'var(--accent)' }}>{String(S.reads).padStart(2, '0')}</b>
                 <span style={{ display: 'flex', gap: '3px' }}>
                   {Array.from({ length: Math.max(8, S.reads) }, (_, i) => (
                     <span key={i} style={{ width: '6px', height: '6px', borderRadius: '2px', boxSizing: 'border-box', background: i < S.reads ? tier(i + 1) : 'transparent', border: `1px solid ${i < S.reads ? 'transparent' : 'rgba(var(--line-rgb),.3)'}` }} />
@@ -372,12 +394,12 @@ export class TwoAm extends React.Component<Record<string, never>, State> {
                 </span>
               </span>
               <span style={{ display: 'flex', alignItems: 'center', gap: '6px', color: 'var(--red)', letterSpacing: '.12em', textTransform: 'uppercase', fontSize: '10px', whiteSpace: 'nowrap' }}>
-                <span style={{ width: '6px', height: '6px', borderRadius: '50%', background: 'var(--red)', animation: 's2-pulse 1.8s infinite' }} />pager live
+                <span style={{ width: '6px', height: '6px', borderRadius: '50%', background: 'var(--red)', animation: 's2-pulse 1.8s infinite' }} />{wording('2am', 'ui-pager-live')}
               </span>
             </div>
           )}
-          <button type="button" onClick={this.toggleSound} title="Ambient sound" aria-pressed={S.sound} style={{ height: '36px', padding: '0 12px', border: '1px solid rgba(var(--line-rgb),.14)', borderRadius: '7px', background: 'none', fontFamily: MONO, fontSize: '11px', color: S.sound ? 'var(--accent)' : 'var(--mute)', whiteSpace: 'nowrap' }}>
-            {S.sound ? '♪ sound on' : '♪ sound off'}
+          <button type="button" onClick={this.toggleSound} title={wording('2am', 'ui-ambient-sound')} aria-pressed={S.sound} style={{ height: '36px', padding: '0 12px', border: '1px solid rgba(var(--line-rgb),.14)', borderRadius: '7px', background: 'none', fontFamily: MONO, fontSize: '11px', color: S.sound ? 'var(--accent)' : 'var(--mute)', whiteSpace: 'nowrap' }}>
+            {S.sound ? wording('2am', 'sound-on') : wording('2am', 'sound-off')}
           </button>
         </div>
         {playing && (
@@ -394,6 +416,7 @@ export class TwoAm extends React.Component<Record<string, never>, State> {
   }
 
   renderCover() {
+    const wording = this.props.wording;
     const S = this.state;
     const cm = 7 * 60 + 2 * 3600 + S.sec; // 02:07:00 and counting
     const two = (n: number) => String(n).padStart(2, '0');
@@ -409,7 +432,7 @@ export class TwoAm extends React.Component<Record<string, never>, State> {
         <div style={{ flex: 1, display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(min(100%,460px),1fr))', gap: 'clamp(32px,5vw,80px)', alignItems: 'center', width: '100%', maxWidth: '1360px', margin: '0 auto', padding: 'clamp(40px,6vw,80px) clamp(18px,4vw,56px)', boxSizing: 'border-box' }}>
           <div style={{ minWidth: 0, animation: 's2-rise .6s ease both' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '10px', fontFamily: MONO, fontSize: '12px', letterSpacing: '.2em', textTransform: 'uppercase', color: 'var(--red)' }}>
-              <span style={{ width: '7px', height: '7px', borderRadius: '50%', background: 'var(--red)', animation: 's2-pulse 1.6s infinite' }} />incoming · night shift
+              <span style={{ width: '7px', height: '7px', borderRadius: '50%', background: 'var(--red)', animation: 's2-pulse 1.6s infinite' }} />{wording('2am', 'ui-incoming-night-shift')}
             </div>
             <div aria-label="02:07" style={{ display: 'flex', alignItems: 'baseline', gap: '6px', marginTop: '22px', fontFamily: MONO, fontWeight: 500, lineHeight: 0.85, letterSpacing: '-.04em', fontVariantNumeric: 'tabular-nums' }}>
               <span style={big}>{two(Math.floor(cm / 3600) % 24)}</span>
@@ -417,25 +440,25 @@ export class TwoAm extends React.Component<Record<string, never>, State> {
               <span style={big}>{two(Math.floor(cm / 60) % 60)}</span>
               <span style={{ fontSize: 'clamp(20px,2.4vw,32px)', color: 'var(--mute)' }}>{two(cm % 60)}</span>
             </div>
-            <h1 style={{ margin: '28px 0 0', fontSize: 'clamp(34px,4.4vw,58px)', fontWeight: 600, letterSpacing: '-.035em', lineHeight: 1.04 }}>Your phone is buzzing.</h1>
+            <h1 style={{ margin: '28px 0 0', fontSize: 'clamp(34px,4.4vw,58px)', fontWeight: 600, letterSpacing: '-.035em', lineHeight: 1.04 }}>{wording('2am', 'ui-your-phone-is-buzzing')}</h1>
             <p style={{ margin: '16px 0 0', maxWidth: '520px', fontFamily: SERIF, fontSize: 'clamp(17px,1.5vw,19px)', lineHeight: 1.6, color: 'var(--mute)', textWrap: 'pretty' }}>
-              Three private-cloud incidents. Find each cause in as few reads as you can, then post your shift score to tonight’s board.
+              {wording('2am', 'ui-three-private-cloud-incidents-find')}
             </p>
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px', marginTop: '32px', maxWidth: '520px' }}>
-              <input value={S.nameInput} onChange={(e) => this.setState({ nameInput: e.target.value })} onKeyDown={(e) => { if (e.key === 'Enter') this.accept(); }} maxLength={24} placeholder="your handle" aria-label="Your handle" style={{ flex: '1 1 200px', minWidth: 0, padding: '15px 18px', border: '1px solid rgba(var(--line-rgb),.2)', borderRadius: '10px', background: 'var(--panel2)', outline: 0, fontFamily: MONO, fontSize: '15px' }} />
-              <button type="button" onClick={this.accept} className="h-fill" style={{ padding: '15px 24px', border: 0, borderRadius: '10px', background: 'var(--accent-fill)', color: '#0e1014', fontSize: '16px', fontWeight: 600, whiteSpace: 'nowrap' }}>Take the pager →</button>
+              <input value={S.nameInput} onChange={(e) => this.setState({ nameInput: e.target.value })} onKeyDown={(e) => { if (e.key === 'Enter') this.accept(); }} maxLength={24} placeholder={wording('2am', 'ui-your-handle')} aria-label={wording('2am', 'ui-your-handle-2')} style={{ flex: '1 1 200px', minWidth: 0, padding: '15px 18px', border: '1px solid rgba(var(--line-rgb),.2)', borderRadius: '10px', background: 'var(--panel2)', outline: 0, fontFamily: MONO, fontSize: '15px' }} />
+              <button type="button" onClick={this.accept} className="h-fill" style={{ padding: '15px 24px', border: 0, borderRadius: '10px', background: 'var(--accent-fill)', color: '#0e1014', fontSize: '16px', fontWeight: 600, whiteSpace: 'nowrap' }}>{wording('2am', 'ui-take-the-pager')}</button>
             </div>
-            <button type="button" onClick={() => this.start(genName(), true)} style={{ marginTop: '14px', padding: 0, border: 0, borderBottom: '1px dashed rgba(var(--line-rgb),.3)', background: 'none', fontFamily: MONO, fontSize: '12px', color: 'var(--mute)' }}>continue as guest</button>
-            <div style={{ marginTop: '40px', fontFamily: MONO, fontSize: '11px', letterSpacing: '.14em', textTransform: 'uppercase', color: 'var(--dim)' }}>Tonight’s pager queue</div>
+            <button type="button" onClick={() => this.start(genName(), true)} style={{ marginTop: '14px', padding: 0, border: 0, borderBottom: '1px dashed rgba(var(--line-rgb),.3)', background: 'none', fontFamily: MONO, fontSize: '12px', color: 'var(--mute)' }}>{wording('2am', 'ui-continue-as-guest')}</button>
+            <div style={{ marginTop: '40px', fontFamily: MONO, fontSize: '11px', letterSpacing: '.14em', textTransform: 'uppercase', color: 'var(--dim)' }}>{wording('2am', 'ui-tonight-s-pager-queue')}</div>
             <div style={{ display: 'flex', flexDirection: 'column', marginTop: '10px', maxWidth: '560px', borderTop: '1px solid rgba(var(--line-rgb),.12)' }}>
               {(S.run ?? []).map((i) => {
-                const x = INCIDENTS[i];
+                const x = this.bank()[i];
                 return (
                   <div key={i} style={{ display: 'grid', gridTemplateColumns: '52px 34px minmax(0,1fr) auto', gap: '12px', alignItems: 'baseline', padding: '11px 0', borderBottom: '1px solid rgba(var(--line-rgb),.08)', fontSize: '14.5px' }}>
                     <span style={{ fontFamily: MONO, fontSize: '13px', color: 'var(--ink3)' }}>{x.time}</span>
                     <span style={{ fontFamily: MONO, fontSize: '11px', color: 'var(--red)' }}>{x.sev}</span>
                     <span aria-hidden="true" style={{ minWidth: 0, color: 'var(--mute)', filter: 'blur(3.5px)', userSelect: 'none' }}>{x.code}</span>
-                    <span style={{ fontFamily: MONO, fontSize: '10.5px', letterSpacing: '.1em', textTransform: 'uppercase', color: x.hard ? 'var(--orange)' : 'var(--dim)' }}>{x.hard ? 'hard' : 'standard'}</span>
+                    <span style={{ fontFamily: MONO, fontSize: '10.5px', letterSpacing: '.1em', textTransform: 'uppercase', color: x.hard ? 'var(--orange)' : 'var(--dim)' }}>{x.hard ? wording('2am', 'queue-hard') : wording('2am', 'queue-standard')}</span>
                   </div>
                 );
               })}
@@ -446,7 +469,7 @@ export class TwoAm extends React.Component<Record<string, never>, State> {
               {[0, 1.2].map((d) => (
                 <span key={d} style={{ position: 'absolute', left: '50%', top: '38%', width: '260px', height: '260px', margin: '-130px 0 0 -130px', borderRadius: '50%', border: '1px solid color-mix(in oklch,var(--red) 45%,transparent)', animation: `s2-ring 2.4s ease-out ${d}s infinite`, pointerEvents: 'none' }} />
               ))}
-              <button type="button" onClick={this.accept} aria-label="Take the pager and start the shift" style={{ position: 'relative', display: 'block', width: '100%', padding: 0, border: 0, background: 'none', transformOrigin: '50% 80%', animation: 's2-shake 2.6s ease-in-out infinite', filter: 'drop-shadow(0 40px 50px rgba(var(--shadow-rgb),calc(.7 * var(--shadow-k))))' }}>
+              <button type="button" onClick={this.accept} aria-label={wording('2am', 'ui-take-the-pager-and-start')} style={{ position: 'relative', display: 'block', width: '100%', padding: 0, border: 0, background: 'none', transformOrigin: '50% 80%', animation: 's2-shake 2.6s ease-in-out infinite', filter: 'drop-shadow(0 40px 50px rgba(var(--shadow-rgb),calc(.7 * var(--shadow-k))))' }}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src="/2am/handset.webp" alt="" width={460} height={1081} draggable={false} style={{ display: 'block', width: '100%', height: 'auto' }} />
                 <span style={{ position: 'absolute', left: '14.68%', top: '26.44%', width: '70.36%', height: '21.66%', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', padding: '7% 8%', boxSizing: 'border-box', background: '#6c9577', borderRadius: '3px', boxShadow: 'inset 0 0 18px rgba(23,38,29,.35)', color: '#17261d', fontFamily: MONO }}>
@@ -458,7 +481,7 @@ export class TwoAm extends React.Component<Record<string, never>, State> {
                   </span>
                   <span style={{ display: 'flex', alignItems: 'center', gap: '8px', padding: '4px 6px', borderRadius: '2px', fontSize: 'clamp(11px,1.1vw,14px)', fontWeight: 600, lineHeight: 1.1, textTransform: 'uppercase', letterSpacing: '.04em', animation: 's2-invert 1.8s steps(1) infinite' }}>
                     <svg viewBox="0 0 16 11" width="18" height="13" strokeWidth="1.4" style={{ flex: 'none', fill: 'none', stroke: 'currentColor' }}><rect x="0.75" y="0.75" width="14.5" height="9.5" rx="1" /><path d="M1 1.5l7 5 7-5" /></svg>
-                    take the pager
+                    {wording('2am', 'ui-take-the-pager-2')}
                   </span>
                 </span>
               </button>
@@ -483,6 +506,7 @@ export class TwoAm extends React.Component<Record<string, never>, State> {
   }
 
   renderPlay() {
+    const wording = this.props.wording;
     const S = this.state, I = this.inc(), clock = this.clockAt(S.reads, S.nudged);
     const emSplit = I.h1.endsWith(I.em), eye = I.eyebrow.split(' · ');
     const dxLocked = S.done || S.dxIdx !== null || S.reads === 0, actLocked = S.done || S.actIdx !== null;
@@ -491,6 +515,9 @@ export class TwoAm extends React.Component<Record<string, never>, State> {
     const h2: React.CSSProperties = { fontSize: '20px', fontWeight: 600, letterSpacing: '-.02em' };
     const hint: React.CSSProperties = { fontFamily: MONO, fontSize: '11.5px', color: 'var(--dim)' };
     const squares = S.shiftDone[S.idx]?.cells ?? [];
+    const readsText = S.reads + ' ' + (S.reads === 1 ? wording('2am', 'unit-read') : wording('2am', 'unit-reads'));
+    const bandWord = { green: wording('2am', 'band-green'), yellow: wording('2am', 'band-yellow'), orange: wording('2am', 'band-orange'), red: wording('2am', 'band-red') };
+    const bandName = bandWord[rb[0] as keyof typeof bandWord];
     return (
       <main style={{ maxWidth: '1360px', margin: '0 auto', padding: 'clamp(24px,4vw,44px) clamp(18px,4vw,56px) clamp(64px,8vw,104px)' }}>
         <div key={S.idx} style={{ animation: 's2-rise .5s ease both' }}>
@@ -498,7 +525,7 @@ export class TwoAm extends React.Component<Record<string, never>, State> {
             <span style={{ color: 'var(--accent)' }}>{eye[0]}</span>
             <span style={{ width: '26px', height: '1px', background: 'rgba(var(--line-rgb),.3)' }} />
             <span style={{ color: 'var(--mute)' }}>{eye.slice(1).join(' · ')}</span>
-            {I.hard && <span style={{ padding: '2px 8px', border: '1px solid var(--orange)', borderRadius: '999px', color: 'var(--orange)', letterSpacing: '.12em' }}>hard</span>}
+            {I.hard && <span style={{ padding: '2px 8px', border: '1px solid var(--orange)', borderRadius: '999px', color: 'var(--orange)', letterSpacing: '.12em' }}>{wording('2am', 'ui-hard')}</span>}
           </div>
           <h1 data-source="author" style={{ margin: '12px 0 0', maxWidth: '24ch', fontSize: 'clamp(28px,3.8vw,48px)', fontWeight: 600, letterSpacing: '-.035em', lineHeight: 1.08, textWrap: 'balance' }}>
             {emSplit ? I.h1.slice(0, I.h1.length - I.em.length) : I.h1}
@@ -525,7 +552,7 @@ export class TwoAm extends React.Component<Record<string, never>, State> {
               </div>
               <div style={{ padding: '12px 20px 16px', borderTop: '1px dashed rgba(var(--line-rgb),.16)' }}>
                 <div style={{ display: 'flex', alignItems: 'baseline', gap: '10px', fontFamily: MONO, fontSize: '10px', letterSpacing: '.16em', textTransform: 'uppercase', color: 'var(--dim)' }}>
-                  {'// bridge feed'}{S.escal.length === 0 && <span style={{ letterSpacing: 0, textTransform: 'none', fontSize: '11.5px', color: 'var(--faint)' }}>quiet</span>}
+                  {wording('2am', 'ui-bridge-feed')}{S.escal.length === 0 && <span style={{ letterSpacing: 0, textTransform: 'none', fontSize: '11.5px', color: 'var(--faint)' }}>{wording('2am', 'ui-quiet')}</span>}
                 </div>
                 {S.escal.map((e) => <div key={e} style={{ marginTop: '8px', padding: '7px 12px', borderLeft: '2px solid var(--orange)', borderRadius: '0 8px 8px 0', background: 'color-mix(in oklch,var(--orange) 8%,transparent)', fontFamily: MONO, fontSize: '12px', color: 'var(--orange)', animation: 's2-rise .3s ease both' }}>{e}</div>)}
               </div>
@@ -534,20 +561,20 @@ export class TwoAm extends React.Component<Record<string, never>, State> {
               <span style={{ width: '28px', height: '28px', flex: 'none', borderRadius: '6px', background: 'var(--accent-fill)', color: '#0e1014', display: 'grid', placeItems: 'center', fontFamily: MONO, fontSize: '10.5px', fontWeight: 600 }}>?</span>
               {!S.nudgeUsed && !S.done && (
                 <>
-                  <span style={{ flex: '1 1 200px', fontSize: '14px', color: 'var(--mute)' }}>Stuck? A hint costs two reads.</span>
-                  <button type="button" onClick={this.nudge} className="h-tint10" style={{ padding: '8px 14px', border: '1px solid color-mix(in oklch,var(--accent-fill) 50%,transparent)', borderRadius: '8px', background: 'none', fontSize: '13.5px', fontWeight: 500, color: 'var(--accent)', whiteSpace: 'nowrap' }}>Ask for a nudge · +2 reads</button>
+                  <span style={{ flex: '1 1 200px', fontSize: '14px', color: 'var(--mute)' }}>{wording('2am', 'ui-stuck-a-hint-costs-two')}</span>
+                  <button type="button" onClick={this.nudge} className="h-tint10" style={{ padding: '8px 14px', border: '1px solid color-mix(in oklch,var(--accent-fill) 50%,transparent)', borderRadius: '8px', background: 'none', fontSize: '13.5px', fontWeight: 500, color: 'var(--accent)', whiteSpace: 'nowrap' }}>{wording('2am', 'ui-ask-for-a-nudge-2')}</button>
                 </>
               )}
               {S.nudgeText && <span style={{ flex: '1 1 200px', fontFamily: SERIF, fontStyle: 'italic', fontSize: '16px', lineHeight: 1.5, color: 'var(--ink3)' }}>{S.nudgeText}</span>}
-              {S.done && !S.nudgeText && <span style={{ flex: 1, fontSize: '14px', color: 'var(--dim)' }}>Commit when you’re sure.</span>}
+              {S.done && !S.nudgeText && <span style={{ flex: 1, fontSize: '14px', color: 'var(--dim)' }}>{wording('2am', 'ui-commit-when-you-re-sure')}</span>}
             </div>
           </section>
 
           <section style={{ flex: '1.3 1 520px', minWidth: 0, display: 'flex', flexDirection: 'column', gap: '28px' }}>
             <div style={{ animation: 's2-rise .5s .16s ease both' }}>
               <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'baseline', gap: '8px' }}>
-                <span style={h2}>Counter board</span>
-                <span style={hint}>tap a tile or press 1-8 · each read moves the clock 4 minutes</span>
+                <span style={h2}>{wording('2am', 'ui-counter-board')}</span>
+                <span style={hint}>{wording('2am', 'ui-tap-a-tile-or-press')}</span>
               </div>
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill,minmax(min(100%,190px),1fr))', gap: '10px', marginTop: '14px', perspective: '900px' }}>
                 {I.counters.map((c, k) => {
@@ -556,20 +583,20 @@ export class TwoAm extends React.Component<Record<string, never>, State> {
                       <button key={c.id} type="button" onClick={() => this.readTile(k)} disabled={S.done} className="h-tile" style={{ display: 'flex', flexDirection: 'column', minHeight: '146px', padding: '16px', border: '1px dashed rgba(var(--line-rgb),.22)', borderRadius: '12px', background: 'var(--panel)', textAlign: 'left', opacity: S.done ? 0.5 : 1, transition: 'border-color .2s,transform .2s' }}>
                         <span style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', width: '100%' }}>
                           <span style={{ width: '22px', height: '22px', border: '1px solid rgba(var(--line-rgb),.2)', borderRadius: '5px', display: 'grid', placeItems: 'center', fontFamily: MONO, fontSize: '11px', color: 'var(--mute)' }}>{k + 1}</span>
-                          <span style={{ fontFamily: MONO, fontSize: '10.5px', color: 'var(--dim)' }}>+4 min</span>
+                          <span style={{ fontFamily: MONO, fontSize: '10.5px', color: 'var(--dim)' }}>{wording('2am', 'ui-4-min')}</span>
                         </span>
                         <span style={{ marginTop: '14px', fontSize: '15.5px', fontWeight: 500, lineHeight: 1.3 }} data-source="author">{c.l}</span>
                         <span style={{ marginTop: 'auto', paddingTop: '12px', fontFamily: MONO, fontSize: '20px', letterSpacing: '.2em', color: 'var(--faint)' }}>····</span>
                       </button>
                     );
                   }
-                  const tag: [string, string] = !S.done ? ['', 'var(--mute)'] : c.cls === 'culprit' ? ['culprit', 'var(--green)'] : c.cls === 'support' ? ['support', 'var(--yellow)'] : ['noise', 'var(--dim)'];
+                  const tag: [string, string] = !S.done ? ['', 'var(--mute)'] : c.cls === 'culprit' ? [wording('2am', 'tile-culprit'), 'var(--green)'] : c.cls === 'support' ? [wording('2am', 'tile-support'), 'var(--yellow)'] : [wording('2am', 'tile-noise'), 'var(--dim)'];
                   const bc = !S.done ? 'rgba(var(--line-rgb),.16)' : c.cls === 'culprit' ? 'var(--green)' : c.cls === 'support' ? 'color-mix(in oklch, var(--yellow) 60%, transparent)' : 'rgba(var(--line-rgb),.12)';
                   const bg = !S.done ? 'var(--panel2)' : c.cls === 'culprit' ? 'color-mix(in oklch, var(--green) 10%, var(--panel))' : c.cls === 'support' ? 'color-mix(in oklch, var(--yellow) 7%, var(--panel))' : 'var(--panel)';
                   return (
                     <div key={c.id} style={{ display: 'flex', flexDirection: 'column', minHeight: '146px', padding: '16px', border: `1px solid ${bc}`, borderRadius: '12px', background: bg, animation: 's2-flip .35s ease both', transition: 'border-color .4s,background .4s' }}>
                       <span style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '8px' }}>
-                        <span style={{ fontFamily: MONO, fontSize: '11px', color: 'var(--mute)' }}>{k + 1} · read {S.order.indexOf(c) + 1}</span>
+                        <span style={{ fontFamily: MONO, fontSize: '11px', color: 'var(--mute)' }}>{k + 1} {wording('2am', 'ui-read')} {S.order.indexOf(c) + 1}</span>
                         <span style={{ fontFamily: MONO, fontSize: '10px', letterSpacing: '.12em', textTransform: 'uppercase', color: tag[1] }}>{tag[0]}</span>
                       </span>
                       <span style={{ marginTop: '10px', fontSize: '14px', color: 'var(--mute)' }} data-source="author">{c.l}</span>
@@ -583,8 +610,8 @@ export class TwoAm extends React.Component<Record<string, never>, State> {
 
             <div>
               <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'baseline', gap: '8px' }}>
-                <span style={h2}>Diagnosis</span>
-                <span style={hint}>{S.reads === 0 ? 'open at least one counter before you commit' : S.reads < 2 ? 'commit any time · cheap reads win, wrong answers do not' : 'commit when you’re sure · every extra read costs a band'}</span>
+                <span style={h2}>{wording('2am', 'ui-diagnosis')}</span>
+                <span style={hint}>{S.reads === 0 ? wording('2am', 'diagnosis-hint-none') : S.reads < 2 ? wording('2am', 'diagnosis-hint-one') : wording('2am', 'diagnosis-hint-more')}</span>
               </div>
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(min(100%,260px),1fr))', gap: '8px', marginTop: '12px' }}>
                 {I.dx.map((o, k) => this.renderOpt(o, k, S.dxIdx, dxLocked, () => this.pickDx(k)))}
@@ -594,8 +621,8 @@ export class TwoAm extends React.Component<Record<string, never>, State> {
             {S.dxIdx !== null && I.dx[S.dxIdx].ok && (
               <div ref={this.actRef} style={{ animation: 's2-rise .4s ease both' }}>
                 <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'baseline', gap: '8px' }}>
-                  <span style={h2}>Right culprit. Now the action.</span>
-                  <span style={hint}>the action follows the cause</span>
+                  <span style={h2}>{wording('2am', 'ui-right-culprit-now-the-action')}</span>
+                  <span style={hint}>{wording('2am', 'ui-the-action-follows-the-cause')}</span>
                 </div>
                 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(min(100%,260px),1fr))', gap: '8px', marginTop: '12px' }}>
                   {I.act.map((o, k) => this.renderOpt(o, k, S.actIdx, actLocked, () => this.pickAct(k)))}
@@ -605,20 +632,20 @@ export class TwoAm extends React.Component<Record<string, never>, State> {
 
             {res && (
               <div ref={this.resRef} style={{ display: 'flex', flexWrap: 'wrap', gap: '24px 36px', alignItems: 'center', padding: 'clamp(20px,3vw,32px)', border: '1px solid rgba(var(--line-rgb),.14)', borderRadius: '18px', background: 'linear-gradient(160deg,var(--card-a),var(--card-b))', boxShadow: '0 40px 80px -40px rgba(var(--shadow-rgb),calc(.85 * var(--shadow-k)))', animation: 's2-rise .45s ease both' }}>
-                <ScoreArc shown={S.disp} color={rb[1]} label={`${rb[0]} band`} width="220px" knobFill="var(--card-b)" />
+                <ScoreArc shown={S.disp} color={rb[1]} label={wording('2am', 'band-label', { band: bandName })} width="220px" knobFill="var(--card-b)" />
                 <div style={{ flex: '1 1 300px', minWidth: 0 }}>
                   <div style={{ fontSize: 'clamp(22px,2.4vw,30px)', fontWeight: 600, letterSpacing: '-.025em', lineHeight: 1.15 }}>{res.title}</div>
                   <p style={{ margin: '10px 0 0', fontFamily: SERIF, fontSize: '17px', lineHeight: 1.55, color: 'var(--mute)' }}>{res.sub}</p>
                   <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '10px', marginTop: '16px' }}>
                     <span style={{ display: 'flex', gap: '4px' }}>{squares.map((c, i) => <span key={i} style={{ width: '16px', height: '16px', borderRadius: '4px', background: cellBg(c) }} />)}</span>
-                    <span style={{ fontFamily: MONO, fontSize: '12px', color: 'var(--mute)' }}>{S.reads} {S.reads === 1 ? 'read' : 'reads'} · clock {clock}</span>
+                    <span style={{ fontFamily: MONO, fontSize: '12px', color: 'var(--mute)' }}>{wording('2am', 'result-reads-clock', { reads: readsText, clock })}</span>
                   </div>
-                  {S.showPar && <div style={{ marginTop: '14px', padding: '10px 14px', borderRadius: '8px', background: 'rgba(var(--line-rgb),.05)', fontFamily: MONO, fontSize: '12.5px', color: 'var(--ink3)', animation: 's2-rise .35s ease both' }}>par {I.par} · {I.parline}</div>}
+                  {S.showPar && <div style={{ marginTop: '14px', padding: '10px 14px', borderRadius: '8px', background: 'rgba(var(--line-rgb),.05)', fontFamily: MONO, fontSize: '12.5px', color: 'var(--ink3)', animation: 's2-rise .35s ease both' }}>{wording('2am', 'result-par', { par: I.par, line: I.parline })}</div>}
                   <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', marginTop: '18px' }}>
-                    <button type="button" onClick={this.race} className="h-accent" style={{ padding: '11px 16px', border: '1px solid rgba(var(--line-rgb),.2)', borderRadius: '9px', background: 'none', fontSize: '14px', fontWeight: 500, whiteSpace: 'nowrap' }}>Watch a replay</button>
-                    <button type="button" onClick={() => { this.setState({ debriefShown: true }); this.later(() => this.scrollTo(this.debriefRef.current), 60); }} className="h-accent" style={{ padding: '11px 16px', border: '1px solid rgba(var(--line-rgb),.2)', borderRadius: '9px', background: 'none', fontSize: '14px', fontWeight: 500, whiteSpace: 'nowrap' }}>Debrief</button>
-                    <button type="button" onClick={() => this.copy(this.shareText)} className="h-soft12" style={{ padding: '11px 16px', border: 0, borderRadius: '9px', background: 'rgba(var(--line-rgb),.07)', fontSize: '14px', fontWeight: 500, whiteSpace: 'nowrap' }}>Copy result</button>
-                    <button type="button" onClick={this.next} className="h-fill" style={{ padding: '11px 18px', border: 0, borderRadius: '9px', background: 'var(--accent-fill)', color: '#0e1014', fontSize: '14px', fontWeight: 600, whiteSpace: 'nowrap' }}>{S.idx < 2 ? 'Next incident →' : 'Shift report →'}</button>
+                    <button type="button" onClick={this.race} className="h-accent" style={{ padding: '11px 16px', border: '1px solid rgba(var(--line-rgb),.2)', borderRadius: '9px', background: 'none', fontSize: '14px', fontWeight: 500, whiteSpace: 'nowrap' }}>{wording('2am', 'ui-watch-a-replay')}</button>
+                    <button type="button" onClick={() => { this.setState({ debriefShown: true }); this.later(() => this.scrollTo(this.debriefRef.current), 60); }} className="h-accent" style={{ padding: '11px 16px', border: '1px solid rgba(var(--line-rgb),.2)', borderRadius: '9px', background: 'none', fontSize: '14px', fontWeight: 500, whiteSpace: 'nowrap' }}>{wording('2am', 'ui-debrief')}</button>
+                    <button type="button" onClick={() => this.copy(this.shareText)} className="h-soft12" style={{ padding: '11px 16px', border: 0, borderRadius: '9px', background: 'rgba(var(--line-rgb),.07)', fontSize: '14px', fontWeight: 500, whiteSpace: 'nowrap' }}>{wording('2am', 'ui-copy-result')}</button>
+                    <button type="button" onClick={this.next} className="h-fill" style={{ padding: '11px 18px', border: 0, borderRadius: '9px', background: 'var(--accent-fill)', color: '#0e1014', fontSize: '14px', fontWeight: 600, whiteSpace: 'nowrap' }}>{S.idx < 2 ? wording('2am', 'next-incident') : wording('2am', 'shift-report-button')}</button>
                   </div>
                 </div>
               </div>
@@ -627,8 +654,8 @@ export class TwoAm extends React.Component<Record<string, never>, State> {
             {S.ioShown && (
               <div style={{ padding: '20px 22px', border: '1px solid rgba(var(--line-rgb),.12)', borderRadius: '14px', background: '#0b0d10', color: '#dfe3dc', fontFamily: MONO, fontSize: '13.5px', lineHeight: 1.7, animation: 's2-rise .35s ease both' }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '10px', fontSize: '11px', color: '#7d828a' }}>
-                  <span>Replay · same board, same counters</span>
-                  <span>{S.ioTyping ? 'replaying…' : 'done in ' + I.par + ' reads'}</span>
+                  <span>{wording('2am', 'ui-replay-same-board-same-counters')}</span>
+                  <span>{S.ioTyping ? wording('2am', 'replay-running') : wording('2am', 'replay-done', { par: I.par })}</span>
                 </div>
                 {S.ioLines.map((l, i) =>
                   l.k === 'gap' ? <div key={i} style={{ height: '10px' }} />
@@ -644,7 +671,7 @@ export class TwoAm extends React.Component<Record<string, never>, State> {
 
             {S.debriefShown && (
               <article ref={this.debriefRef} style={{ padding: 'clamp(20px,3vw,32px)', border: '1px solid rgba(var(--line-rgb),.12)', borderRadius: '16px', background: 'var(--panel)', animation: 's2-rise .35s ease both' }}>
-                <div style={{ fontFamily: MONO, fontSize: '11.5px', letterSpacing: '.16em', textTransform: 'uppercase', color: 'var(--accent)' }}>Debrief · {I.chapter}</div>
+                <div style={{ fontFamily: MONO, fontSize: '11.5px', letterSpacing: '.16em', textTransform: 'uppercase', color: 'var(--accent)' }}>{wording('2am', 'debrief-title', { chapter: I.chapter })}</div>
                 {deb.blocks.map((b, i) =>
                   'h' in b ? <h3 key={i} style={{ margin: '14px 0 0', fontSize: '24px', fontWeight: 600, letterSpacing: '-.02em' }}>{b.h}</h3>
                     : <p key={i} style={{ margin: '14px 0 0', maxWidth: '72ch', fontFamily: SERIF, fontSize: '17.5px', lineHeight: 1.7, color: 'var(--ink2)', textWrap: 'pretty' }}>
@@ -667,8 +694,11 @@ export class TwoAm extends React.Component<Record<string, never>, State> {
   }
 
   renderShift() {
+    const wording = this.props.wording;
     const S = this.state, sh = S.shift ?? { avg: 0, total: 0, solved: 0, grade: '', gline: '', badges: [], sub: '' }, b = band(sh.avg);
     const live = S.board.status === 'live' && S.board.data;
+    const bandWord = { green: wording('2am', 'band-green'), yellow: wording('2am', 'band-yellow'), orange: wording('2am', 'band-orange'), red: wording('2am', 'band-red') };
+    const bandName = bandWord[b[0] as keyof typeof bandWord];
     const me = S.playerName || 'guest';
     // Live: tonight's real top of the board, plus your row when you sit below it. Offline: the
     // design's scripted sample, labelled as such.
@@ -678,13 +708,16 @@ export class TwoAm extends React.Component<Record<string, never>, State> {
       rows = d.top.map((r, i) => ({ rank: i + 1, handle: r.handle, score: r.score, you: r.handle === me }));
       if (!rows.some((r) => r.you)) rows.push({ rank: d.rank, handle: me, score: d.best, you: true });
     } else {
-      rows = [...SAMPLE_BOARD.map(([handle, score]) => ({ handle, score, you: false })), { handle: me + ' (you)', score: sh.avg, you: true }]
+      rows = [...SAMPLE_BOARD.map(([handle, score]) => ({ handle, score, you: false })), { handle: wording('2am', 'board-you', { handle: me }), score: sh.avg, you: true }]
         .sort((x, y) => y.score - x.score).map((r, i) => ({ ...r, rank: i + 1 }));
     }
-    const boardNote = S.board.status === 'loading' ? 'posting your shift…' : live ? `live · rank ${S.board.data!.rank} of ${S.board.data!.total} · better than ${S.board.data!.beaten}%` : 'sample board · board offline tonight';
+    const board = S.board.data;
+    const rank = board ? board.rank : 0, total = board ? board.total : 0, beaten = board ? board.beaten : 0;
+    const shiftRows = S.shiftDone.filter((d): d is Done => !!d).map((d) => ({ d, readsText: d.reads + ' ' + (d.reads === 1 ? wording('2am', 'unit-read') : wording('2am', 'unit-reads')) }));
+    const boardNote = S.board.status === 'loading' ? wording('2am', 'board-posting') : live ? wording('2am', 'board-live', { rank, total, beaten }) : wording('2am', 'board-offline');
     return (
       <main style={{ maxWidth: '1200px', margin: '0 auto', padding: 'clamp(36px,5vw,72px) clamp(18px,4vw,56px) clamp(64px,8vw,104px)' }}>
-        <div style={{ fontFamily: MONO, fontSize: '12px', letterSpacing: '.2em', textTransform: 'uppercase', color: 'var(--accent)' }}>Shift report · {S.finalClock}</div>
+        <div style={{ fontFamily: MONO, fontSize: '12px', letterSpacing: '.2em', textTransform: 'uppercase', color: 'var(--accent)' }}>{wording('2am', 'ui-shift-report')} {S.finalClock}</div>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(min(100%,420px),1fr))', gap: 'clamp(28px,5vw,64px)', marginTop: '20px', alignItems: 'center' }}>
           <div style={{ minWidth: 0 }}>
             <h1 style={{ margin: 0, fontSize: 'clamp(40px,5.5vw,72px)', fontWeight: 600, letterSpacing: '-.045em', lineHeight: 1 }}>{sh.grade}</h1>
@@ -695,18 +728,18 @@ export class TwoAm extends React.Component<Record<string, never>, State> {
             </div>
           </div>
           <div style={{ justifySelf: 'center', width: '100%', maxWidth: '340px' }}>
-            <ScoreArc shown={S.shDisp} color={b[1]} label={`shift score · ${b[0]} band`} width="100%" knobFill="var(--bg)" big />
+            <ScoreArc shown={S.shDisp} color={b[1]} label={wording('2am', 'shift-score-label', { band: bandName })} width="100%" knobFill="var(--bg)" big />
           </div>
         </div>
         <div style={{ marginTop: 'clamp(36px,5vw,56px)', borderTop: '1px solid rgba(var(--line-rgb),.14)' }}>
-          {S.shiftDone.filter((d): d is Done => !!d).map((d, i) => (
+          {shiftRows.map(({ d, readsText }, i) => (
             <div key={i} style={{ display: 'grid', gridTemplateColumns: '40px minmax(0,1fr) auto auto', gap: '16px', alignItems: 'center', padding: '18px 4px', borderBottom: '1px solid rgba(var(--line-rgb),.1)' }}>
               <span style={{ fontFamily: MONO, fontSize: '12px', color: 'var(--accent)' }}>{'0' + (i + 1)}</span>
               <span style={{ minWidth: 0 }}>
                 <span style={{ display: 'block', fontSize: '17px', fontWeight: 500 }}>{d.name}</span>
                 <span style={{ display: 'flex', gap: '3px', marginTop: '8px' }}>{d.cells.map((c, j) => <span key={j} style={{ width: '12px', height: '12px', borderRadius: '3px', background: cellBg(c) }} />)}</span>
               </span>
-              <span style={{ fontFamily: MONO, fontSize: '12px', color: 'var(--mute)', whiteSpace: 'nowrap' }}>{d.reads} {d.reads === 1 ? 'read' : 'reads'} · par {d.par}</span>
+              <span style={{ fontFamily: MONO, fontSize: '12px', color: 'var(--mute)', whiteSpace: 'nowrap' }}>{wording('2am', 'shift-row-reads', { reads: readsText, par: d.par })}</span>
               <span style={{ minWidth: '44px', textAlign: 'right', fontSize: '24px', fontWeight: 600, color: band(d.score)[1] }}>{d.score}</span>
             </div>
           ))}
@@ -714,7 +747,7 @@ export class TwoAm extends React.Component<Record<string, never>, State> {
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(min(100%,380px),1fr))', gap: '16px', marginTop: '28px' }}>
           <div style={{ padding: '22px', border: '1px solid rgba(var(--line-rgb),.12)', borderRadius: '14px', background: 'var(--panel)' }}>
             <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'baseline', gap: '8px' }}>
-              <span style={{ fontSize: '18px', fontWeight: 600 }}>Tonight’s board</span>
+              <span style={{ fontSize: '18px', fontWeight: 600 }}>{wording('2am', 'ui-tonight-s-board')}</span>
               <span style={{ fontFamily: MONO, fontSize: '11px', color: live ? 'var(--accent)' : 'var(--dim)' }}>{boardNote}</span>
             </div>
             <div style={{ display: 'flex', flexDirection: 'column', marginTop: '12px' }}>
@@ -728,18 +761,24 @@ export class TwoAm extends React.Component<Record<string, never>, State> {
             </div>
           </div>
           <div style={{ display: 'flex', flexDirection: 'column', padding: '22px', border: '1px solid rgba(var(--line-rgb),.12)', borderRadius: '14px', background: 'var(--panel)' }}>
-            <span style={{ fontSize: '18px', fontWeight: 600 }}>Share the shift</span>
+            <span style={{ fontSize: '18px', fontWeight: 600 }}>{wording('2am', 'ui-share-the-shift')}</span>
             <pre style={{ margin: '14px 0 0', padding: '16px', borderRadius: '10px', background: 'var(--bg)', fontFamily: MONO, fontSize: '13px', lineHeight: 1.7, whiteSpace: 'pre-wrap', overflowWrap: 'anywhere', color: 'var(--ink3)' }}>{this.shiftText}</pre>
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', marginTop: 'auto', paddingTop: '16px' }}>
-              <button type="button" onClick={() => this.copy(this.shiftText)} className="h-soft12" style={{ padding: '12px 18px', border: 0, borderRadius: '9px', background: 'rgba(var(--line-rgb),.08)', fontSize: '14px', fontWeight: 500 }}>Copy</button>
-              <button type="button" onClick={this.runAgain} className="h-fill" style={{ padding: '12px 18px', border: 0, borderRadius: '9px', background: 'var(--accent-fill)', color: '#0e1014', fontSize: '14px', fontWeight: 600 }}>Run it again</button>
-              <Link href="/" className="h-accent" style={{ padding: '12px 18px', border: '1px solid rgba(var(--line-rgb),.2)', borderRadius: '9px', fontSize: '14px', fontWeight: 500 }}>Back to Isvara</Link>
+              <button type="button" onClick={() => this.copy(this.shiftText)} className="h-soft12" style={{ padding: '12px 18px', border: 0, borderRadius: '9px', background: 'rgba(var(--line-rgb),.08)', fontSize: '14px', fontWeight: 500 }}>{wording('2am', 'ui-copy')}</button>
+              <button type="button" onClick={this.runAgain} className="h-fill" style={{ padding: '12px 18px', border: 0, borderRadius: '9px', background: 'var(--accent-fill)', color: '#0e1014', fontSize: '14px', fontWeight: 600 }}>{wording('2am', 'ui-run-it-again')}</button>
+              <Link href="/" className="h-accent" style={{ padding: '12px 18px', border: '1px solid rgba(var(--line-rgb),.2)', borderRadius: '9px', fontSize: '14px', fontWeight: 500 }}>{wording('2am', 'ui-back-to-isvara')}</Link>
             </div>
           </div>
         </div>
       </main>
     );
   }
+}
+
+/** The 2am game. The words come from wording/2am.md through the page's provider. */
+export function TwoAm() {
+  const wording = useWording();
+  return <TwoAmGame wording={wording} />;
 }
 
 /** The four-band score arc the result card and the shift report share. */

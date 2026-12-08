@@ -1,5 +1,9 @@
 import type { Metadata } from 'next';
 import localFont from 'next/font/local';
+import { WordingProvider } from '@/site-logic/wording/WordingProvider';
+import { loadWording } from '@/site-logic/wording/load';
+
+const wording = (file: string, entry: string) => loadWording([file])[file][entry];
 
 // Plex Serif is the 2am story's type and nothing else uses it, so it is declared here and no other page
 // requests it (R-PERF-003).
@@ -18,13 +22,16 @@ const plexSerif = localFont({
 // The 2am game is a client component, so its metadata lives here (the same sibling-layout pattern
 // as the tool pages). Title comfortably over the 15-char floor; description inside 25-160.
 export const metadata: Metadata = {
-  title: 'The 2am incident game',
-  description:
-    'Three private-cloud incidents. Find each cause in as few reads as you can, then post your shift score to tonight’s board.',
+  title: wording('2am', 'browser-title'),
+  description: wording('2am', 'browser-description'),
   alternates: { canonical: '/2am' },
-  openGraph: { type: 'website', title: 'The 2am incident game · Isvara', url: '/2am' },
+  openGraph: { type: 'website', title: `${wording('2am', 'browser-title')} · Isvara`, url: '/2am' },
 };
 
 export default function TwoAmLayout({ children }: { children: React.ReactNode }) {
-  return <div className={plexSerif.variable}>{children}</div>;
+  return (
+    <WordingProvider files={loadWording(['2am', 'common'])}>
+      <div className={plexSerif.variable}>{children}</div>
+    </WordingProvider>
+  );
 }
