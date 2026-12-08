@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import { Panel, P, D, INK } from '../shared';
+import { useWording } from '@/site-logic/wording/WordingProvider';
 
 function Shape({ title, children }: { title: string; children: ReactNode }) {
   return (
@@ -13,23 +14,20 @@ function Shape({ title, children }: { title: string; children: ReactNode }) {
 }
 
 export default function CapacityDetail() {
+  const wording = useWording();
   return (
     <Panel style={{ padding: '32px 36px', display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 26 }}>
-      <Shape title="High Consumption">
-        Utilization, reservation, allocation — across CPU, memory, disk, network. Disk means input and output operations per second (IOPS) and
-        throughput; network means packets/sec and throughput, each direction.
+      <Shape title={wording('tool-advanced-troubleshooting', 'detail-capacity-title-1')}>
+        {wording('tool-advanced-troubleshooting', 'detail-capacity-01')}
       </Shape>
-      <Shape title="Imbalance">
-        One area saturates while the average looks fine. Inter-node across a cluster is usually a
-        monster consumer; intra-node inside a host is usually NUMA.
+      <Shape title={wording('tool-advanced-troubleshooting', 'detail-capacity-title-2')}>
+        {wording('tool-advanced-troubleshooting', 'detail-capacity-02')}
       </Shape>
-      <Shape title="Concurrent Peak">
-        Workloads peak together and the combined spike saturates a resource that looked fine on
-        average. Classic trigger: security scans across hundreds of guests at once.
+      <Shape title={wording('tool-advanced-troubleshooting', 'detail-capacity-title-3')}>
+        {wording('tool-advanced-troubleshooting', 'detail-capacity-03')}
       </Shape>
-      <Shape title="Monster Consumer">
-        One oversized VM or pod relative to its provider. Multi-chip-module CPUs compound it — NUMA
-        effects now appear inside a single socket.
+      <Shape title={wording('tool-advanced-troubleshooting', 'detail-capacity-title-4')}>
+        {wording('tool-advanced-troubleshooting', 'detail-capacity-04')}
       </Shape>
     </Panel>
   );

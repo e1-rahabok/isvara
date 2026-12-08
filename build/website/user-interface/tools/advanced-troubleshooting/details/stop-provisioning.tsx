@@ -3,27 +3,30 @@
 import { useState } from 'react';
 import type { CSSProperties } from 'react';
 import { Panel, D, INK, SEV } from '../shared';
+import { useWording } from '@/site-logic/wording/WordingProvider';
 
 type Scenario = { c: readonly [string, string, string, string]; stop: boolean; why: string };
 
 // Verbatim from the prototype's setupPoll(): the audience-poll scenarios for the provisioning rule.
-const POLLS: readonly Scenario[] = [
-  {
-    c: ['Capacity · Orange', 'Performance · Orange', 'Risk · 55%', 'Prod cluster'],
-    stop: true,
-    why: 'both dimensions orange and Prod risk is above 50%. STOP.',
-  },
-  {
-    c: ['Capacity · Green', 'Performance · Orange', 'Risk · 40%', 'Prod cluster'],
-    stop: false,
-    why: 'only one dimension is orange, so risk is never consulted. PROVISION.',
-  },
-  {
-    c: ['Capacity · Orange', 'Performance · Orange', 'Risk · 80% red', 'Non-prod cluster'],
-    stop: true,
-    why: 'non-prod tolerates orange risk, but 80% is red. STOP.',
-  },
-];
+function polls(wording: ReturnType<typeof useWording>): readonly Scenario[] {
+  return [
+    {
+      c: [wording('tool-advanced-troubleshooting', 'detail-stop-provisioning-poll-1-a'), wording('tool-advanced-troubleshooting', 'detail-stop-provisioning-poll-1-b'), wording('tool-advanced-troubleshooting', 'detail-stop-provisioning-poll-1-c'), wording('tool-advanced-troubleshooting', 'detail-stop-provisioning-poll-1-d')],
+      stop: true,
+      why: wording('tool-advanced-troubleshooting', 'detail-stop-provisioning-poll-1-why'),
+    },
+    {
+      c: [wording('tool-advanced-troubleshooting', 'detail-stop-provisioning-poll-2-a'), wording('tool-advanced-troubleshooting', 'detail-stop-provisioning-poll-2-b'), wording('tool-advanced-troubleshooting', 'detail-stop-provisioning-poll-2-c'), wording('tool-advanced-troubleshooting', 'detail-stop-provisioning-poll-2-d')],
+      stop: false,
+      why: wording('tool-advanced-troubleshooting', 'detail-stop-provisioning-poll-2-why'),
+    },
+    {
+      c: [wording('tool-advanced-troubleshooting', 'detail-stop-provisioning-poll-3-a'), wording('tool-advanced-troubleshooting', 'detail-stop-provisioning-poll-3-b'), wording('tool-advanced-troubleshooting', 'detail-stop-provisioning-poll-3-c'), wording('tool-advanced-troubleshooting', 'detail-stop-provisioning-poll-3-d')],
+      stop: true,
+      why: wording('tool-advanced-troubleshooting', 'detail-stop-provisioning-poll-3-why'),
+    },
+  ];
+}
 
 const ROW: CSSProperties = { display: 'flex', gap: 24, alignItems: 'flex-start' };
 const ROW_NEXT: CSSProperties = {
@@ -54,11 +57,9 @@ function label(color: string): CSSProperties {
   return { fontFamily: D, fontSize: 30, fontWeight: 600, color, flex: '0 0 110px', textTransform: 'uppercase' };
 }
 
-const PERCENTILE =
-  '144 data points in 12 hours, so the 95th percentile lands on the 36th-worst minute. ' +
-  "An average would smooth away exactly the spike you're trying to catch.";
-
 export default function StopProvisioningDetail() {
+  const wording = useWording();
+  const POLLS = polls(wording);
   const [i, setI] = useState(0);
   // `turn` only exists to remount the verdict line so the riseIn keyframe replays, as the
   // prototype does by clearing and reassigning style.animation.
@@ -81,23 +82,23 @@ export default function StopProvisioningDetail() {
   return (
     <Panel style={{ padding: '32px 36px' }}>
       <div style={ROW}>
-        <div style={label(SEV.red)}>No</div>
+        <div style={label(SEV.red)}>{wording('tool-advanced-troubleshooting', 'detail-stop-provisioning-01')}</div>
         <div style={BODY}>
-          Either Capacity or Performance is <span style={{ color: SEV.red }}>red</span>.
+          {wording('tool-advanced-troubleshooting', 'detail-stop-provisioning-02')} <span style={{ color: SEV.red }}>{wording('tool-advanced-troubleshooting', 'detail-stop-provisioning-03')}</span>{wording('tool-advanced-troubleshooting', 'detail-stop-provisioning-04')}
         </div>
       </div>
       <div style={ROW_NEXT}>
-        <div style={label(SEV.orange)}>Check</div>
+        <div style={label(SEV.orange)}>{wording('tool-advanced-troubleshooting', 'detail-stop-provisioning-05')}</div>
         <div style={BODY}>
-          Both <span style={{ color: SEV.orange }}>orange</span> → go to Performance Risk. Prod:{' '}
-          <span style={{ color: SEV.orange }}>orange</span> or{' '}
-          <span style={{ color: SEV.red }}>red</span> → no. Non-prod:{' '}
-          <span style={{ color: SEV.red }}>red</span> → no.
+          {wording('tool-advanced-troubleshooting', 'detail-stop-provisioning-06')} <span style={{ color: SEV.orange }}>{wording('tool-advanced-troubleshooting', 'detail-stop-provisioning-07')}</span> {wording('tool-advanced-troubleshooting', 'detail-stop-provisioning-08')}{' '}
+          <span style={{ color: SEV.orange }}>{wording('tool-advanced-troubleshooting', 'detail-stop-provisioning-09')}</span> {wording('tool-advanced-troubleshooting', 'detail-stop-provisioning-10')}{' '}
+          <span style={{ color: SEV.red }}>{wording('tool-advanced-troubleshooting', 'detail-stop-provisioning-11')}</span> {wording('tool-advanced-troubleshooting', 'detail-stop-provisioning-12')}{' '}
+          <span style={{ color: SEV.red }}>{wording('tool-advanced-troubleshooting', 'detail-stop-provisioning-13')}</span> {wording('tool-advanced-troubleshooting', 'detail-stop-provisioning-14')}
         </div>
       </div>
       <div style={ROW_NEXT}>
-        <div style={label(INK.accent)}>Yes</div>
-        <div style={BODY}>Every other permutation.</div>
+        <div style={label(INK.accent)}>{wording('tool-advanced-troubleshooting', 'detail-stop-provisioning-15')}</div>
+        <div style={BODY}>{wording('tool-advanced-troubleshooting', 'detail-stop-provisioning-16')}</div>
       </div>
 
       <div
@@ -120,10 +121,10 @@ export default function StopProvisioningDetail() {
             color: INK.accent,
           }}
         >
-          36
+          {wording('tool-advanced-troubleshooting', 'detail-stop-provisioning-17')}
         </div>
         <div style={{ flex: 1, fontSize: 26, lineHeight: 1.45, color: INK.text2 }}>
-          {PERCENTILE}
+          {wording('tool-advanced-troubleshooting', 'detail-stop-provisioning-percentile')}
         </div>
       </div>
 
@@ -147,10 +148,10 @@ export default function StopProvisioningDetail() {
                 color: INK.accent,
               }}
             >
-              Play the machine
+              {wording('tool-advanced-troubleshooting', 'detail-stop-provisioning-18')}
             </div>
             <span style={{ fontFamily: D, fontSize: 27, color: INK.faint }}>
-              Scenario {i + 1} of {POLLS.length}
+              {wording('tool-advanced-troubleshooting', 'detail-stop-provisioning-19')} {i + 1} {wording('tool-advanced-troubleshooting', 'detail-stop-provisioning-20')} {POLLS.length}
             </span>
           </div>
           <button
@@ -167,7 +168,7 @@ export default function StopProvisioningDetail() {
               padding: '4px 0',
             }}
           >
-            next scenario ▸
+            {wording('tool-advanced-troubleshooting', 'detail-stop-provisioning-21')}
           </button>
         </div>
         <div
@@ -195,7 +196,7 @@ export default function StopProvisioningDetail() {
               color: INK.accent,
             }}
           >
-            Provision
+            {wording('tool-advanced-troubleshooting', 'detail-stop-provisioning-22')}
           </button>
           <button
             type="button"
@@ -207,7 +208,7 @@ export default function StopProvisioningDetail() {
               color: SEV.red,
             }}
           >
-            Stop
+            {wording('tool-advanced-troubleshooting', 'detail-stop-provisioning-23')}
           </button>
         </div>
         <div
@@ -222,9 +223,10 @@ export default function StopProvisioningDetail() {
           }}
         >
           {verdict
-            ? (verdict.ok ? '✓ You matched the machine — ' : '✗ The machine disagrees — ') +
+            ? (verdict.ok ? wording('tool-advanced-troubleshooting', 'detail-stop-provisioning-matched') : wording('tool-advanced-troubleshooting', 'detail-stop-provisioning-disagrees')) +
+              ' ' +
               verdict.why
-            : 'Poll the room, then answer.'}
+            : wording('tool-advanced-troubleshooting', 'detail-stop-provisioning-idle')}
         </div>
       </div>
     </Panel>

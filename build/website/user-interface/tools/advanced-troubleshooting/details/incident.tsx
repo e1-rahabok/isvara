@@ -1,27 +1,28 @@
 import { Panel, Kicker, P, Rule, Box, Arrow, Flow, INK, SEV } from '../shared';
+import { useWording } from '@/site-logic/wording/WordingProvider';
 
 export default function IncidentDetail() {
+  const wording = useWording();
   return (
     <Panel>
-      <Kicker color={SEV.red}>1st occurrence · nothing in place to catch it</Kicker>
+      <Kicker color={SEV.red}>{wording('tool-advanced-troubleshooting', 'detail-incident-01')}</Kicker>
       <Flow style={{ marginTop: 18 }}>
-        <Box tone="alert">Issue!</Box>
-        <Arrow color="rgba(var(--at-red-rgb, 255,111,100),.8)">— time elapses —▶</Arrow>
-        <Box>Troubleshoot + RCA</Box>
+        <Box tone="alert">{wording('tool-advanced-troubleshooting', 'detail-incident-02')}</Box>
+        <Arrow color="rgba(var(--at-red-rgb, 255,111,100),.8)">{wording('tool-advanced-troubleshooting', 'detail-incident-03')}</Arrow>
+        <Box>{wording('tool-advanced-troubleshooting', 'detail-incident-04')}</Box>
         <Arrow />
-        <Box tone="accent">Alert Set</Box>
+        <Box tone="accent">{wording('tool-advanced-troubleshooting', 'detail-incident-05')}</Box>
       </Flow>
       <Rule />
-      <Kicker color={INK.accent}>2nd occurrence · the alert already exists</Kicker>
+      <Kicker color={INK.accent}>{wording('tool-advanced-troubleshooting', 'detail-incident-06')}</Kicker>
       <Flow style={{ marginTop: 18 }}>
-        <Box tone="accent">Alert Triggered</Box>
-        <Arrow color="rgba(var(--at-accent-rgb, 53,227,161),.8)">— fast —▶</Arrow>
-        <Box>Same problem · minutes</Box>
-        <Box>Similar problem · the hour</Box>
+        <Box tone="accent">{wording('tool-advanced-troubleshooting', 'detail-incident-07')}</Box>
+        <Arrow color="rgba(var(--at-accent-rgb, 53,227,161),.8)">{wording('tool-advanced-troubleshooting', 'detail-incident-08')}</Arrow>
+        <Box>{wording('tool-advanced-troubleshooting', 'detail-incident-09')}</Box>
+        <Box>{wording('tool-advanced-troubleshooting', 'detail-incident-10')}</Box>
       </Flow>
       <P style={{ marginTop: 22 }}>
-        The whole cost of the first incident is the price of not yet having an alert. That RCA&apos;s
-        one required output is an alert — so the next occurrence never pays it again.
+        {wording('tool-advanced-troubleshooting', 'detail-incident-11')}
       </P>
     </Panel>
   );

@@ -1,9 +1,11 @@
 import { Panel, P, Arrow, D, INK, SEV } from '../shared';
+import { useWording } from '@/site-logic/wording/WordingProvider';
 
 // The two rails are flex:1 blocks rather than the shared Box pill, so their padding and radii are
 // copied verbatim; only the connector matches Arrow's defaults exactly.
 
 export default function AdvancedOpsDetail() {
+  const wording = useWording();
   return (
     <Panel style={{ padding: '32px 36px' }}>
       <div style={{ display: 'flex', gap: 26 }}>
@@ -16,9 +18,9 @@ export default function AdvancedOpsDetail() {
             borderRadius: 5,
           }}
         >
-          <div style={{ fontFamily: D, fontSize: 30, fontWeight: 600, color: SEV.red }}>Reactive</div>
+          <div style={{ fontFamily: D, fontSize: 30, fontWeight: 600, color: SEV.red }}>{wording('tool-advanced-troubleshooting', 'detail-advanced-ops-01')}</div>
           <P size={25} style={{ lineHeight: 1.4, marginTop: 10 }}>
-            Complaint or alert → walk the same four checks by hand: availability, configuration, capacity, known bugs.
+            {wording('tool-advanced-troubleshooting', 'detail-advanced-ops-02')}
           </P>
         </div>
         <div
@@ -30,9 +32,9 @@ export default function AdvancedOpsDetail() {
             borderRadius: 5,
           }}
         >
-          <div style={{ fontFamily: D, fontSize: 30, fontWeight: 600, color: INK.accent }}>Proactive</div>
+          <div style={{ fontFamily: D, fontSize: 30, fontWeight: 600, color: INK.accent }}>{wording('tool-advanced-troubleshooting', 'detail-advanced-ops-03')}</div>
           <P size={25} style={{ lineHeight: 1.4, marginTop: 10 }}>
-            Daily automated health check · Insight · Performance Quantification · Monthly Baselining.
+            {wording('tool-advanced-troubleshooting', 'detail-advanced-ops-04')}
           </P>
         </div>
       </div>
@@ -48,7 +50,7 @@ export default function AdvancedOpsDetail() {
             color: INK.text,
           }}
         >
-          Human Expert
+          {wording('tool-advanced-troubleshooting', 'detail-advanced-ops-05')}
         </div>
         <Arrow />
         <div
@@ -63,11 +65,11 @@ export default function AdvancedOpsDetail() {
             color: INK.text,
           }}
         >
-          Finite Remediation Action
+          {wording('tool-advanced-troubleshooting', 'detail-advanced-ops-06')}
         </div>
       </div>
       <P size={26} style={{ marginTop: 20 }}>
-        {"Reactive resolves straight to the action. Proactive findings pass through the expert first — they matter, and they can wait for the expert. Both land on the same closed set, and the same last resort: move the workload out."}
+        {wording('tool-advanced-troubleshooting', 'detail-advanced-ops-07')}
       </P>
     </Panel>
   );

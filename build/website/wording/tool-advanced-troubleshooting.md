@@ -1,6 +1,6 @@
 # Advanced troubleshooting
 
-Address: `/tools/advanced-troubleshooting`. This file holds the words of the advanced troubleshooting page: the title, the lines above and below the map, the four regions, and the speaker notes of the talk, shown as the short "From the talk" list inside each open box of the map. A note is named by its box, its number, and whether the entry is its title or its note. Change the text under a heading. Keep each heading. The words inside the map's boxes and their detail panels, the link names and the structured data are not here yet; the README lists where they are typed. The words of the buttons and links that every tool shares are in common.md.
+Address: `/tools/advanced-troubleshooting`. This file holds the words of the advanced troubleshooting page: the title, the lines above and below the map, the four regions, the words in each box's detail panel, and the speaker notes of the talk, shown as the short "From the talk" list inside each open box of the map. A note is named by its box, its number, and whether the entry is its title or its note. Change the text under a heading. Keep each heading. The words on the box fronts and the link names are here too. The words of the buttons and links that every tool shares are in common.md.
 
 ## browser-title
 <!-- Shown: the title of the browser tab and of search results -->
@@ -409,6 +409,746 @@ Alerts, first to last
 ## alerts-2-note
 <!-- Shown: the text of note 2 in the "From the talk" list of the alerts box -->
 Land this hard. If your operations day starts with the alert queue, the order is inverted.
+
+## detail-advanced-ops-01
+<!-- Shown: text in the detail panel of the advanced operations box -->
+Reactive
+
+## detail-advanced-ops-02
+<!-- Shown: text in the detail panel of the advanced operations box -->
+Complaint or alert → walk the same four checks by hand: availability, configuration, capacity, known bugs.
+
+## detail-advanced-ops-03
+<!-- Shown: text in the detail panel of the advanced operations box -->
+Proactive
+
+## detail-advanced-ops-04
+<!-- Shown: text in the detail panel of the advanced operations box -->
+Daily automated health check · Insight · Performance Quantification · Monthly Baselining.
+
+## detail-advanced-ops-05
+<!-- Shown: text in the detail panel of the advanced operations box -->
+Human Expert
+
+## detail-advanced-ops-06
+<!-- Shown: text in the detail panel of the advanced operations box -->
+Finite Remediation Action
+
+## detail-advanced-ops-07
+<!-- Shown: text in the detail panel of the advanced operations box -->
+Reactive resolves straight to the action. Proactive findings pass through the expert first — they matter, and they can wait for the expert. Both land on the same closed set, and the same last resort: move the workload out.
+
+## detail-alerts-01
+<!-- Shown: text in the detail panel of the alerts box -->
+An alert firing means every scheduled check above it already missed the problem.
+
+## detail-alerts-02
+<!-- Shown: text in the detail panel of the alerts box -->
+A negative guard rail — the last thing in your day that should ever be new information. Week to year, L2 does the deep analysis and long-term planning across capacity, performance and configuration: the same three checks, on a much longer horizon.
+
+## detail-availability-01
+<!-- Shown: text in the detail panel of the availability box -->
+Manual
+
+## detail-availability-02
+<!-- Shown: text in the detail panel of the availability box -->
+Issue!
+
+## detail-availability-03
+<!-- Shown: text in the detail panel of the availability box -->
+Analysis
+
+## detail-availability-04
+<!-- Shown: text in the detail panel of the availability box -->
+Upload Logs
+
+## detail-availability-05
+<!-- Shown: text in the detail panel of the availability box -->
+┄▶
+
+## detail-availability-06
+<!-- Shown: text in the detail panel of the availability box -->
+Waiting
+
+## detail-availability-07
+<!-- Shown: text in the detail panel of the availability box -->
+Check the rest
+
+## detail-availability-08
+<!-- Shown: text in the detail panel of the availability box -->
+Optimized
+
+## detail-availability-09
+<!-- Shown: text in the detail panel of the availability box -->
+Issue!
+
+## detail-availability-10
+<!-- Shown: text in the detail panel of the availability box -->
+Joint Analysis
+
+## detail-availability-11
+<!-- Shown: text in the detail panel of the availability box -->
+RCA Report
+
+## detail-availability-12
+<!-- Shown: text in the detail panel of the availability box -->
+Alert Setup
+
+## detail-availability-13
+<!-- Shown: text in the detail panel of the availability box -->
+Ideal
+
+## detail-availability-14
+<!-- Shown: text in the detail panel of the availability box -->
+Call Home
+
+## detail-availability-15
+<!-- Shown: text in the detail panel of the availability box -->
+Preventive Action
+
+## detail-availability-16
+<!-- Shown: text in the detail panel of the availability box -->
+There is no "Issue!" box in the ideal row at all. Every arrow you delete from the manual row is time your customers stop feeling.
+
+## detail-capacity-management-01
+<!-- Shown: text in the detail panel of the capacity management box -->
+Dimension 01 · Consumption
+
+## detail-capacity-management-02
+<!-- Shown: text in the detail panel of the capacity management box -->
+Capacity Remaining (%)
+
+## detail-capacity-management-03
+<!-- Shown: text in the detail panel of the capacity management box -->
+— from predictive projection. Ideal pairs a
+
+## detail-capacity-management-04
+<!-- Shown: text in the detail panel of the capacity management box -->
+low
+
+## detail-capacity-management-05
+<!-- Shown: text in the detail panel of the capacity management box -->
+capacity remaining with a
+
+## detail-capacity-management-06
+<!-- Shown: text in the detail panel of the capacity management box -->
+high
+
+## detail-capacity-management-07
+<!-- Shown: text in the detail panel of the capacity management box -->
+time remaining.
+
+## detail-capacity-management-08
+<!-- Shown: text in the detail panel of the capacity management box -->
+Time Remaining (days)
+
+## detail-capacity-management-09
+<!-- Shown: text in the detail panel of the capacity management box -->
+— the runway. Set the threshold to your procurement window.
+
+## detail-capacity-management-10
+<!-- Shown: text in the detail panel of the capacity management box -->
+Dimension 02 · Contention
+
+## detail-capacity-management-11
+<!-- Shown: text in the detail panel of the capacity management box -->
+Performance (%)
+
+## detail-capacity-management-12
+<!-- Shown: text in the detail panel of the capacity management box -->
+— actual slowness. 20-second average, reported every 5 minutes.
+
+## detail-capacity-management-13
+<!-- Shown: text in the detail panel of the capacity management box -->
+Performance Risk (%)
+
+## detail-capacity-management-14
+<!-- Shown: text in the detail panel of the capacity management box -->
+— potential slowness. A leading indicator that triggers remediation before it happens.
+
+## detail-capacity-01
+<!-- Shown: text in the detail panel of the capacity box -->
+Utilization, reservation, allocation — across CPU, memory, disk, network. Disk means input and output operations per second (IOPS) and throughput; network means packets/sec and throughput, each direction.
+
+## detail-capacity-02
+<!-- Shown: text in the detail panel of the capacity box -->
+One area saturates while the average looks fine. Inter-node across a cluster is usually a monster consumer; intra-node inside a host is usually NUMA.
+
+## detail-capacity-03
+<!-- Shown: text in the detail panel of the capacity box -->
+Workloads peak together and the combined spike saturates a resource that looked fine on average. Classic trigger: security scans across hundreds of guests at once.
+
+## detail-capacity-04
+<!-- Shown: text in the detail panel of the capacity box -->
+One oversized VM or pod relative to its provider. Multi-chip-module CPUs compound it — NUMA effects now appear inside a single socket.
+
+## detail-cluster-imbalance-01
+<!-- Shown: text in the detail panel of the cluster imbalance box -->
+↑ Core utilization
+
+## detail-cluster-imbalance-02
+<!-- Shown: text in the detail panel of the cluster imbalance box -->
+High
+
+## detail-cluster-imbalance-03
+<!-- Shown: text in the detail panel of the cluster imbalance box -->
+Low
+
+## detail-cluster-imbalance-04
+<!-- Shown: text in the detail panel of the cluster imbalance box -->
+Thread utilization →
+
+## detail-cluster-imbalance-05
+<!-- Shown: text in the detail panel of the cluster imbalance box -->
+High
+
+## detail-cluster-imbalance-06
+<!-- Shown: text in the detail panel of the cluster imbalance box -->
+— core > 90% and thread > 80%. The limit is 90 because by the time a host is pegged for 300 seconds it's already too late, and NUMA means some cores struggle while others idle.
+
+## detail-cluster-imbalance-07
+<!-- Shown: text in the detail panel of the cluster imbalance box -->
+Low
+
+## detail-cluster-imbalance-08
+<!-- Shown: text in the detail panel of the cluster imbalance box -->
+— core < 50% and thread < 40%. A gap wide enough to be operationally meaningful.
+
+## detail-cluster-imbalance-09
+<!-- Shown: text in the detail panel of the cluster imbalance box -->
+Everything between counts for neither, on purpose.
+
+## detail-cluster-imbalance-10
+<!-- Shown: text in the detail panel of the cluster imbalance box -->
+Red
+
+## detail-cluster-imbalance-11
+<!-- Shown: text in the detail panel of the cluster imbalance box -->
+= high hosts with nowhere to migrate to.
+
+## detail-cluster-imbalance-12
+<!-- Shown: text in the detail panel of the cluster imbalance box -->
+Green
+
+## detail-cluster-imbalance-13
+<!-- Shown: text in the detail panel of the cluster imbalance box -->
+= balanced and well used.
+
+## detail-cluster-imbalance-14
+<!-- Shown: text in the detail panel of the cluster imbalance box -->
+Grey
+
+## detail-cluster-imbalance-15
+<!-- Shown: text in the detail panel of the cluster imbalance box -->
+= wasted capacity. Built from host counts, so a 4-host and a 64-host cluster compare directly.
+
+## detail-codifying-incident-01
+<!-- Shown: text in the detail panel of the codifying an incident box -->
+Incident!
+
+## detail-codifying-incident-02
+<!-- Shown: text in the detail panel of the codifying an incident box -->
+Vendor Recommendation
+
+## detail-codifying-incident-03
+<!-- Shown: text in the detail panel of the codifying an incident box -->
+Holistic Review
+
+## detail-codifying-incident-04
+<!-- Shown: text in the detail panel of the codifying an incident box -->
+The vendor scopes their fix to the object that broke. If it happened on VM 007, nobody analysed your other thousand VMs.
+
+## detail-codifying-incident-05
+<!-- Shown: text in the detail panel of the codifying an incident box -->
+Watch for alert storms
+
+## detail-codifying-incident-06
+<!-- Shown: text in the detail panel of the codifying an incident box -->
+Review the whole alert set top-down, as one integrated system, whenever you add something new — and make sure remediation actions never conflict.
+
+## detail-configuration-01
+<!-- Shown: text in the detail panel of the configuration box -->
+Incorrect
+
+## detail-configuration-02
+<!-- Shown: text in the detail panel of the configuration box -->
+— violates best practice or your own standard. Security controls especially can cost performance.
+
+## detail-configuration-03
+<!-- Shown: text in the detail panel of the configuration box -->
+Outdated
+
+## detail-configuration-04
+<!-- Shown: text in the detail panel of the configuration box -->
+— check the whole system before updating one part, and never assume a fix was back-ported.
+
+## detail-configuration-05
+<!-- Shown: text in the detail panel of the configuration box -->
+Complex
+
+## detail-configuration-06
+<!-- Shown: text in the detail panel of the configuration box -->
+— may never cost latency. It quietly costs money instead.
+
+## detail-configuration-07
+<!-- Shown: text in the detail panel of the configuration box -->
+Track suboptimal configuration even when nothing is slow today.
+
+## detail-incident-01
+<!-- Shown: text in the detail panel of the incident box -->
+1st occurrence · nothing in place to catch it
+
+## detail-incident-02
+<!-- Shown: text in the detail panel of the incident box -->
+Issue!
+
+## detail-incident-03
+<!-- Shown: text in the detail panel of the incident box -->
+— time elapses —▶
+
+## detail-incident-04
+<!-- Shown: text in the detail panel of the incident box -->
+Troubleshoot + RCA
+
+## detail-incident-05
+<!-- Shown: text in the detail panel of the incident box -->
+Alert Set
+
+## detail-incident-06
+<!-- Shown: text in the detail panel of the incident box -->
+2nd occurrence · the alert already exists
+
+## detail-incident-07
+<!-- Shown: text in the detail panel of the incident box -->
+Alert Triggered
+
+## detail-incident-08
+<!-- Shown: text in the detail panel of the incident box -->
+— fast —▶
+
+## detail-incident-09
+<!-- Shown: text in the detail panel of the incident box -->
+Same problem · minutes
+
+## detail-incident-10
+<!-- Shown: text in the detail panel of the incident box -->
+Similar problem · the hour
+
+## detail-incident-11
+<!-- Shown: text in the detail panel of the incident box -->
+The whole cost of the first incident is the price of not yet having an alert. That RCA's one required output is an alert — so the next occurrence never pays it again.
+
+## detail-performance-metrics-01
+<!-- Shown: text in the detail panel of the performance metrics box -->
+Worst peak, all VMs
+
+## detail-performance-metrics-02
+<!-- Shown: text in the detail panel of the performance metrics box -->
+How deep
+
+## detail-performance-metrics-03
+<!-- Shown: text in the detail panel of the performance metrics box -->
+is the single worst VM.
+
+## detail-performance-metrics-04
+<!-- Shown: text in the detail panel of the performance metrics box -->
+How broad
+
+## detail-performance-metrics-05
+<!-- Shown: text in the detail panel of the performance metrics box -->
+is the 90th percentile across all of them — halve every number above. One bad actor can't hide a widespread problem.
+
+## detail-performance-troubleshooting-01
+<!-- Shown: text in the detail panel of the performance troubleshooting box -->
+Manual
+
+## detail-performance-troubleshooting-02
+<!-- Shown: text in the detail panel of the performance troubleshooting box -->
+Blame Storming
+
+## detail-performance-troubleshooting-03
+<!-- Shown: text in the detail panel of the performance troubleshooting box -->
+Ping Pong
+
+## detail-performance-troubleshooting-04
+<!-- Shown: text in the detail panel of the performance troubleshooting box -->
+No RCA
+
+## detail-performance-troubleshooting-05
+<!-- Shown: text in the detail panel of the performance troubleshooting box -->
+Optimized
+
+## detail-performance-troubleshooting-06
+<!-- Shown: text in the detail panel of the performance troubleshooting box -->
+SLA breached
+
+## detail-performance-troubleshooting-07
+<!-- Shown: text in the detail panel of the performance troubleshooting box -->
+Big Picture
+
+## detail-performance-troubleshooting-08
+<!-- Shown: text in the detail panel of the performance troubleshooting box -->
+Joint Analysis
+
+## detail-performance-troubleshooting-09
+<!-- Shown: text in the detail panel of the performance troubleshooting box -->
+RCA
+
+## detail-performance-troubleshooting-10
+<!-- Shown: text in the detail panel of the performance troubleshooting box -->
+Alert Setup
+
+## detail-performance-troubleshooting-11
+<!-- Shown: text in the detail panel of the performance troubleshooting box -->
+Ideal
+
+## detail-performance-troubleshooting-12
+<!-- Shown: text in the detail panel of the performance troubleshooting box -->
+KPI crossed
+
+## detail-performance-troubleshooting-13
+<!-- Shown: text in the detail panel of the performance troubleshooting box -->
+Remediation
+
+## detail-performance-troubleshooting-14
+<!-- Shown: text in the detail panel of the performance troubleshooting box -->
+Optimization
+
+## detail-performance-troubleshooting-15
+<!-- Shown: text in the detail panel of the performance troubleshooting box -->
+Nobody owns the "what" in the manual row, so every team argues from opinion. The ideal row fires on a leading KPI, before the SLA breaks — so it isn't an incident at all.
+
+## detail-performance-01
+<!-- Shown: text in the detail panel of the performance box -->
+Monitoring
+
+## detail-performance-02
+<!-- Shown: text in the detail panel of the performance box -->
+1 check
+
+## detail-performance-03
+<!-- Shown: text in the detail panel of the performance box -->
+Contention — the "What"
+
+## detail-performance-04
+<!-- Shown: text in the detail panel of the performance box -->
+The primary metric. Defines the problem and quantifies the slowness. Start here.
+
+## detail-performance-05
+<!-- Shown: text in the detail panel of the performance box -->
+Troubleshooting
+
+## detail-performance-06
+<!-- Shown: text in the detail panel of the performance box -->
+4 checks
+
+## detail-performance-07
+<!-- Shown: text in the detail panel of the performance box -->
+Observable doesn't mean debuggable. You can't step through a private cloud like code — you reason from these five.
+
+## detail-premise-01
+<!-- Shown: text in the detail panel of the premise box -->
+If a slowness was avoidable, troubleshooting it later is a sign your architecture or operations already failed upstream.
+
+## detail-premise-02
+<!-- Shown: text in the detail panel of the premise box -->
+Explicitly out of scope
+
+## detail-premise-03
+<!-- Shown: text in the detail panel of the premise box -->
+Security
+
+## detail-premise-04
+<!-- Shown: text in the detail panel of the premise box -->
+Forensic work after an attacker is already in — not troubleshooting.
+
+## detail-premise-05
+<!-- Shown: text in the detail panel of the premise box -->
+Capacity Shortfall
+
+## detail-premise-06
+<!-- Shown: text in the detail panel of the premise box -->
+Prevented by policy and automatic closure, so nobody diagnoses it.
+
+## detail-risk-metrics-01
+<!-- Shown: text in the detail panel of the risk metrics box -->
+Red thresholds
+
+## detail-risk-metrics-02
+<!-- Shown: text in the detail panel of the risk metrics box -->
+ESXi CPU thread utilization
+
+## detail-risk-metrics-03
+<!-- Shown: text in the detail panel of the risk metrics box -->
+Net CPU overcommit ratio
+
+## detail-risk-metrics-04
+<!-- Shown: text in the detail panel of the risk metrics box -->
+ESXi memory ballooned
+
+## detail-risk-metrics-05
+<!-- Shown: text in the detail panel of the risk metrics box -->
+Net memory overcommit
+
+## detail-risk-metrics-06
+<!-- Shown: text in the detail panel of the risk metrics box -->
+ESXi CPU imbalance
+
+## detail-risk-metrics-07
+<!-- Shown: text in the detail panel of the risk metrics box -->
+CPU monster VM ÷ host
+
+## detail-risk-metrics-08
+<!-- Shown: text in the detail panel of the risk metrics box -->
+ESXi disk IOPS
+
+## detail-risk-metrics-09
+<!-- Shown: text in the detail panel of the risk metrics box -->
+Memory monster VM ÷ host
+
+## detail-risk-metrics-10
+<!-- Shown: text in the detail panel of the risk metrics box -->
+Percentage of vMotion
+
+## detail-risk-metrics-11
+<!-- Shown: text in the detail panel of the risk metrics box -->
+Inter-host CPU imbalance
+
+## detail-risk-metrics-12
+<!-- Shown: text in the detail panel of the risk metrics box -->
+That last row — inter-host CPU imbalance — is the least obvious number in the whole set. It gets its own card.
+
+## detail-stop-provisioning-01
+<!-- Shown: text in the detail panel of the stop provisioning box -->
+No
+
+## detail-stop-provisioning-02
+<!-- Shown: text in the detail panel of the stop provisioning box -->
+Either Capacity or Performance is
+
+## detail-stop-provisioning-03
+<!-- Shown: text in the detail panel of the stop provisioning box -->
+red
+
+## detail-stop-provisioning-04
+<!-- Shown: text in the detail panel of the stop provisioning box -->
+.
+
+## detail-stop-provisioning-05
+<!-- Shown: text in the detail panel of the stop provisioning box -->
+Check
+
+## detail-stop-provisioning-06
+<!-- Shown: text in the detail panel of the stop provisioning box -->
+Both
+
+## detail-stop-provisioning-07
+<!-- Shown: text in the detail panel of the stop provisioning box -->
+orange
+
+## detail-stop-provisioning-08
+<!-- Shown: text in the detail panel of the stop provisioning box -->
+→ go to Performance Risk. Prod:
+
+## detail-stop-provisioning-09
+<!-- Shown: text in the detail panel of the stop provisioning box -->
+orange
+
+## detail-stop-provisioning-10
+<!-- Shown: text in the detail panel of the stop provisioning box -->
+or
+
+## detail-stop-provisioning-11
+<!-- Shown: text in the detail panel of the stop provisioning box -->
+red
+
+## detail-stop-provisioning-12
+<!-- Shown: text in the detail panel of the stop provisioning box -->
+→ no. Non-prod:
+
+## detail-stop-provisioning-13
+<!-- Shown: text in the detail panel of the stop provisioning box -->
+red
+
+## detail-stop-provisioning-14
+<!-- Shown: text in the detail panel of the stop provisioning box -->
+→ no.
+
+## detail-stop-provisioning-15
+<!-- Shown: text in the detail panel of the stop provisioning box -->
+Yes
+
+## detail-stop-provisioning-16
+<!-- Shown: text in the detail panel of the stop provisioning box -->
+Every other permutation.
+
+## detail-stop-provisioning-17
+<!-- Shown: text in the detail panel of the stop provisioning box -->
+36
+
+## detail-stop-provisioning-18
+<!-- Shown: text in the detail panel of the stop provisioning box -->
+Play the machine
+
+## detail-stop-provisioning-19
+<!-- Shown: text in the detail panel of the stop provisioning box -->
+Scenario
+
+## detail-stop-provisioning-20
+<!-- Shown: text in the detail panel of the stop provisioning box -->
+of
+
+## detail-stop-provisioning-21
+<!-- Shown: text in the detail panel of the stop provisioning box -->
+next scenario ▸
+
+## detail-stop-provisioning-22
+<!-- Shown: text in the detail panel of the stop provisioning box -->
+Provision
+
+## detail-stop-provisioning-23
+<!-- Shown: text in the detail panel of the stop provisioning box -->
+Stop
+
+## detail-capacity-title-1
+<!-- Shown: text in the detail panel of the capacity box -->
+High Consumption
+
+## detail-capacity-title-2
+<!-- Shown: text in the detail panel of the capacity box -->
+Imbalance
+
+## detail-capacity-title-3
+<!-- Shown: text in the detail panel of the capacity box -->
+Concurrent Peak
+
+## detail-capacity-title-4
+<!-- Shown: text in the detail panel of the capacity box -->
+Monster Consumer
+
+## detail-performance-check-1
+<!-- Shown: text in the detail panel of the performance box -->
+Consumption
+
+## detail-performance-check-2
+<!-- Shown: text in the detail panel of the performance box -->
+Configuration
+
+## detail-performance-check-3
+<!-- Shown: text in the detail panel of the performance box -->
+Availability
+
+## detail-performance-check-4
+<!-- Shown: text in the detail panel of the performance box -->
+Bugs
+
+## detail-performance-metrics-band-green
+<!-- Shown: text in the detail panel of the performance metrics box -->
+Green
+
+## detail-performance-metrics-band-yellow
+<!-- Shown: text in the detail panel of the performance metrics box -->
+Yellow
+
+## detail-performance-metrics-band-orange
+<!-- Shown: text in the detail panel of the performance metrics box -->
+Orange
+
+## detail-performance-metrics-band-red
+<!-- Shown: text in the detail panel of the performance metrics box -->
+Red
+
+## detail-performance-metrics-metric-ready
+<!-- Shown: text in the detail panel of the performance metrics box -->
+vCPU Ready
+
+## detail-performance-metrics-metric-costop
+<!-- Shown: text in the detail panel of the performance metrics box -->
+vCPU Co-Stop
+
+## detail-performance-metrics-metric-memory
+<!-- Shown: text in the detail panel of the performance metrics box -->
+Memory Latency
+
+## detail-performance-metrics-metric-disk
+<!-- Shown: text in the detail panel of the performance metrics box -->
+R/W Disk Latency
+
+## detail-stop-provisioning-poll-1-a
+<!-- Shown: text in the detail panel of the stop provisioning box -->
+Capacity · Orange
+
+## detail-stop-provisioning-poll-1-b
+<!-- Shown: text in the detail panel of the stop provisioning box -->
+Performance · Orange
+
+## detail-stop-provisioning-poll-1-c
+<!-- Shown: text in the detail panel of the stop provisioning box -->
+Risk · 55%
+
+## detail-stop-provisioning-poll-1-d
+<!-- Shown: text in the detail panel of the stop provisioning box -->
+Prod cluster
+
+## detail-stop-provisioning-poll-1-why
+<!-- Shown: text in the detail panel of the stop provisioning box -->
+both dimensions orange and Prod risk is above 50%. STOP.
+
+## detail-stop-provisioning-poll-2-a
+<!-- Shown: text in the detail panel of the stop provisioning box -->
+Capacity · Green
+
+## detail-stop-provisioning-poll-2-b
+<!-- Shown: text in the detail panel of the stop provisioning box -->
+Performance · Orange
+
+## detail-stop-provisioning-poll-2-c
+<!-- Shown: text in the detail panel of the stop provisioning box -->
+Risk · 40%
+
+## detail-stop-provisioning-poll-2-d
+<!-- Shown: text in the detail panel of the stop provisioning box -->
+Prod cluster
+
+## detail-stop-provisioning-poll-2-why
+<!-- Shown: text in the detail panel of the stop provisioning box -->
+only one dimension is orange, so risk is never consulted. PROVISION.
+
+## detail-stop-provisioning-poll-3-a
+<!-- Shown: text in the detail panel of the stop provisioning box -->
+Capacity · Orange
+
+## detail-stop-provisioning-poll-3-b
+<!-- Shown: text in the detail panel of the stop provisioning box -->
+Performance · Orange
+
+## detail-stop-provisioning-poll-3-c
+<!-- Shown: text in the detail panel of the stop provisioning box -->
+Risk · 80% red
+
+## detail-stop-provisioning-poll-3-d
+<!-- Shown: text in the detail panel of the stop provisioning box -->
+Non-prod cluster
+
+## detail-stop-provisioning-poll-3-why
+<!-- Shown: text in the detail panel of the stop provisioning box -->
+non-prod tolerates orange risk, but 80% is red. STOP.
+
+## detail-stop-provisioning-percentile
+<!-- Shown: text in the detail panel of the stop provisioning box -->
+144 data points in 12 hours, so the 95th percentile lands on the 36th-worst minute. An average would smooth away exactly the spike you're trying to catch.
+
+## detail-stop-provisioning-matched
+<!-- Shown: text in the detail panel of the stop provisioning box -->
+✓ You matched the machine —
+
+## detail-stop-provisioning-disagrees
+<!-- Shown: text in the detail panel of the stop provisioning box -->
+✗ The machine disagrees —
+
+## detail-stop-provisioning-idle
+<!-- Shown: text in the detail panel of the stop provisioning box -->
+Poll the room, then answer.
 
 ## card-incident-kicker
 <!-- Shown: the small line at the top of the incident box -->

@@ -1,5 +1,6 @@
 import type { CSSProperties } from 'react';
 import { Panel, P, D, INK, SEV, rgba } from '../shared';
+import { useWording } from '@/site-logic/wording/WordingProvider';
 
 // The 190px rail label is fixed so the monitoring band and the 2x2 troubleshooting grid share one
 // left edge; the sub-label sits on a looser .06em track than the label above it.
@@ -14,16 +15,21 @@ const RAIL: CSSProperties = {
 
 const SUB: CSSProperties = { color: INK.faint, letterSpacing: '.06em' };
 
-const CHECKS = ['Consumption', 'Configuration', 'Availability', 'Bugs'];
-
 export default function PerformanceDetail() {
+  const wording = useWording();
+  const CHECKS = [
+    wording('tool-advanced-troubleshooting', 'detail-performance-check-1'),
+    wording('tool-advanced-troubleshooting', 'detail-performance-check-2'),
+    wording('tool-advanced-troubleshooting', 'detail-performance-check-3'),
+    wording('tool-advanced-troubleshooting', 'detail-performance-check-4'),
+  ];
   return (
     <Panel>
       <div style={{ display: 'flex', gap: 26, alignItems: 'center' }}>
         <div style={{ ...RAIL, color: INK.accent }}>
-          Monitoring
+          {wording('tool-advanced-troubleshooting', 'detail-performance-01')}
           <br />
-          <span style={SUB}>1 check</span>
+          <span style={SUB}>{wording('tool-advanced-troubleshooting', 'detail-performance-02')}</span>
         </div>
         <div
           style={{
@@ -35,19 +41,19 @@ export default function PerformanceDetail() {
           }}
         >
           <div style={{ fontFamily: D, fontSize: 34, fontWeight: 600, color: INK.text }}>
-            Contention — the &quot;What&quot;
+            {wording('tool-advanced-troubleshooting', 'detail-performance-03')}
           </div>
           <P size={26} style={{ lineHeight: 1.4, marginTop: 8 }}>
-            The primary metric. Defines the problem and quantifies the slowness. Start here.
+            {wording('tool-advanced-troubleshooting', 'detail-performance-04')}
           </P>
         </div>
       </div>
 
       <div style={{ display: 'flex', gap: 26, alignItems: 'center', marginTop: 20 }}>
         <div style={{ ...RAIL, color: SEV.orange }}>
-          Troubleshooting
+          {wording('tool-advanced-troubleshooting', 'detail-performance-05')}
           <br />
-          <span style={SUB}>4 checks</span>
+          <span style={SUB}>{wording('tool-advanced-troubleshooting', 'detail-performance-06')}</span>
         </div>
         <div style={{ flex: 1, display: 'grid', gridTemplateColumns: 'repeat(2,1fr)', gap: 12 }}>
           {CHECKS.map((check) => (
@@ -69,8 +75,7 @@ export default function PerformanceDetail() {
       </div>
 
       <P style={{ marginTop: 24 }}>
-        Observable doesn&apos;t mean debuggable. You can&apos;t step through a private cloud like
-        code — you reason from these five.
+        {wording('tool-advanced-troubleshooting', 'detail-performance-07')}
       </P>
     </Panel>
   );
