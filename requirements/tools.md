@@ -223,7 +223,7 @@ Test scenarios:
 
 Why: the workbook held a screenshot of public cloud prices, which goes stale and cannot be checked. A price with no source and no date reads as a fact.
 
-Source: the author, 2026-12-08: "The excel has screenshot of public cloud price. Replace them with API call. Update the number once a month, at the start of the month. So next update is 1 Jan 2027. Add the date last update in the calculator." (round 10).
+Source: SCOPE-9; the author, 2026-12-08: "The excel has screenshot of public cloud price. Replace them with API call. Update the number once a month, at the start of the month. So next update is 1 Jan 2027. Add the date last update in the calculator." (round 10).
 
 Milestone: M6.
 
@@ -246,7 +246,7 @@ Test scenarios:
 
 Why: the RVTools reading was wrong for this calculator. Its defaults are the workbook's, and the administrator replaces them by hand.
 
-Source: the author, 2026-12-08: "It should not have file upload. The RVTools is completely wrong. Remove it. VMware Admin has to replace the default values manually." (round 10).
+Source: SCOPE-9; the author, 2026-12-08: "It should not have file upload. The RVTools is completely wrong. Remove it. VMware Admin has to replace the default values manually." (round 10).
 
 Milestone: M6.
 
