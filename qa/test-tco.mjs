@@ -34,6 +34,9 @@ const d = T.computeTco(T.defaultInput())
 check('the defaults give a result without problem', d.problems.length === 0 && T.usable(d), String(d.problems))
 check('the defaults take the prices of cloud-prices.json', T.defaultInput().computeAws === T.CLOUD_PRICES.providers.aws.computeYear)
 
+const none = T.computeTco({ ...T.defaultInput(), savingTargetPct: 0 })
+check('with no saving target the saving is negative and no problem is raised', none.saving < 0 && none.problems.length === 0, String(none.saving))
+
 // Live numbers: a change of an input changes the numbers after it, and only those.
 const more = T.computeTco({ ...T.defaultInput(), vms: 2000 })
 check('more VMs mean more hosts and a larger saving', more.hosts > d.hosts && more.saving > d.saving)
