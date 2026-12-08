@@ -154,9 +154,9 @@ export function BudgetSplit({ wording, res, inp }: { wording: Wording; res: TcoR
     { key: 'admin', name: wording('tool-tco-calculator', 's4-bar-admin'), value: inp.admin, color: 'var(--orange)' },
     { key: 'support', name: wording('tool-tco-calculator', 's4-bar-support'), value: inp.support, color: 'var(--mute)' },
     { key: 'facility', name: wording('tool-tco-calculator', 's4-bar-facility'), value: inp.facility, color: 'var(--dim)' },
-    { key: 'balance', name: wording('tool-tco-calculator', 's4-bar-balance'), value: Math.max(res.balance, 0), color: 'rgba(var(--line-rgb),.25)' },
+    { key: 'balance', name: wording('tool-tco-calculator', 's4-bar-balance'), value: res.balance, color: 'rgba(var(--line-rgb),.25)' },
   ];
-  const total = parts.reduce((a, p) => a + (Number.isFinite(p.value) ? p.value : 0), 0) || 1;
+  const total = parts.reduce((a, p) => a + (Number.isFinite(p.value) ? Math.max(p.value, 0) : 0), 0) || 1;
   return (
     <div data-drawing="split" style={{ marginTop: '18px' }}>
       <DrawingTitle>{wording('tool-tco-calculator', 's4-bar-title')}</DrawingTitle>

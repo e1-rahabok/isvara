@@ -656,7 +656,7 @@ The balance is close to zero: the plan fits the budget.
 
 ## s4-balance-negative
 <!-- Shown: the line when the balance is negative -->
-The balance is negative: the plan costs more than the budget. Lower a cost or the target saving.
+The balance is negative: the plan costs more than the budget. Lower a cost or the target saving. The costs start at the values of a past quote and do not follow the monthly cloud prices, so the first view may not balance. Replace them with your own quote.
 
 ## s4-draw-title
 <!-- Shown: the title of the budget drawing -->
@@ -956,7 +956,7 @@ Potential savings are the public cloud cost minus the private cloud cost. If you
 
 ## s6-q5
 <!-- Shown: the fifth guidance line of step 6 -->
-The saving is on the total cost and is no saving for each VM, because many vendors sell an ELA. It is shown per year, as both sides are paid one year in advance.
+The saving is on the total cost and is no saving for each VM, because many vendors sell a multi-year agreement. It is shown per year, as both sides are paid one year in advance.
 
 ## s6-vms
 <!-- Shown: the label of the number of VMs -->
@@ -976,7 +976,7 @@ Public cloud
 
 ## s6-public-note
 <!-- Shown: the note under the public cloud total -->
-How does this compare with your actual ELA?
+How does this compare with your actual agreement?
 
 ## s6-private-title
 <!-- Shown: the heading above the private cloud -->

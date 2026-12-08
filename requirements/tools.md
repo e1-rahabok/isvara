@@ -192,6 +192,12 @@ Design: the address is `/tools/tco-calculator`; `/tools/cost-calculator` redirec
 5. **What one VM costs, and what it should sell for.** The cost of a CPU thread, a GB of memory and a TB of disk, and the price of a VM in each class.
 6. **What you save.** The number of VMs, the hosts, the public and the private cost, and the saving.
 
+Choices that depart from the workbook, recorded on QA's finding:
+- The workbook budgets a host with the CPU-only count of VMs and holds memory tiering at 2 whatever the input. The page budgets with the smaller of the CPU count and the memory count, and uses the tiering input. The two agree when CPU limits the host; they differ when memory does, and then the page is the safer reading.
+- The workbook's Google VMware Engine screenshot has no price list a program can read without a key. It is dropped.
+- The workbook's cost defaults (server, network, admin, support, facility) are fixed figures of a quote. They do not follow the monthly prices, so with the live prices the first view of step 4 may show a balance other than zero, and the page says so beside the balance. With the workbook's own prices the balance is US$4,000.
+- The domain figures (12 hypervisor threads, 64 GB, overcommit, 10% HA, 15% buffer) are the workbook's by the author's ruling, not Agent E2's.
+
 - Given the page
 - When a visitor reads it from the top
 - Then the map shows six boxes joined by arrows, each with its headline number once the step has one, and a box opens its step
@@ -227,7 +233,7 @@ Source: SCOPE-9; the author, 2026-12-08: "The excel has screenshot of public clo
 
 Milestone: M6.
 
-Design: `build/website/scripts/refresh-cloud-prices.mjs` reads the public price lists for a reference VM of 4 vCPU, 16 GB and 500 GB of disk, for one year paid in advance: AWS Price List bulk file (m7a.xlarge, gp3, US East), Azure Retail Prices API (D4s v6, Standard SSD E20, East US) and the Google Cloud Billing catalog (c4-standard-4, balanced disk, us-central1). Google's official interface needs a key, so the script reads a public copy of its catalog. It writes `site-logic/calculators/cloud-prices.json` with the date and the date of the next update. `.github/workflows/refresh-cloud-prices.yml` runs on the 1st of each month and opens a pull request; it runs only in e1-rahabok/isvara. The first next update is 1 January 2027. The page shows the date of the last update and of the next one, and the source of each price. The prices are the page's defaults; the visitor may replace them.
+Design: `build/website/scripts/refresh-cloud-prices.mjs` reads the public price lists for a reference VM of 4 vCPU, 16 GB and 500 GB of disk, for one year paid in advance: AWS Price List bulk file (m7a.xlarge, gp3, US East), Azure Retail Prices API (D4s v6, Standard SSD E20, East US) and the Google Cloud Billing catalog (c4-standard-4, balanced disk, us-central1). Google's official interface needs a key, so the script reads a public copy of its catalog. It writes `site-logic/calculators/cloud-prices.json` with the date and the date of the next update. `.github/workflows/refresh-cloud-prices.yml` runs on the 1st of each month and opens a pull request; it runs only in e1-rahabok/isvara. The first next update is 1 January 2027. The page shows the date of the last update and of the next one, and the source of each price. The prices are the page's defaults; the visitor may replace them. The workbook's AWS price is the one-year all-upfront convertible price (US$1,393); the page reads the standard one-year all-upfront price, about 10% lower, because it is the plain commitment. Google bills its one-year commitment by the month; the page treats it as the year's price.
 
 - Given the page
 - When it shows the public cloud prices

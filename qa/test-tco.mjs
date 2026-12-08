@@ -26,7 +26,7 @@ check('44 VMs for each host', r.fit === 44, String(r.fit))
 check('US$169,000 to invest in a host', r.investment === 169000, String(r.investment))
 check('23 hosts', r.hosts === 23, String(r.hosts))
 check('the saving is US$758,000 a year', r.savingYear === 758000, String(r.savingYear))
-check('the licence and the costs leave a balance of zero', Math.abs(r.balance - 4000) < 1 || r.balance === 0, String(r.balance))
+check('the workbook leaves a remaining balance of US$4,000', r.balance === 4000, String(r.balance))
 check('the classes: Gold costs more than Silver, Silver more than Bronze', r.classes[0].vmYear > r.classes[1].vmYear && r.classes[1].vmYear > r.classes[2].vmYear)
 
 // The defaults come from the latest monthly prices and give a working result.
