@@ -157,7 +157,7 @@ export default function TcoCalculator() {
     setStatus(wording('tool-tco-calculator', 'drop-reading'));
     try {
       const [{ readFiles }, { classFromName }] = await Promise.all([import('@/user-interface/health-check/readFiles'), import('@/site-logic/health-check/analyse')]);
-      const report = await readFiles(files, () => {});
+      const report = await readFiles(files, () => {}, wording);
       const read = (fb: (typeof CLASS_KEYS)[number]) => estateFromInventory(report.inventory, classFromName, fb);
       const next: Estates = { gold: read('gold'), silver: read('silver'), bronze: read('bronze') };
       setEstates(next);

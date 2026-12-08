@@ -16,11 +16,11 @@ ctx.onmessage = (e) => {
   try {
     const tables: Table[] = [];
     for (const f of e.data.files) {
-      ctx.postMessage({ stage: `Reading ${f.name}` });
+      ctx.postMessage({ stage: 'read', name: f.name });
       if (isBook(f.name)) tables.push(...workbookTables(XLSX, new Uint8Array(f.data), f.name));
       else tables.push({ name: f.name, rows: csvRows(decodeText(f.data)) });
     }
-    ctx.postMessage({ stage: 'Checking every cluster' });
+    ctx.postMessage({ stage: 'check' });
     ctx.postMessage({ ok: true, report: analyse(parseInventory(tables), e.data.options) });
   } catch (err) {
     ctx.postMessage({ ok: false, error: err instanceof Error ? err.message : String(err) });

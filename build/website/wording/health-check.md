@@ -593,3 +593,59 @@ Two sources, one report
 ## ui-from-this-export
 <!-- Shown: the health check report: “From this export” -->
 From this export
+
+## read-no-file
+<!-- Shown: the message when no file was chosen -->
+No file chosen.
+
+## read-unknown-type
+<!-- Shown: the message when a dropped file is of no accepted kind; {names} lists the files -->
+{names}: expected an RVTools export (.xlsx, .xls or .csv) or a CSV of the four counters.
+
+## read-too-big
+<!-- Shown: the message when the files are over the size limit; {size} and {limit} are megabytes -->
+That is {size} MB; the health check reads up to {limit} MB in the browser. Export the vInfo, vCPU, vMemory, vHost, vCluster, vDatastore, vSnapshot, vTools and vPartition tabs only.
+
+## read-unrecognised-csv
+<!-- Shown: the message when a CSV is neither an RVTools tab nor a counters export; {name} is the file -->
+{name} is neither an RVTools tab (vInfo, vHost, vCluster, ...) nor a per-VM export of the four counters (CPU ready, memory latency, disk latency, dropped packets).
+
+## read-counters-error
+<!-- Shown: the message when the counters file has a fault; {name} is the file and {reason} says what is wrong -->
+{name}: {reason}
+
+## read-second-export
+<!-- Shown: the message when a second RVTools export is added to a report that has one -->
+This report already has an RVTools export. To combine exports, choose "Check another export" and drop them together.
+
+## read-empty
+<!-- Shown: the message when the export holds no VMs and no hosts -->
+No VMs or hosts found. The health check needs at least the vInfo or vHost tab of an RVTools export.
+
+## stage-reading
+<!-- Shown: the step while a file is read; {name} is the file -->
+Reading {name}
+
+## stage-checking
+<!-- Shown: the step while the clusters are checked -->
+Checking every cluster
+
+## link-too-long
+<!-- Shown: the message when a link is too long; {what} names the link -->
+That {what} is too long to be one Isvara made.
+
+## link-damaged
+<!-- Shown: the message when a link is damaged; {what} names the link -->
+That {what} is damaged: it may have been cut short when it was copied.
+
+## link-no-inflate
+<!-- Shown: the message when the browser cannot open a link; {what} names the link -->
+This browser cannot open a {what}. Try a current Chrome, Edge, Firefox or Safari.
+
+## link-too-large
+<!-- Shown: the message when a link opens to too much data; {what} names the link -->
+That {what} is too large to be one Isvara made.
+
+## link-name-live
+<!-- Shown: the name of a live link inside the link messages -->
+live link
