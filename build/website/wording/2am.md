@@ -3,7 +3,7 @@
 Address: `/2am`. This file holds the words of the 2am game: the ten incidents, and the words of the start screen, the play screen, the debrief and the shift report. An incident is named by its number: its ticket, its counters, its choices, its terminal log and its debrief. Change the text under a heading. Keep each heading.
 
 - In a terminal log, a line that starts with `V:` is the verdict. A line that starts with `C:` lists the cited chapters, separated by `|`. A line that starts with `>` is a step of the search.
-- A debrief is short Markdown: `###` for the heading, `**bold**` for the emphasis, and a list at the end for the cited chapters.
+- A debrief has a heading entry and a body. The body is short Markdown: paragraphs, `**bold**` for the emphasis, and a list at the end for the cited chapters.
 - A cited chapter must keep its name: each name opens one section of the Book.
 
 ## browser-title
@@ -710,10 +710,12 @@ V:CPU contention, caused by the maintenance window, with plenty of capacity. Ret
 <!-- Shown: line 5 of the terminal log in incident 01 of the 2am game -->
 C:cited · CPU Ready and contention|cited · Two realms: consumer and provider
 
-## incident-01-debrief
-<!-- Shown: Long text. the debrief of incident 01 of the 2am game -->
-### What happened at 01:40
+## incident-01-debrief-heading
+<!-- Shown: the heading of the debrief of incident 01 of the 2am game -->
+What happened at 01:40
 
+## incident-01-debrief
+<!-- Shown: Long text. the debrief of incident 01 of the 2am game, after its heading -->
 ESX-07 entered maintenance for a firmware window. DRS evacuated it and packed the VDI pool onto seven hosts. Host usage stayed moderate, which is why the wallboard stayed green, but the scheduler queue did not: **CPU Ready on VDI-FIN peaked at 6.8% against the 2.5% line.** The desktops were not short of capacity. They were waiting their turn for it.
 
 **Why “the dashboards are green” was never evidence.** Usage counts work done. It does not count time spent queueing to do it.
@@ -968,10 +970,12 @@ V:Storage latency from a rescheduled backup colliding with month-end. Move the w
 <!-- Shown: line 5 of the terminal log in incident 02 of the 2am game -->
 C:cited · Disk latency and the 10 ms line|cited · Contention is the only proof
 
-## incident-02-debrief
-<!-- Shown: Long text. the debrief of incident 02 of the 2am game -->
-### What happened at 00:00
+## incident-02-debrief-heading
+<!-- Shown: the heading of the debrief of incident 02 of the 2am game -->
+What happened at 00:00
 
+## incident-02-debrief
+<!-- Shown: Long text. the debrief of incident 02 of the 2am game, after its heading -->
 Someone moved the backup window to midnight, onto the same hours as month-end batch. Every twenty minutes a job kicked off and **disk latency on DS-PROD-03 sawtoothed to 38 ms against the 10 ms line**, and ORDER-ENTRY timed out on cue. The array showed no alerts because the array was doing exactly what it was asked to. Too much, all at once.
 
 **The rhythm was the clue.** A complaint that arrives in waves has a cause that runs on a schedule. One latency read plus one look at the job log settles it.
@@ -1225,10 +1229,12 @@ V:Nothing is wrong underneath. The service was deployed at 2 vCPU and is pegging
 <!-- Shown: line 5 of the terminal log in incident 03 of the 2am game -->
 C:cited · Until you’ve defined good|cited · Consumer vs provider realms
 
-## incident-03-debrief
-<!-- Shown: Long text. the debrief of incident 03 of the 2am game -->
-### What the four green lines bought you
+## incident-03-debrief-heading
+<!-- Shown: the heading of the debrief of incident 03 of the 2am game -->
+What the four green lines bought you
 
+## incident-03-debrief
+<!-- Shown: Long text. the debrief of incident 03 of the 2am game, after its heading -->
 Every platform indicator was inside its line. The service was **pegging 100% of the 2 vCPU it was deployed with**, a number chosen in a meeting, with no measure behind it. The complaint was real. The diagnosis in the ticket was not.
 
 **This is the night the thesis earns its keep.** Without a defined level of good, every complaint has to be treated as a crisis, and every crisis becomes a purchase order. A measured definition of good is what lets you say no at 3am and be right at 9am.
@@ -1483,10 +1489,12 @@ V:Memory pressure from one oversized reporting VM. Right-size RPT-13 and the bal
 <!-- Shown: line 5 of the terminal log in incident 04 of the 2am game -->
 C:cited · Ballooning and reclaim|cited · Sizing from measurement
 
-## incident-04-debrief
-<!-- Shown: Long text. the debrief of incident 04 of the 2am game -->
-### What happened at 01:15
+## incident-04-debrief-heading
+<!-- Shown: the heading of the debrief of incident 04 of the 2am game -->
+What happened at 01:15
 
+## incident-04-debrief
+<!-- Shown: Long text. the debrief of incident 04 of the 2am game, after its heading -->
 RPT-13 was grown by 64 GB with no measurement behind it. The hosts ran short, the balloon driver started reclaiming, and **9.2 GB of guest pages went back to the hypervisor while the wallboard showed 71% used**. Payroll queued on pages that were no longer there.
 
 **Used is a stock; ballooning and swap are flows.** The stock looked fine all night. The flows told the story in one read.
@@ -1738,10 +1746,12 @@ V:Network loss on one flapping uplink. Move the gateways off ESX-11 and raise a 
 <!-- Shown: line 5 of the terminal log in incident 05 of the 2am game -->
 C:cited · Reading the network counters|cited · Contention is the only proof
 
-## incident-05-debrief
-<!-- Shown: Long text. the debrief of incident 05 of the 2am game -->
-### What happened at 01:48
+## incident-05-debrief-heading
+<!-- Shown: the heading of the debrief of incident 05 of the 2am game -->
+What happened at 01:48
 
+## incident-05-debrief
+<!-- Shown: Long text. the debrief of incident 05 of the 2am game, after its heading -->
 DRS placed both voice gateways on ESX-11. Two minutes later vmnic3 began to flap, and **one packet in eight went missing while every ping came back clean**. Voice notices what a ping never will.
 
 **Samples reassure; counters count.** The drop counter was the whole diagnosis. The uplink log named the part to replace.
@@ -1993,10 +2003,12 @@ V:Open snapshots from a failed backup. Consolidate ORA-02, rerun the job, and th
 <!-- Shown: line 5 of the terminal log in incident 06 of the 2am game -->
 C:cited · Snapshots are not backups|cited · Reading the storage counters
 
-## incident-06-debrief
-<!-- Shown: Long text. the debrief of incident 06 of the 2am game -->
-### What happened at 01:30
+## incident-06-debrief-heading
+<!-- Shown: the heading of the debrief of incident 06 of the 2am game -->
+What happened at 01:30
 
+## incident-06-debrief
+<!-- Shown: Long text. the debrief of incident 06 of the 2am game, after its heading -->
 The backup job died mid-run and never cleaned up. ORA-02 kept three snapshots open, and every write since has landed in the deltas: **38 GB an hour on a datastore already past its 85% line**.
 
 **Growth without new writes means history is being kept.** One look at snapshot age named it; the backup log explained it. Extending the datastore would have fed the leak.
@@ -2248,10 +2260,12 @@ V:An obsolete placement rule is the cause, and the scheduler works. Retire it, l
 <!-- Shown: line 5 of the terminal log in incident 07 of the 2am game -->
 C:cited · Rules outlive reasons|cited · CPU Ready and contention
 
-## incident-07-debrief
-<!-- Shown: Long text. the debrief of incident 07 of the 2am game -->
-### What the scheduler was obeying
+## incident-07-debrief-heading
+<!-- Shown: the heading of the debrief of incident 07 of the 2am game -->
+What the scheduler was obeying
 
+## incident-07-debrief
+<!-- Shown: Long text. the debrief of incident 07 of the 2am game, after its heading -->
 A must-run rule from 2019 pinned all nine MID-TIER VMs to ESX-04. Every evening peak, **one host hit 92% while five sat near 31%**, and DRS watched with its hands tied.
 
 **Config outlives context.** The rule had an author, and the author had a reason, and both were gone. The fix deleted nine words; the alternative bought two servers.
@@ -2503,10 +2517,12 @@ V:The platform is green; the session is not. Send the two readings, offer the of
 <!-- Shown: line 5 of the terminal log in incident 08 of the 2am game -->
 C:cited · Until you’ve defined good|cited · Measure both ends
 
-## incident-08-debrief
-<!-- Shown: Long text. the debrief of incident 08 of the 2am game -->
-### Where the slowness lived
+## incident-08-debrief-heading
+<!-- Shown: the heading of the debrief of incident 08 of the 2am game -->
+Where the slowness lived
 
+## incident-08-debrief
+<!-- Shown: Long text. the debrief of incident 08 of the 2am game, after its heading -->
 Every platform line was green and the dashboard answered in 0.6 seconds from inside the estate. The director’s session was crossing hotel wifi and a VPN with **260 ms round trips and climbing retransmits**. Both facts were true. Only one was yours.
 
 **Defined-good, measured at the edge, is what lets you decline a 4am failover politely.** The reply had two numbers and a workaround, and the board pack shipped on time.
@@ -2758,10 +2774,12 @@ V:Dead paths after a clean update. Rescan the HBAs, watch the eight LUNs drop ba
 <!-- Shown: line 5 of the terminal log in incident 09 of the 2am game -->
 C:cited · Disk latency and the 10 ms line|cited · Reading the storage counters
 
-## incident-09-debrief
-<!-- Shown: Long text. the debrief of incident 09 of the 2am game -->
-### What divided the estate in half
+## incident-09-debrief-heading
+<!-- Shown: the heading of the debrief of incident 09 of the 2am game -->
+What divided the estate in half
 
+## incident-09-debrief
+<!-- Shown: Long text. the debrief of incident 09 of the 2am game, after its heading -->
 Controller B rebooted for firmware at 01:20. Multipathing failed everything over to controller A, exactly as designed, and then **never failed back: 8 of 16 paths stayed dead** and half the LUNs queued through one controller.
 
 **The symmetry was the clue.** Exactly half slow means a dividing line, and the path table was that line. A rescan fixed at 02:00 what a firmware rollback would have argued about until dawn.
@@ -3013,10 +3031,12 @@ V:A host failure, already healed by HA. Raise the hardware case, keep ESX-09 iso
 <!-- Shown: line 5 of the terminal log in incident 10 of the 2am game -->
 C:cited · HA and the blast radius|cited · Two realms: consumer and provider
 
-## incident-10-debrief
-<!-- Shown: Long text. the debrief of incident 10 of the 2am game -->
-### What happened at 02:11
+## incident-10-debrief-heading
+<!-- Shown: the heading of the debrief of incident 10 of the 2am game -->
+What happened at 02:11
 
+## incident-10-debrief
+<!-- Shown: Long text. the debrief of incident 10 of the 2am game, after its heading -->
 ESX-09 purple-screened and HA did its one job: **18 VMs restarted across the surviving hosts inside three minutes**. Forty users felt the restart; none of them felt the recovery.
 
 **Green now does not answer what happened.** The HA log gave the cause, the host status gave the risk, and the honest reply gave the timeline plus a hardware case number. The wrong move was bringing a crashed host straight back into service.

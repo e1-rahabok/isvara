@@ -39,17 +39,17 @@ export type Incident = {
 /** The incident clock of each incident, in the order of the bank. The game draws three by this time. */
 export const INCIDENT_TIMES: readonly string[] = ['02:07', '02:44', '03:12', '01:41', '02:21', '02:58', '03:26', '03:47', '01:52', '02:33'];
 
-/** A debrief of the wording file (Markdown) as the trusted HTML the debrief reads. */
-export function debriefHtml(md: string): string {
-  return md
+/** A debrief of the wording file (a heading and a Markdown body) as the trusted HTML the debrief reads. */
+export function debriefHtml(heading: string, md: string): string {
+  const body = md
     .split(/\n\n+/)
     .map((block) => {
-      if (block.startsWith('### ')) return '<h3>' + block.slice(4) + '</h3>';
       const lines = block.split('\n');
       if (lines.every((l) => l.startsWith('- '))) return lines.map((l) => '<span class="cite">' + l.slice(2) + '</span>').join('');
       return '<p>' + block.replace(/\n/g, ' ').replace(/\*\*(.+?)\*\*/g, '<b>$1</b>') + '</p>';
     })
     .join('');
+  return '<h3>' + heading + '</h3>' + body;
 }
 
 export function incidents(wording: Wording): Incident[] {
@@ -100,7 +100,7 @@ export function incidents(wording: Wording): Incident[] {
         wording('2am', 'incident-01-log-4'),
         wording('2am', 'incident-01-log-5'),
       ],
-      debrief: debriefHtml(wording('2am', 'incident-01-debrief')),
+      debrief: debriefHtml(wording('2am', 'incident-01-debrief-heading'), wording('2am', 'incident-01-debrief')),
     },
     {
       no: 2,
@@ -148,7 +148,7 @@ export function incidents(wording: Wording): Incident[] {
         wording('2am', 'incident-02-log-4'),
         wording('2am', 'incident-02-log-5'),
       ],
-      debrief: debriefHtml(wording('2am', 'incident-02-debrief')),
+      debrief: debriefHtml(wording('2am', 'incident-02-debrief-heading'), wording('2am', 'incident-02-debrief')),
     },
     {
       no: 3,
@@ -197,7 +197,7 @@ export function incidents(wording: Wording): Incident[] {
         wording('2am', 'incident-03-log-4'),
         wording('2am', 'incident-03-log-5'),
       ],
-      debrief: debriefHtml(wording('2am', 'incident-03-debrief')),
+      debrief: debriefHtml(wording('2am', 'incident-03-debrief-heading'), wording('2am', 'incident-03-debrief')),
     },
     {
       no: 4,
@@ -245,7 +245,7 @@ export function incidents(wording: Wording): Incident[] {
         wording('2am', 'incident-04-log-4'),
         wording('2am', 'incident-04-log-5'),
       ],
-      debrief: debriefHtml(wording('2am', 'incident-04-debrief')),
+      debrief: debriefHtml(wording('2am', 'incident-04-debrief-heading'), wording('2am', 'incident-04-debrief')),
     },
     {
       no: 5,
@@ -293,7 +293,7 @@ export function incidents(wording: Wording): Incident[] {
         wording('2am', 'incident-05-log-4'),
         wording('2am', 'incident-05-log-5'),
       ],
-      debrief: debriefHtml(wording('2am', 'incident-05-debrief')),
+      debrief: debriefHtml(wording('2am', 'incident-05-debrief-heading'), wording('2am', 'incident-05-debrief')),
     },
     {
       no: 6,
@@ -341,7 +341,7 @@ export function incidents(wording: Wording): Incident[] {
         wording('2am', 'incident-06-log-4'),
         wording('2am', 'incident-06-log-5'),
       ],
-      debrief: debriefHtml(wording('2am', 'incident-06-debrief')),
+      debrief: debriefHtml(wording('2am', 'incident-06-debrief-heading'), wording('2am', 'incident-06-debrief')),
     },
     {
       no: 7,
@@ -390,7 +390,7 @@ export function incidents(wording: Wording): Incident[] {
         wording('2am', 'incident-07-log-4'),
         wording('2am', 'incident-07-log-5'),
       ],
-      debrief: debriefHtml(wording('2am', 'incident-07-debrief')),
+      debrief: debriefHtml(wording('2am', 'incident-07-debrief-heading'), wording('2am', 'incident-07-debrief')),
     },
     {
       no: 8,
@@ -439,7 +439,7 @@ export function incidents(wording: Wording): Incident[] {
         wording('2am', 'incident-08-log-4'),
         wording('2am', 'incident-08-log-5'),
       ],
-      debrief: debriefHtml(wording('2am', 'incident-08-debrief')),
+      debrief: debriefHtml(wording('2am', 'incident-08-debrief-heading'), wording('2am', 'incident-08-debrief')),
     },
     {
       no: 9,
@@ -488,7 +488,7 @@ export function incidents(wording: Wording): Incident[] {
         wording('2am', 'incident-09-log-4'),
         wording('2am', 'incident-09-log-5'),
       ],
-      debrief: debriefHtml(wording('2am', 'incident-09-debrief')),
+      debrief: debriefHtml(wording('2am', 'incident-09-debrief-heading'), wording('2am', 'incident-09-debrief')),
     },
     {
       no: 10,
@@ -537,7 +537,7 @@ export function incidents(wording: Wording): Incident[] {
         wording('2am', 'incident-10-log-4'),
         wording('2am', 'incident-10-log-5'),
       ],
-      debrief: debriefHtml(wording('2am', 'incident-10-debrief')),
+      debrief: debriefHtml(wording('2am', 'incident-10-debrief-heading'), wording('2am', 'incident-10-debrief')),
     },
   ];
 }
