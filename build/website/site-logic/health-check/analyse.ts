@@ -126,6 +126,10 @@ const plural = (n: number, one: string, many = one + 's') => `${n.toLocaleString
 const nouns = (wording: Wording) => ({
   vm: (n: number) => plural(n, wording('health-check', 'unit-vm-one'), wording('health-check', 'unit-vm-many')),
   host: (n: number) => plural(n, wording('health-check', 'unit-host-one'), wording('health-check', 'unit-host-many')),
+  datastore: (n: number) => plural(n, wording('health-check', 'unit-datastore-one'), wording('health-check', 'unit-datastore-many')),
+  snapshot: (n: number) => plural(n, wording('health-check', 'unit-snapshot-one'), wording('health-check', 'unit-snapshot-many')),
+  partition: (n: number) => plural(n, wording('health-check', 'unit-partition-one'), wording('health-check', 'unit-partition-many')),
+  poweredOnVm: (n: number) => plural(n, wording('health-check', 'unit-powered-on-vm-one'), wording('health-check', 'unit-powered-on-vm-many')),
   poweredOffVm: (n: number) => plural(n, wording('health-check', 'unit-powered-off-vm-one'), wording('health-check', 'unit-powered-off-vm-many')),
   orphan: (n: number) => plural(n, wording('health-check', 'unit-orphan-one'), wording('health-check', 'unit-orphan-many')),
 });
@@ -387,9 +391,9 @@ const checksOf = (wording: Wording): Check[] => {
     },
   },
   {
-    id: 'datastore-space', lens: 'storage', label: 'Datastore space', basis: 'threshold', needs: ['vDatastore'],
-    rule: 'The guide\'s red level for a datastore is used space over 90%. The lower edges (80% and 85%) are Isvara\'s. Provisioned space beyond capacity (thin provisioning) is the guide\'s leading indicator that you can run out sooner than expected. Scored on the fullest datastore.',
-    cite: { label: 'Part 2 · Storage alerts', href: '/read/part-2/proactive-operations/alert#storage-alerts' },
+    id: 'datastore-space', lens: 'storage', label: wording('health-check', 'datastore-space-label'), basis: 'threshold', needs: ['vDatastore'],
+    rule: wording('health-check', 'datastore-space-rule'),
+    cite: { label: wording('health-check', 'datastore-space-cite'), href: '/read/part-2/proactive-operations/alert#storage-alerts' },
     run: ({ datastores }) => {
       const read = datastores.filter((d) => d.freePct != null && d.capacityMiB > 0);
       if (!read.length) return null;
@@ -398,41 +402,47 @@ const checksOf = (wording: Wording): Check[] => {
       const over = read.filter((d) => d.provisionedMiB != null && d.provisionedMiB > d.capacityMiB);
       const w = fullest[0];
       const hot = read.filter((d) => used(d) > 80);
+      const percent = pct(used(w)), name = w.name, free = fmtGiB(w.freeMiB ?? 0), capacity = fmtGiB(w.capacityMiB), overCount = noun.datastore(over.length);
       return {
-        score: scoreLower(used(w), [80, 85, 90]), value: `${pct(used(w))} used`,
-        title: used(w) > 90 ? `Datastore ${w.name} is ${pct(used(w))} full` : `Fullest datastore: ${w.name} at ${pct(used(w))}`,
-        detail: `${w.name}: ${fmtGiB(w.freeMiB ?? 0)} free of ${fmtGiB(w.capacityMiB)}.${over.length ? ` ${plural(over.length, 'datastore')} provisioned beyond capacity (thin provisioning), which the guide says can run out sooner than expected.` : ''}`,
+        score: scoreLower(used(w), [80, 85, 90]), value: wording('health-check', 'datastore-space-value', { percent }),
+        title: used(w) > 90 ? wording('health-check', 'datastore-space-title-full', { name, percent }) : wording('health-check', 'datastore-space-title', { name, percent }),
+        detail: [wording('health-check', 'datastore-space-detail', { name, free, capacity }), over.length ? wording('health-check', 'datastore-space-detail-over', { count: overCount }) : ''].filter(Boolean).join(' '),
         affected: hot.length, of: read.length, examples: fullest.slice(0, 5).map((d) => `${d.name} (${pct(used(d))})`),
       };
     },
   },
   {
-    id: 'snapshots', lens: 'storage', label: 'Snapshot age', basis: 'threshold', needs: ['vSnapshot'],
-    rule: 'The guide: remove a snapshot within one day of the change, and investigate any lasting beyond a few days; snapshots are not backups and hurt performance when kept. Green up to 1 day, yellow to 3 days, orange to 30; red beyond 30 days is Isvara\'s line. Aged from the export date. Scored on the oldest.',
-    cite: { label: 'Part 1 · Consumer objects', href: '/read/part-1/configuration-management/review-list#consumer-objects' },
+    id: 'snapshots', lens: 'storage', label: wording('health-check', 'snapshots-label'), basis: 'threshold', needs: ['vSnapshot'],
+    rule: wording('health-check', 'snapshots-rule'),
+    cite: { label: wording('health-check', 'cite-consumer-objects'), href: '/read/part-1/configuration-management/review-list#consumer-objects' },
     run: ({ snapshots, at, vms, inv }) => {
       if (!inv.tabs.includes('vSnapshot') || !vms.length) return null;
       const cons = vms.filter((v) => v.consolidationNeeded);
-      const consNote = cons.length ? ` RVTools also flags ${plural(cons.length, 'VM')} as needing disk consolidation.` : '';
-      if (!snapshots.length) return { score: 100, value: 'none', title: 'No snapshots', detail: `No snapshots at export time.${consNote}`, affected: 0, of: 0, examples: cons.slice(0, 3).map((v) => v.name) };
+      const consNote = cons.length ? wording('health-check', 'snapshots-consolidation', { count: noun.vm(cons.length) }) : '';
+      if (!snapshots.length) return { score: 100, value: wording('health-check', 'value-none'), title: wording('health-check', 'snapshots-title-none'), detail: [wording('health-check', 'snapshots-detail-none'), consNote].filter(Boolean).join(' '), affected: 0, of: 0, examples: cons.slice(0, 3).map((v) => v.name) };
       const age = (s: Snapshot) => (s.date ? Math.max(0, (at.getTime() - s.date.getTime()) / 86400000) : 0);
       const oldest = top(snapshots, age, snapshots.length);
       const o = oldest[0];
       const days = Math.floor(age(o));
       const size = snapshots.reduce((a, s) => a + (s.sizeMiB ?? 0), 0);
       const stale = snapshots.filter((s) => age(s) > 1);
+      const vm = o.vm, name = o.name ? o.name : wording('health-check', 'snapshots-unnamed'), count = noun.snapshot(snapshots.length), staleCount = noun.snapshot(stale.length), oldestSize = o.sizeMiB ? fmtGiB(o.sizeMiB) : '', all = fmtGiB(size);
       return {
-        score: scoreLower(age(o), [1, 3, 30]), value: `${days} days`,
-        title: stale.length ? `${plural(stale.length, 'snapshot')} older than a day; oldest ${days} days` : `${plural(snapshots.length, 'snapshot')}, none older than a day`,
-        detail: `Oldest: ${o.vm} (${o.name || 'unnamed'}), ${days} days old${o.sizeMiB ? `, ${fmtGiB(o.sizeMiB)}` : ''}. ${plural(snapshots.length, 'snapshot')} hold ${fmtGiB(size)} in all.${consNote}`,
+        score: scoreLower(age(o), [1, 3, 30]), value: wording('health-check', 'snapshots-value', { days }),
+        title: stale.length ? wording('health-check', 'snapshots-title-stale', { count: staleCount, days }) : wording('health-check', 'snapshots-title-fresh', { count }),
+        detail: [
+          oldestSize ? wording('health-check', 'snapshots-detail-oldest-size', { vm, name, days, size: oldestSize }) : wording('health-check', 'snapshots-detail-oldest', { vm, name, days }),
+          wording('health-check', 'snapshots-detail-total', { count, size: all }),
+          consNote,
+        ].filter(Boolean).join(' '),
         affected: stale.length, of: snapshots.length, examples: oldest.slice(0, 5).map((s) => `${s.vm} (${Math.floor(age(s))} d)`),
       };
     },
   },
   {
-    id: 'guest-disk', lens: 'storage', label: 'Guest disk space', basis: 'principle', needs: ['vPartition'],
-    rule: 'The guide wants an alert before a guest partition runs out ("else the OS crashes"). It gives no number, so the bands are Isvara\'s: used over 85% yellow, over 90% orange, over 95% red. Swap partitions are left out; the guide notes they sit near 100%.',
-    cite: { label: 'Part 3 · Guest OS storage', href: '/read/part-3/ms-windows/storage' },
+    id: 'guest-disk', lens: 'storage', label: wording('health-check', 'guest-disk-label'), basis: 'principle', needs: ['vPartition'],
+    rule: wording('health-check', 'guest-disk-rule'),
+    cite: { label: wording('health-check', 'guest-disk-cite'), href: '/read/part-3/ms-windows/storage' },
     run: ({ partitions }) => {
       const read = partitions.filter((p) => p.freePct != null && !/swap/i.test(p.disk));
       if (!read.length) return null;
@@ -440,91 +450,114 @@ const checksOf = (wording: Wording): Check[] => {
       const worst = top(read, used, read.length);
       const low = read.filter((p) => used(p) > 85);
       const w = worst[0];
+      const percent = pct(w.freePct ?? 0), vm = w.vm, disk = w.disk, size = w.freeMiB != null ? fmtGiB(w.freeMiB) : '', lowCount = noun.partition(low.length);
+      const example = (p: Partition) => {
+        const free = pct(p.freePct ?? 0);
+        return wording('health-check', 'guest-disk-example', { vm: p.vm, disk: p.disk, percent: free });
+      };
       return {
-        score: scoreLower(used(w), [85, 90, 95]), value: `${pct(100 - used(w))} free`,
-        title: low.length ? `${plural(low.length, 'guest partition')} over 85% full` : 'Guest partitions have room',
-        detail: `Fullest: ${w.vm} ${w.disk}, ${pct(w.freePct ?? 0)} free${w.freeMiB != null ? ` (${fmtGiB(w.freeMiB)})` : ''}.`,
-        affected: low.length, of: read.length, examples: worst.filter((p) => used(p) > 85).slice(0, 5).map((p) => `${p.vm} ${p.disk} (${pct(p.freePct ?? 0)} free)`),
+        score: scoreLower(used(w), [85, 90, 95]), value: wording('health-check', 'guest-disk-value', { percent: pct(100 - used(w)) }),
+        title: low.length ? wording('health-check', 'guest-disk-title', { count: lowCount }) : wording('health-check', 'guest-disk-title-none'),
+        detail: size ? wording('health-check', 'guest-disk-detail-size', { vm, disk, percent, size }) : wording('health-check', 'guest-disk-detail', { vm, disk, percent }),
+        affected: low.length, of: read.length, examples: worst.filter((p) => used(p) > 85).slice(0, 5).map(example),
       };
     },
   },
   {
-    id: 'ha-drs', lens: 'config', label: 'HA and DRS', basis: 'threshold', needs: ['vCluster'],
-    rule: 'The guide\'s best practice: HA on, with admission control enabled (reservations are only respected with it), and DRS on and fully automated. HA or admission control off is red; DRS off or not fully automated is yellow.',
-    cite: { label: 'Part 2 · Cluster configuration', href: '/read/part-2/configuration/cluster-configuration' },
+    id: 'ha-drs', lens: 'config', label: wording('health-check', 'ha-drs-label'), basis: 'threshold', needs: ['vCluster'],
+    rule: wording('health-check', 'ha-drs-rule'),
+    cite: { label: wording('health-check', 'ha-drs-cite'), href: '/read/part-2/configuration/cluster-configuration' },
     run: ({ cfg }) => {
       if (!cfg) return null;
-      const issues: [number, string][] = [];
-      if (cfg.haEnabled === false) issues.push([10, 'HA is off']);
-      else if (cfg.admissionControl === false) issues.push([15, 'HA admission control is off']);
-      if (cfg.drsEnabled === false) issues.push([55, 'DRS is off']);
-      else if (cfg.drsBehaviour && !/fully/i.test(cfg.drsBehaviour)) issues.push([65, `DRS is ${cfg.drsBehaviour}, not fully automated`]);
-      issues.sort((a, b) => a[0] - b[0]);
+      // Each issue: its score, its sentence and its short reading.
+      const issues: { score: number; text: string; short: string }[] = [];
+      const behaviour = cfg.drsBehaviour;
+      if (cfg.haEnabled === false) issues.push({ score: 10, text: wording('health-check', 'ha-drs-issue-ha-off'), short: wording('health-check', 'ha-drs-value-ha-off') });
+      else if (cfg.admissionControl === false) issues.push({ score: 15, text: wording('health-check', 'ha-drs-issue-ac-off'), short: wording('health-check', 'ha-drs-value-ac-off') });
+      if (cfg.drsEnabled === false) issues.push({ score: 55, text: wording('health-check', 'ha-drs-issue-drs-off'), short: wording('health-check', 'ha-drs-value-drs-off') });
+      else if (behaviour && !/fully/i.test(behaviour)) issues.push({ score: 65, text: wording('health-check', 'ha-drs-issue-drs-behaviour', { behaviour }), short: wording('health-check', 'ha-drs-value-drs-behaviour', { behaviour }) });
+      issues.sort((a, b) => a.score - b.score);
+      const drs = behaviour || wording('health-check', 'ha-drs-drs-default'), level = cfg.failoverLevel;
       return {
-        score: issues.length ? issues[0][0] : 100, value: issues.length ? issues[0][1].replace(/^HA admission control is off$/, 'AC off').replace(/ is /, ' ').replace(/, not fully automated$/, '') : 'on',
-        title: issues.length ? issues.map((i) => i[1]).join('; ') : 'HA with admission control, and DRS, are on',
+        score: issues.length ? issues[0].score : 100, value: issues.length ? issues[0].short : wording('health-check', 'ha-drs-value-on'),
+        title: issues.length ? issues.map((i) => i.text).join('; ') : wording('health-check', 'ha-drs-title-on'),
         detail: issues.length
-          ? `${issues.map((i) => i[1]).join('. ')}.${cfg.haEnabled === false ? ' Without HA, a host failure leaves its VMs down until someone restarts them.' : ''}`
-          : `HA is on with admission control${cfg.failoverLevel ? ` (failover level ${cfg.failoverLevel})` : ''}, and DRS is ${cfg.drsBehaviour || 'on'}.`,
+          ? [`${issues.map((i) => i.text).join('. ')}.`, cfg.haEnabled === false ? wording('health-check', 'ha-drs-detail-without-ha') : ''].filter(Boolean).join(' ')
+          : level ? wording('health-check', 'ha-drs-detail-on-level', { level, drs }) : wording('health-check', 'ha-drs-detail-on', { drs }),
         affected: issues.length ? 1 : 0, of: 1, examples: [],
       };
     },
   },
   {
-    id: 'tools', lens: 'config', label: 'VMware Tools', basis: 'principle', needs: ['vTools'],
-    rule: 'The guide wants Tools installed, running and up to date on every VM, a daily list of outdated ones that stays empty, and at most three Tools versions. It sets no share, so the bands are Isvara\'s: any VM yellow, over 5% orange, over 20% red.',
-    cite: { label: 'Part 1 · Consumer objects', href: '/read/part-1/configuration-management/review-list#consumer-objects' },
+    id: 'tools', lens: 'config', label: wording('health-check', 'tools-label'), basis: 'principle', needs: ['vTools'],
+    rule: wording('health-check', 'tools-rule'),
+    cite: { label: wording('health-check', 'cite-consumer-objects'), href: '/read/part-1/configuration-management/review-list#consumer-objects' },
     run: ({ on }) => {
       const read = on.filter((v) => v.tools != null);
       if (!read.length) return null;
       const bad = read.filter((v) => !/ok/i.test(v.tools ?? '') || v.toolsUpgradeable === true);
-      const kind = (v: Vm) => (/notinstalled/i.test(v.tools ?? '') ? 'not installed' : /notrunning/i.test(v.tools ?? '') ? 'not running' : 'out of date');
-      const counts = ['not installed', 'not running', 'out of date'].map((k) => [k, bad.filter((v) => kind(v) === k).length] as const).filter(([, n]) => n);
+      type Kind = 'notinstalled' | 'notrunning' | 'old';
+      const kindWords: Record<Kind, string> = { notinstalled: wording('health-check', 'tools-kind-not-installed'), notrunning: wording('health-check', 'tools-kind-not-running'), old: wording('health-check', 'tools-kind-out-of-date') };
+      const kind = (v: Vm): Kind => (/notinstalled/i.test(v.tools ?? '') ? 'notinstalled' : /notrunning/i.test(v.tools ?? '') ? 'notrunning' : 'old');
+      const counts = (['notinstalled', 'notrunning', 'old'] as Kind[]).map((k) => [kindWords[k], bad.filter((v) => kind(v) === k).length] as const).filter(([, n]) => n);
       const share = (bad.length / read.length) * 100;
+      const titleList = counts.map(([k, n]) => wording('health-check', 'tools-title-part', { kind: k, count: n })).join(', ');
+      const detailList = counts.map(([k, n]) => wording('health-check', 'tools-detail-part', { kind: k, count: n })).join(', ');
+      const badCount = noun.poweredOnVm(bad.length);
       return {
-        score: bad.length ? Math.min(74, scoreLower(share, [0, 5, 20])) : 100, value: bad.length ? `${bad.length} VMs` : 'all OK',
-        title: bad.length ? `VMware Tools ${counts.map(([k, n]) => `${k} on ${n}`).join(', ')}` : 'VMware Tools OK on every powered-on VM',
-        detail: bad.length ? `${plural(bad.length, 'powered-on VM')} of ${read.length} need Tools attention: ${counts.map(([k, n]) => `${n} ${k}`).join(', ')}. The guide treats "not installed" as an availability risk as well as a configuration one.` : 'Tools are installed, running and current on every powered-on VM.',
-        affected: bad.length, of: read.length, examples: bad.slice(0, 5).map((v) => `${v.name} (${kind(v)})`),
+        score: bad.length ? Math.min(74, scoreLower(share, [0, 5, 20])) : 100, value: bad.length ? wording('health-check', 'value-vms', { count: bad.length }) : wording('health-check', 'tools-value-ok'),
+        title: bad.length ? wording('health-check', 'tools-title', { list: titleList }) : wording('health-check', 'tools-title-ok'),
+        detail: bad.length ? wording('health-check', 'tools-detail', { count: badCount, of: read.length, list: detailList }) : wording('health-check', 'tools-detail-ok'),
+        affected: bad.length, of: read.length, examples: bad.slice(0, 5).map((v) => `${v.name} (${kindWords[kind(v)]})`),
       };
     },
   },
   {
-    id: 'limits', lens: 'config', label: 'CPU and memory limits', basis: 'principle', needs: ['vCPU', 'vMemory'],
-    rule: 'The guide: avoid limits ("CPU limit and memory limit can result in unpredictable performance. You should downsize the VM instead"). Any limit is yellow; over 5% of VMs orange. The share edge is Isvara\'s.',
-    cite: { label: 'Part 1 · Resource management', href: '/read/part-1/configuration-management/review-list#resource-management' },
+    id: 'limits', lens: 'config', label: wording('health-check', 'limits-label'), basis: 'principle', needs: ['vCPU', 'vMemory'],
+    rule: wording('health-check', 'limits-rule'),
+    cite: { label: wording('health-check', 'limits-cite'), href: '/read/part-1/configuration-management/review-list#resource-management' },
     run: ({ on, inv }) => {
       if (!inv.tabs.includes('vCPU') && !inv.tabs.includes('vMemory')) return null;
       const read = on;
       if (!read.length) return null;
       const lim = read.filter((v) => v.cpuLimitMHz != null || v.memLimitMiB != null);
       const share = (lim.length / read.length) * 100;
+      const names = lim.map((v) => v.name).slice(0, 3).join(', '), limitCount = noun.vm(lim.length);
+      const example = (v: Vm) => {
+        const parts = [v.cpuLimitMHz != null ? wording('health-check', 'limits-example-cpu', { mhz: v.cpuLimitMHz }) : '', v.memLimitMiB != null ? wording('health-check', 'limits-example-ram', { size: fmtGiB(v.memLimitMiB) }) : ''];
+        return `${v.name} (${parts.filter(Boolean).join(', ')})`;
+      };
       return {
-        score: lim.length ? (share > 5 ? 40 : 62) : 100, value: lim.length ? `${lim.length} VMs` : 'none',
-        title: lim.length ? `${plural(lim.length, 'VM')} with a CPU or memory limit` : 'No CPU or memory limits',
-        detail: lim.length ? `Limits on ${lim.map((v) => v.name).slice(0, 3).join(', ')}${lim.length > 3 ? ' and others' : ''}. A memory limit also explains ballooning on a host that is not under pressure.` : 'No powered-on VM has a CPU or memory limit set.',
+        score: lim.length ? (share > 5 ? 40 : 62) : 100, value: lim.length ? wording('health-check', 'value-vms', { count: lim.length }) : wording('health-check', 'value-none'),
+        title: lim.length ? wording('health-check', 'limits-title', { count: limitCount }) : wording('health-check', 'limits-title-none'),
+        detail: lim.length ? (lim.length > 3 ? wording('health-check', 'limits-detail-others', { names }) : wording('health-check', 'limits-detail', { names })) : wording('health-check', 'limits-detail-none'),
         affected: lim.length, of: read.length,
-        examples: lim.slice(0, 5).map((v) => `${v.name} (${[v.cpuLimitMHz != null ? `CPU ${v.cpuLimitMHz} MHz` : '', v.memLimitMiB != null ? `RAM ${fmtGiB(v.memLimitMiB)}` : ''].filter(Boolean).join(', ')})`),
+        examples: lim.slice(0, 5).map(example),
       };
     },
   },
   {
-    id: 'host-consistency', lens: 'config', label: 'Host consistency', basis: 'principle', needs: ['vHost'],
-    rule: 'The guide: hosts in a cluster should be identical (CPU model, ESXi version and build, and more), and hosts in maintenance mode or disconnected need attention. Any mismatch is yellow; the guide does not grade it further.',
-    cite: { label: 'Part 1 · Compute configuration', href: '/read/part-1/configuration-management/review-list#compute' },
+    id: 'host-consistency', lens: 'config', label: wording('health-check', 'host-consistency-label'), basis: 'principle', needs: ['vHost'],
+    rule: wording('health-check', 'host-consistency-rule'),
+    cite: { label: wording('health-check', 'cite-compute-configuration'), href: '/read/part-1/configuration-management/review-list#compute' },
     run: ({ hosts }) => {
       if (!hosts.length) return null;
       const distinct = (f: (h: Host) => string) => [...new Set(hosts.map(f).filter(Boolean))];
       const versions = distinct((h) => h.esxVersion), models = distinct((h) => h.cpuModel);
       const maint = hosts.filter((h) => h.maintenance);
       const issues = [
-        versions.length > 1 ? `${versions.length} ESXi builds` : '', models.length > 1 ? `${models.length} CPU models` : '',
-        maint.length ? `${plural(maint.length, 'host')} in maintenance mode` : '',
+        versions.length > 1 ? wording('health-check', 'host-consistency-issue-builds', { count: versions.length }) : '',
+        models.length > 1 ? wording('health-check', 'host-consistency-issue-models', { count: models.length }) : '',
+        maint.length ? wording('health-check', 'host-consistency-issue-maintenance', { count: noun.host(maint.length) }) : '',
       ].filter(Boolean);
+      const issueList = issues.join(', ');
+      const esxi = versions.join(' / '), cpu = models.join(' / '), inMaintenance = maint.map((h) => h.name).join(', ');
       return {
-        score: issues.length ? 62 : 100, value: issues.length ? issues[0] : 'identical',
-        title: issues.length ? `Hosts differ: ${issues.join(', ')}` : 'Hosts are consistent',
-        detail: issues.length ? `${versions.length > 1 ? `ESXi: ${versions.join(' / ')}. ` : ''}${models.length > 1 ? `CPU: ${models.join(' / ')}. ` : ''}${maint.length ? `In maintenance: ${maint.map((h) => h.name).join(', ')}.` : ''}`.trim() : `${plural(hosts.length, 'host')} on one ESXi build and one CPU model.`,
+        score: issues.length ? 62 : 100, value: issues.length ? issues[0] : wording('health-check', 'host-consistency-value-same'),
+        title: issues.length ? wording('health-check', 'host-consistency-title', { list: issueList }) : wording('health-check', 'host-consistency-title-none'),
+        detail: issues.length
+          ? [versions.length > 1 ? wording('health-check', 'host-consistency-detail-esxi', { list: esxi }) : '', models.length > 1 ? wording('health-check', 'host-consistency-detail-cpu', { list: cpu }) : '', maint.length ? wording('health-check', 'host-consistency-detail-maintenance', { list: inMaintenance }) : ''].filter(Boolean).join(' ')
+          : wording('health-check', 'host-consistency-detail-same', { count: noun.host(hosts.length) }),
         affected: issues.length ? hosts.length : 0, of: hosts.length, examples: maint.map((h) => h.name).slice(0, 5),
       };
     },
