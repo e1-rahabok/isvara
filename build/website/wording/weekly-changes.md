@@ -1,4 +1,4 @@
-# What's New
+# The list of weeks in What's New
 
 Address: `/whats-new`. This file holds the words around the list of weeks: the browser tab, the search description, the heading and the opening sentence. The entry of each week is written by the weekly run and is not here. Change the text under a heading. Keep each heading.
 
