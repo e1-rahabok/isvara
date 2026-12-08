@@ -180,7 +180,7 @@ The system architecture, implemented with a product such as VCF: compute, storag
 
 ## pop-cadence-live
 <!-- Shown: the popup of the Live cadence card, and its line in the list of the text of every box -->
-NOC wall display, auto-refreshing. Shows big picture, not just alerts, as the goal is proactive and not waiting for alerts. Using a purpose built dashboard, L1 Staff is able to perform L1 analysis to reduce escalation to L2
+NOC wall display, auto-refreshing. Shows big picture, not just alerts, as the goal is proactive and not waiting for alerts. Using a purpose built dashboard, L1 Staff can perform L1 analysis to reduce escalation to L2
 
 ## pop-cadence-daily
 <!-- Shown: the popup of the Daily cadence card, and its line in the list of the text of every box -->
@@ -446,7 +446,7 @@ Export
 <!-- Shown: the text of the row "Export" in the panel that opens from the Reports row; each paragraph is one paragraph on the page -->
 Export into spreadsheet for further analysis & reporting. Typically, the Finance team or Audit Team want the data as part of their spreadsheet report or PowerPoint presentation.
 
-If it makes sense, educate users to use a dashboard instead. They will need to know how to filter a table and do data transformation.
+If it makes sense, teach users to use a dashboard instead. They will need to know how to filter a table and do data transformation.
 
 ## panel-reports-legal-requirement-label
 <!-- Shown: the label of a row of the panel that opens from the Reports row -->
