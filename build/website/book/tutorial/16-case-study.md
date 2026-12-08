@@ -150,6 +150,13 @@ Four connected repositories make one product. A knowledge service answers like a
 - **The fix.** The notes list names the new pages. The comment no longer holds an address. The test waits until the page is interactive before it measures. Its limit and number of tries did not change.
 - **Lesson.** Run every check that CI runs before the first push, including those that seem unrelated to the change. A change that makes pages shorter can break a test that relied on a slow page. A failure that comes back is not a flake: find its cause.
 
+## Day eighteen: the new site takes the domain
+
+- **The question.** The author asked for the new site to be released as isvara.io, with the old site kept at a second address. The rulings are in the author's record, sections "Release the new site as isvara.io" and "The visitor counter continues on the new site".
+- **What happened.** The connector moved the domain alias in minutes, and the new site answered on isvara.io. Search engines still saw "do not index", because the site decides that at build time from the project that owns the domain, and the old project still owned it. The connector has no tool to remove a domain from a project, and the command-line tool asks a yes or no question that an agent cannot answer. The author removed the domain in the dashboard. Then the domain was added to the new project and the production build was run again. The new project had no Redis store, so the visitor count would have started from zero. The author ruled that it must continue, and the old store was connected to the new project. The admin key is kept as a hidden value, so nobody can copy it; a new one was made and saved encrypted on the author's laptop. The first pull request for the record failed twice in CI: the roadmap line needs a milestone and a reason, and a ticked line needs a mark from QA.
+- **The fix.** Each check was met as written. The line in the roadmap stays unticked until QA marks it.
+- **Lesson.** Before a domain move, list what the old project holds that the new one lacks: stores, keys and the rule that decides indexing. A hidden value cannot be copied, so plan a new one. Ask the author for the one click an agent cannot make, and say exactly where.
+
 ## Lessons by chapter
 
 | Chapter | Lesson |
@@ -180,5 +187,7 @@ Four connected repositories make one product. A knowledge service answers like a
 | 11 | Run the site's text rules on text in the repository that holds it |
 | 11 | Run every check of CI before the first push |
 | 10 | Wait until a short page is interactive before a test presses a key |
+| 7 | Before a domain move, list what the old project holds and the new one lacks |
+| 12 | A yes or no prompt stops an agent: name the exact click for the author |
 | 7 | A list rule can empty another caller's list: test every caller |
 | 12 | One repository owns a requirement; others link to it |
