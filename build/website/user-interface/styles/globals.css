@@ -163,9 +163,9 @@ input[type=number]::-webkit-outer-spin-button,input[type=number]::-webkit-inner-
    centred. */
 .prose th,.prose td{border:1px solid var(--border);padding:9px 12px;text-align:left;vertical-align:top;font-family:var(--font-display),'Space Grotesk',system-ui,sans-serif;font-size:13.5px;line-height:1.55;color:var(--text-2);max-width:28ch}
 .prose table.prose-sized{table-layout:fixed;width:100%}
-.prose table.prose-sized th,.prose table.prose-sized td{max-width:none;overflow-wrap:anywhere}
-/* A table whose columns were sized from their text (site-logic/book-reading/tableColumns.mjs, R-CONTENT-033): the first column takes the
-   room of its labels and the last the rest. No column is under 5rem wide, so a phone scrolls the table inside its box. */
+.prose table.prose-sized th,.prose table.prose-sized td{max-width:none;overflow-wrap:break-word}
+/* A table whose columns were sized from their text (site-logic/book-reading/tableColumns.mjs, R-CONTENT-032): the first column takes the
+   room of its labels and the last the rest. No column is narrower than its longest word, so a phone scrolls the table inside its box. */
 @media (max-width:640px){.prose table.prose-sized th,.prose table.prose-sized td{padding:8px}}
 .prose th{background:var(--surface-2);font-weight:600;color:var(--text)}
 .prose td p,.prose th p,.prose td ul,.prose th ul,.prose td ol,.prose th ol,.prose td li,.prose th li{font-family:inherit;font-size:inherit;line-height:inherit;color:inherit}

@@ -682,7 +682,7 @@ Test scenarios:
 
 ### R-CONTENT-032 The Book's tables keep the Word merges and headers, and have sensible column widths
 
-Why: in a table such as Naming Complexity the label "Choices" is one cell over three rows in the Word book, but the site showed it once with empty cells below, the first column wrapped its short label over three lines while another column sat half empty, and some header rows lost their bold and shading (E1, 2026-12-09, [round 10](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/author-input/interview-round-10.md)).
+Why: in a table such as Naming Complexity the label "Choices" is one cell over three rows in the Word book, but the site showed it once with empty cells below, the first column wrapped its short label over three lines while another column sat half empty, and some header rows lost their bold and shading ([round 10](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/author-input/interview-round-10.md)).
 
 Source: GOAL-4; R-CONTENT-002; E1, 2026-12-09, with screenshots: "Review the columns width in various table. [...] I'd readjust the column 1 width to around the pink line." "The row 'choices' span 3 rows. The 3 rows should be merged." "Some tables have heading format, but others don't. I think the source MS word has Table Heading styles, so it seems like a translation issue."
 
@@ -691,12 +691,12 @@ Source: GOAL-4; R-CONTENT-002; E1, 2026-12-09, with screenshots: "Review the col
 - Then the label is one cell with a `rowspan` over those rows and no empty cell is drawn below it; the fix is Agent E2's converter (R-E2-027 in Agent E2's knowledge-export.md), never an edit of the Word books or of the Book's text here
 - And a table whose first row the Word book styles as Table heading has a header row
 - And the columns of a table of two to eight columns are sized from their text: the first column, when its labels are 40 characters or fewer, takes 16 to 26 percent of the table, the other columns share the rest in proportion to the length of their text and none takes under 10 percent
-- And a table is never narrower than 6.5 rem for each column, and no column is under 5 rem wide at the least width, so a word is not broken in the middle; a phone scrolls the table inside its own box and the page never scrolls sideways
+- And no column is narrower than its longest word, and a table is never narrower than 6.5 rem for each column, so a word is not broken in the middle; a phone scrolls the table inside its own box and the page never scrolls sideways
 - And the rule is one function, `site-logic/book-reading/tableColumns.mjs`, which the Book's pages and the notes use; no table has a width of its own written in a page or in the Book's text
 
 Test scenarios:
 - T-CONTENT-032a (anywhere, automated, `npm run test:table-columns`): a fixture table of a short label column and two long text columns gets a first column of 16 to 26 percent and the others in proportion, adding to 100; a table of one column or of nine gets no widths; a fixture with a `rowspan` and a `colspan` gets its widths from the cells of one column only.
 - T-CONTENT-032b (anywhere, automated, the same command; the general check is Agent E2's `table_merges.py --report`, T-E2-033d, run by QA itself): in the Book's Part 3, "Choices", "Volumes of Metric" and "ESXi vs vCenter" are each one cell over three rows with no empty cell under them.
-- T-CONTENT-032c (anywhere, page test with screenshots, `SHOTS=dir BASE_URL=... npm run test:table-columns`): `/read/part-3` pages with the Naming Complexity table at 1440 and 375 px, light and dark: the label "Choices" is one cell spanning three rows, its column is 16 to 26 percent of the table and its text does not wrap over more than two lines, the page has no sideways scroll at 375 px, and the table's own box scrolls where the table is wider than the text.
+- T-CONTENT-032c (anywhere, page test with screenshots, `SHOTS=dir BASE_URL=... npm run test:table-columns`): `/read/part-3` pages with the Naming Complexity table at 1440 and 375 px, light and dark: the label "Choices" is one cell spanning three rows, its column is 16 to 26 percent of the table and its text does not wrap over more than two lines, the page has no sideways scroll at 375 px, and the table's own box scrolls where the table is wider than the text; on five pages with tables no word of five letters or more is broken in the middle at 1440 or 375 px.
 - T-CONTENT-032d (anywhere, manual by QA, once): on the pages with the three tables of E1's examples (Properties, Service, Short Term), the header row is bold and shaded in light and dark.
 

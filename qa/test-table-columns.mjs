@@ -35,7 +35,9 @@ const long = 'word '.repeat(40)
   expect(w && Math.abs(w.widths.reduce((a, b) => a + b, 0) - 100) < 0.2, '032a: the widths add to 100')
   expect(w && Math.abs(w.widths[1] - w.widths[2]) < 0.2, '032a: two columns of equal text share equally')
   expect(w && w.minRem >= 19.5 && w.minRem <= 60, '032a: the least width is at least 6.5 rem a column')
-  expect(w && w.widths.every((x) => (x / 100) * w.minRem >= 4.99), '032a: no column is under 5 rem at the least width')
+  const longWord = columnWidths(tableOf(table(row(cell('Availability'), cell(long), cell('Performed by'), cell(long)), row(cell('Capacity Management'), cell(long), cell('x'), cell(long)))))
+  expect(longWord && longWord.widths.every((x, i) => (x / 100) * longWord.minRem * 16 >= [12, 4, 9, 4][i] * 8.2), '032a: at the least width each column holds its longest word')
+  expect(longWord && (longWord.widths[0] / 100) * 800 >= 12 * 8.2 + 24 - 1, '032a: on a text of 800 px the label column holds its longest word')
   const uneven = columnWidths(tableOf(table(row(cell('Service'), cell(long), cell('Salesforce, Skyline')))))
   expect(uneven && uneven.widths[1] > uneven.widths[2], '032a: the column with more text is wider than the column with little')
   expect(columnWidths(tableOf(table(row(cell('one'))))) === null, '032a: a table of one column gets no widths')
@@ -60,6 +62,21 @@ const long = 'word '.repeat(40)
 }
 
 // T-CONTENT-032c: the page, in a browser.
+// A word is whole when it sits on one line: its range has one box.
+const brokenWords = () => {
+  const found = []
+  for (const t of document.querySelectorAll('.prose table td, .prose table th')) {
+    const walker = document.createTreeWalker(t, NodeFilter.SHOW_TEXT)
+    for (let n = walker.nextNode(); n; n = walker.nextNode()) {
+      for (const m of n.nodeValue.matchAll(/[^\s\-\u2010-\u2015]{5,}/g)) {
+        const r = document.createRange(); r.setStart(n, m.index); r.setEnd(n, m.index + m[0].length)
+        if (r.getClientRects().length > 1 && new Set([...r.getClientRects()].map((q) => Math.round(q.top))).size > 1) found.push(m[0])
+      }
+    }
+  }
+  return found
+}
+const PAGES = ['/read/part-3/the-world-of-metrics/metrics-nuances', '/read/part-4/sddc-vs-iaas/vm-it-is-not-what-you-think', '/read/part-1/your-private-cloud/purpose-driven-architecture', '/read/part-1/your-private-cloud/sp5-framework-pillars', '/read/part-1/your-private-cloud/service-level-agreement']
 const BASE = process.env.BASE_URL
 if (BASE) {
   const { chromium } = req('playwright-core')
@@ -87,6 +104,12 @@ if (BASE) {
         expect(width < 800 || (info.share >= 15 && info.share <= 27), `032c: ${scheme} ${width}: its column is ${info.share.toFixed(1)} percent of the table`)
         expect(!info.sideways, `032c: ${scheme} ${width}: the page scrolls sideways`)
       }
+      for (const path of PAGES) {
+        await page.goto(`${BASE}${path}`, { waitUntil: 'networkidle' })
+        const broken = await page.evaluate(brokenWords)
+        expect(broken.length === 0, `032c: ${scheme} ${width}: ${path} breaks a word in the middle: ${broken.slice(0, 3).join(', ')}`)
+      }
+      await page.goto(url, { waitUntil: 'networkidle' })
       if (shots) await page.screenshot({ path: `${shots}/naming-complexity-${width}-${scheme}.png`, fullPage: false })
       await page.close()
     }
