@@ -172,10 +172,15 @@ export default function CapacityPlanner() {
   // The scale of the allocation drawings: the host's usable capacity is 1x, the densest class sets the length.
   const cpuScale = Math.max(1, ...inp.cpuOC.filter(Number.isFinite));
   const memScale = Math.max(1, ...inp.memOC.filter(Number.isFinite));
+  // The host's total in three regions: the hypervisor's share, the buffer (a percentage of the total) and what is left.
+  const ghzTotal = inp.cores * inp.cpuSpeed;
+  const thrParts = { hyp: inp.hypCpu, buf: m.threads * inp.bufCpu / 100, hypUnit: wording('tool-capacity-planner', 'unit-threads') };
+  const ghzParts = { hyp: inp.sysRes, buf: ghzTotal * inp.bufCpu / 100, hypUnit: wording('tool-capacity-planner', 'unit-ghz') };
+  const memParts = { hyp: inp.hypMem, buf: inp.memoryGB * inp.bufMem / 100, hypUnit: wording('tool-capacity-planner', 'unit-gb') };
   const figures = [
-    { cpu: CLASSES.map((_, k) => ({ value: m.allocCpu[k], ratio: inp.cpuOC[k] })), mem: CLASSES.map((_, k) => ({ value: m.allocMem[k], ratio: inp.memOC[k] })), cpuUnit: wording('tool-capacity-planner', 'unit-vcpu'), memUnit: wording('tool-capacity-planner', 'unit-gb') },
-    { cpu: [{ value: m.maxCpuRes, ratio: 1 }], mem: [{ value: m.usableMem, ratio: 1 }], cpuUnit: wording('tool-capacity-planner', 'unit-ghz'), memUnit: wording('tool-capacity-planner', 'unit-gb') },
-    { cpu: [{ value: m.usableCpuUtil, ratio: 1 }], mem: [{ value: m.usableMem, ratio: 1 }], cpuUnit: wording('tool-capacity-planner', 'unit-threads'), memUnit: wording('tool-capacity-planner', 'unit-gb') },
+    { cpu: CLASSES.map((_, k) => ({ value: m.allocCpu[k], ratio: inp.cpuOC[k] })), mem: CLASSES.map((_, k) => ({ value: m.allocMem[k], ratio: inp.memOC[k] })), cpuUnit: wording('tool-capacity-planner', 'unit-vcpu'), memUnit: wording('tool-capacity-planner', 'unit-gb') , cpuParts: thrParts, memParts },
+    { cpu: [{ value: m.maxCpuRes, ratio: 1 }], mem: [{ value: m.usableMem, ratio: 1 }], cpuUnit: wording('tool-capacity-planner', 'unit-ghz'), memUnit: wording('tool-capacity-planner', 'unit-gb') , cpuParts: ghzParts, memParts },
+    { cpu: [{ value: m.usableCpuUtil, ratio: 1 }], mem: [{ value: m.usableMem, ratio: 1 }], cpuUnit: wording('tool-capacity-planner', 'unit-threads'), memUnit: wording('tool-capacity-planner', 'unit-gb') , cpuParts: thrParts, memParts },
   ];
   const share = (k: number) => (m.totalVMs > 0 ? inp.counts[k] / m.totalVMs : 0);
   const classHead = (

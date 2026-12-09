@@ -191,16 +191,39 @@ export function UsableLegend() {
   );
 }
 
-/** One line of a model: a name, a bar with a tick at the usable capacity, and the number. */
-function ModelLine({ name, value, unit, ratio, scale, color }: { name: string; value: number; unit: string; ratio: number; scale: number; color: string }) {
+/** What one line of a model draws: the host's capacity in three regions, hypervisor, usable and buffer. */
+export type ModelParts = { hyp: number; buf: number; hypUnit: string };
+const BUFFER = '#d98324';
+
+/** One line of a model: a name, a bar of three regions (hypervisor, usable, buffer), a tick at the end of the
+ *  usable region, the stretch of the overcommit past the bar, and the three numbers under the bar. */
+function ModelLine({ name, value, unit, ratio, scale, color, parts }: { name: string; value: number; unit: string; ratio: number; scale: number; color: string; parts: ModelParts }) {
+  const wording = useWording();
+  const r = Number.isFinite(ratio) ? ratio : 0;
+  // Lengths are counted in usable capacities: the usable region is 1, the others follow from their numbers.
+  const base = value / (r > 0 ? r : 1);
+  const h = base > 0 ? parts.hyp / base : 0, b = base > 0 ? parts.buf / base : 0;
+  const total = h + 1 + b + Math.max(0, scale - 1);
+  const at = (x: number) => `${Math.min(100, Math.max(0, (x / total) * 100))}%`;
+  const num: React.CSSProperties = { display: 'inline-flex', alignItems: 'baseline', gap: '5px', fontFamily: MONO, fontSize: '12.5px', color: 'var(--ink)', fontVariantNumeric: 'tabular-nums', whiteSpace: 'nowrap' };
+  const dot = (bg: string, op = 1): React.CSSProperties => ({ width: '10px', height: '8px', borderRadius: '2px', background: bg, opacity: op, alignSelf: 'center' });
+  const small: React.CSSProperties = { fontSize: '10.5px', color: 'var(--mute)' };
   return (
-    <div style={{ display: 'grid', gridTemplateColumns: '64px minmax(0,1fr) auto', gap: '10px', alignItems: 'center' }}>
-      <span style={{ fontFamily: MONO, fontSize: '11.5px', color: 'var(--mute)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{name}</span>
-      <span style={{ position: 'relative', display: 'block' }}>
-        <StretchBar ratio={ratio} color={color} scale={scale} />
-        <span aria-hidden style={{ position: 'absolute', top: '-3px', bottom: '-3px', left: pctOf(1, scale), width: '2px', marginLeft: '-1px', background: 'rgba(var(--line-rgb),.55)' }} />
-      </span>
-      <span style={{ fontFamily: MONO, fontSize: '13px', color: 'var(--ink)', fontVariantNumeric: 'tabular-nums', textAlign: 'right', whiteSpace: 'nowrap' }}>{fmt.int(value)}<span style={{ fontSize: '10.5px', color: 'var(--mute)' }}> {unit}</span></span>
+    <div data-model-line style={{ display: 'grid', gridTemplateColumns: name ? '64px minmax(0,1fr)' : 'minmax(0,1fr)', gap: '4px 10px', alignItems: 'center' }}>
+      {name && <span style={{ fontFamily: MONO, fontSize: '11.5px', color: 'var(--mute)' }}>{name}</span>}
+      <div style={{ display: 'grid', gap: '6px', minWidth: 0 }}>
+        <span aria-hidden style={{ position: 'relative', display: 'block', height: '10px', borderRadius: '999px', background: 'rgba(var(--line-rgb),.08)', overflow: 'hidden' }}>
+          <span data-bar-part="hypervisor" style={{ position: 'absolute', top: 0, bottom: 0, left: 0, width: at(h), background: HATCH }} />
+          <span data-bar-part="usable" style={{ position: 'absolute', top: 0, bottom: 0, left: at(h), width: at(1), background: color }} />
+          <span data-bar-part="buffer" style={{ position: 'absolute', top: 0, bottom: 0, left: at(h + 1), width: at(b), background: BUFFER }} />
+          {r > 1 && <span style={{ position: 'absolute', top: 0, bottom: 0, left: at(h + 1 + b), width: at(r - 1), background: `repeating-linear-gradient(135deg, ${color} 0 3px, transparent 3px 6px)` }} />}
+        </span>
+        <span style={{ display: 'flex', flexWrap: 'wrap', gap: '4px 14px' }}>
+          <span data-model-number="hypervisor" title={wording('tool-capacity-planner', 'bar-hypervisor')} style={num}><span aria-hidden style={dot(HATCH)} />{fmt.int(parts.hyp)}<span style={small}>{parts.hypUnit}</span></span>
+          <span data-model-number="usable" title={wording('tool-capacity-planner', 'bar-usable')} style={num}><span aria-hidden style={dot(color)} />{fmt.int(value)}<span style={small}>{unit}</span></span>
+          <span data-model-number="buffer" title={wording('tool-capacity-planner', 'bar-buffer')} style={num}><span aria-hidden style={dot(BUFFER)} />{fmt.int(parts.buf)}<span style={small}>{parts.hypUnit}</span></span>
+        </span>
+      </div>
     </div>
   );
 }
@@ -209,27 +232,34 @@ type ModelFigures = {
   /** Allocation: one figure per class, with the overcommit that stretches it. Reservation and utilisation: one figure. */
   cpu: { value: number; ratio: number }[]; mem: { value: number; ratio: number }[];
   cpuUnit: string; memUnit: string;
+  cpuParts: ModelParts; memParts: ModelParts;
 };
 
-/** Step 3: the usable capacity of the host read under one model. The allocation model is drawn once per class,
- *  stretched by that class's overcommit; the others are drawn once, at 1x. */
+/** Step 3: the capacity of the host read under one model, in three regions. The allocation model is grouped by class,
+ *  each class with its CPU line and its memory line, stretched by that class's overcommit; the others are drawn once, at 1x. */
 export function ModelColumn({ title, desc, figures, byClass, cpuScale, memScale }: { title: string; desc: string; figures: ModelFigures; byClass: boolean; cpuScale: number; memScale: number }) {
   const wording = useWording();
-  const block = (name: string, rows: { value: number; ratio: number }[], unit: string, scale: number) => (
-    <div style={{ display: 'grid', gap: '9px' }}>
-      <span style={{ fontFamily: MONO, fontSize: '10.5px', letterSpacing: '.08em', textTransform: 'uppercase', color: 'var(--dim)' }}>{name}</span>
-      {rows.map((r, k) => (
-        <ModelLine key={k} name={byClass ? CLASSES[k] : ''} value={r.value} unit={unit} ratio={r.ratio} scale={scale} color={byClass ? CLASS_COLOR[k] : 'var(--accent)'} />
-      ))}
-    </div>
-  );
+  const label = (t: string): React.CSSProperties => ({ fontFamily: MONO, fontSize: '10.5px', letterSpacing: '.08em', textTransform: 'uppercase', color: 'var(--dim)' });
+  const cpuName = wording('tool-capacity-planner', 'cons-cpu'), memName = wording('tool-capacity-planner', 'cons-memory');
+  const cpuLine = (k: number, color: string, name = '') => <ModelLine name={name} value={figures.cpu[k].value} unit={figures.cpuUnit} ratio={figures.cpu[k].ratio} scale={cpuScale} color={color} parts={figures.cpuParts} />;
+  const memLine = (k: number, color: string, name = '') => <ModelLine name={name} value={figures.mem[k].value} unit={figures.memUnit} ratio={figures.mem[k].ratio} scale={memScale} color={color} parts={figures.memParts} />;
   return (
     <div data-model-column={title} style={{ minWidth: 0, padding: '16px', borderRadius: '14px', border: '1px solid rgba(var(--line-rgb),.12)', background: 'var(--bg)' }}>
       <div style={{ fontSize: '16px', fontWeight: 600 }}>{title}</div>
       <div style={{ marginTop: '4px', minHeight: '38px', fontSize: '13px', lineHeight: 1.45, color: 'var(--mute)' }}>{desc}</div>
       <div style={{ display: 'grid', gap: '16px', marginTop: '14px' }}>
-        {block(wording('tool-capacity-planner', 'cons-cpu'), figures.cpu, figures.cpuUnit, cpuScale)}
-        {block(wording('tool-capacity-planner', 'cons-memory'), figures.mem, figures.memUnit, memScale)}
+        {byClass ? CLASSES.map((c, k) => (
+          <div key={c} data-model-class={c} style={{ display: 'grid', gap: '10px' }}>
+            <span style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', fontSize: '14px', fontWeight: 600 }}><Medal i={k} size={18} />{c}</span>
+            {cpuLine(k, CLASS_COLOR[k], cpuName)}
+            {memLine(k, CLASS_COLOR[k], memName)}
+          </div>
+        )) : (
+          <>
+            <div style={{ display: 'grid', gap: '9px' }}><span style={label(cpuName)}>{cpuName}</span>{cpuLine(0, 'var(--accent)')}</div>
+            <div style={{ display: 'grid', gap: '9px' }}><span style={label(memName)}>{memName}</span>{memLine(0, 'var(--accent)')}</div>
+          </>
+        )}
       </div>
     </div>
   );

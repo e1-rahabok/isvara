@@ -40,6 +40,16 @@ try {
       for (let n = 1; n <= 6; n++) {
         expect((await page.locator(`[data-step="${n}"] h2, [data-step="${n}"] > section > div:first-child`).first().innerText()).includes(W(`step-${n}-name`)), `015a at ${at}: step ${n} is named ${W(`step-${n}-name`)}`)
       }
+      // T-TOOL-015k: each model card draws every line in three regions with three numbers; the allocation card is grouped by class
+      const cards = page.locator('[data-models="usable"] [data-model-column]')
+      const lineCounts = await cards.evaluateAll((els) => els.map((e) => e.querySelectorAll('[data-model-line]').length))
+      expect(lineCounts.join() === '6,2,2', `015k at ${at}: the cards hold 6, 2 and 2 lines (${lineCounts})`)
+      expect(await page.locator('[data-models="usable"] [data-model-line] [data-model-number]').count() === 30, `015k at ${at}: each line shows three numbers`)
+      expect(await page.locator('[data-models="usable"] [data-model-line]').first().locator('[data-bar-part]').evaluateAll((els) => els.map((e) => e.getAttribute('data-bar-part')).join()) === 'hypervisor,usable,buffer', `015k at ${at}: each bar has hypervisor, usable and buffer regions`)
+      expect((await cards.first().locator('[data-model-class]').evaluateAll((els) => els.map((e) => e.getAttribute('data-model-class')).join())) === 'Gold,Silver,Bronze', `015k at ${at}: the allocation card is grouped by class`)
+      expect((await cards.first().locator('[data-model-class="Gold"] [data-model-line]').count()) === 2, `015k at ${at}: each class holds its CPU line and its memory line`)
+      const goldNums = await cards.first().locator('[data-model-class="Gold"] [data-model-line]').first().locator('[data-model-number]').allInnerTexts()
+      expect(goldNums.length === 3 && goldNums[0].replace(/\s+/g, ' ').startsWith('14') , `015k at ${at}: the hypervisor number leads the Gold CPU line (${goldNums})`)
       // T-TOOL-015j: the map has no heading and no "Step n" line, shorter names for steps 2 and 3, bolder arrows, icons kept; step 2 has two columns, CPU and memory
       const flow = page.locator('[data-flow-map]')
       const flowText = await flow.innerText()
