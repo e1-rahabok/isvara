@@ -43,6 +43,7 @@ export function StepIcon({ n }: { n: number }) {
       {n === 2 && <><rect x="4" y="5" width="24" height="9" rx="2" {...stroke} /><rect x="4" y="18" width="24" height="9" rx="2" {...stroke} /><circle cx="9" cy="9.5" r="1" fill="currentColor" /><circle cx="9" cy="22.5" r="1" fill="currentColor" /></>}
       {n === 3 && <><rect x="4" y="5" width="24" height="22" rx="3" {...stroke} strokeDasharray="3 3" /><rect x="8" y="9" width="16" height="14" rx="2" fill="var(--accent)" opacity=".75" /></>}
       {n === 4 && <><rect x="3" y="11" width="13" height="10" rx="2" fill="var(--gold)" /><rect x="16" y="11" width="8" height="10" fill="var(--silver)" /><rect x="24" y="11" width="5" height="10" rx="2" fill="var(--bronze)" /></>}
+      {n === 6 && <><rect x="3" y="9" width="11" height="14" rx="2.5" fill="var(--capacity)" fillOpacity=".85" /><path d="M17 16h4M19 14v4" {...stroke} /><rect x="23" y="9" width="7" height="14" rx="2.5" {...stroke} stroke="var(--availability)" strokeDasharray="3 2" /></>}
       {n === 5 && <><circle cx="16" cy="16" r="12" {...stroke} /><circle cx="16" cy="16" r="6.5" {...stroke} /><circle cx="16" cy="16" r="1.6" fill="currentColor" /></>}
     </svg>
   );
@@ -105,23 +106,56 @@ export function ClassCard({ i, vcpu, cpuRes, cpuOC, memOC }: { i: number; vcpu: 
   );
 }
 
-/** Step 2: the hosts of the cluster, the ones kept for HA dashed. */
-export function HostRow({ hosts, ha }: { hosts: number; ha: number }) {
-  const wording = useWording();
-  const n = Math.max(0, Math.min(24, Math.round(Number.isFinite(hosts) ? hosts : 0)));
-  const kept = Math.max(0, Math.min(n, Math.round(Number.isFinite(ha) ? ha : 0)));
-  const icon = (dashed: boolean, k: number) => (
-    <svg key={k} aria-hidden data-host-icon={dashed ? 'ha' : 'run'} width="44" height="36" viewBox="0 0 44 36">
-      <rect x="2" y="3" width="40" height="13" rx="3" fill={dashed ? 'none' : 'var(--accent)'} fillOpacity=".7" stroke="currentColor" strokeWidth="1.5" strokeDasharray={dashed ? '4 3' : undefined} />
-      <rect x="2" y="20" width="40" height="13" rx="3" fill={dashed ? 'none' : 'var(--accent)'} fillOpacity=".7" stroke="currentColor" strokeWidth="1.5" strokeDasharray={dashed ? '4 3' : undefined} />
-    </svg>
-  );
+/** The two pillars of operations that step 6 adds together, each with a colour of its own. */
+export const PILLAR_CAPACITY = 'var(--capacity)';
+export const PILLAR_AVAILABILITY = 'var(--availability)';
+
+/** A row of host icons: filled for hosts that run VMs, dashed for hosts kept for HA. */
+export function HostIcons({ n, dashed, color }: { n: number; dashed: boolean; color: string }) {
+  const count = Math.max(0, Math.min(16, Math.round(Number.isFinite(n) ? n : 0)));
   return (
-    <div style={{ color: 'var(--ink3)' }}>
-      <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px' }}>{Array.from({ length: n }, (_, k) => icon(k >= n - kept, k))}</div>
-      <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px 18px', marginTop: '10px', fontSize: '13px', color: 'var(--mute)' }}>
-        <span style={{ display: 'inline-flex', alignItems: 'center', gap: '7px' }}><span aria-hidden style={{ width: '14px', height: '10px', borderRadius: '3px', background: 'var(--accent)', opacity: 0.7 }} />{wording('tool-capacity-planner', 'host-runs')}</span>
-        {kept > 0 && <span style={{ display: 'inline-flex', alignItems: 'center', gap: '7px' }}><span aria-hidden style={{ width: '14px', height: '10px', borderRadius: '3px', border: '1.5px dashed currentColor' }} />{wording('tool-capacity-planner', 'host-ha')}</span>}
+    <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', minHeight: '36px' }}>
+      {Array.from({ length: count }, (_, k) => (
+        <svg key={k} aria-hidden data-host-icon={dashed ? 'ha' : 'run'} width="40" height="34" viewBox="0 0 44 36">
+          {[3, 20].map((y) => <rect key={y} x="2" y={y} width="40" height="13" rx="3" fill={dashed ? 'none' : color} fillOpacity=".8" stroke={color} strokeWidth="2" strokeDasharray={dashed ? '4 3' : undefined} />)}
+        </svg>
+      ))}
+    </div>
+  );
+}
+
+/** Step 6: the cluster is capacity plus availability. */
+export function ClusterSum({ hosts, ha, fit }: { hosts: number; ha: number; fit: string | null }) {
+  const wording = useWording();
+  const total = Math.max(1, Number.isFinite(hosts) ? hosts : 1);
+  const kept = Math.max(0, Math.min(total, Number.isFinite(ha) ? ha : 0));
+  const pillar = (key: string, color: string, name: string, sub: string, icons: React.ReactNode) => (
+    <div data-pillar={key} style={{ flex: '1 1 200px', minWidth: 0, padding: '16px', borderRadius: '16px', border: `1.5px solid color-mix(in oklch, ${color} 60%, transparent)`, background: `color-mix(in oklch, ${color} 12%, var(--panel))` }}>
+      <div style={{ display: 'flex', alignItems: 'center', gap: '9px', fontSize: '17px', fontWeight: 600 }}><span aria-hidden style={{ width: '12px', height: '12px', borderRadius: '3px', background: color }} />{name}</div>
+      <div style={{ margin: '12px 0 8px' }}>{icons}</div>
+      <div style={{ fontSize: '13px', color: 'var(--mute)' }}>{sub}</div>
+    </div>
+  );
+  const sign = (c: string) => <span aria-hidden style={{ flex: 'none', alignSelf: 'center', fontSize: '32px', fontWeight: 300, color: 'var(--mute)' }}>{c}</span>;
+  return (
+    <div data-cluster-sum style={{ display: 'flex', flexWrap: 'wrap', gap: '14px', alignItems: 'stretch' }}>
+      {pillar('capacity', PILLAR_CAPACITY, wording('tool-capacity-planner', 'pillar-capacity'), wording('tool-capacity-planner', 'pillar-capacity-sub'), <HostIcons n={total - kept} dashed={false} color={PILLAR_CAPACITY} />)}
+      {sign('+')}
+      {pillar('availability', PILLAR_AVAILABILITY, wording('tool-capacity-planner', 'pillar-availability'), wording('tool-capacity-planner', 'pillar-availability-sub'), <HostIcons n={kept} dashed color={PILLAR_AVAILABILITY} />)}
+      {sign('=')}
+      <div data-pillar="cluster" style={{ flex: '1 1 220px', minWidth: 0, padding: '16px', borderRadius: '16px', border: '1px solid rgba(var(--line-rgb),.2)', background: 'linear-gradient(180deg,var(--card-a),var(--card-b))' }}>
+        <div style={{ fontSize: '17px', fontWeight: 600 }}>{wording('tool-capacity-planner', 'pillar-cluster')}</div>
+        {fit === null ? (
+          <div data-cluster-none style={{ margin: '10px 0 6px', fontSize: '15px', lineHeight: 1.5, color: 'var(--ink3)' }}>{wording('tool-capacity-planner', 'pillar-cluster-none')}</div>
+        ) : (
+          <>
+            <div style={{ display: 'flex', alignItems: 'baseline', gap: '10px', margin: '10px 0 6px' }}>
+              <span data-cluster-fit style={{ fontSize: 'clamp(44px,5vw,64px)', fontWeight: 500, letterSpacing: '-.04em', lineHeight: 1, fontVariantNumeric: 'tabular-nums' }}>{fit}</span>
+              <span style={{ fontFamily: MONO, fontSize: '14px', color: 'var(--mute)' }}>{wording('tool-capacity-planner', 'unit-vms')}</span>
+            </div>
+            <div style={{ fontSize: '13px', color: 'var(--mute)' }}>{wording('tool-capacity-planner', 'pillar-cluster-sub')}</div>
+          </>
+        )}
       </div>
     </div>
   );

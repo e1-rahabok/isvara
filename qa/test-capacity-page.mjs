@@ -1,4 +1,4 @@
-// Page tests T-TOOL-015a to T-TOOL-015e of the capacity planner: the map of five steps, the steps in order, the three models side by side,
+// Page tests T-TOOL-015a to T-TOOL-015g of the capacity planner: the map of six steps, the steps in order, the three models side by side,
 // the example mixes, the summary at the bottom, the one-line title, the metal colours, and what the page no longer shows.
 //   BASE_URL=http://localhost:3000 node ../../qa/test-capacity-page.mjs     (CHROME_PATH names a Chrome for Playwright)
 import { req } from './lib/website-modules.mjs'
@@ -33,13 +33,30 @@ try {
       const hb = await h1.boundingBox()
       expect(hb.height < parseFloat(await h1.evaluate((e) => getComputedStyle(e).fontSize)) * 1.6, `015f at ${at}: the title is on one line (${Math.round(hb.height)}px high)`)
       expect(await main.locator('a[href="/tools"]').count() === 0, `015f at ${at}: no trail above the title`)
-      // T-TOOL-015a: the map has five boxes and the steps stand in order, the summary last
-      expect(await page.locator('[data-map-box]').count() === 5, `015a at ${at}: the map has five boxes`)
+      // T-TOOL-015a: the map has six boxes and the steps stand in order
+      expect(await page.locator('[data-map-box]').count() === 6, `015a at ${at}: the map has six boxes`)
       const order = await page.locator('[data-step]').evaluateAll((els) => els.map((e) => [Number(e.getAttribute('data-step')), e.getBoundingClientRect().top + window.scrollY]))
-      expect(order.length === 5 && order.every((o, i) => o[0] === i + 1 && (i === 0 || o[1] > order[i - 1][1])), `015a at ${at}: five steps in order, the summary last`)
-      for (let n = 1; n <= 5; n++) {
+      expect(order.length === 6 && order.every((o, i) => o[0] === i + 1 && (i === 0 || o[1] > order[i - 1][1])), `015a at ${at}: six steps in order, the cluster last`)
+      for (let n = 1; n <= 6; n++) {
         expect((await page.locator(`[data-step="${n}"] h2, [data-step="${n}"] > section > div:first-child`).first().innerText()).includes(W(`step-${n}-name`)), `015a at ${at}: step ${n} is named ${W(`step-${n}-name`)}`)
       }
+      // T-TOOL-015g: hosts in the cluster and hosts kept for HA are in step 6, drawn as capacity plus availability, each with its own colour
+      expect(await page.locator('[data-step="2"]').getByLabel(W('hosts-in-cluster')).count() === 0 && await page.locator('[data-step="6"]').getByLabel(W('hosts-in-cluster')).count() === 1, `015g at ${at}: the hosts of the cluster are in step 6 and not in step 2`)
+      expect(await page.locator('[data-step="6"] [data-pillar]').count() === 3, `015g at ${at}: step 6 draws capacity, availability and the cluster`)
+      const pillarColours = await page.evaluate(() => ['--capacity', '--availability'].map((v) => getComputedStyle(document.querySelector('.sig')).getPropertyValue(v).trim()))
+      expect(pillarColours.every((c) => /^#[0-9a-f]{6}$/i.test(c)) && pillarColours[0] !== pillarColours[1], `015g at ${at}: capacity and availability have two colours (${pillarColours})`)
+      const hostFit = await fitNumber(page)
+      await page.getByLabel(W('hosts-in-cluster')).fill('5'); await page.getByLabel(W('hosts-ha')).fill('1')
+      expect(await page.locator('[data-step="6"] [data-host-icon="run"]').count() === 4 && await page.locator('[data-step="6"] [data-host-icon="ha"]').count() === 1, `015g at ${at}: five hosts with one kept for HA draw four filled and one dashed`)
+      expect((await fitNumber(page)) === hostFit, `015g at ${at}: the summary of one host does not change with the hosts of the cluster`)
+      const cl = Number(await page.locator('[data-cluster-fit]').innerText())
+      expect(cl >= Number(hostFit) * 4 && cl < Number(hostFit) * 4 + 4, `015g at ${at}: the cluster of four carrying hosts holds four times the exact fit of one host (${cl} against ${hostFit})`)
+      // HA at or above the hosts: a plain sentence, no bare mark, in the card and in the map
+      await page.getByLabel(W('hosts-in-cluster')).fill('2'); await page.getByLabel(W('hosts-ha')).fill('2')
+      expect(await page.locator('[data-cluster-none]').innerText() === W('pillar-cluster-none') && await page.locator('[data-cluster-fit]').count() === 0, `015g at ${at}: two hosts with two kept for HA say that no host is left`)
+      expect((await page.locator('[data-map-box="6"]').innerText()).includes(W('map-6-none')), `015g at ${at}: the box of step 6 says no host runs VMs`)
+      expect(/high availability \(HA\)/.test(await page.locator('[data-step="6"]').innerText()), `015g at ${at}: step 6 defines HA`)
+      await page.getByLabel(W('hosts-in-cluster')).fill('1'); await page.getByLabel(W('hosts-ha')).fill('0')
       // T-TOOL-015d: what the page no longer shows
       const text = await main.innerText()
       for (const gone of ['Takes from', 'Gives', 'If the host ran one class', 'Reset to the catalog numbers', 'Ask about this plan', 'Copy as Markdown', 'Print report', 'Sources of the numbers', 'In the guide']) expect(!text.includes(gone), `015d at ${at}: the page no longer shows "${gone}"`)

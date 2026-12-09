@@ -9,13 +9,14 @@ Shows how many VMs of a class mix fit on a host, under the allocation, reservati
 
 ## Sections, in order
 
-Under the title (one line, no trail above it, no sentence under it) a map of five boxes, each with a picture, then five steps (R-TOOL-015):
+Under the title (one line, no trail above it, no sentence under it) a map of six boxes, each with a picture, then six steps (R-TOOL-015):
 
 1. Class of Service: a card for each of Gold, Silver and Bronze drawing the VM and the ESXi host it implies, then the VM size, the CPU and memory overcommit, and, in a fold, the reservation and expected peak.
-2. ESXi host total capacity: cores, speed, memory, hosts in the cluster and hosts kept for HA, with the hosts drawn.
+2. ESXi host total capacity: cores, speed and memory of one host, with the host drawn.
 3. ESXi host usable capacity: the hypervisor's share, then the allocation, reservation and utilisation models side by side.
 4. Consumption modelling: the three example mixes as buttons, the count of each class, and the planned consumption of each model.
-5. Summary: how many VMs fit, the host bar by class, and the verdict.
+5. Summary: how many VMs fit on one host, the host bar by class, and the verdict.
+6. Cluster: hosts in the cluster and hosts kept for HA, drawn as capacity plus availability in two colours, with the VMs the cluster holds.
 
 Last, one card named Reference: the sources of the numbers and the Book chapters.
 
