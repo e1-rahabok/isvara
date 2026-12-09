@@ -40,6 +40,18 @@ try {
       for (let n = 1; n <= 6; n++) {
         expect((await page.locator(`[data-step="${n}"] h2, [data-step="${n}"] > section > div:first-child`).first().innerText()).includes(W(`step-${n}-name`)), `015a at ${at}: step ${n} is named ${W(`step-${n}-name`)}`)
       }
+      // T-TOOL-015h: step 2 holds four fields in order, no picture and no sentence under the title; the threads of a core default to 2 and set the threads of the host; the clock note stands under the speed
+      const s2 = page.locator('[data-step="2"]')
+      expect((await s2.locator('h2, section > div:first-child').first().innerText()).includes(W('step-2-name')), `015h at ${at}: step 2 carries its title from the wording file`)
+      expect((await s2.locator('label').allInnerTexts()).map((t) => t.split('\n')[0].trim()).join('|') === [W('cpu-cores'), W('cpu-threads'), W('cpu-speed'), W('physical-memory')].join('|'), `015h at ${at}: step 2 holds cores, threads per core, speed and memory, in that order`)
+      expect(await s2.locator('svg').count() === 0 && !(await s2.innerText()).includes('One physical host'), `015h at ${at}: step 2 has no picture and no sentence under its title`)
+      expect((await s2.innerText()).includes(W('cpu-speed-hint')), `015h at ${at}: the clock note stands under the CPU speed`)
+      expect(await page.getByLabel(W('cpu-threads')).inputValue() === '2', `015h at ${at}: the threads of a core default to 2`)
+      expect(!(await s2.innerText()).includes('Physical memory'), `015h at ${at}: no "Physical memory" label`)
+      const mapBefore = await page.locator('[data-map-box="3"]').innerText()
+      await page.getByLabel(W('cpu-threads')).fill('1')
+      expect((await page.locator('[data-map-box="3"]').innerText()) !== mapBefore, `015h at ${at}: one thread per core changes the usable threads of step 3`)
+      await page.getByLabel(W('cpu-threads')).fill('2')
       // T-TOOL-015g: hosts in the cluster and hosts kept for HA are in step 6, drawn as capacity plus availability, each with its own colour
       expect(await page.locator('[data-step="2"]').getByLabel(W('hosts-in-cluster')).count() === 0 && await page.locator('[data-step="6"]').getByLabel(W('hosts-in-cluster')).count() === 1, `015g at ${at}: the hosts of the cluster are in step 6 and not in step 2`)
       expect(await page.locator('[data-step="6"] [data-pillar]').count() === 3, `015g at ${at}: step 6 draws capacity, availability and the cluster`)
@@ -88,7 +100,7 @@ try {
       expect((await fitNumber(page)) === silverFit, `015c at ${at}: the same example gives the same number again`)
       const map5 = await page.locator('[data-map-box="5"]').innerText()
       expect(map5.includes(silverFit), `015c at ${at}: the box of step 5 shows the same number as the summary (${silverFit})`)
-      await page.getByLabel('Physical memory').fill('1536')
+      await page.locator('[data-step="2"] label').filter({ hasText: W('physical-memory') }).locator('input').fill('1536')
       expect((await page.locator('[data-map-box="2"]').innerText()).replace(/,/g, '').includes('1536'), `015c at ${at}: the box of step 2 follows the memory`)
       // T-TOOL-015e: the classes wear gold, silver and bronze
       const colours = await page.evaluate(() => ['--gold', '--silver', '--bronze'].map((v) => getComputedStyle(document.querySelector('.sig')).getPropertyValue(v).trim()))

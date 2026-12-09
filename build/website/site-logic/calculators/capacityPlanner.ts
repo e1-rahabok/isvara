@@ -24,7 +24,7 @@ export function consumptionBand(c: number): 'green' | 'amber' | 'red' {
 
 export type CapacityInput = {
   // The ESXi host
-  cores: number; cpuSpeed: number; memoryGB: number; hypCpu: number; sysRes: number; hypMem: number;
+  cores: number; /** Threads of one core: 2 with Hyper-Threading. */ threadsPerCore: number; cpuSpeed: number; memoryGB: number; hypCpu: number; sysRes: number; hypMem: number;
   /** Hosts in the cluster and how many of them are kept for HA. */
   hosts: number; haHosts: number;
   /** GB of memory per vCPU in a planning VM. */
@@ -45,7 +45,7 @@ function row(rows: CatalogRows, id: string): number {
 export function planningDefaults(rows: CatalogRows): CapacityInput {
   const per = (p: string) => KEYS.map((k) => row(rows, `planning-${k}-${p}`));
   return {
-    cores: 64, cpuSpeed: 2.5, memoryGB: 768, // the example host the rows name ("a 64-core host", "a 768 GB host")
+    cores: 64, threadsPerCore: 2, cpuSpeed: 2.5, memoryGB: 768, // the example host the rows name ("a 64-core host", "a 768 GB host")
     hypCpu: row(rows, 'planning-hypervisor-threads'), hypMem: row(rows, 'planning-hypervisor-memory-gb'),
     sysRes: row(rows, 'planning-system-reservation-ghz'),
     hosts: 1, haHosts: 0,
@@ -67,7 +67,7 @@ const MODEL_KEYS: ConsKey[] = ['allocCpu', 'allocMem', 'resCpu', 'resMem', 'util
 
 /** What one ESXi host offers after the hypervisor takes its share. HA is not taken off here: it is applied to the cluster. */
 function supply(i: CapacityInput) {
-  const threads = i.cores * 2;
+  const threads = i.cores * i.threadsPerCore;
   return { threads, cpuThreads: threads - i.hypCpu, reservableGhz: i.cores * i.cpuSpeed - i.sysRes, dram: i.memoryGB - i.hypMem };
 }
 
