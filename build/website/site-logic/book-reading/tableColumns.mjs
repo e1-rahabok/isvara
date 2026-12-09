@@ -10,7 +10,10 @@
 const MAX_COLUMNS = 8
 const LABEL_LENGTH = 40
 const LONGEST = 120
-const CHAR_PX = 8.2 // a letter of the Book's table text, the widest it gets
+const CHAR_PX = 9 // a letter of the Book's table text in bold, the widest it gets
+const CAP_PX = 10.5 // a capital, a digit or a sign
+const WORD_CAP_PX = 270 // a word longer than this (a file path) cannot be kept whole and wraps
+const LIST_PX = 66 // the indent and the marker of a list inside a cell
 const PAD_PX = 24 // padding of a cell on a desktop, a little over
 const PHONE_PAD_PX = 18
 const TEXT_PX = 800
@@ -19,9 +22,16 @@ const isCell = (n) => n.type === 'element' && (n.tagName === 'td' || n.tagName =
 const kids = (n) => (n.children ?? []).filter((c) => c.type === 'element')
 
 /** The letters of the longest word under a node: a column must be wide enough for it, or the word breaks in the middle. */
+const hasList = (n) => n.type === 'element' && (['ul', 'ol'].includes(n.tagName) || (n.children ?? []).some(hasList))
+/** Pixels the longest word under a node needs, with the indent of a list it sits in. */
+function wordPx(node) {
+  return longestWord(node) + (hasList(node) ? LIST_PX : 0)
+}
+
 function longestWord(node) {
   const text = (n) => (n.type === 'text' ? n.value : (n.children ?? []).map(text).join(' '))
-  return Math.min(30, Math.max(0, ...text(node).split(/\s+/).map((w) => w.length)))
+  const px = (w) => [...w.replace(/\u00ad/g, '')].reduce((n, ch) => n + (/[A-Z0-9%_\\/]/.test(ch) ? CAP_PX : CHAR_PX), 0)
+  return Math.min(WORD_CAP_PX, Math.max(0, ...text(node).split(/\s+/).map(px)))
 }
 
 function textLength(node) {
@@ -56,7 +66,7 @@ export function columnLengths(table) {
       for (let k = 0; k < span; k++) taken[c + k] = down
       if (span === 1) {
         lengths[c] = Math.max(lengths[c] ?? 0, Math.min(textLength(cell), LONGEST))
-        words[c] = Math.max(words[c] ?? 0, longestWord(cell))
+        words[c] = Math.max(words[c] ?? 0, wordPx(cell))
       }
       else for (let k = 0; k < span; k++) lengths[c + k] = lengths[c + k] ?? 0
       c += span
@@ -81,7 +91,7 @@ export function columnWidths(table) {
   const total = rest.reduce((a, b) => a + b, 0)
   let shares = rest.map((w) => (w / total) * room)
   // Nobody under 10 percent, and each column wide enough for its longest word on a text of 800 px: lift the narrow ones, take from the widest.
-  const floors = [head, ...shares].map((_, i) => Math.max(i === 0 ? 0 : 10, ((words[i] * CHAR_PX + PAD_PX) / TEXT_PX) * 100))
+  const floors = [head, ...shares].map((_, i) => Math.max(i === 0 ? 0 : 10, ((words[i] + PAD_PX) / TEXT_PX) * 100))
   const all = [head, ...shares]
   for (let guard = 0; guard < n * 2; guard++) {
     const low = all.findIndex((w, i) => w < floors[i] - 1e-9)
@@ -97,7 +107,7 @@ export function columnWidths(table) {
   const drift = Math.round((100 - widths.reduce((a, b) => a + b, 0)) * 10) / 10
   widths[widths.length - 1] = Math.round((widths[widths.length - 1] + drift) * 10) / 10
   // The least width of the table: every column holds its longest word, on a phone's padding of 16 px.
-  const need = widths.map((w, i) => (((words[i] * CHAR_PX + PHONE_PAD_PX) / (w / 100)) / 16))
+  const need = widths.map((w, i) => (((words[i] + PHONE_PAD_PX) / (w / 100)) / 16))
   return { widths, minRem: Math.round(Math.min(80, Math.max(n * 6.5, ...need)) * 10) / 10 }
 }
 

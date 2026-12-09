@@ -36,8 +36,8 @@ const long = 'word '.repeat(40)
   expect(w && Math.abs(w.widths[1] - w.widths[2]) < 0.2, '032a: two columns of equal text share equally')
   expect(w && w.minRem >= 19.5 && w.minRem <= 60, '032a: the least width is at least 6.5 rem a column')
   const longWord = columnWidths(tableOf(table(row(cell('Availability'), cell(long), cell('Performed by'), cell(long)), row(cell('Capacity Management'), cell(long), cell('x'), cell(long)))))
-  expect(longWord && longWord.widths.every((x, i) => (x / 100) * longWord.minRem * 16 >= [12, 4, 9, 4][i] * 8.2), '032a: at the least width each column holds its longest word')
-  expect(longWord && (longWord.widths[0] / 100) * 800 >= 12 * 8.2 + 24 - 1, '032a: on a text of 800 px the label column holds its longest word')
+  expect(longWord && longWord.widths.every((x, i) => (x / 100) * longWord.minRem * 16 >= [12, 4, 9, 4][i] * 9), '032a: at the least width each column holds its longest word')
+  expect(longWord && (longWord.widths[0] / 100) * 800 >= 12 * 9 + 24 - 1, '032a: on a text of 800 px the label column holds its longest word')
   const uneven = columnWidths(tableOf(table(row(cell('Service'), cell(long), cell('Salesforce, Skyline')))))
   expect(uneven && uneven.widths[1] > uneven.widths[2], '032a: the column with more text is wider than the column with little')
   expect(columnWidths(tableOf(table(row(cell('one'))))) === null, '032a: a table of one column gets no widths')
@@ -68,7 +68,9 @@ const brokenWords = () => {
   for (const t of document.querySelectorAll('.prose table td, .prose table th')) {
     const walker = document.createTreeWalker(t, NodeFilter.SHOW_TEXT)
     for (let n = walker.nextNode(); n; n = walker.nextNode()) {
-      for (const m of n.nodeValue.matchAll(/[^\s\-\u2010-\u2015]{5,}/g)) {
+      for (const m of n.nodeValue.matchAll(/[^\s\-\u00ad\u2010-\u2015]{5,}/g)) {
+        if (n.nodeValue[m.index - 1] === '\u00ad') continue // a soft hyphen is a place the author allows a break
+        if (m[0].length > 30) continue // a file path or an address is longer than a column and wraps
         const r = document.createRange(); r.setStart(n, m.index); r.setEnd(n, m.index + m[0].length)
         if (r.getClientRects().length > 1 && new Set([...r.getClientRects()].map((q) => Math.round(q.top))).size > 1) found.push(m[0])
       }
@@ -104,15 +106,23 @@ if (BASE) {
         expect(width < 800 || (info.share >= 15 && info.share <= 27), `032c: ${scheme} ${width}: its column is ${info.share.toFixed(1)} percent of the table`)
         expect(!info.sideways, `032c: ${scheme} ${width}: the page scrolls sideways`)
       }
-      for (const path of PAGES) {
-        await page.goto(`${BASE}${path}`, { waitUntil: 'networkidle' })
-        const broken = await page.evaluate(brokenWords)
-        expect(broken.length === 0, `032c: ${scheme} ${width}: ${path} breaks a word in the middle: ${broken.slice(0, 3).join(', ')}`)
-      }
       await page.goto(url, { waitUntil: 'networkidle' })
       if (shots) await page.screenshot({ path: `${shots}/naming-complexity-${width}-${scheme}.png`, fullPage: false })
       await page.close()
     }
+  }
+  // No word is broken in the middle on any reading page, at both widths: every address of the sitemap under /read/.
+  const sitemap = await (await fetch(`${BASE}/sitemap.xml`)).text()
+  const reading = [...sitemap.matchAll(/<loc>[^<]*?(\/read\/[^<]+)<\/loc>/g)].map((m) => m[1])
+  expect(reading.length > 100, `032c: the sitemap lists ${reading.length} reading pages`)
+  for (const width of [1440, 375]) {
+    const page = await browser.newPage({ viewport: { width, height: 900 } })
+    for (const path of [...new Set([...PAGES, ...reading])]) {
+      await page.goto(`${BASE}${path}`, { waitUntil: 'domcontentloaded' })
+      const broken = await page.evaluate(brokenWords)
+      expect(broken.length === 0, `032c: ${width}: ${path} breaks a word in the middle: ${broken.slice(0, 3).join(', ')}`)
+    }
+    await page.close()
   }
   await browser.close()
 }
