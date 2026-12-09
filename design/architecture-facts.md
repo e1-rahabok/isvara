@@ -124,7 +124,7 @@ Always:
 - **A04** specification to code: The requirements and the page specs say what the code builds. Facts F09, F11.
 - **A05** pinned copies to code: The code reads the pinned copies when it builds the pages. Facts F26, F06.
 - **A06** code to checks: Every change to the code runs the checks. Fact F18.
-- **A07** checks to hosting: A change that passes the checks is merged, and Vercel builds and serves it. Fact F23 and `workspace:CLAUDE.md` rule "Merge when checks pass".
+- **A07** checks to hosting: A change that passes the checks is merged, and Vercel builds and serves it. Fact F23 and `workspace:CLAUDE.md` rule "Merge when checks and QA pass".
 - **A08** hosting to reading and search: Vercel serves the pages of the Book and the search. Fact F23.
 - **A09** hosting to tools: Vercel serves the tools, which then run in the visitor's browser. Facts F23, F31.
 - **A10** hosting to the MCP server: Vercel serves the MCP server. Facts F23, F38.
