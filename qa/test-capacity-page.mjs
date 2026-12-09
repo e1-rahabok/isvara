@@ -49,6 +49,11 @@ try {
       expect(await page.locator('[data-class-card]').count() === 3 && await page.locator('[data-class-card] [data-card-vm]').count() === 3 && await page.locator('[data-class-card] [data-card-host]').count() === 3, `015b at ${at}: three class cards, each with a VM and a host`)
       const cols = await page.locator('[data-models="usable"] [data-model-column]').evaluateAll((els) => els.map((e) => Math.round(e.getBoundingClientRect().top)))
       if (width >= 1000) expect(cols.length === 3 && cols.every((t) => Math.abs(t - cols[0]) < 2), `015b at ${at}: step 3 shows the three models side by side (${cols})`)
+      // QA fix: the Bronze reservation shows as 12.5%, the three cards share one row at 1,280 and 1,024, and no commit hash shows
+      expect((await page.locator('[data-class-card="Bronze"]').innerText()).includes('12.5%'), `015b at ${at}: the Bronze card shows 12.5% reserved`)
+      const tops = await page.locator('[data-class-card]').evaluateAll((els) => els.map((e) => Math.round(e.getBoundingClientRect().top)))
+      if (width >= 1000) expect(tops.every((t) => Math.abs(t - tops[0]) < 2), `015b at ${at}: the three class cards share one row (${tops})`)
+      expect(!/\\b[0-9a-f]{7}\\b/.test(text), `015d at ${at}: no commit hash on the page`)
       // a class's overcommit changes the host side of its card and the allocation figures of step 3
       const before = await page.locator('[data-models="usable"] [data-model-column]').first().innerText()
       await page.getByLabel('Silver CPU overcommit').fill('4')

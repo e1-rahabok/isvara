@@ -75,6 +75,7 @@ function StretchBar({ ratio, color, scale }: { ratio: number; color: string; sca
 export function ClassCard({ i, vcpu, cpuRes, cpuOC, memOC }: { i: number; vcpu: number; cpuRes: number; cpuOC: number; memOC: number }) {
   const wording = useWording();
   const color = CLASS_COLOR[i];
+  const reserved = `${dec(cpuRes * 100)}%`;
   const label: React.CSSProperties = { fontFamily: MONO, fontSize: '10.5px', letterSpacing: '.08em', textTransform: 'uppercase', color: 'var(--mute)' };
   const sub: React.CSSProperties = { fontFamily: MONO, fontSize: '12px', color: 'var(--ink3)' };
   return (
@@ -85,7 +86,7 @@ export function ClassCard({ i, vcpu, cpuRes, cpuOC, memOC }: { i: number; vcpu: 
           <span style={label}>{wording('tool-capacity-planner', 'card-vm')}</span>
           <Squares count={vcpu} solid={Math.round(Math.max(0, vcpu) * (Number.isFinite(cpuRes) ? cpuRes : 0))} color={color} />
           <span style={sub}>{wording('tool-capacity-planner', 'vm-size', { vcpu: fmt.int(vcpu) })}</span>
-          <span style={{ ...sub, color: 'var(--mute)' }}>{wording('tool-capacity-planner', 'vm-reserved', { share: fmt.pct(cpuRes) })}</span>
+          <span style={{ ...sub, color: 'var(--mute)' }}>{wording('tool-capacity-planner', 'vm-reserved', { share: reserved })}</span>
         </div>
         <svg aria-hidden width="28" height="20" viewBox="0 0 28 20" style={{ color: 'var(--mute)' }}>
           <path d="M3 10h22M7 5l-5 5 5 5M21 5l5 5-5 5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />

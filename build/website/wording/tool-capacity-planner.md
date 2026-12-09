@@ -423,8 +423,8 @@ The binding model is past 110%, so this mix does not fit: reduce the VM count or
 Reference
 
 ## reference-text
-<!-- Shown: the sentence in that card; {commit} is the short name of the catalog version -->
-Every overcommit, reservation, expected peak, VM size and overhead is a row of the capacity catalog, export at commit {commit}.
+<!-- Shown: the sentence in that card -->
+Every overcommit, reservation, expected peak, VM size and overhead is a row of the capacity catalog of Agent E2.
 
 ## open-knowledge
 <!-- Shown: the button of that card -->

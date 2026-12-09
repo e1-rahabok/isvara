@@ -3,7 +3,7 @@
 import { useMemo, useState } from 'react';
 import { fmt } from '@/site-logic/calculators/format';
 import {
-  CATALOG_COMMIT, CLASSES, DEFAULTS, KNOWLEDGE, bindingLabel, computeCapacity, consumptionBand, consumptionRows,
+  CLASSES, DEFAULTS, KNOWLEDGE, bindingLabel, computeCapacity, consumptionBand, consumptionRows,
   type CapacityInput, type ConsKey,
 } from '@/site-logic/calculators/capacityPlanner';
 import Link from '@/user-interface/frame/PageLink';
@@ -135,7 +135,6 @@ export default function CapacityPlanner() {
   const rows = consumptionRows(m);
   const reads = [wording('tool-capacity-planner', 'read-mixed'), wording('tool-capacity-planner', 'read-dimensions'), wording('tool-capacity-planner', 'read-cloud')].map((label, i) => ({ label, href: READ_HREFS[i] }));
   const modelDescs = [wording('tool-capacity-planner', 'model-alloc-desc'), wording('tool-capacity-planner', 'model-res-desc'), wording('tool-capacity-planner', 'model-util-desc')];
-  const commit = CATALOG_COMMIT.slice(0, 7);
 
   const stepNames = [wording('tool-capacity-planner', 'step-1-name'), wording('tool-capacity-planner', 'step-2-name'), wording('tool-capacity-planner', 'step-3-name'), wording('tool-capacity-planner', 'step-4-name'), wording('tool-capacity-planner', 'step-5-name')];
   const stepName = (n: number) => stepNames[n - 1];
@@ -208,7 +207,7 @@ export default function CapacityPlanner() {
       <div style={{ marginTop: '28px' }}>
         {step(1, (
           <>
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(min(100%,290px),1fr))', gap: '14px' }}>
+            <div className="cap-cards">
               {CLASSES.map((c, i) => <ClassCard key={c} i={i} vcpu={inp.vcpu[i]} cpuRes={inp.cpuRes[i]} cpuOC={inp.cpuOC[i]} memOC={inp.memOC[i]} />)}
             </div>
             <div style={{ overflowX: 'auto', marginTop: '18px' }}>
@@ -341,7 +340,7 @@ export default function CapacityPlanner() {
 
       <div style={{ marginTop: '16px' }}>
         <Panel title={wording('tool-capacity-planner', 'reference-title')}>
-          <Note>{wording('tool-capacity-planner', 'reference-text', { commit })}</Note>
+          <Note>{wording('tool-capacity-planner', 'reference-text')}</Note>
           <div style={{ marginTop: '16px' }}>
             <Link href={`/knowledge/${KNOWLEDGE.id}`} className="h-soft12" style={{ display: 'inline-flex', alignItems: 'center', padding: '12px 18px', borderRadius: '9px', fontSize: '14.5px', fontWeight: 500, background: 'rgba(var(--line-rgb),.07)' }}>{wording('tool-capacity-planner', 'open-knowledge')}</Link>
           </div>

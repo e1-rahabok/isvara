@@ -304,7 +304,10 @@ body:has(.sig){background:#0e1014}
 .sig .cap-flow li{position:relative;min-width:0}
 .sig .cap-flow li>a{display:flex;flex-direction:column;align-items:flex-start;gap:12px;height:100%;box-sizing:border-box;padding:16px;border:1px solid rgba(var(--line-rgb),.14);border-radius:14px;background:var(--panel)}
 .sig .cap-flow li:not(:last-child)::after{content:"\2192";position:absolute;top:50%;right:-22px;width:16px;transform:translateY(-50%);text-align:center;font-family:ui-monospace,monospace;color:var(--mute)}
+/* Step 1: the three class cards in one row, one column below 900 pixels. */
+.sig .cap-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 @media (max-width:900px){
+  .sig .cap-cards{grid-template-columns:minmax(0,1fr)}
   .sig .cap-flow{grid-template-columns:minmax(0,1fr);gap:22px 0}
   .sig .cap-flow li>a{flex-direction:row;align-items:center;gap:16px}
   .sig .cap-flow li:not(:last-child)::after{content:"\2193";top:auto;right:auto;bottom:-20px;left:50%;transform:translateX(-50%)}
