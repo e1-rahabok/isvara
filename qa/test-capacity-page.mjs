@@ -48,6 +48,11 @@ try {
       expect(await page.locator('[data-models="usable"] [data-model-line]').first().locator('[data-bar-part]').evaluateAll((els) => els.map((e) => e.getAttribute('data-bar-part')).join()) === 'hypervisor,usable,buffer', `015k at ${at}: each bar has hypervisor, usable and buffer regions`)
       expect((await cards.first().locator('[data-model-class]').evaluateAll((els) => els.map((e) => e.getAttribute('data-model-class')).join())) === 'Gold,Silver,Bronze', `015k at ${at}: the allocation card is grouped by class`)
       expect((await cards.first().locator('[data-model-class="Gold"] [data-model-line]').count()) === 2, `015k at ${at}: each class holds its CPU line and its memory line`)
+      const barW = async (cls, i) => (await cards.first().locator(`[data-model-class="${cls}"] [data-line-bar]`).nth(i).evaluate((e) => e.getBoundingClientRect().width))
+      const [gc, bc, gm, bm] = [await barW('Gold', 0), await barW('Bronze', 0), await barW('Gold', 1), await barW('Bronze', 1)]
+      expect(Math.abs(bc / gc - 3) < 0.05 && Math.abs(bm / gm - 1.4) < 0.03, `015k at ${at}: Bronze CPU is 3 times Gold CPU and Bronze memory 1.4 times Gold (${(bc / gc).toFixed(2)}, ${(bm / gm).toFixed(2)})`)
+      const fill = await page.locator('[data-models="usable"] [data-model-column]').nth(1).locator('[data-line-bar]').first().evaluate((e) => [e.getBoundingClientRect().width, e.parentElement.getBoundingClientRect().width])
+      expect(Math.abs(fill[0] - fill[1]) < 1.5, `015k at ${at}: the bar of the reservation card fills its width with no grey part (${fill})`)
       const goldNums = await cards.first().locator('[data-model-class="Gold"] [data-model-line]').first().locator('[data-model-number]').allInnerTexts()
       expect(goldNums.length === 3 && goldNums[0].replace(/\s+/g, ' ').startsWith('14') , `015k at ${at}: the hypervisor number leads the Gold CPU line (${goldNums})`)
       // T-TOOL-015j: the map has no heading and no "Step n" line, shorter names for steps 2 and 3, bolder arrows, icons kept; step 2 has two columns, CPU and memory

@@ -191,37 +191,39 @@ export function UsableLegend() {
   );
 }
 
-/** What one line of a model draws: the host's capacity in three regions, hypervisor, usable and buffer. */
-export type ModelParts = { hyp: number; buf: number; hypUnit: string };
-const BUFFER = '#d98324';
+/** What one line of a model draws: the hypervisor's and the buffer's share of the host, in the unit of the host. */
+export type ModelParts = { hyp: number; buf: number };
+const BUFFER = '#d4467d';
 
-/** One line of a model: a name, a bar of three regions (hypervisor, usable, buffer), a tick at the end of the
- *  usable region, the stretch of the overcommit past the bar, and the three numbers under the bar. */
-function ModelLine({ name, value, unit, ratio, scale, color, parts }: { name: string; value: number; unit: string; ratio: number; scale: number; color: string; parts: ModelParts }) {
+/** The total length of one line, in the unit of its figures: hypervisor + usable + buffer, each stretched by the line's overcommit. */
+const lineTotal = (value: number, ratio: number, parts: ModelParts) => {
+  const r = Number.isFinite(ratio) && ratio > 0 ? ratio : 1;
+  return value + (parts.hyp + parts.buf) * r;
+};
+
+/** One line of a model: a name, a bar that is the total of three regions (hypervisor, usable, buffer) with no empty part,
+ *  and the three numbers under it. `den` is the length that fills the whole width. */
+function ModelLine({ name, value, unit, ratio, den, color, parts }: { name: string; value: number; unit: string; ratio: number; den: number; color: string; parts: ModelParts }) {
   const wording = useWording();
-  const r = Number.isFinite(ratio) ? ratio : 0;
-  // Lengths are counted in usable capacities: the usable region is 1, the others follow from their numbers.
-  const base = value / (r > 0 ? r : 1);
-  const h = base > 0 ? parts.hyp / base : 0, b = base > 0 ? parts.buf / base : 0;
-  const total = h + 1 + b + Math.max(0, scale - 1);
-  const at = (x: number) => `${Math.min(100, Math.max(0, (x / total) * 100))}%`;
+  const r = Number.isFinite(ratio) && ratio > 0 ? ratio : 1;
+  const hyp = parts.hyp * r, buf = parts.buf * r;
+  const at = (x: number) => `${den > 0 ? Math.min(100, Math.max(0, (x / den) * 100)) : 0}%`;
   const num: React.CSSProperties = { display: 'inline-flex', alignItems: 'baseline', gap: '5px', fontFamily: MONO, fontSize: '12.5px', color: 'var(--ink)', fontVariantNumeric: 'tabular-nums', whiteSpace: 'nowrap' };
-  const dot = (bg: string, op = 1): React.CSSProperties => ({ width: '10px', height: '8px', borderRadius: '2px', background: bg, opacity: op, alignSelf: 'center' });
+  const dot = (bg: string): React.CSSProperties => ({ width: '10px', height: '8px', borderRadius: '2px', background: bg, alignSelf: 'center' });
   const small: React.CSSProperties = { fontSize: '10.5px', color: 'var(--mute)' };
   return (
     <div data-model-line style={{ display: 'grid', gridTemplateColumns: name ? '64px minmax(0,1fr)' : 'minmax(0,1fr)', gap: '4px 10px', alignItems: 'center' }}>
       {name && <span style={{ fontFamily: MONO, fontSize: '11.5px', color: 'var(--mute)' }}>{name}</span>}
       <div style={{ display: 'grid', gap: '6px', minWidth: 0 }}>
-        <span aria-hidden style={{ position: 'relative', display: 'block', height: '10px', borderRadius: '999px', background: 'rgba(var(--line-rgb),.08)', overflow: 'hidden' }}>
-          <span data-bar-part="hypervisor" style={{ position: 'absolute', top: 0, bottom: 0, left: 0, width: at(h), background: HATCH }} />
-          <span data-bar-part="usable" style={{ position: 'absolute', top: 0, bottom: 0, left: at(h), width: at(1), background: color }} />
-          <span data-bar-part="buffer" style={{ position: 'absolute', top: 0, bottom: 0, left: at(h + 1), width: at(b), background: BUFFER }} />
-          {r > 1 && <span style={{ position: 'absolute', top: 0, bottom: 0, left: at(h + 1 + b), width: at(r - 1), background: `repeating-linear-gradient(135deg, ${color} 0 3px, transparent 3px 6px)` }} />}
+        <span aria-hidden data-line-bar style={{ display: 'flex', height: '10px', borderRadius: '999px', overflow: 'hidden', width: at(lineTotal(value, ratio, parts)) }}>
+          <span data-bar-part="hypervisor" style={{ width: `${(hyp / lineTotal(value, ratio, parts)) * 100}%`, background: HATCH }} />
+          <span data-bar-part="usable" style={{ width: `${(value / lineTotal(value, ratio, parts)) * 100}%`, background: color }} />
+          <span data-bar-part="buffer" style={{ width: `${(buf / lineTotal(value, ratio, parts)) * 100}%`, background: BUFFER }} />
         </span>
         <span style={{ display: 'flex', flexWrap: 'wrap', gap: '4px 14px' }}>
-          <span data-model-number="hypervisor" title={wording('tool-capacity-planner', 'bar-hypervisor')} style={num}><span aria-hidden style={dot(HATCH)} />{fmt.int(parts.hyp)}<span style={small}>{parts.hypUnit}</span></span>
+          <span data-model-number="hypervisor" title={wording('tool-capacity-planner', 'bar-hypervisor')} style={num}><span aria-hidden style={dot(HATCH)} />{fmt.int(hyp)}<span style={small}>{unit}</span></span>
           <span data-model-number="usable" title={wording('tool-capacity-planner', 'bar-usable')} style={num}><span aria-hidden style={dot(color)} />{fmt.int(value)}<span style={small}>{unit}</span></span>
-          <span data-model-number="buffer" title={wording('tool-capacity-planner', 'bar-buffer')} style={num}><span aria-hidden style={dot(BUFFER)} />{fmt.int(parts.buf)}<span style={small}>{parts.hypUnit}</span></span>
+          <span data-model-number="buffer" title={wording('tool-capacity-planner', 'bar-buffer')} style={num}><span aria-hidden style={dot(BUFFER)} />{fmt.int(buf)}<span style={small}>{unit}</span></span>
         </span>
       </div>
     </div>
@@ -235,14 +237,17 @@ type ModelFigures = {
   cpuParts: ModelParts; memParts: ModelParts;
 };
 
-/** Step 3: the capacity of the host read under one model, in three regions. The allocation model is grouped by class,
- *  each class with its CPU line and its memory line, stretched by that class's overcommit; the others are drawn once, at 1x. */
-export function ModelColumn({ title, desc, figures, byClass, cpuScale, memScale }: { title: string; desc: string; figures: ModelFigures; byClass: boolean; cpuScale: number; memScale: number }) {
+/** Step 3: the capacity of the host read under one model, as bars of hypervisor, usable and buffer. The allocation model is
+ *  grouped by class, each class with its CPU line and its memory line; the three classes share one length for the CPU and one
+ *  for the memory, so that the bars compare. The others are drawn once, filling the width. */
+export function ModelColumn({ title, desc, figures, byClass }: { title: string; desc: string; figures: ModelFigures; byClass: boolean }) {
   const wording = useWording();
-  const label = (t: string): React.CSSProperties => ({ fontFamily: MONO, fontSize: '10.5px', letterSpacing: '.08em', textTransform: 'uppercase', color: 'var(--dim)' });
+  const label: React.CSSProperties = { fontFamily: MONO, fontSize: '10.5px', letterSpacing: '.08em', textTransform: 'uppercase', color: 'var(--dim)' };
   const cpuName = wording('tool-capacity-planner', 'cons-cpu'), memName = wording('tool-capacity-planner', 'cons-memory');
-  const cpuLine = (k: number, color: string, name = '') => <ModelLine name={name} value={figures.cpu[k].value} unit={figures.cpuUnit} ratio={figures.cpu[k].ratio} scale={cpuScale} color={color} parts={figures.cpuParts} />;
-  const memLine = (k: number, color: string, name = '') => <ModelLine name={name} value={figures.mem[k].value} unit={figures.memUnit} ratio={figures.mem[k].ratio} scale={memScale} color={color} parts={figures.memParts} />;
+  const cpuDen = Math.max(...figures.cpu.map((f) => lineTotal(f.value, f.ratio, figures.cpuParts)));
+  const memDen = Math.max(...figures.mem.map((f) => lineTotal(f.value, f.ratio, figures.memParts)));
+  const cpuLine = (k: number, color: string, name = '') => <ModelLine name={name} value={figures.cpu[k].value} unit={figures.cpuUnit} ratio={figures.cpu[k].ratio} den={cpuDen} color={color} parts={figures.cpuParts} />;
+  const memLine = (k: number, color: string, name = '') => <ModelLine name={name} value={figures.mem[k].value} unit={figures.memUnit} ratio={figures.mem[k].ratio} den={memDen} color={color} parts={figures.memParts} />;
   return (
     <div data-model-column={title} style={{ minWidth: 0, padding: '16px', borderRadius: '14px', border: '1px solid rgba(var(--line-rgb),.12)', background: 'var(--bg)' }}>
       <div style={{ fontSize: '16px', fontWeight: 600 }}>{title}</div>
@@ -256,8 +261,8 @@ export function ModelColumn({ title, desc, figures, byClass, cpuScale, memScale 
           </div>
         )) : (
           <>
-            <div style={{ display: 'grid', gap: '9px' }}><span style={label(cpuName)}>{cpuName}</span>{cpuLine(0, 'var(--accent)')}</div>
-            <div style={{ display: 'grid', gap: '9px' }}><span style={label(memName)}>{memName}</span>{memLine(0, 'var(--accent)')}</div>
+            <div style={{ display: 'grid', gap: '9px' }}><span style={label}>{cpuName}</span>{cpuLine(0, 'var(--accent)')}</div>
+            <div style={{ display: 'grid', gap: '9px' }}><span style={label}>{memName}</span>{memLine(0, 'var(--accent)')}</div>
           </>
         )}
       </div>
