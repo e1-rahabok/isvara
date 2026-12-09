@@ -80,7 +80,8 @@
     "user-interface/screens/HealthCheckReport.tsx"
   ],
   "tool-capacity-planner": [
-    "user-interface/tools/CapacityPlanner.tsx"
+    "user-interface/tools/CapacityPlanner.tsx",
+    "user-interface/tools/CapacityDrawings.tsx"
   ],
   "common": [
     "user-interface/tools/kit.tsx"

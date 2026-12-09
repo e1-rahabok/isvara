@@ -148,7 +148,8 @@
     "test:tco": "node ../../qa/test-tco.mjs",
     "test:cloud-prices": "node scripts/refresh-cloud-prices.mjs --selftest",
     "check:cloud-prices": "node scripts/refresh-cloud-prices.mjs --check",
-    "test:tco-page": "node ../../qa/test-tco-page.mjs"
+    "test:tco-page": "node ../../qa/test-tco-page.mjs",
+    "test:capacity-page": "node ../../qa/test-capacity-page.mjs"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.32.2",

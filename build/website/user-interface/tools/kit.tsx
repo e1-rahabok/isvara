@@ -23,28 +23,32 @@ const hair = 'rgba(var(--line-rgb),.12)';
 
 /** The page: breadcrumb, headline and lede, then the calculator below. `aside` sits beside
  *  the headline on wide screens (the hero result), as the dial's instrument card does. */
-export function ToolScreen({ no, name, title, lede, aside, notOfficial, children }: {
-  no: string; name: string; title: React.ReactNode; lede: React.ReactNode; aside?: React.ReactNode;
+export function ToolScreen({ no, name, title, lede, aside, notOfficial, plain, children }: {
+  no?: string; name?: string; title: React.ReactNode; lede?: React.ReactNode; aside?: React.ReactNode;
   /** A tool that scores (Cluster KPI, Maturity) says it is not an official assessment. */
-  notOfficial?: boolean; children: React.ReactNode;
+  notOfficial?: boolean;
+  /** A page with no trail above the title and no sentence under it: the title runs on one line across the page. */
+  plain?: boolean; children: React.ReactNode;
 }) {
   const wording = useWording();
   return (
     <main style={{ maxWidth: '1360px', margin: '0 auto', padding: 'clamp(40px,6vw,80px) clamp(18px,4vw,56px) clamp(64px,8vw,104px)' }}>
-      <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', fontFamily: MONO, fontSize: '12px', color: 'var(--mute)' }}>
-        <Link href="/tools" className="h-ink" style={{ color: 'var(--mute)' }}>{wording('common', 'breadcrumb-tools')}</Link>
-        <span>/</span>
-        <span style={{ color: 'var(--ink)' }}>{no} · {name}</span>
-      </div>
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(min(100%,460px),1fr))', gap: 'clamp(28px,5vw,72px)', marginTop: '28px', alignItems: 'start' }}>
+      {!plain && (
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', fontFamily: MONO, fontSize: '12px', color: 'var(--mute)' }}>
+          <Link href="/tools" className="h-ink" style={{ color: 'var(--mute)' }}>{wording('common', 'breadcrumb-tools')}</Link>
+          <span>/</span>
+          <span style={{ color: 'var(--ink)' }}>{no} · {name}</span>
+        </div>
+      )}
+      <div style={{ display: 'grid', gridTemplateColumns: plain ? 'minmax(0,1fr)' : 'repeat(auto-fit,minmax(min(100%,460px),1fr))', gap: 'clamp(28px,5vw,72px)', marginTop: plain ? 0 : '28px', alignItems: 'start' }}>
         <div style={{ minWidth: 0 }}>
-          <h1 style={{ margin: '0', fontSize: 'clamp(42px,5.5vw,72px)', fontWeight: 500, letterSpacing: '-.04em', lineHeight: 1, textWrap: 'balance' }}>{title}</h1>
-          <p style={{ margin: '20px 0 0', maxWidth: '560px', fontSize: '17px', lineHeight: 1.6, color: 'var(--mute)', textWrap: 'pretty' }}>{lede}</p>
+          <h1 style={{ margin: '0', fontSize: plain ? 'clamp(30px,4.6vw,68px)' : 'clamp(42px,5.5vw,72px)', fontWeight: 500, letterSpacing: '-.04em', lineHeight: 1, textWrap: 'balance', whiteSpace: plain ? 'nowrap' : undefined }}>{title}</h1>
+          {lede && <p style={{ margin: '20px 0 0', maxWidth: '560px', fontSize: '17px', lineHeight: 1.6, color: 'var(--mute)', textWrap: 'pretty' }}>{lede}</p>}
           {notOfficial && <NotOfficial style={{ marginTop: '14px' }} />}
         </div>
         {aside && <div style={{ minWidth: 0 }}>{aside}</div>}
       </div>
-      <div style={{ marginTop: 'clamp(36px,5vw,56px)' }}>{children}</div>
+      <div style={{ marginTop: plain ? 'clamp(24px,3vw,36px)' : 'clamp(36px,5vw,56px)' }}>{children}</div>
     </main>
   );
 }

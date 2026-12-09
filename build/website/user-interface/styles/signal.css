@@ -8,6 +8,7 @@
   --line-rgb:236,238,232;--shadow-rgb:0,0,0;--shadow-k:1;
   --accent:oklch(0.9 0.19 120);--accent-fill:oklch(0.9 0.19 120);--accent-hover:oklch(0.94 0.17 120);
   --alert:#ff8a6a;--green:#5fd39a;--yellow:#e5c454;--orange:#ee8a45;--red:#f0605a;
+  --gold:#e3b93c;--silver:#c3cad3;--bronze:#d68b4a;
   color-scheme:dark;
   min-height:100vh;
   background:var(--bg);color:var(--ink);
@@ -26,6 +27,7 @@
   --line-rgb:18,20,26;--shadow-rgb:30,32,40;--shadow-k:.28;
   --accent:oklch(0.5 0.13 135);--accent-fill:oklch(0.89 0.19 122);--accent-hover:oklch(0.85 0.2 122);
   --alert:#c2410c;--green:#17915a;--yellow:#a87c00;--orange:#c8601a;--red:#c8362f;
+  --gold:#d4a62a;--silver:#a3abb6;--bronze:#c27a3a;
   color-scheme:light;
   background:radial-gradient(1100px 420px at 50% -140px,color-mix(in oklch, var(--accent-fill) 22%, transparent),transparent 72%) no-repeat,var(--bg);
 }
@@ -297,12 +299,16 @@ body:has(.sig){background:#0e1014}
 .sig .home-tools-panel{padding:clamp(18px,2.4vw,32px);border:1px solid rgba(var(--line-rgb),.22);border-radius:20px;background:var(--panel-deep)}
 .sig .home-correction{margin-top:14px;padding-top:12px;border-top:1px solid rgba(var(--line-rgb),.12);font-size:15px;line-height:1.55;color:var(--ink)}
 
-/* Capacity planner: the map of five steps (R-TOOL-015). Boxes in a row with an arrow between; one column with a down arrow on a phone. */
+/* Capacity planner: the map of five steps with a picture in each box (R-TOOL-015). Boxes in a row with an arrow between; one column with a down arrow on a phone. */
 .sig .cap-flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0 28px;list-style:none;margin:12px 0 0;padding:0}
 .sig .cap-flow li{position:relative;min-width:0}
-.sig .cap-flow li>a{display:block;height:100%;box-sizing:border-box;padding:12px 14px;border:1px solid rgba(var(--line-rgb),.14);border-radius:12px;background:var(--panel)}
+.sig .cap-flow li>a{display:flex;flex-direction:column;align-items:flex-start;gap:12px;height:100%;box-sizing:border-box;padding:16px;border:1px solid rgba(var(--line-rgb),.14);border-radius:14px;background:var(--panel)}
 .sig .cap-flow li:not(:last-child)::after{content:"\2192";position:absolute;top:50%;right:-22px;width:16px;transform:translateY(-50%);text-align:center;font-family:ui-monospace,monospace;color:var(--mute)}
+/* Step 1: the three class cards in one row, one column below 900 pixels. */
+.sig .cap-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 @media (max-width:900px){
+  .sig .cap-cards{grid-template-columns:minmax(0,1fr)}
   .sig .cap-flow{grid-template-columns:minmax(0,1fr);gap:22px 0}
+  .sig .cap-flow li>a{flex-direction:row;align-items:center;gap:16px}
   .sig .cap-flow li:not(:last-child)::after{content:"\2193";top:auto;right:auto;bottom:-20px;left:50%;transform:translateX(-50%)}
 }
