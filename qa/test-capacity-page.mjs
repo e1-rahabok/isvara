@@ -40,6 +40,18 @@ try {
       for (let n = 1; n <= 6; n++) {
         expect((await page.locator(`[data-step="${n}"] h2, [data-step="${n}"] > section > div:first-child`).first().innerText()).includes(W(`step-${n}-name`)), `015a at ${at}: step ${n} is named ${W(`step-${n}-name`)}`)
       }
+      // T-TOOL-015i: step 3 takes the hypervisor's share and a buffer off the total; the bar has three regions, hypervisor, usable, buffer
+      const s3 = page.locator('[data-step="3"]')
+      const s3text = await s3.innerText()
+      expect(s3text.includes(W('step-3-lead')) && s3text.includes(W('hyp-mem')) && s3text.includes(W('buffer-cpu')) && s3text.includes(W('buffer-mem')), `015i at ${at}: step 3 carries its sentence, the hypervisor fields and the buffer fields`)
+      expect(!s3text.includes('System CPU reservation') && !s3text.includes('overhead'), `015i at ${at}: the old labels are gone`)
+      const parts = await s3.locator('[data-usable-bar]').first().locator('[data-bar-part]').evaluateAll((els) => els.map((e) => e.getAttribute('data-bar-part') + ':' + e.getBoundingClientRect().left))
+      expect(parts.map((p) => p.split(':')[0]).join() === 'hypervisor,usable,buffer' && parts.every((p, i) => i === 0 || Number(p.split(':')[1]) >= Number(parts[i - 1].split(':')[1])), `015i at ${at}: the bar runs hypervisor, usable, buffer (${parts})`)
+      const usableBefore = (await s3.locator('[data-usable-bar]').first().innerText())
+      await s3.getByLabel(W('buffer-cpu')).first().fill('10')
+      const usableAfter = (await s3.locator('[data-usable-bar]').first().innerText())
+      expect(usableBefore !== usableAfter, `015i at ${at}: a buffer of 10 threads lowers the usable threads (${usableBefore.replace(/\s+/g, ' ')} then ${usableAfter.replace(/\s+/g, ' ')})`)
+      await s3.getByLabel(W('buffer-cpu')).first().fill('0')
       // T-TOOL-015h: step 2 holds four fields in order, no picture and no sentence under the title; the threads of a core default to 2 and set the threads of the host; the clock note stands under the speed
       const s2 = page.locator('[data-step="2"]')
       expect((await s2.locator('h2, section > div:first-child').first().innerText()).includes(W('step-2-name')), `015h at ${at}: step 2 carries its title from the wording file`)

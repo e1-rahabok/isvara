@@ -251,10 +251,12 @@ export default function CapacityPlanner() {
                 <NumberRow label={wording('tool-capacity-planner', 'hyp-cpu')} hint={wording('tool-capacity-planner', 'hyp-cpu-hint')} value={inp.hypCpu} onChange={set('hypCpu')} min={0} unit={wording('tool-capacity-planner', 'unit-threads')} />
                 <NumberRow label={wording('tool-capacity-planner', 'sys-res')} value={inp.sysRes} onChange={set('sysRes')} min={0} unit={wording('tool-capacity-planner', 'unit-ghz')} />
                 <NumberRow label={wording('tool-capacity-planner', 'hyp-mem')} value={inp.hypMem} onChange={set('hypMem')} min={0} unit={wording('tool-capacity-planner', 'unit-gb')} />
+                <NumberRow label={wording('tool-capacity-planner', 'buffer-cpu')} hint={wording('tool-capacity-planner', 'buffer-hint')} value={inp.bufCpu} onChange={set('bufCpu')} min={0} unit={wording('tool-capacity-planner', 'unit-threads')} />
+                <NumberRow label={wording('tool-capacity-planner', 'buffer-mem')} value={inp.bufMem} onChange={set('bufMem')} min={0} unit={wording('tool-capacity-planner', 'unit-gb')} />
               </div>
               <div style={{ display: 'grid', gap: '16px', paddingTop: '14px' }}>
-                <UsableBar label={wording('tool-capacity-planner', 'bar-cpu')} total={m.threads} overhead={inp.hypCpu} unit={wording('tool-capacity-planner', 'unit-threads')} />
-                <UsableBar label={wording('tool-capacity-planner', 'bar-memory')} total={inp.memoryGB} overhead={inp.hypMem} unit={wording('tool-capacity-planner', 'unit-gb')} />
+                <UsableBar label={wording('tool-capacity-planner', 'bar-cpu')} total={m.threads} overhead={inp.hypCpu} buffer={inp.bufCpu} unit={wording('tool-capacity-planner', 'unit-threads')} />
+                <UsableBar label={wording('tool-capacity-planner', 'bar-memory')} total={inp.memoryGB} overhead={inp.hypMem} buffer={inp.bufMem} unit={wording('tool-capacity-planner', 'unit-gb')} />
                 <UsableLegend />
               </div>
             </div>

@@ -161,10 +161,10 @@ export function ClusterSum({ hosts, ha, fit }: { hosts: number; ha: number; fit:
   );
 }
 
-/** Step 3: total capacity of one host with the hypervisor's share hatched and the usable part filled. */
-export function UsableBar({ label, total, overhead, unit }: { label: string; total: number; overhead: number; unit: string }) {
+/** Step 3: total capacity of one host in three regions: the hypervisor's share (hatched), the usable part (filled) and the buffer. */
+export function UsableBar({ label, total, overhead, buffer, unit }: { label: string; total: number; overhead: number; buffer: number; unit: string }) {
   const wording = useWording();
-  const usable = total - overhead;
+  const usable = total - overhead - buffer;
   return (
     <div data-usable-bar>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: '12px', fontSize: '14px', color: 'var(--ink3)' }}>
@@ -172,18 +172,21 @@ export function UsableBar({ label, total, overhead, unit }: { label: string; tot
         <span style={{ fontFamily: MONO, fontSize: '15px', fontWeight: 600, color: 'var(--ink)', fontVariantNumeric: 'tabular-nums' }}>{fmt.int(usable)}<span style={{ fontSize: '11.5px', fontWeight: 400, color: 'var(--mute)' }}> {unit}</span></span>
       </div>
       <div style={{ display: 'flex', height: '14px', marginTop: '6px', borderRadius: '7px', overflow: 'hidden', border: '1px solid rgba(var(--line-rgb),.18)', background: 'var(--bg)' }}>
-        <span title={wording('tool-capacity-planner', 'bar-usable')} style={{ width: pctOf(usable, total), background: 'var(--accent)', opacity: 0.85 }} />
-        <span title={wording('tool-capacity-planner', 'bar-hypervisor')} style={{ flex: 1, background: HATCH }} />
+        <span data-bar-part="hypervisor" title={wording('tool-capacity-planner', 'bar-hypervisor')} style={{ width: pctOf(overhead, total), background: HATCH }} />
+        <span data-bar-part="usable" title={wording('tool-capacity-planner', 'bar-usable')} style={{ flex: 1, background: 'var(--accent)', opacity: 0.85 }} />
+        <span data-bar-part="buffer" title={wording('tool-capacity-planner', 'bar-buffer')} style={{ width: pctOf(buffer, total), background: BUFFER_COLOR }} />
       </div>
     </div>
   );
 }
+const BUFFER_COLOR = '#d98324';
 export function UsableLegend() {
   const wording = useWording();
   return (
     <div style={{ display: 'flex', gap: '18px', marginTop: '10px', fontSize: '12.5px', color: 'var(--mute)' }}>
-      <span style={{ display: 'inline-flex', alignItems: 'center', gap: '7px' }}><span aria-hidden style={{ width: '14px', height: '10px', borderRadius: '3px', background: 'var(--accent)', opacity: 0.85 }} />{wording('tool-capacity-planner', 'bar-usable')}</span>
       <span style={{ display: 'inline-flex', alignItems: 'center', gap: '7px' }}><span aria-hidden style={{ width: '14px', height: '10px', borderRadius: '3px', background: HATCH, border: '1px solid rgba(var(--line-rgb),.25)' }} />{wording('tool-capacity-planner', 'bar-hypervisor')}</span>
+      <span style={{ display: 'inline-flex', alignItems: 'center', gap: '7px' }}><span aria-hidden style={{ width: '14px', height: '10px', borderRadius: '3px', background: 'var(--accent)', opacity: 0.85 }} />{wording('tool-capacity-planner', 'bar-usable')}</span>
+      <span style={{ display: 'inline-flex', alignItems: 'center', gap: '7px' }}><span aria-hidden style={{ width: '14px', height: '10px', borderRadius: '3px', background: BUFFER_COLOR }} />{wording('tool-capacity-planner', 'bar-buffer')}</span>
     </div>
   );
 }

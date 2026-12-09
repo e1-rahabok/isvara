@@ -216,11 +216,11 @@ Memory
 
 ## step-3-lead
 <!-- Shown: the sentence under the title of step 3 -->
-What is left after the hypervisor, read three ways.
+Specify the numbers you want to set aside for hypervisors (ESXi, vSAN, NSX, NSX EDP, vSphere Replication).
 
 ## hyp-cpu
 <!-- Shown: the first field of step 3 -->
-Hypervisor CPU overhead
+Hypervisor CPU
 
 ## hyp-cpu-hint
 <!-- Shown: the small text under that field -->
@@ -228,11 +228,11 @@ ESXi + vSAN + NSX
 
 ## sys-res
 <!-- Shown: the second field of step 3 -->
-System CPU reservation
+Hypervisor CPU
 
 ## hyp-mem
 <!-- Shown: the third field of step 3 -->
-Hypervisor memory overhead
+Hypervisor Memory
 
 ## bar-cpu
 <!-- Shown: the name of the first bar under the fields of step 3 -->
@@ -245,6 +245,22 @@ Memory
 ## bar-hypervisor
 <!-- Shown: the legend of the hatched part of those bars -->
 Hypervisor
+
+## buffer-cpu
+<!-- Shown: the fourth field of step 3 -->
+Buffer CPU
+
+## buffer-hint
+<!-- Shown: the small text under that field -->
+A cushion set aside in capacity planning. It lowers the usable capacity.
+
+## buffer-mem
+<!-- Shown: the fifth field of step 3 -->
+Buffer Memory
+
+## bar-buffer
+<!-- Shown: the legend of the buffer part of the bars of step 3 -->
+Buffer
 
 ## bar-usable
 <!-- Shown: the legend of the filled part of those bars -->
