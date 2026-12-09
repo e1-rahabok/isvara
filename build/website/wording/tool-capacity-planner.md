@@ -15,7 +15,7 @@ Size Gold, Silver and Bronze VM classes on an ESXi host and read planned consump
 How many VMs can fit on a host?
 
 ## map-label
-<!-- Shown: the small heading above the row of five boxes, and the name of that row for a screen reader -->
+<!-- Shown: the name of the row of six boxes for a screen reader; no heading is drawn -->
 Follow the six steps
 
 ## step-number
@@ -29,6 +29,14 @@ Class of Service
 ## step-2-name
 <!-- Shown: the name of step 2, in its box of the map and as the title of the step -->
 ESXi host total physical capacity
+
+## map-name-2
+<!-- Shown: the name of step 2 in its box of the map -->
+ESXi Total Capacity
+
+## map-name-3
+<!-- Shown: the name of step 3 in its box of the map -->
+ESXi Usable Capacity
 
 ## step-3-name
 <!-- Shown: the name of step 3, in its box of the map and as the title of the step -->
