@@ -1,4 +1,5 @@
 import Link from '@/user-interface/frame/PageLink';
+import { columnWidths } from '@/site-logic/book-reading/tableColumns.mjs';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import rehypeRaw from 'rehype-raw';
@@ -25,7 +26,18 @@ export function TutorialText({ file, text, sha, chapters, templates, commit }: {
           },
           // eslint-disable-next-line @next/next/no-img-element
           img: ({ node, src, alt }) => { void node; return <img src={resolveImage(typeof src === 'string' ? src : '', file)} alt={alt ?? ''} loading="lazy" style={{ maxWidth: '100%', height: 'auto' }} />; },
-          table: ({ node, ...props }) => { void node; return <div className="prose-tablewrap"><table {...props} /></div>; },
+          table: ({ node, ...props }) => {
+            const sized = node ? columnWidths(node) : null;
+            if (!sized) return <div className="prose-tablewrap"><table {...props} /></div>;
+            return (
+              <div className="prose-tablewrap">
+                <table {...props} className="prose-sized" style={{ minWidth: `${sized.minRem}rem` }}>
+                  <colgroup>{sized.widths.map((w, i) => <col key={i} style={{ width: `${w}%` }} />)}</colgroup>
+                  {props.children}
+                </table>
+              </div>
+            );
+          },
         }}
       >
         {text}
