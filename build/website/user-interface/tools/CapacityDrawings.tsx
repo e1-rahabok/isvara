@@ -1,0 +1,207 @@
+'use client';
+
+import { fmt } from '@/site-logic/calculators/format';
+import { CLASSES } from '@/site-logic/calculators/capacityPlanner';
+import { useWording } from '@/site-logic/wording/WordingProvider';
+import { MONO } from '../frame/ui';
+
+// The drawings of the capacity planner: the three classes in their real-world colours, the VM-and-host card of step 1,
+// the row of hosts of step 2, the bars of usable capacity of step 3 and the three models side by side. They hold no
+// number of their own: each one is handed the live figures by CapacityPlanner (R-TOOL-015).
+
+/** Gold, silver and bronze as the metals look: the colours are set per theme in signal.css. */
+export const CLASS_COLOR = ['var(--gold)', 'var(--silver)', 'var(--bronze)'];
+/** A class's tinted card background and border: the metal's colour over the panel. */
+export const classTint = (i: number, pct = 13) => `color-mix(in oklch, ${CLASS_COLOR[i]} ${pct}%, var(--panel))`;
+export const classEdge = (i: number, pct = 55) => `color-mix(in oklch, ${CLASS_COLOR[i]} ${pct}%, transparent)`;
+const EDGE = 'rgba(var(--line-rgb),.32)';
+const HATCH = 'repeating-linear-gradient(135deg, rgba(var(--line-rgb),.42) 0 3px, transparent 3px 6px)';
+const pctOf = (x: number, scale: number) => `${Number.isFinite(x) && scale > 0 ? Math.min(100, Math.max(0, (x / scale) * 100)) : 0}%`;
+const dec = (x: number) => (Number.isFinite(x) ? x.toLocaleString('en-GB', { maximumFractionDigits: 2 }) : fmt.int(NaN));
+
+/** A medal in the colour of its class. */
+export function Medal({ i, size = 22 }: { i: number; size?: number }) {
+  return (
+    <svg aria-hidden width={size} height={size} viewBox="0 0 24 24" style={{ flex: 'none' }}>
+      <path d="M7.5 14 5 22l7-3 7 3-2.5-8z" fill={CLASS_COLOR[i]} opacity=".55" />
+      <circle cx="12" cy="9.5" r="7" fill={CLASS_COLOR[i]} stroke={EDGE} strokeWidth="1" />
+      <circle cx="12" cy="9.5" r="4" fill="none" stroke="rgba(0,0,0,.28)" strokeWidth="1" />
+    </svg>
+  );
+}
+
+export function Swatch({ i }: { i: number }) {
+  return <span aria-hidden style={{ width: '12px', height: '12px', flex: 'none', borderRadius: '50%', background: CLASS_COLOR[i], border: `1px solid ${EDGE}` }} />;
+}
+
+/** The small picture in each box of the map. */
+export function StepIcon({ n }: { n: number }) {
+  const stroke = { fill: 'none', stroke: 'currentColor', strokeWidth: 1.6, strokeLinecap: 'round' as const, strokeLinejoin: 'round' as const };
+  if (n === 1) return <span style={{ display: 'inline-flex', gap: '2px' }}><Medal i={0} size={26} /><Medal i={1} size={26} /><Medal i={2} size={26} /></span>;
+  return (
+    <svg aria-hidden width="34" height="34" viewBox="0 0 32 32" style={{ color: 'var(--ink3)' }}>
+      {n === 2 && <><rect x="4" y="5" width="24" height="9" rx="2" {...stroke} /><rect x="4" y="18" width="24" height="9" rx="2" {...stroke} /><circle cx="9" cy="9.5" r="1" fill="currentColor" /><circle cx="9" cy="22.5" r="1" fill="currentColor" /></>}
+      {n === 3 && <><rect x="4" y="5" width="24" height="22" rx="3" {...stroke} strokeDasharray="3 3" /><rect x="8" y="9" width="16" height="14" rx="2" fill="var(--accent)" opacity=".75" /></>}
+      {n === 4 && <><rect x="3" y="11" width="13" height="10" rx="2" fill="var(--gold)" /><rect x="16" y="11" width="8" height="10" fill="var(--silver)" /><rect x="24" y="11" width="5" height="10" rx="2" fill="var(--bronze)" /></>}
+      {n === 5 && <><circle cx="16" cy="16" r="12" {...stroke} /><circle cx="16" cy="16" r="6.5" {...stroke} /><circle cx="16" cy="16" r="1.6" fill="currentColor" /></>}
+    </svg>
+  );
+}
+
+/** Small squares, up to a limit; the first `solid` are filled and the rest are outlines. */
+function Squares({ count, solid, color, size = 9 }: { count: number; solid: number; color: string; size?: number }) {
+  const n = Math.max(0, Math.min(24, Math.round(Number.isFinite(count) ? count : 0)));
+  return (
+    <span aria-hidden style={{ display: 'flex', flexWrap: 'wrap', gap: '3px', maxWidth: `${(size + 3) * 8}px` }}>
+      {Array.from({ length: n }, (_, k) => (
+        <span key={k} style={{ width: `${size}px`, height: `${size}px`, borderRadius: '2px', background: k < solid ? color : 'transparent', border: `1.5px solid ${color}` }} />
+      ))}
+    </span>
+  );
+}
+
+/** A bar with a tick at 1x: the solid part is the host itself, the hatched part is what the overcommit adds. */
+function StretchBar({ ratio, color, scale }: { ratio: number; color: string; scale: number }) {
+  const r = Number.isFinite(ratio) ? ratio : 0;
+  return (
+    <span aria-hidden style={{ position: 'relative', display: 'block', height: '10px', borderRadius: '999px', background: 'rgba(var(--line-rgb),.08)', overflow: 'hidden' }}>
+      <span style={{ position: 'absolute', inset: '0 auto 0 0', width: pctOf(Math.min(1, r), scale), background: color }} />
+      {r > 1 && <span style={{ position: 'absolute', top: 0, bottom: 0, left: pctOf(1, scale), width: pctOf(r - 1, scale), background: `repeating-linear-gradient(135deg, ${color} 0 3px, transparent 3px 6px)` }} />}
+    </span>
+  );
+}
+
+/** Step 1: one class, drawn as the VM and the host it implies, side by side. */
+export function ClassCard({ i, vcpu, cpuRes, cpuOC, memOC }: { i: number; vcpu: number; cpuRes: number; cpuOC: number; memOC: number }) {
+  const wording = useWording();
+  const color = CLASS_COLOR[i];
+  const label: React.CSSProperties = { fontFamily: MONO, fontSize: '10.5px', letterSpacing: '.08em', textTransform: 'uppercase', color: 'var(--mute)' };
+  const sub: React.CSSProperties = { fontFamily: MONO, fontSize: '12px', color: 'var(--ink3)' };
+  return (
+    <div data-class-card={CLASSES[i]} style={{ minWidth: 0, padding: '16px', borderRadius: '16px', border: `1px solid ${classEdge(i)}`, background: classTint(i) }}>
+      <div style={{ display: 'flex', alignItems: 'center', gap: '10px', fontSize: '18px', fontWeight: 600 }}><Medal i={i} size={26} />{CLASSES[i]}</div>
+      <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0,1fr) 28px minmax(0,1fr)', gap: '8px', alignItems: 'center', marginTop: '16px' }}>
+        <div data-card-vm style={{ minWidth: 0, display: 'grid', gap: '8px', alignContent: 'start' }}>
+          <span style={label}>{wording('tool-capacity-planner', 'card-vm')}</span>
+          <Squares count={vcpu} solid={Math.round(Math.max(0, vcpu) * (Number.isFinite(cpuRes) ? cpuRes : 0))} color={color} />
+          <span style={sub}>{wording('tool-capacity-planner', 'vm-size', { vcpu: fmt.int(vcpu) })}</span>
+          <span style={{ ...sub, color: 'var(--mute)' }}>{wording('tool-capacity-planner', 'vm-reserved', { share: fmt.pct(cpuRes) })}</span>
+        </div>
+        <svg aria-hidden width="28" height="20" viewBox="0 0 28 20" style={{ color: 'var(--mute)' }}>
+          <path d="M3 10h22M7 5l-5 5 5 5M21 5l5 5-5 5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+        <div data-card-host style={{ minWidth: 0, display: 'grid', gap: '8px', alignContent: 'start' }}>
+          <span style={label}>{wording('tool-capacity-planner', 'card-host')}</span>
+          <span style={{ display: 'block', padding: '6px', borderRadius: '8px', border: `1.5px solid ${EDGE}`, background: 'var(--panel)' }}>
+            <Squares count={Math.max(1, cpuOC)} solid={Math.max(1, Math.round(cpuOC))} color={color} />
+          </span>
+          <span style={sub}>{wording('tool-capacity-planner', 'host-cpu-oc', { ratio: dec(cpuOC) })}</span>
+          <StretchBar ratio={memOC} color={color} scale={Math.max(2, memOC)} />
+          <span style={sub}>{wording('tool-capacity-planner', 'host-mem-oc', { ratio: dec(memOC) })}</span>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/** Step 2: the hosts of the cluster, the ones kept for HA dashed. */
+export function HostRow({ hosts, ha }: { hosts: number; ha: number }) {
+  const wording = useWording();
+  const n = Math.max(0, Math.min(24, Math.round(Number.isFinite(hosts) ? hosts : 0)));
+  const kept = Math.max(0, Math.min(n, Math.round(Number.isFinite(ha) ? ha : 0)));
+  const icon = (dashed: boolean, k: number) => (
+    <svg key={k} aria-hidden data-host-icon={dashed ? 'ha' : 'run'} width="44" height="36" viewBox="0 0 44 36">
+      <rect x="2" y="3" width="40" height="13" rx="3" fill={dashed ? 'none' : 'var(--accent)'} fillOpacity=".7" stroke="currentColor" strokeWidth="1.5" strokeDasharray={dashed ? '4 3' : undefined} />
+      <rect x="2" y="20" width="40" height="13" rx="3" fill={dashed ? 'none' : 'var(--accent)'} fillOpacity=".7" stroke="currentColor" strokeWidth="1.5" strokeDasharray={dashed ? '4 3' : undefined} />
+    </svg>
+  );
+  return (
+    <div style={{ color: 'var(--ink3)' }}>
+      <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px' }}>{Array.from({ length: n }, (_, k) => icon(k >= n - kept, k))}</div>
+      <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px 18px', marginTop: '10px', fontSize: '13px', color: 'var(--mute)' }}>
+        <span style={{ display: 'inline-flex', alignItems: 'center', gap: '7px' }}><span aria-hidden style={{ width: '14px', height: '10px', borderRadius: '3px', background: 'var(--accent)', opacity: 0.7 }} />{wording('tool-capacity-planner', 'host-runs')}</span>
+        {kept > 0 && <span style={{ display: 'inline-flex', alignItems: 'center', gap: '7px' }}><span aria-hidden style={{ width: '14px', height: '10px', borderRadius: '3px', border: '1.5px dashed currentColor' }} />{wording('tool-capacity-planner', 'host-ha')}</span>}
+      </div>
+    </div>
+  );
+}
+
+/** Step 3: total capacity of one host with the hypervisor's share hatched and the usable part filled. */
+export function UsableBar({ label, total, overhead, unit }: { label: string; total: number; overhead: number; unit: string }) {
+  const wording = useWording();
+  const usable = total - overhead;
+  return (
+    <div data-usable-bar>
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: '12px', fontSize: '14px', color: 'var(--ink3)' }}>
+        <span>{label}</span>
+        <span style={{ fontFamily: MONO, fontSize: '15px', fontWeight: 600, color: 'var(--ink)', fontVariantNumeric: 'tabular-nums' }}>{fmt.int(usable)}<span style={{ fontSize: '11.5px', fontWeight: 400, color: 'var(--mute)' }}> {unit}</span></span>
+      </div>
+      <div style={{ display: 'flex', height: '14px', marginTop: '6px', borderRadius: '7px', overflow: 'hidden', border: '1px solid rgba(var(--line-rgb),.18)', background: 'var(--bg)' }}>
+        <span title={wording('tool-capacity-planner', 'bar-usable')} style={{ width: pctOf(usable, total), background: 'var(--accent)', opacity: 0.85 }} />
+        <span title={wording('tool-capacity-planner', 'bar-hypervisor')} style={{ flex: 1, background: HATCH }} />
+      </div>
+    </div>
+  );
+}
+export function UsableLegend() {
+  const wording = useWording();
+  return (
+    <div style={{ display: 'flex', gap: '18px', marginTop: '10px', fontSize: '12.5px', color: 'var(--mute)' }}>
+      <span style={{ display: 'inline-flex', alignItems: 'center', gap: '7px' }}><span aria-hidden style={{ width: '14px', height: '10px', borderRadius: '3px', background: 'var(--accent)', opacity: 0.85 }} />{wording('tool-capacity-planner', 'bar-usable')}</span>
+      <span style={{ display: 'inline-flex', alignItems: 'center', gap: '7px' }}><span aria-hidden style={{ width: '14px', height: '10px', borderRadius: '3px', background: HATCH, border: '1px solid rgba(var(--line-rgb),.25)' }} />{wording('tool-capacity-planner', 'bar-hypervisor')}</span>
+    </div>
+  );
+}
+
+/** One line of a model: a name, a bar with a tick at the usable capacity, and the number. */
+function ModelLine({ name, value, unit, ratio, scale, color }: { name: string; value: number; unit: string; ratio: number; scale: number; color: string }) {
+  return (
+    <div style={{ display: 'grid', gridTemplateColumns: '64px minmax(0,1fr) auto', gap: '10px', alignItems: 'center' }}>
+      <span style={{ fontFamily: MONO, fontSize: '11.5px', color: 'var(--mute)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{name}</span>
+      <span style={{ position: 'relative', display: 'block' }}>
+        <StretchBar ratio={ratio} color={color} scale={scale} />
+        <span aria-hidden style={{ position: 'absolute', top: '-3px', bottom: '-3px', left: pctOf(1, scale), width: '2px', marginLeft: '-1px', background: 'rgba(var(--line-rgb),.55)' }} />
+      </span>
+      <span style={{ fontFamily: MONO, fontSize: '13px', color: 'var(--ink)', fontVariantNumeric: 'tabular-nums', textAlign: 'right', whiteSpace: 'nowrap' }}>{fmt.int(value)}<span style={{ fontSize: '10.5px', color: 'var(--mute)' }}> {unit}</span></span>
+    </div>
+  );
+}
+
+type ModelFigures = {
+  /** Allocation: one figure per class, with the overcommit that stretches it. Reservation and utilisation: one figure. */
+  cpu: { value: number; ratio: number }[]; mem: { value: number; ratio: number }[];
+  cpuUnit: string; memUnit: string;
+};
+
+/** Step 3: the usable capacity of the host read under one model. The allocation model is drawn once per class,
+ *  stretched by that class's overcommit; the others are drawn once, at 1x. */
+export function ModelColumn({ title, desc, figures, byClass, cpuScale, memScale }: { title: string; desc: string; figures: ModelFigures; byClass: boolean; cpuScale: number; memScale: number }) {
+  const wording = useWording();
+  const block = (name: string, rows: { value: number; ratio: number }[], unit: string, scale: number) => (
+    <div style={{ display: 'grid', gap: '9px' }}>
+      <span style={{ fontFamily: MONO, fontSize: '10.5px', letterSpacing: '.08em', textTransform: 'uppercase', color: 'var(--dim)' }}>{name}</span>
+      {rows.map((r, k) => (
+        <ModelLine key={k} name={byClass ? CLASSES[k] : ''} value={r.value} unit={unit} ratio={r.ratio} scale={scale} color={byClass ? CLASS_COLOR[k] : 'var(--accent)'} />
+      ))}
+    </div>
+  );
+  return (
+    <div data-model-column={title} style={{ minWidth: 0, padding: '16px', borderRadius: '14px', border: '1px solid rgba(var(--line-rgb),.12)', background: 'var(--bg)' }}>
+      <div style={{ fontSize: '16px', fontWeight: 600 }}>{title}</div>
+      <div style={{ marginTop: '4px', minHeight: '38px', fontSize: '13px', lineHeight: 1.45, color: 'var(--mute)' }}>{desc}</div>
+      <div style={{ display: 'grid', gap: '16px', marginTop: '14px' }}>
+        {block(wording('tool-capacity-planner', 'cons-cpu'), figures.cpu, figures.cpuUnit, cpuScale)}
+        {block(wording('tool-capacity-planner', 'cons-memory'), figures.mem, figures.memUnit, memScale)}
+      </div>
+    </div>
+  );
+}
+
+/** A short arrow between two steps. */
+export function StepGap() {
+  return (
+    <div aria-hidden style={{ display: 'flex', justifyContent: 'center', height: '34px', alignItems: 'center', color: 'var(--mute)' }}>
+      <svg width="20" height="26" viewBox="0 0 20 26"><path d="M10 2v20M4 16l6 7 6-7" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>
+    </div>
+  );
+}

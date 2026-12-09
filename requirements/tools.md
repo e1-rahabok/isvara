@@ -142,7 +142,7 @@ Source: SCOPE-9; the author, 2026-12-01 (project chat message cmsg_01X3UxyLa4XBD
 
 Milestone: M6.
 
-- Given each kept tool of the tools index (R-TOOL-002 to R-TOOL-005)
+- Given each kept tool of the tools index (R-TOOL-002 to R-TOOL-005), except the capacity planner, whose three buttons the author removed on 2026-12-09 (R-TOOL-015)
 - When a result is shown
 - Then the tool offers "Copy as Markdown" where it does today, a print report through the browser's print dialog, and "Ask about this result", which opens Ask with the result named
 - And the print report and the Markdown carry the line of R-SITE-018 where the tool shows a score, a band or a verdict, which includes the failover capacity
@@ -289,38 +289,45 @@ Test scenarios:
 - T-TOOL-014b (anywhere, page test): the list of what the comparison leaves out holds four items; "Copy as Markdown" puts the six steps' headline numbers on the clipboard; the sources are links.
   - Why: R-TOOL-009 for this tool.
 
-### R-TOOL-015 The capacity planner is a flow of five steps that shows what feeds what
+### R-TOOL-015 The capacity planner is a flow of five steps, drawn as pictures
 
-Why: the planner showed eight panels of inputs and results with no order. A reader could not tell which panel to fill first, which numbers came from which, or where the answer was made. The workbook it follows tells the logic in its Read Me sheet: three levers (allocation, reservation, utilisation), each tested on CPU and memory, six numbers, and the host is full at the first to reach 100%. The page now tells the same logic in the order a reader works.
+Why: the planner showed eight panels of inputs and results with no order, then a flow of five steps that still read as text and numbers. The author found it confusing: too many words and numbers, too few pictures, and a flow that did not stand out. The workbook it follows tells the logic in its Read Me sheet: three levers (allocation, reservation, utilisation), each tested on CPU and memory, six numbers, and the host is full at the first to reach 100%. The page tells the same logic in the order a reader works, and draws it.
 
-Source: SCOPE-9 (tools); PRINCIPLE-8 (desktop first); the author, 2026-12-08, in the project thread: "The capacity calculator is not user-friendly. It is hard to understand because there is no flow. Add a flow so the overall logic becomes clear. Use the Excel as a guide. Don't follow blindly and optimise for website" ([round 10](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/author-input/interview-round-10.md), section The capacity planner gets a flow); R-TOOL-002; R-TOOL-011 (the same ask for the TCO calculator); the author's workbook `Capacity Planning worksheet.xlsx` (`build/website/site-logic/calculators/workbooks/`), sheets Read Me, Capacity Provider and Capacity Consumer.
+Source: SCOPE-9 (tools); PRINCIPLE-8 (desktop first); the author, 2026-12-08, in the project thread: "The capacity calculator is not user-friendly. It is hard to understand because there is no flow. Add a flow so the overall logic becomes clear. Use the Excel as a guide. Don't follow blindly and optimise for website" ([round 10](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/author-input/interview-round-10.md), section The capacity planner gets a flow); the author, 2026-12-09, in the project thread, word for word in round 10, section The capacity planner is redrawn as a graphical flow; R-TOOL-002; R-TOOL-011 (the same ask for the TCO calculator); the author's workbook `Capacity Planning worksheet.xlsx` (`build/website/site-logic/calculators/workbooks/`), sheets Read Me, Capacity Provider and Capacity Consumer.
 
 Milestone: M6.
 
-Design: the maths of R-TOOL-002 does not change. The page gains a map of five steps at the top, and its panels are numbered in the order the workbook works, with the answer last:
+Design: the maths of R-TOOL-002 does not change. Under the title the page shows a map of five boxes, each with a small picture, its step number, its name and one live figure. The five steps follow, in this order, with the summary last:
 
-1. **Host.** Cores, speed, memory and overheads of one host. Gives the usable threads, the max CPU reservation and the usable memory.
-2. **VM size.** The GB of memory for each vCPU and the vCPU of each class. Takes the CPU speed from step 1. Gives the size of one VM in each class.
-3. **Mix and rules.** The number of VMs, the overcommit, reservation and expected peak of each class. Takes the sizes of step 2. Starts from one of three example mixes, the workbook's three planning scenarios (mostly Gold, mostly Silver, mostly Bronze).
-4. **Six limits.** The planned consumption of the allocation, reservation and utilisation models, each for CPU and memory. Takes the usable capacity of step 1 and the numbers of step 3.
-5. **Result.** How many VMs fit, which limit binds, the verdict and the exports. Takes the six percentages of step 4.
+1. **Class of Service.** Gold, Silver and Bronze are defined here. One card for each class draws the VM (its vCPUs, the reserved share filled in) and, beside it, the ESXi host it implies (the vCPUs that share one thread, the memory overcommit as a bar stretched past the host). A Silver VM therefore shows the Silver overcommit at the host. Below the cards: the vCPU of the VM, the CPU overcommit and the memory overcommit of each class, and GB of memory for each vCPU; the reservation and expected peak of each class sit in a fold.
+2. **ESXi host total capacity.** Cores, speed, physical memory, hosts in the cluster and hosts kept for HA, with the hosts drawn as icons, the ones kept for HA dashed.
+3. **ESXi host usable capacity.** The hypervisor's share (threads, system reservation, memory) with bars of total against usable. Then the three models side by side: allocation, reservation and utilisation. The allocation model is drawn once for each class, stretched by that class's overcommit from step 1; the other two are drawn once, at the host's own capacity.
+4. **Consumption modelling.** The number of VMs of each class, with the three example mixes (mostly Gold, mostly Silver, mostly Bronze) as buttons that fill the counts, which the reader then edits. The three models again, with the planned consumption of each as a bar, the binding one marked.
+5. **Summary.** The number of VMs that fit, the limit that binds, the host bar split by class, and the verdict.
+
+A last card, Reference, joins the sources of the numbers and the Book chapters. The page has no trail above the title and no sentence under it; the title, "How many VMs can fit on a host?", runs on one line across the page. It shows no "Takes from" or "Gives" line, no card for one class alone, no Reset button, and no Ask, Copy as Markdown or Print report button (the author's ruling of 2026-12-09 overrides R-TOOL-009 for this page). Gold, Silver and Bronze wear the colours of the metals in the light and the dark theme. A page of text is cut to what the reader needs: no sentence the picture already says.
 
 The page departs from the workbook on purpose: the workbook has three fixed scenario tables, one below the other, and the page has one mix that the reader edits, with the three scenarios as starting points; the workbook's Cost Comparison sheet is the TCO calculator's (R-TOOL-011).
 
 - Given the page
-- When a reader opens it
-- Then a map of five boxes joined by arrows stands under the title, each box with its step number, its name and a headline number, and a box scrolls to its step
-- And a sentence above the map says the logic: three things decide how many VMs fit, each is tested on CPU and memory, six numbers, the host is full at the first to reach 100%
-- And each step has the number and "of 5" above its title, a "Takes from" line and a "Gives" line, and the first step says it takes nothing
-- And the steps follow the order above on a desktop and on a phone, and the answer is the last step
-- And the three example mixes set the counts of step 3 to the workbook's: Gold 6, Silver 4, Bronze 2; Gold 2, Silver 18, Bronze 3; Gold 1, Silver 5, Bronze 33
+- When a reader opens it at 1,280 pixels
+- Then the title stands on one line, and a map of five boxes joined by arrows stands under it, each box with a picture, its step number, its name and a figure, and a box scrolls to its step
+- And the five steps follow in the order above on a desktop, the summary is the last, and every word comes from `build/website/wording/tool-capacity-planner.md` (R-WORDING-001)
+- And step 1 shows three cards in gold, silver and bronze, each with a VM and a host, and a change of the Silver CPU overcommit changes the Silver card and the allocation model of step 3
+- And step 3 shows the three models side by side
+- And the three example mixes set the counts of step 4 to the workbook's: Gold 6, Silver 4, Bronze 2; Gold 2, Silver 18, Bronze 3; Gold 1, Silver 5, Bronze 33; the counts can be edited after
 - And below 900 pixels wide the map is one column of boxes with a down arrow between them, and the page has no sideways scroll; at 375 pixels the planner is still the notice that it is best on a desktop, as for the other tools (PRINCIPLE-8)
-- And every word comes from `build/website/wording/tool-capacity-planner.md` (R-WORDING-001)
 
 Test scenarios:
-- T-TOOL-015a (anywhere, page test, to write): the page at 1,280 pixels has the map with five boxes, and five steps in order, each with a "Takes from" and a "Gives" line; the first step's "Takes from" says it takes nothing.
-  - Why: the flow is the author's ask.
-- T-TOOL-015b (anywhere, page test, to write): selecting "Mostly Silver" sets the three counts to 2, 18 and 3, and the box of step 5 and the answer at the top show the same number of VMs; changing the hosts' memory changes the box of step 1 and the box of step 5.
-  - Why: the steps feed each other on the page.
-- T-TOOL-015c (anywhere, manual by QA): QA, as a VMware administrator, follows the answer back to the host with no help but the page, at 1,280 and 800 pixels, in the light and dark themes.
-  - Why: "is the logic clear" is a judgement a script cannot make.
+- T-TOOL-015a (anywhere, page test in `qa/test-capacity-page.mjs`): at 1,280 and 800 pixels, in both themes, the page has the map with five boxes and five steps in order with the summary last; none of the removed items shows (Takes from, Gives, the card for one class, Reset, Ask, Copy as Markdown, Print report, the two cards that Reference replaces).
+  - Why: the flow and the cut are the author's ask.
+- T-TOOL-015b (anywhere, page test): the three class cards each hold a VM and a host; step 3 shows the three models side by side at 1,280 pixels; a change of the Silver CPU overcommit changes the allocation model and the Silver card.
+  - Why: a class of service must be seen to reach both the VM and the host.
+- T-TOOL-015c (anywhere, page test): selecting "Mostly Silver" sets the three counts to 2, 18 and 3; a count can then be edited and the summary follows; the box of step 5 and the summary show the same number of VMs; changing the host's memory changes the box of step 2.
+  - Why: the steps feed each other on the page, and the examples are starting points.
+- T-TOOL-015d (anywhere, manual by QA): QA, as a VMware administrator, follows the answer back to the host with no help but the page, at 1,280 and 800 pixels, in the light and dark themes, and reads every sentence for words a model would write.
+  - Why: "is the logic clear" and "does it read like a person" are judgements a script cannot make.
+- T-TOOL-015e (anywhere, page test): the three class colours are set, gold and bronze warm and silver grey, in both themes.
+  - Why: the author asked for the colours of the metals.
+- T-TOOL-015f (anywhere, page test): the title reads "How many VMs can fit on a host?", on one line, with no trail above it.
+  - Why: the author asked for a title across the screen.
