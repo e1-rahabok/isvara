@@ -28,7 +28,7 @@ Class of Service
 
 ## step-2-name
 <!-- Shown: the name of step 2, in its box of the map and as the title of the step -->
-ESXi host total capacity
+ESXi host total physical capacity
 
 ## step-3-name
 <!-- Shown: the name of step 3, in its box of the map and as the title of the step -->
@@ -190,21 +190,29 @@ expected peak
 <!-- Shown: the accessible name of each number field of that row; {class} is Gold, Silver or Bronze -->
 {class} memory peak
 
-## step-2-lead
-<!-- Shown: the sentence under the title of step 2 -->
-One physical host, before the hypervisor takes its share.
+## cpu-threads
+<!-- Shown: the second field of step 2, under the CPU cores -->
+CPU threads per core
+
+## unit-per-core
+<!-- Shown: the unit after the number of threads of a core -->
+per core
+
+## cpu-speed-hint
+<!-- Shown: the small text under the CPU speed -->
+This is the base nominal clock speed. Turbo Boost and Hyper-Threading can impact the actual available CPU cycles
 
 ## cpu-cores
 <!-- Shown: the first field of step 2 -->
 CPU cores
 
 ## cpu-speed
-<!-- Shown: the second field of step 2 -->
+<!-- Shown: the third field of step 2 -->
 CPU speed
 
 ## physical-memory
-<!-- Shown: the third field of step 2 -->
-Physical memory
+<!-- Shown: the fourth field of step 2 -->
+Memory
 
 ## step-3-lead
 <!-- Shown: the sentence under the title of step 3 -->

@@ -10,7 +10,7 @@ import Link from '@/user-interface/frame/PageLink';
 import { useWording } from '@/site-logic/wording/WordingProvider';
 import { MONO } from '../frame/ui';
 import { Cites, Instrument, Kicker, Note, NumberRow, Panel, TONE, ToolScreen, Verdict, bandTone } from './kit';
-import { CLASS_COLOR, ClassCard, ClusterSum, HostIcons, Medal, ModelColumn, StepGap, StepIcon, Swatch, UsableBar, UsableLegend, classEdge, classTint } from './CapacityDrawings';
+import { CLASS_COLOR, ClassCard, ClusterSum, Medal, ModelColumn, StepGap, StepIcon, Swatch, UsableBar, UsableLegend, classEdge, classTint } from './CapacityDrawings';
 
 // Tool 07 in the Signal design. The maths is Agent E2’s planning calculator (site-logic/calculators/capacityPlanner); every
 // default is a row of Agent E2’s capacity catalog (R-TOOL-002). The page is a flow of five steps drawn as pictures (R-TOOL-015):
@@ -159,8 +159,8 @@ export default function CapacityPlanner() {
     key ? wording('tool-capacity-planner', 'map-5', { n: fmt.int(m.fitWhole) }) : wording('tool-capacity-planner', 'map-5-none'),
     clusterOk ? wording('tool-capacity-planner', 'map-6', { n: clusterFit }) : wording('tool-capacity-planner', 'map-6-none'),
   ];
-  const leads = [wording('tool-capacity-planner', 'step-1-lead'), wording('tool-capacity-planner', 'step-2-lead'), wording('tool-capacity-planner', 'step-3-lead'), wording('tool-capacity-planner', 'step-4-lead'), wording('tool-capacity-planner', 'step-5-lead'), wording('tool-capacity-planner', 'step-6-lead')];
-  const lead = (n: number) => <Note style={{ marginBottom: '16px', fontSize: '15px' }}>{leads[n - 1]}</Note>;
+  const leads = [wording('tool-capacity-planner', 'step-1-lead'), '', wording('tool-capacity-planner', 'step-3-lead'), wording('tool-capacity-planner', 'step-4-lead'), wording('tool-capacity-planner', 'step-5-lead'), wording('tool-capacity-planner', 'step-6-lead')];
+  const lead = (n: number) => (leads[n - 1] ? <Note style={{ marginBottom: '16px', fontSize: '15px' }}>{leads[n - 1]}</Note> : null);
   const step = (n: number, children: React.ReactNode) => (
     <div id={`step-${n}`} data-step={n} style={{ scrollMarginTop: '90px', minWidth: 0 }}>
       <Panel title={stepTitle(n)}>{lead(n)}{children}</Panel>
@@ -236,13 +236,11 @@ export default function CapacityPlanner() {
         ))}
         <StepGap />
         {step(2, (
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(min(100%,380px),1fr))', gap: '8px 40px', alignItems: 'start' }}>
-            <div>
-              <NumberRow label={wording('tool-capacity-planner', 'cpu-cores')} value={inp.cores} onChange={set('cores')} min={0} unit={wording('tool-capacity-planner', 'unit-cores')} />
-              <NumberRow label={wording('tool-capacity-planner', 'cpu-speed')} value={inp.cpuSpeed} onChange={set('cpuSpeed')} min={0} step={0.1} unit={wording('tool-capacity-planner', 'unit-ghz')} />
-              <NumberRow label={wording('tool-capacity-planner', 'physical-memory')} value={inp.memoryGB} onChange={set('memoryGB')} min={0} unit={wording('tool-capacity-planner', 'unit-gb')} />
-            </div>
-            <div style={{ paddingTop: '14px', color: 'var(--ink3)' }}><HostIcons n={1} dashed={false} color="var(--accent)" /></div>
+          <div style={{ maxWidth: '640px' }}>
+            <NumberRow label={wording('tool-capacity-planner', 'cpu-cores')} value={inp.cores} onChange={set('cores')} min={0} unit={wording('tool-capacity-planner', 'unit-cores')} />
+            <NumberRow label={wording('tool-capacity-planner', 'cpu-threads')} value={inp.threadsPerCore} onChange={set('threadsPerCore')} min={1} unit={wording('tool-capacity-planner', 'unit-per-core')} />
+            <NumberRow label={wording('tool-capacity-planner', 'cpu-speed')} hint={wording('tool-capacity-planner', 'cpu-speed-hint')} value={inp.cpuSpeed} onChange={set('cpuSpeed')} min={0} step={0.1} unit={wording('tool-capacity-planner', 'unit-ghz')} />
+            <NumberRow label={wording('tool-capacity-planner', 'physical-memory')} value={inp.memoryGB} onChange={set('memoryGB')} min={0} unit={wording('tool-capacity-planner', 'unit-gb')} />
           </div>
         ))}
         <StepGap />

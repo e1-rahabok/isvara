@@ -300,7 +300,7 @@ Milestone: M6.
 Design: the maths of R-TOOL-002 does not change. Under the title the page shows a map of six boxes, each with a small picture, its step number, its name and one live figure. The six steps follow, in this order:
 
 1. **Class of Service.** Gold, Silver and Bronze are defined here. One card for each class draws the VM (its vCPUs, the reserved share filled in) and, beside it, the ESXi host it implies (the vCPUs that share one thread, the memory overcommit as a bar stretched past the host). A Silver VM therefore shows the Silver overcommit at the host. Below the cards: the vCPU of the VM, the CPU overcommit and the memory overcommit of each class, and GB of memory for each vCPU; the reservation and expected peak of each class sit in a fold.
-2. **ESXi host total capacity.** Cores, speed and physical memory of one host, with the host drawn.
+2. **ESXi host total physical capacity.** Four fields: CPU cores, CPU threads per core (default 2), CPU speed with a note that it is the base nominal clock speed and that Turbo Boost and Hyper-Threading change the cycles available, and memory. No picture and no lead sentence (author ruling, interview round 10).
 3. **ESXi host usable capacity.** The hypervisor's share (threads, system reservation, memory) with bars of total against usable. Then the three models side by side: allocation, reservation and utilisation. The allocation model is drawn once for each class, stretched by that class's overcommit from step 1; the other two are drawn once, at the host's own capacity.
 4. **Consumption modelling.** The number of VMs of each class, with the three example mixes (mostly Gold, mostly Silver, mostly Bronze) as buttons that fill the counts, which the reader then edits. The three models again, with the planned consumption of each as a bar, the binding one marked.
 5. **Summary.** The number of VMs that fit on one host, the limit that binds, the host bar split by class, and the verdict.
@@ -332,5 +332,6 @@ Test scenarios:
   - Why: the author asked for the colours of the metals.
 - T-TOOL-015f (anywhere, page test): the title reads "How many VMs can fit on a host?", on one line, with no trail above it.
   - Why: the author asked for a title across the screen.
+- T-TOOL-015h (anywhere, page test): step 2 is titled "ESXi host total physical capacity", holds the four fields in order (cores, threads per core, speed, memory), has no drawing and no lead sentence, shows the clock note under the speed, and defaults the threads to 2; setting the threads to 1 changes the box of step 3.
 - T-TOOL-015g (anywhere, page test): the hosts in the cluster and the hosts kept for HA are fields of step 6 and not of step 2; step 6 draws capacity, availability and the cluster, the two pillars in two colours; five hosts with one kept for HA draw four filled and one dashed host; the summary of one host does not move with the hosts, and the cluster holds four times the exact fit of one host.
   - Why: the author ruled that these two rows are about the cluster, and that the cluster adds availability to capacity.
