@@ -222,10 +222,6 @@ Specify the numbers you want to set aside for hypervisors (ESXi, vSAN, NSX, NSX 
 <!-- Shown: the first field of step 3 -->
 Hypervisor CPU
 
-## hyp-cpu-hint
-<!-- Shown: the small text under that field -->
-ESXi + vSAN + NSX
-
 ## sys-res
 <!-- Shown: the second field of step 3 -->
 Hypervisor CPU
@@ -238,8 +234,12 @@ Hypervisor Memory
 <!-- Shown: the name of the first bar under the fields of step 3 -->
 CPU threads
 
-## bar-memory
+## bar-cpu-ghz
 <!-- Shown: the name of the second bar under the fields of step 3 -->
+CPU GHz
+
+## bar-memory
+<!-- Shown: the name of the third bar under the fields of step 3 -->
 Memory
 
 ## bar-hypervisor
@@ -252,7 +252,7 @@ Buffer CPU
 
 ## buffer-hint
 <!-- Shown: the small text under that field -->
-A cushion set aside in capacity planning. It lowers the usable capacity.
+A cushion set aside in capacity planning, in percent of the total. It lowers the usable capacity.
 
 ## buffer-mem
 <!-- Shown: the fifth field of step 3 -->
