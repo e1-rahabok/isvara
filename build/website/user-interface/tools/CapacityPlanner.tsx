@@ -143,6 +143,8 @@ export default function CapacityPlanner() {
 
   const stepNames = [wording('tool-capacity-planner', 'step-1-name'), wording('tool-capacity-planner', 'step-2-name'), wording('tool-capacity-planner', 'step-3-name'), wording('tool-capacity-planner', 'step-4-name'), wording('tool-capacity-planner', 'step-5-name'), wording('tool-capacity-planner', 'step-6-name')];
   const stepName = (n: number) => stepNames[n - 1];
+  const mapNames = [stepNames[0], wording('tool-capacity-planner', 'map-name-2'), wording('tool-capacity-planner', 'map-name-3'), stepNames[3], stepNames[4], stepNames[5]];
+  const mapName = (n: number) => mapNames[n - 1];
   const stepTitle = (n: number) => (
     <span style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'baseline', gap: '4px 12px' }}>
       <span data-step-badge={n} style={{ fontFamily: MONO, fontSize: '11.5px', fontWeight: 400, color: 'var(--accent)', whiteSpace: 'nowrap' }}>{wording('tool-capacity-planner', 'step-number', { n })}</span>
@@ -193,15 +195,13 @@ export default function CapacityPlanner() {
   return (
     <ToolScreen plain title={wording('tool-capacity-planner', 'page-title')}>
       <nav aria-label={wording('tool-capacity-planner', 'map-label')} data-flow-map>
-        <Kicker>{wording('tool-capacity-planner', 'map-label')}</Kicker>
         <ol className="cap-flow">
           {STEPS.map((n) => (
             <li key={n}>
-              <a href={`#step-${n}`} data-map-box={n} aria-label={`${wording('tool-capacity-planner', 'step-number', { n })}: ${stepName(n)}: ${mapFigure[n - 1]}`} onClick={(e) => { e.preventDefault(); jump(n); }} className="h-soft12">
+              <a href={`#step-${n}`} data-map-box={n} aria-label={`${wording('tool-capacity-planner', 'step-number', { n })}: ${mapName(n)}: ${mapFigure[n - 1]}`} onClick={(e) => { e.preventDefault(); jump(n); }} className="h-soft12">
                 <StepIcon n={n} />
                 <span style={{ display: 'block', minWidth: 0 }}>
-                  <span style={{ display: 'block', fontFamily: MONO, fontSize: '10.5px', color: 'var(--accent)' }}>{wording('tool-capacity-planner', 'step-number', { n })}</span>
-                  <span style={{ display: 'block', marginTop: '3px', fontSize: '16px', fontWeight: 600, lineHeight: 1.25 }}>{stepName(n)}</span>
+                  <span style={{ display: 'block', fontSize: '16px', fontWeight: 600, lineHeight: 1.25 }}>{mapName(n)}</span>
                   <span style={{ display: 'block', marginTop: '6px', fontFamily: MONO, fontSize: '12px', color: 'var(--mute)', fontVariantNumeric: 'tabular-nums', overflowWrap: 'anywhere' }}>{mapFigure[n - 1]}</span>
                 </span>
               </a>
@@ -236,11 +236,15 @@ export default function CapacityPlanner() {
         ))}
         <StepGap />
         {step(2, (
-          <div style={{ maxWidth: '640px' }}>
-            <NumberRow label={wording('tool-capacity-planner', 'cpu-cores')} value={inp.cores} onChange={set('cores')} min={0} unit={wording('tool-capacity-planner', 'unit-cores')} />
-            <NumberRow label={wording('tool-capacity-planner', 'cpu-threads')} value={inp.threadsPerCore} onChange={set('threadsPerCore')} min={1} unit={wording('tool-capacity-planner', 'unit-per-core')} />
-            <NumberRow label={wording('tool-capacity-planner', 'cpu-speed')} hint={wording('tool-capacity-planner', 'cpu-speed-hint')} value={inp.cpuSpeed} onChange={set('cpuSpeed')} min={0} step={0.1} unit={wording('tool-capacity-planner', 'unit-ghz')} />
-            <NumberRow label={wording('tool-capacity-planner', 'physical-memory')} value={inp.memoryGB} onChange={set('memoryGB')} min={0} unit={wording('tool-capacity-planner', 'unit-gb')} />
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(min(100%,300px),1fr))', gap: '8px 40px', alignItems: 'start' }}>
+            <div data-step2-column="cpu">
+              <NumberRow label={wording('tool-capacity-planner', 'cpu-cores')} value={inp.cores} onChange={set('cores')} min={0} unit={wording('tool-capacity-planner', 'unit-cores')} />
+              <NumberRow label={wording('tool-capacity-planner', 'cpu-threads')} value={inp.threadsPerCore} onChange={set('threadsPerCore')} min={1} unit={wording('tool-capacity-planner', 'unit-per-core')} />
+              <NumberRow label={wording('tool-capacity-planner', 'cpu-speed')} hint={wording('tool-capacity-planner', 'cpu-speed-hint')} value={inp.cpuSpeed} onChange={set('cpuSpeed')} min={0} step={0.1} unit={wording('tool-capacity-planner', 'unit-ghz')} />
+            </div>
+            <div data-step2-column="memory">
+              <NumberRow label={wording('tool-capacity-planner', 'physical-memory')} value={inp.memoryGB} onChange={set('memoryGB')} min={0} unit={wording('tool-capacity-planner', 'unit-gb')} />
+            </div>
           </div>
         ))}
         <StepGap />

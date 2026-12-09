@@ -302,10 +302,10 @@ body:has(.sig){background:#0e1014}
 .sig .home-correction{margin-top:14px;padding-top:12px;border-top:1px solid rgba(var(--line-rgb),.12);font-size:15px;line-height:1.55;color:var(--ink)}
 
 /* Capacity planner: the map of six steps with a picture in each box (R-TOOL-015). Boxes in a row with an arrow between; one column with a down arrow on a phone. */
-.sig .cap-flow{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0 24px;list-style:none;margin:12px 0 0;padding:0}
+.sig .cap-flow{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0 30px;list-style:none;margin:0;padding:0}
 .sig .cap-flow li{position:relative;min-width:0}
 .sig .cap-flow li>a{display:flex;flex-direction:column;align-items:flex-start;gap:12px;height:100%;box-sizing:border-box;padding:16px;border:1px solid rgba(var(--line-rgb),.14);border-radius:14px;background:var(--panel)}
-.sig .cap-flow li:not(:last-child)::after{content:"\2192";position:absolute;top:50%;right:-20px;width:16px;transform:translateY(-50%);text-align:center;font-family:ui-monospace,monospace;color:var(--mute)}
+.sig .cap-flow li:not(:last-child)::after{content:"\2192";position:absolute;top:50%;right:-27px;width:24px;transform:translateY(-50%);text-align:center;font-family:ui-monospace,monospace;font-size:26px;font-weight:900;line-height:1;color:var(--ink)}
 /* Step 1: the three class cards in one row, one column below 900 pixels. */
 .sig .cap-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 @media (max-width:900px){
