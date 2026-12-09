@@ -24,7 +24,7 @@ export function consumptionBand(c: number): 'green' | 'amber' | 'red' {
 
 export type CapacityInput = {
   // The ESXi host
-  cores: number; /** Threads of one core: 2 with Hyper-Threading. */ threadsPerCore: number; cpuSpeed: number; memoryGB: number; hypCpu: number; sysRes: number; hypMem: number; /** Cushion set aside by the planner, in threads and in GB. */ bufCpu: number; bufMem: number;
+  cores: number; /** Threads of one core: 2 with Hyper-Threading. */ threadsPerCore: number; cpuSpeed: number; memoryGB: number; hypCpu: number; sysRes: number; hypMem: number; /** Cushion set aside by the planner, in percent of the total physical CPU and of the total physical memory. */ bufCpu: number; bufMem: number;
   /** Hosts in the cluster and how many of them are kept for HA. */
   hosts: number; haHosts: number;
   /** GB of memory per vCPU in a planning VM. */
@@ -48,7 +48,7 @@ export function planningDefaults(rows: CatalogRows): CapacityInput {
     cores: 64, threadsPerCore: 2, cpuSpeed: 2.5, memoryGB: 768, // the example host the rows name ("a 64-core host", "a 768 GB host")
     hypCpu: row(rows, 'planning-hypervisor-threads'), hypMem: row(rows, 'planning-hypervisor-memory-gb'),
     sysRes: row(rows, 'planning-system-reservation-ghz'),
-    bufCpu: 0, bufMem: 0, // no catalog row: the planner sets the cushion
+    bufCpu: 0, bufMem: 0, // percent; no catalog row: the planner sets the cushion
     hosts: 1, haHosts: 0,
     ramPerVcpu: row(rows, 'planning-gb-per-vcpu'),
     cpuOC: per('cpu-overcommit'), memOC: per('memory-overcommit'), vcpu: per('vcpu'),
@@ -69,10 +69,10 @@ const MODEL_KEYS: ConsKey[] = ['allocCpu', 'allocMem', 'resCpu', 'resMem', 'util
 /** What one ESXi host offers after the hypervisor takes its share. HA is not taken off here: it is applied to the cluster. */
 function supply(i: CapacityInput) {
   const threads = i.cores * i.threadsPerCore;
-  // Usable = total physical - hypervisor - buffer. The buffer of threads takes its share of the GHz too.
+  // Usable = total physical - hypervisor - buffer. The CPU buffer, in percent, applies to the threads and to the GHz.
   const ghz = i.cores * i.cpuSpeed;
-  const bufGhz = threads > 0 ? (i.bufCpu / threads) * ghz : 0;
-  return { threads, cpuThreads: threads - i.hypCpu - i.bufCpu, reservableGhz: ghz - i.sysRes - bufGhz, dram: i.memoryGB - i.hypMem - i.bufMem };
+  const bufThreads = threads * i.bufCpu / 100, bufGhz = ghz * i.bufCpu / 100, bufGB = i.memoryGB * i.bufMem / 100;
+  return { threads, cpuThreads: threads - i.hypCpu - bufThreads, reservableGhz: ghz - i.sysRes - bufGhz, dram: i.memoryGB - i.hypMem - bufGB };
 }
 
 export function computeCapacity(i: CapacityInput) {

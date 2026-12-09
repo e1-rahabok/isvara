@@ -248,15 +248,16 @@ export default function CapacityPlanner() {
           <>
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(min(100%,380px),1fr))', gap: '8px 40px', alignItems: 'start' }}>
               <div>
-                <NumberRow label={wording('tool-capacity-planner', 'hyp-cpu')} hint={wording('tool-capacity-planner', 'hyp-cpu-hint')} value={inp.hypCpu} onChange={set('hypCpu')} min={0} unit={wording('tool-capacity-planner', 'unit-threads')} />
+                <NumberRow label={wording('tool-capacity-planner', 'hyp-cpu')} value={inp.hypCpu} onChange={set('hypCpu')} min={0} unit={wording('tool-capacity-planner', 'unit-threads')} />
                 <NumberRow label={wording('tool-capacity-planner', 'sys-res')} value={inp.sysRes} onChange={set('sysRes')} min={0} unit={wording('tool-capacity-planner', 'unit-ghz')} />
                 <NumberRow label={wording('tool-capacity-planner', 'hyp-mem')} value={inp.hypMem} onChange={set('hypMem')} min={0} unit={wording('tool-capacity-planner', 'unit-gb')} />
-                <NumberRow label={wording('tool-capacity-planner', 'buffer-cpu')} hint={wording('tool-capacity-planner', 'buffer-hint')} value={inp.bufCpu} onChange={set('bufCpu')} min={0} unit={wording('tool-capacity-planner', 'unit-threads')} />
-                <NumberRow label={wording('tool-capacity-planner', 'buffer-mem')} value={inp.bufMem} onChange={set('bufMem')} min={0} unit={wording('tool-capacity-planner', 'unit-gb')} />
+                <NumberRow label={wording('tool-capacity-planner', 'buffer-cpu')} hint={wording('tool-capacity-planner', 'buffer-hint')} value={inp.bufCpu} onChange={set('bufCpu')} min={0} max={100} unit="%" />
+                <NumberRow label={wording('tool-capacity-planner', 'buffer-mem')} value={inp.bufMem} onChange={set('bufMem')} min={0} max={100} unit="%" />
               </div>
               <div style={{ display: 'grid', gap: '16px', paddingTop: '14px' }}>
-                <UsableBar label={wording('tool-capacity-planner', 'bar-cpu')} total={m.threads} overhead={inp.hypCpu} buffer={inp.bufCpu} unit={wording('tool-capacity-planner', 'unit-threads')} />
-                <UsableBar label={wording('tool-capacity-planner', 'bar-memory')} total={inp.memoryGB} overhead={inp.hypMem} buffer={inp.bufMem} unit={wording('tool-capacity-planner', 'unit-gb')} />
+                <UsableBar label={wording('tool-capacity-planner', 'bar-cpu')} total={m.threads} overhead={inp.hypCpu} buffer={m.threads * inp.bufCpu / 100} unit={wording('tool-capacity-planner', 'unit-threads')} />
+                <UsableBar label={wording('tool-capacity-planner', 'bar-cpu-ghz')} total={inp.cores * inp.cpuSpeed} overhead={inp.sysRes} buffer={inp.cores * inp.cpuSpeed * inp.bufCpu / 100} unit={wording('tool-capacity-planner', 'unit-ghz')} />
+                <UsableBar label={wording('tool-capacity-planner', 'bar-memory')} total={inp.memoryGB} overhead={inp.hypMem} buffer={inp.memoryGB * inp.bufMem / 100} unit={wording('tool-capacity-planner', 'unit-gb')} />
                 <UsableLegend />
               </div>
             </div>

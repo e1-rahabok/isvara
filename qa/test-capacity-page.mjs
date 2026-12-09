@@ -50,7 +50,11 @@ try {
       const usableBefore = (await s3.locator('[data-usable-bar]').first().innerText())
       await s3.getByLabel(W('buffer-cpu')).first().fill('10')
       const usableAfter = (await s3.locator('[data-usable-bar]').first().innerText())
-      expect(usableBefore !== usableAfter, `015i at ${at}: a buffer of 10 threads lowers the usable threads (${usableBefore.replace(/\s+/g, ' ')} then ${usableAfter.replace(/\s+/g, ' ')})`)
+      expect(usableBefore !== usableAfter, `015i at ${at}: a buffer of 10 percent lowers the usable threads (${usableBefore.replace(/\s+/g, ' ')} then ${usableAfter.replace(/\s+/g, ' ')})`)
+      expect(await s3.locator('[data-usable-bar]').count() === 3, `015i at ${at}: step 3 draws three bars, CPU threads, CPU GHz and memory`)
+      expect(!s3text.includes('ESXi + vSAN + NSX'), `015i at ${at}: the small text under the first Hypervisor CPU field is gone`)
+      expect((await s3.locator('[data-usable-bar]').nth(1).innerText()).includes(W('bar-cpu-ghz')), `015i at ${at}: the second bar is the CPU in GHz`)
+      expect((await s3.locator('label').filter({ hasText: W('buffer-cpu') }).first().innerText()).includes('%'), `015i at ${at}: the buffer is in percent`)
       await s3.getByLabel(W('buffer-cpu')).first().fill('0')
       // T-TOOL-015h: step 2 holds four fields in order, no picture and no sentence under the title; the threads of a core default to 2 and set the threads of the host; the clock note stands under the speed
       const s2 = page.locator('[data-step="2"]')
