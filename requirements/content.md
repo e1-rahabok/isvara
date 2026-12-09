@@ -691,8 +691,8 @@ Source: GOAL-4; R-CONTENT-002; E1, 2026-12-09, with screenshots: "Review the col
 - Then the label is one cell with a `rowspan` over those rows and no empty cell is drawn below it; the fix is Agent E2's converter (R-E2-027 in Agent E2's knowledge-export.md), never an edit of the Word books or of the Book's text here
 - And a table whose first row the Word book styles as Table heading has a header row
 - And the columns of a table of two to eight columns are sized from their text: the first column, when its labels are 40 characters or fewer, takes 16 to 26 percent of the table, the other columns share the rest in proportion to the length of their text and none takes under 10 percent
-- And no column is narrower than its longest word, and a table is never narrower than 6.5 rem for each column, so a word is not broken in the middle; a phone scrolls the table inside its own box and the page never scrolls sideways
-- And the rule is one function, `site-logic/book-reading/tableColumns.mjs`, which the Book's pages and the notes use; no table has a width of its own written in a page or in the Book's text
+- And no column is narrower than its longest word (a word of more than 30 characters, such as a file path, is longer than a column and wraps, and a word may wrap at its hyphen or at a soft hyphen), and a table is never narrower than 6.5 rem for each column, so a word is not broken in the middle; a phone scrolls the table inside its own box and the page never scrolls sideways
+- And the rule is one function, `site-logic/book-reading/tableColumns.mjs`, which the Book's pages, the notes and the tutorial use, and a page writes no width of its own for a table
 
 Test scenarios:
 - T-CONTENT-032a (anywhere, automated, `npm run test:table-columns`): a fixture table of a short label column and two long text columns gets a first column of 16 to 26 percent and the others in proportion, adding to 100; a table of one column or of nine gets no widths; a fixture with a `rowspan` and a `colspan` gets its widths from the cells of one column only.
