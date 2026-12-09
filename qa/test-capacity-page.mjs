@@ -40,6 +40,16 @@ try {
       for (let n = 1; n <= 6; n++) {
         expect((await page.locator(`[data-step="${n}"] h2, [data-step="${n}"] > section > div:first-child`).first().innerText()).includes(W(`step-${n}-name`)), `015a at ${at}: step ${n} is named ${W(`step-${n}-name`)}`)
       }
+      // T-TOOL-015j: the map has no heading and no "Step n" line, shorter names for steps 2 and 3, bolder arrows, icons kept; step 2 has two columns, CPU and memory
+      const flow = page.locator('[data-flow-map]')
+      const flowText = await flow.innerText()
+      expect(!flowText.includes(W('map-label')) && !/Step \d/.test(flowText), `015j at ${at}: the map has neither its heading nor a Step line (${flowText.replace(/\s+/g, ' ').slice(0, 80)})`)
+      expect(flowText.includes(W('map-name-2')) && flowText.includes(W('map-name-3')) && !/\bhost\b/.test(flowText), `015j at ${at}: steps 2 and 3 carry their short names in the map`)
+      expect(await flow.locator('svg').count() >= 6, `015j at ${at}: each box of the map keeps its icon`)
+      const arrow = await page.evaluate(() => { const li = document.querySelector('.cap-flow li'); const c = getComputedStyle(li, '::after'); return [parseFloat(c.fontSize), parseInt(c.fontWeight, 10)] })
+      expect(arrow[0] >= 24 && arrow[1] >= 700, `015j at ${at}: the arrows are large and bold (${arrow})`)
+      const cols2 = await page.locator('[data-step="2"] [data-step2-column]').evaluateAll((els) => els.map((e) => [e.getAttribute('data-step2-column'), Math.round(e.getBoundingClientRect().left), Math.round(e.getBoundingClientRect().top)]))
+      expect(cols2.length === 2 && cols2[0][0] === 'cpu' && cols2[1][0] === 'memory' && cols2[1][1] > cols2[0][1] && cols2[1][2] === cols2[0][2], `015j at ${at}: step 2 has the CPU column and the memory column side by side (${JSON.stringify(cols2)})`)
       // T-TOOL-015i: step 3 takes the hypervisor's share and a buffer off the total; the bar has three regions, hypervisor, usable, buffer
       const s3 = page.locator('[data-step="3"]')
       const s3text = await s3.innerText()
