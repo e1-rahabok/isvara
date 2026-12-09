@@ -40,6 +40,14 @@ try {
       for (let n = 1; n <= 6; n++) {
         expect((await page.locator(`[data-step="${n}"] h2, [data-step="${n}"] > section > div:first-child`).first().innerText()).includes(W(`step-${n}-name`)), `015a at ${at}: step ${n} is named ${W(`step-${n}-name`)}`)
       }
+      // T-TOOL-015l: the long bar of step 4 is titled as a count of VMs and shows the total; the class cards are narrower than the model cards
+      const mixText = await page.locator('[data-mix]').innerText()
+      expect(mixText.includes(W('mix-bar-title')) && /\d+\s*VMs/.test(mixText), `015l at ${at}: the long bar is titled ${W('mix-bar-title')} and shows the total (${mixText.replace(/\s+/g, ' ')})`)
+      const total = Number((await page.locator('[data-mix-total]').innerText()).replace(/[^0-9]/g, ''))
+      const sum = (await Promise.all(['Gold', 'Silver', 'Bronze'].map((c) => page.getByLabel(`${c} VMs`).inputValue()))).reduce((a, b) => a + Number(b), 0)
+      expect(total === sum, `015l at ${at}: the total equals the three counts (${total}, ${sum})`)
+      const w = await page.evaluate(() => [Math.round(document.querySelector('[data-count-card]').getBoundingClientRect().width), Math.round(document.querySelector('[data-models="consumption"] > *').getBoundingClientRect().width)])
+      if (width >= 1000) expect(w[0] < w[1] * 0.7, `015l at ${at}: a class card is narrower than a model card (${w})`)
       // T-TOOL-015k: each model card draws every line in three regions with three numbers; the allocation card is grouped by class
       const cards = page.locator('[data-models="usable"] [data-model-column]')
       const lineCounts = await cards.evaluateAll((els) => els.map((e) => e.querySelectorAll('[data-model-line]').length))

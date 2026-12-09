@@ -342,6 +342,10 @@ Mostly Bronze
 <!-- Shown: the accessible name of the number field of each class; {class} is Gold, Silver or Bronze -->
 {class} VMs
 
+## mix-bar-title
+<!-- Shown: the title of the long bar of step 4, which counts the VMs of the mix -->
+Total number of VMs
+
 ## mix-share
 <!-- Shown: the small text under the number field of each class; {share} is a percentage of the VMs planned -->
 {share} of the mix
