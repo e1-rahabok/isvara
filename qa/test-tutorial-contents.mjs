@@ -1,4 +1,4 @@
-// Tests T-CONTENT-022e, 022f and T-CONTENT-030a, 030b, 030d, 030f, 030g, 030i, 030j, 030l: the contents page of the tutorial,
+// Tests T-CONTENT-022e, 022f, 022g and T-CONTENT-030a, 030o, 030b, 030d, 030f, 030g, 030i, 030j, 030l: the contents page of the tutorial,
 // /how-its-built, in a browser.
 //   BASE_URL=http://localhost:3000 node ../../qa/test-tutorial-contents.mjs     (CHROME_PATH names a Chrome for Playwright)
 // What the server under BASE_URL has connected is told by AGENT_E2_URL and UPSTASH_REDIS_REST_URL in this process's environment, the
@@ -107,6 +107,19 @@ try {
       const drawn = await page.$$eval('path[data-arrow]', (l) => l.length)
       expect(drawn === arrows && drawn === sentences.length, `030d at 1280: ${drawn} arrows drawn, ${arrows} expected, ${sentences.length} sentences`)
       expect(await page.$$eval('.arch-arrows', (l) => l.every((s) => s.getAttribute('aria-hidden') === 'true')), '030d at 1280: the arrows are hidden from assistive tools')
+      // 030o: the key of each picture names each colour; a bend is rounded; an arrowhead is long and has a shaft behind it.
+      const keys = await page.$$eval('[data-figure] [data-key]', (l) => l.map((k) => [...k.querySelectorAll('[data-key-item]')].map((i) => i.textContent.trim())))
+      expect(keys.length === 2 && keys.every((k) => k.join('|') === ['legend-written', 'legend-agent-e2', 'legend-isvara', 'legend-service'].map(w).join('|')), `030o at 1280: each picture has a key of its four colours (${JSON.stringify(keys)})`)
+      expect(await page.$$eval('[data-figure] [data-key] .key-note', (l, line) => l.every((n) => n.textContent === line), w('legend-line')), '030o at 1280: each key says what a line shows')
+      const kinds = await page.$$eval('path[data-arrow]', (l) => l.map((p) => (p.getAttribute('d').match(/Q/g) || []).length))
+      expect(kinds.some((k) => k > 0), '030o at 1280: a bent line has rounded corners')
+      const head = await page.$eval('marker', (m) => ({ w: Number(m.getAttribute('markerWidth')), units: m.getAttribute('markerUnits') }))
+      expect(head.w >= 14 && head.units === 'userSpaceOnUse', `030o at 1280: the arrowhead is 14 px long or more (${head.w})`)
+      // The lines do not run through each other: no two drawn paths share a segment or cross (tested on the fixture in test-architecture-route.mjs; here the drawn count is checked against the sentences).
+      expect(await page.$$eval('[data-figure="serve"] [data-arch-anchor]', (l) => l.length) >= 1, '030o at 1280: the second picture shows its anchor from the first')
+      // 022g: the step cards carry a key of who acts, and each card names its lead in words.
+      const roles = await page.$$eval('[data-key]', (l) => l.filter((k) => !k.closest('[data-figure]')).flatMap((k) => [...k.querySelectorAll('[data-key-item]')].map((i) => i.textContent.trim())))
+      expect(roles.join('|') === ['You', 'Architect', 'You and the architect', 'Implementer', 'QA'].join('|'), `022g at 1280: the key above the step cards names the five roles (${roles.join('|')})`)
     }
     // 030f: Built with.
     const built = await page.$$eval('[data-built-with]', (l) => l.map((li) => ({ id: li.dataset.builtWith, text: li.textContent, a: li.querySelector('a')?.getAttribute('href'), rel: li.querySelector('a')?.getAttribute('rel'), lic: li.querySelector('[data-licence]')?.textContent })))
@@ -145,7 +158,7 @@ try {
   for (const scheme of ['dark', 'light']) {
     for (const width of [375, 1000]) {
       const page = await open(width, base, scheme)
-      for (const id of ['book', 'knowledge', 'specification', 'pins', 'code', 'checks', 'hosting', 'reading', 'tools', 'stores', 'mcp', 'guard', ...(main.answer ? ['answers'] : [])]) {
+      for (const id of ['book', 'knowledge', 'specification', 'pins', 'code', 'checks', 'hosting', 'reading', 'tools', 'mcp', 'guard', 'stores', ...(main.answer ? ['answers'] : [])]) {
         await page.click(`[data-arch-box="${id}"]`)
         const over = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)
         expect(over <= 0, `030b at ${width} ${scheme}: no sideways scroll with ${id} open (${over} px)`)
@@ -156,12 +169,14 @@ try {
       if (width === 375) {
         expect(new Set(pos.map((p) => p.x)).size === 1, `030b at 375 ${scheme}: the boxes sit in one column`)
         const order = await page.$$eval('[data-arch-box]', (l) => l.map((b) => b.dataset.archBox))
-        expect(order.join() === ['book', 'knowledge', 'specification', 'pins', 'code', 'checks', 'hosting', 'reading', 'tools', 'stores', 'mcp', 'guard', ...(main.answer ? ['answers'] : [])].join(), `030b at 375 ${scheme}: the boxes follow the order of the bands`)
+        expect(order.join() === ['book', 'knowledge', 'specification', 'pins', 'code', 'checks', 'hosting', 'reading', 'tools', 'mcp', 'guard', 'stores', ...(main.answer ? ['answers'] : [])].join(), `030b at 375 ${scheme}: the boxes follow the order of the bands`)
         expect(await page.$$eval('[data-band-arrow]', (l) => l.length) === 2, `030b at 375 ${scheme}: one arrow between two bands, twice`)
         expect(await page.$$eval('path[data-arrow]', (l) => l.length) === 0, `030b at 375 ${scheme}: no drawn lines on a phone`)
       } else {
-        const bands = await page.$$eval('[data-band]', (l) => l.map((b) => { const r = b.getBoundingClientRect(); return { x: Math.round(r.left), y: Math.round(r.top) } }))
-        expect(bands.length === 3 && bands[0].x < bands[1].x && bands[1].x < bands[2].x && bands.every((b) => b.y === bands[0].y), `030b at 1000 ${scheme}: the three bands sit side by side`)
+        for (const [figure, count] of [['build', 2], ['serve', 3]]) {
+          const names = await page.$$eval(`[data-figure="${figure}"] [data-band-name]`, (l) => l.map((b) => { const r = b.getBoundingClientRect(); return { x: Math.round(r.left), y: Math.round(r.top) } }))
+          expect(names.length === count && names.every((b, i) => i === 0 || b.x > names[i - 1].x) && names.every((b) => b.y === names[0].y), `030b at 1000 ${scheme}: the ${count} bands of the ${figure} picture sit side by side`)
+        }
       }
       for (const h of await page.$$eval('[data-arch-box]', (l) => l.map((b) => b.getBoundingClientRect().height))) expect(h >= 44, `030b at ${width} ${scheme}: a box is at least 44 px tall (${h})`)
       // 030g: contrast of the words, with one box open.

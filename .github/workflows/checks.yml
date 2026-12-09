@@ -176,6 +176,8 @@ jobs:
           git clone --quiet https://github.com/e1-rahabok/agent-e2.git "$RUNNER_TEMP/agent-e2"
           AGENT_E2_DIR="$RUNNER_TEMP/agent-e2" WORKSPACE_DIR="$RUNNER_TEMP/workspace" npm run check:architecture
           npm run check:architecture -- --selftest
+      - name: The lines of the architecture pictures cross nowhere and have rounded corners (R-CONTENT-030, T-CONTENT-030n)
+        run: npm run test:architecture-route
       - name: No scenario of a milestone in review reads to write or to extend (R-WS-020, T-WS-020d)
         env:
           BRANCH: ${{ github.head_ref || github.ref_name }}

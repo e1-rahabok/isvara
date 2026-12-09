@@ -30,6 +30,10 @@ for the steps in the order a first project takes them.
 <!-- Shown: the small label above the first row of step cards -->
 First, write the specification
 
+## roles-legend-title
+<!-- Shown: the heading of the key above the step cards -->
+Colour shows who acts
+
 ## loop-label
 <!-- Shown: the small label above the second row of step cards -->
 Then repeat for every piece of work
@@ -52,19 +56,71 @@ How Isvara works
 
 ## architecture-intro
 <!-- Shown: the sentence under that heading -->
-Isvara is a Next.js site that shows the author's Book from files, takes its knowledge from Agent E2 and runs on Vercel. Open a box to see what the part does, what it takes in and what it hands on.
+Isvara is a Next.js site that shows the author's Book from files, takes its knowledge from Agent E2 and runs on Vercel. Two pictures show it: how the files become a running site, and what runs when a visitor arrives. Open a box to see what the part does, what it takes in and what it hands on.
+
+## figure-build-title
+<!-- Shown: the heading of the first picture -->
+From files to a running site
+
+## figure-build-intro
+<!-- Shown: the sentence under the heading of the first picture -->
+People write the files. The site is built from them, checked on every change and hosted.
+
+## figure-serve-title
+<!-- Shown: the heading of the second picture -->
+What runs when a visitor arrives
+
+## figure-serve-intro
+<!-- Shown: the sentence under the heading of the second picture -->
+The host serves four parts. A question goes through the guard to Agent E2, which reads its knowledge and writes the answer.
 
 ## band-written
-<!-- Shown: the name of the first column of boxes -->
+<!-- Shown: the name of the first column of boxes of the first picture -->
 Written
 
 ## band-built
-<!-- Shown: the name of the second column of boxes -->
+<!-- Shown: the name of the second column of boxes of the first picture -->
 Built and checked
 
+## band-entry
+<!-- Shown: the name of the first column of the second picture, which holds the host -->
+Where it runs
+
 ## band-served
-<!-- Shown: the name of the third column of boxes -->
+<!-- Shown: the name of the second column of boxes of the second picture -->
 Served and used
+
+## band-behind
+<!-- Shown: the name of the third column of the second picture -->
+Kept and answered
+
+## anchor-note
+<!-- Shown: the small line inside a box that is drawn again from the first picture, on a screen wide enough for the lines -->
+Also in the first picture
+
+## legend-title
+<!-- Shown: the heading of the key under each picture -->
+Colour shows which system a part belongs to
+
+## legend-written
+<!-- Shown: the key entry for the parts that people write -->
+Written by people
+
+## legend-agent-e2
+<!-- Shown: the key entry for the parts that belong to Agent E2 -->
+Agent E2
+
+## legend-isvara
+<!-- Shown: the key entry for the parts that belong to isvara.io -->
+isvara.io
+
+## legend-service
+<!-- Shown: the key entry for the parts that an outside company runs -->
+Outside service
+
+## legend-line
+<!-- Shown: the key entry for a line with an arrowhead -->
+A line shows what one part hands on to the next.
 
 ## box-open-hint
 <!-- Shown: the small line under the heading, before any box is open -->

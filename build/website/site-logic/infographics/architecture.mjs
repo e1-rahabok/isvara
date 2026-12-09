@@ -2,12 +2,42 @@
 // on and the links of each box. No sentence is here: every sentence is in wording/how-its-built.md, and the facts behind each one are in
 // design/architecture-facts.md and architectureFacts.json. Plain JavaScript so the page, the tests and the check share one reading.
 
-/** The three bands, left to right, each with its boxes top to bottom (the order of the wireframe). */
-export const BANDS = [
-  { id: 'written', boxes: ['book', 'knowledge', 'specification'] },
-  { id: 'built', boxes: ['pins', 'code', 'checks', 'hosting'] },
-  { id: 'served', boxes: ['reading', 'tools', 'stores', 'mcp', 'guard', 'answers'] },
+/**
+ * The two pictures (R-CONTENT-030), each with its bands left to right. A box sits in one band and one grid row (`row`); an anchor
+ * is a plain copy of a box of the other picture, so the lines of this picture have an end. Rows put boxes that hand on to one another
+ * side by side, so most lines are straight.
+ */
+export const FIGURES = [
+  {
+    id: 'build',
+    bands: [
+      { id: 'written', boxes: ['book', 'knowledge', 'specification'], anchors: [] },
+      { id: 'built', boxes: ['pins', 'code', 'checks', 'hosting'], anchors: [] },
+    ],
+    row: { book: 1, knowledge: 2, specification: 3, pins: 2, code: 3, checks: 4, hosting: 5 },
+  },
+  {
+    id: 'serve',
+    bands: [
+      { id: 'entry', boxes: [], anchors: ['hosting'] },
+      { id: 'served', boxes: ['reading', 'tools', 'mcp', 'guard'], anchors: [] },
+      { id: 'behind', boxes: ['stores', 'answers'], anchors: ['knowledge'] },
+    ],
+    row: { reading: 1, tools: 2, mcp: 3, guard: 4, stores: 1, answers: 4, knowledge: 5, hosting: [1, 4] },
+  },
 ];
+
+/** The bands of both pictures without the anchors, in the order of the pictures. */
+export const BANDS = FIGURES.flatMap((f) => f.bands).filter((b) => b.boxes.length).map((b) => ({ id: b.id, boxes: b.boxes }));
+
+/** Colour means the system a box belongs to, as in the system picture of the project: people's files, Agent E2, isvara.io, an outside service. */
+export const SYSTEMS = ['written', 'agent-e2', 'isvara', 'service'];
+export const SYSTEM_OF = {
+  book: 'written', specification: 'written',
+  knowledge: 'agent-e2', answers: 'agent-e2',
+  pins: 'isvara', code: 'isvara', checks: 'isvara', reading: 'isvara', tools: 'isvara', mcp: 'isvara', guard: 'isvara',
+  hosting: 'service', stores: 'service',
+};
 
 /** What a deployment has connected, read when the page is served: an answer service (Agent E2) and a store (Redis). */
 export const GATES = ['answer', 'store'];

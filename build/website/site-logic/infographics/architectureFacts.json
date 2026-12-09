@@ -1071,7 +1071,7 @@
    "repo": "workspace",
    "path": "CLAUDE.md",
    "includes": [
-    "Merge when checks pass"
+    "Merge when checks and QA pass"
    ]
   }
  ]

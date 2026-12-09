@@ -8,6 +8,7 @@ import { settings as answerService } from '@/site-logic/answering/agentE2.mjs';
 import { storeConnected } from '@/site-logic/common/redis';
 import { buildArchitecture } from '@/site-logic/infographics/architectureView';
 import { ArchitectureMap } from '@/user-interface/infographics/ArchitectureMap';
+import { Key } from '@/user-interface/infographics/Key';
 import { BuiltWith } from '@/user-interface/infographics/BuiltWith';
 import { loadWording } from '@/site-logic/wording/load';
 
@@ -38,7 +39,7 @@ export function generateMetadata(): Metadata {
 
 type Step = { name: string; ask: string; lead: keyof typeof LEADS; slug: string };
 
-// The colour of a role is a second cue; each card also names its lead in words.
+// The colour of a card is who acts, as the key above the cards says; each card also names its lead in words.
 const LEAD_COLOUR: Record<string, string> = {
   you: '#2e9e5b',
   architect: '#3b7dd8',
@@ -76,6 +77,8 @@ export default function SpecDrivenDevelopment() {
       <h1>{wording('how-its-built', 'page-title')}</h1>
       <p>{wording('how-its-built', 'page-intro')}</p>
       <p><Link href={`${BASE}/start-here`} className="h-text-accent" style={{ textDecoration: "underline" }}>{wording('how-its-built', 'start-here-link')}</Link> {wording('how-its-built', 'start-here')}</p>
+
+      <Key title={wording('how-its-built', 'roles-legend-title')} items={Object.entries(LEADS).map(([id, label]) => ({ id, label, colour: LEAD_COLOUR[id] }))} />
 
       <div style={kicker}>{wording('how-its-built', 'specify-label')}</div>
       <div style={grid}>
