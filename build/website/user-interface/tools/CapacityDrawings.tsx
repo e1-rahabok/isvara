@@ -179,7 +179,7 @@ export function UsableBar({ label, total, overhead, buffer, unit }: { label: str
     </div>
   );
 }
-const BUFFER_COLOR = '#d98324';
+const BUFFER_COLOR = '#d4467d';
 export function UsableLegend() {
   const wording = useWording();
   return (
@@ -193,7 +193,6 @@ export function UsableLegend() {
 
 /** What one line of a model draws: the hypervisor's and the buffer's share of the host, in the unit of the host. */
 export type ModelParts = { hyp: number; buf: number };
-const BUFFER = '#d4467d';
 
 /** The total length of one line, in the unit of its figures: hypervisor + usable + buffer, each stretched by the line's overcommit. */
 const lineTotal = (value: number, ratio: number, parts: ModelParts) => {
@@ -218,12 +217,12 @@ function ModelLine({ name, value, unit, ratio, den, color, parts }: { name: stri
         <span aria-hidden data-line-bar style={{ display: 'flex', height: '10px', borderRadius: '999px', overflow: 'hidden', width: at(lineTotal(value, ratio, parts)) }}>
           <span data-bar-part="hypervisor" style={{ width: `${(hyp / lineTotal(value, ratio, parts)) * 100}%`, background: HATCH }} />
           <span data-bar-part="usable" style={{ width: `${(value / lineTotal(value, ratio, parts)) * 100}%`, background: color }} />
-          <span data-bar-part="buffer" style={{ width: `${(buf / lineTotal(value, ratio, parts)) * 100}%`, background: BUFFER }} />
+          <span data-bar-part="buffer" style={{ width: `${(buf / lineTotal(value, ratio, parts)) * 100}%`, background: BUFFER_COLOR }} />
         </span>
         <span style={{ display: 'flex', flexWrap: 'wrap', gap: '4px 14px' }}>
           <span data-model-number="hypervisor" title={wording('tool-capacity-planner', 'bar-hypervisor')} style={num}><span aria-hidden style={dot(HATCH)} />{fmt.int(hyp)}<span style={small}>{unit}</span></span>
           <span data-model-number="usable" title={wording('tool-capacity-planner', 'bar-usable')} style={num}><span aria-hidden style={dot(color)} />{fmt.int(value)}<span style={small}>{unit}</span></span>
-          <span data-model-number="buffer" title={wording('tool-capacity-planner', 'bar-buffer')} style={num}><span aria-hidden style={dot(BUFFER)} />{fmt.int(buf)}<span style={small}>{unit}</span></span>
+          <span data-model-number="buffer" title={wording('tool-capacity-planner', 'bar-buffer')} style={num}><span aria-hidden style={dot(BUFFER_COLOR)} />{fmt.int(buf)}<span style={small}>{unit}</span></span>
         </span>
       </div>
     </div>
@@ -244,8 +243,14 @@ export function ModelColumn({ title, desc, figures, byClass }: { title: string; 
   const wording = useWording();
   const label: React.CSSProperties = { fontFamily: MONO, fontSize: '10.5px', letterSpacing: '.08em', textTransform: 'uppercase', color: 'var(--dim)' };
   const cpuName = wording('tool-capacity-planner', 'cons-cpu'), memName = wording('tool-capacity-planner', 'cons-memory');
-  const cpuDen = Math.max(...figures.cpu.map((f) => lineTotal(f.value, f.ratio, figures.cpuParts)));
-  const memDen = Math.max(...figures.mem.map((f) => lineTotal(f.value, f.ratio, figures.memParts)));
+  // The lengths that fill the width. In the allocation card Gold, the first class, has one equal length for its CPU and its
+  // memory bar; the other classes follow in proportion to Gold of the same resource. The longest bar fills the width.
+  const cpuTotals = figures.cpu.map((f) => lineTotal(f.value, f.ratio, figures.cpuParts));
+  const memTotals = figures.mem.map((f) => lineTotal(f.value, f.ratio, figures.memParts));
+  const cpuSpan = Math.max(...cpuTotals) / (cpuTotals[0] || 1), memSpan = Math.max(...memTotals) / (memTotals[0] || 1);
+  const goldShare = byClass ? 1 / Math.max(1, cpuSpan, memSpan) : 1;
+  const cpuDen = byClass ? cpuTotals[0] / goldShare : Math.max(...cpuTotals);
+  const memDen = byClass ? memTotals[0] / goldShare : Math.max(...memTotals);
   const cpuLine = (k: number, color: string, name = '') => <ModelLine name={name} value={figures.cpu[k].value} unit={figures.cpuUnit} ratio={figures.cpu[k].ratio} den={cpuDen} color={color} parts={figures.cpuParts} />;
   const memLine = (k: number, color: string, name = '') => <ModelLine name={name} value={figures.mem[k].value} unit={figures.memUnit} ratio={figures.mem[k].ratio} den={memDen} color={color} parts={figures.memParts} />;
   return (
