@@ -40,6 +40,29 @@ try {
       for (let n = 1; n <= 6; n++) {
         expect((await page.locator(`[data-step="${n}"] h2, [data-step="${n}"] > section > div:first-child`).first().innerText()).includes(W(`step-${n}-name`)), `015a at ${at}: step ${n} is named ${W(`step-${n}-name`)}`)
       }
+      // T-TOOL-015l: the long bar of step 4 is titled as a count of VMs and shows the total; the class cards are narrower than the model cards
+      const mixText = await page.locator('[data-mix]').innerText()
+      expect(mixText.includes(W('mix-bar-title')) && /\d+\s*VMs/.test(mixText), `015l at ${at}: the long bar is titled ${W('mix-bar-title')} and shows the total (${mixText.replace(/\s+/g, ' ')})`)
+      const total = Number((await page.locator('[data-mix-total]').innerText()).replace(/[^0-9]/g, ''))
+      const sum = (await Promise.all(['Gold', 'Silver', 'Bronze'].map((c) => page.getByLabel(`${c} VMs`).inputValue()))).reduce((a, b) => a + Number(b), 0)
+      expect(total === sum, `015l at ${at}: the total equals the three counts (${total}, ${sum})`)
+      const w = await page.evaluate(() => [Math.round(document.querySelector('[data-count-card]').getBoundingClientRect().width), Math.round(document.querySelector('[data-models="consumption"] > *').getBoundingClientRect().width)])
+      if (width >= 1000) expect(w[0] < w[1] * 0.7, `015l at ${at}: a class card is narrower than a model card (${w})`)
+      // T-TOOL-015k: each model card draws every line in three regions with three numbers; the allocation card is grouped by class
+      const cards = page.locator('[data-models="usable"] [data-model-column]')
+      const lineCounts = await cards.evaluateAll((els) => els.map((e) => e.querySelectorAll('[data-model-line]').length))
+      expect(lineCounts.join() === '6,2,2', `015k at ${at}: the cards hold 6, 2 and 2 lines (${lineCounts})`)
+      expect(await page.locator('[data-models="usable"] [data-model-line] [data-model-number]').count() === 30, `015k at ${at}: each line shows three numbers`)
+      expect(await page.locator('[data-models="usable"] [data-model-line]').first().locator('[data-bar-part]').evaluateAll((els) => els.map((e) => e.getAttribute('data-bar-part')).join()) === 'hypervisor,usable,buffer', `015k at ${at}: each bar has hypervisor, usable and buffer regions`)
+      expect((await cards.first().locator('[data-model-class]').evaluateAll((els) => els.map((e) => e.getAttribute('data-model-class')).join())) === 'Gold,Silver,Bronze', `015k at ${at}: the allocation card is grouped by class`)
+      expect((await cards.first().locator('[data-model-class="Gold"] [data-model-line]').count()) === 2, `015k at ${at}: each class holds its CPU line and its memory line`)
+      const barW = async (cls, i) => (await cards.first().locator(`[data-model-class="${cls}"] [data-line-bar]`).nth(i).evaluate((e) => e.getBoundingClientRect().width))
+      const [gc, bc, gm, bm] = [await barW('Gold', 0), await barW('Bronze', 0), await barW('Gold', 1), await barW('Bronze', 1)]
+      expect(Math.abs(bc / gc - 3) < 0.05 && Math.abs(bm / gm - 1.4) < 0.03, `015k at ${at}: Bronze CPU is 3 times Gold CPU and Bronze memory 1.4 times Gold (${(bc / gc).toFixed(2)}, ${(bm / gm).toFixed(2)})`)
+      const fill = await page.locator('[data-models="usable"] [data-model-column]').nth(1).locator('[data-line-bar]').first().evaluate((e) => [e.getBoundingClientRect().width, e.parentElement.getBoundingClientRect().width])
+      expect(Math.abs(fill[0] - fill[1]) < 1.5, `015k at ${at}: the bar of the reservation card fills its width with no grey part (${fill})`)
+      const goldNums = await cards.first().locator('[data-model-class="Gold"] [data-model-line]').first().locator('[data-model-number]').allInnerTexts()
+      expect(goldNums.length === 3 && goldNums[0].replace(/\s+/g, ' ').startsWith('14') , `015k at ${at}: the hypervisor number leads the Gold CPU line (${goldNums})`)
       // T-TOOL-015j: the map has no heading and no "Step n" line, shorter names for steps 2 and 3, bolder arrows, icons kept; step 2 has two columns, CPU and memory
       const flow = page.locator('[data-flow-map]')
       const flowText = await flow.innerText()

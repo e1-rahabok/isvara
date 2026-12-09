@@ -169,13 +169,15 @@ export default function CapacityPlanner() {
     </div>
   );
 
-  // The scale of the allocation drawings: the host's usable capacity is 1x, the densest class sets the length.
-  const cpuScale = Math.max(1, ...inp.cpuOC.filter(Number.isFinite));
-  const memScale = Math.max(1, ...inp.memOC.filter(Number.isFinite));
+  // The host's total in three regions: the hypervisor's share, the buffer (a percentage of the total) and what is left.
+  const ghzTotal = inp.cores * inp.cpuSpeed;
+  const thrParts = { hyp: inp.hypCpu, buf: m.threads * inp.bufCpu / 100, };
+  const ghzParts = { hyp: inp.sysRes, buf: ghzTotal * inp.bufCpu / 100, };
+  const memParts = { hyp: inp.hypMem, buf: inp.memoryGB * inp.bufMem / 100, };
   const figures = [
-    { cpu: CLASSES.map((_, k) => ({ value: m.allocCpu[k], ratio: inp.cpuOC[k] })), mem: CLASSES.map((_, k) => ({ value: m.allocMem[k], ratio: inp.memOC[k] })), cpuUnit: wording('tool-capacity-planner', 'unit-vcpu'), memUnit: wording('tool-capacity-planner', 'unit-gb') },
-    { cpu: [{ value: m.maxCpuRes, ratio: 1 }], mem: [{ value: m.usableMem, ratio: 1 }], cpuUnit: wording('tool-capacity-planner', 'unit-ghz'), memUnit: wording('tool-capacity-planner', 'unit-gb') },
-    { cpu: [{ value: m.usableCpuUtil, ratio: 1 }], mem: [{ value: m.usableMem, ratio: 1 }], cpuUnit: wording('tool-capacity-planner', 'unit-threads'), memUnit: wording('tool-capacity-planner', 'unit-gb') },
+    { cpu: CLASSES.map((_, k) => ({ value: m.allocCpu[k], ratio: inp.cpuOC[k] })), mem: CLASSES.map((_, k) => ({ value: m.allocMem[k], ratio: inp.memOC[k] })), cpuUnit: wording('tool-capacity-planner', 'unit-vcpu'), memUnit: wording('tool-capacity-planner', 'unit-gb') , cpuParts: thrParts, memParts },
+    { cpu: [{ value: m.maxCpuRes, ratio: 1 }], mem: [{ value: m.usableMem, ratio: 1 }], cpuUnit: wording('tool-capacity-planner', 'unit-ghz'), memUnit: wording('tool-capacity-planner', 'unit-gb') , cpuParts: ghzParts, memParts },
+    { cpu: [{ value: m.usableCpuUtil, ratio: 1 }], mem: [{ value: m.usableMem, ratio: 1 }], cpuUnit: wording('tool-capacity-planner', 'unit-threads'), memUnit: wording('tool-capacity-planner', 'unit-gb') , cpuParts: thrParts, memParts },
   ];
   const share = (k: number) => (m.totalVMs > 0 ? inp.counts[k] / m.totalVMs : 0);
   const classHead = (
@@ -267,7 +269,7 @@ export default function CapacityPlanner() {
             </div>
             <div data-models="usable" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(min(100%,280px),1fr))', gap: '14px', marginTop: '22px' }}>
               {MODEL_KEYS.map((mk, idx) => (
-                <ModelColumn key={mk} title={rows[idx].label} desc={modelDescs[idx]} figures={figures[idx]} byClass={idx === 0} cpuScale={cpuScale} memScale={memScale} />
+                <ModelColumn key={mk} title={rows[idx].label} desc={modelDescs[idx]} figures={figures[idx]} byClass={idx === 0} />
               ))}
             </div>
           </>
@@ -281,19 +283,25 @@ export default function CapacityPlanner() {
                 <button key={pr.key} type="button" data-preset={pr.key} onClick={() => setInp((st) => ({ ...st, counts: pr.counts }))} className="h-soft12" style={{ padding: '8px 14px', border: 0, borderRadius: '8px', background: 'rgba(var(--line-rgb),.07)', fontSize: '13.5px', fontWeight: 500 }}>{presetWords[pr.key]}</button>
               ))}
             </div>
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(min(100%,200px),1fr))', gap: '12px' }}>
+            <div data-count-cards style={{ display: 'flex', flexWrap: 'wrap', gap: '12px' }}>
               {CLASSES.map((c, i) => (
-                <div key={c} data-count-card={c} style={{ padding: '14px 16px', borderRadius: '14px', border: `1px solid ${classEdge(i)}`, background: classTint(i) }}>
+                <div key={c} data-count-card={c} style={{ flex: '0 1 190px', minWidth: 0, padding: '14px 16px', borderRadius: '14px', border: `1px solid ${classEdge(i)}`, background: classTint(i) }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '9px', fontSize: '16px', fontWeight: 600 }}><Medal i={i} size={22} />{c}</div>
                   <div style={{ marginTop: '10px', maxWidth: '120px' }}><CellInput big label={wording('tool-capacity-planner', 'cell-count', { class: c })} value={inp.counts[i]} onChange={setAt('counts', i)} /></div>
                   <div style={{ marginTop: '8px', fontFamily: MONO, fontSize: '12px', color: 'var(--mute)' }}>{wording('tool-capacity-planner', 'mix-share', { share: fmt.pct(share(i)) })}</div>
                 </div>
               ))}
             </div>
-            <div aria-hidden data-mix-bar style={{ display: 'flex', height: '14px', marginTop: '14px', borderRadius: '7px', overflow: 'hidden', background: 'rgba(var(--line-rgb),.08)' }}>
-              {CLASSES.map((c, i) => <span key={c} style={{ width: pctOf(share(i), 1), background: CLASS_COLOR[i], transition: 'width .3s' }} />)}
+            <div data-mix style={{ marginTop: '22px' }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: '12px', fontSize: '14px', color: 'var(--ink3)' }}>
+                <span>{wording('tool-capacity-planner', 'mix-bar-title')}</span>
+                <span data-mix-total style={{ fontFamily: MONO, fontSize: '15px', fontWeight: 600, color: 'var(--ink)', fontVariantNumeric: 'tabular-nums' }}>{fmt.int(m.totalVMs)}<span style={{ fontSize: '11.5px', fontWeight: 400, color: 'var(--mute)' }}> {wording('tool-capacity-planner', 'unit-vms')}</span></span>
+              </div>
+              <div aria-hidden data-mix-bar style={{ display: 'flex', height: '14px', marginTop: '6px', borderRadius: '7px', overflow: 'hidden', background: 'rgba(var(--line-rgb),.08)' }}>
+                {CLASSES.map((c, i) => <span key={c} style={{ width: pctOf(share(i), 1), background: CLASS_COLOR[i], transition: 'width .3s' }} />)}
+              </div>
             </div>
-            <div data-models="consumption" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(min(100%,280px),1fr))', gap: '14px', marginTop: '22px' }}>
+            <div data-models="consumption" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(min(100%,280px),1fr))', gap: '14px', marginTop: '28px' }}>
               {MODEL_KEYS.map((modKey, idx) => {
                 const r = rows[idx];
                 const cpuKey = `${modKey}Cpu` as ConsKey;
