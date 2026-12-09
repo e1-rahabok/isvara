@@ -73,6 +73,8 @@ jobs:
         run: npm run test:search
       - name: The frame of a page of the Book on fixtures (T-CONTENT-006b, T-CONTENT-008a)
         run: npm run test:page-frame
+      - name: The columns and merged cells of the Book's tables on fixtures (T-CONTENT-032a, T-CONTENT-032b)
+        run: npm run test:table-columns
       - name: The notes and the export agree, every diagram has its drawing (T-CONTENT-025a)
         run: |
           npm run check:notes
@@ -287,6 +289,7 @@ jobs:
           BASE_URL=http://localhost:3000 npm run check:security-txt
           BASE_URL=http://localhost:3000 npm run check:csp
           BASE_URL=http://localhost:3000 npm run test:page-frame
+          BASE_URL=http://localhost:3000 npm run test:table-columns
           BASE_URL=http://localhost:3000 npm run test:note-pages
           BASE_URL=http://localhost:3000 npm run test:search
           BASE_URL=http://localhost:3000 npm run test:concept

@@ -124,6 +124,7 @@
     "check:page-brevity": "node ../../qa/check-page-brevity.mjs",
     "check:security-txt": "node ../../qa/check-security-txt.mjs",
     "test:page-frame": "node ../../qa/test-page-frame.mjs",
+    "test:table-columns": "node ../../qa/test-table-columns.mjs",
     "test:search": "node ../../qa/test-search.mjs && node ../../qa/test-search-query.mjs && node ../../qa/test-search-box.mjs",
     "check:bundle-size": "node ../../qa/check-bundle-size.mjs",
     "test:bundle-size": "node ../../qa/check-bundle-size.mjs --fixtures",

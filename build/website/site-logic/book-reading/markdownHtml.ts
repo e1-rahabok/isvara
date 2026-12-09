@@ -7,6 +7,7 @@ import rehypeSlug from 'rehype-slug';
 import rehypeStringify from 'rehype-stringify';
 import type { Element, ElementContent, Root } from 'hast';
 import { figureUrl } from '@/site-logic/common/store-address.mjs';
+import { sizeTable } from '@/site-logic/book-reading/tableColumns.mjs';
 import { figureAnchor } from '@/site-logic/book-reading/searchIndex.mjs';
 import type { SectionNotes } from '@/site-logic/book-reading/chapterMarkdown';
 
@@ -26,6 +27,7 @@ function transform(tree: Root, opts: Options) {
       const node = parent.children[i];
       if (node.type !== 'element') continue;
       if (node.tagName === 'table') {
+        sizeTable(node);
         const wrap: Element = { type: 'element', tagName: 'div', properties: { className: ['prose-tablewrap'] }, children: [node] };
         parent.children[i] = wrap;
         walk(node);

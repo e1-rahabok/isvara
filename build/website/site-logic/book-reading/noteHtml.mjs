@@ -12,6 +12,7 @@ import remarkParse from 'remark-parse'
 import remarkRehype from 'remark-rehype'
 import { unified } from 'unified'
 import { DIAGRAM_DIR, diagramKey } from './noteBlocks.mjs'
+import { sizeTable } from './tableColumns.mjs'
 
 const textOf = (node) => (node.type === 'text' ? node.value : (node.children ?? []).map(textOf).join(''))
 
@@ -41,7 +42,7 @@ function wrapTables() {
     const walk = (node) => {
       const kids = node.children ?? []
       for (let i = 0; i < kids.length; i++) {
-        if (kids[i].tagName === 'table') kids[i] = { type: 'element', tagName: 'div', properties: { className: ['prose-tablewrap'] }, children: [kids[i]] }
+        if (kids[i].tagName === 'table') { sizeTable(kids[i]); kids[i] = { type: 'element', tagName: 'div', properties: { className: ['prose-tablewrap'] }, children: [kids[i]] } }
         else walk(kids[i])
       }
     }

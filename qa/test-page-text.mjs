@@ -31,7 +31,8 @@ const transpile = (code) => ts.transpileModule(code, {
 }).outputText
 writeFileSync(path.join(out, 'chapterMarkdown.mjs'), transpile(src))
 // The page's own renderer (R-PERF-001): the Book's Markdown drawn as one string of HTML.
-writeFileSync(path.join(out, 'markdownHtml.mjs'), transpile(readFileSync('site-logic/book-reading/markdownHtml.ts', 'utf8').replace("'@/site-logic/common/store-address.mjs'", "'./store-address.mjs'").replace("'@/site-logic/book-reading/searchIndex.mjs'", "'./searchIndex.mjs'")))
+writeFileSync(path.join(out, 'markdownHtml.mjs'), transpile(readFileSync('site-logic/book-reading/markdownHtml.ts', 'utf8').replace("'@/site-logic/common/store-address.mjs'", "'./store-address.mjs'").replace("'@/site-logic/book-reading/searchIndex.mjs'", "'./searchIndex.mjs'").replace("'@/site-logic/book-reading/tableColumns.mjs'", "'./tableColumns.mjs'")))
+writeFileSync(path.join(out, 'tableColumns.mjs'), readFileSync('site-logic/book-reading/tableColumns.mjs', 'utf8'))
 let failures = 0
 try {
   const { pageMarkdown } = await import(pathToFileURL(path.join(out, 'chapterMarkdown.mjs')).href)
