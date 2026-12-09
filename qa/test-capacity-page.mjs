@@ -61,6 +61,10 @@ try {
       expect(Math.abs(bc / gc - 3) < 0.05 && Math.abs(bm / gm - 1.4) < 0.03, `015k at ${at}: Bronze CPU is 3 times Gold CPU and Bronze memory 1.4 times Gold (${(bc / gc).toFixed(2)}, ${(bm / gm).toFixed(2)})`)
       const fill = await page.locator('[data-models="usable"] [data-model-column]').nth(1).locator('[data-line-bar]').first().evaluate((e) => [e.getBoundingClientRect().width, e.parentElement.getBoundingClientRect().width])
       expect(Math.abs(fill[0] - fill[1]) < 1.5, `015k at ${at}: the bar of the reservation card fills its width with no grey part (${fill})`)
+      const [gcw, gmw] = [await barW('Gold', 0), await barW('Gold', 1)]
+      expect(Math.abs(gcw - gmw) < 1.5, `015m at ${at}: the Gold CPU bar and the Gold memory bar have one equal length (${gcw}, ${gmw})`)
+      const [scw, smw] = [await barW('Silver', 0), await barW('Silver', 1)]
+      expect(Math.abs(scw / gcw - 2) < 0.05 && Math.abs(smw / gmw - 1.2) < 0.03, `015m at ${at}: Silver follows Gold per resource (${(scw / gcw).toFixed(2)}, ${(smw / gmw).toFixed(2)})`)
       const goldNums = await cards.first().locator('[data-model-class="Gold"] [data-model-line]').first().locator('[data-model-number]').allInnerTexts()
       expect(goldNums.length === 3 && goldNums[0].replace(/\s+/g, ' ').startsWith('14') , `015k at ${at}: the hypervisor number leads the Gold CPU line (${goldNums})`)
       // T-TOOL-015j: the map has no heading and no "Step n" line, shorter names for steps 2 and 3, bolder arrows, icons kept; step 2 has two columns, CPU and memory
