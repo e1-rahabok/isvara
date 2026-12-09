@@ -1,14 +1,23 @@
 // The words of the infographic "How Isvara works", read from wording/how-its-built.md and put with the structure of
 // site-logic/infographics/architecture.mjs (R-CONTENT-030). The page's server code calls buildArchitecture() and hands the
 // result to the drawing, so no sentence is typed in a component. Each read names its file and its entry as plain text (R-WORDING-003).
-import { BANDS, BUILT_WITH, BUILT_WITH_GATE, LINKS, PRODUCTS, RUNS_ON, applies, productsFor, visible } from './architecture.mjs';
+import { FIGURES, SYSTEMS, SYSTEM_OF, BUILT_WITH, BUILT_WITH_GATE, LINKS, PRODUCTS, RUNS_ON, applies, productsFor, visible } from './architecture.mjs';
 
 export type Deployment = { answer: boolean; store: boolean };
 export type Wording = (file: string, entry: string) => string;
 export type Product = { id: string; name: string; href: string };
-export type ArchBox = { id: string; title: string; line: string; detail: string; runsOn: Product[]; links: { label: string; href: string; external: boolean }[] };
+export type ArchBox = { id: string; system: string; title: string; line: string; detail: string; runsOn: Product[]; links: { label: string; href: string; external: boolean }[] };
+export type ArchAnchor = { id: string; system: string; title: string };
+export type ArchFigure = {
+  id: string; title: string; intro: string;
+  bands: { id: string; name: string; boxes: ArchBox[]; anchors: ArchAnchor[] }[];
+  row: Record<string, number | number[]>;
+  arrows: { id: string; from: string; to: string; text: string }[];
+};
 export type ArchView = {
-  title: string; intro: string; hint: string; runsOnLabel: string; readMoreLabel: string;
+  title: string; intro: string; hint: string; runsOnLabel: string; readMoreLabel: string; anchorNote: string;
+  legend: { title: string; items: { system: string; label: string }[]; line: string };
+  figures: ArchFigure[];
   bands: { id: string; name: string; boxes: ArchBox[] }[];
   arrows: { id: string; from: string; to: string; text: string }[];
   text: { title: string; boxesTitle: string; arrowsTitle: string };
@@ -103,7 +112,41 @@ export function buildArchitecture(wording: Wording, deployment: Deployment): Arc
     written: wording('how-its-built', 'band-written'),
     built: wording('how-its-built', 'band-built'),
     served: wording('how-its-built', 'band-served'),
+    entry: wording('how-its-built', 'band-entry'),
+    behind: wording('how-its-built', 'band-behind'),
   };
+  const figureWords: Record<string, { title: string; intro: string }> = {
+    build: { title: wording('how-its-built', 'figure-build-title'), intro: wording('how-its-built', 'figure-build-intro') },
+    serve: { title: wording('how-its-built', 'figure-serve-title'), intro: wording('how-its-built', 'figure-serve-intro') },
+  };
+  const systemLabel: Record<string, string> = {
+    written: wording('how-its-built', 'legend-written'),
+    'agent-e2': wording('how-its-built', 'legend-agent-e2'),
+    isvara: wording('how-its-built', 'legend-isvara'),
+    service: wording('how-its-built', 'legend-service'),
+  };
+  const box = (id: string): ArchBox => ({
+    id,
+    system: SYSTEM_OF[id as keyof typeof SYSTEM_OF],
+    ...boxes[id],
+    runsOn: productsFor(RUNS_ON[id as keyof typeof RUNS_ON], deployment).map((p: Product) => ({ id: p.id, name: p.name, href: p.href })),
+    links: LINKS[id as keyof typeof LINKS].map((l) => ({ label: labels[l.key], href: l.href, external: l.href.startsWith('https://') })),
+  });
+  const figures: ArchFigure[] = FIGURES.map((f) => {
+    const mine = new Set(f.bands.flatMap((b) => [...b.boxes, ...b.anchors]));
+    return {
+      id: f.id,
+      ...figureWords[f.id],
+      bands: f.bands.map((b) => ({
+        id: b.id,
+        name: bandName[b.id],
+        boxes: b.boxes.filter((id) => shown.boxes.includes(id)).map(box),
+        anchors: b.anchors.filter((id) => shown.arrows.some((a) => mine.has(a.from) && mine.has(a.to) && (a.from === id || a.to === id))).map((id) => ({ id, system: SYSTEM_OF[id as keyof typeof SYSTEM_OF], title: boxes[id].title })),
+      })).filter((b) => b.boxes.length || b.anchors.length),
+      row: f.row as unknown as Record<string, number | number[]>,
+      arrows: shown.arrows.filter((a) => mine.has(a.from) && mine.has(a.to)).map((a) => ({ id: a.id, from: a.from, to: a.to, text: arrows[a.key] })),
+    };
+  });
   const service = wording('how-its-built', 'built-with-service');
   const lines = builtWithWords(wording);
   return {
@@ -112,16 +155,10 @@ export function buildArchitecture(wording: Wording, deployment: Deployment): Arc
     hint: wording('how-its-built', 'box-open-hint'),
     runsOnLabel: wording('how-its-built', 'box-runs-on'),
     readMoreLabel: wording('how-its-built', 'box-read-more'),
-    bands: BANDS.map((band) => ({
-      id: band.id,
-      name: bandName[band.id],
-      boxes: band.boxes.filter((id) => shown.boxes.includes(id)).map((id) => ({
-        id,
-        ...boxes[id],
-        runsOn: productsFor(RUNS_ON[id as keyof typeof RUNS_ON], deployment).map((p: Product) => ({ id: p.id, name: p.name, href: p.href })),
-        links: LINKS[id as keyof typeof LINKS].map((l) => ({ label: labels[l.key], href: l.href, external: l.href.startsWith('https://') })),
-      })),
-    })),
+    anchorNote: wording('how-its-built', 'anchor-note'),
+    legend: { title: wording('how-its-built', 'legend-title'), items: SYSTEMS.map((system) => ({ system, label: systemLabel[system] })), line: wording('how-its-built', 'legend-line') },
+    figures,
+    bands: figures.flatMap((f) => f.bands).filter((b) => b.boxes.length).map((b) => ({ id: b.id, name: b.name, boxes: b.boxes })),
     arrows: shown.arrows.map((a) => ({ id: a.id, from: a.from, to: a.to, text: arrows[a.key] })),
     text: { title: wording('how-its-built', 'list-title'), boxesTitle: wording('how-its-built', 'list-boxes-title'), arrowsTitle: wording('how-its-built', 'list-arrows-title') },
     builtWith: {

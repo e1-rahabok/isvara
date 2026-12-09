@@ -416,13 +416,12 @@ The Spec-driven Development contents page (R-CONTENT-022, R-CONTENT-030):
 
 1. **Header** (full width): isvara · Read · Ask · Applications · Practice · Tools · Downloads · Search ⌘K · theme
 2. **Title and introduction** (columns 1 to 12 of 12): Spec-driven Development; A tutorial on spec-driven development with an AI agent · Start here
-3. **The method: first the specification, then the loop for each piece of work** (columns 1 to 12 of 12, to use): Step cards; each links to its chapter; Also: links and Templates
-4. **How Isvara works: heading and one sentence** (columns 1 to 12 of 12): Replaces Powered by. Open a box to read more
-5. **Band Written (3 boxes)** (columns 1 to 3 of 12): The Book; Agent E2's knowledge; The specification
-6. **Band Built and checked (4 boxes)** (columns 4 to 7 of 12): The pinned copies; The site's code; Checks on every change; Hosting
-7. **Band Served and used (6 boxes)** (columns 8 to 12 of 12): Reading and search · Tools in your browser; Stores · MCP server; Ask: the guard · Agent E2 answers; Arrows join the boxes that pass something on
-8. **The same, as text (closed)** (columns 1 to 12 of 12, to use): Every box and every arrow as plain text
-9. **Built with** (columns 1 to 12 of 12): Next.js · React · Vercel · Upstash Redis · GitHub · SheetJS · Model Context Protocol SDK: owner, use, licence
+3. **The method: first the specification, then the loop for each piece of work** (columns 1 to 12 of 12, to use): A key of who acts, one colour for each role; Step cards; each links to its chapter; Also: links and Templates
+4. **How Isvara works: heading and one sentence** (columns 1 to 12 of 12): Replaces Powered by. Two pictures; open a box to read more
+5. **Picture 1, from files to a running site** (columns 1 to 12 of 12): Key of the four system colours; Written: The Book, as above · Agent E2 knowledge · The specification; Built and checked: The pinned copies · The site code · Checks · Hosting; Straight lines in rounded corners, with an arrowhead and a shaft
+6. **Picture 2, what runs when a visitor arrives** (columns 1 to 12 of 12): Key of the four system colours; Where it runs: Hosting · Served and used: Reading, Tools, MCP server, Ask guard; Kept and answered: Stores · Agent E2 answers · Agent E2 knowledge
+7. **The same, as text (closed)** (columns 1 to 12 of 12, to use): Every box and every arrow as plain text
+8. **Built with** (columns 1 to 12 of 12): Next.js · React · Vercel · Upstash Redis · GitHub · SheetJS · Model Context Protocol SDK: owner, use, licence
 
 </details>
 <!-- end wireframe how-its-built -->
@@ -438,9 +437,9 @@ On a phone, the page stacks the bands:
 2. **Title and introduction** (columns 1 to 4 of 4): Spec-driven Development
 3. **The method, step cards in one column** (columns 1 to 4 of 4, to use): Each links to its chapter
 4. **How Isvara works** (columns 1 to 4 of 4): Open a box to read more
-5. **Band Written: 3 boxes, full width** (columns 1 to 4 of 4, to use): Arrow down
-6. **Band Built and checked: 4 boxes** (columns 1 to 4 of 4, to use): Arrow down
-7. **Band Served and used: 6 boxes** (columns 1 to 4 of 4, to use): The same, as text · Built with
+5. **Picture 1: bands Written and Built and checked, boxes full width** (columns 1 to 4 of 4, to use): Key of colours; arrow down between bands
+6. **Picture 2: bands Served and used and Kept and answered** (columns 1 to 4 of 4, to use): Key of colours; arrow down between bands
+7. **The same, as text, and Built with** (columns 1 to 4 of 4, to use): No lines on a phone
 
 </details>
 <!-- end wireframe phone-how-its-built -->

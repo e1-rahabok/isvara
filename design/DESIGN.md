@@ -63,6 +63,7 @@ warning and the leading indicator; the four-band scale appears only on the score
 **Rules**
 - **Teal is the single accent.** One primary action per screen, plus the idea of "good /
   evidence". No second accent colour.
+- **Drawings with a key.** Inside a drawing that has a key, colour tells one thing apart from another, and the key names each colour in words. The hues are the project's system picture: blue Agent E2, purple isvara.io, green the VCF vCommunity Adapter, orange the model, grey PCM, and in the Spec-driven Development pictures teal for files that people write and an outline with no tint for an outside service. A hue means the same system in every drawing of the site. In the step cards of the same page, colour means who acts (You, Architect, You and the architect, Implementer, QA) and a key above the cards says so. The hues never appear outside a drawing with a key. Each hue has a light and a dark value.
 - **Orange is warning only** (and the score's leading-indicator band). Never decorative.
 - The **four-band** red / orange / yellow / green appears only on the operations score, the
   gauge, the estate health, and the verdict. Never as UI chrome.
