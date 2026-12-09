@@ -16,7 +16,7 @@ How many VMs can fit on a host?
 
 ## map-label
 <!-- Shown: the small heading above the row of five boxes, and the name of that row for a screen reader -->
-Follow the five steps
+Follow the six steps
 
 ## step-number
 <!-- Shown: the small number above the name of each step; {n} is the number of the step -->
@@ -42,6 +42,10 @@ Consumption modelling
 <!-- Shown: the name of step 5, in its box of the map and as the title of the step -->
 Summary
 
+## step-6-name
+<!-- Shown: the name of step 6, in its box of the map and as the title of the step -->
+Cluster
+
 ## map-2
 <!-- Shown: the number in the box of step 2; {cores} and {memory} are numbers -->
 {cores} cores · {memory} GB
@@ -61,6 +65,14 @@ Summary
 ## map-5-none
 <!-- Shown: the same, when the inputs give no valid constraint -->
 no answer yet
+
+## map-6-none
+<!-- Shown: the number in the box of step 6 when no host is left to run VMs -->
+no host runs VMs
+
+## map-6
+<!-- Shown: the number in the box of step 6; {n} is the number of VMs the cluster holds -->
+{n} VMs in the cluster
 
 ## step-1-lead
 <!-- Shown: the sentence under the title of step 1 -->
@@ -180,7 +192,7 @@ expected peak
 
 ## step-2-lead
 <!-- Shown: the sentence under the title of step 2 -->
-The physical hosts, before the hypervisor takes its share.
+One physical host, before the hypervisor takes its share.
 
 ## cpu-cores
 <!-- Shown: the first field of step 2 -->
@@ -193,22 +205,6 @@ CPU speed
 ## physical-memory
 <!-- Shown: the third field of step 2 -->
 Physical memory
-
-## hosts-in-cluster
-<!-- Shown: the fourth field of step 2 -->
-Hosts in the cluster
-
-## hosts-ha
-<!-- Shown: the fifth field of step 2 -->
-Hosts kept for HA
-
-## host-runs
-<!-- Shown: the legend of the full host icons of step 2 -->
-Run VMs
-
-## host-ha
-<!-- Shown: the legend of the dashed host icons of step 2 -->
-Kept for HA
 
 ## step-3-lead
 <!-- Shown: the sentence under the title of step 3 -->
@@ -336,11 +332,51 @@ A model is full at 100%. Green is 90 to 110%, amber is headroom and red is over 
 
 ## step-5-lead
 <!-- Shown: the sentence under the title of step 5 -->
-How many VMs of this mix fit on the host.
+How many VMs of this mix fit on one host.
+
+## step-6-lead
+<!-- Shown: the sentence under the title of step 6 -->
+Add availability to capacity. Hosts kept for high availability (HA) take no VMs.
+
+## hosts-in-cluster
+<!-- Shown: the first field of step 6 -->
+Hosts in the cluster
+
+## hosts-ha
+<!-- Shown: the second field of step 6 -->
+Hosts kept for HA
+
+## pillar-capacity
+<!-- Shown: the name of the capacity part of the sum in step 6 -->
+Capacity
+
+## pillar-capacity-sub
+<!-- Shown: the line under that name -->
+Hosts that run VMs
+
+## pillar-availability
+<!-- Shown: the name of the availability part of the sum in step 6 -->
+Availability
+
+## pillar-availability-sub
+<!-- Shown: the line under that name -->
+Hosts kept for HA
+
+## pillar-cluster
+<!-- Shown: the name of the result of the sum in step 6 -->
+Cluster
+
+## pillar-cluster-none
+<!-- Shown: the sentence in the cluster card when no host is left to run VMs -->
+No host is left to run VMs. Keep fewer hosts for HA.
+
+## pillar-cluster-sub
+<!-- Shown: the line under the number of VMs of the cluster -->
+VMs of this mix fit in the cluster
 
 ## fits-kicker
 <!-- Shown: the small heading at the top of the summary card -->
-Fits on this host
+Fits on one host
 
 ## unit-vms
 <!-- Shown: the word after the big number of VMs -->

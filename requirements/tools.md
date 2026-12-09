@@ -289,21 +289,22 @@ Test scenarios:
 - T-TOOL-014b (anywhere, page test): the list of what the comparison leaves out holds four items; "Copy as Markdown" puts the six steps' headline numbers on the clipboard; the sources are links.
   - Why: R-TOOL-009 for this tool.
 
-### R-TOOL-015 The capacity planner is a flow of five steps, drawn as pictures
+### R-TOOL-015 The capacity planner is a flow of six steps, drawn as pictures
 
 Why: the planner showed eight panels of inputs and results with no order, then a flow of five steps that still read as text and numbers. The author found it confusing: too many words and numbers, too few pictures, and a flow that did not stand out. The workbook it follows tells the logic in its Read Me sheet: three levers (allocation, reservation, utilisation), each tested on CPU and memory, six numbers, and the host is full at the first to reach 100%. The page tells the same logic in the order a reader works, and draws it.
 
-Source: SCOPE-9 (tools); PRINCIPLE-8 (desktop first); the author, 2026-12-08, in the project thread: "The capacity calculator is not user-friendly. It is hard to understand because there is no flow. Add a flow so the overall logic becomes clear. Use the Excel as a guide. Don't follow blindly and optimise for website" ([round 10](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/author-input/interview-round-10.md), section The capacity planner gets a flow); the author, 2026-12-09, in the project thread, word for word in round 10, section The capacity planner is redrawn as a graphical flow; R-TOOL-002; R-TOOL-011 (the same ask for the TCO calculator); the author's workbook `Capacity Planning worksheet.xlsx` (`build/website/site-logic/calculators/workbooks/`), sheets Read Me, Capacity Provider and Capacity Consumer.
+Source: SCOPE-9 (tools); PRINCIPLE-8 (desktop first); the author, 2026-12-08, in the project thread: "The capacity calculator is not user-friendly. It is hard to understand because there is no flow. Add a flow so the overall logic becomes clear. Use the Excel as a guide. Don't follow blindly and optimise for website" ([round 10](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/author-input/interview-round-10.md), section The capacity planner gets a flow); the author, 2026-12-09, in the project thread, word for word in round 10, sections The capacity planner is redrawn as a graphical flow and The capacity planner gets a sixth step, the cluster; R-TOOL-002; R-TOOL-011 (the same ask for the TCO calculator); the author's workbook `Capacity Planning worksheet.xlsx` (`build/website/site-logic/calculators/workbooks/`), sheets Read Me, Capacity Provider and Capacity Consumer.
 
 Milestone: M6.
 
-Design: the maths of R-TOOL-002 does not change. Under the title the page shows a map of five boxes, each with a small picture, its step number, its name and one live figure. The five steps follow, in this order, with the summary last:
+Design: the maths of R-TOOL-002 does not change. Under the title the page shows a map of six boxes, each with a small picture, its step number, its name and one live figure. The six steps follow, in this order:
 
 1. **Class of Service.** Gold, Silver and Bronze are defined here. One card for each class draws the VM (its vCPUs, the reserved share filled in) and, beside it, the ESXi host it implies (the vCPUs that share one thread, the memory overcommit as a bar stretched past the host). A Silver VM therefore shows the Silver overcommit at the host. Below the cards: the vCPU of the VM, the CPU overcommit and the memory overcommit of each class, and GB of memory for each vCPU; the reservation and expected peak of each class sit in a fold.
-2. **ESXi host total capacity.** Cores, speed, physical memory, hosts in the cluster and hosts kept for HA, with the hosts drawn as icons, the ones kept for HA dashed.
+2. **ESXi host total capacity.** Cores, speed and physical memory of one host, with the host drawn.
 3. **ESXi host usable capacity.** The hypervisor's share (threads, system reservation, memory) with bars of total against usable. Then the three models side by side: allocation, reservation and utilisation. The allocation model is drawn once for each class, stretched by that class's overcommit from step 1; the other two are drawn once, at the host's own capacity.
 4. **Consumption modelling.** The number of VMs of each class, with the three example mixes (mostly Gold, mostly Silver, mostly Bronze) as buttons that fill the counts, which the reader then edits. The three models again, with the planned consumption of each as a bar, the binding one marked.
-5. **Summary.** The number of VMs that fit, the limit that binds, the host bar split by class, and the verdict.
+5. **Summary.** The number of VMs that fit on one host, the limit that binds, the host bar split by class, and the verdict.
+6. **Cluster.** Hosts in the cluster and hosts kept for HA (the author's ruling of 2026-12-09: they are about the cluster, not a host). Drawn as a sum: the capacity pillar (the hosts that run VMs, in blue) plus the availability pillar (the hosts kept for HA, dashed, in violet) is the cluster, with the number of VMs it holds. Steps 1 to 5 are for one host; the hosts of step 6 multiply the exact fit of step 5 by the hosts that run VMs.
 
 A last card, Reference, joins the sources of the numbers and the Book chapters. The page has no trail above the title and no sentence under it; the title, "How many VMs can fit on a host?", runs on one line across the page. It shows no "Takes from" or "Gives" line, no card for one class alone, no Reset button, and no Ask, Copy as Markdown or Print report button (the author's ruling of 2026-12-09 overrides R-TOOL-009 for this page). Gold, Silver and Bronze wear the colours of the metals in the light and the dark theme. A page of text is cut to what the reader needs: no sentence the picture already says.
 
@@ -311,15 +312,15 @@ The page departs from the workbook on purpose: the workbook has three fixed scen
 
 - Given the page
 - When a reader opens it at 1,280 pixels
-- Then the title stands on one line, and a map of five boxes joined by arrows stands under it, each box with a picture, its step number, its name and a figure, and a box scrolls to its step
-- And the five steps follow in the order above on a desktop, the summary is the last, and every word comes from `build/website/wording/tool-capacity-planner.md` (R-WORDING-001)
+- Then the title stands on one line, and a map of six boxes joined by arrows stands under it, each box with a picture, its step number, its name and a figure, and a box scrolls to its step
+- And the six steps follow in the order above on a desktop, the cluster is the last, and every word comes from `build/website/wording/tool-capacity-planner.md` (R-WORDING-001)
 - And step 1 shows three cards in gold, silver and bronze, each with a VM and a host, and a change of the Silver CPU overcommit changes the Silver card and the allocation model of step 3
 - And step 3 shows the three models side by side
 - And the three example mixes set the counts of step 4 to the workbook's: Gold 6, Silver 4, Bronze 2; Gold 2, Silver 18, Bronze 3; Gold 1, Silver 5, Bronze 33; the counts can be edited after
 - And below 900 pixels wide the map is one column of boxes with a down arrow between them, and the page has no sideways scroll; at 375 pixels the planner is still the notice that it is best on a desktop, as for the other tools (PRINCIPLE-8)
 
 Test scenarios:
-- T-TOOL-015a (anywhere, page test in `qa/test-capacity-page.mjs`): at 1,280 and 800 pixels, in both themes, the page has the map with five boxes and five steps in order with the summary last; none of the removed items shows (Takes from, Gives, the card for one class, Reset, Ask, Copy as Markdown, Print report, the two cards that Reference replaces).
+- T-TOOL-015a (anywhere, page test in `qa/test-capacity-page.mjs`): at 1,280 and 800 pixels, in both themes, the page has the map with six boxes and six steps in order; none of the removed items shows (Takes from, Gives, the card for one class, Reset, Ask, Copy as Markdown, Print report, the two cards that Reference replaces).
   - Why: the flow and the cut are the author's ask.
 - T-TOOL-015b (anywhere, page test): the three class cards each hold a VM and a host; step 3 shows the three models side by side at 1,280 pixels; a change of the Silver CPU overcommit changes the allocation model and the Silver card.
   - Why: a class of service must be seen to reach both the VM and the host.
@@ -331,3 +332,5 @@ Test scenarios:
   - Why: the author asked for the colours of the metals.
 - T-TOOL-015f (anywhere, page test): the title reads "How many VMs can fit on a host?", on one line, with no trail above it.
   - Why: the author asked for a title across the screen.
+- T-TOOL-015g (anywhere, page test): the hosts in the cluster and the hosts kept for HA are fields of step 6 and not of step 2; step 6 draws capacity, availability and the cluster, the two pillars in two colours; five hosts with one kept for HA draw four filled and one dashed host; the summary of one host does not move with the hosts, and the cluster holds four times the exact fit of one host.
+  - Why: the author ruled that these two rows are about the cluster, and that the cluster adds availability to capacity.

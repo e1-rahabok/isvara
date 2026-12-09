@@ -10,7 +10,7 @@ import Link from '@/user-interface/frame/PageLink';
 import { useWording } from '@/site-logic/wording/WordingProvider';
 import { MONO } from '../frame/ui';
 import { Cites, Instrument, Kicker, Note, NumberRow, Panel, TONE, ToolScreen, Verdict, bandTone } from './kit';
-import { CLASS_COLOR, ClassCard, HostRow, Medal, ModelColumn, StepGap, StepIcon, Swatch, UsableBar, UsableLegend, classEdge, classTint } from './CapacityDrawings';
+import { CLASS_COLOR, ClassCard, ClusterSum, HostIcons, Medal, ModelColumn, StepGap, StepIcon, Swatch, UsableBar, UsableLegend, classEdge, classTint } from './CapacityDrawings';
 
 // Tool 07 in the Signal design. The maths is Agent E2’s planning calculator (site-logic/calculators/capacityPlanner); every
 // default is a row of Agent E2’s capacity catalog (R-TOOL-002). The page is a flow of five steps drawn as pictures (R-TOOL-015):
@@ -104,7 +104,7 @@ const PRESETS: { key: 'gold' | 'silver' | 'bronze'; counts: number[] }[] = [
   { key: 'silver', counts: [2, 18, 3] },
   { key: 'bronze', counts: [1, 5, 33] },
 ];
-const STEPS = [1, 2, 3, 4, 5];
+const STEPS = [1, 2, 3, 4, 5, 6];
 const MODEL_KEYS: ('alloc' | 'res' | 'util')[] = ['alloc', 'res', 'util'];
 const matrixCols = 'minmax(0,1.3fr) repeat(3,minmax(0,1fr))';
 
@@ -125,7 +125,12 @@ export default function CapacityPlanner() {
   const [inp, setInp] = useState<CapacityInput>(DEFAULTS);
   const set = <K extends keyof CapacityInput>(k: K) => (v: CapacityInput[K]) => setInp((s) => ({ ...s, [k]: v }));
   const setAt = (k: 'cpuOC' | 'memOC' | 'counts' | 'vcpu' | 'cpuRes' | 'memRes' | 'cpuPeak' | 'memPeak', i: number) => (v: number) => setInp((s) => ({ ...s, [k]: s[k].map((x, j) => (j === i ? v : x)) }));
-  const m = useMemo(() => computeCapacity(inp), [inp]);
+  // Steps 1 to 5 are about one host; step 6 adds the cluster's hosts and the hosts kept for HA.
+  const m = useMemo(() => computeCapacity({ ...inp, hosts: 1, haHosts: 0 }), [inp]);
+  const mCluster = useMemo(() => computeCapacity(inp), [inp]);
+  const carrying = inp.hosts - inp.haHosts;
+  const clusterOk = carrying > 0 && Number.isFinite(mCluster.fitMix);
+  const clusterFit = clusterOk ? fmt.int(mCluster.fitWhole) : '';
 
   const key = (m.bindingKey || null) as ConsKey | null;
   const band = consumptionBand(m.binding);
@@ -136,7 +141,7 @@ export default function CapacityPlanner() {
   const reads = [wording('tool-capacity-planner', 'read-mixed'), wording('tool-capacity-planner', 'read-dimensions'), wording('tool-capacity-planner', 'read-cloud')].map((label, i) => ({ label, href: READ_HREFS[i] }));
   const modelDescs = [wording('tool-capacity-planner', 'model-alloc-desc'), wording('tool-capacity-planner', 'model-res-desc'), wording('tool-capacity-planner', 'model-util-desc')];
 
-  const stepNames = [wording('tool-capacity-planner', 'step-1-name'), wording('tool-capacity-planner', 'step-2-name'), wording('tool-capacity-planner', 'step-3-name'), wording('tool-capacity-planner', 'step-4-name'), wording('tool-capacity-planner', 'step-5-name')];
+  const stepNames = [wording('tool-capacity-planner', 'step-1-name'), wording('tool-capacity-planner', 'step-2-name'), wording('tool-capacity-planner', 'step-3-name'), wording('tool-capacity-planner', 'step-4-name'), wording('tool-capacity-planner', 'step-5-name'), wording('tool-capacity-planner', 'step-6-name')];
   const stepName = (n: number) => stepNames[n - 1];
   const stepTitle = (n: number) => (
     <span style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'baseline', gap: '4px 12px' }}>
@@ -152,8 +157,9 @@ export default function CapacityPlanner() {
     wording('tool-capacity-planner', 'map-3', { threads: fmt.int(m.usableCpuUtil), memory: fmt.int(m.usableMem) }),
     wording('tool-capacity-planner', 'map-4', { total: fmt.int(m.totalVMs) }),
     key ? wording('tool-capacity-planner', 'map-5', { n: fmt.int(m.fitWhole) }) : wording('tool-capacity-planner', 'map-5-none'),
+    clusterOk ? wording('tool-capacity-planner', 'map-6', { n: clusterFit }) : wording('tool-capacity-planner', 'map-6-none'),
   ];
-  const leads = [wording('tool-capacity-planner', 'step-1-lead'), wording('tool-capacity-planner', 'step-2-lead'), wording('tool-capacity-planner', 'step-3-lead'), wording('tool-capacity-planner', 'step-4-lead'), wording('tool-capacity-planner', 'step-5-lead')];
+  const leads = [wording('tool-capacity-planner', 'step-1-lead'), wording('tool-capacity-planner', 'step-2-lead'), wording('tool-capacity-planner', 'step-3-lead'), wording('tool-capacity-planner', 'step-4-lead'), wording('tool-capacity-planner', 'step-5-lead'), wording('tool-capacity-planner', 'step-6-lead')];
   const lead = (n: number) => <Note style={{ marginBottom: '16px', fontSize: '15px' }}>{leads[n - 1]}</Note>;
   const step = (n: number, children: React.ReactNode) => (
     <div id={`step-${n}`} data-step={n} style={{ scrollMarginTop: '90px', minWidth: 0 }}>
@@ -235,10 +241,8 @@ export default function CapacityPlanner() {
               <NumberRow label={wording('tool-capacity-planner', 'cpu-cores')} value={inp.cores} onChange={set('cores')} min={0} unit={wording('tool-capacity-planner', 'unit-cores')} />
               <NumberRow label={wording('tool-capacity-planner', 'cpu-speed')} value={inp.cpuSpeed} onChange={set('cpuSpeed')} min={0} step={0.1} unit={wording('tool-capacity-planner', 'unit-ghz')} />
               <NumberRow label={wording('tool-capacity-planner', 'physical-memory')} value={inp.memoryGB} onChange={set('memoryGB')} min={0} unit={wording('tool-capacity-planner', 'unit-gb')} />
-              <NumberRow label={wording('tool-capacity-planner', 'hosts-in-cluster')} value={inp.hosts} onChange={set('hosts')} min={1} unit={wording('tool-capacity-planner', 'unit-hosts')} />
-              <NumberRow label={wording('tool-capacity-planner', 'hosts-ha')} value={inp.haHosts} onChange={set('haHosts')} min={0} unit={wording('tool-capacity-planner', 'unit-hosts')} />
             </div>
-            <div style={{ paddingTop: '14px' }}><HostRow hosts={inp.hosts} ha={inp.haHosts} /></div>
+            <div style={{ paddingTop: '14px', color: 'var(--ink3)' }}><HostIcons n={1} dashed={false} color="var(--accent)" /></div>
           </div>
         ))}
         <StepGap />
@@ -336,6 +340,16 @@ export default function CapacityPlanner() {
             </div>
           </Panel>
         </div>
+        <StepGap />
+        {step(6, (
+          <>
+            <ClusterSum hosts={inp.hosts} ha={inp.haHosts} fit={clusterOk ? clusterFit : null} />
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(min(100%,380px),1fr))', gap: '0 40px', marginTop: '16px' }}>
+              <NumberRow label={wording('tool-capacity-planner', 'hosts-in-cluster')} value={inp.hosts} onChange={set('hosts')} min={1} unit={wording('tool-capacity-planner', 'unit-hosts')} />
+              <NumberRow label={wording('tool-capacity-planner', 'hosts-ha')} value={inp.haHosts} onChange={set('haHosts')} min={0} unit={wording('tool-capacity-planner', 'unit-hosts')} />
+            </div>
+          </>
+        ))}
       </div>
 
       <div style={{ marginTop: '16px' }}>
