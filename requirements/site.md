@@ -478,7 +478,7 @@ The wireframe of the box was removed from [home-return](../design/wireframes/hom
 
 ### R-SITE-025 The Downloads page shows the files as they are in the store
 
-Why: the page showed dates and sizes from a list committed in this repository, which changes only when the weekly refresh runs where it is allowed; it listed 5 diagrams when the store holds 7.
+Why: the page showed dates and sizes from a list committed in this repository, which changes only when the weekly refresh runs where it is allowed; it listed 5 diagrams when the store holds 7. And on 2026-12-11 the Spreadsheets group showed 0 files, because the page looked for a pack folder named `Calculators` and the pack builder names it `Tools`.
 
 Source: the author, 2026-12-07 ([round 10](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/author-input/interview-round-10.md), section Downloads page); R-SITE-005; DESIGN-29.
 
@@ -494,8 +494,10 @@ Milestone: M4.
 - And the page draws no label, title, line of text or link above the pack card: its heading is read by a screen reader and the menu names the page
 - And the pack card stands at the left of the page, and the group of the sample reports is named "VCF Operations sample reports"
 - And no line repeats another line of the page
+- And the page reads each folder of the pack under the name the pack builder gives it: `Books`, `Tools` (the spreadsheets), `Diagrams` and `Reports`; a folder the page does not know, or a group with no row while its folder holds files, fails the page's test
 - And when the store cannot be read, the page falls back to the list committed in `site-logic/common/downloads-version.json`
 
 Test scenarios:
 - T-SITE-025a (anywhere, automated by a unit test of `downloads-live.ts`, to write): the index of a planted zip with 7 diagrams gives 7 rows with the sizes and dates of the planted entries; a planted PDF header gives its page count; a planted store that fails gives the committed list.
+- T-SITE-025c (anywhere, automated by a unit test of `downloads-live.ts`, to write): the index of a planted zip with the folders `Books`, `Tools`, `Diagrams` and `Reports`, the `Tools` folder holding two workbooks, gives two rows in the group Spreadsheets with the workbooks' sizes and dates; a planted entry in a folder named `Other` fails the test.
 - T-SITE-025b (anywhere, page test, to write): at 1,280 and 375 pixels, in the light and dark theme, the page holds no "Or take one piece", no line above the pack card, "VCF Operations sample reports" as a group name, a page count on each book line, "hours" in a long reading time, and no sideways scroll.
