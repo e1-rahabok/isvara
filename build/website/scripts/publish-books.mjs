@@ -50,14 +50,10 @@ const PDF = {
 };
 const MIME_DOCX = 'application/vnd.openxmlformats-officedocument.wordprocessingml.document';
 const MIME_PDF = 'application/pdf';
-const MIME_XLSX = 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet';
-// Tool spreadsheets (in ./Tools) — must match app/api/download/[slug]/route.ts.
-const XLSX = ['Capacity Planning worksheet.xlsx', 'Cost and Price calculator.xlsx'];
 
 const files = [
   ...Object.values(DOCX).map((name) => ({ name, mime: MIME_DOCX, dir: 'Books' })),
   ...Object.values(PDF).map((name) => ({ name, mime: MIME_PDF, dir: 'Books' })),
-  ...XLSX.map((name) => ({ name, mime: MIME_XLSX, dir: 'Tools' })),
 ];
 const missing = files.filter((f) => !existsSync(`${f.dir}/${f.name}`)).map((f) => `${f.dir}/${f.name}`);
 if (missing.length) {

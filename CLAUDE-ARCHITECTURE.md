@@ -394,7 +394,7 @@ The ten tools (nine calculators plus one map):
   rules, alerts, reports) with a mini wireframe and copy-as-Markdown.
 - **`failover-capacity/`** — vSphere HA N+1/N+2: host grid + admission-control reserve + post-failure
   headroom bars and verdict.
-- **`capacity-planner/`** + **`cost-calculator/`** — faithful ports of the `build/website/site-logic/calculators/workbooks/*.xlsx` spreadsheets
+- **`capacity-planner/`** + **`cost-calculator/`** — faithful ports of the two spreadsheets `Capacity Planning worksheet.xlsx` and `Cost and Price calculator.xlsx`
   (reproduce cached values: 44 VMs/box, $169k budget, $758k/yr savings; re-check formulas against the
   workbooks). The cost tool omits the VKS/Kubernetes sheet.
 - **`advanced-troubleshooting/`** — the odd one out: it computes nothing. It is the Advanced
@@ -525,8 +525,8 @@ Two source folders live in `build/website/` (user-supplied, not under `book/`; `
   `.docx` from the author's copy into `Books/` (keeping the exact filenames; the PDF files are converted from the Word files, R-DEPLOY-005) and run **`npm run publish-books`**
   (`build/website/scripts/publish-books.mjs`): it replaces them in Blob `downloads/` and triggers the refresh
   workflow via `gh` (falling back to the weekly schedule if `gh` isn't authenticated).
-- **`build/website/site-logic/calculators/workbooks/`** — the source `.xlsx` for the two interactive calculators (below), also offered as a
-  download (inside the archives they sit in a `Tools/` folder).
+- **The two workbooks** of the interactive calculators (below) have one copy, in the media store under `downloads/` (inside the archives they sit in a
+  `Tools/` folder). This repository holds no copy and no code reads one from disk (R-DEPLOY-005, T-DEPLOY-005n).
 
 **Downloads (`/download`).** A page, not a header dropdown: the giveaway is four folders of files, so
 the nav item routes to `build/website/app/(about)/download/page.tsx` (an orbit of the four folders around a single
