@@ -98,6 +98,10 @@ jobs:
           npm run check:quiz
       - name: Store writers stay inside their prefixes (T-DEPLOY-005i)
         run: npm run check:store-writes
+      - name: The two workbooks have one copy, in the store (T-DEPLOY-005n)
+        run: npm run check:workbooks-in-store
+      - name: The Downloads page reads the pack's folder names (T-SITE-025c)
+        run: npm run test:downloads-live
       - name: Address builder (T-DEPLOY-005h)
         run: npm run test:store-address
       - name: Upload script rule (T-DEPLOY-005g)

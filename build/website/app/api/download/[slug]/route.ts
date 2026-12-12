@@ -8,8 +8,9 @@ import { recordDownload } from '@/site-logic/telemetry/downloadLog';
 import { downloadUrl } from '@/site-logic/common/store-address.mjs';
 
 // Node runtime: serves the downloads — the book PDFs (per Part, plus a zip of the whole guide) and
-// the two tool spreadsheets. In production these live in Vercel Blob under downloads/ (Books/ and
-// Tools/ are not deployed), so we redirect to the public object; in local dev we stream from disk.
+// the two tool spreadsheets. They live in Vercel Blob under downloads/, so we redirect to the public object.
+// The two spreadsheets have one copy, in the store (R-DEPLOY-005): no copy sits in this repository, so with no
+// store address the route has nothing to serve for them. Local dev streams the Book PDFs from ./Books.
 export const runtime = 'nodejs';
 export const maxDuration = 60; // the "all" zip fetches + archives ~48 MB
 
@@ -18,15 +19,14 @@ type Book = { id: string };
 const MIME_PDF = 'application/pdf';
 const MIME_XLSX = 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet';
 
-// slug -> download file. Book PDFs live in ./Books; tool spreadsheets in ./site-logic/calculators/workbooks. In production all
-// are served from Blob downloads/<name>; in dev they stream from <dir>/<name>. (The .docx are the
+// slug -> download file. In production all are served from Blob downloads/<name>; in dev the Book PDFs stream from
+// ./Books/<name>. (The .docx are the
 // CONTENT source converted to markdown, not a download.)
 const MIME_DRAWIO = 'application/xml';
 
 // `blob` is the object's path under downloads/ when it differs from `name` — the diagrams and the
 // sample reports live in subfolders there and have no local copy, so those 404 in dev by design.
-// `dir` is the folder name inside the archives; on disk the spreadsheets sit in site-logic/calculators/workbooks/.
-const ON_DISK: Record<'Books' | 'Tools', string> = { Books: 'Books', Tools: 'site-logic/calculators/workbooks' };
+// `dir` is the folder name inside the archives. Only the Book PDFs have a copy on disk, in ./Books.
 const FILES: Record<string, { name: string; mime: string; dir: 'Books' | 'Tools'; blob?: string }> = {
   'exec-summary': { name: 'Executive Summary.pdf', mime: MIME_PDF, dir: 'Books' },
   'part-1': { name: 'PART 1 - Concepts.pdf', mime: MIME_PDF, dir: 'Books' },
@@ -80,14 +80,14 @@ export async function GET(_req: Request, { params }: { params: Promise<{ slug: s
   if (slug === 'pack') {
     if (base) return new Response(null, { status: 307, headers: { Location: blobUrl(base, PACK_NAME) } });
     // No Blob locally, and Diagrams/ and Reports/ are not in the repo, so dev serves what it can:
-    // the Part PDFs and the spreadsheets, foldered the same way.
+    // the Part PDFs, foldered the same way.
     const local: ZipEntry[] = [];
     for (const f of Object.values(FILES)) {
-      if (f.blob) continue; // Blob-only (Diagrams/, Reports/): nothing on disk to read
+      if (f.blob || f.dir !== 'Books') continue; // Blob-only (Diagrams/, Reports/, Tools/): nothing on disk to read
       try {
         local.push({
           name: `${f.dir}/${f.name}`,
-          data: fs.readFileSync(path.join(process.cwd(), ON_DISK[f.dir], f.name)),
+          data: fs.readFileSync(path.join(process.cwd(), 'Books', f.name)),
         });
       } catch { /* absent in this checkout */ }
     }
@@ -112,7 +112,7 @@ export async function GET(_req: Request, { params }: { params: Promise<{ slug: s
     const ids = (books as Book[]).map((b) => b.id).filter((id) => FILES[id]?.mime === MIME_PDF);
     let entries: ZipEntry[];
     try {
-      entries = ids.map((id) => ({ name: FILES[id].name, data: fs.readFileSync(path.join(process.cwd(), ON_DISK[FILES[id].dir], FILES[id].name)) }));
+      entries = ids.map((id) => ({ name: FILES[id].name, data: fs.readFileSync(path.join(process.cwd(), 'Books', FILES[id].name)) }));
     } catch {
       return new Response('Guide archive unavailable', { status: 502 });
     }
@@ -137,8 +137,9 @@ export async function GET(_req: Request, { params }: { params: Promise<{ slug: s
   // Production: 307 to the public file in Blob (same store as the figures, under downloads/).
   if (base) return new Response(null, { status: 307, headers: { Location: blobUrl(base, file.blob ?? file.name) } });
 
-  // Local dev fallback: stream the file from disk.
-  const abs = path.join(process.cwd(), ON_DISK[file.dir], file.name);
+  // Local dev fallback: a Book PDF streams from ./Books; every other file lives in the store alone.
+  if (file.dir !== 'Books' || file.blob) return new Response('File missing', { status: 404 });
+  const abs = path.join(process.cwd(), 'Books', file.name);
   let size: number;
   try {
     size = fs.statSync(abs).size;

@@ -23,7 +23,7 @@ const BOOK_PDF: Record<string, string> = {
   'part-3': 'PART 3 - Counters',
   'part-4': 'PART 4 - Miscellaneous',
 };
-const FOLDER_OF_ZIP: Record<string, DownloadGroup['id']> = { Calculators: 'tools', Diagrams: 'diagrams', Reports: 'reports' };
+const FOLDER_OF_ZIP: Record<string, DownloadGroup['id']> = { Tools: 'tools', Diagrams: 'diagrams', Reports: 'reports' };
 
 const sizeText = (b: number) => (b >= 1048576 ? `${Math.round(b / 1048576)} MB` : `${Math.round(b / 1024)} KB`);
 const kindOf = (name: string) => {

@@ -18,10 +18,9 @@ if (!TOKEN) {
 
 const MIME_DOCX = 'application/vnd.openxmlformats-officedocument.wordprocessingml.document';
 const MIME_PDF = 'application/pdf';
-const MIME_XLSX = 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet';
 // Files to publish to downloads/ (must match app/api/download/[slug]/route.ts): the .pdf users
-// download and the .xlsx tool spreadsheets (from ./site-logic/calculators/workbooks), plus the source .docx the refresh
-// workflow pulls to regenerate the markdown.
+// download, plus the source .docx the refresh workflow pulls to regenerate the markdown. The two workbooks have one
+// copy, in the store (R-DEPLOY-005): this script neither reads nor writes them.
 const FILES = [
   { name: 'Executive Summary.docx', mime: MIME_DOCX, dir: 'Books' },
   { name: 'PART 1 - Concepts.docx', mime: MIME_DOCX, dir: 'Books' },
@@ -33,8 +32,6 @@ const FILES = [
   { name: 'PART 2 - Consumption.pdf', mime: MIME_PDF, dir: 'Books' },
   { name: 'PART 3 - Counters.pdf', mime: MIME_PDF, dir: 'Books' },
   { name: 'PART 4 - Miscellaneous.pdf', mime: MIME_PDF, dir: 'Books' },
-  { name: 'Capacity Planning worksheet.xlsx', mime: MIME_XLSX, dir: 'site-logic/calculators/workbooks' },
-  { name: 'Cost and Price calculator.xlsx', mime: MIME_XLSX, dir: 'site-logic/calculators/workbooks' },
 ];
 
 for (const { name, mime, dir } of FILES) {

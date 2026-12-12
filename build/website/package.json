@@ -95,6 +95,8 @@
     "check:indexing": "node ../../qa/check-indexing.mjs",
     "check:measurement-scripts": "node ../../qa/check-measurement-scripts.mjs",
     "check:store-writes": "node ../../qa/check-store-writes.mjs",
+    "check:workbooks-in-store": "node ../../qa/check-workbooks-in-store.mjs",
+    "test:downloads-live": "node ../../qa/test-downloads-live.mjs",
     "test:store-address": "node ../../qa/test-store-address.mjs",
     "test:edition-upload": "node ../../qa/test-edition-upload.mjs",
     "report:edition-files": "node scripts/report-edition-files.mjs",
