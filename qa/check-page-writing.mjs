@@ -12,6 +12,7 @@ import { tmpdir } from 'node:os'
 import { pathToFileURL } from 'node:url'
 import { wordingEntry } from './lib/wording.mjs'
 import { createRequire } from 'node:module'
+import { correctionFor } from '../build/website/site-logic/practice/correction.mjs'
 import { loadIncidents } from './lib/incidents.mjs'
 import { alnum, decode, authorStrings, svgText, visibleText, checkHtml, knowledgeParts, knowledgeText, checkIncidents, checkSvg, parseLists, withoutScripts } from '../build/website/site-logic/writing/pageWriting.mjs'
 import { field, readExport } from '../build/website/scripts/lib/export-reader.mjs'
@@ -170,6 +171,9 @@ const knowledgeLines = knowledgeRecs.flatMap(knowledgeParts)
   authorTexts = authorStrings(INCIDENTS)
   // The author's corrections on /leaders are his own lines (R-SITE-014): `line` of book/leaders.json (the struck lines are Claude's and are read).
   for (const r of JSON.parse(readFileSync('book/leaders.json', 'utf8'))) authorTexts.push(r.line)
+  // The correction under the home page's quote is the author's text, cut to two or three sentences (R-SITE-002): his CIO brief line, or the Book's sentences of the quote.
+  const leaders = JSON.parse(readFileSync('book/leaders.json', 'utf8'))
+  for (const w of JSON.parse(readFileSync('book/quote-weeks.json', 'utf8'))) { const c = correctionFor(w, leaders); if (c) authorTexts.push(c) }
   for (const p of checkIncidents(INCIDENTS, lists)) problems.push(`${p.where} line ${p.line}: ${p.rule} (“${p.text}”)`)
   console.log(`read ${INCIDENTS.length} incidents of the 2am game`)
 }

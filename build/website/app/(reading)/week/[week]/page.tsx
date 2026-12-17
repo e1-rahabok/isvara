@@ -11,6 +11,13 @@ const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 
 const dayLabel = (iso: string) => `${Number(iso.slice(8))} ${MONTHS[Number(iso.slice(5, 7)) - 1]} ${iso.slice(0, 4)}`;
 const clip = (s: string, n: number) => (s.length <= n ? s : `${s.slice(0, n - 1).replace(/\s+\S*$/, '')}…`);
 
+// The source line names headings of the Book, which are the author's words: each heading is marked as the Book's text.
+const SOURCE_MARK = '\u0001';
+function splitSourceLine(line: string) {
+  const at = line.indexOf(SOURCE_MARK);
+  return at < 0 ? { before: line, after: '' } : { before: line.slice(0, at), after: line.slice(at + 1) };
+}
+
 type Props = { params: Promise<{ week: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -37,6 +44,7 @@ export default async function Week({ params }: Props) {
   const w = quoteOfWeek(week);
   if (!w) notFound();
   const q = w.quote;
+  const sourceLine = splitSourceLine(wording('week', 'source-line', { source: SOURCE_MARK }));
   return (
     <main style={{ maxWidth: '820px', margin: '0 auto', padding: 'clamp(28px,4vw,56px) clamp(18px,4vw,40px) clamp(64px,8vw,104px)' }}>
       <p style={{ fontFamily: MONO, fontSize: '12px', letterSpacing: '.08em', textTransform: 'uppercase', color: 'var(--accent)', margin: '0 0 18px' }}>
@@ -57,7 +65,11 @@ export default async function Week({ params }: Props) {
         <blockquote data-source="book" style={{ margin: 0 }}>“{q.quote}”</blockquote>
       </h1>
       <p style={{ margin: '0 0 32px', color: 'var(--mute)', fontSize: '14px', lineHeight: 1.5 }}>
-        {wording('week', 'source-line', { source: q.source })}
+        {sourceLine.before}
+        {q.source.split(', ').map((part, i) => (
+          <span key={i}>{i > 0 && ', '}<span data-source="book">{part}</span></span>
+        ))}
+        {sourceLine.after}
       </p>
 
       {q.paragraphs.length > 0 && (
