@@ -98,9 +98,9 @@ export default async function Week({ params }: Props) {
       <nav aria-labelledby="read-on">
         <h2 id="read-on" style={{ fontSize: '19px', margin: '0 0 12px', color: 'var(--ink)' }}>{wording('week', 'read-on-heading')}</h2>
         <ul style={{ margin: 0, paddingLeft: '20px', lineHeight: 1.9, fontSize: '16px' }}>
-          <li><Link href={q.section.href} style={{ color: 'var(--accent)' }}>{q.section.title}</Link>, {wording('week', 'section-of-quote')}</li>
+          <li><Link href={q.section.href} style={{ color: 'var(--accent)' }}><span data-source="book">{q.section.title}</span></Link>, {wording('week', 'section-of-quote')}</li>
           {q.links.filter((l) => l.href !== q.section.href).map((l) => (
-            <li key={l.href}><Link href={l.href} style={{ color: 'var(--accent)' }}>{l.title}</Link></li>
+            <li key={l.href}><Link href={l.href} style={{ color: 'var(--accent)' }}><span data-source="book">{l.title}</span></Link></li>
           ))}
         </ul>
       </nav>
