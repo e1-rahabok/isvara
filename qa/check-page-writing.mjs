@@ -12,6 +12,8 @@ import { tmpdir } from 'node:os'
 import { pathToFileURL } from 'node:url'
 import { wordingEntry } from './lib/wording.mjs'
 import { createRequire } from 'node:module'
+import { correctionFor } from '../build/website/site-logic/practice/correction.mjs'
+import { WEEK_ONE_MONDAY, weekId } from '../build/website/site-logic/practice/quoteWeek.mjs'
 import { loadIncidents } from './lib/incidents.mjs'
 import { alnum, decode, authorStrings, svgText, visibleText, checkHtml, knowledgeParts, knowledgeText, checkIncidents, checkSvg, parseLists, withoutScripts } from '../build/website/site-logic/writing/pageWriting.mjs'
 import { field, readExport } from '../build/website/scripts/lib/export-reader.mjs'
@@ -170,6 +172,9 @@ const knowledgeLines = knowledgeRecs.flatMap(knowledgeParts)
   authorTexts = authorStrings(INCIDENTS)
   // The author's corrections on /leaders are his own lines (R-SITE-014): `line` of book/leaders.json (the struck lines are Claude's and are read).
   for (const r of JSON.parse(readFileSync('book/leaders.json', 'utf8'))) authorTexts.push(r.line)
+  // The correction under the home page's quote is the author's text, cut to two or three sentences (R-SITE-002): his CIO brief line, or the Book's sentences of the quote.
+  const leaders = JSON.parse(readFileSync('book/leaders.json', 'utf8'))
+  for (const w of JSON.parse(readFileSync('book/quote-weeks.json', 'utf8'))) { const c = correctionFor(w, leaders); if (c) authorTexts.push(c) }
   for (const p of checkIncidents(INCIDENTS, lists)) problems.push(`${p.where} line ${p.line}: ${p.rule} (“${p.text}”)`)
   console.log(`read ${INCIDENTS.length} incidents of the 2am game`)
 }
@@ -185,6 +190,11 @@ if (base) {
   const sitemap = await fetch(new URL('/sitemap.xml', base)).then((r) => (r.ok ? r.text() : ''))
   for (const m of sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)) queue.push(new URL(m[1]).pathname)
   for (const extra of ['/result', '/fleet']) queue.push(extra)
+  // Every week of the quote schedule: the home page links only to the current one, and the next week's text can break the rules (R-SITE-012).
+  const weekCount = JSON.parse(readFileSync('book/quote-weeks.json', 'utf8')).length
+  const weekOne = Math.floor(Date.parse(`${WEEK_ONE_MONDAY}T00:00:00Z`) / 86400000)
+  const weekPages = Array.from({ length: weekCount }, (_, i) => `/week/${weekId(weekOne + 7 * i)}`)
+  queue.push(...weekPages)
   while (queue.length) {
     const p = queue.shift().replace(/\/+$/, '') || '/'
     if (seen.has(p) || skip(p)) continue
@@ -204,6 +214,7 @@ if (base) {
       if (m[1].startsWith('/') && !m[1].startsWith('//')) queue.push(m[1])
     }
   }
+  for (const w of weekPages) if (!seen.has(w)) problems.push(`${w}: a week of the quote schedule was not read`)
   console.log(`read ${seen.size} pages of ${base}`)
   if (seen.size < 10) problems.push(`only ${seen.size} pages found at ${base}: the crawl did not reach the site`)
 }

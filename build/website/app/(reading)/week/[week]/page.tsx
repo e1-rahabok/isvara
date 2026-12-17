@@ -11,6 +11,13 @@ const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 
 const dayLabel = (iso: string) => `${Number(iso.slice(8))} ${MONTHS[Number(iso.slice(5, 7)) - 1]} ${iso.slice(0, 4)}`;
 const clip = (s: string, n: number) => (s.length <= n ? s : `${s.slice(0, n - 1).replace(/\s+\S*$/, '')}…`);
 
+// The source line names headings of the Book, which are the author's words: each heading is marked as the Book's text.
+const SOURCE_MARK = '\u0001';
+function splitSourceLine(line: string) {
+  const at = line.indexOf(SOURCE_MARK);
+  return at < 0 ? { before: line, after: '' } : { before: line.slice(0, at), after: line.slice(at + 1) };
+}
+
 type Props = { params: Promise<{ week: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -32,11 +39,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 // One week's quote and what it rests on (R-SITE-012): the sentence, the Book's paragraphs around it,
 // a figure of the Book, and links to the sections it rests on. Every sentence is the author's, from the Book.
 export default async function Week({ params }: Props) {
-  const sp5 = wording('common', 'sp5-framework');
   const { week } = await params;
   const w = quoteOfWeek(week);
   if (!w) notFound();
   const q = w.quote;
+  const sourceLine = splitSourceLine(wording('week', 'source-line', { source: SOURCE_MARK }));
   return (
     <main style={{ maxWidth: '820px', margin: '0 auto', padding: 'clamp(28px,4vw,56px) clamp(18px,4vw,40px) clamp(64px,8vw,104px)' }}>
       <p style={{ fontFamily: MONO, fontSize: '12px', letterSpacing: '.08em', textTransform: 'uppercase', color: 'var(--accent)', margin: '0 0 18px' }}>
@@ -57,7 +64,11 @@ export default async function Week({ params }: Props) {
         <blockquote data-source="book" style={{ margin: 0 }}>“{q.quote}”</blockquote>
       </h1>
       <p style={{ margin: '0 0 32px', color: 'var(--mute)', fontSize: '14px', lineHeight: 1.5 }}>
-        {wording('week', 'source-line', { source: q.source })}
+        {sourceLine.before}
+        {q.source.split(', ').map((part, i) => (
+          <span key={i}>{i > 0 && ', '}<span data-source="book">{part}</span></span>
+        ))}
+        {sourceLine.after}
       </p>
 
       {q.paragraphs.length > 0 && (
@@ -82,14 +93,14 @@ export default async function Week({ params }: Props) {
         </figure>
       )}
 
-      <p style={{ margin: '0 0 28px', fontSize: '16px' }}><Link href="/leaders" style={{ color: 'var(--accent)', fontWeight: 600 }}>{wording('week', 'leaders-link', { sp5 })}</Link></p>
+      <p style={{ margin: '0 0 28px', fontSize: '16px' }}><Link href="/leaders" style={{ color: 'var(--accent)', fontWeight: 600 }}>{wording('week', 'leaders-link')}</Link></p>
 
       <nav aria-labelledby="read-on">
         <h2 id="read-on" style={{ fontSize: '19px', margin: '0 0 12px', color: 'var(--ink)' }}>{wording('week', 'read-on-heading')}</h2>
         <ul style={{ margin: 0, paddingLeft: '20px', lineHeight: 1.9, fontSize: '16px' }}>
-          <li><Link href={q.section.href} style={{ color: 'var(--accent)' }}>{q.section.title}</Link>, {wording('week', 'section-of-quote')}</li>
+          <li><Link href={q.section.href} style={{ color: 'var(--accent)' }}><span data-source="book">{q.section.title}</span></Link>, {wording('week', 'section-of-quote')}</li>
           {q.links.filter((l) => l.href !== q.section.href).map((l) => (
-            <li key={l.href}><Link href={l.href} style={{ color: 'var(--accent)' }}>{l.title}</Link></li>
+            <li key={l.href}><Link href={l.href} style={{ color: 'var(--accent)' }}><span data-source="book">{l.title}</span></Link></li>
           ))}
         </ul>
       </nav>

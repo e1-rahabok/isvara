@@ -34,7 +34,7 @@ export function QuoteOfTheWeek({ items, initial }: { items: Item[]; initial: { i
       )}
       {q.strike && q.correction && (
         <span data-correction className="home-correction" style={{ display: 'block' }}>
-          <b style={{ fontWeight: 600 }}>{wording('home', 'correction-intro')}</b> {q.correction}
+          <b style={{ fontWeight: 600 }}>{wording('home', 'correction-intro')}</b> <span data-source="author">{q.correction}</span>
         </span>
       )}
     </Link>

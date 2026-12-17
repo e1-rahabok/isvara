@@ -35,8 +35,8 @@ A figure from the Book section {title}
 From the Book section {title}
 
 ## leaders-link
-<!-- Shown: the link to the CIO brief page; keep {sp5}, which the site fills with the name and the definition of the framework -->
-All the author’s corrections to {sp5}, on one page for leaders →
+<!-- Shown: the link to the CIO brief page -->
+All the author’s corrections, on one page for leaders →
 
 ## read-on-heading
 <!-- Shown: the heading above the links to the Book -->
