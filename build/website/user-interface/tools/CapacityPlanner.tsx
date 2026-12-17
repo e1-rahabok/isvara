@@ -285,10 +285,13 @@ export default function CapacityPlanner() {
             </div>
             <div data-count-cards style={{ display: 'flex', flexWrap: 'wrap', gap: '12px' }}>
               {CLASSES.map((c, i) => (
-                <div key={c} data-count-card={c} style={{ flex: '0 1 190px', minWidth: 0, padding: '14px 16px', borderRadius: '14px', border: `1px solid ${classEdge(i)}`, background: classTint(i) }}>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '9px', fontSize: '16px', fontWeight: 600 }}><Medal i={i} size={22} />{c}</div>
-                  <div style={{ marginTop: '10px', maxWidth: '120px' }}><CellInput big label={wording('tool-capacity-planner', 'cell-count', { class: c })} value={inp.counts[i]} onChange={setAt('counts', i)} /></div>
-                  <div style={{ marginTop: '8px', fontFamily: MONO, fontSize: '12px', color: 'var(--mute)' }}>{wording('tool-capacity-planner', 'mix-share', { share: fmt.pct(share(i)) })}</div>
+                <div key={c} data-count-card={c} style={{ flex: '1 1 260px', maxWidth: '340px', minWidth: 0, padding: '14px 16px', borderRadius: '14px', border: `1px solid ${classEdge(i)}`, background: classTint(i) }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+                    <Medal i={i} size={34} />
+                    <span style={{ flex: 1, fontSize: '16px', fontWeight: 600 }}>{c}</span>
+                    <div style={{ width: '96px' }}><CellInput big label={wording('tool-capacity-planner', 'cell-count', { class: c })} value={inp.counts[i]} onChange={setAt('counts', i)} /></div>
+                  </div>
+                  <div style={{ marginTop: '8px', fontSize: '14px', fontWeight: 600, color: 'var(--ink)' }}>{wording('tool-capacity-planner', 'mix-share', { share: fmt.pct(share(i)) })}</div>
                 </div>
               ))}
             </div>
