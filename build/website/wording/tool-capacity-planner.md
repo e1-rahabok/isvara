@@ -244,7 +244,7 @@ CPU threads
 
 ## bar-cpu-ghz
 <!-- Shown: the name of the second bar under the fields of step 3 -->
-CPU GHz
+CPU Compute Cycles
 
 ## bar-memory
 <!-- Shown: the name of the third bar under the fields of step 3 -->
