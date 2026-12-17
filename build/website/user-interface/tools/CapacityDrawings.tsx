@@ -162,24 +162,36 @@ export function ClusterSum({ hosts, ha, fit }: { hosts: number; ha: number; fit:
 }
 
 /** Step 3: total capacity of one host in three regions: the hypervisor's share (hatched), the usable part (filled) and the buffer. */
-export function UsableBar({ label, total, overhead, buffer, unit }: { label: string; total: number; overhead: number; buffer: number; unit: string }) {
+export function UsableBar({ label, total, overhead, buffer, unit, color = 'var(--accent)' }: { label: string; total: number; overhead: number; buffer: number; unit: string; color?: string }) {
   const wording = useWording();
   const usable = total - overhead - buffer;
   return (
     <div data-usable-bar>
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: '12px', fontSize: '14px', color: 'var(--ink3)' }}>
-        <span>{label}</span>
-        <span style={{ fontFamily: MONO, fontSize: '15px', fontWeight: 600, color: 'var(--ink)', fontVariantNumeric: 'tabular-nums' }}>{fmt.int(usable)}<span style={{ fontSize: '11.5px', fontWeight: 400, color: 'var(--mute)' }}> {unit}</span></span>
-      </div>
+      <div style={{ fontSize: '14px', color: 'var(--ink3)' }}>{label}</div>
       <div style={{ display: 'flex', height: '14px', marginTop: '6px', borderRadius: '7px', overflow: 'hidden', border: '1px solid rgba(var(--line-rgb),.18)', background: 'var(--bg)' }}>
         <span data-bar-part="hypervisor" title={wording('tool-capacity-planner', 'bar-hypervisor')} style={{ width: pctOf(overhead, total), background: HATCH }} />
-        <span data-bar-part="usable" title={wording('tool-capacity-planner', 'bar-usable')} style={{ flex: 1, background: 'var(--accent)', opacity: 0.85 }} />
+        <span data-bar-part="usable" title={wording('tool-capacity-planner', 'bar-usable')} style={{ flex: 1, background: color, opacity: 0.85 }} />
         <span data-bar-part="buffer" title={wording('tool-capacity-planner', 'bar-buffer')} style={{ width: pctOf(buffer, total), background: BUFFER_COLOR }} />
       </div>
+      <ThreeNumbers hyp={overhead} usable={usable} buf={buffer} unit={unit} color={color} />
     </div>
   );
 }
 const BUFFER_COLOR = '#d4467d';
+/** The three numbers under a bar: hypervisor, usable and buffer, each with its colour and unit. The bar is the total. */
+function ThreeNumbers({ hyp, usable, buf, unit, color }: { hyp: number; usable: number; buf: number; unit: string; color: string }) {
+  const wording = useWording();
+  const num: React.CSSProperties = { display: 'inline-flex', alignItems: 'baseline', gap: '5px', fontFamily: MONO, fontSize: '12.5px', color: 'var(--ink)', fontVariantNumeric: 'tabular-nums', whiteSpace: 'nowrap' };
+  const dot = (bg: string): React.CSSProperties => ({ width: '10px', height: '8px', borderRadius: '2px', background: bg, alignSelf: 'center' });
+  const small: React.CSSProperties = { fontSize: '10.5px', color: 'var(--mute)' };
+  return (
+    <span style={{ display: 'flex', flexWrap: 'wrap', gap: '4px 14px', marginTop: '6px' }}>
+      <span data-model-number="hypervisor" title={wording('tool-capacity-planner', 'bar-hypervisor')} style={num}><span aria-hidden style={dot(HATCH)} />{fmt.int(hyp)}<span style={small}>{unit}</span></span>
+      <span data-model-number="usable" title={wording('tool-capacity-planner', 'bar-usable')} style={num}><span aria-hidden style={dot(color)} />{fmt.int(usable)}<span style={small}>{unit}</span></span>
+      <span data-model-number="buffer" title={wording('tool-capacity-planner', 'bar-buffer')} style={num}><span aria-hidden style={dot(BUFFER_COLOR)} />{fmt.int(buf)}<span style={small}>{unit}</span></span>
+    </span>
+  );
+}
 export function UsableLegend() {
   const wording = useWording();
   return (
@@ -203,13 +215,9 @@ const lineTotal = (value: number, ratio: number, parts: ModelParts) => {
 /** One line of a model: a name, a bar that is the total of three regions (hypervisor, usable, buffer) with no empty part,
  *  and the three numbers under it. `den` is the length that fills the whole width. */
 function ModelLine({ name, value, unit, ratio, den, color, parts }: { name: string; value: number; unit: string; ratio: number; den: number; color: string; parts: ModelParts }) {
-  const wording = useWording();
   const r = Number.isFinite(ratio) && ratio > 0 ? ratio : 1;
   const hyp = parts.hyp * r, buf = parts.buf * r;
   const at = (x: number) => `${den > 0 ? Math.min(100, Math.max(0, (x / den) * 100)) : 0}%`;
-  const num: React.CSSProperties = { display: 'inline-flex', alignItems: 'baseline', gap: '5px', fontFamily: MONO, fontSize: '12.5px', color: 'var(--ink)', fontVariantNumeric: 'tabular-nums', whiteSpace: 'nowrap' };
-  const dot = (bg: string): React.CSSProperties => ({ width: '10px', height: '8px', borderRadius: '2px', background: bg, alignSelf: 'center' });
-  const small: React.CSSProperties = { fontSize: '10.5px', color: 'var(--mute)' };
   return (
     <div data-model-line style={{ display: 'grid', gridTemplateColumns: name ? '64px minmax(0,1fr)' : 'minmax(0,1fr)', gap: '4px 10px', alignItems: 'center' }}>
       {name && <span style={{ fontFamily: MONO, fontSize: '11.5px', color: 'var(--mute)' }}>{name}</span>}
@@ -219,11 +227,7 @@ function ModelLine({ name, value, unit, ratio, den, color, parts }: { name: stri
           <span data-bar-part="usable" style={{ width: `${(value / lineTotal(value, ratio, parts)) * 100}%`, background: color }} />
           <span data-bar-part="buffer" style={{ width: `${(buf / lineTotal(value, ratio, parts)) * 100}%`, background: BUFFER_COLOR }} />
         </span>
-        <span style={{ display: 'flex', flexWrap: 'wrap', gap: '4px 14px' }}>
-          <span data-model-number="hypervisor" title={wording('tool-capacity-planner', 'bar-hypervisor')} style={num}><span aria-hidden style={dot(HATCH)} />{fmt.int(hyp)}<span style={small}>{unit}</span></span>
-          <span data-model-number="usable" title={wording('tool-capacity-planner', 'bar-usable')} style={num}><span aria-hidden style={dot(color)} />{fmt.int(value)}<span style={small}>{unit}</span></span>
-          <span data-model-number="buffer" title={wording('tool-capacity-planner', 'bar-buffer')} style={num}><span aria-hidden style={dot(BUFFER_COLOR)} />{fmt.int(buf)}<span style={small}>{unit}</span></span>
-        </span>
+        <ThreeNumbers hyp={hyp} usable={value} buf={buf} unit={unit} color={color} />
       </div>
     </div>
   );
