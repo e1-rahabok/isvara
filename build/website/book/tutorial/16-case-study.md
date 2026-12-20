@@ -166,6 +166,13 @@ Four connected repositories make one product. A knowledge service answers like a
 - **The follow-up.** The author asked for six boxes of one size, a corrected price sentence and no "Takes from" or "Gives" lines. The sentence named 1 TB of disk and a flat 15% for services. The workbook holds 500 GB and 15%, 5% and 5%. The builder left the maths alone and asked. The author kept the workbook, and the sentence now says so.
 - **Lesson of the follow-up.** Ask before the author's wording changes a number. The site's page checks read the tutorial text, and the workspace does not run them. Write out each abbreviation at its first use. Keep each sentence short. Read the bill before moving a job. The monthly price refresh took one minute, and the cost sat in the checks run on every push. A check allowance belongs to one route. An instruction to lower it names the route that holds the sentence. A test of equal boxes also measures where the text starts inside each box. QA found a gap of 7 pixels that the box-height test had passed.
 
+## Day twenty: the CPU flows by layer
+
+- **The question.** The author reviewed the VM CPU flow of Agent E2 and asked for the same layering for CPU as for memory: one flow file each for the Guest OS, the VM, the resource pool, the ESXi host and the cluster. A lower layer causes the upper one, so a flow hands off only downward. The rulings are in the author's record, section "The CPU flows" (spec/author-input/2026-12-20-level-2-flows.md).
+- **What happened.** The builder rewrote the VM flow and wrote four new ones. Every check names a catalog row. The PCM adapter's metric files hold the same numbers as the catalog, so no number is typed in a flow. The last step is the same everywhere: events, logs, then Broadcom KB articles. The first push failed CI twice. The workspace branch had to contain the head of main, and the roadmap line had to be on main before the check on the other repository could pass. Then QA found that the merge of main had kept an old copy of a review page, which undid another thread's wording.
+- **The retrieval check.** The reading budget is fixed. The new flows are relevant, so they take space from the files at the end of the list. Complete questions fell from 252 to 251 of 291. The main file was never missing. Trimming the flows changed nothing, so QA accepted the loss.
+- **Lesson.** When two repositories use one branch name, merge main into both before the first push, and take pages you did not change from main again. After a rewrite, measure retrieval before and after, and name the cause of each lost file. Put the author's review rules in the file that owns them, so the next flow follows them.
+
 ## Lessons by chapter
 
 | Chapter | Lesson |
@@ -210,3 +217,5 @@ Four connected repositories make one product. A knowledge service answers like a
 | 7 | A test of equal boxes also measures where the text starts inside each box |
 | 7 | Asked for pictures over words: cut the text, then draw what is left |
 | 7 | Pairing tables by text: check the row shape before a merge |
+| 12 | After a merge of main, take the pages you did not change from main again |
+| 7 | After a rewrite, measure retrieval before and after and name each lost file |
