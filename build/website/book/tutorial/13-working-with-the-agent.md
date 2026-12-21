@@ -91,7 +91,7 @@ You are the domain expert and the user. The agent has three roles: architect, im
 
 ## Facts of your field
 
-The agent states no fact of your field from memory. Keep the facts in knowledge files, and have each session read only the files its task covers. Every number, threshold, term and diagram label that a change states comes from one of them. QA writes a row for each fact, with the file, the section and the quoted line, and a fact with no file fails the build. When the files settle a field question, the agent decides it and says why. It asks you only when the files are silent or disagree.
+The agent states no fact of your field from memory. Keep the facts in knowledge files, and have each session read only the files its task covers. Every number, threshold, term and diagram label that a change states comes from one of them. QA writes a row for each fact, with the file, the section and the quoted line, and a fact with no file fails the build. When the files settle a field question, the agent decides it and says why. When the files are silent on a fact the work needs, the agent adds it to the right file with its source, and the change goes through QA like any other. It asks you only for what no file holds, or when the files disagree.
 
 ## Input and rulings
 
