@@ -17,6 +17,8 @@ Shows an expert, architect or consultant how to turn what they know into files t
 6. Look inside: three examples opened at `/knowledge/<id>`.
 7. What you need, and the limits.
 
+Each chapter is one page: one infographic, at most 150 words, sentences of at most 15 words.
+
 ## Actions of the visitor
 
 - Open a chapter, an example or the benchmark report.
