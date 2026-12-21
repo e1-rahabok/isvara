@@ -200,7 +200,7 @@ Your knowledge lets a small model match a large one.
 
 ## step-2
 <!-- Shown: the line under the title of step 2 -->
-Five stages, four of them run by your code.
+Your code runs every stage except the writing.
 
 ## step-3
 <!-- Shown: the line under the title of step 3 -->
