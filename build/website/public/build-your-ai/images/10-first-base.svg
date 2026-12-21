@@ -1,31 +1,27 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 280" role="img" aria-label="Six steps of a first knowledge base: ten questions, one source note, digest, lint, ask, fix at the source" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="280" viewBox="0 0 960 280" role="img" aria-label="Six steps of a first knowledge base: ten questions, one source note, digest, lint, ask, fix at the source" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif">
   <title>Six steps of a first knowledge base: ten questions, one source note, digest, lint, ask, fix at the source</title>
+  <defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6b7785"/></marker></defs>
   <rect x="20" y="80" width="135" height="100" rx="12" fill="#e8ecf1" stroke="#8a97a6" stroke-width="2.5"/>
-  <text x="87.5" y="126.2" text-anchor="middle" font-size="19" font-weight="700" fill="#1c2430">Ten</text>
-  <text x="87.5" y="149.0" text-anchor="middle" font-size="19" font-weight="700" fill="#1c2430">questions</text>
+  <text x="87.5" y="124.3" text-anchor="middle" font-size="19" font-weight="bold" fill="#1c2430">Ten</text>
+  <text x="87.5" y="147.1" text-anchor="middle" font-size="19" font-weight="bold" fill="#1c2430">questions</text>
   <rect x="177" y="80" width="135" height="100" rx="12" fill="#e8ecf1" stroke="#8a97a6" stroke-width="2.5"/>
-  <text x="244.5" y="126.2" text-anchor="middle" font-size="19" font-weight="700" fill="#1c2430">One source</text>
-  <text x="244.5" y="149.0" text-anchor="middle" font-size="19" font-weight="700" fill="#1c2430">note</text>
+  <text x="244.5" y="124.3" text-anchor="middle" font-size="19" font-weight="bold" fill="#1c2430">One source</text>
+  <text x="244.5" y="147.1" text-anchor="middle" font-size="19" font-weight="bold" fill="#1c2430">note</text>
   <rect x="334" y="80" width="135" height="100" rx="12" fill="#d8f0e0" stroke="#2e9e5b" stroke-width="2.5"/>
-  <text x="401.5" y="137.6" text-anchor="middle" font-size="19" font-weight="700" fill="#1c2430">Digest</text>
+  <text x="401.5" y="135.7" text-anchor="middle" font-size="19" font-weight="bold" fill="#1c2430">Digest</text>
   <rect x="491" y="80" width="135" height="100" rx="12" fill="#e9defa" stroke="#8a5cc7" stroke-width="2.5"/>
-  <text x="558.5" y="137.6" text-anchor="middle" font-size="19" font-weight="700" fill="#1c2430">Lint</text>
+  <text x="558.5" y="135.7" text-anchor="middle" font-size="19" font-weight="bold" fill="#1c2430">Lint</text>
   <rect x="648" y="80" width="135" height="100" rx="12" fill="#fde6cf" stroke="#d9822b" stroke-width="2.5"/>
-  <text x="715.5" y="126.2" text-anchor="middle" font-size="19" font-weight="700" fill="#1c2430">Ask the</text>
-  <text x="715.5" y="149.0" text-anchor="middle" font-size="19" font-weight="700" fill="#1c2430">ten</text>
+  <text x="715.5" y="124.3" text-anchor="middle" font-size="19" font-weight="bold" fill="#1c2430">Ask the</text>
+  <text x="715.5" y="147.1" text-anchor="middle" font-size="19" font-weight="bold" fill="#1c2430">ten</text>
   <rect x="805" y="80" width="135" height="100" rx="12" fill="#e8ecf1" stroke="#8a97a6" stroke-width="2.5"/>
-  <text x="872.5" y="126.2" text-anchor="middle" font-size="19" font-weight="700" fill="#1c2430">Fix at the</text>
-  <text x="872.5" y="149.0" text-anchor="middle" font-size="19" font-weight="700" fill="#1c2430">source</text>
-  <line x1="159" y1="130" x2="164" y2="130" stroke="#6b7785" stroke-width="3"/>
-  <path d="M173 130 l-12 -7 l0 14 z" fill="#6b7785"/>
-  <line x1="316" y1="130" x2="321" y2="130" stroke="#6b7785" stroke-width="3"/>
-  <path d="M330 130 l-12 -7 l0 14 z" fill="#6b7785"/>
-  <line x1="473" y1="130" x2="478" y2="130" stroke="#6b7785" stroke-width="3"/>
-  <path d="M487 130 l-12 -7 l0 14 z" fill="#6b7785"/>
-  <line x1="630" y1="130" x2="635" y2="130" stroke="#6b7785" stroke-width="3"/>
-  <path d="M644 130 l-12 -7 l0 14 z" fill="#6b7785"/>
-  <line x1="787" y1="130" x2="792" y2="130" stroke="#6b7785" stroke-width="3"/>
-  <path d="M801 130 l-12 -7 l0 14 z" fill="#6b7785"/>
-  <path d="M872 182 L872 225 L244 225 L244 188" fill="none" stroke="#6b7785" stroke-width="3" stroke-dasharray="7 6"/>
-  <text x="480" y="258" text-anchor="middle" font-size="16" fill="#8693a3">Repeat until the ten answers hold</text>
+  <text x="872.5" y="124.3" text-anchor="middle" font-size="19" font-weight="bold" fill="#1c2430">Fix at the</text>
+  <text x="872.5" y="147.1" text-anchor="middle" font-size="19" font-weight="bold" fill="#1c2430">source</text>
+  <path d="M 159 130 L 173 130" fill="none" stroke="#6b7785" stroke-width="3" marker-end="url(#ah)"/>
+  <path d="M 316 130 L 330 130" fill="none" stroke="#6b7785" stroke-width="3" marker-end="url(#ah)"/>
+  <path d="M 473 130 L 487 130" fill="none" stroke="#6b7785" stroke-width="3" marker-end="url(#ah)"/>
+  <path d="M 630 130 L 644 130" fill="none" stroke="#6b7785" stroke-width="3" marker-end="url(#ah)"/>
+  <path d="M 787 130 L 801 130" fill="none" stroke="#6b7785" stroke-width="3" marker-end="url(#ah)"/>
+  <path d="M 872 182 L 872 225 L 244 225 L 244 182" fill="none" stroke="#6b7785" stroke-width="3" stroke-dasharray="7 6" marker-end="url(#ah)"/>
+  <text x="480" y="262" text-anchor="middle" font-size="16" fill="#7f8b99">Repeat until the ten answers hold</text>
 </svg>

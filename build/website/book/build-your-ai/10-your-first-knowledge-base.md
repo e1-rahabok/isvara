@@ -5,9 +5,22 @@
 <details>
 <summary>Text of the diagram, for readers that cannot see it</summary>
 
-**Ten.**
 
 Boxes, nested as drawn:
+- **Ten**: questions
+- **One source**: note
+- **Digest**
+- **Lint**
+- **Ask the**: ten
+- **Fix at the**: source
+
+Arrows (from, to, label):
+- Ten --> One source
+- One source --> Digest
+- Digest --> Lint
+- Lint --> Ask the
+- Ask the --> Fix at the
+- Fix at the ..> One source
 
 Notes on the diagram:
 - Repeat until the ten answers hold

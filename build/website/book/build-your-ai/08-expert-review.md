@@ -5,15 +5,18 @@
 <details>
 <summary>Text of the diagram, for readers that cannot see it</summary>
 
-**Expert.**
 
 Boxes, nested as drawn:
+- **Knowledge**: file status draft
+- **Expert**: review read as the model sees it
+- **Reviewed**: status reviewed
+
+Arrows (from, to, label):
+- Knowledge --> Expert
+- Expert --> Reviewed
+- Reviewed ..> Knowledge
 
 Notes on the diagram:
-- status reviewed
-- read as the
-- status draft
-- model sees it
 - A wrong answer is traced to a missing fact, a retrieval miss or a model error.
 
 Arrows: `-->` solid, `..>` dashed.

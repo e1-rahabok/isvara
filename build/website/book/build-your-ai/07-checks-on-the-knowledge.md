@@ -5,15 +5,17 @@
 <details>
 <summary>Text of the diagram, for readers that cannot see it</summary>
 
-**Retrieval check.** right files found?
 
 Boxes, nested as drawn:
+- **Lint**: every merge
+- **Retrieval check**: right files found? no model needed
+- **Benchmark**: whole system answers correctly?
+
+Arrows (from, to, label):
+- Lint --> Retrieval check
+- Retrieval check --> Benchmark
 
 Notes on the diagram:
-- whole system
-- every merge
-- no model needed
-- answers correctly?
 - Free checks first. The benchmark proves a release.
 
 Arrows: `-->` solid, `..>` dashed.

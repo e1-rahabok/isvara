@@ -5,16 +5,19 @@
 <details>
 <summary>Text of the diagram, for readers that cannot see it</summary>
 
-**Tags.** technology  object  layer
 
 Boxes, nested as drawn:
+- **Tags**: filter search
+- **Tag examples**: technology, object, layer
+- **Knowledge file**: one metric or topic
+- **Links**: read together
+- **Link kinds**: same name, same meaning derived from, related
 
-Notes on the diagram:
-- filter search
-- one metric or topic
-- same name  same meaning
-- derived from  related
-- read together
+Arrows (from, to, label):
+- Tags --> Knowledge file
+- Links --> Knowledge file
+- Knowledge file --> Tag examples
+- Knowledge file --> Link kinds
 
 Arrows: `-->` solid, `..>` dashed.
 

@@ -1,21 +1,20 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 280" role="img" aria-label="Review loop: a knowledge file is read as the model sees it, reviewed, and a wrong answer is traced back to the source" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="280" viewBox="0 0 960 280" role="img" aria-label="Review loop: a knowledge file is read as the model sees it, reviewed, and a wrong answer is traced back to the source" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif">
   <title>Review loop: a knowledge file is read as the model sees it, reviewed, and a wrong answer is traced back to the source</title>
+  <defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6b7785"/></marker></defs>
   <rect x="30" y="50" width="253" height="110" rx="12" fill="#d8f0e0" stroke="#2e9e5b" stroke-width="2.5"/>
-  <text x="156.5" y="89.7" text-anchor="middle" font-size="19" font-weight="700" fill="#1c2430">Knowledge</text>
-  <text x="156.5" y="112.5" text-anchor="middle" font-size="19" font-weight="700" fill="#1c2430">file</text>
-  <text x="156.5" y="134.5" text-anchor="middle" font-size="14.5" fill="#1c2430">status draft</text>
+  <text x="156.5" y="87.6" text-anchor="middle" font-size="19" font-weight="bold" fill="#1c2430">Knowledge</text>
+  <text x="156.5" y="110.4" text-anchor="middle" font-size="19" font-weight="bold" fill="#1c2430">file</text>
+  <text x="156.5" y="132.15" text-anchor="middle" font-size="14.5" fill="#1c2430">status draft</text>
   <rect x="353" y="50" width="253" height="110" rx="12" fill="#e9defa" stroke="#8a5cc7" stroke-width="2.5"/>
-  <text x="479.5" y="81.2" text-anchor="middle" font-size="19" font-weight="700" fill="#1c2430">Expert</text>
-  <text x="479.5" y="104.0" text-anchor="middle" font-size="19" font-weight="700" fill="#1c2430">review</text>
-  <text x="479.5" y="126.0" text-anchor="middle" font-size="14.5" fill="#1c2430">read as the</text>
-  <text x="479.5" y="143.0" text-anchor="middle" font-size="14.5" fill="#1c2430">model sees it</text>
+  <text x="479.5" y="78.9" text-anchor="middle" font-size="19" font-weight="bold" fill="#1c2430">Expert</text>
+  <text x="479.5" y="101.7" text-anchor="middle" font-size="19" font-weight="bold" fill="#1c2430">review</text>
+  <text x="479.5" y="123.45" text-anchor="middle" font-size="14.5" fill="#1c2430">read as the</text>
+  <text x="479.5" y="140.85" text-anchor="middle" font-size="14.5" fill="#1c2430">model sees it</text>
   <rect x="677" y="50" width="253" height="110" rx="12" fill="#d8f0e0" stroke="#2e9e5b" stroke-width="2.5"/>
-  <text x="803.5" y="101.1" text-anchor="middle" font-size="19" font-weight="700" fill="#1c2430">Reviewed</text>
-  <text x="803.5" y="123.1" text-anchor="middle" font-size="14.5" fill="#1c2430">status reviewed</text>
-  <line x1="287" y1="105" x2="340" y2="105" stroke="#6b7785" stroke-width="3"/>
-  <path d="M349 105 l-12 -7 l0 14 z" fill="#6b7785"/>
-  <line x1="611" y1="105" x2="664" y2="105" stroke="#6b7785" stroke-width="3"/>
-  <path d="M673 105 l-12 -7 l0 14 z" fill="#6b7785"/>
-  <path d="M803 162 L803 215 L156 215 L156 168" fill="none" stroke="#6b7785" stroke-width="3" stroke-dasharray="7 6"/>
-  <text x="480" y="245" text-anchor="middle" font-size="16" fill="#8693a3">A wrong answer is traced to a missing fact, a retrieval miss or a model error.</text>
+  <text x="803.5" y="99" text-anchor="middle" font-size="19" font-weight="bold" fill="#1c2430">Reviewed</text>
+  <text x="803.5" y="120.75" text-anchor="middle" font-size="14.5" fill="#1c2430">status reviewed</text>
+  <path d="M 287 105 L 349 105" fill="none" stroke="#6b7785" stroke-width="3" marker-end="url(#ah)"/>
+  <path d="M 610 105 L 673 105" fill="none" stroke="#6b7785" stroke-width="3" marker-end="url(#ah)"/>
+  <path d="M 803 162 L 803 215 L 156 215 L 156 162" fill="none" stroke="#6b7785" stroke-width="3" stroke-dasharray="7 6" marker-end="url(#ah)"/>
+  <text x="480" y="250" text-anchor="middle" font-size="16" fill="#7f8b99">A wrong answer is traced to a missing fact, a retrieval miss or a model error.</text>
 </svg>

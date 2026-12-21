@@ -5,17 +5,14 @@
 <details>
 <summary>Text of the diagram, for readers that cannot see it</summary>
 
-**Misconception.**
 
 Boxes, nested as drawn:
+- **Prose**: the reason
+- **Misconception**: line a wrong reading and its fix
+- **Catalog row**: an exact number
+- **Numbered**: steps the order of checks
 
 Notes on the diagram:
-- the reason
-- an exact number
-- a wrong reading
-- the order
-- and its fix
-- of checks
 - One fact in each bullet or row
 
 Arrows: `-->` solid, `..>` dashed.

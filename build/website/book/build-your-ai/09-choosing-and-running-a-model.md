@@ -5,15 +5,13 @@
 <details>
 <summary>Text of the diagram, for readers that cannot see it</summary>
 
-**Open-weight.**
 
 Boxes, nested as drawn:
+- **Knowledge**: stays
+- **Agent code**: stays
+- **Open-weight**: model not fine-tuned swap for a better one
 
 Notes on the diagram:
-- stays
-- stays
-- not fine-tuned
-- swap for a better one
 - Same files, same code, a different model
 
 Arrows: `-->` solid, `..>` dashed.

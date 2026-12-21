@@ -5,14 +5,18 @@
 <details>
 <summary>Text of the diagram, for readers that cannot see it</summary>
 
-**Your knowledge.** files a model reads
+**+.**
 
 Boxes, nested as drawn:
+- **Your knowledge**: files a model reads
+- **Agent code**: decides the order
+- **Small open model**: reads and writes
+- **Answer**: a file for each claim
+
+Arrows (from, to, label):
+- Small open model --> Answer
 
 Notes on the diagram:
-- decides the order
-- reads and writes
-- a file for each claim
 - The model is called. It does not drive.
 
 Arrows: `-->` solid, `..>` dashed.

@@ -1,23 +1,27 @@
 # The four places of knowledge
 
-![Four places of knowledge, each with one reader: sources, knowledge for the model, review copy, the Book](images/03-four-places.svg)
+![Four places of knowledge, each with one reader. Sources are extracted into knowledge for the model. The expert reviews the review copy. The Book is made from the author's Word and Excel files.](images/03-four-places.svg)
 
 <details>
 <summary>Text of the diagram, for readers that cannot see it</summary>
 
-**Knowledge.**
 
 Boxes, nested as drawn:
+- **Sources**: input to extraction
+- **Knowledge**: for the model read by the model
+- **Review copy**: read by the expert
+- **Author's Word**: and Excel files input to the Book
+- **The Book**: read by the learner
+
+Arrows (from, to, label):
+- Sources --> Knowledge
+- Knowledge --> Review copy
+- Author's Word --> The Book
+- Knowledge ..> Sources
 
 Notes on the diagram:
-- Input to extraction
-- Read by the model
-- Read by the expert
-- Read by the learner
-- project/sources/
-- ai-knowledge/
-- human-knowledge/
-- HTML pages of Isvara
+- A wrong answer is traced back to its source.
+- Sources are extracted into knowledge. The expert reviews the review copy.
 
 Arrows: `-->` solid, `..>` dashed.
 
@@ -26,8 +30,8 @@ Arrows: `-->` solid, `..>` dashed.
 Each place has one reader.
 
 - Sources are the input to extraction. The model never reads them.
-- Knowledge for the model is read by the model alone.
+- Knowledge for the model is extracted from the sources. Only the model reads it.
 - The review copy is where the expert checks the facts.
-- The Book is the learner's copy. Its pages come from Word and Excel files with little change.
+- The Book is the learner's copy. Its pages come from the author's Word and Excel files with little change.
 
-A fact has one home. Other files link to it and hold no copy.
+A wrong answer is traced back to its source and fixed there.

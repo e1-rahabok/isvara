@@ -1,32 +1,26 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 280" role="img" aria-label="Five stages in a fixed order: case, reading plan, exact tools, model, check. Code runs four of them." font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="280" viewBox="0 0 960 280" role="img" aria-label="Five stages in a fixed order: case, reading plan, exact tools, model, check. Code runs four of them." font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif">
   <title>Five stages in a fixed order: case, reading plan, exact tools, model, check. Code runs four of them.</title>
-  <rect x="24" y="95" width="155" height="110" rx="12" fill="#dbe8fb" stroke="#3b7dd8" stroke-width="2.5"/>
-  <text x="101.5" y="146.1" text-anchor="middle" font-size="19" font-weight="700" fill="#1c2430">Case</text>
-  <text x="101.5" y="168.1" text-anchor="middle" font-size="14.5" fill="#1c2430">question to facts</text>
-  <rect x="213" y="95" width="155" height="110" rx="12" fill="#dbe8fb" stroke="#3b7dd8" stroke-width="2.5"/>
-  <text x="290.5" y="134.7" text-anchor="middle" font-size="19" font-weight="700" fill="#1c2430">Reading</text>
-  <text x="290.5" y="157.5" text-anchor="middle" font-size="19" font-weight="700" fill="#1c2430">plan</text>
-  <text x="290.5" y="179.5" text-anchor="middle" font-size="14.5" fill="#1c2430">which files</text>
-  <rect x="402" y="95" width="155" height="110" rx="12" fill="#dbe8fb" stroke="#3b7dd8" stroke-width="2.5"/>
-  <text x="479.5" y="134.7" text-anchor="middle" font-size="19" font-weight="700" fill="#1c2430">Exact</text>
-  <text x="479.5" y="157.5" text-anchor="middle" font-size="19" font-weight="700" fill="#1c2430">tools</text>
-  <text x="479.5" y="179.5" text-anchor="middle" font-size="14.5" fill="#1c2430">numbers by code</text>
-  <rect x="592" y="95" width="155" height="110" rx="12" fill="#fde6cf" stroke="#d9822b" stroke-width="2.5"/>
-  <text x="669.5" y="146.1" text-anchor="middle" font-size="19" font-weight="700" fill="#1c2430">Model</text>
-  <text x="669.5" y="168.1" text-anchor="middle" font-size="14.5" fill="#1c2430">reads and writes</text>
-  <rect x="781" y="95" width="155" height="110" rx="12" fill="#dbe8fb" stroke="#3b7dd8" stroke-width="2.5"/>
-  <text x="858.5" y="146.1" text-anchor="middle" font-size="19" font-weight="700" fill="#1c2430">Check</text>
-  <text x="858.5" y="168.1" text-anchor="middle" font-size="14.5" fill="#1c2430">answer vs files</text>
-  <line x1="183" y1="150" x2="200" y2="150" stroke="#6b7785" stroke-width="3"/>
-  <path d="M209 150 l-12 -7 l0 14 z" fill="#6b7785"/>
-  <line x1="372" y1="150" x2="389" y2="150" stroke="#6b7785" stroke-width="3"/>
-  <path d="M398 150 l-12 -7 l0 14 z" fill="#6b7785"/>
-  <line x1="562" y1="150" x2="579" y2="150" stroke="#6b7785" stroke-width="3"/>
-  <path d="M588 150 l-12 -7 l0 14 z" fill="#6b7785"/>
-  <line x1="751" y1="150" x2="768" y2="150" stroke="#6b7785" stroke-width="3"/>
-  <path d="M777 150 l-12 -7 l0 14 z" fill="#6b7785"/>
-  <text x="480" y="50" text-anchor="middle" font-size="19" font-weight="700" fill="#8693a3">The code decides</text>
-  <path d="M24 76 L24 66 L557 66 L557 76" fill="none" stroke="#6b7785" stroke-width="3"/>
-  <path d="M781 76 L781 66 L936 66 L936 76" fill="none" stroke="#6b7785" stroke-width="3"/>
-  <text x="669" y="235" text-anchor="middle" font-size="17" font-weight="700" fill="#8693a3">The model reads and writes</text>
+  <defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6b7785"/></marker></defs>
+  <rect x="24" y="70" width="155" height="110" rx="12" fill="#dbe8fb" stroke="#3b7dd8" stroke-width="2.5"/>
+  <text x="101.5" y="119" text-anchor="middle" font-size="19" font-weight="bold" fill="#1c2430">Case</text>
+  <text x="101.5" y="140.75" text-anchor="middle" font-size="14.5" fill="#1c2430">question to facts</text>
+  <rect x="213" y="70" width="155" height="110" rx="12" fill="#dbe8fb" stroke="#3b7dd8" stroke-width="2.5"/>
+  <text x="290.5" y="107.6" text-anchor="middle" font-size="19" font-weight="bold" fill="#1c2430">Reading</text>
+  <text x="290.5" y="130.4" text-anchor="middle" font-size="19" font-weight="bold" fill="#1c2430">plan</text>
+  <text x="290.5" y="152.15" text-anchor="middle" font-size="14.5" fill="#1c2430">which files</text>
+  <rect x="402" y="70" width="155" height="110" rx="12" fill="#dbe8fb" stroke="#3b7dd8" stroke-width="2.5"/>
+  <text x="479.5" y="107.6" text-anchor="middle" font-size="19" font-weight="bold" fill="#1c2430">Exact</text>
+  <text x="479.5" y="130.4" text-anchor="middle" font-size="19" font-weight="bold" fill="#1c2430">tools</text>
+  <text x="479.5" y="152.15" text-anchor="middle" font-size="14.5" fill="#1c2430">numbers by code</text>
+  <rect x="592" y="70" width="155" height="110" rx="12" fill="#fde6cf" stroke="#d9822b" stroke-width="2.5"/>
+  <text x="669.5" y="119" text-anchor="middle" font-size="19" font-weight="bold" fill="#1c2430">Model</text>
+  <text x="669.5" y="140.75" text-anchor="middle" font-size="14.5" fill="#1c2430">reads and writes</text>
+  <rect x="781" y="70" width="155" height="110" rx="12" fill="#dbe8fb" stroke="#3b7dd8" stroke-width="2.5"/>
+  <text x="858.5" y="119" text-anchor="middle" font-size="19" font-weight="bold" fill="#1c2430">Check</text>
+  <text x="858.5" y="140.75" text-anchor="middle" font-size="14.5" fill="#1c2430">answer vs files</text>
+  <path d="M 183 125 L 209 125" fill="none" stroke="#6b7785" stroke-width="3" marker-end="url(#ah)"/>
+  <path d="M 372 125 L 398 125" fill="none" stroke="#6b7785" stroke-width="3" marker-end="url(#ah)"/>
+  <path d="M 561 125 L 588 125" fill="none" stroke="#6b7785" stroke-width="3" marker-end="url(#ah)"/>
+  <path d="M 751 125 L 777 125" fill="none" stroke="#6b7785" stroke-width="3" marker-end="url(#ah)"/>
+  <text x="480" y="235" text-anchor="middle" font-size="17" fill="#7f8b99">Code runs the blue stages. The model reads and writes.</text>
 </svg>

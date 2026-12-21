@@ -1,24 +1,32 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 280" role="img" aria-label="Four places of knowledge, each with one reader: sources, knowledge for the model, review copy, the Book" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif">
-  <title>Four places of knowledge, each with one reader: sources, knowledge for the model, review copy, the Book</title>
-  <rect x="30" y="60" width="188" height="100" rx="12" fill="#e8ecf1" stroke="#8a97a6" stroke-width="2.5"/>
-  <text x="124.0" y="117.6" text-anchor="middle" font-size="19" font-weight="700" fill="#1c2430">Sources</text>
-  <rect x="268" y="60" width="188" height="100" rx="12" fill="#d8f0e0" stroke="#2e9e5b" stroke-width="2.5"/>
-  <text x="362.0" y="106.2" text-anchor="middle" font-size="19" font-weight="700" fill="#1c2430">Knowledge</text>
-  <text x="362.0" y="129.0" text-anchor="middle" font-size="19" font-weight="700" fill="#1c2430">for the model</text>
-  <rect x="505" y="60" width="188" height="100" rx="12" fill="#d8f0e0" stroke="#2e9e5b" stroke-width="2.5"/>
-  <text x="599.0" y="117.6" text-anchor="middle" font-size="19" font-weight="700" fill="#1c2430">Review copy</text>
-  <rect x="742" y="60" width="188" height="100" rx="12" fill="#dbe8fb" stroke="#3b7dd8" stroke-width="2.5"/>
-  <text x="836.0" y="117.6" text-anchor="middle" font-size="19" font-weight="700" fill="#1c2430">The Book</text>
-  <line x1="222" y1="110" x2="255" y2="110" stroke="#6b7785" stroke-width="3"/>
-  <path d="M264 110 l-12 -7 l0 14 z" fill="#6b7785"/>
-  <line x1="501" y1="110" x2="469" y2="110" stroke="#6b7785" stroke-width="3" stroke-dasharray="7 6"/>
-  <path d="M460 110 l12 -7 l0 14 z" fill="#6b7785"/>
-  <text x="124" y="195" text-anchor="middle" font-size="17" font-weight="700" fill="#8693a3">Input to extraction</text>
-  <text x="362" y="195" text-anchor="middle" font-size="17" font-weight="700" fill="#8693a3">Read by the model</text>
-  <text x="599" y="195" text-anchor="middle" font-size="17" font-weight="700" fill="#8693a3">Read by the expert</text>
-  <text x="836" y="195" text-anchor="middle" font-size="17" font-weight="700" fill="#8693a3">Read by the learner</text>
-  <text x="124" y="222" text-anchor="middle" font-size="15" fill="#8693a3">project/sources/</text>
-  <text x="362" y="222" text-anchor="middle" font-size="15" fill="#8693a3">ai-knowledge/</text>
-  <text x="599" y="222" text-anchor="middle" font-size="15" fill="#8693a3">human-knowledge/</text>
-  <text x="836" y="222" text-anchor="middle" font-size="15" fill="#8693a3">HTML pages of Isvara</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="270" viewBox="0 0 960 270" role="img" aria-label="Four places of knowledge, each with one reader: sources, knowledge for the model, review copy, the Book. Sources are extracted into knowledge; the expert reviews the review copy; the Book is made from the Word and Excel files." font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif">
+  <title>Four places of knowledge, each with one reader: sources, knowledge for the model, review copy, the Book. Sources are extracted into knowledge; the expert reviews the review copy; the Book is made from the Word and Excel files.</title>
+  <defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6b7785"/></marker></defs>
+  <rect x="24" y="30" width="155" height="130" rx="12" fill="#e8ecf1" stroke="#8a97a6" stroke-width="2.5"/>
+  <text x="101.5" y="79.7" text-anchor="middle" font-size="17" font-weight="bold" fill="#1c2430">Sources</text>
+  <text x="101.5" y="101.45" text-anchor="middle" font-size="14.5" fill="#1c2430">input to</text>
+  <text x="101.5" y="118.85" text-anchor="middle" font-size="14.5" fill="#1c2430">extraction</text>
+  <rect x="213" y="30" width="155" height="130" rx="12" fill="#d8f0e0" stroke="#2e9e5b" stroke-width="2.5"/>
+  <text x="290.5" y="69.5" text-anchor="middle" font-size="17" font-weight="bold" fill="#1c2430">Knowledge</text>
+  <text x="290.5" y="89.9" text-anchor="middle" font-size="17" font-weight="bold" fill="#1c2430">for the model</text>
+  <text x="290.5" y="111.65" text-anchor="middle" font-size="14.5" fill="#1c2430">read by</text>
+  <text x="290.5" y="129.05" text-anchor="middle" font-size="14.5" fill="#1c2430">the model</text>
+  <rect x="402" y="30" width="155" height="130" rx="12" fill="#e9defa" stroke="#8a5cc7" stroke-width="2.5"/>
+  <text x="479.5" y="79.7" text-anchor="middle" font-size="17" font-weight="bold" fill="#1c2430">Review copy</text>
+  <text x="479.5" y="101.45" text-anchor="middle" font-size="14.5" fill="#1c2430">read by</text>
+  <text x="479.5" y="118.85" text-anchor="middle" font-size="14.5" fill="#1c2430">the expert</text>
+  <rect x="591" y="30" width="155" height="130" rx="12" fill="#e8ecf1" stroke="#8a97a6" stroke-width="2.5"/>
+  <text x="668.5" y="69.5" text-anchor="middle" font-size="17" font-weight="bold" fill="#1c2430">Author's Word</text>
+  <text x="668.5" y="89.9" text-anchor="middle" font-size="17" font-weight="bold" fill="#1c2430">and Excel files</text>
+  <text x="668.5" y="111.65" text-anchor="middle" font-size="14.5" fill="#1c2430">input to</text>
+  <text x="668.5" y="129.05" text-anchor="middle" font-size="14.5" fill="#1c2430">the Book</text>
+  <rect x="780" y="30" width="155" height="130" rx="12" fill="#dbe8fb" stroke="#3b7dd8" stroke-width="2.5"/>
+  <text x="857.5" y="79.7" text-anchor="middle" font-size="17" font-weight="bold" fill="#1c2430">The Book</text>
+  <text x="857.5" y="101.45" text-anchor="middle" font-size="14.5" fill="#1c2430">read by</text>
+  <text x="857.5" y="118.85" text-anchor="middle" font-size="14.5" fill="#1c2430">the learner</text>
+  <path d="M 183 95 L 209 95" fill="none" stroke="#6b7785" stroke-width="3" marker-end="url(#ah)"/>
+  <path d="M 372 95 L 398 95" fill="none" stroke="#6b7785" stroke-width="3" marker-end="url(#ah)"/>
+  <path d="M 750 95 L 776 95" fill="none" stroke="#6b7785" stroke-width="3" marker-end="url(#ah)"/>
+  <path d="M 290 162 L 290 190 L 101 190 L 101 162" fill="none" stroke="#6b7785" stroke-width="3" stroke-dasharray="7 6" marker-end="url(#ah)"/>
+  <text x="480" y="225" text-anchor="middle" font-size="17" fill="#7f8b99">A wrong answer is traced back to its source.</text>
+  <text x="480" y="252" text-anchor="middle" font-size="15" fill="#7f8b99">Sources are extracted into knowledge. The expert reviews the review copy.</text>
 </svg>

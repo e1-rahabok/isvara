@@ -5,17 +5,22 @@
 <details>
 <summary>Text of the diagram, for readers that cannot see it</summary>
 
-**The code decides.**
 
 Boxes, nested as drawn:
+- **Case**: question to facts
+- **Reading**: plan which files
+- **Exact**: tools numbers by code
+- **Model**: reads and writes
+- **Check**: answer vs files
+
+Arrows (from, to, label):
+- Case --> Reading
+- Reading --> Exact
+- Exact --> Model
+- Model --> Check
 
 Notes on the diagram:
-- question to facts
-- reads and writes
-- answer vs files
-- which files
-- numbers by code
-- The model reads and writes
+- Code runs the blue stages. The model reads and writes.
 
 Arrows: `-->` solid, `..>` dashed.
 

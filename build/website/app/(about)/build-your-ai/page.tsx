@@ -5,6 +5,7 @@ import { AGENT_E2_REPO, BASE } from '@/site-logic/build-your-ai/rules.mjs';
 import { OG_IMAGE } from '@/site-logic/common/seo';
 import { MONO } from '@/user-interface/frame/ui';
 import { readExport, field } from '@/scripts/lib/export-reader.mjs';
+import { Picture } from '@/user-interface/build-your-ai/BuildYourAiText';
 import { readWording as wording } from '@/site-logic/wording/server';
 
 export const dynamic = 'force-static';
@@ -120,8 +121,7 @@ export default function BuildYourAi() {
 
       <h2 style={kicker}>{wording('build-your-ai', 'answer-heading')}</h2>
       <p style={{ margin: '10px 0 0', fontSize: '15.5px', color: 'var(--ink3)' }}>{wording('build-your-ai', 'answer-intro')}</p>
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={`${BASE}/images/02-path-of-an-answer.svg`} alt={wording('build-your-ai', 'answer-picture-alt')} style={{ display: 'block', width: '100%', maxWidth: '1100px', height: 'auto', margin: '16px 0 8px' }} />
+      <Picture src={`${BASE}/images/02-path-of-an-answer.svg`} alt={wording('build-your-ai', 'answer-picture-alt')} maxWidth="1100px" />
       <Link href={`${BASE}/the-path-of-an-answer`} className="h-text-accent" style={{ fontSize: '14.5px', textDecoration: 'underline' }}>{wording('build-your-ai', 'answer-chapter-link')}</Link>
 
       <h2 style={kicker}>{wording('build-your-ai', 'places-heading')}</h2>
