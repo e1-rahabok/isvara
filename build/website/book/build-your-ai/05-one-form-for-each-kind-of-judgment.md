@@ -19,11 +19,11 @@ Arrows: `-->` solid, `..>` dashed.
 
 </details>
 
-A model, a program and you read the same knowledge. No single format suits all three.
+Three readers use your knowledge: the model, the agent code and you. No single format suits all three.
 
-- Prose holds the reason.
-- A misconception line holds a wrong reading, in your users' words, and its fix.
-- A catalog row holds an exact number.
-- Numbered steps hold the order of checks.
+- Prose holds the reason behind a rule.
+- A misconception line holds a wrong belief, in the words people use, and its fix.
+- A catalog row holds an exact number the code can compute with.
+- Numbered steps hold the order in which you check things.
 
-Write one fact in each bullet. A mistake then sits on one line.
+Put one fact on each line. When a fact is wrong, you fix one line.

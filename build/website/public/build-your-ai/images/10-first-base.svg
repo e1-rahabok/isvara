@@ -1,12 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="280" viewBox="0 0 960 280" role="img" aria-label="Six steps of a first knowledge base: ten questions, one source note, digest, lint, ask, fix at the source" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif">
-  <title>Six steps of a first knowledge base: ten questions, one source note, digest, lint, ask, fix at the source</title>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="280" viewBox="0 0 960 280" role="img" aria-label="Six steps of a first knowledge base: ten questions, one source note, knowledge files, lint, ask, fix at the source" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif">
+  <title>Six steps of a first knowledge base: ten questions, one source note, knowledge files, lint, ask, fix at the source</title>
   <defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6b7785"/></marker></defs>
   <rect x="20" y="80" width="135" height="100" rx="12" fill="#e8ecf1" stroke="#8a97a6" stroke-width="2.5"/>
   <text x="87.5" y="124.3" text-anchor="middle" font-size="19" font-weight="bold" fill="#1c2430"><tspan x="87.5" dy="0">Ten </tspan><tspan x="87.5" dy="22.8">questions</tspan></text>
   <rect x="177" y="80" width="135" height="100" rx="12" fill="#e8ecf1" stroke="#8a97a6" stroke-width="2.5"/>
   <text x="244.5" y="124.3" text-anchor="middle" font-size="19" font-weight="bold" fill="#1c2430"><tspan x="244.5" dy="0">One source </tspan><tspan x="244.5" dy="22.8">note</tspan></text>
   <rect x="334" y="80" width="135" height="100" rx="12" fill="#d8f0e0" stroke="#2e9e5b" stroke-width="2.5"/>
-  <text x="401.5" y="135.7" text-anchor="middle" font-size="19" font-weight="bold" fill="#1c2430"><tspan x="401.5" dy="0">Digest</tspan></text>
+  <text x="401.5" y="124.3" text-anchor="middle" font-size="19" font-weight="bold" fill="#1c2430"><tspan x="401.5" dy="0">Knowledge </tspan><tspan x="401.5" dy="22.8">files</tspan></text>
   <rect x="491" y="80" width="135" height="100" rx="12" fill="#e9defa" stroke="#8a5cc7" stroke-width="2.5"/>
   <text x="558.5" y="135.7" text-anchor="middle" font-size="19" font-weight="bold" fill="#1c2430"><tspan x="558.5" dy="0">Lint</tspan></text>
   <rect x="648" y="80" width="135" height="100" rx="12" fill="#fde6cf" stroke="#d9822b" stroke-width="2.5"/>
