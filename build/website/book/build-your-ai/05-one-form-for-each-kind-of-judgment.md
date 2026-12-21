@@ -1,6 +1,6 @@
 # One form for each kind of judgment
 
-![Four forms of knowledge: prose, misconception line, YAML row, numbered steps](images/05-forms.svg)
+![Four forms of knowledge: prose, misconception line, catalog row, numbered steps](images/05-forms.svg)
 
 <details>
 <summary>Text of the diagram, for readers that cannot see it</summary>
@@ -26,7 +26,7 @@ A model, a program and a reviewer read the same knowledge. No single format suit
 
 - Prose holds the reason.
 - A misconception line holds a wrong reading, in the user's words, and its fix.
-- A YAML row holds an exact number.
+- A catalog row holds an exact number.
 - Numbered steps hold the order of checks.
 
 Write one fact in each bullet. A mistake then sits on one line.

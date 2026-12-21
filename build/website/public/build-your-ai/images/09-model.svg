@@ -11,5 +11,5 @@
   <text x="800.0" y="124.0" text-anchor="middle" font-size="19" font-weight="700" fill="#1c2430">model</text>
   <text x="800.0" y="146.0" text-anchor="middle" font-size="14.5" fill="#1c2430">not fine-tuned</text>
   <text x="800.0" y="163.0" text-anchor="middle" font-size="14.5" fill="#1c2430">swap for a better one</text>
-  <text x="480" y="240" text-anchor="middle" font-size="17" fill="#6b7785">Same files, same code, a different model</text>
+  <text x="480" y="240" text-anchor="middle" font-size="17" fill="#8693a3">Same files, same code, a different model</text>
 </svg>

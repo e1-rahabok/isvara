@@ -3,7 +3,7 @@ import ReactMarkdown from 'react-markdown';
 import rehypeRaw from 'rehype-raw';
 import { BASE } from '@/site-logic/build-your-ai/rules.mjs';
 
-/** One chapter of Build Your AI, shown as the workspace wrote it (R-CONTENT-033). The picture lives in
+/** One chapter of Build Your AI, shown as the workspace wrote it, without the text twin of its picture (the picture's description is its alt text) (R-CONTENT-033). The picture lives in
  *  /build-your-ai/images; `sha` is the SHA-256 of the text, declared so qa/check-build-your-ai.mjs can compare the page with the pin. */
 export function BuildYourAiText({ file, text, sha }: { file: string; text: string; sha: string }) {
   return (
@@ -21,7 +21,7 @@ export function BuildYourAiText({ file, text, sha }: { file: string; text: strin
           img: ({ node, src, alt }) => { void node; return <img src={`${BASE}/${String(src ?? '')}`} alt={alt ?? ''} style={{ display: 'block', width: '100%', height: 'auto', margin: '8px 0 24px' }} />; },
         }}
       >
-        {text}
+        {text.replace(/<details>[\s\S]*?<\/details>\s*/g, '')}
       </ReactMarkdown>
     </div>
   );

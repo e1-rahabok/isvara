@@ -304,6 +304,7 @@ jobs:
           BASE_URL=http://localhost:3000 npm run test:note-pages
           BASE_URL=http://localhost:3000 npm run test:search
           BASE_URL=http://localhost:3000 npm run test:concept
+          BASE_URL=http://localhost:3000 npm run test:build-your-ai
           # Two more servers for T-CONTENT-030i: one with no answer service, one with an answer service and a store.
           env -u AGENT_E2_URL -u AGENT_E2_SECRET npx next start -p 3002 > /tmp/next-off.log 2>&1 &
           UPSTASH_REDIS_REST_URL=http://127.0.0.1:4599 UPSTASH_REDIS_REST_TOKEN=stub npx next start -p 3003 > /tmp/next-both.log 2>&1 &

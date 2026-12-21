@@ -1,26 +1,26 @@
 {
   "repo": "e1-rahabok/private-cloud-workspace",
-  "commit": "7dc15036315ca4655b5c43975052b856e676568c",
+  "commit": "0bff7dd1557ad04adfd0c5cef7e2824a64d863db",
   "files": {
     "tutorial-build-your-ai/01-a-small-model-with-your-knowledge.md": "3e84bada39e1722783869d54b81c2061f349aececcb622c3d8be6632ef236fd0",
     "tutorial-build-your-ai/02-the-path-of-an-answer.md": "257d9abf65070a86bc47f58627bf7246dcece751e29ba3dcafa5b0d74540ac15",
     "tutorial-build-your-ai/03-the-four-places-of-knowledge.md": "dd025b1098ea7ea36f7db6faeecb969508916865e25b81f554db2e01965d8266",
     "tutorial-build-your-ai/04-from-expertise-to-a-source-note.md": "5b579f8696d7ff669e6643c5626562067534367a2ceb0c49e92c5a58bd7fff08",
-    "tutorial-build-your-ai/05-one-form-for-each-kind-of-judgment.md": "04a09ed6eab1cbc6fcc75b14aa57c1c88a8b915d0c897861b5188553f8b0a673",
+    "tutorial-build-your-ai/05-one-form-for-each-kind-of-judgment.md": "53be63cede786d1065f676fd1573e69258f610d0e6e3f9f03497c55d26b822e7",
     "tutorial-build-your-ai/06-tags-and-links.md": "44a97a3df1c9225e00cc3942d5c026d370f1e6d7b5b6d5d535f9e181df665ea9",
     "tutorial-build-your-ai/07-checks-on-the-knowledge.md": "20121dbdbb2a216912192054e1130e348c3b6e0b339e84069f4ac74c57ceb516",
     "tutorial-build-your-ai/08-expert-review.md": "ca0b82191566f4cdaedcd82f0c9dce1ad4679f40495fb50ce73bbf5f2cfee7a4",
     "tutorial-build-your-ai/09-choosing-and-running-a-model.md": "9c008b8f99c701d1762fa4a9570f2269da4f1a97129b8fdc599de316db39f207",
     "tutorial-build-your-ai/10-your-first-knowledge-base.md": "b850e45fdf986887361f3d24d6d5b5bfd58cbb45ab8237f193a45130ea677343",
-    "tutorial-build-your-ai/images/01-small-model.svg": "0d1b485fdfd5d9fb8c8f03ffd93c97cc853009f22f78e9ad38745f1684b922b9",
-    "tutorial-build-your-ai/images/02-path-of-an-answer.svg": "585ec8cbed2c5bab6925253b71aff327c968e62ab7e699cd83024eafe5ada9d1",
-    "tutorial-build-your-ai/images/03-four-places.svg": "5b3b449d19d38a56c9aea236fe9c4e314d674782b56f7db108512b54ae42f69d",
-    "tutorial-build-your-ai/images/04-source-note.svg": "383fd259c76e175f14bfdf5b5a358cdb5a88150fdf14f8182c3ffa83da37db7e",
-    "tutorial-build-your-ai/images/05-forms.svg": "ae293972794aef5369fdc9c51a868e47e8cb0376a4489c37a8b6db0375209872",
+    "tutorial-build-your-ai/images/01-small-model.svg": "32ed3f3443fd7c9e71f63d52e5ab8f9d09ca4340b9094e5881d699dd39d3d5ce",
+    "tutorial-build-your-ai/images/02-path-of-an-answer.svg": "cd712f9cd8133968f7f564039a87370a386188354c6ce403197cd36d5b9304a2",
+    "tutorial-build-your-ai/images/03-four-places.svg": "398e1e50e452f0cbc704b95154f330a142e30180ca2398b95e7973e2b30d72fe",
+    "tutorial-build-your-ai/images/04-source-note.svg": "dc24b6fa83379382a3976d284189502cfd8c27f443383dc196d67dac46823d4b",
+    "tutorial-build-your-ai/images/05-forms.svg": "e6924b9b829f7c15c220827b213a1eb05e38adb20d2bacd659144eb0d58e33cf",
     "tutorial-build-your-ai/images/06-tags-links.svg": "3f286b00b02d3263df538bb45d0be446fb81553b14a1366f1861c4a918b29879",
-    "tutorial-build-your-ai/images/07-checks.svg": "20aa56af5d0bd754fc087e6be7e5a0d1a8b45d9be426cf8487e3e6a38afc4ff5",
-    "tutorial-build-your-ai/images/08-review.svg": "ac93249abb2e8ef1e9b153ac68e420606a8a71bfc6076726e1f0e34a86dd149d",
-    "tutorial-build-your-ai/images/09-model.svg": "66f28cc0ea25096341c233e57d7fc226c9aee888004f0377f761956251fe88d8",
-    "tutorial-build-your-ai/images/10-first-base.svg": "c03cafb6ef2ce2b54cbdb6c92a27a9040a8162f25b8f067c558354288a521fa1"
+    "tutorial-build-your-ai/images/07-checks.svg": "ab517d834224b1c3ed4a6e214f12a7d31a1af25f1d5b58f07cb7901c927fe1f5",
+    "tutorial-build-your-ai/images/08-review.svg": "d12748ac7b811fd7ae38311d5af8a8f38ad2b359661ccefc28e30d97954fc675",
+    "tutorial-build-your-ai/images/09-model.svg": "184ee3131418b346fb7edddb528fc69c5db618cb78ad0a91b5329687c54e4157",
+    "tutorial-build-your-ai/images/10-first-base.svg": "43e7aade0fe764a4e6fe4fc75bab6a6356c1f14931a9f62f189f737a9567c3b2"
   }
 }

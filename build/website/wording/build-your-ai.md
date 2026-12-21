@@ -213,19 +213,3 @@ Turning judgment into files loses some of it. Some tacit knowledge resists codif
 ## limits-model
 <!-- Shown: the third limit, the one place that says where the model runs -->
 Today the model runs through a hosted gateway. A reader's own GPU is the design target after release 1.0.
-
-## chapter-title
-<!-- Shown: the browser tab title of a chapter; {title} is the chapter's title -->
-{title}: Build Your AI
-
-## chapter-back
-<!-- Shown: the link from a chapter back to the page -->
-Build Your AI
-
-## previous
-<!-- Shown: the small label above the link to the previous chapter -->
-← Previous
-
-## next
-<!-- Shown: the small label above the link to the next chapter -->
-Next →

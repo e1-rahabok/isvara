@@ -54,6 +54,7 @@ Move status: in progress
 | One week of What's New | `/whats-new/<week>` | [weekly-changes-entry.md](weekly-changes-entry.md) |
 | A knowledge file | `/knowledge/<id>` | [knowledge-file.md](knowledge-file.md) |
 | Build Your AI | `/build-your-ai` | [build-your-ai.md](build-your-ai.md) |
+| A Build Your AI chapter | `/build-your-ai/<chapter>` | [build-your-ai-chapter.md](build-your-ai-chapter.md) |
 
 ## Pages not yet moved
 

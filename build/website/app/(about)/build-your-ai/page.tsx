@@ -22,10 +22,18 @@ export const metadata: Metadata = {
 
 // The three examples, as ids of the export's knowledge files (T-CONTENT-033d).
 const MISCONCEPTION_ID = 'vsphere/architecture/provider-consumer';
-const FLOW_ID = 'vsphere/object-types/vm/troubleshooting/vm-slow';
+const FLOW_ID = 'vsphere/technology/memory/decision-tree/is-overcommit-affecting-vm';
 const CATALOG_ID = 'vsphere/technology/cpu/metrics/virtual-motherboard/ready';
 const BOOK_NOTE = '/read/notes/vm-cpu-sizing-best-practices';
 const REVIEW_COPY = 'human-knowledge/notes/vm_cpu_sizing_best_practices.md';
+
+/** A misconception line cut to the wrong reading and the first clause of its fix. */
+const shortMisconception = (line: string): string => {
+  const text = line.replace(/^- /, '');
+  const [wrong, ...fix] = text.split(' → ');
+  const clause = fix.join(' → ').split(/[;.]/)[0];
+  return `${wrong} → ${clause}`;
+};
 
 type Rec = { id: string; sections: { heading: string; text: string }[]; misconceptions: string; catalog_rows: { row: Record<string, string | number> }[] };
 
@@ -66,8 +74,7 @@ export default function BuildYourAi() {
   const all = chapters();
   const maxMargin = Math.max(...res.rows.map((r) => r.margin));
   const first = (byId(MISCONCEPTION_ID)?.misconceptions ?? '').split('\n').find((l) => l.startsWith('- ')) ?? '';
-  const flowText = byId(FLOW_ID)?.sections.find((s) => s.heading === 'Checks, in order')?.text ?? '';
-  const steps = flowText.split('\n').filter((l) => /^\d+\./.test(l)).slice(0, 3);
+  const steps = (byId(FLOW_ID)?.sections ?? []).filter((x) => x.heading.startsWith('Step ')).map((x) => x.heading.replace(/^Step [a-z]: /, ''));
   const row = byId(CATALOG_ID)?.catalog_rows.map((r) => r.row).find((r) => r.metric === 'VM CPU Ready') ?? {};
   const modeLabel: Record<string, string> = {
     baseline: wording('build-your-ai', 'result-mode-baseline'),
@@ -130,8 +137,8 @@ export default function BuildYourAi() {
       <p style={{ margin: '10px 0 0', fontSize: '15.5px', color: 'var(--ink3)' }}>{wording('build-your-ai', 'tutorial-intro')}</p>
       <ol style={{ listStyle: 'none', margin: '14px 0 0', padding: 0, display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(210px, 1fr))', gap: '12px' }}>
         {all.map((c, i) => (
-          <li key={c.slug}>
-            <Link href={`${BASE}/${c.slug}`} className="h-text-accent" style={{ display: 'block', height: '100%', padding: '14px 16px', borderRadius: '10px', border: '1px solid rgba(var(--line-rgb),.14)', textDecoration: 'none' }}>
+          <li key={c.slug} style={{ display: 'flex' }}>
+            <Link href={`${BASE}/${c.slug}`} className="h-text-accent" style={{ display: 'block', flex: 1, padding: '14px 16px', borderRadius: '10px', border: '1px solid rgba(var(--line-rgb),.14)', textDecoration: 'none' }}>
               <span style={{ fontFamily: MONO, fontSize: '12px', color: 'var(--mute)' }}>{i + 1}</span>
               <span style={{ display: 'block', marginTop: '2px', fontSize: '17px', fontWeight: 600, color: 'var(--ink)' }}>{c.title}</span>
             </Link>
@@ -142,9 +149,9 @@ export default function BuildYourAi() {
       <h2 style={kicker}>{wording('build-your-ai', 'look-heading')}</h2>
       <p style={{ margin: '10px 0 0', fontSize: '15.5px', color: 'var(--ink3)' }}>{wording('build-your-ai', 'look-intro')}</p>
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '12px', marginTop: '14px' }}>
-        <Example label={wording('build-your-ai', 'look-misconception')} id={MISCONCEPTION_ID}>{first.replace(/^- /, '')}</Example>
+        <Example label={wording('build-your-ai', 'look-misconception')} id={MISCONCEPTION_ID}>{shortMisconception(first)}</Example>
         <Example label={wording('build-your-ai', 'look-flow')} id={FLOW_ID}>
-          <ol style={{ margin: 0, paddingLeft: '20px' }}>{steps.map((s) => <li key={s}>{s.replace(/^\d+\.\s*/, '')}</li>)}</ol>
+          <ol style={{ margin: 0, paddingLeft: '20px' }}>{steps.map((s) => <li key={s}>{s}</li>)}</ol>
         </Example>
         <Example label={wording('build-your-ai', 'look-catalog')} id={CATALOG_ID}>
           {wording('build-your-ai', 'look-catalog-row', { metric: String(row.metric ?? ''), operator: String(row.operator ?? ''), value: String(row.value ?? ''), unit: String(row.unit ?? '') })}

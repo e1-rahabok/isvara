@@ -13,12 +13,12 @@
   <path d="M264 110 l-12 -7 l0 14 z" fill="#6b7785"/>
   <line x1="501" y1="110" x2="469" y2="110" stroke="#6b7785" stroke-width="3" stroke-dasharray="7 6"/>
   <path d="M460 110 l12 -7 l0 14 z" fill="#6b7785"/>
-  <text x="124" y="195" text-anchor="middle" font-size="17" font-weight="700" fill="#1c2430">Input to extraction</text>
-  <text x="362" y="195" text-anchor="middle" font-size="17" font-weight="700" fill="#1c2430">Read by the model</text>
-  <text x="599" y="195" text-anchor="middle" font-size="17" font-weight="700" fill="#1c2430">Read by the expert</text>
-  <text x="836" y="195" text-anchor="middle" font-size="17" font-weight="700" fill="#1c2430">Read by the learner</text>
-  <text x="124" y="222" text-anchor="middle" font-size="15" fill="#6b7785">project/sources/</text>
-  <text x="362" y="222" text-anchor="middle" font-size="15" fill="#6b7785">ai-knowledge/</text>
-  <text x="599" y="222" text-anchor="middle" font-size="15" fill="#6b7785">human-knowledge/</text>
-  <text x="836" y="222" text-anchor="middle" font-size="15" fill="#6b7785">HTML pages of Isvara</text>
+  <text x="124" y="195" text-anchor="middle" font-size="17" font-weight="700" fill="#8693a3">Input to extraction</text>
+  <text x="362" y="195" text-anchor="middle" font-size="17" font-weight="700" fill="#8693a3">Read by the model</text>
+  <text x="599" y="195" text-anchor="middle" font-size="17" font-weight="700" fill="#8693a3">Read by the expert</text>
+  <text x="836" y="195" text-anchor="middle" font-size="17" font-weight="700" fill="#8693a3">Read by the learner</text>
+  <text x="124" y="222" text-anchor="middle" font-size="15" fill="#8693a3">project/sources/</text>
+  <text x="362" y="222" text-anchor="middle" font-size="15" fill="#8693a3">ai-knowledge/</text>
+  <text x="599" y="222" text-anchor="middle" font-size="15" fill="#8693a3">human-knowledge/</text>
+  <text x="836" y="222" text-anchor="middle" font-size="15" fill="#8693a3">HTML pages of Isvara</text>
 </svg>

@@ -8,7 +8,7 @@
 // copied file or the pin differ.
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { mkdirSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 const [source, ref = 'origin/main'] = process.argv.slice(2);
@@ -19,8 +19,10 @@ const listed = git('ls-tree', '-r', '--name-only', commit, 'tutorial-build-your-
 const chapters = listed.filter((f) => /^tutorial-build-your-ai\/\d\d-[a-z0-9-]+\.md$/.test(f));
 const pictures = listed.filter((f) => /^tutorial-build-your-ai\/images\/[a-z0-9-]+\.svg$/.test(f));
 
-for (const d of ['book/build-your-ai', 'public/build-your-ai']) rmSync(d, { recursive: true, force: true });
+// result.json is written by take-benchmark.mjs and stays.
+rmSync('public/build-your-ai', { recursive: true, force: true });
 mkdirSync('book/build-your-ai', { recursive: true });
+for (const f of readdirSync('book/build-your-ai')) if (f.endsWith('.md') || f === 'pin.json') rmSync(join('book/build-your-ai', f));
 mkdirSync('public/build-your-ai/images', { recursive: true });
 
 const sha = (b) => createHash('sha256').update(b).digest('hex');

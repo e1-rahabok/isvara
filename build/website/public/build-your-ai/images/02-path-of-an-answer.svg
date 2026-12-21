@@ -25,8 +25,8 @@
   <path d="M588 150 l-12 -7 l0 14 z" fill="#6b7785"/>
   <line x1="751" y1="150" x2="768" y2="150" stroke="#6b7785" stroke-width="3"/>
   <path d="M777 150 l-12 -7 l0 14 z" fill="#6b7785"/>
-  <text x="480" y="50" text-anchor="middle" font-size="19" font-weight="700" fill="#1c2430">The code decides</text>
+  <text x="480" y="50" text-anchor="middle" font-size="19" font-weight="700" fill="#8693a3">The code decides</text>
   <path d="M24 76 L24 66 L557 66 L557 76" fill="none" stroke="#6b7785" stroke-width="3"/>
   <path d="M781 76 L781 66 L936 66 L936 76" fill="none" stroke="#6b7785" stroke-width="3"/>
-  <text x="669" y="235" text-anchor="middle" font-size="17" font-weight="700" fill="#1c2430">The model reads and writes</text>
+  <text x="669" y="235" text-anchor="middle" font-size="17" font-weight="700" fill="#8693a3">The model reads and writes</text>
 </svg>

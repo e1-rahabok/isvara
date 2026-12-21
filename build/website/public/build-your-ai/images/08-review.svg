@@ -17,5 +17,5 @@
   <line x1="611" y1="105" x2="664" y2="105" stroke="#6b7785" stroke-width="3"/>
   <path d="M673 105 l-12 -7 l0 14 z" fill="#6b7785"/>
   <path d="M803 162 L803 215 L156 215 L156 168" fill="none" stroke="#6b7785" stroke-width="3" stroke-dasharray="7 6"/>
-  <text x="480" y="245" text-anchor="middle" font-size="16" fill="#6b7785">A wrong answer is traced to a missing fact, a retrieval miss or a model error.</text>
+  <text x="480" y="245" text-anchor="middle" font-size="16" fill="#8693a3">A wrong answer is traced to a missing fact, a retrieval miss or a model error.</text>
 </svg>

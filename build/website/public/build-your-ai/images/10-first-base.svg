@@ -27,5 +27,5 @@
   <line x1="787" y1="130" x2="792" y2="130" stroke="#6b7785" stroke-width="3"/>
   <path d="M801 130 l-12 -7 l0 14 z" fill="#6b7785"/>
   <path d="M872 182 L872 225 L244 225 L244 188" fill="none" stroke="#6b7785" stroke-width="3" stroke-dasharray="7 6"/>
-  <text x="480" y="258" text-anchor="middle" font-size="16" fill="#6b7785">Repeat until the ten answers hold</text>
+  <text x="480" y="258" text-anchor="middle" font-size="16" fill="#8693a3">Repeat until the ten answers hold</text>
 </svg>
