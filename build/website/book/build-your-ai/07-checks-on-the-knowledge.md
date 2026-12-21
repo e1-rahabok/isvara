@@ -16,7 +16,7 @@ Arrows (from, to, label):
 - Retrieval check --> Benchmark
 
 Notes on the diagram:
-- Free checks first. The benchmark proves a release.
+- Run the free checks first. Run the benchmark before a release.
 
 Arrows: `-->` solid, `..>` dashed.
 

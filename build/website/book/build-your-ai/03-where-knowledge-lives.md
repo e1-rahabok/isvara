@@ -18,7 +18,7 @@ Arrows (from, to, label):
 
 Notes on the diagram:
 - A wrong answer is traced back to its source.
-- Bad input gives bad output. Clean the files first.
+- Clean your files first. A model repeats their mistakes.
 
 Arrows: `-->` solid, `..>` dashed.
 

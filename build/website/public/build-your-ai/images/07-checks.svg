@@ -12,5 +12,5 @@
   <text x="800" y="132.05" text-anchor="middle" font-size="14.5" fill="#1c2430"><tspan x="800" dy="0">whole system </tspan><tspan x="800" dy="17.4">answers correctly?</tspan></text>
   <path d="M 294 125 L 346 125" fill="none" stroke="#6b7785" stroke-width="3" marker-end="url(#ah)"/>
   <path d="M 614 125 L 666 125" fill="none" stroke="#6b7785" stroke-width="3" marker-end="url(#ah)"/>
-  <text x="480" y="240" text-anchor="middle" font-size="17" fill="#7f8b99">Free checks first. The benchmark proves a release.</text>
+  <text x="480" y="240" text-anchor="middle" font-size="17" fill="#7f8b99">Run the free checks first. Run the benchmark before a release.</text>
 </svg>

@@ -17,7 +17,7 @@ Arrows (from, to, label):
 - Small open model --> Answer
 
 Notes on the diagram:
-- The model is called. It does not drive.
+- Your code calls the model and decides the order.
 
 Arrows: `-->` solid, `..>` dashed.
 
