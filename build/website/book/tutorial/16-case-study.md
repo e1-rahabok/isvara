@@ -173,6 +173,14 @@ Four connected repositories make one product. A knowledge service answers like a
 - **The retrieval check.** The reading budget is fixed. The new flows are relevant, so they take space from the files at the end of the list. Complete questions fell from 252 to 251 of 291. The main file was never missing. Trimming the flows changed nothing, so QA accepted the loss.
 - **Lesson.** When two repositories use one branch name, merge main into both before the first push, and take pages you did not change from main again. After a rewrite, measure retrieval before and after, and name the cause of each lost file. Put the author's review rules in the file that owns them, so the next flow follows them.
 
+## Day twenty-one: second review of the VM CPU flow
+
+- **The question.** The author reviewed the VM CPU flow again. The size check and the NUMA check are two causes, so they become two steps. A VM can be large and still sit within one NUMA node, and then it can still see Ready and Co-stop. Most vMotions are fast. A vMotion is a finding only when it ends with a long downtime or a long stun time after the memory precopy. The author also asked for the VM settings that change performance. The ruling is in the author's record, section "The second review of the VM CPU flow".
+- **What happened.** The builder split the step, reworded the events step, and read the vSphere 9.1 documentation and Performance Best Practices 9.1 for VM settings. Three settings became steps: Latency Sensitivity, CPU affinity, and VMware Tools with the virtual devices. Two knowledge files were new, because the knowledge base held nothing on CPU affinity or on what Tools adds for CPU. Two catalog rows hold the vMotion levels.
+- **What rests on one source.** The link from a missing Tools to a higher Overlap is a reading of two documents. Two Broadcom pages on Windows drivers did not load. Each of these is listed in the review notes of the file, so the author can check them.
+- **The retrieval check.** The flow grew from about 1,700 to about 2,800 tokens, and a longer file ranks lower. With the answer options, complete questions went from 251 to 252 of 291. With the question stem only, they went from 194 to 193: one question lost the flow file. Trimming the flow by a tenth did not bring it back.
+- **Lesson.** Split a step when it names two causes, and keep each new setting to one step with its source. Count the tokens a longer flow adds, and look at the single question that loses a file. Mark each fact that rests only on a search summary, with no page read.
+
 ## Lessons by chapter
 
 | Chapter | Lesson |
@@ -220,3 +228,6 @@ Four connected repositories make one product. A knowledge service answers like a
 | 12 | After a merge of main, take the pages you did not change from main again |
 | 7 | After a rewrite, measure retrieval before and after and name each lost file |
 | 12 | A pages-only pull request merges after its checks, with no QA pass and no question |
+| 12 | A diagram that code reads lives with the flows, written in Mermaid |
+| 7 | Review a drawing on a live page; open one pull request at the end |
+| 11 | Write a ruling the author states in passing the same turn |

@@ -23,10 +23,12 @@ Arrows: `-->` solid, `..>` dashed.
 
 </details>
 
-On one narrow subject, a small model can match a frontier model. Small means 27 to 32 billion parameters.
+You know things that no model learned from the web. That is your edge.
 
-Your knowledge makes that possible. Write it in a form the model reads. Add code that decides the order of work.
+A frontier model learned from forums and blogs, wrong rules of thumb included. You know which rules are wrong in your field.
 
-A frontier model may have learned wrong rules of thumb from forums and blogs. Your files hold the right rule. The small model applies it.
+Write your knowledge in a form a model can read. Add code that decides the order of work.
 
-The table on the Build Your AI page shows how close it comes.
+Then a small open model can answer like a frontier model on your subject. Small means 27 to 32 billion parameters.
+
+The agent carries your name and your judgment. People ask it, and it answers from your files.

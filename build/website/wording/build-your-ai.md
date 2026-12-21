@@ -4,46 +4,98 @@ Address: `/build-your-ai` and `/build-your-ai/<chapter>`. This file holds the wo
 
 ## browser-title
 <!-- Shown: the title of the browser tab and of search results -->
-Build Your AI: codify what you know for a small model
+Build Your AI: codify what you know into your own agent
 
 ## browser-description
 <!-- Shown: the short description that search results show under the title -->
-Turn what you know into files that a small AI model reads and checks. See the result, how an answer is made, where knowledge lives and ten short chapters.
+Codify your expertise into an agent of your own. A small open model, given your knowledge, can answer like a frontier model in your field.
 
 ## title
 <!-- Shown: the big title at the top of the page -->
 Build Your AI
 
+## lead
+<!-- Shown: the large sentence under the title -->
+Codify your expertise and experience into an agent of your own.
+
 ## intro
-<!-- Shown: the sentence under the title, who the page is for -->
-Codify your expertise and experience. It is part of your personal branding. Make your presence felt in the age of agentic AI by building your own agent. You turn what you know into files that a small model reads and answers from.
+<!-- Shown: the sentences under the large sentence -->
+It is part of your personal branding. Make your presence felt in the age of agentic AI.
+
+## start-button
+<!-- Shown: the main button under the introduction, to the first chapter -->
+Start the tutorial
+
+## example-button
+<!-- Shown: the second button under the introduction, to the example section -->
+See an example
 
 ## spec-link-before
-<!-- Shown: the text before the link to Spec-driven Development, on the line under the introduction -->
+<!-- Shown: the text before the link to Spec-driven Development, on the line under the buttons -->
 Building software with an agent? Read
 
 ## spec-link
 <!-- Shown: the text of the link to Spec-driven Development -->
 Spec-driven Development
 
+## stat-label
+<!-- Shown: the small label at the top of the card beside the introduction -->
+One small open model, the same questions
+
+## stat-alone
+<!-- Shown: the label under the first number of the card -->
+alone
+
+## stat-with
+<!-- Shown: the label under the second number of the card -->
+with the knowledge
+
+## stat-reference
+<!-- Shown: the line at the foot of the card; {score} is the frontier reference score -->
+Frontier model with web search: {score}%
+
 ## result-heading
-<!-- Shown: the heading of the section with the result table -->
-The result
+<!-- Shown: the heading of the section with the result -->
+An example of what is possible
 
 ## result-intro
-<!-- Shown: the sentence above the result table; {round} is the date of the benchmark round -->
-Benchmark round of {round}. Each open model answers alone, then with Agent E2. A large commercial model with web search sets the frontier reference.
+<!-- Shown: the sentences above the chart -->
+Agent E2 is an agent built this way, for VMware private clouds. Three open models answered the same questions alone, then inside Agent E2.
+
+## result-alone
+<!-- Shown: the label of the grey bar: the model answers alone -->
+Model alone
+
+## result-with
+<!-- Shown: the label of the green bar: the model answers inside Agent E2 -->
+With Agent E2
+
+## result-reference
+<!-- Shown: the label of the dashed line; {score} is the frontier reference score -->
+Frontier model with web search: {score}%
+
+## result-note
+<!-- Shown: the sentences under the chart; {margin} is the largest margin, in points -->
+Each score can move by up to {margin} points either way. Your result depends on your knowledge, your model and your review.
+
+## result-report-link
+<!-- Shown: the text of the link to the benchmark report -->
+Read the benchmark report
+
+## result-table-summary
+<!-- Shown: the line that opens the table of the scores -->
+The scores as a table
 
 ## result-col-model
-<!-- Shown: the header of the first column of the result table -->
+<!-- Shown: the header of the first column of the table -->
 Model
 
 ## result-col-mode
-<!-- Shown: the header of the second column of the result table -->
+<!-- Shown: the header of the second column of the table -->
 Setup
 
 ## result-col-final
-<!-- Shown: the header of the third column of the result table -->
+<!-- Shown: the header of the third column of the table -->
 Final score
 
 ## result-mode-baseline
@@ -56,23 +108,15 @@ With Agent E2
 
 ## result-mode-web
 <!-- Shown: the setup of the frontier reference row -->
-Frontier reference, with web search
-
-## result-note
-<!-- Shown: the note under the result table; {margin} is the largest margin in the table, in points -->
-Each score can move by up to {margin} points either way.
-
-## result-report-link
-<!-- Shown: the text of the link to the benchmark report -->
-Read the benchmark report
+Frontier model with web search
 
 ## answer-heading
 <!-- Shown: the heading of the section about how an answer is made -->
 The path of an answer
 
 ## answer-intro
-<!-- Shown: the sentences above the picture of the five stages -->
-You write the facts. The code decides the order. The model reads and writes.
+<!-- Shown: the sentence above the picture of the five stages -->
+Every question follows five stages. Your code runs four of them, so you can check each one.
 
 ## answer-picture-alt
 <!-- Shown: the description of the picture of the five stages, for readers who cannot see it -->
@@ -84,23 +128,23 @@ Read the chapter
 
 ## places-heading
 <!-- Shown: the heading of the section about where knowledge lives -->
-Your three places of knowledge
+Three places for your knowledge
 
 ## places-intro
 <!-- Shown: the sentence above the three boxes -->
-Each place has one reader. Open an example of each.
+Each place has one reader. Open a real example of each.
 
 ## place-sources-name
 <!-- Shown: the name of the first box -->
-Messy files
+Your messy files
 
 ## place-sources-reader
-<!-- Shown: the line under the first box: who reads it -->
-You clean them into source notes
+<!-- Shown: the line under the first box -->
+Notes, slides and reports. You clean them into source notes.
 
 ## place-sources-link
 <!-- Shown: the text of the link in the first box -->
-Source note format
+The source note format
 
 ## place-knowledge-name
 <!-- Shown: the name of the second box -->
@@ -108,7 +152,7 @@ Knowledge for the model
 
 ## place-knowledge-reader
 <!-- Shown: the line under the second box -->
-Only the model reads it
+One fact per line, tagged and linked. Only the model reads it.
 
 ## place-knowledge-link
 <!-- Shown: the text of the link in the second box -->
@@ -116,11 +160,11 @@ A knowledge file
 
 ## place-review-name
 <!-- Shown: the name of the third box -->
-Review copy
+Your review copy
 
 ## place-review-reader
 <!-- Shown: the line under the third box -->
-You review it here
+Your own words. You check the facts here.
 
 ## place-review-link
 <!-- Shown: the text of the link in the third box -->
@@ -128,31 +172,87 @@ A review note
 
 ## tutorial-heading
 <!-- Shown: the heading of the section that lists the ten chapters -->
-Your tutorial in ten steps
+The tutorial in ten steps
 
 ## tutorial-intro
-<!-- Shown: the sentence above the ten cards -->
-Each step is one page with one picture.
+<!-- Shown: the sentence above the ten steps -->
+Each step is one short page with one picture. Start at step 1, or open the step you need.
+
+## phase-1
+<!-- Shown: the label above steps 1 to 3 -->
+First, see how it works
+
+## phase-2
+<!-- Shown: the label above steps 4 to 6 -->
+Then, write your knowledge
+
+## phase-3
+<!-- Shown: the label above steps 7 and 8 -->
+Then, prove it
+
+## phase-4
+<!-- Shown: the label above steps 9 and 10 -->
+Finally, run your agent
+
+## step-1
+<!-- Shown: the line under the title of step 1 -->
+Your knowledge lets a small model match a large one.
+
+## step-2
+<!-- Shown: the line under the title of step 2 -->
+Your code runs every stage except the writing.
+
+## step-3
+<!-- Shown: the line under the title of step 3 -->
+Messy files, knowledge for the model, your review copy.
+
+## step-4
+<!-- Shown: the line under the title of step 4 -->
+Clean your files before anything else.
+
+## step-5
+<!-- Shown: the line under the title of step 5 -->
+Prose, misconception lines, catalog rows and numbered steps.
+
+## step-6
+<!-- Shown: the line under the title of step 6 -->
+Your mental map, written down for the agent.
+
+## step-7
+<!-- Shown: the line under the title of step 7 -->
+Lint, retrieval check and benchmark, cheapest first.
+
+## step-8
+<!-- Shown: the line under the title of step 8 -->
+Read each file as the model reads it.
+
+## step-9
+<!-- Shown: the line under the title of step 9 -->
+An open model of 27 to 32 billion parameters.
+
+## step-10
+<!-- Shown: the line under the title of step 10 -->
+Start with ten questions and one source note, in one afternoon.
 
 ## look-heading
 <!-- Shown: the heading of the section with three examples -->
-Look inside
+Look inside a real agent
 
 ## look-intro
 <!-- Shown: the sentence above the three examples -->
-Open three real files of Agent E2, as the model reads them.
+Agent E2 holds knowledge about VMware. The same three forms work in any field.
 
 ## look-misconception
-<!-- Shown: the label of the first example, a misconception line -->
-A misconception line
+<!-- Shown: the label of the first example -->
+A wrong belief and its fix
 
 ## look-flow
-<!-- Shown: the label of the second example, a flow -->
-A flow of checks
+<!-- Shown: the label of the second example -->
+Checks in order
 
 ## look-catalog
-<!-- Shown: the label of the third example, a catalog row -->
-A catalog row
+<!-- Shown: the label of the third example -->
+An exact number
 
 ## look-catalog-row
 <!-- Shown: the sentence that shows the catalog row; {metric} {operator} {value} {unit} come from the row -->
@@ -163,37 +263,41 @@ A catalog row
 Open the file
 
 ## needs-heading
-<!-- Shown: the heading of the section on what a reader needs -->
+<!-- Shown: the heading of the list of what a reader needs -->
 What you need
 
 ## needs-expert
 <!-- Shown: the first item of the list of needs -->
-Your own expertise, to say when a reading misleads.
+Your expertise, to tell when an answer misleads.
 
 ## needs-source
 <!-- Shown: the second item of the list of needs -->
-A source of truth: your books, manuals or measured results.
+A source of truth: your notes, manuals or measured results.
 
 ## needs-model
 <!-- Shown: the third item of the list of needs -->
-A standard open-weight model of 27 to 32 billion parameters.
+An open-weight model of 27 to 32 billion parameters.
 
 ## needs-time
 <!-- Shown: the fourth item of the list of needs -->
 Time to review each file yourself.
 
 ## limits-heading
-<!-- Shown: the heading of the section on limits -->
+<!-- Shown: the heading of the list of limits -->
 Limits
 
 ## limits-coverage
-<!-- Shown: the first limit; {count} is the number of knowledge files in the export -->
-Coverage grows file by file. Agent E2 holds {count} knowledge files.
+<!-- Shown: the first limit -->
+Your agent knows only what you write down. It grows file by file.
 
 ## limits-lossy
 <!-- Shown: the second limit -->
-Files lose some of your judgment. Some tacit knowledge resists codifying.
+Some judgment is hard to write down. Expect to lose a little of it.
 
-## limits-model
-<!-- Shown: the third limit, the one place that says where the model runs -->
-Today the model runs through a hosted gateway. Your own GPU is the design target after release 1.0.
+## end-label
+<!-- Shown: the small label of the last card of the page -->
+Start here
+
+## end-step
+<!-- Shown: the text of the last card; {title} is the title of step 1 -->
+Step 1: {title}

@@ -1,4 +1,4 @@
-# The places of knowledge
+# Three places for your knowledge
 
 ![Three places of knowledge, each with one reader: messy files, knowledge for the model, review copy. Messy files are cleaned into source notes and extracted into knowledge; you review the review copy.](images/03-three-places.svg)
 
@@ -24,10 +24,10 @@ Arrows: `-->` solid, `..>` dashed.
 
 </details>
 
-Each place has one reader.
+Your knowledge lives in three places. Each place has one reader.
 
-- Your messy files and their source notes feed extraction. The model never reads them.
-- Knowledge for the model is extracted from your notes. Only the model reads it.
-- The review copy is where you check the facts.
+- Your messy files, and the source notes you clean from them. They are the input, and the model never reads them.
+- Knowledge for the model, extracted from your notes. Only the model reads it.
+- Your review copy, in your own words. You check the facts here.
 
-Trace a wrong answer to its source. Fix it there.
+When an answer is wrong, trace it back to its source note. Fix it there, and every answer that uses it improves.

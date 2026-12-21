@@ -9,13 +9,14 @@ Shows an expert, architect or consultant how to turn what they know into files t
 
 ## Sections, in order
 
-1. Title, one sentence on who it is for, and one line that sends a reader who builds software with an agent to Spec-driven Development.
-2. The result: a table of the benchmark round with three columns, one sentence under it that gives the margin, and a link to the report.
-3. How an answer is made: one picture of five stages; the code decides, the model reads and writes.
-4. Where knowledge lives: one picture of three boxes (Messy files, Knowledge for the model, Review copy), each with its reader and a link to an example.
-5. The tutorial: ten steps as an infographic, each a link to its chapter.
-6. Look inside: three examples opened at `/knowledge/<id>`.
-7. What you need, and the limits.
+1. Title, the large sentence and the introduction, a button to step 1 and one to the example, the line to Spec-driven Development, and beside them a card with one open model's score alone and with Agent E2.
+2. An example of what is possible: a bar chart of each open model alone and with Agent E2, the frontier reference as a dashed line, one sentence that gives the margin, a link to the report, and the scores as a folded table.
+3. The path of an answer: one picture of five stages, and a link to its chapter.
+4. Three places for your knowledge: three cards, each with its reader and a link to a real example.
+5. The tutorial: ten steps in four phases, each a card with its title and one line, linking to its chapter.
+6. Look inside a real agent: three examples opened at `/knowledge/<id>`.
+7. What you need, and the limits, side by side.
+8. A last card that opens step 1.
 
 The page and each chapter speak to the reader as "you". Each chapter is one page: one infographic, at most 150 words, sentences of at most 15 words.
 

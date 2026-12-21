@@ -1,4 +1,4 @@
-# Choosing and running a model
+# Your choice of model
 
 ![Three layers: knowledge and agent code stay, the open model can be swapped for a better one](images/09-model.svg)
 
@@ -18,8 +18,10 @@ Arrows: `-->` solid, `..>` dashed.
 
 </details>
 
-Use a standard open-weight model of 27 to 32 billion parameters. Do not fine-tune it.
+Pick a standard open-weight model of 27 to 32 billion parameters. Use it as it is, without fine-tuning.
 
-Your knowledge and the agent code stay. When a better open model appears, swap it in and run the benchmark again.
+Keep the facts in your files, where you can review them. A fine-tuned model hides them in its weights.
 
-Today the model runs through a hosted gateway. Your own GPU is the design target after release 1.0.
+Your knowledge and your agent code are what last. When a better open model appears, swap it in and run the benchmark again.
+
+Your files work with any host. Run the model on your own hardware or through a service.

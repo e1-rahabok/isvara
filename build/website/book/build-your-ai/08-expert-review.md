@@ -1,4 +1,4 @@
-# Expert review
+# Your review
 
 ![Review loop: a knowledge file is read as the model sees it, reviewed, and you trace a wrong answer back to the source](images/08-review.svg)
 
@@ -23,8 +23,8 @@ Arrows: `-->` solid, `..>` dashed.
 
 </details>
 
-Review each file in the form the model reads. You write no second copy for people.
+Review each knowledge file the way the model reads it. Compare it with your review copy.
 
-Give each file a status: draft or reviewed. Review notes list only what is still to check.
+Give each file a status: draft or reviewed. Its review notes list only what is still open.
 
-A wrong answer has one of three causes: a missing fact, a retrieval miss or a model error. Fix the cause at the source.
+A wrong answer has one of three causes: a missing fact, a file that search missed, or a model error. Find which one, and fix it at the source.

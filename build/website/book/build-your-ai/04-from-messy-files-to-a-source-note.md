@@ -24,10 +24,10 @@ Arrows: `-->` solid, `..>` dashed.
 
 </details>
 
-Your knowledge sits in messy files: notes, slides and old reports.
+Few experts write books. Your knowledge sits in notes, slides, emails and old reports.
 
-A model repeats the mistakes of its input. Clean your files first.
+A model repeats the mistakes of its input. So clean your files before anything else.
 
-Sort them and cut what you do not trust. Write one note for each topic, a few pages long.
+Sort them by topic, and drop what you no longer trust. Write one source note per topic, a few pages long.
 
-Tie each vendor claim and each measured number to its evidence. Keep the note in the sources folder. It is the input to the knowledge files.
+Tie each vendor claim and each measured number to its evidence. The note feeds your knowledge files. The model never sees it.

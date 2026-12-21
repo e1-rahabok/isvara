@@ -26,12 +26,12 @@ Arrows: `-->` solid, `..>` dashed.
 
 </details>
 
-You write the facts. The code decides the order. The model reads and writes.
+Every question follows the same five stages. Your code runs four of them.
 
-- Case: the agent turns the question into facts.
-- Reading plan: the agent picks the files to read, following your links.
+- Case: the agent turns the question into facts it can check.
+- Reading plan: it picks the files to read, following the links you wrote.
 - Exact tools: code computes every number and looks up every unit.
-- Model: it reads the chosen files and writes the answer.
-- Check: code compares the answer with your files.
+- Model: the model reads the chosen files and writes the answer.
+- Check: code compares the answer with your files before it goes out.
 
-Every question takes the same path.
+The model never chooses what to read. That keeps each answer tied to your knowledge.

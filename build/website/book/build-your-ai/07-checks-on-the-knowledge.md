@@ -1,4 +1,4 @@
-# Checks on the knowledge
+# Three checks on your knowledge
 
 ![Three checks in order: lint on every merge, retrieval check without a model, benchmark of the whole system](images/07-checks.svg)
 
@@ -22,10 +22,10 @@ Arrows: `-->` solid, `..>` dashed.
 
 </details>
 
-Run three checks in a fixed order.
+Before you trust your agent, run three checks, cheapest first.
 
-- Lint runs on every merge. It rejects files that break the writing rules.
-- The retrieval check asks whether search finds the right files. It needs no model.
-- The benchmark asks whether the whole system answers correctly.
+- Lint, on every change: it rejects files that break your writing rules.
+- Retrieval check: does search find the right files? It needs no model.
+- Benchmark: does the whole agent answer your test questions correctly?
 
-Run the free checks first. Use the benchmark to prove a release.
+Run lint and the retrieval check all the time, as they cost nothing. Run the benchmark before you release a new version.

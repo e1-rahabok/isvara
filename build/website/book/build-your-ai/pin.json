@@ -1,17 +1,17 @@
 {
   "repo": "e1-rahabok/private-cloud-workspace",
-  "commit": "603175e137b2d11af2561d6506f51552f3c357f8",
+  "commit": "f32c4604190fb9bfe5eee1d6c573add1e9851b94",
   "files": {
-    "tutorial-build-your-ai/01-a-small-model-with-your-knowledge.md": "a10af7dcb15064e4ac3f8630b248eafdc1e788856d253ee0354aad5d809a0472",
-    "tutorial-build-your-ai/02-the-path-of-an-answer.md": "c96b0725a5578aef87e10e91afcd97328dd78f7c9397f4496a18188c2e8fa6e9",
-    "tutorial-build-your-ai/03-where-knowledge-lives.md": "2275ec0031670a6694d1535ca586aebe10182065f41f194ac82674705c2ce27a",
-    "tutorial-build-your-ai/04-from-messy-files-to-a-source-note.md": "55a4da6e799ce9292ae712ea2db6000da9a62da00cb304011eba7403adf16652",
-    "tutorial-build-your-ai/05-one-form-for-each-kind-of-judgment.md": "8f268d90deedbe29251272ce193949f9f58b22e61cdcba5970b7e2b8ad58cf3c",
-    "tutorial-build-your-ai/06-tags-and-links.md": "6470048fd4fc27499ff39ecc728becbfde402aac71021763c584281fd40dd5e2",
-    "tutorial-build-your-ai/07-checks-on-the-knowledge.md": "2a1dd4fb54910b217fae781a9a5a5e7f3ef5e1927dff71be880636eeb4b7c48d",
-    "tutorial-build-your-ai/08-expert-review.md": "115d0870b304a1d576da09ccfe6a97d0bda31f70755c32f41e4b90128930b622",
-    "tutorial-build-your-ai/09-choosing-and-running-a-model.md": "3e1a96fc606fecc04da4ffd59e4dba89f90a6ff1c1c0fe50b39ee48404477e51",
-    "tutorial-build-your-ai/10-your-first-knowledge-base.md": "bacdcf03744178cf957d3af94d5f281a1f0733cd3dc424d9ad374dedc667f624",
+    "tutorial-build-your-ai/01-a-small-model-with-your-knowledge.md": "dfc356e32cfde4e4faaf15a33ed6a7356b2584d5a91ca0dcbf41d2cb7f83db1a",
+    "tutorial-build-your-ai/02-the-path-of-an-answer.md": "a17e0ea03fc1b83b1f658aed83b76c44573ac9afe945bade12376670297d06b3",
+    "tutorial-build-your-ai/03-where-knowledge-lives.md": "6494a53ed94285acd1c320569f86853779a95a0d4effaf50c311fa27d4374c6c",
+    "tutorial-build-your-ai/04-from-messy-files-to-a-source-note.md": "e14b78a32d8b37d4a938378630f2cb1b47cee0344e9889f05c89d1b42b0e19dd",
+    "tutorial-build-your-ai/05-one-form-for-each-kind-of-judgment.md": "4b43e2bf7e0f7de836794b29db6b7cd01c0c0f6846d8a1acce4aca1699247fe3",
+    "tutorial-build-your-ai/06-tags-and-links.md": "28e0ef9e11fa5c2e31172cd567474c0db5cd5019aa61600f0085b86a45cccaef",
+    "tutorial-build-your-ai/07-checks-on-the-knowledge.md": "c1603894b7fadc09f20f54c975ef9d1b615ef121619137273c6b72017ebc38bd",
+    "tutorial-build-your-ai/08-expert-review.md": "97edffb90442c553aeb4a5b96350f9e6963f87fd3eb745dedcf6ba1cf848c5c4",
+    "tutorial-build-your-ai/09-choosing-and-running-a-model.md": "997473b866fc697d074805869d9aacf3fae5b4d00a7724cad25153dc514b1d3b",
+    "tutorial-build-your-ai/10-your-first-knowledge-base.md": "081e9cc6ec7ace9bb855832e6a3463ac6666530ac6ebacca08ae393aa5268b5c",
     "tutorial-build-your-ai/images/01-small-model-narrow.svg": "84d95124940656a798910d37cabdaf2c66bad871bda5a4632ab131cf46b83ecb",
     "tutorial-build-your-ai/images/01-small-model.svg": "3e9c66235bce6b026269a2702eb6ffb1ddbb87ed9261e9838d6a35479a601caa",
     "tutorial-build-your-ai/images/02-path-of-an-answer-narrow.svg": "4a254b9760c4d1c979f0eb0845340144343b16531296142c3e1ab6d4c0add1f8",
@@ -30,7 +30,7 @@
     "tutorial-build-your-ai/images/08-review.svg": "c895956876f6d86da3e9b57b881257b586bb3ff5b8669bc58ca36517cfe67207",
     "tutorial-build-your-ai/images/09-model-narrow.svg": "85e5247e79a9fa18155c5b338f3a7c4c5b93bbf2e0af328214b91030edfeefda",
     "tutorial-build-your-ai/images/09-model.svg": "690fe592dc878a1ba32edf69c613c991ca9bb4d0bb06be3fe22b50955bd7319d",
-    "tutorial-build-your-ai/images/10-first-base-narrow.svg": "754c95f7c501927b610c85644297fe09dea95d4292818c05f75d06302fb39696",
-    "tutorial-build-your-ai/images/10-first-base.svg": "6ed0359d11149c9a10374c694962f5f66a75e74835e90f433aed4bf3e0356d14"
+    "tutorial-build-your-ai/images/10-first-base-narrow.svg": "dddbce46a3d1d59ab7bc3c6cecef30025a3e01393cfce2ddf59e823aca93ee85",
+    "tutorial-build-your-ai/images/10-first-base.svg": "64d5da1dbf37e45a022a08b2475d19b8df7ce5bb9b39ff33bb16e67eeb246cd4"
   }
 }
