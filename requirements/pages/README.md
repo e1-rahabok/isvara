@@ -48,6 +48,7 @@ Before this folder, a page had a wireframe in [visitor-experience.md](../../desi
 | About us | `/team` | [team.md](team.md) | Text, write-to-us rules |
 | Tutorial contents | `/how-its-built` | [how-its-built.md](how-its-built.md) | Rules only, no page spec |
 | A tutorial chapter | `/how-its-built/<chapter>` | [how-its-built-chapter.md](how-its-built-chapter.md) | Rules only, no page spec |
+| Build Your AI | `/build-your-ai` | [build-your-ai.md](build-your-ai.md) | Rules only, no page spec |
 | Templates | `/how-its-built/templates` | [how-its-built-templates.md](how-its-built-templates.md) | Rules only, no page spec |
 | A template | `/how-its-built/templates/<name>` | [how-its-built-template.md](how-its-built-template.md) | Rules only, no page spec |
 | Usage digest | `/admin/questions` | [admin-questions.md](admin-questions.md) | Rules only, no page spec |

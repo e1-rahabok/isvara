@@ -10,7 +10,7 @@ Source: SCOPE-9 (return reasons: learning, an expert to ask, tools, knowing what
 
 - Given any page at desktop width
 - When the header shows
-- Then it holds Read, Ask, Applications, Practice, Tools and Downloads, then search, the visits counter (R-SITE-020) and the theme switch
+- Then it holds Read, Ask, Applications, Practice, Tools, Build Your AI and Downloads, then search, the visits counter (R-SITE-020) and the theme switch
 - And Read opens `/learn`, Applications opens `/applications` (R-SITE-021) and lists PCM and, from the day its hosted copy is live, Your own vCenter (R-VCENTER-013)
 - And the footer holds five links and no more: Downloads, Manual, Spec-driven Development, Write to us and Team, told apart by a thin vertical line between them (the author, 2026-12-06, round 9, "Add a divider or something so they are visually separated."; below 600 pixels the links stand in two columns, the line between the columns only), and the compact menu holds What's New, Write to us, the manual, The whole concept and MCP after the header's entries
 - And the Tools page links to MCP, and the Ask page links to How Ask is kept safe once that page is built, so no page loses its only link when the footer shrinks
@@ -501,3 +501,26 @@ Test scenarios:
 - T-SITE-025a (anywhere, automated by a unit test of `downloads-live.ts`, to write): the index of a planted zip with 7 diagrams gives 7 rows with the sizes and dates of the planted entries; a planted PDF header gives its page count; a planted store that fails gives the committed list.
 - T-SITE-025c (anywhere, automated by a unit test of `downloads-live.ts`, to write): the index of a planted zip with the folders `Books`, `Tools`, `Diagrams` and `Reports`, the `Tools` folder holding two workbooks, gives two rows in the group Spreadsheets with the workbooks' sizes and dates; a planted entry in a folder named `Other` fails the test.
 - T-SITE-025b (anywhere, page test, to write): at 1,280 and 375 pixels, in the light and dark theme, the page holds no "Or take one piece", no line above the pack card, "VCF Operations sample reports" as a group name, a page count on each book line, "hours" in a long reading time, and no sideways scroll.
+
+### R-SITE-026 Build Your AI is a section of its own, with a short address to share
+
+Why: the way Agent E2 turns an expert's knowledge into files a small model can read is the one part of the site that few others offer, and it serves a second reader: an expert, architect or consultant in any field who wants an AI to answer from their knowledge. The home page's hero stays for the VMware reader, so the section needs its own door, its own page at the full screen and an address a person can say aloud and send.
+
+Source: the author, 2026-12-21 ([record](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/author-input/2026-12-21-build-your-ai.md)): "On the website layout, you decide. It should open its own page so you have full screen. Maybe a short URL like isvara.io/Build-Your-AI so I can share it around"; R-CONTENT-033; R-SITE-001; R-SITE-002; DESIGN-4 (one master for each fact).
+
+Milestone: M7.
+
+- Given the home page and the header
+- When a visitor looks for the way to build a knowledge-based AI
+- Then the header holds an entry "Build Your AI" after Tools, linking to `/build-your-ai`
+- And the home page holds one full-width band between the two application cards and the Tools row, one link as a whole to `/build-your-ai`, with no link line and no arrow; it holds the title "Build Your AI", two sentences, one line of the measured result and a picture of four boxes joined by arrows (Sources, Knowledge for the model, Review copy, The Book), each with its colour from the drawing key; the phone does not show it
+- And the footer stays at five links (R-SITE-001); the hero and the Big Picture stay as ruled
+- And `/build-your-ai` is lowercase; `/Build-Your-AI` and `/codify` answer with a permanent redirect to it, and a chapter keeps the same rule under `/build-your-ai/<chapter>`
+- And the page opens at the full width of the screen, with no sidebar of the Book, as the other section pages do
+- And the page carries its own title, description and share image, so a shared link reads as the section and not as the home page
+- And the tutorial's search group lists its chapters beside those of Spec-driven Development, and `/concept` links to the page in its Agent E2 paragraph
+
+Test scenarios:
+- T-SITE-026a (anywhere, page test, to write): at 1,000 pixels the header holds "Build Your AI" after Tools and its link opens `/build-your-ai`; at 375 pixels the phone menu lists it under "Best on a desktop".
+- T-SITE-026b (anywhere, page test at 1,280 and 375 pixels, light and dark, to write): the home band sits between the application cards and the Tools row, is one link, holds the four boxes with no other text, shows at 1,280 pixels and not at 375, and has no sideways scroll.
+- T-SITE-026c (anywhere, page test, to write): `/Build-Your-AI` and `/codify` answer 308 with the location `/build-your-ai`; the page's title, description and share image are its own, not the home page's.

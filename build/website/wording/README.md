@@ -61,6 +61,7 @@ The words of these pages are still in the site's code, except for a page that is
 - `practice-mastery`
 - `practice-quiz`
 - `practice-week`
+- `build-your-ai`
 
 ## Text still typed in code
 
