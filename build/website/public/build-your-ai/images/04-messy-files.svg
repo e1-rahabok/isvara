@@ -1,12 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="280" viewBox="0 0 960 280" role="img" aria-label="From the expert to a source note with evidence, then to knowledge files" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif">
-  <title>From the expert to a source note with evidence, then to knowledge files</title>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="280" viewBox="0 0 960 280" role="img" aria-label="From messy files to a clean source note with evidence, then to knowledge files" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif">
+  <title>From messy files to a clean source note with evidence, then to knowledge files</title>
   <defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6b7785"/></marker></defs>
   <rect x="30" y="75" width="190" height="120" rx="12" fill="#e8ecf1" stroke="#8a97a6" stroke-width="2.5"/>
-  <text x="125" y="129" text-anchor="middle" font-size="19" font-weight="bold" fill="#1c2430"><tspan x="125" dy="0">Expert</tspan></text>
-  <text x="125" y="150.75" text-anchor="middle" font-size="14.5" fill="#1c2430"><tspan x="125" dy="0">tacit judgment</tspan></text>
+  <text x="125" y="120.3" text-anchor="middle" font-size="19" font-weight="bold" fill="#1c2430"><tspan x="125" dy="0">Messy files</tspan></text>
+  <text x="125" y="142.05" text-anchor="middle" font-size="14.5" fill="#1c2430"><tspan x="125" dy="0">notes, slides, </tspan><tspan x="125" dy="17.4">old reports</tspan></text>
   <rect x="266" y="75" width="190" height="120" rx="12" fill="#e8ecf1" stroke="#8a97a6" stroke-width="2.5"/>
-  <text x="361" y="120.3" text-anchor="middle" font-size="19" font-weight="bold" fill="#1c2430"><tspan x="361" dy="0">Interview</tspan></text>
-  <text x="361" y="142.05" text-anchor="middle" font-size="14.5" fill="#1c2430"><tspan x="361" dy="0">when a reading </tspan><tspan x="361" dy="17.4">misleads</tspan></text>
+  <text x="361" y="120.3" text-anchor="middle" font-size="19" font-weight="bold" fill="#1c2430"><tspan x="361" dy="0">Sort and cut</tspan></text>
+  <text x="361" y="142.05" text-anchor="middle" font-size="14.5" fill="#1c2430"><tspan x="361" dy="0">keep what </tspan><tspan x="361" dy="17.4">the expert trusts</tspan></text>
   <rect x="503" y="75" width="190" height="120" rx="12" fill="#e8ecf1" stroke="#8a97a6" stroke-width="2.5"/>
   <text x="598" y="120.3" text-anchor="middle" font-size="19" font-weight="bold" fill="#1c2430"><tspan x="598" dy="0">Source note</tspan></text>
   <text x="598" y="142.05" text-anchor="middle" font-size="14.5" fill="#1c2430"><tspan x="598" dy="0">claims tied </tspan><tspan x="598" dy="17.4">to evidence</tspan></text>

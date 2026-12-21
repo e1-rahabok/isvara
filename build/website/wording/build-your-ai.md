@@ -88,19 +88,19 @@ Read the chapter
 
 ## places-heading
 <!-- Shown: the heading of the section about where knowledge lives -->
-The four places of knowledge
+The three places of knowledge
 
 ## places-intro
-<!-- Shown: the sentence above the four boxes -->
+<!-- Shown: the sentence above the three boxes -->
 Each place has one reader. Open an example of each.
 
 ## place-sources-name
 <!-- Shown: the name of the first box -->
-Sources
+Messy files
 
 ## place-sources-reader
 <!-- Shown: the line under the first box: who reads it -->
-Input to extraction
+Cleaned into source notes
 
 ## place-sources-link
 <!-- Shown: the text of the link in the first box -->
@@ -129,18 +129,6 @@ Read by the expert
 ## place-review-link
 <!-- Shown: the text of the link in the third box -->
 A review note
-
-## place-book-name
-<!-- Shown: the name of the fourth box -->
-The Book
-
-## place-book-reader
-<!-- Shown: the line under the fourth box -->
-Read by the learner
-
-## place-book-link
-<!-- Shown: the text of the link in the fourth box -->
-A technical note
 
 ## tutorial-heading
 <!-- Shown: the heading of the section that lists the ten chapters -->

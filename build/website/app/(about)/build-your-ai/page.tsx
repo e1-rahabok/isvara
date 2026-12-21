@@ -25,7 +25,6 @@ export const metadata: Metadata = {
 const MISCONCEPTION_ID = 'vsphere/architecture/provider-consumer';
 const FLOW_ID = 'vsphere/technology/memory/decision-tree/is-overcommit-affecting-vm';
 const CATALOG_ID = 'vsphere/technology/cpu/metrics/virtual-motherboard/ready';
-const BOOK_NOTE = '/read/notes/vm-cpu-sizing-best-practices';
 const REVIEW_COPY = 'human-knowledge/notes/vm_cpu_sizing_best_practices.md';
 
 /** A misconception line cut to the wrong reading and the first clause of its fix. */
@@ -63,7 +62,7 @@ function Example({ label, id, children }: { label: string; id: string; children:
   );
 }
 
-// The Build Your AI page (R-CONTENT-033, R-SITE-026): the result, the path of an answer, the four places of knowledge,
+// The Build Your AI page (R-CONTENT-033, R-SITE-026): the result, the path of an answer, the three places of knowledge,
 // the ten steps, three examples, and what a reader needs. It opens at the full width of the screen, with no sidebar.
 export default function BuildYourAi() {
   const exp = readExport();
@@ -130,7 +129,6 @@ export default function BuildYourAi() {
         <Box colour="grey" name={wording('build-your-ai', 'place-sources-name')} reader={wording('build-your-ai', 'place-sources-reader')} href={`${AGENT_E2_REPO}/blob/${commit}/project/sources/README.md`} link={wording('build-your-ai', 'place-sources-link')} external />
         <Box colour="green" name={wording('build-your-ai', 'place-knowledge-name')} reader={wording('build-your-ai', 'place-knowledge-reader')} href={`/knowledge/${CATALOG_ID}`} link={wording('build-your-ai', 'place-knowledge-link')} />
         <Box colour="purple" name={wording('build-your-ai', 'place-review-name')} reader={wording('build-your-ai', 'place-review-reader')} href={`${AGENT_E2_REPO}/blob/${commit}/${REVIEW_COPY}`} link={wording('build-your-ai', 'place-review-link')} external />
-        <Box colour="blue" name={wording('build-your-ai', 'place-book-name')} reader={wording('build-your-ai', 'place-book-reader')} href={BOOK_NOTE} link={wording('build-your-ai', 'place-book-link')} />
       </div>
 
       <h2 style={kicker}>{wording('build-your-ai', 'tutorial-heading')}</h2>
