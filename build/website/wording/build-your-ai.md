@@ -28,11 +28,11 @@ Spec-driven Development
 
 ## result-heading
 <!-- Shown: the heading of the section with the result table -->
-The result
+An example of what is possible
 
 ## result-intro
 <!-- Shown: the sentence above the result table; {round} is the date of the benchmark round -->
-Benchmark round of {round}. Each open model answers alone, then with Agent E2. A large commercial model with web search sets the frontier reference.
+Agent E2 applies this method to VMware. In the benchmark round of {round}, each open model answered alone, then with Agent E2. A large commercial model with web search is the reference. Your result depends on your knowledge, your model and your review.
 
 ## result-col-model
 <!-- Shown: the header of the first column of the result table -->
@@ -193,7 +193,3 @@ Coverage grows file by file. Agent E2 holds {count} knowledge files.
 ## limits-lossy
 <!-- Shown: the second limit -->
 Files lose some of your judgment. Some tacit knowledge resists codifying.
-
-## limits-model
-<!-- Shown: the third limit, the one place that says where the model runs -->
-Today the model runs through a hosted gateway. Your own GPU is the design target after release 1.0.

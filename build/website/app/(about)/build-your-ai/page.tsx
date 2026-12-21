@@ -37,7 +37,7 @@ const shortMisconception = (line: string): string => {
 
 type Rec = { id: string; sections: { heading: string; text: string }[]; misconceptions: string; catalog_rows: { row: Record<string, string | number> }[] };
 
-const kicker: React.CSSProperties = { fontFamily: MONO, fontSize: '12px', letterSpacing: '.08em', textTransform: 'uppercase', color: 'var(--mute)', margin: '56px 0 0' };
+const kicker: React.CSSProperties = { fontSize: 'clamp(24px,2.6vw,32px)', fontWeight: 600, letterSpacing: '-.02em', lineHeight: 1.2, color: 'var(--ink)', margin: '64px 0 0' };
 const cell: React.CSSProperties = { padding: '10px 14px', textAlign: 'left', borderBottom: '1px solid rgba(var(--line-rgb),.12)' };
 const colours = { grey: '#8a97a6', green: '#2e9e5b', blue: '#3b7dd8', purple: '#8a5cc7' };
 
@@ -83,14 +83,14 @@ export default function BuildYourAi() {
   };
   return (
     <main style={{ maxWidth: '1280px', margin: '0 auto', padding: 'clamp(32px,5vw,72px) clamp(16px,4vw,56px) clamp(64px,8vw,104px)' }}>
-      <h1 style={{ margin: 0, fontSize: 'clamp(34px,4.6vw,60px)', fontWeight: 500, letterSpacing: '-.04em', lineHeight: 1.04, textWrap: 'balance' }}>{wording('build-your-ai', 'title')}</h1>
-      <p style={{ margin: '20px 0 0', maxWidth: '760px', fontSize: 'clamp(16px,1.4vw,18px)', lineHeight: 1.6, color: 'var(--mute)' }}>{wording('build-your-ai', 'intro')}</p>
+      <h1 style={{ margin: 0, fontSize: 'clamp(44px,6.4vw,84px)', fontWeight: 600, letterSpacing: '-.045em', lineHeight: 1.02, textWrap: 'balance' }}>{wording('build-your-ai', 'title')}</h1>
+      <p style={{ margin: '24px 0 0', maxWidth: '1120px', fontSize: 'clamp(17px,1.6vw,20px)', lineHeight: 1.6, color: 'var(--mute)' }}>{wording('build-your-ai', 'intro')}</p>
       <p style={{ margin: '12px 0 0', fontSize: '15.5px', color: 'var(--ink3)' }}>
         {wording('build-your-ai', 'spec-link-before')} <Link href="/how-its-built" className="h-text-accent" style={{ textDecoration: 'underline' }}>{wording('build-your-ai', 'spec-link')}</Link>.
       </p>
 
       <h2 style={kicker}>{wording('build-your-ai', 'result-heading')}</h2>
-      <p style={{ margin: '10px 0 0', maxWidth: '760px', fontSize: '15.5px', color: 'var(--ink3)' }}>{wording('build-your-ai', 'result-intro', { round: res.round })}</p>
+      <p style={{ margin: '12px 0 0', maxWidth: '1000px', fontSize: '16px', color: 'var(--ink3)' }}>{wording('build-your-ai', 'result-intro', { round: res.round })}</p>
       <div className="prose-tablewrap" style={{ marginTop: '14px' }}>
         <table data-result-table style={{ borderCollapse: 'collapse', minWidth: '520px', width: '100%', maxWidth: '900px', fontSize: '15px' }}>
           <thead>
@@ -165,7 +165,6 @@ export default function BuildYourAi() {
       <ul style={{ margin: '12px 0 0', paddingLeft: '20px', lineHeight: 1.7 }}>
         <li>{wording('build-your-ai', 'limits-coverage', { count })}</li>
         <li>{wording('build-your-ai', 'limits-lossy')}</li>
-        <li>{wording('build-your-ai', 'limits-model')}</li>
       </ul>
     </main>
   );

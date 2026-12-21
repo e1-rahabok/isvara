@@ -22,4 +22,4 @@ Use a standard open-weight model of 27 to 32 billion parameters. Do not fine-tun
 
 Your knowledge and the agent code stay. When a better open model appears, swap it in and run the benchmark again.
 
-Today the model runs through a hosted gateway. Your own GPU is the design target after release 1.0.
+Your files work with any host. Run the model on your own hardware or through a service.

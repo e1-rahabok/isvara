@@ -1,6 +1,6 @@
 {
   "repo": "e1-rahabok/private-cloud-workspace",
-  "commit": "603175e137b2d11af2561d6506f51552f3c357f8",
+  "commit": "b141b51305f402999b23beee4b6f0258bb208411",
   "files": {
     "tutorial-build-your-ai/01-a-small-model-with-your-knowledge.md": "a10af7dcb15064e4ac3f8630b248eafdc1e788856d253ee0354aad5d809a0472",
     "tutorial-build-your-ai/02-the-path-of-an-answer.md": "c96b0725a5578aef87e10e91afcd97328dd78f7c9397f4496a18188c2e8fa6e9",
@@ -10,7 +10,7 @@
     "tutorial-build-your-ai/06-tags-and-links.md": "6470048fd4fc27499ff39ecc728becbfde402aac71021763c584281fd40dd5e2",
     "tutorial-build-your-ai/07-checks-on-the-knowledge.md": "2a1dd4fb54910b217fae781a9a5a5e7f3ef5e1927dff71be880636eeb4b7c48d",
     "tutorial-build-your-ai/08-expert-review.md": "115d0870b304a1d576da09ccfe6a97d0bda31f70755c32f41e4b90128930b622",
-    "tutorial-build-your-ai/09-choosing-and-running-a-model.md": "3e1a96fc606fecc04da4ffd59e4dba89f90a6ff1c1c0fe50b39ee48404477e51",
+    "tutorial-build-your-ai/09-choosing-and-running-a-model.md": "29bad1d7436bbd3ec25d1ddbc310af5d001db7faf570549a2ffe526f95845ed9",
     "tutorial-build-your-ai/10-your-first-knowledge-base.md": "bacdcf03744178cf957d3af94d5f281a1f0733cd3dc424d9ad374dedc667f624",
     "tutorial-build-your-ai/images/01-small-model-narrow.svg": "84d95124940656a798910d37cabdaf2c66bad871bda5a4632ab131cf46b83ecb",
     "tutorial-build-your-ai/images/01-small-model.svg": "3e9c66235bce6b026269a2702eb6ffb1ddbb87ed9261e9838d6a35479a601caa",
