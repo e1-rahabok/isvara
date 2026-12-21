@@ -1,0 +1,49 @@
+{
+  "agent_e2_commit": "63913bb6132c832210fa48707aa584fdd6812ca6",
+  "report": "benchmark/results/README.md",
+  "round": "2026-11-16",
+  "rows": [
+    {
+      "model": "alibaba/qwen3.8-27b",
+      "mode": "baseline",
+      "final": 20,
+      "margin": 5
+    },
+    {
+      "model": "alibaba/qwen3.8-27b",
+      "mode": "agent-e2",
+      "final": 67,
+      "margin": 5
+    },
+    {
+      "model": "google/gemma-4-31b-it",
+      "mode": "baseline",
+      "final": 40,
+      "margin": 6
+    },
+    {
+      "model": "google/gemma-4-31b-it",
+      "mode": "agent-e2",
+      "final": 79,
+      "margin": 5
+    },
+    {
+      "model": "meta/muse-glimmer-30b",
+      "mode": "baseline",
+      "final": 41,
+      "margin": 6
+    },
+    {
+      "model": "meta/muse-glimmer-30b",
+      "mode": "agent-e2",
+      "final": 84,
+      "margin": 4
+    },
+    {
+      "model": "anthropic/claude-opus-5.5",
+      "mode": "web",
+      "final": 79,
+      "margin": 5
+    }
+  ]
+}

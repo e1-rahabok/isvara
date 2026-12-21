@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="280" viewBox="0 0 960 280" role="img" aria-label="A knowledge file carries tags that filter search and links that name the files read together" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif">
+  <title>A knowledge file carries tags that filter search and links that name the files read together</title>
+  <defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6b7785"/></marker></defs>
+  <rect x="360" y="85" width="240" height="100" rx="12" fill="#d8f0e0" stroke="#2e9e5b" stroke-width="2.5"/>
+  <text x="480" y="129" text-anchor="middle" font-size="19" font-weight="bold" fill="#1c2430"><tspan x="480" dy="0">Knowledge file</tspan></text>
+  <text x="480" y="150.75" text-anchor="middle" font-size="14.5" fill="#1c2430"><tspan x="480" dy="0">one metric or topic</tspan></text>
+  <rect x="30" y="40" width="250" height="80" rx="12" fill="#dbe8fb" stroke="#3b7dd8" stroke-width="2.5"/>
+  <text x="155" y="74" text-anchor="middle" font-size="19" font-weight="bold" fill="#1c2430"><tspan x="155" dy="0">Tags</tspan></text>
+  <text x="155" y="95.75" text-anchor="middle" font-size="14.5" fill="#1c2430"><tspan x="155" dy="0">filter search</tspan></text>
+  <rect x="30" y="150" width="250" height="80" rx="12" fill="#e9defa" stroke="#8a5cc7" stroke-width="2.5"/>
+  <text x="155" y="184" text-anchor="middle" font-size="19" font-weight="bold" fill="#1c2430"><tspan x="155" dy="0">Links</tspan></text>
+  <text x="155" y="205.75" text-anchor="middle" font-size="14.5" fill="#1c2430"><tspan x="155" dy="0">read together</tspan></text>
+  <rect x="680" y="40" width="250" height="80" rx="12" fill="#dbe8fb" stroke="#3b7dd8" stroke-width="2.5"/>
+  <text x="805" y="73.1" text-anchor="middle" font-size="16" font-weight="bold" fill="#1c2430"><tspan x="805" dy="0">Tag examples</tspan></text>
+  <text x="805" y="94.85" text-anchor="middle" font-size="14.5" fill="#1c2430"><tspan x="805" dy="0">technology, object, layer</tspan></text>
+  <rect x="680" y="150" width="250" height="80" rx="12" fill="#e9defa" stroke="#8a5cc7" stroke-width="2.5"/>
+  <text x="805" y="175" text-anchor="middle" font-size="16" font-weight="bold" fill="#1c2430"><tspan x="805" dy="0">Link kinds</tspan></text>
+  <text x="805" y="196" text-anchor="middle" font-size="14" fill="#1c2430"><tspan x="805" dy="0">same name, same meaning, </tspan><tspan x="805" dy="16.8">derived from, related</tspan></text>
+  <path d="M 282 80 L 358 120" fill="none" stroke="#6b7785" stroke-width="3" marker-end="url(#ah)"/>
+  <path d="M 282 190 L 358 150" fill="none" stroke="#6b7785" stroke-width="3" marker-end="url(#ah)"/>
+  <path d="M 602 120 L 678 80" fill="none" stroke="#6b7785" stroke-width="3" marker-end="url(#ah)"/>
+  <path d="M 602 150 L 678 190" fill="none" stroke="#6b7785" stroke-width="3" marker-end="url(#ah)"/>
+</svg>

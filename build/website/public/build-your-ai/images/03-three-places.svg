@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="270" viewBox="0 0 960 270" role="img" aria-label="Three places of knowledge, each with one reader: messy files, knowledge for the model, review copy. Messy files are cleaned into source notes and extracted into knowledge; the expert reviews the review copy." font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif">
+  <title>Three places of knowledge, each with one reader: messy files, knowledge for the model, review copy. Messy files are cleaned into source notes and extracted into knowledge; the expert reviews the review copy.</title>
+  <defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6b7785"/></marker></defs>
+  <rect x="60" y="30" width="233" height="130" rx="12" fill="#e8ecf1" stroke="#8a97a6" stroke-width="2.5"/>
+  <text x="176.5" y="79.1" text-anchor="middle" font-size="19" font-weight="bold" fill="#1c2430"><tspan x="176.5" dy="0">Messy files</tspan></text>
+  <text x="176.5" y="102.35" text-anchor="middle" font-size="15.5" fill="#1c2430"><tspan x="176.5" dy="0">cleaned into </tspan><tspan x="176.5" dy="18.6">source notes</tspan></text>
+  <rect x="363" y="30" width="233" height="130" rx="12" fill="#d8f0e0" stroke="#2e9e5b" stroke-width="2.5"/>
+  <text x="479.5" y="67.7" text-anchor="middle" font-size="19" font-weight="bold" fill="#1c2430"><tspan x="479.5" dy="0">Knowledge </tspan><tspan x="479.5" dy="22.8">for the model</tspan></text>
+  <text x="479.5" y="113.75" text-anchor="middle" font-size="15.5" fill="#1c2430"><tspan x="479.5" dy="0">read by </tspan><tspan x="479.5" dy="18.6">the model</tspan></text>
+  <rect x="666" y="30" width="233" height="130" rx="12" fill="#e9defa" stroke="#8a5cc7" stroke-width="2.5"/>
+  <text x="782.5" y="79.1" text-anchor="middle" font-size="19" font-weight="bold" fill="#1c2430"><tspan x="782.5" dy="0">Review copy</tspan></text>
+  <text x="782.5" y="102.35" text-anchor="middle" font-size="15.5" fill="#1c2430"><tspan x="782.5" dy="0">read by </tspan><tspan x="782.5" dy="18.6">the expert</tspan></text>
+  <path d="M 297 95 L 359 95" fill="none" stroke="#6b7785" stroke-width="3" marker-end="url(#ah)"/>
+  <path d="M 600 95 L 662 95" fill="none" stroke="#6b7785" stroke-width="3" marker-end="url(#ah)"/>
+  <path d="M 479 162 L 479 190 L 176 190 L 176 162" fill="none" stroke="#6b7785" stroke-width="3" stroke-dasharray="7 6" marker-end="url(#ah)"/>
+  <text x="480" y="225" text-anchor="middle" font-size="17" fill="#7f8b99">A wrong answer is traced back to its source.</text>
+  <text x="480" y="252" text-anchor="middle" font-size="15" fill="#7f8b99">Bad input gives bad output. Clean the files first.</text>
+</svg>
