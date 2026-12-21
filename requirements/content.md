@@ -700,3 +700,26 @@ Test scenarios:
 - T-CONTENT-032c (anywhere, page test with screenshots, `SHOTS=dir BASE_URL=... npm run test:table-columns`): `/read/part-3` pages with the Naming Complexity table at 1440 and 375 px, light and dark: the label "Choices" is one cell spanning three rows, its column is 16 to 26 percent of the table at 1440 px, and the page has no sideways scroll; on every reading page of the sitemap, at 1440 and 375 px, no word of five letters or more is broken in the middle (a word may wrap at its hyphen).
 - T-CONTENT-032d (anywhere, manual by QA, once): on the pages with the three tables of E1's examples (Properties, Service, Short Term), the header row is bold and shaded in light and dark.
 
+### R-CONTENT-033 Build Your AI teaches how to codify expertise for a small model
+
+Why: Agent E2 shows that a model of 27 to 32 billion parameters, given the expert's knowledge in the right form and an agent that decides the order of work, answers as well as the frontier reference (agent-e2's benchmark report of 2026-11-16: the same open model scores 40% alone and 79% with Agent E2; the frontier reference scores 79%; margin about 5 points). A reader who is an expert in another field has no guide to doing the same. The method tutorial teaches how to build software with an agent; this one teaches how to turn knowledge into files a model reads.
+
+Source: the author, 2026-12-21 ([record](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/author-input/2026-12-21-build-your-ai.md)): "how to build one, the tutorial of how to convert from human knowledge to AI knowledge while providing mechanism for human expert to review and average human to consume"; agent-e2 `KNOWLEDGE-ENGINEERING.md`, `MISSION.md`, `harness/AGENT.md`; R-CONTENT-022; R-CONTENT-024; DESIGN-4 (one master for each fact).
+
+Milestone: M4.
+
+Design: the page and its chapters follow `/how-its-built`: an infographic of steps, each a link to a chapter. The design and the mockup are in the project files, `designs/2026-12-21-codify-section/`. The four places of knowledge, as the author corrected them on 2026-12-21: sources (`project/sources/` of agent-e2, the input to extraction, never an output); AI knowledge (`ai-knowledge/`, read only by the model); human knowledge (`human-knowledge/` of agent-e2, the expert's review copy); the learner's copy (the HTML pages of this repository, made from the author's Word and Excel files with little change).
+
+- Given the page `/build-your-ai`
+- When a visitor opens it
+- Then it shows, in order: what the section is and who it is for, with one line that sends a reader who wants to build software with an agent to Spec-driven Development; the result table of the benchmark round with its margin and a link to the report; how an answer is made as one picture (case, reading plan, exact tools, model, check) that says the code decides and the model reads and writes; the four places of knowledge as one picture, each box with its reader and a link to a real example; the tutorial's ten steps as an infographic; three live examples opened at `/knowledge/<id>` (a misconception line, a flow, a catalog row); what a reader needs and the limits
+- And the ten chapters are: why a small model with your knowledge wins; how an answer is made; where knowledge lives and who reads it; from expertise to a source note; one form for each kind of judgment; tags and links; checks; expert review; choosing and running a model; your first knowledge base
+- And the text of each chapter is a file of the workspace's `tutorial-build-your-ai/` folder, shown unchanged, drafted from the sources named above and reviewed by the author; no number is typed on the site: the result table is read from Agent E2's export
+- And the page says only what runs: the model runs through a hosted gateway today, and a reader's own GPU is the design target after release 1.0, stated once, in those words and without "soon" or "will"
+- And the page and each chapter follow the writing rules: plain words, no slogan, no "X, not Y", every abbreviation defined
+
+Test scenarios:
+- T-CONTENT-033a (anywhere, page test at 1,280 and 375 pixels, to write): `/build-your-ai` holds the sections in the order above, each step of the infographic links to a chapter that opens, and no page is wider than the screen.
+- T-CONTENT-033b (anywhere, automated, to write): the result table equals the figures of the pinned export's benchmark report; a planted change of one figure fails the check.
+- T-CONTENT-033c (anywhere, automated by the page-writing check, to write): no chapter holds a word of the flagged list, an undefined abbreviation, or the words planned, soon, later or will in a statement about the model's place.
+- T-CONTENT-033d (anywhere, manual by QA, once): QA opens each of the three examples and each of the four boxes' links, and each opens a real file or page.
