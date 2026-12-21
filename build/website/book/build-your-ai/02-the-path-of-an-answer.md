@@ -8,15 +8,15 @@
 
 Boxes, nested as drawn:
 - **Case**: question to facts
-- **Reading**: plan which files
-- **Exact**: tools numbers by code
+- **Reading plan**: which files
+- **Exact tools**: numbers by code
 - **Model**: reads and writes
 - **Check**: answer vs files
 
 Arrows (from, to, label):
-- Case --> Reading
-- Reading --> Exact
-- Exact --> Model
+- Case --> Reading plan
+- Reading plan --> Exact tools
+- Exact tools --> Model
 - Model --> Check
 
 Notes on the diagram:

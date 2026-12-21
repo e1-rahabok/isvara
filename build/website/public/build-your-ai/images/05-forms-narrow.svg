@@ -2,16 +2,16 @@
   <title>Four forms of knowledge: prose, misconception line, catalog row, numbered steps</title>
   <defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6b7785"/></marker></defs>
   <rect x="40" y="20" width="400" height="78" rx="12" fill="#d8f0e0" stroke="#2e9e5b" stroke-width="2.5"/>
-  <text x="240" y="52.4" text-anchor="middle" font-size="22" font-weight="bold" fill="#1c2430">Prose</text>
-  <text x="240" y="77.9" text-anchor="middle" font-size="17" fill="#1c2430">the reason</text>
+  <text x="240" y="52.4" text-anchor="middle" font-size="22" font-weight="bold" fill="#1c2430"><tspan x="240" dy="0">Prose</tspan></text>
+  <text x="240" y="77.9" text-anchor="middle" font-size="17" fill="#1c2430"><tspan x="240" dy="0">the reason</tspan></text>
   <rect x="40" y="120" width="400" height="78" rx="12" fill="#e9defa" stroke="#8a5cc7" stroke-width="2.5"/>
-  <text x="240" y="152.4" text-anchor="middle" font-size="22" font-weight="bold" fill="#1c2430">Misconception line</text>
-  <text x="240" y="177.9" text-anchor="middle" font-size="17" fill="#1c2430">a wrong reading and its fix</text>
+  <text x="240" y="152.4" text-anchor="middle" font-size="22" font-weight="bold" fill="#1c2430"><tspan x="240" dy="0">Misconception line</tspan></text>
+  <text x="240" y="177.9" text-anchor="middle" font-size="17" fill="#1c2430"><tspan x="240" dy="0">a wrong reading and its fix</tspan></text>
   <rect x="40" y="220" width="400" height="78" rx="12" fill="#dbe8fb" stroke="#3b7dd8" stroke-width="2.5"/>
-  <text x="240" y="252.4" text-anchor="middle" font-size="22" font-weight="bold" fill="#1c2430">Catalog row</text>
-  <text x="240" y="277.9" text-anchor="middle" font-size="17" fill="#1c2430">an exact number</text>
+  <text x="240" y="252.4" text-anchor="middle" font-size="22" font-weight="bold" fill="#1c2430"><tspan x="240" dy="0">Catalog row</tspan></text>
+  <text x="240" y="277.9" text-anchor="middle" font-size="17" fill="#1c2430"><tspan x="240" dy="0">an exact number</tspan></text>
   <rect x="40" y="320" width="400" height="78" rx="12" fill="#fde6cf" stroke="#d9822b" stroke-width="2.5"/>
-  <text x="240" y="352.4" text-anchor="middle" font-size="22" font-weight="bold" fill="#1c2430">Numbered steps</text>
-  <text x="240" y="377.9" text-anchor="middle" font-size="17" fill="#1c2430">the order of checks</text>
+  <text x="240" y="352.4" text-anchor="middle" font-size="22" font-weight="bold" fill="#1c2430"><tspan x="240" dy="0">Numbered steps</tspan></text>
+  <text x="240" y="377.9" text-anchor="middle" font-size="17" fill="#1c2430"><tspan x="240" dy="0">the order of checks</tspan></text>
   <text x="240" y="432" text-anchor="middle" font-size="17" fill="#7f8b99">One fact in each bullet or row</text>
 </svg>

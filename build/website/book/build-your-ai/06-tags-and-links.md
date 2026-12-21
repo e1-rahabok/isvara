@@ -11,7 +11,7 @@ Boxes, nested as drawn:
 - **Tag examples**: technology, object, layer
 - **Knowledge file**: one metric or topic
 - **Links**: read together
-- **Link kinds**: same name, same meaning derived from, related
+- **Link kinds**: same name, same meaning, derived from, related
 
 Arrows (from, to, label):
 - Tags --> Knowledge file

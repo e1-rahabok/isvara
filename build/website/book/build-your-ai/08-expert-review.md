@@ -7,14 +7,14 @@
 
 
 Boxes, nested as drawn:
-- **Knowledge**: file status draft
-- **Expert**: review read as the model sees it
+- **Knowledge file**: status draft
+- **Expert review**: read as the model sees it
 - **Reviewed**: status reviewed
 
 Arrows (from, to, label):
-- Knowledge --> Expert
-- Expert --> Reviewed
-- Reviewed ..> Knowledge
+- Knowledge file --> Expert review
+- Expert review --> Reviewed
+- Reviewed ..> Knowledge file
 
 Notes on the diagram:
 - A wrong answer is traced to a missing fact, a retrieval miss or a model error.

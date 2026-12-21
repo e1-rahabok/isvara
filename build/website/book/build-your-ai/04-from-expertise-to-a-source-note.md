@@ -10,12 +10,12 @@ Boxes, nested as drawn:
 - **Expert**: tacit judgment
 - **Interview**: when a reading misleads
 - **Source note**: claims tied to evidence
-- **Knowledge**: files one fact each
+- **Knowledge files**: one fact each
 
 Arrows (from, to, label):
 - Expert --> Interview
 - Interview --> Source note
-- Source note --> Knowledge
+- Source note --> Knowledge files
 
 Notes on the diagram:
 - The note stays in the sources folder. The model never reads it.

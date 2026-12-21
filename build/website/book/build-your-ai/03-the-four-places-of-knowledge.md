@@ -8,16 +8,16 @@
 
 Boxes, nested as drawn:
 - **Sources**: input to extraction
-- **Knowledge**: for the model read by the model
+- **Knowledge for the model**: read by the model
 - **Review copy**: read by the expert
-- **Author's Word**: and Excel files input to the Book
+- **Author's Word and Excel files**: input to the Book
 - **The Book**: read by the learner
 
 Arrows (from, to, label):
-- Sources --> Knowledge
-- Knowledge --> Review copy
-- Author's Word --> The Book
-- Knowledge ..> Sources
+- Sources --> Knowledge for the model
+- Knowledge for the model --> Review copy
+- Author's Word and Excel files --> The Book
+- Knowledge for the model ..> Sources
 
 Notes on the diagram:
 - A wrong answer is traced back to its source.

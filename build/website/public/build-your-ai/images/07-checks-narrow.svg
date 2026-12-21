@@ -2,16 +2,16 @@
   <title>Three checks in order: lint on every merge, retrieval check without a model, benchmark of the whole system</title>
   <defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6b7785"/></marker></defs>
   <rect x="40" y="20" width="400" height="84" rx="12" fill="#e9defa" stroke="#8a5cc7" stroke-width="2.5"/>
-  <text x="240" y="55.4" text-anchor="middle" font-size="22" font-weight="bold" fill="#1c2430">1  Lint</text>
-  <text x="240" y="80.9" text-anchor="middle" font-size="17" fill="#1c2430">every merge</text>
+  <text x="240" y="55.4" text-anchor="middle" font-size="22" font-weight="bold" fill="#1c2430"><tspan x="240" dy="0">1  Lint</tspan></text>
+  <text x="240" y="80.9" text-anchor="middle" font-size="17" fill="#1c2430"><tspan x="240" dy="0">every merge</tspan></text>
   <path d="M 240 108 L 240 130" fill="none" stroke="#6b7785" stroke-width="3" marker-end="url(#ah)"/>
   <rect x="40" y="134" width="400" height="84" rx="12" fill="#e9defa" stroke="#8a5cc7" stroke-width="2.5"/>
-  <text x="240" y="169.4" text-anchor="middle" font-size="22" font-weight="bold" fill="#1c2430">2  Retrieval check</text>
-  <text x="240" y="194.9" text-anchor="middle" font-size="17" fill="#1c2430">right files found? no model needed</text>
+  <text x="240" y="169.4" text-anchor="middle" font-size="22" font-weight="bold" fill="#1c2430"><tspan x="240" dy="0">2  Retrieval check</tspan></text>
+  <text x="240" y="194.9" text-anchor="middle" font-size="17" fill="#1c2430"><tspan x="240" dy="0">right files found? no model needed</tspan></text>
   <path d="M 240 222 L 240 244" fill="none" stroke="#6b7785" stroke-width="3" marker-end="url(#ah)"/>
   <rect x="40" y="248" width="400" height="84" rx="12" fill="#e9defa" stroke="#8a5cc7" stroke-width="2.5"/>
-  <text x="240" y="283.4" text-anchor="middle" font-size="22" font-weight="bold" fill="#1c2430">3  Benchmark</text>
-  <text x="240" y="308.9" text-anchor="middle" font-size="17" fill="#1c2430">whole system answers correctly?</text>
+  <text x="240" y="283.4" text-anchor="middle" font-size="22" font-weight="bold" fill="#1c2430"><tspan x="240" dy="0">3  Benchmark</tspan></text>
+  <text x="240" y="308.9" text-anchor="middle" font-size="17" fill="#1c2430"><tspan x="240" dy="0">whole system answers correctly?</tspan></text>
   <text x="240" y="366" text-anchor="middle" font-size="17" fill="#7f8b99">Free checks first.</text>
   <text x="240" y="390" text-anchor="middle" font-size="17" fill="#7f8b99">The benchmark proves a release.</text>
 </svg>

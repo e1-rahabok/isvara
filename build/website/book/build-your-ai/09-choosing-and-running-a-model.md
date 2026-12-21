@@ -9,7 +9,7 @@
 Boxes, nested as drawn:
 - **Knowledge**: stays
 - **Agent code**: stays
-- **Open-weight**: model not fine-tuned swap for a better one
+- **Open-weight model**: not fine-tuned, swap for a better one
 
 Notes on the diagram:
 - Same files, same code, a different model

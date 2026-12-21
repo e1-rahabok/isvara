@@ -8,9 +8,9 @@
 
 Boxes, nested as drawn:
 - **Prose**: the reason
-- **Misconception**: line a wrong reading and its fix
+- **Misconception line**: a wrong reading and its fix
 - **Catalog row**: an exact number
-- **Numbered**: steps the order of checks
+- **Numbered steps**: the order of checks
 
 Notes on the diagram:
 - One fact in each bullet or row

@@ -2,22 +2,20 @@
   <title>Five stages in a fixed order: case, reading plan, exact tools, model, check. Code runs four of them.</title>
   <defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6b7785"/></marker></defs>
   <rect x="24" y="70" width="155" height="110" rx="12" fill="#dbe8fb" stroke="#3b7dd8" stroke-width="2.5"/>
-  <text x="101.5" y="119" text-anchor="middle" font-size="19" font-weight="bold" fill="#1c2430">Case</text>
-  <text x="101.5" y="140.75" text-anchor="middle" font-size="14.5" fill="#1c2430">question to facts</text>
+  <text x="101.5" y="119" text-anchor="middle" font-size="19" font-weight="bold" fill="#1c2430"><tspan x="101.5" dy="0">Case</tspan></text>
+  <text x="101.5" y="140.75" text-anchor="middle" font-size="14.5" fill="#1c2430"><tspan x="101.5" dy="0">question to facts</tspan></text>
   <rect x="213" y="70" width="155" height="110" rx="12" fill="#dbe8fb" stroke="#3b7dd8" stroke-width="2.5"/>
-  <text x="290.5" y="107.6" text-anchor="middle" font-size="19" font-weight="bold" fill="#1c2430">Reading</text>
-  <text x="290.5" y="130.4" text-anchor="middle" font-size="19" font-weight="bold" fill="#1c2430">plan</text>
-  <text x="290.5" y="152.15" text-anchor="middle" font-size="14.5" fill="#1c2430">which files</text>
+  <text x="290.5" y="107.6" text-anchor="middle" font-size="19" font-weight="bold" fill="#1c2430"><tspan x="290.5" dy="0">Reading </tspan><tspan x="290.5" dy="22.8">plan</tspan></text>
+  <text x="290.5" y="152.15" text-anchor="middle" font-size="14.5" fill="#1c2430"><tspan x="290.5" dy="0">which files</tspan></text>
   <rect x="402" y="70" width="155" height="110" rx="12" fill="#dbe8fb" stroke="#3b7dd8" stroke-width="2.5"/>
-  <text x="479.5" y="107.6" text-anchor="middle" font-size="19" font-weight="bold" fill="#1c2430">Exact</text>
-  <text x="479.5" y="130.4" text-anchor="middle" font-size="19" font-weight="bold" fill="#1c2430">tools</text>
-  <text x="479.5" y="152.15" text-anchor="middle" font-size="14.5" fill="#1c2430">numbers by code</text>
+  <text x="479.5" y="107.6" text-anchor="middle" font-size="19" font-weight="bold" fill="#1c2430"><tspan x="479.5" dy="0">Exact </tspan><tspan x="479.5" dy="22.8">tools</tspan></text>
+  <text x="479.5" y="152.15" text-anchor="middle" font-size="14.5" fill="#1c2430"><tspan x="479.5" dy="0">numbers by code</tspan></text>
   <rect x="592" y="70" width="155" height="110" rx="12" fill="#fde6cf" stroke="#d9822b" stroke-width="2.5"/>
-  <text x="669.5" y="119" text-anchor="middle" font-size="19" font-weight="bold" fill="#1c2430">Model</text>
-  <text x="669.5" y="140.75" text-anchor="middle" font-size="14.5" fill="#1c2430">reads and writes</text>
+  <text x="669.5" y="119" text-anchor="middle" font-size="19" font-weight="bold" fill="#1c2430"><tspan x="669.5" dy="0">Model</tspan></text>
+  <text x="669.5" y="140.75" text-anchor="middle" font-size="14.5" fill="#1c2430"><tspan x="669.5" dy="0">reads and writes</tspan></text>
   <rect x="781" y="70" width="155" height="110" rx="12" fill="#dbe8fb" stroke="#3b7dd8" stroke-width="2.5"/>
-  <text x="858.5" y="119" text-anchor="middle" font-size="19" font-weight="bold" fill="#1c2430">Check</text>
-  <text x="858.5" y="140.75" text-anchor="middle" font-size="14.5" fill="#1c2430">answer vs files</text>
+  <text x="858.5" y="119" text-anchor="middle" font-size="19" font-weight="bold" fill="#1c2430"><tspan x="858.5" dy="0">Check</tspan></text>
+  <text x="858.5" y="140.75" text-anchor="middle" font-size="14.5" fill="#1c2430"><tspan x="858.5" dy="0">answer vs files</tspan></text>
   <path d="M 183 125 L 209 125" fill="none" stroke="#6b7785" stroke-width="3" marker-end="url(#ah)"/>
   <path d="M 372 125 L 398 125" fill="none" stroke="#6b7785" stroke-width="3" marker-end="url(#ah)"/>
   <path d="M 561 125 L 588 125" fill="none" stroke="#6b7785" stroke-width="3" marker-end="url(#ah)"/>
