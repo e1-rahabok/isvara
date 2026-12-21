@@ -305,4 +305,4 @@ Review finished work in a new session that sees only the requirements and the ch
 
 ## Secrets
 
-The agent never sees a password. Keep credentials in encrypted files that only your account can open, created by a command that prompts for the password, or in an environment file readable only by the service account. Scripts load them. Nothing prints, logs or commits them.
+The agent never sees a password. Keep credentials in encrypted files that only your account can open. A command that prompts for the password creates them. A service account reads its own environment file, which no one else can read. Scripts load them. Nothing prints, logs or commits them.
