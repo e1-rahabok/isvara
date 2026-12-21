@@ -127,11 +127,11 @@ export default function BuildYourAi() {
   ];
   return (
     <main style={{ maxWidth: '1280px', margin: '0 auto', padding: 'clamp(32px,5vw,72px) clamp(16px,4vw,56px) clamp(64px,8vw,104px)' }}>
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 420px), 1fr))', gap: 'clamp(32px,5vw,72px)', alignItems: 'center' }}>
+      <div style={{ display: 'grid', gap: 'clamp(32px,4vw,48px)' }}>
         <div>
           <h1 style={{ margin: 0, fontSize: 'clamp(48px,6.6vw,88px)', fontWeight: 600, letterSpacing: '-.045em', lineHeight: 1, textWrap: 'balance' }}>{wording('build-your-ai', 'title')}</h1>
-          <p style={{ margin: '28px 0 0', fontSize: 'clamp(22px,2.2vw,28px)', lineHeight: 1.35, letterSpacing: '-.01em', color: 'var(--ink)', textWrap: 'balance' }}>{wording('build-your-ai', 'lead')}</p>
-          <p style={{ margin: '14px 0 0', fontSize: 'clamp(17px,1.5vw,19px)', lineHeight: 1.6, color: 'var(--mute)' }}>{wording('build-your-ai', 'intro')}</p>
+          <p style={{ margin: '28px 0 0', maxWidth: '1000px', fontSize: 'clamp(22px,2.2vw,28px)', lineHeight: 1.35, letterSpacing: '-.01em', color: 'var(--ink)', textWrap: 'pretty' }}>{wording('build-your-ai', 'lead')}</p>
+          <p style={{ margin: '14px 0 0', maxWidth: '1000px', fontSize: 'clamp(17px,1.5vw,19px)', lineHeight: 1.6, color: 'var(--mute)', textWrap: 'pretty' }}>{wording('build-your-ai', 'intro')}</p>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: '12px', marginTop: '28px' }}>
             <Link href={`${BASE}/${all[0].slug}`} className="h-fill" style={{ padding: '13px 22px', borderRadius: '10px', background: 'var(--accent-fill)', color: '#0e1014', fontSize: '16px', fontWeight: 600, textDecoration: 'none' }}>{wording('build-your-ai', 'start-button')}</Link>
             <a href="#example" className="h-accent" style={{ padding: '12px 21px', borderRadius: '10px', border: '1px solid rgba(var(--line-rgb),.28)', color: 'var(--ink)', fontSize: '16px', fontWeight: 500, textDecoration: 'none' }}>{wording('build-your-ai', 'example-button')}</a>
@@ -140,7 +140,7 @@ export default function BuildYourAi() {
             {wording('build-your-ai', 'spec-link-before')} <Link href="/how-its-built" className="h-text-accent" style={{ textDecoration: 'underline' }}>{wording('build-your-ai', 'spec-link')}</Link>.
           </p>
         </div>
-        <a href="#example" data-result-card className="h-card" style={{ ...panel, padding: 'clamp(24px,3vw,36px)', textDecoration: 'none', color: 'inherit', display: 'block' }}>
+        <a href="#example" data-result-card className="h-card" style={{ ...panel, padding: 'clamp(24px,3vw,36px)', textDecoration: 'none', color: 'inherit', display: 'block', maxWidth: '640px' }}>
           <div style={label}>{wording('build-your-ai', 'stat-label')}</div>
           <div style={{ display: 'flex', alignItems: 'flex-end', gap: 'clamp(16px,3vw,32px)', marginTop: '18px', flexWrap: 'wrap' }}>
             <div>
