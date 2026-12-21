@@ -12,7 +12,7 @@ Shows an expert, architect or consultant how to turn what they know into files t
 1. Title, one sentence on who it is for, and one line that sends a reader who builds software with an agent to Spec-driven Development.
 2. The result: a table of the benchmark round, with the margin and a link to the report.
 3. How an answer is made: one picture of five stages; the code decides, the model reads and writes.
-4. Where knowledge lives: one picture of four boxes (Sources, Knowledge for the model, Review copy, The Book), each with its reader and a link to an example.
+4. Where knowledge lives: one picture of three boxes (Messy files, Knowledge for the model, Review copy), each with its reader and a link to an example.
 5. The tutorial: ten steps as an infographic, each a link to its chapter.
 6. Look inside: three examples opened at `/knowledge/<id>`.
 7. What you need, and the limits.
