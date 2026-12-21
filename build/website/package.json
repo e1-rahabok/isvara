@@ -44,6 +44,8 @@
     "test:io-path-page": "node ../../qa/test-io-path-page.mjs",
     "check:io-path": "node scripts/draw-io-path.mjs --check",
     "check:tutorial": "node ../../qa/check-tutorial.mjs",
+    "check:build-your-ai": "node ../../qa/check-build-your-ai.mjs",
+    "sync:build-your-ai": "node scripts/sync-build-your-ai.mjs",
     "check:tutorial-pin": "node ../../qa/check-tutorial-pin.mjs",
     "sync:tutorial": "node scripts/sync-tutorial.mjs",
     "test:tutorial": "node ../../qa/test-tutorial.mjs",

@@ -1,6 +1,7 @@
 import type { MetadataRoute } from 'next';
 import books from '@/book/books.json';
 import { chapters } from '@/site-logic/tutorial/load';
+import { chapters as buildYourAiChapters } from '@/site-logic/build-your-ai/load';
 import { pagesForBook } from '@/site-logic/book-reading/chapterIndex';
 import { noteEntries } from '@/site-logic/book-reading/notesData';
 import { diagramAddresses } from '@/site-logic/infographics/diagramData';
@@ -29,6 +30,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${SITE_URL}/learn`, lastModified: now, changeFrequency: 'weekly', priority: 0.8 },
     { url: `${SITE_URL}/concept`, lastModified: now, changeFrequency: 'monthly', priority: 0.6 },
     { url: `${SITE_URL}/how-its-built`, lastModified: now, changeFrequency: 'monthly', priority: 0.5 },
+    { url: `${SITE_URL}/build-your-ai`, lastModified: now, changeFrequency: 'monthly', priority: 0.7 },
     { url: `${SITE_URL}/whats-new`, lastModified: now, changeFrequency: 'weekly', priority: 0.6 },
     { url: `${SITE_URL}/applications`, lastModified: now, changeFrequency: 'monthly', priority: 0.7 },
     { url: `${SITE_URL}/manual`, lastModified: now, changeFrequency: 'monthly', priority: 0.5 },
@@ -37,6 +39,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
   for (const w of whatsNewEntries()) entries.push({ url: `${SITE_URL}/whats-new/${w.week}`, lastModified: now, changeFrequency: 'yearly', priority: 0.4 });
   for (const c of chapters()) {
     entries.push({ url: `${SITE_URL}/how-its-built/${c.slug}`, lastModified: now, changeFrequency: 'monthly', priority: 0.4 });
+  }
+  for (const c of buildYourAiChapters()) {
+    entries.push({ url: `${SITE_URL}/build-your-ai/${c.slug}`, lastModified: now, changeFrequency: 'monthly', priority: 0.5 });
   }
   // A course and each point of the grid once, at its canonical address.
   // A diagram is listed once the author has reviewed it (R-DIAGRAM-004); the unreviewed ones are not.

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 280" role="img" aria-label="Four places of knowledge, each with one reader: sources, knowledge for the model, review copy, the Book" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif">
+  <title>Four places of knowledge, each with one reader: sources, knowledge for the model, review copy, the Book</title>
+  <rect x="30" y="60" width="188" height="100" rx="12" fill="#e8ecf1" stroke="#8a97a6" stroke-width="2.5"/>
+  <text x="124.0" y="117.6" text-anchor="middle" font-size="19" font-weight="700" fill="#1c2430">Sources</text>
+  <rect x="268" y="60" width="188" height="100" rx="12" fill="#d8f0e0" stroke="#2e9e5b" stroke-width="2.5"/>
+  <text x="362.0" y="106.2" text-anchor="middle" font-size="19" font-weight="700" fill="#1c2430">Knowledge</text>
+  <text x="362.0" y="129.0" text-anchor="middle" font-size="19" font-weight="700" fill="#1c2430">for the model</text>
+  <rect x="505" y="60" width="188" height="100" rx="12" fill="#d8f0e0" stroke="#2e9e5b" stroke-width="2.5"/>
+  <text x="599.0" y="117.6" text-anchor="middle" font-size="19" font-weight="700" fill="#1c2430">Review copy</text>
+  <rect x="742" y="60" width="188" height="100" rx="12" fill="#dbe8fb" stroke="#3b7dd8" stroke-width="2.5"/>
+  <text x="836.0" y="117.6" text-anchor="middle" font-size="19" font-weight="700" fill="#1c2430">The Book</text>
+  <line x1="222" y1="110" x2="255" y2="110" stroke="#6b7785" stroke-width="3"/>
+  <path d="M264 110 l-12 -7 l0 14 z" fill="#6b7785"/>
+  <line x1="501" y1="110" x2="469" y2="110" stroke="#6b7785" stroke-width="3" stroke-dasharray="7 6"/>
+  <path d="M460 110 l12 -7 l0 14 z" fill="#6b7785"/>
+  <text x="124" y="195" text-anchor="middle" font-size="17" font-weight="700" fill="#1c2430">Input to extraction</text>
+  <text x="362" y="195" text-anchor="middle" font-size="17" font-weight="700" fill="#1c2430">Read by the model</text>
+  <text x="599" y="195" text-anchor="middle" font-size="17" font-weight="700" fill="#1c2430">Read by the expert</text>
+  <text x="836" y="195" text-anchor="middle" font-size="17" font-weight="700" fill="#1c2430">Read by the learner</text>
+  <text x="124" y="222" text-anchor="middle" font-size="15" fill="#6b7785">project/sources/</text>
+  <text x="362" y="222" text-anchor="middle" font-size="15" fill="#6b7785">ai-knowledge/</text>
+  <text x="599" y="222" text-anchor="middle" font-size="15" fill="#6b7785">human-knowledge/</text>
+  <text x="836" y="222" text-anchor="middle" font-size="15" fill="#6b7785">HTML pages of Isvara</text>
+</svg>

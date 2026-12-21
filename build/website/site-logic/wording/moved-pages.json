@@ -176,5 +176,10 @@
   ],
   "infographic-other": [
     "app/(reading)/infographics/[id]/page.tsx"
+  ],
+  "build-your-ai": [
+    "app/(about)/build-your-ai/page.tsx",
+    "app/(about)/build-your-ai/[chapter]/page.tsx",
+    "user-interface/build-your-ai/BuildYourAiText.tsx"
   ]
 }
