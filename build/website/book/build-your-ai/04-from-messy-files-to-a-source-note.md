@@ -8,7 +8,7 @@
 
 Boxes, nested as drawn:
 - **Messy files**: notes, slides, old reports
-- **Sort and cut**: keep what the expert trusts
+- **Sort and cut**: keep what you trust
 - **Source note**: claims tied to evidence
 - **Knowledge files**: one fact each
 
@@ -24,10 +24,10 @@ Arrows: `-->` solid, `..>` dashed.
 
 </details>
 
-Most experts are not authors. Their knowledge sits in messy files: notes, slides and old reports.
+Your knowledge sits in messy files: notes, slides and old reports.
 
-Bad input gives bad output. Clean the files first.
+A model repeats the mistakes of its input. Clean your files first.
 
-Sort the files and cut what the expert does not trust. Write one note for each topic, a few pages long.
+Sort them and cut what you do not trust. Write one note for each topic, a few pages long.
 
-Tie each claim about a vendor and each measured number to its evidence. The note lives in the sources folder. It is the input to the knowledge files.
+Tie each vendor claim and each measured number to its evidence. Keep the note in the sources folder. It is the input to the knowledge files.

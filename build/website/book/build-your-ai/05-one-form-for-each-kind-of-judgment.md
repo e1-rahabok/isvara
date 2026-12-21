@@ -19,10 +19,10 @@ Arrows: `-->` solid, `..>` dashed.
 
 </details>
 
-A model, a program and a reviewer read the same knowledge. No single format suits all three.
+A model, a program and you read the same knowledge. No single format suits all three.
 
 - Prose holds the reason.
-- A misconception line holds a wrong reading, in the user's words, and its fix.
+- A misconception line holds a wrong reading, in your users' words, and its fix.
 - A catalog row holds an exact number.
 - Numbered steps hold the order of checks.
 

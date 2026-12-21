@@ -98,7 +98,6 @@ export default function BuildYourAi() {
               <th style={cell}>{wording('build-your-ai', 'result-col-model')}</th>
               <th style={cell}>{wording('build-your-ai', 'result-col-mode')}</th>
               <th style={cell}>{wording('build-your-ai', 'result-col-final')}</th>
-              <th style={cell}>{wording('build-your-ai', 'result-col-margin')}</th>
             </tr>
           </thead>
           <tbody>
@@ -107,7 +106,6 @@ export default function BuildYourAi() {
                 <td style={cell}>{r.model}</td>
                 <td style={cell}>{modeLabel[r.mode] ?? r.mode}</td>
                 <td style={cell}>{r.final}%</td>
-                <td style={cell}>±{r.margin}</td>
               </tr>
             ))}
           </tbody>

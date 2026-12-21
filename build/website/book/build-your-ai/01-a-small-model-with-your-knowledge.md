@@ -23,10 +23,10 @@ Arrows: `-->` solid, `..>` dashed.
 
 </details>
 
-On one narrow subject, a small model can match a frontier model. Here small means 27 to 32 billion parameters.
+On one narrow subject, a small model can match a frontier model. Small means 27 to 32 billion parameters.
 
-The model needs your knowledge in a form it can read. It also needs code that decides the order of work.
+Your knowledge makes that possible. Write it in a form the model reads. Add code that decides the order of work.
 
-A frontier model may have learned wrong rules of thumb from forums and blogs. Your files hold the right rule. The small model reads that rule and applies it.
+A frontier model may have learned wrong rules of thumb from forums and blogs. Your files hold the right rule. The small model applies it.
 
-The result table on the Build Your AI page shows the margin.
+The table on the Build Your AI page shows how close it comes.

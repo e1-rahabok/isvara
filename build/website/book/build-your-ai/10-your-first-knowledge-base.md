@@ -29,9 +29,9 @@ Arrows: `-->` solid, `..>` dashed.
 
 </details>
 
-Start with one slice, small enough for one afternoon.
+Start with one slice. Make it small enough for one afternoon.
 
-1. List ten questions your field asks most.
+1. List the ten questions your field asks most.
 2. Write one source note that answers them.
 3. Digest the note into knowledge files.
 4. Run lint.
