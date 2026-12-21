@@ -1,15 +1,15 @@
 # The places of knowledge
 
-![Three places of knowledge, each with one reader. Messy files are cleaned into source notes and extracted into knowledge for the model. The expert reviews the review copy.](images/03-three-places.svg)
+![Three places of knowledge, each with one reader: messy files, knowledge for the model, review copy. Messy files are cleaned into source notes and extracted into knowledge; you review the review copy.](images/03-three-places.svg)
 
 <details>
 <summary>Text of the diagram, for readers that cannot see it</summary>
 
 
 Boxes, nested as drawn:
-- **Messy files**: cleaned into source notes
+- **Messy files**: you clean them into source notes
 - **Knowledge for the model**: read by the model
-- **Review copy**: read by the expert
+- **Review copy**: you review this copy
 
 Arrows (from, to, label):
 - Messy files --> Knowledge for the model
@@ -18,7 +18,7 @@ Arrows (from, to, label):
 
 Notes on the diagram:
 - A wrong answer is traced back to its source.
-- Bad input gives bad output. Clean the files first.
+- Clean your files first. A model repeats their mistakes.
 
 Arrows: `-->` solid, `..>` dashed.
 
@@ -26,8 +26,8 @@ Arrows: `-->` solid, `..>` dashed.
 
 Each place has one reader.
 
-- Messy files and their source notes are the input to extraction. The model never reads them.
-- Knowledge for the model is extracted from the notes. Only the model reads it.
-- The review copy is where the expert checks the facts.
+- Your messy files and their source notes feed extraction. The model never reads them.
+- Knowledge for the model is extracted from your notes. Only the model reads it.
+- The review copy is where you check the facts.
 
-A wrong answer is traced back to its source and fixed there.
+Trace a wrong answer to its source. Fix it there.

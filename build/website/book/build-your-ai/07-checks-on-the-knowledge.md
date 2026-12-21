@@ -16,16 +16,16 @@ Arrows (from, to, label):
 - Retrieval check --> Benchmark
 
 Notes on the diagram:
-- Free checks first. The benchmark proves a release.
+- Run the free checks first. Run the benchmark before a release.
 
 Arrows: `-->` solid, `..>` dashed.
 
 </details>
 
-Three checks run in a fixed order.
+Run three checks in a fixed order.
 
 - Lint runs on every merge. It rejects files that break the writing rules.
 - The retrieval check asks whether search finds the right files. It needs no model.
 - The benchmark asks whether the whole system answers correctly.
 
-The free checks come first. The benchmark proves a release.
+Run the free checks first. Use the benchmark to prove a release.

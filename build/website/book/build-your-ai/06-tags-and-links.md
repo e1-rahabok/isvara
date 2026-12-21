@@ -25,11 +25,11 @@ Arrows: `-->` solid, `..>` dashed.
 
 Tags describe a file. Search filters on them. Examples are technology, object and layer.
 
-Links name the files to read together. Four kinds are enough to start:
+Links name the files to read together. Start with four kinds:
 
 - same name, different meaning
 - same meaning, different name
 - derived from
 - related
 
-Tags and links hold the expert's mental map. The agent follows the links to plan its reading.
+Tags and links hold your mental map. The agent follows the links to plan its reading.

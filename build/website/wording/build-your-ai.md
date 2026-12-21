@@ -8,7 +8,7 @@ Build Your AI: codify what you know for a small model
 
 ## browser-description
 <!-- Shown: the short description that search results show under the title -->
-Turn an expert's knowledge into files that a small AI model reads and checks: the result, how an answer is made, where knowledge lives and ten short chapters.
+Turn what you know into files that a small AI model reads and checks. See the result, how an answer is made, where knowledge lives and ten short chapters.
 
 ## title
 <!-- Shown: the big title at the top of the page -->
@@ -16,7 +16,7 @@ Build Your AI
 
 ## intro
 <!-- Shown: the sentence under the title, who the page is for -->
-For an expert, architect or consultant who wants an AI to answer from their own knowledge. Turn what you know into files that a small model reads, checks and answers from.
+Codify your expertise and experience. It is part of your personal branding. Make your presence felt in the age of agentic AI by building your own agent. You turn what you know into files that a small model reads and answers from.
 
 ## spec-link-before
 <!-- Shown: the text before the link to Spec-driven Development, on the line under the introduction -->
@@ -32,7 +32,7 @@ The result
 
 ## result-intro
 <!-- Shown: the sentence above the result table; {round} is the date of the benchmark round -->
-Benchmark round of {round}. The same open models answer alone and with Agent E2. The frontier reference is a large commercial model with web search.
+Benchmark round of {round}. Each open model answers alone, then with Agent E2. A large commercial model with web search sets the frontier reference.
 
 ## result-col-model
 <!-- Shown: the header of the first column of the result table -->
@@ -45,10 +45,6 @@ Setup
 ## result-col-final
 <!-- Shown: the header of the third column of the result table -->
 Final score
-
-## result-col-margin
-<!-- Shown: the header of the fourth column of the result table -->
-Margin
 
 ## result-mode-baseline
 <!-- Shown: the setup of a row where the model answers alone -->
@@ -64,7 +60,7 @@ Frontier reference, with web search
 
 ## result-note
 <!-- Shown: the note under the result table; {margin} is the largest margin in the table, in points -->
-A score is read at plus or minus its margin, at most {margin} points here.
+Each score can move by up to {margin} points either way.
 
 ## result-report-link
 <!-- Shown: the text of the link to the benchmark report -->
@@ -76,7 +72,7 @@ The path of an answer
 
 ## answer-intro
 <!-- Shown: the sentences above the picture of the five stages -->
-The code decides. The model reads and writes.
+You write the facts. The code decides the order. The model reads and writes.
 
 ## answer-picture-alt
 <!-- Shown: the description of the picture of the five stages, for readers who cannot see it -->
@@ -88,7 +84,7 @@ Read the chapter
 
 ## places-heading
 <!-- Shown: the heading of the section about where knowledge lives -->
-The three places of knowledge
+Your three places of knowledge
 
 ## places-intro
 <!-- Shown: the sentence above the three boxes -->
@@ -100,7 +96,7 @@ Messy files
 
 ## place-sources-reader
 <!-- Shown: the line under the first box: who reads it -->
-Cleaned into source notes
+You clean them into source notes
 
 ## place-sources-link
 <!-- Shown: the text of the link in the first box -->
@@ -112,7 +108,7 @@ Knowledge for the model
 
 ## place-knowledge-reader
 <!-- Shown: the line under the second box -->
-Read by the model
+Only the model reads it
 
 ## place-knowledge-link
 <!-- Shown: the text of the link in the second box -->
@@ -124,7 +120,7 @@ Review copy
 
 ## place-review-reader
 <!-- Shown: the line under the third box -->
-Read by the expert
+You review it here
 
 ## place-review-link
 <!-- Shown: the text of the link in the third box -->
@@ -132,7 +128,7 @@ A review note
 
 ## tutorial-heading
 <!-- Shown: the heading of the section that lists the ten chapters -->
-The tutorial in ten steps
+Your tutorial in ten steps
 
 ## tutorial-intro
 <!-- Shown: the sentence above the ten cards -->
@@ -144,7 +140,7 @@ Look inside
 
 ## look-intro
 <!-- Shown: the sentence above the three examples -->
-Three real files of Agent E2, as the model reads them.
+Open three real files of Agent E2, as the model reads them.
 
 ## look-misconception
 <!-- Shown: the label of the first example, a misconception line -->
@@ -172,11 +168,11 @@ What you need
 
 ## needs-expert
 <!-- Shown: the first item of the list of needs -->
-A domain expert who can say when a reading misleads.
+Your own expertise, to say when a reading misleads.
 
 ## needs-source
 <!-- Shown: the second item of the list of needs -->
-A source of truth: books, manuals or measured results.
+A source of truth: your books, manuals or measured results.
 
 ## needs-model
 <!-- Shown: the third item of the list of needs -->
@@ -184,7 +180,7 @@ A standard open-weight model of 27 to 32 billion parameters.
 
 ## needs-time
 <!-- Shown: the fourth item of the list of needs -->
-Time for the expert to review each file.
+Time to review each file yourself.
 
 ## limits-heading
 <!-- Shown: the heading of the section on limits -->
@@ -196,8 +192,8 @@ Coverage grows file by file. Agent E2 holds {count} knowledge files.
 
 ## limits-lossy
 <!-- Shown: the second limit -->
-Turning judgment into files loses some of it. Some tacit knowledge resists codifying.
+Files lose some of your judgment. Some tacit knowledge resists codifying.
 
 ## limits-model
 <!-- Shown: the third limit, the one place that says where the model runs -->
-Today the model runs through a hosted gateway. A reader's own GPU is the design target after release 1.0.
+Today the model runs through a hosted gateway. Your own GPU is the design target after release 1.0.

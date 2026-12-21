@@ -16,6 +16,6 @@
   <text x="240" y="129" text-anchor="middle" font-size="30" font-weight="bold" fill="#7f8b99">+</text>
   <text x="240" y="247" text-anchor="middle" font-size="30" font-weight="bold" fill="#7f8b99">+</text>
   <path d="M 240 344 L 240 370" fill="none" stroke="#6b7785" stroke-width="3" marker-end="url(#ah)"/>
-  <text x="240" y="494" text-anchor="middle" font-size="17" fill="#7f8b99">The model is called.</text>
-  <text x="240" y="518" text-anchor="middle" font-size="17" fill="#7f8b99">It does not drive.</text>
+  <text x="240" y="494" text-anchor="middle" font-size="17" fill="#7f8b99">Your code calls the model</text>
+  <text x="240" y="518" text-anchor="middle" font-size="17" fill="#7f8b99">and decides the order.</text>
 </svg>

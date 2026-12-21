@@ -12,6 +12,6 @@
   <rect x="40" y="248" width="400" height="84" rx="12" fill="#e9defa" stroke="#8a5cc7" stroke-width="2.5"/>
   <text x="240" y="283.4" text-anchor="middle" font-size="22" font-weight="bold" fill="#1c2430"><tspan x="240" dy="0">3  Benchmark</tspan></text>
   <text x="240" y="308.9" text-anchor="middle" font-size="17" fill="#1c2430"><tspan x="240" dy="0">whole system answers correctly?</tspan></text>
-  <text x="240" y="366" text-anchor="middle" font-size="17" fill="#7f8b99">Free checks first.</text>
-  <text x="240" y="390" text-anchor="middle" font-size="17" fill="#7f8b99">The benchmark proves a release.</text>
+  <text x="240" y="366" text-anchor="middle" font-size="17" fill="#7f8b99">Run the free checks first.</text>
+  <text x="240" y="390" text-anchor="middle" font-size="17" fill="#7f8b99">Run the benchmark before a release.</text>
 </svg>

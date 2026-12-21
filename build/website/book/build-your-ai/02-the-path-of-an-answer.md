@@ -26,12 +26,12 @@ Arrows: `-->` solid, `..>` dashed.
 
 </details>
 
-The code decides. The model reads and writes.
+You write the facts. The code decides the order. The model reads and writes.
 
 - Case: the agent turns the question into facts.
-- Reading plan: the agent picks the files to read, using the links between them.
+- Reading plan: the agent picks the files to read, following your links.
 - Exact tools: code computes every number and looks up every unit.
 - Model: it reads the chosen files and writes the answer.
-- Check: code compares the answer with the files.
+- Check: code compares the answer with your files.
 
 Every question takes the same path.
