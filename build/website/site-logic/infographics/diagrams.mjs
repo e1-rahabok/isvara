@@ -24,6 +24,7 @@ const pillars = P.join(', ');
 const DIAGRAMS = [
   {
     id: 'sp5',
+    intro: true,   // the sentence under the title defines SP5 and SDDC, which the drawing's own words use before any list does (R-WS-039)
     title: wording('infographic-other', 'sp5-title'),
     description: wording('infographic-other', 'sp5-description'),
     cols: 6,

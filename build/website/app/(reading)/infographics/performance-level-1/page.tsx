@@ -29,7 +29,7 @@ export default function Page() {
   return (
     <main style={{ maxWidth: '1344px', margin: '0 auto', padding: 'clamp(28px,4vw,56px) clamp(16px,4vw,56px) clamp(64px,8vw,104px)' }}>
       <h1 style={{ margin: '0 0 20px' }}>{m.title}</h1>
-      <Diagram detail={false} svg={m.svg} boxes={(m.texts as Text[]).filter((t) => !/^In the model/i.test(t.text)).map((t) => ({ name: t.name, label: t.label, text: t.text, href: t.flows[0]?.href ?? '' }))} />
+      <Diagram svg={m.svg} boxes={(m.texts as Text[]).filter((t) => !/^In the model/i.test(t.text)).map((t) => ({ name: t.name, label: t.label, text: t.text, href: t.flows[0]?.href ?? '' }))} />
       <div className="sig-site prose sig-prose" data-diagram-text>
         <ul>
           {(m.texts as Text[]).filter((t) => !/^In the model/i.test(t.text)).map((t) => (
