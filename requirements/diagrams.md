@@ -153,17 +153,17 @@ Source: E1, 2026-12-22 ([record](https://github.com/e1-rahabok/private-cloud-wor
 
 Milestone: M4.5.
 
-- Given the Level 0 file in Agent E2's export at the pinned commit: its six boxes (Present Health, Future Health, Is it up?, Is it fast?, Is it safe?, Capacity), its five arrows, the label Risk on the arrow from Present Health to Future Health, and the author's words for each box
+- Given the Level 0 file in Agent E2's export at the pinned commit: its six boxes (Present Health, Future Health, Is it up?, Is it fast?, Is it safe?, Capacity), its five arrows, the label Risk on the arrow from Present Health to Future Health, and a pillar, a question and a meaning for each box
 - When the page `/infographics/health-check-level-0` opens
 - Then the one component of R-DIAGRAM-001 draws it, with the layout of the author's draw.io (R-DIAGRAM-005): Present Health on the left, Future Health on the right with the arrow labelled Risk, the three questions in a chain below Present Health, Capacity below Future Health
-- And every box name, arrow and the author's words come from the export, with no copy kept in this repository (R-CONTENT-001)
+- And every box name, arrow, pillar, question and meaning come from the export, with no copy kept in this repository (R-CONTENT-001)
 - And Present Health and Future Health open the Book's Health section (Part 1, SP5 Framework); Is it up?, Is it fast?, Is it safe? and Capacity open the pillar sections Availability, Performance, Compliance and Security and Capacity (Part 1, SP5 Framework: Pillars); this mapping is Claude's reading of the author's drawing, for the author to confirm
 - And the Book page "SP5 Framework" links to the drawing at its Health section, and the Book page of Proactive Operations links to it at its Daily Health Check section; the page of the drawing links back to both; the Book's text is unchanged (CONSTRAINT-11)
 - And the drawing's text is the concept only: it names no task and no one who does it, neither a person nor a machine (the author, 2026-12-22: "Level 0 is just concept. It's not showing actual task. Man or Machine is rather irrelevant."); the daily, snapshot and trend points belong to the Daily Health Check section
 - And the drawing is left out of search engines until the author reviews it (R-DIAGRAM-004)
 
 Test scenarios:
-- T-DIAGRAM-007a (anywhere, page test, to write): the page shows six boxes and five arrows; the arrow from Present Health to Future Health carries the word Risk; the list under the drawing holds the author's words of every box.
+- T-DIAGRAM-007a (anywhere, page test, to write): the page shows six boxes and five arrows; the arrow from Present Health to Future Health carries the word Risk; the list under the drawing holds the question and meaning of every box.
 - T-DIAGRAM-007b (anywhere, page test, to write; would fail if a box were drawn from a copy kept here): with the export's Level 0 file changed in a fixture, the drawing and its list change with it.
 - T-DIAGRAM-007c (anywhere, automated by `npm run check:book-map`, to write): each of the six boxes opens a section that exists; the Book page "SP5 Framework" shows the link at its Health section, and the Daily Health Check section shows it too.
 - T-DIAGRAM-007d (anywhere, page test, to write): on the live site before review the page is not built and sends `noindex`.
