@@ -2,7 +2,7 @@
 //   T-DIAGRAM-007a, 007b, 007c, 007d (the health check Level 0 drawing, R-DIAGRAM-007), T-DIAGRAM-001a, 001b, 001c, 002b, 003a, 003b, 003c, 004a, 004c, and, for the drawings ported so far (PORTED), 005a and 005c.
 //   node ../../qa/test-diagrams.mjs                                the rules on fixtures, no server
 //   BASE_URL=http://localhost:3000 node ../../qa/test-diagrams.mjs  also the pages of a running build, in Chromium (CHROME_PATH names a Chrome)
-//   BASE_URL=... LIVE=1 node ../../qa/test-diagrams.mjs             a build made as isvara.io: the six addresses answer 404 and no page links them
+//   BASE_URL=... LIVE=1 node ../../qa/test-diagrams.mjs             a build made as isvara.io: the six addresses answer 404, the Level 0 address answers with noindex, and no page links them
 import { readFileSync } from 'node:fs'
 import { DIAGRAMS, drawDiagram, ids } from '../build/website/site-logic/infographics/diagrams.mjs'
 import { diagramsOfPage, indexedDiagrams, isUnreviewedDiagram, shownDiagrams } from '../build/website/site-logic/infographics/diagramRules.mjs'
@@ -32,6 +32,12 @@ const HTML = ['cadence']   // drawings whose original is a page in HTML, ported 
   expect(onParallel.length === 2 && onParallel.find((x) => x.id === 'unreviewed').unreviewed === true && onParallel.find((x) => x.id === 'done').unreviewed === false, '004c: on the parallel site a Book page lists both diagrams, one flagged unreviewed for the page (noindex) and one not')
   expect(diagramsOfPage(map, 'part-3', 'cpu', pageOf, { live: true }).map((x) => x.id).join() === 'done', '004c: built as isvara.io, a Book page links only a reviewed diagram')
   expect(shownDiagrams({ diagrams: map.diagrams.slice(0, 1) }, { live: true }).length === 0, '004c: built as isvara.io, an unreviewed diagram is not built')
+  // R-DIAGRAM-007: a diagram that opens before review is built on isvara.io, and still has no link and no sitemap entry there.
+  const early = { diagrams: [{ id: 'early', openBeforeReview: true, boxes: [{ box: 'A', sections: [{ book: 'part-3', page: 'cpu', heading: 'Architecture' }] }] }, ...map.diagrams.slice(0, 1)] }
+  expect(shownDiagrams(early, { live: true }).map((x) => x.id).join() === 'early', '007d: built as isvara.io, a diagram that opens before review is not built, or an unreviewed one without the field is')
+  expect(diagramsOfPage(early, 'part-3', 'cpu', () => ({ book: 'part-3', page: 'cpu' }), { live: true }).length === 0, '007d: built as isvara.io, a page links a diagram that is not reviewed')
+  expect(diagramsOfPage(early, 'part-3', 'cpu', () => ({ book: 'part-3', page: 'cpu' }), { live: false }).length === 2, '004c: on the parallel site a page does not list every diagram')
+  expect(indexedDiagrams(early).length === 0, '007d: a diagram that opens before review is in the sitemap')
   expect(diagramsOfPage(map, 'part-3', 'memory', pageOf, { live: false }).length === 0, '004c: a page no diagram lists shows no link')
 }
 
@@ -79,7 +85,16 @@ if (base) {
   const text = (html) => html.replace(/<script[\s\S]*?<\/script>/g, ' ').replace(/<style[\s\S]*?<\/style>/g, ' ').replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/&#x27;/g, "'").replace(/&quot;/g, '"').replace(/\s+/g, ' ')
   if (process.env.LIVE) {
     // T-DIAGRAM-004c: built as isvara.io.
-    for (const id of SEVEN) expect((await get(`/infographics/${id}`)).status === 404, `004c: /infographics/${id} answers on a build made as isvara.io`)
+    for (const id of SEVEN.filter((x) => x !== LEVEL0)) expect((await get(`/infographics/${id}`)).status === 404, `004c: /infographics/${id} answers on a build made as isvara.io`)
+    // T-DIAGRAM-007d: the Level 0 drawing opens at its address before the review, for the author, and nowhere else.
+    {
+      const r = await get(`/infographics/${LEVEL0}`)
+      expect(r.status === 200 && /noindex/.test(r.html), '007d: built as isvara.io, the Level 0 page does not answer, or is open to search engines')
+      const sitemap = await get('/sitemap.xml')
+      expect(!/infographics/.test(sitemap.html), '007d: built as isvara.io, the sitemap lists a diagram')
+      const llms = await get('/llms.txt')
+      expect(!/infographics/.test(llms.html), '007d: built as isvara.io, llms.txt lists a diagram')
+    }
     for (const path of ['/read/part-2/proactive-operations', '/read/part-1/your-private-cloud/sp5-framework', '/learn']) {
       const r = await get(path)
       expect(r.status === 200 && !/\/infographics\//.test(r.html), `004c: ${path}, built as isvara.io, links a diagram`)

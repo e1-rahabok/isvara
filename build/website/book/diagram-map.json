@@ -854,6 +854,7 @@
     },
     {
       "id": "health-check-level-0",
+      "openBeforeReview": true,
       "boxes": [
         {
           "box": "Present Health",
