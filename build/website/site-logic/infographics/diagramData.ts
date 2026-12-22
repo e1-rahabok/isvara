@@ -2,13 +2,13 @@ import map from '@/book/diagram-map.json';
 import index from '@/book/chapter-index.json';
 import { drawCadence, CORRECTED } from './cadenceMap.mjs';
 import { DIAGRAMS, diagramOf, diagramTexts, drawDiagram, omitted } from './diagrams.mjs';
-import { diagramsOfPage, indexedDiagrams, isUnreviewedDiagram, shownDiagrams } from './diagramRules.mjs';
+import { diagramsOfPage, indexedDiagrams, isUnreviewedDiagram, opensBeforeReview, placedDiagram, shownDiagrams } from './diagramRules.mjs';
 import { resolveSection, viewOfSection } from '../book-reading/bookMap.mjs';
 import { viewData } from '../book-reading/learnData';
 import { isLiveSite } from '@/site-logic/common/deployment.mjs';
 
 // The data of the pages under /infographics (R-DIAGRAM-001 to R-DIAGRAM-004), read at build time, server only.
-type Entry = { id: string; reviewed?: string; boxes: { box: string; sections: object[] }[] };
+type Entry = { id: string; reviewed?: string; openBeforeReview?: boolean; boxes: { box: string; sections: object[] }[] };
 const entries = (map as unknown as { diagrams: Entry[] }).diagrams;
 const live = isLiveSite();
 
@@ -18,13 +18,14 @@ export const diagramIds = (): string[] => shownDiagrams({ diagrams: entries }, {
 export function diagramModel(id: string) {
   const d = diagramOf(id);
   const entry = entries.find((e) => e.id === id);
-  if (!d || !entry || (live && isUnreviewedDiagram(entry))) return null;
+  if (!d || !entry || (live && isUnreviewedDiagram(entry) && !opensBeforeReview(entry))) return null;
   const sections = Object.fromEntries(entry.boxes.map((b) => [b.box, b.sections.map((s) => viewOfSection(viewData, s))]));
   const links = Object.fromEntries(Object.entries(sections).filter(([, v]) => v.length > 0).map(([k, v]) => [k, v[0].href]));
   return {
     id,
     title: d.title as string,
     description: d.description as string,
+    intro: !!(d as { intro?: boolean }).intro,
     unreviewed: isUnreviewedDiagram(entry),
     svg: d.html ? '' : (drawDiagram(d, links) as string),
     html: d.html ? (drawCadence(links, Object.fromEntries(Object.entries(sections).map(([k, v]) => [k, v[0]?.heading]))) as string) : null,
@@ -51,3 +52,21 @@ export const sp5Door = (): { href: string } | null => {
   const e = entries.find((x) => x.id === 'sp5');
   return e && diagramIds().includes('sp5') ? { href: '/infographics/sp5' } : null;
 };
+
+/**
+ * The drawing a Book page opens with (R-DIAGRAM-008): its SVG, with each box linking to its section, and the author's text of each box.
+ * Null for a page the author placed no drawing on. Built on isvara.io too: the author's placement shows it there.
+ */
+export function placedFigure(book: string, page: string) {
+  const entry = placedDiagram({ diagrams: entries }, book, page) as Entry | null;
+  const d = entry && diagramOf(entry.id);
+  if (!entry || !d || d.html) return null;
+  const sections = Object.fromEntries(entry.boxes.map((b) => [b.box, b.sections.map((s) => viewOfSection(viewData, s))]));
+  const links = Object.fromEntries(Object.entries(sections).filter(([, v]) => v.length > 0).map(([k, v]) => [k, v[0].href]));
+  return {
+    id: entry.id,
+    title: d.title as string,
+    svg: drawDiagram(d, links) as string,
+    texts: (diagramTexts(d, links) as { name: string; label: string; text: string }[]),
+  };
+}

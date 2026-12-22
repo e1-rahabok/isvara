@@ -55,6 +55,8 @@ jobs:
           npm run check:book-moves
       - name: The course map names only sections the Book has (T-CONTENT-009a)
         run: npm run check:book-map
+      - name: Every flow that the Level 1 drawing opens has a page (T-DIAGRAM-008d)
+        run: npm run check:flow-links
       - name: Chapter and section numbers follow the heading hierarchy of the Word book (T-CONTENT-028a, T-CONTENT-028b)
         env:
           NEXT_PUBLIC_BOOK_MEDIA_BASE: ${{ vars.NEXT_PUBLIC_BOOK_MEDIA_BASE }}
