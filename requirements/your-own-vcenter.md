@@ -125,6 +125,8 @@ Why: isvara.io is visible to the world, and a page added without a side-by-side 
 
 Source: CONSTRAINT-10; DESIGN-29 (the parallel site, then the pull request into the original); the author, 2026-11-29 (the parallel-site process applies).
 
+Status: since 2026-12-08 the project `isvara-next` serves isvara.io, so a merge to `main` reaches isvara.io, and the parallel site and isvara.io are one production deployment (CLAUDE-PROJECT.md, section Deploy). The steps below describe the original plan. How a page waits for the author's review while `main` is served as isvara.io is not written yet; the architect decides it before the next page that needs the review.
+
 - Given a change that adds or alters the application
 - When it merges into `main`
 - Then the hosted copy shows on the parallel site `isvara-next.vercel.app` and in the pull request's preview, not indexed (R-DEPLOY-002)

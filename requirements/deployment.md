@@ -25,6 +25,8 @@ Test scenarios:
 
 Milestone: M2.
 
+Status: since 2026-12-08 the production deployment of `isvara-next` is isvara.io, so the case "production deployment of a project whose production address is `isvara.io`" is that deployment. The parallel site of the bullets below is now a preview or a local server, and the scenario T-DEPLOY-002b describes the state before that date.
+
 Why: a parallel site that is not advertised can still be found and indexed, and it would then compete with isvara.io as a copy of it.
 
 Source: DESIGN-29 (no search engine indexes the parallel site); CONSTRAINT-10.

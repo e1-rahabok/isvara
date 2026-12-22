@@ -122,6 +122,7 @@ Source: SCOPE-9; R-CONTENT-009 to R-CONTENT-011 (the Book's order, courses and p
 - Given the course map and `requirements/site-map.md`, both read at build time
 - When an agent calls `list_courses`, `read_course` with a topic, `site_map` or reads the resource `isvara://edition`
 - Then `list_courses` lists the topics, `read_course` returns one course's lessons in order, each with its line and its section IDs, and `site_map` returns the pages that exist on this deployment: address, name and who it is for
+- Status: since 2026-12-08 the project `isvara-next` serves isvara.io, so a merge to `main` reaches isvara.io, and the parallel site and isvara.io are one production deployment (CLAUDE-PROJECT.md, section Deploy). The sentence below about the parallel site as a separate deployment describes the original plan.
 - And `site_map` lists no page whose status is planned, and, when `isLiveSite()` of `build/website/site-logic/common/deployment.mjs` is true (the production deployment of the project that serves isvara.io), no page whose status is parallel only; the parallel site, `isvara-next`, though a production deployment of its own project, lists them
 - And `isvara://edition` returns the edition of the Book and of the export
 
@@ -260,7 +261,7 @@ Source: T-SITE-006a (the smoke test of the endpoint); R-REPO-013 (the smoke test
 
 Test scenarios:
 - T-MCP-012a (anywhere, automated by CI on every pull request, to write): the gate passes on the fixture build, and fails when a tool of this file is removed from the route, when an unlisted tool is added and when a link in an answer names a different origin from `EXPECT_ORIGIN`.
-- T-MCP-012b (anywhere, run by QA after the merge into the parallel site, to write): `MCP_URL=https://isvara-next.vercel.app/api/mcp npm run mcp:smoke` passes; the live `https://isvara.io/api/mcp` still lists today's tools and passes today's gate.
+- T-MCP-012b (anywhere, run by QA after the merge into the parallel site, to write): `MCP_URL=https://isvara-next.vercel.app/api/mcp npm run mcp:smoke` passes; the live `https://isvara.io/api/mcp` still lists today's tools and passes today's gate (written before 2026-12-08; since then isvara.io is served by the same project, so both addresses give the same answer).
 
 ### R-MCP-013 The MCP page shows each tool with an example and how to add the server
 
