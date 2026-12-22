@@ -125,19 +125,21 @@ Why: isvara.io is visible to the world, and a page added without a side-by-side 
 
 Source: CONSTRAINT-10; DESIGN-29 (the parallel site, then the pull request into the original); the author, 2026-11-29 (the parallel-site process applies).
 
-Status: since 2026-12-08 the project `isvara-next` serves isvara.io, so a merge to `main` reaches isvara.io, and the parallel site and isvara.io are one production deployment (CLAUDE-PROJECT.md, section Deploy). The steps below describe the original plan. How a page waits for the author's review while `main` is served as isvara.io is not written yet; the architect decides it before the next page that needs the review.
+Status: since 2026-12-08 the project `isvara-next` serves isvara.io, so a merge to `main` reaches isvara.io, and the parallel site and isvara.io are one production deployment (CLAUDE-PROJECT.md, section Deploy). A page that waits for the author's review waits on its pull request's Vercel preview address, as the author ruled on 2026-12-22 ("you decide. what is important is you actually show me the link so it can be reviewed. Without seeing the page I cannot review.", [record](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/author-input/2026-12-22-review-on-preview-link.md)). The steps below are the rule for this page as it now stands.
 
 - Given a change that adds or alters the application
-- When it merges into `main`
-- Then the hosted copy shows on the parallel site `isvara-next.vercel.app` and in the pull request's preview, not indexed (R-DEPLOY-002)
-- And the pull request that carries it into the original repository, which the live site builds, waits for the author's go after the author has looked at the hosted copy on the parallel site
+- When its pull request is open
+- Then the hosted copy shows in the pull request's preview on `isvara-next`, not indexed (R-DEPLOY-002), and opens with no sign-in
+- And the request for the author's review carries the preview address of the page, working, with what to look at; Claude opens it first and sees it answer
+- And the pull request waits for the author's go after the author has looked at the page on that address, and merges only then
 - And the live site's sitemap and `llms.txt` list the page only from that merge
 - And from that merge the hosted copy at `/applications/your-own-vcenter` is indexable, with its own title, description of 25 to 160 characters and canonical address, because a VMware administrator looks for it by search; the folder a customer builds and serves on premises carries `noindex`, so a customer's internal copy never reaches a search engine
 
 Test scenarios:
-- T-VCENTER-008a (anywhere, automated by `curl`): on the parallel site, `/applications/your-own-vcenter` answers 200 with the noindex header of R-DEPLOY-002.
+- T-VCENTER-008a (anywhere, automated by `curl`): on the pull request's preview, `/applications/your-own-vcenter` answers 200 with the noindex header of R-DEPLOY-002.
 - T-VCENTER-008c (anywhere, automated by the build, to write): the build for the hosted copy emits no `noindex` and sets a title, a description of 25 to 160 characters and a canonical address; the default build for a customer's server emits `noindex`. A hosted build that carries `noindex` fails.
-- T-VCENTER-008b (anywhere, manual, by the author): the author opens the hosted copy on the parallel site and says go before the pull request into the original repository merges.
+- T-VCENTER-008b (anywhere, manual, by the author): the author opens the hosted copy on the pull request's preview address and says go before the pull request merges.
+- T-VCENTER-008d (anywhere, manual by QA, each time a review is requested): the request holds the preview address of each page; QA opens it with no sign-in and sees HTTP 200 and the page.
 
 ### R-VCENTER-009 The application builds, tests and runs without the rest of isvara
 
