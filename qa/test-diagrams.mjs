@@ -1,5 +1,6 @@
 // The page tests of the diagrams (R-DIAGRAM-001 to R-DIAGRAM-004), and their rules on fixtures:
 //   T-DIAGRAM-008a, 008b, 008c, 008e, 008f (the performance Level 1 drawing, R-DIAGRAM-008; 008d is check:flow-links),
+//   T-DIAGRAM-010a, 010b, 010c (the links between the health check and the performance drawings, R-DIAGRAM-010),
 //   T-DIAGRAM-009a, 009b, 009c (the health check drawing's place in the Book, R-DIAGRAM-009),
 //   T-DIAGRAM-007a, 007b, 007c, 007d (the health check Level 0 drawing, R-DIAGRAM-007), T-DIAGRAM-001a, 001b, 001c, 002b, 003a, 003b, 003c, 004a, 004c, and, for the drawings ported so far (PORTED), 005a and 005c.
 //   node ../../qa/test-diagrams.mjs                                the rules on fixtures, no server
@@ -130,6 +131,13 @@ const L1LINKED = ['Cluster', 'ESXi host', 'Resource pool', 'VM (virtual motherbo
   expect(named, '008b: a box the export adds is drawn without a place, or fails without naming it')
 }
 
+// T-DIAGRAM-010a on a fixture: the Level 1 key has no line for the marker on a box, and the marker stays on each linked box.
+{
+  const svg = level1Model(fileWording).svg
+  const key = svg.split('data-key="true"')[1] ?? ''
+  expect(!/opens its flow/i.test(svg) && !/<circle[^>]*cx="720"/.test(key) && /class="dg-open"/.test(svg), '010a: the key of the Level 1 drawing keeps a line for the marker, or a box lost its marker')
+}
+
 const base = process.env.BASE_URL
 if (base) {
   const { chromium } = req('playwright-core')
@@ -200,6 +208,9 @@ if (base) {
           const target = await get(fl.href)
           expect(target.status === 200, `008c: ${fl.href}, which a box opens, answers ${target.status}`)
         }
+        expect(html.includes('href="/infographics/health-check-level-0"') && !/opens its flow/i.test(html), '010b: the Level 1 page has no link back to the health check page, or still carries the key line for the marker')
+        { const back = await get('/infographics/health-check-level-0'); expect(back.status === 200 && /<a[^>]*data-box="Is it fast\?"[^>]*href="\/infographics\/performance-level-1"|<a[^>]*href="\/infographics\/performance-level-1"[^>]*data-box="Is it fast\?"/.test(back.html), '010c: the box "Is it fast?" of the health check page does not open the Level 1 page') }
+        { const book = await get('/read/part-1/your-private-cloud/sp5-framework-pillars'); expect(/<a[^>]*href="\/infographics\/performance-level-1"/.test(book.html), '010c: the Book figure of the health check drawing does not open the Level 1 page from "Is it fast?"') }
         expect(/<meta name="robots" content="noindex/.test(html), '008f: the Level 1 page is open to search engines before the author reviews it')
         const [sitemap, llms] = [await (await fetch(new URL('/sitemap.xml', base))).text(), await (await fetch(new URL('/llms.txt', base))).text()]
         expect(!sitemap.includes(`/infographics/${LEVEL1}`) && !llms.includes(`/infographics/${LEVEL1}`), '008f: the Level 1 page is in the sitemap or llms.txt')

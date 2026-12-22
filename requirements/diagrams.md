@@ -191,7 +191,7 @@ Milestone: M4.5.
 - And the page shows the title Performance Troubleshooting, the drawing and the list, with no label above the title, no sentence under it and no scrolling hint (E1, 2026-12-22, on the Level 1 page: "Remove Line 1, Line 3, and Line 4. They are not even needed." and "Line 2 change to \"Performance Troubleshooting\""); this changes the visible hint of R-DIAGRAM-001 for this page, and the frame still scrolls sideways when the screen is narrower than the drawing
 - And no word a reader sees names a level, such as Level 0 or Level 1 (E1, 2026-12-22: "Remove the word Level 0, Level 1, etc as this is just for me to tell you. These levels are irrelevant to readers."); the address may keep it
 - And at 375 pixels wide the page has no sideways scroll outside the drawing's frame, which scrolls sideways inside itself with a visible hint, and the smallest drawn text is at least 11 pixels high
-- And the page is built on isvara.io and on the parallel site, and sends `noindex` until the author reviews it on isvara.io (E1, 2026-12-22: "directly to isvara.io"; this changes R-DIAGRAM-004's "not built on isvara.io" for this page only, because the author reviews on isvara.io itself); no Book page links to it before that review (R-DIAGRAM-004)
+- And the page is built on isvara.io and on the parallel site, and sends `noindex` until the author reviews it on isvara.io (E1, 2026-12-22: "directly to isvara.io"; this changes R-DIAGRAM-004's "not built on isvara.io" for this page only, because the author reviews on isvara.io itself); no Book page links to it before that review (R-DIAGRAM-004), except the Book's figure of the health check drawing (R-DIAGRAM-010)
 - And the Book's text is unchanged (CONSTRAINT-11)
 
 Test scenarios:
@@ -221,3 +221,23 @@ Test scenarios:
 - T-DIAGRAM-009a (anywhere, page test, to write): the built page of the section holds one drawing with six boxes, placed after the heading and before the first paragraph, each box a link; the text under it holds the question and meaning of every box.
 - T-DIAGRAM-009b (anywhere, rule on a fixture; would fail if the figure went to another page or stayed off isvara.io): a page named by an entry's `place` gets the figure, any other page gets none, and built as isvara.io the figure is still there.
 - T-DIAGRAM-009c (anywhere, page test): no other Book page holds a drawing from `diagram-map.json`, and none links `/infographics/health-check-level-0`.
+
+### R-DIAGRAM-010 The health check drawing and the performance drawing link to each other
+
+Why: a reader of the health check drawing needs a way to the performance drawing, and a reader of the performance drawing needs a way back to the larger picture. The marker on a box already tells a reader that the box opens, so the key needs no line for it.
+
+Source: E1, 2026-12-22 ([record](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/author-input/2026-12-22-health-check-and-performance-links.md)): "From the larger picture, how to get here? From here, how to see the larger picture? Attached is yet another example of verbosity. A visitor will naturally click as there is already an marker on the box."; R-DIAGRAM-007, R-DIAGRAM-008, R-DIAGRAM-009; CONSTRAINT-11.
+
+Milestone: M4.5.
+
+- Given the health check drawing (R-DIAGRAM-007) and the performance drawing (R-DIAGRAM-008)
+- When a reader opens the health check page, or the Book's section SP5 Framework: Pillars (R-DIAGRAM-009)
+- Then the box "Is it fast?" opens the performance page at `/infographics/performance-level-1`; the entry of the box in `diagram-map.json` names it in `opens`, and the list under the drawing still links the Book's section Performance
+- And the performance page has one link, "Health check", above the drawing, that opens `/infographics/health-check-level-0`, with no sentence around it
+- And the key under the performance drawing holds no line for the marker on a box (the author: "A visitor will naturally click as there is already an marker on the box."); no other drawing has such a line
+- And the author's word lets the Book's figure link to the performance page before the author's review, as R-DIAGRAM-009 did for the figure; it overrides, for this one link, the lines of R-DIAGRAM-004 and R-DIAGRAM-008 that keep a Book page from linking the performance page; no other Book page links it
+
+Test scenarios:
+- T-DIAGRAM-010a (anywhere, rule on a fixture): the key of the performance drawing has no line for the marker, and each linked box keeps its marker.
+- T-DIAGRAM-010b (anywhere, page test): the performance page holds the link "Health check" to the health check page, and the words "opens its flow" appear nowhere.
+- T-DIAGRAM-010c (anywhere, page test): on the health check page and on the Book's figure, the box "Is it fast?" is a link to the performance page; `npm run check:book-map` fails on an `opens` that is not the address of a drawing.

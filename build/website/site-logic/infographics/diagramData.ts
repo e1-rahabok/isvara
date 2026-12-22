@@ -8,19 +8,25 @@ import { viewData } from '../book-reading/learnData';
 import { isLiveSite } from '@/site-logic/common/deployment.mjs';
 
 // The data of the pages under /infographics (R-DIAGRAM-001 to R-DIAGRAM-004), read at build time, server only.
-type Entry = { id: string; reviewed?: string; openBeforeReview?: boolean; boxes: { box: string; sections: object[] }[] };
+type Entry = { id: string; reviewed?: string; openBeforeReview?: boolean; boxes: { box: string; opens?: string; sections: object[] }[] };
 const entries = (map as unknown as { diagrams: Entry[] }).diagrams;
 const live = isLiveSite();
 
 /** The addresses to build: every diagram on the parallel site, none on isvara.io (R-DIAGRAM-004). */
 export const diagramIds = (): string[] => shownDiagrams({ diagrams: entries }, { live }).map((d: { id: string }) => d.id);
 
+/** The address each box opens: the page the entry names in `opens` (R-DIAGRAM-010), else its first section of the Book. */
+function boxLinks(entry: Entry, sections: Record<string, { href: string }[]>): Record<string, string> {
+  const opens = Object.fromEntries(entry.boxes.filter((b) => b.opens).map((b) => [b.box, b.opens as string]));
+  return { ...Object.fromEntries(Object.entries(sections).filter(([, v]) => v.length > 0).map(([k, v]) => [k, v[0].href])), ...opens };
+}
+
 export function diagramModel(id: string) {
   const d = diagramOf(id);
   const entry = entries.find((e) => e.id === id);
   if (!d || !entry || (live && isUnreviewedDiagram(entry) && !opensBeforeReview(entry))) return null;
   const sections = Object.fromEntries(entry.boxes.map((b) => [b.box, b.sections.map((s) => viewOfSection(viewData, s))]));
-  const links = Object.fromEntries(Object.entries(sections).filter(([, v]) => v.length > 0).map(([k, v]) => [k, v[0].href]));
+  const links = boxLinks(entry, sections);
   return {
     id,
     title: d.title as string,
@@ -62,7 +68,7 @@ export function placedFigure(book: string, page: string) {
   const d = entry && diagramOf(entry.id);
   if (!entry || !d || d.html) return null;
   const sections = Object.fromEntries(entry.boxes.map((b) => [b.box, b.sections.map((s) => viewOfSection(viewData, s))]));
-  const links = Object.fromEntries(Object.entries(sections).filter(([, v]) => v.length > 0).map(([k, v]) => [k, v[0].href]));
+  const links = boxLinks(entry, sections);
   return {
     id: entry.id,
     title: d.title as string,
