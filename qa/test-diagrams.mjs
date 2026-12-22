@@ -55,7 +55,7 @@ const HTML = ['cadence']   // drawings whose original is a page in HTML, ported 
 {
   const { level0Nodes, level0Content } = await import('../build/website/site-logic/infographics/healthCheckLevel0.mjs')
   const d = DIAGRAMS.find((x) => x.id === LEVEL0)
-  const links = Object.fromEntries(d.nodes.map((n) => [n.name, '/read/part-1/x']))
+  const links = Object.fromEntries(d.nodes.map((n) => [n.name, `/read/part-1/x#${n.name.length}`]))
   const svg = drawDiagram(d, links)
   expect(d.nodes.length === 6 && d.arrows.length === 5 && (svg.match(/data-box=/g) ?? []).length === 6, '007a: the drawing has not six boxes and five arrows')
   expect(/data-arrow-label="Present Health\|Future Health"[^>]*>Risk</.test(svg) && d.arrows.filter((a) => a.label).length === 1, '007a: the arrow from Present Health to Future Health does not carry the word Risk, or another arrow carries a word')
