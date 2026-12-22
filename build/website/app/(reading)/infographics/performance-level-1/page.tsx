@@ -8,7 +8,6 @@ import { MONO } from '@/user-interface/frame/ui';
 
 // The performance Level 1 drawing (R-DIAGRAM-008): its boxes open the Level 2 flows. Not indexed until the author has reviewed it on
 // isvara.io (R-DIAGRAM-004); no Book page links to it. Read at build time from Agent E2's export.
-const W = 'infographic-performance-level-1';
 type Flow = { id: string; href: string; label: string };
 type Text = { name: string; label: string; text: string; flows: Flow[] };
 const model = () => level1Model(wording as (file: string, entry: string, values?: Record<string, string>) => string);
@@ -34,26 +33,26 @@ export default function Page() {
       <div style={kickerStyle}>{wording('infographic-other', 'kicker')}</div>
       <h1 style={{ margin: '8px 0 12px' }}>{m.title}</h1>
       <p style={{ margin: '0 0 8px', color: 'var(--mute)', lineHeight: 1.6 }}>{m.description}</p>
-      <p data-scroll-hint style={{ margin: '0 0 16px', fontSize: '14px', color: 'var(--mute)' }}>{wording(W, 'scroll-hint')}</p>
-      <Diagram hint={wording(W, 'hint')} svg={m.svg} boxes={(m.texts as Text[]).map((t) => ({ name: t.name, label: t.label, text: t.text, href: t.flows[0]?.href ?? '' }))} />
+      <p data-scroll-hint style={{ margin: '0 0 16px', fontSize: '14px', color: 'var(--mute)' }}>{wording('infographic-performance-level-1', 'scroll-hint')}</p>
+      <Diagram hint={wording('infographic-performance-level-1', 'hint')} svg={m.svg} boxes={(m.texts as Text[]).map((t) => ({ name: t.name, label: t.label, text: t.text, href: t.flows[0]?.href ?? '' }))} />
       {m.noFlow.length > 0 && (
         <p data-no-flow style={{ margin: '12px 0 0', fontSize: '14px', color: 'var(--mute)' }}>
-          <strong>{wording(W, 'gap-heading')}:</strong> {m.noFlow.join(', ')}.
+          <strong>{wording('infographic-performance-level-1', 'gap-heading')}:</strong> {m.noFlow.join(', ')}.
         </p>
       )}
       <div className="sig-site prose sig-prose" data-diagram-text>
-        <h2 style={{ fontSize: '24px' }}>{wording(W, 'list-heading')}</h2>
+        <h2 style={{ fontSize: '24px' }}>{wording('infographic-performance-level-1', 'list-heading')}</h2>
         <ul>
           {(m.texts as Text[]).map((t) => (
             <li key={t.name}>
               <strong>{t.label}.</strong> {t.text}{' '}
               {t.flows.length > 0
-                ? <>{wording(W, 'flow-link')} {t.flows.map((fl: Flow, i: number) => <span key={fl.id}>{i > 0 && ', '}<Link href={fl.href}>{fl.label}</Link></span>)}</>
-                : wording(W, 'flow-none')}
+                ? <>{wording('infographic-performance-level-1', 'flow-link')} {t.flows.map((fl: Flow, i: number) => <span key={fl.id}>{i > 0 && ', '}<Link href={fl.href}>{fl.label}</Link></span>)}</>
+                : wording('infographic-performance-level-1', 'flow-none')}
             </li>
           ))}
         </ul>
-        <p data-source>{wording(W, 'source')}</p>
+        <p data-source>{wording('infographic-performance-level-1', 'source')}</p>
       </div>
     </main>
   );
