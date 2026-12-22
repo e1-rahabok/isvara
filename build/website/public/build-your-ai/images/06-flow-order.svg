@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="290" viewBox="0 0 960 290" role="img" aria-label="A flow has three parts in order: problem, cause and closing. A step can open the flow of one technology." font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif">
-  <title>A flow has three parts in order: problem, cause and closing. A step can open the flow of one technology.</title>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="290" viewBox="0 0 960 290" role="img" aria-label="A flow has three parts in order: problem, cause and closing. A step can open the flow of one part." font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif">
+  <title>A flow has three parts in order: problem, cause and closing. A step can open the flow of one part.</title>
   <defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6b7785"/></marker></defs>
   <rect x="60" y="30" width="233" height="110" rx="12" fill="#dbe8fb" stroke="#3b7dd8" stroke-width="2.5"/>
   <text x="176.5" y="70.3" text-anchor="middle" font-size="19" font-weight="bold" fill="#1c2430"><tspan x="176.5" dy="0">Problem</tspan></text>
@@ -13,7 +13,7 @@
   <path d="M 297 85 L 359 85" fill="none" stroke="#6b7785" stroke-width="3" marker-end="url(#ah)"/>
   <path d="M 600 85 L 663 85" fill="none" stroke="#6b7785" stroke-width="3" marker-end="url(#ah)"/>
   <rect x="136" y="195" width="383" height="62" rx="12" fill="#d8f0e0" stroke="#2e9e5b" stroke-width="2.5"/>
-  <text x="327.5" y="219.7" text-anchor="middle" font-size="17" font-weight="bold" fill="#1c2430"><tspan x="327.5" dy="0">Flow of one technology</tspan></text>
+  <text x="327.5" y="219.7" text-anchor="middle" font-size="17" font-weight="bold" fill="#1c2430"><tspan x="327.5" dy="0">Flow of one part</tspan></text>
   <text x="327.5" y="240.7" text-anchor="middle" font-size="14" fill="#1c2430"><tspan x="327.5" dy="0">a step can open it</tspan></text>
   <path d="M 176 142 L 176 193" fill="none" stroke="#6b7785" stroke-width="3" stroke-dasharray="7 6" marker-end="url(#ah)"/>
   <path d="M 479 142 L 479 193" fill="none" stroke="#6b7785" stroke-width="3" stroke-dasharray="7 6" marker-end="url(#ah)"/>
