@@ -1,15 +1,17 @@
 // The page tests of the diagrams (R-DIAGRAM-001 to R-DIAGRAM-004), and their rules on fixtures:
 //   T-DIAGRAM-008a, 008b, 008c, 008e, 008f (the performance Level 1 drawing, R-DIAGRAM-008; 008d is check:flow-links),
+//   T-DIAGRAM-009a, 009b, 009c (the health check drawing's place in the Book, R-DIAGRAM-009),
 //   T-DIAGRAM-007a, 007b, 007c, 007d (the health check Level 0 drawing, R-DIAGRAM-007), T-DIAGRAM-001a, 001b, 001c, 002b, 003a, 003b, 003c, 004a, 004c, and, for the drawings ported so far (PORTED), 005a and 005c.
 //   node ../../qa/test-diagrams.mjs                                the rules on fixtures, no server
 //   BASE_URL=http://localhost:3000 node ../../qa/test-diagrams.mjs  also the pages of a running build, in Chromium (CHROME_PATH names a Chrome)
 //   BASE_URL=... LIVE=1 node ../../qa/test-diagrams.mjs             a build made as isvara.io: the six addresses answer 404, the Level 0 address answers with noindex, and no page links them
 import { readFileSync } from 'node:fs'
 import { DIAGRAMS, drawDiagram, ids } from '../build/website/site-logic/infographics/diagrams.mjs'
-import { diagramsOfPage, indexedDiagrams, isUnreviewedDiagram, shownDiagrams } from '../build/website/site-logic/infographics/diagramRules.mjs'
+import { diagramsOfPage, indexedDiagrams, isUnreviewedDiagram, placedDiagram, shownDiagrams } from '../build/website/site-logic/infographics/diagramRules.mjs'
 import { level1Model, missingFlows } from '../build/website/site-logic/infographics/performanceLevel1Model.mjs'
 import { fileWording } from '../build/website/site-logic/infographics/diagramWords.mjs'
 import { problems as svgProblems } from './check-drawings.mjs'
+import { figureHtml } from '../build/website/site-logic/infographics/figureHtml.mjs'
 import { req } from './lib/website-modules.mjs'
 import { wordingEntry } from './lib/wording.mjs'
 
@@ -81,6 +83,15 @@ const HTML = ['cadence']   // drawings whose original is a page in HTML, ported 
   expect(named, '007b: a box the export adds is drawn without a place, or fails without naming it')
 }
 
+// T-DIAGRAM-009b on fixtures: the page an entry names gets the figure, after its heading and before its first paragraph; any other page gets none.
+{
+  const map = { diagrams: [{ id: 'one', place: { book: 'part-1', page: 'a/b' }, boxes: [] }, { id: 'two', boxes: [] }] }
+  expect(placedDiagram(map, 'part-1', 'a/b')?.id === 'one', '009b: the page an entry names gets no figure')
+  expect(placedDiagram(map, 'part-1', 'a/c') === null && placedDiagram(map, 'part-2', 'a/b') === null, '009b: a page no entry names gets a figure')
+  expect(!isUnreviewedDiagram({ id: 'x', reviewed: '2026-12-22' }) && placedDiagram(map, 'part-1', 'a/b') !== null, '009b: the figure depends on the review date')
+  const out = figureHtml('<h3 id="x">Heading</h3><p>First paragraph.</p>', { id: 'one', title: 'T', svg: '<svg></svg>', texts: [{ label: 'A', text: 'Text <b>.' }] })
+  expect(out.indexOf('</h3>') < out.indexOf('<figure') && out.indexOf('</figure>') < out.indexOf('<p>First') && out.includes('Text &lt;b&gt;.'), '009b: the figure is not between the heading and the first paragraph, or its text is not escaped')
+}
 
 // T-DIAGRAM-008a and 008b on fixtures: the Level 1 drawing, its links and its list follow the record of the export, with nothing kept here
 // but the places of the boxes.
@@ -125,6 +136,19 @@ if (base) {
   const exe = process.env.CHROME_PATH || process.env.CHROMIUM_PATH
   const get = async (path) => { const r = await fetch(new URL(path, base), { redirect: 'manual' }); return { status: r.status, html: r.status === 200 ? await r.text() : '' } }
   const text = (html) => html.replace(/<script[\s\S]*?<\/script>/g, ' ').replace(/<style[\s\S]*?<\/style>/g, ' ').replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/&#x27;/g, "'").replace(/&quot;/g, '"').replace(/\s+/g, ' ')
+  // T-DIAGRAM-009a and 009c, on both builds: the placed drawing opens the Pillars section and no other Book page holds one.
+  {
+    const placed = await get('/book-text/part-1/your-private-cloud/sp5-framework-pillars')
+    const h = placed.html
+    const fig = h.indexOf('<figure class="dg-figure"')
+    expect(placed.status === 200 && fig > h.indexOf('</h3>') && fig < h.indexOf('<p>', fig) && (h.match(/data-box="/g) ?? []).length === 6, `009a: the Pillars section does not open with one drawing of six boxes after its heading${process.env.LIVE ? ' (built as isvara.io)' : ''}`)
+    expect((h.match(/<a href="[^"]+" data-box=/g) ?? []).length === 6, '009a: a box of the placed drawing is not a link')
+    expect(/is it up\?/i.test(text(h)) && /is it fast\?/i.test(text(h)) && /is it safe\?/i.test(text(h)), '009a: the text under the drawing lacks a question')
+    for (const path of ['/book-text/part-1/your-private-cloud/sp5-framework', '/book-text/part-2/proactive-operations', '/book-text/part-3/cpu']) {
+      const r = await get(path)
+      expect(!/data-placed-diagram|\/infographics\/health-check-level-0/.test(r.html), `009c: ${path} holds the Level 0 drawing or links its page`)
+    }
+  }
   if (process.env.LIVE) {
     // T-DIAGRAM-004c: built as isvara.io.
     for (const id of SEVEN.filter((x) => x !== LEVEL0)) expect((await get(`/infographics/${id}`)).status === 404, `004c: /infographics/${id} answers on a build made as isvara.io`)

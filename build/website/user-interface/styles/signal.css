@@ -314,3 +314,12 @@ body:has(.sig){background:#0e1014}
   .sig .cap-flow li>a{flex-direction:row;align-items:center;gap:16px}
   .sig .cap-flow li:not(:last-child)::after{content:"\2193";top:auto;right:auto;bottom:-20px;left:50%;transform:translateX(-50%)}
 }
+
+/* The drawing the author placed at the start of a Book section (R-DIAGRAM-008): drawn once in the page's own width, its boxes are links. */
+.sig-prose .dg-figure{margin:20px 0 28px}
+.sig-prose .dg-figure svg{display:block;width:100%;height:auto;max-width:560px;margin:0 auto}
+.sig-prose .dg-figure .dg-box{cursor:pointer;outline:none}
+.sig-prose .dg-figure .dg-box:hover rect,.sig-prose .dg-figure .dg-box:focus-visible rect{stroke-width:3.2;fill:var(--panel)}
+.sig-prose .dg-figure .dg-box:focus-visible rect{stroke:var(--accent);stroke-width:4}
+.sig-prose .dg-figure figcaption{text-align:left}
+.sig-prose .dg-figure figcaption ul{margin:16px 0 0}
