@@ -53,7 +53,7 @@
     "L4-121-ready-read-against-run": {
       "vsphere/technology/cpu/metrics/virtual-motherboard/ready": "ba9fc48fbc8326c3e2b973b013f34505a777362313b82f78a3e9eb27cabeb493",
       "vsphere/technology/cpu/concepts/vcpu-states": "45a6513b426a958dab16f77c5470ff806a5a41ab7e4c268ebe46a1c02f64364b",
-      "vsphere/technology/cpu/troubleshooting/vm-cpu-contention-high": "38c546c3c1a8af1aa177b77313888bfbe210bfa903a47bb5d8d76cd775eb7d46",
+      "vsphere/technology/cpu/troubleshooting/vm-cpu-contention-high": "9ef8355376b15c8a0b9dbc42b8c673604209a684fe6cfba9e6e3677d43e50138",
       "vsphere/architecture/resource-controls": "9dc8eecfdb44aad0e08218860181424c7464fbec083d6e7c3f19d494f7e9d1ed"
     },
     "L4-091-cpu-hot-add-and-the-numa-topology": {
@@ -92,7 +92,7 @@
       "vsphere/technology/cpu/metrics/virtual-motherboard/latency": "9ea00ce4c76b8dfe3658f14a74a833d3503a46cacc9066a3c643daf991218a01"
     },
     "L4-078-slow-windows-application-where-to-start": {
-      "guest-os/system/troubleshooting/ms-windows-slow": "4f40ea8c07aecadf495a2ea2e926e4326aad92077bdd8168d4b9015554e8eb89",
+      "guest-os/system/troubleshooting/ms-windows-slow": "a91d56d5078977d057500289c0349cde52c4fb61e9fa0ad22d7c01c2f08d803d",
       "vsphere/architecture/vm-vs-guest-os": "21964977585e6c06f1c9e9ad8c4fa6d399e6598d2b0a4e33840e93125054c2ab",
       "guest-os/cpu/metrics/run-queue": "ea131d95d71a680896cec9b518a4332ca0847709c10258f4076290742e11f8b6",
       "guest-os/memory/windows-memory": "067e83d0dff0294f1dd2598b90d2ba56c962a76e339fbb905aeae1410bc13d97",
@@ -104,10 +104,10 @@
       "vsphere/technology/cpu/concepts/power-states": "e8c4bbc5555340ee9562b6ce1d1c480755efeb604280e2a1af1f27de0b9e41e7"
     },
     "L4-101-esxtop-load-average-at-full-utilization": {
-      "vsphere/object-types/esxi/esxi-health-check": "2492c7a01d41c1f26f90b5f4ce1eb2ac72b092b63a02c2957d9a757d785dada0",
+      "vsphere/object-types/esxi/esxi-health-check": "213420e6b0eebcb49040a612a0d687611d1693d47bcac884c9ce26925ef2f545",
       "vsphere/tools/esxtop/cpu": "06e874b9bede3cd4f691a4c55de06a758175fc0df023aeb5b60e3779ceb70128",
       "vsphere/technology/cpu/metrics/host/utilization": "acf0b7b0d4178221d61aa1585b32306529123a392c092902cf8176879f54efd1",
-      "vsphere/technology/cpu/troubleshooting/vm-cpu-contention-high": "38c546c3c1a8af1aa177b77313888bfbe210bfa903a47bb5d8d76cd775eb7d46"
+      "vsphere/technology/cpu/troubleshooting/vm-cpu-contention-high": "9ef8355376b15c8a0b9dbc42b8c673604209a684fe6cfba9e6e3677d43e50138"
     },
     "L4-015-host-demand-130-is-it-overloaded": {
       "vsphere/technology/cpu/decision-tree/host-cpu-capacity-headroom": "edb9a7705ea20394a5fa3271c3a1ba3dbc219db0072b6c70701dd166a77d04ee",
@@ -124,7 +124,7 @@
       "vsphere/technology/memory/concepts/host-memory-states": "d0649c60047a00b0218fc0249e1142d341613587aa91067c625090e0a25b7100"
     },
     "L4-070-resource-pool-share-dilution": {
-      "vsphere/object-types/resource-pool/resource-pool-design": "11d7f69cc44bd7d44521670ea9e4930294eb467ada68c8c8527e808afbe93991",
+      "vsphere/object-types/resource-pool/resource-pool-design": "f0a0f773427571f8e9b228e9fafb96dd1167ebacd118e8909477038fa647686e",
       "vsphere/architecture/resource-controls": "9dc8eecfdb44aad0e08218860181424c7464fbec083d6e7c3f19d494f7e9d1ed"
     },
     "L4-010-balloon-0-while-swapped-and-compressed-are-not-0": {
