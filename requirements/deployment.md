@@ -1,6 +1,6 @@
 # Requirements: deployment of isvara.io
 
-Where isvara's code is served while isvara.io is rebuilt, and how the rebuild replaces the live site. The design is DESIGN-29 in the workspace's [system design](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/design/system.md), and the rule behind it is CONSTRAINT-10 in its [brief](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/brief.md); other IDs are explained in the [glossary](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/glossary.md).
+Where isvara's code is served, and how the rebuild reaches isvara.io. Since 2026-12-08 isvara.io is served by the Vercel project `isvara-next`, built from `main` of e1-rahabok/isvara, at the author's word ([interview round 10](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/author-input/interview-round-10.md#release-the-new-site-as-isvaraio)); the old project `isvara` keeps `isvara.vercel.app` and `isvara-old.vercel.app`. Where a requirement below still speaks of isvara.io as built from agent-isv/isvara, it has a Status line that says what holds now. The design is DESIGN-29 in the workspace's [system design](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/design/system.md), and the rule behind it is CONSTRAINT-10 in its [brief](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/brief.md); other IDs are explained in the [glossary](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/glossary.md).
 
 ### R-DEPLOY-001 The repository is served as a parallel site
 
@@ -15,10 +15,10 @@ Source: CONSTRAINT-10 (the live site changes only after the author's side-by-sid
 - Then it is built from `build/website/`, the project's Root Directory (R-REPO-013 in [clean-up.md](clean-up.md)), and served at `https://isvara-next.vercel.app` as the project's production deployment
 - And each pull request of this repository gets a preview deployment of its own from the same project
 - And anyone with the address can open it, with no sign-in, and no search engine indexes it (R-DEPLOY-002)
-- And isvara.io, built from agent-isv/isvara, does not change
+- And, since 2026-12-08, `isvara-next` is also the project that serves isvara.io, so a commit on `main` reaches isvara.io once it is built (Status: the domain moved on the author's word, [interview round 10](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/author-input/interview-round-10.md#release-the-new-site-as-isvaraio))
 
 Test scenarios:
-- T-DEPLOY-001a (anywhere, manual by Claude through the Vercel connector, or by the author): after a merge to `main`, the production deployment of `isvara-next` names that commit and is ready, and isvara.io's latest production deployment is unchanged.
+- T-DEPLOY-001a (anywhere, manual by Claude through the Vercel connector, or by the author): after a merge to `main`, the production deployment of `isvara-next` names that commit and is ready, and isvara.io serves that deployment.
 - T-DEPLOY-001b (anywhere, automated by `curl` with no Vercel sign-in): `https://isvara-next.vercel.app/` answers 200, with the noindex header of R-DEPLOY-002.
 
 ### R-DEPLOY-002 Only isvara.io is indexed by search engines
@@ -54,7 +54,7 @@ Source: DESIGN-29 (own telemetry stores; the repository is public and not a fork
 - And it reads the books' figures and downloads from the live Blob store's public base address (`NEXT_PUBLIC_BOOK_MEDIA_BASE`), with no write token of that store except the kept store link (R-DEPLOY-005): the new edition's figures from the `next/` prefix of that store, every download at its own name under `downloads/` (R-DEPLOY-005)
 - And a link the site gives a visitor to continue on, such as the MCP server's `health_check` link, names the deployment's own address, so a link from the parallel site opens the parallel site
 - And this repository is not a fork: it takes no commits of agent-isv/isvara, and a changed book export reaches it through a pull request made by `build/website/scripts/take-export.mjs`
-- And the weekly book refresh workflow runs only in the repository named by its gate (`github.repository == 'agent-isv/isvara'`), which holds the live Blob store's write token; the gate names agent-isv/isvara until the switch-over (R-DEPLOY-004) and e1-rahabok/isvara from it, so this repository never needs that token before the author approves
+- And the weekly book refresh workflow runs only in the repository named by its gate (`github.repository == 'agent-isv/isvara'`), which holds the live Blob store's write token. Status: the gate is unchanged after isvara.io moved to `isvara-next` on 2026-12-08, so the workflow does not run in this repository; moving the gate and the token is a separate change that no requirement sets yet
 
 Test scenarios:
 - T-DEPLOY-003a (anywhere, manual through the Vercel connector): the environment variables of `isvara-next` name no store of the live project, and its `ADMIN_KEY`, if set, was set for it.
@@ -64,6 +64,8 @@ Test scenarios:
 ### R-DEPLOY-004 The rebuild replaces isvara.io only after the author's approval
 
 Milestone: M7.
+
+Status: overtaken in part. On 2026-12-08 the author released the new site as isvara.io early: the domain moved from the project `isvara` to `isvara-next`, with no change to the Git source of `isvara` ([interview round 10](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/author-input/interview-round-10.md#release-the-new-site-as-isvaraio)). The bullets below describe the original plan of changing the Git source of `isvara`; they stay as the record of that plan. M7's side-by-side comparison and the old-address redirects are still open. Since 2026-12-22 the author reviews small changes and fixes on isvara.io itself; Build Your AI keeps the side-by-side review (workspace brief, CONSTRAINT-10).
 
 Why: isvara.io is visible to the world, and only the author can judge that the rebuild is ready from the side-by-side comparison.
 
