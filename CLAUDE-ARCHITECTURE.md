@@ -560,7 +560,7 @@ in agent-e2 writes them (git-ignored here, ~108 MB), and `build/website/scripts/
 fingerprints with `human-knowledge/books/books-version.json` (copied here as `build/website/book/books-version.json`).
 
 **Auto-refresh (weekly).** agent-e2's `refresh-books.yml` (Mondays 06:17 UTC) converts a changed book and opens a pull
-request there. `.github/workflows/refresh-content.yml` (Mondays 07:17 UTC, only in agent-isv/isvara) takes Agent E2's export
+request there. `.github/workflows/refresh-content.yml` (Mondays 07:17 UTC; its gate still names agent-isv/isvara, so it does not run in this repository) takes Agent E2's export
 at its newest commit, re-indexes, runs `check:export` and `check-links`, reports what changed
 (`build/website/scripts/refresh-report.mjs`) and opens one pull request, which redeploys isvara.io when merged. The same run
 refreshes the downloads archives via `build-pack.mjs --if-changed` (see Downloads above), so a changed PDF, spreadsheet,
