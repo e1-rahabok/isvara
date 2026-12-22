@@ -68,7 +68,7 @@ export function level1Content(record) {
 }
 
 // The places of the boxes on a canvas of 1166 by 900: the stack of the performance map from the top (Cluster, ESXi host) down to
-// the Guest OS and what holds it. The columns are 320 apart so that the word on an arrow fits on its line.
+// the Guest OS and what holds it. The columns are 310 apart so that the word on an arrow fits on its line.
 // Where the word of an arrow sits on its line, as a fraction from its box: the default is the middle. Two long lines that cross
 // (ESXi host with Datastore, Resource pool with VM) carry their words near their own box, clear of the crossing.
 export const LABEL_AT = {
@@ -77,7 +77,7 @@ export const LABEL_AT = {
 };
 export const SIZE = { width: 1166, height: 900 };
 const BOX = { w: 206, h: 50 };
-const COL = [103, 423, 743, 1063];
+const COL = [118, 428, 738, 1048];
 const ROW = [70, 230, 390, 550, 710];
 const PLACE = {
   Cluster: [1, 0],
