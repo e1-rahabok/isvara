@@ -200,7 +200,7 @@ export function drawDiagram(d, links) {
     const label = n.label.join(' ');
     // The name read aloud says where the box goes: another drawing of the site, or a section of the Book (R-DIAGRAM-011).
     const toDrawing = /^\/infographics\//.test(links[n.name]);
-    const aloud = wording('infographic-other', toDrawing ? 'box-drawing-label' : 'box-link-label', { label });
+    const aloud = toDrawing ? wording('infographic-other', 'box-drawing-label', { label }) : wording('infographic-other', 'box-link-label', { label });
     // The marker of a box that opens (R-DIAGRAM-011), the same circled arrow as the performance drawing, at the top right corner; it carries no words.
     const marker = d.marker ? `<g class="dg-open" aria-hidden="true"><circle cx="${f(n.x + n.w)}" cy="${f(n.y)}" r="10" fill="#FFFFFF" stroke="#0F7B8A" stroke-width="1.8"/><path d="M ${f(n.x + n.w - 2.5)} ${f(n.y - 4.5)} L ${f(n.x + n.w + 3)} ${f(n.y)} L ${f(n.x + n.w - 2.5)} ${f(n.y + 4.5)}" fill="none" stroke="#0F7B8A" stroke-width="2"/></g>` : '';
     out.push(`<a href="${esc(links[n.name])}" data-box="${esc(n.name)}" tabindex="0" aria-label="${esc(aloud)}" class="dg-box"><rect x="${f(n.x)}" y="${f(n.y)}" width="${f(n.w)}" height="${f(n.h)}" rx="8" fill="var(--panel2)" stroke="${TONE[n.tone] ?? 'var(--mute)'}" stroke-width="1.6"/>${lines}${marker}</a>`);
