@@ -113,6 +113,7 @@ if (base) {
         expect(/is it up\?/i.test(flat) && /is it fast\?/i.test(flat) && /is it safe\?/i.test(flat) && /Capacity/.test(flat), '007a: the list under the drawing lacks a question')
         expect(/>Health</.test(html) && /Daily Health Check/.test(flat), '007c: the Level 0 page does not link the Health section and the Daily Health Check section')
         expect(/noindex/.test(html), '007d: the Level 0 page is open to search engines before the author reviews it')
+        expect(!/\bLevel [0-4]\b/.test(flat) && /<title>Health check · Infographic/.test(html) && /<h1[^>]*>Health check<\/h1>/.test(html), '007e: the Level 0 page shows a level label, or its title is not Health check')
       }
 
       // T-DIAGRAM-003b, 001b, 003a, 004a on the six real pages.
@@ -126,7 +127,8 @@ if (base) {
         expect((HTML.includes(id) ? /data-cadence-canvas/.test(html) : /<svg[^>]*data-diagram=/.test(html)) && !/<img[^>]*infographics/.test(html), `003b: /infographics/${id} shows no inline drawing`)
         const list = html.split('data-diagram-text')[1] ?? ''
         for (const n of d.nodes) expect(text(list).includes(n.text.slice(0, 60)), `001b: the list under /infographics/${id} lacks the text of the box "${n.name}"`)
-        expect(t.includes('Source: ' + wordingEntry('infographic-other', 'footer-source-link')) && /Not an official Broadcom or VMware publication/.test(t), `003b: /infographics/${id} lacks its source note or its not-official note`)
+        // R-DIAGRAM-001, R-DIAGRAM-003 (E1, 2026-12-22): no kind word, no sentence under the title, no heading above the list, no source or not-official line (the cadence map's ported footer is the author's own).
+        expect(!/The text of every box/.test(t) && !/>\s*Infographic\s*</.test(html.split('<main')[1] ?? '') && (HTML.includes(id) || !/Not an official Broadcom or VMware publication|Source: Private Cloud/.test(t)), `003b: /infographics/${id} shows a kind word, the heading of the list, a source note or a not-official note`)
         expect(!/Draft|has not reviewed|not reviewed/.test(t) && !/data-draft/.test(html) && /<meta name="robots" content="noindex/.test(html), `004a: /infographics/${id} shows a draft remark, or is not noindex`)
         const [sitemap, llms] = [await (await fetch(new URL('/sitemap.xml', base))).text(), await (await fetch(new URL('/llms.txt', base))).text()]
         expect(!sitemap.includes(`/infographics/${id}`) && !llms.includes(`/infographics/${id}`), `004a: /infographics/${id} is in the sitemap or llms.txt`)
@@ -179,7 +181,7 @@ if (base) {
         await ctx.close()
       }
 
-      // T-DIAGRAM-001a: a click, a tap and Enter open the section; Tab shows a focus ring; the short text shows under the drawing.
+      // T-DIAGRAM-001a: a click, a tap and Enter open the section; Tab shows a focus ring; the arrows light and no second copy of the text shows.
       {
         const first = DIAGRAMS.find((x) => x.id === 'alert-flow').nodes[0]
         const want = /\/read\/part-2\/proactive-operations/
@@ -187,13 +189,13 @@ if (base) {
         const p = await ctx.newPage()
         await p.goto(`${base}/infographics/alert-flow`, { waitUntil: 'networkidle' })
         await p.locator(`[data-box="${first.name}"]`).hover()
-        expect((await p.textContent('[data-detail]'))?.includes(first.text.slice(0, 40)), '001a: hover on a box does not show its short text')
+        expect((await p.locator('svg[data-diagram]').getAttribute('data-active')) === first.name && (await p.locator('[data-detail]').count()) === 0, '001a: hover on a box does not light its arrows, or shows a second copy of its text')
         await p.locator(`[data-box="${first.name}"]`).click()
         await p.waitForURL(want, { timeout: 10000 }).catch(() => {})
         expect(want.test(p.url()), `001a: a click on the box "${first.name}" opened ${p.url()}`)
         await p.goto(`${base}/infographics/alert-flow`, { waitUntil: 'networkidle' })
         await p.locator(`[data-box="${first.name}"]`).focus()
-        expect((await p.textContent('[data-detail]'))?.includes(first.text.slice(0, 40)), '001a: focus on a box does not show its short text')
+        expect((await p.locator('svg[data-diagram]').getAttribute('data-active')) === first.name && (await p.locator('[data-detail]').count()) === 0, '001a: focus on a box does not light its arrows, or shows a second copy of its text')
         const ring = await p.locator(`[data-box="${first.name}"] rect, [data-box="${first.name}"] circle`).evaluate((r) => getComputedStyle(r).strokeWidth)
         expect(parseFloat(ring) >= 3.5, `001a: focus shows no ring on the box (stroke ${ring})`)
         await p.keyboard.press('Enter')

@@ -55,13 +55,13 @@ const PLACE = {
   Capacity: { row: 1, col: 4, span: 3, tone: 'b' },
 };
 
-/** The nodes and arrows of the drawing in the shape of diagrams.mjs. `wordsOf` joins the question, the meaning and the pillar of a box. */
+/** The nodes and arrows of the drawing in the shape of diagrams.mjs; the text of a box is its question and its meaning. */
 export function level0Nodes(record) {
   const { boxes, arrows } = level0Content(record);
   const nodes = boxes.map((b) => {
     const place = PLACE[b.name];
     if (!place) throw new Error(`the export names a box this drawing has no place for: ${b.name}`);
-    const text = [b.question, b.meaning, b.pillar ? `Pillar: ${b.pillar}.` : ''].filter(Boolean).join(' ');
+    const text = [b.question, b.meaning].filter(Boolean).join(' ');
     return { name: b.name, label: [b.name], ...place, text };
   });
   return { nodes, arrows: arrows.map((a) => ({ from: a.from, to: a.to, ...(a.label ? { label: a.label } : {}) })) };

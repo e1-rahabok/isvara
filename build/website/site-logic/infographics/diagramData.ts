@@ -25,6 +25,7 @@ export function diagramModel(id: string) {
     id,
     title: d.title as string,
     description: d.description as string,
+    intro: !!(d as { intro?: boolean }).intro,
     unreviewed: isUnreviewedDiagram(entry),
     svg: d.html ? '' : (drawDiagram(d, links) as string),
     html: d.html ? (drawCadence(links, Object.fromEntries(Object.entries(sections).map(([k, v]) => [k, v[0]?.heading]))) as string) : null,
