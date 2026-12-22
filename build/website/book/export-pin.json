@@ -1,5 +1,5 @@
 {
- "agent_e2_commit": "11ca24bf19dec5428d71319ab7ff88d114873846",
+ "agent_e2_commit": "75821253f0c263d24fc8b1efc41e4aaf54e3c4cc",
  "schema_sha256": "96f87758da1145ebc03d55147affe6dd41282f7535e089bdb66b92fd6e7cd9d9",
  "files": {
   "book/books-version.json": "c09e9127b1eb5eece2e42a70345735094d3bca6c713c218a1e685d6cf799a172",
@@ -19,14 +19,14 @@
   "book/notes/vmware_esxi_memory_architecture.md": "28688fcaa392a83eb2e9dd8bd7c74f83ae68698598fb0e9aa8b57ac04e540fb8",
   "book/notes/vmware_vsphere_numa_architecture_and_sizing_guide.md": "40df5224857adb73675bc9d7402c2586ab16c1e5457e03fb823c167559f68a5a",
   "book/notes/windows_disk_queue_architecture_i_o_data_path.md": "60eac5faaeca465436f4ac3097b50613a3a676e62a38dfd49b235990140bfa2e",
-  "book/export/manifest.json": "fcf9f66cd641b1166c4e49f17977c41ca7b1ffb66d112d45bc63bac99137d598",
-  "book/export/ai-knowledge/records.json": "1d766768df64b7a48d084e607d25befb7b3ed5dbaeecf2fe7cb85e8fb419a704",
+  "book/export/manifest.json": "f5435e7ee082cd8f1029b5d22fd676dd7676a6fcd5913f3eedf7444f1eb059c7",
+  "book/export/ai-knowledge/records.json": "eadb63bdf5920ef54886f797cd092edad2c030d2c1b0846e4200fe37c40c2ec1",
   "book/export/ai-knowledge/catalog.json": "c22c7160461dd591495cc87bcdc61891fdba432ccc2396b996db23bb5889dd56",
   "book/export/ai-knowledge/glossary.json": "92671158e459c896806dee44b8ebddc3696a515e02884388fd6d6ad1759213e1",
   "book/export/ai-knowledge/user-terms.json": "d2946d8c0d684be72fb525e1bfbfe3e80b7bccd480724131b9ed099b58f52e9e",
   "book/export/human-knowledge/records.json": "84968d7d2663af956a4b0f16d4562d345cce8c0c51260119a19b4ef0caf3ec7b",
   "book/export/questions/records.json": "058d671376bf0c101eb3cc6917b7dfaca0674519c702ac339c58ecce4e6d4ecf",
   "book/export/knowledge_export_schema.json": "96f87758da1145ebc03d55147affe6dd41282f7535e089bdb66b92fd6e7cd9d9",
-  "book/search-terms.json": "5081d9e360eab56a7e781559bc8bec6a48972eee64b99689b41e4210a324e387"
+  "book/search-terms.json": "2f931efb8b79e859071bd877dad73dfb573051c9a260951ae07a082bec7d059f"
  }
 }
