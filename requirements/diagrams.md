@@ -53,7 +53,7 @@ Source: SCOPE-9; CONSTRAINT-11 (the Book text is the author's); the author, 2026
 
 Milestone: M4.5.
 
-A seventh drawing, the health check Level 0, is R-DIAGRAM-007.
+A seventh drawing, the health check Level 0, is R-DIAGRAM-007. An eighth, the performance Level 1, is R-DIAGRAM-008.
 
 - Given the six drawings of the proposal
 - When each is built, at `/infographics/<id>`
@@ -172,3 +172,32 @@ Test scenarios:
 - T-DIAGRAM-007e (anywhere, page test): the page's visible text holds no "Level 0" to "Level 4", and its title and browser tab read "Health check".
 - T-DIAGRAM-007d (anywhere, page test): built as isvara.io before review, the page answers, sends `noindex`, is not in the sitemap, `llms.txt` or search results, and no page links it; the six other drawings answer 404.
 
+
+### R-DIAGRAM-008 The performance Level 1 drawing opens the Level 2 flows
+
+Why: the author asked on 2026-12-22 that the Level 1 drawing opens the Level 2 flows, as the Level 0 drawing opens its Book sections ([record](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/author-input/2026-12-22-level-1-links-and-route-to-isvara-io.md)). The drawing is a map of which object to look at next, so each object's slow flow is its next step.
+
+Source: E1, 2026-12-22: "Level 1 diagram should be clickable to Level 2. You've done this actually in the past, so continue that." and "Direct to isvara.io."; E1, 2026-12-21: "Diagram is correct now." ([record](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/author-input/2026-12-21-performance-level-1-diagram.md)); Agent E2's [performance-level-1.md](https://github.com/e1-rahabok/agent-e2/blob/main/ai-knowledge/sp5-framework/performance/performance-level-1.md), section Next flow of each box; R-DIAGRAM-001, R-DIAGRAM-004, R-DIAGRAM-005; R-CONTENT-001; CONSTRAINT-11.
+
+Milestone: M4.5.
+
+- Given the Level 1 file in Agent E2's export at the pinned commit: its boxes, its arrows with their labels and the kind of each box (a score, or none yet), and its section Next flow of each box
+- When the page `/infographics/performance-level-1` opens
+- Then the page draws every box and every arrow of the file as inline SVG with every word as SVG text, each arrow with its label, the arrows that the file marks as known by the host only in red, and the boxes with no score yet dashed and grey
+- And a box that has a Level 2 flow opens that flow's page (`/knowledge/` and the flow's id) on click, tap and Enter, with a visible focus on Tab; a box with no Level 2 flow stays plain, drawn and not a link; Guest OS has two flows, so it offers two links, Windows and Linux, and its box opens neither by itself
+- And a box is linked only when its flow exists as a page of the site, and a flow the file names that has no page is listed by `npm run check:flow-links`, which fails the build
+- And every box name, arrow, label, score and flow comes from the export, with no copy kept in this repository (R-CONTENT-001); only the places of the boxes are kept here
+- And the list under the drawing holds, for every box, its role, its score when it has one, and a link for each flow, so a reader without scripts reads the same; the page has no heading over the list, no line naming its source, and no paragraph that repeats the list (E1, 2026-12-22, on the Level 0 page: "The paragraph above the title is redundant", "the title is not even needed", "Remove the paragraph Source:")
+- And the page shows the title Performance Troubleshooting, the drawing and the list, with no label above the title, no sentence under it and no scrolling hint (E1, 2026-12-22, on the Level 1 page: "Remove Line 1, Line 3, and Line 4. They are not even needed." and "Line 2 change to \"Performance Troubleshooting\""); this changes the visible hint of R-DIAGRAM-001 for this page, and the frame still scrolls sideways when the screen is narrower than the drawing
+- And no word a reader sees names a level, such as Level 0 or Level 1 (E1, 2026-12-22: "Remove the word Level 0, Level 1, etc as this is just for me to tell you. These levels are irrelevant to readers."); the address may keep it
+- And at 375 pixels wide the page has no sideways scroll outside the drawing's frame, which scrolls sideways inside itself with a visible hint, and the smallest drawn text is at least 11 pixels high
+- And the page is built on isvara.io and on the parallel site, and sends `noindex` until the author reviews it on isvara.io (E1, 2026-12-22: "directly to isvara.io"; this changes R-DIAGRAM-004's "not built on isvara.io" for this page only, because the author reviews on isvara.io itself); no Book page links to it before that review (R-DIAGRAM-004)
+- And the Book's text is unchanged (CONSTRAINT-11)
+
+Test scenarios:
+- T-DIAGRAM-008a (anywhere, page test): the page shows the boxes and arrows of the file; the arrows the file marks as host-only are red; the list holds the role and score of every box except a box whose role only says the model has no line for it yet (Datastore cluster), the page does not list the boxes that have no flow, and no word shows a level number; under the list stands one link, the word "Reference", that opens the file in the Agent E2 repository (E1, 2026-12-22: "Remove these lines ... Replace \"The boxes, arrows, scores and flows come from the Agent E2 file Performance Level 1.\", with a word \"Reference\". Make it a link that opens the actual page in Agent e2.").
+- T-DIAGRAM-008b (anywhere, page test; would fail if a box were drawn or linked from a copy kept here): with the export's Level 1 file changed in a fixture (a box renamed, a flow removed, an arrow label changed), the drawing, the links and the list change with it.
+- T-DIAGRAM-008c (anywhere, page test): Cluster, ESXi host, Resource pool, VM, Datastore, Port group, Distributed switch and vSphere VM Folder each open their flow; Guest OS shows a Windows link and a Linux link; Datastore cluster, Business Application, Kubernetes and Applications are not links.
+- T-DIAGRAM-008d (anywhere, automated by `npm run check:flow-links`): every flow the file names has a page; a planted missing flow fails and names it.
+- T-DIAGRAM-008e (anywhere, page test at 375 pixels and 1,000 pixels): no sideways scroll outside the frame; text at least 11 pixels high; both themes show every box with readable contrast.
+- T-DIAGRAM-008f (anywhere, page test): the page sends `noindex` and no Book page links to it.
