@@ -142,7 +142,7 @@ const L1LINKED = ['Cluster', 'ESXi host', 'Resource pool', 'VM (virtual motherbo
 // opens a drawing is named for screen readers as a drawing, a box that opens the Book as a section of the Book.
 {
   const d = DIAGRAMS.find((x) => x.id === 'health-check-level-0')
-  const links = Object.fromEntries(d.nodes.map((n) => [n.name, n.name === 'Is it fast?' ? '/infographics/performance-level-1' : '/read/part-1/x']))
+  const links = Object.fromEntries(d.nodes.map((n) => [n.name, n.name === 'Is it fast?' ? '/infographics/performance-level-1' : '/read/part-1/your-private-cloud/sp5-framework-pillars']))
   const svg = drawDiagram(d, links)
   const boxes = svg.split('<a ').slice(1)
   const fast = boxes.find((b) => b.includes('data-box="Is it fast?"')) ?? ''
