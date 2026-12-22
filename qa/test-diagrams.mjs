@@ -138,6 +138,21 @@ const L1LINKED = ['Cluster', 'ESXi host', 'Resource pool', 'VM (virtual motherbo
   expect(!/opens its flow/i.test(svg) && !/<circle[^>]*cx="720"/.test(key) && /class="dg-open"/.test(svg), '010a: the key of the Level 1 drawing keeps a line for the marker, or a box lost its marker')
 }
 
+// T-DIAGRAM-011a on a fixture: on the health check drawing each box that opens has the circled arrow, no legend text is added, and a box that
+// opens a drawing is named for screen readers as a drawing, a box that opens the Book as a section of the Book.
+{
+  const d = DIAGRAMS.find((x) => x.id === 'health-check-level-0')
+  const links = Object.fromEntries(d.nodes.map((n) => [n.name, n.name === 'Is it fast?' ? '/infographics/performance-level-1' : '/read/part-1/x']))
+  const svg = drawDiagram(d, links)
+  const boxes = svg.split('<a ').slice(1)
+  const fast = boxes.find((b) => b.includes('data-box="Is it fast?"')) ?? ''
+  const other = boxes.find((b) => !b.includes('data-box="Is it fast?"')) ?? ''
+  expect(boxes.length > 0 && boxes.every((b) => b.includes('class="dg-open"')), '011a: a box of the health check drawing has no marker')
+  expect(/aria-label="[^"]*open its drawing"/.test(fast) && !/open its section of the Book/.test(fast), '011a: the box that opens a drawing is not named as a drawing')
+  expect(/aria-label="[^"]*open its section of the Book"/.test(other), '011a: a box that opens the Book lost its name')
+  expect(!/key|legend/i.test(svg), '011a: the health check drawing has a key line')
+}
+
 const base = process.env.BASE_URL
 if (base) {
   const { chromium } = req('playwright-core')

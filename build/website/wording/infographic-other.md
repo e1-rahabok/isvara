@@ -1508,6 +1508,10 @@ Eighteen boxes and 32 arrows cross each other. Lighting the arrows of one box le
 <!-- Shown: the name for screen readers of a box that opens a section of the Book; {label} is the name of the box -->
 {label}: open its section of the Book
 
+## box-drawing-label
+<!-- Shown: the name for screen readers of a box that opens another drawing of the site; {label} is the name of the box -->
+{label}: open its drawing
+
 ## corrected-8-what
 <!-- Shown: the first part of an item in the list of what differs from the author's original; its first words are a sentence that says what differs -->
 The popup of the Live card says that L1 staff "can perform" L1 analysis
