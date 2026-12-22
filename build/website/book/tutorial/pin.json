@@ -1,6 +1,6 @@
 {
   "repo": "e1-rahabok/private-cloud-workspace",
-  "commit": "99b82dda66e4d3e1ad030dd22508b1f2f41662b6",
+  "commit": "06e792f00a93c4d497ccf6409821c67657d6ae43",
   "files": {
     "tutorial/01-why-small-chats-fail.md": "a3a21dd6679641e52171c7b52623bef6061d3c1c1bc5c3b1e700659e06021669",
     "tutorial/02-the-method.md": "1bb75ee56c2852af60a691b7d023f201611e1ee2de2914640fd4ec6ca7a3e635",
@@ -14,7 +14,7 @@
     "tutorial/10-test-plan-and-traceability.md": "451f374182a96495e3fdc46643d8d9a2054c2d6c6fa7c6bd3f96a31eaaaf619f",
     "tutorial/11-checks.md": "e3eb8986dbd80e7951b2cf818601b7fbcd11f5538c6ea549e0fe68ea0b6ecfe3",
     "tutorial/12-slices-and-sessions.md": "779ee6448d32275cd8814cfc78131f8c721d046aacb161412804fc1a508d9ea6",
-    "tutorial/13-working-with-the-agent.md": "7fe9faa8588caec39c0d0f598ed0af5a39a9328d40d307f1c06a0e65291c2da8",
+    "tutorial/13-working-with-the-agent.md": "3cac405aa87b84eaa34832512152ebca645afee3653e4bfaebe58d5d794796d1",
     "tutorial/14-names-and-vocabulary.md": "7cea77f299be26a3985ed428624d745a3e9da875b955927b3e65d8e9a4b8079c",
     "tutorial/15-trust-in-ai-written-content.md": "2d001f857ff9762dbdb7d2072b1ac97152a35bd25f2f36af8f3d768dc10bb2e5",
     "tutorial/16-case-study.md": "a21fbd9cb182dadd406738c548bccb830ba9bfe1946a37a4dda7e126632aa0d8",
