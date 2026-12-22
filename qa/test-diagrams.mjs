@@ -1,5 +1,5 @@
 // The page tests of the diagrams (R-DIAGRAM-001 to R-DIAGRAM-004), and their rules on fixtures:
-//   T-DIAGRAM-001a, 001b, 001c, 002b, 003a, 003b, 003c, 004a, 004c, and, for the drawings ported so far (PORTED), 005a and 005c.
+//   T-DIAGRAM-007a, 007b, 007c, 007d (the health check Level 0 drawing, R-DIAGRAM-007), T-DIAGRAM-001a, 001b, 001c, 002b, 003a, 003b, 003c, 004a, 004c, and, for the drawings ported so far (PORTED), 005a and 005c.
 //   node ../../qa/test-diagrams.mjs                                the rules on fixtures, no server
 //   BASE_URL=http://localhost:3000 node ../../qa/test-diagrams.mjs  also the pages of a running build, in Chromium (CHROME_PATH names a Chrome)
 //   BASE_URL=... LIVE=1 node ../../qa/test-diagrams.mjs             a build made as isvara.io: the six addresses answer 404 and no page links them
@@ -12,6 +12,8 @@ import { wordingEntry } from './lib/wording.mjs'
 const problems = []
 const expect = (ok, what) => { if (!ok) problems.push(what) }
 const SIX = ['sp5', 'proactive', 'cadence', 'alert-flow', 'pillars', 'consumer-provider']
+const LEVEL0 = 'health-check-level-0'   // the seventh drawing (R-DIAGRAM-007)
+const SEVEN = [...SIX, LEVEL0]
 // The drawings rebuilt from their originals so far: each has qa/diagram-originals/<id>.json (R-DIAGRAM-005). The list grows as each is ported.
 const PORTED = ['cadence']
 const PORTED_SVG = ['sp5', 'alert-flow', 'proactive', 'consumer-provider', 'pillars']   // drawings ported as SVG at the original's positions (R-DIAGRAM-005)
@@ -45,8 +47,28 @@ const HTML = ['cadence']   // drawings whose original is a page in HTML, ported 
   expect(!part.includes('data-box="Strategy"') && part.includes('data-box="Policy"'), '002b: a box with no section is drawn, or a box with one is not')
   expect(!/data-link="Strategy\|/.test(part), '002b: an arrow of a box that is not drawn is drawn')
   expect(DIAGRAMS.every((x) => x.nodes.every((n) => n.label.length && (n.text.length > 20 || (x.id === 'pillars' && n.text === '')))), '001b: a box has no label or no text of its own (the pillars drawing keeps no text for a box whose tooltip the file lacks, R-DIAGRAM-005)')
-  expect(SIX.every((id) => ids().includes(id)) && ids().length === 6, `003b: the diagrams are ${ids()}, wanted the six`)
+  expect(SEVEN.every((id) => ids().includes(id)) && ids().length === 7, `003b: the diagrams are ${ids()}, wanted the six and the health check Level 0`)
   expect(!ids().some((id) => /finding-flow|alert-decision/.test(id)), '003c: a second drawing of the finding flow or the alert decision flow exists')
+}
+
+// T-DIAGRAM-007a and 007b on fixtures: the drawing is read from the export's record, with nothing kept here but the places of the boxes.
+{
+  const { level0Nodes, level0Content } = await import('../build/website/site-logic/infographics/healthCheckLevel0.mjs')
+  const d = DIAGRAMS.find((x) => x.id === LEVEL0)
+  const links = Object.fromEntries(d.nodes.map((n) => [n.name, '/read/part-1/x']))
+  const svg = drawDiagram(d, links)
+  expect(d.nodes.length === 6 && d.arrows.length === 5 && (svg.match(/data-box=/g) ?? []).length === 6, '007a: the drawing has not six boxes and five arrows')
+  expect(/data-arrow-label="Present Health\|Future Health"[^>]*>Risk</.test(svg) && d.arrows.filter((a) => a.label).length === 1, '007a: the arrow from Present Health to Future Health does not carry the word Risk, or another arrow carries a word')
+  expect(d.nodes.every((n) => n.text.length > 20), '007a: a box has no question and meaning for the list under the drawing')
+  const fixture = { id: 'sp5-framework/concepts/health-check-level-0', sections: [
+    { heading: 'Relationships', text: '| ID | From | To | Label |\n|---|---|---|---|\n| `a-b` | Present Health | Future Health | Danger |' },
+    { heading: 'Boxes', text: '| Box | Pillar | Question | Meaning |\n|---|---|---|---|\n| Present Health | none | Question one? | Meaning one. |\n| Future Health | none | Question two? | Meaning two. |' }] }
+  const f = level0Nodes(fixture)
+  expect(f.nodes.length === 2 && f.nodes[0].text === 'Question one? Meaning one.' && f.arrows[0].label === 'Danger', '007b: the drawing does not follow the record of the export')
+  expect(level0Content(fixture).boxes.length === 2, '007b: the content is not read from the record given')
+  let named = false
+  try { level0Nodes({ id: 'x', sections: [{ heading: 'Relationships', text: '| a |\n|---|\n' }, { heading: 'Boxes', text: '| Box | P | Q | M |\n|---|---|---|---|\n| Surprise box | none | q | m |' }] }) } catch (e) { named = /Surprise box/.test(e.message) }
+  expect(named, '007b: a box the export adds is drawn without a place, or fails without naming it')
 }
 
 const base = process.env.BASE_URL
@@ -57,7 +79,7 @@ if (base) {
   const text = (html) => html.replace(/<script[\s\S]*?<\/script>/g, ' ').replace(/<style[\s\S]*?<\/style>/g, ' ').replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/&#x27;/g, "'").replace(/&quot;/g, '"').replace(/\s+/g, ' ')
   if (process.env.LIVE) {
     // T-DIAGRAM-004c: built as isvara.io.
-    for (const id of SIX) expect((await get(`/infographics/${id}`)).status === 404, `004c: /infographics/${id} answers on a build made as isvara.io`)
+    for (const id of SEVEN) expect((await get(`/infographics/${id}`)).status === 404, `004c: /infographics/${id} answers on a build made as isvara.io`)
     for (const path of ['/read/part-2/proactive-operations', '/read/part-1/your-private-cloud/sp5-framework', '/learn']) {
       const r = await get(path)
       expect(r.status === 200 && !/\/infographics\//.test(r.html), `004c: ${path}, built as isvara.io, links a diagram`)
@@ -66,10 +88,20 @@ if (base) {
     const browser = await chromium.launch({ ...(exe ? { executablePath: exe } : { channel: 'chrome' }), args: ['--no-sandbox'] })
     try {
       const pages = {}
-      for (const id of SIX) pages[id] = await get(`/infographics/${id}`)
+      for (const id of SEVEN) pages[id] = await get(`/infographics/${id}`)
+
+      // T-DIAGRAM-007a, 007c, 007d on the page of the health check Level 0 drawing.
+      {
+        const { status, html } = pages[LEVEL0]
+        const flat = text(html)
+        expect(status === 200 && /Risk/.test(flat), '007a: the Level 0 page does not show the word Risk')
+        expect(/is it up\?/i.test(flat) && /is it fast\?/i.test(flat) && /is it safe\?/i.test(flat) && /Capacity/.test(flat), '007a: the list under the drawing lacks a question')
+        expect(/>Health</.test(html) && /Daily Health Check/.test(flat), '007c: the Level 0 page does not link the Health section and the Daily Health Check section')
+        expect(/noindex/.test(html), '007d: the Level 0 page is open to search engines before the author reviews it')
+      }
 
       // T-DIAGRAM-003b, 001b, 003a, 004a on the six real pages.
-      for (const id of SIX) {
+      for (const id of SEVEN) {
         const { status, html } = pages[id]
         const d = DIAGRAMS.find((x) => x.id === id)
         expect(status === 200, `003b: /infographics/${id} answers ${status}`)

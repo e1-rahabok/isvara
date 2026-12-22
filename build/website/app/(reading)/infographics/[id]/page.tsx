@@ -59,7 +59,7 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
         <ul>
           {m.texts.map((t) => (
             <li key={t.name}>
-              <strong>{t.label}.</strong> {t.text} {bookSection}{' '}
+              <strong>{/[.?!]$/.test(t.label) ? t.label : `${t.label}.`}</strong> {t.text} {bookSection}{' '}
               {t.sections.map((s, i) => (
                 <span key={s.href}>{i > 0 && ', '}<Link href={s.href}>{s.heading}</Link></span>
               ))}

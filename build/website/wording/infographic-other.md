@@ -1535,3 +1535,11 @@ The Export panel says to "teach users to use a dashboard"
 ## corrected-9-why
 <!-- Shown: the reason for that item in the list of what differs from the author's original -->
 The original says "educate" and uses a longer word than "teach" for the second verb of the sentence. The author, 2026-12-08: a word that the writing rules flag is replaced by a plain one.
+
+## health-check-level-0-title
+<!-- Shown: the heading of the health check Level 0 drawing and its browser tab, and the name of the drawing for screen readers -->
+Health check, Level 0
+
+## health-check-level-0-description
+<!-- Shown: the sentence under the heading of the health check Level 0 drawing, and the short description that search results show (cut at 160 characters) -->
+Health has two aspects, the present and the future. The present asks three questions in order: is it up, is it fast, is it safe. The future asks about capacity.

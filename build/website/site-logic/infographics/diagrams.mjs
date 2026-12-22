@@ -6,6 +6,7 @@ import facts from './facts.json' with { type: 'json' };
 import { cadenceNodes } from './cadenceMap.mjs';
 import { originals, drawOriginal } from './originals.mjs';
 import { fileWording } from './diagramWords.mjs';
+import { level0Nodes, COLUMNS as LEVEL0_COLUMNS } from './healthCheckLevel0.mjs';
 
 const W = 440;           // the width of every drawing: at 375 px it shows at 78%, so a 15-unit font reads at 11.7 px
 const PAD = 14, GAP = 12, ROW_GAP = 36, TOP = 44;
@@ -97,6 +98,14 @@ const DIAGRAMS = [
       { from: 'Cloud platform management', to: 'Virtualization' },
     ],
   },
+  {
+    // R-DIAGRAM-007: the boxes, arrows and words come from Agent E2's export (healthCheckLevel0.mjs); only the title and the sentence are wording.
+    id: 'health-check-level-0',
+    title: wording('infographic-other', 'health-check-level-0-title'),
+    description: wording('infographic-other', 'health-check-level-0-description'),
+    cols: LEVEL0_COLUMNS,
+    ...level0Nodes(),
+  },
 ];
 
 // The drawings ported from their originals at the original's positions (originals.mjs): their boxes and words are the original's.
@@ -178,6 +187,11 @@ export function drawDiagram(d, links) {
     if (!A || !B) continue;
     const stroke = a.tone === 'alert' ? 'var(--danger, #b3261e)' : 'var(--mute)';
     out.push(`<path data-link="${esc(a.from)}|${esc(a.to)}" d="${arrowPath(a, A, B)}" fill="none" stroke="${stroke}" stroke-width="1.6" marker-end="url(#dg-head)"/>`);
+    if (a.label) {
+      // The word on an arrow (R-DIAGRAM-007): at the middle of the line, above it, as SVG text.
+      const [x1, y1] = edge(A, B.x + B.w / 2, B.y + B.h / 2), [x2, y2] = edge(B, A.x + A.w / 2, A.y + A.h / 2);
+      out.push(`<text x="${f((x1 + x2) / 2)}" y="${f((y1 + y2) / 2 - 6)}" text-anchor="middle" font-size="13" fill="var(--ink2)" data-arrow-label="${esc(a.from)}|${esc(a.to)}">${esc(a.label)}</text>`);
+    }
   }
   for (const n of Object.values(boxes)) {
     const lines = n.label.map((t, i) => `<text x="${f(n.x + n.w / 2)}" y="${f(n.y + 22 + i * LINE)}" text-anchor="middle" font-size="${i === 0 ? 16 : 15}" font-weight="${i === 0 ? 700 : 400}" fill="var(--ink)">${esc(t)}</text>`).join('');
