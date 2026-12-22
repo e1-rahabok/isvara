@@ -52,6 +52,8 @@ Source: SCOPE-9; CONSTRAINT-11 (the Book text is the author's); the author, 2026
 
 Milestone: M4.5.
 
+A seventh drawing, the health check Level 0, is R-DIAGRAM-007.
+
 - Given the six drawings of the proposal
 - When each is built, at `/infographics/<id>`
 - Then the SP5 framework (`sp5`) shows Strategy, Policy, People and Process, the five pillars, Inventory and Configuration, and the Platform; each box opens its chapter of Part 1; it is also the front door of "the SP5 framework, in order" on `/learn`
@@ -142,3 +144,27 @@ The architect's choice of pages, by the amount of prose a reader meets before th
 Test scenarios:
 - T-DIAGRAM-006a (anywhere, page test, to write): on each of the five pages, the first drawing precedes the first paragraph of the replaced topic and its text holds every box name of the table's row.
 - T-DIAGRAM-006b (anywhere, page test, to write): no replaced sentence remains on the page; the page's word count falls by at least the words of the sentences the table names.
+
+### R-DIAGRAM-007 The health check Level 0 drawing opens from the Health section and the Daily Health Check
+
+Why: there is one Health Check, done daily as a snapshot of the environment (the author, 2026-12-22). The Book's Health section tells a reader what health is, and the Daily Health Check section tells the reader how the check is run each day; the four questions and their order, which the author's Level 0 drawing shows, join the two, so a reader meets the drawing in both places.
+
+Source: E1, 2026-12-22 ([record](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/author-input/2026-12-22-level-0-health-check.md)): "Draw a Level 0 diagram. It's called Health Check. See attached. This is the starting line.", "Review the content. Decide where to place." and "There is only 1 Health Check. It's done daily, not on-demand and not weekly." and "Level 0 is just concept."; Agent E2's [health-check-level-0.md](https://github.com/e1-rahabok/agent-e2/blob/main/ai-knowledge/sp5-framework/concepts/health-check-level-0.md); R-DIAGRAM-001, R-DIAGRAM-002, R-DIAGRAM-004, R-DIAGRAM-005; R-CONTENT-001; CONSTRAINT-11.
+
+Milestone: M4.5.
+
+- Given the Level 0 file in Agent E2's export at the pinned commit: its six boxes (Present Health, Future Health, Is it up?, Is it fast?, Is it safe?, Capacity), its five arrows, the label Risk on the arrow from Present Health to Future Health, and a pillar, a question and a meaning for each box
+- When the page `/infographics/health-check-level-0` opens
+- Then the one component of R-DIAGRAM-001 draws it, with the layout of the author's draw.io (R-DIAGRAM-005): Present Health on the left, Future Health on the right with the arrow labelled Risk, the three questions in a chain below Present Health, Capacity below Future Health
+- And every box name, arrow, pillar, question and meaning come from the export, with no copy kept in this repository (R-CONTENT-001)
+- And Present Health and Future Health open the Book's Health section (Part 1, SP5 Framework); Is it up?, Is it fast?, Is it safe? and Capacity open the pillar sections Availability, Performance, Compliance and Security and Capacity (Part 1, SP5 Framework: Pillars); this mapping is Claude's reading of the author's drawing, for the author to confirm
+- And the Book page "SP5 Framework" links to the drawing at its Health section, and the Book page of Proactive Operations links to it at its Daily Health Check section; the page of the drawing links back to both; the Book's text is unchanged (CONSTRAINT-11)
+- And the drawing's text is the concept only: it names no task and no one who does it, neither a person nor a machine (the author, 2026-12-22: "Level 0 is just concept. It's not showing actual task. Man or Machine is rather irrelevant."); the daily, snapshot and trend points belong to the Daily Health Check section
+- And the drawing is left out of search engines until the author reviews it (R-DIAGRAM-004)
+
+Test scenarios:
+- T-DIAGRAM-007a (anywhere, page test, to write): the page shows six boxes and five arrows; the arrow from Present Health to Future Health carries the word Risk; the list under the drawing holds the question and meaning of every box.
+- T-DIAGRAM-007b (anywhere, page test, to write; would fail if a box were drawn from a copy kept here): with the export's Level 0 file changed in a fixture, the drawing and its list change with it.
+- T-DIAGRAM-007c (anywhere, automated by `npm run check:book-map`, to write): each of the six boxes opens a section that exists; the Book page "SP5 Framework" shows the link at its Health section, and the Daily Health Check section shows it too.
+- T-DIAGRAM-007d (anywhere, page test, to write): on the live site before review the page is not built and sends `noindex`.
+
