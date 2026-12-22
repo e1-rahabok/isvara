@@ -45,6 +45,10 @@ export function Diagram({ svg, boxes }: { svg: string; boxes: BoxText[] }) {
         .dg-box{cursor:pointer;outline:none}
         .dg-box:hover rect,.dg-box:focus-visible rect{stroke-width:3.2;fill:var(--panel)}
         .dg-box:focus rect,.dg-box:focus-visible rect{stroke:var(--accent);stroke-width:4}
+        .dg-wrap svg[data-diagram="level1"] .dg-box:hover rect,.dg-wrap svg[data-diagram="level1"] .dg-box:focus-visible rect{fill:#CFE8C8}
+        .dg-chip{cursor:pointer;outline:none}
+        .dg-chip:hover rect,.dg-chip:focus-visible rect{stroke-width:3.2;fill:#E4F2F4}
+        .dg-chip:focus-visible rect{stroke:var(--accent);stroke-width:4}
         .dg-wrap svg[data-active] [data-link]{opacity:.18}
         .dg-wrap svg[data-active] [data-link].on{opacity:1;stroke-width:2.6}
       `}</style>
