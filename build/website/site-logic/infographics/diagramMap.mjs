@@ -21,6 +21,7 @@ export function checkDiagramMap(map, { index, bookIds, deep, diagrams, interview
     seen.add(d.id);
     const data = diagrams.find((x) => x.id === d.id);
     if (!data) say(`${w}: is not a diagram of the site`);
+    if (d.openBeforeReview !== undefined && typeof d.openBeforeReview !== 'boolean') say(`${w}: \`openBeforeReview\` is not true or false`);
     if (d.reviewed !== undefined) {
       if (!DATE.test(d.reviewed)) say(`${w}: \`reviewed\` is "${d.reviewed}", not YYYY-MM-DD`);
       else if (interview === null) say(`${w}: has a review date and the interview rounds cannot be read to find the author's word`);

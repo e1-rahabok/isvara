@@ -9,7 +9,7 @@ Lists the dashboards, widgets, alerts and reports the Book recommends for one au
 
 ## Sections, in order
 
-1. Step 1: the audience (IT leaders, Level 1 and the NOC wall, Daily health check, Performance administrators, Capacity team, Platform team, Migration Project).
+1. Step 1: the audience (IT leaders, Help desk and the NOC wall, Daily health check, Performance administrators, Capacity team, Platform team, Migration Project).
 2. Step 2: "Dashboards for" that audience, with the source file's text and a link to its Book page.
 
 ## Actions of the visitor

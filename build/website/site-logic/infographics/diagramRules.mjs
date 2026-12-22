@@ -4,8 +4,11 @@ const DATE = /^\d{4}-\d{2}-\d{2}$/;
 /** A diagram with no review date is unreviewed: not indexed, and not shown on isvara.io. */
 export const isUnreviewedDiagram = (entry) => !(typeof entry?.reviewed === 'string' && DATE.test(entry.reviewed));
 
-/** On isvara.io nothing is shown unless reviewed; the parallel site shows them, with no mark. */
-export const shownDiagrams = (map, { live }) => (map.diagrams ?? []).filter((d) => !live || !isUnreviewedDiagram(d));
+/** A diagram whose entry says `openBeforeReview` opens on isvara.io at its own address before the review, so the author reviews it there (R-DIAGRAM-007). */
+export const opensBeforeReview = (entry) => entry?.openBeforeReview === true;
+
+/** On isvara.io only the reviewed diagrams and those that open before review are built; the parallel site shows them all, with no mark. */
+export const shownDiagrams = (map, { live }) => (map.diagrams ?? []).filter((d) => !live || !isUnreviewedDiagram(d) || opensBeforeReview(d));
 
 /** The diagrams the sitemap lists: reviewed ones only. */
 export const indexedDiagrams = (map) => (map.diagrams ?? []).filter((d) => !isUnreviewedDiagram(d));
@@ -15,7 +18,9 @@ export const indexedDiagrams = (map) => (map.diagrams ?? []).filter((d) => !isUn
  * Each comes with whether it is unreviewed (T-DIAGRAM-004c).
  */
 export function diagramsOfPage(map, book, page, pageOf, { live }) {
+  // On isvara.io no page links a diagram before the review (R-DIAGRAM-004), even one that opens at its own address.
   return shownDiagrams(map, { live })
+    .filter((d) => !live || !isUnreviewedDiagram(d))
     .filter((d) => (d.boxes ?? []).some((b) => (b.sections ?? []).some((s) => { const p = pageOf(s); return p && p.book === book && p.page === page; })))
     .map((d) => ({ id: d.id, unreviewed: isUnreviewedDiagram(d) }));
 }
