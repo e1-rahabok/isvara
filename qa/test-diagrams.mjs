@@ -94,7 +94,7 @@ const L1LINKED = ['Cluster', 'ESXi host', 'Resource pool', 'VM (virtual motherbo
   expect(m.texts.every((t) => /Object type: .+\. Score: .+\./.test(t.text)), '008a: the list holds no type, role or score for a box')
   expect(svgProblems(svg, { siteLinks: true }).length === 0, `008a: the Level 1 svg is not a clean drawing: ${svgProblems(svg, { siteLinks: true })}`)
   // 008c: the flows that exist open; a box with no flow is not a link; Guest OS offers two.
-  const linked = (name) => new RegExp(`<a href="[^"]+" data-box="${name.replace(/[()]/g, '\\$&')}"`).test(svg)
+  const linked = (name) => svg.includes(`data-box="${name}" tabindex="0"`)
   expect(L1LINKED.every(linked), `008c: a box with a flow is not a link: ${L1LINKED.filter((b) => !linked(b))}`)
   expect(['Datastore cluster', 'Business Application', 'Kubernetes', 'Applications'].every((b) => !linked(b) && new RegExp(`data-box="${b}" data-plain`).test(svg)), '008c: a box with no flow is a link, or is not drawn plain')
   expect(!linked('Guest OS') && (svg.match(/data-box-flow="Guest OS"/g) ?? []).length === 2 && />Windows</.test(svg) && />Linux</.test(svg), '008c: Guest OS does not offer exactly Windows and Linux')
@@ -107,7 +107,7 @@ const L1LINKED = ['Cluster', 'ESXi host', 'Resource pool', 'VM (virtual motherbo
   sec('Next flow of each box').text = sec('Next flow of each box').text.replace(/^- Cluster: .*$/m, '- Cluster: `vsphere/object-types/cluster/no-such-flow`.')
   const changed = level1Model(fileWording, { record })
   expect(/>Look wider</.test(changed.svg), '008b: the drawing does not follow a changed label of the record')
-  expect(!(new RegExp('<a href="[^"]+" data-box="Cluster"')).test(changed.svg), '008b: a box is linked to a flow that has no page')
+  expect(!changed.svg.includes('data-box="Cluster" tabindex="0"'), '008b: a box is linked to a flow that has no page')
   expect(missingFlows(record, exportRecords()).some((x) => x.box === 'Cluster' && /no-such-flow/.test(x.id)), '008b: a flow with no page is not reported')
   const named = (() => { try { const r2 = JSON.parse(JSON.stringify(record)); const b = r2.sections.find((x) => x.heading === 'Boxes'); b.text = b.text.replace('| Cluster | ClusterComputeResource', '| Surprise box | T | R |\n| Cluster | ClusterComputeResource'); level1Model(fileWording, { record: r2 }); return false } catch (e) { return /Surprise box/.test(e.message) } })()
   expect(named, '008b: a box the export adds is drawn without a place, or fails without naming it')
