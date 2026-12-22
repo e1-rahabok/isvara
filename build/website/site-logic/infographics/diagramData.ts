@@ -2,13 +2,13 @@ import map from '@/book/diagram-map.json';
 import index from '@/book/chapter-index.json';
 import { drawCadence, CORRECTED } from './cadenceMap.mjs';
 import { DIAGRAMS, diagramOf, diagramTexts, drawDiagram, omitted } from './diagrams.mjs';
-import { diagramsOfPage, indexedDiagrams, isUnreviewedDiagram, shownDiagrams } from './diagramRules.mjs';
+import { diagramsOfPage, indexedDiagrams, isUnreviewedDiagram, opensBeforeReview, shownDiagrams } from './diagramRules.mjs';
 import { resolveSection, viewOfSection } from '../book-reading/bookMap.mjs';
 import { viewData } from '../book-reading/learnData';
 import { isLiveSite } from '@/site-logic/common/deployment.mjs';
 
 // The data of the pages under /infographics (R-DIAGRAM-001 to R-DIAGRAM-004), read at build time, server only.
-type Entry = { id: string; reviewed?: string; boxes: { box: string; sections: object[] }[] };
+type Entry = { id: string; reviewed?: string; openBeforeReview?: boolean; boxes: { box: string; sections: object[] }[] };
 const entries = (map as unknown as { diagrams: Entry[] }).diagrams;
 const live = isLiveSite();
 
@@ -18,13 +18,14 @@ export const diagramIds = (): string[] => shownDiagrams({ diagrams: entries }, {
 export function diagramModel(id: string) {
   const d = diagramOf(id);
   const entry = entries.find((e) => e.id === id);
-  if (!d || !entry || (live && isUnreviewedDiagram(entry))) return null;
+  if (!d || !entry || (live && isUnreviewedDiagram(entry) && !opensBeforeReview(entry))) return null;
   const sections = Object.fromEntries(entry.boxes.map((b) => [b.box, b.sections.map((s) => viewOfSection(viewData, s))]));
   const links = Object.fromEntries(Object.entries(sections).filter(([, v]) => v.length > 0).map(([k, v]) => [k, v[0].href]));
   return {
     id,
     title: d.title as string,
     description: d.description as string,
+    intro: !!(d as { intro?: boolean }).intro,
     unreviewed: isUnreviewedDiagram(entry),
     svg: d.html ? '' : (drawDiagram(d, links) as string),
     html: d.html ? (drawCadence(links, Object.fromEntries(Object.entries(sections).map(([k, v]) => [k, v[0]?.heading]))) as string) : null,

@@ -3,12 +3,10 @@ import { useRouter } from 'next/navigation';
 import { useEffect, useMemo, useRef, useState } from 'react';
 
 // One drawing (R-DIAGRAM-001): the SVG the server drew, with its boxes as links. Hover, focus and a press show a box's short text
-// under the drawing; a click, a tap or Enter opens the section it names. The same text is written under the drawing as a list.
+// of an arrow under the drawing; a click, a tap or Enter on a box opens the section it names. The text of every box is written under the drawing as a list.
 export type BoxText = { name: string; label: string; text: string; href: string };
 
-const HINT = 'Pick a box to read what it is. A click, a tap or Enter opens its section of the Book.';
-
-export function Diagram({ svg, boxes }: { svg: string; boxes: BoxText[] }) {
+export function Diagram({ svg }: { svg: string; boxes: BoxText[] }) {
   const original = Number(svg.match(/data-original="(\d+)"/)?.[1] ?? 0);
   const router = useRouter();
   const ref = useRef<HTMLDivElement>(null);
@@ -16,7 +14,6 @@ export function Diagram({ svg, boxes }: { svg: string; boxes: BoxText[] }) {
   const [arrow, setArrow] = useState<string | null>(null);
   // One object for the life of the page: a new object each render makes React write the drawing again and drops the focus.
   const html = useMemo(() => ({ __html: svg }), [svg]);
-  const box = boxes.find((b) => b.name === active);
 
   useEffect(() => {
     const root = ref.current?.querySelector('svg');
@@ -63,9 +60,7 @@ export function Diagram({ svg, boxes }: { svg: string; boxes: BoxText[] }) {
           router.push(a.getAttribute('href') as string);
         }}
       />
-      <p data-detail aria-live="polite" style={{ margin: '14px 0 0', minHeight: '3.2em', fontSize: '15px', lineHeight: 1.55, color: box || arrow ? 'var(--ink)' : 'var(--mute)' }}>
-        {arrow ? arrow : box ? <><strong>{box.label}.</strong> {box.text}</> : HINT}
-      </p>
+      {arrow && <p data-detail aria-live="polite" style={{ margin: '14px 0 0', fontSize: '15px', lineHeight: 1.55 }}>{arrow}</p>}
     </div>
   );
 }
