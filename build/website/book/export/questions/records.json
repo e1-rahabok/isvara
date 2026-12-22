@@ -470,7 +470,7 @@
      "id": "vsphere/technology/cpu/metrics/virtual-motherboard/latency"
     },
     {
-     "fingerprint": "38c546c3c1a8af1aa177b77313888bfbe210bfa903a47bb5d8d76cd775eb7d46",
+     "fingerprint": "9ef8355376b15c8a0b9dbc42b8c673604209a684fe6cfba9e6e3677d43e50138",
      "id": "vsphere/technology/cpu/troubleshooting/vm-cpu-contention-high"
     },
     {
@@ -541,7 +541,7 @@
    "id": "L4-019-high-latency-at-low-iops",
    "knowledge": [
     {
-     "fingerprint": "3ae7d6fcb72bfc7d5c58fc9fee7d6e6723ed7b17d8197c48f8e68734743f833d",
+     "fingerprint": "d8cf8400f2dc0d770b4c5f9820386c2ab5901fd49ad04fc6086c5d2c71849975",
      "id": "vsphere/technology/storage/troubleshooting/vm-storage-performance-checks"
     },
     {
@@ -736,7 +736,7 @@
      "id": "vsphere/object-types/cluster/concepts/admission-control-and-cluster-state"
     },
     {
-     "fingerprint": "11d7f69cc44bd7d44521670ea9e4930294eb467ada68c8c8527e808afbe93991",
+     "fingerprint": "f0a0f773427571f8e9b228e9fafb96dd1167ebacd118e8909477038fa647686e",
      "id": "vsphere/object-types/resource-pool/resource-pool-design"
     }
    ],
@@ -915,7 +915,7 @@
      "id": "vsphere/object-types/cluster/concepts/admission-control-and-cluster-state"
     },
     {
-     "fingerprint": "11d7f69cc44bd7d44521670ea9e4930294eb467ada68c8c8527e808afbe93991",
+     "fingerprint": "f0a0f773427571f8e9b228e9fafb96dd1167ebacd118e8909477038fa647686e",
      "id": "vsphere/object-types/resource-pool/resource-pool-design"
     },
     {
@@ -1433,7 +1433,7 @@
      "id": "vsphere/technology/memory/concepts/memory-limit"
     },
     {
-     "fingerprint": "7ccf2f2c8c39dcaacb9888f9958d683d97a82e77622b5f861ef2ee5c41359544",
+     "fingerprint": "a3dacca042af35e876c90cad22d8bc7033456d6d57b535aedeb27b3a404e8c70",
      "id": "vsphere/technology/memory/vm-memory-latency-high"
     },
     {
@@ -1781,7 +1781,7 @@
      "id": "vsphere/technology/storage/metrics/virtual-motherboard/disk-latency"
     },
     {
-     "fingerprint": "3ae7d6fcb72bfc7d5c58fc9fee7d6e6723ed7b17d8197c48f8e68734743f833d",
+     "fingerprint": "d8cf8400f2dc0d770b4c5f9820386c2ab5901fd49ad04fc6086c5d2c71849975",
      "id": "vsphere/technology/storage/troubleshooting/vm-storage-performance-checks"
     },
     {
@@ -1839,7 +1839,7 @@
      "id": "vsphere/technology/storage/concepts/storage-layers"
     },
     {
-     "fingerprint": "3ae7d6fcb72bfc7d5c58fc9fee7d6e6723ed7b17d8197c48f8e68734743f833d",
+     "fingerprint": "d8cf8400f2dc0d770b4c5f9820386c2ab5901fd49ad04fc6086c5d2c71849975",
      "id": "vsphere/technology/storage/troubleshooting/vm-storage-performance-checks"
     },
     {
@@ -1971,7 +1971,7 @@
      "id": "vsphere/technology/network/metrics/distributed-switch/packets"
     },
     {
-     "fingerprint": "a696a1e90cfecfe6c0d4da073ed5742336ef243a0277e53a51a702cd2a1f1d60",
+     "fingerprint": "d38ca381f1f9e2b790449f67a3f42fb1f2957f7683a87737840897114de13846",
      "id": "vsphere/technology/network/concepts/network-characteristics"
     },
     {
@@ -1992,7 +1992,7 @@
    "id": "L4-070-resource-pool-share-dilution",
    "knowledge": [
     {
-     "fingerprint": "11d7f69cc44bd7d44521670ea9e4930294eb467ada68c8c8527e808afbe93991",
+     "fingerprint": "f0a0f773427571f8e9b228e9fafb96dd1167ebacd118e8909477038fa647686e",
      "id": "vsphere/object-types/resource-pool/resource-pool-design"
     },
     {
@@ -2075,7 +2075,7 @@
      "id": "vsphere/object-types/cluster/concepts/cluster-operations"
     },
     {
-     "fingerprint": "0d109a3c4f90f7dab1f75cb7166c43f011c5e27e40407d40bd744da686c5b754",
+     "fingerprint": "5194d8caccbab65808f9c64ba6411e5bc115e1fcb7341216b98cb1a0beb0a9f5",
      "id": "vsphere/object-types/cluster/concepts/cluster-utilization-vs-contention"
     },
     {
@@ -2096,7 +2096,7 @@
    "id": "L4-074-monday-web-slow-pool-limit",
    "knowledge": [
     {
-     "fingerprint": "11d7f69cc44bd7d44521670ea9e4930294eb467ada68c8c8527e808afbe93991",
+     "fingerprint": "f0a0f773427571f8e9b228e9fafb96dd1167ebacd118e8909477038fa647686e",
      "id": "vsphere/object-types/resource-pool/resource-pool-design"
     },
     {
@@ -2112,7 +2112,7 @@
      "id": "vsphere/technology/memory/metrics/virtual-motherboard/ballooned"
     },
     {
-     "fingerprint": "0d109a3c4f90f7dab1f75cb7166c43f011c5e27e40407d40bd744da686c5b754",
+     "fingerprint": "5194d8caccbab65808f9c64ba6411e5bc115e1fcb7341216b98cb1a0beb0a9f5",
      "id": "vsphere/object-types/cluster/concepts/cluster-utilization-vs-contention"
     }
    ],
@@ -2146,7 +2146,7 @@
    "id": "L4-076-linux-load-average-tasks-waiting-on-io",
    "knowledge": [
     {
-     "fingerprint": "ac417b53ba9633ac57cdb9336e6049a8a8012f0d9d3d5048874aea0672f64fd8",
+     "fingerprint": "82d88338da9dce902e71889a7a483f4240d99156051df941a25d47cf1ee82de9",
      "id": "guest-os/system/troubleshooting/linux-os-slow"
     },
     {
@@ -2179,7 +2179,7 @@
    "id": "L4-077-windows-processor-queue-with-idle-vcpus",
    "knowledge": [
     {
-     "fingerprint": "4f40ea8c07aecadf495a2ea2e926e4326aad92077bdd8168d4b9015554e8eb89",
+     "fingerprint": "a91d56d5078977d057500289c0349cde52c4fb61e9fa0ad22d7c01c2f08d803d",
      "id": "guest-os/system/troubleshooting/ms-windows-slow"
     },
     {
@@ -2208,7 +2208,7 @@
    "id": "L4-078-slow-windows-application-where-to-start",
    "knowledge": [
     {
-     "fingerprint": "4f40ea8c07aecadf495a2ea2e926e4326aad92077bdd8168d4b9015554e8eb89",
+     "fingerprint": "a91d56d5078977d057500289c0349cde52c4fb61e9fa0ad22d7c01c2f08d803d",
      "id": "guest-os/system/troubleshooting/ms-windows-slow"
     },
     {
@@ -2274,7 +2274,7 @@
      "id": "vsphere/technology/memory/concepts/guest-os-vs-vm-memory"
     },
     {
-     "fingerprint": "4f40ea8c07aecadf495a2ea2e926e4326aad92077bdd8168d4b9015554e8eb89",
+     "fingerprint": "a91d56d5078977d057500289c0349cde52c4fb61e9fa0ad22d7c01c2f08d803d",
      "id": "guest-os/system/troubleshooting/ms-windows-slow"
     },
     {
@@ -2519,7 +2519,7 @@
      "id": "vsphere/technology/memory/concepts/swap-and-compression"
     },
     {
-     "fingerprint": "11d7f69cc44bd7d44521670ea9e4930294eb467ada68c8c8527e808afbe93991",
+     "fingerprint": "f0a0f773427571f8e9b228e9fafb96dd1167ebacd118e8909477038fa647686e",
      "id": "vsphere/object-types/resource-pool/resource-pool-design"
     }
    ],
@@ -2781,11 +2781,11 @@
      "id": "vcf-operations/alert-definitions"
     },
     {
-     "fingerprint": "f06f27d716022ba8dc4f590a2242beaec96a11b70fa4fec95fc3f28326fc7204",
+     "fingerprint": "19a70d1f4a75d41aa32ac3a07165c4de92784e622ce410b9289dfa1b44e185e0",
      "id": "vsphere/object-types/esxi/esxi-alerts"
     },
     {
-     "fingerprint": "ce154cd1618e916f97fe9b4f18b3f1d53dfc7d38a46496bf0cfe224c38023476",
+     "fingerprint": "2f7d41c301a80193c0b8470bdf1130223fc6d9e1220cdd2cc2f7e925bc3fb8e1",
      "id": "vsphere/object-types/cluster/cluster-alerts"
     }
    ],
@@ -2802,7 +2802,7 @@
    "id": "L4-100-ha-failover-percentage-uneven-hosts",
    "knowledge": [
     {
-     "fingerprint": "198a8f01b1e6bbdf90b3df5b075537a4e5a0a6cac17c188b56dcd322b24193a1",
+     "fingerprint": "f89059c630777fc45421d87ae3ceb35bc253d2876b95957a5666f6480a2fc8fb",
      "id": "vsphere/object-types/cluster/cluster-health-check"
     },
     {
@@ -2823,7 +2823,7 @@
    "id": "L4-101-esxtop-load-average-at-full-utilization",
    "knowledge": [
     {
-     "fingerprint": "2492c7a01d41c1f26f90b5f4ce1eb2ac72b092b63a02c2957d9a757d785dada0",
+     "fingerprint": "b8e17dba4c41aa67cc546f7c4292282aba1717afbe14f09d547a68908e5f409c",
      "id": "vsphere/object-types/esxi/esxi-health-check"
     },
     {
@@ -2835,7 +2835,7 @@
      "id": "vsphere/technology/cpu/metrics/host/utilization"
     },
     {
-     "fingerprint": "38c546c3c1a8af1aa177b77313888bfbe210bfa903a47bb5d8d76cd775eb7d46",
+     "fingerprint": "9ef8355376b15c8a0b9dbc42b8c673604209a684fe6cfba9e6e3677d43e50138",
      "id": "vsphere/technology/cpu/troubleshooting/vm-cpu-contention-high"
     }
    ],
@@ -2843,7 +2843,7 @@
    "main_knowledge": "vsphere/tools/esxtop/cpu",
    "options": 11,
    "scenario_words": 78,
-   "text": "# esxtop load average on a host at 100% utilization\n\n## Prompt\n- An ESXi 9.1 host has 2 sockets of 16 cores. Hyper-Threading is off.\n- The esxtop CPU panel, refreshed every 5 seconds for 10 minutes, shows PCPU UTIL(%) at 100% on the average line the whole time.\n- The first line shows CPU load average: 2.60, 2.55, 2.40 (1, 5 and 15 minutes).\n- A colleague says: \"Utilization cannot go above 100%, so the host is full but not overloaded. A load average above 1 adds nothing.\"\n\nWhich statements are correct?\n\n- A. A load average of 2.60 means the CPUs of the host run at 260% utilization, beyond what PCPU UTIL can show.\n- B. Once PCPU UTIL has reached 100%, a load average above 1.00 adds no further information about the host.\n- C. PCPU USED(%) stops at 100% in the same way as PCPU UTIL(%), so both lines read alike here.\n- D. The load average sets run plus ready time against the PCPU count; 1.00 means fully used PCPUs.\n- E. Next checks for waiting VMs: limits and shares, the vCPU overcommit, and whether DRS can move them.\n- F. Run time cannot exceed 32 PCPUs, so at least 1.6 of the 2.6 is ready time: worlds waiting for a PCPU.\n- G. The PCPU lines also give per-NUMA-node averages, which show if one node carries more of the load.\n- H. PCPU UTIL(%) is the share of time a PCPU was not idle, so it cannot go above 100%.\n- I. The load average counts only the vCPU worlds of VMs, so system and kernel worlds never move it.\n- J. The load average tells which VM is waiting for a PCPU, so it points to the VM to move first.\n- K. A load average of 2.60 means every VM on the host waits for a PCPU about 60% of the time.\n\n## Answers\nD, E, F, G, H\n\n## Explanation\n- A is wrong: the load average is not a percent of utilization; it is runnable work per PCPU, run plus ready.\n- B is wrong: the colleague's claim; UTIL saturates at 100% while the load average keeps rising with the ready time.\n- C is wrong: PCPU USED(%) builds on UTIL and adds frequency; it can exceed 100% (example 131%, Turbo above nominal) while UTIL stops at 100%.\n- D is correct: the load average accounts the run time and ready time of all worlds on the host against the number of PCPUs (KB 382249); 1.00 means the PCPUs are fully used (KB 304594). 2.60 is about 2.6 PCPUs of runnable work per PCPU present.\n- E is correct: the CPU contention flow reads Ready, then limits and shares on the VM and its pool, then the host's overcommit at the time, then placement (DRS automation and a host busier than its peers) before any capacity change.\n- F is correct: run time is capped by the PCPU count, so 2.60 - 1.00 = 1.60 (about 60% of the runnable time) is ready time at least. At 100% UTIL the load average is the only first-line value that shows the size of that queue.\n- G is correct: each PCPU line of the summary ends with an average per NUMA node and one for the whole host, so a node busier than the other shows there (here 2 sockets).\n- H is correct: PCPU UTIL is the percentage of real time the PCPU was not idle; it shows that no PCPU is idle, not how much runnable work waits.\n- I is wrong: the load average counts all worlds (groups) on the host, including non-VM worlds.\n- J is wrong: it is a host-wide number that averages all worlds, VM and non-VM; it does not say which VM waits.\n- K is wrong: the ready share is a host-wide average over all worlds; each VM's own wait differs and is read per VM (%RDY, Ready).\n- Misconception: A: \"A load average of 2.60 means 260% CPU utilization.\" - B: \"PCPU UTIL is 100%, the maximum, so the host is at capacity and that is all the CPU panel can say.\"\n\n## Notes\n- The options avoid the word overloaded as a verdict (sources disagree on it).\n- Options changed 2026-11-14 (design.md 3.9; project/question-pairing-2026-11-14.md): D no longer states the clause (all worlds) that I negates; old J (%MLMTD inside %RDY) removed because 0066 and 0103 test that fact; K (the over-correction: the host average read as every VM's wait) added; E restated as the checks of the CPU contention flow (the old remedy list was not in the knowledge base). Key changed from D, E, F, G, H, J to D, E, F, G, H.\n- Changed in the 2026-11-15 audit: E lost its hedge (\"If VMs wait\"); G (read Ready and Co-stop per VM at the 20-second peak), held by 0106, 0115, 0019 and 0431, replaced by the per-NUMA-node averages of the PCPU lines (true, esxtop/cpu summary lines). The proposed \"load of 1 or more is overloaded\" option was not added: at load 2.60 and 100% UTIL the VMs do wait (F), so it is close to true here.\n- Changed 2026-11-16: the stem no longer states that esxtop shows 32 PCPUs (it handed over the PCPU mapping); it gives sockets, cores and Hyper-Threading off.\n- Public source: Broadcom KB 304594, \"Troubleshooting ESX/ESXi virtual machine performance issues\" (ESXi 7.x and 8.x): \"A load average of 1.00 means that the ESXi/ESX Server machine's physical CPUs are fully utilized\". Broadcom KB 382249, \"Using ESXTop and Interpreting ESXTop Statistics\" (ESXi 7.0 and 8.0): CPU load \"accounts the run time and ready time for all the groups on the host\". vSphere Monitoring and Performance 9.0, CPU Panel (last updated 2026-10-28 for the 8.0 copy, 2026-10-19 for the 9.0 index): \"PCPU UTIL(%) represents the percentage of real time that the PCPU was not idle\" and \"100% = %RUN + %RDY + %CSTP + %WAIT\". https://knowledge.broadcom.com/external/article/304594/troubleshooting-esxesxi-virtual-machine.html and https://knowledge.broadcom.com/external/article/382249/using-esxtop-and-interpreting-esxtop-sta.html . The sentence \"2.00 means twice the PCPUs\" is in the vSphere 6.5/6.7 documentation; the current 9.x CPU Panel page does not repeat the load-average text, so it is cited from the two KB articles.\n- Why the key holds: the load average adds ready time to run time and divides by the PCPU count (documented); run time cannot exceed the PCPU count; 2.60 minus 1.00 is then ready time. UTIL is capped at 100% by its definition.\n- Debatable risk: sources disagree on the word \"overloaded\" (the Performance Best Practices say a value of 1 or more is overloaded; KB 304594 says 2.00 is overloaded). The question and key avoid that word as a verdict and rely only on the counter definitions. The 60% figure is a lower bound of the average over the window, not an exact share.\n\n## Metadata\n```yaml\nid: \"0331\"\ntitle: \"esxtop load average on a host at 100% utilization\"\nproduct: [vsphere]\ntechnology: [cpu]\ntask: read-metric\nlevel: 400\nanswer_type: deterministic\nmisconception: [B, A]\ninput: [text]\nobject: [esxi]\ntool: [esxtop]\nknowledge:\n  - vsphere/object-types/esxi/esxi-health-check\n  - vsphere/tools/esxtop/cpu\n  - vsphere/technology/cpu/metrics/host/utilization\n  - vsphere/technology/cpu/troubleshooting/vm-cpu-contention-high\nknowledge_main: vsphere/tools/esxtop/cpu\nattachments: []\norigin: synthetic\nsource_path: \"Drafted 2026-11-13 for the coverage gap (project/plan.md)\"\nmisconception_type: [consumption-as-contention, tool-confusion]\npair: \"0377\"\nstatus: draft\n```\n"
+   "text": "# esxtop load average on a host at 100% utilization\n\n## Prompt\n- An ESXi 9.1 host has 2 sockets of 16 cores. Hyper-Threading is off.\n- The esxtop CPU panel, refreshed every 5 seconds for 10 minutes, shows PCPU UTIL(%) at 100% on the average line the whole time.\n- The first line shows CPU load average: 2.60, 2.55, 2.40 (1, 5 and 15 minutes).\n- A colleague says: \"Utilization cannot go above 100%, so the host is full but not overloaded. A load average above 1 adds nothing.\"\n\nWhich statements are correct?\n\n- A. A load average of 2.60 means the CPUs of the host run at 260% utilization, beyond what PCPU UTIL can show.\n- B. Once PCPU UTIL has reached 100%, a load average above 1.00 adds no further information about the host.\n- C. PCPU USED(%) stops at 100% in the same way as PCPU UTIL(%), so both lines read alike here.\n- D. The load average sets run plus ready time against the PCPU count; 1.00 means fully used PCPUs.\n- E. Next checks for waiting VMs: limits and shares, the host's thread and core utilization, and whether DRS can move them.\n- F. Run time cannot exceed 32 PCPUs, so at least 1.6 of the 2.6 is ready time: worlds waiting for a PCPU.\n- G. The PCPU lines also give per-NUMA-node averages, which show if one node carries more of the load.\n- H. PCPU UTIL(%) is the share of time a PCPU was not idle, so it cannot go above 100%.\n- I. The load average counts only the vCPU worlds of VMs, so system and kernel worlds never move it.\n- J. The load average tells which VM is waiting for a PCPU, so it points to the VM to move first.\n- K. A load average of 2.60 means every VM on the host waits for a PCPU about 60% of the time.\n\n## Answers\nD, E, F, G, H\n\n## Explanation\n- A is wrong: the load average is not a percent of utilization; it is runnable work per PCPU, run plus ready.\n- B is wrong: the colleague's claim; UTIL saturates at 100% while the load average keeps rising with the ready time.\n- C is wrong: PCPU USED(%) builds on UTIL and adds frequency; it can exceed 100% (example 131%, Turbo above nominal) while UTIL stops at 100%.\n- D is correct: the load average accounts the run time and ready time of all worlds on the host against the number of PCPUs (KB 382249); 1.00 means the PCPUs are fully used (KB 304594). 2.60 is about 2.6 PCPUs of runnable work per PCPU present.\n- E is correct: the VM CPU contention flow reads Ready, then the limit, the host's Thread and Core Utilization in the same window, and the shares; the ESXi flow reads whether the host is busier than its peers, and the cluster flow reads DRS before any capacity change. Overcommit as a ratio on paper is not the check: utilization and Ready show whether VMs waited.\n- F is correct: run time is capped by the PCPU count, so 2.60 - 1.00 = 1.60 (about 60% of the runnable time) is ready time at least. At 100% UTIL the load average is the only first-line value that shows the size of that queue.\n- G is correct: each PCPU line of the summary ends with an average per NUMA node and one for the whole host, so a node busier than the other shows there (here 2 sockets).\n- H is correct: PCPU UTIL is the percentage of real time the PCPU was not idle; it shows that no PCPU is idle, not how much runnable work waits.\n- I is wrong: the load average counts all worlds (groups) on the host, including non-VM worlds.\n- J is wrong: it is a host-wide number that averages all worlds, VM and non-VM; it does not say which VM waits.\n- K is wrong: the ready share is a host-wide average over all worlds; each VM's own wait differs and is read per VM (%RDY, Ready).\n- Misconception: A: \"A load average of 2.60 means 260% CPU utilization.\" - B: \"PCPU UTIL is 100%, the maximum, so the host is at capacity and that is all the CPU panel can say.\"\n\n## Notes\n- The options avoid the word overloaded as a verdict (sources disagree on it).\n- Options changed 2026-11-14 (design.md 3.9; project/question-pairing-2026-11-14.md): D no longer states the clause (all worlds) that I negates; old J (%MLMTD inside %RDY) removed because 0066 and 0103 test that fact; K (the over-correction: the host average read as every VM's wait) added; E restated as the checks of the CPU contention flow (the old remedy list was not in the knowledge base). Key changed from D, E, F, G, H, J to D, E, F, G, H.\n- Re-checked 2026-12-22 against the new flows (vm-cpu-contention-high, esxi-cpu-contention-high, esxi-health-check): E named the vCPU overcommit as a check, which the VM flow now calls a ratio on paper; E and its explanation now name the host's thread and core utilization. Key unchanged.\n- Changed in the 2026-11-15 audit: E lost its hedge (\"If VMs wait\"); G (read Ready and Co-stop per VM at the 20-second peak), held by 0106, 0115, 0019 and 0431, replaced by the per-NUMA-node averages of the PCPU lines (true, esxtop/cpu summary lines). The proposed \"load of 1 or more is overloaded\" option was not added: at load 2.60 and 100% UTIL the VMs do wait (F), so it is close to true here.\n- Changed 2026-11-16: the stem no longer states that esxtop shows 32 PCPUs (it handed over the PCPU mapping); it gives sockets, cores and Hyper-Threading off.\n- Public source: Broadcom KB 304594, \"Troubleshooting ESX/ESXi virtual machine performance issues\" (ESXi 7.x and 8.x): \"A load average of 1.00 means that the ESXi/ESX Server machine's physical CPUs are fully utilized\". Broadcom KB 382249, \"Using ESXTop and Interpreting ESXTop Statistics\" (ESXi 7.0 and 8.0): CPU load \"accounts the run time and ready time for all the groups on the host\". vSphere Monitoring and Performance 9.0, CPU Panel (last updated 2026-10-28 for the 8.0 copy, 2026-10-19 for the 9.0 index): \"PCPU UTIL(%) represents the percentage of real time that the PCPU was not idle\" and \"100% = %RUN + %RDY + %CSTP + %WAIT\". https://knowledge.broadcom.com/external/article/304594/troubleshooting-esxesxi-virtual-machine.html and https://knowledge.broadcom.com/external/article/382249/using-esxtop-and-interpreting-esxtop-sta.html . The sentence \"2.00 means twice the PCPUs\" is in the vSphere 6.5/6.7 documentation; the current 9.x CPU Panel page does not repeat the load-average text, so it is cited from the two KB articles.\n- Why the key holds: the load average adds ready time to run time and divides by the PCPU count (documented); run time cannot exceed the PCPU count; 2.60 minus 1.00 is then ready time. UTIL is capped at 100% by its definition.\n- Debatable risk: sources disagree on the word \"overloaded\" (the Performance Best Practices say a value of 1 or more is overloaded; KB 304594 says 2.00 is overloaded). The question and key avoid that word as a verdict and rely only on the counter definitions. The 60% figure is a lower bound of the average over the window, not an exact share.\n\n## Metadata\n```yaml\nid: \"0331\"\ntitle: \"esxtop load average on a host at 100% utilization\"\nproduct: [vsphere]\ntechnology: [cpu]\ntask: read-metric\nlevel: 400\nanswer_type: deterministic\nmisconception: [B, A]\ninput: [text]\nobject: [esxi]\ntool: [esxtop]\nknowledge:\n  - vsphere/object-types/esxi/esxi-health-check\n  - vsphere/tools/esxtop/cpu\n  - vsphere/technology/cpu/metrics/host/utilization\n  - vsphere/technology/cpu/troubleshooting/vm-cpu-contention-high\nknowledge_main: vsphere/tools/esxtop/cpu\nattachments: []\norigin: synthetic\nsource_path: \"Drafted 2026-11-13 for the coverage gap (project/plan.md)\"\nmisconception_type: [consumption-as-contention, tool-confusion]\npair: \"0377\"\nstatus: draft\n```\n"
   },
   {
    "attachments": 0,
@@ -2852,11 +2852,11 @@
    "id": "L4-102-resource-pool-alert-nested-pool",
    "knowledge": [
     {
-     "fingerprint": "d54e9118731b00e644b481efe8dcf2f71514a0725304fa60e1e688b397bf6371",
+     "fingerprint": "e7f7b7b8bd7c0d97dddb16da2ce5ce4d0838d9e08042e3650e7af60bd7ece230",
      "id": "vsphere/object-types/resource-pool/resource-pool-alerts"
     },
     {
-     "fingerprint": "11d7f69cc44bd7d44521670ea9e4930294eb467ada68c8c8527e808afbe93991",
+     "fingerprint": "f0a0f773427571f8e9b228e9fafb96dd1167ebacd118e8909477038fa647686e",
      "id": "vsphere/object-types/resource-pool/resource-pool-design"
     },
     {
@@ -2877,7 +2877,7 @@
    "id": "L4-103-resource-pool-alert-microbursts-and-the-5-minute-average",
    "knowledge": [
     {
-     "fingerprint": "d54e9118731b00e644b481efe8dcf2f71514a0725304fa60e1e688b397bf6371",
+     "fingerprint": "e7f7b7b8bd7c0d97dddb16da2ce5ce4d0838d9e08042e3650e7af60bd7ece230",
      "id": "vsphere/object-types/resource-pool/resource-pool-alerts"
     },
     {
@@ -2960,7 +2960,7 @@
      "id": "vsphere/object-types/distributed-port-group/distributed-port-group-alerts"
     },
     {
-     "fingerprint": "f06f27d716022ba8dc4f590a2242beaec96a11b70fa4fec95fc3f28326fc7204",
+     "fingerprint": "19a70d1f4a75d41aa32ac3a07165c4de92784e622ce410b9289dfa1b44e185e0",
      "id": "vsphere/object-types/esxi/esxi-alerts"
     },
     {
@@ -3097,7 +3097,7 @@
    "id": "L4-111-host-health-check-which-host-opens-a-flow",
    "knowledge": [
     {
-     "fingerprint": "2492c7a01d41c1f26f90b5f4ce1eb2ac72b092b63a02c2957d9a757d785dada0",
+     "fingerprint": "b8e17dba4c41aa67cc546f7c4292282aba1717afbe14f09d547a68908e5f409c",
      "id": "vsphere/object-types/esxi/esxi-health-check"
     },
     {
@@ -3130,11 +3130,11 @@
    "id": "L4-112-busy-healthy-hosts-and-one-host-failure",
    "knowledge": [
     {
-     "fingerprint": "2492c7a01d41c1f26f90b5f4ce1eb2ac72b092b63a02c2957d9a757d785dada0",
+     "fingerprint": "b8e17dba4c41aa67cc546f7c4292282aba1717afbe14f09d547a68908e5f409c",
      "id": "vsphere/object-types/esxi/esxi-health-check"
     },
     {
-     "fingerprint": "198a8f01b1e6bbdf90b3df5b075537a4e5a0a6cac17c188b56dcd322b24193a1",
+     "fingerprint": "f89059c630777fc45421d87ae3ceb35bc253d2876b95957a5666f6480a2fc8fb",
      "id": "vsphere/object-types/cluster/cluster-health-check"
     },
     {
@@ -3167,16 +3167,16 @@
    "id": "L4-113-cluster-percentile-hides-one-hot-host",
    "knowledge": [
     {
-     "fingerprint": "198a8f01b1e6bbdf90b3df5b075537a4e5a0a6cac17c188b56dcd322b24193a1",
+     "fingerprint": "f89059c630777fc45421d87ae3ceb35bc253d2876b95957a5666f6480a2fc8fb",
      "id": "vsphere/object-types/cluster/cluster-health-check"
     },
     {
-     "fingerprint": "0d109a3c4f90f7dab1f75cb7166c43f011c5e27e40407d40bd744da686c5b754",
+     "fingerprint": "5194d8caccbab65808f9c64ba6411e5bc115e1fcb7341216b98cb1a0beb0a9f5",
      "id": "vsphere/object-types/cluster/concepts/cluster-utilization-vs-contention"
     },
     {
-     "fingerprint": "13210697c534bbe054ff23828ab755495884ca2338e1d48cf3c3c7988aed9d8e",
-     "id": "vsphere/object-types/cluster/cluster-vm-contention"
+     "fingerprint": "bd80c038f2f96d509d67cf02b96390c282ec7388d1b97a8db3d64a0a1fa2c8ce",
+     "id": "vsphere/object-types/cluster/cluster-slow"
     },
     {
      "fingerprint": "a3e18093ee1999ee23856c64966bbc5b918fca15d18a628f7e833242c5bccb1b",
@@ -3187,7 +3187,7 @@
    "main_knowledge": "vsphere/object-types/cluster/cluster-health-check",
    "options": 7,
    "scenario_words": 107,
-   "text": "# Cluster health check: 14 VMs of 200 hide behind the percentile\n\n## Prompt\n- Cluster prod-cl11: 8 hosts, 200 powered-on VMs, DRS fully automated. Cluster state green, HA failover capacity met, Cluster DRS Score 91%.\n- Cluster CPU Utilization is 46%. Cluster CPU Ready, averaged over all vCPUs, is 0.6%.\n- VCF Operations, one hour, per VM, the highest 20-second Ready per vCPU:\n  - 14 VMs show 6%. All 14 run on esx-04, which hosts 22 VMs in total.\n  - The other 186 VMs show 0.3%.\n- Across the 200 VMs, that gives: worst VM 6%, 90th percentile 0.3%, mean 0.70%.\n- The team's alert on the cluster fires when the 90th percentile of VM Ready passes 1%, or the mean passes 2%.\n\nWhich readings are correct?\n\n- A. The cluster is healthy: only 7% of the VMs are affected, the 90th percentile is 0.3%, and no alert fired.\n- B. The cluster is short of CPU: the worst VM at 6% proves it, so adding a host is the first step.\n- C. The finding sits on esx-04, where 14 of its 22 VMs wait; the check drills into that host.\n- D. DRS Score at 91% shows DRS has already balanced the cluster, so the 14 VMs are a transient and need no check.\n- E. The mean of 0.70% is the right cluster figure, and it is below the 2% alert level, so the cluster is healthy.\n- F. With 22 VMs at 6% and 178 at 0.3%, the team's 90th percentile alert would have fired.\n- G. The 90th percentile of VM Ready here is above the cluster's average Ready.\n\n## Answers\nC, F\n\n## Explanation\n- A is wrong: a percentile cannot see a group smaller than the share it leaves out: 14 of 200 is 7%, under the 10% the 90th percentile ignores, so it reads the unaffected VMs. No alert is not a healthy cluster.\n- B is wrong: the cluster runs at 46% utilization and 186 VMs show no wait; the wait is confined to one host, so it is not a cluster capacity shortage and a host does not fix it.\n- C is correct: 14 of the 22 VMs on esx-04 (64%) wait; the cluster figures dilute a host finding. The next step is that host's VMs: why only there (balance, CPU limits or a resource pool on those VMs, NUMA placement).\n- D is wrong: the DRS Score measures execution efficiency, not contention, and the cluster value is a weighted average of the VM scores, so it stays high with a few VMs low. That DRS has not moved the VMs is itself something to check (rules, overrides, migration threshold).\n- E is wrong: the mean dilutes the 14 VMs the same way; aggregate the VMs by worst and by percentile, and look at the host.\n- F is correct: 22 of 200 is 11%, more than the 10% the 90th percentile leaves out, so the 90th percentile becomes 6%, above the 1% alert level.\n- G is wrong: here the 90th percentile (0.3%) is below the cluster average Ready (0.6%), because the few high values lift the average but stay inside the ignored 10%.\n- Misconception: A or E: the cluster aggregates are read as the verdict, with a small share of VMs treated as a minor issue.\n\n## Notes\n- Synthetic, 2026-11-13, for the coverage gap (project/plan.md).\n- Public source: vSphere 9.1 Resource Management, VM DRS score (execution efficiency of a VM; the cluster DRS score is the weighted average of the VM scores); VCF Operations peak metrics (Broadcom KB 444403). The arithmetic in the prompt: mean = (14 x 6 + 186 x 0.3) / 200 = 0.70%.\n- The 90th percentile and the 1% and 2% alert levels are the team's design choices, stated as case facts; the key rests only on what a percentile can and cannot show.\n- Rests on: cluster-health-check (averages hide one VM; step 2 aggregation by worst and 90th percentile; step 3 hot host) and drs-migration-levels (DRS Score).\n- 2026-11-15 audit: B made one false claim (its first half was true); F (the 11% case) and G (percentile below the average) added; `vcenter` added to tool (Cluster DRS Score, cluster state, HA failover capacity).\n\n## Metadata\n```yaml\nid: \"0354\"\ntitle: \"Cluster health check: 14 VMs of 200 hide behind the percentile\"\nproduct: [vsphere, vcf-operations]\ntechnology: [cpu, system]\ntask: troubleshoot\nlevel: 400\nanswer_type: deterministic\ninput: [text]\nobject: [cluster, esxi, vm]\ntool: [vcenter, vcf-operations]\nknowledge:\n  - vsphere/object-types/cluster/cluster-health-check\n  - vsphere/object-types/cluster/concepts/cluster-utilization-vs-contention\n  - vsphere/object-types/cluster/cluster-vm-contention\n  - vsphere/object-types/cluster/configuration/drs-migration-levels\nknowledge_main: vsphere/object-types/cluster/cluster-health-check\nattachments: []\norigin: synthetic\nsource_path: \"Synthetic, 2026-11-13\"\nmisconception: [A, E]\nmisconception_type: [average-hides-worst, provider-vs-consumer]\nstatus: draft\n```\n"
+   "text": "# Cluster health check: 14 VMs of 200 hide behind the percentile\n\n## Prompt\n- Cluster prod-cl11: 8 hosts, 200 powered-on VMs, DRS fully automated. Cluster state green, HA failover capacity met, Cluster DRS Score 91%.\n- Cluster CPU Utilization is 46%. Cluster CPU Ready, averaged over all vCPUs, is 0.6%.\n- VCF Operations, one hour, per VM, the highest 20-second Ready per vCPU:\n  - 14 VMs show 6%. All 14 run on esx-04, which hosts 22 VMs in total.\n  - The other 186 VMs show 0.3%.\n- Across the 200 VMs, that gives: worst VM 6%, 90th percentile 0.3%, mean 0.70%.\n- The team's alert on the cluster fires when the 90th percentile of VM Ready passes 1%, or the mean passes 2%.\n\nWhich readings are correct?\n\n- A. The cluster is healthy: only 7% of the VMs are affected, the 90th percentile is 0.3%, and no alert fired.\n- B. The cluster is short of CPU: the worst VM at 6% proves it, so adding a host is the first step.\n- C. The finding sits on esx-04, where 14 of its 22 VMs wait; the check drills into that host.\n- D. DRS Score at 91% shows DRS has already balanced the cluster, so the 14 VMs are a transient and need no check.\n- E. The mean of 0.70% is the right cluster figure, and it is below the 2% alert level, so the cluster is healthy.\n- F. With 22 VMs at 6% and 178 at 0.3%, the team's 90th percentile alert would have fired.\n- G. The 90th percentile of VM Ready here is above the cluster's average Ready.\n\n## Answers\nC, F\n\n## Explanation\n- A is wrong: a percentile cannot see a group smaller than the share it leaves out: 14 of 200 is 7%, under the 10% the 90th percentile ignores, so it reads the unaffected VMs. No alert is not a healthy cluster.\n- B is wrong: the cluster runs at 46% utilization and 186 VMs show no wait; the wait is confined to one host, so it is not a cluster capacity shortage and a host does not fix it.\n- C is correct: 14 of the 22 VMs on esx-04 (64%) wait; the cluster figures dilute a host finding. The next step is that host's VMs: why only there (balance, CPU limits or a resource pool on those VMs, NUMA placement).\n- D is wrong: the DRS Score measures execution efficiency, not contention, and the cluster value is a weighted average of the VM scores, so it stays high with a few VMs low. That DRS has not moved the VMs is itself something to check (rules, overrides, migration threshold).\n- E is wrong: the mean dilutes the 14 VMs the same way; aggregate the VMs by worst and by percentile, and look at the host.\n- F is correct: 22 of 200 is 11%, more than the 10% the 90th percentile leaves out, so the 90th percentile becomes 6%, above the 1% alert level.\n- G is wrong: here the 90th percentile (0.3%) is below the cluster average Ready (0.6%), because the few high values lift the average but stay inside the ignored 10%.\n- Misconception: A or E: the cluster aggregates are read as the verdict, with a small share of VMs treated as a minor issue.\n\n## Notes\n- Synthetic, 2026-11-13, for the coverage gap (project/plan.md).\n- Public source: vSphere 9.1 Resource Management, VM DRS score (execution efficiency of a VM; the cluster DRS score is the weighted average of the VM scores); VCF Operations peak metrics (Broadcom KB 444403). The arithmetic in the prompt: mean = (14 x 6 + 186 x 0.3) / 200 = 0.70%.\n- The 90th percentile and the 1% and 2% alert levels are the team's design choices, stated as case facts; the key rests only on what a percentile can and cannot show.\n- Rests on: cluster-health-check (averages hide one VM; step 2 aggregation by worst and 90th percentile; step 3 hot host) and drs-migration-levels (DRS Score).\n- 2026-11-15 audit: B made one false claim (its first half was true); F (the 11% case) and G (percentile below the average) added; `vcenter` added to tool (Cluster DRS Score, cluster state, HA failover capacity).\n\n## Metadata\n```yaml\nid: \"0354\"\ntitle: \"Cluster health check: 14 VMs of 200 hide behind the percentile\"\nproduct: [vsphere, vcf-operations]\ntechnology: [cpu, system]\ntask: troubleshoot\nlevel: 400\nanswer_type: deterministic\ninput: [text]\nobject: [cluster, esxi, vm]\ntool: [vcenter, vcf-operations]\nknowledge:\n  - vsphere/object-types/cluster/cluster-health-check\n  - vsphere/object-types/cluster/concepts/cluster-utilization-vs-contention\n  - vsphere/object-types/cluster/cluster-slow\n  - vsphere/object-types/cluster/configuration/drs-migration-levels\nknowledge_main: vsphere/object-types/cluster/cluster-health-check\nattachments: []\norigin: synthetic\nsource_path: \"Synthetic, 2026-11-13\"\nmisconception: [A, E]\nmisconception_type: [average-hides-worst, provider-vs-consumer]\nstatus: draft\n```\n"
   },
   {
    "attachments": 0,
@@ -3196,7 +3196,7 @@
    "id": "L4-114-cluster-take-12-reserved-vms",
    "knowledge": [
     {
-     "fingerprint": "198a8f01b1e6bbdf90b3df5b075537a4e5a0a6cac17c188b56dcd322b24193a1",
+     "fingerprint": "f89059c630777fc45421d87ae3ceb35bc253d2876b95957a5666f6480a2fc8fb",
      "id": "vsphere/object-types/cluster/cluster-health-check"
     },
     {
@@ -3212,7 +3212,7 @@
      "id": "vsphere/architecture/resource-controls"
     },
     {
-     "fingerprint": "11d7f69cc44bd7d44521670ea9e4930294eb467ada68c8c8527e808afbe93991",
+     "fingerprint": "f0a0f773427571f8e9b228e9fafb96dd1167ebacd118e8909477038fa647686e",
      "id": "vsphere/object-types/resource-pool/resource-pool-design"
     }
    ],
@@ -3415,7 +3415,7 @@
      "id": "vsphere/technology/cpu/concepts/vcpu-states"
     },
     {
-     "fingerprint": "38c546c3c1a8af1aa177b77313888bfbe210bfa903a47bb5d8d76cd775eb7d46",
+     "fingerprint": "9ef8355376b15c8a0b9dbc42b8c673604209a684fe6cfba9e6e3677d43e50138",
      "id": "vsphere/technology/cpu/troubleshooting/vm-cpu-contention-high"
     },
     {
@@ -3448,7 +3448,7 @@
      "id": "vsphere/technology/cpu/concepts/vcpu-states"
     },
     {
-     "fingerprint": "38c546c3c1a8af1aa177b77313888bfbe210bfa903a47bb5d8d76cd775eb7d46",
+     "fingerprint": "9ef8355376b15c8a0b9dbc42b8c673604209a684fe6cfba9e6e3677d43e50138",
      "id": "vsphere/technology/cpu/troubleshooting/vm-cpu-contention-high"
     }
    ],
@@ -3543,7 +3543,7 @@
      "id": "vsphere/technology/cpu/concepts/vcpu-states"
     },
     {
-     "fingerprint": "38c546c3c1a8af1aa177b77313888bfbe210bfa903a47bb5d8d76cd775eb7d46",
+     "fingerprint": "9ef8355376b15c8a0b9dbc42b8c673604209a684fe6cfba9e6e3677d43e50138",
      "id": "vsphere/technology/cpu/troubleshooting/vm-cpu-contention-high"
     }
    ],
@@ -3932,7 +3932,7 @@
    "id": "L4-138-one-slow-disk-behind-low-vm-latency",
    "knowledge": [
     {
-     "fingerprint": "3ae7d6fcb72bfc7d5c58fc9fee7d6e6723ed7b17d8197c48f8e68734743f833d",
+     "fingerprint": "d8cf8400f2dc0d770b4c5f9820386c2ab5901fd49ad04fc6086c5d2c71849975",
      "id": "vsphere/technology/storage/troubleshooting/vm-storage-performance-checks"
     },
     {
@@ -4019,7 +4019,7 @@
      "id": "sp5-framework/concepts/performance-vs-capacity"
     },
     {
-     "fingerprint": "0d109a3c4f90f7dab1f75cb7166c43f011c5e27e40407d40bd744da686c5b754",
+     "fingerprint": "5194d8caccbab65808f9c64ba6411e5bc115e1fcb7341216b98cb1a0beb0a9f5",
      "id": "vsphere/object-types/cluster/concepts/cluster-utilization-vs-contention"
     },
     {
@@ -4450,7 +4450,7 @@
      "id": "vsphere/technology/memory/concepts/swap-and-compression"
     },
     {
-     "fingerprint": "7ccf2f2c8c39dcaacb9888f9958d683d97a82e77622b5f861ef2ee5c41359544",
+     "fingerprint": "a3dacca042af35e876c90cad22d8bc7033456d6d57b535aedeb27b3a404e8c70",
      "id": "vsphere/technology/memory/vm-memory-latency-high"
     },
     {

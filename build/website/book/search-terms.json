@@ -1,5 +1,5 @@
 {
- "commit": "63913bb6132c832210fa48707aa584fdd6812ca6",
+ "commit": "710a927f4d1e709e6dd23a02162655942b5f5376",
  "glossary": [
   {
    "term": "ESXi",
@@ -674,6 +674,11 @@
  ],
  "misreadings": [
   {
+   "id": "guest-os/cpu/guest-os-cpu-queue-high",
+   "title": "Guest OS CPU queue is high",
+   "text": "- \"Task Manager shows CPU at 100%, so the VM needs more vCPUs\" → read the queue first. A busy vCPU can be waiting for a physical thread.\n- \"Queue 53 on 8 vCPUs, so add vCPUs\" → check locks and an imbalance between vCPUs first.\n- \"Privileged Time high means a CPU shortage\" → it means kernel or driver work.\n- \"The Linux run queue means the same as the Windows queue\" → Linux counts running threads too: compare with the vCPU count."
+  },
+  {
    "id": "guest-os/cpu/metrics/context-switch",
    "title": "Guest OS CPU Context Switch Rate",
    "text": "- \"High context switch means CPU shortage\" → check the run queue."
@@ -697,6 +702,11 @@
    "id": "guest-os/guest-os-alerts",
    "title": "Guest OS alerts",
    "text": "- \"Guest OS alerts go to the infrastructure team\" → they go to the application team; infrastructure has its own VM and host alerts.\n- \"Run queue above 20 is a total of 20 threads\" → the symptom reads the per vCPU value; the total is 20 times the vCPU count.\n- \"Run queue above 20 is always a CPU shortage\" → check the VM CPU contention and consumption alerts first; if neither fired, the application creates too many threads.\n- \"Alert on the run queue alone\" → the counter gives false positives; the alert also requires Net Run and a longer wait.\n- \"Alert on low free memory\" → the Guest OS uses free memory as cache; check paging and benchmark the application.\n- \"Alert on low disk space for every partition\" → swap partitions are nearly full by design.\n- \"Disk queue thresholds come from Microsoft or Linux guidance\" → neither publishes one; the values in the set are high on purpose."
+  },
+  {
+   "id": "guest-os/memory/guest-os-memory-pressure",
+   "title": "Guest OS memory is under pressure",
+   "text": "- \"Windows In Use = VM Active\" → different layers; no mapping.\n- \"Page-in means memory shortage\" → binaries, mapped files and prefetch cause page-in.\n- \"VM Memory Latency is low, so the VM did not hurt the guest\" → Latency excludes the balloon."
   },
   {
    "id": "guest-os/memory/sql-server-memory",
@@ -1024,6 +1034,11 @@
    "text": "- \"Add IOPS to the KPI\" → no universal range; it masks real problems.\n- \"Put the datastore or ESXi metric in the VM KPI\" → a provider metric is an average of VMs; the consumer KPI reads the consumer's own metrics.\n- \"The KPI target is higher for Gold\" → the KPI has no class of service. Gold scores higher because it has less contention by design; compare the class groups.\n- \"Gold VMs must keep VM Performance above 99.5%\" → no minimum KPI per class; the class promise is relative contention (1x, 2x, 3x), read by comparing class groups.\n- \"A KPI of 75% is a failure\" → one 5-minute score of 75% on a development VM is acceptable; the KPI is not a contract with a penalty.\n- \"KPI means any key indicator, availability included\" → KPI is performance only: the P is performance. Availability has KAI (key availability indicator); security, compliance included, has KSI (key security indicator). In daily speech users say availability KPI, business KPI or marketing KPI for any key indicator: translate by the pillar it measures.\n- \"Cluster Performance is the average of its VM KPIs\" → a provider KPI reads depth (worst VM) and breadth (90th percentile) of VM contention, plus the host network.\n- \"It is orange, so it is a problem\" → the limits set the colour from the value, so the colour restates the value. Say what the VMs waited for, how many and for how long (section Is a value a problem).\n- \"Average the daily KPI\" → read the 1st percentile of the day's 288 scores (the score 99% of the intervals reach or exceed); an average hides the bad intervals."
   },
   {
+   "id": "sp5-framework/performance/performance-level-1",
+   "title": "Performance Level 1: object relationships",
+   "text": "- \"Read the diagram top to bottom as one flow\" → it is a map of relationships; each arrow is one question you ask next, and a pair has two arrows because each way asks a different one.\n- \"A host or cluster has its own contention\" → their Performance (%) is scored from the contention of their VMs."
+  },
+  {
    "id": "sp5-framework/performance/performance-management",
    "title": "Performance management",
    "text": "- \"The VMs are slow, so add hosts\" → only contention from load is fixed by capacity; contention from limits, imbalance or configuration is not.\n- \"The VM is unreachable: start the slow flow\" → unreachable or failing is down: the availability process.\n- \"Gold has its own, stricter KPI levels\" → one set of levels for every class; Gold scores higher because it is overcommitted less.\n- \"Cluster Performance is red: tune the cluster\" → the cluster KPI quantifies; troubleshoot the VMs and hosts its sub-metrics point to.\n- \"Performance is measured against usable capacity\" → usable capacity is a capacity idea; performance is read against total capacity.\n- \"The application inside the VM is slow, so the VM performs badly\" → the Guest OS is a separate realm; read VM Performance (%) and Guest OS Performance (%) apart."
@@ -1079,6 +1094,11 @@
    "text": "- \"vCenter and VCF Operations show the same counter name, so the values match\" → rollup and interval can differ. Check the source file and `vsphere/tools/vsphere-client/vcenter-statistics`.\n- \"Plan capacity from vCenter charts\" → vCenter is an administrative tool; its history is short and averaged.\n- \"A VCF Operations metric needs its own definition\" → only computed metrics do. A passed-through metric means what its source means."
   },
   {
+   "id": "vsphere/architecture/log-files",
+   "title": "Log files of vSphere",
+   "text": "- \"A datastore, cluster or folder has a log\" → none of them is a process. Its lines are in `vmkernel.log`, `vpxd.log` or `fdm.log` of the components that act for it.\n- \"`vmware.log` is on the ESXi host with the other logs\" → it is in the directory of the VM on its datastore.\n- \"vCenter Server logs a VM's run\" → `vpxd.log` records the operations vCenter issued; the VM's run is in `vmware.log` and `vmkernel.log`."
+  },
+  {
    "id": "vsphere/architecture/metric-sources",
    "title": "Metric sources: ESXi vs vCenter",
    "text": "- \"esxtop and vCenter show different values for the same counter, so one tool is wrong\" → the interval (5 seconds against 20-second samples or rolled-up averages), the unit and sometimes the formula differ. Convert the unit and compare the same interval first.\n- \"ESXi CPU Demand in vCenter and in VCF Operations is one counter\" → same name, two formulas: VCF Operations counts the CPU reservations of the kernel and the VMs. Subtract them before comparing."
@@ -1102,6 +1122,11 @@
    "id": "vsphere/architecture/resource-controls",
    "title": "Resource controls",
    "text": "- \"CPU reservation shows up in CPU usage\" → wrong. CPU reservation is on demand and not in utilization metrics.\n- \"High Memory Consumed means the VM is actively using that memory\" → not necessarily. Touched pages stay in Consumed, a touched reservation included, even when the VM is idle.\n- \"A limit does the same as a smaller configured size\" → the Guest OS cannot see the limit and fills its configured memory; ESXi then balloons, compresses and swaps to hold the limit (`vsphere/technology/memory/concepts/memory-limit`). Right-size instead.\n- \"Shares guarantee CPU\" → shares act only under contention, and only on what reservations leave. A reservation is the guarantee.\n- \"2,000 shares means the same priority on every cluster\" → shares are relative to siblings; the same number is another share elsewhere.\n- \"There is no network limit on a VM\" → Network I/O Control gives each VM network adapter a limit, a reservation and shares; traffic shaping caps the port group.\n- \"Default shares give a bigger VM priority\" → per vCPU the runtime is equal; a bigger VM gets more in total because it has more vCPUs."
+  },
+  {
+   "id": "vsphere/architecture/tasks-and-events",
+   "title": "Tasks and events of vCenter objects",
+   "text": "- \"A folder has events like a host or a VM\" → the event model has no folder object field and no folder event type; the folder shows up in tasks, which can surface as `TaskEvent` entries, and the other events are those of the VMs inside it.\n- \"No event of the folder means no change\" → the change can be in a task, or in a `TaskEvent` that names the task and not the folder."
   },
   {
    "id": "vsphere/architecture/templates-and-content-libraries",
@@ -1129,9 +1154,9 @@
    "text": "- \"Cluster KPI = average VM KPI\" → different purpose and metrics: depth and breadth across VMs, plus the host network.\n- \"Cluster Performance is green, so no VM suffers\" → the worst-VM rows tolerate more than the percentile rows; open the sub-metrics.\n- \"Many vMotions lowered Cluster Performance\" → vMotion is not in the KPI; check the maximum stun time instead.\n- \"No bad packets scores 100 and lifts the KPI\" → while exactly 0 the row is excluded."
   },
   {
-   "id": "vsphere/object-types/cluster/cluster-vm-contention",
-   "title": "VMs in a cluster face contention",
-   "text": "- \"Few VMs affected means the cluster is fine\" → depth matters: one VM can be badly hit.\n- \"Cluster utilization is low, so contention cannot come from load\" → one hot host is full while the cluster total is low."
+   "id": "vsphere/object-types/cluster/cluster-slow",
+   "title": "Cluster is slow",
+   "text": "- \"Few VMs affected means the cluster is fine\" → depth matters: one VM can be badly hit.\n- \"Cluster Performance (%) is green, so the cluster is not slow\" → the KPI measures contention only. A host held at a low frequency runs its VMs slower with no Ready or Co-stop.\n- \"Cluster utilization is low, so contention cannot come from load\" → one hot host is full while the cluster total is low."
   },
   {
    "id": "vsphere/object-types/cluster/concepts/admission-control-and-cluster-state",
@@ -1219,14 +1244,29 @@
    "text": "- \"Datastore latency alerts are easy from VM latency\" → VMs and datastores are many-to-many."
   },
   {
+   "id": "vsphere/object-types/datastore/datastore-slow",
+   "title": "Datastore is slow",
+   "text": "- \"Datastore latency is low on my host, so the datastore is not slow\" → the host counters show this host's view only; read each host that mounts the datastore.\n- \"A datastore latency alert is easy to build from the latency of its VMs\" → VMs and datastores are many to many; a VM condition cannot stand for a datastore.\n- \"A full datastore is slow\" → a full datastore stops its VMs; slow is another problem.\n- \"The array is idle, so the VM is not throttled\" → an IOPS limit on a virtual disk throttles the VM at any array load."
+  },
+  {
    "id": "vsphere/object-types/distributed-port-group/distributed-port-group-alerts",
    "title": "Distributed port group alerts",
    "text": "- \"An orange port group alert gives early warning\" → it gave false positives; red only.\n- \"Every received drop on a port group is a network fault\" → a full receive ring in the VM is a Guest OS problem."
   },
   {
+   "id": "vsphere/object-types/distributed-port-group/port-group-slow",
+   "title": "Port group is slow",
+   "text": "- \"The uplinks are idle, so the port group is not slow\" → a traffic shaping average or a vNIC limit caps the bandwidth at any uplink load.\n- \"No dropped packets at the switch, so no VM drops packets\" → the switch total hides one port; read per port and per vNIC.\n- \"Every received drop on a port group is a network fault\" → a full receive ring in the VM is a Guest OS problem.\n- \"A team of four uplinks is one fast pipe\" → except with IP hash, one vNIC uses one uplink at a time."
+  },
+  {
    "id": "vsphere/object-types/distributed-switch/distributed-switch-alerts",
    "title": "Distributed switch alerts",
    "text": "- \"Alert on the distributed switch too\" → it only groups hosts and port groups, which have their own alerts."
+  },
+  {
+   "id": "vsphere/object-types/distributed-switch/distributed-switch-slow",
+   "title": "Distributed switch is slow",
+   "text": "- \"The distributed switch has no chart, so it cannot be the cause\" → its counters exist at statistics level 3 through the API, and its settings reach every port group.\n- \"The switch total shows no drops, so no port drops\" → read per distributed port and per link aggregation group.\n- \"Network I/O Control limits the receive traffic too\" → it controls transmit traffic only.\n- \"A switch upgraded to a new version uses Network I/O Control version 3\" → an upgraded switch may stay on the older version."
   },
   {
    "id": "vsphere/object-types/esxi/configuration/bios-settings",
@@ -1254,6 +1294,11 @@
    "text": "- \"ESXi CPU Ready is the host's contention\" → host Ready sums its VMs and hides the one that suffers; this KPI takes the worst VM and the 90th percentile.\n- \"ESXi Performance is low, so the host is overloaded\" → it scores VM contention and bad packets, not utilization. A host can be busy and score 100.\n- \"Host with no VMs scores 100, so the host is fine\" → the KPI has nothing to score; availability and configuration are separate health check steps.\n- \"ESXi KPI = average of its VM Performance KPIs\" → different metrics: depth and breadth across the VMs, plus the host network."
   },
   {
+   "id": "vsphere/object-types/esxi/esxi-slow",
+   "title": "ESXi host is slow",
+   "text": "- \"ESXi Performance (%) is green, so the host is not slow\" → the KPI measures contention only. A host held at a low frequency runs its VMs slower with no Ready or Co-stop.\n- \"The host's average Ready is low, so no VM waits\" → the average hides the worst VM; read the worst VM and the 90th percentile."
+  },
+  {
    "id": "vsphere/object-types/resource-pool/resource-pool-alerts",
    "title": "Resource pool alerts",
    "text": "- \"Alert on a resource pool's CPU usage\" → pool use varies; only contention is alerted.\n- \"The pool alert covers pools inside it\" → the condition does not work with nested pools."
@@ -1264,6 +1309,16 @@
    "text": "- \"A resource pool is a folder for VMs\" → it divides resources; a single or nested pool adds complexity without purpose.\n- \"Resource pools and VMs can be siblings once Scalable Shares is on\" → dilution is gone, but the pool's VMs then weigh 2x a sibling VM at Normal and the weight changes as VMs are added. Keep each level pools only or VMs only.\n- \"A pool with High shares protects each of its VMs\" → without Scalable Shares the pool's shares are divided among its VMs; a crowded High pool can give each VM less than a sibling VM.\n- \"A pool limit is felt the same on every host\" → the limit is cluster-wide; a VM on one host can be capped by load elsewhere in the pool.\n- \"A CPU limit on one pool starves the VMs of its sibling pool\" → a limit caps only its own pool and frees CPU for the others. Ready in the sibling pool with spare host CPU points to a limit on that pool itself.\n- \"Many VMs show high Ready, so the cluster needs more hosts\" → check pool and VM limits first: Ready with spare host CPU, confined to one pool, is a limit."
   },
   {
+   "id": "vsphere/object-types/resource-pool/resource-pool-slow",
+   "title": "Resource pool is slow",
+   "text": "- \"The hosts have spare CPU and memory, so the resource pool is not slow\" → a limit holds back the pool's VMs with spare host CPU and memory. The host KPI cannot show it.\n- \"A limit on one pool starves its sibling pool\" → a limit caps only its own pool and frees capacity for the others.\n- \"A pool with High shares protects each of its VMs\" → without Scalable Shares the pool's shares are divided among its VMs; a crowded High pool can give each VM less than a sibling VM.\n- \"A pool with a reservation is overcommitted when its VMs are many\" → a reservation is a guarantee and cannot be overcommitted; only the allocation of vCPU and memory is.\n- \"Unlimited on the VM means no limit\" → a parent pool can hold the limit."
+  },
+  {
+   "id": "vsphere/object-types/vm-folder/vm-folder-slow",
+   "title": "VM folder is slow",
+   "text": "- \"The folder has no counter and no control, so there is nothing to troubleshoot\" → the folder is a group: the counters of its VMs and what they share are the checks.\n- \"The VMs of the folder are slow, so the folder is the cause\" → a folder holds no setting that changes performance; what the VMs share is the cause.\n- \"A folder works like a resource pool\" → a resource pool divides CPU and memory; a folder only groups objects and carries permissions (`vsphere/object-types/resource-pool/resource-pool-design`).\n- \"VMs of one folder run on the same hosts\" → a folder is a view of the inventory; its VMs can sit on any host, cluster or datastore."
+  },
+  {
    "id": "vsphere/object-types/vm/configuration/resource-settings-guidance",
    "title": "VM resource settings",
    "text": "- \"Reservation is a target to aim for\" → reservation is a minimum. Shares divide the rest.\n- \"A CPU limit caps a noisy VM safely\" → the Guest OS cannot see it; performance turns unpredictable. Rightsize instead.\n- \"The VM was resized, so its shares followed\" → only a resize in the vSphere Client recalculates default shares; API resizes and hand-set values do not.\n- \"Set reservations high to be safe\" → high reservations limit how many VMs can power on, and stop DRS migrations when they fully commit capacity.\n- \"Use reservations to give Gold priority over Silver\" → shares give priority under contention without locking capacity; reserve only where a guarantee is needed."
@@ -1272,6 +1327,11 @@
    "id": "vsphere/object-types/vm/configuration/vm-configuration-review",
    "title": "VM configuration review",
    "text": "- \"The VM has 48 vCPUs and the host has 48 logical processors, so it fits\" → count physical cores. 48 vCPUs on 24 cores with Hyper-Threading competes for cores.\n- \"A VM within one NUMA node shares one cache\" → an AMD socket has several L3 domains (CCD or CCX); a VM larger than one domain spans them, even inside one NUMA node.\n- \"Enable CPU hot add on every VM for flexibility\" → it deactivates vNUMA; large VMs lose memory locality.\n- \"Guest OS run queue is missing, so the Guest OS is fine\" → an old VMware Tools version does not report it. Check the Tools version.\n- \"One vNIC, so the VM is on one network\" → one vNIC can carry several interfaces on several networks.\n- \"Several virtual disks always perform better\" → prove it with the per-disk counter; one disk may meet the demand.\n- \"Keep the snapshot until the change is fully accepted\" → remove it within a day; it grows and slows the VM."
+  },
+  {
+   "id": "vsphere/object-types/vm/configuration/vmware-tools-and-paravirtual-devices",
+   "title": "VMware Tools and the paravirtual devices",
+   "text": "- \"Tools only adds a nicer console and a clean shutdown\" → it brings the drivers of the paravirtual devices, which cut CPU per I/O under high load.\n- \"Tools is running, so the VM uses the paravirtual devices\" → the adapter type is a separate setting of the VM; Tools only provides the driver.\n- \"E1000e is as good as VMXNET3\" → Performance Best Practices names E1000e only for guests that cannot run VMXNET3."
   },
   {
    "id": "vsphere/object-types/vm/troubleshooting/vm-insufficient-resources-in-drs-cluster",
@@ -1362,6 +1422,11 @@
    "id": "vsphere/technology/cpu/concepts/virtual-numa",
    "title": "Virtual NUMA (vNUMA)",
    "text": "- \"vMotion rebuilds the vNUMA layout for the new host\" → it does not. The layout stays through the move; the next power cycle on the new host rebuilds it.\n- \"The vNUMA layout is fixed at the first power-on\" → in vSphere 9.1 (virtual hardware 20 and later) it is rebuilt at every power cycle, unless the cluster setting `VPXD_PersistVnuma` keeps it.\n- \"Set `numa.autosize.once` in the VM's advanced parameters to keep the layout\" → in 9.1 the VM does not list it by default; use the vNUMA Topology menu in Edit Settings > CPU for a layout, and the cluster setting `VPXD_PersistVnuma` to keep it across reboots.\n- \"corespersocket sets the NUMA layout\" → from vSphere 6.5 it does not. It sets the guest socket presentation.\n- \"vNUMA is on for every VM\" → by default it is on only for VMs with more than 8 vCPUs."
+  },
+  {
+   "id": "vsphere/technology/cpu/configuration/cpu-affinity",
+   "title": "CPU affinity",
+   "text": "- \"Affinity gives the VM its own cores\" → it limits where the VM may run; it reserves nothing. Latency Sensitivity High with a 100% CPU reservation gives exclusive cores (`vsphere/technology/cpu/configuration/latency-sensitivity`).\n- \"Affinity is a cheap fix for a noisy neighbour\" → it can make the VM's own Ready worse and breaks NUMA management; fix the host's contention.\n- \"The affinity list moves with the VM\" → the list is a set of processor numbers; a host with another processor count may not honor it."
   },
   {
    "id": "vsphere/technology/cpu/configuration/host-power-management",
@@ -1569,6 +1634,21 @@
    "text": "- \"High CPU Wait means the VM waits for disk or memory\" → wrong. Mostly idle time.\n- \"VM Wait equals Guest OS IO Wait\" → Guest OS IO wait can show as VM Run or VM Wait."
   },
   {
+   "id": "vsphere/technology/cpu/troubleshooting/cluster-cpu-contention-high",
+   "title": "Cluster CPU contention is high",
+   "text": "- \"Cluster utilization is low, so contention cannot come from load\" → one host is full while the cluster total is low.\n- \"Few VMs affected means the cluster is fine\" → depth matters: one VM can be badly hit.\n- \"A good Cluster DRS Score means no VM suffers\" → the score is a weighted average of the VMs; a few low scores hide in it."
+  },
+  {
+   "id": "vsphere/technology/cpu/troubleshooting/esxi-cpu-contention-high",
+   "title": "ESXi CPU contention is high",
+   "text": "- \"Host CPU Ready is low, so no VM waits\" → host contention averages its VMs. Read the worst VM and the 90th percentile.\n- \"Thread Utilization 50%, so half the host is free\" → in space yes. In speed every core may already run a thread.\n- \"Core Utilization is the capacity of the host\" → it counts a core as full when one thread runs. For capacity read Thread Utilization.\n- \"Usage above 100% means the host is overloaded\" → Usage is measured against the base clock. Turbo pushes it past 100%."
+  },
+  {
+   "id": "vsphere/technology/cpu/troubleshooting/resource-pool-cpu-contention-high",
+   "title": "Resource pool limit or shares hold back VMs",
+   "text": "- \"A CPU limit on one pool starves the VMs of its sibling pool\" → a limit caps only its own pool and frees CPU for the others.\n- \"A pool limit is felt the same on every host\" → the limit is cluster-wide; a VM on one host can be capped by load elsewhere in the pool.\n- \"A pool with High shares protects each of its VMs\" → without Scalable Shares the pool's shares are divided among its VMs; a crowded High pool can give each VM less than a sibling VM.\n- \"Many VMs show high Ready, so the cluster needs more hosts\" → check pool and VM limits first. Ready with spare host CPU, confined to one pool, is a limit."
+  },
+  {
    "id": "vsphere/technology/cpu/troubleshooting/run-vs-used-gap",
    "title": "VM CPU Run and Used differ",
    "text": "- \"Used is far below Run, so the VM needs more vCPUs\" → power saving and Hyper-Threading lower Used; more vCPUs do not change either.\n- \"CPU Used or Usage is high, so add vCPUs\" → read Run first. Turbo raises Used and Usage above Run, and adding vCPUs does not change the frequency; a vCPU shortage shows in Run and the Guest OS run queue."
@@ -1576,7 +1656,7 @@
   {
    "id": "vsphere/technology/cpu/troubleshooting/vm-cpu-contention-high",
    "title": "VM CPU Contention or Latency is high",
-   "text": "- \"CPU Latency above 37.5% means CPU starvation\" → Hyper-Threading and frequency alone can cause it; Contention leaves both out.\n- \"Contention and Latency are the same\" → only before Aria Operations 8.18. Contention now includes the time a limit holds back and leaves out frequency and Hyper-Threading.\n- \"Use Latency as the KPI\" → too volatile. Use Ready.\n- \"High Ready, so add vCPUs\" → more vCPUs make co-scheduling harder and can raise Ready and Co-stop."
+   "text": "- \"CPU Latency above 37.5% means CPU starvation\" → Hyper-Threading and frequency alone can cause it; Contention leaves both out.\n- \"Contention and Latency are the same\" → only before Aria Operations 8.18.\n- \"Use Latency as the KPI\" → too volatile. Use Ready.\n- \"High Ready, so add vCPUs\" → more vCPUs make co-scheduling harder and can raise Ready and Co-stop.\n- \"The host is overcommitted, so that is the cause\" → overcommit is a ratio on paper. The host's Thread and Core Utilization and the Ready of its VMs show whether VMs waited.\n- \"Shares guarantee CPU\" → shares act only under contention. A reservation is the guarantee.\n- \"Within one NUMA node, so size is cleared\" → a large VM within one node still sees Ready and Co-stop; spanning nodes makes it worse.\n- \"A vMotion in the window explains the slowness\" → most are fast; only a long downtime or stun time after the memory precopy does.\n- \"CPU affinity gives the VM its own cores\" → it limits where the VM runs and reserves nothing.\n- \"VMware Tools only adds a console\" → it brings the paravirtual drivers, which cut host CPU per IO."
   },
   {
    "id": "vsphere/technology/cpu/troubleshooting/vm-other-wait-high",
@@ -1667,6 +1747,11 @@
    "id": "vsphere/technology/memory/decision-tree/is-overcommit-affecting-vm",
    "title": "Is memory overcommit affecting this VM?",
    "text": "- \"Ballooned memory above zero means the VM is short of memory now\" → some ballooning is normal, and ballooning can reflect earlier reclamation. See `vsphere/technology/memory/metrics/virtual-motherboard/ballooned`.\n- \"No ballooning means no memory problem\" → the indicator is valid only when the balloon driver works. Check Swapped and Compressed too.\n- \"Guest swap activity proves host overcommitment\" → guest swap can have other causes. Check the host indicators first."
+  },
+  {
+   "id": "vsphere/technology/memory/esxi-memory-pressure",
+   "title": "ESXi memory pressure reclaims memory from VMs",
+   "text": "- \"Host Consumed near 100% is a problem\" → memory is cache; check balloon, swap in and VM contention.\n- \"Ballooning starts early, at a share of host memory well below full\" → it starts in the Soft State, see host-memory-states, section Ballooning start point.\n- \"Host memory Latency is low, so no VM waits\" → check the worst VM."
   },
   {
    "id": "vsphere/technology/memory/metrics/cluster/consumed",
@@ -2538,6 +2623,68 @@
     "performance (issue|problem|degradation|complaint)"
    ],
    "means": "VM slow troubleshooting flow contention Guest OS"
+  },
+  {
+   "id": "cluster-slow",
+   "match": [
+    "\\bcluster\\b[^.?\\n]{0,40}\\b(is|are|was|feels?|got|running|seems?) (very |really |so )?(slow|sluggish)",
+    "\\bslow cluster\\b",
+    "\\b(vms?|workloads?) (run|running|runs) slower\\b"
+   ],
+   "means": "cluster slow troubleshooting flow contention speed CPU frequency power management host"
+  },
+  {
+   "id": "esxi-slow",
+   "match": [
+    "\\b(esxi|esx|host)s?\\b[^.?\\n]{0,40}\\b(is|are|was|feels?|got|running|seems?) (very |really |so )?(slow|sluggish)",
+    "\\bslow (esxi|esx|host)\\b"
+   ],
+   "means": "ESXi host slow troubleshooting flow contention speed CPU frequency power management"
+  },
+  {
+   "id": "resource-pool-slow",
+   "match": [
+    "\\bresource pools?\\b[^.?\\n]{0,40}\\b(is|are|was|feels?|got|running|seems?) (very |really |so )?(slow|sluggish)",
+    "\\bslow resource pools?\\b",
+    "\\bpool\\b[^.?\\n]{0,30}\\b(is|are) (very |really |so )?slow"
+   ],
+   "means": "resource pool slow troubleshooting flow limit shares reservation CPU memory"
+  },
+  {
+   "id": "datastore-slow",
+   "match": [
+    "\\bdatastores?\\b[^.?\\n]{0,40}\\b(is|are|was|feels?|got|running|seems?) (very |really |so )?(slow|sluggish)",
+    "\\bslow datastores?\\b",
+    "\\b(luns?|storage)\\b[^.?\\n]{0,30}\\b(is|are) (very |really |so )?slow"
+   ],
+   "means": "datastore slow troubleshooting flow disk latency IOPS limit array queue depth"
+  },
+  {
+   "id": "port-group-slow",
+   "match": [
+    "\\bport ?groups?\\b[^.?\\n]{0,40}\\b(is|are|was|feels?|got|running|seems?) (very |really |so )?(slow|sluggish)",
+    "\\bslow port ?groups?\\b",
+    "\\b(vm )?network\\b[^.?\\n]{0,30}\\b(is|are) (very |really |so )?slow"
+   ],
+   "means": "port group slow troubleshooting flow dropped packets traffic shaping Network I/O Control uplink"
+  },
+  {
+   "id": "distributed-switch-slow",
+   "match": [
+    "\\b(distributed|virtual) switch(es)?\\b[^.?\\n]{0,40}\\b(is|are|was|feels?|got|running|seems?) (very |really |so )?(slow|sluggish)",
+    "\\bslow (distributed |virtual )?switch(es)?\\b",
+    "\\bdvs\\b[^.?\\n]{0,30}\\b(is|are) (very |really |so )?slow"
+   ],
+   "means": "distributed switch slow troubleshooting flow dropped packets Network I/O Control sibling port groups uplinks"
+  },
+  {
+   "id": "vm-folder-slow",
+   "match": [
+    "\\b(vm |vsphere |virtual machine )?folders?\\b[^.?\\n]{0,50}\\b(is|are|was|feels?|got|running|seems?) (very |really |so )?(slow|sluggish)",
+    "\\bslow (vm |vsphere )?folders?\\b",
+    "\\b(all|every|most)\\b[^.?\\n]{0,30}\\bvms?\\b[^.?\\n]{0,30}\\b(in|of) (the|one|a|this|that) (vm |vsphere )?folder\\b[^.?\\n]{0,40}\\b(slow|sluggish)"
+   ],
+   "means": "VM folder slow troubleshooting flow group of VMs shared Guest OS application breadth"
   },
   {
    "id": "cpu-usage-high",
@@ -4317,6 +4464,939 @@
      "from": "VirtualMachine",
      "kind": "connects-to",
      "to": "DistributedVirtualPortgroup"
+    }
+   ]
+  },
+  "scope": {
+   "answered_from_knowledge": [
+    {
+     "examples": [
+      "What is the difference between CPU Ready and Co-stop?",
+      "Why does Usage exceed 100% with Hyper-Threading?",
+      "How do I convert cpu.ready.summation in ms to a percentage?"
+     ],
+     "folders": [
+      "vsphere/technology/cpu/metrics",
+      "vsphere/technology/cpu/concepts"
+     ],
+     "id": "cpu-metrics-and-concepts",
+     "question": "What a vSphere CPU metric means on a VM, host or cluster, and how CPU scheduling works."
+    },
+    {
+     "examples": [
+      "Is Consumed memory a good capacity metric?",
+      "What does Active memory really measure?"
+     ],
+     "folders": [
+      "vsphere/technology/memory/metrics",
+      "vsphere/technology/memory/concepts"
+     ],
+     "id": "memory-metrics-and-concepts",
+     "question": "What a vSphere memory metric means, and how ballooning, swap, compression, sharing and tiering work."
+    },
+    {
+     "examples": [
+      "What is the difference between KAVG, DAVG and GAVG?",
+      "Why does a snapshot change the VM's disk metrics?"
+     ],
+     "folders": [
+      "vsphere/technology/storage/metrics",
+      "vsphere/technology/storage/concepts"
+     ],
+     "id": "storage-metrics-and-concepts",
+     "question": "What a VM, host or datastore storage metric means, and how the storage path and its latency layers work."
+    },
+    {
+     "examples": [
+      "Why do esxtop and the vSphere Client show different network units?"
+     ],
+     "folders": [
+      "vsphere/technology/network/metrics",
+      "vsphere/technology/network/concepts"
+     ],
+     "id": "network-metrics-and-concepts",
+     "question": "What a VM, host or distributed switch network metric means, and how drops, teaming and NetIOC work."
+    },
+    {
+     "examples": [
+      "Is Run Queue a better signal than CPU usage in Windows?",
+      "How much memory should SQL Server get in a VM?"
+     ],
+     "folders": [
+      "guest-os/cpu",
+      "guest-os/memory",
+      "guest-os/storage",
+      "guest-os/system"
+     ],
+     "id": "guest-os-metrics",
+     "question": "What a Windows or Linux counter means, and how it relates to the VM's counters."
+    },
+    {
+     "examples": [
+      "How much RAM does this Windows VM really need?",
+      "Should I give SQL Server 90% of the VM's memory?"
+     ],
+     "files": [
+      "guest-os/system/guest-os-sizing",
+      "guest-os/memory/windows-memory",
+      "guest-os/memory/sql-server-memory"
+     ],
+     "id": "guest-os-sizing",
+     "note": "No flow. A candidate for a new flow or a decision tree.",
+     "question": "How to size a Guest OS's CPU and memory, and SQL Server and Windows memory in a VM."
+    },
+    {
+     "examples": [
+      "Why is VM Performance 75% when every counter is green?",
+      "What pulls Cluster Risk up?"
+     ],
+     "files": [
+      "vsphere/object-types/vm/vm-performance",
+      "vsphere/object-types/esxi/esxi-performance",
+      "vsphere/object-types/cluster/cluster-performance",
+      "vsphere/object-types/cluster/models/*",
+      "guest-os/system/guest-os-performance"
+     ],
+     "id": "kpis-and-models",
+     "question": "How VM, ESXi, cluster and Guest OS Performance (%), Cluster Consumption and Cluster Risk are computed and read."
+    },
+    {
+     "examples": [
+      "How many VMs of the Gold class fit on this host?",
+      "Which overcommit ratio should Silver use?"
+     ],
+     "folders": [
+      "sp5-framework/capacity"
+     ],
+     "id": "capacity-method",
+     "note": "The planning calculator exists but the agent does not call it yet; the guided conversation is after 1.0.",
+     "question": "Capacity method: demand, supply, overcommit, class of service, rightsizing, reclamation, forecasting, host specification."
+    },
+    {
+     "examples": [
+      "Which alerts should every VM have?",
+      "Should I set a CPU limit on this VM?",
+      "Which BIOS power setting for ESXi?"
+     ],
+     "files": [
+      "guest-os/guest-os-alerts",
+      "guest-os/system/guest-os-configuration-review",
+      "vsphere/object-types/cluster/cluster-alerts",
+      "vsphere/object-types/cluster/configuration/cluster-configuration-review",
+      "vsphere/object-types/cluster/configuration/drs-migration-levels",
+      "vsphere/object-types/datastore-cluster/datastore-cluster-alerts",
+      "vsphere/object-types/datastore/datastore-alerts",
+      "vsphere/object-types/distributed-port-group/distributed-port-group-alerts",
+      "vsphere/object-types/distributed-switch/distributed-switch-alerts",
+      "vsphere/object-types/esxi/configuration/bios-settings",
+      "vsphere/object-types/esxi/configuration/esxi-configuration-review",
+      "vsphere/object-types/esxi/esxi-alerts",
+      "vsphere/object-types/resource-pool/resource-pool-alerts",
+      "vsphere/object-types/resource-pool/resource-pool-design",
+      "vsphere/object-types/vm/configuration/resource-settings-guidance",
+      "vsphere/object-types/vm/configuration/vm-configuration-review",
+      "vsphere/object-types/vm/vm-alerts",
+      "vsphere/technology/cpu/configuration/host-power-management",
+      "vsphere/technology/cpu/configuration/host-wide-dense-mode",
+      "vsphere/technology/cpu/configuration/latency-sensitivity",
+      "vsphere/technology/cpu/configuration/numa-settings",
+      "vsphere/technology/cpu/configuration/side-channel-scheduling",
+      "vsphere/technology/memory/configuration/host-level-swapping",
+      "vsphere/technology/memory/configuration/memory-hardware",
+      "vsphere/technology/memory/configuration/memory-sizing",
+      "vsphere/technology/network/configuration/network-configuration-review",
+      "vsphere/technology/network/configuration/rss-and-interrupt-coalescing",
+      "vsphere/technology/network/configuration/splitrx-mode",
+      "vsphere/technology/storage/storage-configuration-review"
+     ],
+     "id": "what-to-set",
+     "question": "Which settings and alerts an object type should have, and why: VM, ESXi, cluster, resource pool, datastore, network, Guest OS."
+    },
+    {
+     "examples": [
+      "Do shares matter when there is no contention?",
+      "How does DRS decide to move a VM?"
+     ],
+     "folders": [
+      "vsphere/architecture",
+      "vsphere/object-types/cluster/concepts"
+     ],
+     "id": "vsphere-architecture",
+     "question": "How the platform is built for monitoring: provider and consumer, VM and Guest OS, resource controls, overhead, metric sources, object relations."
+    },
+    {
+     "examples": [
+      "What does %LAT_C mean in esxtop?",
+      "Which statistics level stores Co-stop?"
+     ],
+     "folders": [
+      "vsphere/tools"
+     ],
+     "id": "tools",
+     "question": "How esxtop and vCenter statistics show metrics: fields, units, intervals, rollups."
+    },
+    {
+     "examples": [
+      "Why use the 20-second peak instead of the 5-minute average?",
+      "What does the Capacity Summary dashboard tell me?"
+     ],
+     "folders": [
+      "vcf-operations"
+     ],
+     "id": "vcf-operations",
+     "question": "What VCF Operations does for Day 2: its role, dashboards, reports, alert definitions, 20-second peaks, capacity forecast."
+    },
+    {
+     "examples": [
+      "What is the difference between a KPI and an SLA?",
+      "How should a NOC screen be designed?",
+      "How should I set an alert threshold?"
+     ],
+     "folders": [
+      "sp5-framework/concepts",
+      "sp5-framework/observability",
+      "sp5-framework/outputs",
+      "sp5-framework/performance"
+     ],
+     "id": "operations-method",
+     "question": "The method of running IT operations (the SP5 framework): pillars, KPIs, SLAs, dashboards, alerts, observability, units, thresholds."
+    },
+    {
+     "examples": [
+      "What is Co-stop?"
+     ],
+     "files": [
+      "glossary"
+     ],
+     "id": "terms",
+     "question": "What a term means."
+    }
+   ],
+   "answered_with_flow": [
+    {
+     "entered_from": [],
+     "examples": [
+      "Why is VM ACB001 slow?",
+      "Users say the payroll server has been sluggish since this morning.",
+      "The app team says db01 is slow. Where do I start?",
+      "Is it the VM or the application? Users complain about web03."
+     ],
+     "flow": "vsphere/object-types/vm/troubleshooting/vm-slow",
+     "hands_off_to": [
+      "windows-slow",
+      "linux-slow",
+      "cluster-slow",
+      "esxi-slow",
+      "resource-pool-slow",
+      "datastore-slow",
+      "port-group-slow",
+      "vm-cpu-contention",
+      "vm-memory-latency",
+      "vm-disk-latency",
+      "vm-rx-drops"
+     ],
+     "id": "vm-slow",
+     "kind": "troubleshooting",
+     "not_this": "The VM is down or unreachable: availability, see outside_scope vm-down.",
+     "object": "VirtualMachine",
+     "question": "A VM, or the application on it, is slow, and no metric is named yet."
+    },
+    {
+     "entered_from": [
+      "vm-slow",
+      "vm-folder-slow"
+     ],
+     "examples": [
+      "Task Manager shows 100% CPU on our Windows VM. Is vSphere the cause?",
+      "The SQL team sees high disk queue in PerfMon. Is it the storage?",
+      "Windows feels slow but VM Performance is green. Why?"
+     ],
+     "flow": "guest-os/system/troubleshooting/ms-windows-slow",
+     "hands_off_to": [
+      "guest-os-cpu-queue-high",
+      "guest-os-memory-pressure"
+     ],
+     "id": "windows-slow",
+     "kind": "troubleshooting",
+     "object": "VirtualMachine (Guest OS layer)",
+     "question": "An application on Windows is slow, and the app team sees only Windows counters."
+    },
+    {
+     "entered_from": [
+      "vm-slow",
+      "vm-folder-slow"
+     ],
+     "examples": [
+      "top shows a high load average on app02. Is ESXi starving it?",
+      "iostat shows high await on our Linux VM. What next?"
+     ],
+     "flow": "guest-os/system/troubleshooting/linux-os-slow",
+     "hands_off_to": [
+      "guest-os-cpu-queue-high",
+      "guest-os-memory-pressure"
+     ],
+     "id": "linux-slow",
+     "kind": "troubleshooting",
+     "object": "VirtualMachine (Guest OS layer)",
+     "question": "An application on Linux is slow, and the app team sees only Linux tools."
+    },
+    {
+     "entered_from": [
+      "vm-slow",
+      "cluster-health-check"
+     ],
+     "examples": [
+      "Many VMs in PROD-CL02 got slow at 10 am. Why?",
+      "Cluster Performance dropped to orange. Which VMs suffer and why?",
+      "The cluster feels slow but Cluster Performance is green and nothing waits. What else slows it?",
+      "Our VMs run slower since the host power policy changed. Is the cluster slow?"
+     ],
+     "flow": "vsphere/object-types/cluster/cluster-slow",
+     "hands_off_to": [],
+     "id": "cluster-slow",
+     "kind": "troubleshooting",
+     "object": "ClusterComputeResource",
+     "question": "Several VMs of one cluster are slow in the same window, with or without contention, or Cluster Performance (%) is yellow or worse."
+    },
+    {
+     "entered_from": [
+      "vm-slow",
+      "esxi-health-check"
+     ],
+     "examples": [
+      "All the VMs on esx07 got slow this morning. Is the host the cause?",
+      "esx03 is slower than its twins and nothing waits. What differs?",
+      "ESXi Performance is green but the VMs on this host feel slow.",
+      "Did the BIOS update make this host slow?"
+     ],
+     "flow": "vsphere/object-types/esxi/esxi-slow",
+     "hands_off_to": [
+      "cluster-slow",
+      "resource-pool-slow",
+      "datastore-slow",
+      "port-group-slow",
+      "esxi-cpu-contention",
+      "esxi-memory-pressure",
+      "host-disk-latency",
+      "vm-memory-latency"
+     ],
+     "id": "esxi-slow",
+     "kind": "troubleshooting",
+     "object": "HostSystem",
+     "question": "The VMs of one ESXi host are slow, with or without contention, or ESXi Performance (%) is yellow or worse."
+    },
+    {
+     "entered_from": [
+      "vm-slow",
+      "esxi-slow",
+      "vm-starved-in-drs-cluster"
+     ],
+     "examples": [
+      "Every VM in pool Gold is slow and the hosts are idle. Is the pool the cause?",
+      "The VMs of one tenant pool balloon while the host has free memory.",
+      "Is the resource pool slow because of a limit?",
+      "Pool Silver is fine and pool Gold is slow on the same hosts."
+     ],
+     "flow": "vsphere/object-types/resource-pool/resource-pool-slow",
+     "hands_off_to": [
+      "esxi-slow",
+      "resource-pool-cpu-contention",
+      "vm-memory-latency"
+     ],
+     "id": "resource-pool-slow",
+     "kind": "troubleshooting",
+     "object": "ResourcePool",
+     "question": "The VMs of one resource pool are slow, with or without host contention, or the resource pool contention alert fired."
+    },
+    {
+     "entered_from": [
+      "vm-slow",
+      "esxi-slow"
+     ],
+     "examples": [
+      "Every VM on datastore DS-12 is slow since 9 am. Is the datastore the cause?",
+      "The array is idle and the VMs of one datastore still wait for disk. What throttles them?",
+      "One datastore is slow on every host that mounts it.",
+      "Is a limit on virtual disk IOPS making this datastore slow?"
+     ],
+     "flow": "vsphere/object-types/datastore/datastore-slow",
+     "hands_off_to": [
+      "esxi-slow",
+      "host-disk-latency",
+      "vm-disk-latency"
+     ],
+     "id": "datastore-slow",
+     "kind": "troubleshooting",
+     "not_this": "A vSAN datastore: see outside_scope vsan.",
+     "object": "Datastore",
+     "question": "Several VMs on one datastore show high disk latency, or the VMs of one datastore are slow while other datastores are fine."
+    },
+    {
+     "entered_from": [
+      "vm-slow",
+      "esxi-slow"
+     ],
+     "examples": [
+      "Every VM on port group Prod-Web drops packets. Is the port group the cause?",
+      "The uplinks are idle and the VMs of one port group still get a fraction of the bandwidth. What caps them?",
+      "Is traffic shaping on this port group making it slow?",
+      "One port group is slow on every host that runs its VMs."
+     ],
+     "flow": "vsphere/object-types/distributed-port-group/port-group-slow",
+     "hands_off_to": [
+      "vm-slow",
+      "esxi-slow",
+      "vm-rx-drops",
+      "distributed-switch-slow"
+     ],
+     "id": "port-group-slow",
+     "kind": "troubleshooting",
+     "object": "DistributedVirtualPortgroup",
+     "question": "The VMs of one distributed port group show dropped packets or slow transfers, while other port groups on the same hosts are fine."
+    },
+    {
+     "entered_from": [
+      "port-group-slow"
+     ],
+     "examples": [
+      "Three port groups on dvs-prod drop packets at the same time. Is the switch the cause?",
+      "Is Network I/O Control on the distributed switch starving the VM traffic?",
+      "Which port group of the switch is the noisy one?",
+      "Every port group of one distributed switch got slow after the upgrade."
+     ],
+     "flow": "vsphere/object-types/distributed-switch/distributed-switch-slow",
+     "hands_off_to": [
+      "port-group-slow",
+      "esxi-slow"
+     ],
+     "id": "distributed-switch-slow",
+     "kind": "troubleshooting",
+     "not_this": "One port group only: see port-group-slow. NSX or a vSAN network: see outside_scope.",
+     "object": "VmwareDistributedVirtualSwitch",
+     "question": "The VMs of several port groups of one distributed switch show dropped packets or slow transfers in the same window."
+    },
+    {
+     "entered_from": [],
+     "examples": [
+      "All the Internet Banking web servers in one folder are slow. Is the folder the cause?",
+      "Every VM of the corporate banking folder got sluggish at the same hour. What do they share?",
+      "The VMs of one application folder are slow and the hosts look fine. Where do I start?",
+      "Is the VM folder making the VMs in it slow?"
+     ],
+     "flow": "vsphere/object-types/vm-folder/vm-folder-slow",
+     "hands_off_to": [
+      "windows-slow",
+      "linux-slow"
+     ],
+     "id": "vm-folder-slow",
+     "kind": "troubleshooting",
+     "not_this": "One VM of the folder only: see vm-slow. A resource pool divides CPU and memory; a folder only groups VMs: see resource-pool-slow.",
+     "object": "Folder",
+     "question": "All or most VMs of one vSphere VM folder, usually one application or tier, are slow in the same window."
+    },
+    {
+     "entered_from": [],
+     "examples": [
+      "The cluster has free CPU, so why does this VM show Ready?",
+      "Is my resource pool starving this VM?"
+     ],
+     "flow": "vsphere/object-types/vm/troubleshooting/vm-insufficient-resources-in-drs-cluster",
+     "hands_off_to": [],
+     "id": "vm-starved-in-drs-cluster",
+     "kind": "troubleshooting",
+     "object": "VirtualMachine, ClusterComputeResource, ResourcePool",
+     "question": "A VM in a DRS cluster shows contention because its demand exceeds its entitlement."
+    },
+    {
+     "entered_from": [
+      "vm-slow",
+      "vm-health-check",
+      "vm-starved-in-drs-cluster",
+      "guest-os-cpu-queue-high",
+      "esxi-cpu-contention",
+      "resource-pool-cpu-contention"
+     ],
+     "examples": [
+      "VM ACB001 has 12% CPU Ready. Why?",
+      "CPU Latency is high but Ready is low on this VM. What causes it?",
+      "Co-stop is red on our 24-vCPU VM.",
+      "The VM CPU contention alert fired on web03."
+     ],
+     "flow": "vsphere/technology/cpu/troubleshooting/vm-cpu-contention-high",
+     "hands_off_to": [
+      "esxi-cpu-contention",
+      "resource-pool-cpu-contention"
+     ],
+     "id": "vm-cpu-contention",
+     "kind": "troubleshooting",
+     "object": "VirtualMachine",
+     "question": "VM CPU Contention or CPU Latency is high, or the CPU rows of VM Performance (%) are yellow or worse."
+    },
+    {
+     "entered_from": [
+      "windows-slow",
+      "linux-slow"
+     ],
+     "examples": [
+      "PerfMon shows a processor queue of 40 on our 8-vCPU Windows VM. Is it the VM?",
+      "vmstat shows r above the vCPU count on app02. What now?"
+     ],
+     "flow": "guest-os/cpu/guest-os-cpu-queue-high",
+     "hands_off_to": [
+      "vm-cpu-contention"
+     ],
+     "id": "guest-os-cpu-queue-high",
+     "kind": "troubleshooting",
+     "object": "VirtualMachine (Guest OS layer)",
+     "question": "The Guest OS run queue per vCPU is high, or the Guest OS CPU queue alert fired."
+    },
+    {
+     "entered_from": [
+      "esxi-health-check",
+      "vm-cpu-contention",
+      "resource-pool-cpu-contention"
+     ],
+     "examples": [
+      "Many VMs on esx07 show Ready. Is the host out of CPU?",
+      "Core Utilization is high but Thread Utilization is low on esx03. Is that a problem?"
+     ],
+     "flow": "vsphere/technology/cpu/troubleshooting/esxi-cpu-contention-high",
+     "hands_off_to": [
+      "cluster-cpu-contention"
+     ],
+     "id": "esxi-cpu-contention",
+     "kind": "troubleshooting",
+     "object": "HostSystem",
+     "question": "Several VMs of one host wait for CPU, or the ESXi CPU contention alert fired."
+    },
+    {
+     "entered_from": [
+      "vm-cpu-contention"
+     ],
+     "examples": [
+      "Pool Gold shows CPU Ready on every host. Is a limit set?",
+      "Do the shares of this pool starve its VMs?"
+     ],
+     "flow": "vsphere/technology/cpu/troubleshooting/resource-pool-cpu-contention-high",
+     "hands_off_to": [
+      "esxi-cpu-contention",
+      "cluster-cpu-contention"
+     ],
+     "id": "resource-pool-cpu-contention",
+     "kind": "troubleshooting",
+     "object": "ResourcePool",
+     "question": "The VMs of one resource pool wait for CPU while other pools on the same hosts do not."
+    },
+    {
+     "entered_from": [
+      "esxi-cpu-contention",
+      "resource-pool-cpu-contention"
+     ],
+     "examples": [
+      "One host in PROD-CL02 is hot and the others idle. Why does DRS not move VMs?",
+      "Cluster CPU is low, but VMs wait. What next?"
+     ],
+     "flow": "vsphere/technology/cpu/troubleshooting/cluster-cpu-contention-high",
+     "hands_off_to": [],
+     "id": "cluster-cpu-contention",
+     "kind": "troubleshooting",
+     "object": "ClusterComputeResource",
+     "question": "Many VMs of one cluster wait for CPU, and the host and pool flows point to the cluster."
+    },
+    {
+     "entered_from": [],
+     "examples": [
+      "Other Wait is high on this VM. What is it waiting for?"
+     ],
+     "flow": "vsphere/technology/cpu/troubleshooting/vm-other-wait-high",
+     "hands_off_to": [],
+     "id": "vm-cpu-other-wait",
+     "kind": "troubleshooting",
+     "object": "VirtualMachine",
+     "question": "VM CPU Other Wait is high, and the other CPU counters do not explain the slowness."
+    },
+    {
+     "entered_from": [],
+     "examples": [
+      "Run is 90% but Used is 60%. Should I add vCPUs?",
+      "Why is CPU Used higher than Run on this VM?"
+     ],
+     "flow": "vsphere/technology/cpu/troubleshooting/run-vs-used-gap",
+     "hands_off_to": [],
+     "id": "vm-cpu-run-used-gap",
+     "kind": "troubleshooting",
+     "object": "VirtualMachine",
+     "question": "VM CPU Run and Used differ widely, and someone asks whether the VM needs more vCPUs."
+    },
+    {
+     "entered_from": [
+      "vm-slow",
+      "vm-health-check",
+      "esxi-health-check",
+      "guest-os-memory-pressure"
+     ],
+     "examples": [
+      "Memory Contention is 3% on ACB001. Why?",
+      "The VM is swapping at the host level. What is the cause?"
+     ],
+     "flow": "vsphere/technology/memory/vm-memory-latency-high",
+     "hands_off_to": [
+      "memory-tiering-slowing-host",
+      "esxi-memory-pressure"
+     ],
+     "id": "vm-memory-latency",
+     "kind": "troubleshooting",
+     "object": "VirtualMachine",
+     "question": "VM memory Latency (Memory Contention) is high, or the memory row of VM Performance (%) is yellow or worse."
+    },
+    {
+     "entered_from": [
+      "windows-slow",
+      "linux-slow"
+     ],
+     "examples": [
+      "Windows shows high page-out and a long disk queue. Is it memory?",
+      "Linux swaps on app02 while the host has free memory. Why?"
+     ],
+     "flow": "guest-os/memory/guest-os-memory-pressure",
+     "hands_off_to": [
+      "vm-memory-latency"
+     ],
+     "id": "guest-os-memory-pressure",
+     "kind": "troubleshooting",
+     "object": "VirtualMachine",
+     "question": "The Guest OS pages heavily, free memory is low, or an application runs out of memory."
+    },
+    {
+     "entered_from": [
+      "vm-memory-latency",
+      "esxi-health-check"
+     ],
+     "examples": [
+      "Several VMs on esx07 are ballooned. Is the host short of memory?",
+      "Is the memory State of this host Soft because of VM limits or real pressure?"
+     ],
+     "flow": "vsphere/technology/memory/esxi-memory-pressure",
+     "hands_off_to": [
+      "memory-tiering-slowing-host",
+      "host-disk-latency",
+      "cluster-health-check"
+     ],
+     "id": "esxi-memory-pressure",
+     "kind": "troubleshooting",
+     "object": "HostSystem",
+     "question": "The worst VM Memory Latency on a host is high, or the host memory State is Soft or worse."
+    },
+    {
+     "entered_from": [
+      "vm-slow",
+      "vm-health-check"
+     ],
+     "examples": [
+      "The VM shows 40 ms disk latency. Is it the array?",
+      "Write latency on db01's log disk is high at night."
+     ],
+     "flow": "vsphere/technology/storage/troubleshooting/vm-storage-performance-checks",
+     "hands_off_to": [
+      "host-disk-latency"
+     ],
+     "id": "vm-disk-latency",
+     "kind": "troubleshooting",
+     "object": "VirtualMachine, Datastore",
+     "question": "VM disk latency is high, or the disk row of VM Performance (%) is yellow or worse."
+    },
+    {
+     "entered_from": [
+      "esxi-health-check",
+      "vm-disk-latency"
+     ],
+     "examples": [
+      "DAVG is 25 ms on esx05. Where is the delay?",
+      "All VMs on datastore DS-07 show latency. Host or array?"
+     ],
+     "flow": "vsphere/technology/storage/troubleshooting/host-storage-latency",
+     "hands_off_to": [],
+     "id": "host-disk-latency",
+     "kind": "troubleshooting",
+     "object": "HostSystem",
+     "question": "ESXi disk latency (GAVG) is high on a host, or many VMs on one host or datastore show disk latency."
+    },
+    {
+     "entered_from": [
+      "vm-slow",
+      "vm-health-check"
+     ],
+     "examples": [
+      "droppedRx keeps rising on our firewall VM. Why?",
+      "The Guest OS reports packet loss but the physical switch is clean."
+     ],
+     "flow": "vsphere/technology/network/vnic-rx-drops",
+     "hands_off_to": [],
+     "id": "vm-rx-drops",
+     "kind": "troubleshooting",
+     "object": "VirtualMachine, HostSystem",
+     "question": "A VM vNIC drops received packets, or the Guest OS reports packet loss."
+    },
+    {
+     "entered_from": [],
+     "examples": [
+      "Run a health check on VM ACB001.",
+      "Is anything wrong with db01 that I should know about?"
+     ],
+     "flow": "vsphere/object-types/vm/vm-health-check",
+     "hands_off_to": [],
+     "id": "vm-health-check",
+     "kind": "health-check",
+     "object": "VirtualMachine",
+     "question": "Is this VM healthy, at risk or wasteful? A check with no known problem."
+    },
+    {
+     "entered_from": [],
+     "examples": [
+      "Check the health of esx05.",
+      "Give me a health check of every host in PROD-CL02."
+     ],
+     "flow": "vsphere/object-types/esxi/esxi-health-check",
+     "hands_off_to": [
+      "esxi-cpu-contention",
+      "esxi-memory-pressure"
+     ],
+     "id": "esxi-health-check",
+     "kind": "health-check",
+     "object": "HostSystem",
+     "question": "Is this ESXi host healthy, at risk or wasteful?"
+    },
+    {
+     "entered_from": [],
+     "examples": [
+      "How healthy is PROD-CL02?",
+      "Daily health check of our clusters."
+     ],
+     "flow": "vsphere/object-types/cluster/cluster-health-check",
+     "hands_off_to": [],
+     "id": "cluster-health-check",
+     "kind": "health-check",
+     "object": "ClusterComputeResource",
+     "question": "Is this cluster healthy, at risk or wasteful?"
+    },
+    {
+     "entered_from": [],
+     "examples": [
+      "Can PROD-CL02 take 40 more VMs next month?",
+      "We want to double db01's memory. Can the cluster take it?"
+     ],
+     "flow": "vsphere/object-types/cluster/decision-tree/can-cluster-take-more-vms",
+     "hands_off_to": [],
+     "id": "cluster-take-more-vms",
+     "kind": "decision-tree",
+     "object": "ClusterComputeResource",
+     "question": "Can this cluster take N more VMs, a project, or a VM upsize?"
+    },
+    {
+     "entered_from": [],
+     "examples": [
+      "Can I put esx05 in maintenance mode tonight?",
+      "Is it safe to patch one host at a time in PROD-CL02?"
+     ],
+     "flow": "vsphere/object-types/cluster/decision-tree/can-cluster-take-a-host-out",
+     "hands_off_to": [],
+     "id": "cluster-take-host-out",
+     "kind": "decision-tree",
+     "object": "ClusterComputeResource, HostSystem",
+     "question": "Can one host leave the cluster for maintenance without VMs waiting or losing failover?"
+    },
+    {
+     "entered_from": [],
+     "examples": [
+      "Does esx05 have room for 16 more vCPUs?"
+     ],
+     "flow": "vsphere/technology/cpu/decision-tree/host-cpu-capacity-headroom",
+     "hands_off_to": [],
+     "id": "host-cpu-headroom",
+     "kind": "decision-tree",
+     "object": "HostSystem",
+     "question": "Can this ESXi host run more vCPUs without its VMs waiting?"
+    },
+    {
+     "entered_from": [],
+     "examples": [
+      "The owner of this 32-vCPU VM refuses to downsize. How do I prove it?",
+      "Is this VM oversized?"
+     ],
+     "flow": "vsphere/technology/cpu/decision-tree/oversized-vm-downsizing",
+     "hands_off_to": [],
+     "id": "vm-downsize",
+     "kind": "decision-tree",
+     "object": "VirtualMachine",
+     "question": "Should this large, idle VM give back vCPUs, and what evidence convinces its owner?"
+    },
+    {
+     "entered_from": [
+      "vm-memory-latency"
+     ],
+     "examples": [
+      "Is NVMe tiering hurting the VMs on esx09?"
+     ],
+     "flow": "vsphere/technology/memory/decision-tree/is-memory-tiering-slowing-host",
+     "hands_off_to": [],
+     "id": "memory-tiering-slowing-host",
+     "kind": "decision-tree",
+     "object": "HostSystem",
+     "question": "Is memory tiering slowing the VMs of this host, or about to?"
+    },
+    {
+     "entered_from": [],
+     "examples": [
+      "We overcommit memory 1.5 to 1. Is it hurting db01?"
+     ],
+     "flow": "vsphere/technology/memory/decision-tree/is-overcommit-affecting-vm",
+     "hands_off_to": [],
+     "id": "memory-overcommit-affecting-vm",
+     "kind": "decision-tree",
+     "object": "VirtualMachine, HostSystem",
+     "question": "Is host memory overcommit affecting this VM now?"
+    },
+    {
+     "entered_from": [],
+     "examples": [
+      "When will DS-07 be full?",
+      "How much thin provisioning is safe on this datastore?"
+     ],
+     "flow": "vsphere/technology/storage/datastore-space-headroom",
+     "hands_off_to": [],
+     "id": "datastore-space",
+     "kind": "decision-tree",
+     "object": "Datastore",
+     "question": "Will this datastore run out of space, and how far can its thin disks be overcommitted?"
+    }
+   ],
+   "outside_scope": [
+    {
+     "answer": "Agent E2 says the question is outside Day 2 operations and points to Broadcom's installation and upgrade documentation.",
+     "examples": [
+      "How do I install VCF 9.1?",
+      "How do I upgrade vCenter?",
+      "Design a new VCF domain for me."
+     ],
+     "id": "day0-day1",
+     "source": "SCOPE-2 in the workspace brief; KNOWLEDGE-ENGINEERING.md, Scope: Day 2",
+     "what": "Design, installation, building, configuration as a project, and upgrades"
+    },
+    {
+     "answer": "Agent E2 says it has no availability flow, gives what its metric files hold about availability, and points to Broadcom's documentation for the failure itself.",
+     "examples": [
+      "The VM will not power on.",
+      "esx05 shows not responding.",
+      "Why did HA restart my VMs?"
+     ],
+     "id": "vm-down",
+     "roadmap": "after release 1.0",
+     "source": "project/plan.md, Not doing: availability flows after 1.0",
+     "what": "A VM, host or cluster is down (availability troubleshooting, PSOD, HA restarts)"
+    },
+    {
+     "answer": "Agent E2 says a breach needs a forensic investigation, not troubleshooting, and points to the security team and Broadcom's security advisories.",
+     "examples": [
+      "We think someone broke into vCenter. What do I check?",
+      "How do I investigate a compromised ESXi host?",
+      "Who logged in to my VM last night?"
+     ],
+     "id": "security-forensics",
+     "source": "project/knowledge-rules/flows.md: a breach gets a forensic investigation, not troubleshooting",
+     "what": "Investigating a breach"
+    },
+    {
+     "answer": "Agent E2 says it covers vSphere and VCF only, and names the platform the question is about.",
+     "examples": [
+      "Why is my Hyper-V VM slow?",
+      "How do I size an AWS instance?",
+      "Why does my Kubernetes pod restart?"
+     ],
+     "id": "other-platforms",
+     "source": "draft, inferred from the knowledge folders",
+     "what": "Other hypervisors and public clouds (Hyper-V, Nutanix, AWS, Azure), and Kubernetes itself"
+    },
+    {
+     "answer": "Agent E2 shows that the VM and its host are healthy, then hands the question to the application team.",
+     "examples": [
+      "How do I tune this SQL query?",
+      "Which JVM flags should I set for this application?",
+      "Why is my Oracle redo log slow?"
+     ],
+     "id": "application-internals",
+     "source": "draft, inferred: vm-slow, the last step, hands it to the application team",
+     "what": "Tuning inside an application or database, beyond its memory and CPU sizing in a VM"
+    },
+    {
+     "answer": "Agent E2 names the versions to check and points to Broadcom's knowledge base articles.",
+     "examples": [
+      "Which known bugs does vSphere 9.1 have?",
+      "Is there a bug in this ESXi build that causes purple screens?",
+      "What is fixed in the latest VCF patch?"
+     ],
+     "id": "live-bug-list",
+     "source": "vm-slow, the known-bug step: the list is outside the knowledge base",
+     "what": "The current list of known bugs for a release"
+    },
+    {
+     "answer": "The question is outside what Agent E2 answers today. Knowledge for it is planned for a later release.",
+     "examples": [
+      "Why is my vSAN datastore slow?",
+      "How full can I let vSAN get?",
+      "Which vSAN metrics show a resync problem?",
+      "How do I size a vSAN cluster for growth?"
+     ],
+     "id": "vsan",
+     "roadmap": "after release 1.0",
+     "source": "The author, 2026-12-20: outside scope; mark it as future roadmap",
+     "what": "vSAN performance and capacity"
+    },
+    {
+     "answer": "The question is outside what Agent E2 answers today. Knowledge for it is planned for a later release.",
+     "examples": [
+      "Why does the NSX distributed firewall drop this traffic?",
+      "How do I read NSX edge node metrics?",
+      "Is my NSX overlay causing the network latency?",
+      "Which NSX alarms matter for operations?"
+     ],
+     "id": "nsx",
+     "roadmap": "after release 1.0",
+     "source": "The author, 2026-12-20: outside scope; mark it as future roadmap",
+     "what": "NSX networking and firewall drops"
+    }
+   ],
+   "thin": [
+    {
+     "holds": "1 file",
+     "id": "gpu",
+     "source": "project/plan.md, coverage gaps",
+     "what": "GPU monitoring and capacity"
+    },
+    {
+     "cgroup limits and OOM)": null,
+     "holds": "no file",
+     "id": "linux-memory",
+     "page cache": null,
+     "source": "project/plan.md, Q-E2-247",
+     "what": "Linux memory (available against free"
+    },
+    {
+     "holds": "one overview file",
+     "id": "alert-definitions-detail",
+     "source": "project/plan.md, Q-E2-245",
+     "what": "Exact VCF Operations alert definitions and symptoms"
+    },
+    {
+     "holds": "configuration reviews only",
+     "id": "security",
+     "source": "project/plan.md, Not doing",
+     "what": "Security checks of the pillar"
+    },
+    {
+     "holds": "metric files, health check steps",
+     "id": "esxi-slow-cpu-memory",
+     "source": "flow list (inferred gap)",
+     "what": "An ESXi host is slow on CPU or memory (no host flow; only the storage one)"
     }
    ]
   },
@@ -6320,6 +7400,32 @@
      "step": 1,
      "unit": "ms",
      "value": 5
+    },
+    {
+     "id": "flow-vm-vmotion-downtime",
+     "kb": "vsphere/technology/cpu/troubleshooting/vm-cpu-contention-high",
+     "layer": "virtual-motherboard",
+     "meaning": "the guest was paused for more than a second at the end of a vMotion; expected under 200 ms, so a slow spell that starts there is explained (step 10)",
+     "metric": "vMotion Downtime",
+     "object": "VirtualMachine",
+     "operator": ">",
+     "source": "knowledge-base",
+     "step": 10,
+     "unit": "ms",
+     "value": 1000
+    },
+    {
+     "id": "flow-vm-vmotion-stun-time",
+     "kb": "vsphere/technology/cpu/troubleshooting/vm-cpu-contention-high",
+     "layer": "virtual-motherboard",
+     "meaning": "no guest instruction ran for more than a second in the switch-over after the memory precopy; expected under 200 ms (step 10)",
+     "metric": "vMotion Stun time",
+     "object": "VirtualMachine",
+     "operator": ">",
+     "source": "knowledge-base",
+     "step": 10,
+     "unit": "ms",
+     "value": 1000
     }
    ],
    "kpi": [
@@ -7141,6 +8247,108 @@
      ],
      "means": "VM slow troubleshooting flow contention Guest OS",
      "note": "A slow VM starts with the troubleshooting flow: Guest OS or VM (virtual motherboard), then contention before utilization, then configuration."
+    },
+    {
+     "files": [
+      "vsphere/object-types/cluster/cluster-slow",
+      "vsphere/technology/cpu/configuration/host-power-management"
+     ],
+     "id": "cluster-slow",
+     "match": [
+      "\\bcluster\\b[^.?\\n]{0,40}\\b(is|are|was|feels?|got|running|seems?) (very |really |so )?(slow|sluggish)",
+      "\\bslow cluster\\b",
+      "\\b(vms?|workloads?) (run|running|runs) slower\\b"
+     ],
+     "means": "cluster slow troubleshooting flow contention speed CPU frequency power management host",
+     "note": "A slow cluster is contention (work waits) or speed (work runs slower). Cluster Performance (%) reads contention only, so it can be green while a host held at a low frequency runs every VM on it slower."
+    },
+    {
+     "files": [
+      "vsphere/object-types/esxi/esxi-slow",
+      "vsphere/technology/cpu/configuration/host-power-management"
+     ],
+     "id": "esxi-slow",
+     "match": [
+      "\\b(esxi|esx|host)s?\\b[^.?\\n]{0,40}\\b(is|are|was|feels?|got|running|seems?) (very |really |so )?(slow|sluggish)",
+      "\\bslow (esxi|esx|host)\\b"
+     ],
+     "means": "ESXi host slow troubleshooting flow contention speed CPU frequency power management",
+     "note": "A slow host is contention (VMs wait) or speed (VMs run slower). ESXi Performance (%) reads contention only, so it can be green while the host runs at a low frequency."
+    },
+    {
+     "files": [
+      "vsphere/object-types/resource-pool/resource-pool-slow",
+      "vsphere/technology/cpu/troubleshooting/resource-pool-cpu-contention-high"
+     ],
+     "id": "resource-pool-slow",
+     "match": [
+      "\\bresource pools?\\b[^.?\\n]{0,40}\\b(is|are|was|feels?|got|running|seems?) (very |really |so )?(slow|sluggish)",
+      "\\bslow resource pools?\\b",
+      "\\bpool\\b[^.?\\n]{0,30}\\b(is|are) (very |really |so )?slow"
+     ],
+     "means": "resource pool slow troubleshooting flow limit shares reservation CPU memory",
+     "note": "A slow pool is contention of its VMs, often from a limit on the pool or a parent. The hosts can have spare CPU and memory, so host KPIs stay green."
+    },
+    {
+     "files": [
+      "vsphere/object-types/datastore/datastore-slow",
+      "vsphere/technology/storage/troubleshooting/host-storage-latency"
+     ],
+     "id": "datastore-slow",
+     "match": [
+      "\\bdatastores?\\b[^.?\\n]{0,40}\\b(is|are|was|feels?|got|running|seems?) (very |really |so )?(slow|sluggish)",
+      "\\bslow datastores?\\b",
+      "\\b(luns?|storage)\\b[^.?\\n]{0,30}\\b(is|are) (very |really |so )?slow"
+     ],
+     "means": "datastore slow troubleshooting flow disk latency IOPS limit array queue depth",
+     "note": "A slow datastore is read from the latency of its VMs on every host that mounts it. An IOPS limit on a virtual disk throttles a VM with the array idle.",
+     "unless": "\\bvsan\\b"
+    },
+    {
+     "files": [
+      "vsphere/object-types/distributed-port-group/port-group-slow",
+      "vsphere/technology/network/vnic-rx-drops"
+     ],
+     "id": "port-group-slow",
+     "match": [
+      "\\bport ?groups?\\b[^.?\\n]{0,40}\\b(is|are|was|feels?|got|running|seems?) (very |really |so )?(slow|sluggish)",
+      "\\bslow port ?groups?\\b",
+      "\\b(vm )?network\\b[^.?\\n]{0,30}\\b(is|are) (very |really |so )?slow"
+     ],
+     "means": "port group slow troubleshooting flow dropped packets traffic shaping Network I/O Control uplink",
+     "note": "A slow port group is read from dropped packets, the only network contention counter of a VM or a port. Traffic shaping or a vNIC limit caps the bandwidth with the uplinks idle.",
+     "unless": "\\b(nsx|vsan|kubernetes|k8s|wan|internet)\\b"
+    },
+    {
+     "files": [
+      "vsphere/object-types/distributed-switch/distributed-switch-slow",
+      "vsphere/object-types/distributed-port-group/port-group-slow"
+     ],
+     "id": "distributed-switch-slow",
+     "match": [
+      "\\b(distributed|virtual) switch(es)?\\b[^.?\\n]{0,40}\\b(is|are|was|feels?|got|running|seems?) (very |really |so )?(slow|sluggish)",
+      "\\bslow (distributed |virtual )?switch(es)?\\b",
+      "\\bdvs\\b[^.?\\n]{0,30}\\b(is|are) (very |really |so )?slow"
+     ],
+     "means": "distributed switch slow troubleshooting flow dropped packets Network I/O Control sibling port groups uplinks",
+     "note": "A slow distributed switch is read from dropped packets per switch, port and link aggregation group, at statistics level 3 through the API. Network I/O Control version 3 and its limits reach every port group.",
+     "unless": "\\b(nsx|vsan|kubernetes|k8s|wan|internet|physical|top of rack|tor)\\b"
+    },
+    {
+     "files": [
+      "vsphere/object-types/vm-folder/vm-folder-slow",
+      "guest-os/system/troubleshooting/ms-windows-slow",
+      "guest-os/system/troubleshooting/linux-os-slow"
+     ],
+     "id": "vm-folder-slow",
+     "match": [
+      "\\b(vm |vsphere |virtual machine )?folders?\\b[^.?\\n]{0,50}\\b(is|are|was|feels?|got|running|seems?) (very |really |so )?(slow|sluggish)",
+      "\\bslow (vm |vsphere )?folders?\\b",
+      "\\b(all|every|most)\\b[^.?\\n]{0,30}\\bvms?\\b[^.?\\n]{0,30}\\b(in|of) (the|one|a|this|that) (vm |vsphere )?folder\\b[^.?\\n]{0,40}\\b(slow|sluggish)"
+     ],
+     "means": "VM folder slow troubleshooting flow group of VMs shared Guest OS application breadth",
+     "note": "A folder is a group of VMs with no counter and no resource control. When all its VMs are slow, they share something: usually the application and the Guest OS, sometimes one host or datastore.",
+     "unless": "\\b(datastore folder|content library|vsan|kubernetes|k8s)\\b"
     },
     {
      "files": [
