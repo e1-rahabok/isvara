@@ -22,7 +22,7 @@ function exitPoint(r, p, d) {
 
 /**
  * `content`: from level1Content. `links`: { box name: [{ href, label }] } for the boxes whose flow exists as a page.
- * `words`: { title, legendScore, legendNone, legendHost, legendOpen, openFlow(label) } for the legend and the labels read aloud.
+ * `words`: { title, legendScore, legendNone, legendHost, openFlow(label) } for the legend and the labels read aloud.
  */
 export function drawLevel1(content, links, words) {
   const spot = places(content.boxes.map((b) => b.name));
@@ -85,8 +85,7 @@ export function drawLevel1(content, links, words) {
   out.push(`<g data-key="true"><rect x="12" y="${ky - 26}" width="${SIZE.width - 24}" height="90" rx="9" fill="#FFFFFF" stroke="#C9C9C9" stroke-width="1.2"/>`
     + `<rect x="30" y="${ky - 11}" width="46" height="22" rx="5" fill="${GREEN.fill}" stroke="${GREEN.stroke}" stroke-width="2"/><text x="88" y="${ky}" ${T}>${esc(words.legendScore)}</text>`
     + `<rect x="420" y="${ky - 11}" width="46" height="22" rx="5" fill="${GREY.fill}" stroke="${GREY.stroke}" stroke-width="2" stroke-dasharray="7 5"/><text x="478" y="${ky}" ${T}>${esc(words.legendNone)}</text>`
-    + `<path d="M 30 ${ky2} L 76 ${ky2}" stroke="${RED}" stroke-width="2.2" marker-end="url(#l1-head)" fill="none"/><text x="88" y="${ky2}" ${T}>${esc(words.legendHost)}</text>`
-    + `<circle cx="720" cy="${ky2}" r="10" fill="#FFFFFF" stroke="${ICON}" stroke-width="1.8"/><path d="M 717.5 ${ky2 - 4.5} L 723 ${ky2} L 717.5 ${ky2 + 4.5}" fill="none" stroke="${ICON}" stroke-width="2"/><text x="740" y="${ky2}" ${T}>${esc(words.legendOpen)}</text></g>`);
+    + `<path d="M 30 ${ky2} L 76 ${ky2}" stroke="${RED}" stroke-width="2.2" marker-end="url(#l1-head)" fill="none"/><text x="88" y="${ky2}" ${T}>${esc(words.legendHost)}</text></g>`);
   out.push('</svg>');
   return out.join('\n') + '\n';
 }

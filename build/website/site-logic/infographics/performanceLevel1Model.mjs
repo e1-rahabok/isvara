@@ -29,7 +29,6 @@ export function level1Model(wording, { record = null, records = null } = {}) {
     legendScore: wording('infographic-performance-level-1', 'legend-score'),
     legendNone: wording('infographic-performance-level-1', 'legend-none'),
     legendHost: wording('infographic-performance-level-1', 'legend-host'),
-    legendOpen: wording('infographic-performance-level-1', 'legend-open'),
     openFlow: (flow) => wording('infographic-performance-level-1', 'open-flow', { flow }),
   };
   const noFlow = content.boxes.map((b) => b.name).filter((n) => !links[n]);

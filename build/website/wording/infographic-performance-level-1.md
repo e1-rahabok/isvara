@@ -22,9 +22,9 @@ object with no score yet
 <!-- Shown: the key under the drawing, for a red arrow -->
 red arrow: the host knows it, VCF Operations does not show it
 
-## legend-open
-<!-- Shown: the key under the drawing, for the small arrow on a box -->
-opens its flow
+## back
+<!-- Shown: the link above the drawing that returns to the health check drawing -->
+Health check
 
 ## open-flow
 <!-- Shown: the name of a box that opens a flow, read aloud by a screen reader; {flow} is the title of the flow -->

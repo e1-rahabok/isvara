@@ -906,6 +906,7 @@
         },
         {
           "box": "Is it fast?",
+          "opens": "/infographics/performance-level-1",
           "sections": [
             {
               "book": "part-1",
