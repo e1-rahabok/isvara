@@ -52,6 +52,8 @@ Source: SCOPE-9; CONSTRAINT-11 (the Book text is the author's); the author, 2026
 
 Milestone: M4.5.
 
+A seventh drawing, the health check Level 0, is R-DIAGRAM-007.
+
 - Given the six drawings of the proposal
 - When each is built, at `/infographics/<id>`
 - Then the SP5 framework (`sp5`) shows Strategy, Policy, People and Process, the five pillars, Inventory and Configuration, and the Platform; each box opens its chapter of Part 1; it is also the front door of "the SP5 framework, in order" on `/learn`
