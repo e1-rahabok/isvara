@@ -80,13 +80,13 @@ export function drawLevel1(content, links, words) {
     }
   }
 
-  // The key, in a strip under the drawing.
-  const ky = 806, item = (x) => x;
-  out.push(`<g data-key="true"><rect x="12" y="${ky - 26}" width="${SIZE.width - 24}" height="62" rx="9" fill="#FFFFFF" stroke="#C9C9C9" stroke-width="1.2"/>`
-    + `<rect x="30" y="${ky - 11}" width="46" height="22" rx="5" fill="${GREEN.fill}" stroke="${GREEN.stroke}" stroke-width="2"/><text x="88" y="${ky}" dominant-baseline="central" font-size="14" fill="#222222">${esc(words.legendScore)}</text>`
-    + `<rect x="${item(300)}" y="${ky - 11}" width="46" height="22" rx="5" fill="${GREY.fill}" stroke="${GREY.stroke}" stroke-width="2" stroke-dasharray="7 5"/><text x="${item(358)}" y="${ky}" dominant-baseline="central" font-size="14" fill="#222222">${esc(words.legendNone)}</text>`
-    + `<path d="M 590 ${ky} L 636 ${ky}" stroke="${RED}" stroke-width="2.2" marker-end="url(#l1-head)" fill="none"/><text x="648" y="${ky}" dominant-baseline="central" font-size="14" fill="#222222">${esc(words.legendHost)}</text>`
-    + `<circle cx="1090" cy="${ky}" r="10" fill="#FFFFFF" stroke="${ICON}" stroke-width="1.8"/><path d="M 1087.5 ${ky - 4.5} L 1093 ${ky} L 1087.5 ${ky + 4.5}" fill="none" stroke="${ICON}" stroke-width="2"/><text x="1110" y="${ky}" dominant-baseline="central" font-size="14" fill="#222222">${esc(words.legendOpen)}</text></g>`);
+  // The key, in a strip under the drawing: two rows of two.
+  const ky = 806, ky2 = 842, T = 'dominant-baseline="central" font-size="14" fill="#222222"';
+  out.push(`<g data-key="true"><rect x="12" y="${ky - 26}" width="${SIZE.width - 24}" height="90" rx="9" fill="#FFFFFF" stroke="#C9C9C9" stroke-width="1.2"/>`
+    + `<rect x="30" y="${ky - 11}" width="46" height="22" rx="5" fill="${GREEN.fill}" stroke="${GREEN.stroke}" stroke-width="2"/><text x="88" y="${ky}" ${T}>${esc(words.legendScore)}</text>`
+    + `<rect x="420" y="${ky - 11}" width="46" height="22" rx="5" fill="${GREY.fill}" stroke="${GREY.stroke}" stroke-width="2" stroke-dasharray="7 5"/><text x="478" y="${ky}" ${T}>${esc(words.legendNone)}</text>`
+    + `<path d="M 30 ${ky2} L 76 ${ky2}" stroke="${RED}" stroke-width="2.2" marker-end="url(#l1-head)" fill="none"/><text x="88" y="${ky2}" ${T}>${esc(words.legendHost)}</text>`
+    + `<circle cx="720" cy="${ky2}" r="10" fill="#FFFFFF" stroke="${ICON}" stroke-width="1.8"/><path d="M 717.5 ${ky2 - 4.5} L 723 ${ky2} L 717.5 ${ky2 + 4.5}" fill="none" stroke="${ICON}" stroke-width="2"/><text x="740" y="${ky2}" ${T}>${esc(words.legendOpen)}</text></g>`);
   out.push('</svg>');
   return out.join('\n') + '\n';
 }

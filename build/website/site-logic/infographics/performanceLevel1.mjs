@@ -67,17 +67,17 @@ export function level1Content(record) {
   return { boxes, arrows, flows, noFlow, noFlowLine };
 }
 
-// The places of the boxes on a canvas of 1400 by 880: the stack of the performance map from the top (Cluster, ESXi host) down to
-// the Guest OS and what holds it. The columns are 365 apart so that the word on an arrow fits on its line.
+// The places of the boxes on a canvas of 1166 by 900: the stack of the performance map from the top (Cluster, ESXi host) down to
+// the Guest OS and what holds it. The columns are 320 apart so that the word on an arrow fits on its line.
 // Where the word of an arrow sits on its line, as a fraction from its box: the default is the middle. Two long lines that cross
 // (ESXi host with Datastore, Resource pool with VM) carry their words near their own box, clear of the crossing.
 export const LABEL_AT = {
   'ESXi host|Datastore': 0.2, 'Datastore|ESXi host': 0.2,
   'Resource pool|VM (virtual motherboard)': 0.2, 'VM (virtual motherboard)|Resource pool': 0.2,
 };
-export const SIZE = { width: 1400, height: 880 };
-const BOX = { w: 214, h: 50 };
-const COL = [125, 490, 855, 1270];
+export const SIZE = { width: 1166, height: 900 };
+const BOX = { w: 206, h: 50 };
+const COL = [103, 423, 743, 1063];
 const ROW = [70, 230, 390, 550, 710];
 const PLACE = {
   Cluster: [1, 0],
@@ -108,4 +108,6 @@ export function places(names) {
 }
 
 /** The text of a box for the list under the drawing and for a tap. */
-export const boxText = (b) => `${/[.!?]$/.test(b.role) ? b.role : `${b.role}.`} Object type: ${b.type}. Score: ${b.score}.`;
+// The score cell of the file is a metric name, or "Yes" for a box that has a score with no name given yet.
+const scoreWords = (score) => (/^yes$/i.test(score) ? 'it has a performance score' : score);
+export const boxText = (b) => `${/[.!?]$/.test(b.role) ? b.role : `${b.role}.`} Object type: ${b.type}. Score: ${scoreWords(b.score)}.`;

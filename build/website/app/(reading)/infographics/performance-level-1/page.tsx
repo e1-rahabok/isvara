@@ -35,7 +35,7 @@ export default function Page() {
       <h1 style={{ margin: '8px 0 12px' }}>{m.title}</h1>
       <p style={{ margin: '0 0 8px', color: 'var(--mute)', lineHeight: 1.6 }}>{m.description}</p>
       <p data-scroll-hint style={{ margin: '0 0 16px', fontSize: '14px', color: 'var(--mute)' }}>{wording(W, 'scroll-hint')}</p>
-      <Diagram svg={m.svg} boxes={(m.texts as Text[]).map((t) => ({ name: t.name, label: t.label, text: t.text, href: t.flows[0]?.href ?? '' }))} />
+      <Diagram hint={wording(W, 'hint')} svg={m.svg} boxes={(m.texts as Text[]).map((t) => ({ name: t.name, label: t.label, text: t.text, href: t.flows[0]?.href ?? '' }))} />
       {m.noFlow.length > 0 && (
         <p data-no-flow style={{ margin: '12px 0 0', fontSize: '14px', color: 'var(--mute)' }}>
           <strong>{wording(W, 'gap-heading')}:</strong> {m.noFlow.join(', ')}.

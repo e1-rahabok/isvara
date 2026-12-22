@@ -14,6 +14,10 @@ Which object to look at, and which one next, when something is slow. Open a box 
 <!-- Shown: the line above the drawing, for a screen narrower than the drawing, which scrolls inside its frame -->
 If the drawing is wider than the screen, scroll it sideways.
 
+## hint
+<!-- Shown: the line under the drawing before a box is picked -->
+Pick a box to read what it is. A click, a tap or Enter opens the Level 2 flow of a box that has one.
+
 ## legend-score
 <!-- Shown: the key under the drawing, for a green box -->
 object with a score
