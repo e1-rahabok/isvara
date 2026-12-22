@@ -1,6 +1,6 @@
 # Your review
 
-![Review loop: a knowledge file is read as the model sees it, reviewed, and you trace a wrong answer back to the source](images/08-review.svg)
+![Review loop: a knowledge file is read as the model sees it, reviewed, and you trace a wrong answer back to the source](images/09-review.svg)
 
 <details>
 <summary>Text of the diagram, for readers that cannot see it</summary>

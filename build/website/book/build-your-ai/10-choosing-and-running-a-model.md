@@ -1,6 +1,6 @@
 # Your choice of model
 
-![Three layers: knowledge and agent code stay, the open model can be swapped for a better one](images/09-model.svg)
+![Three layers: knowledge and agent code stay, the open model can be swapped for a better one](images/10-model.svg)
 
 <details>
 <summary>Text of the diagram, for readers that cannot see it</summary>

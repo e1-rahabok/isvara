@@ -1,6 +1,6 @@
 # Tags and links
 
-![A knowledge file carries tags that filter search and links that name the files read together](images/06-tags-links.svg)
+![A knowledge file carries tags that filter search and links that name the files read together](images/07-tags-links.svg)
 
 <details>
 <summary>Text of the diagram, for readers that cannot see it</summary>

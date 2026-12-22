@@ -1,6 +1,6 @@
 # Your first knowledge base
 
-![Six steps of a first knowledge base: ten questions, one source note, digest, lint, ask, fix at the source](images/10-first-base.svg)
+![Six steps of a first knowledge base: ten questions, one source note, digest, lint, ask, fix at the source](images/11-first-base.svg)
 
 <details>
 <summary>Text of the diagram, for readers that cannot see it</summary>
