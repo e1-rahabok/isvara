@@ -63,7 +63,7 @@ Source: DESIGN-6 (the top level as a table of contents; a map only for a name a 
 - And [README.md](../README.md) says in two sentences what the three top-level folders are and what the two fixed names hold, and has no table of folders
 - And no web address changes, and every check of the repository runs from `website/` as it ran from the top level
 - And the parallel site builds from `website/`: its Vercel project's Root Directory is set before the pull request merges, so the pull request's preview is the site that QA tests (R-DEPLOY-001)
-- And the live project and isvara.io do not change (R-DEPLOY-004, CONSTRAINT-10 in the workspace's [brief](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/brief.md))
+- And the live project and isvara.io do not change (R-DEPLOY-004, CONSTRAINT-10 in the workspace's [brief](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/brief.md)); this held when the step merged, before isvara.io moved to `isvara-next` on 2026-12-08
 - And a change the original makes to a moved file, such as the weekly book refresh, is taken over by hand into this repository with `take-export.mjs` (R-DEPLOY-003)
 - And no file in the five repositories names a path that the move removed: the rules files, the workflows, the workspace's tools and every document name the new one
 
@@ -74,7 +74,7 @@ Test scenarios:
 - T-REPO-013d (anywhere, manual by QA in a real browser, on the pull request's preview and again at `https://isvara-next.vercel.app` after the merge): the home page, one chapter of the Book with a figure, `/tools` and one calculator, `/health-check` with the sample estate, `/2am`, `/download` and `/fleet` show what the parallel site showed before the move, and an unknown address answers 404.
 - T-REPO-013e (anywhere, manual by QA, in a scratch clone): a commit on top of the original's `main` that changes one line of a book's Markdown file merges into the moved tree with no conflict, and the line arrives in `website/book/`; after the merge of the pull request, the sync workflow run on demand ends without an error.
 - T-REPO-013f (anywhere, manual by QA, a search of the five repositories): no rules file, workflow, tool or document names a path the move removed.
-- T-REPO-013g (anywhere, manual by QA through the Vercel connector, before and after the merge): the live project's Root Directory and its latest production deployment are the same before and after, and `https://isvara.io/` answers 200.
+- T-REPO-013g (anywhere, manual by QA through the Vercel connector, before and after the merge; written before isvara.io moved to `isvara-next` on 2026-12-08): the live project's Root Directory and its latest production deployment are the same before and after, and `https://isvara.io/` answers 200.
 
 ### R-REPO-014 The top level follows the order of the work
 
@@ -103,7 +103,7 @@ Source: the author, 2026-12-05, in [round 8](https://github.com/e1-rahabok/priva
 - And every file in the five repositories that names a path the move removed names the new path: the rules files, the workflows, the workspace's tools and every link in every document
 - And the move is made in three pull requests of moves only, each with QA's report: the documents first (`spec/` to `requirements/`, `design/` and `architecture/`), the tests second (`website/tests/` to `qa/`), the website and the application third (`website/` to `build/website/` and `fleet-console/` to `build/your-own-vcenter/`)
 - And before the third pull request merges, the Root Directory of the parallel site's Vercel project is set to `build/website`, so that the pull request's preview is the site that QA tests (R-DEPLOY-001)
-- And the live project and isvara.io do not change (R-DEPLOY-004, CONSTRAINT-10 in the workspace's [brief](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/brief.md))
+- And the live project and isvara.io do not change (R-DEPLOY-004, CONSTRAINT-10 in the workspace's [brief](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/brief.md)); this held when the step merged, before isvara.io moved to `isvara-next` on 2026-12-08
 - And `website/public/fleet-console/`, the old copy that R-TOOL-007 removes, moves with `website/` and is not deleted by this move
 
 Test scenarios:
