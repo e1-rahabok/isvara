@@ -1,5 +1,6 @@
 // The model of the page of the performance Level 1 drawing (R-DIAGRAM-008): the content of the export, the flows that exist as pages,
 // the svg, and the text of every box. Pure but for the export it reads (or the records it is given, for fixtures).
+import { AGENT_E2_REPO } from '../build-your-ai/rules.mjs';
 import { level1Content, level1Record, exportRecords, boxText, LEVEL1_ID } from './performanceLevel1.mjs';
 import { drawLevel1 } from './performanceLevel1Draw.mjs';
 
@@ -38,6 +39,7 @@ export function level1Model(wording, { record = null, records = null } = {}) {
     description: wording('infographic-performance-level-1', 'description'),
     svg: drawLevel1(content, links, words),
     texts: content.boxes.map((b) => ({ name: b.name, label: b.name, text: boxText(b), flows: links[b.name] ?? [] })),
+    reference: `${AGENT_E2_REPO}/blob/main/ai-knowledge/sp5-framework/performance/${LEVEL1_ID}.md`,
     noFlow,
     noFlowLine: content.noFlowLine,
     content,

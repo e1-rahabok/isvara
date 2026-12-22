@@ -191,7 +191,7 @@ Milestone: M4.5.
 - And the Book's text is unchanged (CONSTRAINT-11)
 
 Test scenarios:
-- T-DIAGRAM-008a (anywhere, page test): the page shows the boxes and arrows of the file; the arrows the file marks as host-only are red; the list holds the role and score of every box, and no word shows a level number.
+- T-DIAGRAM-008a (anywhere, page test): the page shows the boxes and arrows of the file; the arrows the file marks as host-only are red; the list holds the role and score of every box except a box whose role only says the model has no line for it yet (Datastore cluster), the page does not list the boxes that have no flow, and no word shows a level number; under the list stands one link, the word "Reference", that opens the file in the Agent E2 repository (E1, 2026-12-22: "Remove these lines ... Replace \"The boxes, arrows, scores and flows come from the Agent E2 file Performance Level 1.\", with a word \"Reference\". Make it a link that opens the actual page in Agent e2.").
 - T-DIAGRAM-008b (anywhere, page test; would fail if a box were drawn or linked from a copy kept here): with the export's Level 1 file changed in a fixture (a box renamed, a flow removed, an arrow label changed), the drawing, the links and the list change with it.
 - T-DIAGRAM-008c (anywhere, page test): Cluster, ESXi host, Resource pool, VM, Datastore, Port group, Distributed switch and vSphere VM Folder each open their flow; Guest OS shows a Windows link and a Linux link; Datastore cluster, Business Application, Kubernetes and Applications are not links.
 - T-DIAGRAM-008d (anywhere, automated by `npm run check:flow-links`): every flow the file names has a page; a planted missing flow fails and names it.

@@ -19,7 +19,7 @@ Shows which object to look at, and which one next, when something is slow. Each 
 
 ## Source of the content
 
-Agent E2's file Performance Level 1, from the export at the pinned commit. Only the places of the boxes are kept in the code.
+Agent E2's file for this drawing, from the export at the pinned commit; the page links it with the one word "Reference". Only the places of the boxes are kept in the code.
 
 The words: `build/website/wording/infographic-performance-level-1.md` (R-WORDING-006).
 

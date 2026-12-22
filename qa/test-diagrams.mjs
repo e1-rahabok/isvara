@@ -153,7 +153,7 @@ if (base) {
         expect(status === 200 && /<svg[^>]*data-diagram="level1"/.test(html), '008a: the Level 1 page shows no inline drawing')
         expect((html.match(/<g data-link=/g) ?? []).length === m.content.arrows.length, '008a: the Level 1 page does not draw every arrow of the file')
         const list = text(html.split('data-diagram-text')[1] ?? '')
-        for (const t of m.texts) expect(list.includes(t.text.slice(0, 50)), `008a: the list under the Level 1 drawing lacks the text of "${t.name}"`)
+        for (const t of m.texts.filter((x) => !/^In the model/i.test(x.text))) expect(list.includes(t.text.slice(0, 50)), `008a: the list under the Level 1 drawing lacks the text of "${t.name}"`)
         for (const b of ['Datastore cluster', 'Business Application', 'Kubernetes', 'Applications']) expect(!new RegExp(`<a[^>]*data-box="${b}"`).test(html), `008c: the box "${b}" has no flow and is a link`)
         for (const x of m.texts.filter((t) => t.flows.length)) for (const fl of x.flows) {
           expect(html.includes(`href="${fl.href}"`), `008c: the Level 1 page does not link ${fl.href}`)
@@ -164,7 +164,8 @@ if (base) {
         const [sitemap, llms] = [await (await fetch(new URL('/sitemap.xml', base))).text(), await (await fetch(new URL('/llms.txt', base))).text()]
         expect(!sitemap.includes(`/infographics/${LEVEL1}`) && !llms.includes(`/infographics/${LEVEL1}`), '008f: the Level 1 page is in the sitemap or llms.txt')
         for (const path of ['/read/part-1/your-private-cloud/sp5-framework', '/read/part-2/proactive-operations', '/learn']) expect(!(await get(path)).html.includes(`/infographics/${LEVEL1}`), `008f: ${path} links the Level 1 page`)
-        expect(flat.includes(m.noFlow[0]), '008a: the page does not say which boxes have no Level 2 flow')
+        expect(!html.includes('In the model') && !list.includes('No score yet') && !/no Level 2 flow/i.test(flat), '008a: the list holds a model-gap line or says which boxes have no flow')
+        expect(new RegExp(`<a[^>]*href="${m.reference.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}"[^>]*>Reference</a>`).test(html), '008a: the page has no Reference link to the Agent E2 file')
         // 008e: the page body is no wider than the screen at 375 and 1000 pixels, the frame scrolls inside itself, and the text is at least 11 pixels.
         for (const width of [375, 1000]) {
           const ctx = await browser.newContext({ viewport: { width, height: 900 } })
