@@ -128,7 +128,7 @@ if (base) {
         const list = html.split('data-diagram-text')[1] ?? ''
         for (const n of d.nodes) expect(text(list).includes(n.text.slice(0, 60)), `001b: the list under /infographics/${id} lacks the text of the box "${n.name}"`)
         // R-DIAGRAM-001, R-DIAGRAM-003 (E1, 2026-12-22): no kind word, no sentence under the title, no heading above the list, no source or not-official line (the cadence map's ported footer is the author's own).
-        expect(!/The text of every box/.test(t) && !/>\s*Infographic\s*</.test(html.split('<main')[1] ?? '') && (HTML.includes(id) || !/Not an official Broadcom or VMware publication|Source: Private Cloud/.test(t)), `003b: /infographics/${id} shows a kind word, the heading of the list, a source note or a not-official note`)
+        expect(!/<h2/.test((html.split('data-diagram-text')[1] ?? '').split('<ul')[0]) && !/>\s*Infographic\s*</.test(html.split('<main')[1] ?? '') && (HTML.includes(id) || !/Not an official Broadcom or VMware publication|Source: Private Cloud/.test(t)), `003b: /infographics/${id} shows a kind word, a heading above the list, a source note or a not-official note`)
         expect(!/Draft|has not reviewed|not reviewed/.test(t) && !/data-draft/.test(html) && /<meta name="robots" content="noindex/.test(html), `004a: /infographics/${id} shows a draft remark, or is not noindex`)
         const [sitemap, llms] = [await (await fetch(new URL('/sitemap.xml', base))).text(), await (await fetch(new URL('/llms.txt', base))).text()]
         expect(!sitemap.includes(`/infographics/${id}`) && !llms.includes(`/infographics/${id}`), `004a: /infographics/${id} is in the sitemap or llms.txt`)
