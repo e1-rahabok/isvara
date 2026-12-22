@@ -3789,8 +3789,8 @@
   },
   {
    "catalog_rows": [],
-   "changed": "2026-12-09",
-   "fingerprint": "95162a58706f54dc3e7279aa0a5a0f80d3f2f71c75d691cdb37ea988df3e3e73",
+   "changed": "2026-12-22",
+   "fingerprint": "02da31f1bc315180b8b1b0105abbefa22b5614d0ed3360533db61c581850fe82",
    "id": "sp5-framework/concepts/health-check",
    "images": [],
    "internal_derive": [
@@ -3835,7 +3835,7 @@
     },
     {
      "heading": "Definition",
-     "text": "- A check of one object across every pillar: is it up, is it fast, is it secure, will it be enough. The what: is the object healthy, at risk, or wasteful.\n- Always on an object type: VM, ESXi host, cluster, datastore, vSAN cluster, VCF Operations itself. Never on a technology: CPU, memory, storage and network are parts of an object, read inside its health check (VM CPU contention is a step of the VM health check).\n- Never on one pillar. Health is a property of the object; a pillar is one aspect of it. A capacity-only check misses a cluster that has room for 50 VMs and has lost HA; a performance-only check misses a host that runs fast on an unsupported version.\n- Proactive: no complaint and no alert starts it. It runs on a schedule (daily, twice a day; weekly and monthly with a longer data range) or on request (before a change, after a migration, on an estate seen for the first time). Cadence: `sp5-framework/concepts/proactive-operations`."
+     "text": "- A check of one object across every pillar: is it up, is it fast, is it secure, will it be enough. The what: is the object healthy, at risk, or wasteful.\n- Always on an object type: VM, ESXi host, cluster, datastore, vSAN cluster, VCF Operations itself. Never on a technology: CPU, memory, storage and network are parts of an object, read inside its health check (VM CPU contention is a step of the VM health check).\n- Never on one pillar. Health is a property of the object; a pillar is one aspect of it. A capacity-only check misses a cluster that has room for 50 VMs and has lost HA; a performance-only check misses a host that runs fast on an unsupported version.\n- Proactive: no complaint and no alert starts it. Two types: the check by the system, daily, not weekly; and the check by a human, a VMware System Admin, ideally twice a day (start of the working day, before leaving the office), who adds a weekly and a monthly cadence with a longer data range. A check also runs on request (before a change, after a migration, on an estate seen for the first time). Cadence: `sp5-framework/concepts/proactive-operations`."
     },
     {
      "heading": "Parent and children",
@@ -4592,8 +4592,8 @@
   },
   {
    "catalog_rows": [],
-   "changed": "2026-12-09",
-   "fingerprint": "3225ef6cc423f57b0fb523dfc3360c68db8b6f90c31c588373b918870acf3d6d",
+   "changed": "2026-12-22",
+   "fingerprint": "65454a61c0d152df0fe9765f8f699d77f9d8684325872193a9007002f2c142d9",
    "id": "sp5-framework/concepts/proactive-operations",
    "images": [
     {
@@ -4670,7 +4670,7 @@
     },
     {
      "heading": "Dual track: proactive and reactive",
-     "text": "- Two processes: reactive and proactive.\n- Reactive: starts from a complaint or an alert. A manual process for three types of problem, each with its own order of checks, the what before the why:\n  - Down: log, saturation, configuration, known bug.\n  - Slow: contention, consumption, configuration, known bug, log. Read the KPI.\n  - Breached (compromised): configuration, known bug, log.\n- Down and slow are troubleshooting. Breached is a forensic investigation, not troubleshooting.\n- The three orders are the same as the availability, performance and security steps of the health check: reactive enters one pillar directly; proactive walks all four.\n- Proactive: the health check (its four questions in order: availability, performance, security, capacity). It is a superset of reactive, because nobody knows yet whether there is a problem.\n  - Daily: a morning health check of configuration and state, with remediation by rules IT sets; important but not urgent symptoms, reviewed top down by someone who knows the environment.\n  - Weekly: deeper analysis over a longer data range.\n  - Monthly: overall performance analysis and baselining, covering consumer and provider.\n- Proactive findings go to a human expert, who decides the remediation; reactive findings go straight to remediation. Remediation examples: vMotion a VM, reboot Windows, restart a pod.\n- Known bugs are mostly configuration issues: an older version or incompatible settings.\n- Anomaly detection by mathematics alone gives false positives: it lacks the real-world business context. What looks abnormal can be normal, and the reverse (a month-end batch, a planned migration).\n![Reactive: complaint or alert → manual process: Down (log → saturation → configuration → known bug), Slow (contention → consumption → configuration → known bug → log), Breached (configuration → known bug → log) → remediation. Proactive: Daily (morning health check of configuration and state with rule-based remediation; important-but-not-urgent symptoms reviewed top down), Weekly (deeper analysis across longer data), Monthly (overall performance analysis and baselining of consumer and provider) → human expert → remediation](images/reactive-vs-proactive-operations-dual-track-diagram.png)\n- Troubleshooting cannot be eliminated; regular health checks with automatic remediation reduce it.\n- The checks must cover every manual check done today: automate the whole checklist.\n- The rules are finite and known: the logic experts use to troubleshoot performance can be automated. Most remediation is moving VMs out of a cluster, which needs no AI and can be automated too.\n- Daily check plus remediation, verified by a human, leaves the team free for corner cases.\n- The check is short, a few minutes when there is no problem, so it runs twice a day: start and end of the day. A problem it finds turns into troubleshooting, which takes as long as the problem needs."
+     "text": "- Two processes: reactive and proactive.\n- Reactive: starts from a complaint or an alert. A manual process for three types of problem, each with its own order of checks, the what before the why:\n  - Down: log, saturation, configuration, known bug.\n  - Slow: contention, consumption, configuration, known bug, log. Read the KPI.\n  - Breached (compromised): configuration, known bug, log.\n- Down and slow are troubleshooting. Breached is a forensic investigation, not troubleshooting.\n- The three orders are the same as the availability, performance and security steps of the health check: reactive enters one pillar directly; proactive walks all four.\n- Proactive: the health check (its four questions in order: availability, performance, security, capacity). It is a superset of reactive, because nobody knows yet whether there is a problem.\n  - Two types of health check: by the system, daily; by a human, a VMware System Admin, ideally twice a day (start of the working day, before leaving the office), who adds the weekly and monthly cadence.\n  - Daily: a morning health check of configuration and state, with remediation by rules IT sets; important but not urgent symptoms, reviewed top down by someone who knows the environment.\n  - Weekly: deeper analysis over a longer data range.\n  - Monthly: overall performance analysis and baselining, covering consumer and provider.\n- Proactive findings go to a human expert, who decides the remediation; reactive findings go straight to remediation. Remediation examples: vMotion a VM, reboot Windows, restart a pod.\n- Known bugs are mostly configuration issues: an older version or incompatible settings.\n- Anomaly detection by mathematics alone gives false positives: it lacks the real-world business context. What looks abnormal can be normal, and the reverse (a month-end batch, a planned migration).\n![Reactive: complaint or alert → manual process: Down (log → saturation → configuration → known bug), Slow (contention → consumption → configuration → known bug → log), Breached (configuration → known bug → log) → remediation. Proactive: Daily (morning health check of configuration and state with rule-based remediation; important-but-not-urgent symptoms reviewed top down), Weekly (deeper analysis across longer data), Monthly (overall performance analysis and baselining of consumer and provider) → human expert → remediation](images/reactive-vs-proactive-operations-dual-track-diagram.png)\n- Troubleshooting cannot be eliminated; regular health checks with automatic remediation reduce it.\n- The checks must cover every manual check done today: automate the whole checklist.\n- The rules are finite and known: the logic experts use to troubleshoot performance can be automated. Most remediation is moving VMs out of a cluster, which needs no AI and can be automated too.\n- Daily check plus remediation, verified by a human, leaves the team free for corner cases.\n- The check is short, a few minutes when there is no problem, so a human runs it twice a day, at the start of the working day and before leaving the office; the system runs its own check daily. A problem it finds turns into troubleshooting, which takes as long as the problem needs."
     },
     {
      "heading": "Day-to-day order",
@@ -4678,7 +4678,7 @@
     },
     {
      "heading": "A 24-hour day",
-     "text": "- Alerts arrive at random times, day and night: reactive.\n- Proactive work:\n  - NOC live screen: always on, review time about 5 seconds;\n  - daily check at 09:00: about 5 minutes when there is no problem; a problem found makes it longer, as long as that problem needs;\n  - weekly check: about 1 hour;\n  - monthly review: about 1 day.\n![00:00-24:00 timeline. Reactive: alerts at random times. Proactive: NOC live screen always on (5 seconds); daily check at 09:00 (the image says 10 minutes; it takes about 5 minutes when there is no problem); weekly check (1 hour); monthly review (1 day)](images/operations-24-hour-reactive-vs-proactive-timeline.png)\n- Morning sequence:\n  - 08:00-09:00: an automatic health optimization script runs and flags VCF components it cannot remediate.\n  - 09:00-09:30: a human expert reviews the script outcome and the daily dashboard, including the alert trend.\n  - 09:30-10:00: the team prepares the environment for the day's expected load, for example by approving rebalancing between clusters.\n- Cadence by item: critical business applications twice daily (minimum), tracked by both the application and infrastructure teams; daily check twice daily; NOC screens now; log analysis daily; alerts as they come.\n- Week-to-year: deep analysis and long-term planning by the Level 2 team, covering capacity, performance and configuration."
+     "text": "- Alerts arrive at random times, day and night: reactive.\n- Proactive work:\n  - NOC live screen: always on, review time about 5 seconds;\n  - daily check at 09:00: about 5 minutes when there is no problem; a problem found makes it longer, as long as that problem needs;\n  - weekly check: about 1 hour;\n  - monthly review: about 1 day.\n![00:00-24:00 timeline. Reactive: alerts at random times. Proactive: NOC live screen always on (5 seconds); daily check at 09:00 (the image says 10 minutes; it takes about 5 minutes when there is no problem); weekly check (1 hour); monthly review (1 day)](images/operations-24-hour-reactive-vs-proactive-timeline.png)\n- Morning sequence:\n  - 08:00-09:00: an automatic health optimization script runs and flags VCF components it cannot remediate.\n  - 09:00-09:30: a human expert reviews the script outcome and the daily dashboard, including the alert trend.\n  - 09:30-10:00: the team prepares the environment for the day's expected load, for example by approving rebalancing between clusters.\n- Cadence by item: critical business applications twice daily (minimum), tracked by both the application and infrastructure teams; the human check twice daily and the system check daily; NOC screens now; log analysis daily; alerts as they come.\n- Week-to-year: deep analysis and long-term planning by the Level 2 team, covering capacity, performance and configuration."
     },
     {
      "heading": "NOC live screen and daily check",
@@ -6993,8 +6993,8 @@
   },
   {
    "catalog_rows": [],
-   "changed": "2026-12-09",
-   "fingerprint": "6a0edecbfce13c174c0d8998c59a464dacb1d11a58984a451e93d0232c6057a9",
+   "changed": "2026-12-22",
+   "fingerprint": "22892b4fe1f3043a885bce7611acc4f5976489872b5915b30085cda87de3e93f",
    "id": "sp5-framework/outputs/system-engagement",
    "images": [
     {
@@ -9433,8 +9433,8 @@
   },
   {
    "catalog_rows": [],
-   "changed": "2026-12-21",
-   "fingerprint": "f89059c630777fc45421d87ae3ceb35bc253d2876b95957a5666f6480a2fc8fb",
+   "changed": "2026-12-22",
+   "fingerprint": "4ad092b79e08ac4b4b213e0b41c839b6f98f54d5ff060661b1e16f529947988e",
    "id": "vsphere/object-types/cluster/cluster-health-check",
    "images": [],
    "internal_derive": [
@@ -13457,8 +13457,8 @@
   },
   {
    "catalog_rows": [],
-   "changed": "2026-12-21",
-   "fingerprint": "b8e17dba4c41aa67cc546f7c4292282aba1717afbe14f09d547a68908e5f409c",
+   "changed": "2026-12-22",
+   "fingerprint": "213420e6b0eebcb49040a612a0d687611d1693d47bcac884c9ce26925ef2f545",
    "id": "vsphere/object-types/esxi/esxi-health-check",
    "images": [],
    "internal_derive": [
@@ -15082,8 +15082,8 @@
   },
   {
    "catalog_rows": [],
-   "changed": "2026-12-09",
-   "fingerprint": "dd91d1c0c18796fa7729a5abea86e44d13da3720901ee732f5187a535b8ccf90",
+   "changed": "2026-12-22",
+   "fingerprint": "16e2e7dd5a04acf45cb0b09e012139f57e87a505f715a0608c0379f67f789d07",
    "id": "vsphere/object-types/vm/vm-health-check",
    "images": [],
    "internal_derive": [

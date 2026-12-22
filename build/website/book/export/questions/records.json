@@ -2802,7 +2802,7 @@
    "id": "L4-100-ha-failover-percentage-uneven-hosts",
    "knowledge": [
     {
-     "fingerprint": "f89059c630777fc45421d87ae3ceb35bc253d2876b95957a5666f6480a2fc8fb",
+     "fingerprint": "4ad092b79e08ac4b4b213e0b41c839b6f98f54d5ff060661b1e16f529947988e",
      "id": "vsphere/object-types/cluster/cluster-health-check"
     },
     {
@@ -2823,7 +2823,7 @@
    "id": "L4-101-esxtop-load-average-at-full-utilization",
    "knowledge": [
     {
-     "fingerprint": "b8e17dba4c41aa67cc546f7c4292282aba1717afbe14f09d547a68908e5f409c",
+     "fingerprint": "213420e6b0eebcb49040a612a0d687611d1693d47bcac884c9ce26925ef2f545",
      "id": "vsphere/object-types/esxi/esxi-health-check"
     },
     {
@@ -3064,7 +3064,7 @@
    "id": "L4-110-vm-night-job-health-check-findings",
    "knowledge": [
     {
-     "fingerprint": "dd91d1c0c18796fa7729a5abea86e44d13da3720901ee732f5187a535b8ccf90",
+     "fingerprint": "16e2e7dd5a04acf45cb0b09e012139f57e87a505f715a0608c0379f67f789d07",
      "id": "vsphere/object-types/vm/vm-health-check"
     },
     {
@@ -3097,7 +3097,7 @@
    "id": "L4-111-host-health-check-which-host-opens-a-flow",
    "knowledge": [
     {
-     "fingerprint": "b8e17dba4c41aa67cc546f7c4292282aba1717afbe14f09d547a68908e5f409c",
+     "fingerprint": "213420e6b0eebcb49040a612a0d687611d1693d47bcac884c9ce26925ef2f545",
      "id": "vsphere/object-types/esxi/esxi-health-check"
     },
     {
@@ -3130,11 +3130,11 @@
    "id": "L4-112-busy-healthy-hosts-and-one-host-failure",
    "knowledge": [
     {
-     "fingerprint": "b8e17dba4c41aa67cc546f7c4292282aba1717afbe14f09d547a68908e5f409c",
+     "fingerprint": "213420e6b0eebcb49040a612a0d687611d1693d47bcac884c9ce26925ef2f545",
      "id": "vsphere/object-types/esxi/esxi-health-check"
     },
     {
-     "fingerprint": "f89059c630777fc45421d87ae3ceb35bc253d2876b95957a5666f6480a2fc8fb",
+     "fingerprint": "4ad092b79e08ac4b4b213e0b41c839b6f98f54d5ff060661b1e16f529947988e",
      "id": "vsphere/object-types/cluster/cluster-health-check"
     },
     {
@@ -3167,7 +3167,7 @@
    "id": "L4-113-cluster-percentile-hides-one-hot-host",
    "knowledge": [
     {
-     "fingerprint": "f89059c630777fc45421d87ae3ceb35bc253d2876b95957a5666f6480a2fc8fb",
+     "fingerprint": "4ad092b79e08ac4b4b213e0b41c839b6f98f54d5ff060661b1e16f529947988e",
      "id": "vsphere/object-types/cluster/cluster-health-check"
     },
     {
@@ -3196,7 +3196,7 @@
    "id": "L4-114-cluster-take-12-reserved-vms",
    "knowledge": [
     {
-     "fingerprint": "f89059c630777fc45421d87ae3ceb35bc253d2876b95957a5666f6480a2fc8fb",
+     "fingerprint": "4ad092b79e08ac4b4b213e0b41c839b6f98f54d5ff060661b1e16f529947988e",
      "id": "vsphere/object-types/cluster/cluster-health-check"
     },
     {
@@ -3241,7 +3241,7 @@
      "id": "vsphere/tools/vsphere-client/vcenter-statistics"
     },
     {
-     "fingerprint": "dd91d1c0c18796fa7729a5abea86e44d13da3720901ee732f5187a535b8ccf90",
+     "fingerprint": "16e2e7dd5a04acf45cb0b09e012139f57e87a505f715a0608c0379f67f789d07",
      "id": "vsphere/object-types/vm/vm-health-check"
     }
    ],
