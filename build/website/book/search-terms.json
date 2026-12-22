@@ -1,5 +1,5 @@
 {
- "commit": "2fc9dc7714e4d649256f9d4884835b20761607fa",
+ "commit": "fe2f3ad1feb613b91d3f1a5acb3c44c290867c5f",
  "glossary": [
   {
    "term": "ESXi",
@@ -1634,18 +1634,18 @@
    "text": "- \"High CPU Wait means the VM waits for disk or memory\" → wrong. Mostly idle time.\n- \"VM Wait equals Guest OS IO Wait\" → Guest OS IO wait can show as VM Run or VM Wait."
   },
   {
-   "id": "vsphere/technology/cpu/troubleshooting/cluster-cpu-contention-high",
-   "title": "Cluster CPU contention is high",
+   "id": "vsphere/technology/cpu/troubleshooting/cluster-cpu-slow",
+   "title": "Cluster CPU slow",
    "text": "- \"Cluster utilization is low, so contention cannot come from load\" → one host is full while the cluster total is low.\n- \"Few VMs affected means the cluster is fine\" → depth matters: one VM can be badly hit.\n- \"A good Cluster DRS Score means no VM suffers\" → the score is a weighted average of the VMs; a few low scores hide in it."
   },
   {
-   "id": "vsphere/technology/cpu/troubleshooting/esxi-cpu-contention-high",
-   "title": "ESXi CPU contention is high",
+   "id": "vsphere/technology/cpu/troubleshooting/esxi-cpu-slow",
+   "title": "ESXi CPU slow",
    "text": "- \"Host CPU Ready is low, so no VM waits\" → host contention averages its VMs. Read the worst VM and the 90th percentile.\n- \"Thread Utilization 50%, so half the host is free\" → in space yes. In speed every core may already run a thread.\n- \"Core Utilization is the capacity of the host\" → it counts a core as full when one thread runs. For capacity read Thread Utilization.\n- \"Usage above 100% means the host is overloaded\" → Usage is measured against the base clock. Turbo pushes it past 100%."
   },
   {
-   "id": "vsphere/technology/cpu/troubleshooting/resource-pool-cpu-contention-high",
-   "title": "Resource pool limit or shares hold back VMs",
+   "id": "vsphere/technology/cpu/troubleshooting/resource-pool-cpu-slow",
+   "title": "Resource pool CPU slow",
    "text": "- \"A CPU limit on one pool starves the VMs of its sibling pool\" → a limit caps only its own pool and frees CPU for the others.\n- \"A pool limit is felt the same on every host\" → the limit is cluster-wide; a VM on one host can be capped by load elsewhere in the pool.\n- \"A pool with High shares protects each of its VMs\" → without Scalable Shares the pool's shares are divided among its VMs; a crowded High pool can give each VM less than a sibling VM.\n- \"Many VMs show high Ready, so the cluster needs more hosts\" → check pool and VM limits first. Ready with spare host CPU, confined to one pool, is a limit."
   },
   {
@@ -1654,8 +1654,8 @@
    "text": "- \"Used is far below Run, so the VM needs more vCPUs\" → power saving and Hyper-Threading lower Used; more vCPUs do not change either.\n- \"CPU Used or Usage is high, so add vCPUs\" → read Run first. Turbo raises Used and Usage above Run, and adding vCPUs does not change the frequency; a vCPU shortage shows in Run and the Guest OS run queue."
   },
   {
-   "id": "vsphere/technology/cpu/troubleshooting/vm-cpu-contention-high",
-   "title": "VM CPU Contention or Latency is high",
+   "id": "vsphere/technology/cpu/troubleshooting/vm-cpu-slow",
+   "title": "VM CPU slow",
    "text": "- \"CPU Latency above 37.5% means CPU starvation\" → Hyper-Threading and frequency alone can cause it; Contention leaves both out.\n- \"Contention and Latency are the same\" → only before Aria Operations 8.18.\n- \"Use Latency as the KPI\" → too volatile. Use Ready.\n- \"High Ready, so add vCPUs\" → more vCPUs make co-scheduling harder and can raise Ready and Co-stop.\n- \"The host is overcommitted, so that is the cause\" → overcommit is a ratio on paper. The host's Thread and Core Utilization and the Ready of its VMs show whether VMs waited.\n- \"Shares guarantee CPU\" → shares act only under contention. A reservation is the guarantee.\n- \"Within one NUMA node, so size is cleared\" → a large VM within one node still sees Ready and Co-stop; spanning nodes makes it worse.\n- \"A vMotion in the window explains the slowness\" → most are fast; only a long downtime or stun time after the memory precopy does.\n- \"CPU affinity gives the VM its own cores\" → it limits where the VM runs and reserves nothing.\n- \"VMware Tools only adds a console\" → it brings the paravirtual drivers, which cut host CPU per IO."
   },
   {
@@ -1749,8 +1749,8 @@
    "text": "- \"Ballooned memory above zero means the VM is short of memory now\" → some ballooning is normal, and ballooning can reflect earlier reclamation. See `vsphere/technology/memory/metrics/virtual-motherboard/ballooned`.\n- \"No ballooning means no memory problem\" → the indicator is valid only when the balloon driver works. Check Swapped and Compressed too.\n- \"Guest swap activity proves host overcommitment\" → guest swap can have other causes. Check the host indicators first."
   },
   {
-   "id": "vsphere/technology/memory/esxi-memory-pressure",
-   "title": "ESXi memory pressure reclaims memory from VMs",
+   "id": "vsphere/technology/memory/esxi-memory-slow",
+   "title": "ESXi Memory slow",
    "text": "- \"Host Consumed near 100% is a problem\" → memory is cache; check balloon, swap in and VM contention.\n- \"Ballooning starts early, at a share of host memory well below full\" → it starts in the Soft State, see host-memory-states, section Ballooning start point.\n- \"Host memory Latency is low, so no VM waits\" → check the worst VM."
   },
   {
@@ -1914,8 +1914,8 @@
    "text": "- \"Consumed below Guest OS Used means a data error\" → check Shared and Zero pages."
   },
   {
-   "id": "vsphere/technology/memory/vm-memory-latency-high",
-   "title": "VM memory latency (contention) is high",
+   "id": "vsphere/technology/memory/vm-memory-slow",
+   "title": "VM Memory slow",
    "text": "- \"Balloon is in Latency\" → Latency excludes balloon.\n- \"Latency is low, so memory is not the cause\" → on a tiered host Latency does not count NVMe fetches; read NVMe wait first.\n- \"The host has free memory, so the VM cannot wait for memory\" → a limit, or pages swapped or compressed in the past, cause a wait on a host with free memory (`vsphere/object-types/cluster/concepts/cluster-utilization-vs-contention`)."
   },
   {
@@ -2009,8 +2009,8 @@
    "text": "- \"VM network latency is in vSphere\" → no such metric."
   },
   {
-   "id": "vsphere/technology/network/vnic-rx-drops",
-   "title": "vNIC receive drops",
+   "id": "vsphere/technology/network/vm-network-slow",
+   "title": "VM Network slow",
    "text": "- \"vSphere shows the drop reason\" → only vsish shows it.\n- \"The largest receive ring fixes every receive drop\" → with one receive queue, one vCPU drains the ring; turn on RSS in the guest instead.\n- \"Configure more receive queues than vCPUs for headroom\" → the queues a VM can use are capped by its vCPU count.\n- \"Receive drops on the vNIC are the network team's problem\" → a full VMXNET3 ring is caused and fixed in the Guest OS driver.\n- \"A larger receive ring stops the drops of a VM with high CPU Ready\" → the ring fills because the vCPU does not drain it; a larger ring only delays the drops. Check VM CPU Ready and Co-stop and the Guest OS CPU of the vCPU that handles receive."
   },
   {
@@ -2124,13 +2124,13 @@
    "text": "- \"The datastore has free space, so it is healthy\" → check whether it is used at all, by how many VMs, and from how many clusters.\n- \"Local datastores are fine for backup targets\" → backups there are forgotten, and backup reads compete with the VM.\n- \"The array is fast, so queue depth does not matter\" → a mismatch anywhere in the stack queues IO in the kernel.\n- \"Gold at the array means Gold in vSphere\" → priority must match at every layer.\n- \"vSAN Max can host a few VMs too\" → it is the array; VMs on it add a server dimension.\n- \"Plan new designs on vVols\" → vVols are deprecated from VCF 9.0 and will be removed in a future major release."
   },
   {
-   "id": "vsphere/technology/storage/troubleshooting/host-storage-latency",
-   "title": "ESXi storage latency is high",
+   "id": "vsphere/technology/storage/troubleshooting/esxi-storage-slow",
+   "title": "ESXi Storage slow",
    "text": "- \"Kernel latency should correlate with device latency\" → when both are healthy they need not.\n- \"The maximum latency of the hour shows the problem\" → use the 95th or 99th percentile per adapter and path."
   },
   {
-   "id": "vsphere/technology/storage/troubleshooting/vm-storage-performance-checks",
-   "title": "VM disk latency is high",
+   "id": "vsphere/technology/storage/troubleshooting/vm-storage-slow",
+   "title": "VM Storage slow",
    "text": "- \"Low IOPS, so latency cannot be a storage problem\" → queues add latency at any load.\n- \"The VM aggregate latency is fine, so every disk is fine\" → read each virtual disk."
   },
   {
@@ -4776,7 +4776,7 @@
       "datastore-slow",
       "port-group-slow",
       "esxi-cpu-contention",
-      "esxi-memory-pressure",
+      "esxi-memory-slow",
       "host-disk-latency",
       "vm-memory-latency"
      ],
@@ -4922,7 +4922,7 @@
       "Co-stop is red on our 24-vCPU VM.",
       "The VM CPU contention alert fired on web03."
      ],
-     "flow": "vsphere/technology/cpu/troubleshooting/vm-cpu-contention-high",
+     "flow": "vsphere/technology/cpu/troubleshooting/vm-cpu-slow",
      "hands_off_to": [
       "esxi-cpu-contention",
       "resource-pool-cpu-contention"
@@ -4960,7 +4960,7 @@
       "Many VMs on esx07 show Ready. Is the host out of CPU?",
       "Core Utilization is high but Thread Utilization is low on esx03. Is that a problem?"
      ],
-     "flow": "vsphere/technology/cpu/troubleshooting/esxi-cpu-contention-high",
+     "flow": "vsphere/technology/cpu/troubleshooting/esxi-cpu-slow",
      "hands_off_to": [
       "cluster-cpu-contention"
      ],
@@ -4977,7 +4977,7 @@
       "Pool Gold shows CPU Ready on every host. Is a limit set?",
       "Do the shares of this pool starve its VMs?"
      ],
-     "flow": "vsphere/technology/cpu/troubleshooting/resource-pool-cpu-contention-high",
+     "flow": "vsphere/technology/cpu/troubleshooting/resource-pool-cpu-slow",
      "hands_off_to": [
       "esxi-cpu-contention",
       "cluster-cpu-contention"
@@ -4996,7 +4996,7 @@
       "One host in PROD-CL02 is hot and the others idle. Why does DRS not move VMs?",
       "Cluster CPU is low, but VMs wait. What next?"
      ],
-     "flow": "vsphere/technology/cpu/troubleshooting/cluster-cpu-contention-high",
+     "flow": "vsphere/technology/cpu/troubleshooting/cluster-cpu-slow",
      "hands_off_to": [],
      "id": "cluster-cpu-contention",
      "kind": "troubleshooting",
@@ -5039,10 +5039,10 @@
       "Memory Contention is 3% on ACB001. Why?",
       "The VM is swapping at the host level. What is the cause?"
      ],
-     "flow": "vsphere/technology/memory/vm-memory-latency-high",
+     "flow": "vsphere/technology/memory/vm-memory-slow",
      "hands_off_to": [
       "memory-tiering-slowing-host",
-      "esxi-memory-pressure"
+      "esxi-memory-slow"
      ],
      "id": "vm-memory-latency",
      "kind": "troubleshooting",
@@ -5076,13 +5076,13 @@
       "Several VMs on esx07 are ballooned. Is the host short of memory?",
       "Is the memory State of this host Soft because of VM limits or real pressure?"
      ],
-     "flow": "vsphere/technology/memory/esxi-memory-pressure",
+     "flow": "vsphere/technology/memory/esxi-memory-slow",
      "hands_off_to": [
       "memory-tiering-slowing-host",
       "host-disk-latency",
       "cluster-health-check"
      ],
-     "id": "esxi-memory-pressure",
+     "id": "esxi-memory-slow",
      "kind": "troubleshooting",
      "object": "HostSystem",
      "question": "The worst VM Memory Latency on a host is high, or the host memory State is Soft or worse."
@@ -5096,7 +5096,7 @@
       "The VM shows 40 ms disk latency. Is it the array?",
       "Write latency on db01's log disk is high at night."
      ],
-     "flow": "vsphere/technology/storage/troubleshooting/vm-storage-performance-checks",
+     "flow": "vsphere/technology/storage/troubleshooting/vm-storage-slow",
      "hands_off_to": [
       "host-disk-latency"
      ],
@@ -5114,7 +5114,7 @@
       "DAVG is 25 ms on esx05. Where is the delay?",
       "All VMs on datastore DS-07 show latency. Host or array?"
      ],
-     "flow": "vsphere/technology/storage/troubleshooting/host-storage-latency",
+     "flow": "vsphere/technology/storage/troubleshooting/esxi-storage-slow",
      "hands_off_to": [],
      "id": "host-disk-latency",
      "kind": "troubleshooting",
@@ -5130,7 +5130,7 @@
       "droppedRx keeps rising on our firewall VM. Why?",
       "The Guest OS reports packet loss but the physical switch is clean."
      ],
-     "flow": "vsphere/technology/network/vnic-rx-drops",
+     "flow": "vsphere/technology/network/vm-network-slow",
      "hands_off_to": [],
      "id": "vm-rx-drops",
      "kind": "troubleshooting",
@@ -5159,7 +5159,7 @@
      "flow": "vsphere/object-types/esxi/esxi-health-check",
      "hands_off_to": [
       "esxi-cpu-contention",
-      "esxi-memory-pressure"
+      "esxi-memory-slow"
      ],
      "id": "esxi-health-check",
      "kind": "health-check",
@@ -7377,7 +7377,7 @@
    "flow": [
     {
      "id": "flow-esxi-disk-kernel-latency",
-     "kb": "vsphere/technology/storage/troubleshooting/host-storage-latency",
+     "kb": "vsphere/technology/storage/troubleshooting/esxi-storage-slow",
      "layer": "hypervisor",
      "meaning": "commands wait in the VMkernel, mostly in a queue: read QAVG and the queue depths at each level (step 2)",
      "metric": "ESXi Disk Kernel Latency (KAVG)",
@@ -7390,7 +7390,7 @@
     },
     {
      "id": "flow-esxi-disk-device-latency",
-     "kb": "vsphere/technology/storage/troubleshooting/host-storage-latency",
+     "kb": "vsphere/technology/storage/troubleshooting/esxi-storage-slow",
      "layer": "physical",
      "meaning": "the time is spent from the HBA to the array and back: check the array, then the fabric or the HBA configuration (step 3)",
      "metric": "ESXi Disk Device Latency (DAVG)",
@@ -7403,7 +7403,7 @@
     },
     {
      "id": "flow-vm-vmotion-downtime",
-     "kb": "vsphere/technology/cpu/troubleshooting/vm-cpu-contention-high",
+     "kb": "vsphere/technology/cpu/troubleshooting/vm-cpu-slow",
      "layer": "virtual-motherboard",
      "meaning": "the guest was paused for more than a second at the end of a vMotion; expected under 200 ms, so a slow spell that starts there is explained (step 10)",
      "metric": "vMotion Downtime",
@@ -7416,7 +7416,7 @@
     },
     {
      "id": "flow-vm-vmotion-stun-time",
-     "kb": "vsphere/technology/cpu/troubleshooting/vm-cpu-contention-high",
+     "kb": "vsphere/technology/cpu/troubleshooting/vm-cpu-slow",
      "layer": "virtual-motherboard",
      "meaning": "no guest instruction ran for more than a second in the switch-over after the memory precopy; expected under 200 ms (step 10)",
      "metric": "vMotion Stun time",
@@ -8278,7 +8278,7 @@
     {
      "files": [
       "vsphere/object-types/resource-pool/resource-pool-slow",
-      "vsphere/technology/cpu/troubleshooting/resource-pool-cpu-contention-high"
+      "vsphere/technology/cpu/troubleshooting/resource-pool-cpu-slow"
      ],
      "id": "resource-pool-slow",
      "match": [
@@ -8292,7 +8292,7 @@
     {
      "files": [
       "vsphere/object-types/datastore/datastore-slow",
-      "vsphere/technology/storage/troubleshooting/host-storage-latency"
+      "vsphere/technology/storage/troubleshooting/esxi-storage-slow"
      ],
      "id": "datastore-slow",
      "match": [
@@ -8307,7 +8307,7 @@
     {
      "files": [
       "vsphere/object-types/distributed-port-group/port-group-slow",
-      "vsphere/technology/network/vnic-rx-drops"
+      "vsphere/technology/network/vm-network-slow"
      ],
      "id": "port-group-slow",
      "match": [
@@ -8419,7 +8419,7 @@
      "files": [
       "sp5-framework/capacity/rightsizing",
       "vsphere/technology/cpu/metrics/virtual-motherboard/co-stop",
-      "vsphere/technology/cpu/troubleshooting/vm-cpu-contention-high"
+      "vsphere/technology/cpu/troubleshooting/vm-cpu-slow"
      ],
      "id": "add-vcpu",
      "match": [

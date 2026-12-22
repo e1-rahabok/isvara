@@ -57,6 +57,7 @@ What each page does, in one short file per page, is in [pages/](pages), with its
 | `/concept` | The whole product explained as one design. For: Leader. | parallel only, M4 | R-CONTENT-023 |
 | `/infographics/io-path` | The storage I/O path as a drawing, with links to the Book. For: Reader. | parallel only, M4 | R-CONTENT-014 |
 | `/infographics/<id>` | Six drawings, not indexed until reviewed. For: Reader. | parallel only, M4.5 | R-DIAGRAM-003 |
+| `/infographics/performance-level-1` | The performance map, each object opening its Level 2 flow, not indexed until reviewed. For: Reader. | live, M4.5 | R-DIAGRAM-008 |
 | `/safety` | How the guard and the evals keep Ask safe. For: Leader. | planned, M5 | R-ASK-012 |
 | `/practice` | Practice: the page that leads to every round. For: Reader. | parallel only, M6 | R-PRACTICE-001 |
 | `/practice/quiz` | A quiz round on a path or crossing. For: Reader. | parallel only, M6 | R-PRACTICE-002 |
@@ -131,6 +132,7 @@ The same pages as the tables, by how a visitor moves down from the home page.
 ├── /infographics/alert-flow        How a finding becomes an alert, and what happens to it
 ├── /infographics/pillars           How the five pillars and their drivers relate
 ├── /infographics/consumer-provider The consumer and provider view of the private cloud
+├── /infographics/performance-level-1 The performance map, with each object opening its Level 2 flow
 ├── /how-its-built                  The tutorial
 │   └── /how-its-built/<chapter>
 ├── /build-your-ai                  Build Your AI, with its chapters

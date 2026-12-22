@@ -1,17 +1,23 @@
 // The page tests of the diagrams (R-DIAGRAM-001 to R-DIAGRAM-004), and their rules on fixtures:
-//   T-DIAGRAM-001a, 001b, 001c, 002b, 003a, 003b, 003c, 004a, 004c, and, for the drawings ported so far (PORTED), 005a and 005c.
+//   T-DIAGRAM-008a, 008b, 008c, 008e, 008f (the performance Level 1 drawing, R-DIAGRAM-008; 008d is check:flow-links),
+//   T-DIAGRAM-007a, 007b, 007c, 007d (the health check Level 0 drawing, R-DIAGRAM-007), T-DIAGRAM-001a, 001b, 001c, 002b, 003a, 003b, 003c, 004a, 004c, and, for the drawings ported so far (PORTED), 005a and 005c.
 //   node ../../qa/test-diagrams.mjs                                the rules on fixtures, no server
 //   BASE_URL=http://localhost:3000 node ../../qa/test-diagrams.mjs  also the pages of a running build, in Chromium (CHROME_PATH names a Chrome)
-//   BASE_URL=... LIVE=1 node ../../qa/test-diagrams.mjs             a build made as isvara.io: the six addresses answer 404 and no page links them
+//   BASE_URL=... LIVE=1 node ../../qa/test-diagrams.mjs             a build made as isvara.io: the six addresses answer 404, the Level 0 address answers with noindex, and no page links them
 import { readFileSync } from 'node:fs'
 import { DIAGRAMS, drawDiagram, ids } from '../build/website/site-logic/infographics/diagrams.mjs'
 import { diagramsOfPage, indexedDiagrams, isUnreviewedDiagram, shownDiagrams } from '../build/website/site-logic/infographics/diagramRules.mjs'
+import { level1Model, missingFlows } from '../build/website/site-logic/infographics/performanceLevel1Model.mjs'
+import { fileWording } from '../build/website/site-logic/infographics/diagramWords.mjs'
+import { problems as svgProblems } from './check-drawings.mjs'
 import { req } from './lib/website-modules.mjs'
 import { wordingEntry } from './lib/wording.mjs'
 
 const problems = []
 const expect = (ok, what) => { if (!ok) problems.push(what) }
 const SIX = ['sp5', 'proactive', 'cadence', 'alert-flow', 'pillars', 'consumer-provider']
+const LEVEL0 = 'health-check-level-0'   // the seventh drawing (R-DIAGRAM-007)
+const SEVEN = [...SIX, LEVEL0]
 // The drawings rebuilt from their originals so far: each has qa/diagram-originals/<id>.json (R-DIAGRAM-005). The list grows as each is ported.
 const PORTED = ['cadence']
 const PORTED_SVG = ['sp5', 'alert-flow', 'proactive', 'consumer-provider', 'pillars']   // drawings ported as SVG at the original's positions (R-DIAGRAM-005)
@@ -30,6 +36,12 @@ const HTML = ['cadence']   // drawings whose original is a page in HTML, ported 
   expect(onParallel.length === 2 && onParallel.find((x) => x.id === 'unreviewed').unreviewed === true && onParallel.find((x) => x.id === 'done').unreviewed === false, '004c: on the parallel site a Book page lists both diagrams, one flagged unreviewed for the page (noindex) and one not')
   expect(diagramsOfPage(map, 'part-3', 'cpu', pageOf, { live: true }).map((x) => x.id).join() === 'done', '004c: built as isvara.io, a Book page links only a reviewed diagram')
   expect(shownDiagrams({ diagrams: map.diagrams.slice(0, 1) }, { live: true }).length === 0, '004c: built as isvara.io, an unreviewed diagram is not built')
+  // R-DIAGRAM-007: a diagram that opens before review is built on isvara.io, and still has no link and no sitemap entry there.
+  const early = { diagrams: [{ id: 'early', openBeforeReview: true, boxes: [{ box: 'A', sections: [{ book: 'part-3', page: 'cpu', heading: 'Architecture' }] }] }, ...map.diagrams.slice(0, 1)] }
+  expect(shownDiagrams(early, { live: true }).map((x) => x.id).join() === 'early', '007d: built as isvara.io, a diagram that opens before review is not built, or an unreviewed one without the field is')
+  expect(diagramsOfPage(early, 'part-3', 'cpu', () => ({ book: 'part-3', page: 'cpu' }), { live: true }).length === 0, '007d: built as isvara.io, a page links a diagram that is not reviewed')
+  expect(diagramsOfPage(early, 'part-3', 'cpu', () => ({ book: 'part-3', page: 'cpu' }), { live: false }).length === 2, '004c: on the parallel site a page does not list every diagram')
+  expect(indexedDiagrams(early).length === 0, '007d: a diagram that opens before review is in the sitemap')
   expect(diagramsOfPage(map, 'part-3', 'memory', pageOf, { live: false }).length === 0, '004c: a page no diagram lists shows no link')
 }
 
@@ -45,8 +57,66 @@ const HTML = ['cadence']   // drawings whose original is a page in HTML, ported 
   expect(!part.includes('data-box="Strategy"') && part.includes('data-box="Policy"'), '002b: a box with no section is drawn, or a box with one is not')
   expect(!/data-link="Strategy\|/.test(part), '002b: an arrow of a box that is not drawn is drawn')
   expect(DIAGRAMS.every((x) => x.nodes.every((n) => n.label.length && (n.text.length > 20 || (x.id === 'pillars' && n.text === '')))), '001b: a box has no label or no text of its own (the pillars drawing keeps no text for a box whose tooltip the file lacks, R-DIAGRAM-005)')
-  expect(SIX.every((id) => ids().includes(id)) && ids().length === 6, `003b: the diagrams are ${ids()}, wanted the six`)
+  expect(SEVEN.every((id) => ids().includes(id)) && ids().length === 7, `003b: the diagrams are ${ids()}, wanted the six and the health check Level 0`)
   expect(!ids().some((id) => /finding-flow|alert-decision/.test(id)), '003c: a second drawing of the finding flow or the alert decision flow exists')
+}
+
+// T-DIAGRAM-007a and 007b on fixtures: the drawing is read from the export's record, with nothing kept here but the places of the boxes.
+{
+  const { level0Nodes, level0Content } = await import('../build/website/site-logic/infographics/healthCheckLevel0.mjs')
+  const d = DIAGRAMS.find((x) => x.id === LEVEL0)
+  const links = Object.fromEntries(d.nodes.map((n) => [n.name, `/read/part-1/x#${n.name.length}`]))
+  const svg = drawDiagram(d, links)
+  expect(d.nodes.length === 6 && d.arrows.length === 5 && (svg.match(/data-box=/g) ?? []).length === 6, '007a: the drawing has not six boxes and five arrows')
+  expect(/data-arrow-label="Present Health\|Future Health"[^>]*>Risk</.test(svg) && d.arrows.filter((a) => a.label).length === 1, '007a: the arrow from Present Health to Future Health does not carry the word Risk, or another arrow carries a word')
+  expect(d.nodes.every((n) => n.text.length > 20), '007a: a box has no question and meaning for the list under the drawing')
+  const fixture = { id: 'sp5-framework/concepts/health-check-level-0', sections: [
+    { heading: 'Relationships', text: '| ID | From | To | Label |\n|---|---|---|---|\n| `a-b` | Present Health | Future Health | Danger |' },
+    { heading: 'Boxes', text: '| Box | Pillar | Question | Meaning |\n|---|---|---|---|\n| Present Health | none | Question one? | Meaning one. |\n| Future Health | none | Question two? | Meaning two. |' }] }
+  const f = level0Nodes(fixture)
+  expect(f.nodes.length === 2 && f.nodes[0].text === 'Question one? Meaning one.' && f.arrows[0].label === 'Danger', '007b: the drawing does not follow the record of the export')
+  expect(level0Content(fixture).boxes.length === 2, '007b: the content is not read from the record given')
+  let named = false
+  try { level0Nodes({ id: 'x', sections: [{ heading: 'Relationships', text: '| a |\n|---|\n' }, { heading: 'Boxes', text: '| Box | P | Q | M |\n|---|---|---|---|\n| Surprise box | none | q | m |' }] }) } catch (e) { named = /Surprise box/.test(e.message) }
+  expect(named, '007b: a box the export adds is drawn without a place, or fails without naming it')
+}
+
+
+// T-DIAGRAM-008a and 008b on fixtures: the Level 1 drawing, its links and its list follow the record of the export, with nothing kept here
+// but the places of the boxes.
+const LEVEL1 = 'performance-level-1'
+const L1BOXES = ['Cluster', 'ESXi host', 'Resource pool', 'VM (virtual motherboard)', 'Guest OS', 'Business Application', 'Datastore', 'Datastore cluster', 'Port group', 'Distributed switch', 'vSphere VM Folder', 'Kubernetes', 'Applications']
+const L1LINKED = ['Cluster', 'ESXi host', 'Resource pool', 'VM (virtual motherboard)', 'Datastore', 'Port group', 'Distributed switch', 'vSphere VM Folder']
+{
+  const m = level1Model(fileWording)
+  const svg = m.svg
+  const drawnBoxes = new Set([...svg.matchAll(/data-box="([^"]+)"/g)].map((x) => x[1].replace(/&amp;/g, '&')))
+  expect(L1BOXES.every((b) => drawnBoxes.has(b)) && drawnBoxes.size === L1BOXES.length, `008a: the Level 1 drawing draws ${[...drawnBoxes]}, wanted the 13 boxes of the file`)
+  expect((svg.match(/<g data-link=/g) ?? []).length === 29 && m.content.arrows.length === 29, '008a: the Level 1 drawing has not the 29 arrows of the file')
+  expect(m.content.arrows.every((a) => a.label && svg.includes(`>${a.label.replace(/&/g, '&amp;')}</text>`)), '008a: an arrow of the Level 1 drawing carries no word')
+  const hostOnly = m.content.arrows.filter((a) => a.hostOnly).length
+  expect(hostOnly === 4 && (svg.match(/stroke="#C62828" stroke-width="2.2" marker-end/g) ?? []).length === hostOnly + 1, `008a: the arrows the file marks as host-only are not the red ones (file: ${hostOnly})`)
+  expect(m.content.boxes.filter((b) => b.scored).length === 6 && (svg.match(/stroke-dasharray="7 5"\/>/g) ?? []).length === 7 + 1, '008a: the boxes with no score yet are not the dashed ones')
+  expect(m.texts.every((t) => t.text.length > 20) && /Score: .*Performance/.test(m.texts.find((t) => t.name === 'Cluster').text) && !/Level [0-9]/.test(m.title + m.description + m.texts.map((t) => t.text).join(' ')), '008a: a box has no role or score in the list, or the page shows a Level number to a reader')
+  expect(svgProblems(svg, { siteLinks: true }).length === 0, `008a: the Level 1 svg is not a clean drawing: ${svgProblems(svg, { siteLinks: true })}`)
+  // 008c: the flows that exist open; a box with no flow is not a link; Guest OS offers two.
+  const linked = (name) => svg.includes(`data-box="${name}" tabindex="0"`)
+  expect(L1LINKED.every(linked), `008c: a box with a flow is not a link: ${L1LINKED.filter((b) => !linked(b))}`)
+  expect(['Datastore cluster', 'Business Application', 'Kubernetes', 'Applications'].every((b) => !linked(b) && new RegExp(`data-box="${b}" data-plain`).test(svg)), '008c: a box with no flow is a link, or is not drawn plain')
+  expect(!linked('Guest OS') && (svg.match(/data-box-flow="Guest OS"/g) ?? []).length === 2 && />Windows</.test(svg) && />Linux</.test(svg), '008c: Guest OS does not offer exactly Windows and Linux')
+  expect((svg.match(/href="\/knowledge\//g) ?? []).length === 10, '008c: the page does not open the ten flows of the file')
+  // 008b: change the record and the drawing follows.
+  const { level1Record, exportRecords } = await import('../build/website/site-logic/infographics/performanceLevel1.mjs')
+  const record = JSON.parse(JSON.stringify(level1Record()))
+  const sec = (h) => record.sections.find((x) => x.heading === h)
+  sec('Relationships').text = sec('Relationships').text.replace('| Find hot spots | no |', '| Look wider | no |')
+  sec('Next flow of each box').text = sec('Next flow of each box').text.replace(/^- Cluster: .*$/m, '- Cluster: `vsphere/object-types/cluster/no-such-flow`.')
+  const changed = level1Model(fileWording, { record })
+  expect(/>Look wider</.test(changed.svg), '008b: the drawing does not follow a changed label of the record')
+  expect(!changed.svg.includes('data-box="Cluster" tabindex="0"'), '008b: a box is linked to a flow that has no page')
+  expect(missingFlows(record, exportRecords()).some((x) => x.box === 'Cluster' && /no-such-flow/.test(x.id)), '008b: a flow with no page is not reported')
+  const named = (() => { try { const r2 = JSON.parse(JSON.stringify(record)); const b = r2.sections.find((x) => x.heading === 'Boxes'); b.text = b.text.replace('| Cluster | ClusterComputeResource', '| Surprise box | T | R |\n| Cluster | ClusterComputeResource'); level1Model(fileWording, { record: r2 }); return false } catch (e) { return /Surprise box/.test(e.message) } })()
+  expect(named, '008b: a box the export adds is drawn without a place, or fails without naming it')
 }
 
 const base = process.env.BASE_URL
@@ -57,7 +127,18 @@ if (base) {
   const text = (html) => html.replace(/<script[\s\S]*?<\/script>/g, ' ').replace(/<style[\s\S]*?<\/style>/g, ' ').replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/&#x27;/g, "'").replace(/&quot;/g, '"').replace(/\s+/g, ' ')
   if (process.env.LIVE) {
     // T-DIAGRAM-004c: built as isvara.io.
-    for (const id of SIX) expect((await get(`/infographics/${id}`)).status === 404, `004c: /infographics/${id} answers on a build made as isvara.io`)
+    for (const id of SEVEN.filter((x) => x !== LEVEL0)) expect((await get(`/infographics/${id}`)).status === 404, `004c: /infographics/${id} answers on a build made as isvara.io`)
+    // T-DIAGRAM-007d: the Level 0 drawing opens at its address before the review, for the author, and nowhere else.
+    {
+      const r = await get(`/infographics/${LEVEL0}`)
+      expect(r.status === 200 && /noindex/.test(r.html), '007d: built as isvara.io, the Level 0 page does not answer, or is open to search engines')
+      const sitemap = await get('/sitemap.xml')
+      expect(!/infographics/.test(sitemap.html), '007d: built as isvara.io, the sitemap lists a diagram')
+      const llms = await get('/llms.txt')
+      expect(!/infographics/.test(llms.html), '007d: built as isvara.io, llms.txt lists a diagram')
+    }
+    // T-DIAGRAM-008f: the Level 1 page is built on isvara.io (E1, 2026-12-22), not indexed, and no Book page links it.
+    { const r = await get(`/infographics/${LEVEL1}`); expect(r.status === 200 && /<meta name="robots" content="noindex/.test(r.html), '008f: the Level 1 page is not built on a build made as isvara.io, or is open to search engines') }
     for (const path of ['/read/part-2/proactive-operations', '/read/part-1/your-private-cloud/sp5-framework', '/learn']) {
       const r = await get(path)
       expect(r.status === 200 && !/\/infographics\//.test(r.html), `004c: ${path}, built as isvara.io, links a diagram`)
@@ -66,10 +147,64 @@ if (base) {
     const browser = await chromium.launch({ ...(exe ? { executablePath: exe } : { channel: 'chrome' }), args: ['--no-sandbox'] })
     try {
       const pages = {}
-      for (const id of SIX) pages[id] = await get(`/infographics/${id}`)
+      for (const id of SEVEN) pages[id] = await get(`/infographics/${id}`)
+
+      // T-DIAGRAM-007a, 007c, 007d on the page of the health check Level 0 drawing.
+      {
+        const { status, html } = pages[LEVEL0]
+        const flat = text(html)
+        expect(status === 200 && /Risk/.test(flat), '007a: the Level 0 page does not show the word Risk')
+        expect(/is it up\?/i.test(flat) && /is it fast\?/i.test(flat) && /is it safe\?/i.test(flat) && /Capacity/.test(flat), '007a: the list under the drawing lacks a question')
+        expect(/>Health</.test(html) && /Daily Health Check/.test(flat), '007c: the Level 0 page does not link the Health section and the Daily Health Check section')
+        expect(/noindex/.test(html), '007d: the Level 0 page is open to search engines before the author reviews it')
+        expect(!/\bLevel [0-4]\b/.test(flat) && /<title>Health check · Infographic/.test(html) && /<h1[^>]*>Health check<\/h1>/.test(html), '007e: the Level 0 page shows a level label, or its title is not Health check')
+      }
+
+
+      // T-DIAGRAM-008a, 008c, 008e, 008f on the page of the performance Level 1 drawing.
+      {
+        const { status, html } = await get(`/infographics/${LEVEL1}`)
+        const flat = text(html)
+        const m = level1Model(fileWording)
+        expect(status === 200 && /<svg[^>]*data-diagram="level1"/.test(html), '008a: the Level 1 page shows no inline drawing')
+        expect((html.match(/<g data-link=/g) ?? []).length === m.content.arrows.length, '008a: the Level 1 page does not draw every arrow of the file')
+        const list = text(html.split('data-diagram-text')[1] ?? '')
+        for (const t of m.texts.filter((x) => !/^In the model/i.test(x.text))) expect(list.includes(t.text.slice(0, 50)), `008a: the list under the Level 1 drawing lacks the text of "${t.name}"`)
+        for (const b of ['Datastore cluster', 'Business Application', 'Kubernetes', 'Applications']) expect(!new RegExp(`<a[^>]*data-box="${b}"`).test(html), `008c: the box "${b}" has no flow and is a link`)
+        for (const x of m.texts.filter((t) => t.flows.length)) for (const fl of x.flows) {
+          expect(html.includes(`href="${fl.href}"`), `008c: the Level 1 page does not link ${fl.href}`)
+          const target = await get(fl.href)
+          expect(target.status === 200, `008c: ${fl.href}, which a box opens, answers ${target.status}`)
+        }
+        expect(/<meta name="robots" content="noindex/.test(html), '008f: the Level 1 page is open to search engines before the author reviews it')
+        const [sitemap, llms] = [await (await fetch(new URL('/sitemap.xml', base))).text(), await (await fetch(new URL('/llms.txt', base))).text()]
+        expect(!sitemap.includes(`/infographics/${LEVEL1}`) && !llms.includes(`/infographics/${LEVEL1}`), '008f: the Level 1 page is in the sitemap or llms.txt')
+        for (const path of ['/read/part-1/your-private-cloud/sp5-framework', '/read/part-2/proactive-operations', '/learn']) expect(!(await get(path)).html.includes(`/infographics/${LEVEL1}`), `008f: ${path} links the Level 1 page`)
+        expect(!html.includes('In the model') && !list.includes('No score yet') && !/no Level 2 flow/i.test(flat), '008a: the list holds a model-gap line or says which boxes have no flow')
+        expect(new RegExp(`<a[^>]*href="${m.reference.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}"[^>]*>Reference</a>`).test(html), '008a: the page has no Reference link to the Agent E2 file')
+        // 008e: the page body is no wider than the screen at 375 and 1000 pixels, the frame scrolls inside itself, and the text is at least 11 pixels.
+        for (const width of [375, 1000]) {
+          const ctx = await browser.newContext({ viewport: { width, height: 900 } })
+          const p = await ctx.newPage()
+          await p.goto(`${base}/infographics/${LEVEL1}`, { waitUntil: 'networkidle' })
+          const r = await p.evaluate(() => {
+            const svg = document.querySelector('svg[data-diagram="level1"]')
+            const scale = svg.getBoundingClientRect().width / svg.viewBox.baseVal.width
+            const sizes = [...svg.querySelectorAll('text')].map((t) => parseFloat(getComputedStyle(t).fontSize) * scale)
+            return { page: document.documentElement.scrollWidth, screen: window.innerWidth, frame: svg.parentElement.scrollWidth > svg.parentElement.clientWidth || svg.getBoundingClientRect().width <= svg.parentElement.clientWidth, smallest: Math.min(...sizes) }
+          })
+          expect(r.page <= r.screen, `008e: at ${width} pixels the Level 1 page scrolls sideways (${r.page} > ${r.screen})`)
+          expect(r.smallest >= 11, `008e: at ${width} pixels the smallest text of the Level 1 drawing is ${r.smallest.toFixed(1)} pixels`)
+          // Windows opens its flow by a click on its link.
+          await p.locator('[data-box-flow="Guest OS"]', { hasText: 'Windows' }).click()
+          await p.waitForURL(/ms-windows-slow/, { timeout: 10000 }).catch(() => {})
+          expect(/ms-windows-slow/.test(p.url()), `008c: at ${width} pixels a click on Windows opened ${p.url()}`)
+          await ctx.close()
+        }
+      }
 
       // T-DIAGRAM-003b, 001b, 003a, 004a on the six real pages.
-      for (const id of SIX) {
+      for (const id of SEVEN) {
         const { status, html } = pages[id]
         const d = DIAGRAMS.find((x) => x.id === id)
         expect(status === 200, `003b: /infographics/${id} answers ${status}`)
@@ -79,7 +214,8 @@ if (base) {
         expect((HTML.includes(id) ? /data-cadence-canvas/.test(html) : /<svg[^>]*data-diagram=/.test(html)) && !/<img[^>]*infographics/.test(html), `003b: /infographics/${id} shows no inline drawing`)
         const list = html.split('data-diagram-text')[1] ?? ''
         for (const n of d.nodes) expect(text(list).includes(n.text.slice(0, 60)), `001b: the list under /infographics/${id} lacks the text of the box "${n.name}"`)
-        expect(t.includes('Source: ' + wordingEntry('infographic-other', 'footer-source-link')) && /Not an official Broadcom or VMware publication/.test(t), `003b: /infographics/${id} lacks its source note or its not-official note`)
+        // R-DIAGRAM-001, R-DIAGRAM-003 (E1, 2026-12-22): no kind word, no sentence under the title, no heading above the list, no source or not-official line (the cadence map's ported footer is the author's own).
+        expect(!/<h2/.test((html.split('data-diagram-text')[1] ?? '').split('<ul')[0]) && !/>\s*Infographic\s*</.test(html.split('<main')[1] ?? '') && (HTML.includes(id) || !/Not an official Broadcom or VMware publication|Source: Private Cloud/.test(t)), `003b: /infographics/${id} shows a kind word, a heading above the list, a source note or a not-official note`)
         expect(!/Draft|has not reviewed|not reviewed/.test(t) && !/data-draft/.test(html) && /<meta name="robots" content="noindex/.test(html), `004a: /infographics/${id} shows a draft remark, or is not noindex`)
         const [sitemap, llms] = [await (await fetch(new URL('/sitemap.xml', base))).text(), await (await fetch(new URL('/llms.txt', base))).text()]
         expect(!sitemap.includes(`/infographics/${id}`) && !llms.includes(`/infographics/${id}`), `004a: /infographics/${id} is in the sitemap or llms.txt`)
@@ -132,7 +268,7 @@ if (base) {
         await ctx.close()
       }
 
-      // T-DIAGRAM-001a: a click, a tap and Enter open the section; Tab shows a focus ring; the short text shows under the drawing.
+      // T-DIAGRAM-001a: a click, a tap and Enter open the section; Tab shows a focus ring; the arrows light and no second copy of the text shows.
       {
         const first = DIAGRAMS.find((x) => x.id === 'alert-flow').nodes[0]
         const want = /\/read\/part-2\/proactive-operations/
@@ -140,13 +276,13 @@ if (base) {
         const p = await ctx.newPage()
         await p.goto(`${base}/infographics/alert-flow`, { waitUntil: 'networkidle' })
         await p.locator(`[data-box="${first.name}"]`).hover()
-        expect((await p.textContent('[data-detail]'))?.includes(first.text.slice(0, 40)), '001a: hover on a box does not show its short text')
+        expect((await p.locator('svg[data-diagram]').getAttribute('data-active')) === first.name && (await p.locator('[data-detail]').count()) === 0, '001a: hover on a box does not light its arrows, or shows a second copy of its text')
         await p.locator(`[data-box="${first.name}"]`).click()
         await p.waitForURL(want, { timeout: 10000 }).catch(() => {})
         expect(want.test(p.url()), `001a: a click on the box "${first.name}" opened ${p.url()}`)
         await p.goto(`${base}/infographics/alert-flow`, { waitUntil: 'networkidle' })
         await p.locator(`[data-box="${first.name}"]`).focus()
-        expect((await p.textContent('[data-detail]'))?.includes(first.text.slice(0, 40)), '001a: focus on a box does not show its short text')
+        expect((await p.locator('svg[data-diagram]').getAttribute('data-active')) === first.name && (await p.locator('[data-detail]').count()) === 0, '001a: focus on a box does not light its arrows, or shows a second copy of its text')
         const ring = await p.locator(`[data-box="${first.name}"] rect, [data-box="${first.name}"] circle`).evaluate((r) => getComputedStyle(r).strokeWidth)
         expect(parseFloat(ring) >= 3.5, `001a: focus shows no ring on the box (stroke ${ring})`)
         await p.keyboard.press('Enter')
