@@ -19,3 +19,10 @@ export function diagramsOfPage(map, book, page, pageOf, { live }) {
     .filter((d) => (d.boxes ?? []).some((b) => (b.sections ?? []).some((s) => { const p = pageOf(s); return p && p.book === book && p.page === page; })))
     .map((d) => ({ id: d.id, unreviewed: isUnreviewedDiagram(d) }));
 }
+
+/**
+ * The diagram a Book page opens with, when the author placed one there (R-DIAGRAM-008): the entry whose `place` names this page.
+ * The author's placement is the reason it shows on isvara.io too, so the review date does not decide it.
+ */
+export const placedDiagram = (map, book, page) =>
+  (map.diagrams ?? []).find((d) => d.place && d.place.book === book && d.place.page === page) ?? null;

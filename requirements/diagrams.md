@@ -52,7 +52,7 @@ Source: SCOPE-9; CONSTRAINT-11 (the Book text is the author's); the author, 2026
 
 Milestone: M4.5.
 
-A seventh drawing, the health check Level 0, is R-DIAGRAM-007.
+A seventh drawing, the health check Level 0, is R-DIAGRAM-007; where the Book shows it is R-DIAGRAM-008.
 
 - Given the six drawings of the proposal
 - When each is built, at `/infographics/<id>`
@@ -158,7 +158,7 @@ Milestone: M4.5.
 - Then the one component of R-DIAGRAM-001 draws it, with the layout of the author's draw.io (R-DIAGRAM-005): Present Health on the left, Future Health on the right with the arrow labelled Risk, the three questions in a chain below Present Health, Capacity below Future Health
 - And every box name, arrow, pillar, question and meaning come from the export, with no copy kept in this repository (R-CONTENT-001)
 - And Present Health and Future Health open the Book's Health section (Part 1, SP5 Framework); Is it up?, Is it fast?, Is it safe? and Capacity open the pillar sections Availability, Performance, Compliance and Security and Capacity (Part 1, SP5 Framework: Pillars); the author confirmed this mapping on 2026-12-22 ("Confirm.", in the [record](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/author-input/2026-12-22-level-0-health-check.md))
-- And the page of the drawing links to the two places where it applies, the Book's Health section and its Daily Health Check section; a Book page links to the drawing only after the author reviews it, since R-DIAGRAM-004 allows no link from a Book page before then (E1, 2026-12-07); the Book's text is unchanged (CONSTRAINT-11)
+- And the page of the drawing links to the two places where it applies, the Book's Health section and its Daily Health Check section; a Book page links to the drawing's own page only after the author reviews it, since R-DIAGRAM-004 allows no link from a Book page before then (E1, 2026-12-07); the one place the Book shows the drawing itself is R-DIAGRAM-008; the Book's text is unchanged (CONSTRAINT-11)
 - And the drawing's text is the concept only: it names no task and no one who does it, neither a person nor a machine (the author, 2026-12-22: "Level 0 is just concept. It's not showing actual task. Man or Machine is rather irrelevant."); the daily, snapshot and trend points belong to the Daily Health Check section
 - And the drawing is left out of search engines until the author reviews it (R-DIAGRAM-004)
 
@@ -168,3 +168,22 @@ Test scenarios:
 - T-DIAGRAM-007c (anywhere, automated by `npm run check:book-map`, to write): each of the six boxes opens a section that exists; the page of the drawing links to the Health section and to the Daily Health Check section, and no Book page links to the drawing before the author's review.
 - T-DIAGRAM-007d (anywhere, page test, to write): on the live site before review the page is not built and sends `noindex`.
 
+### R-DIAGRAM-008 The Book's section SP5 Framework: Pillars opens with the Level 0 drawing
+
+Why: the author placed the drawing. The section already says what a chief officer cares about, in this order: the system is up, it is fast, it is safe. The Level 0 drawing shows the same chain, so it is the picture for that text.
+
+Source: E1, 2026-12-22 ([record](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/author-input/2026-12-22-level-0-in-the-book.md)): "For the isvara.io, I expect you to propose. The book is a good start." and, to the proposal of the start of Part 1, section "SP5 Framework: Pillars", before the list of the five pillars: "Agree"; R-DIAGRAM-007; R-CONTENT-001; CONSTRAINT-11.
+
+Milestone: M4.5.
+
+- Given the Level 0 drawing of R-DIAGRAM-007 and the Book page "SP5 Framework: Pillars" (Part 1)
+- When a reader opens that page, on isvara.io or on any other deployment
+- Then the drawing comes right after the section's heading and before its first paragraph, with each box a link to the section R-DIAGRAM-007 names for it
+- And under the drawing is the author's text of each box, read from Agent E2's export (R-CONTENT-001); Claude writes no new text for the page, and the Book's own sentences are unchanged (CONSTRAINT-11)
+- And this is the only place: no other Book page shows the drawing, and no Book page links to the drawing's own address
+- And the placement is the author's word, so it holds on isvara.io although the drawing has no review date (it overrides, for this one placement, the line of R-DIAGRAM-004 that keeps a drawing off the Book's pages until its review); the drawing's own page keeps its `noindex` and its 404 on isvara.io until the review
+
+Test scenarios:
+- T-DIAGRAM-008a (anywhere, page test, to write): the built page of the section holds one drawing with six boxes, placed after the heading and before the first paragraph, each box a link; the text under it holds the question and meaning of every box.
+- T-DIAGRAM-008b (anywhere, rule on a fixture; would fail if the figure went to another page or stayed off isvara.io): a page named by an entry's `place` gets the figure, any other page gets none, and built as isvara.io the figure is still there.
+- T-DIAGRAM-008c (anywhere, page test): no other Book page holds a drawing from `diagram-map.json`, and none links `/infographics/health-check-level-0`.

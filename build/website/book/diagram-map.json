@@ -854,6 +854,7 @@
     },
     {
       "id": "health-check-level-0",
+      "place": { "book": "part-1", "page": "your-private-cloud/sp5-framework-pillars" },
       "boxes": [
         {
           "box": "Present Health",
