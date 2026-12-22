@@ -8,7 +8,7 @@ export type BoxText = { name: string; label: string; text: string; href: string 
 
 const HINT = 'Pick a box to read what it is. A click, a tap or Enter opens its section of the Book.';
 
-export function Diagram({ svg, boxes, hint = HINT }: { svg: string; boxes: BoxText[]; hint?: string }) {
+export function Diagram({ svg, boxes, hint = HINT, detail = true }: { svg: string; boxes: BoxText[]; hint?: string; detail?: boolean }) {
   const original = Number(svg.match(/data-original="(\d+)"/)?.[1] ?? 0);
   const router = useRouter();
   const ref = useRef<HTMLDivElement>(null);
@@ -67,9 +67,9 @@ export function Diagram({ svg, boxes, hint = HINT }: { svg: string; boxes: BoxTe
           router.push(a.getAttribute('href') as string);
         }}
       />
-      <p data-detail aria-live="polite" style={{ margin: '14px 0 0', minHeight: '3.2em', fontSize: '15px', lineHeight: 1.55, color: box || arrow ? 'var(--ink)' : 'var(--mute)' }}>
+      {detail && <p data-detail aria-live="polite" style={{ margin: '14px 0 0', minHeight: '3.2em', fontSize: '15px', lineHeight: 1.55, color: box || arrow ? 'var(--ink)' : 'var(--mute)' }}>
         {arrow ? arrow : box ? <><strong>{box.label}.</strong> {box.text}</> : hint}
-      </p>
+      </p>}
     </div>
   );
 }

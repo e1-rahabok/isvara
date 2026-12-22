@@ -91,7 +91,7 @@ const L1LINKED = ['Cluster', 'ESXi host', 'Resource pool', 'VM (virtual motherbo
   const hostOnly = m.content.arrows.filter((a) => a.hostOnly).length
   expect(hostOnly === 4 && (svg.match(/stroke="#C62828" stroke-width="2.2" marker-end/g) ?? []).length === hostOnly + 1, `008a: the arrows the file marks as host-only are not the red ones (file: ${hostOnly})`)
   expect(m.content.boxes.filter((b) => b.scored).length === 6 && (svg.match(/stroke-dasharray="7 5"\/>/g) ?? []).length === 7 + 1, '008a: the boxes with no score yet are not the dashed ones')
-  expect(m.texts.every((t) => /Object type: .+\. Score: .+\./.test(t.text)), '008a: the list holds no type, role or score for a box')
+  expect(m.texts.every((t) => t.text.length > 20) && /Score: .*Performance/.test(m.texts.find((t) => t.name === 'Cluster').text) && !/Level [0-9]/.test(m.title + m.description + m.texts.map((t) => t.text).join(' ')), '008a: a box has no role or score in the list, or the page shows a Level number to a reader')
   expect(svgProblems(svg, { siteLinks: true }).length === 0, `008a: the Level 1 svg is not a clean drawing: ${svgProblems(svg, { siteLinks: true })}`)
   // 008c: the flows that exist open; a box with no flow is not a link; Guest OS offers two.
   const linked = (name) => svg.includes(`data-box="${name}" tabindex="0"`)

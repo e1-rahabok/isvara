@@ -108,6 +108,10 @@ export function places(names) {
 }
 
 /** The text of a box for the list under the drawing and for a tap. */
-// The score cell of the file is a metric name, or "Yes" for a box that has a score with no name given yet.
-const scoreWords = (score) => (/^yes$/i.test(score) ? 'it has a performance score' : score);
-export const boxText = (b) => `${/[.!?]$/.test(b.role) ? b.role : `${b.role}.`} Object type: ${b.type}. Score: ${scoreWords(b.score)}.`;
+// The text of a box for the list and for a tap: its role, then its score when it has one. The score cell of the file is a metric name,
+// "Yes" for a score with no name given yet, or "No score ..." for none.
+export function boxText(b) {
+  const role = /[.!?]$/.test(b.role) ? b.role : `${b.role}.`;
+  if (!b.scored) return role;
+  return /^yes$/i.test(b.score) ? `${role} It has a performance score.` : `${role} Score: ${b.score}.`;
+}
