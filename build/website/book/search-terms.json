@@ -1,5 +1,5 @@
 {
- "commit": "8515372cdf4ba1c02ed7c7e80d55a30171630180",
+ "commit": "77f58b27339b9e68a47b612dedeb96fbea8c0419",
  "glossary": [
   {
    "term": "ESXi",
@@ -553,7 +553,7 @@
   },
   {
    "term": "Future health",
-   "meaning": "Health in the future time: Efficiency, which holds capacity. Risk is read at present time.",
+   "meaning": "Health in the future, the potential: will it be enough? Capacity.",
    "also": [],
    "file": ""
   },
@@ -604,7 +604,7 @@
   },
   {
    "term": "Present health",
-   "meaning": "Health at present time: Health (availability, performance) and Risk (security, compliance).",
+   "meaning": "Health now, the actual state: is it up, is it fast, is it safe.",
    "also": [
     "Health"
    ],
@@ -843,8 +843,8 @@
   },
   {
    "id": "sp5-framework/concepts/health-risk-efficiency",
-   "title": "Health, risk and efficiency",
-   "text": "- \"One health score for the whole environment\" → health needs an aspect and a scope; a broad score is low while everything runs well.\n- \"The health check order must match the health grouping\" → the grouping defines health; the check is an action in its own order (availability, performance, safe, then capacity).\n- \"The health score is low, so something is broken\" → a broad score drops on risk and inefficiency too. Read health, risk and efficiency separately.\n- \"Security findings mean we are under attack\" → a finding of exposure is risk. An actual incident is a problem of health.\n- \"Everything is up and fast, so the environment is healthy\" → health is fine; risk (no HA, outdated versions, exposure) and the capacity trend can still be high.\n- \"No HA, but nothing failed, so availability is fine\" → availability today is 100%; the missing HA is a risk.\n- \"Availability is 100%, so performance is fine\" → up is not fast.\n- \"Availability is monitored from metrics\" → crashes and unscheduled downtime show mostly in logs.\n- \"Efficiency work can wait until there is a problem\" → efficiency is the work done when there is no problem and no risk."
+   "title": "Present health and future health",
+   "text": "- \"One health score for the whole environment\" → health needs an aspect and a scope; a broad score is low while everything runs well.\n- \"The health check order must match the health definition\" → the definition sets present and future; the check is an action in its own order (availability, performance, safe, then capacity).\n- \"The health score is low, so something is broken\" → a broad score drops on exposure and inefficiency too. Read present health and future health separately.\n- \"Security findings mean we are under attack\" → a finding of exposure is a question of safety. An actual incident is a problem that has happened.\n- \"Everything is up and fast, so the environment is healthy\" → present health is fine; safety (no HA, outdated versions, exposure) and the capacity trend can still be a problem.\n- \"No HA, but nothing failed, so availability is fine\" → availability today is 100%; the missing HA is an exposure, a question of safety.\n- \"Availability is 100%, so performance is fine\" → up is not fast.\n- \"Availability is monitored from metrics\" → crashes and unscheduled downtime show mostly in logs.\n- \"Efficiency work can wait until there is a problem\" → efficiency is the work done when there is no problem and no risk."
   },
   {
    "id": "sp5-framework/concepts/iaas-business",

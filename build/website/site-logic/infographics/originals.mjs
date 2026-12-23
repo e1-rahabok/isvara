@@ -5,6 +5,7 @@
 import { SP5_BODY, FINDING_FLOW_BODY } from './originalSvgs.mjs';
 import { WIDTHS } from './originalWidths.mjs';
 import { fileWording } from './diagramWords.mjs';
+import { level0Original } from './healthCheckLevel0.mjs';
 import { PILLARS_SIZE, PILLARS_BOXES, PILLARS_BODY } from './pillarsBody.mjs';
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -189,6 +190,14 @@ export function originals(wording) {
       Remediation: { book: 'part-2', page: 'proactive-operations', heading: 'Proactive Operations' },
     },
   },
+  'health-check-level-0': {
+    ...level0Original(), font: FONT,
+    source: 'project/sources/Health.drawio in e1-rahabok/agent-e2 (the author\'s file)',
+    corrected: [
+      { what: wording('infographic-other', 'level0-note-three-small-changes-of-words'), why: wording('infographic-other', 'level0-note-three-small-changes-of-words-why') },
+      ICONS, NARROW,
+    ],
+  },
   'consumer-provider': {
     width: 985, height: 542, font: FONT, body: consumerBody(wording),
     source: 'the first drawing of the gallery in docs/cadence-map/index.html in e1-rahabok/private-cloud-explained',
@@ -227,7 +236,7 @@ export function drawOriginal(d, links) {
     const edge = d.id === 'sp5' && b.h === 40 && b.y === 341;
     const cx = Math.min(small ? b.x + b.w : b.x + b.w - r - 4, o.width - r - 2), cy = edge ? b.y + b.h / 2 : small ? b.y : b.y + r + 4;
     const label = (d.nodes.find((n) => n.name === b.name)?.label ?? [b.name]).join(' ');
-    return `<a href="${esc(links[b.name])}" data-box="${esc(b.name)}" tabindex="0" aria-label="${esc(wording('infographic-other', 'box-link-label', { label }))}" class="dg-icon"><circle cx="${cx}" cy="${cy}" r="${r}" fill="#FFFFFF" stroke="#0F7B8A" stroke-width="1.5"/><g transform="translate(${cx} ${cy}) scale(${r / 14}) translate(-12 -12)" fill="none" stroke="#0F7B8A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${BOOK_PATH}</g></a>`;
+    return `<a href="${esc(links[b.name])}" data-box="${esc(b.name)}" tabindex="0" aria-label="${esc(/^\/infographics\//.test(links[b.name]) ? wording('infographic-other', 'box-drawing-label', { label }) : wording('infographic-other', 'box-link-label', { label }))}" class="dg-icon"><circle cx="${cx}" cy="${cy}" r="${r}" fill="#FFFFFF" stroke="#0F7B8A" stroke-width="1.5"/><g transform="translate(${cx} ${cy}) scale(${r / 14}) translate(-12 -12)" fill="none" stroke="#0F7B8A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${BOOK_PATH}</g></a>`;
   });
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${o.width} ${o.height}" width="${o.width}" height="${o.height}" role="group" aria-label="${esc(d.title)}" font-family="${esc(o.font)}" class="dg dg-original" data-diagram="${esc(d.id)}" data-original="${o.width}">
 <rect x="0" y="0" width="${o.width}" height="${o.height}" fill="#FFFFFF"/>

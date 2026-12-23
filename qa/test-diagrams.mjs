@@ -64,31 +64,39 @@ const HTML = ['cadence']   // drawings whose original is a page in HTML, ported 
   expect(!ids().some((id) => /finding-flow|alert-decision/.test(id)), '003c: a second drawing of the finding flow or the alert decision flow exists')
 }
 
-// T-DIAGRAM-007a and 007b on fixtures: the drawing is read from the export's record, with nothing kept here but the places of the boxes.
+// T-DIAGRAM-007a and 007b on fixtures: the drawing is read from the export's record, with nothing kept here but the places.
 {
-  const { level0Nodes, level0Content } = await import('../build/website/site-logic/infographics/healthCheckLevel0.mjs')
+  const { level0Original, level0Content } = await import('../build/website/site-logic/infographics/healthCheckLevel0.mjs')
   const d = DIAGRAMS.find((x) => x.id === LEVEL0)
   const links = Object.fromEntries(d.nodes.map((n) => [n.name, `/read/part-1/x#${n.name.length}`]))
   const svg = drawDiagram(d, links)
-  expect(d.nodes.length === 6 && d.arrows.length === 5 && (svg.match(/data-box=/g) ?? []).length === 6, '007a: the drawing has not six boxes and five arrows')
-  expect(/data-arrow-label="Present Health\|Future Health"[^>]*>Risk</.test(svg) && d.arrows.filter((a) => a.label).length === 1, '007a: the arrow from Present Health to Future Health does not carry the word Risk, or another arrow carries a word')
-  expect(d.nodes.every((n) => n.text.length > 20), '007a: a box has no question and meaning for the list under the drawing')
+  expect(d.nodes.length === 6 && d.arrows.length === 1 && (svg.match(/data-box=/g) ?? []).length === 6 && (svg.match(/data-arrow=/g) ?? []).length === 1, '007a: the drawing has not six places that open the Book and one arrow')
+  expect(!/data-arrow-label/.test(svg) && !/<rect[^>]*stroke=/.test(svg.replace(/<a [\s\S]*?<\/a>/g, '')), '007a: the drawing has a word on its arrow or a box the author did not draw')
+  expect(d.nodes.every((n) => n.text.length > 20), '007a: a place has no text for the list under the drawing')
   // T-DIAGRAM-007f: the drawing is the author's drawing, with nothing added, dropped, merged or renamed (ruling of 2026-12-23).
   const orig = JSON.parse(readFileSync(new URL('./diagram-originals/health-check-level-0.json', import.meta.url), 'utf8'))
   const names = d.nodes.map((n) => n.name)
-  expect(JSON.stringify([...names].sort()) === JSON.stringify([...orig.boxes].sort()), `007f: the boxes of the drawing differ from the author's drawing: ${names.join(', ')}`)
+  expect(JSON.stringify([...names].sort()) === JSON.stringify([...orig.boxes].sort()), `007f: the places of the drawing differ from the author's drawing: ${names.join(', ')}`)
   const drawn = d.arrows.map((a) => `${a.from}>${a.to}>${a.label ?? ''}`).sort()
   const given = orig.arrows.map((a) => `${a.from}>${a.to}>${a.label}`).sort()
-  expect(JSON.stringify(drawn) === JSON.stringify(given), `007f: the arrows of the drawing differ from the author's drawing: ${drawn.join(', ')}`)
+  expect(JSON.stringify(drawn) === JSON.stringify(given), `007f: the arrow of the drawing differs from the author's drawing: ${drawn.join(', ')}`)
+  const unescape = (t) => t.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&amp;/g, '&')
+  const words = (t) => t.split(/\s+/).filter(Boolean).sort().join(' ')
+  const drawnWords = words([...svg.matchAll(/<text [^>]*dominant-baseline[^>]*>([^<]*)<\/text>/g)].map((m) => unescape(m[1])).join(' '))
+  const givenWords = words(orig.changes.reduce((t, [from, to]) => t.replace(from, to), orig.texts.join(' ')))
+  expect(drawnWords === givenWords, `007f: the words of the drawing differ from the author's drawing, apart from the three changes listed: ${drawnWords}`)
+  const cell = (rows) => rows.map((r) => `| ${r.join(' | ')} |`).join('\n')
   const fixture = { id: 'sp5-framework/concepts/health-check-level-0', sections: [
-    { heading: 'Relationships', text: '| ID | From | To | Label |\n|---|---|---|---|\n| `a-b` | Present Health | Future Health | Danger |' },
-    { heading: 'Boxes', text: '| Box | Pillar | Question | Meaning |\n|---|---|---|---|\n| Present Health | none | Question one? | Meaning one. |\n| Future Health | none | Question two? | Meaning two. |' }] }
-  const f = level0Nodes(fixture)
-  expect(f.nodes.length === 2 && f.nodes[0].text === 'Question one? Meaning one.' && f.arrows[0].label === 'Danger', '007b: the drawing does not follow the record of the export')
-  expect(level0Content(fixture).boxes.length === 2, '007b: the content is not read from the record given')
+    { heading: 'Relationships', text: `| ID | From | To | Label |\n|---|---|---|---|\n${cell([['`a-b`', 'Left One', 'Right Two', 'none']])}` },
+    { heading: 'Columns', text: `| Column | Time | State |\n|---|---|---|\n${cell([['Left One', 'Before', 'State one.'], ['Right Two', 'After', 'State two.']])}` },
+    { heading: 'Steps', text: `| Column | Step | Question | Management | Meaning |\n|---|---|---|---|---|\n${cell([['Left One', '1', 'Question one?', 'Management one', 'Meaning one.'], ['Right Two', 'none', 'Question two?', 'Management two', 'Meaning two.']])}` },
+    { heading: 'Note', text: 'A note of the fixture.' }] }
+  const f = level0Original(fixture)
+  expect(f.nodes.length === 4 && f.nodes[2].text === 'Question one? Meaning one.' && f.arrows.length === 1 && /Question two\?/.test(f.body) && /A note of the fixture/.test(f.body) && /Left One/.test(f.body), '007b: the drawing does not follow the record of the export')
+  expect(level0Content(fixture).columns.length === 2, '007b: the content is not read from the record given')
   let named = false
-  try { level0Nodes({ id: 'x', sections: [{ heading: 'Relationships', text: '| a |\n|---|\n' }, { heading: 'Boxes', text: '| Box | P | Q | M |\n|---|---|---|---|\n| Surprise box | none | q | m |' }] }) } catch (e) { named = /Surprise box/.test(e.message) }
-  expect(named, '007b: a box the export adds is drawn without a place, or fails without naming it')
+  try { level0Content({ id: 'x', sections: [{ heading: 'Relationships', text: '| a |\n|---|\n' }, { heading: 'Steps', text: '| a |\n|---|\n' }, { heading: 'Note', text: 'n' }, { heading: 'Columns', text: '| Column | Time | State |\n|---|---|---|\n| A | b | c |\n| B | b | c |\n| C | b | c |' }] }) } catch (e) { named = /3 columns/.test(e.message) }
+  expect(named, '007b: a third column the export adds is drawn, or fails without saying so')
 }
 
 // T-DIAGRAM-009b on fixtures: the page an entry names gets the figure, after its heading and before its first paragraph; any other page gets none.
@@ -145,8 +153,8 @@ const L1LINKED = ['Cluster', 'ESXi host', 'Resource pool', 'VM (virtual motherbo
   expect(!/opens its flow/i.test(svg) && !/<circle[^>]*cx="720"/.test(key) && /class="dg-open"/.test(svg), '010a: the key of the Level 1 drawing keeps a line for the marker, or a box lost its marker')
 }
 
-// T-DIAGRAM-011a on a fixture: on the health check drawing each box that opens has the circled arrow, no legend text is added, and a box that
-// opens a drawing is named for screen readers as a drawing, a box that opens the Book as a section of the Book.
+// T-DIAGRAM-011a on a fixture: on the health check drawing each place that opens carries the circled book icon, no legend text is added, and a
+// place that opens a drawing is named for screen readers as a drawing, a place that opens the Book as a section of the Book.
 {
   const d = DIAGRAMS.find((x) => x.id === 'health-check-level-0')
   const links = Object.fromEntries(d.nodes.map((n) => [n.name, n.name === 'Is it fast?' ? '/infographics/performance-level-1' : '/read/part-1/your-private-cloud/sp5-framework-pillars']))
@@ -154,9 +162,9 @@ const L1LINKED = ['Cluster', 'ESXi host', 'Resource pool', 'VM (virtual motherbo
   const boxes = svg.split('<a ').slice(1)
   const fast = boxes.find((b) => b.includes('data-box="Is it fast?"')) ?? ''
   const other = boxes.find((b) => !b.includes('data-box="Is it fast?"')) ?? ''
-  expect(boxes.length > 0 && boxes.every((b) => b.includes('class="dg-open"')), '011a: a box of the health check drawing has no marker')
-  expect(/aria-label="[^"]*open its drawing"/.test(fast) && !/open its section of the Book/.test(fast), '011a: the box that opens a drawing is not named as a drawing')
-  expect(/aria-label="[^"]*open its section of the Book"/.test(other), '011a: a box that opens the Book lost its name')
+  expect(boxes.length === 6 && boxes.every((b) => b.includes('class="dg-icon"')), '011a: a place of the health check drawing has no icon')
+  expect(/aria-label="[^"]*open its drawing"/.test(fast) && !/open its section of the Book/.test(fast), '011a: the place that opens a drawing is not named as a drawing')
+  expect(/aria-label="[^"]*open its section of the Book"/.test(other), '011a: a place that opens the Book lost its name')
   expect(!/key|legend/i.test(svg), '011a: the health check drawing has a key line')
 }
 

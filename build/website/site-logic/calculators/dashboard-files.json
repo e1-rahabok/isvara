@@ -1,5 +1,5 @@
 {
- "commit": "8515372cdf4ba1c02ed7c7e80d55a30171630180",
+ "commit": "77f58b27339b9e68a47b612dedeb96fbea8c0419",
  "known": [
   "glossary",
   "guest-os/cpu/guest-os-cpu-queue-high",
@@ -449,7 +449,7 @@
    "sections": [
     {
      "heading": "Owners",
-     "text": "- The daily health check is the second proactive view, after the NOC live screen. It is read at the start of each day.\n- Level 2 and Level 1 run it at first. As Level 1 gains confidence, they run it at the start of each shift; 24/7 operations have 2-3 shifts, so the dashboard is used several times a day.\n- It aims to reduce alerts by finding the issues underneath them. Reading it needs knowledge of how the private cloud performs and of what happens that day that can affect performance and security.\n- Order of the check: `sp5-framework/concepts/health-check`, section Order of checks; the verdicts (health, risk, efficiency): `sp5-framework/concepts/health-risk-efficiency`; the steps: the object health checks, such as `vsphere/object-types/cluster/cluster-health-check`."
+     "text": "- The daily health check is the second proactive view, after the NOC live screen. It is read at the start of each day.\n- Level 2 and Level 1 run it at first. As Level 1 gains confidence, they run it at the start of each shift; 24/7 operations have 2-3 shifts, so the dashboard is used several times a day.\n- It aims to reduce alerts by finding the issues underneath them. Reading it needs knowledge of how the private cloud performs and of what happens that day that can affect performance and security.\n- Order of the check: `sp5-framework/concepts/health-check`, section Order of checks; present health and future health: `sp5-framework/concepts/health-risk-efficiency`; the steps: the object health checks, such as `vsphere/object-types/cluster/cluster-health-check`."
     },
     {
      "heading": "Morning routine",

@@ -1264,6 +1264,14 @@ A small book icon sits on the corner of every linked box
 <!-- Shown: the note on the book icon, under every drawing, why it differs -->
 It opens the section of the Book that the box is about. It takes no room in the layout.
 
+## level0-note-three-small-changes-of-words
+<!-- Shown: the note under the health check drawing, what differs from the author's drawing -->
+Three small changes of words: "Is it up?" for "Is is up?", "and" for "&", and a full stop after the third step
+
+## level0-note-three-small-changes-of-words-why
+<!-- Shown: the note under the health check drawing, why it differs -->
+The first is a typing slip, and the other two make the three steps read the same as the knowledge base. Nothing else differs.
+
 ## drawing-narrow-on-a-narrow-screen-the
 <!-- Shown: the note on narrow screens, under every drawing, what differs from the original -->
 On a narrow screen the drawing keeps its size and scrolls inside its frame

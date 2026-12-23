@@ -1002,7 +1002,7 @@
    "file": "",
    "invites": "",
    "label": "",
-   "meaning": "Health in the future time: Efficiency, which holds capacity. Risk is read at present time.",
+   "meaning": "Health in the future, the potential: will it be enough? Capacity.",
    "term": "Future health"
   },
   {
@@ -1093,7 +1093,7 @@
    "file": "sp5-framework/concepts/health-risk-efficiency",
    "invites": "",
    "label": "",
-   "meaning": "Health at present time: Health (availability, performance) and Risk (security, compliance).",
+   "meaning": "Health now, the actual state: is it up, is it fast, is it safe.",
    "term": "Present health"
   },
   {

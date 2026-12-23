@@ -6,7 +6,6 @@ import facts from './facts.json' with { type: 'json' };
 import { cadenceNodes } from './cadenceMap.mjs';
 import { originals, drawOriginal } from './originals.mjs';
 import { fileWording } from './diagramWords.mjs';
-import { level0Nodes, COLUMNS as LEVEL0_COLUMNS } from './healthCheckLevel0.mjs';
 
 const W = 440;           // the width of every drawing: at 375 px it shows at 78%, so a 15-unit font reads at 11.7 px
 const PAD = 14, GAP = 12, ROW_GAP = 36, TOP = 44;
@@ -100,13 +99,12 @@ const DIAGRAMS = [
     ],
   },
   {
-    // R-DIAGRAM-007: the boxes, arrows and words come from Agent E2's export (healthCheckLevel0.mjs); only the title and the sentence are wording.
+    // R-DIAGRAM-007: the author's drawing as drawn (originals.mjs); its words come from Agent E2's export (healthCheckLevel0.mjs), only the title and the sentence are wording.
     id: 'health-check-level-0',
     title: wording('infographic-other', 'health-check-level-0-title'),
     description: wording('infographic-other', 'health-check-level-0-description'),
-    cols: LEVEL0_COLUMNS,
-    marker: true,   // R-DIAGRAM-011: each box that opens shows the circled arrow
-    ...level0Nodes(),
+    nodes: [],
+    arrows: [],
   },
 ];
 
@@ -117,7 +115,7 @@ for (const d of DIAGRAMS) {
   if (!o) continue;
   d.original = true;
   d.corrected = o.corrected;
-  if (o.nodes) { d.nodes = o.nodes; d.arrows = []; }
+  if (o.nodes) { d.nodes = o.nodes; d.arrows = o.arrows ?? []; }
 }
 
 return DIAGRAMS;

@@ -1,13 +1,14 @@
 {
  "id": "health-check-level-0",
- "original": "Health Check Level 0.drawio, the author's drawing of 2026-12-22, in the project files (designs/2026-12-22-health-check-level-0)",
- "note": "The boxes and arrows of the author's drawing, read from its cells. The page draws exactly these: no box, group or arrow is added, dropped, merged or renamed (ruling of the author, 2026-12-23, method/conversions.md in the workspace).",
- "boxes": ["Present Health", "Future Health", "Is it up?", "Is it fast?", "Is it safe?", "Capacity"],
- "arrows": [
-  { "from": "Present Health", "to": "Future Health", "label": "Risk" },
-  { "from": "Present Health", "to": "Is it up?", "label": "" },
-  { "from": "Is it up?", "to": "Is it fast?", "label": "" },
-  { "from": "Is it fast?", "to": "Is it safe?", "label": "" },
-  { "from": "Future Health", "to": "Capacity", "label": "" }
- ]
+ "original": "Health.drawio, the author's drawing, in e1-rahabok/agent-e2 at project/sources/Health.drawio",
+ "note": "The words, the places that open the Book and the arrow of the author's drawing, read from its cells. The page draws exactly these: no box, group, word or arrow is added, dropped, merged or renamed, except the three changes of words listed in `changes` (ruling of the author, 2026-12-23, method/conversions.md in the workspace).",
+ "texts": [
+  "Present Health", "Future Health", "Now", "Future", "Reality.", "Actual.", "Risk.", "Potential.",
+  "1. Is is up? Availability Management.", "2. Is it fast? Performance Management.", "3. Is it safe? Security & Compliance Management",
+  "Will it be enough?", "Capacity Management.",
+  "Risk is associated with the present despite being in the future as we want to be proactive. The acid test that operations management exist is you are able to anticipate and prevent. If you are just reactive, there is no management."
+ ],
+ "changes": [["Is is up?", "Is it up?"], ["Security & Compliance Management", "Security and Compliance Management."]],
+ "boxes": ["Present Health", "Future Health", "Is it up?", "Is it fast?", "Is it safe?", "Will it be enough?"],
+ "arrows": [{ "from": "Present Health", "to": "Future Health", "label": "" }]
 }

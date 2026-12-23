@@ -1,7 +1,8 @@
-// The health check Level 0 drawing (R-DIAGRAM-007): its boxes, arrows and the words of each box are read from Agent E2's export at
-// the pinned commit, from the record `sp5-framework/concepts/health-check-level-0`, never from a copy kept here (R-CONTENT-001).
-// Only the places of the boxes are kept here: they follow the author's draw.io (Present Health left, Future Health right, the three
-// questions in a chain under Present Health, Capacity under Future Health).
+// The health check Level 0 drawing (R-DIAGRAM-007): the author's drawing Health.drawio, drawn as the author drew it. Its words are read
+// from Agent E2's export at the pinned commit, from the record `sp5-framework/concepts/health-check-level-0`, never from a copy kept
+// here (R-CONTENT-001). Only the places are kept here: the author's own positions, in the drawing's units, less the corner of the
+// area the drawing uses (100, 490). Two columns of text, Present Health at the left and Future Health at the right, and one arrow
+// from Now to Future. No box is drawn: the author's drawing has none.
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
@@ -30,7 +31,7 @@ export function level0Record(record) {
   return found;
 }
 
-/** The boxes and arrows of the drawing, as the export states them: { boxes: [{ name, pillar, question, meaning }], arrows: [{ from, to, label }] }. */
+/** The content of the drawing, as the export states it: the two columns, the steps, the arrow and the note. */
 export function level0Content(record) {
   const r = level0Record(record);
   const section = (heading) => {
@@ -38,31 +39,66 @@ export function level0Content(record) {
     if (!s) throw new Error(`the record ${LEVEL0_RECORD} has no section ${heading}`);
     return s.text;
   };
-  const boxes = tableRows(section('Boxes')).map(([name, pillar, question, meaning]) => ({ name, pillar: pillar === 'none' ? '' : pillar, question, meaning }));
+  const columns = tableRows(section('Columns')).map(([name, time, state]) => ({ name, time, state }));
+  const steps = tableRows(section('Steps')).map(([column, step, question, management, meaning]) => ({ column, step: step === 'none' ? '' : step, question, management, meaning }));
   const arrows = tableRows(section('Relationships')).map(([, from, to, label]) => ({ from, to, label: label === 'none' ? '' : label }));
-  return { boxes, arrows };
+  const note = section('Note').trim();
+  if (columns.length !== 2) throw new Error(`the record ${LEVEL0_RECORD} has ${columns.length} columns, the drawing has two`);
+  return { columns, steps, arrows, note };
 }
 
-// Where each box sits on the grid of seven columns: the author's draw.io puts Present Health and Future Health side by side, the
-// three questions in a chain under Present Health, and Capacity under Future Health.
-export const COLUMNS = 7;   // the middle column is the room for the word on the arrow between Present Health and Future Health
-const PLACE = {
-  'Present Health': { row: 0, col: 0, span: 3, tone: 'a' },
-  'Future Health': { row: 0, col: 4, span: 3, tone: 'a' },
-  'Is it up?': { row: 1, col: 0, span: 3, tone: 'b' },
-  'Is it fast?': { row: 2, col: 0, span: 3, tone: 'b' },
-  'Is it safe?': { row: 3, col: 0, span: 3, tone: 'b' },
-  Capacity: { row: 1, col: 4, span: 3, tone: 'b' },
+const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const INK = '#1B1F24';
+export const WIDTH = 785, HEIGHT = 400;   // the area the drawing uses, in its own units (x from 100 to 885, y from 490 to 890)
+// The places, in the units of the author's drawing less (100, 490): the left column starts at x 10, the right column at x 583.
+const L = 10, R = 583;
+const TITLE_Y = 45, TIME_Y = 130, STATE_Y = [191, 210], RISK_Y = [185, 205], STEP_Y = [251, 270, 289], FUTURE_STEP_Y = [255, 275], NOTE_Y = 325, NOTE_LINE = 13.3;
+
+/** The note wrapped as the drawing wraps it: about 52 characters to a line at its size. */
+const wrap = (text, width = 52) => {
+  const lines = [];
+  let line = '';
+  for (const word of text.split(/\s+/)) {
+    if (line && (line + ' ' + word).length > width) { lines.push(line); line = word; } else line = line ? `${line} ${word}` : word;
+  }
+  if (line) lines.push(line);
+  return lines;
 };
 
-/** The nodes and arrows of the drawing in the shape of diagrams.mjs; the text of a box is its question and its meaning. */
-export function level0Nodes(record) {
-  const { boxes, arrows } = level0Content(record);
-  const nodes = boxes.map((b) => {
-    const place = PLACE[b.name];
-    if (!place) throw new Error(`the export names a box this drawing has no place for: ${b.name}`);
-    const text = [b.question, b.meaning].filter(Boolean).join(' ');
-    return { name: b.name, label: [b.name], ...place, text };
-  });
-  return { nodes, arrows: arrows.map((a) => ({ from: a.from, to: a.to, ...(a.label ? { label: a.label } : {}) })) };
+const text = (x, y, t, size = 16) => `<text x="${x}" y="${y}" font-size="${size}" fill="${INK}" dominant-baseline="central">${esc(t)}</text>`;
+
+/**
+ * The drawing as an original (originals.mjs): its markup, the places that open a section of the Book, and the nodes and the arrow
+ * for the list under the drawing. The name of a box is the name the author's review and diagram-map.json use.
+ */
+export function level0Original(record) {
+  const { columns, steps, arrows, note } = level0Content(record);
+  const [present, future] = columns;
+  const ofColumn = (c) => steps.filter((s) => s.column === c.name);
+  const presentSteps = ofColumn(present), futureSteps = ofColumn(future);
+  const stepLine = (s) => `${s.step}. ${s.question} ${s.management}.`;
+  const body = [
+    text(L, TITLE_Y, present.name), text(R, TITLE_Y, future.name),
+    text(L, TIME_Y, present.time), text(R, TIME_Y, future.time),
+    // The arrow of the drawing, from Now to Future: an outlined block arrow.
+    `<path d="M59 125 H542 V114 L569 130 L542 146 V135 H59 Z" fill="#FFFFFF" stroke="#000000" stroke-width="1.5" data-arrow="${esc(present.name)}|${esc(future.name)}"/>`,
+    ...present.state.split(/(?<=\.)\s+/).map((t, i) => text(L + 1, STATE_Y[i], t)),
+    ...future.state.split(/(?<=\.)\s+/).map((t, i) => text(R, RISK_Y[i], t)),
+    ...presentSteps.map((s, i) => text(L + 1, STEP_Y[i], stepLine(s))),
+    ...futureSteps.flatMap((s) => [text(R, FUTURE_STEP_Y[0], s.question), text(R, FUTURE_STEP_Y[1], `${s.management}.`)]),
+    ...wrap(note).map((t, i) => text(L + 1, NOTE_Y + i * NOTE_LINE, t, 11)),
+  ].join('\n');
+  // A place starts at the middle of its line of text, so the book icon at its top right corner sits level with that line. The three steps keep their icons in one column at the right of the longest line.
+  const wide = (t) => Math.round(t.length * 8.4 + 16);
+  const boxes = [
+    { name: present.name, x: L, y: TITLE_Y, w: wide(present.name), h: 30 }, { name: future.name, x: R, y: TITLE_Y, w: wide(future.name), h: 30 },
+    ...presentSteps.map((s, i) => ({ name: s.question, x: L, y: STEP_Y[i], w: 430, h: 19 })),
+    ...futureSteps.map((s) => ({ name: s.question, x: R, y: 265, w: 190, h: 39 })),
+  ];
+  const nodes = [
+    { name: present.name, label: [present.name], text: `${present.time}. ${present.state}` },
+    { name: future.name, label: [future.name], text: `${future.time}. ${future.state}` },
+    ...[...presentSteps, ...futureSteps].map((s) => ({ name: s.question, label: [s.question], text: `${s.question} ${s.meaning}` })),
+  ];
+  return { width: WIDTH, height: HEIGHT, body, boxes, nodes, arrows: arrows.map((a) => ({ from: a.from, to: a.to, ...(a.label ? { label: a.label } : {}) })) };
 }

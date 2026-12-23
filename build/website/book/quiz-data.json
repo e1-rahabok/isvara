@@ -104,7 +104,7 @@
       "vsphere/technology/cpu/concepts/power-states": "e8c4bbc5555340ee9562b6ce1d1c480755efeb604280e2a1af1f27de0b9e41e7"
     },
     "L4-101-esxtop-load-average-at-full-utilization": {
-      "vsphere/object-types/esxi/esxi-health-check": "a3e95280c278f5a7a02b3515b814c63b87f6c21619952c94a5a400f39acf8cc6",
+      "vsphere/object-types/esxi/esxi-health-check": "7566a6eb149f534d181182e71a26b015d98a3d693c7e43eaacc62029a9c7635a",
       "vsphere/tools/esxtop/cpu": "06e874b9bede3cd4f691a4c55de06a758175fc0df023aeb5b60e3779ceb70128",
       "vsphere/technology/cpu/metrics/host/utilization": "acf0b7b0d4178221d61aa1585b32306529123a392c092902cf8176879f54efd1",
       "vsphere/technology/cpu/troubleshooting/vm-cpu-slow": "106650332da235bbbd8a070999813be2c9fe25faa704533539912091a6a3d935"
