@@ -854,7 +854,10 @@
     },
     {
       "id": "health-check-level-0",
-      "place": { "book": "part-1", "page": "your-private-cloud/sp5-framework-pillars" },
+      "place": {
+        "book": "part-1",
+        "page": "your-private-cloud/sp5-framework-pillars"
+      },
       "openBeforeReview": true,
       "boxes": [
         {
@@ -880,6 +883,45 @@
         },
         {
           "box": "Future Health",
+          "sections": [
+            {
+              "book": "part-1",
+              "page": "your-private-cloud/sp5-framework",
+              "heading": "Health",
+              "under": [
+                "SP5 Framework"
+              ]
+            }
+          ]
+        },
+        {
+          "box": "Health",
+          "sections": [
+            {
+              "book": "part-1",
+              "page": "your-private-cloud/sp5-framework",
+              "heading": "Health",
+              "under": [
+                "SP5 Framework"
+              ]
+            }
+          ]
+        },
+        {
+          "box": "Risk",
+          "sections": [
+            {
+              "book": "part-1",
+              "page": "your-private-cloud/sp5-framework-pillars",
+              "heading": "Compliance and Security",
+              "under": [
+                "SP5 Framework: Pillars"
+              ]
+            }
+          ]
+        },
+        {
+          "box": "Efficiency",
           "sections": [
             {
               "book": "part-1",
@@ -927,6 +969,19 @@
               "heading": "Compliance and Security",
               "under": [
                 "SP5 Framework: Pillars"
+              ]
+            }
+          ]
+        },
+        {
+          "box": "Value",
+          "sections": [
+            {
+              "book": "part-1",
+              "page": "value-management",
+              "heading": "Cost versus Price",
+              "under": [
+                "Value Management"
               ]
             }
           ]

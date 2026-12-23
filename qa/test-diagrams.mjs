@@ -70,7 +70,8 @@ const HTML = ['cadence']   // drawings whose original is a page in HTML, ported 
   const d = DIAGRAMS.find((x) => x.id === LEVEL0)
   const links = Object.fromEntries(d.nodes.map((n) => [n.name, `/read/part-1/x#${n.name.length}`]))
   const svg = drawDiagram(d, links)
-  expect(d.nodes.length === 6 && d.arrows.length === 5 && (svg.match(/data-box=/g) ?? []).length === 6, '007a: the drawing has not six boxes and five arrows')
+  expect(d.nodes.length === 10 && d.arrows.length === 9 && (svg.match(/data-box=/g) ?? []).length === 10, '007a: the drawing has not ten boxes and nine arrows')
+  expect(['Health', 'Risk', 'Efficiency', 'Value'].every((n) => d.nodes.some((x) => x.name === n)), '007a: the drawing lacks the groups Health, Risk and Efficiency, or Value')
   expect(/data-arrow-label="Present Health\|Future Health"[^>]*>Risk</.test(svg) && d.arrows.filter((a) => a.label).length === 1, '007a: the arrow from Present Health to Future Health does not carry the word Risk, or another arrow carries a word')
   expect(d.nodes.every((n) => n.text.length > 20), '007a: a box has no question and meaning for the list under the drawing')
   const fixture = { id: 'sp5-framework/concepts/health-check-level-0', sections: [
@@ -164,8 +165,8 @@ if (base) {
     const placed = await get('/book-text/part-1/your-private-cloud/sp5-framework-pillars')
     const h = placed.html
     const fig = h.indexOf('<figure class="dg-figure"')
-    expect(placed.status === 200 && fig > h.indexOf('</h3>') && fig < h.indexOf('<p>', fig) && (h.match(/data-box="/g) ?? []).length === 6, `009a: the Pillars section does not open with one drawing of six boxes after its heading${process.env.LIVE ? ' (built as isvara.io)' : ''}`)
-    expect((h.match(/<a href="[^"]+" data-box=/g) ?? []).length === 6, '009a: a box of the placed drawing is not a link')
+    expect(placed.status === 200 && fig > h.indexOf('</h3>') && fig < h.indexOf('<p>', fig) && (h.match(/data-box="/g) ?? []).length === 10, `009a: the Pillars section does not open with one drawing of ten boxes after its heading${process.env.LIVE ? ' (built as isvara.io)' : ''}`)
+    expect((h.match(/<a href="[^"]+" data-box=/g) ?? []).length === 10, '009a: a box of the placed drawing is not a link')
     expect(/is it up\?/i.test(text(h)) && /is it fast\?/i.test(text(h)) && /is it safe\?/i.test(text(h)), '009a: the text under the drawing lacks a question')
     for (const path of ['/book-text/part-1/your-private-cloud/sp5-framework', '/book-text/part-2/proactive-operations', '/book-text/part-3/cpu']) {
       const r = await get(path)
@@ -201,7 +202,7 @@ if (base) {
         const { status, html } = pages[LEVEL0]
         const flat = text(html)
         expect(status === 200 && /Risk/.test(flat), '007a: the Level 0 page does not show the word Risk')
-        expect(/is it up\?/i.test(flat) && /is it fast\?/i.test(flat) && /is it safe\?/i.test(flat) && /Capacity/.test(flat), '007a: the list under the drawing lacks a question')
+        expect(/is it up\?/i.test(flat) && /is it fast\?/i.test(flat) && /is it safe\?/i.test(flat) && /Capacity/.test(flat) && /Efficiency/.test(flat) && /Value/.test(flat), '007a: the list under the drawing lacks a question or a group')
         expect(/>Health</.test(html) && /Daily Health Check/.test(flat), '007c: the Level 0 page does not link the Health section and the Daily Health Check section')
         expect(/noindex/.test(html), '007d: the Level 0 page is open to search engines before the author reviews it')
         expect(!/\bLevel [0-4]\b/.test(flat) && /<title>Health check · Infographic/.test(html) && /<h1[^>]*>Health check<\/h1>/.test(html), '007e: the Level 0 page shows a level label, or its title is not Health check')

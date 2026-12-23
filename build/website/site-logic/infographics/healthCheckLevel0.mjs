@@ -1,7 +1,7 @@
 // The health check Level 0 drawing (R-DIAGRAM-007): its boxes, arrows and the words of each box are read from Agent E2's export at
 // the pinned commit, from the record `sp5-framework/concepts/health-check-level-0`, never from a copy kept here (R-CONTENT-001).
-// Only the places of the boxes are kept here: they follow the author's draw.io (Present Health left, Future Health right, the three
-// questions in a chain under Present Health, Capacity under Future Health).
+// Only the places of the boxes are kept here: they follow the author's draw.io (Present Health left, Future Health right, the groups
+// Health and Risk in the chain of the three questions, Efficiency with Capacity and Value under Future Health).
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
@@ -43,16 +43,20 @@ export function level0Content(record) {
   return { boxes, arrows };
 }
 
-// Where each box sits on the grid of seven columns: the author's draw.io puts Present Health and Future Health side by side, the
-// three questions in a chain under Present Health, and Capacity under Future Health.
+// Where each box sits on the grid of seven columns: the author's draw.io puts Present Health and Future Health side by side, the groups
+// Health and Risk in the chain of the three questions, and Efficiency with Capacity and Value under Future Health.
 export const COLUMNS = 7;   // the middle column is the room for the word on the arrow between Present Health and Future Health
 const PLACE = {
   'Present Health': { row: 0, col: 0, span: 3, tone: 'a' },
   'Future Health': { row: 0, col: 4, span: 3, tone: 'a' },
-  'Is it up?': { row: 1, col: 0, span: 3, tone: 'b' },
-  'Is it fast?': { row: 2, col: 0, span: 3, tone: 'b' },
-  'Is it safe?': { row: 3, col: 0, span: 3, tone: 'b' },
-  Capacity: { row: 1, col: 4, span: 3, tone: 'b' },
+  Health: { row: 1, col: 0, span: 3, tone: 'a' },
+  'Is it up?': { row: 2, col: 0, span: 3, tone: 'b' },
+  'Is it fast?': { row: 3, col: 0, span: 3, tone: 'b' },
+  Risk: { row: 4, col: 0, span: 3, tone: 'a' },
+  'Is it safe?': { row: 5, col: 0, span: 3, tone: 'b' },
+  Efficiency: { row: 1, col: 4, span: 3, tone: 'a' },
+  Capacity: { row: 2, col: 4, span: 3, tone: 'b' },
+  Value: { row: 3, col: 4, span: 3, tone: 'b' },
 };
 
 /** The nodes and arrows of the drawing in the shape of diagrams.mjs; the text of a box is its question and its meaning. */

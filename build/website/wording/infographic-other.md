@@ -1534,4 +1534,4 @@ Health check
 
 ## health-check-level-0-description
 <!-- Shown: the short description of the health check drawing that search results show (cut at 160 characters) -->
-Health has two parts, present and future. Present asks three questions in order: is it up, is it fast, is it safe. Future asks about capacity.
+Health has two parts, present and future. Present holds health and risk, and asks three questions in order: is it up, is it fast, is it safe. Future holds efficiency: capacity and value.
