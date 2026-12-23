@@ -15,7 +15,7 @@ import { ApplicationCards, type CardsProps } from './ApplicationCards';
 import { useWording } from '@/site-logic/wording/WordingProvider';
 
 // The home page (R-SITE-002): one page for everyone. The server sends the same page to a first visit and a return; the browser
-// then adds the welcome strip or "Continue reading" from its own storage (R-SITE-009). With storage blocked or cleared the
+// then adds "Continue reading" on a return from its own storage (R-SITE-009; the welcome box is removed, the author, 2026-12-23). With storage blocked or cleared the
 // page shows the first visit and nothing fails. The box "Since your last visit" waits until after release 1.0 (R-SITE-009).
 export type HomeProps = {
   /** The three starts of the Book, each topic a link only where its course exists. */
