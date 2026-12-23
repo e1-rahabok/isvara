@@ -320,5 +320,10 @@ body:has(.sig){background:#0e1014}
 .sig-prose .dg-figure .dg-box{cursor:pointer;outline:none}
 .sig-prose .dg-figure .dg-box:hover rect,.sig-prose .dg-figure .dg-box:focus-visible rect{stroke-width:3.2;fill:var(--panel)}
 .sig-prose .dg-figure .dg-box:focus-visible rect{stroke:var(--accent);stroke-width:4}
+.sig-prose .dg-figure svg.dg-l0{max-width:880px}
+.sig-prose .dg-figure svg.dg-l0-narrow{display:none;max-width:440px}
+@media (max-width:640px){.sig-prose .dg-figure svg.dg-l0-wide{display:none}.sig-prose .dg-figure svg.dg-l0-narrow{display:block}}
+.sig-prose .dg-figure .dg-l0-link:hover rect:first-of-type,.sig-prose .dg-figure .dg-l0-link:focus-visible rect:first-of-type{stroke:#0F7B8A;stroke-width:2.4;fill:#F1F9FA}
+.sig-prose .dg-figure .dg-l0-link rect[fill=transparent],.sig-prose .dg-figure .dg-l0-link:hover rect[fill=transparent],.sig-prose .dg-figure .dg-l0-link:focus-visible rect[fill=transparent]{stroke:none;fill:transparent}
 .sig-prose .dg-figure figcaption{text-align:left}
 .sig-prose .dg-figure figcaption ul{margin:16px 0 0}
