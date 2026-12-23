@@ -24,10 +24,14 @@ Arrows: `-->` solid, `..>` dashed.
 
 </details>
 
-Your knowledge lives in three places. Each place has one reader.
+Where is your knowledge today? Probably in one pile of notes, slides and emails. It's tempting to give the whole pile to the model. Don't, because the model trusts an old mistake as much as a good note.
 
-- Your messy files, and the source notes you clean from them. They are the input, and the model never reads them.
-- Knowledge for the model, extracted from your notes. Only the model reads it.
-- Your review copy, in your own words. You check the facts here.
+Keep three places, because each one has a different job:
 
-When an answer is wrong, trace it back to its source note. Fix it there, and every answer that uses it improves.
+- Your messy files, with the source notes that you clean from them. You work here. The model never sees it.
+- Knowledge for the model, which is extracted from your source notes. The agent answers from it.
+- Your review copy, which explains the same facts as prose, the way you'd tell a colleague. You use it to check the model's files.
+
+Why keep a review copy when it says the same? Because you spot a mistake faster in plain prose than in a file written for a machine.
+
+Now say the agent tells a customer to change the oil every 5,000 km. You know that this engine needs it every 15,000 km. Trace the answer back to its source note and correct the figure there. Then update the model's file and your review copy, because both were made from the note. Every answer that uses the figure is now right.

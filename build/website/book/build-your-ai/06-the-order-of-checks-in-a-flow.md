@@ -1,33 +1,33 @@
 # The order of checks in a flow
 
-![A flow has three parts in order: problem, cause and closing. A step can open the flow of one part.](images/06-flow-order.svg)
+![The slow car flow in three parts, in order: problem, cause and closing. The step called Engine opens the engine flow.](images/06-flow-order.svg)
 
 <details>
 <summary>Text of the diagram, for readers that cannot see it</summary>
 
 
 Boxes, nested as drawn:
-- **Problem**: one measurement a step, read in parallel
-- **Cause**: warnings first, then settings and changes
-- **Closing**: the same for every kind of thing
-- **Flow of one part**: a step can open it
+- **Problem**: measure how slow the car is
+- **Cause**: warning lights, settings, recent repairs
+- **Closing**: all other repairs, then known faults
+- **Engine flow**: opened by the step called Engine
 
 Arrows (from, to, label):
 - Problem --> Cause
 - Cause --> Closing
-- Problem ..> Flow of one part
-- Cause ..> Flow of one part
+- Problem ..> Engine flow
+- Cause ..> Engine flow
 
 Arrows: `-->` solid, `..>` dashed.
 
 </details>
 
-A flow is the order of checks for one thing, such as a slow car. It has three parts.
+Your car is slow. What do you check first?
 
-- Problem: read the measurements first. Use one step for each measurement. Read them in parallel.
-- Cause: find what explains the numbers. Start with the warnings. Then check settings, then changes and logs of known effect.
-- Closing: the same for every kind of thing. Search all other changes and logs, then known faults.
+Most people start with a suspect, such as the tyres they changed last week. That's a guess, because you haven't measured how slow the car is. A flow never starts with a change you made. It lists your checks in a fixed order, in three parts:
 
-A step can open the flow of one part. The slow car flow has a step called engine. It opens the engine flow.
+1. Problem: measure it. Test the top speed, then read the fuel use and the engine temperature. Each is its own step, in any order. Say the car used to reach 160 km/h and now gets no faster than 120. That's how big the problem is.
+2. Cause: explain the measurements. Read the warning lights first, because the car may have found the fault for you. Next, the settings, such as the driving mode. Then look at the recent repairs and fault codes that you know can slow a car. Last week's tyres go here.
+3. Closing: search wider when you still have no cause. Go through the rest of this car's repair history and stored fault codes, then the maker's list of known faults. End every flow this way, because the cause can be something you didn't think of.
 
-A change never starts a flow. A measurement puts a number on the problem.
+Some checks need a flow of their own. If the engine runs too hot, you have a lot more to check. So the slow car flow has a step called Engine, which opens the engine flow.

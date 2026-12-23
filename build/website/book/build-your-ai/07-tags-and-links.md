@@ -23,13 +23,17 @@ Arrows: `-->` solid, `..>` dashed.
 
 </details>
 
-Tags say what a file is about. Search filters on them, for example by topic or layer.
+A customer says that the battery is flat. Which battery: the one that starts the car, or the one in the key? You would ask. A search that only matches words can't tell the two apart.
 
-Links name the files the agent should read together. Start with four kinds:
+You carry a map of your field in your head. Tags and links put that map into your files.
 
-- same name, different meaning
-- same meaning, different name
-- derived from
-- related
+A tag says what a file is about. Give the file on the car battery the tag "electrical", and a search for electrical faults skips the file about paint.
 
-Together, tags and links hold your mental map of the field. The agent follows your links to plan its reading.
+A link names a file that the agent should read together with this one. Start with four kinds:
+
+- Same name, different meaning: the car battery and the key battery. The agent sees both, and can ask which one the customer means.
+- Same meaning, different name: a file that says petrol and a file that says gasoline. A question with either word finds both.
+- Derived from: fuel use is calculated from litres and distance.
+- Related: tyre pressure affects fuel use.
+
+Now a customer asks why the car burns more fuel. Search finds the file on fuel use, and your link takes the agent on to tyre pressure. The customer never said the word tyre. The agent looked there because you would have.

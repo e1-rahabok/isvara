@@ -52,7 +52,8 @@ function selftest() {
   void pin;
   const cases = [
     ['a planted 400-word chapter', checkChapter('c.md', `${good}${'word '.repeat(400)}\n`)],
-    ['a planted sentence of 16 words', checkChapter('c.md', `${good}${'word '.repeat(15)}ends.\n`)],
+    ['a planted sentence of 26 words', checkChapter('c.md', `${good}${'word '.repeat(25)}ends.\n`)],
+    ['a planted paragraph of 6 sentences', checkChapter('c.md', `${good}\n${'Short one. '.repeat(6)}\n`)],
     ['a chapter with two pictures', checkChapter('c.md', `${good}\n![Second](images/y.svg)\n`)],
     ['a chapter whose text differs from the pin', checkSection({ pin: mk(good).pin, site: { 'tutorial-build-your-ai/01-a.md': `${good}x` } })],
     ['a planted change of one figure', checkResult({ result: { rows: [{ model: 'm', mode: 'baseline', final: 41, margin: 5 }] }, report: '## Final score\n\n| Model | Mode | Final | ± margin |\n|---|---|---|---|\n| m | baseline | **40%** | 5 |\n\n' })],
