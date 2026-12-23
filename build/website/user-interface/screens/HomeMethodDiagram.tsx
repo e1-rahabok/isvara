@@ -31,7 +31,7 @@ export function HomeMethodDiagram() {
       </g>
       {names.map((n, i) => (
         <g key={n}>
-          <rect data-box={i} x={2 + i * STEP} y={8} width={W} height={H} rx="8" fill="var(--panel2)" stroke={i === 3 ? 'var(--accent)' : 'rgba(var(--line-rgb),.45)'} strokeWidth={i === 3 ? 2.6 : 1.4} />
+          <rect data-box={i} x={2 + i * STEP} y={8} width={W} height={H} rx="8" fill="var(--panel2)" stroke="rgba(var(--line-rgb),.45)" strokeWidth="1.4" />
           <text x={2 + i * STEP + W / 2} y={8 + H / 2} textAnchor="middle" dominantBaseline="central" fontSize="17.5" fontWeight="500" fill="var(--ink)">{n}</text>
         </g>
       ))}
@@ -64,7 +64,7 @@ export function HomeBuildAiDiagram() {
       </g>
       {names.map((n, i) => (
         <g key={n}>
-          <rect x={2 + i * STEP3} y={8} width={W3} height={44} rx="8" fill="var(--panel2)" stroke={i === 1 ? 'var(--accent)' : 'rgba(var(--line-rgb),.45)'} strokeWidth={i === 1 ? 2.6 : 1.4} />
+          <rect x={2 + i * STEP3} y={8} width={W3} height={44} rx="8" fill="var(--panel2)" stroke="rgba(var(--line-rgb),.45)" strokeWidth="1.4" />
           <text x={2 + i * STEP3 + W3 / 2} y={30} textAnchor="middle" dominantBaseline="central" fontSize="17.5" fontWeight="500" fill="var(--ink)">{n}</text>
         </g>
       ))}
