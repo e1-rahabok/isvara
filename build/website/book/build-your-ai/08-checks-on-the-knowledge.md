@@ -1,6 +1,6 @@
 # Three checks on your knowledge
 
-![Three checks in order: lint on every merge, retrieval check without a model, benchmark of the whole system](images/07-checks.svg)
+![Three checks in order: lint on every merge, retrieval check without a model, benchmark of the whole system](images/08-checks.svg)
 
 <details>
 <summary>Text of the diagram, for readers that cannot see it</summary>

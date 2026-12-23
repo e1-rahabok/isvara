@@ -25,7 +25,7 @@ for (const width of [1280, 375]) {
     const rows = await page.$$eval('[data-result-table] tbody tr', (els) => els.length);
     if (rows < 4) problems.push(`the result table has ${rows} rows`);
     const steps = await page.$$eval('main ol a[href^="/build-your-ai/"]', (els) => els.map((e) => e.getAttribute('href')));
-    if (steps.length !== 10) problems.push(`${steps.length} step links, not 10`);
+    if (steps.length !== 11) problems.push(`${steps.length} step links, not 11`);
     const examples = await page.$$eval('main a[href^="/knowledge/"]', (els) => els.length);
     if (examples < 3) problems.push(`${examples} links to /knowledge/<id>, not 3 or more`);
     for (const href of steps) {
@@ -43,4 +43,4 @@ for (const width of [1280, 375]) {
 }
 await browser.close();
 if (problems.length) { console.error(problems.join('\n')); process.exit(1); }
-console.log('Build Your AI: sections, ten chapters and widths pass');
+console.log('Build Your AI: sections, eleven chapters and widths pass');

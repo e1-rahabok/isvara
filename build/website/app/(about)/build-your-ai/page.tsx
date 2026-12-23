@@ -92,7 +92,7 @@ function Example({ label, id, children }: { label: string; id: string; children:
 }
 
 // The Build Your AI page (R-CONTENT-033, R-SITE-026): who it is for and where to start, an example of what is possible,
-// the path of an answer, the three places of knowledge, the ten steps in four phases, three examples, needs and limits.
+// the path of an answer, the three places of knowledge, the eleven steps in four phases, three examples, needs and limits.
 // It opens at the full width of the screen, with no sidebar.
 export default function BuildYourAi() {
   const exp = readExport();
@@ -117,13 +117,13 @@ export default function BuildYourAi() {
   const modeLabel: Record<string, string> = { baseline: wording('build-your-ai', 'result-mode-baseline'), 'agent-e2': wording('build-your-ai', 'result-mode-agent-e2'), web: wording('build-your-ai', 'result-mode-web') };
   const phases: [string, number[]][] = [
     [wording('build-your-ai', 'phase-1'), [0, 1, 2]],
-    [wording('build-your-ai', 'phase-2'), [3, 4, 5]],
-    [wording('build-your-ai', 'phase-3'), [6, 7]],
-    [wording('build-your-ai', 'phase-4'), [8, 9]],
+    [wording('build-your-ai', 'phase-2'), [3, 4, 5, 6]],
+    [wording('build-your-ai', 'phase-3'), [7, 8]],
+    [wording('build-your-ai', 'phase-4'), [9, 10]],
   ];
   const stepLines = [
     wording('build-your-ai', 'step-1'), wording('build-your-ai', 'step-2'), wording('build-your-ai', 'step-3'), wording('build-your-ai', 'step-4'), wording('build-your-ai', 'step-5'),
-    wording('build-your-ai', 'step-6'), wording('build-your-ai', 'step-7'), wording('build-your-ai', 'step-8'), wording('build-your-ai', 'step-9'), wording('build-your-ai', 'step-10'),
+    wording('build-your-ai', 'step-6'), wording('build-your-ai', 'step-7'), wording('build-your-ai', 'step-8'), wording('build-your-ai', 'step-9'), wording('build-your-ai', 'step-10'), wording('build-your-ai', 'step-11'),
   ];
   return (
     <main style={{ maxWidth: '1280px', margin: '0 auto', padding: 'clamp(32px,5vw,72px) clamp(16px,4vw,56px) clamp(64px,8vw,104px)' }}>

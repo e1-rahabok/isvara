@@ -171,11 +171,11 @@ Your own words. You check the facts here.
 A review note
 
 ## tutorial-heading
-<!-- Shown: the heading of the section that lists the ten chapters -->
-The tutorial in ten steps
+<!-- Shown: the heading of the section that lists the eleven chapters -->
+The tutorial in eleven steps
 
 ## tutorial-intro
-<!-- Shown: the sentence above the ten steps -->
+<!-- Shown: the sentence above the eleven steps -->
 Each step is one short page with one picture. Start at step 1, or open the step you need.
 
 ## phase-1
@@ -183,15 +183,15 @@ Each step is one short page with one picture. Start at step 1, or open the step 
 First, see how it works
 
 ## phase-2
-<!-- Shown: the label above steps 4 to 6 -->
+<!-- Shown: the label above steps 4 to 7 -->
 Then, write your knowledge
 
 ## phase-3
-<!-- Shown: the label above steps 7 and 8 -->
+<!-- Shown: the label above steps 8 and 9 -->
 Then, prove it
 
 ## phase-4
-<!-- Shown: the label above steps 9 and 10 -->
+<!-- Shown: the label above steps 10 and 11 -->
 Finally, run your agent
 
 ## step-1
@@ -216,22 +216,26 @@ Prose, misconception lines, catalog rows and numbered steps.
 
 ## step-6
 <!-- Shown: the line under the title of step 6 -->
-Your mental map, written down for the agent.
+Problem first, then cause, then the same closing checks.
 
 ## step-7
 <!-- Shown: the line under the title of step 7 -->
-Lint, retrieval check and benchmark, cheapest first.
+Your mental map, written down for the agent.
 
 ## step-8
 <!-- Shown: the line under the title of step 8 -->
-Read each file as the model reads it.
+Lint, retrieval check and benchmark, cheapest first.
 
 ## step-9
 <!-- Shown: the line under the title of step 9 -->
-An open model of 27 to 32 billion parameters.
+Read each file as the model reads it.
 
 ## step-10
 <!-- Shown: the line under the title of step 10 -->
+An open model of 27 to 32 billion parameters.
+
+## step-11
+<!-- Shown: the line under the title of step 11 -->
 Start with ten questions and one source note, in one afternoon.
 
 ## look-heading

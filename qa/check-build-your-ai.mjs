@@ -24,7 +24,7 @@ export function checkSection({ pin, site }) {
   }
   for (const f of Object.keys(site)) if (!(f in pin)) problems.push(`the site has ${f}, which the pin lacks`);
   const chapters = Object.keys(site).filter((f) => /\/\d\d-[a-z0-9-]+\.md$/.test(f)).sort();
-  if (chapters.length !== 10) problems.push(`${chapters.length} chapters, not 10`);
+  if (chapters.length !== 11) problems.push(`${chapters.length} chapters, not 11`);
   for (const f of chapters) problems.push(...checkChapter(f, String(site[f])));
   return problems;
 }
