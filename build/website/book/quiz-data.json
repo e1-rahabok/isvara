@@ -53,7 +53,7 @@
     "L4-121-ready-read-against-run": {
       "vsphere/technology/cpu/metrics/virtual-motherboard/ready": "ba9fc48fbc8326c3e2b973b013f34505a777362313b82f78a3e9eb27cabeb493",
       "vsphere/technology/cpu/concepts/vcpu-states": "45a6513b426a958dab16f77c5470ff806a5a41ab7e4c268ebe46a1c02f64364b",
-      "vsphere/technology/cpu/troubleshooting/vm-cpu-slow": "3f943a9ca43027a8c14007da7d202e9e4e45cb916f42641ea7b977d07f0d5b1e",
+      "vsphere/technology/cpu/troubleshooting/vm-cpu-slow": "73e6b47db0164cd40261f297fd875f8293f370fd79d955425e8578434cf6b50e",
       "vsphere/architecture/resource-controls": "9dc8eecfdb44aad0e08218860181424c7464fbec083d6e7c3f19d494f7e9d1ed"
     },
     "L4-091-cpu-hot-add-and-the-numa-topology": {
@@ -92,7 +92,7 @@
       "vsphere/technology/cpu/metrics/virtual-motherboard/latency": "613c817eb85f9aadadf68be9aa64f2fdf8e337ee3423f64afc52065645bc0601"
     },
     "L4-078-slow-windows-application-where-to-start": {
-      "guest-os/system/troubleshooting/ms-windows-slow": "115c4c237d960d17110bde6cd04daae350a433f9aabab2c07af5f0a82d4c90c3",
+      "guest-os/system/troubleshooting/ms-windows-slow": "635f189d3e11408be3703cb3a5d38fdc64b298c8c0d0fd36addb32cc48517f24",
       "vsphere/architecture/vm-vs-guest-os": "21964977585e6c06f1c9e9ad8c4fa6d399e6598d2b0a4e33840e93125054c2ab",
       "guest-os/cpu/metrics/run-queue": "ea131d95d71a680896cec9b518a4332ca0847709c10258f4076290742e11f8b6",
       "guest-os/memory/windows-memory": "067e83d0dff0294f1dd2598b90d2ba56c962a76e339fbb905aeae1410bc13d97",
@@ -104,13 +104,13 @@
       "vsphere/technology/cpu/concepts/power-states": "e8c4bbc5555340ee9562b6ce1d1c480755efeb604280e2a1af1f27de0b9e41e7"
     },
     "L4-101-esxtop-load-average-at-full-utilization": {
-      "vsphere/object-types/esxi/esxi-health-check": "24acf9551b8e4b048288304f32ecebecb7931a7ef48cc7f489505c9ea2ba1106",
+      "vsphere/object-types/esxi/esxi-health-check": "d9cef517a042d4bc347f308763a3ce6b343986899ee59a496383e6e0053b343f",
       "vsphere/tools/esxtop/cpu": "06e874b9bede3cd4f691a4c55de06a758175fc0df023aeb5b60e3779ceb70128",
       "vsphere/technology/cpu/metrics/host/utilization": "acf0b7b0d4178221d61aa1585b32306529123a392c092902cf8176879f54efd1",
-      "vsphere/technology/cpu/troubleshooting/vm-cpu-slow": "3f943a9ca43027a8c14007da7d202e9e4e45cb916f42641ea7b977d07f0d5b1e"
+      "vsphere/technology/cpu/troubleshooting/vm-cpu-slow": "73e6b47db0164cd40261f297fd875f8293f370fd79d955425e8578434cf6b50e"
     },
     "L4-015-host-demand-130-is-it-overloaded": {
-      "vsphere/technology/cpu/decision-tree/host-cpu-capacity-headroom": "edb9a7705ea20394a5fa3271c3a1ba3dbc219db0072b6c70701dd166a77d04ee",
+      "vsphere/technology/cpu/decision-tree/host-cpu-capacity-headroom": "7d67652eafc7b505a7b4035aac7d9601aa739b1e022714ee1e51395706ec2e60",
       "vsphere/technology/cpu/metrics/host/utilization": "acf0b7b0d4178221d61aa1585b32306529123a392c092902cf8176879f54efd1",
       "vsphere/technology/cpu/metrics/host/core-utilization": "5a6e28c3f1fc9e1f355bb653951a1b07f9f196569bd560823675f59daf9c647b",
       "vsphere/technology/cpu/metrics/host/usage": "1b8719d3c191265cfffd9d8be29403389995bbddbedb2d3e844cd67a0075f560",

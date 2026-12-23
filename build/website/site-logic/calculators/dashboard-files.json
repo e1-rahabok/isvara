@@ -1,5 +1,5 @@
 {
- "commit": "59ddb2bd2fd80c4e70954921a3481a6164b8f14c",
+ "commit": "5ecde0f223bd67a6e226d663e1e78fbdaec30f2c",
  "known": [
   "glossary",
   "guest-os/cpu/guest-os-cpu-queue-high",
@@ -100,6 +100,8 @@
   "vsphere/architecture/templates-and-content-libraries",
   "vsphere/architecture/vm-vs-guest-os",
   "vsphere/object-types/cluster/cluster-alerts",
+  "vsphere/object-types/cluster/cluster-availability",
+  "vsphere/object-types/cluster/cluster-capacity",
   "vsphere/object-types/cluster/cluster-health-check",
   "vsphere/object-types/cluster/cluster-performance",
   "vsphere/object-types/cluster/cluster-slow",
@@ -129,6 +131,8 @@
   "vsphere/object-types/esxi/configuration/bios-settings",
   "vsphere/object-types/esxi/configuration/esxi-configuration-review",
   "vsphere/object-types/esxi/esxi-alerts",
+  "vsphere/object-types/esxi/esxi-availability",
+  "vsphere/object-types/esxi/esxi-capacity",
   "vsphere/object-types/esxi/esxi-health-check",
   "vsphere/object-types/esxi/esxi-performance",
   "vsphere/object-types/esxi/esxi-slow",
@@ -142,6 +146,8 @@
   "vsphere/object-types/vm/troubleshooting/vm-insufficient-resources-in-drs-cluster",
   "vsphere/object-types/vm/troubleshooting/vm-slow",
   "vsphere/object-types/vm/vm-alerts",
+  "vsphere/object-types/vm/vm-availability",
+  "vsphere/object-types/vm/vm-capacity",
   "vsphere/object-types/vm/vm-health-check",
   "vsphere/object-types/vm/vm-performance",
   "vsphere/object-types/vm/vmotion",
