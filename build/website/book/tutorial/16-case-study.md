@@ -235,3 +235,4 @@ Four connected repositories make one product. A knowledge service answers like a
 | 11 | A table measured at a commit moves with the files: re-measure at each new commit |
 | 7 | When one fault comes back many times, look for the rule that causes it |
 | 7 | When the author names a fault twice, write a check that fails it |
+| 12 | Two drawings of one subject: ask before merging them |
