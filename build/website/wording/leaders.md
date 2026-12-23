@@ -8,7 +8,7 @@ CIO brief: from reactive to proactive
 
 ## browser-description
 <!-- Shown: the short description that search results show under the title -->
-Eleven corrections, each with its Book section.
+Eleven corrections, each with its Book section where the Book has one.
 
 ## trail-home
 <!-- Shown: the first step of the path above the title -->

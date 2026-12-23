@@ -12,7 +12,7 @@ The I/O path of one write
 
 ## page-description
 <!-- Shown: the short description under the heading and in search results -->
-One write from an application in a VM to the storage hardware, in eleven layers. The virtualization boundary and the esxtop latencies each have a section of the Book.
+One write from an application in a VM to the storage hardware: eleven layers, the virtualization boundary and the esxtop latencies, each with its section of the Book.
 
 ## kicker
 <!-- Shown: the small label above the heading -->
