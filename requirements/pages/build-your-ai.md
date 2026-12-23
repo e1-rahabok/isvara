@@ -13,7 +13,7 @@ Shows an expert, architect or consultant how to turn what they know into files t
 2. An example of what is possible: a bar chart of each open model alone and with Agent E2, the frontier reference as a dashed line, one sentence that gives the margin, a link to the report, and the scores as a folded table.
 3. The path of an answer: one picture of five stages, and a link to its chapter.
 4. Three places for your knowledge: three cards, each with its reader and a link to a real example.
-5. The tutorial: ten steps in four phases, each a card with its title and one line, linking to its chapter.
+5. The tutorial: eleven steps in four phases, each a card with its title and one line, linking to its chapter.
 6. Look inside a real agent: three examples opened at `/knowledge/<id>`.
 7. What you need, and the limits, side by side.
 8. A last card that opens step 1.

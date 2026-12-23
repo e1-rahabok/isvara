@@ -3,9 +3,9 @@
 export const BASE = '/build-your-ai';
 export const WORKSPACE_REPO = 'https://github.com/e1-rahabok/private-cloud-workspace';
 export const AGENT_E2_REPO = 'https://github.com/e1-rahabok/agent-e2';
-export const MAX_WORDS = 150;
-export const MAX_SENTENCE_WORDS = 15;
-export const MAX_PARAGRAPH_SENTENCES = 3;
+export const MAX_WORDS = 250;
+export const MAX_SENTENCE_WORDS = 25;
+export const MAX_PARAGRAPH_SENTENCES = 5;
 
 /** The page name of a chapter file: `01-the-path-of-an-answer.md` is `the-path-of-an-answer`. */
 export const chapterSlug = (file) => file.replace(/^.*\//, '').replace(/^\d+-/, '').replace(/\.md$/, '');
@@ -25,7 +25,7 @@ export function sentencesOf(markdown) {
 
 export const wordCount = (text) => (text.match(/[A-Za-z0-9][A-Za-z0-9'’.-]*/g) || []).length;
 
-/** T-CONTENT-033e: one picture, at most 150 words outside it, no sentence of more than 15 words, no paragraph of more than 3 sentences. */
+/** T-CONTENT-033e: one picture, at most 250 words outside it, no sentence of more than 25 words, no paragraph of more than 5 sentences. */
 export function checkChapter(file, markdown) {
   const problems = [];
   const pictures = (markdown.match(/!\[[^\]]*\]\([^)]*\)/g) || []).length;

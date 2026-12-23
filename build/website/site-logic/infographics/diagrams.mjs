@@ -6,6 +6,7 @@ import facts from './facts.json' with { type: 'json' };
 import { cadenceNodes } from './cadenceMap.mjs';
 import { originals, drawOriginal } from './originals.mjs';
 import { fileWording } from './diagramWords.mjs';
+import { level0Nodes, COLUMNS as LEVEL0_COLUMNS } from './healthCheckLevel0.mjs';
 
 const W = 440;           // the width of every drawing: at 375 px it shows at 78%, so a 15-unit font reads at 11.7 px
 const PAD = 14, GAP = 12, ROW_GAP = 36, TOP = 44;
@@ -23,6 +24,7 @@ const pillars = P.join(', ');
 const DIAGRAMS = [
   {
     id: 'sp5',
+    intro: true,   // the sentence under the title defines SP5 and SDDC, which the drawing's own words use before any list does (R-WS-039)
     title: wording('infographic-other', 'sp5-title'),
     description: wording('infographic-other', 'sp5-description'),
     cols: 6,
@@ -96,6 +98,15 @@ const DIAGRAMS = [
       { from: 'Private cloud operations', to: 'Cloud platform management' }, { from: 'Security operations', to: 'Cloud platform management' },
       { from: 'Cloud platform management', to: 'Virtualization' },
     ],
+  },
+  {
+    // R-DIAGRAM-007: the boxes, arrows and words come from Agent E2's export (healthCheckLevel0.mjs); only the title and the sentence are wording.
+    id: 'health-check-level-0',
+    title: wording('infographic-other', 'health-check-level-0-title'),
+    description: wording('infographic-other', 'health-check-level-0-description'),
+    cols: LEVEL0_COLUMNS,
+    marker: true,   // R-DIAGRAM-011: each box that opens shows the circled arrow
+    ...level0Nodes(),
   },
 ];
 
@@ -178,11 +189,21 @@ export function drawDiagram(d, links) {
     if (!A || !B) continue;
     const stroke = a.tone === 'alert' ? 'var(--danger, #b3261e)' : 'var(--mute)';
     out.push(`<path data-link="${esc(a.from)}|${esc(a.to)}" d="${arrowPath(a, A, B)}" fill="none" stroke="${stroke}" stroke-width="1.6" marker-end="url(#dg-head)"/>`);
+    if (a.label) {
+      // The word on an arrow (R-DIAGRAM-007): at the middle of the line, above it, as SVG text.
+      const [x1, y1] = edge(A, B.x + B.w / 2, B.y + B.h / 2), [x2, y2] = edge(B, A.x + A.w / 2, A.y + A.h / 2);
+      out.push(`<text x="${f((x1 + x2) / 2)}" y="${f((y1 + y2) / 2 - 6)}" text-anchor="middle" font-size="13" fill="var(--ink2)" data-arrow-label="${esc(a.from)}|${esc(a.to)}">${esc(a.label)}</text>`);
+    }
   }
   for (const n of Object.values(boxes)) {
     const lines = n.label.map((t, i) => `<text x="${f(n.x + n.w / 2)}" y="${f(n.y + 22 + i * LINE)}" text-anchor="middle" font-size="${i === 0 ? 16 : 15}" font-weight="${i === 0 ? 700 : 400}" fill="var(--ink)">${esc(t)}</text>`).join('');
     const label = n.label.join(' ');
-    out.push(`<a href="${esc(links[n.name])}" data-box="${esc(n.name)}" tabindex="0" aria-label="${esc(wording('infographic-other', 'box-link-label', { label }))}" class="dg-box"><rect x="${f(n.x)}" y="${f(n.y)}" width="${f(n.w)}" height="${f(n.h)}" rx="8" fill="var(--panel2)" stroke="${TONE[n.tone] ?? 'var(--mute)'}" stroke-width="1.6"/>${lines}</a>`);
+    // The name read aloud says where the box goes: another drawing of the site, or a section of the Book (R-DIAGRAM-011).
+    const toDrawing = /^\/infographics\//.test(links[n.name]);
+    const aloud = toDrawing ? wording('infographic-other', 'box-drawing-label', { label }) : wording('infographic-other', 'box-link-label', { label });
+    // The marker of a box that opens (R-DIAGRAM-011), the same circled arrow as the performance drawing, at the top right corner; it carries no words.
+    const marker = d.marker ? `<g class="dg-open" aria-hidden="true"><circle cx="${f(n.x + n.w)}" cy="${f(n.y)}" r="10" fill="#FFFFFF" stroke="#0F7B8A" stroke-width="1.8"/><path d="M ${f(n.x + n.w - 2.5)} ${f(n.y - 4.5)} L ${f(n.x + n.w + 3)} ${f(n.y)} L ${f(n.x + n.w - 2.5)} ${f(n.y + 4.5)}" fill="none" stroke="#0F7B8A" stroke-width="2"/></g>` : '';
+    out.push(`<a href="${esc(links[n.name])}" data-box="${esc(n.name)}" tabindex="0" aria-label="${esc(aloud)}" class="dg-box"><rect x="${f(n.x)}" y="${f(n.y)}" width="${f(n.w)}" height="${f(n.h)}" rx="8" fill="var(--panel2)" stroke="${TONE[n.tone] ?? 'var(--mute)'}" stroke-width="1.6"/>${lines}${marker}</a>`);
   }
   out.push('</svg>');
   return out.join('\n') + '\n';

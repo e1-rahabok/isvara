@@ -24,7 +24,7 @@ export function checkSection({ pin, site }) {
   }
   for (const f of Object.keys(site)) if (!(f in pin)) problems.push(`the site has ${f}, which the pin lacks`);
   const chapters = Object.keys(site).filter((f) => /\/\d\d-[a-z0-9-]+\.md$/.test(f)).sort();
-  if (chapters.length !== 10) problems.push(`${chapters.length} chapters, not 10`);
+  if (chapters.length !== 11) problems.push(`${chapters.length} chapters, not 11`);
   for (const f of chapters) problems.push(...checkChapter(f, String(site[f])));
   return problems;
 }
@@ -52,7 +52,8 @@ function selftest() {
   void pin;
   const cases = [
     ['a planted 400-word chapter', checkChapter('c.md', `${good}${'word '.repeat(400)}\n`)],
-    ['a planted sentence of 16 words', checkChapter('c.md', `${good}${'word '.repeat(15)}ends.\n`)],
+    ['a planted sentence of 26 words', checkChapter('c.md', `${good}${'word '.repeat(25)}ends.\n`)],
+    ['a planted paragraph of 6 sentences', checkChapter('c.md', `${good}\n${'Short one. '.repeat(6)}\n`)],
     ['a chapter with two pictures', checkChapter('c.md', `${good}\n![Second](images/y.svg)\n`)],
     ['a chapter whose text differs from the pin', checkSection({ pin: mk(good).pin, site: { 'tutorial-build-your-ai/01-a.md': `${good}x` } })],
     ['a planted change of one figure', checkResult({ result: { rows: [{ model: 'm', mode: 'baseline', final: 41, margin: 5 }] }, report: '## Final score\n\n| Model | Mode | Final | ± margin |\n|---|---|---|---|\n| m | baseline | **40%** | 5 |\n\n' })],

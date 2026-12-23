@@ -6,10 +6,6 @@ Address: `/infographics/<id>`, for the SP5 framework, reactive and proactive ope
 <!-- Shown: the title of the browser tab and of search results, and when a drawing is shared; {title} is the title of the drawing -->
 {title} · Infographic
 
-## kicker
-<!-- Shown: the small line above the heading of each drawing -->
-Infographic
-
 ## corrected-heading
 <!-- Shown: the heading above the list of what differs from the author's original drawing -->
 What differs from the author's original
@@ -22,17 +18,9 @@ The drawing stops where the Book has no section: {boxes} is not drawn.
 <!-- Shown: the sentence under a drawing that leaves out several boxes that have no section of the Book; {boxes} names them -->
 The drawing stops where the Book has no section: {boxes} are not drawn.
 
-## texts-heading
-<!-- Shown: the heading above the list that repeats the text of every box, for a reader without images -->
-The text of every box
-
 ## book-section
 <!-- Shown: the words before the link to the section of the Book, at the end of the text of a box -->
 Book section:
-
-## source
-<!-- Shown: the line at the foot of each drawing's text -->
-Source: Private Cloud Management, 5th edition. Not an official Broadcom or VMware publication.
 
 ## sp5-title
 <!-- Shown: the heading of the SP5 framework drawing and its browser tab, and the name of the drawing for screen readers -->
@@ -91,7 +79,7 @@ Strategy
 SLA-backed enterprise private cloud
 
 ## sp5-strategy-text
-<!-- Shown: what a tap on the box "Strategy" shows, and the line for it in the list of the text of every box -->
+<!-- Shown: the line for the box "Strategy" in the list of the text of every box -->
 The IT private cloud business strategy: an SLA-backed enterprise private cloud, which the framework implements with five Ps: policy, pillars, process, people, platform.
 
 ## sp5-policy-label
@@ -99,7 +87,7 @@ The IT private cloud business strategy: an SLA-backed enterprise private cloud, 
 Policy
 
 ## sp5-policy-text
-<!-- Shown: what a tap on the box "Policy" shows, and the line for it in the list of the text of every box -->
+<!-- Shown: the line for the box "Policy" in the list of the text of every box -->
 Business and IT policy, set along one timeline with process and people. A full set of policies and SOPs answers who does what, when, where and how.
 
 ## sp5-people-label
@@ -107,7 +95,7 @@ Business and IT policy, set along one timeline with process and people. A full s
 People
 
 ## sp5-people-text
-<!-- Shown: what a tap on the box "People" shows, and the line for it in the list of the text of every box -->
+<!-- Shown: the line for the box "People" in the list of the text of every box -->
 Users, application teams, the infrastructure team and leadership. People are organized around the pillars.
 
 ## sp5-process-label
@@ -115,7 +103,7 @@ Users, application teams, the infrastructure team and leadership. People are org
 Process
 
 ## sp5-process-text
-<!-- Shown: what a tap on the box "Process" shows, and the line for it in the list of the text of every box -->
+<!-- Shown: the line for the box "Process" in the list of the text of every box -->
 The process runs Day 2, then Day 0, then Day 1, on the same timeline as policy and people.
 
 ## sp5-availability-label
@@ -123,7 +111,7 @@ The process runs Day 2, then Day 0, then Day 1, on the same timeline as policy a
 Availability
 
 ## sp5-availability-text
-<!-- Shown: what a tap on the box "Availability" shows, and the line for it in the list of the text of every box; {pillar} is the name of the pillar -->
+<!-- Shown: the line for the box "Availability" in the list of the text of every box; {pillar} is the name of the pillar -->
 {pillar}: a unit of management with its own discipline. Each extra nine shrinks the margin of error tenfold.
 
 ## sp5-performance-label
@@ -131,7 +119,7 @@ Availability
 Performance
 
 ## sp5-performance-text
-<!-- Shown: what a tap on the box "Performance" shows, and the line for it in the list of the text of every box; {pillar} is the name of the pillar -->
+<!-- Shown: the line for the box "Performance" in the list of the text of every box; {pillar} is the name of the pillar -->
 {pillar}: the most important pillar in day-to-day operations.
 
 ## sp5-security-label
@@ -139,7 +127,7 @@ Performance
 Security
 
 ## sp5-security-text
-<!-- Shown: what a tap on the box "Security" shows, and the line for it in the list of the text of every box; {pillar} is the name of the pillar -->
+<!-- Shown: the line for the box "Security" in the list of the text of every box; {pillar} is the name of the pillar -->
 {pillar}: operational, proactive and dynamic. Compliance is part of what Security covers.
 
 ## sp5-capacity-label
@@ -147,7 +135,7 @@ Security
 Capacity
 
 ## sp5-capacity-text
-<!-- Shown: what a tap on the box "Capacity" shows, and the line for it in the list of the text of every box; {pillar} is the name of the pillar -->
+<!-- Shown: the line for the box "Capacity" in the list of the text of every box; {pillar} is the name of the pillar -->
 {pillar}: is there enough supply for the demand to come, in two stages (planning, running) and two horizons (short term, long term).
 
 ## sp5-value-label
@@ -155,7 +143,7 @@ Capacity
 Value
 
 ## sp5-value-text
-<!-- Shown: what a tap on the box "Value" shows, and the line for it in the list of the text of every box; {pillar} is the name of the pillar -->
+<!-- Shown: the line for the box "Value" in the list of the text of every box; {pillar} is the name of the pillar -->
 {pillar}: cost and price, which allocation, reservation, commitment and share justify.
 
 ## sp5-inventory-and-configuration-label
@@ -163,7 +151,7 @@ Value
 Inventory and Configuration
 
 ## sp5-inventory-and-configuration-text
-<!-- Shown: what a tap on the box "Inventory and Configuration" shows, and the line for it in the list of the text of every box -->
+<!-- Shown: the line for the box "Inventory and Configuration" in the list of the text of every box -->
 Not pillars: they sit under all five, and the pillars feed them.
 
 ## sp5-platform-label
@@ -175,7 +163,7 @@ Platform
 Compute, storage, network, security, management
 
 ## sp5-platform-text
-<!-- Shown: what a tap on the box "Platform" shows, and the line for it in the list of the text of every box -->
+<!-- Shown: the line for the box "Platform" in the list of the text of every box -->
 The system architecture, implemented with a product such as VCF: compute, storage, network, security, management and the portal.
 
 ## pop-cadence-live
@@ -1289,7 +1277,7 @@ The drawing is wider than a phone and its words would be unreadable if it shrank
 Finding
 
 ## alert-box-text-the-source-is-logs-events
-<!-- Shown: what a tap on the box shows, and its line in the list of the text of every box -->
+<!-- Shown: the line of the box in the list of the text of every box -->
 The source is logs, events, metrics and tasks. A positive finding goes to Insight. A negative finding goes to Issue.
 
 ## alert-box-label-insight
@@ -1297,7 +1285,7 @@ The source is logs, events, metrics and tasks. A positive finding goes to Insigh
 Insight
 
 ## alert-box-text-not-urgent-it-requires-a
-<!-- Shown: what a tap on the box shows, and its line in the list of the text of every box -->
+<!-- Shown: the line of the box in the list of the text of every box -->
 Not urgent. It requires a subject matter expert. An insight goes to the Daily Check.
 
 ## alert-box-label-daily-check
@@ -1305,7 +1293,7 @@ Not urgent. It requires a subject matter expert. An insight goes to the Daily Ch
 Daily Check
 
 ## alert-box-text-the-start-of-day-and
-<!-- Shown: what a tap on the box shows, and its line in the list of the text of every box -->
+<!-- Shown: the line of the box in the list of the text of every box -->
 The start-of-day and end-of-day check, where the non-important issues and the insights are reviewed.
 
 ## alert-box-label-issue
@@ -1313,7 +1301,7 @@ The start-of-day and end-of-day check, where the non-important issues and the in
 Issue
 
 ## alert-box-text-a-symptom-every-issue-goes
-<!-- Shown: what a tap on the box shows, and its line in the list of the text of every box -->
+<!-- Shown: the line of the box in the list of the text of every box -->
 A symptom. Every issue goes to Insight. An urgent issue also becomes an Alert.
 
 ## alert-box-label-alert
@@ -1321,7 +1309,7 @@ A symptom. Every issue goes to Insight. An urgent issue also becomes an Alert.
 Alert
 
 ## alert-box-text-the-noc-team-watches-the
-<!-- Shown: what a tap on the box shows, and its line in the list of the text of every box -->
+<!-- Shown: the line of the box in the list of the text of every box -->
 The NOC team watches the alerts multiple times a day. A non-important issue goes to the Daily Check. An urgent issue becomes a Notification.
 
 ## alert-box-label-notification
@@ -1329,7 +1317,7 @@ The NOC team watches the alerts multiple times a day. A non-important issue goes
 Notification
 
 ## alert-box-text-immediately-pushed-to-mobile-or
-<!-- Shown: what a tap on the box shows, and its line in the list of the text of every box -->
+<!-- Shown: the line of the box in the list of the text of every box -->
 Immediately pushed to mobile or email.
 
 ## proactive-note-the-drawing-is-redrawn-as
@@ -1345,7 +1333,7 @@ The original is a bitmap. Its words cannot be searched or enlarged without blur.
 Complaint
 
 ## proactive-box-text-reactive-operations-start-from-a
-<!-- Shown: what a tap on the box shows, and its line in the list of the text of every box -->
+<!-- Shown: the line of the box in the list of the text of every box -->
 Reactive operations start from a complaint, at random times, day and night.
 
 ## proactive-box-label-alert
@@ -1353,7 +1341,7 @@ Reactive operations start from a complaint, at random times, day and night.
 Alert
 
 ## proactive-box-text-or-from-an-alert-a
-<!-- Shown: what a tap on the box shows, and its line in the list of the text of every box -->
+<!-- Shown: the line of the box in the list of the text of every box -->
 Or from an alert. A complaint and an alert both go to the manual process.
 
 ## proactive-box-label-manual-process-by-operations-team
@@ -1361,7 +1349,7 @@ Or from an alert. A complaint and an alert both go to the manual process.
 Manual Process by Operations Team
 
 ## proactive-box-text-four-questions-each-with-its
-<!-- Shown: what a tap on the box shows, and its line in the list of the text of every box -->
+<!-- Shown: the line of the box in the list of the text of every box -->
 Four questions, each with its own order of checks: configuration issue, availability issue, known bugs, consumption issue. The answer goes to remediation.
 
 ## proactive-box-label-automated-process
@@ -1369,7 +1357,7 @@ Four questions, each with its own order of checks: configuration issue, availabi
 Automated Process
 
 ## proactive-box-text-the-morning-health-check-of
-<!-- Shown: what a tap on the box shows, and its line in the list of the text of every box -->
+<!-- Shown: the line of the box in the list of the text of every box -->
 The morning health check of configuration and state, with remediation following rules set by IT.
 
 ## proactive-box-label-insight
@@ -1377,7 +1365,7 @@ The morning health check of configuration and state, with remediation following 
 Insight
 
 ## proactive-box-text-important-but-not-urgent-symptoms
-<!-- Shown: what a tap on the box shows, and its line in the list of the text of every box -->
+<!-- Shown: the line of the box in the list of the text of every box -->
 Important-but-not-urgent symptoms that are best reviewed top down, by someone familiar.
 
 ## proactive-box-label-modelling
@@ -1385,7 +1373,7 @@ Important-but-not-urgent symptoms that are best reviewed top down, by someone fa
 Modelling
 
 ## proactive-box-text-a-quantification-method-to-enable
-<!-- Shown: what a tap on the box shows, and its line in the list of the text of every box -->
+<!-- Shown: the line of the box in the list of the text of every box -->
 A quantification method to enable observability at scale.
 
 ## proactive-box-label-monthly-performance-baselining
@@ -1393,7 +1381,7 @@ A quantification method to enable observability at scale.
 Monthly Performance Baselining
 
 ## proactive-box-text-the-monthly-overall-performance-analysis
-<!-- Shown: what a tap on the box shows, and its line in the list of the text of every box -->
+<!-- Shown: the line of the box in the list of the text of every box -->
 The monthly overall performance analysis. It covers both the guest operating system and the VM.
 
 ## proactive-box-label-human-expert
@@ -1401,7 +1389,7 @@ The monthly overall performance analysis. It covers both the guest operating sys
 Human Expert
 
 ## proactive-box-text-the-four-proactive-streams-go
-<!-- Shown: what a tap on the box shows, and its line in the list of the text of every box -->
+<!-- Shown: the line of the box in the list of the text of every box -->
 The four proactive streams go to a human expert, who decides the remediation.
 
 ## proactive-box-label-remediation
@@ -1409,7 +1397,7 @@ The four proactive streams go to a human expert, who decides the remediation.
 Remediation
 
 ## proactive-box-text-for-example-vmotion-a-vm
-<!-- Shown: what a tap on the box shows, and its line in the list of the text of every box -->
+<!-- Shown: the line of the box in the list of the text of every box -->
 For example vMotion a VM, reboot Windows, restart a pod. The reactive findings go straight to remediation.
 
 ## consumer-note-the-drawing-is-redrawn-as
@@ -1520,6 +1508,10 @@ Eighteen boxes and 32 arrows cross each other. Lighting the arrows of one box le
 <!-- Shown: the name for screen readers of a box that opens a section of the Book; {label} is the name of the box -->
 {label}: open its section of the Book
 
+## box-drawing-label
+<!-- Shown: the name for screen readers of a box that opens another drawing of the site; {label} is the name of the box -->
+{label}: open its drawing
+
 ## corrected-8-what
 <!-- Shown: the first part of an item in the list of what differs from the author's original; its first words are a sentence that says what differs -->
 The popup of the Live card says that L1 staff "can perform" L1 analysis
@@ -1535,3 +1527,11 @@ The Export panel says to "teach users to use a dashboard"
 ## corrected-9-why
 <!-- Shown: the reason for that item in the list of what differs from the author's original -->
 The original says "educate" and uses a longer word than "teach" for the second verb of the sentence. The author, 2026-12-08: a word that the writing rules flag is replaced by a plain one.
+
+## health-check-level-0-title
+<!-- Shown: the heading of the health check drawing and its browser tab, and the name of the drawing for screen readers -->
+Health check
+
+## health-check-level-0-description
+<!-- Shown: the short description of the health check drawing that search results show (cut at 160 characters) -->
+Health has two parts, present and future. Present asks three questions in order: is it up, is it fast, is it safe. Future asks about capacity.
