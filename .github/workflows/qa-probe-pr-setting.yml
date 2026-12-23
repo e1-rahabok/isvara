@@ -1,0 +1,28 @@
+name: QA probe PR setting
+on:
+  push:
+    branches: [claude/project-thread-2la8pi]
+permissions:
+  contents: write
+  pull-requests: write
+env:
+  GH_TOKEN: ${{ github.token }}
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Try to open a pull request with the default token
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -q -b claude/qa-probe-pr-setting
+          git commit -q --allow-empty -m "QA probe"
+          git push -q --force origin HEAD:refs/heads/claude/qa-probe-pr-setting
+          set +e
+          out=$(gh pr create --head claude/qa-probe-pr-setting --base main --title "QA probe: delete me" --body "Temporary probe of the Actions pull request setting." 2>&1)
+          code=$?
+          echo "pr create exit=$code"; echo "$out"
+          n=$(echo "$out" | grep -o '[0-9]*$')
+          if [ $code -eq 0 ] && [ -n "$n" ]; then gh pr close "$n" --delete-branch; else git push -q origin --delete claude/qa-probe-pr-setting; fi
+          exit 0
