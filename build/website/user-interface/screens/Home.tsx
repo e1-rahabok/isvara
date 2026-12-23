@@ -8,14 +8,14 @@ import { useSig } from '../frame/store';
 import { useAgent } from '@/user-interface/ask/AgentProvider';
 import { HomePhone } from './HomePhone';
 import { HomeConceptPicture } from './HomeConceptPicture';
-import { HomeMethodDiagram } from './HomeMethodDiagram';
+import { HomeMethodDiagram, HomeBuildAiDiagram } from './HomeMethodDiagram';
 import { MONO } from '../frame/ui';
 import { ContinueReading } from '../reader/ContinueReading';
 import { ApplicationCards, type CardsProps } from './ApplicationCards';
 import { useWording } from '@/site-logic/wording/WordingProvider';
 
 // The home page (R-SITE-002): one page for everyone. The server sends the same page to a first visit and a return; the browser
-// then adds the welcome strip or "Continue reading" from its own storage (R-SITE-009). With storage blocked or cleared the
+// then adds "Continue reading" on a return from its own storage (R-SITE-009; the welcome box is removed, the author, 2026-12-23). With storage blocked or cleared the
 // page shows the first visit and nothing fails. The box "Since your last visit" waits until after release 1.0 (R-SITE-009).
 export type HomeProps = {
   /** The three starts of the Book, each topic a link only where its course exists. */
@@ -217,21 +217,17 @@ export function Home({ starts, parts, entries, applications, quote, built }: Hom
             </div>
           </div>
           </div>
-          {visit?.kind === 'first' && (
-            <div data-home-first className="hg-4" style={{ ...box, alignSelf: 'stretch' }}>
-              <span style={{ fontSize: '16px', lineHeight: '1.5' }}>{wording('home', 'first-visit-text')}</span>
-              <span style={{ display: 'flex', gap: '18px', fontWeight: '500', marginTop: '10px' }}>
-                <button type="button" onClick={openPalette} className="h-text-accent" style={{ padding: '0', border: '0', background: 'none', font: 'inherit', color: 'var(--accent)' }}>{wording('home', 'first-visit-search')}</button>
-                <Link href="/ask" className="h-text-accent" style={{ color: 'var(--accent)' }}>{wording('home', 'first-visit-ask')}</Link>
-                <Link href="/learn" className="h-text-accent" style={{ color: 'var(--accent)' }}>{wording('home', 'first-visit-read')}</Link>
-              </span>
-            </div>
-          )}
-                    <Link href="/how-its-built" data-home-built className="hg-built home-card" style={{ ...box, alignSelf: 'stretch', display: 'block', textDecoration: 'none', color: 'var(--ink)' }}>
+          <Link href="/how-its-built" data-home-built className="hg-built home-card" style={{ ...box, alignSelf: 'stretch', display: 'block', textDecoration: 'none', color: 'var(--ink)' }}>
             <div style={label}>{wording('home', 'built-label')}</div>
             <h2 style={h2}>{wording('home', 'built-title')}</h2>
             <p style={body}>{wording('home', 'built-text')}</p>
             <HomeMethodDiagram />
+          </Link>
+          <Link href="/build-your-ai" data-home-build-ai className="hg-12 home-card" style={{ ...box, alignSelf: 'stretch', display: 'block', textDecoration: 'none', color: 'var(--ink)' }}>
+            <div style={label}>{wording('home', 'build-ai-label')}</div>
+            <h2 style={h2}>{wording('home', 'build-ai-title')}</h2>
+            <p style={body}>{wording('home', 'build-ai-text')}</p>
+            <HomeBuildAiDiagram />
           </Link>
         </div>
       </section>
