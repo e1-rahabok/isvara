@@ -68,7 +68,7 @@ isvara.io has no accounts and no forms that ask for an address (R-WRITE-001), so
 - **What stays in the browser:** the date of the last visit, the last page of the Book read and its section, the Ask thread, the quiz progress and the mastery map. Nothing of these goes to the server: no cookie, no identifier, no fingerprint. The site counts page views for the admin page only, shows no count to visitors, and stores no visitor.
 - **The trade-off:** the same person on a second browser or a private window is a first visitor there, and clearing the browser's data forgets them. That is accepted: an account or a cookie would know more, but asks for an address or a consent banner the site does not want, and a first visitor loses nothing, since every page works on a first visit.
 - **Same address, same page:** the server sends the home page the same way to everyone, so search engines, the cache and a shared link see one page; the browser then adds the first-visit or the return parts. A page never hides its main content until the browser has read its storage.
-- **The first visit:** the home page shows a one-line welcome with three doors (search, Ask, Read), and Ask shows four sample questions answered at once from a cache. Neither shows again once the visitor has used them.
+- **The first visit:** the home page shows no welcome box (the author, 2026-12-23); the hero, the Search and Ask boxes already say what the site is. Ask shows four sample questions answered at once from a cache. They do not show again once the visitor has used them.
 - **A return:** the home page shows "Continue reading" with the last page at its section. Ask reopens the kept thread. The box "Since your last visit", with the titles of the newest changes since that date, waits until after release 1.0 (R-SITE-024).
 
 ## Addresses to bookmark
@@ -201,8 +201,8 @@ The home page is one address for everyone. A first visit and a return differ onl
 11. **Quote of the week (half the width, as high as the quiz)** (columns 1 to 6 of 12, to use): One quote: the common belief, in red; Correction block: "The above is wrong. Reason is …", two to three sentences, no label; Click: the detail; CIO brief: the eleven corrections on one page
 12. **Test your skills: quiz of the week (half the width, as high as the quote)** (columns 7 to 12 of 12, to use): Five questions for the week; A score to share
 13. **The Book** (columns 1 to 12 of 12): Left, wide: The SP5 Framework · By Objects: Guest OS · VM · ESXi · Cluster · Datastore; By Technologies: CPU · Memory · Storage · Network · By Operations: Performance · Capacity · Availability · Configuration; Right, narrow: Read as a book (a link): Executive Summary · Part 1 · Part 2 · Part 3 · Part 4
-14. **What isvara.io is (first visit only)** (columns 1 to 4 of 12, only in that case): One line on what isvara.io is, then:; Search · Ask · Read
-15. **Spec-driven Development (the rest of the row, beside the welcome strip)** (columns 5 to 12 of 12): Tutorial on building; with an AI agent; Diagram: Requirements, Architecture, Design, Build, Test; The whole box is one link
+14. **Spec-driven Development (full width)** (columns 1 to 12 of 12): Tutorial on building; with an AI agent; Diagram: Requirements, Architecture, Design, Build, Test; The whole box is one link
+15. **Build Your AI (full width, desktop only)** (columns 1 to 12 of 12): Label, title and two sentences; Diagram: Messy files, Knowledge for the model, Review copy; The whole box is one link to /build-your-ai
 
 </details>
 <!-- end wireframe home-first-visit -->
@@ -226,7 +226,8 @@ The home page is one address for everyone. A first visit and a return differ onl
 12. **Test your skills: quiz of the week (half the width, as high as the quote)** (columns 7 to 12 of 12, to use): Five questions for the week; Your last score
 13. **Continue reading (return visit only)** (columns 1 to 12 of 12, only in that case): The last page of the Book read, at its section
 14. **The Book** (columns 1 to 12 of 12): The SP5 Framework · By Objects · By Technologies · By Operations · Read as a book (right)
-15. **Spec-driven Development (alone on its row, full width)** (columns 1 to 12 of 12): The tutorial; Diagram: Requirements, Architecture, Design, Build, Test; The whole box is one link
+15. **Spec-driven Development (full width)** (columns 1 to 12 of 12): The tutorial; Diagram: Requirements, Architecture, Design, Build, Test; The whole box is one link
+16. **Build Your AI (full width, desktop only)** (columns 1 to 12 of 12): Label, title and two sentences; Diagram: Messy files, Knowledge for the model, Review copy; The whole box is one link to /build-your-ai
 
 </details>
 <!-- end wireframe home-return -->

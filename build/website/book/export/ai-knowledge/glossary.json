@@ -938,7 +938,7 @@
    "area": "Operations management",
    "better": null,
    "confusable": {
-    "difference": "security covers live threats and activity, and a security issue is present and urgent; a non-compliant setting is risk (future health) until it is exploited or exposed",
+    "difference": "security covers live threats and activity, and a security issue is present and urgent; a non-compliant setting is risk until it is exploited or exposed",
     "term": "Security"
    },
    "file": "sp5-framework/concepts/overview",
@@ -995,16 +995,14 @@
    "term": "Framework"
   },
   {
-   "also": [
-    "Risk"
-   ],
+   "also": [],
    "area": "Operations management",
    "better": null,
    "confusable": null,
    "file": "",
    "invites": "",
    "label": "",
-   "meaning": "Risk: no problem yet; security exposure, compliance, configuration, capacity.",
+   "meaning": "Health in the future time: Efficiency, which holds capacity and value. Risk is read at present time.",
    "term": "Future health"
   },
   {
@@ -1095,7 +1093,7 @@
    "file": "sp5-framework/concepts/health-risk-efficiency",
    "invites": "",
    "label": "",
-   "meaning": "Real problems now: availability, performance, security incidents.",
+   "meaning": "Health at present time: Health (availability, performance) and Risk (security, compliance).",
    "term": "Present health"
   },
   {
