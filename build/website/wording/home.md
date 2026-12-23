@@ -164,22 +164,6 @@ By Objects
 <!-- Shown: the grey label at the left of the row of technologies -->
 By Technologies
 
-## first-visit-text
-<!-- Shown: the box a first-time visitor sees beside the Book box -->
-Isvara is a Book on running a private cloud, and Agent E2 answers questions from it. Start with:
-
-## first-visit-search
-<!-- Shown: the first of the three links in that box -->
-Search
-
-## first-visit-ask
-<!-- Shown: the second of the three links in that box -->
-Ask
-
-## first-visit-read
-<!-- Shown: the third of the three links in that box -->
-Read
-
 ## correction-tag
 <!-- Shown: the small word beside a change that corrects an earlier one, on the desktop and on the phone -->
 Correction
@@ -220,6 +204,34 @@ Build
 ## built-step-test
 <!-- Shown: the last box of that diagram -->
 Test
+
+## build-ai-label
+<!-- Shown: the small label of the Build Your AI box, under the Spec-driven Development box -->
+Build Your AI
+
+## build-ai-title
+<!-- Shown: the heading of that box -->
+Codify what you know for an AI
+
+## build-ai-text
+<!-- Shown: the text of that box -->
+You know things that no document holds. Turn your messy files into knowledge that a small AI model can read, and let it answer like you.
+
+## build-ai-diagram-label
+<!-- Shown: the description of the diagram on the Build Your AI box, for a screen reader -->
+Three steps joined by arrows: Messy files, Knowledge for the model, Review copy
+
+## build-ai-step-files
+<!-- Shown: the first box of the diagram on the Build Your AI box -->
+Messy files
+
+## build-ai-step-knowledge
+<!-- Shown: the second box of that diagram -->
+Knowledge for the model
+
+## build-ai-step-review
+<!-- Shown: the last box of that diagram -->
+Review copy
 
 ## phone-section-label
 <!-- Shown: the name of the phone's area below the Ask box for a screen reader; not seen on the page -->

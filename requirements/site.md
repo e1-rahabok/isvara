@@ -167,14 +167,14 @@ Source: SCOPE-9 (knowing what changed is a return reason); R-WRITE-001 (no form,
 
 - Given the home page, opened by a browser with no `iops:lastVisit` value in its local storage
 - When it opens
-- Then it shows the welcome strip of the first-visit wireframe, and writes today's date to `iops:lastVisit`
-- And given a browser whose `iops:lastVisit` holds an earlier date, the home page shows no welcome strip and shows "Continue reading" when an article was read, then writes today's date
+- Then it shows no "Continue reading" and writes today's date to `iops:lastVisit`
+- And given a browser whose `iops:lastVisit` holds an earlier date, the home page shows "Continue reading" when an article was read, then writes today's date
 - And release 1.0 shows no box of the newest changes since the last visit: it moves after release 1.0 ([R-SITE-024](#r-site-024-a-returning-visitor-sees-the-changes-since-their-last-visit), the author, 2026-12-06: "Defer \"Since your last visit\" to after Release 1.0.")
 - And the server sends the same page to both, sets no cookie and receives no part of the browser's storage
 - And with storage blocked or cleared, the page shows the first visit and nothing fails
 
 Test scenarios:
-- T-SITE-009a (anywhere, page test, to write): a fresh browser context sees the welcome strip; the same context reopened with `iops:lastVisit` set 7 days back sees no welcome strip and no box of changes since the last visit.
+- T-SITE-009a (anywhere, page test, to write): a fresh browser context sees no "Continue reading" and no welcome box (the author, 2026-12-23, removed it); the same context reopened with `iops:lastVisit` set 7 days back, after an article was read, sees "Continue reading" and no box of changes since the last visit.
 - T-SITE-009b (anywhere, the same test): the home page's responses set no cookie, and no request carries `lastVisit`; with storage blocked, the page renders the first visit and the console shows no error.
 
 ### R-SITE-010 Every page a visitor may want again has an address that keeps working
@@ -513,7 +513,7 @@ Milestone: M7.
 - Given the home page and the header
 - When a visitor looks for the way to build a knowledge-based AI
 - Then the header holds an entry "Build Your AI" after Tools, linking to `/build-your-ai`
-- And the home page holds one full-width band between the two application cards and the Tools row, one link as a whole to `/build-your-ai`, with no link line and no arrow; it holds the title "Build Your AI", two sentences, one line of the measured result and a picture of three boxes joined by arrows (Messy files, Knowledge for the model, Review copy), each with its colour from the drawing key; the phone does not show it
+- And the home page holds one full-width box directly under the Spec-driven Development box, one link as a whole to `/build-your-ai`, with no link line and no arrow; it holds a label, the title "Codify what you know for an AI", two sentences and a picture of three boxes joined by arrows (Messy files, Knowledge for the model, Review copy); the phone does not show it (the author, 2026-12-23: "Just move it down, next to Spec-Driven Development.")
 - And the footer stays at five links (R-SITE-001); the hero and the Big Picture stay as ruled
 - And `/build-your-ai` is lowercase; `/Build-Your-AI` and `/codify` answer with a permanent redirect to it, and a chapter keeps the same rule under `/build-your-ai/<chapter>`
 - And the page opens at the full width of the screen, with no sidebar of the Book, as the other section pages do
@@ -522,5 +522,5 @@ Milestone: M7.
 
 Test scenarios:
 - T-SITE-026a (anywhere, page test, to write): at 1,000 pixels the header holds "Build Your AI" after Tools and its link opens `/build-your-ai`; at 375 pixels the phone menu lists it under "Best on a desktop".
-- T-SITE-026b (anywhere, page test at 1,280 and 375 pixels, light and dark, to write): the home band sits between the application cards and the Tools row, is one link, holds the three boxes with no other text and no box for the Book, shows at 1,280 pixels and not at 375, and has no sideways scroll.
+- T-SITE-026b (anywhere, page test at 1,280 and 375 pixels, light and dark, to write): the home box sits directly under the Spec-driven Development box, is one link, holds the three boxes with no other text and no box for the Book, shows at 1,280 pixels and not at 375, and has no sideways scroll.
 - T-SITE-026c (anywhere, page test, to write): `/Build-Your-AI` and `/codify` answer 308 with the location `/build-your-ai`; the page's title, description and share image are its own, not the home page's.

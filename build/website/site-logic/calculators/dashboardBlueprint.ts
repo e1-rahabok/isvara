@@ -22,7 +22,7 @@ export type Persona = {
 // Which audience each file serves is a pointer, not dashboard text. Personas with no file in Agent E2 say so on the page.
 export const PERSONAS: Persona[] = [
   { id: 'leaders', name: 'IT leaders', files: ['sp5-framework/outputs/it-leaders-dashboards', 'vcf-operations/dashboards/capacity-summary-dashboard', 'vcf-operations/dashboards/business-applications'], book: { label: 'IT leadership team in the Book', href: '/read/part-2/role-based-contents/it-leadership-team' } },
-  { id: 'noc', name: 'Level 1 and the NOC wall', files: ['sp5-framework/outputs/noc-live-screen'], book: { label: 'Level 1 team in the Book', href: '/read/part-2/role-based-contents/level-1-team' } },
+  { id: 'noc', name: 'Help desk and the NOC wall', files: ['sp5-framework/outputs/noc-live-screen'], book: { label: 'Help desk team in the Book', href: '/read/part-2/role-based-contents/level-1-team' } },
   { id: 'daily', name: 'Daily health check', files: ['sp5-framework/outputs/daily-health-check-dashboards'] },
   { id: 'performance', name: 'Performance administrators', files: ['sp5-framework/outputs/performance-dashboards', 'vcf-operations/dashboards/vm-performance-dashboard'] },
   { id: 'capacity', name: 'Capacity team', files: ['sp5-framework/outputs/capacity-dashboards'] },

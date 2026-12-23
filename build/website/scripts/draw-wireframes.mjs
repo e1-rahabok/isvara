@@ -27,7 +27,7 @@ const PHONE_HEADER = { c: 1, w: 4, y: 0, h: 56, kind: 'header', t: 'Header', l: 
 
 const PAGES = [
   {
-    id: 'home-first-visit', title: 'Home, first visit', address: '/', screen: DESKTOP, h: 1340,
+    id: 'home-first-visit', title: 'Home, first visit', address: '/', screen: DESKTOP, h: 1560,
     parts: [
       HEADER,
       { c: 1, w: 12, y: 84, h: 36, t: 'Title on one line', l: ['Private Cloud Management'] },
@@ -42,12 +42,12 @@ const PAGES = [
       { c: 1, w: 6, y: 752, h: 150, kind: 'input', t: 'Quote of the week (half the width, as high as the quiz)', l: ['One quote: the common belief, in red', 'Correction block: "The above is wrong. Reason is …", two to three sentences, no label', 'Click: the detail', 'CIO brief: the eleven corrections on one page'] },
       { c: 7, w: 6, y: 752, h: 150, kind: 'input', t: 'Test your skills: quiz of the week (half the width, as high as the quote)', l: ['Five questions for the week', 'A score to share'] },
       { c: 1, w: 12, y: 918, h: 200, t: 'The Book', l: ['Left, wide: The SP5 Framework · By Objects: Guest OS · VM · ESXi · Cluster · Datastore', 'By Technologies: CPU · Memory · Storage · Network · By Operations: Performance · Capacity · Availability · Configuration', 'Right, narrow: Read as a book (a link): Executive Summary · Part 1 · Part 2 · Part 3 · Part 4'] },
-      { c: 1, w: 4, y: 1134, h: 120, kind: 'when', t: 'What isvara.io is (first visit only)', l: ['One line on what isvara.io is, then:', 'Search · Ask · Read'] },
-      { c: 5, w: 8, y: 1134, h: 190, t: 'Spec-driven Development (the rest of the row, beside the welcome strip)', l: ['Tutorial on building', 'with an AI agent', 'Diagram: Requirements, Architecture, Design, Build, Test', 'The whole box is one link'] },
+      { c: 1, w: 12, y: 1134, h: 190, t: 'Spec-driven Development (full width)', l: ['Tutorial on building', 'with an AI agent', 'Diagram: Requirements, Architecture, Design, Build, Test', 'The whole box is one link'] },
+      { c: 1, w: 12, y: 1340, h: 190, t: 'Build Your AI (full width, desktop only)', l: ['Label, title and two sentences', 'Diagram: Messy files, Knowledge for the model, Review copy', 'The whole box is one link to /build-your-ai'] },
     ],
   },
   {
-    id: 'home-return', title: 'Home, return visit', address: '/', screen: DESKTOP, h: 1360,
+    id: 'home-return', title: 'Home, return visit', address: '/', screen: DESKTOP, h: 1580,
     parts: [
       HEADER,
       { c: 1, w: 12, y: 84, h: 36, t: 'Title on one line', l: ['Private Cloud Management'] },
@@ -63,7 +63,8 @@ const PAGES = [
       { c: 7, w: 6, y: 752, h: 150, kind: 'input', t: 'Test your skills: quiz of the week (half the width, as high as the quote)', l: ['Five questions for the week', 'Your last score'] },
       { c: 1, w: 12, y: 918, h: 60, kind: 'when', t: 'Continue reading (return visit only)', l: ['The last page of the Book read, at its section'] },
       { c: 1, w: 12, y: 994, h: 140, t: 'The Book', l: ['The SP5 Framework · By Objects · By Technologies · By Operations · Read as a book (right)'] },
-      { c: 1, w: 12, y: 1150, h: 190, t: 'Spec-driven Development (alone on its row, full width)', l: ['The tutorial', 'Diagram: Requirements, Architecture, Design, Build, Test', 'The whole box is one link'] },
+      { c: 1, w: 12, y: 1150, h: 190, t: 'Spec-driven Development (full width)', l: ['The tutorial', 'Diagram: Requirements, Architecture, Design, Build, Test', 'The whole box is one link'] },
+      { c: 1, w: 12, y: 1356, h: 190, t: 'Build Your AI (full width, desktop only)', l: ['Label, title and two sentences', 'Diagram: Messy files, Knowledge for the model, Review copy', 'The whole box is one link to /build-your-ai'] },
     ],
   },
   {

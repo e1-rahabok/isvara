@@ -79,6 +79,7 @@
     "test:pdf": "python3 ../../qa/test_pdf_checks.py",
     "check:book-moves": "node ../../qa/check-book-moves.mjs",
     "check:book-map": "node ../../qa/check-book-map.mjs",
+    "check:flow-links": "node ../../qa/check-flow-links.mjs",
     "check:book-numbers": "node ../../qa/check-book-numbers.mjs",
     "test:learn": "node ../../qa/test-learn.mjs",
     "test:address-redirects": "node ../../qa/test-address-redirects.mjs",

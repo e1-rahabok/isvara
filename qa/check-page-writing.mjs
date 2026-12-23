@@ -43,6 +43,8 @@ const planted = [
   ['X and not Y', '<p>Think of a TV and not a monitor.</p>', /X and not Y/],
   ['X rather than Y', '<p>Fix the cause rather than the symptom.</p>', /X rather than Y/],
   ['not only a tool but a method', '<p>It is not only a tool but a method.</p>', /not only X but Y/],
+  ['a private level label in a heading', '<h1>Health check, Level 0</h1>', /internal ID/],
+  ['a private level label in a paragraph', '<p>Open a box to read its Level 2 flow.</p>', /internal ID/],
   ['a Does/Sends/Reads list of three', '<ul><li>Does: shows KPIs</li><li>Sends: nothing</li><li>Reads: the export</li></ul>', /Does, Sends or Reads/],
 ]
 for (const [name, body, rule] of planted) {
@@ -54,6 +56,7 @@ const plain = [
   ['a plain page', '<h1>Cluster check</h1><p>The score is the mean of the four counters, read from the export. A cluster of 20 or fewer VMs scores on its worst VM.</p>'],
   ['and not inside a quoted code line', '<p>The query runs as <code>SELECT name FROM vm WHERE host reads and not writes</code> in the console.</p>'],
   ['and not inside a block of code', '<pre>grep ready and not idle</pre><p>Plain text.</p>'],
+  ['Level 400 as a depth', '<p>The text is written at Level 400.</p>'],
   ['a script that holds a flagged word', '<script>const leverage = "leverage"</script><p>Seven clusters.</p>'],
 ]
 for (const [name, body] of plain) {
@@ -62,6 +65,7 @@ for (const [name, body] of plain) {
 }
 expect(checkHtml(page('<div data-source="book"><div><p>It is a tool, not a method; we leverage it.</p></div><p>Still the Book.</p></div>'), lists).length === 0, 'the Book text of another page is not read, even with a div inside it')
 expect(checkHtml(page('<div data-source="book"><p>The Book.</p></div><p>We leverage the data.</p>'), lists).length === 1, 'text after the Book text is read')
+expect(checkHtml(page('<div data-source="book"><p>Persona: Level 1 and Help Desk.</p></div>'), lists).length === 0, 'T-WS-039t: Book text that says Level 1 for support staff is not read')
 // T-WS-039e: Book text is skipped, its frame and its siblings are read; the incidents of the 2am game are read from their data.
 const bookBlock = '<div data-source="book"><p>It is not a tool, but a method.</p></div>'
 expect(checkHtml(page(`<h2>Course</h2>${bookBlock}`), lists).length === 0, 'a Book-sourced block with "not X, but Y" must pass')

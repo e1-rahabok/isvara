@@ -1,5 +1,5 @@
 {
- "agent_e2_commit": "2fc9dc7714e4d649256f9d4884835b20761607fa",
+ "agent_e2_commit": "b5eebcae7937ef2faea363b9b07279c682c24f72",
  "schema_sha256": "96f87758da1145ebc03d55147affe6dd41282f7535e089bdb66b92fd6e7cd9d9",
  "files": {
   "book/books-version.json": "c09e9127b1eb5eece2e42a70345735094d3bca6c713c218a1e685d6cf799a172",
@@ -19,14 +19,14 @@
   "book/notes/vmware_esxi_memory_architecture.md": "28688fcaa392a83eb2e9dd8bd7c74f83ae68698598fb0e9aa8b57ac04e540fb8",
   "book/notes/vmware_vsphere_numa_architecture_and_sizing_guide.md": "40df5224857adb73675bc9d7402c2586ab16c1e5457e03fb823c167559f68a5a",
   "book/notes/windows_disk_queue_architecture_i_o_data_path.md": "60eac5faaeca465436f4ac3097b50613a3a676e62a38dfd49b235990140bfa2e",
-  "book/export/manifest.json": "4341ce898a5248b828998f0d01e2e815575fe83d15a08def3a68404578164c66",
-  "book/export/ai-knowledge/records.json": "b9f3a56287eba06c715c51c9d2c7fc6e9a1d35efffe89a82e39eac5f8ff186a2",
-  "book/export/ai-knowledge/catalog.json": "c22c7160461dd591495cc87bcdc61891fdba432ccc2396b996db23bb5889dd56",
-  "book/export/ai-knowledge/glossary.json": "92671158e459c896806dee44b8ebddc3696a515e02884388fd6d6ad1759213e1",
-  "book/export/ai-knowledge/user-terms.json": "d2946d8c0d684be72fb525e1bfbfe3e80b7bccd480724131b9ed099b58f52e9e",
-  "book/export/human-knowledge/records.json": "dd06898012fcbb1575de724a136ef262ef0728f0da7f47e6d8d02821a8b41ef1",
-  "book/export/questions/records.json": "058d671376bf0c101eb3cc6917b7dfaca0674519c702ac339c58ecce4e6d4ecf",
+  "book/export/manifest.json": "4f494970059117c3694f923091ba176c89a76f089760cff0e1e6ee6e09f38fc3",
+  "book/export/ai-knowledge/records.json": "2caa1ed35e1d253946fb50afb9e2249c37b3fb7fd712e63e1672c0bf4ff7be97",
+  "book/export/ai-knowledge/catalog.json": "2c467009a87a8b94910808e210c4abc532db6704e83b227e7e51a19e39ea6048",
+  "book/export/ai-knowledge/glossary.json": "f2faefdd7150a0891f3e663394031165b909d4df884227c4baeb0a21c137c253",
+  "book/export/ai-knowledge/user-terms.json": "c7c4b090258c57ddd744277709fb65c1ff43d145112fd314b4cecc48921fe7e7",
+  "book/export/human-knowledge/records.json": "f45fce2fa84928f6629f49b8eebab715d800b8fcc933e511e994410ddd8889b4",
+  "book/export/questions/records.json": "99a568983ed4724ad7f1369404729e383b545c2a0432e06c67b218fc6360fb79",
   "book/export/knowledge_export_schema.json": "96f87758da1145ebc03d55147affe6dd41282f7535e089bdb66b92fd6e7cd9d9",
-  "book/search-terms.json": "44a24b7587ab39baad40a3fd437a3da80f9286b4f035a341e9e00ef7939fa388"
+  "book/search-terms.json": "2c28642d3c599aaede728f120b33d190bb146d1744c69a98daa3398362b03de2"
  }
 }

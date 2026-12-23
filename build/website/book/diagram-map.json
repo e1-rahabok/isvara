@@ -851,6 +851,100 @@
           ]
         }
       ]
+    },
+    {
+      "id": "health-check-level-0",
+      "place": { "book": "part-1", "page": "your-private-cloud/sp5-framework-pillars" },
+      "openBeforeReview": true,
+      "boxes": [
+        {
+          "box": "Present Health",
+          "sections": [
+            {
+              "book": "part-1",
+              "page": "your-private-cloud/sp5-framework",
+              "heading": "Health",
+              "under": [
+                "SP5 Framework"
+              ]
+            },
+            {
+              "book": "part-2",
+              "page": "proactive-operations",
+              "heading": "Daily Health Check",
+              "under": [
+                "Proactive Operations"
+              ]
+            }
+          ]
+        },
+        {
+          "box": "Future Health",
+          "sections": [
+            {
+              "book": "part-1",
+              "page": "your-private-cloud/sp5-framework",
+              "heading": "Health",
+              "under": [
+                "SP5 Framework"
+              ]
+            }
+          ]
+        },
+        {
+          "box": "Is it up?",
+          "sections": [
+            {
+              "book": "part-1",
+              "page": "your-private-cloud/sp5-framework-pillars",
+              "heading": "Availability",
+              "under": [
+                "SP5 Framework: Pillars"
+              ]
+            }
+          ]
+        },
+        {
+          "box": "Is it fast?",
+          "opens": "/infographics/performance-level-1",
+          "sections": [
+            {
+              "book": "part-1",
+              "page": "your-private-cloud/sp5-framework-pillars",
+              "heading": "Performance",
+              "under": [
+                "SP5 Framework: Pillars"
+              ]
+            }
+          ]
+        },
+        {
+          "box": "Is it safe?",
+          "sections": [
+            {
+              "book": "part-1",
+              "page": "your-private-cloud/sp5-framework-pillars",
+              "heading": "Compliance and Security",
+              "under": [
+                "SP5 Framework: Pillars"
+              ]
+            }
+          ]
+        },
+        {
+          "box": "Capacity",
+          "sections": [
+            {
+              "book": "part-1",
+              "page": "your-private-cloud/sp5-framework-pillars",
+              "heading": "Capacity",
+              "under": [
+                "SP5 Framework: Pillars"
+              ]
+            }
+          ]
+        }
+      ]
     }
   ]
 }

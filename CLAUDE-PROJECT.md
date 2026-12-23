@@ -18,7 +18,7 @@ Rules, tools and paths of isvara, the repository of isvara.io. Loaded with [CLAU
 
 The commands, the architecture and the guardrails are in [CLAUDE-ARCHITECTURE.md](CLAUDE-ARCHITECTURE.md): read it before touching code.
 
-Isvara: a Next.js (App Router) site over the Book on running a private cloud (VMware Cloud Foundation / vSphere), Private Cloud Management, 5th edition: an Executive Summary and Parts 1 to 4. It is being rebuilt on Agent E2 (DESIGN-3, DESIGN-37 in the workspace's system design). The parallel site `isvara-next` shows the rebuild; the live isvara.io keeps today's code until the switch-over (M7).
+Isvara: a Next.js (App Router) site over the Book on running a private cloud (VMware Cloud Foundation / vSphere), Private Cloud Management, 5th edition: an Executive Summary and Parts 1 to 4. It is being rebuilt on Agent E2 (DESIGN-3, DESIGN-37 in the workspace's system design). Since 2026-12-08 isvara.io is this repository's `main`, served by the Vercel project `isvara-next`. The old site stays at isvara-old.vercel.app.
 
 - The Book is the author's Word book converted by Agent E2 (R-CONTENT-002, R-CONTENT-003). Its pages hold the author's words. No page is written by a model.
 - The author's technical notes are pages of the Book (R-CONTENT-025). Never edit a note.
@@ -34,12 +34,13 @@ Releases and milestones are set for all repositories in the workspace's [ROADMAP
 
 The deployment is DESIGN-29 in the workspace's [system design](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/design/system.md) and [requirements/deployment.md](requirements/deployment.md):
 
-- This repository, e1-rahabok/isvara, is public and not a fork; agent-isv/isvara is the repository isvara.io is still built from. A merge here never changes isvara.io.
-- isvara.io is the Vercel project `isvara` in the team Agent ISV (`agent-isv`), built from `main` of agent-isv/isvara.
-- This repository's `main` is served by the project `isvara-next` in the same team, at `https://isvara-next.vercel.app`: the parallel site, live but not advertised. Each pull request of this repository gets a preview there.
-- Only isvara.io is indexed: `build/website/site-logic/common/deployment.mjs` reads `VERCEL_ENV` and `VERCEL_PROJECT_PRODUCTION_URL`; every other deployment sends `X-Robots-Tag: noindex, nofollow` and a `robots.txt` that disallows `/`.
-- `isvara-next` holds none of the live project's stores or keys: its telemetry and 2am board run without a store, as in local development, its `ADMIN_KEY`, if the author sets one, is its own, and it reaches the AI Gateway with its own project's OIDC token. It reads figures and downloads from the live store's public base (`NEXT_PUBLIC_BOOK_MEDIA_BASE`); the live store's write token stays on the project, as the author decided on 2026-12-02 (accepted risk in the workspace's secrets register).
-- `isvara-next` and its previews need no sign-in: anyone with the address can open them, and no search engine indexes them.
-- The weekly book refresh runs only where its gate names: agent-isv/isvara until the switch-over, e1-rahabok/isvara from it (R-DEPLOY-003, R-DEPLOY-004). Until then a changed book export reaches this repository through `build/website/scripts/take-export.mjs`.
-- The switch-over waits for the author's approval after a side-by-side comparison (CONSTRAINT-10, M7): the live project `isvara` is reconnected to e1-rahabok/isvara, branch `main`. Rollback: Vercel's Instant Rollback, then the Git source back to agent-isv/isvara.
+- This repository, e1-rahabok/isvara, is public and not a fork. isvara.io is served from its `main`: a merge here reaches isvara.io once Vercel has built it (the author, 2026-12-08, in [interview round 10](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/author-input/interview-round-10.md#release-the-new-site-as-isvaraio)).
+- isvara.io is the Vercel project `isvara-next` in the team Agent ISV (`agent-isv`), built from `main` of e1-rahabok/isvara. The old project `isvara`, built from agent-isv/isvara, keeps `isvara.vercel.app` and `isvara-old.vercel.app`; it no longer serves isvara.io.
+- Route of a small change: a branch, a pull request, the checks and QA, a merge, then Vercel builds and serves it. Rollback: remove `isvara.io` from `isvara-next`, add it to `isvara`, and redeploy `isvara`.
+- The same project also answers at `https://isvara-next.vercel.app`. Each pull request of this repository gets a preview there.
+- Only the production address isvara.io is indexed: `build/website/site-logic/common/deployment.mjs` reads `VERCEL_ENV` and `VERCEL_PROJECT_PRODUCTION_URL`; every other deployment sends `X-Robots-Tag: noindex, nofollow` and a `robots.txt` that disallows `/`.
+- `isvara-next` reaches the AI Gateway with its own project's OIDC token and has its own `ADMIN_KEY`, if the author sets one. It reads figures and downloads from the live store's public base (`NEXT_PUBLIC_BOOK_MEDIA_BASE`); the live store's write token stays on the old project, as the author decided on 2026-12-02 (accepted risk in the workspace's secrets register). R-DEPLOY-006 says the project shares the old project's Redis store so the visit counter continues; the project's settings show what is connected.
+- Previews need no sign-in: anyone with the address can open them, and no search engine indexes them.
+- The weekly book refresh workflow still has the gate `agent-isv/isvara` (R-DEPLOY-003), so it does not run in this repository. A changed book export reaches this repository through `build/website/scripts/take-export.mjs`.
+- Open in M7: the side-by-side comparison and the redirects from old addresses (R-DEPLOY-004). Pages that are not good enough yet, such as Build Your AI, wait for the author's review before they reach `main` (CONSTRAINT-10, as the author ruled on 2026-12-22).
 - Set any hard spend cap in the AI Gateway dashboard (Vercel has no platform-level spend cap).

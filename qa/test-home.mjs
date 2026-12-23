@@ -16,8 +16,8 @@ const expect = (ok, name) => { if (!ok) problems.push(name) }
 const { chromium } = req('playwright-core')
 const exe = process.env.CHROME_PATH || process.env.CHROMIUM_PATH
 const browser = await chromium.launch({ ...(exe ? { executablePath: exe } : { channel: 'chrome' }), args: ['--no-sandbox'] })
-// The order of requirements/pages/home.md (the author, 2026-12-05): title, search and Ask beside the big picture; the two applications beside the quote; the quiz beside the quote; the Book by itself; then the welcome strip (first visit) beside Spec-driven Development.
-const SEL = ['[data-home-picture]', '[data-home-search]', '[data-home-applications]', '[data-home-answer]', '[data-home-quote]', '[data-home-paths]', '[data-home-first]', '[data-home-built]']
+// The order of requirements/pages/home.md (the author, 2026-12-05): title, search and Ask beside the big picture; the two applications beside the quote; the quiz beside the quote; the Book by itself; then Spec-driven Development and Build Your AI (the author, 2026-12-23: no welcome strip) beside Spec-driven Development.
+const SEL = ['[data-home-picture]', '[data-home-search]', '[data-home-applications]', '[data-home-answer]', '[data-home-quote]', '[data-home-paths]', '[data-home-built]', '[data-home-build-ai]']
 try {
   // T-SITE-002a, at 1,440 pixels, as a first visit.
   const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } })
@@ -39,8 +39,9 @@ try {
   const ap1 = boxes.find((b) => b.s === '[data-home-applications]'), pi1 = boxes.find((b) => b.s === '[data-home-picture]'), se1 = boxes.find((b) => b.s === '[data-home-search]')
   expect(ap1 && an && an.y >= ap1.y + ap1.height - 1, '002a: the quote row comes under the applications and the Tools row')
   expect(pi1 && se1 && pi1.y + pi1.height <= se1.y + 1 && se1.y + se1.height <= ap1.y, '002a: the big picture sits above the search box, and the search box above the applications')
-  const fv = boxes.find((b) => b.s === '[data-home-first]'), dl = boxes.find((b) => b.s === '[data-home-built]')
-  expect(fv && dl && Math.abs(fv.y - dl.y) < 2 && fv.x < dl.x, '002a: the welcome strip stands beside Spec-driven Development, to its left')
+  const dl = boxes.find((b) => b.s === '[data-home-built]'), ba = boxes.find((b) => b.s === '[data-home-build-ai]')
+  expect(dl && ba && ba.y >= dl.y + dl.height - 1 && Math.abs(ba.width - dl.width) < 2, '026b: Build Your AI stands directly under Spec-driven Development, at the same width')
+  expect((await page.locator('a[data-home-build-ai]').getAttribute('href')) === '/build-your-ai' && (await page.locator('[data-home-build-ai] svg').textContent()).replace(/\s+/g, ' ').trim() === 'Messy filesKnowledge for the modelReview copy', '026b: Build Your AI is one link to /build-your-ai with the three boxes and no other drawing text')
   const paths = boxes.find((b) => b.s === '[data-home-paths]')
   const others = boxes.filter((b) => !['[data-home-paths]', '[data-home-search]'].includes(b.s))
   expect(paths && others.every((o) => paths.width >= o.width - 1 && paths.height > o.height), '002a: at 1,440 pixels the three paths are the tallest part and at least as wide as any other')
@@ -249,8 +250,8 @@ try {
   expect(await page.locator('[data-home-phone]').isVisible() === false, '008a: the phone parts do not show at 1,440 pixels')
   expect(await page.locator('[data-home-thread]').count() === 0, '009a: a first visit shows no link to the last thread')
 
-  // T-SITE-009a, first visit: the welcome strip, no box of changes since the last visit, today's date written.
-  expect(await page.locator('[data-home-first]').count() === 1, '009a: a fresh browser sees the welcome strip')
+  // T-SITE-009a, first visit: no welcome strip, no box of changes since the last visit, today's date written.
+  expect(await page.locator('[data-home-first]').count() === 0, '009a: a fresh browser sees no welcome strip')
   const stored = await page.evaluate(() => localStorage.getItem('iops:lastVisit'))
   expect(stored === new Date().toISOString().slice(0, 10), `009a: today's date is written to iops:lastVisit (${stored})`)
   // T-SITE-009b: no cookie, and no request carries lastVisit.
@@ -281,7 +282,7 @@ try {
   const be = []
   bp.on('pageerror', (e) => be.push(String(e)))
   await bp.goto(base + '/', { waitUntil: 'networkidle' })
-  expect(await bp.locator('[data-home-first]').count() === 1 && be.length === 0, `009b: with storage blocked the page shows the first visit and no error (${be.join(' ')})`)
+  expect(await bp.locator('[data-home-paths]').count() === 1 && be.length === 0, `009b: with storage blocked the page shows the first visit and no error (${be.join(' ')})`)
   await blocked.close()
   expect(errors.length === 0, `no console error on the home page (${errors.join(' | ')})`)
 
@@ -293,7 +294,7 @@ try {
   const yOf = async (sel) => ((await phone.locator(sel).first().isVisible()) ? (await phone.locator(sel).first().boundingBox()).y : -1)
   const order = [await yOf('.home-ask'), await yOf('[data-home-search]'), await yOf('[data-home-week]'), await yOf('[data-home-invitation]')]
   expect(order.every((y, i) => y > 0 && (i === 0 || y > order[i - 1])), `008a: at 375 pixels the Ask box, search, this week and the invitation show in that order (${order.join(' ')})`)
-  for (const gone of ['[data-home-paths]', '[data-home-applications]', '[data-home-picture]', '[data-home-built]', '[data-home-answer]', '[data-home-tools]']) expect(!(await phone.locator(gone).first().isVisible()), `008a: ${gone} does not show at 375 pixels`)
+  for (const gone of ['[data-home-paths]', '[data-home-applications]', '[data-home-picture]', '[data-home-built]', '[data-home-build-ai]', '[data-home-answer]', '[data-home-tools]']) expect(!(await phone.locator(gone).first().isVisible()), `008a: ${gone} does not show at 375 pixels`)
   const hp = await phone.$$eval('[data-home-phone] a', (l) => l.map((a) => a.getAttribute('href')))
   expect(!hp.includes('/practice/daily') && hp.includes('/whats-new'), `008a: the phone parts link to What's New and not to the daily question (${hp.join()})`)
   for (const h of hp) expect((await phone.request.get(base + h)).status() === 200, `008a: ${h} resolves`)
@@ -323,11 +324,8 @@ try {
     }
     const hb = async (s) => (await p3.locator(s).first().boundingBox())
     const apps3 = await hb('[data-home-applications]'), th = await hb('[data-home-tools-panel]'), tcards = await hb('[data-home-tools-panel]'), bk = await hb('[data-home-paths]'), lastrow = await hb('[data-home-built]')
-    const lf0 = (await p3.locator('[data-home-first]').count()) ? await hb('[data-home-first]') : null
-    const vg = [th.y - (apps3.y + apps3.height), qa.y - (tcards.y + tcards.height), bk.y - (qa.y + qa.height), Math.min(lastrow.y, lf0 ? lf0.y : lastrow.y) - (bk.y + bk.height)]
+    const vg = [th.y - (apps3.y + apps3.height), qa.y - (tcards.y + tcards.height), bk.y - (qa.y + qa.height), lastrow.y - (bk.y + bk.height)]
     expect(Math.max(...vg) - Math.min(...vg) < 2, `002h: at ${w} px the rows are one gap apart (${vg.map(Math.round).join(' ')})`)
-    const lf = lf0 && Math.abs(lf0.y - lastrow.y) < 2 ? lf0 : null
-    if (lf) expect(Math.abs(lf.height - lastrow.height) < 2, `002h: at ${w} px the welcome strip and Spec-driven Development have one height (${Math.round(lf.height)} ${Math.round(lastrow.height)})`)
     await c3.close()
   }
   {

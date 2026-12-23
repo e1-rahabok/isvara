@@ -209,7 +209,7 @@ Test scenarios:
 
 Why: a reader comes back to the same few terms, and the box that remembers them saves typing.
 
-Source: SCOPE-9 (search is one of the three ways in); the author, 2026-12-06; Claude's call on privacy: the list stays on the device, like the visit date of the welcome strip.
+Source: SCOPE-9 (search is one of the three ways in); the author, 2026-12-06; Claude's call on privacy: the list stays on the device, like the visit date that decides "Continue reading".
 
 Milestone: M4.
 
