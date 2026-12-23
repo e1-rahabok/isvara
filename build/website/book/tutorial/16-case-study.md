@@ -233,6 +233,9 @@ Four connected repositories make one product. A knowledge service answers like a
 | 11 | Write a ruling the author states in passing the same turn |
 | 11 | A new ruling that moves an older step: record both, mark the new place pending |
 | 11 | A table measured at a commit moves with the files: re-measure at each new commit |
+| 11 | Before copying an older rule, look for a newer ruling on it |
+| 7 | New files crowd out old ones: measure retrieval before the hand-off |
+| 15 | Mark each source as read in full or as a summary |
 | 7 | When one fault comes back many times, look for the rule that causes it |
 | 7 | When the author names a fault twice, write a check that fails it |
 | 12 | Two drawings of one subject: ask before merging them |
