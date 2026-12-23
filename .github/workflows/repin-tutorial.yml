@@ -1,0 +1,121 @@
+name: Re-pin the tutorial
+
+# The site shows a copy of the method tutorial, pinned to one commit of the workspace. When the workspace changes the
+# tutorial, the pin check of every pull request turns red until the copy is synced. This workflow syncs it: it opens
+# one pull request that runs `npm run sync:tutorial` at the newest tutorial commit, runs the checks on it, and merges it
+# when they pass. It uses this repository's own token and no other credential (R-WS-051, T-WS-051a to T-WS-051c).
+# It changes only book/tutorial and public/tutorial, never by hand. The pin check itself is not touched.
+on:
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+  pull-requests: write
+  actions: write
+
+concurrency:
+  group: repin-tutorial
+  cancel-in-progress: false
+
+env:
+  BRANCH: repin-tutorial
+  GH_TOKEN: ${{ github.token }}
+
+jobs:
+  repin:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "22"
+      - name: Clone the workspace
+        run: git clone --quiet https://github.com/e1-rahabok/private-cloud-workspace.git "$RUNNER_TEMP/workspace"
+      - name: Is the pin current
+        id: pin
+        working-directory: build/website
+        run: |
+          if node ../../qa/check-tutorial-pin.mjs "$RUNNER_TEMP/workspace" origin/main; then
+            echo "stale=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "stale=true" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Sync the copy at the newest tutorial commit
+        if: steps.pin.outputs.stale == 'true'
+        id: sync
+        working-directory: build/website
+        run: |
+          newest=$(node -e '
+            const { execFileSync } = require("node:child_process");
+            const pin = JSON.parse(require("node:fs").readFileSync("book/tutorial/pin.json", "utf8"));
+            const paths = ["tutorial", ...Object.keys(pin.files).filter((f) => f.startsWith("images/"))];
+            process.stdout.write(execFileSync("git", ["-C", process.argv[1], "log", "-1", "--format=%H", "origin/main", "--", ...paths]).toString().trim());
+          ' "$RUNNER_TEMP/workspace")
+          git checkout -q -B "$BRANCH"
+          node scripts/sync-tutorial.mjs "$RUNNER_TEMP/workspace" "$newest"
+          node ../../qa/check-tutorial-pin.mjs "$RUNNER_TEMP/workspace" origin/main
+          node ../../qa/check-tutorial.mjs
+          echo "newest=$newest" >> "$GITHUB_OUTPUT"
+      - name: Refuse any file outside the copy
+        if: steps.pin.outputs.stale == 'true'
+        run: |
+          bad=$(git status --porcelain | awk '{print $2}' | grep -v -E '^build/website/(book/tutorial|public/tutorial)/' || true)
+          if [ -n "$bad" ]; then echo "files outside the copy changed:"; echo "$bad"; exit 1; fi
+      - name: Commit and push the branch
+        if: steps.pin.outputs.stale == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add build/website/book/tutorial build/website/public/tutorial
+          git commit -q -m "Pin the tutorial to the newest workspace change (${{ steps.sync.outputs.newest }})" -m "Roadmap: M4.6, A change of the tutorial reaches isvara's copy by itself"
+          git push --force origin "HEAD:refs/heads/$BRANCH"
+      - name: Open the pull request, or move the open one
+        if: steps.pin.outputs.stale == 'true'
+        id: pr
+        run: |
+          short=$(echo "${{ steps.sync.outputs.newest }}" | cut -c1-7)
+          cat > "$RUNNER_TEMP/body.md" <<EOF
+          <!-- claude-projects-attribution: {"github_login":"e1-rahabok"} -->
+          _Requested by **E1** · [project thread](https://claude.ai/code/project/chan_01X3UxyLa4XBDY98p6LoBNC4?thread=cmsg_01X3UxyLa4XBDY98p6LoBNC4EW2GsBEFTwnFJPTZF1Ep5y)_
+
+          Roadmap: M4.6, A change of the tutorial reaches isvara's copy by itself
+
+          ## What changes
+          - Runs \`npm run sync:tutorial\` at the workspace commit [$short](https://github.com/e1-rahabok/private-cloud-workspace/commit/${{ steps.sync.outputs.newest }}), the newest that changed the tutorial.
+          - Changes only \`book/tutorial\` and \`public/tutorial\`. No file is written by hand.
+          - Opened by the workflow \`repin-tutorial.yml\`. It merges when the checks pass.
+          EOF
+          sed -i 's/^          //' "$RUNNER_TEMP/body.md"
+          title="Pin the tutorial to the newest workspace change ($short)"
+          n=$(gh pr list --head "$BRANCH" --state open --json number --jq '.[0].number // empty')
+          if [ -z "$n" ]; then
+            n=$(gh pr create --head "$BRANCH" --base main --title "$title" --body-file "$RUNNER_TEMP/body.md" | grep -o '[0-9]*$')
+          else
+            gh pr edit "$n" --title "$title" --body-file "$RUNNER_TEMP/body.md"
+          fi
+          echo "number=$n" >> "$GITHUB_OUTPUT"
+      - name: Run the checks on the branch, then merge
+        if: steps.pin.outputs.stale == 'true'
+        run: |
+          # A pull request opened with this repository's token does not start the checks by itself; start them here.
+          head=$(git rev-parse HEAD)
+          started=$(date -u -d '30 seconds ago' +%Y-%m-%dT%H:%M:%SZ)
+          gh workflow run checks.yml --ref "$BRANCH"
+          # Take only the run that this dispatch created for this commit, never an older run on the branch.
+          run=""
+          for i in $(seq 1 20); do
+            sleep 15
+            run=$(gh run list --workflow checks.yml --branch "$BRANCH" --event workflow_dispatch --limit 20 --json databaseId,headSha,createdAt \
+              --jq "[.[] | select(.headSha == \"$head\" and .createdAt >= \"$started\")][0].databaseId // empty")
+            [ -n "$run" ] && break
+          done
+          if [ -z "$run" ]; then echo "the checks run for $head did not start"; exit 1; fi
+          gh run watch "$run" --exit-status
+          gh pr merge "${{ steps.pr.outputs.number }}" --merge
