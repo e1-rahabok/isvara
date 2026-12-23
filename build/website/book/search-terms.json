@@ -1,5 +1,5 @@
 {
- "commit": "b5eebcae7937ef2faea363b9b07279c682c24f72",
+ "commit": "8515372cdf4ba1c02ed7c7e80d55a30171630180",
  "glossary": [
   {
    "term": "ESXi",
@@ -553,7 +553,7 @@
   },
   {
    "term": "Future health",
-   "meaning": "Health in the future time: Efficiency, which holds capacity and value. Risk is read at present time.",
+   "meaning": "Health in the future time: Efficiency, which holds capacity. Risk is read at present time.",
    "also": [],
    "file": ""
   },
