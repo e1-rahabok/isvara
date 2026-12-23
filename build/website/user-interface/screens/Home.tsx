@@ -8,7 +8,7 @@ import { useSig } from '../frame/store';
 import { useAgent } from '@/user-interface/ask/AgentProvider';
 import { HomePhone } from './HomePhone';
 import { HomeConceptPicture } from './HomeConceptPicture';
-import { HomeMethodDiagram } from './HomeMethodDiagram';
+import { HomeMethodDiagram, HomeBuildAiDiagram } from './HomeMethodDiagram';
 import { MONO } from '../frame/ui';
 import { ContinueReading } from '../reader/ContinueReading';
 import { ApplicationCards, type CardsProps } from './ApplicationCards';
@@ -232,6 +232,12 @@ export function Home({ starts, parts, entries, applications, quote, built }: Hom
             <h2 style={h2}>{wording('home', 'built-title')}</h2>
             <p style={body}>{wording('home', 'built-text')}</p>
             <HomeMethodDiagram />
+          </Link>
+          <Link href="/build-your-ai" data-home-build-ai className="hg-12 home-card" style={{ ...box, alignSelf: 'stretch', display: 'block', textDecoration: 'none', color: 'var(--ink)' }}>
+            <div style={label}>{wording('home', 'build-ai-label')}</div>
+            <h2 style={h2}>{wording('home', 'build-ai-title')}</h2>
+            <p style={body}>{wording('home', 'build-ai-text')}</p>
+            <HomeBuildAiDiagram />
           </Link>
         </div>
       </section>
