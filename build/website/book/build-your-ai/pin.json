@@ -1,9 +1,9 @@
 {
   "repo": "e1-rahabok/private-cloud-workspace",
-  "commit": "e2ae93f2ab719e327129735e7d868feb333cf0f5",
+  "commit": "c660645d34936fbf3a10e7ea23f5dbbc622d7392",
   "files": {
     "tutorial-build-your-ai/01-a-small-model-with-your-knowledge.md": "b24bea3bc82b7039341761cb483e101cad899d0d56b29d1f179ea10c7a291855",
-    "tutorial-build-your-ai/02-the-path-of-an-answer.md": "540e62be7fb301f9aa24142bc5376c04c960896832b73527b563bd158b66783f",
+    "tutorial-build-your-ai/02-the-path-of-an-answer.md": "c4a72f65c03263d8f12fab0d5d1e1734b856fd564f2830be10bd8483e1c6c73f",
     "tutorial-build-your-ai/03-where-knowledge-lives.md": "02ac6a558d156fcc28ab832cc2faf90e9c49b79ff937f9770529ce7e74952460",
     "tutorial-build-your-ai/04-from-messy-files-to-a-source-note.md": "c0520eeee5b8bdf4f03b75ae6c727adccdaffb794a2e71e72f7811f73303c688",
     "tutorial-build-your-ai/05-one-form-for-each-kind-of-judgment.md": "39cc0b2867aac16d6e186c5bf9c0833d9775f444ad21652d9240b51945432039",
