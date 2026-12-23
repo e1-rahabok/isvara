@@ -24,7 +24,7 @@
       "sp5-framework/capacity/rightsizing": "95b113460c36e641127b034e3bf9b766a5bb9e29f2a2fe46777342cbf57637b4",
       "guest-os/system/guest-os-sizing": "63d0d1c345a67c3709e79e2ad70ae32e5eec42ece101f1b450ca8f79c9763e68",
       "vsphere/technology/cpu/metrics/virtual-motherboard/net-run": "06b329eaa56a62d3ab883f33b01cfdd347707f1c0e058460d4989f2f750f5680",
-      "vsphere/technology/cpu/metrics/virtual-motherboard/demand": "08fe1035eb248539c50f4c788e70831f99fdc4ef97c8d2d119955a9ea1a07986",
+      "vsphere/technology/cpu/metrics/virtual-motherboard/demand": "4a334418b64d7e7beceb7847725b39ca81978991e69c7405d518f19208ea8176",
       "vsphere/technology/cpu/metrics/virtual-motherboard/usage": "2b8f338960c0fd8114226a70e0a8cb8634d832f545dea06980faab1ae53dbf95"
     },
     "L4-048-latency-sensitivity-high": {
@@ -53,7 +53,7 @@
     "L4-121-ready-read-against-run": {
       "vsphere/technology/cpu/metrics/virtual-motherboard/ready": "ba9fc48fbc8326c3e2b973b013f34505a777362313b82f78a3e9eb27cabeb493",
       "vsphere/technology/cpu/concepts/vcpu-states": "45a6513b426a958dab16f77c5470ff806a5a41ab7e4c268ebe46a1c02f64364b",
-      "vsphere/technology/cpu/troubleshooting/vm-cpu-slow": "a7e22bbb74c5d3dd611a4bf2ab71b21faab9805b5522ff2812b4a2cc9bde4167",
+      "vsphere/technology/cpu/troubleshooting/vm-cpu-slow": "106650332da235bbbd8a070999813be2c9fe25faa704533539912091a6a3d935",
       "vsphere/architecture/resource-controls": "9dc8eecfdb44aad0e08218860181424c7464fbec083d6e7c3f19d494f7e9d1ed"
     },
     "L4-091-cpu-hot-add-and-the-numa-topology": {
@@ -74,7 +74,7 @@
       "vcf-operations/features/peak-20-second-metrics": "8c6839f0acb46ceccf05730920a9cc757f52089144f73aa1a81b05d30cac28eb",
       "vsphere/object-types/vm/vm-alerts": "fbe40c2524ba9bcdff59cd6c0bead3e50af8e8df9327cbdc13d2fe3e4d6bafe5",
       "vsphere/technology/network/metrics/virtual-motherboard/packets-dropped": "5425513f941ad0f645c5b49d44fcfc28975f0d61a7922bef4386cc9c3eff3255",
-      "vsphere/technology/network/metrics/virtual-motherboard/packets": "45fd8413168b18260062f5ee53976f7d7a241cc0e7f77d85dae14911f78d5af3",
+      "vsphere/technology/network/metrics/virtual-motherboard/packets": "99425cd17e1899f6b7104c43327758823d4d2f3f93d1504a8915f7ef93e184d2",
       "sp5-framework/observability/thresholds": "5a00ad325bde86b2a848bae28a8cbeeaf0a6548c8d2d92a7a4db294d106d39c7"
     },
     "L4-082-two-sockets-one-numa-node": {
@@ -92,7 +92,7 @@
       "vsphere/technology/cpu/metrics/virtual-motherboard/latency": "613c817eb85f9aadadf68be9aa64f2fdf8e337ee3423f64afc52065645bc0601"
     },
     "L4-078-slow-windows-application-where-to-start": {
-      "guest-os/system/troubleshooting/ms-windows-slow": "2477d5911799e0a7b1834ce2da47703c007863e2e5e727adb6e7602d77094b66",
+      "guest-os/system/troubleshooting/ms-windows-slow": "115c4c237d960d17110bde6cd04daae350a433f9aabab2c07af5f0a82d4c90c3",
       "vsphere/architecture/vm-vs-guest-os": "21964977585e6c06f1c9e9ad8c4fa6d399e6598d2b0a4e33840e93125054c2ab",
       "guest-os/cpu/metrics/run-queue": "ea131d95d71a680896cec9b518a4332ca0847709c10258f4076290742e11f8b6",
       "guest-os/memory/windows-memory": "067e83d0dff0294f1dd2598b90d2ba56c962a76e339fbb905aeae1410bc13d97",
@@ -104,17 +104,17 @@
       "vsphere/technology/cpu/concepts/power-states": "e8c4bbc5555340ee9562b6ce1d1c480755efeb604280e2a1af1f27de0b9e41e7"
     },
     "L4-101-esxtop-load-average-at-full-utilization": {
-      "vsphere/object-types/esxi/esxi-health-check": "0769821b58a2afd45c645087d8ab76e75358c06171604f52da99991ce4d70d34",
+      "vsphere/object-types/esxi/esxi-health-check": "a3e95280c278f5a7a02b3515b814c63b87f6c21619952c94a5a400f39acf8cc6",
       "vsphere/tools/esxtop/cpu": "06e874b9bede3cd4f691a4c55de06a758175fc0df023aeb5b60e3779ceb70128",
       "vsphere/technology/cpu/metrics/host/utilization": "acf0b7b0d4178221d61aa1585b32306529123a392c092902cf8176879f54efd1",
-      "vsphere/technology/cpu/troubleshooting/vm-cpu-slow": "a7e22bbb74c5d3dd611a4bf2ab71b21faab9805b5522ff2812b4a2cc9bde4167"
+      "vsphere/technology/cpu/troubleshooting/vm-cpu-slow": "106650332da235bbbd8a070999813be2c9fe25faa704533539912091a6a3d935"
     },
     "L4-015-host-demand-130-is-it-overloaded": {
       "vsphere/technology/cpu/decision-tree/host-cpu-capacity-headroom": "edb9a7705ea20394a5fa3271c3a1ba3dbc219db0072b6c70701dd166a77d04ee",
       "vsphere/technology/cpu/metrics/host/utilization": "acf0b7b0d4178221d61aa1585b32306529123a392c092902cf8176879f54efd1",
       "vsphere/technology/cpu/metrics/host/core-utilization": "5a6e28c3f1fc9e1f355bb653951a1b07f9f196569bd560823675f59daf9c647b",
       "vsphere/technology/cpu/metrics/host/usage": "1b8719d3c191265cfffd9d8be29403389995bbddbedb2d3e844cd67a0075f560",
-      "vsphere/technology/cpu/metrics/host/demand": "9cdff8f18f0cf99bfc74f92f9030f3ad269ee152beae0f9d4249ec113125eb96"
+      "vsphere/technology/cpu/metrics/host/demand": "228c35e20c15231010dd0fa3b7e3e88a025175fd4d375c429519eeb24e3db2a7"
     },
     "L4-023-esxtop-zip-vs-unzip": {
       "vsphere/tools/esxtop/memory": "98bfd67bc3b4975677b144a5cca40b2f385b3eca02a7931d6bb296eacad750bf",
@@ -190,7 +190,7 @@
     },
     "L4-018-dropped-packets-95-percent-spike": {
       "vsphere/technology/network/metrics/virtual-motherboard/packets-dropped": "5425513f941ad0f645c5b49d44fcfc28975f0d61a7922bef4386cc9c3eff3255",
-      "vsphere/technology/network/metrics/virtual-motherboard/packets": "45fd8413168b18260062f5ee53976f7d7a241cc0e7f77d85dae14911f78d5af3"
+      "vsphere/technology/network/metrics/virtual-motherboard/packets": "99425cd17e1899f6b7104c43327758823d4d2f3f93d1504a8915f7ef93e184d2"
     },
     "L4-150-latency-sensitivity-high-with-hyperthreading": {
       "vsphere/technology/cpu/configuration/latency-sensitivity": "b2f663ded7b5655eae1a1c652e7680c40c6ca453db45eeae17e8f483f5cc90d3",
