@@ -167,14 +167,14 @@ Source: SCOPE-9 (knowing what changed is a return reason); R-WRITE-001 (no form,
 
 - Given the home page, opened by a browser with no `iops:lastVisit` value in its local storage
 - When it opens
-- Then it shows the welcome strip of the first-visit wireframe, and writes today's date to `iops:lastVisit`
-- And given a browser whose `iops:lastVisit` holds an earlier date, the home page shows no welcome strip and shows "Continue reading" when an article was read, then writes today's date
+- Then it shows no "Continue reading" and writes today's date to `iops:lastVisit`
+- And given a browser whose `iops:lastVisit` holds an earlier date, the home page shows "Continue reading" when an article was read, then writes today's date
 - And release 1.0 shows no box of the newest changes since the last visit: it moves after release 1.0 ([R-SITE-024](#r-site-024-a-returning-visitor-sees-the-changes-since-their-last-visit), the author, 2026-12-06: "Defer \"Since your last visit\" to after Release 1.0.")
 - And the server sends the same page to both, sets no cookie and receives no part of the browser's storage
 - And with storage blocked or cleared, the page shows the first visit and nothing fails
 
 Test scenarios:
-- T-SITE-009a (anywhere, page test, to write): a fresh browser context sees the welcome strip; the same context reopened with `iops:lastVisit` set 7 days back sees no welcome strip and no box of changes since the last visit.
+- T-SITE-009a (anywhere, page test, to write): a fresh browser context sees no "Continue reading" and no welcome box (the author, 2026-12-23, removed it); the same context reopened with `iops:lastVisit` set 7 days back, after an article was read, sees "Continue reading" and no box of changes since the last visit.
 - T-SITE-009b (anywhere, the same test): the home page's responses set no cookie, and no request carries `lastVisit`; with storage blocked, the page renders the first visit and the console shows no error.
 
 ### R-SITE-010 Every page a visitor may want again has an address that keeps working

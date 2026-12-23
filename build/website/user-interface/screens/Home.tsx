@@ -217,17 +217,7 @@ export function Home({ starts, parts, entries, applications, quote, built }: Hom
             </div>
           </div>
           </div>
-          {visit?.kind === 'first' && (
-            <div data-home-first className="hg-4" style={{ ...box, alignSelf: 'stretch' }}>
-              <span style={{ fontSize: '16px', lineHeight: '1.5' }}>{wording('home', 'first-visit-text')}</span>
-              <span style={{ display: 'flex', gap: '18px', fontWeight: '500', marginTop: '10px' }}>
-                <button type="button" onClick={openPalette} className="h-text-accent" style={{ padding: '0', border: '0', background: 'none', font: 'inherit', color: 'var(--accent)' }}>{wording('home', 'first-visit-search')}</button>
-                <Link href="/ask" className="h-text-accent" style={{ color: 'var(--accent)' }}>{wording('home', 'first-visit-ask')}</Link>
-                <Link href="/learn" className="h-text-accent" style={{ color: 'var(--accent)' }}>{wording('home', 'first-visit-read')}</Link>
-              </span>
-            </div>
-          )}
-                    <Link href="/how-its-built" data-home-built className="hg-built home-card" style={{ ...box, alignSelf: 'stretch', display: 'block', textDecoration: 'none', color: 'var(--ink)' }}>
+          <Link href="/how-its-built" data-home-built className="hg-built home-card" style={{ ...box, alignSelf: 'stretch', display: 'block', textDecoration: 'none', color: 'var(--ink)' }}>
             <div style={label}>{wording('home', 'built-label')}</div>
             <h2 style={h2}>{wording('home', 'built-title')}</h2>
             <p style={body}>{wording('home', 'built-text')}</p>

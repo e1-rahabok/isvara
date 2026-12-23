@@ -164,22 +164,6 @@ By Objects
 <!-- Shown: the grey label at the left of the row of technologies -->
 By Technologies
 
-## first-visit-text
-<!-- Shown: the box a first-time visitor sees beside the Book box -->
-Isvara is a Book on running a private cloud, and Agent E2 answers questions from it. Start with:
-
-## first-visit-search
-<!-- Shown: the first of the three links in that box -->
-Search
-
-## first-visit-ask
-<!-- Shown: the second of the three links in that box -->
-Ask
-
-## first-visit-read
-<!-- Shown: the third of the three links in that box -->
-Read
-
 ## correction-tag
 <!-- Shown: the small word beside a change that corrects an earlier one, on the desktop and on the phone -->
 Correction
