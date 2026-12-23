@@ -24,7 +24,7 @@ Arrows: `-->` solid, `..>` dashed.
 
 Your car is slow. What do you check first?
 
-Most people start with a suspect: "I changed the tyres last week, so it must be the tyres." That's a guess, because you haven't measured how slow the car is. A flow never starts with a change you made. It lists your checks in a fixed order, in three parts:
+Most people start with a suspect, such as the tyres they changed last week. That's a guess, because you haven't measured how slow the car is. A flow never starts with a change you made. It lists your checks in a fixed order, in three parts:
 
 1. Problem: measure it. Test the top speed, then read the fuel use and the engine temperature. Each is its own step, in any order. Say the car used to reach 160 km/h and now gets no faster than 120. That's how big the problem is.
 2. Cause: explain the measurements. Read the warning lights first, because the car may have found the fault for you. Next, the settings, such as the driving mode. Then look at the recent repairs and fault codes that you know can slow a car. Last week's tyres go here.

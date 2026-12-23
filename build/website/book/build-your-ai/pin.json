@@ -1,13 +1,13 @@
 {
   "repo": "e1-rahabok/private-cloud-workspace",
-  "commit": "c660645d34936fbf3a10e7ea23f5dbbc622d7392",
+  "commit": "9b9000b0909234eeb8cd1b1ce87a7200bb1492af",
   "files": {
     "tutorial-build-your-ai/01-a-small-model-with-your-knowledge.md": "b24bea3bc82b7039341761cb483e101cad899d0d56b29d1f179ea10c7a291855",
     "tutorial-build-your-ai/02-the-path-of-an-answer.md": "c4a72f65c03263d8f12fab0d5d1e1734b856fd564f2830be10bd8483e1c6c73f",
     "tutorial-build-your-ai/03-where-knowledge-lives.md": "02ac6a558d156fcc28ab832cc2faf90e9c49b79ff937f9770529ce7e74952460",
     "tutorial-build-your-ai/04-from-messy-files-to-a-source-note.md": "c0520eeee5b8bdf4f03b75ae6c727adccdaffb794a2e71e72f7811f73303c688",
     "tutorial-build-your-ai/05-one-form-for-each-kind-of-judgment.md": "39cc0b2867aac16d6e186c5bf9c0833d9775f444ad21652d9240b51945432039",
-    "tutorial-build-your-ai/06-the-order-of-checks-in-a-flow.md": "144283a7cc20f1c120696f67b3aaa5daa5127e3a25d7cec8b034873a96eadabe",
+    "tutorial-build-your-ai/06-the-order-of-checks-in-a-flow.md": "0fccef3a8314f462e09a76f501b6d1f39253772a7075b4a71d21970fbe5b0ffc",
     "tutorial-build-your-ai/07-tags-and-links.md": "a32252ca541ab54709fe3df9793d4ee7ffe662f7323bbd4f6b566eda4948d388",
     "tutorial-build-your-ai/08-checks-on-the-knowledge.md": "27f5651bddfc52fc2fb98e4f625e24f0cb8ee0f187715dbc37053b72bc9ce1fb",
     "tutorial-build-your-ai/09-expert-review.md": "b2aa498140f68473eef768f833e8ec59b03db6ed54899928e713cd98896470a6",
