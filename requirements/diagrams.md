@@ -241,3 +241,20 @@ Test scenarios:
 - T-DIAGRAM-010a (anywhere, rule on a fixture): the key of the performance drawing has no line for the marker, and each linked box keeps its marker.
 - T-DIAGRAM-010b (anywhere, page test): the performance page holds the link "Health check" to the health check page, and the words "opens its flow" appear nowhere.
 - T-DIAGRAM-010c (anywhere, page test): on the health check page and on the Book's figure, the box "Is it fast?" is a link to the performance page; `npm run check:book-map` fails on an `opens` that is not the address of a drawing.
+
+### R-DIAGRAM-011 Each box that opens shows the marker, and its name says where it goes
+
+Why: the author's rule of 2026-12-22 is that the marker on a box is the cue that it opens, so a drawing needs no words for it; the health check drawing had no marker, and its box "Is it fast?" was named for screen readers as a section of the Book while it opens the performance page.
+
+Source: SCOPE-9; E1, 2026-12-22 ([record](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/author-input/2026-12-22-marker-on-health-check-boxes.md)): "A visitor will naturally click as there is already an marker on the box."; R-DIAGRAM-007, R-DIAGRAM-010.
+
+Milestone: M4.5.
+
+- Given the health check drawing (R-DIAGRAM-007)
+- When it is drawn
+- Then each box that opens shows the circled arrow of the performance drawing at its top right corner, and the drawing adds no legend or key text for it
+- And a box that opens another drawing of the site is named for screen readers "<box>: open its drawing", and a box that opens a section of the Book "<box>: open its section of the Book"
+- And no word of the page shows "Level 0" to "Level 3"
+
+Test scenarios:
+- T-DIAGRAM-011a (anywhere, rule on a fixture): each box of the health check drawing has the marker, "Is it fast?" is named as a drawing, and the drawing has no key line.

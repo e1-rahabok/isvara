@@ -105,6 +105,7 @@ const DIAGRAMS = [
     title: wording('infographic-other', 'health-check-level-0-title'),
     description: wording('infographic-other', 'health-check-level-0-description'),
     cols: LEVEL0_COLUMNS,
+    marker: true,   // R-DIAGRAM-011: each box that opens shows the circled arrow
     ...level0Nodes(),
   },
 ];
@@ -197,7 +198,12 @@ export function drawDiagram(d, links) {
   for (const n of Object.values(boxes)) {
     const lines = n.label.map((t, i) => `<text x="${f(n.x + n.w / 2)}" y="${f(n.y + 22 + i * LINE)}" text-anchor="middle" font-size="${i === 0 ? 16 : 15}" font-weight="${i === 0 ? 700 : 400}" fill="var(--ink)">${esc(t)}</text>`).join('');
     const label = n.label.join(' ');
-    out.push(`<a href="${esc(links[n.name])}" data-box="${esc(n.name)}" tabindex="0" aria-label="${esc(wording('infographic-other', 'box-link-label', { label }))}" class="dg-box"><rect x="${f(n.x)}" y="${f(n.y)}" width="${f(n.w)}" height="${f(n.h)}" rx="8" fill="var(--panel2)" stroke="${TONE[n.tone] ?? 'var(--mute)'}" stroke-width="1.6"/>${lines}</a>`);
+    // The name read aloud says where the box goes: another drawing of the site, or a section of the Book (R-DIAGRAM-011).
+    const toDrawing = /^\/infographics\//.test(links[n.name]);
+    const aloud = toDrawing ? wording('infographic-other', 'box-drawing-label', { label }) : wording('infographic-other', 'box-link-label', { label });
+    // The marker of a box that opens (R-DIAGRAM-011), the same circled arrow as the performance drawing, at the top right corner; it carries no words.
+    const marker = d.marker ? `<g class="dg-open" aria-hidden="true"><circle cx="${f(n.x + n.w)}" cy="${f(n.y)}" r="10" fill="#FFFFFF" stroke="#0F7B8A" stroke-width="1.8"/><path d="M ${f(n.x + n.w - 2.5)} ${f(n.y - 4.5)} L ${f(n.x + n.w + 3)} ${f(n.y)} L ${f(n.x + n.w - 2.5)} ${f(n.y + 4.5)}" fill="none" stroke="#0F7B8A" stroke-width="2"/></g>` : '';
+    out.push(`<a href="${esc(links[n.name])}" data-box="${esc(n.name)}" tabindex="0" aria-label="${esc(aloud)}" class="dg-box"><rect x="${f(n.x)}" y="${f(n.y)}" width="${f(n.w)}" height="${f(n.h)}" rx="8" fill="var(--panel2)" stroke="${TONE[n.tone] ?? 'var(--mute)'}" stroke-width="1.6"/>${lines}${marker}</a>`);
   }
   out.push('</svg>');
   return out.join('\n') + '\n';
