@@ -33,4 +33,4 @@ Your agent will still give a wrong answer now and then. Say it recommends the wr
 - A missed file: the right oil is in your files, but search didn't find the file.
 - A model error: the model read the right file and still got it wrong.
 
-Each cause has its own fix. Correct a wrong fact in the source note. Give a missed file better tags and links. For a model error, make the line in the file clearer. If search missed the file, writing the fact a second time won't help, because search will miss it again.
+Each cause has its own fix. Correct a wrong fact, or add a missing one, in the source note. Give a missed file better tags and links. For a model error, make the line in the file clearer. If search missed the file, writing the fact a second time won't help, because search will miss it again.

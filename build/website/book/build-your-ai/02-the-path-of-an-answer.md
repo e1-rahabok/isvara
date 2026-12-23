@@ -32,7 +32,7 @@ Follow one question through the five stages. A customer writes: "My car used 7 l
 
 1. Case: code picks out the facts that it can check. Fuel use was 7 and is now 9.
 2. Reading plan: code picks the files to read. It starts with the file on fuel use. In that file you named a related one, on tyre pressure, so it picks that too.
-3. Exact tools: code does the arithmetic. Fuel use went up by 29%. A model can get a sum like that wrong, so you never leave it to the model.
+3. Exact tools: code does the arithmetic and looks up the unit of every number. Fuel use went up by 29%. A model can get a sum like that wrong, so you never leave it to the model.
 4. Model: the model reads the chosen files and writes the answer.
 5. Check: code compares the answer with your files before the customer sees it. A number that is neither in your files nor from stage 3 gets caught here.
 
