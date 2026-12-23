@@ -1,4 +1,4 @@
-# Design: drawing the flows of Agent E2 as SVG
+# Design: SVG drawings of the flows
 
 For R-DIAGRAM-012 to R-DIAGRAM-015. Claude's design, with the reason for each choice.
 
@@ -16,7 +16,8 @@ The 24 flows use only these forms, so the parser accepts them and nothing else:
 | Direction | `flowchart TD` | Top to bottom |
 | Step | `S1[1. Limit]`, `S1["1. Limit"]` | Rounded box |
 | Decision | `D1{Windows or Linux}` | Diamond |
-| Solid arrow, with or without a label | `S1 --> S2`, `S1 -->\|Ready\| S2` | Solid arrow |
+| Solid arrow | `S1 --> S2` | Solid arrow |
+| Arrow with a label | `S1` `-->`, the label between two bars, `S2` | Solid arrow with its label |
 | Dashed arrow | `S1 -.-> H1` | Dashed arrow |
 | Several boxes on one side | `S1 & S2 --> S6` | One arrow for each pair |
 | Group | `subgraph Problem` to `end` | Frame with its name |
@@ -44,6 +45,6 @@ A form outside the table fails `npm run check:flow-drawings` and names the flow 
 
 `npm run check:flow-drawings` runs on every pull request. For all 24 flows it parses the chart, builds the drawing, reads the drawing back and compares: the same steps with the same words, the same arrows with the same style and label, every `click` target a known flow. A fixture test changes a chart and expects the drawing to change. This is the check of the Level 0 drawing applied to the flows.
 
-## What stays open
+## Open review
 
 - The look of the two sample pages, which the author reviews on the preview address (R-DIAGRAM-015).
