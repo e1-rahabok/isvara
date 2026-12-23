@@ -9,19 +9,25 @@ For R-DIAGRAM-012 to R-DIAGRAM-015. Claude's design, with the reason for each ch
 
 ## The supported forms of a chart
 
-The 24 flows use only these forms, so the parser accepts them and nothing else:
+Read from all 24 charts. The parser accepts these forms and nothing else:
 
 | Form | Example | Drawn as |
 |---|---|---|
 | Direction | `flowchart TD` | Top to bottom |
 | Step | `S1[1. Limit]`, `S1["1. Limit"]` | Rounded box |
-| Decision | `D1{Windows or Linux}` | Diamond |
+| Decision | `S7{7. Wait inside Linux?}` | Diamond |
+| Stop | a box whose text starts with "Stop:" | Pill |
 | Solid arrow | `S1 --> S2` | Solid arrow |
-| Arrow with a label | `S1` `-->`, the label between two bars, `S2` | Solid arrow with its label |
 | Dashed arrow | `S1 -.-> H1` | Dashed arrow |
-| Several boxes on one side | `S1 & S2 --> S6` | One arrow for each pair |
+| Arrow label | the label between two bars after the arrow | Label on the arrow |
+| Several sources | `S1 & S2 --> S6` | One arrow for each source |
 | Group | `subgraph Problem` to `end` | Frame with its name |
-| Link | `click H1 "<address>" "<title>" _blank` | The box opens a drawing (R-DIAGRAM-013) |
+| Link | `click H1 "<address>" "<title>" _blank` | Hand-off box |
+
+- A box can be defined where it first appears on an arrow, on either side, or on a line of its own.
+- A hand-off box is any box with a `click` line. Most are reached by a dashed arrow. Two flows (Windows and Linux) reach one by a solid arrow ("no" or "yes" from a decision), and the drawing keeps that solid arrow.
+- A box with no `click` line that is not a stop box is a plain box, such as a result at the end of a branch.
+- A hand-off box shows the words of its chart box. The title in the `click` line names the target and is not drawn.
 
 A form outside the table fails `npm run check:flow-drawings` and names the flow and the line. Reason: a skipped form would drop a box without a sign, and the drawing would no longer match its file.
 
@@ -34,7 +40,7 @@ A form outside the table fails `npm run check:flow-drawings` and names the flow 
 ## The look
 
 - Step boxes use the site's surface colour and text colour; arrows use the site's line colour; a hand-off box uses the accent colour and the circled arrow of R-DIAGRAM-011; a stop box is drawn as a pill.
-- No legend: the circled arrow is the cue that a box opens, as the author ruled for the Level 0 drawing, and a dashed arrow always ends at such a box.
+- No legend: the circled arrow is the cue that a box opens, as the author ruled for the Level 0 drawing.
 
 ## The way back up
 

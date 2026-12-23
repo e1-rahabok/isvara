@@ -263,7 +263,7 @@ Test scenarios:
 
 Why: the author named two formats on 2026-12-23. Agent E2 keeps the Mermaid chart with the flow's text, which the model reads and the author reviews. isvara.io shows the same flow as a drawing for a VMware administrator. A second copy of the steps would drift from the file, so the drawing is made from the chart in the file and nothing else ([record](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/author-input/2026-12-23-two-formats-for-flows.md)).
 
-Source: E1, 2026-12-23: "In isvara.io for VMware admin to read. Ideally SVG so it looks professional. No need text underneath as there is no LLM."; E1, 2026-12-22: "Diagram is correct now." (the rule that a drawing the author gave is copied as drawn, in [conversions.md](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/method/conversions.md)); R-DIAGRAM-001, R-DIAGRAM-004; R-CONTENT-001; CONSTRAINT-11; agent-e2's R-E2-055.
+Source: E1, 2026-12-23: "In isvara.io for VMware admin to read. Ideally SVG so it looks professional. No need text underneath as there is no LLM."; E1, 2026-12-23: "As I said a few times, there are 2 formats or visual: 1. Agent E2 ai-knowledge for E1 to review. Can be mermaid as the LLM consumes the text underneath right?" (same record); R-DIAGRAM-001, R-DIAGRAM-004; R-CONTENT-001; CONSTRAINT-11; agent-e2's R-E2-055.
 
 Milestone: M4.5.
 
@@ -271,10 +271,10 @@ Milestone: M4.5.
 - When the page `/infographics/flows/<file name of the flow>` opens, for example `/infographics/flows/vm-cpu-slow`
 - Then the page draws every step, every arrow and every arrow label of that chart as inline SVG, in the order of the chart, with every word as SVG text and no bitmap or font from another host
 - And a solid arrow stays solid, a dashed arrow stays dashed, a box drawn as a diamond in the chart is a diamond, and a group of steps that the chart puts in a frame (the Problem group of VM slow) is drawn in a frame with its name
-- And no step, arrow or label is added, dropped, reworded or reordered: the words of a step are the words of the chart
+- And no step, arrow or label is added, dropped, reworded or reordered: every box shows the words of its box in the chart, a hand-off box included (a hand-off box shows its chart text, such as "Windows flow", and not the title of the flow it opens)
 - And the places of the boxes are computed at build time from the chart by a layered layout (the library dagre, which runs at build time only and adds no script to the page); no coordinate of a flow is written by hand, so a changed chart changes the drawing at the next build
 - And the page holds the title (the file's own title), the way back (R-DIAGRAM-013), the drawing and one link, the word "Reference", that opens the file in the Agent E2 repository; it holds no list or paragraph of the steps under the drawing, because no model reads this page (this changes R-DIAGRAM-001's text under the drawing for these pages only)
-- And a reader with a screen reader hears the steps in the order of the chart: the SVG has a title and a group name, each step is real text in that order, and each hand-off box is a link named "<flow>: open its drawing"
+- And a reader with a screen reader hears the steps in the order of the chart: the SVG has a title and a group name, each step is real text in that order, and each hand-off box is a link named "<its words>: open its drawing"
 - And no word a reader sees names a level, such as Level 2 or Level 3
 - And the drawing follows the site's light and dark themes with the site's colours, and the page sends `noindex` until the author has reviewed it on isvara.io (R-DIAGRAM-004, changed for these pages as it was for R-DIAGRAM-008)
 
@@ -294,7 +294,7 @@ Milestone: M4.5.
 
 - Given a chart whose dashed arrows end at boxes with a `click` line (the chart's own hand-offs), and Level 1's section Next flow of each box
 - When a flow is drawn
-- Then each box that a `click` line names is drawn as a rounded box with the circled arrow of R-DIAGRAM-011 at its top right corner, with the flow's title as its words, and it opens that flow's drawing on click, tap and Enter, with a visible focus on Tab; the address comes from the path of the `click` line, which names the flow's file
+- Then each box that a `click` line names, reached by a dashed arrow or a solid one, is drawn as a rounded box with the circled arrow of R-DIAGRAM-011 at its top right corner, with the words of its box in the chart, and it opens that flow's drawing on click, tap and Enter, with a visible focus on Tab; the address comes from the path of the `click` line, which names the flow's file
 - And a hand-off to a flow with no drawing yet opens that flow's text page (`/knowledge/` and the flow's id), so a link never ends in an error; once all 24 drawings exist, no link goes to a text page
 - And a Level 1 box that has a flow opens that flow's drawing when the flow has one, and its text page otherwise (this changes R-DIAGRAM-008's link target, and its check, `npm run check:flow-links`, accepts either)
 - And the line above each drawing, no sentence, lists the pages that open this flow: the Level 1 page "Performance Troubleshooting" when one of its boxes names this flow, and each flow whose chart has a `click` line to this one, each as a link in alphabetical order after the Level 1 page; the list is made at build time from the charts and the Level 1 file, and no copy of it is kept
@@ -302,7 +302,7 @@ Milestone: M4.5.
 - And a cycle of hand-offs (two flows that open each other) is drawn and linked like any other, with no loop in the page
 
 Test scenarios:
-- T-DIAGRAM-013a (anywhere, page test): on the drawing of VM slow, the boxes VM CPU slow, VM Memory slow, VM Storage slow, VM Network slow, Windows is slow and Linux is slow are links, each opening its flow's drawing or, until it exists, its text page; Enter, click and tap each open it.
+- T-DIAGRAM-013a (anywhere, page test): on the drawing of VM slow, the boxes of the chart's hand-offs (VM CPU slow, VM Memory slow, VM Storage slow, VM Network slow, Windows flow and Linux flow) are links showing those words, each opening its flow's drawing or, until it exists, its text page; Enter, click and tap each open it.
 - T-DIAGRAM-013b (anywhere, page test): on the drawing of VM CPU slow, the line above the drawing links VM slow and every other flow that hands off to it; on the drawing of VM slow it links Performance Troubleshooting; the links are computed from the charts: a fixture with one more hand-off adds one link.
 - T-DIAGRAM-013c (anywhere, automated by `npm run check:flow-links`): every `click` target of every chart and every flow of Level 1 resolves to a drawing or a text page; a planted missing flow fails and names it.
 
@@ -316,7 +316,7 @@ Milestone: M4.5.
 
 - Given a flow drawing (R-DIAGRAM-012)
 - When it is shown at 375, 768 and 1,280 pixels wide, in the light and in the dark theme
-- Then the page has no sideways scroll outside the drawing's frame; the frame scrolls sideways inside itself, with a visible hint, only when the drawing is wider than the screen; the smallest drawn text is at least 11 pixels high on screen
+- Then the page has no sideways scroll outside the drawing's frame; the frame scrolls sideways inside itself, with no hint text (E1's ruling of 2026-12-22), only when the drawing is wider than the screen; the smallest drawn text is at least 11 pixels high on screen
 - And a step with a long name wraps inside its box, and a box never clips its words
 - And text and boxes meet the contrast of the site's other drawings in both themes
 
