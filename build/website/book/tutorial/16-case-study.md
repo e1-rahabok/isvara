@@ -234,3 +234,4 @@ Four connected repositories make one product. A knowledge service answers like a
 | 11 | A new ruling that moves an older step: record both, mark the new place pending |
 | 11 | A table measured at a commit moves with the files: re-measure at each new commit |
 | 7 | When one fault comes back many times, look for the rule that causes it |
+| 7 | A fault named twice gets a check that fails it, not a third reminder |
