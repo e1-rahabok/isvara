@@ -176,7 +176,7 @@
      "id": "vsphere/technology/cpu/metrics/virtual-motherboard/net-run"
     },
     {
-     "fingerprint": "08fe1035eb248539c50f4c788e70831f99fdc4ef97c8d2d119955a9ea1a07986",
+     "fingerprint": "4a334418b64d7e7beceb7847725b39ca81978991e69c7405d518f19208ea8176",
      "id": "vsphere/technology/cpu/metrics/virtual-motherboard/demand"
     },
     {
@@ -445,7 +445,7 @@
      "id": "vsphere/technology/cpu/metrics/host/usage"
     },
     {
-     "fingerprint": "9cdff8f18f0cf99bfc74f92f9030f3ad269ee152beae0f9d4249ec113125eb96",
+     "fingerprint": "228c35e20c15231010dd0fa3b7e3e88a025175fd4d375c429519eeb24e3db2a7",
      "id": "vsphere/technology/cpu/metrics/host/demand"
     }
    ],
@@ -470,7 +470,7 @@
      "id": "vsphere/technology/cpu/metrics/virtual-motherboard/latency"
     },
     {
-     "fingerprint": "a7e22bbb74c5d3dd611a4bf2ab71b21faab9805b5522ff2812b4a2cc9bde4167",
+     "fingerprint": "106650332da235bbbd8a070999813be2c9fe25faa704533539912091a6a3d935",
      "id": "vsphere/technology/cpu/troubleshooting/vm-cpu-slow"
     },
     {
@@ -491,7 +491,7 @@
    "id": "L4-017-firewall-vm-receive-drops",
    "knowledge": [
     {
-     "fingerprint": "27cbde2b43bda3da1bc8ddd3b480b27ca31870ba85d469b7baf08dda7a40096f",
+     "fingerprint": "0315ccd452de3546fc786b4089ebabaa800f828847f5854f44248d563949b459",
      "id": "vsphere/technology/network/vm-network-slow"
     },
     {
@@ -524,7 +524,7 @@
      "id": "vsphere/technology/network/metrics/virtual-motherboard/packets-dropped"
     },
     {
-     "fingerprint": "45fd8413168b18260062f5ee53976f7d7a241cc0e7f77d85dae14911f78d5af3",
+     "fingerprint": "99425cd17e1899f6b7104c43327758823d4d2f3f93d1504a8915f7ef93e184d2",
      "id": "vsphere/technology/network/metrics/virtual-motherboard/packets"
     }
    ],
@@ -541,11 +541,11 @@
    "id": "L4-019-high-latency-at-low-iops",
    "knowledge": [
     {
-     "fingerprint": "40a174b407842ce731b57602bbff8acc09b44286f32640f315a6d07b36286b88",
+     "fingerprint": "42601c0a64a68111490d484bb1c14c519bf8bd9e98ecbf92fde79bc4a3f06351",
      "id": "vsphere/technology/storage/troubleshooting/vm-storage-slow"
     },
     {
-     "fingerprint": "0bc74df605897a7f3c18621797dd76c27d68cbece05e263298373de4566c6ecd",
+     "fingerprint": "28ed0784eb8d3419d3b88b7d1de01be34a0b6cd926f63bf13a8858c31a28f0d3",
      "id": "vsphere/technology/storage/troubleshooting/esxi-storage-slow"
     },
     {
@@ -823,7 +823,7 @@
      "id": "vsphere/technology/storage/metrics/host/adapter-and-path"
     },
     {
-     "fingerprint": "0bc74df605897a7f3c18621797dd76c27d68cbece05e263298373de4566c6ecd",
+     "fingerprint": "28ed0784eb8d3419d3b88b7d1de01be34a0b6cd926f63bf13a8858c31a28f0d3",
      "id": "vsphere/technology/storage/troubleshooting/esxi-storage-slow"
     },
     {
@@ -940,7 +940,7 @@
      "id": "vsphere/tools/esxtop/storage"
     },
     {
-     "fingerprint": "0bc74df605897a7f3c18621797dd76c27d68cbece05e263298373de4566c6ecd",
+     "fingerprint": "28ed0784eb8d3419d3b88b7d1de01be34a0b6cd926f63bf13a8858c31a28f0d3",
      "id": "vsphere/technology/storage/troubleshooting/esxi-storage-slow"
     },
     {
@@ -1047,7 +1047,7 @@
      "id": "vsphere/tools/esxtop/memory"
     },
     {
-     "fingerprint": "27cbde2b43bda3da1bc8ddd3b480b27ca31870ba85d469b7baf08dda7a40096f",
+     "fingerprint": "0315ccd452de3546fc786b4089ebabaa800f828847f5854f44248d563949b459",
      "id": "vsphere/technology/network/vm-network-slow"
     },
     {
@@ -1159,7 +1159,7 @@
    "id": "L4-041-demand-up-usage-down",
    "knowledge": [
     {
-     "fingerprint": "08fe1035eb248539c50f4c788e70831f99fdc4ef97c8d2d119955a9ea1a07986",
+     "fingerprint": "4a334418b64d7e7beceb7847725b39ca81978991e69c7405d518f19208ea8176",
      "id": "vsphere/technology/cpu/metrics/virtual-motherboard/demand"
     },
     {
@@ -1192,7 +1192,7 @@
      "id": "vsphere/technology/cpu/metrics/virtual-motherboard/ready"
     },
     {
-     "fingerprint": "08fe1035eb248539c50f4c788e70831f99fdc4ef97c8d2d119955a9ea1a07986",
+     "fingerprint": "4a334418b64d7e7beceb7847725b39ca81978991e69c7405d518f19208ea8176",
      "id": "vsphere/technology/cpu/metrics/virtual-motherboard/demand"
     },
     {
@@ -1433,7 +1433,7 @@
      "id": "vsphere/technology/memory/concepts/memory-limit"
     },
     {
-     "fingerprint": "adfed102fa471547416eaf932f8745c5d4e3e0ed452ea79416cdc1686988dbfa",
+     "fingerprint": "0bf5c9b227cf4460e8e2afac8ac01db507c9f56bcacd0b5f8301bbddbccf976c",
      "id": "vsphere/technology/memory/vm-memory-slow"
     },
     {
@@ -1781,7 +1781,7 @@
      "id": "vsphere/technology/storage/metrics/virtual-motherboard/disk-latency"
     },
     {
-     "fingerprint": "40a174b407842ce731b57602bbff8acc09b44286f32640f315a6d07b36286b88",
+     "fingerprint": "42601c0a64a68111490d484bb1c14c519bf8bd9e98ecbf92fde79bc4a3f06351",
      "id": "vsphere/technology/storage/troubleshooting/vm-storage-slow"
     },
     {
@@ -1839,7 +1839,7 @@
      "id": "vsphere/technology/storage/concepts/storage-layers"
     },
     {
-     "fingerprint": "40a174b407842ce731b57602bbff8acc09b44286f32640f315a6d07b36286b88",
+     "fingerprint": "42601c0a64a68111490d484bb1c14c519bf8bd9e98ecbf92fde79bc4a3f06351",
      "id": "vsphere/technology/storage/troubleshooting/vm-storage-slow"
     },
     {
@@ -1876,7 +1876,7 @@
      "id": "vsphere/technology/network/configuration/rss-and-interrupt-coalescing"
     },
     {
-     "fingerprint": "27cbde2b43bda3da1bc8ddd3b480b27ca31870ba85d469b7baf08dda7a40096f",
+     "fingerprint": "0315ccd452de3546fc786b4089ebabaa800f828847f5854f44248d563949b459",
      "id": "vsphere/technology/network/vm-network-slow"
     },
     {
@@ -1934,7 +1934,7 @@
      "id": "vsphere/technology/network/metrics/vm-network-metrics"
     },
     {
-     "fingerprint": "45fd8413168b18260062f5ee53976f7d7a241cc0e7f77d85dae14911f78d5af3",
+     "fingerprint": "99425cd17e1899f6b7104c43327758823d4d2f3f93d1504a8915f7ef93e184d2",
      "id": "vsphere/technology/network/metrics/virtual-motherboard/packets"
     },
     {
@@ -2050,7 +2050,7 @@
      "id": "vsphere/technology/cpu/metrics/virtual-motherboard/ready"
     },
     {
-     "fingerprint": "08fe1035eb248539c50f4c788e70831f99fdc4ef97c8d2d119955a9ea1a07986",
+     "fingerprint": "4a334418b64d7e7beceb7847725b39ca81978991e69c7405d518f19208ea8176",
      "id": "vsphere/technology/cpu/metrics/virtual-motherboard/demand"
     }
    ],
@@ -2146,7 +2146,7 @@
    "id": "L4-076-linux-load-average-tasks-waiting-on-io",
    "knowledge": [
     {
-     "fingerprint": "e731b9e8d82b0e97cc14488a7c448bfceb28d80ef00ed90136e1f23a4c470f33",
+     "fingerprint": "9d41f316e190e8e7cdd9259c320eb1a067f776e5de30f938a2d2359c8979db20",
      "id": "guest-os/system/troubleshooting/linux-os-slow"
     },
     {
@@ -2179,7 +2179,7 @@
    "id": "L4-077-windows-processor-queue-with-idle-vcpus",
    "knowledge": [
     {
-     "fingerprint": "2477d5911799e0a7b1834ce2da47703c007863e2e5e727adb6e7602d77094b66",
+     "fingerprint": "115c4c237d960d17110bde6cd04daae350a433f9aabab2c07af5f0a82d4c90c3",
      "id": "guest-os/system/troubleshooting/ms-windows-slow"
     },
     {
@@ -2208,7 +2208,7 @@
    "id": "L4-078-slow-windows-application-where-to-start",
    "knowledge": [
     {
-     "fingerprint": "2477d5911799e0a7b1834ce2da47703c007863e2e5e727adb6e7602d77094b66",
+     "fingerprint": "115c4c237d960d17110bde6cd04daae350a433f9aabab2c07af5f0a82d4c90c3",
      "id": "guest-os/system/troubleshooting/ms-windows-slow"
     },
     {
@@ -2274,7 +2274,7 @@
      "id": "vsphere/technology/memory/concepts/guest-os-vs-vm-memory"
     },
     {
-     "fingerprint": "2477d5911799e0a7b1834ce2da47703c007863e2e5e727adb6e7602d77094b66",
+     "fingerprint": "115c4c237d960d17110bde6cd04daae350a433f9aabab2c07af5f0a82d4c90c3",
      "id": "guest-os/system/troubleshooting/ms-windows-slow"
     },
     {
@@ -2756,7 +2756,7 @@
      "id": "vsphere/technology/network/metrics/virtual-motherboard/packets-dropped"
     },
     {
-     "fingerprint": "45fd8413168b18260062f5ee53976f7d7a241cc0e7f77d85dae14911f78d5af3",
+     "fingerprint": "99425cd17e1899f6b7104c43327758823d4d2f3f93d1504a8915f7ef93e184d2",
      "id": "vsphere/technology/network/metrics/virtual-motherboard/packets"
     },
     {
@@ -2823,7 +2823,7 @@
    "id": "L4-101-esxtop-load-average-at-full-utilization",
    "knowledge": [
     {
-     "fingerprint": "0769821b58a2afd45c645087d8ab76e75358c06171604f52da99991ce4d70d34",
+     "fingerprint": "a3e95280c278f5a7a02b3515b814c63b87f6c21619952c94a5a400f39acf8cc6",
      "id": "vsphere/object-types/esxi/esxi-health-check"
     },
     {
@@ -2835,7 +2835,7 @@
      "id": "vsphere/technology/cpu/metrics/host/utilization"
     },
     {
-     "fingerprint": "a7e22bbb74c5d3dd611a4bf2ab71b21faab9805b5522ff2812b4a2cc9bde4167",
+     "fingerprint": "106650332da235bbbd8a070999813be2c9fe25faa704533539912091a6a3d935",
      "id": "vsphere/technology/cpu/troubleshooting/vm-cpu-slow"
     }
    ],
@@ -2989,7 +2989,7 @@
      "id": "vsphere/technology/network/concepts/packet-drop-accounting"
     },
     {
-     "fingerprint": "27cbde2b43bda3da1bc8ddd3b480b27ca31870ba85d469b7baf08dda7a40096f",
+     "fingerprint": "0315ccd452de3546fc786b4089ebabaa800f828847f5854f44248d563949b459",
      "id": "vsphere/technology/network/vm-network-slow"
     }
    ],
@@ -3097,7 +3097,7 @@
    "id": "L4-111-host-health-check-which-host-opens-a-flow",
    "knowledge": [
     {
-     "fingerprint": "0769821b58a2afd45c645087d8ab76e75358c06171604f52da99991ce4d70d34",
+     "fingerprint": "a3e95280c278f5a7a02b3515b814c63b87f6c21619952c94a5a400f39acf8cc6",
      "id": "vsphere/object-types/esxi/esxi-health-check"
     },
     {
@@ -3130,7 +3130,7 @@
    "id": "L4-112-busy-healthy-hosts-and-one-host-failure",
    "knowledge": [
     {
-     "fingerprint": "0769821b58a2afd45c645087d8ab76e75358c06171604f52da99991ce4d70d34",
+     "fingerprint": "a3e95280c278f5a7a02b3515b814c63b87f6c21619952c94a5a400f39acf8cc6",
      "id": "vsphere/object-types/esxi/esxi-health-check"
     },
     {
@@ -3175,7 +3175,7 @@
      "id": "vsphere/object-types/cluster/concepts/cluster-utilization-vs-contention"
     },
     {
-     "fingerprint": "72239f7e303f07972a4e22d7136e439a23cb057444ff02cfc36e3daac889fcd2",
+     "fingerprint": "83325dd73cb270f20196dbdb2a2072e356a719bcf5ac421a07717615b20a7397",
      "id": "vsphere/object-types/cluster/cluster-slow"
     },
     {
@@ -3386,7 +3386,7 @@
    "id": "L4-120-esxi-cpu-demand-differs-between-tools",
    "knowledge": [
     {
-     "fingerprint": "9cdff8f18f0cf99bfc74f92f9030f3ad269ee152beae0f9d4249ec113125eb96",
+     "fingerprint": "228c35e20c15231010dd0fa3b7e3e88a025175fd4d375c429519eeb24e3db2a7",
      "id": "vsphere/technology/cpu/metrics/host/demand"
     },
     {
@@ -3415,7 +3415,7 @@
      "id": "vsphere/technology/cpu/concepts/vcpu-states"
     },
     {
-     "fingerprint": "a7e22bbb74c5d3dd611a4bf2ab71b21faab9805b5522ff2812b4a2cc9bde4167",
+     "fingerprint": "106650332da235bbbd8a070999813be2c9fe25faa704533539912091a6a3d935",
      "id": "vsphere/technology/cpu/troubleshooting/vm-cpu-slow"
     },
     {
@@ -3448,7 +3448,7 @@
      "id": "vsphere/technology/cpu/concepts/vcpu-states"
     },
     {
-     "fingerprint": "a7e22bbb74c5d3dd611a4bf2ab71b21faab9805b5522ff2812b4a2cc9bde4167",
+     "fingerprint": "106650332da235bbbd8a070999813be2c9fe25faa704533539912091a6a3d935",
      "id": "vsphere/technology/cpu/troubleshooting/vm-cpu-slow"
     }
    ],
@@ -3506,7 +3506,7 @@
      "id": "vsphere/technology/cpu/metrics/virtual-motherboard/usage"
     },
     {
-     "fingerprint": "08fe1035eb248539c50f4c788e70831f99fdc4ef97c8d2d119955a9ea1a07986",
+     "fingerprint": "4a334418b64d7e7beceb7847725b39ca81978991e69c7405d518f19208ea8176",
      "id": "vsphere/technology/cpu/metrics/virtual-motherboard/demand"
     },
     {
@@ -3543,7 +3543,7 @@
      "id": "vsphere/technology/cpu/concepts/vcpu-states"
     },
     {
-     "fingerprint": "a7e22bbb74c5d3dd611a4bf2ab71b21faab9805b5522ff2812b4a2cc9bde4167",
+     "fingerprint": "106650332da235bbbd8a070999813be2c9fe25faa704533539912091a6a3d935",
      "id": "vsphere/technology/cpu/troubleshooting/vm-cpu-slow"
     }
    ],
@@ -3849,7 +3849,7 @@
    "id": "L4-135-small-packets-telemetry-vm",
    "knowledge": [
     {
-     "fingerprint": "45fd8413168b18260062f5ee53976f7d7a241cc0e7f77d85dae14911f78d5af3",
+     "fingerprint": "99425cd17e1899f6b7104c43327758823d4d2f3f93d1504a8915f7ef93e184d2",
      "id": "vsphere/technology/network/metrics/virtual-motherboard/packets"
     },
     {
@@ -3932,7 +3932,7 @@
    "id": "L4-138-one-slow-disk-behind-low-vm-latency",
    "knowledge": [
     {
-     "fingerprint": "40a174b407842ce731b57602bbff8acc09b44286f32640f315a6d07b36286b88",
+     "fingerprint": "42601c0a64a68111490d484bb1c14c519bf8bd9e98ecbf92fde79bc4a3f06351",
      "id": "vsphere/technology/storage/troubleshooting/vm-storage-slow"
     },
     {
@@ -4450,7 +4450,7 @@
      "id": "vsphere/technology/memory/concepts/swap-and-compression"
     },
     {
-     "fingerprint": "adfed102fa471547416eaf932f8745c5d4e3e0ed452ea79416cdc1686988dbfa",
+     "fingerprint": "0bf5c9b227cf4460e8e2afac8ac01db507c9f56bcacd0b5f8301bbddbccf976c",
      "id": "vsphere/technology/memory/vm-memory-slow"
     },
     {
@@ -4588,7 +4588,7 @@
      "id": "vsphere/technology/storage/concepts/esxi-storage-latency-stack"
     },
     {
-     "fingerprint": "0bc74df605897a7f3c18621797dd76c27d68cbece05e263298373de4566c6ecd",
+     "fingerprint": "28ed0784eb8d3419d3b88b7d1de01be34a0b6cd926f63bf13a8858c31a28f0d3",
      "id": "vsphere/technology/storage/troubleshooting/esxi-storage-slow"
     },
     {
