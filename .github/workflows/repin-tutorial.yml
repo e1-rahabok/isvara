@@ -93,19 +93,29 @@ jobs:
           - Opened by the workflow \`repin-tutorial.yml\`. It merges when the checks pass.
           EOF
           sed -i 's/^          //' "$RUNNER_TEMP/body.md"
+          title="Pin the tutorial to the newest workspace change ($short)"
           n=$(gh pr list --head "$BRANCH" --state open --json number --jq '.[0].number // empty')
           if [ -z "$n" ]; then
-            n=$(gh pr create --head "$BRANCH" --base main --title "Pin the tutorial to the newest workspace change" --body-file "$RUNNER_TEMP/body.md" | grep -o '[0-9]*$')
+            n=$(gh pr create --head "$BRANCH" --base main --title "$title" --body-file "$RUNNER_TEMP/body.md" | grep -o '[0-9]*$')
           else
-            gh pr edit "$n" --body-file "$RUNNER_TEMP/body.md"
+            gh pr edit "$n" --title "$title" --body-file "$RUNNER_TEMP/body.md"
           fi
           echo "number=$n" >> "$GITHUB_OUTPUT"
       - name: Run the checks on the branch, then merge
         if: steps.pin.outputs.stale == 'true'
         run: |
           # A pull request opened with this repository's token does not start the checks by itself; start them here.
+          head=$(git rev-parse HEAD)
+          started=$(date -u -d '30 seconds ago' +%Y-%m-%dT%H:%M:%SZ)
           gh workflow run checks.yml --ref "$BRANCH"
-          sleep 30
-          run=$(gh run list --workflow checks.yml --branch "$BRANCH" --event workflow_dispatch --limit 1 --json databaseId --jq '.[0].databaseId')
+          # Take only the run that this dispatch created for this commit, never an older run on the branch.
+          run=""
+          for i in $(seq 1 20); do
+            sleep 15
+            run=$(gh run list --workflow checks.yml --branch "$BRANCH" --event workflow_dispatch --limit 20 --json databaseId,headSha,createdAt \
+              --jq "[.[] | select(.headSha == \"$head\" and .createdAt >= \"$started\")][0].databaseId // empty")
+            [ -n "$run" ] && break
+          done
+          if [ -z "$run" ]; then echo "the checks run for $head did not start"; exit 1; fi
           gh run watch "$run" --exit-status
           gh pr merge "${{ steps.pr.outputs.number }}" --merge
