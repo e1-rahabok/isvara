@@ -276,6 +276,7 @@ Milestone: M4.5.
 - And the page holds the title (the file's own title), the way back (R-DIAGRAM-013), the drawing and one link, the word "Reference", that opens the file in the Agent E2 repository; it holds no list or paragraph of the steps under the drawing, because no model reads this page (this changes R-DIAGRAM-001's text under the drawing for these pages only)
 - And a reader with a screen reader hears the steps in the order of the chart: the SVG has a title and a group name, each step is real text in that order, and each hand-off box is a link named "<its words>: open its drawing"
 - And no word a reader sees names a level, such as Level 2 or Level 3
+- And the look is Claude's to design: spacing, colour, shape, type and alignment are made as a professional drawing, while the meaning (steps, words, arrows, order) stays as the chart says (E1, 2026-12-23: "When I give you a diagram, I only focus on the functional or meaning. I don't make it beautiful. You do that part as you're the UX designer."; [record](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/author-input/2026-12-23-format-diagrams-professionally.md))
 - And the drawing follows the site's light and dark themes with the site's colours, and the page sends `noindex` until the author has reviewed it on isvara.io (R-DIAGRAM-004, changed for these pages as it was for R-DIAGRAM-008)
 
 Test scenarios:
