@@ -23,8 +23,14 @@ Arrows: `-->` solid, `..>` dashed.
 
 </details>
 
-Review each knowledge file the way the model reads it. Compare it with your review copy.
+Can a script review your knowledge for you? Only in part. A script can see that a number has no unit. Only you can see that the number is wrong.
 
-Give each file a status: draft or reviewed. Its review notes list only what is still open.
+Open each knowledge file exactly as the model gets it, and compare it with your review copy. Then give the file a status: draft until you have checked it, reviewed after that. The status tells you which files you can't rely on yet. Keep review notes with the file. List only the facts that you still have to check, and delete each one when it's settled.
 
-A wrong answer has one of three causes: a missing fact, a file that search missed, or a model error. Find which one, and fix it at the source.
+Your agent will still give a wrong answer now and then. Say it recommends the wrong oil for an engine. Look for the cause in this order:
+
+- A wrong or missing fact: your files name the wrong oil, or no oil at all.
+- A missed file: the right oil is in your files, but search didn't find the file.
+- A model error: the model read the right file and still got it wrong.
+
+Each cause has its own fix. Correct a wrong fact in the source note. Give a missed file better tags and links. For a model error, make the line in the file clearer. If search missed the file, writing the fact a second time won't help, because search will miss it again.

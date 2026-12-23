@@ -24,10 +24,15 @@ Arrows: `-->` solid, `..>` dashed.
 
 </details>
 
-Few experts write books. Your knowledge sits in notes, slides, emails and old reports.
+What does a model do with a mistake in your files? It repeats the mistake, and it sounds sure of itself.
 
-A model repeats the mistakes of its input. So clean your files before anything else.
+You probably haven't written a book about your field. Your knowledge sits in notes, slides, emails and old reports, and some of it is out of date. So clean your files before anything else. Take one topic, such as brakes:
 
-Sort them by topic, and drop what you no longer trust. Write one source note per topic, a few pages long.
+1. Sort your files by topic, so that everything about brakes is together.
+2. Drop what you no longer trust, such as an old slide about a brake pad that nobody sells now.
+3. Write one source note about brakes, a few pages long.
+4. Tie each claim to its evidence. A figure from the manufacturer gets a link to the manual. A figure that you measured gets the date and the car.
 
-Tie each vendor claim and each measured number to its evidence. The note feeds your knowledge files. The model never sees it.
+Step 4 feels like paperwork. You'll need it on the day when two of your notes disagree and you have to decide which one to believe.
+
+The model never sees the source note. You turn the note into knowledge files, by hand or with an AI assistant, and the model reads those. The next chapter shows what goes into those files.

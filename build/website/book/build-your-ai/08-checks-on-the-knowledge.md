@@ -22,10 +22,14 @@ Arrows: `-->` solid, `..>` dashed.
 
 </details>
 
-Before you trust your agent, run three checks, cheapest first.
+How do you know that your agent is right? You could ask it a few questions and like the answers. That proves little, because you tend to ask what you expect it to know.
 
-- Lint, on every change: it rejects files that break your writing rules.
-- Retrieval check: does search find the right files? It needs no model.
-- Benchmark: does the whole agent answer your test questions correctly?
+Write a set of test questions first, and note which files answer each one. Then run three checks, the cheapest first:
 
-Run lint and the retrieval check all the time, as they cost nothing. Run the benchmark before you release a new version.
+1. Lint: a script reads your files and rejects the ones that break your writing rules, for example a number without a unit.
+2. Retrieval check: for each test question, does search find the files that hold the answer? No model runs.
+3. Benchmark: does the whole agent answer your test questions correctly?
+
+The benchmark tests everything, so why run the other two? Because a wrong answer in the benchmark doesn't tell you what went wrong. Say the agent gives the wrong tyre pressure. If the retrieval check shows that search never found the tyre file, you know what to fix. You can test the fix without paying for another model run.
+
+Lint and the retrieval check cost nothing, so run them on every change. Run the benchmark before you release a new version.
