@@ -2,7 +2,7 @@
 //   T-DIAGRAM-008a, 008b, 008c, 008e, 008f (the performance Level 1 drawing, R-DIAGRAM-008; 008d is check:flow-links),
 //   T-DIAGRAM-010a, 010b, 010c (the links between the health check and the performance drawings, R-DIAGRAM-010),
 //   T-DIAGRAM-009a, 009b, 009c (the health check drawing's place in the Book, R-DIAGRAM-009),
-//   T-DIAGRAM-007a, 007b, 007c, 007d (the health check Level 0 drawing, R-DIAGRAM-007), T-DIAGRAM-001a, 001b, 001c, 002b, 003a, 003b, 003c, 004a, 004c, and, for the drawings ported so far (PORTED), 005a and 005c.
+//   T-DIAGRAM-007a, 007b, 007c, 007d, 007f (the health check Level 0 drawing, R-DIAGRAM-007), T-DIAGRAM-001a, 001b, 001c, 002b, 003a, 003b, 003c, 004a, 004c, and, for the drawings ported so far (PORTED), 005a and 005c.
 //   node ../../qa/test-diagrams.mjs                                the rules on fixtures, no server
 //   BASE_URL=http://localhost:3000 node ../../qa/test-diagrams.mjs  also the pages of a running build, in Chromium (CHROME_PATH names a Chrome)
 //   BASE_URL=... LIVE=1 node ../../qa/test-diagrams.mjs             a build made as isvara.io: the six addresses answer 404, the Level 0 address answers with noindex, and no page links them
@@ -73,6 +73,13 @@ const HTML = ['cadence']   // drawings whose original is a page in HTML, ported 
   expect(d.nodes.length === 6 && d.arrows.length === 5 && (svg.match(/data-box=/g) ?? []).length === 6, '007a: the drawing has not six boxes and five arrows')
   expect(/data-arrow-label="Present Health\|Future Health"[^>]*>Risk</.test(svg) && d.arrows.filter((a) => a.label).length === 1, '007a: the arrow from Present Health to Future Health does not carry the word Risk, or another arrow carries a word')
   expect(d.nodes.every((n) => n.text.length > 20), '007a: a box has no question and meaning for the list under the drawing')
+  // T-DIAGRAM-007f: the drawing is the author's drawing, with nothing added, dropped, merged or renamed (ruling of 2026-12-23).
+  const orig = JSON.parse(readFileSync(new URL('./diagram-originals/health-check-level-0.json', import.meta.url), 'utf8'))
+  const names = d.nodes.map((n) => n.name)
+  expect(JSON.stringify([...names].sort()) === JSON.stringify([...orig.boxes].sort()), `007f: the boxes of the drawing differ from the author's drawing: ${names.join(', ')}`)
+  const drawn = d.arrows.map((a) => `${a.from}>${a.to}>${a.label ?? ''}`).sort()
+  const given = orig.arrows.map((a) => `${a.from}>${a.to}>${a.label}`).sort()
+  expect(JSON.stringify(drawn) === JSON.stringify(given), `007f: the arrows of the drawing differ from the author's drawing: ${drawn.join(', ')}`)
   const fixture = { id: 'sp5-framework/concepts/health-check-level-0', sections: [
     { heading: 'Relationships', text: '| ID | From | To | Label |\n|---|---|---|---|\n| `a-b` | Present Health | Future Health | Danger |' },
     { heading: 'Boxes', text: '| Box | Pillar | Question | Meaning |\n|---|---|---|---|\n| Present Health | none | Question one? | Meaning one. |\n| Future Health | none | Question two? | Meaning two. |' }] }
