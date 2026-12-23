@@ -1,14 +1,60 @@
 {
  "id": "health-check-level-0",
  "original": "Health.drawio, the author's drawing, in e1-rahabok/agent-e2 at project/sources/Health.drawio",
- "note": "The words, the places that open the Book and the arrow of the author's drawing, read from its cells. The page draws exactly these: no box, group, word or arrow is added, dropped, merged or renamed, except the three changes of words listed in `changes` (ruling of the author, 2026-12-23, method/conversions.md in the workspace).",
+ "note": "The words, the order and the arrow of the author's drawing, read from its cells. The meaning is the author's, the look is Claude's design (ruling of the author, 2026-12-23, method/conversions.md in the workspace). The page draws exactly these words, in this order, with this arrow: no group, word or arrow is added, dropped, merged or renamed, except the two changes of words listed in `changes`. Punctuation at the end of a word is not compared.",
  "texts": [
-  "Present Health", "Future Health", "Now", "Future", "Reality.", "Actual.", "Risk.", "Potential.",
-  "1. Is is up? Availability Management.", "2. Is it fast? Performance Management.", "3. Is it safe? Security & Compliance Management",
-  "Will it be enough?", "Capacity Management.",
+  "Present Health",
+  "Future Health",
+  "Now",
+  "Future",
+  "Reality.",
+  "Actual.",
+  "Risk.",
+  "Potential.",
+  "1. Is is up? Availability Management.",
+  "2. Is it fast? Performance Management.",
+  "3. Is it safe? Security & Compliance Management",
+  "Will it be enough?",
+  "Capacity Management.",
   "Risk is associated with the present despite being in the future as we want to be proactive. The acid test that operations management exist is you are able to anticipate and prevent. If you are just reactive, there is no management."
  ],
- "changes": [["Is is up?", "Is it up?"], ["Security & Compliance Management", "Security and Compliance Management."]],
- "boxes": ["Present Health", "Future Health", "Is it up?", "Is it fast?", "Is it safe?", "Will it be enough?"],
- "arrows": [{ "from": "Present Health", "to": "Future Health", "label": "" }]
+ "changes": [
+  [
+   "Is is up?",
+   "Is it up?"
+  ],
+  [
+   "Security & Compliance Management",
+   "Security and Compliance Management"
+  ]
+ ],
+ "boxes": [
+  "Present Health",
+  "Future Health",
+  "Is it up?",
+  "Is it fast?",
+  "Is it safe?",
+  "Will it be enough?"
+ ],
+ "arrows": [
+  {
+   "from": "Present Health",
+   "to": "Future Health",
+   "label": ""
+  }
+ ],
+ "order": {
+  "left": [
+   "Present Health",
+   "Now",
+   "Is it up?",
+   "Is it fast?",
+   "Is it safe?"
+  ],
+  "right": [
+   "Future Health",
+   "Future",
+   "Will it be enough?"
+  ]
+ }
 }

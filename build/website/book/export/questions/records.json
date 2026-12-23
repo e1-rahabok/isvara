@@ -2474,7 +2474,7 @@
    "id": "L4-088-ha-slot-policy-one-large-reservation",
    "knowledge": [
     {
-     "fingerprint": "4aface7b4c63998c4e5dab1a4bf8890b754758de138e87facd8aeb7e8a185dd7",
+     "fingerprint": "24284aaa0027afb6b5535954e54d61416aa67a7bbbe0d025d9efec63fab6a621",
      "id": "vsphere/object-types/cluster/configuration/cluster-configuration-review"
     },
     {
@@ -2823,7 +2823,7 @@
    "id": "L4-101-esxtop-load-average-at-full-utilization",
    "knowledge": [
     {
-     "fingerprint": "7566a6eb149f534d181182e71a26b015d98a3d693c7e43eaacc62029a9c7635a",
+     "fingerprint": "05d8f14d9af4996fa1253ade52c965e62bd7bd31576169724ff1800b4e7d1b8b",
      "id": "vsphere/object-types/esxi/esxi-health-check"
     },
     {
@@ -3097,7 +3097,7 @@
    "id": "L4-111-host-health-check-which-host-opens-a-flow",
    "knowledge": [
     {
-     "fingerprint": "7566a6eb149f534d181182e71a26b015d98a3d693c7e43eaacc62029a9c7635a",
+     "fingerprint": "05d8f14d9af4996fa1253ade52c965e62bd7bd31576169724ff1800b4e7d1b8b",
      "id": "vsphere/object-types/esxi/esxi-health-check"
     },
     {
@@ -3130,7 +3130,7 @@
    "id": "L4-112-busy-healthy-hosts-and-one-host-failure",
    "knowledge": [
     {
-     "fingerprint": "7566a6eb149f534d181182e71a26b015d98a3d693c7e43eaacc62029a9c7635a",
+     "fingerprint": "05d8f14d9af4996fa1253ade52c965e62bd7bd31576169724ff1800b4e7d1b8b",
      "id": "vsphere/object-types/esxi/esxi-health-check"
     },
     {

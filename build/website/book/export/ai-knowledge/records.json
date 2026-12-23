@@ -3790,7 +3790,7 @@
   {
    "catalog_rows": [],
    "changed": "2026-12-23",
-   "fingerprint": "cd0e342b714f46ea0a9341631fae0bed17631aba12891e12ee98af346276b55c",
+   "fingerprint": "3d81331d4cbab6a88962b5d45b3a3158472545db7ac5a95e354c30e81d83f87c",
    "id": "sp5-framework/concepts/health-check",
    "images": [],
    "internal_derive": [
@@ -3846,7 +3846,7 @@
     },
     {
      "heading": "Order of checks",
-     "text": "- The chart is the full design. Release 1.0 checks performance and capacity on every object and availability on the cluster only (see Interpretation).\n- Is it up? Availability first: a system that is down has no performance problem and cannot be attacked.\n- Is it fast? Up does not mean fast. Contention belongs here, and only here.\n- Is it safe? Running well does not mean safe. Safe is the question of risk: security and compliance. Risk belongs to the present time although it concerns the future, because the check must anticipate and prevent; a check that only reacts is not management.\n- Capacity sits under future health. It is not a fourth step after \"safe\". A healthy present does not mean a healthy future. Efficiency (waste) is read here.\n- Capacity reads performance. If the object struggles to serve its current load, it cannot take more, so its practical capacity is 0. The contention itself is measured under Is it fast?; capacity does not measure it again.\n- Capacity at 0% means writes fail and the object goes down. That failure is an availability failure and is found under Is it up?; it is not a reason to put capacity before the other steps.\n- Within each pillar, the what before the why: establish the fact, then explain it.\n- The checks inside each pillar, in order:\n  - Availability: log, saturation, configuration, known bug.\n  - Performance: contention, consumption, configuration, known bug, log.\n  - Security and compliance: configuration, known bug, log.\n  - Capacity: consumption, configuration, inventory, efficiency.\n- Configuration and known bugs sit inside each pillar, not after them: a configuration issue or a bug can cause an outage, slowness or a security loophole."
+     "text": "- The chart is the full design. Release 1.0 checks performance and capacity on every object and availability on the cluster only (see Interpretation).\n- Is it up? Availability first: a system that is down has no performance problem and cannot be attacked.\n- Is it fast? Up does not mean fast. Contention belongs here, and only here.\n- Is it safe? Running well does not mean safe. Safe is the question of security and compliance. Risk belongs to the present time although it concerns the future, because the check must anticipate and prevent; a check that only reacts is not management.\n- Capacity sits under future health. It is not a fourth step after \"safe\". A healthy present does not mean a healthy future. Efficiency (waste) is read after capacity.\n- Capacity reads performance. If the object struggles to serve its current load, it cannot take more, so its practical capacity is 0. The contention itself is measured under Is it fast?; capacity does not measure it again.\n- Capacity at 0% means writes fail and the object goes down. That failure is an availability failure and is found under Is it up?; it is not a reason to put capacity before the other steps.\n- Within each pillar, the what before the why: establish the fact, then explain it.\n- The checks inside each pillar, in order:\n  - Availability: log, saturation, configuration, known bug.\n  - Performance: contention, consumption, configuration, known bug, log.\n  - Security and compliance: configuration, known bug, log.\n  - Capacity: consumption, configuration, inventory, efficiency.\n- Configuration and known bugs sit inside each pillar, not after them: a configuration issue or a bug can cause an outage, slowness or a security loophole."
     },
     {
      "heading": "Running the daily check",
@@ -3878,7 +3878,7 @@
   {
    "catalog_rows": [],
    "changed": "2026-12-23",
-   "fingerprint": "9310d52c6af3fd794c8f9949f18071034bf46265a9195923d9eb476e4c19e8ff",
+   "fingerprint": "151898f0b8b4c829b5df67dfa0afc913d9c7dd888a0a47bccdd9885ae2462ca2",
    "id": "sp5-framework/concepts/health-check-level-0",
    "images": [],
    "internal_derive": [
@@ -10478,8 +10478,8 @@
   },
   {
    "catalog_rows": [],
-   "changed": "2026-12-21",
-   "fingerprint": "4aface7b4c63998c4e5dab1a4bf8890b754758de138e87facd8aeb7e8a185dd7",
+   "changed": "2026-12-23",
+   "fingerprint": "24284aaa0027afb6b5535954e54d61416aa67a7bbbe0d025d9efec63fab6a621",
    "id": "vsphere/object-types/cluster/configuration/cluster-configuration-review",
    "images": [],
    "internal_derive": [
@@ -10487,7 +10487,7 @@
    ],
    "layer": [],
    "metric_class": [],
-   "misconceptions": "- \"HA is off but every host runs, so availability is fine\" → availability today is fine; the risk is in future health. Each application must now protect itself.\n- \"DRS manual mode is safer\" → recommendations expire within minutes; without automation every host must keep its own peak buffer.\n- \"Three small clusters are safer than one large one\" → 3 × (6+1) uses one more host than 18+2 and tolerates fewer failures per cluster.\n- \"A stretched cluster replaces DR\" → it avoids disasters; recovery from one still requires DR.\n- \"VM-host rules keep the cluster balanced\" → they create sub-clusters that can starve VMs while the cluster has capacity.",
+   "misconceptions": "- \"HA is off but every host runs, so availability is fine\" → availability today is fine; the missing HA is an exposure, a question of safety (present health, Is it safe?). Each application must now protect itself.\n- \"DRS manual mode is safer\" → recommendations expire within minutes; without automation every host must keep its own peak buffer.\n- \"Three small clusters are safer than one large one\" → 3 × (6+1) uses one more host than 18+2 and tolerates fewer failures per cluster.\n- \"A stretched cluster replaces DR\" → it avoids disasters; recovery from one still requires DR.\n- \"VM-host rules keep the cluster balanced\" → they create sub-clusters that can starve VMs while the cluster has capacity.",
    "object": [
     "ClusterComputeResource"
    ],
@@ -10538,7 +10538,7 @@
     },
     {
      "heading": "Misconceptions",
-     "text": "- \"HA is off but every host runs, so availability is fine\" → availability today is fine; the risk is in future health. Each application must now protect itself.\n- \"DRS manual mode is safer\" → recommendations expire within minutes; without automation every host must keep its own peak buffer.\n- \"Three small clusters are safer than one large one\" → 3 × (6+1) uses one more host than 18+2 and tolerates fewer failures per cluster.\n- \"A stretched cluster replaces DR\" → it avoids disasters; recovery from one still requires DR.\n- \"VM-host rules keep the cluster balanced\" → they create sub-clusters that can starve VMs while the cluster has capacity."
+     "text": "- \"HA is off but every host runs, so availability is fine\" → availability today is fine; the missing HA is an exposure, a question of safety (present health, Is it safe?). Each application must now protect itself.\n- \"DRS manual mode is safer\" → recommendations expire within minutes; without automation every host must keep its own peak buffer.\n- \"Three small clusters are safer than one large one\" → 3 × (6+1) uses one more host than 18+2 and tolerates fewer failures per cluster.\n- \"A stretched cluster replaces DR\" → it avoids disasters; recovery from one still requires DR.\n- \"VM-host rules keep the cluster balanced\" → they create sub-clusters that can starve VMs while the cluster has capacity."
     }
    ],
    "source_path": "Configuration Management > Review List > Cluster; vSphere Cluster Variation",
@@ -13470,7 +13470,7 @@
   {
    "catalog_rows": [],
    "changed": "2026-12-23",
-   "fingerprint": "7566a6eb149f534d181182e71a26b015d98a3d693c7e43eaacc62029a9c7635a",
+   "fingerprint": "05d8f14d9af4996fa1253ade52c965e62bd7bd31576169724ff1800b4e7d1b8b",
    "id": "vsphere/object-types/esxi/esxi-health-check",
    "images": [],
    "internal_derive": [
@@ -13509,7 +13509,7 @@
    ],
    "layer": [],
    "metric_class": [],
-   "misconceptions": "- \"Host CPU at 90%, so VMs are slow\" → check ESXi Performance: worst VM Ready and Co-stop.\n- \"Host Ready is low, so every VM is fine\" → it is an average. Check the worst VM.\n- \"Demand 130%, so the host is overloaded\" → check Core Utilization, Thread Utilization and VM contention.\n- \"Host memory Consumed at 95%, so add memory\" → check balloon, swap-in and worst VM memory Latency.\n- \"The host is up and ESXi Performance is green, so it is healthy\" → health at present time only; risk (security, compliance, configuration) and capacity are read separately.\n- \"Every host is below the 80% esxtop ceiling, so nothing to do\" → the ceiling is for normal operation. Multiply by N / (N - 1) for the load after one host is lost; HA admission control does not warn, because it counts reservations, not usage.\n- \"Hosts are busy, so add a host now\" → high utilization with no VM waiting is not a defect; the reason to add capacity is the load after a failure, decided in the cluster check.",
+   "misconceptions": "- \"Host CPU at 90%, so VMs are slow\" → check ESXi Performance: worst VM Ready and Co-stop.\n- \"Host Ready is low, so every VM is fine\" → it is an average. Check the worst VM.\n- \"Demand 130%, so the host is overloaded\" → check Core Utilization, Thread Utilization and VM contention.\n- \"Host memory Consumed at 95%, so add memory\" → check balloon, swap-in and worst VM memory Latency.\n- \"The host is up and ESXi Performance is green, so it is healthy\" → health at present time only; safety (security, compliance, configuration) is part of present health, and capacity is read separately under future health.\n- \"Every host is below the 80% esxtop ceiling, so nothing to do\" → the ceiling is for normal operation. Multiply by N / (N - 1) for the load after one host is lost; HA admission control does not warn, because it counts reservations, not usage.\n- \"Hosts are busy, so add a host now\" → high utilization with no VM waiting is not a defect; the reason to add capacity is the load after a failure, decided in the cluster check.",
    "object": [
     "HostSystem"
    ],
@@ -13571,7 +13571,7 @@
     },
     {
      "heading": "Misconceptions",
-     "text": "- \"Host CPU at 90%, so VMs are slow\" → check ESXi Performance: worst VM Ready and Co-stop.\n- \"Host Ready is low, so every VM is fine\" → it is an average. Check the worst VM.\n- \"Demand 130%, so the host is overloaded\" → check Core Utilization, Thread Utilization and VM contention.\n- \"Host memory Consumed at 95%, so add memory\" → check balloon, swap-in and worst VM memory Latency.\n- \"The host is up and ESXi Performance is green, so it is healthy\" → health at present time only; risk (security, compliance, configuration) and capacity are read separately.\n- \"Every host is below the 80% esxtop ceiling, so nothing to do\" → the ceiling is for normal operation. Multiply by N / (N - 1) for the load after one host is lost; HA admission control does not warn, because it counts reservations, not usage.\n- \"Hosts are busy, so add a host now\" → high utilization with no VM waiting is not a defect; the reason to add capacity is the load after a failure, decided in the cluster check."
+     "text": "- \"Host CPU at 90%, so VMs are slow\" → check ESXi Performance: worst VM Ready and Co-stop.\n- \"Host Ready is low, so every VM is fine\" → it is an average. Check the worst VM.\n- \"Demand 130%, so the host is overloaded\" → check Core Utilization, Thread Utilization and VM contention.\n- \"Host memory Consumed at 95%, so add memory\" → check balloon, swap-in and worst VM memory Latency.\n- \"The host is up and ESXi Performance is green, so it is healthy\" → health at present time only; safety (security, compliance, configuration) is part of present health, and capacity is read separately under future health.\n- \"Every host is below the 80% esxtop ceiling, so nothing to do\" → the ceiling is for normal operation. Multiply by N / (N - 1) for the load after one host is lost; HA admission control does not warn, because it counts reservations, not usage.\n- \"Hosts are busy, so add a host now\" → high utilization with no VM waiting is not a defect; the reason to add capacity is the load after a failure, decided in the cluster check."
     }
    ],
    "source_path": "Linked files in each step; section 'Documentation guidance (esxtop)' from ESX CPU Considerations (pp. 27-28)",

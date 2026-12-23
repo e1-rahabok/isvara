@@ -6,6 +6,7 @@ import facts from './facts.json' with { type: 'json' };
 import { cadenceNodes } from './cadenceMap.mjs';
 import { originals, drawOriginal } from './originals.mjs';
 import { fileWording } from './diagramWords.mjs';
+import { level0Nodes, drawLevel0 } from './healthCheckLevel0.mjs';
 
 const W = 440;           // the width of every drawing: at 375 px it shows at 78%, so a 15-unit font reads at 11.7 px
 const PAD = 14, GAP = 12, ROW_GAP = 36, TOP = 44;
@@ -103,8 +104,8 @@ const DIAGRAMS = [
     id: 'health-check-level-0',
     title: wording('infographic-other', 'health-check-level-0-title'),
     description: wording('infographic-other', 'health-check-level-0-description'),
-    nodes: [],
-    arrows: [],
+    designed: true,   // drawn by healthCheckLevel0.mjs: the author's meaning, the site's look
+    ...level0Nodes(),
   },
 ];
 
@@ -115,7 +116,7 @@ for (const d of DIAGRAMS) {
   if (!o) continue;
   d.original = true;
   d.corrected = o.corrected;
-  if (o.nodes) { d.nodes = o.nodes; d.arrows = o.arrows ?? []; }
+  if (o.nodes) { d.nodes = o.nodes; d.arrows = []; }
 }
 
 return DIAGRAMS;
@@ -176,6 +177,7 @@ function arrowPath(a, A, B) {
 const wording = fileWording;
 export function drawDiagram(d, links) {
   if (d.original) return drawOriginal(d, links);
+  if (d.designed) return drawLevel0(d, links, (label, href) => (/^\/infographics\//.test(href) ? wording('infographic-other', 'box-drawing-label', { label }) : wording('infographic-other', 'box-link-label', { label })));
   const drawn = d.nodes.filter((n) => links[n.name]);
   const { boxes, height } = layout(d, drawn);
   const out = [];

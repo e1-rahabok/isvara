@@ -239,5 +239,6 @@ Four connected repositories make one product. A knowledge service answers like a
 | 7 | When one fault comes back many times, look for the rule that causes it |
 | 7 | When the author names a fault twice, write a check that fails it |
 | 12 | Two drawings of one subject: ask before merging them |
+| 12 | The author fixes the meaning of a sketch; the look is the designer's job |
 | 11 | A pinned copy needs an owner who updates the pin after each change |
 | 12 | A branch with no pull request goes unseen: give each branch a pull request |

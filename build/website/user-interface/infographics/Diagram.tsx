@@ -31,6 +31,12 @@ export function Diagram({ svg }: { svg: string; boxes: BoxText[] }) {
         .dg-wrap svg{display:block;width:100%;height:auto;max-width:560px;margin:0 auto}
         .dg-wrap .dg-original-frame{overflow-x:auto}
         .dg-wrap svg.dg-original{max-width:none;margin:0;min-width:var(--w)}
+        .dg-wrap svg.dg-l0{max-width:880px}
+        .dg-wrap svg.dg-l0-narrow{display:none;max-width:440px}
+        @media (max-width:640px){.dg-wrap svg.dg-l0-wide{display:none}.dg-wrap svg.dg-l0-narrow{display:block}}
+        .dg-l0-link:hover rect:first-of-type,.dg-l0-link:focus-visible rect:first-of-type{stroke:#0F7B8A;stroke-width:2.4;fill:#F1F9FA}
+        .dg-wrap .dg-l0-link rect[fill=transparent]{stroke:none}
+        .dg-wrap .dg-l0-link:hover rect[fill=transparent],.dg-wrap .dg-l0-link:focus-visible rect[fill=transparent]{fill:transparent}
         .dg-pbox{cursor:pointer;outline:none}
         .dg-pbox rect,.dg-pbox text{pointer-events:all}
         [data-arrow] path{pointer-events:stroke}

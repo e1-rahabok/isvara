@@ -5,7 +5,6 @@
 import { SP5_BODY, FINDING_FLOW_BODY } from './originalSvgs.mjs';
 import { WIDTHS } from './originalWidths.mjs';
 import { fileWording } from './diagramWords.mjs';
-import { level0Original } from './healthCheckLevel0.mjs';
 import { PILLARS_SIZE, PILLARS_BOXES, PILLARS_BODY } from './pillarsBody.mjs';
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -189,14 +188,6 @@ export function originals(wording) {
       'Human Expert': { book: 'part-2', page: 'proactive-operations', heading: 'Proactive Operations' },
       Remediation: { book: 'part-2', page: 'proactive-operations', heading: 'Proactive Operations' },
     },
-  },
-  'health-check-level-0': {
-    ...level0Original(), font: FONT,
-    source: 'project/sources/Health.drawio in e1-rahabok/agent-e2 (the author\'s file)',
-    corrected: [
-      { what: wording('infographic-other', 'level0-note-three-small-changes-of-words'), why: wording('infographic-other', 'level0-note-three-small-changes-of-words-why') },
-      ICONS, NARROW,
-    ],
   },
   'consumer-provider': {
     width: 985, height: 542, font: FONT, body: consumerBody(wording),

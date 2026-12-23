@@ -1,5 +1,5 @@
 {
- "commit": "77f58b27339b9e68a47b612dedeb96fbea8c0419",
+ "commit": "21e246a2cde345526309cbbe05d8801af3df7516",
  "glossary": [
   {
    "term": "ESXi",
@@ -1184,7 +1184,7 @@
   {
    "id": "vsphere/object-types/cluster/configuration/cluster-configuration-review",
    "title": "Cluster configuration review",
-   "text": "- \"HA is off but every host runs, so availability is fine\" → availability today is fine; the risk is in future health. Each application must now protect itself.\n- \"DRS manual mode is safer\" → recommendations expire within minutes; without automation every host must keep its own peak buffer.\n- \"Three small clusters are safer than one large one\" → 3 × (6+1) uses one more host than 18+2 and tolerates fewer failures per cluster.\n- \"A stretched cluster replaces DR\" → it avoids disasters; recovery from one still requires DR.\n- \"VM-host rules keep the cluster balanced\" → they create sub-clusters that can starve VMs while the cluster has capacity."
+   "text": "- \"HA is off but every host runs, so availability is fine\" → availability today is fine; the missing HA is an exposure, a question of safety (present health, Is it safe?). Each application must now protect itself.\n- \"DRS manual mode is safer\" → recommendations expire within minutes; without automation every host must keep its own peak buffer.\n- \"Three small clusters are safer than one large one\" → 3 × (6+1) uses one more host than 18+2 and tolerates fewer failures per cluster.\n- \"A stretched cluster replaces DR\" → it avoids disasters; recovery from one still requires DR.\n- \"VM-host rules keep the cluster balanced\" → they create sub-clusters that can starve VMs while the cluster has capacity."
   },
   {
    "id": "vsphere/object-types/cluster/configuration/drs-migration-levels",
@@ -1284,7 +1284,7 @@
   {
    "id": "vsphere/object-types/esxi/esxi-health-check",
    "title": "ESXi: health check",
-   "text": "- \"Host CPU at 90%, so VMs are slow\" → check ESXi Performance: worst VM Ready and Co-stop.\n- \"Host Ready is low, so every VM is fine\" → it is an average. Check the worst VM.\n- \"Demand 130%, so the host is overloaded\" → check Core Utilization, Thread Utilization and VM contention.\n- \"Host memory Consumed at 95%, so add memory\" → check balloon, swap-in and worst VM memory Latency.\n- \"The host is up and ESXi Performance is green, so it is healthy\" → health at present time only; risk (security, compliance, configuration) and capacity are read separately.\n- \"Every host is below the 80% esxtop ceiling, so nothing to do\" → the ceiling is for normal operation. Multiply by N / (N - 1) for the load after one host is lost; HA admission control does not warn, because it counts reservations, not usage.\n- \"Hosts are busy, so add a host now\" → high utilization with no VM waiting is not a defect; the reason to add capacity is the load after a failure, decided in the cluster check."
+   "text": "- \"Host CPU at 90%, so VMs are slow\" → check ESXi Performance: worst VM Ready and Co-stop.\n- \"Host Ready is low, so every VM is fine\" → it is an average. Check the worst VM.\n- \"Demand 130%, so the host is overloaded\" → check Core Utilization, Thread Utilization and VM contention.\n- \"Host memory Consumed at 95%, so add memory\" → check balloon, swap-in and worst VM memory Latency.\n- \"The host is up and ESXi Performance is green, so it is healthy\" → health at present time only; safety (security, compliance, configuration) is part of present health, and capacity is read separately under future health.\n- \"Every host is below the 80% esxtop ceiling, so nothing to do\" → the ceiling is for normal operation. Multiply by N / (N - 1) for the load after one host is lost; HA admission control does not warn, because it counts reservations, not usage.\n- \"Hosts are busy, so add a host now\" → high utilization with no VM waiting is not a defect; the reason to add capacity is the load after a failure, decided in the cluster check."
   },
   {
    "id": "vsphere/object-types/esxi/esxi-performance",
