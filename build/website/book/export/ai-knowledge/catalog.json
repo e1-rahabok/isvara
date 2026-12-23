@@ -4435,27 +4435,27 @@
     },
     {
      "id": "flow-vm-vmotion-downtime",
-     "kb": "vsphere/technology/cpu/troubleshooting/vm-cpu-slow",
+     "kb": "vsphere/object-types/vm/troubleshooting/vm-slow",
      "layer": "virtual-motherboard",
-     "meaning": "the guest was paused for more than a second at the end of a vMotion; expected under 200 ms, so a slow spell that starts there is explained (step 10)",
+     "meaning": "the guest was paused for more than a second at the end of a vMotion; expected under 200 ms, so a slow spell that starts there is explained (step 11)",
      "metric": "vMotion Downtime",
      "object": "VirtualMachine",
      "operator": ">",
      "source": "knowledge-base",
-     "step": 10,
+     "step": 11,
      "unit": "ms",
      "value": 1000
     },
     {
      "id": "flow-vm-vmotion-stun-time",
-     "kb": "vsphere/technology/cpu/troubleshooting/vm-cpu-slow",
+     "kb": "vsphere/object-types/vm/troubleshooting/vm-slow",
      "layer": "virtual-motherboard",
-     "meaning": "no guest instruction ran for more than a second in the switch-over after the memory precopy; expected under 200 ms (step 10)",
+     "meaning": "no guest instruction ran for more than a second in the switch-over after the memory precopy; expected under 200 ms (step 11)",
      "metric": "vMotion Stun time",
      "object": "VirtualMachine",
      "operator": ">",
      "source": "knowledge-base",
-     "step": 10,
+     "step": 11,
      "unit": "ms",
      "value": 1000
     }

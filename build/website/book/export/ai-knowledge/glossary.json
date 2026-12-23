@@ -1090,7 +1090,7 @@
    "area": "Operations management",
    "better": null,
    "confusable": null,
-   "file": "sp5-framework/concepts/health-risk-efficiency",
+   "file": "sp5-framework/concepts/health-check",
    "invites": "",
    "label": "",
    "meaning": "Health now, the actual state: is it up, is it fast, is it safe.",

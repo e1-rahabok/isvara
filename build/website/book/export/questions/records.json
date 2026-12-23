@@ -470,7 +470,7 @@
      "id": "vsphere/technology/cpu/metrics/virtual-motherboard/latency"
     },
     {
-     "fingerprint": "106650332da235bbbd8a070999813be2c9fe25faa704533539912091a6a3d935",
+     "fingerprint": "3f943a9ca43027a8c14007da7d202e9e4e45cb916f42641ea7b977d07f0d5b1e",
      "id": "vsphere/technology/cpu/troubleshooting/vm-cpu-slow"
     },
     {
@@ -1793,7 +1793,7 @@
      "id": "vsphere/technology/storage/concepts/guest-os-vs-vm-storage"
     },
     {
-     "fingerprint": "4b4a73acfe86a8b09d421d483e815d41f3f22f037cdb26a74300f965d98b859e",
+     "fingerprint": "ff146bd5fb5bba6eb713bd4ee9e520d2c597da419df3c8ea32524589d51143da",
      "id": "vsphere/object-types/vm/vm-performance"
     },
     {
@@ -2474,7 +2474,7 @@
    "id": "L4-088-ha-slot-policy-one-large-reservation",
    "knowledge": [
     {
-     "fingerprint": "24284aaa0027afb6b5535954e54d61416aa67a7bbbe0d025d9efec63fab6a621",
+     "fingerprint": "b4b0009d7c2ed2f762dc7c5136f6ad6286aad704675d8913df976f9e75ddd925",
      "id": "vsphere/object-types/cluster/configuration/cluster-configuration-review"
     },
     {
@@ -2802,7 +2802,7 @@
    "id": "L4-100-ha-failover-percentage-uneven-hosts",
    "knowledge": [
     {
-     "fingerprint": "ef58bf08aeaca3d233be5a2c30cbde26dcc8d7440517ac6b5d803ab1543b1722",
+     "fingerprint": "79dfdf85b0bbd2ff4b8a03847f37b442abbd8c47812f7dfe3190536a86a89d73",
      "id": "vsphere/object-types/cluster/cluster-health-check"
     },
     {
@@ -2823,7 +2823,7 @@
    "id": "L4-101-esxtop-load-average-at-full-utilization",
    "knowledge": [
     {
-     "fingerprint": "05d8f14d9af4996fa1253ade52c965e62bd7bd31576169724ff1800b4e7d1b8b",
+     "fingerprint": "24acf9551b8e4b048288304f32ecebecb7931a7ef48cc7f489505c9ea2ba1106",
      "id": "vsphere/object-types/esxi/esxi-health-check"
     },
     {
@@ -2835,7 +2835,7 @@
      "id": "vsphere/technology/cpu/metrics/host/utilization"
     },
     {
-     "fingerprint": "106650332da235bbbd8a070999813be2c9fe25faa704533539912091a6a3d935",
+     "fingerprint": "3f943a9ca43027a8c14007da7d202e9e4e45cb916f42641ea7b977d07f0d5b1e",
      "id": "vsphere/technology/cpu/troubleshooting/vm-cpu-slow"
     }
    ],
@@ -3064,7 +3064,7 @@
    "id": "L4-110-vm-night-job-health-check-findings",
    "knowledge": [
     {
-     "fingerprint": "001008e4446d1831020f8cc8956143083004ebc7b9a44275b74f33ff0e660c92",
+     "fingerprint": "643aca206afbbe35f8017b363d7f2f3616831a6624029cabe5a1df1feab6f727",
      "id": "vsphere/object-types/vm/vm-health-check"
     },
     {
@@ -3097,7 +3097,7 @@
    "id": "L4-111-host-health-check-which-host-opens-a-flow",
    "knowledge": [
     {
-     "fingerprint": "05d8f14d9af4996fa1253ade52c965e62bd7bd31576169724ff1800b4e7d1b8b",
+     "fingerprint": "24acf9551b8e4b048288304f32ecebecb7931a7ef48cc7f489505c9ea2ba1106",
      "id": "vsphere/object-types/esxi/esxi-health-check"
     },
     {
@@ -3130,11 +3130,11 @@
    "id": "L4-112-busy-healthy-hosts-and-one-host-failure",
    "knowledge": [
     {
-     "fingerprint": "05d8f14d9af4996fa1253ade52c965e62bd7bd31576169724ff1800b4e7d1b8b",
+     "fingerprint": "24acf9551b8e4b048288304f32ecebecb7931a7ef48cc7f489505c9ea2ba1106",
      "id": "vsphere/object-types/esxi/esxi-health-check"
     },
     {
-     "fingerprint": "ef58bf08aeaca3d233be5a2c30cbde26dcc8d7440517ac6b5d803ab1543b1722",
+     "fingerprint": "79dfdf85b0bbd2ff4b8a03847f37b442abbd8c47812f7dfe3190536a86a89d73",
      "id": "vsphere/object-types/cluster/cluster-health-check"
     },
     {
@@ -3167,7 +3167,7 @@
    "id": "L4-113-cluster-percentile-hides-one-hot-host",
    "knowledge": [
     {
-     "fingerprint": "ef58bf08aeaca3d233be5a2c30cbde26dcc8d7440517ac6b5d803ab1543b1722",
+     "fingerprint": "79dfdf85b0bbd2ff4b8a03847f37b442abbd8c47812f7dfe3190536a86a89d73",
      "id": "vsphere/object-types/cluster/cluster-health-check"
     },
     {
@@ -3196,7 +3196,7 @@
    "id": "L4-114-cluster-take-12-reserved-vms",
    "knowledge": [
     {
-     "fingerprint": "ef58bf08aeaca3d233be5a2c30cbde26dcc8d7440517ac6b5d803ab1543b1722",
+     "fingerprint": "79dfdf85b0bbd2ff4b8a03847f37b442abbd8c47812f7dfe3190536a86a89d73",
      "id": "vsphere/object-types/cluster/cluster-health-check"
     },
     {
@@ -3241,7 +3241,7 @@
      "id": "vsphere/tools/vsphere-client/vcenter-statistics"
     },
     {
-     "fingerprint": "001008e4446d1831020f8cc8956143083004ebc7b9a44275b74f33ff0e660c92",
+     "fingerprint": "643aca206afbbe35f8017b363d7f2f3616831a6624029cabe5a1df1feab6f727",
      "id": "vsphere/object-types/vm/vm-health-check"
     }
    ],
@@ -3415,7 +3415,7 @@
      "id": "vsphere/technology/cpu/concepts/vcpu-states"
     },
     {
-     "fingerprint": "106650332da235bbbd8a070999813be2c9fe25faa704533539912091a6a3d935",
+     "fingerprint": "3f943a9ca43027a8c14007da7d202e9e4e45cb916f42641ea7b977d07f0d5b1e",
      "id": "vsphere/technology/cpu/troubleshooting/vm-cpu-slow"
     },
     {
@@ -3448,7 +3448,7 @@
      "id": "vsphere/technology/cpu/concepts/vcpu-states"
     },
     {
-     "fingerprint": "106650332da235bbbd8a070999813be2c9fe25faa704533539912091a6a3d935",
+     "fingerprint": "3f943a9ca43027a8c14007da7d202e9e4e45cb916f42641ea7b977d07f0d5b1e",
      "id": "vsphere/technology/cpu/troubleshooting/vm-cpu-slow"
     }
    ],
@@ -3543,7 +3543,7 @@
      "id": "vsphere/technology/cpu/concepts/vcpu-states"
     },
     {
-     "fingerprint": "106650332da235bbbd8a070999813be2c9fe25faa704533539912091a6a3d935",
+     "fingerprint": "3f943a9ca43027a8c14007da7d202e9e4e45cb916f42641ea7b977d07f0d5b1e",
      "id": "vsphere/technology/cpu/troubleshooting/vm-cpu-slow"
     }
    ],

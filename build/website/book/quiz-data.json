@@ -53,7 +53,7 @@
     "L4-121-ready-read-against-run": {
       "vsphere/technology/cpu/metrics/virtual-motherboard/ready": "ba9fc48fbc8326c3e2b973b013f34505a777362313b82f78a3e9eb27cabeb493",
       "vsphere/technology/cpu/concepts/vcpu-states": "45a6513b426a958dab16f77c5470ff806a5a41ab7e4c268ebe46a1c02f64364b",
-      "vsphere/technology/cpu/troubleshooting/vm-cpu-slow": "106650332da235bbbd8a070999813be2c9fe25faa704533539912091a6a3d935",
+      "vsphere/technology/cpu/troubleshooting/vm-cpu-slow": "3f943a9ca43027a8c14007da7d202e9e4e45cb916f42641ea7b977d07f0d5b1e",
       "vsphere/architecture/resource-controls": "9dc8eecfdb44aad0e08218860181424c7464fbec083d6e7c3f19d494f7e9d1ed"
     },
     "L4-091-cpu-hot-add-and-the-numa-topology": {
@@ -104,10 +104,10 @@
       "vsphere/technology/cpu/concepts/power-states": "e8c4bbc5555340ee9562b6ce1d1c480755efeb604280e2a1af1f27de0b9e41e7"
     },
     "L4-101-esxtop-load-average-at-full-utilization": {
-      "vsphere/object-types/esxi/esxi-health-check": "05d8f14d9af4996fa1253ade52c965e62bd7bd31576169724ff1800b4e7d1b8b",
+      "vsphere/object-types/esxi/esxi-health-check": "24acf9551b8e4b048288304f32ecebecb7931a7ef48cc7f489505c9ea2ba1106",
       "vsphere/tools/esxtop/cpu": "06e874b9bede3cd4f691a4c55de06a758175fc0df023aeb5b60e3779ceb70128",
       "vsphere/technology/cpu/metrics/host/utilization": "acf0b7b0d4178221d61aa1585b32306529123a392c092902cf8176879f54efd1",
-      "vsphere/technology/cpu/troubleshooting/vm-cpu-slow": "106650332da235bbbd8a070999813be2c9fe25faa704533539912091a6a3d935"
+      "vsphere/technology/cpu/troubleshooting/vm-cpu-slow": "3f943a9ca43027a8c14007da7d202e9e4e45cb916f42641ea7b977d07f0d5b1e"
     },
     "L4-015-host-demand-130-is-it-overloaded": {
       "vsphere/technology/cpu/decision-tree/host-cpu-capacity-headroom": "edb9a7705ea20394a5fa3271c3a1ba3dbc219db0072b6c70701dd166a77d04ee",

@@ -1,5 +1,5 @@
 {
- "commit": "21e246a2cde345526309cbbe05d8801af3df7516",
+ "commit": "59ddb2bd2fd80c4e70954921a3481a6164b8f14c",
  "glossary": [
   {
    "term": "ESXi",
@@ -608,7 +608,7 @@
    "also": [
     "Health"
    ],
-   "file": "sp5-framework/concepts/health-risk-efficiency"
+   "file": "sp5-framework/concepts/health-check"
   },
   {
    "term": "Prevention window",
@@ -839,12 +839,7 @@
   {
    "id": "sp5-framework/concepts/health-check",
    "title": "Health check",
-   "text": "- \"Run a capacity health check on this cluster\" → there is no capacity health check. Name the operational question (can it take more VMs, how long until full) and answer it with its decision tree; say the other pillars were not checked.\n- \"Run a CPU health check\" → a health check is on an object type, not a technology. Check the VM, host or cluster; CPU is a step inside it.\n- \"The application inside the VM is slow, so the ESXi host is unhealthy\" → the Guest OS is a separate realm. Check host and VM contention; if both are green, the cause is inside the Guest OS.\n- \"Health check and troubleshooting are the same thing\" → troubleshooting starts from a known problem and asks why; the health check first finds out whether there is a problem.\n- \"The VM is slow: run its health check\" → a complaint is reactive. Start the troubleshooting flow (`vsphere/object-types/vm/troubleshooting/vm-slow`).\n- \"No alert fired, so the object is healthy\" → alerts are guard rails for what humans miss; most risk and waste never raise one.\n- \"Performance is green, so the object is healthy\" → availability, security and capacity are checked separately; up and fast today is not safe, and says nothing about capacity in the future."
-  },
-  {
-   "id": "sp5-framework/concepts/health-risk-efficiency",
-   "title": "Present health and future health",
-   "text": "- \"One health score for the whole environment\" → health needs an aspect and a scope; a broad score is low while everything runs well.\n- \"The health check order must match the health definition\" → the definition sets present and future; the check is an action in its own order (availability, performance, safe, then capacity).\n- \"The health score is low, so something is broken\" → a broad score drops on exposure and inefficiency too. Read present health and future health separately.\n- \"Security findings mean we are under attack\" → a finding of exposure is a question of safety. An actual incident is a problem that has happened.\n- \"Everything is up and fast, so the environment is healthy\" → present health is fine; safety (no HA, outdated versions, exposure) and the capacity trend can still be a problem.\n- \"No HA, but nothing failed, so availability is fine\" → availability today is 100%; the missing HA is an exposure, a question of safety.\n- \"Availability is 100%, so performance is fine\" → up is not fast.\n- \"Availability is monitored from metrics\" → crashes and unscheduled downtime show mostly in logs.\n- \"Efficiency work can wait until there is a problem\" → efficiency is the work done when there is no problem and no risk."
+   "text": "- \"Run a capacity health check on this cluster\" → there is no capacity health check. Name the operational question (can it take more VMs, how long until full) and answer it with its decision tree; say the other pillars were not checked.\n- \"Run a CPU health check\" → a health check is on an object type, not a technology. Check the VM, host or cluster; CPU is a step inside it.\n- \"The application inside the VM is slow, so the ESXi host is unhealthy\" → the Guest OS is a separate realm. Check host and VM contention; if both are green, the cause is inside the Guest OS.\n- \"Health check and troubleshooting are the same thing\" → troubleshooting starts from a known problem and asks why; the health check first finds out whether there is a problem.\n- \"The VM is slow: run its health check\" → a complaint is reactive. Start the troubleshooting flow (`vsphere/object-types/vm/troubleshooting/vm-slow`).\n- \"No alert fired, so the object is healthy\" → alerts are guard rails for what humans miss; most risk and waste never raise one.\n- \"Performance is green, so the object is healthy\" → availability, security and capacity are checked separately; up and fast today is not safe, and says nothing about capacity in the future.\n- \"One health score for the whole environment\" → health needs an aspect and a scope; a broad score is low while everything runs well.\n- \"The health check order must match the health definition\" → the definition sets present and future; the check is an action in its own order (availability, performance, safe, then capacity).\n- \"The health score is low, so something is broken\" → a broad score drops on exposure and waste too. Read present health and future health separately.\n- \"Security findings mean we are under attack\" → a finding of exposure is a question of safety. An actual incident is a problem that has happened.\n- \"Everything is up and fast, so the environment is healthy\" → present health is fine; safety (no HA, outdated versions, exposure) and the capacity trend can still be a problem.\n- \"No HA, but nothing failed, so availability is fine\" → availability today is 100%; the missing HA is an exposure, a question of safety.\n- \"Availability is 100%, so performance is fine\" → up is not fast.\n- \"Availability is monitored from metrics\" → crashes and unscheduled downtime show mostly in logs."
   },
   {
    "id": "sp5-framework/concepts/iaas-business",
@@ -1654,7 +1649,7 @@
   {
    "id": "vsphere/technology/cpu/troubleshooting/vm-cpu-slow",
    "title": "VM CPU slow",
-   "text": "- \"CPU Latency above 37.5% means CPU starvation\" → Hyper-Threading and frequency alone can cause it; Contention leaves both out.\n- \"Contention and Latency are the same\" → only before Aria Operations 8.18.\n- \"Use Latency as the KPI\" → too volatile. Use Ready.\n- \"High Ready, so add vCPUs\" → more vCPUs make co-scheduling harder and can raise Ready and Co-stop.\n- \"The host is overcommitted, so that is the cause\" → overcommit is a ratio on paper. The host's Thread and Core Utilization and the Ready of its VMs show whether VMs waited.\n- \"Shares guarantee CPU\" → shares act only under contention. A reservation is the guarantee.\n- \"Within one NUMA node, so size is cleared\" → a large VM within one node still sees Ready and Co-stop; spanning nodes makes it worse.\n- \"A vMotion in the window explains the slowness\" → most are fast; only a long downtime or stun time after the memory precopy does.\n- \"CPU affinity gives the VM its own cores\" → it limits where the VM runs and reserves nothing.\n- \"VMware Tools only adds a console\" → it brings the paravirtual drivers, which cut host CPU per IO."
+   "text": "- \"CPU Latency above 37.5% means CPU starvation\" → Hyper-Threading and frequency alone can cause it; Contention leaves both out.\n- \"Contention and Latency are the same\" → only before Aria Operations 8.18.\n- \"Use Latency as the KPI\" → too volatile. Use Ready.\n- \"High Ready, so add vCPUs\" → more vCPUs make co-scheduling harder and can raise Ready and Co-stop.\n- \"The host is overcommitted, so that is the cause\" → overcommit is a ratio on paper. The host's Thread and Core Utilization and the Ready of its VMs show whether VMs waited.\n- \"Shares guarantee CPU\" → shares act only under contention. A reservation is the guarantee.\n- \"Within one NUMA node, so size is cleared\" → a large VM within one node still sees Ready and Co-stop; spanning nodes makes it worse.\n- \"CPU affinity gives the VM its own cores\" → it limits where the VM runs and reserves nothing.\n- \"Usage is the VM's work\" → Usage includes Turbo and moves with power management; Net Run is the time the VM ran, capped at 100%."
   },
   {
    "id": "vsphere/technology/cpu/troubleshooting/vm-other-wait-high",
@@ -7564,27 +7559,27 @@
     },
     {
      "id": "flow-vm-vmotion-downtime",
-     "kb": "vsphere/technology/cpu/troubleshooting/vm-cpu-slow",
+     "kb": "vsphere/object-types/vm/troubleshooting/vm-slow",
      "layer": "virtual-motherboard",
-     "meaning": "the guest was paused for more than a second at the end of a vMotion; expected under 200 ms, so a slow spell that starts there is explained (step 10)",
+     "meaning": "the guest was paused for more than a second at the end of a vMotion; expected under 200 ms, so a slow spell that starts there is explained (step 11)",
      "metric": "vMotion Downtime",
      "object": "VirtualMachine",
      "operator": ">",
      "source": "knowledge-base",
-     "step": 10,
+     "step": 11,
      "unit": "ms",
      "value": 1000
     },
     {
      "id": "flow-vm-vmotion-stun-time",
-     "kb": "vsphere/technology/cpu/troubleshooting/vm-cpu-slow",
+     "kb": "vsphere/object-types/vm/troubleshooting/vm-slow",
      "layer": "virtual-motherboard",
-     "meaning": "no guest instruction ran for more than a second in the switch-over after the memory precopy; expected under 200 ms (step 10)",
+     "meaning": "no guest instruction ran for more than a second in the switch-over after the memory precopy; expected under 200 ms (step 11)",
      "metric": "vMotion Stun time",
      "object": "VirtualMachine",
      "operator": ">",
      "source": "knowledge-base",
-     "step": 10,
+     "step": 11,
      "unit": "ms",
      "value": 1000
     }
