@@ -22,6 +22,7 @@ No model on isvara.io writes the answer itself, and isvara.io holds no knowledge
 
 - Agent E2's export carries the Markdown of the author's Word books, the technical notes, the catalog, the glossary, the user-terms rows and the questions. [`build/website/scripts/take-export.mjs`](../build/website/scripts/take-export.mjs) takes it into this repository and writes [`build/website/book/export-pin.json`](../build/website/book/export-pin.json): the agent-e2 commit and the fingerprint of each file. The build never reaches agent-e2.
 - Search, the glossary, the misreadings, the metric names and every number come from the export at the pinned commit, never from a copy kept here.
+- The site reads that fixed copy for the Book, the glossary, search and every number, and never calls Agent E2 live for them. A change in Agent E2 reaches isvara.io only after a pull request moves the pin.
 - A technical note is a page of the Book. The export brings the note unchanged at the pinned commit, and isvara.io edits no note.
 - Agent E2's copy of a note is for an expert's review. isvara.io's page of the same note is for learning: it adds the frame of the Book, the links to the sections it deepens and the page's actions, and changes none of its words.
 - A new edition reaches the site in one pull request: take the export at a new commit, and the pin moves with it.

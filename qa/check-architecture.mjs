@@ -119,7 +119,7 @@ else {
   const data = JSON.parse(read(join(SITE, 'site-logic/infographics/architectureFacts.json')));
   const skipped = [];
   const problems = [...checkFacts(data, repos(), skipped), ...checkArrows(data), ...checkLicences(read(join(ROOT, 'THIRD-PARTY-NOTICES.md')))];
-  if (data.facts.length !== 53) problems.push(`the facts hold ${data.facts.length} rows, not 53`);
+  if (data.facts.length !== 54) problems.push(`the facts hold ${data.facts.length} rows, not 54`);
   if (skipped.length) console.log(`check:architecture: not read (repository not cloned): ${skipped.join('; ')}`);
   if (problems.length) { console.error(problems.map((p) => `FAIL ${p}`).join('\n')); process.exit(1); }
   console.log(`check:architecture: ${data.facts.length} facts, ${data.arrows.length} arrows and ${Object.keys(PRODUCTS).length} products agree with their sources`);

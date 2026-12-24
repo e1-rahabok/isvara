@@ -180,7 +180,7 @@ The site builds from fixed versions of what it takes in.
 
 ## box-pins-detail
 <!-- Shown: the text of the box The pinned copies when it is open -->
-The site records the exact version of Agent E2's export, of the tutorial and of the concept page that it was built from. A changed export arrives as a pull request. A check fails when a copy differs from the version recorded.
+The site records the exact version of Agent E2's export, of the tutorial and of the concept page that it was built from. It reads that fixed copy for the Book, the glossary, search and every number, and never calls Agent E2 live for them. A change in Agent E2 reaches the site only after a pull request moves the pin. A check fails when a copy differs from the version recorded.
 
 ## box-code-title
 <!-- Shown: the title of the box The site's code -->
