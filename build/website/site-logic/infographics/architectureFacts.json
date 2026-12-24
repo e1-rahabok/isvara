@@ -909,13 +909,13 @@
   {
    "id": "F54",
    "gate": null,
-   "text": "The site reads the fixed copy of Agent E2's export for the Book, the glossary, search and every number, and never calls Agent E2 live for them. A change in Agent E2 reaches the site only after a pull request moves the pin.",
+   "text": "The site reads the fixed copy of Agent E2's export for the Book, the glossary, search and every number, and never calls Agent E2 live for them. A change in Agent E2 reaches the site only when a new version is proposed in a pull request, a reviewed change to the site's files, and merged.",
    "sources": [
     {
      "repo": "isvara",
      "path": "architecture/calling-agent-e2.md",
      "includes": [
-      "never calls Agent E2 live for them. A change in Agent E2 reaches isvara.io only after a pull request moves the pin."
+      "never calls Agent E2 live for them. A change in Agent E2 reaches isvara.io only after someone proposes the new version in a pull request, a reviewed change to the site's files, and it is merged."
      ]
     }
    ]

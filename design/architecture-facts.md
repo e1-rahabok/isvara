@@ -112,7 +112,7 @@ Sources are paths in a repository: `isvara` is this repository, `agent-e2` and `
   - Source: `agent-e2:ARCHITECTURE.md`: "6 Check", "Answer: file ids"
 - **F53 (gated)**: The site shows the files as sources.
   - Source: `isvara:requirements/ask.md` R-ASK-004
-- **F54**: The site reads the fixed copy of Agent E2's export for the Book, the glossary, search and every number, and never calls Agent E2 live for them. A change in Agent E2 reaches the site only after a pull request moves the pin.
+- **F54**: The site reads the fixed copy of Agent E2's export for the Book, the glossary, search and every number, and never calls Agent E2 live for them. A change in Agent E2 reaches the site only when a new version is proposed in a pull request, a reviewed change to the site's files, and merged.
   - Source: `isvara:architecture/calling-agent-e2.md`, section The export
 
 ## Arrows
