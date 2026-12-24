@@ -112,6 +112,8 @@ Sources are paths in a repository: `isvara` is this repository, `agent-e2` and `
   - Source: `agent-e2:ARCHITECTURE.md`: "6 Check", "Answer: file ids"
 - **F53 (gated)**: The site shows the files as sources.
   - Source: `isvara:requirements/ask.md` R-ASK-004
+- **F54**: The site reads the fixed copy of Agent E2's export for the Book, the glossary, search and every number, and never calls Agent E2 live for them. A change in Agent E2 reaches the site only through a merged pull request. A pull request is a reviewed change to the site's files.
+  - Source: `isvara:architecture/calling-agent-e2.md`, section The export
 
 ## Arrows
 
@@ -119,7 +121,7 @@ One arrow is one line between two boxes. Twelve always apply, one needs a store,
 
 Always:
 - **A01** books to knowledge: The Word books are converted to text and kept in Agent E2's repository. Facts F02, F03.
-- **A02** knowledge to pinned copies: Agent E2's export, at one fixed version, is copied into the site's repository. Facts F12, F14.
+- **A02** knowledge to pinned copies: Agent E2's export, at one fixed version, is copied into the site's repository. Facts F12, F14, F54.
 - **A03** specification to pinned copies: The tutorial and the concept page are copied from the workspace at a fixed version. Fact F13.
 - **A04** specification to code: The requirements and the page specs say what the code builds. Facts F09, F11.
 - **A05** pinned copies to code: The code reads the pinned copies when it builds the pages. Facts F26, F06.

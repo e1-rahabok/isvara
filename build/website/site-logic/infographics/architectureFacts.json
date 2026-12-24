@@ -905,6 +905,20 @@
      ]
     }
    ]
+  },
+  {
+   "id": "F54",
+   "gate": null,
+   "text": "The site reads the fixed copy of Agent E2's export for the Book, the glossary, search and every number, and never calls Agent E2 live for them. A change in Agent E2 reaches the site only through a merged pull request. A pull request is a reviewed change to the site's files.",
+   "sources": [
+    {
+     "repo": "isvara",
+     "path": "architecture/calling-agent-e2.md",
+     "includes": [
+      "never calls Agent E2 live for them. A change in Agent E2 reaches isvara.io only through a merged pull request. A pull request is a reviewed change to the site's files."
+     ]
+    }
+   ]
   }
  ],
  "arrows": [
@@ -920,7 +934,8 @@
    "id": "A02",
    "facts": [
     "F12",
-    "F14"
+    "F14",
+    "F54"
    ],
    "gate": null
   },
