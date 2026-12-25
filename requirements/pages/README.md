@@ -28,6 +28,7 @@ Before this folder, a page had a wireframe in [visitor-experience.md](../../desi
 | Infographic: the I/O path | `/infographics/io-path` | [infographic-io-path.md](infographic-io-path.md) | Rules only, no page spec |
 | Infographics: five more drawings | `/infographics/<id>` | [infographic-other.md](infographic-other.md) | Rules only, no page spec |
 | Infographic: performance Level 1 | `/infographics/performance-level-1` | [infographic-performance-level-1.md](infographic-performance-level-1.md) | Rules only, no page spec |
+| Infographic: a flow | `/infographics/flows/<file name of the flow>` | [infographic-flow.md](infographic-flow.md) | Rules only, no page spec |
 | Practice | `/practice` | [practice.md](practice.md) | Wireframe, practice rules |
 | Quiz | `/practice/quiz` | [practice-quiz.md](practice-quiz.md) | Rules only, no page spec |
 | Mastery map | `/practice/mastery` | [practice-mastery.md](practice-mastery.md) | Rules only, no page spec |

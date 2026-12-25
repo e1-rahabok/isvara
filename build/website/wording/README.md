@@ -64,6 +64,7 @@ The words of these pages are still in the site's code, except for a page that is
 - `practice-mastery`
 - `practice-quiz`
 - `practice-week`
+- `infographic-flow`
 
 ## Text still typed in code
 
