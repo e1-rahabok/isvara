@@ -21,7 +21,7 @@ Takes an expert in any field through one step of turning what they know into som
 
 - Copy the prompt or the template.
 - Open the knowledge file behind the Agent E2 example.
-- Go back to the Build Your AI page.
+- Go to the page before, the page after, or the list of the nine pages.
 
 ## Source of the content
 

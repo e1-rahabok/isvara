@@ -742,11 +742,12 @@ Source: the author, 2026-12-26, "give practical steps on how human experts can c
 
 Milestone: M4.
 
-Design: nine pages in four stages. Collect: choose one job; write 20 real questions; turn scattered sources into one list of claims; let AI interview you on the gaps. Write: correct the drafts; structure the folder. Prove: test it. Publish: build the question page; put it on a website or an intranet. The pages are at `/build-your-ai/guide/<page>`, so the eleven chapters stay as they are. The page on scattered sources comes first, because its form decides the other eight.
+Design: nine pages in four stages. Collect: choose one job; write 20 real questions; turn scattered sources into one list of claims; let AI interview you on the gaps. Write: correct the drafts; structure the folder. Prove: test it. Publish: build the question page; put it on a website or an intranet. The pages are at `/build-your-ai/guide/<page>`, so the eleven chapters stay as they are. The nine pages are one chain: each page names what it takes from the page before and what it hands to the next. One everyday example runs through all nine.
 
 - Given a page of the guide at `/build-your-ai/guide/<page>`
 - When a visitor opens it
 - Then it holds, in order: one picture of the step; what you do, as at most six numbered actions; why it works, in one paragraph; one worked example; what you copy, a prompt and a table or a template; one check that tells you the step is done
+- And it links to the page before and the page after, and a landing page `/build-your-ai/guide` lists the nine pages in their four stages, each with the result it hands on
 - And a button copies the prompt or the template as plain text
 - And the steps, prompts and templates fit any field: they name no product and no term of information technology. The worked example is an everyday one
 - And one short example from Agent E2 stands apart, labelled as an example from VMware operations, with each fact taken from a knowledge file and a link to that file
