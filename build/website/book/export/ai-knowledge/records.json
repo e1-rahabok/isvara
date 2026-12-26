@@ -120,7 +120,7 @@
   },
   {
    "catalog_rows": [],
-   "changed": "2026-12-21",
+   "changed": "2026-12-01",
    "fingerprint": "a854faed05bda88558eb3dc57cdd91fd6e39cb1d49350f40e0e9d7c6be7a7042",
    "id": "guest-os/cpu/metrics/context-switch",
    "images": [
@@ -206,7 +206,7 @@
   },
   {
    "catalog_rows": [],
-   "changed": "2026-12-21",
+   "changed": "2026-12-01",
    "fingerprint": "9aef285e9657da82d56b2e1bb3024b91482a6ac6e242e7e7deb433f54790759f",
    "id": "guest-os/cpu/metrics/processor-time",
    "images": [],
@@ -301,7 +301,7 @@
      "section": "symptoms"
     }
    ],
-   "changed": "2026-12-21",
+   "changed": "2026-12-01",
    "fingerprint": "ea131d95d71a680896cec9b518a4332ca0847709c10258f4076290742e11f8b6",
    "id": "guest-os/cpu/metrics/run-queue",
    "images": [
@@ -427,7 +427,7 @@
   },
   {
    "catalog_rows": [],
-   "changed": "2026-12-21",
+   "changed": "2026-12-01",
    "fingerprint": "f5dfbd0083e5d5c39d00a8f6bdf0c0bbacd48beaa3638c59bf942f39560d534d",
    "id": "guest-os/cpu/windows-cpu-scheduling",
    "images": [
@@ -619,7 +619,7 @@
      "section": "alerts"
     }
    ],
-   "changed": "2026-12-21",
+   "changed": "2026-12-01",
    "fingerprint": "eb476022c4ab7f4cb3e83b557010b91a6211e334027ade82d39160607a8ab5e0",
    "id": "guest-os/guest-os-alerts",
    "images": [],
@@ -766,7 +766,7 @@
   },
   {
    "catalog_rows": [],
-   "changed": "2026-12-21",
+   "changed": "2026-12-01",
    "fingerprint": "6fc612c157f3521668637861bbc5e8b8516f0cff370225a7d3e9ca522f7cb059",
    "id": "guest-os/memory/sql-server-memory",
    "images": [],
@@ -821,7 +821,7 @@
   },
   {
    "catalog_rows": [],
-   "changed": "2026-12-21",
+   "changed": "2026-12-01",
    "fingerprint": "067e83d0dff0294f1dd2598b90d2ba56c962a76e339fbb905aeae1410bc13d97",
    "id": "guest-os/memory/windows-memory",
    "images": [
@@ -1010,7 +1010,7 @@
      "section": "symptoms"
     }
    ],
-   "changed": "2026-12-21",
+   "changed": "2026-12-01",
    "fingerprint": "0a04704b709b3918fb57c3ac0a63abbe4b6a001ff2b586fd0506b0e716d5d9c2",
    "id": "guest-os/storage/disk-queue",
    "images": [
@@ -1131,7 +1131,7 @@
   },
   {
    "catalog_rows": [],
-   "changed": "2026-12-21",
+   "changed": "2026-12-01",
    "fingerprint": "d8d9955591c19c790558a1de6f67fda85ebcc79f2a2c62a0e6579bd38ff65b91",
    "id": "guest-os/storage/linux-storage-io-path",
    "images": [],
@@ -1206,7 +1206,7 @@
   },
   {
    "catalog_rows": [],
-   "changed": "2026-12-21",
+   "changed": "2026-12-01",
    "fingerprint": "d05880969c53c78eba796af8b89fff305ac4432a8284e9e538c417d05fc4b2b1",
    "id": "guest-os/storage/windows-storage-io-path",
    "images": [],
@@ -1281,7 +1281,7 @@
   },
   {
    "catalog_rows": [],
-   "changed": "2026-12-21",
+   "changed": "2026-12-01",
    "fingerprint": "5f18116b43c58a0d0d3c73c3cc872983fc04709228b729707addcfaa21a4d05e",
    "id": "guest-os/system/guest-os-availability",
    "images": [],
@@ -1327,7 +1327,7 @@
   },
   {
    "catalog_rows": [],
-   "changed": "2026-12-21",
+   "changed": "2026-12-01",
    "fingerprint": "67857d42e796963e0f91476d712b9c17b6788f1a01664f4c17a1e2f93c60f492",
    "id": "guest-os/system/guest-os-configuration-review",
    "images": [],
@@ -1470,7 +1470,7 @@
      "section": "kpi"
     }
    ],
-   "changed": "2026-12-21",
+   "changed": "2026-12-01",
    "fingerprint": "ff7eb75672404d0604926a07d1e2f53aca4cd1401d4240b45201f2462b0f52c7",
    "id": "guest-os/system/guest-os-performance",
    "images": [],
@@ -1569,7 +1569,7 @@
      "section": "sizing"
     }
    ],
-   "changed": "2026-12-21",
+   "changed": "2026-12-01",
    "fingerprint": "63d0d1c345a67c3709e79e2ad70ae32e5eec42ece101f1b450ca8f79c9763e68",
    "id": "guest-os/system/guest-os-sizing",
    "images": [
@@ -2424,7 +2424,7 @@
      "section": "rules"
     }
    ],
-   "changed": "2026-12-21",
+   "changed": "2026-12-01",
    "fingerprint": "e15e2eba2e5a3d1b352f9bf7a8fd5e475937d5030b2e0dbceeb273925b36aa9b",
    "id": "sp5-framework/capacity/class-of-service-planning",
    "images": [
@@ -2512,7 +2512,7 @@
   },
   {
    "catalog_rows": [],
-   "changed": "2026-12-21",
+   "changed": "2026-12-01",
    "fingerprint": "d59cc40fc8594bb7aa85dbf465deb4d0ddeaeab37bc0a22b8a9ac113ce0e86c9",
    "id": "sp5-framework/capacity/demand",
    "images": [
@@ -2615,7 +2615,7 @@
   },
   {
    "catalog_rows": [],
-   "changed": "2026-12-21",
+   "changed": "2026-12-01",
    "fingerprint": "abc716c8fa342f80f19a1d79ac7ccb413a14938d94fa27861fff532149a2e57a",
    "id": "sp5-framework/capacity/forecasting",
    "images": [
@@ -2712,7 +2712,7 @@
      "section": "rules"
     }
    ],
-   "changed": "2026-12-21",
+   "changed": "2026-12-06",
    "fingerprint": "b35fd25eec49fbb79461786fc39721a761f451aa3e0fd5e1c6d298aa41302b35",
    "id": "sp5-framework/capacity/host-spec-from-class-of-service",
    "images": [],
@@ -2782,7 +2782,7 @@
   },
   {
    "catalog_rows": [],
-   "changed": "2026-12-21",
+   "changed": "2026-12-06",
    "fingerprint": "e1e17fba33d4d35c1de060456f0570229032f0fb33d775cc96c25035766fcf95",
    "id": "sp5-framework/capacity/overcommit",
    "images": [
@@ -2875,7 +2875,7 @@
   },
   {
    "catalog_rows": [],
-   "changed": "2026-12-21",
+   "changed": "2026-12-01",
    "fingerprint": "83857312d90ae5e63877a9a7ceb1cffe8955486ae6014b9059dce838f999e93f",
    "id": "sp5-framework/capacity/reclamation",
    "images": [
@@ -3005,7 +3005,7 @@
      "section": "rules"
     }
    ],
-   "changed": "2026-12-21",
+   "changed": "2026-12-01",
    "fingerprint": "95b113460c36e641127b034e3bf9b766a5bb9e29f2a2fe46777342cbf57637b4",
    "id": "sp5-framework/capacity/rightsizing",
    "images": [
@@ -3128,7 +3128,7 @@
   },
   {
    "catalog_rows": [],
-   "changed": "2026-12-21",
+   "changed": "2026-12-01",
    "fingerprint": "2d7ebbb64a2ea4ce37f2f9aee99f7d12239cec954c6d9f750b0419eb161ee78a",
    "id": "sp5-framework/capacity/supply",
    "images": [
@@ -3234,7 +3234,7 @@
   },
   {
    "catalog_rows": [],
-   "changed": "2026-12-21",
+   "changed": "2026-12-01",
    "fingerprint": "3fd9b8a5b8944d290ebddd79669064e8b90d5b0bc7b1259c6afe911a6e7db278",
    "id": "sp5-framework/capacity/unused-vm",
    "images": [],
@@ -3306,7 +3306,7 @@
   },
   {
    "catalog_rows": [],
-   "changed": "2026-12-21",
+   "changed": "2026-12-01",
    "fingerprint": "65d3f3497d153507978ec5ca7aeef63841aa21948d222d3c0242334fb43d5992",
    "id": "sp5-framework/capacity/vm-footprint-sizing",
    "images": [],
@@ -3367,7 +3367,7 @@
   },
   {
    "catalog_rows": [],
-   "changed": "2026-12-21",
+   "changed": "2026-12-01",
    "fingerprint": "0569010b87ca93b732345230d9fda79a9cc724537f6d5588086f939cd4543590",
    "id": "sp5-framework/capacity/vm-size",
    "images": [],
@@ -3492,7 +3492,7 @@
      "section": "rules"
     }
    ],
-   "changed": "2026-12-21",
+   "changed": "2026-12-06",
    "fingerprint": "7fa20d4f2e49e89694cb7db7c0f183a22bd222c7c087883bdb0143a917381241",
    "id": "sp5-framework/concepts/class-of-service",
    "images": [
@@ -3718,7 +3718,7 @@
   },
   {
    "catalog_rows": [],
-   "changed": "2026-12-21",
+   "changed": "2026-12-06",
    "fingerprint": "b26f2ad8b34e1ba7aeccbf0a8a5d0989e484185f8114719c44c7283e833e3517",
    "id": "sp5-framework/concepts/cost-and-price",
    "images": [],
@@ -3976,7 +3976,7 @@
   },
   {
    "catalog_rows": [],
-   "changed": "2026-12-21",
+   "changed": "2026-12-06",
    "fingerprint": "36e3df8a872764e62050447ba4bd4bf0a987104670d7e37d5c5eff51dc6edde9",
    "id": "sp5-framework/concepts/iaas-business",
    "images": [
@@ -4085,7 +4085,7 @@
   },
   {
    "catalog_rows": [],
-   "changed": "2026-12-21",
+   "changed": "2026-12-01",
    "fingerprint": "c83ad7348ad230869887865b19928f97bd61b5956b63b27c184b65a767ead190",
    "id": "sp5-framework/concepts/modelling",
    "images": [],
@@ -4378,7 +4378,7 @@
   },
   {
    "catalog_rows": [],
-   "changed": "2026-12-21",
+   "changed": "2026-12-01",
    "fingerprint": "47420c97559ff105888f98994e10c2a73efebd14f2edd46146782061060b1c0b",
    "id": "sp5-framework/concepts/performance-vs-capacity",
    "images": [
@@ -4660,7 +4660,7 @@
   },
   {
    "catalog_rows": [],
-   "changed": "2026-12-21",
+   "changed": "2026-12-01",
    "fingerprint": "3f712d1ed697f0b1a21b418dd879076d232336063c30071d61c3b999bc4de924",
    "id": "sp5-framework/concepts/purpose-driven-architecture",
    "images": [
@@ -4771,7 +4771,7 @@
   },
   {
    "catalog_rows": [],
-   "changed": "2026-12-21",
+   "changed": "2026-12-01",
    "fingerprint": "109d8a94f7af020855e26d4a728c8c5c09f171fcb98a4e622535a253bb04607c",
    "id": "sp5-framework/concepts/realms-and-layers",
    "images": [
@@ -4999,7 +4999,7 @@
   },
   {
    "catalog_rows": [],
-   "changed": "2026-12-21",
+   "changed": "2026-12-01",
    "fingerprint": "5255bc386059309c66d720258cd5f454d6199cf58ce4f8b58aa37695c195b845",
    "id": "sp5-framework/concepts/why-a-new-framework",
    "images": [],
@@ -5068,7 +5068,7 @@
   },
   {
    "catalog_rows": [],
-   "changed": "2026-12-21",
+   "changed": "2026-12-01",
    "fingerprint": "a8146463e791b13c32bf8eea691a6171c197cb134e93c07991735937b58a6e3b",
    "id": "sp5-framework/observability/aggregation",
    "images": [],
@@ -5142,7 +5142,7 @@
   },
   {
    "catalog_rows": [],
-   "changed": "2026-12-21",
+   "changed": "2026-12-01",
    "fingerprint": "96b90ade08539a4e89852dfac6eadf95e7362f62705f845b7c589b2f9d175110",
    "id": "sp5-framework/observability/collection-interval",
    "images": [],
@@ -5210,7 +5210,7 @@
   },
   {
    "catalog_rows": [],
-   "changed": "2026-12-21",
+   "changed": "2026-12-01",
    "fingerprint": "db8710efcd37dbd67dfc6c58cb949fe75e7582e0a710b8227034645d352afa83",
    "id": "sp5-framework/observability/input-types",
    "images": [
@@ -5292,7 +5292,7 @@
   },
   {
    "catalog_rows": [],
-   "changed": "2026-12-21",
+   "changed": "2026-12-01",
    "fingerprint": "9fe8eaa1e7f0b5655ea2051867beeeb1b44fe45bf48123dc06c75d543a210b6c",
    "id": "sp5-framework/observability/measurement-precision",
    "images": [],
@@ -5348,7 +5348,7 @@
   },
   {
    "catalog_rows": [],
-   "changed": "2026-12-21",
+   "changed": "2026-12-01",
    "fingerprint": "98b4372f73ab82504dcf4deba972fd7722bb7544aff64d15ced81cdf72928ded",
    "id": "sp5-framework/observability/metric-perspectives",
    "images": [],
@@ -5414,7 +5414,7 @@
   },
   {
    "catalog_rows": [],
-   "changed": "2026-12-21",
+   "changed": "2026-12-01",
    "fingerprint": "f9207342f9b58b5a66fc15f5d22e8ff1b127f4cfd6595d6fe9671a554d00a27b",
    "id": "sp5-framework/observability/metric-volume",
    "images": [],
@@ -5475,7 +5475,7 @@
   },
   {
    "catalog_rows": [],
-   "changed": "2026-12-21",
+   "changed": "2026-12-01",
    "fingerprint": "d54c89de3c641aad6c1ea756dc2d3ccf6eda5ee857062798e21dc327fad56bc3",
    "id": "sp5-framework/observability/metrics-as-accounting",
    "images": [],
@@ -5533,7 +5533,7 @@
   },
   {
    "catalog_rows": [],
-   "changed": "2026-12-21",
+   "changed": "2026-12-01",
    "fingerprint": "f58a09f0f7615a2d8bb0f31fdc9b19da8971616f71ba0d880a724a2d5eb78d24",
    "id": "sp5-framework/observability/naming-patterns",
    "images": [],
@@ -5593,7 +5593,7 @@
   },
   {
    "catalog_rows": [],
-   "changed": "2026-12-21",
+   "changed": "2026-12-01",
    "fingerprint": "87f0b33a6432a985beac3c11b57288a8dcd5a48f0285366eda6f71a41a033dd2",
    "id": "sp5-framework/observability/real-time-metrics",
    "images": [],
@@ -5660,7 +5660,7 @@
   },
   {
    "catalog_rows": [],
-   "changed": "2026-12-21",
+   "changed": "2026-12-01",
    "fingerprint": "fd5a1111a332c632f7ce9682336eb5944308b24534c169ce1e23a6f12eb22b3d",
    "id": "sp5-framework/observability/resource-nature",
    "images": [],
@@ -5732,7 +5732,7 @@
   },
   {
    "catalog_rows": [],
-   "changed": "2026-12-21",
+   "changed": "2026-12-01",
    "fingerprint": "5a00ad325bde86b2a848bae28a8cbeeaf0a6548c8d2d92a7a4db294d106d39c7",
    "id": "sp5-framework/observability/thresholds",
    "images": [],
@@ -5810,7 +5810,7 @@
   },
   {
    "catalog_rows": [],
-   "changed": "2026-12-21",
+   "changed": "2026-12-01",
    "fingerprint": "7ad606393d3cc6e1e9843707d2e745d73d6dfdf0f25b8eff5d5e69b11be0be0c",
    "id": "sp5-framework/observability/triple-see-method",
    "images": [],
@@ -5878,7 +5878,7 @@
   },
   {
    "catalog_rows": [],
-   "changed": "2026-12-21",
+   "changed": "2026-12-01",
    "fingerprint": "689c0437db0a6afd640505c88eb3469ff25caa70db1b2ffa6e75548838c0ae17",
    "id": "sp5-framework/observability/units",
    "images": [],
@@ -5955,7 +5955,7 @@
   },
   {
    "catalog_rows": [],
-   "changed": "2026-12-21",
+   "changed": "2026-12-01",
    "fingerprint": "c9b1d795149b5b745e5a4ceb43298f5739a07e423cfdbff1ac8102f409fcd487",
    "id": "sp5-framework/outputs/alert-design",
    "images": [],
@@ -6064,7 +6064,7 @@
   },
   {
    "catalog_rows": [],
-   "changed": "2026-12-21",
+   "changed": "2026-12-01",
    "fingerprint": "4856d837ad4ec7c83fb4c344546e2a0e75809996256f1b4309991c1d5eaee81c",
    "id": "sp5-framework/outputs/alerts-and-insights",
    "images": [
@@ -6202,7 +6202,7 @@
   },
   {
    "catalog_rows": [],
-   "changed": "2026-12-21",
+   "changed": "2026-12-01",
    "fingerprint": "3b29a993759661956bebe8b03c65e2c0c380a161dcca127ee69171ebc7cb1d71",
    "id": "sp5-framework/outputs/capacity-dashboards",
    "images": [],
@@ -6332,7 +6332,7 @@
   },
   {
    "catalog_rows": [],
-   "changed": "2026-12-21",
+   "changed": "2026-12-01",
    "fingerprint": "eca1fc800e97d849b60794e762a8318c6c385c1e8c0bef1796596769483a8626",
    "id": "sp5-framework/outputs/dashboard-colour",
    "images": [],
@@ -6389,7 +6389,7 @@
   },
   {
    "catalog_rows": [],
-   "changed": "2026-12-21",
+   "changed": "2026-12-01",
    "fingerprint": "d7b2741ae2c5efdcc4f89f202d741289f76920a3d5affd1b26936993c205ad23",
    "id": "sp5-framework/outputs/dashboard-design",
    "images": [
@@ -6485,7 +6485,7 @@
   },
   {
    "catalog_rows": [],
-   "changed": "2026-12-21",
+   "changed": "2026-12-01",
    "fingerprint": "bfc219c4438590e1db857f714429fbbebdef10f4c52e670f281f948a6ef6cfe9",
    "id": "sp5-framework/outputs/inventory-and-configuration-dashboards",
    "images": [],
@@ -6548,7 +6548,7 @@
   },
   {
    "catalog_rows": [],
-   "changed": "2026-12-21",
+   "changed": "2026-12-01",
    "fingerprint": "be2e329f63ed22391797f60306e9af4fa84ab175a32ab888a46539537edcc153",
    "id": "sp5-framework/outputs/it-leaders-dashboards",
    "images": [],
@@ -6627,7 +6627,7 @@
   },
   {
    "catalog_rows": [],
-   "changed": "2026-12-21",
+   "changed": "2026-12-01",
    "fingerprint": "34bd2f363e47c8f1a8176bb170aa9b1865439086eaaf25253c29aec0b7854aac",
    "id": "sp5-framework/outputs/noc-live-screen",
    "images": [
@@ -6722,7 +6722,7 @@
   },
   {
    "catalog_rows": [],
-   "changed": "2026-12-21",
+   "changed": "2026-12-01",
    "fingerprint": "7d50f84b8797a52d0a9f28253d758a5c91a385d6119c43a28eb28ee67cf3b739",
    "id": "sp5-framework/outputs/performance-dashboards",
    "images": [],
@@ -6796,7 +6796,7 @@
   },
   {
    "catalog_rows": [],
-   "changed": "2026-12-21",
+   "changed": "2026-12-01",
    "fingerprint": "9bfed39aa3405692a6dc2ab589fe55b0ddd5ede972d206e8248760a0ad159235",
    "id": "sp5-framework/outputs/report-design",
    "images": [],
@@ -6867,7 +6867,7 @@
   },
   {
    "catalog_rows": [],
-   "changed": "2026-12-21",
+   "changed": "2026-12-01",
    "fingerprint": "0ee7977bd86c757e90ea0c40d5bc692f592edccac2a6e117759a229bb78e3159",
    "id": "sp5-framework/outputs/reports-vs-dashboards",
    "images": [],
@@ -7012,7 +7012,7 @@
   },
   {
    "catalog_rows": [],
-   "changed": "2026-12-21",
+   "changed": "2026-12-01",
    "fingerprint": "9a58655260c0d179237e6190c5ce3614ef8d67f00fc03f6df1160b03f91131a3",
    "id": "sp5-framework/performance/business-application-kpi",
    "images": [],
@@ -7080,7 +7080,7 @@
   },
   {
    "catalog_rows": [],
-   "changed": "2026-12-21",
+   "changed": "2026-12-01",
    "fingerprint": "1aae1627c526cf7342c1be4184090816fc8b3a414aca05e250bbf79e1e46e646",
    "id": "sp5-framework/performance/kpi-vs-sla",
    "images": [],
@@ -7149,7 +7149,7 @@
   },
   {
    "catalog_rows": [],
-   "changed": "2026-12-21",
+   "changed": "2026-12-01",
    "fingerprint": "1a9ee693697aa1559c730aca7974542809f1cbea06fdbc6f6aaef1ca5fb4f146",
    "id": "sp5-framework/performance/noisy-neighbour",
    "images": [
@@ -7354,7 +7354,7 @@
      "section": "change"
     }
    ],
-   "changed": "2026-12-21",
+   "changed": "2026-12-01",
    "fingerprint": "b0f27b0a454fc3cf45c8e4d8c47ae7e42b434d191aeb95c986687f5fad116875",
    "id": "sp5-framework/performance/performance-kpi-design",
    "images": [
@@ -7622,7 +7622,7 @@
   },
   {
    "catalog_rows": [],
-   "changed": "2026-12-21",
+   "changed": "2026-12-01",
    "fingerprint": "134a584a2bde40f21095b8958be1565fee187c9f0171bbf850f421d98cab182c",
    "id": "vcf-operations/alert-definitions",
    "images": [],
@@ -7776,7 +7776,7 @@
   },
   {
    "catalog_rows": [],
-   "changed": "2026-12-21",
+   "changed": "2026-12-01",
    "fingerprint": "5f83457274e4ff492c839c87b5997a6cd668d0ac11f5bec7c39af10b26334516",
    "id": "vcf-operations/dashboards/capacity-summary-dashboard",
    "images": [],
@@ -7838,7 +7838,7 @@
   },
   {
    "catalog_rows": [],
-   "changed": "2026-12-21",
+   "changed": "2026-12-01",
    "fingerprint": "5c4d96de745681732fa70b1af69296bb6f669cdd2e245cfc1ecc561e247853ee",
    "id": "vcf-operations/dashboards/configuration-dashboards",
    "images": [],
@@ -7895,7 +7895,7 @@
   },
   {
    "catalog_rows": [],
-   "changed": "2026-12-21",
+   "changed": "2026-12-01",
    "fingerprint": "afd583ff5f201d2ef344eb01b1f049285448b89acf0b1d516762818ab594b310",
    "id": "vcf-operations/dashboards/vm-performance-dashboard",
    "images": [],
@@ -7955,7 +7955,7 @@
   },
   {
    "catalog_rows": [],
-   "changed": "2026-12-21",
+   "changed": "2026-12-01",
    "fingerprint": "c583d6df7f5544dda07bdd4c557f4d50fd4eaecd99f77456bf4b1451b062753c",
    "id": "vcf-operations/features/capacity-forecast",
    "images": [],
@@ -8026,7 +8026,7 @@
   },
   {
    "catalog_rows": [],
-   "changed": "2026-12-21",
+   "changed": "2026-12-01",
    "fingerprint": "8c6839f0acb46ceccf05730920a9cc757f52089144f73aa1a81b05d30cac28eb",
    "id": "vcf-operations/features/peak-20-second-metrics",
    "images": [
@@ -8111,7 +8111,7 @@
   },
   {
    "catalog_rows": [],
-   "changed": "2026-12-21",
+   "changed": "2026-12-01",
    "fingerprint": "40d2bbe987330027d472aceff5b21a158f7f527a1b56c1f4648a1945a237f6d2",
    "id": "vcf-operations/features/real-time-metrics",
    "images": [],
@@ -8182,7 +8182,7 @@
   },
   {
    "catalog_rows": [],
-   "changed": "2026-12-21",
+   "changed": "2026-12-01",
    "fingerprint": "2b88866dad753a0b8ed312a8ac0e39c5f3813e7e6735474429656bc18a19664d",
    "id": "vcf-operations/report-suite",
    "images": [],
@@ -8260,7 +8260,7 @@
   },
   {
    "catalog_rows": [],
-   "changed": "2026-12-21",
+   "changed": "2026-12-01",
    "fingerprint": "00bd294154515f58af1dd7a1db7596bce758cdf11681512e6afa083b71985ba7",
    "id": "vcf-operations/vcf-operations-role",
    "images": [],
@@ -8317,7 +8317,7 @@
   },
   {
    "catalog_rows": [],
-   "changed": "2026-12-21",
+   "changed": "2026-12-01",
    "fingerprint": "85825a102683c30a82b5ba626d35cd035230c07bcf9a9c1d38ae4d80963a2080",
    "id": "vsphere/architecture/kernel-worlds",
    "images": [],
@@ -8424,7 +8424,7 @@
   },
   {
    "catalog_rows": [],
-   "changed": "2026-12-21",
+   "changed": "2026-12-01",
    "fingerprint": "d93f696d650d455f5b622f309c82d69b047dd206436b11ec19e9b64288054f11",
    "id": "vsphere/architecture/metric-sources",
    "images": [],
@@ -8489,7 +8489,7 @@
   },
   {
    "catalog_rows": [],
-   "changed": "2026-12-21",
+   "changed": "2026-12-01",
    "fingerprint": "86bf46e82b990187faf8992a8d92c621dceb07c40f817a32f52907c58a2befd8",
    "id": "vsphere/architecture/object-relationships",
    "images": [],
@@ -8550,7 +8550,7 @@
   },
   {
    "catalog_rows": [],
-   "changed": "2026-12-21",
+   "changed": "2026-12-01",
    "fingerprint": "923865c23711ba45076179ba9875f5d1d17169bad09c19c030d0b4117e735c1f",
    "id": "vsphere/architecture/overhead",
    "images": [
@@ -8761,7 +8761,7 @@
   },
   {
    "catalog_rows": [],
-   "changed": "2026-12-21",
+   "changed": "2026-12-01",
    "fingerprint": "552e7cc71f6fc43f1d6fa9eb977a01a6767bf513c8987dc653060c456b50db77",
    "id": "vsphere/architecture/provider-consumer",
    "images": [],
@@ -8845,7 +8845,7 @@
   },
   {
    "catalog_rows": [],
-   "changed": "2026-12-21",
+   "changed": "2026-12-01",
    "fingerprint": "9dc8eecfdb44aad0e08218860181424c7464fbec083d6e7c3f19d494f7e9d1ed",
    "id": "vsphere/architecture/resource-controls",
    "images": [],
@@ -8984,7 +8984,7 @@
   },
   {
    "catalog_rows": [],
-   "changed": "2026-12-21",
+   "changed": "2026-12-01",
    "fingerprint": "e92f48466337badc9749b13bc00107e042e24c02ce3f7a9f471e3870e762f883",
    "id": "vsphere/architecture/templates-and-content-libraries",
    "images": [],
@@ -9043,7 +9043,7 @@
   },
   {
    "catalog_rows": [],
-   "changed": "2026-12-21",
+   "changed": "2026-12-01",
    "fingerprint": "21964977585e6c06f1c9e9ad8c4fa6d399e6598d2b0a4e33840e93125054c2ab",
    "id": "vsphere/architecture/vm-vs-guest-os",
    "images": [],
@@ -9890,7 +9890,7 @@
      "section": "rows"
     }
    ],
-   "changed": "2026-12-21",
+   "changed": "2026-12-01",
    "fingerprint": "45503e64803391a09d51e12aadca5baa9d9aecc1bdfc82207b203bf561ace48f",
    "id": "vsphere/object-types/cluster/concepts/admission-control-and-cluster-state",
    "images": [],
@@ -9967,7 +9967,7 @@
   },
   {
    "catalog_rows": [],
-   "changed": "2026-12-21",
+   "changed": "2026-12-01",
    "fingerprint": "47849c82d2f49bcc37f311fc9bb2fc8fd0c0c42e99d417449614f1db236d52bb",
    "id": "vsphere/object-types/cluster/concepts/cluster-operations",
    "images": [],
@@ -10186,7 +10186,7 @@
   },
   {
    "catalog_rows": [],
-   "changed": "2026-12-21",
+   "changed": "2026-12-01",
    "fingerprint": "408118b29a234b1017b4dce7ecdf0f079302386c15e6178dbdc06eaa41b9eca8",
    "id": "vsphere/object-types/cluster/concepts/dpm",
    "images": [],
@@ -10286,7 +10286,7 @@
   },
   {
    "catalog_rows": [],
-   "changed": "2026-12-21",
+   "changed": "2026-12-01",
    "fingerprint": "a00463730aed5e2336096f97935fd02df94896d03dc356b499b90470eb125e06",
    "id": "vsphere/object-types/cluster/concepts/drs-overview",
    "images": [],
@@ -10365,7 +10365,7 @@
   },
   {
    "catalog_rows": [],
-   "changed": "2026-12-21",
+   "changed": "2026-12-01",
    "fingerprint": "e0529229a6c9053b10e39623597201769a5f4d13c239594e18a2835e0f14c506",
    "id": "vsphere/object-types/cluster/concepts/vcls",
    "images": [],
@@ -10520,7 +10520,7 @@
      "section": "rows"
     }
    ],
-   "changed": "2026-12-21",
+   "changed": "2026-12-01",
    "fingerprint": "a3e18093ee1999ee23856c64966bbc5b918fca15d18a628f7e833242c5bccb1b",
    "id": "vsphere/object-types/cluster/configuration/drs-migration-levels",
    "images": [],
@@ -10582,7 +10582,7 @@
   },
   {
    "catalog_rows": [],
-   "changed": "2026-12-21",
+   "changed": "2026-12-01",
    "fingerprint": "a728707e5640baa00c27cd4faa6e1b91e8a8cf1ad8714673414b2c1d09fcd0aa",
    "id": "vsphere/object-types/cluster/decision-tree/can-cluster-take-a-host-out",
    "images": [],
@@ -10763,7 +10763,7 @@
      "section": "decisions"
     }
    ],
-   "changed": "2026-12-21",
+   "changed": "2026-12-01",
    "fingerprint": "7922cdb868b5bce3673c1fcf72aac3e0cd73f9f4e27f775775c318e2ff1d7f21",
    "id": "vsphere/object-types/cluster/decision-tree/can-cluster-take-more-vms",
    "images": [
@@ -10917,7 +10917,7 @@
      "section": "rows"
     }
    ],
-   "changed": "2026-12-21",
+   "changed": "2026-12-01",
    "fingerprint": "e8606148993e1817c45f0ae9bab5a7383a795250457eaae2384c88e5ee98f126",
    "id": "vsphere/object-types/cluster/metrics/availability",
    "images": [
@@ -11579,7 +11579,7 @@
      "section": "rows"
     }
    ],
-   "changed": "2026-12-21",
+   "changed": "2026-12-01",
    "fingerprint": "8fac476c7d738d337678c1fa7de0993ba3044cc9fbd6c19f2ed6805c7885b2fe",
    "id": "vsphere/object-types/cluster/metrics/vm-operations",
    "images": [],
@@ -11640,7 +11640,7 @@
   },
   {
    "catalog_rows": [],
-   "changed": "2026-12-21",
+   "changed": "2026-12-01",
    "fingerprint": "9a2b7f63183af74a87394b97ad3afd22f5353c4f53aa6a356cc5a3d846cbae32",
    "id": "vsphere/object-types/cluster/models/close-for-business",
    "images": [],
@@ -11858,7 +11858,7 @@
      "section": "score"
     }
    ],
-   "changed": "2026-12-21",
+   "changed": "2026-12-01",
    "fingerprint": "3bf00e82eb8a356ca4b166bd16b546e3ea555bbf2a81baf6ad71a14cb4584b60",
    "id": "vsphere/object-types/cluster/models/cluster-consumption",
    "images": [],
@@ -12250,7 +12250,7 @@
      "section": "score"
     }
    ],
-   "changed": "2026-12-21",
+   "changed": "2026-12-01",
    "fingerprint": "2d9ba599dd2bbb199ebdbac5445d7ead1b5f2dcc6738f2d7a62ce2a7b0116676",
    "id": "vsphere/object-types/cluster/models/cluster-risk",
    "images": [],
@@ -12351,7 +12351,7 @@
   },
   {
    "catalog_rows": [],
-   "changed": "2026-12-21",
+   "changed": "2026-12-01",
    "fingerprint": "9efdb23232f23a92a5cbfbc90b0d5cebd32bea959ee6355c5a597a4fc0eacb25",
    "id": "vsphere/object-types/datastore-cluster/datastore-cluster-alerts",
    "images": [],
@@ -12408,7 +12408,7 @@
   },
   {
    "catalog_rows": [],
-   "changed": "2026-12-21",
+   "changed": "2026-12-01",
    "fingerprint": "94cb7461298e57ea9df5aa5b3079e43daa1fb7d7f10451cd67d38900ba9a5bf8",
    "id": "vsphere/object-types/datastore-cluster/storage-drs",
    "images": [],
@@ -12802,7 +12802,7 @@
   },
   {
    "catalog_rows": [],
-   "changed": "2026-12-21",
+   "changed": "2026-12-01",
    "fingerprint": "f58e68ce64796f4862d0de0ff24ee87caf7bb28e446a5d616dd60de768d9f26f",
    "id": "vsphere/object-types/distributed-switch/distributed-switch-alerts",
    "images": [],
@@ -12934,7 +12934,7 @@
   },
   {
    "catalog_rows": [],
-   "changed": "2026-12-21",
+   "changed": "2026-12-01",
    "fingerprint": "c6fed82b02f0d2d586b92544df633c71c216e96f46468a58392171960e3d2245",
    "id": "vsphere/object-types/esxi/configuration/bios-settings",
    "images": [],
@@ -13006,7 +13006,7 @@
   },
   {
    "catalog_rows": [],
-   "changed": "2026-12-21",
+   "changed": "2026-12-01",
    "fingerprint": "9d901a93b51de270b5d4df8974b383d79d41809f0e420c9c3ba7690c0c62276d",
    "id": "vsphere/object-types/esxi/configuration/esxi-configuration-review",
    "images": [],
@@ -13795,8 +13795,8 @@
   },
   {
    "catalog_rows": [],
-   "changed": "2026-12-23",
-   "fingerprint": "b4520a3562ea78d05516316a4efa18036d83e51695aa5c2b622aa2fdd5dab8f5",
+   "changed": "2026-12-26",
+   "fingerprint": "deeabacf93bd1fc7c608f79aa114fce5072fa7279b3b35670121dab7f2f27885",
    "id": "vsphere/object-types/esxi/esxi-slow",
    "images": [],
    "internal_derive": [
@@ -13869,7 +13869,7 @@
     },
     {
      "heading": "Interpretation",
-     "text": "| Finding | Possible cause | Action |\n|---|---|---|\n| Many VMs wait, one sub-metric red | Contention of that resource | The detail flow of that sub-metric. |\n| VMs slow, KPI green, host frequency far below base | ESXi power policy Low Power or Custom, or a BIOS profile that holds the CPU at a low frequency | Move the policy back to Balanced and the BIOS to OS controlled; re-read %A/MPERF. |\n| One host slower than its peers | The host differs in power policy, BIOS profile, drivers or firmware | Make the host identical to its peers. |"
+     "text": "| Finding | Possible cause | Action |\n|---|---|---|\n| Many VMs wait, and only one sub-metric is red | Contention of that resource | The detail flow of that sub-metric. |\n| VMs slow, KPI green, host frequency far below base | ESXi power policy Low Power or Custom, or a BIOS profile that holds the CPU at a low frequency | Move the policy back to Balanced and the BIOS to OS controlled; re-read %A/MPERF. |\n| One host slower than its peers | The host differs in power policy, BIOS profile, drivers or firmware | Make the host identical to its peers. |"
     },
     {
      "heading": "Misconceptions",
@@ -14293,7 +14293,7 @@
   },
   {
    "catalog_rows": [],
-   "changed": "2026-12-21",
+   "changed": "2026-12-01",
    "fingerprint": "26198fa8abcb531d8c4df15f19a359c681e59b3a57de54260399627a0a695d91",
    "id": "vsphere/object-types/vm/configuration/resource-settings-guidance",
    "images": [
@@ -14381,7 +14381,7 @@
   },
   {
    "catalog_rows": [],
-   "changed": "2026-12-21",
+   "changed": "2026-12-01",
    "fingerprint": "100b2650ac99ab3ebb30a468ee552034d8e0714ad98a6e87cc7654f3f1120a9b",
    "id": "vsphere/object-types/vm/configuration/vm-configuration-review",
    "images": [],
@@ -15459,7 +15459,7 @@
   },
   {
    "catalog_rows": [],
-   "changed": "2026-12-21",
+   "changed": "2026-12-01",
    "fingerprint": "f3267a0558f34f2042ab260b719c689d1674e342872c23179211fdc990583b97",
    "id": "vsphere/object-types/vm/vmotion",
    "images": [],
@@ -15524,7 +15524,7 @@
   },
   {
    "catalog_rows": [],
-   "changed": "2026-12-21",
+   "changed": "2026-12-01",
    "fingerprint": "27d1ef40c387ce9c2c70b4d4e4a57fa071e7d14db7424fcdfcc42dd3e284b896",
    "id": "vsphere/technology/cpu/concepts/cpu-frequency",
    "images": [
@@ -15686,7 +15686,7 @@
   },
   {
    "catalog_rows": [],
-   "changed": "2026-12-21",
+   "changed": "2026-12-01",
    "fingerprint": "de69470d83442182b1fd7a16ab498a2af409d82edbb60abd5976013281f6a3e7",
    "id": "vsphere/technology/cpu/concepts/cpu-measurement-levels",
    "images": [
@@ -15849,7 +15849,7 @@
   },
   {
    "catalog_rows": [],
-   "changed": "2026-12-21",
+   "changed": "2026-12-01",
    "fingerprint": "407faf30d1ebb859e2bc8c99f970690b95306e4f9bfc52a06c9f247689cce2f4",
    "id": "vsphere/technology/cpu/concepts/cpu-topology",
    "images": [
@@ -15926,7 +15926,7 @@
   },
   {
    "catalog_rows": [],
-   "changed": "2026-12-21",
+   "changed": "2026-12-01",
    "fingerprint": "42df21d0f306e7dba694d191f453881759a48fda5f9307f18cad0357185f1a49",
    "id": "vsphere/technology/cpu/concepts/guest-os-vs-vm-cpu",
    "images": [
@@ -16060,7 +16060,7 @@
   },
   {
    "catalog_rows": [],
-   "changed": "2026-12-21",
+   "changed": "2026-12-01",
    "fingerprint": "01d30cd4a9af1ad1a1c71f58539e92a5fa268575a89ee5c0054c2ce5d58da9b6",
    "id": "vsphere/technology/cpu/concepts/hardware-assisted-virtualization",
    "images": [],
@@ -16121,7 +16121,7 @@
   },
   {
    "catalog_rows": [],
-   "changed": "2026-12-21",
+   "changed": "2026-12-01",
    "fingerprint": "08017e8aa5a4ec72567fcbecf9d9c0c2c77a119ed8a00c20c0f62624dcf156e2",
    "id": "vsphere/technology/cpu/concepts/hyper-threading",
    "images": [
@@ -16379,7 +16379,7 @@
   },
   {
    "catalog_rows": [],
-   "changed": "2026-12-21",
+   "changed": "2026-12-01",
    "fingerprint": "023a3f759524aff7c20aafa2e121f86f40aa01e43451d1a8e05804aafc9c400f",
    "id": "vsphere/technology/cpu/concepts/idle-and-unused-vcpus",
    "images": [],
@@ -16448,7 +16448,7 @@
   },
   {
    "catalog_rows": [],
-   "changed": "2026-12-21",
+   "changed": "2026-12-01",
    "fingerprint": "bb16abe8e8a4ddf2b837ef7226c241144e99f65c0b557fe977179bf3e3eb5f02",
    "id": "vsphere/technology/cpu/concepts/numa",
    "images": [],
@@ -16519,7 +16519,7 @@
   },
   {
    "catalog_rows": [],
-   "changed": "2026-12-21",
+   "changed": "2026-12-01",
    "fingerprint": "e8c4bbc5555340ee9562b6ce1d1c480755efeb604280e2a1af1f27de0b9e41e7",
    "id": "vsphere/technology/cpu/concepts/power-states",
    "images": [
@@ -16622,7 +16622,7 @@
   },
   {
    "catalog_rows": [],
-   "changed": "2026-12-21",
+   "changed": "2026-12-01",
    "fingerprint": "8c2dcc77fbe69a1df5e17810e3be23c72cd3a4ce5b92d5ba4998ee35dcf6145f",
    "id": "vsphere/technology/cpu/concepts/run-time-vs-run-quality",
    "images": [
@@ -16723,7 +16723,7 @@
   },
   {
    "catalog_rows": [],
-   "changed": "2026-12-21",
+   "changed": "2026-12-01",
    "fingerprint": "45a6513b426a958dab16f77c5470ff806a5a41ab7e4c268ebe46a1c02f64364b",
    "id": "vsphere/technology/cpu/concepts/vcpu-states",
    "images": [
@@ -16900,7 +16900,7 @@
   },
   {
    "catalog_rows": [],
-   "changed": "2026-12-21",
+   "changed": "2026-12-01",
    "fingerprint": "42287290a9851fc21cd3c8a296e690b769b9dfedb4538443558780e4eabac43a",
    "id": "vsphere/technology/cpu/concepts/virtual-numa",
    "images": [],
@@ -17025,7 +17025,7 @@
   },
   {
    "catalog_rows": [],
-   "changed": "2026-12-21",
+   "changed": "2026-12-01",
    "fingerprint": "48e0bb18e6286dba4e2b9fbb62b849dd0ad41f941d3b680cd6778c165c39ceb4",
    "id": "vsphere/technology/cpu/configuration/host-power-management",
    "images": [],
@@ -17096,7 +17096,7 @@
   },
   {
    "catalog_rows": [],
-   "changed": "2026-12-21",
+   "changed": "2026-12-01",
    "fingerprint": "410f13774e45261c4be7b7c0b428bf75ee634b88d265deb754567071227fb894",
    "id": "vsphere/technology/cpu/configuration/host-wide-dense-mode",
    "images": [],
@@ -17160,7 +17160,7 @@
   },
   {
    "catalog_rows": [],
-   "changed": "2026-12-21",
+   "changed": "2026-12-01",
    "fingerprint": "b2f663ded7b5655eae1a1c652e7680c40c6ca453db45eeae17e8f483f5cc90d3",
    "id": "vsphere/technology/cpu/configuration/latency-sensitivity",
    "images": [
@@ -17277,7 +17277,7 @@
   },
   {
    "catalog_rows": [],
-   "changed": "2026-12-21",
+   "changed": "2026-12-01",
    "fingerprint": "e8913b4d06a6518bbd81060549432a1421733d9924f7d02a3401f7144afd2a58",
    "id": "vsphere/technology/cpu/configuration/numa-settings",
    "images": [],
@@ -17343,7 +17343,7 @@
   },
   {
    "catalog_rows": [],
-   "changed": "2026-12-21",
+   "changed": "2026-12-01",
    "fingerprint": "756b1b94cdf243c999c9f6d9605c586dff84062559d42efe537c3b437fd883ca",
    "id": "vsphere/technology/cpu/configuration/side-channel-scheduling",
    "images": [],
@@ -17453,7 +17453,7 @@
      "section": "rules"
     }
    ],
-   "changed": "2026-12-21",
+   "changed": "2026-12-01",
    "fingerprint": "edb9a7705ea20394a5fa3271c3a1ba3dbc219db0072b6c70701dd166a77d04ee",
    "id": "vsphere/technology/cpu/decision-tree/host-cpu-capacity-headroom",
    "images": [],
@@ -17524,7 +17524,7 @@
   },
   {
    "catalog_rows": [],
-   "changed": "2026-12-21",
+   "changed": "2026-12-01",
    "fingerprint": "b334b65ecbc7daaf419630eb0c2ea3f87921e992640f62d057e7e0a8135f621e",
    "id": "vsphere/technology/cpu/decision-tree/oversized-vm-downsizing",
    "images": [],
@@ -17584,7 +17584,7 @@
   },
   {
    "catalog_rows": [],
-   "changed": "2026-12-21",
+   "changed": "2026-12-01",
    "fingerprint": "474d9685d4910ebb70caf040266501648cd88c21ca0fd98a48371871fed4fadf",
    "id": "vsphere/technology/cpu/metrics/cluster/inter-host-imbalance",
    "images": [
@@ -17709,7 +17709,7 @@
   },
   {
    "catalog_rows": [],
-   "changed": "2026-12-21",
+   "changed": "2026-12-01",
    "fingerprint": "6c0079e84287a61b2671d36a9da50e1f23d2db8db753502da0d9a7a343d32d79",
    "id": "vsphere/technology/cpu/metrics/comparisons/consumption-metrics",
    "images": [
@@ -17807,7 +17807,7 @@
   },
   {
    "catalog_rows": [],
-   "changed": "2026-12-21",
+   "changed": "2026-12-01",
    "fingerprint": "bda41406709c6bb9784f8fa912d9c961de8b0d8c3df345f3fcec7a80b2595b89",
    "id": "vsphere/technology/cpu/metrics/comparisons/host-consumption-metrics",
    "images": [
@@ -17948,7 +17948,7 @@
      "section": "rows"
     }
    ],
-   "changed": "2026-12-21",
+   "changed": "2026-12-01",
    "fingerprint": "16c214b20d2549f5afb37de5ea9414445ed6d8e467cac43bcd828fee9e58cd81",
    "id": "vsphere/technology/cpu/metrics/comparisons/host-contention-metrics",
    "images": [
@@ -18139,7 +18139,7 @@
   },
   {
    "catalog_rows": [],
-   "changed": "2026-12-21",
+   "changed": "2026-12-01",
    "fingerprint": "53736df57f396d201d690760922adb935a9136da74b2f3de31f408a9cc895156",
    "id": "vsphere/technology/cpu/metrics/comparisons/vm-vs-esxi-ht-ramp-test",
    "images": [
@@ -18260,7 +18260,7 @@
      "section": "symptoms"
     }
    ],
-   "changed": "2026-12-21",
+   "changed": "2026-12-01",
    "fingerprint": "5a6e28c3f1fc9e1f355bb653951a1b07f9f196569bd560823675f59daf9c647b",
    "id": "vsphere/technology/cpu/metrics/host/core-utilization",
    "images": [],
@@ -18322,7 +18322,7 @@
   },
   {
    "catalog_rows": [],
-   "changed": "2026-12-21",
+   "changed": "2026-12-01",
    "fingerprint": "f255a4d24ed25262a473c20284a0bdace216578217ddffc5d37d3f847205085e",
    "id": "vsphere/technology/cpu/metrics/host/cpu-utilization-for-resources",
    "images": [],
@@ -18479,7 +18479,7 @@
   },
   {
    "catalog_rows": [],
-   "changed": "2026-12-21",
+   "changed": "2026-12-01",
    "fingerprint": "ea07650698da0ba8fcccd44de08ebfc356645927a1250121baa0f3d62a0f6db0",
    "id": "vsphere/technology/cpu/metrics/host/idle",
    "images": [],
@@ -18536,7 +18536,7 @@
   },
   {
    "catalog_rows": [],
-   "changed": "2026-12-21",
+   "changed": "2026-12-01",
    "fingerprint": "a0ccc81065f685130e173f9f1438170b71771597653663e8c08ee9ed8a3a78fc",
    "id": "vsphere/technology/cpu/metrics/host/imbalance",
    "images": [
@@ -18635,7 +18635,7 @@
   },
   {
    "catalog_rows": [],
-   "changed": "2026-12-21",
+   "changed": "2026-12-01",
    "fingerprint": "1d851fde5cc516028eda82c13c8cb185b3a644fb7723b2055840baf12ec11b48",
    "id": "vsphere/technology/cpu/metrics/host/peak-core-usage",
    "images": [
@@ -18712,7 +18712,7 @@
   },
   {
    "catalog_rows": [],
-   "changed": "2026-12-21",
+   "changed": "2026-12-01",
    "fingerprint": "38bcb9d86d05c45529e15a48d0e9b109c5efb22fb2b770115eb63f541c739b9b",
    "id": "vsphere/technology/cpu/metrics/host/reserved-capacity",
    "images": [],
@@ -18836,7 +18836,7 @@
      "section": "rows"
     }
    ],
-   "changed": "2026-12-21",
+   "changed": "2026-12-01",
    "fingerprint": "1b8719d3c191265cfffd9d8be29403389995bbddbedb2d3e844cd67a0075f560",
    "id": "vsphere/technology/cpu/metrics/host/usage",
    "images": [],
@@ -18912,7 +18912,7 @@
   },
   {
    "catalog_rows": [],
-   "changed": "2026-12-21",
+   "changed": "2026-12-01",
    "fingerprint": "13dfc321994a3e1eb3fe3ddd7e4b5f60e7dc2d4ffcf6f20dad668a6a648d378e",
    "id": "vsphere/technology/cpu/metrics/host/used",
    "images": [],
@@ -18992,7 +18992,7 @@
      "section": "symptoms"
     }
    ],
-   "changed": "2026-12-21",
+   "changed": "2026-12-01",
    "fingerprint": "acf0b7b0d4178221d61aa1585b32306529123a392c092902cf8176879f54efd1",
    "id": "vsphere/technology/cpu/metrics/host/utilization",
    "images": [],
@@ -19061,7 +19061,7 @@
   },
   {
    "catalog_rows": [],
-   "changed": "2026-12-21",
+   "changed": "2026-12-01",
    "fingerprint": "3a7cbf640dbc72eeae3d995fedd7b6f7b0edcc0734bae680b3a2521c23b71906",
    "id": "vsphere/technology/cpu/metrics/host/wait",
    "images": [],
@@ -19112,7 +19112,7 @@
   },
   {
    "catalog_rows": [],
-   "changed": "2026-12-21",
+   "changed": "2026-12-01",
    "fingerprint": "b5591dc979b0e7fac48488c2e8aa691800309060925b26add10b37da33025e6a",
    "id": "vsphere/technology/cpu/metrics/virtual-motherboard/co-stop",
    "images": [
@@ -19407,7 +19407,7 @@
   },
   {
    "catalog_rows": [],
-   "changed": "2026-12-21",
+   "changed": "2026-12-01",
    "fingerprint": "cfd904c8b9506bf2bc034cfc393805606f7df78a8598b048bb2b7dd207ed4ac3",
    "id": "vsphere/technology/cpu/metrics/virtual-motherboard/idle",
    "images": [],
@@ -19488,7 +19488,7 @@
      "section": "rules"
     }
    ],
-   "changed": "2026-12-21",
+   "changed": "2026-12-01",
    "fingerprint": "57a0bd0241503863f75409abe1aa87c80ba499bfca8827f2c137c4fc4d90ece9",
    "id": "vsphere/technology/cpu/metrics/virtual-motherboard/idle-vm",
    "images": [],
@@ -19681,7 +19681,7 @@
      "section": "symptoms"
     }
    ],
-   "changed": "2026-12-21",
+   "changed": "2026-12-01",
    "fingerprint": "06b329eaa56a62d3ab883f33b01cfdd347707f1c0e058460d4989f2f750f5680",
    "id": "vsphere/technology/cpu/metrics/virtual-motherboard/net-run",
    "images": [],
@@ -19748,7 +19748,7 @@
   },
   {
    "catalog_rows": [],
-   "changed": "2026-12-21",
+   "changed": "2026-12-01",
    "fingerprint": "7fd13afcfabf411f550e5792f487ed24c9178a6f436028e0be2ca65206b29b88",
    "id": "vsphere/technology/cpu/metrics/virtual-motherboard/other-wait",
    "images": [],
@@ -19819,7 +19819,7 @@
   },
   {
    "catalog_rows": [],
-   "changed": "2026-12-21",
+   "changed": "2026-12-01",
    "fingerprint": "f36f164060de540f9b88c69b400b86b31e39fefbc4922dd44df64a2763732d55",
    "id": "vsphere/technology/cpu/metrics/virtual-motherboard/overlap",
    "images": [
@@ -20039,7 +20039,7 @@
      "section": "rows"
     }
    ],
-   "changed": "2026-12-21",
+   "changed": "2026-12-01",
    "fingerprint": "ba9fc48fbc8326c3e2b973b013f34505a777362313b82f78a3e9eb27cabeb493",
    "id": "vsphere/technology/cpu/metrics/virtual-motherboard/ready",
    "images": [
@@ -20156,7 +20156,7 @@
   },
   {
    "catalog_rows": [],
-   "changed": "2026-12-21",
+   "changed": "2026-12-01",
    "fingerprint": "43dbdc500697400b50fbb09cc772e38a2ca9322c346557fbf48891f6d9378e0b",
    "id": "vsphere/technology/cpu/metrics/virtual-motherboard/run",
    "images": [],
@@ -20244,7 +20244,7 @@
   },
   {
    "catalog_rows": [],
-   "changed": "2026-12-21",
+   "changed": "2026-12-01",
    "fingerprint": "bf96fd9e78f92987d369344f0943ae724ba127ee733183f048136df9023d25b2",
    "id": "vsphere/technology/cpu/metrics/virtual-motherboard/swap-wait",
    "images": [],
@@ -20307,7 +20307,7 @@
   },
   {
    "catalog_rows": [],
-   "changed": "2026-12-21",
+   "changed": "2026-12-01",
    "fingerprint": "6c23e0baa618e0ac9b35dabeff22ec4cce5df0d7f79d79479f018c2fa611b23d",
    "id": "vsphere/technology/cpu/metrics/virtual-motherboard/system",
    "images": [
@@ -20508,7 +20508,7 @@
      "section": "rows"
     }
    ],
-   "changed": "2026-12-21",
+   "changed": "2026-12-01",
    "fingerprint": "2b8f338960c0fd8114226a70e0a8cb8634d832f545dea06980faab1ae53dbf95",
    "id": "vsphere/technology/cpu/metrics/virtual-motherboard/usage",
    "images": [
@@ -20608,7 +20608,7 @@
   },
   {
    "catalog_rows": [],
-   "changed": "2026-12-21",
+   "changed": "2026-12-01",
    "fingerprint": "596b07abe1a0936868b03def00cdc59ba8d638606ea71b8b33ef91c8cf8c27c1",
    "id": "vsphere/technology/cpu/metrics/virtual-motherboard/usage-disparity",
    "images": [
@@ -20695,7 +20695,7 @@
   },
   {
    "catalog_rows": [],
-   "changed": "2026-12-21",
+   "changed": "2026-12-01",
    "fingerprint": "2fbdc8984a518ccf8c068c41028951ee3919cd5c4baf8aec65216ddb2b19712e",
    "id": "vsphere/technology/cpu/metrics/virtual-motherboard/used",
    "images": [
@@ -20805,7 +20805,7 @@
   },
   {
    "catalog_rows": [],
-   "changed": "2026-12-21",
+   "changed": "2026-12-01",
    "fingerprint": "cb8ee9683876b03b81d81dcbd20f2a61e8ca2d535dd7f34202b03924e3ca689a",
    "id": "vsphere/technology/cpu/metrics/virtual-motherboard/wait",
    "images": [],
@@ -21533,7 +21533,7 @@
      "section": "rows"
     }
    ],
-   "changed": "2026-12-21",
+   "changed": "2026-12-01",
    "fingerprint": "7af35e8dfe1f4a2d9a8e67404c9bd2277414fd7e2c2592dad2ea7a0c19042e51",
    "id": "vsphere/technology/gpu/gpu-monitoring",
    "images": [],
@@ -21678,7 +21678,7 @@
   },
   {
    "catalog_rows": [],
-   "changed": "2026-12-21",
+   "changed": "2026-12-01",
    "fingerprint": "5bb684b9a7b17e84efcf00a8cb4132fa5d5d5f4216458d4adb523ff74b6b9f22",
    "id": "vsphere/technology/memory/concepts/ballooning",
    "images": [
@@ -21769,7 +21769,7 @@
   },
   {
    "catalog_rows": [],
-   "changed": "2026-12-21",
+   "changed": "2026-12-01",
    "fingerprint": "c7abf74f966f0879a734d0fdca1e9ac4893017e451e10aad719be27657ffaf79",
    "id": "vsphere/technology/memory/concepts/guest-os-vs-vm-memory",
    "images": [
@@ -21886,7 +21886,7 @@
   },
   {
    "catalog_rows": [],
-   "changed": "2026-12-21",
+   "changed": "2026-12-01",
    "fingerprint": "d0649c60047a00b0218fc0249e1142d341613587aa91067c625090e0a25b7100",
    "id": "vsphere/technology/memory/concepts/host-memory-states",
    "images": [
@@ -22011,7 +22011,7 @@
   },
   {
    "catalog_rows": [],
-   "changed": "2026-12-21",
+   "changed": "2026-12-01",
    "fingerprint": "7c2c718985f5b1140a7835fde380adf8210c4861342be85d63581dd19b1cc6c9",
    "id": "vsphere/technology/memory/concepts/large-memory-pages",
    "images": [],
@@ -22080,7 +22080,7 @@
   },
   {
    "catalog_rows": [],
-   "changed": "2026-12-21",
+   "changed": "2026-12-01",
    "fingerprint": "24af7504e001fba5977b45f5eb8bf386b9b51b49579a1dbf8d6cdd93a7d5069a",
    "id": "vsphere/technology/memory/concepts/memory-as-storage",
    "images": [],
@@ -22142,7 +22142,7 @@
   },
   {
    "catalog_rows": [],
-   "changed": "2026-12-21",
+   "changed": "2026-12-01",
    "fingerprint": "f1043c7b8ac14c2dcf03c78acd821b03cee4679524afe249a33492f3ef94ac7e",
    "id": "vsphere/technology/memory/concepts/memory-capacity",
    "images": [],
@@ -22208,7 +22208,7 @@
   },
   {
    "catalog_rows": [],
-   "changed": "2026-12-21",
+   "changed": "2026-12-01",
    "fingerprint": "cfa5ea81f1fe9cb061a45b2447021fbeb354e86acac25322c0843c8f50d89621",
    "id": "vsphere/technology/memory/concepts/memory-layers",
    "images": [
@@ -22332,7 +22332,7 @@
   },
   {
    "catalog_rows": [],
-   "changed": "2026-12-21",
+   "changed": "2026-12-01",
    "fingerprint": "b6ae0b6946ffe5b862f6aecc01dca2e6a2eb0c97b1bfede88471e2d831511278",
    "id": "vsphere/technology/memory/concepts/memory-limit",
    "images": [],
@@ -22446,7 +22446,7 @@
      "section": "rows"
     }
    ],
-   "changed": "2026-12-21",
+   "changed": "2026-12-01",
    "fingerprint": "b313c69720b33fabdaa22b40b1c205eb2d267c3a4a16810f2b48798731a308c8",
    "id": "vsphere/technology/memory/concepts/memory-overhead",
    "images": [],
@@ -22771,7 +22771,7 @@
      "section": "rows"
     }
    ],
-   "changed": "2026-12-21",
+   "changed": "2026-12-01",
    "fingerprint": "a2e08e28c1c9707d2cbcb6733f02b141b6f52b14c54cb172d5566fa2506a2b57",
    "id": "vsphere/technology/memory/concepts/memory-tiering",
    "images": [],
@@ -22877,7 +22877,7 @@
   },
   {
    "catalog_rows": [],
-   "changed": "2026-12-21",
+   "changed": "2026-12-01",
    "fingerprint": "a59ca6b7d51602eb89570f565d15632a7b96185f86e38dfcc0e00d668d1fade9",
    "id": "vsphere/technology/memory/concepts/page-sharing",
    "images": [],
@@ -22941,7 +22941,7 @@
   },
   {
    "catalog_rows": [],
-   "changed": "2026-12-21",
+   "changed": "2026-12-01",
    "fingerprint": "16ba9ab98818fadc114d625ec85eaa3b45bf7e52b51d99e80cc13fe694ede50c",
    "id": "vsphere/technology/memory/concepts/swap-and-compression",
    "images": [
@@ -23057,7 +23057,7 @@
   },
   {
    "catalog_rows": [],
-   "changed": "2026-12-21",
+   "changed": "2026-12-01",
    "fingerprint": "178bf27a9f700b4597e69edb7e0970113b040580f1ae7d53fe8982eaae10320d",
    "id": "vsphere/technology/memory/configuration/host-level-swapping",
    "images": [],
@@ -23136,7 +23136,7 @@
   },
   {
    "catalog_rows": [],
-   "changed": "2026-12-21",
+   "changed": "2026-12-01",
    "fingerprint": "2b7e27d03e645d8ffa2485cfae85e96953ead4c508e5eeaeb7486b652b6478fc",
    "id": "vsphere/technology/memory/configuration/memory-hardware",
    "images": [],
@@ -23187,7 +23187,7 @@
   },
   {
    "catalog_rows": [],
-   "changed": "2026-12-21",
+   "changed": "2026-12-01",
    "fingerprint": "e483d1b806e4198ef932a3d7bcf965eaddadc637c5a8da1ac28b0cd0973cbf7f",
    "id": "vsphere/technology/memory/configuration/memory-sizing",
    "images": [],
@@ -23529,7 +23529,7 @@
      "section": "rows"
     }
    ],
-   "changed": "2026-12-21",
+   "changed": "2026-12-01",
    "fingerprint": "64fc90cb45e5bfc9ec5f3add79ae86c0cbce02e2deb6d3036492347cfd91e7a8",
    "id": "vsphere/technology/memory/metrics/cluster/consumed",
    "images": [],
@@ -23591,7 +23591,7 @@
      "section": "rows"
     }
    ],
-   "changed": "2026-12-21",
+   "changed": "2026-12-01",
    "fingerprint": "f40e2907203159f487ba7ab955136ec5796c62976627022440c1a77e9fd0449b",
    "id": "vsphere/technology/memory/metrics/cluster/usage",
    "images": [],
@@ -23695,7 +23695,7 @@
      "section": "rows"
     }
    ],
-   "changed": "2026-12-21",
+   "changed": "2026-12-01",
    "fingerprint": "83874d83075cfd2a8da469d10bc30c194b88a2a69b2369f8f809269d4d67da72",
    "id": "vsphere/technology/memory/metrics/comparisons/host-memory-metrics",
    "images": [
@@ -23799,7 +23799,7 @@
   },
   {
    "catalog_rows": [],
-   "changed": "2026-12-21",
+   "changed": "2026-12-01",
    "fingerprint": "21a249d6753fe1cde86cdd93397df1e7c4c2257471776491b7ffa077cbd25b18",
    "id": "vsphere/technology/memory/metrics/comparisons/vm-memory-metrics",
    "images": [
@@ -24096,7 +24096,7 @@
      "section": "rows"
     }
    ],
-   "changed": "2026-12-21",
+   "changed": "2026-12-01",
    "fingerprint": "842edb6ad828c57b3111d5c87d711b08e439eb6fc9190d414a376bd05871dcfe",
    "id": "vsphere/technology/memory/metrics/host/ballooned",
    "images": [
@@ -24171,7 +24171,7 @@
   },
   {
    "catalog_rows": [],
-   "changed": "2026-12-21",
+   "changed": "2026-12-01",
    "fingerprint": "bb9ce41ceb031eae83b369d4f9433aa3eef0025377b3e0ea52ec6d9f9d5aba01",
    "id": "vsphere/technology/memory/metrics/host/compressed",
    "images": [
@@ -24292,7 +24292,7 @@
      "section": "rows"
     }
    ],
-   "changed": "2026-12-21",
+   "changed": "2026-12-01",
    "fingerprint": "0f70f44e43c83a58033681913ee543e79ce2177a99ce2abbbcfe9e5c4e7e4244",
    "id": "vsphere/technology/memory/metrics/host/consumed",
    "images": [
@@ -24423,7 +24423,7 @@
      "section": "rows"
     }
    ],
-   "changed": "2026-12-21",
+   "changed": "2026-12-01",
    "fingerprint": "b62a25742740407606b1713e9a54b7109c103af720b8306812ebd27db6022f74",
    "id": "vsphere/technology/memory/metrics/host/granted",
    "images": [
@@ -24496,7 +24496,7 @@
   },
   {
    "catalog_rows": [],
-   "changed": "2026-12-21",
+   "changed": "2026-12-01",
    "fingerprint": "7e040a24ef1ca197837a1fbc4a2fb7d419117d2fa370efa7a39312322a4b591e",
    "id": "vsphere/technology/memory/metrics/host/latency",
    "images": [],
@@ -24547,7 +24547,7 @@
   },
   {
    "catalog_rows": [],
-   "changed": "2026-12-21",
+   "changed": "2026-12-01",
    "fingerprint": "c7d4dd6b022534fbd98e7c02aa2bbedd8142f4411d68d21c7a855ef9a34ca3ab",
    "id": "vsphere/technology/memory/metrics/host/reservation",
    "images": [],
@@ -24627,7 +24627,7 @@
      "section": "rows"
     }
    ],
-   "changed": "2026-12-21",
+   "changed": "2026-12-01",
    "fingerprint": "9a8a86a4a9ecf0668a5d107d00c5fa93ae4f835174568f85624cb5a46d386602",
    "id": "vsphere/technology/memory/metrics/host/shared",
    "images": [
@@ -24703,7 +24703,7 @@
   },
   {
    "catalog_rows": [],
-   "changed": "2026-12-21",
+   "changed": "2026-12-01",
    "fingerprint": "6bdc6be4b491e4987843a059e700095fe8accc7dde6bcc32d9d728021b39c8f5",
    "id": "vsphere/technology/memory/metrics/host/state",
    "images": [],
@@ -24804,7 +24804,7 @@
      "section": "rows"
     }
    ],
-   "changed": "2026-12-21",
+   "changed": "2026-12-01",
    "fingerprint": "4dc968106c4794b96aaa4c238d45d484ba0a4f45b9b81231def544fd7b1adfd6",
    "id": "vsphere/technology/memory/metrics/host/swap-used",
    "images": [
@@ -24891,7 +24891,7 @@
      "section": "rows"
     }
    ],
-   "changed": "2026-12-21",
+   "changed": "2026-12-01",
    "fingerprint": "bcd5caa5d28fbd47c21241791438184fe8f99cd64617535a4d978267c2a9a2ac",
    "id": "vsphere/technology/memory/metrics/host/usage",
    "images": [],
@@ -24945,7 +24945,7 @@
   },
   {
    "catalog_rows": [],
-   "changed": "2026-12-21",
+   "changed": "2026-12-01",
    "fingerprint": "e6098e6161ae602ada0aaa00b96995df19a88f1953ca2d508746fb8b9798e170",
    "id": "vsphere/technology/memory/metrics/host/utilization",
    "images": [
@@ -25048,7 +25048,7 @@
      "section": "rows"
     }
    ],
-   "changed": "2026-12-21",
+   "changed": "2026-12-01",
    "fingerprint": "95a669d4f42cc1ad03e1f591b28b6466036e7d16b65ceb3e9ff8db905d7d5b4c",
    "id": "vsphere/technology/memory/metrics/virtual-motherboard/active",
    "images": [
@@ -25147,7 +25147,7 @@
      "section": "rows"
     }
    ],
-   "changed": "2026-12-21",
+   "changed": "2026-12-01",
    "fingerprint": "eba8636627bcbd93113e479cba44fa0fcf28c8594a6f08a9b8b2195bc555b991",
    "id": "vsphere/technology/memory/metrics/virtual-motherboard/balloon-target",
    "images": [],
@@ -25250,7 +25250,7 @@
      "section": "rows"
     }
    ],
-   "changed": "2026-12-21",
+   "changed": "2026-12-01",
    "fingerprint": "39b04ca5c4b73d35dbf00ef4c64c5ea5eae7131984579906024095f7818254b6",
    "id": "vsphere/technology/memory/metrics/virtual-motherboard/ballooned",
    "images": [],
@@ -25315,7 +25315,7 @@
   },
   {
    "catalog_rows": [],
-   "changed": "2026-12-21",
+   "changed": "2026-12-01",
    "fingerprint": "83c6e8d94fb8bafba224cc0829ed422bebbb8ac5c60e67fe9ab2d775844e2e88",
    "id": "vsphere/technology/memory/metrics/virtual-motherboard/compressed",
    "images": [],
@@ -25444,7 +25444,7 @@
      "section": "rows"
     }
    ],
-   "changed": "2026-12-21",
+   "changed": "2026-12-01",
    "fingerprint": "75b0cd4f7506d4fd38ca497c19d0ff0a91599d184349f87d47f4bf45809e5ba8",
    "id": "vsphere/technology/memory/metrics/virtual-motherboard/consumed",
    "images": [],
@@ -25522,7 +25522,7 @@
   },
   {
    "catalog_rows": [],
-   "changed": "2026-12-21",
+   "changed": "2026-12-01",
    "fingerprint": "9a6d484393d8bf154d644a5b3d7b7cb2bcdcbd2d48103c2ecc07be89b349df31",
    "id": "vsphere/technology/memory/metrics/virtual-motherboard/entitlement",
    "images": [],
@@ -25577,7 +25577,7 @@
   },
   {
    "catalog_rows": [],
-   "changed": "2026-12-21",
+   "changed": "2026-12-01",
    "fingerprint": "794709f39b816d9abe02e6a737d89442d6b6b2bb67f1ab7e6d63dad10c533026",
    "id": "vsphere/technology/memory/metrics/virtual-motherboard/granted",
    "images": [
@@ -25898,7 +25898,7 @@
      "section": "rows"
     }
    ],
-   "changed": "2026-12-21",
+   "changed": "2026-12-01",
    "fingerprint": "99eb350626bdcdb6dce740ac7f6bd7f89eef683dd6897807f2465e3d1ae146f8",
    "id": "vsphere/technology/memory/metrics/virtual-motherboard/overhead",
    "images": [],
@@ -25971,7 +25971,7 @@
      "section": "rows"
     }
    ],
-   "changed": "2026-12-21",
+   "changed": "2026-12-01",
    "fingerprint": "142981369ccc5c8b516ee6bb7038751a699ff6b6952e72127f2d43323a8b3855",
    "id": "vsphere/technology/memory/metrics/virtual-motherboard/shared",
    "images": [
@@ -26175,7 +26175,7 @@
      "section": "rows"
     }
    ],
-   "changed": "2026-12-21",
+   "changed": "2026-12-01",
    "fingerprint": "ff593cbdcc2f6f097d436f7251559b6ad2cb2fce9cee6e2d2594ddb2aaf6f087",
    "id": "vsphere/technology/memory/metrics/virtual-motherboard/swap-out-rate",
    "images": [],
@@ -26232,7 +26232,7 @@
   },
   {
    "catalog_rows": [],
-   "changed": "2026-12-21",
+   "changed": "2026-12-01",
    "fingerprint": "31508a267a7bc25b46204d76bfa3c9ade8677a4b963615732d9dfd59dc7c1b96",
    "id": "vsphere/technology/memory/metrics/virtual-motherboard/swap-target",
    "images": [
@@ -26328,7 +26328,7 @@
      "section": "rows"
     }
    ],
-   "changed": "2026-12-21",
+   "changed": "2026-12-01",
    "fingerprint": "37b378fee87900af15b2bfb2c08a16ab158a2d01993612d4ad18e8ac0104933e",
    "id": "vsphere/technology/memory/metrics/virtual-motherboard/swapped",
    "images": [],
@@ -26444,7 +26444,7 @@
      "section": "rows"
     }
    ],
-   "changed": "2026-12-21",
+   "changed": "2026-12-01",
    "fingerprint": "1fa9b0579e92ef2abec139379b4bdb0a94312e2ed0ad86b82c32c97035ec8a5e",
    "id": "vsphere/technology/memory/metrics/virtual-motherboard/usage",
    "images": [
@@ -26531,7 +26531,7 @@
   },
   {
    "catalog_rows": [],
-   "changed": "2026-12-21",
+   "changed": "2026-12-01",
    "fingerprint": "8518fa90fb8877ff7f1341b581d8c3f3d7435f3a8d8fd3c2d32d39177e9e25ec",
    "id": "vsphere/technology/memory/metrics/virtual-motherboard/utilization",
    "images": [],
@@ -26596,7 +26596,7 @@
   },
   {
    "catalog_rows": [],
-   "changed": "2026-12-21",
+   "changed": "2026-12-01",
    "fingerprint": "6d383ef4356e761ee9ee61597de4a9cbd738e28e53fe4af1d9a72e9d9fa2b22e",
    "id": "vsphere/technology/memory/metrics/virtual-motherboard/zero-pages",
    "images": [
@@ -26903,7 +26903,7 @@
   },
   {
    "catalog_rows": [],
-   "changed": "2026-12-21",
+   "changed": "2026-12-01",
    "fingerprint": "f975c42121fb59b6c09f1864846a8078e43a7b362a2f64b7556dc3c651011993",
    "id": "vsphere/technology/network/concepts/netioc",
    "images": [],
@@ -27079,7 +27079,7 @@
   },
   {
    "catalog_rows": [],
-   "changed": "2026-12-21",
+   "changed": "2026-12-01",
    "fingerprint": "dbf9a1067eff583c58cba45cf39dde4dfa36f1938f09fc7f82f163acf646fcae",
    "id": "vsphere/technology/network/concepts/network-observability",
    "images": [
@@ -27318,7 +27318,7 @@
   },
   {
    "catalog_rows": [],
-   "changed": "2026-12-21",
+   "changed": "2026-12-01",
    "fingerprint": "a1fbb226e68b43e4c278d90c8c60e791c808c88d06d041fb682e6086b28ca6d8",
    "id": "vsphere/technology/network/concepts/packet-drop-accounting",
    "images": [],
@@ -27377,7 +27377,7 @@
   },
   {
    "catalog_rows": [],
-   "changed": "2026-12-21",
+   "changed": "2026-12-01",
    "fingerprint": "27ffd29540a398a6db590a2e9172b972583249be0bdc7270d8f8fc44ddccc66e",
    "id": "vsphere/technology/network/concepts/passthrough-and-offload",
    "images": [],
@@ -27438,7 +27438,7 @@
   },
   {
    "catalog_rows": [],
-   "changed": "2026-12-21",
+   "changed": "2026-12-01",
    "fingerprint": "18373ae25ad90ba13cfbcf28353673c0e0c981d3af3796eddca4ffb52441f810",
    "id": "vsphere/technology/network/configuration/network-configuration-review",
    "images": [],
@@ -27505,7 +27505,7 @@
   },
   {
    "catalog_rows": [],
-   "changed": "2026-12-21",
+   "changed": "2026-12-01",
    "fingerprint": "ec64c6d693faf0eb4779d7450e823530b09c73f510923512f3455ac854637fdc",
    "id": "vsphere/technology/network/configuration/rss-and-interrupt-coalescing",
    "images": [],
@@ -27558,7 +27558,7 @@
   },
   {
    "catalog_rows": [],
-   "changed": "2026-12-21",
+   "changed": "2026-12-01",
    "fingerprint": "4ceedda2c61b03961003095e52caea0c83a379df0cc98b5eb348c461f9fd4c47",
    "id": "vsphere/technology/network/configuration/splitrx-mode",
    "images": [],
@@ -27954,7 +27954,7 @@
      "section": "rows"
     }
    ],
-   "changed": "2026-12-21",
+   "changed": "2026-12-01",
    "fingerprint": "d798818919612f1225363d7016f1b8cfa2b9b81bb1d61602557b31537d0a4c92",
    "id": "vsphere/technology/network/metrics/distributed-switch/packets",
    "images": [],
@@ -28173,7 +28173,7 @@
   },
   {
    "catalog_rows": [],
-   "changed": "2026-12-21",
+   "changed": "2026-12-01",
    "fingerprint": "d1b625b304ad92b86dee29a5318d14d6326069f20a6cbd028477f0d66c0f7d52",
    "id": "vsphere/technology/network/metrics/host/errors",
    "images": [
@@ -28450,7 +28450,7 @@
      "section": "rows"
     }
    ],
-   "changed": "2026-12-21",
+   "changed": "2026-12-01",
    "fingerprint": "818cc96ed594ccd144ed59e50c6cf5ba4d298038068b178d66e5bb3c2478c295",
    "id": "vsphere/technology/network/metrics/host/throughput",
    "images": [
@@ -28900,7 +28900,7 @@
      "section": "rows"
     }
    ],
-   "changed": "2026-12-21",
+   "changed": "2026-12-01",
    "fingerprint": "f48c3c494f52351bffa7fc31328236b669f637701bfa511fff5480665ae34020",
    "id": "vsphere/technology/network/metrics/virtual-motherboard/throughput",
    "images": [],
@@ -28957,7 +28957,7 @@
   },
   {
    "catalog_rows": [],
-   "changed": "2026-12-21",
+   "changed": "2026-12-01",
    "fingerprint": "f739b682d47331f966cebae0fa93e8506758114c10c6c6833287f208cbbbf474",
    "id": "vsphere/technology/network/metrics/vm-network-metrics",
    "images": [],
@@ -29107,7 +29107,7 @@
   },
   {
    "catalog_rows": [],
-   "changed": "2026-12-21",
+   "changed": "2026-12-01",
    "fingerprint": "1e89c49de017ebbc2ff2db3e0e422e14b22319cdf1b84ab5e5a018c3642dab04",
    "id": "vsphere/technology/storage/concepts/esxi-storage-io-path",
    "images": [],
@@ -29262,7 +29262,7 @@
   },
   {
    "catalog_rows": [],
-   "changed": "2026-12-21",
+   "changed": "2026-12-01",
    "fingerprint": "655d19065cc7ce92013466b15feb8f97fbc3e8160bf9dcdd3c05f059a1f604b0",
    "id": "vsphere/technology/storage/concepts/guest-os-vs-vm-storage",
    "images": [
@@ -29340,7 +29340,7 @@
   },
   {
    "catalog_rows": [],
-   "changed": "2026-12-21",
+   "changed": "2026-12-01",
    "fingerprint": "11dc48f3698539e150a71827f4ebbee3faa9617ec45a585ecd9488e6a2886048",
    "id": "vsphere/technology/storage/concepts/ip-storage-network-accounting",
    "images": [],
@@ -29402,7 +29402,7 @@
   },
   {
    "catalog_rows": [],
-   "changed": "2026-12-21",
+   "changed": "2026-12-01",
    "fingerprint": "21d10c2f2d87cab6393dd710b719422692685a0d32e9fdea752d5790902dd4d0",
    "id": "vsphere/technology/storage/concepts/snapshot-impact",
    "images": [
@@ -29482,7 +29482,7 @@
   },
   {
    "catalog_rows": [],
-   "changed": "2026-12-21",
+   "changed": "2026-12-01",
    "fingerprint": "1ad5fec05fff4a70998a984fbc1b5651fd6217fb078cbb53e0349e690f76ad8a",
    "id": "vsphere/technology/storage/concepts/storage-dimensions",
    "images": [],
@@ -29541,7 +29541,7 @@
   },
   {
    "catalog_rows": [],
-   "changed": "2026-12-21",
+   "changed": "2026-12-01",
    "fingerprint": "871cd32659c0215fc8a121b20d47c5e05ca9f1fca56c9a6f4092aace52a2f0f1",
    "id": "vsphere/technology/storage/concepts/storage-layers",
    "images": [
@@ -29855,7 +29855,7 @@
      "section": "rows"
     }
    ],
-   "changed": "2026-12-21",
+   "changed": "2026-12-01",
    "fingerprint": "b25ffc5d0d457eb723805abc1d1742f4a71d7b1930c770260dd0eb0439be43c3",
    "id": "vsphere/technology/storage/concepts/vm-files",
    "images": [
@@ -29976,7 +29976,7 @@
      "section": "symptoms"
     }
    ],
-   "changed": "2026-12-21",
+   "changed": "2026-12-01",
    "fingerprint": "57bb0bf931e0dabd2596456941215cc7b4ca4896345045be2575ec80519c891f",
    "id": "vsphere/technology/storage/datastore-space-headroom",
    "images": [],
@@ -30184,7 +30184,7 @@
   },
   {
    "catalog_rows": [],
-   "changed": "2026-12-21",
+   "changed": "2026-12-01",
    "fingerprint": "7b17e4d95a411e7ce3c28aaefc90b7bfa18800995217b6af8e01f723b49669d7",
    "id": "vsphere/technology/storage/metrics/datastore/virtual-disk",
    "images": [],
@@ -30429,7 +30429,7 @@
      "section": "rows"
     }
    ],
-   "changed": "2026-12-21",
+   "changed": "2026-12-01",
    "fingerprint": "cc411b1ad13929c7627d49ce9164b8b38d6bb4247dadba30e24502d39faf79da",
    "id": "vsphere/technology/storage/metrics/host/datastore",
    "images": [
@@ -30819,7 +30819,7 @@
      "section": "rows"
     }
    ],
-   "changed": "2026-12-21",
+   "changed": "2026-12-01",
    "fingerprint": "448eef42f6bb87834eb4de5f1d9f1d7808d8e465695f45f0857cbdd4d13c6e2c",
    "id": "vsphere/technology/storage/metrics/virtual-motherboard/datastore",
    "images": [],
@@ -31427,7 +31427,7 @@
      "section": "rows"
     }
    ],
-   "changed": "2026-12-21",
+   "changed": "2026-12-01",
    "fingerprint": "aa2529ecccb4f7ece78d2a16c03596ec6728b5c856721623f71be74c7e4880e1",
    "id": "vsphere/technology/storage/metrics/virtual-motherboard/disk-space",
    "images": [],
@@ -31530,7 +31530,7 @@
      "section": "symptoms"
     }
    ],
-   "changed": "2026-12-21",
+   "changed": "2026-12-01",
    "fingerprint": "9bb18bf2cff0c812315d5f1a552dc61ad2e744fc34d49e851390317c5b165c17",
    "id": "vsphere/technology/storage/metrics/virtual-motherboard/iops",
    "images": [
@@ -31610,7 +31610,7 @@
   },
   {
    "catalog_rows": [],
-   "changed": "2026-12-21",
+   "changed": "2026-12-01",
    "fingerprint": "aa71900aae167137779ee9e40e0ee4cb76c3aaa72e1b1a6f2c4dcd422be4220d",
    "id": "vsphere/technology/storage/metrics/virtual-motherboard/outstanding-io",
    "images": [],
@@ -31744,7 +31744,7 @@
      "section": "rows"
     }
    ],
-   "changed": "2026-12-21",
+   "changed": "2026-12-01",
    "fingerprint": "681f17b81eaabe11de289f0b08d97b3f9e13d630c55d2704b42ac15e0fdc69ce",
    "id": "vsphere/technology/storage/metrics/virtual-motherboard/virtual-disk",
    "images": [
@@ -31830,7 +31830,7 @@
   },
   {
    "catalog_rows": [],
-   "changed": "2026-12-21",
+   "changed": "2026-12-01",
    "fingerprint": "cb8879d43f3e3bb9fe16b66d5bef3e6789fab7c5ba898a988ce6ab798fbc3773",
    "id": "vsphere/technology/storage/storage-configuration-review",
    "images": [],
@@ -32160,7 +32160,7 @@
   },
   {
    "catalog_rows": [],
-   "changed": "2026-12-21",
+   "changed": "2026-12-01",
    "fingerprint": "06e874b9bede3cd4f691a4c55de06a758175fc0df023aeb5b60e3779ceb70128",
    "id": "vsphere/tools/esxtop/cpu",
    "images": [
@@ -32298,7 +32298,7 @@
   },
   {
    "catalog_rows": [],
-   "changed": "2026-12-21",
+   "changed": "2026-12-01",
    "fingerprint": "98bfd67bc3b4975677b144a5cca40b2f385b3eca02a7931d6bb296eacad750bf",
    "id": "vsphere/tools/esxtop/memory",
    "images": [
@@ -32459,7 +32459,7 @@
   },
   {
    "catalog_rows": [],
-   "changed": "2026-12-21",
+   "changed": "2026-12-01",
    "fingerprint": "c1301e6938b0bbda21a6581f8e22fc2cc158359ad0eee3643f2bf26d77040f20",
    "id": "vsphere/tools/esxtop/network-units-vs-vsphere-client",
    "images": [],
@@ -32508,7 +32508,7 @@
   },
   {
    "catalog_rows": [],
-   "changed": "2026-12-21",
+   "changed": "2026-12-01",
    "fingerprint": "d106cfec1c9c524e00ff71918dd286cdf31bae5bdf275e4ba7a4534c59a4907a",
    "id": "vsphere/tools/esxtop/overview",
    "images": [
@@ -32588,7 +32588,7 @@
   },
   {
    "catalog_rows": [],
-   "changed": "2026-12-21",
+   "changed": "2026-12-01",
    "fingerprint": "a5da9a388155aa0f52e4390a3e8d87a0272e1e0ecf31c282e5a8502207e537b0",
    "id": "vsphere/tools/esxtop/storage",
    "images": [
@@ -32758,7 +32758,7 @@
   },
   {
    "catalog_rows": [],
-   "changed": "2026-12-21",
+   "changed": "2026-12-01",
    "fingerprint": "5ebba01fb8b56eb1972c9bbfacf07ea1f47ea69acc99557b6c7c67ebb63f3b6b",
    "id": "vsphere/tools/vsphere-client/vcenter-statistics",
    "images": [],

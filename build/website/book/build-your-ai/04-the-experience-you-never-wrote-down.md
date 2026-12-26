@@ -39,7 +39,7 @@ Look at one of your own articles. It gives the conclusion. Does it say what you 
 
 ## The example
 
-A customer's car used far more fuel than the year before. The mechanic measured it, and it was true. The tyres, the brakes and the engine were all fine. But the owner had changed jobs, and a 40-minute drive had become a 5-minute one. A cold engine burns more fuel, and this one never got warm. Then the interviewer asks:
+A customer's car used far more fuel for each 100 kilometres than the year before. The mechanic measured it, and it was true. The tyres, the brakes and the engine were all fine. But the owner had changed jobs, and a 40-minute drive had become a 5-minute one. A cold engine burns more fuel, and this one never got warm. Then the interviewer asks:
 
 > When does your rule about short trips fail?
 >
@@ -54,7 +54,7 @@ A customer's car used far more fuel than the year before. The mechanic measured 
 
 ## A lesson from Agent E2
 
-Iwan had already written his book when he started on Agent E2. It still took [about 275 written questions](https://github.com/e1-rahabok/agent-e2/blob/main/project/author-questions-resolved.md) to get out what the book didn't say. Several of his answers name a condition. After giving a rule of thumb, he added: "It depends on the metric."
+Iwan had already written his book when he started on Agent E2. It was not enough. [More than 240 written questions](https://github.com/e1-rahabok/agent-e2/blob/main/project/author-questions-resolved.md) followed, and most of them have his answer. Several answers name a condition. After giving a rule of thumb, he added: "It depends on the metric."
 
 ## Tips
 

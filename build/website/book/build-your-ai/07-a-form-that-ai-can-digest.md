@@ -47,11 +47,13 @@ This is the draft that the mechanic got back, without checks 3 to 5:
 
 > **Fuel use of a car**
 >
-> - Also called: petrol consumption, fuel bill.
+> - Also called: petrol consumption, how far a tank goes.
 > - Fuel use is the number of litres that a car burns over 100 kilometres. (car maker's manual)
 > - Short trips raise fuel use, because a cold engine burns more fuel. The warm-up of an engine is in the file Engine. (case, 2024)
 > - Soft tyres raise fuel use, because soft tyres are harder to roll. The right pressure is in the file Tyres. (measurement, 2021)
 > - Wrong belief: "The dashboard shows my exact fuel use." The car calculates that number, so it is an estimate. Measure fuel use at the pump. (measurement, 2021)
+> - Wrong belief: "A new air filter saves fuel." A new air filter saved fuel in old cars. A modern engine adjusts the fuel to the air. Look at the trips, the tyres and the brakes. (engine manuals)
+> - Danger: if a wheel smells of burning or the car pulls to one side, stop driving and go to check 3. (judgment)
 > - Check 1: measure fuel use at the pump. If fuel use has not gone up, stop. If fuel use has gone up, go to check 2. (judgment)
 > - Check 2: ask the owner if the trips got shorter or the weather got colder. If so, tell the owner the cause. If not, go to check 3. (case, 2024)
 > - Status: draft.

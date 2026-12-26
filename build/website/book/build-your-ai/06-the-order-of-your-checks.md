@@ -45,7 +45,7 @@ The question is "Why does my car use more fuel than before?"
 
 Before the checks: if a wheel smells of burning or the car pulls to one side, stop driving and go to 3.
 
-1. Measure. Fill the tank, note the distance you drive, and fill it again. The second fill is what the car burned. Compare it, per 100 kilometres, with last year's receipts. If it hasn't gone up, stop. If it has, go to 2.
+1. Measure. Fill the tank, note the distance you drive, and fill it again. The second fill is what the car burned. Compare the litres for each 100 kilometres with last year. The receipts give the litres, and the service book gives the distances. If it hasn't gone up, stop. If it has, go to 2.
 2. Ask about the trips and the season. If the trips got shorter or the weather got cold, you have a likely cause. Tell the owner, and measure again when the trips or the weather change back. In every other case, go to 3.
 3. Look at the tyres and the brakes. Fill a soft tyre. Repair the brake of a wheel that is much hotter than the others after a drive. Then measure again. If the use is still high, go to 4.
 4. Read the fault codes of the engine. If there is one, follow the maker's instructions for it, and measure again. If there is none, go to 5.

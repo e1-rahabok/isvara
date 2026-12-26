@@ -1,6 +1,6 @@
 # The map of your field
 
-![The mechanic's map, with a verb on each arrow. The weather cools the engine and softens the tyres. Short trips keep the engine cold. A cold engine burns more, soft tyres are harder to roll, and brakes that drag hold the car back. All three raise fuel use.](images/02-map-of-the-field.svg)
+![The mechanic's map, with a verb on each arrow. The weather cools the engine, softens the tyres and thickens the air. Short trips keep the engine cold. A cold engine burns more, soft tyres are harder to roll, and brakes that drag hold the car back. Thick air holds the car back too. All of them raise fuel use.](images/02-map-of-the-field.svg)
 
 <details>
 <summary>Text of the diagram, for readers that cannot see it</summary>
@@ -17,6 +17,7 @@ Boxes, nested as drawn:
 Arrows (from, to, label):
 - Weather --> Engine
 - Weather --> Tyres
+- Weather --> Fuel use
 - Trips and driver --> Engine
 - Engine --> Fuel use
 - Tyres --> Fuel use
@@ -26,6 +27,7 @@ Notes on the diagram:
 - keep it cold
 - burns more when cold
 - cools
+- thickens the air
 - softens
 - harder to roll when soft
 - hold the car back when they drag
@@ -48,11 +50,11 @@ A beginner can learn each subject on such a list from a book. The list doesn't s
 
 ## The example
 
-The mechanic's map is the picture above. The owner of the car notices one thing, the fuel bill, so fuel use gets the circle. The causes sit in the other boxes: soft tyres, brakes that drag, an engine that stays cold on short trips. The weather has no arrow to fuel use at all. It works through the engine and the tyres, so owners seldom think of it.
+The mechanic's map is the picture above. The owner of the car notices one thing: a full tank doesn't take the car as far as before. So fuel use, the litres for each 100 kilometres, gets the circle. The causes sit in the other boxes: soft tyres, brakes that drag, an engine that stays cold on short trips. The weather has three arrows. It works in three places at once, and owners seldom think of it.
 
 These questions lead people to fuel use:
 
-- Why is my fuel bill higher?
+- Why does my car use more fuel than before?
 - How far can I drive on one tank?
 - What does this car cost me each month?
 

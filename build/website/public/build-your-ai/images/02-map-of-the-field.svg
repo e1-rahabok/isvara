@@ -18,6 +18,8 @@
   <text x="255" y="160" text-anchor="middle" font-size="15" fill="#7f8b99">cools</text>
   <path d="M 202 225 L 328 264" fill="none" stroke="#6b7785" stroke-width="3" marker-end="url(#ah)"/>
   <text x="250" y="272" text-anchor="middle" font-size="15" fill="#7f8b99">softens</text>
+  <path d="M 202 210 L 738 210" fill="none" stroke="#6b7785" stroke-width="3" marker-end="url(#ah)"/>
+  <text x="612" y="204" text-anchor="middle" font-size="15" fill="#7f8b99">thickens the air</text>
   <path d="M 425 86 L 425 118" fill="none" stroke="#6b7785" stroke-width="3" marker-end="url(#ah)"/>
   <text x="505" y="108" text-anchor="middle" font-size="15" fill="#7f8b99">keep it cold</text>
   <path d="M 522 152 L 738 192" fill="none" stroke="#6b7785" stroke-width="3" marker-end="url(#ah)"/>
