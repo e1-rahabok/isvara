@@ -15,16 +15,16 @@
   <text x="839.5" y="152.45" text-anchor="middle" font-size="15" fill="#1c2430"><tspan x="839.5" dy="0">each with what it </tspan><tspan x="839.5" dy="19.5">rests on</tspan></text>
   <path d="M 455 115.5 L 491 115.5" fill="none" stroke="#6b7785" stroke-width="2.6" marker-end="url(#ah)"/>
   <path d="M 700 115.5 L 735 115.5" fill="none" stroke="#6b7785" stroke-width="2.6" marker-end="url(#ah)"/>
-  <rect x="20" y="23.5" width="170" height="40" rx="12" fill="#e8ecf1" stroke="#8a97a6" stroke-width="2"/>
+  <rect x="20" y="23.5" width="170" height="40" rx="12" fill="#ebedf0" stroke="#8a97a6" stroke-width="2"/>
   <text x="105" y="48.26" text-anchor="middle" font-size="15.5" font-weight="bold" fill="#1c2430"><tspan x="105" dy="0">Blog posts</tspan></text>
   <path d="M 192 43.5 L 246 91.5" fill="none" stroke="#6b7785" stroke-width="2.6" marker-end="url(#ah)"/>
-  <rect x="20" y="71.5" width="170" height="40" rx="12" fill="#e8ecf1" stroke="#8a97a6" stroke-width="2"/>
+  <rect x="20" y="71.5" width="170" height="40" rx="12" fill="#ebedf0" stroke="#8a97a6" stroke-width="2"/>
   <text x="105" y="96.26" text-anchor="middle" font-size="15.5" font-weight="bold" fill="#1c2430"><tspan x="105" dy="0">Videos and talks</tspan></text>
   <path d="M 192 91.5 L 246 107.5" fill="none" stroke="#6b7785" stroke-width="2.6" marker-end="url(#ah)"/>
-  <rect x="20" y="119.5" width="170" height="40" rx="12" fill="#e8ecf1" stroke="#8a97a6" stroke-width="2"/>
+  <rect x="20" y="119.5" width="170" height="40" rx="12" fill="#ebedf0" stroke="#8a97a6" stroke-width="2"/>
   <text x="105" y="144.26" text-anchor="middle" font-size="15.5" font-weight="bold" fill="#1c2430"><tspan x="105" dy="0">Documents</tspan></text>
   <path d="M 192 139.5 L 246 123.5" fill="none" stroke="#6b7785" stroke-width="2.6" marker-end="url(#ah)"/>
-  <rect x="20" y="167.5" width="170" height="40" rx="12" fill="#e8ecf1" stroke="#8a97a6" stroke-width="2"/>
+  <rect x="20" y="167.5" width="170" height="40" rx="12" fill="#ebedf0" stroke="#8a97a6" stroke-width="2"/>
   <text x="105" y="192.26" text-anchor="middle" font-size="15.5" font-weight="bold" fill="#1c2430"><tspan x="105" dy="0">Emails</tspan></text>
   <path d="M 192 187.5 L 246 139.5" fill="none" stroke="#6b7785" stroke-width="2.6" marker-end="url(#ah)"/>
   <rect x="20" y="234" width="16" height="16" rx="4" fill="#dbe8fb" stroke="#3b7dd8" stroke-width="2"/>
@@ -33,6 +33,6 @@
   <text x="118" y="247" text-anchor="start" font-size="15" fill="#7f8b99">AI</text>
   <rect x="160" y="234" width="16" height="16" rx="4" fill="#d8f0e0" stroke="#2e9e5b" stroke-width="2"/>
   <text x="184" y="247" text-anchor="start" font-size="15" fill="#7f8b99">What you write down</text>
-  <rect x="362" y="234" width="16" height="16" rx="4" fill="#e8ecf1" stroke="#8a97a6" stroke-width="2"/>
+  <rect x="362" y="234" width="16" height="16" rx="4" fill="#ebedf0" stroke="#8a97a6" stroke-width="2"/>
   <text x="386" y="247" text-anchor="start" font-size="15" fill="#7f8b99">Other people and things</text>
 </svg>

@@ -5,7 +5,7 @@
 <details>
 <summary>Text of the diagram, for readers that cannot see it</summary>
 
-Colour key: blue = You; orange = AI; green = What you write down; blue = Other people and things.
+Colour key: blue = You; orange = AI; green = What you write down; grey = Other people and things.
 
 Boxes, nested as drawn:
 - **You publish** (You): only what is yours, and reviewed
@@ -55,7 +55,7 @@ Your website sends the question and the matching passages to an AI service on th
 <details>
 <summary>Text of the diagram, for readers that cannot see it</summary>
 
-Colour key: orange = AI; green = What you write down; blue = Other people and things.
+Colour key: orange = AI; green = What you write down; grey = Other people and things.
 
 Boxes, nested as drawn:
 - **A visitor asks** (Other people and things): "Our car drinks petrol since we moved house. Why?"

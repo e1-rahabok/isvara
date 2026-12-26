@@ -5,7 +5,7 @@
 <details>
 <summary>Text of the diagram, for readers that cannot see it</summary>
 
-Colour key: blue = You; green = What you write down; blue = Other people and things.
+Colour key: blue = You; green = What you write down; grey = Other people and things.
 
 Boxes, nested as drawn:
 - **You write your checks** (You): in the order you really do them

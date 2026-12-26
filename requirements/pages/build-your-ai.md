@@ -10,7 +10,7 @@ Opens the guide that takes a human expert, in any field, from what they know to 
 ## Sections, in order
 
 1. Title, the large sentence and the introduction, a button to page 1 and one to the example.
-2. The guide: its pages in four stages, each a card with a small drawing, its title and one line, and an arrow from each stage to the next. Inside the same section, what you need and the limits, side by side.
+2. The guide: its pages in four stages, each a card with a small drawing, its title and one line, and an arrow from each stage to the next where the four stand side by side. Inside the same section, what you need and the limits, side by side.
 3. Look inside a real agent: three examples from Agent E2, opened at `/knowledge/<id>`.
 4. An example of what is possible: a bar chart of each open model alone and with Agent E2, the frontier reference as a dashed line, one sentence that gives the margin, a link to the report, and the scores as a folded table.
 5. A last card that opens page 1.

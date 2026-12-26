@@ -22,7 +22,7 @@ export const ROLES = {
   you: { fill: '#dbe8fb', line: '#3b7dd8', key: 'You' },
   ai: { fill: '#fde6cf', line: '#d9822b', key: 'AI' },
   written: { fill: '#d8f0e0', line: '#2e9e5b', key: 'What you write down' },
-  other: { fill: '#e8ecf1', line: '#8a97a6', key: 'Other people and things' },
+  other: { fill: '#ebedf0', line: '#8a97a6', key: 'Other people and things' },
 };
 
 /** The steps and the tips fit any field, so they hold none of these words (T-CONTENT-034c). */

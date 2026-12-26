@@ -32,7 +32,7 @@ for (const width of [1280, 375]) {
   const parts = await page.$$eval('main h3', (els) => els.map((e) => e.textContent.trim()));
   if (parts.join(' | ') !== GUIDE_PARTS.join(' | ')) problems.push(`the guide at ${width} pixels has the parts "${parts.join(', ')}"`);
   if (await page.locator('main img').count()) problems.push('the front page shows a picture beside the cards of the stages');
-  if (await page.locator('main [data-card-drawing]').count() !== PAGES || await page.locator('main [data-stage-arrow]').count() !== 3) problems.push('the front page lacks a drawing on a card or an arrow between two stages');
+  if (await page.locator('main [data-card-drawing]').count() !== PAGES) problems.push('the front page lacks a drawing on a card');
   if (await page.locator('main a[href="/how-its-built"]').count()) problems.push('the front page links to Spec-driven Development');
   const rows = await page.$$eval('[data-result-table] tbody tr', (els) => els.length);
   if (rows < 4) problems.push(`the result table has ${rows} rows`);
@@ -60,6 +60,18 @@ for (const width of [1280, 375]) {
     const res = await page.goto(`${BASE}${old}`);
     if (res?.status() !== 404) problems.push(`the old address ${old} answers ${res?.status()}, not 404`);
   }
+  await page.close();
+}
+for (const width of [375, 820, 1000, 1159, 1160, 1280, 1920]) {
+  // An arrow points at the next stage only when the four stages stand in one row.
+  const page = await browser.newPage({ viewport: { width, height: 900 } });
+  await page.goto(`${BASE}/build-your-ai`);
+  const { rows, arrows } = await page.evaluate(() => ({
+    rows: new Set([...document.querySelectorAll('[data-guide-stages] h3')].map((h) => Math.round(h.getBoundingClientRect().top))).size,
+    arrows: [...document.querySelectorAll('[data-stage-arrow]')].filter((a) => a.getClientRects().length).length,
+  }));
+  if (arrows && (rows !== 1 || arrows !== 3)) problems.push(`/build-your-ai at ${width} pixels shows ${arrows} arrows, with the stages in ${rows} rows`);
+  if (!arrows && width >= 1280) problems.push(`/build-your-ai at ${width} pixels shows no arrow between the stages`);
   await page.close();
 }
 for (const width of [1280, 1920]) {

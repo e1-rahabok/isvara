@@ -194,6 +194,9 @@ body:has(.sig){background:#0e1014}
 /* Sizes of the page's headings (E1, 2026-12-07): the title is 33 px, 1.5 times the 22 px third-level headings most pages use under it, 1.27 times the 26 px second-level ones and 1.7 times the 19 px fourth-level ones. */
 .sig .sig-prose blockquote{margin:36px 0;padding:24px 26px;border:1px solid rgba(var(--line-rgb),.1);border-left:3px solid var(--accent-fill);border-radius:12px;background:var(--panel2);font-style:normal;font-size:20px;line-height:1.5;color:var(--ink)}
 .sig .sig-prose img{border-radius:10px}
+/* The arrow from one stage of the guide to the next shows only where the four stages stand side by side. */
+.sig .byai-stage-arrow{display:none;flex:1;min-width:18px;align-items:center;margin-right:-6px}
+@media (min-width:1160px){.sig .byai-stage-arrow{display:flex}}
 /* A page of the Build Your AI guide (R-CONTENT-034): the steps as numbered cards, the lesson beside the tips, the result as a panel. */
 .sig .byai{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:22px}
 .sig .byai > section{grid-column:1/-1;min-width:0}

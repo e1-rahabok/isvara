@@ -5,7 +5,7 @@
 <details>
 <summary>Text of the diagram, for readers that cannot see it</summary>
 
-Colour key: blue = You; orange = AI; green = What you write down; blue = Other people and things.
+Colour key: blue = You; orange = AI; green = What you write down; grey = Other people and things.
 
 Boxes, nested as drawn:
 - **Twenty real questions** (Other people and things): in people's own words
@@ -45,13 +45,12 @@ An experienced car mechanic goes through the whole guide with you. The person is
 <details>
 <summary>Text of the diagram, for readers that cannot see it</summary>
 
-Colour key: blue = You; orange = AI; green = What you write down; blue = Other people and things.
+Colour key: blue = You; orange = AI; green = What you write down; grey = Other people and things.
 
 Boxes, nested as drawn:
 - **Where do I find the right tyre pressure?** (Other people and things)
 - **On the label in the door frame.** (AI)
 - **Right** (You)
-- **Nothing to add.** (Other people and things)
 - **Why does my car use more fuel than before?** (Other people and things)
 - **A list of ten causes.** (AI)
 - **Shallow** (You)
@@ -64,7 +63,6 @@ Boxes, nested as drawn:
 Arrows (from, to, label):
 - Where do I find the right tyre pressure? --> On the label in the door frame.
 - On the label in the door frame. --> Right
-- Right --> Nothing to add.
 - Why does my car use more fuel than before? --> A list of ten causes.
 - A list of ten causes. --> Shallow
 - Shallow --> Shorter trips are a common cause.

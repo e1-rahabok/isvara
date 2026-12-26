@@ -716,7 +716,7 @@ Milestone: M4.
 - Then it shows, in order: what the reader gets and which sources they can start from, with a button to page 1 and a button to the example; the guide, as its pages in four stages, each page a card with its title and one line on what the reader does, and inside the same section what a reader needs and the limits; three live examples from Agent E2 opened at `/knowledge/<id>` (a wrong belief, an order of checks, an exact number); an example of what is possible: a bar chart of each open model alone and inside Agent E2 against the frontier reference as a dashed line, one sentence that gives the margin, a link to the report, and the scores as a table folded under the chart; a last link to page 1
 - And the introduction says that AI already has the common knowledge of a field and that the reader's experience is what it lacks, and names the reader's own blogs, videos and documents as sources, so nobody has to start from scratch
 - And no page of the section names the author, a number of years or another credential of the author
-- And the four stages are drawn once on the page, as the columns of cards joined by arrows, with no second picture of them; each card has a small drawing of its page, in one neutral colour
+- And the four stages are drawn once on the page, as the columns of cards, joined by arrows where the four stand side by side, with no second picture of them; each card has a small drawing of its page, in one neutral colour
 - And the heading of the guide says what the reader reaches and gives no number of pages; "What you need" and "Limits" are third-level headings inside the guide's section
 - And a card's title fits one line, the cards of one row have one height, and a paragraph runs to the full width of the content (page test at 1,280 and 1,920 pixels)
 - And the page holds no line that sends the reader to Spec-driven Development, because the home page shows both side by side
@@ -748,7 +748,7 @@ Design: nine pages in four stages. Find: knowledge that AI does not have; the ma
 
 - Given a page of the guide at `/build-your-ai/<chapter>`
 - When a visitor opens it
-- Then it holds, in order: a picture of its steps; a question the reader has an opinion on, with the common wrong belief about it; the practical steps; the example, with a picture of it; one lesson learned from building Agent E2, which speaks of Agent E2 and not of the author, in words that fit any field, with a link to a real file; tips, and what the expert holds at the end
+- Then it holds, in order: a picture of its steps; a question the reader has an opinion on, with the common wrong belief about it; the practical steps; the example, with a picture of it; one lesson learned from building Agent E2, which speaks of Agent E2 and not of the author, in words that fit any field, with a link to a real file; tips, and what the expert holds at the end. The last page has one more section, the path of an answer, between the steps and the example
 - And each step opens with who does it, "You" or "With AI", and what to do, and has at most 35 words; the site shows each step as a card with that name in its colour
 - And a colour has one meaning on every page and in every picture of the guide: blue is what the reader does, orange is AI at work, green is what the reader writes down, grey is other people and things. Each picture has a key with the words "You", "AI", "What you write down" and "Other people and things" for the colours it uses
 - And the steps and tips fit any field: they name no product and no term of information technology

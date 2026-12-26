@@ -82,7 +82,7 @@ function selftest() {
     if (found.length === 0) { console.error(`selftest: ${name} did not fail`); failed++; }
   }
   const passes = [['a good page', good], ['an example with a long quote', page({ 'The example': `${image}\n\n> ${words(500).replace(/\n+/g, '\n>\n> ')}` })], ['a "server" in the example', page({ 'The example': `${image}\n\nRestart the server.` })]];
-  const right = checkPicture('x.svg', svg(['#dbe8fb', '#3b7dd8'], 'You') + svg(['#e8ecf1', '#8a97a6'], 'Other people and things'));
+  const right = checkPicture('x.svg', svg(['#dbe8fb', '#3b7dd8'], 'You') + svg(['#ebedf0', '#8a97a6'], 'Other people and things'));
   if (right.length) { console.error(`selftest: a right picture failed: ${right}`); failed++; }
   for (const [name, text] of passes) if (checkChapter('c.md', text).length) { console.error(`selftest: ${name} failed: ${checkChapter('c.md', text)}`); failed++; }
   console.log(failed ? `selftest: ${failed} fault(s) not caught` : `selftest: ${cases.length} planted faults caught`);

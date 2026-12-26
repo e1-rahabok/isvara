@@ -5,7 +5,7 @@
 <details>
 <summary>Text of the diagram, for readers that cannot see it</summary>
 
-Colour key: blue = You; orange = AI; green = What you write down; blue = Other people and things.
+Colour key: blue = You; orange = AI; green = What you write down; grey = Other people and things.
 
 Boxes, nested as drawn:
 - **AI's wrong answers** (AI): page 1

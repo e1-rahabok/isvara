@@ -5,7 +5,7 @@
 <details>
 <summary>Text of the diagram, for readers that cannot see it</summary>
 
-Colour key: blue = You; green = What you write down; blue = Other people and things.
+Colour key: blue = You; green = What you write down; grey = Other people and things.
 
 Boxes, nested as drawn:
 - **1 Write the things** (You): about ten boxes
@@ -41,7 +41,7 @@ But a list doesn't say how the subjects affect each other. You know that from ex
 <details>
 <summary>Text of the diagram, for readers that cannot see it</summary>
 
-Colour key: green = What you write down; blue = Other people and things.
+Colour key: green = What you write down; grey = Other people and things.
 
 Boxes, nested as drawn:
 - **Short trips** (Other people and things)

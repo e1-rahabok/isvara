@@ -1,18 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="960" height="294" viewBox="0 0 960 294" role="img" aria-label="Three questions for the car mechanic, with AI's answer, the mechanic's mark and the line the mechanic would have said" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif">
   <title>Three questions for the car mechanic, with AI's answer, the mechanic's mark and the line the mechanic would have said</title>
   <defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6b7785"/></marker></defs>
-  <rect x="20" y="12" width="273" height="72" rx="12" fill="#e8ecf1" stroke="#8a97a6" stroke-width="2"/>
+  <rect x="20" y="12" width="273" height="72" rx="12" fill="#ebedf0" stroke="#8a97a6" stroke-width="2"/>
   <text x="156.5" y="43.72" text-anchor="middle" font-size="16" font-weight="bold" fill="#1c2430"><tspan x="156.5" dy="0">Where do I find the right </tspan><tspan x="156.5" dy="19.2">tyre pressure?</tspan></text>
   <rect x="327" y="12" width="200" height="72" rx="12" fill="#fde6cf" stroke="#d9822b" stroke-width="2"/>
   <text x="427" y="45.25" text-anchor="middle" font-size="15" fill="#1c2430"><tspan x="427" dy="0">On the label in the </tspan><tspan x="427" dy="19.5">door frame.</tspan></text>
   <rect x="561" y="12" width="109" height="72" rx="12" fill="#dbe8fb" stroke="#3b7dd8" stroke-width="2"/>
   <text x="615.5" y="53.22" text-anchor="middle" font-size="16" font-weight="bold" fill="#1c2430"><tspan x="615.5" dy="0">Right</tspan></text>
-  <rect x="704" y="12" width="236" height="72" rx="12" fill="#e8ecf1" stroke="#8a97a6" stroke-width="2"/>
-  <text x="822" y="55.25" text-anchor="middle" font-size="15" fill="#1c2430"><tspan x="822" dy="0">Nothing to add.</tspan></text>
   <path d="M 297 48 L 323 48" fill="none" stroke="#6b7785" stroke-width="2.6" marker-end="url(#ah)"/>
   <path d="M 531 48 L 557 48" fill="none" stroke="#6b7785" stroke-width="2.6" marker-end="url(#ah)"/>
-  <path d="M 674 48 L 700 48" fill="none" stroke="#6b7785" stroke-width="2.6" marker-end="url(#ah)"/>
-  <rect x="20" y="98" width="273" height="66" rx="12" fill="#e8ecf1" stroke="#8a97a6" stroke-width="2"/>
+  <rect x="20" y="98" width="273" height="66" rx="12" fill="#ebedf0" stroke="#8a97a6" stroke-width="2"/>
   <text x="156.5" y="126.72" text-anchor="middle" font-size="16" font-weight="bold" fill="#1c2430"><tspan x="156.5" dy="0">Why does my car use more </tspan><tspan x="156.5" dy="19.2">fuel than before?</tspan></text>
   <rect x="327" y="98" width="200" height="66" rx="12" fill="#fde6cf" stroke="#d9822b" stroke-width="2"/>
   <text x="427" y="138.25" text-anchor="middle" font-size="15" fill="#1c2430"><tspan x="427" dy="0">A list of ten causes.</tspan></text>
@@ -23,7 +20,7 @@
   <path d="M 297 131 L 323 131" fill="none" stroke="#6b7785" stroke-width="2.6" marker-end="url(#ah)"/>
   <path d="M 531 131 L 557 131" fill="none" stroke="#6b7785" stroke-width="2.6" marker-end="url(#ah)"/>
   <path d="M 674 131 L 700 131" fill="none" stroke="#6b7785" stroke-width="2.6" marker-end="url(#ah)"/>
-  <rect x="20" y="178" width="273" height="66" rx="12" fill="#e8ecf1" stroke="#8a97a6" stroke-width="2"/>
+  <rect x="20" y="178" width="273" height="66" rx="12" fill="#ebedf0" stroke="#8a97a6" stroke-width="2"/>
   <text x="156.5" y="206.72" text-anchor="middle" font-size="16" font-weight="bold" fill="#1c2430"><tspan x="156.5" dy="0">Does a new air filter save </tspan><tspan x="156.5" dy="19.2">fuel?</tspan></text>
   <rect x="327" y="178" width="200" height="66" rx="12" fill="#fde6cf" stroke="#d9822b" stroke-width="2"/>
   <text x="427" y="218.25" text-anchor="middle" font-size="15" fill="#1c2430"><tspan x="427" dy="0">Yes.</tspan></text>
@@ -40,6 +37,6 @@
   <text x="118" y="283" text-anchor="start" font-size="15" fill="#7f8b99">AI</text>
   <rect x="160" y="270" width="16" height="16" rx="4" fill="#d8f0e0" stroke="#2e9e5b" stroke-width="2"/>
   <text x="184" y="283" text-anchor="start" font-size="15" fill="#7f8b99">What you write down</text>
-  <rect x="362" y="270" width="16" height="16" rx="4" fill="#e8ecf1" stroke="#8a97a6" stroke-width="2"/>
+  <rect x="362" y="270" width="16" height="16" rx="4" fill="#ebedf0" stroke="#8a97a6" stroke-width="2"/>
   <text x="386" y="283" text-anchor="start" font-size="15" fill="#7f8b99">Other people and things</text>
 </svg>

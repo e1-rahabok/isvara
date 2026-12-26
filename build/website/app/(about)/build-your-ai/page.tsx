@@ -143,7 +143,7 @@ export default function BuildYourAi() {
               <h3 style={{ ...label, margin: '10px 0 0', fontWeight: 500, display: 'flex', alignItems: 'center', gap: '10px' }}>
                 {name}
                 {s < stages.length - 1 && (
-                  <span data-stage-arrow aria-hidden="true" style={{ flex: 1, minWidth: '18px', display: 'flex', alignItems: 'center', marginRight: '-6px' }}>
+                  <span data-stage-arrow className="byai-stage-arrow" aria-hidden="true">
                     <span style={{ flex: 1, borderTop: '2px solid var(--faint)' }} />
                     <span style={{ width: '8px', height: '8px', marginLeft: '-8px', borderTop: '2px solid var(--faint)', borderRight: '2px solid var(--faint)', transform: 'rotate(45deg)' }} />
                   </span>

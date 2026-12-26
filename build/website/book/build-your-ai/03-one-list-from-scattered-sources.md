@@ -5,7 +5,7 @@
 <details>
 <summary>Text of the diagram, for readers that cannot see it</summary>
 
-Colour key: blue = You; orange = AI; green = What you write down; blue = Other people and things.
+Colour key: blue = You; orange = AI; green = What you write down; grey = Other people and things.
 
 Boxes, nested as drawn:
 - **Blog posts** (Other people and things)
@@ -49,7 +49,7 @@ You wrote those things over many years, and some of them now disagree. AI picks 
 <details>
 <summary>Text of the diagram, for readers that cannot see it</summary>
 
-Colour key: blue = You; green = What you write down; blue = Other people and things.
+Colour key: blue = You; green = What you write down; grey = Other people and things.
 
 Boxes, nested as drawn:
 - **Blog post, 2009** (Other people and things): A new air filter saves fuel.

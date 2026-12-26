@@ -7,7 +7,7 @@
   <rect x="14" y="92" width="452" height="72" rx="12" fill="#d8f0e0" stroke="#2e9e5b" stroke-width="2"/>
   <text x="240" y="120.72" text-anchor="middle" font-size="16" font-weight="bold" fill="#1c2430"><tspan x="240" dy="0">Claims you corrected or dropped</tspan></text>
   <text x="240" y="144.45" text-anchor="middle" font-size="15" fill="#1c2430"><tspan x="240" dy="0">page 3</tspan></text>
-  <rect x="14" y="172" width="452" height="72" rx="12" fill="#e8ecf1" stroke="#8a97a6" stroke-width="2"/>
+  <rect x="14" y="172" width="452" height="72" rx="12" fill="#ebedf0" stroke="#8a97a6" stroke-width="2"/>
   <text x="240" y="200.72" text-anchor="middle" font-size="16" font-weight="bold" fill="#1c2430"><tspan x="240" dy="0">What a beginner would do</tspan></text>
   <text x="240" y="224.45" text-anchor="middle" font-size="15" fill="#1c2430"><tspan x="240" dy="0">page 4</tspan></text>
   <path d="M 240 248 L 240 272" fill="none" stroke="#6b7785" stroke-width="2.6" marker-end="url(#ah)"/>
@@ -29,6 +29,6 @@
   <text x="112" y="639" text-anchor="start" font-size="15" fill="#7f8b99">AI</text>
   <rect x="154" y="626" width="16" height="16" rx="4" fill="#d8f0e0" stroke="#2e9e5b" stroke-width="2"/>
   <text x="178" y="639" text-anchor="start" font-size="15" fill="#7f8b99">What you write down</text>
-  <rect x="14" y="652" width="16" height="16" rx="4" fill="#e8ecf1" stroke="#8a97a6" stroke-width="2"/>
+  <rect x="14" y="652" width="16" height="16" rx="4" fill="#ebedf0" stroke="#8a97a6" stroke-width="2"/>
   <text x="38" y="665" text-anchor="start" font-size="15" fill="#7f8b99">Other people and things</text>
 </svg>

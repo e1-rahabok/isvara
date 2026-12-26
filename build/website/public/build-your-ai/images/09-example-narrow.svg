@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="480" height="574" viewBox="0 0 480 574" role="img" aria-label="A visitor asks why the car uses more petrol. The answer comes from the file Fuel use of a car, and the visitor can open that file" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif">
   <title>A visitor asks why the car uses more petrol. The answer comes from the file Fuel use of a car, and the visitor can open that file</title>
   <defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6b7785"/></marker></defs>
-  <rect x="14" y="12" width="452" height="110" rx="12" fill="#e8ecf1" stroke="#8a97a6" stroke-width="2"/>
+  <rect x="14" y="12" width="452" height="110" rx="12" fill="#ebedf0" stroke="#8a97a6" stroke-width="2"/>
   <g transform="translate(225 26) scale(1.25)"><path d="M4 4h16v11H11l-5 5v-5H4z M9 9.500h6" fill="none" stroke="#8a97a6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></g>
   <text x="240" y="78.56" text-anchor="middle" font-size="18" font-weight="bold" fill="#1c2430"><tspan x="240" dy="0">A visitor asks</tspan></text>
   <text x="240" y="102.85" text-anchor="middle" font-size="15" fill="#1c2430"><tspan x="240" dy="0">"Our car drinks petrol since we moved house. Why?"</tspan></text>
@@ -21,6 +21,6 @@
   <text x="38" y="537" text-anchor="start" font-size="15" fill="#7f8b99">AI</text>
   <rect x="80" y="524" width="16" height="16" rx="4" fill="#d8f0e0" stroke="#2e9e5b" stroke-width="2"/>
   <text x="104" y="537" text-anchor="start" font-size="15" fill="#7f8b99">What you write down</text>
-  <rect x="14" y="550" width="16" height="16" rx="4" fill="#e8ecf1" stroke="#8a97a6" stroke-width="2"/>
+  <rect x="14" y="550" width="16" height="16" rx="4" fill="#ebedf0" stroke="#8a97a6" stroke-width="2"/>
   <text x="38" y="563" text-anchor="start" font-size="15" fill="#7f8b99">Other people and things</text>
 </svg>
