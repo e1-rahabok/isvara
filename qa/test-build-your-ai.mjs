@@ -1,5 +1,6 @@
-// Page test of Build Your AI (R-CONTENT-033, R-CONTENT-034, T-CONTENT-033a, T-CONTENT-034b): the front page holds its sections in order,
+// Page test of Build Your AI (R-CONTENT-033, R-CONTENT-034, T-CONTENT-033a, T-CONTENT-033e, T-CONTENT-034b): the front page holds its sections in order,
 // each of the nine pages opens with one picture and its tables as tables, an old chapter address answers 404, and no page is wider than the screen at 1,280 and 375 pixels.
+// At 1,280 and 1,920 pixels each card title is one line, the cards of one row have one height, and the text runs to the full width.
 //
 //   BASE_URL=http://localhost:3000 node ../../qa/test-build-your-ai.mjs
 import { createRequire } from 'node:module';
@@ -10,9 +11,11 @@ const { chromium } = req('playwright-core');
 const { PAGES } = await import('../build/website/site-logic/build-your-ai/rules.mjs');
 
 const BASE = process.env.BASE_URL || 'http://localhost:3000';
-const HEADINGS = ['guide-heading', 'needs-heading', 'limits-heading', 'look-heading', 'result-heading'].map((e) => wordingEntry('build-your-ai', e));
-// Two of the eleven chapters that the guide replaced: they are gone, with no redirect (the author, 2026-12-26).
-const OLD_ADDRESSES = ['/build-your-ai/the-path-of-an-answer', '/build-your-ai/from-messy-files-to-a-source-note'];
+const HEADINGS = ['guide-heading', 'look-heading', 'result-heading'].map((e) => wordingEntry('build-your-ai', e));
+// What a reader needs and the limits are parts of the guide, one level under its heading.
+const GUIDE_PARTS = ['stage-1', 'stage-2', 'stage-3', 'stage-4', 'needs-heading', 'limits-heading'].map((e) => wordingEntry('build-your-ai', e));
+// Two of the eleven chapters that the guide replaced, and the first name of page 4: they are gone, with no redirect (the author, 2026-12-26).
+const OLD_ADDRESSES = ['/build-your-ai/the-path-of-an-answer', '/build-your-ai/from-messy-files-to-a-source-note', '/build-your-ai/the-experience-you-never-wrote-down'];
 const problems = [];
 const exe = process.env.CHROME_PATH;
 const browser = await chromium.launch({ ...(exe ? { executablePath: exe } : { channel: 'chrome' }), args: ['--no-sandbox'] });
@@ -26,6 +29,10 @@ for (const width of [1280, 375]) {
   await wide('/build-your-ai');
   const headings = await page.$$eval('main h2', (els) => els.map((e) => e.textContent.trim()));
   if (headings.join(' | ') !== HEADINGS.join(' | ')) problems.push(`/build-your-ai at ${width} pixels has the sections "${headings.join(', ')}"`);
+  const parts = await page.$$eval('main h3', (els) => els.map((e) => e.textContent.trim()));
+  if (parts.join(' | ') !== GUIDE_PARTS.join(' | ')) problems.push(`the guide at ${width} pixels has the parts "${parts.join(', ')}"`);
+  if (await page.locator('main img').count()) problems.push('the front page shows a picture beside the cards of the stages');
+  if (await page.locator('main a[href="/how-its-built"]').count()) problems.push('the front page links to Spec-driven Development');
   const rows = await page.$$eval('[data-result-table] tbody tr', (els) => els.length);
   if (rows < 4) problems.push(`the result table has ${rows} rows`);
   const examples = await page.$$eval('main a[href^="/knowledge/"]', (els) => els.length);
@@ -48,6 +55,31 @@ for (const width of [1280, 375]) {
     const res = await page.goto(`${BASE}${old}`);
     if (res?.status() !== 404) problems.push(`the old address ${old} answers ${res?.status()}, not 404`);
   }
+  await page.close();
+}
+for (const width of [1280, 1920]) {
+  const page = await browser.newPage({ viewport: { width, height: 1000 } });
+  await page.goto(`${BASE}/build-your-ai`);
+  await page.evaluate(() => document.fonts.ready);
+  const found = await page.evaluate(() => {
+    const out = [];
+    for (const t of document.querySelectorAll('[data-card-title]')) {
+      const range = document.createRange();
+      range.selectNodeContents(t);
+      if (new Set([...range.getClientRects()].map((r) => Math.round(r.top))).size > 1) out.push(`the card title "${t.textContent}" takes more than one line`);
+    }
+    const cards = [...document.querySelectorAll('[data-guide-stages] li a')].map((c) => c.getBoundingClientRect());
+    for (const top of new Set(cards.map((c) => Math.round(c.top)))) {
+      const heights = new Set(cards.filter((c) => Math.round(c.top) === top).map((c) => Math.round(c.height)));
+      if (heights.size > 1) out.push(`the cards at ${top} pixels have the heights ${[...heights].join(', ')}`);
+    }
+    if (new Set(cards.map((c) => Math.round(c.top))).size !== 3) out.push('the cards do not stand in three rows');
+    const main = document.querySelector('main'), style = getComputedStyle(main), box = main.getBoundingClientRect();
+    const full = box.width - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
+    for (const p of main.querySelectorAll('p')) if (p.getBoundingClientRect().width < full - 1) out.push(`the paragraph "${p.textContent.slice(0, 40)}" is narrower than the content`);
+    return out;
+  });
+  problems.push(...found.map((f) => `/build-your-ai at ${width} pixels: ${f}`));
   await page.close();
 }
 await browser.close();

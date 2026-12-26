@@ -705,15 +705,21 @@ Test scenarios:
 
 ### R-CONTENT-033 Build Your AI opens with the guide and shows a real example
 
-Why: The page `/build-your-ai` is the front page of the nine-page guide. A reader who is an expert in any field has to see in one screen what the guide is, for whom, and where to start. Agent E2 stands on the page as one real example of knowledge written this way.
+Why: The page `/build-your-ai` is the front page of the guide. A reader who is an expert in any field has to see in one screen what they get from the guide and where to start. The reader cares about that, and not about who wrote the guide. Agent E2 stands on the page as one real example of knowledge written this way.
 
-Source: the author, 2026-12-26, "It gives a framework, practical steps, tips and lessons learned from E1 building Agent E2." and "Go directly update the live site. Reason is the current one is not good" ([record](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/author-input/2026-12-26-build-your-ai-guide.md)); the author, 2026-12-21, on the tone and the result section ([record](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/author-input/2026-12-21-build-your-ai.md)); R-CONTENT-022; DESIGN-4 (one master for each fact).
+Source: the author, 2026-12-26, "It gives a framework, practical steps, tips and lessons learned from E1 building Agent E2." and "Go directly update the live site. Reason is the current one is not good" and "Visitors only care about what's in it for them." ([record](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/author-input/2026-12-26-build-your-ai-guide.md), its last section holds the review that set the order and the headings below); the author, 2026-12-21, on the tone and the result section ([record](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/author-input/2026-12-21-build-your-ai.md)); R-CONTENT-022; DESIGN-4 (one master for each fact).
 
 Milestone: M4.
 
 - Given the page `/build-your-ai`
 - When a visitor opens it
-- Then it shows, in order: what the guide is and who it is for, with a button to page 1, a button to the example, and one line that sends a reader who wants to build software with an agent to Spec-driven Development; the guide as one picture of its four stages, then its nine pages in those stages, each with one line on what the reader does; what a reader needs and the limits; three live examples from Agent E2 opened at `/knowledge/<id>` (a wrong belief, an order of checks, an exact number); an example of what is possible: a bar chart of each open model alone and inside Agent E2 against the frontier reference as a dashed line, one sentence that gives the margin, a link to the report, and the scores as a table folded under the chart; a last link to page 1
+- Then it shows, in order: what the reader gets and which sources they can start from, with a button to page 1 and a button to the example; the guide, as its pages in four stages, each page a card with its title and one line on what the reader does, and inside the same section what a reader needs and the limits; three live examples from Agent E2 opened at `/knowledge/<id>` (a wrong belief, an order of checks, an exact number); an example of what is possible: a bar chart of each open model alone and inside Agent E2 against the frontier reference as a dashed line, one sentence that gives the margin, a link to the report, and the scores as a table folded under the chart; a last link to page 1
+- And the introduction says that AI already has the common knowledge of a field and that the reader's experience is what it lacks, and names the reader's own blogs, videos and documents as sources, so nobody has to start from scratch
+- And no page of the section names the author, a number of years or another credential of the author
+- And the four stages are drawn once on the page, as the columns of cards, with no second picture of them
+- And the heading of the guide says what the reader reaches and gives no number of pages; "What you need" and "Limits" are third-level headings inside the guide's section
+- And a card's title fits one line, the cards of one row have one height, and a paragraph runs to the full width of the content (page test at 1,280 and 1,920 pixels)
+- And the page holds no line that sends the reader to Spec-driven Development, because the home page shows both side by side
 - And no score stands above the guide, because the guide promises no result (R-CONTENT-034)
 - And no number is typed on the site: the result table is read from Agent E2's benchmark report at the commit of the pinned export (`scripts/take-benchmark.mjs` writes `book/build-your-ai/result.json`, and the check compares it with the report)
 - And the result section is headed as an example of what is possible, and says the reader's result depends on their knowledge, model and review
@@ -723,9 +729,11 @@ Milestone: M4.
 - And the page follows the writing rules: plain words, no slogan, no "X, not Y", every abbreviation defined
 
 Test scenarios:
-- T-CONTENT-033a (anywhere, page test at 1,280 and 375 pixels): `/build-your-ai` holds the sections in the order above, each of the nine links opens its page, and no page is wider than the screen.
+- T-CONTENT-033a (anywhere, page test at 1,280 and 375 pixels): `/build-your-ai` holds the sections in the order above, with the needs and the limits at the third heading level, no picture of the stages and no link to Spec-driven Development; each of the nine links opens its page, and no page is wider than the screen.
 - T-CONTENT-033b (anywhere, automated): the result table equals the figures of the pinned export's benchmark report; a planted change of one figure fails the check.
 - T-CONTENT-033c (anywhere, automated by the page-writing check, to write): no page of the section holds a word of the flagged list, an undefined abbreviation, or the words planned, soon, later or will in a statement about the model's place.
+- T-CONTENT-033e (anywhere, page test at 1,280 and 1,920 pixels): each card title is one line high, the cards of one row have one height, and each paragraph of the introduction and of a section starts and ends at the edges of the content.
+- T-CONTENT-033f (anywhere, automated by a check): no page of the section and no entry of its wording file holds the author's name or a number of years of experience; a planted "Iwan" and a planted "for more than twenty years" fail.
 - T-CONTENT-033d (anywhere, manual by QA, once): QA opens each of the three examples, and each opens a real file.
 
 ### R-CONTENT-034 Build Your AI guides a human expert from what they know to knowledge that others can use
@@ -736,11 +744,11 @@ Source: the author, 2026-12-26, "give practical steps on how human experts can c
 
 Milestone: M4.
 
-Design: nine pages in four stages. Find: knowledge that AI does not have; the map of your field. Recall: one list from scattered sources; the experience you never wrote down. Shape: the wrong beliefs in your field; the order of your checks; a form that AI can digest. Share: your review; your knowledge in public. The pages take the addresses `/build-your-ai/<chapter>` and replace the eleven chapters, so the reader has one path. Each page hands its result to the next. One everyday example runs through all nine: a car mechanic and the question why a car uses more fuel than before.
+Design: nine pages in four stages. Find: knowledge that AI does not have; the map of your field. Recall: one list from scattered sources; your unique experience. Shape: the wrong beliefs in your field; the order of your checks; a form that AI can digest. Share: your review; your knowledge in public. The pages take the addresses `/build-your-ai/<chapter>` and replace the eleven chapters, so the reader has one path. Each page hands its result to the next. One everyday example runs through all nine: a car mechanic and the question why a car uses more fuel than before.
 
 - Given a page of the guide at `/build-your-ai/<chapter>`
 - When a visitor opens it
-- Then it holds, in order: one picture; a question the reader has an opinion on, with the common wrong belief about it; the practical steps; the example; one lesson that the author learned from building Agent E2, in words that fit any field, with a link to a real file; tips, and what the expert holds at the end. The last page has one more section, the path of an answer, between the steps and the example
+- Then it holds, in order: one picture; a question the reader has an opinion on, with the common wrong belief about it; the practical steps; the example; one lesson learned from building Agent E2, which speaks of Agent E2 and not of the author, in words that fit any field, with a link to a real file; tips, and what the expert holds at the end. The last page has one more section, the path of an answer, between the steps and the example
 - And the steps and tips fit any field: they name no product and no term of information technology
 - And a page may show a list of questions, a small table or a short prompt as an example of a step
 - And no page gives a program or a specification for one, and none covers an intranet, a link to live systems or access for other AI assistants

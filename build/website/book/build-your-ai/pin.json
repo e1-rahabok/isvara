@@ -1,16 +1,16 @@
 {
   "repo": "e1-rahabok/private-cloud-workspace",
-  "commit": "d0e3036a9f19522fa7f86ad52321f492f41ce731",
+  "commit": "72c45a9965e0334ac1ccc7975fa7b6ce4706ae2d",
   "files": {
-    "tutorial-build-your-ai/01-knowledge-that-ai-does-not-have.md": "71a09c4aa13d93ee18924692ed1d83ac3114c7ff2c0cf327288b1a6f0df7eb01",
-    "tutorial-build-your-ai/02-the-map-of-your-field.md": "fef03ae717e7fa80843d052485e3ff343a7d774503b92e7da2572a659d1226c0",
-    "tutorial-build-your-ai/03-one-list-from-scattered-sources.md": "1cf4c08f02822e416b795282998f7dae2b63fe5b52cce268742a94df42ac594a",
-    "tutorial-build-your-ai/04-the-experience-you-never-wrote-down.md": "dda4549cecf31560c2b1d760d5583b31238ce830b62f10c1f2da182a50ba6b50",
+    "tutorial-build-your-ai/01-knowledge-that-ai-does-not-have.md": "8d9472ad5bc32fa8a5adc06db2f23c119869cf7afd2c9eecb4f87704d041ef22",
+    "tutorial-build-your-ai/02-the-map-of-your-field.md": "38e85bab4b7cbeced4a3d90bf0156f96a4018e7dff96335f494db69b61d37d05",
+    "tutorial-build-your-ai/03-one-list-from-scattered-sources.md": "43bf71a1ecf5ea92e05a1a5c3f6822c87170bcc2493bab3403d5f739473b3b54",
+    "tutorial-build-your-ai/04-your-unique-experience.md": "51d52bd73cef63ed0dbdfc8afa53f0b29255a84d601be5a3682cc70e2636474e",
     "tutorial-build-your-ai/05-the-wrong-beliefs-in-your-field.md": "35b445186f8db93a821b5636f028986e28eef58b719df06fbd331dac809950f8",
     "tutorial-build-your-ai/06-the-order-of-your-checks.md": "376aafb43a8806b81526ea1c559a80d0d96d037b549df18c68d5e7a42eb54554",
     "tutorial-build-your-ai/07-a-form-that-ai-can-digest.md": "c26c8aa2a3d12918e4e3faf53dce1f6ec7da93b5af11a4e6ca84225b49d0e14b",
     "tutorial-build-your-ai/08-your-review.md": "f217d1570a1a1cc76dc5b2c399ff9ca04ce3751d0dd70a295ac63bb3726458eb",
-    "tutorial-build-your-ai/09-your-knowledge-in-public.md": "04ea63c91adddd2000b642ddb492617121a39e02309971144b71785800b43c85",
+    "tutorial-build-your-ai/09-your-knowledge-in-public.md": "0a7de69769b4831f5f2b1a7819702d4dbc3898021acca81515f8cee1de3371cc",
     "tutorial-build-your-ai/images/01-what-ai-misses-narrow.svg": "bd331eba6de6f9495052204783929946b31cd0329221fb810b5b53b05ff00873",
     "tutorial-build-your-ai/images/01-what-ai-misses.svg": "b135cf5cee5d332ffe5e670f83cca21ccf44be12ab93a8802e2ce347638aadbd",
     "tutorial-build-your-ai/images/02-map-of-the-field-narrow.svg": "2458bec1972d8b1689b5702ff95daca78d2261abd4281e76fe71c1745f79ece6",
@@ -28,8 +28,6 @@
     "tutorial-build-your-ai/images/08-review-narrow.svg": "4c4962d2a5fb82ff258db5a91a7b28e90dc71182aab895655b96553d4ad3c6d3",
     "tutorial-build-your-ai/images/08-review.svg": "89ef6c78103f6595d539b1d8d562d45a44c7880eb0aad638d3553ac3fb2e9b56",
     "tutorial-build-your-ai/images/09-in-public-narrow.svg": "6d0aa91ea9cf465d8ec88530d8f7b5f1b2ae301f562d2614f5bfe2a5512777a7",
-    "tutorial-build-your-ai/images/09-in-public.svg": "3ad43e66e15788d521c1ef0daab4598641806a6f31cbc179c9e32d8dcbded910",
-    "tutorial-build-your-ai/images/framework-narrow.svg": "1a53242e9715a2773b91f3034ff88476e6c8980585d0bd80b0d493fb72df1e84",
-    "tutorial-build-your-ai/images/framework.svg": "7bd182d894711c31170c7862332910c400a017a0ad8ec80c75d56db4d68e8b17"
+    "tutorial-build-your-ai/images/09-in-public.svg": "3ad43e66e15788d521c1ef0daab4598641806a6f31cbc179c9e32d8dcbded910"
   }
 }

@@ -1,4 +1,4 @@
-// Fails when the Build Your AI section differs from its source (R-CONTENT-033, R-CONTENT-034, T-CONTENT-033b, T-CONTENT-034a, T-CONTENT-034c).
+// Fails when the Build Your AI section differs from its source (R-CONTENT-033, R-CONTENT-034, T-CONTENT-033b, T-CONTENT-033f, T-CONTENT-034a, T-CONTENT-034c).
 //
 //   node ../../qa/check-build-your-ai.mjs             run from build/website: the copied files against book/build-your-ai/pin.json,
 //                                                     each page against the rules, the result table against its report
@@ -10,7 +10,7 @@ import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
-import { AGENT_E2_REPO, PAGES, SECTIONS, chapterSlug, checkChapter } from '../build/website/site-logic/build-your-ai/rules.mjs';
+import { AGENT_E2_REPO, CREDENTIAL, PAGES, SECTIONS, chapterSlug, checkChapter } from '../build/website/site-logic/build-your-ai/rules.mjs';
 import { parseFinal } from '../build/website/scripts/take-benchmark.mjs';
 
 const sha = (b) => createHash('sha256').update(b).digest('hex');
@@ -60,6 +60,8 @@ function selftest() {
     ['a page without its tips', checkChapter('c.md', page({}, SECTIONS.filter((n) => n !== 'Tips')))],
     ['a lesson with no link to a file', checkChapter('c.md', page({ 'A lesson from Agent E2': 'One lesson.' }))],
     ['a planted "server" in a step', checkChapter('c.md', page({ 'The steps': '1. Restart the server.' }))],
+    ['a planted name of the author', checkChapter('c.md', page({ 'A lesson from Agent E2': `Iwan wrote [a file](${AGENT_E2_REPO}/blob/main/README.md).` }))],
+    ['a planted number of years', checkChapter('c.md', page({ Tips: 'It took work for more than twenty years.' }))],
     ['a page whose text differs from the pin', checkSection({ pin: mk(good).pin, site: { 'tutorial-build-your-ai/01-a.md': `${good}x` } }).filter((x) => /differs/.test(x))],
     ['a planted change of one figure', checkResult({ result: { rows: [{ model: 'm', mode: 'baseline', final: 41, margin: 5 }] }, report: '## Final score\n\n| Model | Mode | Final | ± margin |\n|---|---|---|---|\n| m | baseline | **40%** | 5 |\n\n' })],
   ];
@@ -78,6 +80,8 @@ if (process.argv.includes('--selftest')) selftest();
 const problems = [];
 const pin = JSON.parse(readFileSync('book/build-your-ai/pin.json', 'utf8'));
 problems.push(...checkSection({ pin: pin.files, site: readSite() }));
+
+for (const line of readFileSync('wording/build-your-ai.md', 'utf8').split('\n')) if (CREDENTIAL.test(line)) problems.push(`wording/build-your-ai.md: a credential of the author: "${line.slice(0, 80)}"`);
 
 const result = JSON.parse(readFileSync('book/build-your-ai/result.json', 'utf8'));
 const exportPin = JSON.parse(readFileSync('book/export-pin.json', 'utf8'));

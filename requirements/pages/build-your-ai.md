@@ -9,12 +9,11 @@ Opens the guide that takes a human expert, in any field, from what they know to 
 
 ## Sections, in order
 
-1. Title, the large sentence and the introduction, a button to page 1 and one to the example, and the line to Spec-driven Development.
-2. The guide: one picture of the four stages, then the nine pages in those stages, each a card with its title and one line.
-3. What you need, and the limits, side by side.
-4. Look inside a real agent: three examples from Agent E2, opened at `/knowledge/<id>`.
-5. An example of what is possible: a bar chart of each open model alone and with Agent E2, the frontier reference as a dashed line, one sentence that gives the margin, a link to the report, and the scores as a folded table.
-6. A last card that opens page 1.
+1. Title, the large sentence and the introduction, a button to page 1 and one to the example.
+2. The guide: its pages in four stages, each a card with its title and one line. Inside the same section, what you need and the limits, side by side.
+3. Look inside a real agent: three examples from Agent E2, opened at `/knowledge/<id>`.
+4. An example of what is possible: a bar chart of each open model alone and with Agent E2, the frontier reference as a dashed line, one sentence that gives the margin, a link to the report, and the scores as a folded table.
+5. A last card that opens page 1.
 
 ## Actions of the visitor
 
@@ -23,7 +22,7 @@ Opens the guide that takes a human expert, in any field, from what they know to 
 
 ## Source of the content
 
-The nine pages and the pictures are files of the workspace's `tutorial-build-your-ai/` folder. The result table and the examples come from Agent E2's export.
+The pages and their pictures are files of the workspace's `tutorial-build-your-ai/` folder. The result table and the examples come from Agent E2's export.
 
 The words: `build/website/wording/build-your-ai.md` (R-WORDING-006).
 

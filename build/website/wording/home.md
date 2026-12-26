@@ -215,23 +215,27 @@ Codify what you know for an AI
 
 ## build-ai-text
 <!-- Shown: the text of that box -->
-You know things that no document holds. This guide helps you write them down, so AI can use them and other people can learn from them.
+Your experience holds things that AI doesn't know. This guide helps you write them down, starting from the blogs, videos and documents you already have, so AI and other people can use them.
 
 ## build-ai-diagram-label
 <!-- Shown: the description of the diagram on the Build Your AI box, for a screen reader -->
-Three steps joined by arrows: What you know, Files AI can digest, Other people
+Four stages joined by arrows: Find, Recall, Shape, Share
 
-## build-ai-step-know
+## build-ai-step-find
 <!-- Shown: the first box of the diagram on the Build Your AI box -->
-What you know
+Find
 
-## build-ai-step-digest
+## build-ai-step-recall
 <!-- Shown: the second box of that diagram -->
-Files AI can digest
+Recall
+
+## build-ai-step-shape
+<!-- Shown: the third box of that diagram -->
+Shape
 
 ## build-ai-step-share
 <!-- Shown: the last box of that diagram -->
-Other people
+Share
 
 ## phone-section-label
 <!-- Shown: the name of the phone's area below the Ask box for a screen reader; not seen on the page -->

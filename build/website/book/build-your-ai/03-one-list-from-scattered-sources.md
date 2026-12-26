@@ -56,7 +56,7 @@ The air filter claim was good advice once. Old engines mixed air and fuel in a c
 
 ## A lesson from Agent E2
 
-Agent E2 began with a well-structured book of about 1,000 pages. A later review still found [27 contradictions](https://github.com/e1-rahabok/agent-e2/blob/main/KNOWLEDGE-ENGINEERING.md#6-workflow-from-source-to-reviewed-file) in its files. Most of them came from a correction made in one file and missed in the files beside it.
+Agent E2 began with a single book. Even so, a later review still found [27 contradictions](https://github.com/e1-rahabok/agent-e2/blob/main/KNOWLEDGE-ENGINEERING.md#6-workflow-from-source-to-reviewed-file) in its files. Most of them came from a correction made in one file and missed in the files beside it.
 
 ## Tips
 

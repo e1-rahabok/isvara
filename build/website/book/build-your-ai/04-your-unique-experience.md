@@ -1,4 +1,4 @@
-# The experience you never wrote down
+# Your unique experience
 
 ![You tell a real case. An interviewer asks what you saw first, what you ruled out and when the rule fails. The answers become reasons, exceptions and warning signs.](images/04-interview.svg)
 
@@ -33,7 +33,7 @@ Look at one of your own articles. It gives the conclusion. Does it say what you 
 3. Tell the case from the first sign to the end, without names or private details. Keep a recording or the text of the conversation.
 4. Then let the interviewer ask. What did you notice first? What did you rule out, and how? What would a beginner have done? When does your rule fail?
 5. When you hear yourself say "it depends", say what it depends on.
-6. Read the text the same day. Mark each reason, exception and warning sign, and add it to your list of claims, resting on that case. Keep instructions, such as "ask this first", apart for page 6.
+6. Read the text the same day. Mark each reason, exception and warning sign, and add it to your list of claims, with that case as its source. Keep instructions, such as "ask this first", apart for page 6.
 
 > **A prompt for step 2:** I am going to tell you about a real case from my work. Listen until I say "done". Then ask me one question at a time. Ask what I noticed first, what I ruled out and how. Ask what a beginner would have done, and when my rule fails. Never suggest an answer. When I say "it depends", ask me on what.
 
@@ -54,12 +54,12 @@ A customer's car used far more fuel for each 100 kilometres than the year before
 
 ## A lesson from Agent E2
 
-Iwan had already written his book when he started on Agent E2. It was not enough. [More than 240 written questions](https://github.com/e1-rahabok/agent-e2/blob/main/project/author-questions-resolved.md) followed, and most of them have his answer. Several answers name a condition. After giving a rule of thumb, he added: "It depends on the metric."
+Agent E2 began with a finished book, and the book was not enough. [Written questions](https://github.com/e1-rahabok/agent-e2/blob/main/project/author-questions-resolved.md) had to fill the gaps. One answer gave a rule of thumb and then added: "It depends on the metric." Expect the same from your own articles. The rule is there, and the condition is missing.
 
 ## Tips
 
 - Do one case in one sitting, and stop when your answers get short.
-- Tell the case where you were wrong first. It often holds the exception.
+- Start with the case where you were wrong. It often holds the exception.
 
 ## Your result
 
