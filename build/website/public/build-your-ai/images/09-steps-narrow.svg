@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="790" viewBox="0 0 480 790" role="img" aria-label="You publish your files, and people read them. A visitor can also ask: your website finds the passages, AI writes from them, and the answer names its file" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif">
+  <title>You publish your files, and people read them. A visitor can also ask: your website finds the passages, AI writes from them, and the answer names its file</title>
+  <defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6b7785"/></marker></defs>
+  <rect x="14" y="12" width="452" height="110" rx="12" fill="#dbe8fb" stroke="#3b7dd8" stroke-width="2"/>
+  <g transform="translate(225 26) scale(1.25)"><path d="M12 4a4 4 0 1 0 0 8a4 4 0 1 0 0 -8z M4 21c0-4.4 3.6-6.5 8-6.5s8 2.1 8 6.5" fill="none" stroke="#3b7dd8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <text x="240" y="78.56" text-anchor="middle" font-size="18" font-weight="bold" fill="#1c2430"><tspan x="240" dy="0">You publish</tspan></text>
+  <text x="240" y="102.85" text-anchor="middle" font-size="15" fill="#1c2430"><tspan x="240" dy="0">only what is yours, and reviewed</tspan></text>
+  <path d="M 240 126 L 240 148" fill="none" stroke="#6b7785" stroke-width="2.6" marker-end="url(#ah)"/>
+  <rect x="14" y="152" width="452" height="110" rx="12" fill="#d8f0e0" stroke="#2e9e5b" stroke-width="2"/>
+  <g transform="translate(225 166) scale(1.25)"><path d="M9 3h7l4 4v10H9z M16 3v4h4 M5 7v14h11" fill="none" stroke="#2e9e5b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <text x="240" y="218.56" text-anchor="middle" font-size="18" font-weight="bold" fill="#1c2430"><tspan x="240" dy="0">Your files</tspan></text>
+  <text x="240" y="242.85" text-anchor="middle" font-size="15" fill="#1c2430"><tspan x="240" dy="0">with your name and the date</tspan></text>
+  <rect x="14" y="296" width="220" height="130" rx="12" fill="#e8ecf1" stroke="#8a97a6" stroke-width="2"/>
+  <g transform="translate(109 320) scale(1.25)"><path d="M9 5a3.5 3.5 0 1 0 0 7a3.5 3.5 0 1 0 0 -7z M2.500 20c0-3.800 2.900-5.500 6.500-5.500s6.500 1.700 6.500 5.500 M16 5.500a3.200 3.200 0 0 1 0 6 M18.500 15c2 .8 3 2.500 3 5" fill="none" stroke="#8a97a6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <text x="124" y="372.56" text-anchor="middle" font-size="18" font-weight="bold" fill="#1c2430"><tspan x="124" dy="0">People read them</tspan></text>
+  <text x="124" y="396.85" text-anchor="middle" font-size="15" fill="#1c2430"><tspan x="124" dy="0">and send corrections</tspan></text>
+  <rect x="246" y="296" width="220" height="130" rx="12" fill="#e8ecf1" stroke="#8a97a6" stroke-width="2"/>
+  <g transform="translate(341 310) scale(1.25)"><path d="M3 5h18v14H3z M3 9h18 M6 7h.1 M9 7h.1" fill="none" stroke="#8a97a6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <text x="356" y="362.56" text-anchor="middle" font-size="18" font-weight="bold" fill="#1c2430"><tspan x="356" dy="0">Your website</tspan></text>
+  <text x="356" y="386.85" text-anchor="middle" font-size="15" fill="#1c2430"><tspan x="356" dy="0">finds the matching </tspan><tspan x="356" dy="19.5">passages</tspan></text>
+  <path d="M 190 266 L 124 292" fill="none" stroke="#6b7785" stroke-width="2.6" marker-end="url(#ah)"/>
+  <path d="M 290 266 L 356 292" fill="none" stroke="#6b7785" stroke-width="2.6" marker-end="url(#ah)"/>
+  <rect x="14" y="460" width="220" height="110" rx="12" fill="#e8ecf1" stroke="#8a97a6" stroke-width="2"/>
+  <g transform="translate(109 486) scale(1.25)"><path d="M4 4h16v11H11l-5 5v-5H4z M9 9.500h6" fill="none" stroke="#8a97a6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <text x="124" y="538.56" text-anchor="middle" font-size="18" font-weight="bold" fill="#1c2430"><tspan x="124" dy="0">A visitor asks</tspan></text>
+  <rect x="246" y="460" width="220" height="110" rx="12" fill="#fde6cf" stroke="#d9822b" stroke-width="2"/>
+  <g transform="translate(341 474) scale(1.25)"><path d="M11 4l2.2 5.8L19 12l-5.8 2.2L11 20l-2.2-5.800L3 12l5.800-2.200z M19 3v4 M17 5h4" fill="none" stroke="#d9822b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <text x="356" y="526.56" text-anchor="middle" font-size="18" font-weight="bold" fill="#1c2430"><tspan x="356" dy="0">AI writes</tspan></text>
+  <text x="356" y="550.85" text-anchor="middle" font-size="15" fill="#1c2430"><tspan x="356" dy="0">from those passages</tspan></text>
+  <path d="M 204 456 L 270 430" fill="none" stroke="#6b7785" stroke-width="2.6" marker-end="url(#ah)"/>
+  <path d="M 376 430 L 376 456" fill="none" stroke="#6b7785" stroke-width="2.6" marker-end="url(#ah)"/>
+  <rect x="246" y="604" width="220" height="110" rx="12" fill="#fde6cf" stroke="#d9822b" stroke-width="2"/>
+  <g transform="translate(341 618) scale(1.25)"><path d="M6 3h8l4 4v14H6z M14 3v4h4 M9 12h6 M9 16h6" fill="none" stroke="#d9822b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <text x="356" y="670.56" text-anchor="middle" font-size="18" font-weight="bold" fill="#1c2430"><tspan x="356" dy="0">The answer</tspan></text>
+  <text x="356" y="694.85" text-anchor="middle" font-size="15" fill="#1c2430"><tspan x="356" dy="0">names its file</tspan></text>
+  <path d="M 356 574 L 356 600" fill="none" stroke="#6b7785" stroke-width="2.6" marker-end="url(#ah)"/>
+  <rect x="14" y="740" width="16" height="16" rx="4" fill="#dbe8fb" stroke="#3b7dd8" stroke-width="2"/>
+  <text x="38" y="753" text-anchor="start" font-size="15" fill="#7f8b99">You</text>
+  <rect x="88" y="740" width="16" height="16" rx="4" fill="#fde6cf" stroke="#d9822b" stroke-width="2"/>
+  <text x="112" y="753" text-anchor="start" font-size="15" fill="#7f8b99">AI</text>
+  <rect x="154" y="740" width="16" height="16" rx="4" fill="#d8f0e0" stroke="#2e9e5b" stroke-width="2"/>
+  <text x="178" y="753" text-anchor="start" font-size="15" fill="#7f8b99">What you write down</text>
+  <rect x="14" y="766" width="16" height="16" rx="4" fill="#e8ecf1" stroke="#8a97a6" stroke-width="2"/>
+  <text x="38" y="779" text-anchor="start" font-size="15" fill="#7f8b99">Other people and things</text>
+</svg>

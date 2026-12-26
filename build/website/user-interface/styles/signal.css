@@ -194,6 +194,24 @@ body:has(.sig){background:#0e1014}
 /* Sizes of the page's headings (E1, 2026-12-07): the title is 33 px, 1.5 times the 22 px third-level headings most pages use under it, 1.27 times the 26 px second-level ones and 1.7 times the 19 px fourth-level ones. */
 .sig .sig-prose blockquote{margin:36px 0;padding:24px 26px;border:1px solid rgba(var(--line-rgb),.1);border-left:3px solid var(--accent-fill);border-radius:12px;background:var(--panel2);font-style:normal;font-size:20px;line-height:1.5;color:var(--ink)}
 .sig .sig-prose img{border-radius:10px}
+/* A page of the Build Your AI guide (R-CONTENT-034): the steps as numbered cards, the lesson beside the tips, the result as a panel. */
+.sig .byai{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:22px}
+.sig .byai > section{grid-column:1/-1;min-width:0}
+.sig .byai > section > h1:first-child{margin-top:20px;font-size:33px;line-height:1.1}
+.sig .byai [data-part="steps"] ol{list-style:none;counter-reset:step;margin:18px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px;font-size:16px;line-height:1.55}
+.sig .byai [data-part="steps"] ol > li{counter-increment:step;position:relative;margin:0;padding:18px 18px 18px;border:1px solid rgba(var(--line-rgb),.14);border-radius:12px;background:var(--panel);color:var(--ink3)}
+.sig .byai [data-part="steps"] ol > li::before{content:counter(step);position:absolute;top:14px;right:18px;font-size:26px;font-weight:600;line-height:1;color:var(--faint)}
+.sig .byai .byai-who{display:inline-block;padding:2px 11px;border:1.5px solid;border-radius:999px;font-size:13px;font-weight:600;line-height:1.5;color:#1c2430}
+.sig .byai .byai-do{display:block;margin:10px 0 4px;font-size:17.5px;font-weight:600;line-height:1.3;color:var(--ink)}
+.sig .byai blockquote{margin:18px 0 0;padding:18px 20px;border:1px solid rgba(var(--line-rgb),.14);border-left:4px solid #d9822b;background:var(--panel)}
+.sig .byai blockquote p{font-size:16px;line-height:1.6;margin:0}
+.sig .byai > [data-part="lesson"],.sig .byai > [data-part="tips"]{grid-column:auto;margin-top:40px;padding:22px 24px;border:1px solid rgba(var(--line-rgb),.14);border-radius:12px;background:var(--panel)}
+.sig .byai > [data-part="result"]{margin-top:22px;padding:22px 24px;border:1px solid;border-left-width:6px;border-radius:12px;background:var(--panel)}
+.sig .byai > :is([data-part="lesson"],[data-part="tips"],[data-part="result"]) h2{margin-top:0;font-size:20px}
+.sig .byai > :is([data-part="lesson"],[data-part="tips"]) :is(p,ul){font-size:16px;line-height:1.6}
+.sig .byai > [data-part="tips"] ul{margin:10px 0 0;padding-left:20px}
+.sig .byai a{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+@media (max-width:760px){.sig .byai{display:block}.sig .byai > [data-part="tips"]{margin-top:22px}}
 
 /* Ask's answers: real Markdown from /api/chat, set in the design's answer type. */
 .sig-md{font-size:17px;line-height:1.7;color:var(--ink2);text-wrap:pretty}

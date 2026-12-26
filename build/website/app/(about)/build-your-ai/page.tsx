@@ -43,6 +43,18 @@ const label: React.CSSProperties = { fontFamily: MONO, fontSize: '12px', letterS
 const panel: React.CSSProperties = { padding: '20px 22px', borderRadius: '12px', border: '1px solid rgba(var(--line-rgb),.14)', background: 'var(--panel)' };
 const cell: React.CSSProperties = { padding: '8px 12px', textAlign: 'left', borderBottom: '1px solid rgba(var(--line-rgb),.12)' };
 const GREEN = '#2e9e5b';
+/** A small drawing for the card of each page, on a 24 x 24 grid, in one neutral colour: the colours of the guide have a meaning, and a card has none of them. */
+const DRAWINGS = [
+  'M4 4h16v11H11l-5 5v-5H4z M10 7.6a2 2 0 1 1 2.6 1.9c-.4.2-.6.5-.6 1 M12 12.6v.1', // a question
+  'M3 4h6v5H3z M15 4h6v5h-6z M9 15h6v5H9z M9 6.500h6 M7 9l3.500 6 M17 9l-3.500 6', // a map
+  'M9 6h11 M9 12h11 M9 18h11 M4 6h1 M4 12h1 M4 18h1', // a list
+  'M3 4h12v8H8l-3 3v-3H3z M10 15v2h6l3 3v-3h2V9h-3', // a talk
+  'M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0 -18z M9 9l6 6 M15 9l-6 6', // a wrong belief
+  'M3 6l1.500 1.500L7 5 M10 6h11 M3 12l1.500 1.500L7 11 M10 12h11 M3 18l1.500 1.500L7 17 M10 18h11', // checks in order
+  'M6 3h8l4 4v14H6z M14 3v4h4 M9 12h6 M9 16h6', // a file
+  'M10.500 4a6.500 6.500 0 1 0 0 13a6.500 6.500 0 1 0 0 -13z M15.500 15.500L21 21 M8 10.500l2 2l3.500 -4', // a review
+  'M3 5h18v14H3z M3 9h18 M6 7h.1 M9 7h.1 M7 13h10 M7 16h6', // a website
+];
 const srOnly: React.CSSProperties = { position: 'absolute', width: '1px', height: '1px', overflow: 'hidden', clip: 'rect(0 0 0 0)', whiteSpace: 'nowrap' };
 const GREY = '#8a97a6';
 /** A model id such as `google/gemma-4-31b-it` without its maker. */
@@ -128,12 +140,23 @@ export default function BuildYourAi() {
           const from = stages.slice(0, s).reduce((n, [, l]) => n + l.length, 0);
           return (
             <div key={name} style={{ display: 'grid', gridRow: 'span 4', gridTemplateRows: 'subgrid' }}>
-              <h3 style={{ ...label, margin: '10px 0 0', fontWeight: 500 }}>{name}</h3>
+              <h3 style={{ ...label, margin: '10px 0 0', fontWeight: 500, display: 'flex', alignItems: 'center', gap: '10px' }}>
+                {name}
+                {s < stages.length - 1 && (
+                  <span data-stage-arrow aria-hidden="true" style={{ flex: 1, minWidth: '18px', display: 'flex', alignItems: 'center', marginRight: '-6px' }}>
+                    <span style={{ flex: 1, borderTop: '2px solid var(--faint)' }} />
+                    <span style={{ width: '8px', height: '8px', marginLeft: '-8px', borderTop: '2px solid var(--faint)', borderRight: '2px solid var(--faint)', transform: 'rotate(45deg)' }} />
+                  </span>
+                )}
+              </h3>
               <ol style={{ listStyle: 'none', margin: 0, padding: 0, display: 'grid', gridRow: 'span 3', gridTemplateRows: 'subgrid' }}>
                 {cards.slice(from, from + own.length).map((c) => (
                   <li key={c.slug} style={{ display: 'flex' }}>
                     <Link href={`${BASE}/${c.slug}`} className="h-card" style={{ ...panel, display: 'block', flex: 1, padding: '16px 18px', textDecoration: 'none', color: 'inherit' }}>
-                      <span style={{ fontFamily: MONO, fontSize: '12px', color: 'var(--mute)' }}>{c.n}</span>
+                      <span style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
+                        <span style={{ fontFamily: MONO, fontSize: '12px', color: 'var(--mute)' }}>{c.n}</span>
+                        <svg data-card-drawing aria-hidden="true" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="var(--mute)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d={DRAWINGS[c.n - 1]} /></svg>
+                      </span>
                       <span data-card-title style={{ display: 'block', marginTop: '4px', fontSize: '16px', fontWeight: 600, letterSpacing: '-.01em', color: 'var(--ink)' }}>{c.title}</span>
                       <span style={{ display: 'block', marginTop: '6px', fontSize: '14.5px', lineHeight: 1.45, color: 'var(--ink3)' }}>{c.line}</span>
                     </Link>

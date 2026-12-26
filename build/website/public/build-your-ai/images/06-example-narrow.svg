@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="874" viewBox="0 0 480 874" role="img" aria-label="The car mechanic's five checks in order: measure, ask, look, read the fault codes, pass the car on. Each check has a way out" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif">
+  <title>The car mechanic's five checks in order: measure, ask, look, read the fault codes, pass the car on. Each check has a way out</title>
+  <defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6b7785"/></marker></defs>
+  <rect x="14" y="12" width="452" height="127" rx="12" fill="#d8f0e0" stroke="#2e9e5b" stroke-width="2"/>
+  <g transform="translate(225 26) scale(1.25)"><path d="M12 4l9 16H3z M12 10v4 M12 17v.2" fill="none" stroke="#2e9e5b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <text x="240" y="76.72" text-anchor="middle" font-size="16" font-weight="bold" fill="#1c2430"><tspan x="240" dy="0">Before the checks</tspan></text>
+  <text x="240" y="100.45" text-anchor="middle" font-size="15" fill="#1c2430"><tspan x="240" dy="0">A wheel smells of burning, or the car pulls to one </tspan><tspan x="240" dy="19.5">side? Stop driving, and go to check 3.</tspan></text>
+  <rect x="14" y="163" width="226" height="112" rx="12" fill="#d8f0e0" stroke="#2e9e5b" stroke-width="2"/>
+  <text x="127" y="192.64" text-anchor="middle" font-size="17" font-weight="bold" fill="#1c2430"><tspan x="127" dy="0">1 Measure</tspan></text>
+  <text x="127" y="216.65" text-anchor="middle" font-size="15" fill="#1c2430"><tspan x="127" dy="0">litres for each 100 </tspan><tspan x="127" dy="19.5">kilometres, against last </tspan><tspan x="127" dy="19.5">year</tspan></text>
+  <rect x="286" y="163" width="180" height="112" rx="12" fill="#d8f0e0" stroke="#2e9e5b" stroke-width="2"/>
+  <text x="376" y="226.225" text-anchor="middle" font-size="15.5" fill="#1c2430"><tspan x="376" dy="0">Not higher: stop.</tspan></text>
+  <path d="M 244 219 L 282 219" fill="none" stroke="#6b7785" stroke-width="2.6" stroke-dasharray="7 6" marker-end="url(#ah)"/>
+  <path d="M 127 279 L 127 305" fill="none" stroke="#6b7785" stroke-width="2.6" marker-end="url(#ah)"/>
+  <text x="140" y="297" text-anchor="start" font-size="15" fill="#7f8b99"><tspan x="140" dy="0">higher</tspan></text>
+  <rect x="14" y="309" width="226" height="93" rx="12" fill="#d8f0e0" stroke="#2e9e5b" stroke-width="2"/>
+  <text x="127" y="339.14" text-anchor="middle" font-size="17" font-weight="bold" fill="#1c2430"><tspan x="127" dy="0">2 Ask</tspan></text>
+  <text x="127" y="363.15" text-anchor="middle" font-size="15" fill="#1c2430"><tspan x="127" dy="0">shorter trips? colder </tspan><tspan x="127" dy="19.5">weather?</tspan></text>
+  <rect x="286" y="309" width="180" height="93" rx="12" fill="#d8f0e0" stroke="#2e9e5b" stroke-width="2"/>
+  <text x="376" y="342.725" text-anchor="middle" font-size="15.5" fill="#1c2430"><tspan x="376" dy="0">Yes: tell the </tspan><tspan x="376" dy="20.2">owner, and measure </tspan><tspan x="376" dy="20.2">again later.</tspan></text>
+  <path d="M 244 355.5 L 282 355.5" fill="none" stroke="#6b7785" stroke-width="2.6" stroke-dasharray="7 6" marker-end="url(#ah)"/>
+  <path d="M 127 406 L 127 432" fill="none" stroke="#6b7785" stroke-width="2.6" marker-end="url(#ah)"/>
+  <text x="140" y="424" text-anchor="start" font-size="15" fill="#7f8b99"><tspan x="140" dy="0">no</tspan></text>
+  <rect x="14" y="436" width="226" height="114" rx="12" fill="#d8f0e0" stroke="#2e9e5b" stroke-width="2"/>
+  <text x="127" y="476.64" text-anchor="middle" font-size="17" font-weight="bold" fill="#1c2430"><tspan x="127" dy="0">3 Look</tspan></text>
+  <text x="127" y="500.65" text-anchor="middle" font-size="15" fill="#1c2430"><tspan x="127" dy="0">a soft tyre? a wheel </tspan><tspan x="127" dy="19.5">hotter than the others?</tspan></text>
+  <rect x="286" y="436" width="180" height="114" rx="12" fill="#d8f0e0" stroke="#2e9e5b" stroke-width="2"/>
+  <text x="376" y="469.725" text-anchor="middle" font-size="15.5" fill="#1c2430"><tspan x="376" dy="0">Yes: fill the tyre </tspan><tspan x="376" dy="20.2">or repair the </tspan><tspan x="376" dy="20.2">brake, and measure </tspan><tspan x="376" dy="20.2">again.</tspan></text>
+  <path d="M 244 493 L 282 493" fill="none" stroke="#6b7785" stroke-width="2.6" stroke-dasharray="7 6" marker-end="url(#ah)"/>
+  <path d="M 127 554 L 127 580" fill="none" stroke="#6b7785" stroke-width="2.6" marker-end="url(#ah)"/>
+  <text x="140" y="572" text-anchor="start" font-size="15" fill="#7f8b99"><tspan x="140" dy="0">still high</tspan></text>
+  <rect x="14" y="584" width="226" height="114" rx="12" fill="#d8f0e0" stroke="#2e9e5b" stroke-width="2"/>
+  <text x="127" y="634.14" text-anchor="middle" font-size="17" font-weight="bold" fill="#1c2430"><tspan x="127" dy="0">4 Read</tspan></text>
+  <text x="127" y="658.15" text-anchor="middle" font-size="15" fill="#1c2430"><tspan x="127" dy="0">the engine's fault codes</tspan></text>
+  <rect x="286" y="584" width="180" height="114" rx="12" fill="#d8f0e0" stroke="#2e9e5b" stroke-width="2"/>
+  <text x="376" y="617.725" text-anchor="middle" font-size="15.5" fill="#1c2430"><tspan x="376" dy="0">A code: follow the </tspan><tspan x="376" dy="20.2">maker's </tspan><tspan x="376" dy="20.2">instructions, and </tspan><tspan x="376" dy="20.2">measure again.</tspan></text>
+  <path d="M 244 641 L 282 641" fill="none" stroke="#6b7785" stroke-width="2.6" stroke-dasharray="7 6" marker-end="url(#ah)"/>
+  <path d="M 127 702 L 127 728" fill="none" stroke="#6b7785" stroke-width="2.6" marker-end="url(#ah)"/>
+  <text x="140" y="720" text-anchor="start" font-size="15" fill="#7f8b99"><tspan x="140" dy="0">no code</tspan></text>
+  <rect x="14" y="732" width="226" height="92" rx="12" fill="#d8f0e0" stroke="#2e9e5b" stroke-width="2"/>
+  <text x="127" y="761.64" text-anchor="middle" font-size="17" font-weight="bold" fill="#1c2430"><tspan x="127" dy="0">5 Pass it on</tspan></text>
+  <text x="127" y="785.65" text-anchor="middle" font-size="15" fill="#1c2430"><tspan x="127" dy="0">to a specialist, with what </tspan><tspan x="127" dy="19.5">you ruled out</tspan></text>
+  <rect x="14" y="850" width="16" height="16" rx="4" fill="#d8f0e0" stroke="#2e9e5b" stroke-width="2"/>
+  <text x="38" y="863" text-anchor="start" font-size="15" fill="#7f8b99">What you write down</text>
+</svg>

@@ -10,6 +10,10 @@ Address: `/build-your-ai/<chapter>`. This file holds the words around a page of 
 <!-- Shown: the link from a page of the guide back to its front page -->
 Build Your AI
 
+## chapter-number
+<!-- Shown: beside the link back, the number of the page, which other pages refer to; {n} is the number -->
+Page {n}
+
 ## previous
 <!-- Shown: the small label above the link to the previous page -->
 ← Previous

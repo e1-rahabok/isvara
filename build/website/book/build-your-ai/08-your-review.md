@@ -1,25 +1,26 @@
 # Your review
 
-![A review loop: read the file, ask the questions again, find the cause of each wrong answer, correct the file, and ask again.](images/08-review.svg)
+![A loop. You read the file and look for lost words such as when, only and unless. AI answers the questions from page 1, from your file only. You find the cause of each shallow or wrong answer and correct the file. Then you ask again. When every answer is right, you sign the file.](images/08-steps.svg)
 
 <details>
 <summary>Text of the diagram, for readers that cannot see it</summary>
 
+Colour key: blue = You; orange = AI; green = What you write down.
 
 Boxes, nested as drawn:
-- **Read the file**: lost conditions: when, only, unless
-- **Ask again**: the questions from page 1
-- **Find the cause**: missing, wrong, unused or misread
-- **Correct the file**
+- **You read** (You): look for lost words: when, only, unless
+- **AI answers** (AI): the questions from page 1, from your file only
+- **You find the cause** (You): of each shallow or wrong answer
+- **The corrected file** (What you write down): signed when every answer is right
 
 Arrows (from, to, label):
-- Read the file --> Ask again
-- Ask again --> Find the cause
-- Find the cause --> Correct the file
-- Correct the file ..> Ask again
+- You read --> AI answers
+- AI answers --> You find the cause
+- You find the cause --> The corrected file
+- The corrected file ..> AI answers
 
 Notes on the diagram:
-- Correct the file, then ask the questions again.
+- ask again after each correction
 
 Arrows: `-->` solid, `..>` dashed.
 
@@ -27,16 +28,15 @@ Arrows: `-->` solid, `..>` dashed.
 
 The draft from page 7 reads well. Are you done?
 
-Clean text looks correct, so it's easy to stop checking. But AI likes smooth sentences, and it can drop a small word such as "usually", "unless" or "in winter". The sentence is still true most of the time. The word it dropped was the part that came from your experience.
+Clean text looks correct, so it's easy to stop checking. But AI can drop a small word such as "usually", "unless" or "in winter". That word was the part that came from your experience.
 
 ## The steps
 
-1. Read each file next to your three lists: the claims, the wrong beliefs and the checks. Look for lost conditions first, such as when, only, unless, usually and more so.
-2. Read the file again with all lines but one covered, because AI may get that line alone. Does it still make sense?
-3. Give the file and the files it names to an AI assistant. Tell it to answer only from them, and to quote the line it used.
-4. Ask it the questions from page 1 that belong to this topic. Mark each answer again: right, shallow or wrong.
-5. Find the cause of each shallow or wrong answer, with the help of the table. Correct the file, then ask again.
-6. Put your name, the date and the status "reviewed" on the file.
+1. **You: read the file next to your three lists.** Look for lost conditions first: when, only, unless, usually, more so.
+2. **You: read each line alone.** Cover the others, because AI may get that line alone. Does it still make sense?
+3. **With AI: ask your questions from page 1.** Attach the file, and the files it names, to a new conversation. Tell it to answer only from them, and to quote the line it used.
+4. **You: mark each answer again.** For each shallow or wrong one, find the cause in the table, correct the file and ask again.
+5. **You: sign the file.** Add your name, the date and the status "reviewed".
 
 | What you see | What to do |
 |---|---|
@@ -48,7 +48,27 @@ Clean text looks correct, so it's easy to stop checking. But AI likes smooth sen
 
 ## The example
 
-The mechanic's list says that short trips raise fuel use, "and more so in winter". The draft on page 7 lost those last words. A driver who asks in January would get half an answer. The mechanic puts the words back, asks the question again, and signs the file.
+![The mechanic's list says: short trips raise fuel use, and more so in winter. The draft of AI says only: short trips raise fuel use. The mechanic notices that the winter is gone, and that a driver who asks in January gets half an answer. The reviewed file says again: short trips raise fuel use, and more so in winter.](images/08-example.svg)
+
+<details>
+<summary>Text of the diagram, for readers that cannot see it</summary>
+
+Colour key: blue = You; orange = AI; green = What you write down.
+
+Boxes, nested as drawn:
+- **Your list** (What you write down): Short trips raise fuel use, and more so in winter.
+- **AI's draft** (AI): Short trips raise fuel use.
+- **You notice** (You): The winter is gone. A driver who asks in January gets half an answer.
+- **The reviewed file** (What you write down): Short trips raise fuel use, and more so in winter.
+
+Arrows (from, to, label):
+- Your list --> AI's draft
+- AI's draft --> You notice
+- You notice --> The reviewed file
+
+Arrows: `-->` solid, `..>` dashed.
+
+</details>
 
 ## A lesson from Agent E2
 
@@ -61,4 +81,4 @@ AI writes drafts faster than an expert can review them. So every file in Agent E
 
 ## Your result
 
-You have files that you're willing to put your name on.
+Files that you're willing to put your name on.

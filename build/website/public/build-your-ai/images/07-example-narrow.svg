@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="754" viewBox="0 0 480 754" role="img" aria-label="AI's draft of the car mechanic's file on fuel use, with a note beside each line that says what the line is for" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif">
+  <title>AI's draft of the car mechanic's file on fuel use, with a note beside each line that says what the line is for</title>
+  <defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6b7785"/></marker></defs>
+  <rect x="14" y="12" width="452" height="692.4" rx="12" fill="#fde6cf" stroke="#d9822b" stroke-width="2"/>
+  <g transform="translate(32 24) scale(1.08333)"><path d="M6 3h8l4 4v14H6z M14 3v4h4 M9 12h6 M9 16h6" fill="none" stroke="#d9822b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <text x="68" y="44" text-anchor="start" font-size="19" font-weight="bold" fill="#1c2430"><tspan x="68" dy="0">Fuel use of a car</tspan></text>
+  <text x="36" y="78" text-anchor="start" font-size="14.5" font-weight="bold" fill="#8a4b0c"><tspan x="36" dy="0">the words that people ask with</tspan></text>
+  <text x="36" y="100" text-anchor="start" font-size="16" fill="#1c2430"><tspan x="36" dy="0">Also called: petrol consumption, how far a tank </tspan><tspan x="36" dy="20.8">goes.</tspan></text>
+  <text x="36" y="157.6" text-anchor="start" font-size="14.5" font-weight="bold" fill="#8a4b0c"><tspan x="36" dy="0">what the fact rests on</tspan></text>
+  <text x="36" y="179.6" text-anchor="start" font-size="16" fill="#1c2430"><tspan x="36" dy="0">Fuel use is the number of litres that a car burns </tspan><tspan x="36" dy="20.8">over 100 kilometres. (car maker's manual)</tspan></text>
+  <text x="36" y="237.2" text-anchor="start" font-size="14.5" font-weight="bold" fill="#8a4b0c"><tspan x="36" dy="0">a fact, its reason, and the file where the rest stands</tspan></text>
+  <text x="36" y="259.2" text-anchor="start" font-size="16" fill="#1c2430"><tspan x="36" dy="0">Short trips raise fuel use, because a cold engine </tspan><tspan x="36" dy="20.8">burns more fuel. The warm-up of an engine is in </tspan><tspan x="36" dy="20.8">the file Engine. (case, 2024)</tspan></text>
+  <text x="36" y="337.6" text-anchor="start" font-size="14.5" font-weight="bold" fill="#8a4b0c"><tspan x="36" dy="0">soft tyres are named twice, and "it" is nowhere</tspan></text>
+  <text x="36" y="359.6" text-anchor="start" font-size="16" fill="#1c2430"><tspan x="36" dy="0">Soft tyres raise fuel use, because soft tyres are </tspan><tspan x="36" dy="20.8">harder to roll. The right pressure is in the file </tspan><tspan x="36" dy="20.8">Tyres. (measurement, 2021)</tspan></text>
+  <text x="36" y="438" text-anchor="start" font-size="14.5" font-weight="bold" fill="#8a4b0c"><tspan x="36" dy="0">a wrong belief, with its answer</tspan></text>
+  <text x="36" y="460" text-anchor="start" font-size="16" fill="#1c2430"><tspan x="36" dy="0">Wrong belief: "A new air filter saves fuel." A </tspan><tspan x="36" dy="20.8">new air filter saved fuel in old cars. A modern </tspan><tspan x="36" dy="20.8">engine adjusts the fuel to the air. Look at the </tspan><tspan x="36" dy="20.8">trips, the tyres and the brakes. (engine manuals)</tspan></text>
+  <text x="36" y="559.2" text-anchor="start" font-size="14.5" font-weight="bold" fill="#8a4b0c"><tspan x="36" dy="0">a check, with every result</tspan></text>
+  <text x="36" y="581.2" text-anchor="start" font-size="16" fill="#1c2430"><tspan x="36" dy="0">Check 1: measure fuel use at the pump. If fuel </tspan><tspan x="36" dy="20.8">use has not gone up, stop. If fuel use has gone </tspan><tspan x="36" dy="20.8">up, go to check 2. (judgment)</tspan></text>
+  <text x="36" y="659.6" text-anchor="start" font-size="14.5" font-weight="bold" fill="#8a4b0c"><tspan x="36" dy="0">nobody has reviewed it yet</tspan></text>
+  <text x="36" y="681.6" text-anchor="start" font-size="16" fill="#1c2430"><tspan x="36" dy="0">Status: draft.</tspan></text>
+  <rect x="14" y="730" width="16" height="16" rx="4" fill="#fde6cf" stroke="#d9822b" stroke-width="2"/>
+  <text x="38" y="743" text-anchor="start" font-size="15" fill="#7f8b99">AI</text>
+</svg>

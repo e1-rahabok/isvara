@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="563" viewBox="0 0 480 563" role="img" aria-label="A map in four steps: write the things in your field, draw the arrows between them, mark the problem and its causes, and place your topic" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif">
+  <title>A map in four steps: write the things in your field, draw the arrows between them, mark the problem and its causes, and place your topic</title>
+  <defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6b7785"/></marker></defs>
+  <rect x="14" y="12" width="213" height="73" rx="12" fill="#dbe8fb" stroke="#3b7dd8" stroke-width="2"/>
+  <text x="120.5" y="41.64" text-anchor="middle" font-size="17" font-weight="bold" fill="#1c2430"><tspan x="120.5" dy="0">1 Write the things</tspan></text>
+  <text x="120.5" y="65.65" text-anchor="middle" font-size="15" fill="#1c2430"><tspan x="120.5" dy="0">about ten boxes</tspan></text>
+  <rect x="253" y="12" width="213" height="73" rx="12" fill="#dbe8fb" stroke="#3b7dd8" stroke-width="2"/>
+  <text x="359.5" y="41.64" text-anchor="middle" font-size="17" font-weight="bold" fill="#1c2430"><tspan x="359.5" dy="0">2 Draw the arrows</tspan></text>
+  <text x="359.5" y="65.65" text-anchor="middle" font-size="15" fill="#1c2430"><tspan x="359.5" dy="0">with a verb on each</tspan></text>
+  <path d="M 231 48.5 L 249 48.5" fill="none" stroke="#6b7785" stroke-width="2.6" marker-end="url(#ah)"/>
+  <rect x="35.5" y="113" width="62" height="32" rx="8" fill="#e8ecf1" stroke="#8a97a6" stroke-width="2"/>
+  <rect x="135.5" y="107" width="62" height="32" rx="8" fill="#e8ecf1" stroke="#8a97a6" stroke-width="2"/>
+  <rect x="45.5" y="191" width="62" height="32" rx="8" fill="#e8ecf1" stroke="#8a97a6" stroke-width="2"/>
+  <rect x="139.5" y="179" width="62" height="32" rx="8" fill="#e8ecf1" stroke="#8a97a6" stroke-width="2"/>
+  <path d="M336.5 129L371.5 125M371.5 125L365.157 129.876M371.5 125L364.221 121.681" fill="none" stroke="#6b7785" stroke-width="2" stroke-linecap="round"/>
+  <path d="M308.5 147L312.5 188M312.5 188L307.73 181.578M312.5 188L315.939 180.777" fill="none" stroke="#6b7785" stroke-width="2" stroke-linecap="round"/>
+  <path d="M348.5 205L375.5 199M375.5 199L369.703 204.513M375.5 199L367.914 196.461" fill="none" stroke="#6b7785" stroke-width="2" stroke-linecap="round"/>
+  <path d="M408.5 141L410.5 176M410.5 176L405.992 169.391M410.5 176L414.226 168.921" fill="none" stroke="#6b7785" stroke-width="2" stroke-linecap="round"/>
+  <rect x="274.5" y="113" width="62" height="32" rx="8" fill="#e8ecf1" stroke="#8a97a6" stroke-width="2"/>
+  <rect x="374.5" y="107" width="62" height="32" rx="8" fill="#e8ecf1" stroke="#8a97a6" stroke-width="2"/>
+  <rect x="284.5" y="191" width="62" height="32" rx="8" fill="#e8ecf1" stroke="#8a97a6" stroke-width="2"/>
+  <rect x="378.5" y="179" width="62" height="32" rx="8" fill="#e8ecf1" stroke="#8a97a6" stroke-width="2"/>
+  <rect x="14" y="255" width="213" height="92" rx="12" fill="#dbe8fb" stroke="#3b7dd8" stroke-width="2"/>
+  <text x="120.5" y="284.64" text-anchor="middle" font-size="17" font-weight="bold" fill="#1c2430"><tspan x="120.5" dy="0">3 Mark the trouble</tspan></text>
+  <text x="120.5" y="308.65" text-anchor="middle" font-size="15" fill="#1c2430"><tspan x="120.5" dy="0">circle the problem, tick </tspan><tspan x="120.5" dy="19.5">the causes</tspan></text>
+  <rect x="253" y="255" width="213" height="92" rx="12" fill="#dbe8fb" stroke="#3b7dd8" stroke-width="2"/>
+  <text x="359.5" y="284.64" text-anchor="middle" font-size="17" font-weight="bold" fill="#1c2430"><tspan x="359.5" dy="0">4 Place your topic</tspan></text>
+  <text x="359.5" y="308.65" text-anchor="middle" font-size="15" fill="#1c2430"><tspan x="359.5" dy="0">the boxes joined to it </tspan><tspan x="359.5" dy="19.5">are its neighbours</tspan></text>
+  <path d="M 231 301 L 249 301" fill="none" stroke="#6b7785" stroke-width="2.6" marker-end="url(#ah)"/>
+  <path d="M97.5 391L132.5 387M132.5 387L126.157 391.876M132.5 387L125.221 383.681" fill="none" stroke="#6b7785" stroke-width="2" stroke-linecap="round"/>
+  <path d="M69.5 409L73.5 450M73.5 450L68.7298 443.578M73.5 450L76.9389 442.777" fill="none" stroke="#6b7785" stroke-width="2" stroke-linecap="round"/>
+  <path d="M109.5 467L136.5 461M136.5 461L130.703 466.513M136.5 461L128.914 458.461" fill="none" stroke="#6b7785" stroke-width="2" stroke-linecap="round"/>
+  <path d="M169.5 403L171.5 438M171.5 438L166.992 431.391M171.5 438L175.226 430.921" fill="none" stroke="#6b7785" stroke-width="2" stroke-linecap="round"/>
+  <rect x="35.5" y="375" width="62" height="32" rx="8" fill="#e8ecf1" stroke="#8a97a6" stroke-width="2"/>
+  <rect x="135.5" y="369" width="62" height="32" rx="8" fill="#e8ecf1" stroke="#8a97a6" stroke-width="2"/>
+  <rect x="45.5" y="453" width="62" height="32" rx="8" fill="#e8ecf1" stroke="#8a97a6" stroke-width="2"/>
+  <rect x="139.5" y="441" width="62" height="32" rx="8" fill="#e8ecf1" stroke="#8a97a6" stroke-width="2"/>
+  <ellipse cx="170.5" cy="457" rx="46" ry="28" fill="none" stroke="#3b7dd8" stroke-width="2.6"/>
+  <path d="M57.5 391L64.5 398" fill="none" stroke="#3b7dd8" stroke-width="3" stroke-linecap="round"/>
+  <path d="M64.5 398L77.5 384" fill="none" stroke="#3b7dd8" stroke-width="3" stroke-linecap="round"/>
+  <path d="M67.5 469L74.5 476" fill="none" stroke="#3b7dd8" stroke-width="3" stroke-linecap="round"/>
+  <path d="M74.5 476L87.5 462" fill="none" stroke="#3b7dd8" stroke-width="3" stroke-linecap="round"/>
+  <path d="M336.5 391L371.5 387M371.5 387L365.157 391.876M371.5 387L364.221 383.681" fill="none" stroke="#6b7785" stroke-width="2" stroke-linecap="round"/>
+  <path d="M308.5 409L312.5 450M312.5 450L307.73 443.578M312.5 450L315.939 442.777" fill="none" stroke="#6b7785" stroke-width="2" stroke-linecap="round"/>
+  <path d="M348.5 467L375.5 461M375.5 461L369.703 466.513M375.5 461L367.914 458.461" fill="none" stroke="#6b7785" stroke-width="2" stroke-linecap="round"/>
+  <path d="M408.5 403L410.5 438M410.5 438L405.992 431.391M410.5 438L414.226 430.921" fill="none" stroke="#6b7785" stroke-width="2" stroke-linecap="round"/>
+  <rect x="274.5" y="375" width="62" height="32" rx="8" fill="#e8ecf1" stroke="#8a97a6" stroke-width="2"/>
+  <rect x="374.5" y="369" width="62" height="32" rx="8" fill="#e8ecf1" stroke="#8a97a6" stroke-width="2"/>
+  <rect x="284.5" y="453" width="62" height="32" rx="8" fill="#e8ecf1" stroke="#8a97a6" stroke-width="2"/>
+  <rect x="378.5" y="441" width="62" height="32" rx="8" fill="#d8f0e0" stroke="#2e9e5b" stroke-width="2"/>
+  <ellipse cx="409.5" cy="457" rx="46" ry="28" fill="none" stroke="#3b7dd8" stroke-width="2.6"/>
+  <path d="M296.5 391L303.5 398" fill="none" stroke="#3b7dd8" stroke-width="3" stroke-linecap="round"/>
+  <path d="M303.5 398L316.5 384" fill="none" stroke="#3b7dd8" stroke-width="3" stroke-linecap="round"/>
+  <path d="M306.5 469L313.5 476" fill="none" stroke="#3b7dd8" stroke-width="3" stroke-linecap="round"/>
+  <path d="M313.5 476L326.5 462" fill="none" stroke="#3b7dd8" stroke-width="3" stroke-linecap="round"/>
+  <rect x="14" y="513" width="16" height="16" rx="4" fill="#dbe8fb" stroke="#3b7dd8" stroke-width="2"/>
+  <text x="38" y="526" text-anchor="start" font-size="15" fill="#7f8b99">You</text>
+  <rect x="88" y="513" width="16" height="16" rx="4" fill="#d8f0e0" stroke="#2e9e5b" stroke-width="2"/>
+  <text x="112" y="526" text-anchor="start" font-size="15" fill="#7f8b99">What you write down</text>
+  <rect x="14" y="539" width="16" height="16" rx="4" fill="#e8ecf1" stroke="#8a97a6" stroke-width="2"/>
+  <text x="38" y="552" text-anchor="start" font-size="15" fill="#7f8b99">Other people and things</text>
+</svg>

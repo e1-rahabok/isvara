@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="478" viewBox="0 0 480 478" role="img" aria-label="The car mechanic's map: weather, short trips, engine, tyres and brakes lead to fuel use, with a verb on each arrow" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif">
+  <title>The car mechanic's map: weather, short trips, engine, tyres and brakes lead to fuel use, with a verb on each arrow</title>
+  <defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6b7785"/></marker></defs>
+  <rect x="30" y="12" width="180" height="62" rx="12" fill="#e8ecf1" stroke="#8a97a6" stroke-width="2"/>
+  <text x="120" y="48.56" text-anchor="middle" font-size="18" font-weight="bold" fill="#1c2430"><tspan x="120" dy="0">Weather</tspan></text>
+  <rect x="270" y="12" width="180" height="62" rx="12" fill="#e8ecf1" stroke="#8a97a6" stroke-width="2"/>
+  <text x="360" y="48.56" text-anchor="middle" font-size="18" font-weight="bold" fill="#1c2430"><tspan x="360" dy="0">Short trips</tspan></text>
+  <rect x="8" y="168" width="126" height="62" rx="12" fill="#e8ecf1" stroke="#8a97a6" stroke-width="2"/>
+  <text x="71" y="204.56" text-anchor="middle" font-size="18" font-weight="bold" fill="#1c2430"><tspan x="71" dy="0">Tyres</tspan></text>
+  <rect x="196" y="168" width="126" height="62" rx="12" fill="#e8ecf1" stroke="#8a97a6" stroke-width="2"/>
+  <text x="259" y="204.56" text-anchor="middle" font-size="18" font-weight="bold" fill="#1c2430"><tspan x="259" dy="0">Engine</tspan></text>
+  <rect x="344" y="168" width="128" height="62" rx="12" fill="#e8ecf1" stroke="#8a97a6" stroke-width="2"/>
+  <text x="408" y="204.56" text-anchor="middle" font-size="18" font-weight="bold" fill="#1c2430"><tspan x="408" dy="0">Brakes</tspan></text>
+  <rect x="110" y="340" width="260" height="88" rx="12" fill="#d8f0e0" stroke="#2e9e5b" stroke-width="2"/>
+  <text x="240" y="377.56" text-anchor="middle" font-size="18" font-weight="bold" fill="#1c2430"><tspan x="240" dy="0">Fuel use</tspan></text>
+  <text x="240" y="401.85" text-anchor="middle" font-size="15" fill="#1c2430"><tspan x="240" dy="0">the first topic to write about</tspan></text>
+  <path d="M 85 76 L 76 166" fill="none" stroke="#6b7785" stroke-width="2.6" marker-end="url(#ah)"/>
+  <text x="44" y="128" text-anchor="middle" font-size="15" fill="#7f8b99"><tspan x="44" dy="0">softens</tspan></text>
+  <path d="M 195 76 L 236 166" fill="none" stroke="#6b7785" stroke-width="2.6" marker-end="url(#ah)"/>
+  <text x="246" y="120" text-anchor="middle" font-size="15" fill="#7f8b99"><tspan x="246" dy="0">cools</tspan></text>
+  <path d="M 165 76 L 165 338" fill="none" stroke="#6b7785" stroke-width="2.6" marker-end="url(#ah)"/>
+  <text x="214" y="282" text-anchor="middle" font-size="15" fill="#7f8b99"><tspan x="214" dy="0">thickens </tspan><tspan x="214" dy="18.0">the air</tspan></text>
+  <path d="M 355 76 L 294 166" fill="none" stroke="#6b7785" stroke-width="2.6" marker-end="url(#ah)"/>
+  <text x="388" y="128" text-anchor="middle" font-size="15" fill="#7f8b99"><tspan x="388" dy="0">keep it cold</tspan></text>
+  <path d="M 72 232 L 130 338" fill="none" stroke="#6b7785" stroke-width="2.6" marker-end="url(#ah)"/>
+  <text x="46" y="296" text-anchor="middle" font-size="15" fill="#7f8b99"><tspan x="46" dy="0">hard to roll</tspan></text>
+  <path d="M 262 232 L 262 338" fill="none" stroke="#6b7785" stroke-width="2.6" marker-end="url(#ah)"/>
+  <text x="310" y="268" text-anchor="middle" font-size="15" fill="#7f8b99"><tspan x="310" dy="0">burns more</tspan></text>
+  <path d="M 408 232 L 346 338" fill="none" stroke="#6b7785" stroke-width="2.6" marker-end="url(#ah)"/>
+  <text x="412" y="296" text-anchor="middle" font-size="15" fill="#7f8b99"><tspan x="412" dy="0">drag</tspan></text>
+  <rect x="14" y="454" width="16" height="16" rx="4" fill="#d8f0e0" stroke="#2e9e5b" stroke-width="2"/>
+  <text x="38" y="467" text-anchor="start" font-size="15" fill="#7f8b99">What you write down</text>
+  <rect x="216" y="454" width="16" height="16" rx="4" fill="#e8ecf1" stroke="#8a97a6" stroke-width="2"/>
+  <text x="240" y="467" text-anchor="start" font-size="15" fill="#7f8b99">Other people and things</text>
+</svg>

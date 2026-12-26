@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="676" viewBox="0 0 480 676" role="img" aria-label="Wrong beliefs come from AI's answers, from the claims you corrected and from beginners. You explain why each one fails, and write an entry in four parts" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif">
+  <title>Wrong beliefs come from AI's answers, from the claims you corrected and from beginners. You explain why each one fails, and write an entry in four parts</title>
+  <defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6b7785"/></marker></defs>
+  <rect x="14" y="12" width="452" height="72" rx="12" fill="#fde6cf" stroke="#d9822b" stroke-width="2"/>
+  <text x="240" y="40.72" text-anchor="middle" font-size="16" font-weight="bold" fill="#1c2430"><tspan x="240" dy="0">AI's wrong answers</tspan></text>
+  <text x="240" y="64.45" text-anchor="middle" font-size="15" fill="#1c2430"><tspan x="240" dy="0">page 1</tspan></text>
+  <rect x="14" y="92" width="452" height="72" rx="12" fill="#d8f0e0" stroke="#2e9e5b" stroke-width="2"/>
+  <text x="240" y="120.72" text-anchor="middle" font-size="16" font-weight="bold" fill="#1c2430"><tspan x="240" dy="0">Claims you corrected or dropped</tspan></text>
+  <text x="240" y="144.45" text-anchor="middle" font-size="15" fill="#1c2430"><tspan x="240" dy="0">page 3</tspan></text>
+  <rect x="14" y="172" width="452" height="72" rx="12" fill="#e8ecf1" stroke="#8a97a6" stroke-width="2"/>
+  <text x="240" y="200.72" text-anchor="middle" font-size="16" font-weight="bold" fill="#1c2430"><tspan x="240" dy="0">What a beginner would do</tspan></text>
+  <text x="240" y="224.45" text-anchor="middle" font-size="15" fill="#1c2430"><tspan x="240" dy="0">page 4</tspan></text>
+  <path d="M 240 248 L 240 272" fill="none" stroke="#6b7785" stroke-width="2.6" marker-end="url(#ah)"/>
+  <rect x="14" y="276" width="452" height="110" rx="12" fill="#dbe8fb" stroke="#3b7dd8" stroke-width="2"/>
+  <g transform="translate(225 290) scale(1.25)"><path d="M12 4a4 4 0 1 0 0 8a4 4 0 1 0 0 -8z M4 21c0-4.4 3.6-6.5 8-6.5s8 2.1 8 6.5" fill="none" stroke="#3b7dd8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <text x="240" y="342.56" text-anchor="middle" font-size="18" font-weight="bold" fill="#1c2430"><tspan x="240" dy="0">You explain</tspan></text>
+  <text x="240" y="366.85" text-anchor="middle" font-size="15" fill="#1c2430"><tspan x="240" dy="0">why the conclusion fails</tspan></text>
+  <path d="M 240 390 L 240 412" fill="none" stroke="#6b7785" stroke-width="2.6" marker-end="url(#ah)"/>
+  <rect x="14" y="416" width="452" height="184" rx="12" fill="#d8f0e0" stroke="#2e9e5b" stroke-width="2"/>
+  <g transform="translate(34 430) scale(1.25)"><path d="M9 6h11 M9 12h11 M9 18h11 M4 6h1 M4 12h1 M4 18h1" fill="none" stroke="#2e9e5b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <text x="34" y="482.56" text-anchor="start" font-size="18" font-weight="bold" fill="#1c2430"><tspan x="34" dy="0">One entry for each belief</tspan></text>
+  <text x="34" y="506.85" text-anchor="start" font-size="15" fill="#1c2430"><tspan x="34" dy="0">1. The belief, in quotation marks</tspan></text>
+  <text x="34" y="531.35" text-anchor="start" font-size="15" fill="#1c2430"><tspan x="34" dy="0">2. What is true in it</tspan></text>
+  <text x="34" y="555.85" text-anchor="start" font-size="15" fill="#1c2430"><tspan x="34" dy="0">3. Why it fails</tspan></text>
+  <text x="34" y="580.35" text-anchor="start" font-size="15" fill="#1c2430"><tspan x="34" dy="0">4. What to look at instead</tspan></text>
+  <rect x="14" y="626" width="16" height="16" rx="4" fill="#dbe8fb" stroke="#3b7dd8" stroke-width="2"/>
+  <text x="38" y="639" text-anchor="start" font-size="15" fill="#7f8b99">You</text>
+  <rect x="88" y="626" width="16" height="16" rx="4" fill="#fde6cf" stroke="#d9822b" stroke-width="2"/>
+  <text x="112" y="639" text-anchor="start" font-size="15" fill="#7f8b99">AI</text>
+  <rect x="154" y="626" width="16" height="16" rx="4" fill="#d8f0e0" stroke="#2e9e5b" stroke-width="2"/>
+  <text x="178" y="639" text-anchor="start" font-size="15" fill="#7f8b99">What you write down</text>
+  <rect x="14" y="652" width="16" height="16" rx="4" fill="#e8ecf1" stroke="#8a97a6" stroke-width="2"/>
+  <text x="38" y="665" text-anchor="start" font-size="15" fill="#7f8b99">Other people and things</text>
+</svg>

@@ -50,7 +50,7 @@ export default async function Chapter({ params }: { params: Promise<{ chapter: s
   return (
     <main style={{ maxWidth: '980px', margin: '0 auto', padding: 'clamp(28px,4vw,56px) clamp(18px,4vw,56px) clamp(64px,8vw,104px)' }}>
       <div style={{ ...small, letterSpacing: '.08em', textTransform: 'uppercase' }}>
-        <Link href={BASE} className="h-text-accent">{wording('build-your-ai-chapter', 'chapter-back')}</Link> · {idx + 1}/{all.length}
+        <Link href={BASE} className="h-text-accent">{wording('build-your-ai-chapter', 'chapter-back')}</Link> · {wording('build-your-ai-chapter', 'chapter-number', { n: idx + 1 })}
       </div>
       <BuildYourAiText file={c.file} text={c.text} sha={c.sha} />
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(min(100%,240px),1fr))', gap: '12px', marginTop: '48px' }}>
