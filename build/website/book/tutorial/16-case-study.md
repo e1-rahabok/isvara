@@ -204,7 +204,7 @@ Four connected repositories make one product. A knowledge service answers like a
 
 ## Day twenty-four: a guide for a person
 
-- **The question.** The author was not satisfied with the section of isvara.io on building your own AI. Its goal is to help an expert in any field write down what they know, in a form that AI can use, and share it with other people.
+- **The question.** The author was not satisfied with the section of isvara.io on building your own AI. Its goal is to help an expert in any field write down what they know. AI and other people can then use it.
 - **How the agent went off track.** The first plans added an intranet, a specification for a coding assistant and other people's AI assistants. The author had mentioned the intranet once, in passing. The author stopped it: "It's about knowledge + experience, not automation + integration. Human, not system."
 - **Replies the agent missed.** The author had answered inside the plan document. The agent looked for answers in the chat only, and asked again.
 - **What put it right.** The agent wrote the goal in one paragraph, and the author added two points to it. Each page was then held against that paragraph before any page was written. Nine pages replaced eleven, on the live site and with no redirect, as the author ruled.
@@ -212,7 +212,7 @@ Four connected repositories make one product. A knowledge service answers like a
 - **What QA found.** The example about cars mixed up the fuel a car burns in total and the fuel for each 100 kilometres. The number of questions the author had answered was wrong, because the agent had counted two files and linked one.
 - **A check that stopped early.** The check of page wording read only the first 400 pages. Two pages fewer let it reach a page it had never read, and there it found an old fault. It now reads every page.
 - **Lesson.** Write the goal in one paragraph and let the author correct it before you plan the pages. Read the document you sent as well as the chat. A check with a limit must fail when it reaches the limit.
-- **What the author saw on the live pages.** Two sentences told the visitor who wrote the guide and for how many years. The author asked for them to go: "Visitors only care about what's in it for them." A heading counted the pages, a picture repeated the cards under it, and the home page still showed the old three steps.
+- **What the author saw on the live pages.** Two sentences told the visitor who wrote the guide and for how many years. The author asked for them to go, because visitors care about what's in it for them. A heading counted the pages, a picture repeated the cards under it, and the home page still showed the old three steps.
 - **What the lessons lost with the name.** Without the name, a fresh reader could not say what four of the lessons were for. The name had hidden that they told a history. Each one now ends with something the reader can use.
 - **Lesson from the review.** Read each sentence as the visitor and ask what they get from it. When a page changes, look for every other page that shows a summary of it.
 
