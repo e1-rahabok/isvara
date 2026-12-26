@@ -39,7 +39,7 @@ What each page does, in one short file per page, is in [pages/](pages), with its
 | `/how-its-built/<chapter>` | One chapter of the tutorial. For: Reader. | parallel only, M3.6 | R-CONTENT-022 |
 | `/how-its-built/templates` | The tutorial's templates: the list. For: Reader. | parallel only, M3.6 | R-CONTENT-022 |
 | `/how-its-built/templates/<name>` | One template of the tutorial. For: Reader. | parallel only, M3.6 | R-CONTENT-022 |
-| `/build-your-ai` | Build Your AI: a guide for a human expert, from what they know to knowledge that others can use. For: Reader. | parallel only, M4 | R-CONTENT-033, R-CONTENT-034, R-SITE-026 |
+| `/build-your-ai` | Build Your AI: a guide for experts to write down what they know. For: Reader. | parallel only, M4 | R-CONTENT-033, R-CONTENT-034, R-SITE-026 |
 | `/build-your-ai/<chapter>` | One of the nine pages of the Build Your AI guide. For: Reader. | parallel only, M4 | R-CONTENT-034 |
 | `/admin/questions` | The password-protected digest of questions; no link leads to it. For: The author. | live, M5 | R-PROTECT-007 |
 
