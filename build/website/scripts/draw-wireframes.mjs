@@ -43,7 +43,7 @@ const PAGES = [
       { c: 7, w: 6, y: 752, h: 150, kind: 'input', t: 'Test your skills: quiz of the week (half the width, as high as the quote)', l: ['Five questions for the week', 'A score to share'] },
       { c: 1, w: 12, y: 918, h: 200, t: 'The Book', l: ['Left, wide: The SP5 Framework · By Objects: Guest OS · VM · ESXi · Cluster · Datastore', 'By Technologies: CPU · Memory · Storage · Network · By Operations: Performance · Capacity · Availability · Configuration', 'Right, narrow: Read as a book (a link): Executive Summary · Part 1 · Part 2 · Part 3 · Part 4'] },
       { c: 1, w: 12, y: 1134, h: 190, t: 'Spec-driven Development (full width)', l: ['Tutorial on building', 'with an AI agent', 'Diagram: Requirements, Architecture, Design, Build, Test', 'The whole box is one link'] },
-      { c: 1, w: 12, y: 1340, h: 190, t: 'Build Your AI (full width, desktop only)', l: ['Label, title and two sentences', 'Diagram: Messy files, Knowledge for the model, Review copy', 'The whole box is one link to /build-your-ai'] },
+      { c: 1, w: 12, y: 1340, h: 190, t: 'Build Your AI (full width, desktop only)', l: ['Label, title and two sentences', 'Diagram: What you know, Files AI can digest, Other people', 'The whole box is one link to /build-your-ai'] },
     ],
   },
   {
@@ -64,7 +64,7 @@ const PAGES = [
       { c: 1, w: 12, y: 918, h: 60, kind: 'when', t: 'Continue reading (return visit only)', l: ['The last page of the Book read, at its section'] },
       { c: 1, w: 12, y: 994, h: 140, t: 'The Book', l: ['The SP5 Framework · By Objects · By Technologies · By Operations · Read as a book (right)'] },
       { c: 1, w: 12, y: 1150, h: 190, t: 'Spec-driven Development (full width)', l: ['The tutorial', 'Diagram: Requirements, Architecture, Design, Build, Test', 'The whole box is one link'] },
-      { c: 1, w: 12, y: 1356, h: 190, t: 'Build Your AI (full width, desktop only)', l: ['Label, title and two sentences', 'Diagram: Messy files, Knowledge for the model, Review copy', 'The whole box is one link to /build-your-ai'] },
+      { c: 1, w: 12, y: 1356, h: 190, t: 'Build Your AI (full width, desktop only)', l: ['Label, title and two sentences', 'Diagram: What you know, Files AI can digest, Other people', 'The whole box is one link to /build-your-ai'] },
     ],
   },
   {

@@ -513,7 +513,7 @@ Milestone: M7.
 - Given the home page and the header
 - When a visitor looks for the way to build a knowledge-based AI
 - Then the header holds an entry "Build Your AI" after Tools, linking to `/build-your-ai`
-- And the home page holds one full-width box directly under the Spec-driven Development box, one link as a whole to `/build-your-ai`, with no link line and no arrow; it holds a label, the title "Codify what you know for an AI", two sentences and a picture of three boxes joined by arrows (Messy files, Knowledge for the model, Review copy); the phone does not show it (the author, 2026-12-23: "Just move it down, next to Spec-Driven Development.")
+- And the home page holds one full-width box directly under the Spec-driven Development box, one link as a whole to `/build-your-ai`, with no link line and no arrow; it holds a label, the title "Codify what you know for an AI", two sentences and a picture of three boxes joined by arrows (What you know, Files AI can digest, Other people); the phone does not show it (the author, 2026-12-23: "Just move it down, next to Spec-Driven Development.")
 - And the footer stays at five links (R-SITE-001); the hero and the Big Picture stay as ruled
 - And `/build-your-ai` is lowercase; `/Build-Your-AI` and `/codify` answer with a permanent redirect to it, and a chapter keeps the same rule under `/build-your-ai/<chapter>`
 - And the page opens at the full width of the screen, with no sidebar of the Book, as the other section pages do
