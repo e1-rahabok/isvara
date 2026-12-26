@@ -36,7 +36,7 @@ export async function generateMetadata({ params }: { params: Promise<{ chapter: 
   };
 }
 
-// One chapter (R-CONTENT-033): the workspace's text unchanged, led by its picture, then the previous and the next chapter.
+// One page of the guide (R-CONTENT-034): the workspace's text unchanged, led by its picture, then the previous and the next page.
 export default async function Chapter({ params }: { params: Promise<{ chapter: string }> }) {
   const { chapter } = await params;
   const all = chapters();

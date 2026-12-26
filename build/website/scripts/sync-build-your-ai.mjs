@@ -1,10 +1,10 @@
-// Copies the Build Your AI chapters from the workspace repository, unchanged, at one commit (R-CONTENT-033).
+// Copies the pages of the Build Your AI guide from the workspace repository, unchanged, at one commit (R-CONTENT-034).
 //
 //   node scripts/sync-build-your-ai.mjs <path to a clone of private-cloud-workspace> [commit]
 //
-// Writes book/build-your-ai/*.md (the chapters), public/build-your-ai/*.svg (their pictures) and
+// Writes book/build-your-ai/*.md (the pages), public/build-your-ai/*.svg (their pictures) and
 // book/build-your-ai/pin.json, which holds the commit and the SHA-256 of every file. Nothing is edited by hand:
-// change a chapter in the workspace, then run this with the new commit. qa/check-build-your-ai.mjs fails when a
+// change a page in the workspace, then run this with the new commit. qa/check-build-your-ai.mjs fails when a
 // copied file or the pin differ.
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
@@ -38,4 +38,4 @@ for (const f of pictures) {
   files[f] = sha(body);
 }
 writeFileSync('book/build-your-ai/pin.json', JSON.stringify({ repo: 'e1-rahabok/private-cloud-workspace', commit, files }, null, 2) + '\n');
-console.log(`pinned ${commit}: ${chapters.length} chapters, ${pictures.length} pictures`);
+console.log(`pinned ${commit}: ${chapters.length} pages, ${pictures.length} pictures`);

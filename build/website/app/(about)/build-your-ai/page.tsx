@@ -25,7 +25,6 @@ export const metadata: Metadata = {
 const MISCONCEPTION_ID = 'vsphere/architecture/provider-consumer';
 const FLOW_ID = 'vsphere/technology/memory/decision-tree/is-overcommit-affecting-vm';
 const CATALOG_ID = 'vsphere/technology/cpu/metrics/virtual-motherboard/ready';
-const REVIEW_COPY = 'human-knowledge/notes/vm_cpu_sizing_best_practices.md';
 
 /** A misconception line cut to the wrong reading and the first clause of its fix. */
 const shortMisconception = (line: string): string => {
@@ -42,24 +41,11 @@ const lede: React.CSSProperties = { margin: '14px 0 0', maxWidth: '820px', fontS
 const label: React.CSSProperties = { fontFamily: MONO, fontSize: '12px', letterSpacing: '.08em', textTransform: 'uppercase', color: 'var(--mute)' };
 const panel: React.CSSProperties = { padding: '20px 22px', borderRadius: '12px', border: '1px solid rgba(var(--line-rgb),.14)', background: 'var(--panel)' };
 const cell: React.CSSProperties = { padding: '8px 12px', textAlign: 'left', borderBottom: '1px solid rgba(var(--line-rgb),.12)' };
-const colours = { grey: '#8a97a6', green: '#2e9e5b', blue: '#3b7dd8', purple: '#8a5cc7' };
 const GREEN = '#2e9e5b';
 const srOnly: React.CSSProperties = { position: 'absolute', width: '1px', height: '1px', overflow: 'hidden', clip: 'rect(0 0 0 0)', whiteSpace: 'nowrap' };
 const GREY = '#8a97a6';
 /** A model id such as `google/gemma-4-31b-it` without its maker. */
 const shortName = (model: string) => model.replace(/^.*\//, '');
-
-function Place({ n, colour, name, reader, href, link, external }: { n: number; colour: keyof typeof colours; name: string; reader: string; href: string; link: string; external?: boolean }) {
-  const a = external ? <a href={href} className="h-text-accent" style={{ textDecoration: 'underline' }}>{link}</a> : <Link href={href} className="h-text-accent" style={{ textDecoration: 'underline' }}>{link}</Link>;
-  return (
-    <div style={{ ...panel, borderTop: `5px solid ${colours[colour]}`, display: 'flex', flexDirection: 'column', gap: '8px' }}>
-      <span style={label}>{n}</span>
-      <div style={{ fontSize: '20px', fontWeight: 600, color: 'var(--ink)' }}>{name}</div>
-      <div style={{ fontSize: '15.5px', lineHeight: 1.5, color: 'var(--ink3)', flex: 1 }}>{reader}</div>
-      <div style={{ fontSize: '15px' }}>{a}</div>
-    </div>
-  );
-}
 
 /** One open model: a grey bar alone, a green bar with Agent E2, on a scale of 0 to 100 with the frontier reference as a dashed line. */
 function Bars({ model, alone, withE2, reference }: { model: string; alone: number; withE2: number; reference: number }) {
@@ -91,14 +77,13 @@ function Example({ label, id, children }: { label: string; id: string; children:
   );
 }
 
-// The Build Your AI page (R-CONTENT-033, R-SITE-026): who it is for and where to start, an example of what is possible,
-// the path of an answer, the three places of knowledge, the eleven steps in four phases, three examples, needs and limits.
+// The Build Your AI page (R-CONTENT-033, R-SITE-026): what the guide is and who it is for, its nine pages in four stages,
+// what a reader needs and the limits, three real examples, and an example of what is possible.
 // It opens at the full width of the screen, with no sidebar.
 export default function BuildYourAi() {
   const exp = readExport();
   const records = exp.records as unknown as Rec[];
   const byId = (id: string) => records.find((r) => field(r as unknown as Record<string, unknown>, 'id') === id);
-  const commit = field(exp.manifest, 'commit') as string;
   const res = result();
   const all = chapters();
   const maxMargin = Math.max(...res.rows.map((r) => r.margin));
@@ -109,57 +94,94 @@ export default function BuildYourAi() {
     alone: res.rows.find((r) => r.model === m && r.mode === 'baseline')?.final ?? 0,
     withE2: res.rows.find((r) => r.model === m && r.mode === 'agent-e2')?.final ?? 0,
   }));
-  // The card beside the introduction shows the open model whose score with Agent E2 is the median of the three.
-  const featured = [...pairs].sort((a, b) => a.withE2 - b.withE2)[Math.floor(pairs.length / 2)];
   const first = (byId(MISCONCEPTION_ID)?.misconceptions ?? '').split('\n').find((l) => l.startsWith('- ')) ?? '';
   const steps = (byId(FLOW_ID)?.sections ?? []).filter((x) => x.heading.startsWith('Step ')).map((x) => x.heading.replace(/^Step [a-z]: /, ''));
   const row = byId(CATALOG_ID)?.catalog_rows.map((r) => r.row).find((r) => r.metric === 'VM CPU Ready') ?? {};
   const modeLabel: Record<string, string> = { baseline: wording('build-your-ai', 'result-mode-baseline'), 'agent-e2': wording('build-your-ai', 'result-mode-agent-e2'), web: wording('build-your-ai', 'result-mode-web') };
-  const phases: [string, number[]][] = [
-    [wording('build-your-ai', 'phase-1'), [0, 1, 2]],
-    [wording('build-your-ai', 'phase-2'), [3, 4, 5, 6]],
-    [wording('build-your-ai', 'phase-3'), [7, 8]],
-    [wording('build-your-ai', 'phase-4'), [9, 10]],
+  const stages: [string, string[]][] = [
+    [wording('build-your-ai', 'stage-1'), [wording('build-your-ai', 'page-1'), wording('build-your-ai', 'page-2')]],
+    [wording('build-your-ai', 'stage-2'), [wording('build-your-ai', 'page-3'), wording('build-your-ai', 'page-4')]],
+    [wording('build-your-ai', 'stage-3'), [wording('build-your-ai', 'page-5'), wording('build-your-ai', 'page-6'), wording('build-your-ai', 'page-7')]],
+    [wording('build-your-ai', 'stage-4'), [wording('build-your-ai', 'page-8'), wording('build-your-ai', 'page-9')]],
   ];
-  const stepLines = [
-    wording('build-your-ai', 'step-1'), wording('build-your-ai', 'step-2'), wording('build-your-ai', 'step-3'), wording('build-your-ai', 'step-4'), wording('build-your-ai', 'step-5'),
-    wording('build-your-ai', 'step-6'), wording('build-your-ai', 'step-7'), wording('build-your-ai', 'step-8'), wording('build-your-ai', 'step-9'), wording('build-your-ai', 'step-10'), wording('build-your-ai', 'step-11'),
-  ];
+  // Each card: the page of the guide and the line under its title, in the order of the pages.
+  const lines = stages.flatMap(([, l]) => l);
+  const cards = all.map((c, i) => ({ n: i + 1, slug: c.slug, title: c.title, line: lines[i] }));
   return (
     <main style={{ maxWidth: '1280px', margin: '0 auto', padding: 'clamp(32px,5vw,72px) clamp(16px,4vw,56px) clamp(64px,8vw,104px)' }}>
-      <div style={{ display: 'grid', gap: 'clamp(32px,4vw,48px)' }}>
-        <div>
-          <h1 style={{ margin: 0, fontSize: 'clamp(48px,6.6vw,88px)', fontWeight: 600, letterSpacing: '-.045em', lineHeight: 1, textWrap: 'balance' }}>{wording('build-your-ai', 'title')}</h1>
-          <p style={{ margin: '28px 0 0', maxWidth: '1000px', fontSize: 'clamp(22px,2.2vw,28px)', lineHeight: 1.35, letterSpacing: '-.01em', color: 'var(--ink)', textWrap: 'pretty' }}>{wording('build-your-ai', 'lead')}</p>
-          <p style={{ margin: '14px 0 0', maxWidth: '1000px', fontSize: 'clamp(17px,1.5vw,19px)', lineHeight: 1.6, color: 'var(--mute)', textWrap: 'pretty' }}>{wording('build-your-ai', 'intro')}</p>
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '12px', marginTop: '28px' }}>
-            <Link href={`${BASE}/${all[0].slug}`} className="h-fill" style={{ padding: '13px 22px', borderRadius: '10px', background: 'var(--accent-fill)', color: '#0e1014', fontSize: '16px', fontWeight: 600, textDecoration: 'none' }}>{wording('build-your-ai', 'start-button')}</Link>
-            <a href="#example" className="h-accent" style={{ padding: '12px 21px', borderRadius: '10px', border: '1px solid rgba(var(--line-rgb),.28)', color: 'var(--ink)', fontSize: '16px', fontWeight: 500, textDecoration: 'none' }}>{wording('build-your-ai', 'example-button')}</a>
-          </div>
-          <p style={{ margin: '22px 0 0', fontSize: '15px', color: 'var(--ink3)' }}>
-            {wording('build-your-ai', 'spec-link-before')} <Link href="/how-its-built" className="h-text-accent" style={{ textDecoration: 'underline' }}>{wording('build-your-ai', 'spec-link')}</Link>.
-          </p>
+      <div>
+        <h1 style={{ margin: 0, fontSize: 'clamp(48px,6.6vw,88px)', fontWeight: 600, letterSpacing: '-.045em', lineHeight: 1, textWrap: 'balance' }}>{wording('build-your-ai', 'title')}</h1>
+        <p style={{ margin: '28px 0 0', maxWidth: '1000px', fontSize: 'clamp(22px,2.2vw,28px)', lineHeight: 1.35, letterSpacing: '-.01em', color: 'var(--ink)', textWrap: 'pretty' }}>{wording('build-your-ai', 'lead')}</p>
+        <p style={{ margin: '14px 0 0', maxWidth: '1000px', fontSize: 'clamp(17px,1.5vw,19px)', lineHeight: 1.6, color: 'var(--mute)', textWrap: 'pretty' }}>{wording('build-your-ai', 'intro')}</p>
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '12px', marginTop: '28px' }}>
+          <Link href={`${BASE}/${all[0].slug}`} className="h-fill" style={{ padding: '13px 22px', borderRadius: '10px', background: 'var(--accent-fill)', color: '#0e1014', fontSize: '16px', fontWeight: 600, textDecoration: 'none' }}>{wording('build-your-ai', 'start-button')}</Link>
+          <a href="#example" className="h-accent" style={{ padding: '12px 21px', borderRadius: '10px', border: '1px solid rgba(var(--line-rgb),.28)', color: 'var(--ink)', fontSize: '16px', fontWeight: 500, textDecoration: 'none' }}>{wording('build-your-ai', 'example-button')}</a>
         </div>
-        <a href="#example" data-result-card className="h-card" style={{ ...panel, padding: 'clamp(24px,3vw,36px)', textDecoration: 'none', color: 'inherit', display: 'block', maxWidth: '640px' }}>
-          <div style={label}>{wording('build-your-ai', 'stat-label')}</div>
-          <div style={{ display: 'flex', alignItems: 'flex-end', gap: 'clamp(16px,3vw,32px)', marginTop: '18px', flexWrap: 'wrap' }}>
-            <div>
-              <div style={{ fontSize: 'clamp(48px,6vw,76px)', fontWeight: 600, letterSpacing: '-.04em', lineHeight: 1, color: 'var(--mute)' }}>{featured.alone}%</div>
-              <div style={{ marginTop: '6px', fontSize: '15px', color: 'var(--ink3)' }}>{wording('build-your-ai', 'stat-alone')}</div>
-            </div>
-            <div aria-hidden="true" style={{ fontSize: 'clamp(28px,3vw,40px)', color: 'var(--mute)', paddingBottom: '30px' }}>→</div>
-            <div>
-              <div style={{ fontSize: 'clamp(48px,6vw,76px)', fontWeight: 600, letterSpacing: '-.04em', lineHeight: 1, color: GREEN }}>{featured.withE2}%</div>
-              <div style={{ marginTop: '6px', fontSize: '15px', color: 'var(--ink3)' }}>{wording('build-your-ai', 'stat-with')}</div>
-            </div>
-          </div>
-          <div style={{ marginTop: '22px', paddingTop: '16px', borderTop: '1px solid rgba(var(--line-rgb),.14)', fontSize: '15px', color: 'var(--ink3)' }}>
-            <span style={{ fontFamily: MONO, fontSize: '13px' }}>{shortName(featured.model)}</span> · {wording('build-your-ai', 'stat-reference', { score: reference })}
-          </div>
-        </a>
+        <p style={{ margin: '22px 0 0', fontSize: '15px', color: 'var(--ink3)' }}>
+          {wording('build-your-ai', 'spec-link-before')} <Link href="/how-its-built" className="h-text-accent" style={{ textDecoration: 'underline' }}>{wording('build-your-ai', 'spec-link')}</Link>.
+        </p>
       </div>
 
-      <h2 id="example" style={h2}>{wording('build-your-ai', 'result-heading')}</h2>
+      <h2 style={h2}>{wording('build-your-ai', 'guide-heading')}</h2>
+      <p style={lede}>{wording('build-your-ai', 'guide-intro')}</p>
+      <div style={{ maxWidth: '900px', marginTop: '6px' }}>
+        <Picture src={`${BASE}/images/framework.svg`} alt={wording('build-your-ai', 'guide-picture-alt')} />
+      </div>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 250px), 1fr))', gap: '22px', marginTop: '26px', alignItems: 'start' }}>
+        {stages.map(([name, own], s) => {
+          const from = stages.slice(0, s).reduce((n, [, l]) => n + l.length, 0);
+          return (
+            <div key={name}>
+              <h3 style={{ ...label, margin: '0 0 12px', fontWeight: 500 }}>{name}</h3>
+              <ol style={{ listStyle: 'none', margin: 0, padding: 0, display: 'grid', gap: '12px' }}>
+                {cards.slice(from, from + own.length).map((c) => (
+                  <li key={c.slug} style={{ display: 'flex' }}>
+                    <Link href={`${BASE}/${c.slug}`} className="h-card" style={{ ...panel, display: 'block', flex: 1, padding: '16px 18px', textDecoration: 'none', color: 'inherit' }}>
+                      <span style={{ fontFamily: MONO, fontSize: '12px', color: 'var(--mute)' }}>{c.n}</span>
+                      <span style={{ display: 'block', marginTop: '4px', fontSize: '17px', fontWeight: 600, color: 'var(--ink)' }}>{c.title}</span>
+                      <span style={{ display: 'block', marginTop: '6px', fontSize: '14.5px', lineHeight: 1.45, color: 'var(--ink3)' }}>{c.line}</span>
+                    </Link>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          );
+        })}
+      </div>
+
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 340px), 1fr))', gap: 'clamp(24px,4vw,56px)' }}>
+        <section>
+          <h2 style={h2}>{wording('build-your-ai', 'needs-heading')}</h2>
+          <ul style={{ margin: '16px 0 0', paddingLeft: '20px', fontSize: '17px', lineHeight: 1.8 }}>
+            <li>{wording('build-your-ai', 'needs-expert')}</li>
+            <li>{wording('build-your-ai', 'needs-source')}</li>
+            <li>{wording('build-your-ai', 'needs-model')}</li>
+            <li>{wording('build-your-ai', 'needs-time')}</li>
+          </ul>
+        </section>
+        <section>
+          <h2 style={h2}>{wording('build-your-ai', 'limits-heading')}</h2>
+          <ul style={{ margin: '16px 0 0', paddingLeft: '20px', fontSize: '17px', lineHeight: 1.8 }}>
+            <li>{wording('build-your-ai', 'limits-coverage')}</li>
+            <li>{wording('build-your-ai', 'limits-lossy')}</li>
+            <li>{wording('build-your-ai', 'limits-result')}</li>
+          </ul>
+        </section>
+      </div>
+
+      <h2 id="example" style={h2}>{wording('build-your-ai', 'look-heading')}</h2>
+      <p style={lede}>{wording('build-your-ai', 'look-intro')}</p>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))', gap: '14px', marginTop: '22px' }}>
+        <Example label={wording('build-your-ai', 'look-misconception')} id={MISCONCEPTION_ID}>{shortMisconception(first)}</Example>
+        <Example label={wording('build-your-ai', 'look-flow')} id={FLOW_ID}>
+          <ol style={{ margin: 0, paddingLeft: '20px' }}>{steps.map((s) => <li key={s}>{s}</li>)}</ol>
+        </Example>
+        <Example label={wording('build-your-ai', 'look-catalog')} id={CATALOG_ID}>
+          {wording('build-your-ai', 'look-catalog-row', { metric: String(row.metric ?? ''), operator: String(row.operator ?? ''), value: String(row.value ?? ''), unit: String(row.unit ?? '') })}
+        </Example>
+      </div>
+
+      <h2 style={h2}>{wording('build-your-ai', 'result-heading')}</h2>
       <p style={lede}>{wording('build-your-ai', 'result-intro')}</p>
       <div style={{ ...panel, marginTop: '22px', maxWidth: '900px', display: 'grid', gap: '22px' }}>
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: '18px', fontSize: '14.5px', color: 'var(--ink3)' }}>
@@ -196,73 +218,6 @@ export default function BuildYourAi() {
           </table>
         </div>
       </details>
-
-      <h2 style={h2}>{wording('build-your-ai', 'answer-heading')}</h2>
-      <p style={lede}>{wording('build-your-ai', 'answer-intro')}</p>
-      <div style={{ maxWidth: '900px', marginTop: '6px' }}>
-        <Picture src={`${BASE}/images/02-path-of-an-answer.svg`} alt={wording('build-your-ai', 'answer-picture-alt')} />
-      </div>
-      <Link href={`${BASE}/the-path-of-an-answer`} className="h-text-accent" style={{ fontSize: '15.5px', textDecoration: 'underline' }}>{wording('build-your-ai', 'answer-chapter-link')}</Link>
-
-      <h2 style={h2}>{wording('build-your-ai', 'places-heading')}</h2>
-      <p style={lede}>{wording('build-your-ai', 'places-intro')}</p>
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 260px), 1fr))', gap: '14px', marginTop: '22px' }}>
-        <Place n={1} colour="grey" name={wording('build-your-ai', 'place-sources-name')} reader={wording('build-your-ai', 'place-sources-reader')} href={`${AGENT_E2_REPO}/blob/${commit}/project/sources/README.md`} link={wording('build-your-ai', 'place-sources-link')} external />
-        <Place n={2} colour="green" name={wording('build-your-ai', 'place-knowledge-name')} reader={wording('build-your-ai', 'place-knowledge-reader')} href={`/knowledge/${CATALOG_ID}`} link={wording('build-your-ai', 'place-knowledge-link')} />
-        <Place n={3} colour="purple" name={wording('build-your-ai', 'place-review-name')} reader={wording('build-your-ai', 'place-review-reader')} href={`${AGENT_E2_REPO}/blob/${commit}/${REVIEW_COPY}`} link={wording('build-your-ai', 'place-review-link')} external />
-      </div>
-
-      <h2 style={h2}>{wording('build-your-ai', 'tutorial-heading')}</h2>
-      <p style={lede}>{wording('build-your-ai', 'tutorial-intro')}</p>
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 250px), 1fr))', gap: '22px', marginTop: '26px', alignItems: 'start' }}>
-        {phases.map(([name, idx]) => (
-          <div key={name}>
-            <h3 style={{ ...label, margin: '0 0 12px', fontWeight: 500 }}>{name}</h3>
-            <ol style={{ listStyle: 'none', margin: 0, padding: 0, display: 'grid', gap: '12px' }}>
-              {idx.map((i) => all[i] && (
-                <li key={all[i].slug} style={{ display: 'flex' }}>
-                  <Link href={`${BASE}/${all[i].slug}`} className="h-card" style={{ ...panel, display: 'block', flex: 1, padding: '16px 18px', textDecoration: 'none', color: 'inherit' }}>
-                    <span style={{ fontFamily: MONO, fontSize: '12px', color: 'var(--mute)' }}>{i + 1}</span>
-                    <span style={{ display: 'block', marginTop: '4px', fontSize: '17px', fontWeight: 600, color: 'var(--ink)' }}>{all[i].title}</span>
-                    <span style={{ display: 'block', marginTop: '6px', fontSize: '14.5px', lineHeight: 1.45, color: 'var(--ink3)' }}>{stepLines[i]}</span>
-                  </Link>
-                </li>
-              ))}
-            </ol>
-          </div>
-        ))}
-      </div>
-
-      <h2 style={h2}>{wording('build-your-ai', 'look-heading')}</h2>
-      <p style={lede}>{wording('build-your-ai', 'look-intro')}</p>
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))', gap: '14px', marginTop: '22px' }}>
-        <Example label={wording('build-your-ai', 'look-misconception')} id={MISCONCEPTION_ID}>{shortMisconception(first)}</Example>
-        <Example label={wording('build-your-ai', 'look-flow')} id={FLOW_ID}>
-          <ol style={{ margin: 0, paddingLeft: '20px' }}>{steps.map((s) => <li key={s}>{s}</li>)}</ol>
-        </Example>
-        <Example label={wording('build-your-ai', 'look-catalog')} id={CATALOG_ID}>
-          {wording('build-your-ai', 'look-catalog-row', { metric: String(row.metric ?? ''), operator: String(row.operator ?? ''), value: String(row.value ?? ''), unit: String(row.unit ?? '') })}
-        </Example>
-      </div>
-
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 340px), 1fr))', gap: 'clamp(24px,4vw,56px)' }}>
-        <section>
-          <h2 style={h2}>{wording('build-your-ai', 'needs-heading')}</h2>
-          <ul style={{ margin: '16px 0 0', paddingLeft: '20px', fontSize: '17px', lineHeight: 1.8 }}>
-            <li>{wording('build-your-ai', 'needs-expert')}</li>
-            <li>{wording('build-your-ai', 'needs-source')}</li>
-            <li>{wording('build-your-ai', 'needs-model')}</li>
-            <li>{wording('build-your-ai', 'needs-time')}</li>
-          </ul>
-        </section>
-        <section>
-          <h2 style={h2}>{wording('build-your-ai', 'limits-heading')}</h2>
-          <ul style={{ margin: '16px 0 0', paddingLeft: '20px', fontSize: '17px', lineHeight: 1.8 }}>
-            <li>{wording('build-your-ai', 'limits-coverage')}</li>
-            <li>{wording('build-your-ai', 'limits-lossy')}</li>
-          </ul>
-        </section>
-      </div>
 
       <Link href={`${BASE}/${all[0].slug}`} className="h-card" style={{ ...panel, display: 'block', marginTop: 'clamp(64px,7vw,96px)', padding: 'clamp(24px,3vw,36px)', textDecoration: 'none', color: 'inherit', borderLeft: '5px solid var(--accent-fill)' }}>
         <span style={label}>{wording('build-your-ai', 'end-label')}</span>

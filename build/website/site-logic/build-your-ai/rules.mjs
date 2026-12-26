@@ -1,13 +1,20 @@
-// The rules of the Build Your AI chapters (R-CONTENT-033): pure functions shared by the pages and the check.
+// The rules of the nine pages of the Build Your AI guide (R-CONTENT-034): pure functions shared by the pages and the check.
 
 export const BASE = '/build-your-ai';
 export const WORKSPACE_REPO = 'https://github.com/e1-rahabok/private-cloud-workspace';
 export const AGENT_E2_REPO = 'https://github.com/e1-rahabok/agent-e2';
-export const MAX_WORDS = 250;
+export const PAGES = 9;
+export const MAX_WORDS = 400;
 export const MAX_SENTENCE_WORDS = 25;
 export const MAX_PARAGRAPH_SENTENCES = 5;
 
-/** The page name of a chapter file: `01-the-path-of-an-answer.md` is `the-path-of-an-answer`. */
+/** The sections of every page, in order. The last page has one more, PATH_SECTION, between the steps and the example. */
+export const SECTIONS = ['The steps', 'The example', 'A lesson from Agent E2', 'Tips', 'Your result'];
+export const PATH_SECTION = 'The path of an answer';
+/** The steps and the tips fit any field, so they hold none of these words (T-CONTENT-034c). */
+export const FIELD_WORDS = /\b(vmware|vsphere|vms?|esxi|vcenter|servers?|cpus?|clusters?|intranet|apis?)\b/i;
+
+/** The page name of a file: `02-the-map-of-your-field.md` is `the-map-of-your-field`. */
 export const chapterSlug = (file) => file.replace(/^.*\//, '').replace(/^\d+-/, '').replace(/\.md$/, '');
 
 /** The first `# ` heading of a chapter. */
@@ -25,16 +32,35 @@ export function sentencesOf(markdown) {
 
 export const wordCount = (text) => (text.match(/[A-Za-z0-9][A-Za-z0-9'’.-]*/g) || []).length;
 
-/** T-CONTENT-033e: one picture, at most 250 words outside it, no sentence of more than 25 words, no paragraph of more than 5 sentences. */
+/** The sections of a page: [heading, text] pairs, in the order of the page. */
+export function sectionsOf(markdown) {
+  return proseOf(markdown).split(/^## /m).slice(1).map((s) => [s.split('\n')[0].trim(), s.split('\n').slice(1).join('\n')]);
+}
+
+/** The text the word limit counts: without the example, the tables, the prompts to copy (quotes) and the link targets. */
+export function countedText(markdown) {
+  return proseOf(markdown).replace(/^## The example\n[\s\S]*?(?=^## |(?![\s\S]))/m, '').replace(/^[|>].*$/gm, '').replace(/^#+\s.*$/gm, '').replace(/\]\([^)]*\)/g, ']');
+}
+
+/** T-CONTENT-034a and T-CONTENT-034c: one leading picture, the sections in order, one link to a real file in the lesson, the limits on words,
+ *  sentences and paragraphs, and no word of one field in the steps and tips. */
 export function checkChapter(file, markdown) {
   const problems = [];
   const pictures = (markdown.match(/!\[[^\]]*\]\([^)]*\)/g) || []).length;
   if (pictures !== 1) problems.push(`${file}: ${pictures} pictures, not 1`);
-  if (!/^!\[[^\]]+\]\(images\/[a-z0-9-]+\.svg\)/m.test(markdown.replace(/^# .*\n+/, ''))) problems.push(`${file}: the picture does not lead the chapter`);
-  const prose = proseOf(markdown).replace(/^#+\s.*$/gm, '');
-  const words = wordCount(prose) + wordCount(titleOf(markdown, ''));
+  if (!/^!\[[^\]]+\]\(images\/[a-z0-9-]+\.svg\)/m.test(markdown.replace(/^# .*\n+/, ''))) problems.push(`${file}: the picture does not lead the page`);
+  const sections = sectionsOf(markdown);
+  const names = sections.map(([name]) => name).filter((name) => name !== PATH_SECTION);
+  if (names.join(' | ') !== SECTIONS.join(' | ')) problems.push(`${file}: the sections are "${names.join(', ')}", not "${SECTIONS.join(', ')}"`);
+  for (const [name, text] of sections) {
+    if (name === 'A lesson from Agent E2' && !text.includes(`](${AGENT_E2_REPO}/`)) problems.push(`${file}: the lesson links no file of Agent E2`);
+    const word = (name === 'The steps' || name === 'Tips') && FIELD_WORDS.exec(text);
+    if (word) problems.push(`${file}: "${word[0]}" in ${name} belongs to one field`);
+  }
+  const prose = countedText(markdown);
+  const words = wordCount(prose);
   if (words > MAX_WORDS) problems.push(`${file}: ${words} words, more than ${MAX_WORDS}`);
-  for (const s of sentencesOf(markdown)) {
+  for (const s of sentencesOf(markdown.replace(/^\|.*$/gm, '').replace(/^>\s?/gm, '').replace(/\]\([^)]*\)/g, ']'))) {
     const n = wordCount(s);
     if (n > MAX_SENTENCE_WORDS) problems.push(`${file}: a sentence of ${n} words: "${s.slice(0, 60)}"`);
   }

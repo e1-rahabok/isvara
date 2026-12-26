@@ -215,23 +215,23 @@ Codify what you know for an AI
 
 ## build-ai-text
 <!-- Shown: the text of that box -->
-You know things that no document holds. Turn your messy files into knowledge that a small AI model can read, and let it answer like you.
+You know things that no document holds. This guide helps you write them down, so AI can use them and other people can learn from them.
 
 ## build-ai-diagram-label
 <!-- Shown: the description of the diagram on the Build Your AI box, for a screen reader -->
-Three steps joined by arrows: Messy files, Knowledge for the model, Review copy
+Three steps joined by arrows: What you know, Files AI can digest, Other people
 
-## build-ai-step-files
+## build-ai-step-know
 <!-- Shown: the first box of the diagram on the Build Your AI box -->
-Messy files
+What you know
 
-## build-ai-step-knowledge
+## build-ai-step-digest
 <!-- Shown: the second box of that diagram -->
-Knowledge for the model
+Files AI can digest
 
-## build-ai-step-review
+## build-ai-step-share
 <!-- Shown: the last box of that diagram -->
-Review copy
+Other people
 
 ## phone-section-label
 <!-- Shown: the name of the phone's area below the Ask box for a screen reader; not seen on the page -->
