@@ -215,6 +215,10 @@ Four connected repositories make one product. A knowledge service answers like a
 - **What the author saw on the live pages.** Two sentences told the visitor who wrote the guide and for how many years. The author asked for them to go, because visitors care about what's in it for them. A heading counted the pages, a picture repeated the cards under it, and the home page still showed the old three steps.
 - **What the lessons lost with the name.** Without the name, a fresh reader could not say what four of the lessons were for. The name had hidden that they told a history. Each one now ends with something the reader can use.
 - **Lesson from the review.** Read each sentence as the visitor and ask what they get from it. When a page changes, look for every other page that shows a summary of it.
+- **What the author saw next.** The pages were mostly text, and the colours of the boxes meant nothing. The drawing script let every box choose a colour, so two unrelated boxes could share one.
+- **What changed.** A box in the script now takes a role: you, AI, or what you write down. The colour and the key come from the role, and a check fails on any other colour. The example moved from text into a second picture on each page.
+- **What the third fresh reader found.** The reader, an AI in the part of a baker, asked what grey meant, because the key left it out. The first question of the interview came after the case it was about. Both are corrected.
+- **Lesson from the colours.** Give a colour its meaning before the first drawing, and let the script choose the colour from the meaning.
 
 ## Lessons by chapter
 
@@ -303,3 +307,4 @@ Four connected repositories make one product. A knowledge service answers like a
 | 7 | Let a fresh reader carry out the steps: wording checks miss gaps |
 | 13 | Read each sentence as the visitor, and ask what they get from it |
 | 9 | When a page changes, update every page that shows a summary of it |
+| 9 | Give a colour its meaning before the first drawing, and let the script choose it |
