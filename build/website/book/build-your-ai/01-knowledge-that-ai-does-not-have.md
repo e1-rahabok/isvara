@@ -30,7 +30,7 @@ It's half true. AI has read what people published, so it knows the basics of you
 
 But AI has never done your job. You know when the usual advice fails, and why it fails. Nobody wrote most of that down, so find it first.
 
-These nine pages take you from there to a small set of files on one topic. AI can answer from them, and other people can read them. Plan at least a week of effort for the first topic.
+This guide takes you from there to a small set of files on one topic. AI can answer from them, and other people can read them. Plan at least a week of effort for the first topic.
 
 ## The steps
 
@@ -42,7 +42,7 @@ These nine pages take you from there to a small set of files on one topic. AI ca
 
 ## The example
 
-Take a car mechanic with decades of experience. We follow the same mechanic through all nine pages. The person is invented, and the facts about cars are real.
+Take an experienced car mechanic. We follow the same one through the whole guide. The person is invented, and the facts about cars are real.
 
 | Question | AI's answer | Mark | The mechanic's line |
 |---|---|---|---|
@@ -54,7 +54,7 @@ Both lines are about fuel use, so that is the first topic.
 
 ## A lesson from Agent E2
 
-Iwan Rahabok has worked with private clouds, the data centres that companies run for themselves, for more than twenty years. He put that knowledge into Agent E2, an AI assistant that answers questions about them. General AI could already define each measurement. So Agent E2 is written for [the cases where a correct number is read wrongly](https://github.com/e1-rahabok/agent-e2/blob/main/KNOWLEDGE-ENGINEERING.md#4-misconceptions-and-level-400).
+Agent E2 is an AI assistant for people who run private clouds, the data centres that companies run for themselves. An everyday AI assistant can already say what a measurement there means. It goes wrong one step later, when [a correct number leads to the wrong conclusion](https://github.com/e1-rahabok/agent-e2/blob/main/KNOWLEDGE-ENGINEERING.md#4-misconceptions-and-level-400). A thermometer can be right while the diagnosis is wrong. Look for such cases in your own field, because they're worth more than another definition.
 
 ## Tips
 

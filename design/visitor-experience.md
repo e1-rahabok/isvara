@@ -202,7 +202,7 @@ The home page is one address for everyone. A first visit and a return differ onl
 12. **Test your skills: quiz of the week (half the width, as high as the quote)** (columns 7 to 12 of 12, to use): Five questions for the week; A score to share
 13. **The Book** (columns 1 to 12 of 12): Left, wide: The SP5 Framework · By Objects: Guest OS · VM · ESXi · Cluster · Datastore; By Technologies: CPU · Memory · Storage · Network · By Operations: Performance · Capacity · Availability · Configuration; Right, narrow: Read as a book (a link): Executive Summary · Part 1 · Part 2 · Part 3 · Part 4
 14. **Spec-driven Development (full width)** (columns 1 to 12 of 12): Tutorial on building; with an AI agent; Diagram: Requirements, Architecture, Design, Build, Test; The whole box is one link
-15. **Build Your AI (full width, desktop only)** (columns 1 to 12 of 12): Label, title and two sentences; Diagram: What you know, Files AI can digest, Other people; The whole box is one link to /build-your-ai
+15. **Build Your AI (full width, desktop only)** (columns 1 to 12 of 12): Label, title and two sentences; Diagram: Find, Recall, Shape, Share; The whole box is one link to /build-your-ai
 
 </details>
 <!-- end wireframe home-first-visit -->
@@ -227,7 +227,7 @@ The home page is one address for everyone. A first visit and a return differ onl
 13. **Continue reading (return visit only)** (columns 1 to 12 of 12, only in that case): The last page of the Book read, at its section
 14. **The Book** (columns 1 to 12 of 12): The SP5 Framework · By Objects · By Technologies · By Operations · Read as a book (right)
 15. **Spec-driven Development (full width)** (columns 1 to 12 of 12): The tutorial; Diagram: Requirements, Architecture, Design, Build, Test; The whole box is one link
-16. **Build Your AI (full width, desktop only)** (columns 1 to 12 of 12): Label, title and two sentences; Diagram: What you know, Files AI can digest, Other people; The whole box is one link to /build-your-ai
+16. **Build Your AI (full width, desktop only)** (columns 1 to 12 of 12): Label, title and two sentences; Diagram: Find, Recall, Shape, Share; The whole box is one link to /build-your-ai
 
 </details>
 <!-- end wireframe home-return -->

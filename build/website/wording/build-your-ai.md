@@ -1,6 +1,6 @@
 # Build Your AI
 
-Address: `/build-your-ai`. This file holds the words of the front page of the guide. The text of the nine pages comes from the workspace and is not here. Change the text under a heading. Keep each heading, and keep any word in braces, such as {title}: the site fills it in. The page says only what runs: use no word such as planned, soon, later or will in a statement about the model.
+Address: `/build-your-ai`. This file holds the words of the front page of the guide. The text of the guide's pages comes from the workspace and is not here. Change the text under a heading. Keep each heading, and keep any word in braces, such as {title}: the site fills it in. The page says only what runs: use no word such as planned, soon, later or will in a statement about the model.
 
 ## browser-title
 <!-- Shown: the title of the browser tab and of search results -->
@@ -8,7 +8,7 @@ Build Your AI: codify what you know
 
 ## browser-description
 <!-- Shown: the short description that search results show under the title -->
-A guide for experts in any field: write down what you know in a form that AI can digest, and share it on your own website.
+For an expert in any field: write down what your experience taught you and AI does not know, and share it on your own website.
 
 ## title
 <!-- Shown: the big title at the top of the page -->
@@ -16,11 +16,11 @@ Build Your AI
 
 ## lead
 <!-- Shown: the large sentence under the title -->
-Write down what decades taught you, so AI can use it and other people can learn from it.
+Write down what your experience taught you, so AI can use it and other people can learn from it.
 
 ## intro
 <!-- Shown: the sentences under the large sentence -->
-This guide is for an expert in any field. It takes you from what's in your head to files on your own website, one topic at a time. The lessons come from Iwan Rahabok, who wrote down his knowledge of private clouds and built Agent E2 from it.
+AI already has the common knowledge of your field. It doesn't have what your own work taught you, such as when the usual advice fails, and why. This guide helps you find that knowledge, one topic at a time, and put it in a form that AI can digest. You don't have to start from scratch. Your blogs, your videos and the documents on your own drives are your first sources.
 
 ## start-button
 <!-- Shown: the main button under the introduction, to page 1 of the guide -->
@@ -30,25 +30,13 @@ Start with page 1
 <!-- Shown: the second button under the introduction, to the three real examples -->
 See a real example
 
-## spec-link-before
-<!-- Shown: the text before the link to Spec-driven Development, on the line under the buttons -->
-Building software with an agent? Read
-
-## spec-link
-<!-- Shown: the text of the link to Spec-driven Development -->
-Spec-driven Development
-
 ## guide-heading
-<!-- Shown: the heading of the section that lists the nine pages -->
-The guide in nine pages
+<!-- Shown: the heading of the guide's section, above the four stages -->
+From your experience to shared knowledge
 
 ## guide-intro
-<!-- Shown: the sentences above the picture of the four stages -->
-Each page gives you steps, an example and a lesson, and hands its result to the next page. Follow them once with one topic, then start again with the next.
-
-## guide-picture-alt
-<!-- Shown: the description of the picture of the four stages, for readers who cannot see it -->
-Four stages in order: find, recall, shape and share. After the last one, the next topic starts.
+<!-- Shown: the sentences above the four stages -->
+Each page gives you steps, an example and a lesson. Follow the four stages once with one topic, then start again with the next.
 
 ## stage-1
 <!-- Shown: the label above the pages of stage 1 -->
@@ -76,7 +64,7 @@ Draw what affects what in your field, and choose where to start.
 
 ## page-3
 <!-- Shown: the line under the title of page 3 -->
-Gather your posts, talks and notes, and decide on each claim.
+Gather your blogs, videos and documents, and decide on each claim.
 
 ## page-4
 <!-- Shown: the line under the title of page 4 -->
@@ -112,7 +100,7 @@ Experience in your field, enough to tell when an answer misleads.
 
 ## needs-source
 <!-- Shown: the second item of the list of needs -->
-Whatever you have written or said so far: posts, videos, slides, notes.
+Whatever you have written or said so far: blogs, videos, slides, documents.
 
 ## needs-model
 <!-- Shown: the third item of the list of needs -->
@@ -144,7 +132,7 @@ Look inside a real agent
 
 ## look-intro
 <!-- Shown: the sentence above the three examples -->
-Agent E2 holds what Iwan knows about VMware private clouds. The same three forms work in any field.
+These files hold knowledge about VMware private clouds. The same three forms work in any field.
 
 ## look-misconception
 <!-- Shown: the label of the first example -->

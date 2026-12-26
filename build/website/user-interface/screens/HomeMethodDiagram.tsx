@@ -39,19 +39,20 @@ export function HomeMethodDiagram() {
   );
 }
 
-// The three steps of Build Your AI, on the Build Your AI card of the home page (R-SITE-026): what you know, files AI can digest, other people.
-// The same style as the drawing above; no text beyond the three names, no box for the Book.
-const W3 = 250;
-const STEP3 = 310;
+// The four stages of the Build Your AI guide, on its card of the home page (R-SITE-026): find, recall, shape, share.
+// The same style as the drawing above; no text beyond the four names, no box for the Book.
+const STAGE_W = 180;
+const STAGE_STEP = 230;
 
 export function HomeBuildAiDiagram() {
   const wording = useWording();
   const names = [
-    wording('home', 'build-ai-step-know'),
-    wording('home', 'build-ai-step-digest'),
+    wording('home', 'build-ai-step-find'),
+    wording('home', 'build-ai-step-recall'),
+    wording('home', 'build-ai-step-shape'),
     wording('home', 'build-ai-step-share'),
   ];
-  const width = 2 * STEP3 + W3 + 4;
+  const width = 3 * STAGE_STEP + STAGE_W + 4;
   return (
     <svg data-home-build-ai-diagram viewBox={`0 0 ${width} 60`} role="img" aria-label={wording('home', 'build-ai-diagram-label')} focusable="false" style={{ display: 'block', width: '100%', maxWidth: '860px', height: 'auto', marginTop: '16px' }} width={width} height={60}>
       <defs>
@@ -60,12 +61,12 @@ export function HomeBuildAiDiagram() {
         </marker>
       </defs>
       <g stroke="var(--mute)" strokeWidth="1.8" fill="none" markerEnd="url(#home-build-ai-arrow)">
-        {names.slice(0, -1).map((n, i) => <path key={n} d={`M${2 + i * STEP3 + W3 + 2},30 H${2 + (i + 1) * STEP3 - 2}`} />)}
+        {names.slice(0, -1).map((n, i) => <path key={n} d={`M${2 + i * STAGE_STEP + STAGE_W + 2},30 H${2 + (i + 1) * STAGE_STEP - 2}`} />)}
       </g>
       {names.map((n, i) => (
         <g key={n}>
-          <rect x={2 + i * STEP3} y={8} width={W3} height={44} rx="8" fill="var(--panel2)" stroke="rgba(var(--line-rgb),.45)" strokeWidth="1.4" />
-          <text x={2 + i * STEP3 + W3 / 2} y={30} textAnchor="middle" dominantBaseline="central" fontSize="17.5" fontWeight="500" fill="var(--ink)">{n}</text>
+          <rect x={2 + i * STAGE_STEP} y={8} width={STAGE_W} height={44} rx="8" fill="var(--panel2)" stroke="rgba(var(--line-rgb),.45)" strokeWidth="1.4" />
+          <text x={2 + i * STAGE_STEP + STAGE_W / 2} y={30} textAnchor="middle" dominantBaseline="central" fontSize="17.5" fontWeight="500" fill="var(--ink)">{n}</text>
         </g>
       ))}
     </svg>

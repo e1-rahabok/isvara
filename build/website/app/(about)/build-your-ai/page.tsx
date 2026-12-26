@@ -5,7 +5,6 @@ import { AGENT_E2_REPO, BASE } from '@/site-logic/build-your-ai/rules.mjs';
 import { OG_IMAGE } from '@/site-logic/common/seo';
 import { MONO } from '@/user-interface/frame/ui';
 import { readExport, field } from '@/scripts/lib/export-reader.mjs';
-import { Picture } from '@/user-interface/build-your-ai/BuildYourAiText';
 import { readWording as wording } from '@/site-logic/wording/server';
 
 export const dynamic = 'force-static';
@@ -37,7 +36,9 @@ const shortMisconception = (line: string): string => {
 type Rec = { id: string; sections: { heading: string; text: string }[]; misconceptions: string; catalog_rows: { row: Record<string, string | number> }[] };
 
 const h2: React.CSSProperties = { fontSize: 'clamp(26px,2.8vw,36px)', fontWeight: 600, letterSpacing: '-.025em', lineHeight: 1.15, color: 'var(--ink)', margin: 'clamp(72px,8vw,112px) 0 0', textWrap: 'balance' };
-const lede: React.CSSProperties = { margin: '14px 0 0', maxWidth: '820px', fontSize: '17px', lineHeight: 1.6, color: 'var(--ink3)' };
+const h3: React.CSSProperties = { fontSize: '20px', fontWeight: 600, letterSpacing: '-.01em', lineHeight: 1.3, color: 'var(--ink)', margin: 0 };
+const list: React.CSSProperties = { margin: '10px 0 0', paddingLeft: '20px', fontSize: '16.5px', lineHeight: 1.7 };
+const lede: React.CSSProperties = { margin: '14px 0 0', fontSize: '17px', lineHeight: 1.6, color: 'var(--ink3)' };
 const label: React.CSSProperties = { fontFamily: MONO, fontSize: '12px', letterSpacing: '.08em', textTransform: 'uppercase', color: 'var(--mute)' };
 const panel: React.CSSProperties = { padding: '20px 22px', borderRadius: '12px', border: '1px solid rgba(var(--line-rgb),.14)', background: 'var(--panel)' };
 const cell: React.CSSProperties = { padding: '8px 12px', textAlign: 'left', borderBottom: '1px solid rgba(var(--line-rgb),.12)' };
@@ -77,8 +78,8 @@ function Example({ label, id, children }: { label: string; id: string; children:
   );
 }
 
-// The Build Your AI page (R-CONTENT-033, R-SITE-026): what the guide is and who it is for, its nine pages in four stages,
-// what a reader needs and the limits, three real examples, and an example of what is possible.
+// The Build Your AI page (R-CONTENT-033, R-SITE-026): what the reader gets, the guide in four stages
+// with what a reader needs and the limits, three real examples, and an example of what is possible.
 // It opens at the full width of the screen, with no sidebar.
 export default function BuildYourAi() {
   const exp = readExport();
@@ -111,34 +112,29 @@ export default function BuildYourAi() {
     <main style={{ maxWidth: '1280px', margin: '0 auto', padding: 'clamp(32px,5vw,72px) clamp(16px,4vw,56px) clamp(64px,8vw,104px)' }}>
       <div>
         <h1 style={{ margin: 0, fontSize: 'clamp(48px,6.6vw,88px)', fontWeight: 600, letterSpacing: '-.045em', lineHeight: 1, textWrap: 'balance' }}>{wording('build-your-ai', 'title')}</h1>
-        <p style={{ margin: '28px 0 0', maxWidth: '1000px', fontSize: 'clamp(22px,2.2vw,28px)', lineHeight: 1.35, letterSpacing: '-.01em', color: 'var(--ink)', textWrap: 'pretty' }}>{wording('build-your-ai', 'lead')}</p>
-        <p style={{ margin: '14px 0 0', maxWidth: '1000px', fontSize: 'clamp(17px,1.5vw,19px)', lineHeight: 1.6, color: 'var(--mute)', textWrap: 'pretty' }}>{wording('build-your-ai', 'intro')}</p>
+        <p style={{ margin: '28px 0 0', fontSize: 'clamp(22px,2.2vw,28px)', lineHeight: 1.35, letterSpacing: '-.01em', color: 'var(--ink)', }}>{wording('build-your-ai', 'lead')}</p>
+        <p style={{ margin: '14px 0 0', fontSize: 'clamp(17px,1.5vw,19px)', lineHeight: 1.6, color: 'var(--mute)' }}>{wording('build-your-ai', 'intro')}</p>
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: '12px', marginTop: '28px' }}>
           <Link href={`${BASE}/${all[0].slug}`} className="h-fill" style={{ padding: '13px 22px', borderRadius: '10px', background: 'var(--accent-fill)', color: '#0e1014', fontSize: '16px', fontWeight: 600, textDecoration: 'none' }}>{wording('build-your-ai', 'start-button')}</Link>
           <a href="#example" className="h-accent" style={{ padding: '12px 21px', borderRadius: '10px', border: '1px solid rgba(var(--line-rgb),.28)', color: 'var(--ink)', fontSize: '16px', fontWeight: 500, textDecoration: 'none' }}>{wording('build-your-ai', 'example-button')}</a>
         </div>
-        <p style={{ margin: '22px 0 0', fontSize: '15px', color: 'var(--ink3)' }}>
-          {wording('build-your-ai', 'spec-link-before')} <Link href="/how-its-built" className="h-text-accent" style={{ textDecoration: 'underline' }}>{wording('build-your-ai', 'spec-link')}</Link>.
-        </p>
       </div>
 
       <h2 style={h2}>{wording('build-your-ai', 'guide-heading')}</h2>
       <p style={lede}>{wording('build-your-ai', 'guide-intro')}</p>
-      <div style={{ maxWidth: '900px', marginTop: '6px' }}>
-        <Picture src={`${BASE}/images/framework.svg`} alt={wording('build-your-ai', 'guide-picture-alt')} />
-      </div>
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 250px), 1fr))', gap: '22px', marginTop: '26px', alignItems: 'start' }}>
+      {/* The cards of one row share one height: each stage takes four rows of the outer grid (its label and up to three cards). */}
+      <div data-guide-stages style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 250px), 1fr))', columnGap: '22px', rowGap: '12px', marginTop: '26px' }}>
         {stages.map(([name, own], s) => {
           const from = stages.slice(0, s).reduce((n, [, l]) => n + l.length, 0);
           return (
-            <div key={name}>
-              <h3 style={{ ...label, margin: '0 0 12px', fontWeight: 500 }}>{name}</h3>
-              <ol style={{ listStyle: 'none', margin: 0, padding: 0, display: 'grid', gap: '12px' }}>
+            <div key={name} style={{ display: 'grid', gridRow: 'span 4', gridTemplateRows: 'subgrid' }}>
+              <h3 style={{ ...label, margin: '10px 0 0', fontWeight: 500 }}>{name}</h3>
+              <ol style={{ listStyle: 'none', margin: 0, padding: 0, display: 'grid', gridRow: 'span 3', gridTemplateRows: 'subgrid' }}>
                 {cards.slice(from, from + own.length).map((c) => (
                   <li key={c.slug} style={{ display: 'flex' }}>
                     <Link href={`${BASE}/${c.slug}`} className="h-card" style={{ ...panel, display: 'block', flex: 1, padding: '16px 18px', textDecoration: 'none', color: 'inherit' }}>
                       <span style={{ fontFamily: MONO, fontSize: '12px', color: 'var(--mute)' }}>{c.n}</span>
-                      <span style={{ display: 'block', marginTop: '4px', fontSize: '17px', fontWeight: 600, color: 'var(--ink)' }}>{c.title}</span>
+                      <span data-card-title style={{ display: 'block', marginTop: '4px', fontSize: '16px', fontWeight: 600, letterSpacing: '-.01em', color: 'var(--ink)' }}>{c.title}</span>
                       <span style={{ display: 'block', marginTop: '6px', fontSize: '14.5px', lineHeight: 1.45, color: 'var(--ink3)' }}>{c.line}</span>
                     </Link>
                   </li>
@@ -148,25 +144,24 @@ export default function BuildYourAi() {
           );
         })}
       </div>
-
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 340px), 1fr))', gap: 'clamp(24px,4vw,56px)' }}>
-        <section>
-          <h2 style={h2}>{wording('build-your-ai', 'needs-heading')}</h2>
-          <ul style={{ margin: '16px 0 0', paddingLeft: '20px', fontSize: '17px', lineHeight: 1.8 }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 340px), 1fr))', gap: '22px', marginTop: '36px' }}>
+        <div>
+          <h3 style={h3}>{wording('build-your-ai', 'needs-heading')}</h3>
+          <ul style={list}>
             <li>{wording('build-your-ai', 'needs-expert')}</li>
             <li>{wording('build-your-ai', 'needs-source')}</li>
             <li>{wording('build-your-ai', 'needs-model')}</li>
             <li>{wording('build-your-ai', 'needs-time')}</li>
           </ul>
-        </section>
-        <section>
-          <h2 style={h2}>{wording('build-your-ai', 'limits-heading')}</h2>
-          <ul style={{ margin: '16px 0 0', paddingLeft: '20px', fontSize: '17px', lineHeight: 1.8 }}>
+        </div>
+        <div>
+          <h3 style={h3}>{wording('build-your-ai', 'limits-heading')}</h3>
+          <ul style={list}>
             <li>{wording('build-your-ai', 'limits-coverage')}</li>
             <li>{wording('build-your-ai', 'limits-lossy')}</li>
             <li>{wording('build-your-ai', 'limits-result')}</li>
           </ul>
-        </section>
+        </div>
       </div>
 
       <h2 id="example" style={h2}>{wording('build-your-ai', 'look-heading')}</h2>
@@ -183,7 +178,7 @@ export default function BuildYourAi() {
 
       <h2 style={h2}>{wording('build-your-ai', 'result-heading')}</h2>
       <p style={lede}>{wording('build-your-ai', 'result-intro')}</p>
-      <div style={{ ...panel, marginTop: '22px', maxWidth: '900px', display: 'grid', gap: '22px' }}>
+      <div style={{ ...panel, marginTop: '22px', display: 'grid', gap: '22px' }}>
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: '18px', fontSize: '14.5px', color: 'var(--ink3)' }}>
           <span><span aria-hidden="true" style={{ display: 'inline-block', width: '12px', height: '12px', borderRadius: '3px', background: GREY, marginRight: '6px' }} />{wording('build-your-ai', 'result-alone')}</span>
           <span><span aria-hidden="true" style={{ display: 'inline-block', width: '12px', height: '12px', borderRadius: '3px', background: GREEN, marginRight: '6px' }} />{wording('build-your-ai', 'result-with')}</span>

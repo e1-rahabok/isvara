@@ -1,4 +1,4 @@
-// The rules of the nine pages of the Build Your AI guide (R-CONTENT-034): pure functions shared by the pages and the check.
+// The rules of the pages of the Build Your AI guide (R-CONTENT-034): pure functions shared by the pages and the check.
 
 export const BASE = '/build-your-ai';
 export const WORKSPACE_REPO = 'https://github.com/e1-rahabok/private-cloud-workspace';
@@ -13,6 +13,9 @@ export const SECTIONS = ['The steps', 'The example', 'A lesson from Agent E2', '
 export const PATH_SECTION = 'The path of an answer';
 /** The steps and the tips fit any field, so they hold none of these words (T-CONTENT-034c). */
 export const FIELD_WORDS = /\b(vmware|vsphere|vms?|esxi|vcenter|servers?|cpus?|clusters?|intranet|apis?)\b/i;
+
+/** A page says what the reader gets and holds no credential of the author: no name, no number of years of experience (T-CONTENT-033f). */
+export const CREDENTIAL = /\b(iwan|rahabok)\b|\b(\d+|ten|fifteen|twenty|thirty|forty)\+? years\b|\b(two|three|four) decades\b/i;
 
 /** The page name of a file: `02-the-map-of-your-field.md` is `the-map-of-your-field`. */
 export const chapterSlug = (file) => file.replace(/^.*\//, '').replace(/^\d+-/, '').replace(/\.md$/, '');
@@ -57,6 +60,8 @@ export function checkChapter(file, markdown) {
     const word = (name === 'The steps' || name === 'Tips') && FIELD_WORDS.exec(text);
     if (word) problems.push(`${file}: "${word[0]}" in ${name} belongs to one field`);
   }
+  const credential = CREDENTIAL.exec(proseOf(markdown).replace(/\]\([^)]*\)/g, ']'));
+  if (credential) problems.push(`${file}: "${credential[0]}" is a credential of the author`);
   const prose = countedText(markdown);
   const words = wordCount(prose);
   if (words > MAX_WORDS) problems.push(`${file}: ${words} words, more than ${MAX_WORDS}`);

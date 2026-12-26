@@ -22,6 +22,7 @@ const REPEAT_WORDS = 8
 const REPEAT_ROUTES = 3
 const COUNT = '(?:two|three|four|five|six|seven|eight|nine|ten|\\d+)'
 const TITLE_KIND = new RegExp(`\\b(?:a|an) (?:[a-z-]+ )?(?:course|guide|tour|series|path) (?:in|of|on|to|for)\\b|: (?:a|an) [a-z -]*\\b(?:lessons?|steps?|parts?|chapters?)\\b|\\bin ${COUNT} (?:lessons|steps|parts|chapters)\\b`, 'i')
+const HEADING_COUNT = new RegExp(`\\bin ${COUNT} (?:lessons|steps|parts|chapters|pages|stages)\\b`, 'i')
 const KIND_LABEL = /^(?:a course|a point of the grid|reads in the book|the instruments)$/i
 const LAYOUT = /\b(?:at|on|in) the (?:left|right)(?: column)?\b|\bone page for each\b|\bin a teaching order\b|\b(?:the|this) (?:text|table|list|page|section) (?:below|above)\b|\bon this (?:page|screen)\b|\b(?:listed|shown|given|described|set out) (?:below|above)\b|\bpick a topic of another path\b/i
 const SKIP_ROUTE = /^\/(read|knowledge|admin|api|_next)(\/|$)/
@@ -91,6 +92,7 @@ export function checkPage({ path, html }) {
   const h1 = lines.find((l) => l.tag === 'h1')
   lines.forEach((l, i) => {
     if ((l.tag === 'h1' || l.tag === 'title') && TITLE_KIND.test(l.text)) hits.push({ rule: 'title', line: l.text })
+    if (/^h[1-6]$|^title$/.test(l.tag) && !TITLE_KIND.test(l.text) && HEADING_COUNT.test(l.text)) hits.push({ rule: 'title', line: l.text })
     if (KIND_LABEL.test(l.text)) hits.push({ rule: 'kind', line: l.text })
     else if (h1 && l.tag !== 'h1' && lines[i + 1] === h1 && l.text.split(' ').length <= 4 && alnum(l.text) === alnum(h1.text)) hits.push({ rule: 'kind', line: l.text })
     if (l.tag === 'title') return
@@ -125,6 +127,7 @@ function fixtures() {
   const want = (name, ok) => { if (!ok) fails.push(`fixture "${name}"`) }
   want('title with a kind and a count', rules(page('<h1>Performance: a course in five lessons</h1>')).includes('title'))
   want('tab title with a kind', rules(page('<h1>Performance Management</h1>', 'CPU: a course in the private-cloud guide')).includes('title'))
+  want('section heading with a count of pages', rules(page('<h1>Performance Management</h1><h2>The guide in nine pages</h2>')).includes('title'))
   want('plain title passes', rules(page('<h1>Performance Management</h1>')).length === 0)
   want('a line "A course"', rules(page('<div>A course</div><h1>Performance Management</h1>')).includes('kind'))
   want('a line "A point of the grid"', rules(page('<div>A point of the grid</div><h1>CPU</h1>')).includes('kind'))

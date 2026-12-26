@@ -45,12 +45,12 @@ A beginner can learn each subject on such a list from a book. The list doesn't s
 1. Take one large sheet of paper. Write down the ten or so things that your work is about, and put each in a box.
 2. Draw an arrow from each thing to the things it affects. Write a verb on the arrow, such as "slows", "wears" or "hides".
 3. Circle the box where people notice a problem. Then mark the boxes where the cause usually sits.
-4. Find your first topic, or add a box for it. Mark every box with an arrow to it or from it. Those boxes are its neighbours, and your files must mention them.
+4. Find your first topic, or add a box for it. The boxes that an arrow joins to it are its neighbours, and your files must mention them.
 5. Next to your topic, write three questions that lead people to it. Take one from a person with a problem, one from a person who plans, and one from a person who pays.
 
 ## The example
 
-The mechanic's map is the picture above. The owner of the car notices one thing: a full tank doesn't take the car as far as before. So fuel use, the litres for each 100 kilometres, gets the circle. The causes sit in the other boxes: soft tyres, brakes that drag, an engine that stays cold on short trips. The weather has three arrows. It works in three places at once, and owners seldom think of it.
+The mechanic's map is the picture above. The owner of the car notices one thing: a full tank doesn't take the car as far as before. So fuel use, the litres for each 100 kilometres, gets the circle. The causes sit in the other boxes: soft tyres, brakes that drag, an engine that stays cold on short trips. The weather has three arrows. It cools the engine, softens the tyres and thickens the air, and owners seldom think of it.
 
 These questions lead people to fuel use:
 
@@ -60,7 +60,7 @@ These questions lead people to fuel use:
 
 ## A lesson from Agent E2
 
-Iwan's books look at the same measurement from three directions: the thing you measure, the technology inside it, and the job you're doing. A set of folders can follow only one of them. In Agent E2 each file stands in one place, and [links lead to it from the other directions](https://github.com/e1-rahabok/agent-e2/blob/main/project/knowledge-rules/placement.md#slices).
+People reach the same file of Agent E2 by different routes. One names the machine that is slow, one names the part inside it, and one is planning for next year. Folders can follow only one of these routes. So each fact stands in one file, and [links lead to it from the others](https://github.com/e1-rahabok/agent-e2/blob/main/project/knowledge-rules/placement.md#slices). Your three questions from step 5 tell you which links you need.
 
 ## Tips
 

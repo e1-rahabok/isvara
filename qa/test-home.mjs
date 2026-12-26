@@ -41,7 +41,7 @@ try {
   expect(pi1 && se1 && pi1.y + pi1.height <= se1.y + 1 && se1.y + se1.height <= ap1.y, '002a: the big picture sits above the search box, and the search box above the applications')
   const dl = boxes.find((b) => b.s === '[data-home-built]'), ba = boxes.find((b) => b.s === '[data-home-build-ai]')
   expect(dl && ba && ba.y >= dl.y + dl.height - 1 && Math.abs(ba.width - dl.width) < 2, '026b: Build Your AI stands directly under Spec-driven Development, at the same width')
-  expect((await page.locator('a[data-home-build-ai]').getAttribute('href')) === '/build-your-ai' && (await page.locator('[data-home-build-ai] svg').textContent()).replace(/\s+/g, ' ').trim() === 'What you knowFiles AI can digestOther people', '026b: Build Your AI is one link to /build-your-ai with the three boxes and no other drawing text')
+  expect((await page.locator('a[data-home-build-ai]').getAttribute('href')) === '/build-your-ai' && (await page.locator('[data-home-build-ai] svg').textContent()).replace(/\s+/g, ' ').trim() === 'FindRecallShapeShare', '026b: Build Your AI is one link to /build-your-ai with the four stages and no other drawing text')
   const paths = boxes.find((b) => b.s === '[data-home-paths]')
   const others = boxes.filter((b) => !['[data-home-paths]', '[data-home-search]'].includes(b.s))
   expect(paths && others.every((o) => paths.width >= o.width - 1 && paths.height > o.height), '002a: at 1,440 pixels the three paths are the tallest part and at least as wide as any other')
