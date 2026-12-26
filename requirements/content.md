@@ -733,3 +733,33 @@ Test scenarios:
 - T-CONTENT-033c (anywhere, automated by the page-writing check, to write): no chapter holds a word of the flagged list, an undefined abbreviation, or the words planned, soon, later or will in a statement about the model's place.
 - T-CONTENT-033e (anywhere, automated by a check, to write): each chapter page holds one infographic, at most 250 words of text outside it, no sentence of more than 25 words and no paragraph of more than five sentences; a planted chapter of 400 words, a sentence of 26 words and a paragraph of six sentences fail.
 - T-CONTENT-033d (anywhere, manual by QA, once): QA opens each of the three examples and each of the three boxes' links, and each opens a real file or page.
+
+### R-CONTENT-034 Build Your AI guides a human expert from what they know to knowledge that others can use
+
+Why: An expert with decades of experience in any field has knowledge in scattered sources and in their head. The eleven Build Your AI chapters explain how files, code and a model fit together, and give little help with the harder part: finding what is worth writing, getting experience out of the head, and turning it into judgment that others can follow. The guide is for the person. It gives a framework, practical steps, tips and lessons learned.
+
+Source: the author, 2026-12-26, "give practical steps on how human experts can codify their knowledge into AI and make it available for others", "It's about knowledge + experience, not automation + integration. Human, not system." and "the actual content should be universal for any industry and knowledge" ([record](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/author-input/2026-12-26-build-your-ai-guide.md)); R-CONTENT-033; DESIGN-4 (one master for each fact).
+
+Milestone: M4.
+
+Design: nine pages in four stages. Find: what you know that AI does not; the map of your field. Recall: one list from scattered sources; the experience you never wrote down. Shape: the wrong beliefs in your field; the order of your checks; a form that AI can digest. Share: your review; your knowledge in public. The pages take the addresses `/build-your-ai/<chapter>` and replace the eleven chapters of R-CONTENT-033, so the reader has one path. One everyday example runs through all nine: a car mechanic and the question why a car uses more fuel than before.
+
+- Given a page of the guide at `/build-your-ai/<chapter>`
+- When a visitor opens it
+- Then it holds, in order: one picture; a question the reader has an opinion on, with the common wrong belief about it; the practical steps; the example; one lesson from Agent E2 in words that fit any field, with a link to a real file; tips, and what the expert holds at the end
+- And the steps and tips fit any field: they name no product and no term of information technology
+- And a page may show a list of questions, a small table or a short prompt as an example of a step
+- And no page gives a program or a specification for one, and none covers an intranet, a link to live systems or access for other AI assistants
+- And the last page says that the expert publishes both the files and the answers on their own website, explains in plain words how an AI service answers from the files, and leaves the building of the website to the reader
+- And the guide says that one topic takes a week of effort at the least, and no page promises a result or a quick finish
+- And the text outside the picture, the example and the tables has at most 250 words, in sentences of at most 25 words, with no paragraph of more than five sentences
+- And each page is written in Voice A of the workspace's [voices.md](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/writing/voices.md), and passes its reader test
+- And the text of each page is a file of the workspace's `tutorial-build-your-ai/` folder, shown unchanged
+- And the eleven chapters and the box on the home page stay as they are until the author has reviewed the nine pages on a preview address that needs no sign-in (CONSTRAINT-10 in the workspace's [brief](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/brief.md)); then each old chapter address leads to the page that took over its content
+
+Test scenarios:
+- T-CONTENT-034a (anywhere, automated by a check, to write): each page equals its pinned file, holds the parts above in order and one picture, and keeps the limits on words, sentences and paragraphs; a planted page of 251 words and one with its parts out of order fail.
+- T-CONTENT-034b (anywhere, page test at 1,280 and 375 pixels, to write): each of the nine pages opens, its tables show as tables, each old chapter address leads to a page that opens, and no page is wider than the screen.
+- T-CONTENT-034c (anywhere, automated by a check, to write): the steps and tips hold none of these words: VMware, vSphere, VM, ESXi, vCenter, server, CPU, cluster, intranet, API; a planted "server" in a step fails.
+- T-CONTENT-034d (anywhere, manual by QA, once): QA takes a subject outside information technology through the steps of pages 1 to 8 on paper, and names for each page the result it holds at the end.
+- T-CONTENT-034e (anywhere, manual by QA, for each page): QA finds no promise of a result or of a quick finish, and finds each lesson from Agent E2 in the file it links.
