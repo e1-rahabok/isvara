@@ -1,14 +1,14 @@
 # Build Your AI
 
-Address: `/build-your-ai` and `/build-your-ai/<chapter>`. This file holds the words of the Build Your AI page and the frame of its chapters. The text of each chapter comes from the workspace's tutorial and is not here. Change the text under a heading. Keep each heading, and keep any word in braces, such as {title}: the site fills it in. The page says only what runs: use no word such as planned, soon, later or will in a statement about the model.
+Address: `/build-your-ai`. This file holds the words of the front page of the guide. The text of the nine pages comes from the workspace and is not here. Change the text under a heading. Keep each heading, and keep any word in braces, such as {title}: the site fills it in. The page says only what runs: use no word such as planned, soon, later or will in a statement about the model.
 
 ## browser-title
 <!-- Shown: the title of the browser tab and of search results -->
-Build Your AI: codify what you know into your own agent
+Build Your AI: codify what you know
 
 ## browser-description
 <!-- Shown: the short description that search results show under the title -->
-Codify your expertise into an agent of your own. A small open model, given your knowledge, can answer like a frontier model in your field.
+A guide for experts in any field: write down what you know in a form that AI can digest, and share it on your own website.
 
 ## title
 <!-- Shown: the big title at the top of the page -->
@@ -16,19 +16,19 @@ Build Your AI
 
 ## lead
 <!-- Shown: the large sentence under the title -->
-Codify your expertise and experience into an agent of your own.
+Write down what decades taught you, so AI can use it and other people can learn from it.
 
 ## intro
 <!-- Shown: the sentences under the large sentence -->
-It is part of your personal branding. Make your presence felt in the age of agentic AI.
+This guide is for an expert in any field. It takes you from what's in your head to files on your own website, one topic at a time. The lessons come from Iwan Rahabok, who wrote down his knowledge of private clouds and built Agent E2 from it.
 
 ## start-button
-<!-- Shown: the main button under the introduction, to the first chapter -->
-Start the tutorial
+<!-- Shown: the main button under the introduction, to page 1 of the guide -->
+Start with page 1
 
 ## example-button
-<!-- Shown: the second button under the introduction, to the example section -->
-See an example
+<!-- Shown: the second button under the introduction, to the three real examples -->
+See a real example
 
 ## spec-link-before
 <!-- Shown: the text before the link to Spec-driven Development, on the line under the buttons -->
@@ -38,21 +38,133 @@ Building software with an agent? Read
 <!-- Shown: the text of the link to Spec-driven Development -->
 Spec-driven Development
 
-## stat-label
-<!-- Shown: the small label at the top of the card beside the introduction -->
-One small open model, the same questions
+## guide-heading
+<!-- Shown: the heading of the section that lists the nine pages -->
+The guide in nine pages
 
-## stat-alone
-<!-- Shown: the label under the first number of the card -->
-alone
+## guide-intro
+<!-- Shown: the sentences above the picture of the four stages -->
+Each page gives you steps, an example and a lesson, and hands its result to the next page. Follow them once with one topic, then start again with the next.
 
-## stat-with
-<!-- Shown: the label under the second number of the card -->
-with the knowledge
+## guide-picture-alt
+<!-- Shown: the description of the picture of the four stages, for readers who cannot see it -->
+Four stages in order: find, recall, shape and share. After the last one, the next topic starts.
 
-## stat-reference
-<!-- Shown: the line at the foot of the card; {score} is the frontier reference score -->
-Frontier model with web search: {score}%
+## stage-1
+<!-- Shown: the label above the pages of stage 1 -->
+Find what is worth writing
+
+## stage-2
+<!-- Shown: the label above the pages of stage 2 -->
+Recall what you know
+
+## stage-3
+<!-- Shown: the label above the pages of stage 3 -->
+Shape it for AI and people
+
+## stage-4
+<!-- Shown: the label above the pages of stage 4 -->
+Share it
+
+## page-1
+<!-- Shown: the line under the title of page 1 -->
+Ask AI twenty real questions from your work, and mark the answers.
+
+## page-2
+<!-- Shown: the line under the title of page 2 -->
+Draw what affects what in your field, and choose where to start.
+
+## page-3
+<!-- Shown: the line under the title of page 3 -->
+Gather your posts, talks and notes, and decide on each claim.
+
+## page-4
+<!-- Shown: the line under the title of page 4 -->
+Tell real cases, and catch the reasons behind your decisions.
+
+## page-5
+<!-- Shown: the line under the title of page 5 -->
+Name what people get wrong, and give them something better to look at.
+
+## page-6
+<!-- Shown: the line under the title of page 6 -->
+Write the order in which you look into a problem, and why.
+
+## page-7
+<!-- Shown: the line under the title of page 7 -->
+Turn your lists into small files with one topic each.
+
+## page-8
+<!-- Shown: the line under the title of page 8 -->
+Read the files, ask the questions again, and correct what is wrong.
+
+## page-9
+<!-- Shown: the line under the title of page 9 -->
+Publish the files, and let AI answer from them.
+
+## needs-heading
+<!-- Shown: the heading of the list of what a reader needs -->
+What you need
+
+## needs-expert
+<!-- Shown: the first item of the list of needs -->
+Experience in your field, enough to tell when an answer misleads.
+
+## needs-source
+<!-- Shown: the second item of the list of needs -->
+Whatever you have written or said so far: posts, videos, slides, notes.
+
+## needs-model
+<!-- Shown: the third item of the list of needs -->
+Any AI assistant that you already use.
+
+## needs-time
+<!-- Shown: the fourth item of the list of needs -->
+At least a week of effort for the first topic.
+
+## limits-heading
+<!-- Shown: the heading of the list of limits -->
+Limits
+
+## limits-coverage
+<!-- Shown: the first limit -->
+AI finds only what you wrote down. Your files grow one topic at a time.
+
+## limits-lossy
+<!-- Shown: the second limit -->
+Some judgment is hard to put into words. Expect to lose a little of it.
+
+## limits-result
+<!-- Shown: the third limit -->
+This is guidance. What you get out of it depends on what you put in.
+
+## look-heading
+<!-- Shown: the heading of the section with three examples -->
+Look inside a real agent
+
+## look-intro
+<!-- Shown: the sentence above the three examples -->
+Agent E2 holds what Iwan knows about VMware private clouds. The same three forms work in any field.
+
+## look-misconception
+<!-- Shown: the label of the first example -->
+A wrong belief and its fix
+
+## look-flow
+<!-- Shown: the label of the second example -->
+Checks in order
+
+## look-catalog
+<!-- Shown: the label of the third example -->
+An exact number
+
+## look-catalog-row
+<!-- Shown: the sentence that shows the catalog row; {metric} {operator} {value} {unit} come from the row -->
+{metric} {operator} {value} {unit}
+
+## look-open
+<!-- Shown: the text of the link that opens an example file -->
+Open the file
 
 ## result-heading
 <!-- Shown: the heading of the section with the result -->
@@ -60,7 +172,7 @@ An example of what is possible
 
 ## result-intro
 <!-- Shown: the sentences above the chart -->
-Agent E2 is an agent built this way, for VMware private clouds. Three open models answered the same questions alone, then inside Agent E2.
+Three open models answered the same questions about private clouds, first alone and then inside Agent E2. The scores show the knowledge and the program of Agent E2 together.
 
 ## result-alone
 <!-- Shown: the label of the grey bar: the model answers alone -->
@@ -110,198 +222,10 @@ With Agent E2
 <!-- Shown: the setup of the frontier reference row -->
 Frontier model with web search
 
-## answer-heading
-<!-- Shown: the heading of the section about how an answer is made -->
-The path of an answer
-
-## answer-intro
-<!-- Shown: the sentence above the picture of the five stages -->
-Every question follows five stages. Your code runs four of them, so you can check each one.
-
-## answer-picture-alt
-<!-- Shown: the description of the picture of the five stages, for readers who cannot see it -->
-Five stages in a fixed order: case, reading plan, exact tools, model, check. Code runs four of them.
-
-## answer-chapter-link
-<!-- Shown: the text of the link under the picture to the chapter on the path of an answer -->
-Read the chapter
-
-## places-heading
-<!-- Shown: the heading of the section about where knowledge lives -->
-Three places for your knowledge
-
-## places-intro
-<!-- Shown: the sentence above the three boxes -->
-Each place has one reader. Open a real example of each.
-
-## place-sources-name
-<!-- Shown: the name of the first box -->
-Your messy files
-
-## place-sources-reader
-<!-- Shown: the line under the first box -->
-Notes, slides and reports. You clean them into source notes.
-
-## place-sources-link
-<!-- Shown: the text of the link in the first box -->
-The source note format
-
-## place-knowledge-name
-<!-- Shown: the name of the second box -->
-Knowledge for the model
-
-## place-knowledge-reader
-<!-- Shown: the line under the second box -->
-One fact per line, tagged and linked. Only the model reads it.
-
-## place-knowledge-link
-<!-- Shown: the text of the link in the second box -->
-A knowledge file
-
-## place-review-name
-<!-- Shown: the name of the third box -->
-Your review copy
-
-## place-review-reader
-<!-- Shown: the line under the third box -->
-Your own words. You check the facts here.
-
-## place-review-link
-<!-- Shown: the text of the link in the third box -->
-A review note
-
-## tutorial-heading
-<!-- Shown: the heading of the section that lists the eleven chapters -->
-The tutorial in eleven steps
-
-## tutorial-intro
-<!-- Shown: the sentence above the eleven steps -->
-Each step is one short page with one picture. Start at step 1, or open the step you need.
-
-## phase-1
-<!-- Shown: the label above steps 1 to 3 -->
-First, see how it works
-
-## phase-2
-<!-- Shown: the label above steps 4 to 7 -->
-Then, write your knowledge
-
-## phase-3
-<!-- Shown: the label above steps 8 and 9 -->
-Then, prove it
-
-## phase-4
-<!-- Shown: the label above steps 10 and 11 -->
-Finally, run your agent
-
-## step-1
-<!-- Shown: the line under the title of step 1 -->
-Your knowledge lets a small model match a large one.
-
-## step-2
-<!-- Shown: the line under the title of step 2 -->
-Your code runs every stage except the writing.
-
-## step-3
-<!-- Shown: the line under the title of step 3 -->
-Messy files, knowledge for the model, your review copy.
-
-## step-4
-<!-- Shown: the line under the title of step 4 -->
-Clean your files before anything else.
-
-## step-5
-<!-- Shown: the line under the title of step 5 -->
-Prose, misconception lines, catalog rows and numbered steps.
-
-## step-6
-<!-- Shown: the line under the title of step 6 -->
-Problem first, then cause, then the same closing checks.
-
-## step-7
-<!-- Shown: the line under the title of step 7 -->
-Your mental map, written down for the agent.
-
-## step-8
-<!-- Shown: the line under the title of step 8 -->
-Lint, retrieval check and benchmark, cheapest first.
-
-## step-9
-<!-- Shown: the line under the title of step 9 -->
-Read each file as the model reads it.
-
-## step-10
-<!-- Shown: the line under the title of step 10 -->
-An open model of 27 to 32 billion parameters.
-
-## step-11
-<!-- Shown: the line under the title of step 11 -->
-Start with ten questions and one source note, in one afternoon.
-
-## look-heading
-<!-- Shown: the heading of the section with three examples -->
-Look inside a real agent
-
-## look-intro
-<!-- Shown: the sentence above the three examples -->
-Agent E2 holds knowledge about VMware. The same three forms work in any field.
-
-## look-misconception
-<!-- Shown: the label of the first example -->
-A wrong belief and its fix
-
-## look-flow
-<!-- Shown: the label of the second example -->
-Checks in order
-
-## look-catalog
-<!-- Shown: the label of the third example -->
-An exact number
-
-## look-catalog-row
-<!-- Shown: the sentence that shows the catalog row; {metric} {operator} {value} {unit} come from the row -->
-{metric} {operator} {value} {unit}
-
-## look-open
-<!-- Shown: the text of the link that opens an example file -->
-Open the file
-
-## needs-heading
-<!-- Shown: the heading of the list of what a reader needs -->
-What you need
-
-## needs-expert
-<!-- Shown: the first item of the list of needs -->
-Your expertise, to tell when an answer misleads.
-
-## needs-source
-<!-- Shown: the second item of the list of needs -->
-A source of truth: your notes, manuals or measured results.
-
-## needs-model
-<!-- Shown: the third item of the list of needs -->
-An open-weight model of 27 to 32 billion parameters.
-
-## needs-time
-<!-- Shown: the fourth item of the list of needs -->
-Time to review each file yourself.
-
-## limits-heading
-<!-- Shown: the heading of the list of limits -->
-Limits
-
-## limits-coverage
-<!-- Shown: the first limit -->
-Your agent knows only what you write down. It grows file by file.
-
-## limits-lossy
-<!-- Shown: the second limit -->
-Some judgment is hard to write down. Expect to lose a little of it.
-
 ## end-label
 <!-- Shown: the small label of the last card of the page -->
 Start here
 
 ## end-step
-<!-- Shown: the text of the last card; {title} is the title of step 1 -->
-Step 1: {title}
+<!-- Shown: the text of the last card; {title} is the title of page 1 -->
+Page 1: {title}

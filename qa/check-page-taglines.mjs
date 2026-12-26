@@ -120,9 +120,12 @@ const sitemap = await (await fetch(`${base}/sitemap.xml`)).text()
 const seen = new Set([...sitemap.matchAll(/<loc>https?:\/\/[^/<]+([^<]*)<\/loc>/g)].map((m) => m[1] || '/'))
 seen.add('/')
 const queue = [...seen]
+// A bound against a loop of links. Reaching it fails, so that no page goes unread in silence.
+const MAX_ROUTES = 5000
 const problems = []
 let read = 0
-while (queue.length && read < 400) {
+while (queue.length) {
+  if (read >= MAX_ROUTES) { problems.push(`${queue.length} routes are not read: the check stops at ${MAX_ROUTES}; raise MAX_ROUTES`); break }
   const route = queue.shift()
   const res = await fetch(`${base}${route}`)
   if (!res.ok) continue // a route that does not answer is the business of the site-map check

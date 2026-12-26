@@ -1,7 +1,7 @@
-// Fails when the Build Your AI section differs from its source (R-CONTENT-033, T-CONTENT-033b, T-CONTENT-033e).
+// Fails when the Build Your AI section differs from its source (R-CONTENT-033, R-CONTENT-034, T-CONTENT-033b, T-CONTENT-034a, T-CONTENT-034c).
 //
 //   node ../../qa/check-build-your-ai.mjs             run from build/website: the copied files against book/build-your-ai/pin.json,
-//                                                     each chapter against the length rules, the result table against its report
+//                                                     each page against the rules, the result table against its report
 //   node ../../qa/check-build-your-ai.mjs --built     also the built pages in .next, run after `next build`
 //   node ../../qa/check-build-your-ai.mjs --selftest  the same checks on planted copies: each fault must fail
 //
@@ -10,12 +10,12 @@ import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
-import { chapterSlug, checkChapter } from '../build/website/site-logic/build-your-ai/rules.mjs';
+import { AGENT_E2_REPO, PAGES, SECTIONS, chapterSlug, checkChapter } from '../build/website/site-logic/build-your-ai/rules.mjs';
 import { parseFinal } from '../build/website/scripts/take-benchmark.mjs';
 
 const sha = (b) => createHash('sha256').update(b).digest('hex');
 
-/** The pin against the copied files, and each chapter against the rules. `site` maps a workspace path to its text or bytes. */
+/** The pin against the copied files, and each page against the rules. `site` maps a workspace path to its text or bytes. */
 export function checkSection({ pin, site }) {
   const problems = [];
   for (const f of Object.keys(pin)) {
@@ -24,7 +24,7 @@ export function checkSection({ pin, site }) {
   }
   for (const f of Object.keys(site)) if (!(f in pin)) problems.push(`the site has ${f}, which the pin lacks`);
   const chapters = Object.keys(site).filter((f) => /\/\d\d-[a-z0-9-]+\.md$/.test(f)).sort();
-  if (chapters.length !== 11) problems.push(`${chapters.length} chapters, not 11`);
+  if (chapters.length !== PAGES) problems.push(`${chapters.length} pages, not ${PAGES}`);
   for (const f of chapters) problems.push(...checkChapter(f, String(site[f])));
   return problems;
 }
@@ -46,23 +46,29 @@ function readSite() {
 }
 
 function selftest() {
-  const pin = { 'tutorial-build-your-ai/01-a.md': '' };
-  const good = '# Title\n\n![A picture](images/x.svg)\n\nShort one. Short two.\n';
+  const body = { 'A lesson from Agent E2': `One lesson, from [a file](${AGENT_E2_REPO}/blob/main/README.md).` };
+  const page = (over = {}, names = SECTIONS) => `# Title\n\n![A picture](images/x.svg)\n\nShort one. Short two.\n\n${names.map((n) => `## ${n}\n\n${over[n] ?? body[n] ?? 'Short one.'}\n`).join('\n')}`;
+  const good = page();
+  const words = (n) => Array.from({ length: n / 10 }, () => 'One two three four five six seven eight nine ten.').join('\n\n');
   const mk = (t) => ({ pin: { 'tutorial-build-your-ai/01-a.md': sha(t) }, site: { 'tutorial-build-your-ai/01-a.md': t } });
-  void pin;
   const cases = [
-    ['a planted 400-word chapter', checkChapter('c.md', `${good}${'word '.repeat(400)}\n`)],
-    ['a planted sentence of 26 words', checkChapter('c.md', `${good}${'word '.repeat(25)}ends.\n`)],
-    ['a planted paragraph of 6 sentences', checkChapter('c.md', `${good}\n${'Short one. '.repeat(6)}\n`)],
-    ['a chapter with two pictures', checkChapter('c.md', `${good}\n![Second](images/y.svg)\n`)],
-    ['a chapter whose text differs from the pin', checkSection({ pin: mk(good).pin, site: { 'tutorial-build-your-ai/01-a.md': `${good}x` } })],
+    ['a planted page over 400 words', checkChapter('c.md', page({ Tips: words(400) }))],
+    ['a planted sentence of 26 words', checkChapter('c.md', page({ Tips: `${'word '.repeat(25)}ends.` }))],
+    ['a planted paragraph of 6 sentences', checkChapter('c.md', page({ Tips: 'Short one. '.repeat(6) }))],
+    ['a page with two pictures', checkChapter('c.md', `${good}\n![Second](images/y.svg)\n`)],
+    ['a page with its sections out of order', checkChapter('c.md', page({}, ['The example', 'The steps', ...SECTIONS.slice(2)]))],
+    ['a page without its tips', checkChapter('c.md', page({}, SECTIONS.filter((n) => n !== 'Tips')))],
+    ['a lesson with no link to a file', checkChapter('c.md', page({ 'A lesson from Agent E2': 'One lesson.' }))],
+    ['a planted "server" in a step', checkChapter('c.md', page({ 'The steps': '1. Restart the server.' }))],
+    ['a page whose text differs from the pin', checkSection({ pin: mk(good).pin, site: { 'tutorial-build-your-ai/01-a.md': `${good}x` } }).filter((x) => /differs/.test(x))],
     ['a planted change of one figure', checkResult({ result: { rows: [{ model: 'm', mode: 'baseline', final: 41, margin: 5 }] }, report: '## Final score\n\n| Model | Mode | Final | ± margin |\n|---|---|---|---|\n| m | baseline | **40%** | 5 |\n\n' })],
   ];
   let failed = 0;
   for (const [name, found] of cases) {
     if (found.length === 0) { console.error(`selftest: ${name} did not fail`); failed++; }
   }
-  if (checkChapter('c.md', good).length) { console.error('selftest: a good chapter failed'); failed++; }
+  const passes = [['a good page', good], ['an example of 500 words', page({ 'The example': words(500) })], ['a "server" in the example', page({ 'The example': 'Restart the server.' })]];
+  for (const [name, text] of passes) if (checkChapter('c.md', text).length) { console.error(`selftest: ${name} failed: ${checkChapter('c.md', text)}`); failed++; }
   console.log(failed ? `selftest: ${failed} fault(s) not caught` : `selftest: ${cases.length} planted faults caught`);
   process.exit(failed ? 1 : 0);
 }
@@ -90,4 +96,4 @@ if (process.argv.includes('--built')) {
   }
 }
 if (problems.length) { console.error(problems.join('\n')); process.exit(1); }
-console.log(`Build Your AI: ${Object.keys(pin.files).length} files match the pin, chapters within the rules`);
+console.log(`Build Your AI: ${Object.keys(pin.files).length} files match the pin, pages within the rules`);

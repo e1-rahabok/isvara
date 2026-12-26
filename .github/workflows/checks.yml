@@ -152,7 +152,7 @@ jobs:
         run: |
           npm run test:tutorial
           npm run check:tutorial
-      - name: Build Your AI against its pin and its length rules (R-CONTENT-033, T-CONTENT-033b, T-CONTENT-033e)
+      - name: Build Your AI against its pin and its page rules (R-CONTENT-033, R-CONTENT-034, T-CONTENT-033b, T-CONTENT-034a, T-CONTENT-034c)
         run: |
           git clone --quiet https://github.com/e1-rahabok/agent-e2.git "$RUNNER_TEMP/agent-e2-result"
           npm run check:build-your-ai -- --selftest
@@ -227,7 +227,7 @@ jobs:
         run: npm run build
       - name: Every built tutorial page shows its pinned chapter (R-CONTENT-022)
         run: npm run check:tutorial -- --built
-      - name: Every built Build Your AI chapter shows its pinned text (R-CONTENT-033)
+      - name: Every built page of the Build Your AI guide shows its pinned text (R-CONTENT-034)
         run: npm run check:build-your-ai -- --built
       - name: The built pages and code keep the old names of the assistant out, and write no question to the Blob store (T-ASK-001b, R-ASK-009)
         run: |

@@ -1,5 +1,5 @@
 {
- "agent_e2_commit": "59ddb2bd2fd80c4e70954921a3481a6164b8f14c",
+ "agent_e2_commit": "1515590bf80487b6d583541c1ca42874525649a3",
  "schema_sha256": "96f87758da1145ebc03d55147affe6dd41282f7535e089bdb66b92fd6e7cd9d9",
  "files": {
   "book/books-version.json": "c09e9127b1eb5eece2e42a70345735094d3bca6c713c218a1e685d6cf799a172",
@@ -19,14 +19,14 @@
   "book/notes/vmware_esxi_memory_architecture.md": "28688fcaa392a83eb2e9dd8bd7c74f83ae68698598fb0e9aa8b57ac04e540fb8",
   "book/notes/vmware_vsphere_numa_architecture_and_sizing_guide.md": "40df5224857adb73675bc9d7402c2586ab16c1e5457e03fb823c167559f68a5a",
   "book/notes/windows_disk_queue_architecture_i_o_data_path.md": "60eac5faaeca465436f4ac3097b50613a3a676e62a38dfd49b235990140bfa2e",
-  "book/export/manifest.json": "ca3d7119a903db61a7306bb051ea9fba6563ad81e283b650b6da200346b20e5d",
-  "book/export/ai-knowledge/records.json": "521882167759e640a38dc704706ce22ffe20b958ae74f53f530f7b775b4b23d4",
+  "book/export/manifest.json": "841d9b311bef06fd3363fd648359634fa508f494adff9abfefcf4d2f91e470d5",
+  "book/export/ai-knowledge/records.json": "538547451ff2fd06fb0a91a2eed8b32e43037a84a851c5d0af67959364c010c9",
   "book/export/ai-knowledge/catalog.json": "02af60bbc186ce6692833dbb5f05f129a0bd71fd144fb993fe56476034629d4d",
   "book/export/ai-knowledge/glossary.json": "28b335154e9a600c07c12d70bfec1ebee4e2d0b2310b4ab55617b00b28b8d377",
   "book/export/ai-knowledge/user-terms.json": "c7c4b090258c57ddd744277709fb65c1ff43d145112fd314b4cecc48921fe7e7",
-  "book/export/human-knowledge/records.json": "f45fce2fa84928f6629f49b8eebab715d800b8fcc933e511e994410ddd8889b4",
+  "book/export/human-knowledge/records.json": "380d158bdf02b4c82a136f2f2ced2635302a4653bbdefe6c108234d5beabc857",
   "book/export/questions/records.json": "72eb0de982c73b98d534b515a80fb02e7bd6d7ea1c64dc827924b908632d291b",
   "book/export/knowledge_export_schema.json": "96f87758da1145ebc03d55147affe6dd41282f7535e089bdb66b92fd6e7cd9d9",
-  "book/search-terms.json": "1e3acf3d7782a654b6ac7734be60ae9f06dafd81259966d4ee1ca4636dc6cd06"
+  "book/search-terms.json": "50cfd47310a2474101998b8afab582776fc09cff103ea8fc8ec618eb99708ad1"
  }
 }

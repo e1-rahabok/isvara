@@ -39,7 +39,7 @@ export function HomeMethodDiagram() {
   );
 }
 
-// The three steps of Build Your AI, on the Build Your AI card of the home page (R-SITE-026): messy files, knowledge for the model, review copy.
+// The three steps of Build Your AI, on the Build Your AI card of the home page (R-SITE-026): what you know, files AI can digest, other people.
 // The same style as the drawing above; no text beyond the three names, no box for the Book.
 const W3 = 250;
 const STEP3 = 310;
@@ -47,9 +47,9 @@ const STEP3 = 310;
 export function HomeBuildAiDiagram() {
   const wording = useWording();
   const names = [
-    wording('home', 'build-ai-step-files'),
-    wording('home', 'build-ai-step-knowledge'),
-    wording('home', 'build-ai-step-review'),
+    wording('home', 'build-ai-step-know'),
+    wording('home', 'build-ai-step-digest'),
+    wording('home', 'build-ai-step-share'),
   ];
   const width = 2 * STEP3 + W3 + 4;
   return (
