@@ -41,6 +41,7 @@ What each page does, in one short file per page, is in [pages/](pages), with its
 | `/how-its-built/templates/<name>` | One template of the tutorial. For: Reader. | parallel only, M3.6 | R-CONTENT-022 |
 | `/build-your-ai` | Build Your AI: how to codify expertise for a small model. For: Reader. | parallel only, M4 | R-CONTENT-033, R-SITE-026 |
 | `/build-your-ai/<chapter>` | One chapter of the Build Your AI tutorial. For: Reader. | parallel only, M4 | R-CONTENT-033 |
+| `/build-your-ai/guide/<page>` | One page of the Build Your AI guide, one step each. For: Reader. | planned, M4 | R-CONTENT-034 |
 | `/admin/questions` | The password-protected digest of questions; no link leads to it. For: The author. | live, M5 | R-PROTECT-007 |
 
 ## Pages still to build
@@ -136,7 +137,8 @@ The same pages as the tables, by how a visitor moves down from the home page.
 ├── /how-its-built                  The tutorial
 │   └── /how-its-built/<chapter>
 ├── /build-your-ai                  Build Your AI, with its chapters
-│   └── /build-your-ai/<chapter>
+│   ├── /build-your-ai/<chapter>
+│   └── /build-your-ai/guide/<page>
 ├── /manual  /download  /mcp  /team  /safety
 └── /admin/questions                password-protected, no link
 ```

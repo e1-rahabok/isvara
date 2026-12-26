@@ -733,3 +733,33 @@ Test scenarios:
 - T-CONTENT-033c (anywhere, automated by the page-writing check, to write): no chapter holds a word of the flagged list, an undefined abbreviation, or the words planned, soon, later or will in a statement about the model's place.
 - T-CONTENT-033e (anywhere, automated by a check, to write): each chapter page holds one infographic, at most 250 words of text outside it, no sentence of more than 25 words and no paragraph of more than five sentences; a planted chapter of 400 words, a sentence of 26 words and a paragraph of six sentences fail.
 - T-CONTENT-033d (anywhere, manual by QA, once): QA opens each of the three examples and each of the three boxes' links, and each opens a real file or page.
+
+### R-CONTENT-034 The Build Your AI guide takes an expert from scattered sources to a published question page
+
+Why: The eleven Build Your AI chapters explain the middle of the path. An expert whose knowledge sits in posts, videos and documents finds no step that brings them together, nothing to copy, and no step that makes the result available to other people. A guide with one action for each page, an example and something to copy closes that gap.
+
+Source: the author, 2026-12-26, "give practical steps on how human experts can codify their knowledge into AI and make it available for others" and "the actual content should be universal for any industry and knowledge" ([record](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/author-input/2026-12-26-build-your-ai-guide.md)); R-CONTENT-033; DESIGN-4 (one master for each fact).
+
+Milestone: M4.
+
+Design: nine pages in four stages. Collect: choose one job; write 20 real questions; turn scattered sources into one list of claims; let AI interview you on the gaps. Write: correct the drafts; structure the folder. Prove: test it. Publish: build the question page; put it on a website or an intranet. The pages are at `/build-your-ai/guide/<page>`, so the eleven chapters stay as they are. The page on scattered sources comes first, because its form decides the other eight.
+
+- Given a page of the guide at `/build-your-ai/guide/<page>`
+- When a visitor opens it
+- Then it holds, in order: one picture of the step; what you do, as at most six numbered actions; why it works, in one paragraph; one worked example; what you copy, a prompt and a table or a template; one check that tells you the step is done
+- And a button copies the prompt or the template as plain text
+- And the steps, prompts and templates fit any field: they name no product and no term of information technology. The worked example is an everyday one
+- And one short example from Agent E2 stands apart, labelled as an example from VMware operations, with each fact taken from a knowledge file and a link to that file
+- And no page says or implies what result the reader will get
+- And the text outside the picture, the examples, the prompt, the template and the tables has at most 250 words, in sentences of at most 25 words, with no paragraph of more than five sentences
+- And each page is written in Voice A of the workspace's [voices.md](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/writing/voices.md), and passes its reader test
+- And the text of each page is a file of the workspace's `tutorial-build-your-ai/guide/` folder, shown unchanged
+- And the eleven chapters, the page `/build-your-ai` and the box on the home page do not change until the author has reviewed the guide
+- And no page of the guide reaches `main` before the author has reviewed it on a preview address that needs no sign-in (CONSTRAINT-10 in the workspace's [brief](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/brief.md))
+
+Test scenarios:
+- T-CONTENT-034a (anywhere, automated by a check, to write): each page of the guide equals its pinned file, holds the parts above in order, one picture and at least one block to copy, and keeps the limits on words, sentences and paragraphs; a planted page without a block to copy, one of 251 words and one with its parts out of order fail.
+- T-CONTENT-034b (anywhere, page test at 1,280 and 375 pixels, to write): each page opens, its copy button puts the whole prompt on the clipboard, its tables show as tables, and no page is wider than the screen.
+- T-CONTENT-034c (anywhere, automated by a check, to write): the text outside the labelled example holds none of these words: VMware, vSphere, VM, ESXi, vCenter, server, CPU, cluster; a planted "server" in a prompt fails.
+- T-CONTENT-034d (anywhere, manual by QA, for each page): QA follows the page with three short texts on a subject outside information technology and the page's own prompt, and gets a table with every column filled and every disagreement marked.
+- T-CONTENT-034e (anywhere, manual by QA, for each page): QA reads the page for a promise or a result that the reader is told to expect, and finds none; and finds each fact of the labelled example in the knowledge file it links.
