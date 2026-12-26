@@ -705,9 +705,9 @@ Test scenarios:
 
 ### R-CONTENT-033 Build Your AI opens with the guide and shows a real example
 
-Why: The page `/build-your-ai` is the front page of the guide of R-CONTENT-034. A reader who is an expert in any field has to see in one screen what the guide is, for whom, and where to start. Agent E2 stands on the page as one real example of knowledge written this way.
+Why: The page `/build-your-ai` is the front page of the nine-page guide. A reader who is an expert in any field has to see in one screen what the guide is, for whom, and where to start. Agent E2 stands on the page as one real example of knowledge written this way.
 
-Source: the author, 2026-12-26, "It gives a framework, practical steps, tips and lessons learned from E1 building Agent E2." and "Go directly update the live site. Reason is the current one is not good" ([record](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/author-input/2026-12-26-build-your-ai-guide.md)); the author, 2026-12-21, on the tone and the result section ([record](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/author-input/2026-12-21-build-your-ai.md))
+Source: the author, 2026-12-26, "It gives a framework, practical steps, tips and lessons learned from E1 building Agent E2." and "Go directly update the live site. Reason is the current one is not good" ([record](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/author-input/2026-12-26-build-your-ai-guide.md)); the author, 2026-12-21, on the tone and the result section ([record](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/author-input/2026-12-21-build-your-ai.md)); R-CONTENT-022; DESIGN-4 (one master for each fact).
 
 Milestone: M4.
 
