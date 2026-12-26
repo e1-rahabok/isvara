@@ -52,8 +52,6 @@ Before this folder, a page had a wireframe in [visitor-experience.md](../../desi
 | A tutorial chapter | `/how-its-built/<chapter>` | [how-its-built-chapter.md](how-its-built-chapter.md) | Rules only, no page spec |
 | Build Your AI | `/build-your-ai` | [build-your-ai.md](build-your-ai.md) | Rules only, no page spec |
 | A Build Your AI chapter | `/build-your-ai/<chapter>` | [build-your-ai-chapter.md](build-your-ai-chapter.md) | Rules only, no page spec |
-| The Build Your AI guide | `/build-your-ai/guide` | [build-your-ai-guide.md](build-your-ai-guide.md) | Rules only, no page spec |
-| A page of the Build Your AI guide | `/build-your-ai/guide/<page>` | [build-your-ai-guide-page.md](build-your-ai-guide-page.md) | Rules only, no page spec |
 | Templates | `/how-its-built/templates` | [how-its-built-templates.md](how-its-built-templates.md) | Rules only, no page spec |
 | A template | `/how-its-built/templates/<name>` | [how-its-built-template.md](how-its-built-template.md) | Rules only, no page spec |
 | Usage digest | `/admin/questions` | [admin-questions.md](admin-questions.md) | Rules only, no page spec |
