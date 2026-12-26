@@ -205,7 +205,7 @@ Four connected repositories make one product. A knowledge service answers like a
 ## Day twenty-four: a guide for a person
 
 - **The question.** The author was not satisfied with the section of isvara.io on building your own AI. Its goal is to help an expert in any field write down what they know. AI and other people can then use it.
-- **How the agent went off track.** The first plans added an intranet, a specification for a coding assistant and other people's AI assistants. The author had mentioned the intranet once, in passing. The author stopped it: "It's about knowledge + experience, not automation + integration. Human, not system."
+- **How the agent went off track.** The first plans added an intranet, a specification for a coding assistant and other people's AI assistants. The author had mentioned the intranet once, in passing. The author stopped it, because the guide is about a person's knowledge and experience, and connecting systems has no place in it.
 - **Replies the agent missed.** The author had answered inside the plan document. The agent looked for answers in the chat only, and asked again.
 - **What put it right.** The agent wrote the goal in one paragraph, and the author added two points to it. Each page was then held against that paragraph before any page was written. Nine pages replaced eleven, on the live site and with no redirect, as the author ruled.
 - **What two fresh readers found.** Both readers were AI. The first, playing an expert outside information technology, lost the thread between pages and could not carry out the last one. After a rewrite, a second reader, playing an infrastructure engineer, found slow spots only. No check of the wording had shown either problem.
