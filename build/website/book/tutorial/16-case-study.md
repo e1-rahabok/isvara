@@ -202,6 +202,20 @@ Four connected repositories make one product. A knowledge service answers like a
 - **What the split showed in the other nine.** Some steps of the slow flows explained no slowness, such as unused port groups. They moved to the health check. QA found three more of them after the builder had looked.
 - **Lesson from the other nine.** Let the author read one finished example before the rest are built. The missing steps were then added once, to the rule, and nine flows got them. For each step of a troubleshooting flow, ask which slowness it explains.
 
+## Day twenty-four: a guide for a person
+
+- **The question.** The author was not satisfied with the section of isvara.io on building your own AI. Its goal is to help an expert in any field write down what they know, in a form that AI can use, and share it with other people.
+- **How the agent went off track.** The first plans added an intranet, a specification for a coding assistant and other people's AI assistants. The author had mentioned the intranet once, in passing. The author stopped it: "It's about knowledge + experience, not automation + integration. Human, not system."
+- **Replies the agent missed.** The author had answered inside the plan document. The agent looked for answers in the chat only, and asked again.
+- **What put it right.** The agent wrote the goal in one paragraph, and the author added two points to it. Each page was then held against that paragraph before any page was written. Nine pages replaced eleven, on the live site and with no redirect, as the author ruled.
+- **What two fresh readers found.** Both readers were AI. The first, playing an expert outside information technology, lost the thread between pages and could not carry out the last one. After a rewrite, a second reader, playing an infrastructure engineer, found slow spots only. No check of the wording had shown either problem.
+- **What QA found.** The example about cars mixed up the fuel a car burns in total and the fuel for each 100 kilometres. The number of questions the author had answered was wrong, because the agent had counted two files and linked one.
+- **A check that stopped early.** The check of page wording read only the first 400 pages. Two pages fewer let it reach a page it had never read, and there it found an old fault. It now reads every page.
+- **Lesson.** Write the goal in one paragraph and let the author correct it before you plan the pages. Read the document you sent as well as the chat. A check with a limit must fail when it reaches the limit.
+- **What the author saw on the live pages.** Two sentences told the visitor who wrote the guide and for how many years. The author asked for them to go: "Visitors only care about what's in it for them." A heading counted the pages, a picture repeated the cards under it, and the home page still showed the old three steps.
+- **What the lessons lost with the name.** Without the name, a fresh reader could not say what four of the lessons were for. The name had hidden that they told a history. Each one now ends with something the reader can use.
+- **Lesson from the review.** Read each sentence as the visitor and ask what they get from it. When a page changes, look for every other page that shows a summary of it.
+
 ## Lessons by chapter
 
 | Chapter | Lesson |
@@ -283,3 +297,9 @@ Four connected repositories make one product. A knowledge service answers like a
 | 11 | Run a check in the kind of copy that GitHub uses |
 | 7 | After a routing change, compare old and new on every known question |
 | 7 | Let the author read one finished example before you build the rest |
+| 4 | Write the goal in one paragraph, and let the author correct it before you plan |
+| 13 | The author may answer inside the document you sent: read it before you ask again |
+| 11 | A check with a limit must fail when it reaches the limit |
+| 7 | Let a fresh reader carry out the steps: wording checks miss gaps |
+| 13 | Read each sentence as the visitor, and ask what they get from it |
+| 9 | When a page changes, update every page that shows a summary of it |
