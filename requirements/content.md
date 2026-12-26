@@ -716,7 +716,7 @@ Milestone: M4.
 - Then it shows, in order: what the reader gets and which sources they can start from, with a button to page 1 and a button to the example; the guide, as its pages in four stages, each page a card with its title and one line on what the reader does, and inside the same section what a reader needs and the limits; three live examples from Agent E2 opened at `/knowledge/<id>` (a wrong belief, an order of checks, an exact number); an example of what is possible: a bar chart of each open model alone and inside Agent E2 against the frontier reference as a dashed line, one sentence that gives the margin, a link to the report, and the scores as a table folded under the chart; a last link to page 1
 - And the introduction says that AI already has the common knowledge of a field and that the reader's experience is what it lacks, and names the reader's own blogs, videos and documents as sources, so nobody has to start from scratch
 - And no page of the section names the author, a number of years or another credential of the author
-- And the four stages are drawn once on the page, as the columns of cards, with no second picture of them
+- And the four stages are drawn once on the page, as the columns of cards, joined by arrows where the four stand side by side, with no second picture of them; each card has a small drawing of its page, in one neutral colour
 - And the heading of the guide says what the reader reaches and gives no number of pages; "What you need" and "Limits" are third-level headings inside the guide's section
 - And a card's title fits one line, the cards of one row have one height, and a paragraph runs to the full width of the content (page test at 1,280 and 1,920 pixels)
 - And the page holds no line that sends the reader to Spec-driven Development, because the home page shows both side by side
@@ -740,7 +740,7 @@ Test scenarios:
 
 Why: An expert with decades of experience in any field has knowledge in scattered sources and in their head. The eleven chapters that stood here before explained how files, code and a model fit together, and gave little help with the harder part: finding what is worth writing, getting experience out of the head, and turning it into judgment that others can follow. The guide is for the person. It gives a framework, practical steps, tips and lessons learned.
 
-Source: the author, 2026-12-26, "give practical steps on how human experts can codify their knowledge into AI and make it available for others", "It's about knowledge + experience, not automation + integration. Human, not system." "the actual content should be universal for any industry and knowledge", "Go directly update the live site. Reason is the current one is not good" and, on old links, "Backward compatibility not needed." ([record](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/author-input/2026-12-26-build-your-ai-guide.md)); R-CONTENT-033; DESIGN-4 (one master for each fact).
+Source: the author, 2026-12-26, "give practical steps on how human experts can codify their knowledge into AI and make it available for others", "It's about knowledge + experience, not automation + integration. Human, not system." "the actual content should be universal for any industry and knowledge", "Go directly update the live site. Reason is the current one is not good"; "Do you think it makes sense to make it more visual? I think it's a lot of texts." and "Each color seems to be meaningless as 2 unrelated boxes can have the same color."; and, on old links, "Backward compatibility not needed." ([record](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/author-input/2026-12-26-build-your-ai-guide.md)); R-CONTENT-033; DESIGN-4 (one master for each fact).
 
 Milestone: M4.
 
@@ -748,20 +748,24 @@ Design: nine pages in four stages. Find: knowledge that AI does not have; the ma
 
 - Given a page of the guide at `/build-your-ai/<chapter>`
 - When a visitor opens it
-- Then it holds, in order: one picture; a question the reader has an opinion on, with the common wrong belief about it; the practical steps; the example; one lesson learned from building Agent E2, which speaks of Agent E2 and not of the author, in words that fit any field, with a link to a real file; tips, and what the expert holds at the end. The last page has one more section, the path of an answer, between the steps and the example
+- Then it holds, in order: a picture of its steps; a question the reader has an opinion on, with the common wrong belief about it; the practical steps; the example, with a picture of it; one lesson learned from building Agent E2, which speaks of Agent E2 and not of the author, in words that fit any field, with a link to a real file; tips, and what the expert holds at the end. The last page has one more section, the path of an answer, between the steps and the example
+- And each step opens with who does it, "You" or "With AI", and what to do, and has at most 35 words; the site shows each step as a card with that name in its colour
+- And a colour has one meaning on every page and in every picture of the guide: blue is what the reader does, orange is AI at work, green is what the reader writes down, grey is other people and things. Each picture has a key with the words "You", "AI", "What you write down" and "Other people and things" for the colours it uses
 - And the steps and tips fit any field: they name no product and no term of information technology
 - And a page may show a list of questions, a small table or a short prompt as an example of a step
 - And no page gives a program or a specification for one, and none covers an intranet, a link to live systems or access for other AI assistants
 - And the last page says that the expert publishes both the files and the answers on their own website, explains in plain words how an AI service answers from the files, and leaves the building of the website to the reader
 - And the guide says that one topic takes a week of effort at the least, and no page promises a result or a quick finish
-- And the text outside the picture, the example, the tables and a prompt to copy has at most 400 words, in sentences of at most 25 words, with no paragraph of more than five sentences. The limit was 250 words for the chapters: it left no room for the reason beside each step, and two fresh readers stopped at steps they could not carry out
+- And the text outside the pictures, the example, the tables and a prompt to copy has at most 280 words, in sentences of at most 25 words, with no paragraph of more than five sentences; the text of the example outside its picture has at most 70 words. The pictures carry the order, the loops and the example, so the text keeps the reason beside each step
 - And each page is written in Voice A of the workspace's [voices.md](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/writing/voices.md), and passes its reader test
 - And the text of each page is a file of the workspace's `tutorial-build-your-ai/` folder, shown unchanged
 - And the eleven chapters are gone: no file, link or redirect of the site names one, and their addresses answer "not found"
 
 Test scenarios:
-- T-CONTENT-034a (anywhere, automated by a check): each page equals its pinned file, holds the parts above in order and one picture, and keeps the limits on words, sentences and paragraphs; a planted page of 401 words and one with its parts out of order fail.
+- T-CONTENT-034a (anywhere, automated by a check): each page equals its pinned file, holds the parts above in order and its two pictures, and keeps the limits on words, steps, sentences and paragraphs; a planted page of 281 words, a step without its "You" or "With AI" and a page with its parts out of order fail.
 - T-CONTENT-034b (anywhere, page test at 1,280 and 375 pixels): each of the nine pages opens, its tables show as tables, an old chapter address answers 404, and no page is wider than the screen.
 - T-CONTENT-034c (anywhere, automated by a check): the steps and tips hold none of these words: VMware, vSphere, VM, ESXi, vCenter, server, CPU, cluster, intranet, API; a planted "server" in a step fails.
 - T-CONTENT-034d (anywhere, manual by QA, once): QA takes a subject outside information technology through the steps of pages 1 to 8 on paper, and names for each page the result it holds at the end.
+- T-CONTENT-034f (anywhere, automated by a check): every box of every picture is grey, blue, orange or green, and each colour used has its key with the right words; a planted purple box, a colour without its key and a key with other words fail.
+- T-CONTENT-034g (anywhere, page test at 1,280 and 375 pixels): each page shows its steps as cards, each with "You" or "With AI" in the colour of the pictures.
 - T-CONTENT-034e (anywhere, manual by QA, for each page): QA finds no promise of a result or of a quick finish, and finds each lesson from Agent E2 in the file it links.

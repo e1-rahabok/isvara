@@ -1,5 +1,5 @@
-// Page test of Build Your AI (R-CONTENT-033, R-CONTENT-034, T-CONTENT-033a, T-CONTENT-033e, T-CONTENT-034b): the front page holds its sections in order,
-// each of the nine pages opens with one picture and its tables as tables, an old chapter address answers 404, and no page is wider than the screen at 1,280 and 375 pixels.
+// Page test of Build Your AI (R-CONTENT-033, R-CONTENT-034, T-CONTENT-033a, T-CONTENT-033e, T-CONTENT-034b, T-CONTENT-034g): the front page holds its sections in order,
+// each of the nine pages opens with its two pictures, its steps as cards and its tables as tables, an old chapter address answers 404, and no page is wider than the screen at 1,280 and 375 pixels.
 // At 1,280 and 1,920 pixels each card title is one line, the cards of one row have one height, and the text runs to the full width.
 //
 //   BASE_URL=http://localhost:3000 node ../../qa/test-build-your-ai.mjs
@@ -8,7 +8,7 @@ import { wordingEntry } from './lib/wording.mjs';
 
 const req = createRequire(new URL('../build/website/package.json', import.meta.url));
 const { chromium } = req('playwright-core');
-const { PAGES } = await import('../build/website/site-logic/build-your-ai/rules.mjs');
+const { PAGES, ROLES } = await import('../build/website/site-logic/build-your-ai/rules.mjs');
 
 const BASE = process.env.BASE_URL || 'http://localhost:3000';
 const HEADINGS = ['guide-heading', 'look-heading', 'result-heading'].map((e) => wordingEntry('build-your-ai', e));
@@ -32,6 +32,7 @@ for (const width of [1280, 375]) {
   const parts = await page.$$eval('main h3', (els) => els.map((e) => e.textContent.trim()));
   if (parts.join(' | ') !== GUIDE_PARTS.join(' | ')) problems.push(`the guide at ${width} pixels has the parts "${parts.join(', ')}"`);
   if (await page.locator('main img').count()) problems.push('the front page shows a picture beside the cards of the stages');
+  if (await page.locator('main [data-card-drawing]').count() !== PAGES) problems.push('the front page lacks a drawing on a card');
   if (await page.locator('main a[href="/how-its-built"]').count()) problems.push('the front page links to Spec-driven Development');
   const rows = await page.$$eval('[data-result-table] tbody tr', (els) => els.length);
   if (rows < 4) problems.push(`the result table has ${rows} rows`);
@@ -44,7 +45,11 @@ for (const width of [1280, 375]) {
     const res = await page.goto(`${BASE}${href}`);
     if (!res || res.status() !== 200) problems.push(`${href} answers ${res?.status()}`);
     const pics = await page.$$eval('main img', (els) => els.length);
-    if (pics !== 1) problems.push(`${href} holds ${pics} pictures, not 1`);
+    if (pics !== 2) problems.push(`${href} holds ${pics} pictures, not 2`);
+    const cards = await page.$$eval('main [data-part="steps"] ol > li', (els) => els.map((e) => { const r = e.querySelector('[data-role]'); return { who: r?.textContent, role: r?.dataset.role, fill: r && getComputedStyle(r).backgroundColor }; }));
+    if (cards.length < 4) problems.push(`${href} shows ${cards.length} steps as cards`);
+    const rgb = (hex) => `rgb(${[1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16)).join(', ')})`;
+    for (const c of cards) if (c.who !== (c.role === 'ai' ? 'With AI' : 'You') || c.fill !== rgb(ROLES[c.role]?.fill ?? '#000000')) problems.push(`${href} has a step card "${c.who}" in ${c.fill}`);
     tables += await page.$$eval('main table', (els) => els.length);
     const raw = await page.$$eval('main p', (els) => els.filter((e) => e.textContent.trim().startsWith('|')).length);
     if (raw) problems.push(`${href} shows a table as text`);
@@ -55,6 +60,18 @@ for (const width of [1280, 375]) {
     const res = await page.goto(`${BASE}${old}`);
     if (res?.status() !== 404) problems.push(`the old address ${old} answers ${res?.status()}, not 404`);
   }
+  await page.close();
+}
+for (const width of [375, 820, 1000, 1159, 1160, 1280, 1920]) {
+  // An arrow points at the next stage only when the four stages stand in one row.
+  const page = await browser.newPage({ viewport: { width, height: 900 } });
+  await page.goto(`${BASE}/build-your-ai`);
+  const { rows, arrows } = await page.evaluate(() => ({
+    rows: new Set([...document.querySelectorAll('[data-guide-stages] h3')].map((h) => Math.round(h.getBoundingClientRect().top))).size,
+    arrows: [...document.querySelectorAll('[data-stage-arrow]')].filter((a) => a.getClientRects().length).length,
+  }));
+  if (arrows && (rows !== 1 || arrows !== 3)) problems.push(`/build-your-ai at ${width} pixels shows ${arrows} arrows, with the stages in ${rows} rows`);
+  if (!arrows && width >= 1280) problems.push(`/build-your-ai at ${width} pixels shows no arrow between the stages`);
   await page.close();
 }
 for (const width of [1280, 1920]) {

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="233" viewBox="0 0 960 233" role="img" aria-label="AI's draft lost the words about winter from the car mechanic's list. The mechanic notices, and puts them back in the reviewed file" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif">
+  <title>AI's draft lost the words about winter from the car mechanic's list. The mechanic notices, and puts them back in the reviewed file</title>
+  <defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6b7785"/></marker></defs>
+  <rect x="20" y="12" width="192" height="171" rx="12" fill="#d8f0e0" stroke="#2e9e5b" stroke-width="2"/>
+  <g transform="translate(101 37) scale(1.25)"><path d="M9 6h11 M9 12h11 M9 18h11 M4 6h1 M4 12h1 M4 18h1" fill="none" stroke="#2e9e5b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <text x="116" y="89.56" text-anchor="middle" font-size="18" font-weight="bold" fill="#1c2430"><tspan x="116" dy="0">Your list</tspan></text>
+  <text x="116" y="113.85" text-anchor="middle" font-size="15" fill="#1c2430"><tspan x="116" dy="0">Short trips raise </tspan><tspan x="116" dy="19.5">fuel use, and more so </tspan><tspan x="116" dy="19.5">in winter.</tspan></text>
+  <rect x="256" y="12" width="192" height="171" rx="12" fill="#fde6cf" stroke="#d9822b" stroke-width="2"/>
+  <g transform="translate(337 46.5) scale(1.25)"><path d="M11 4l2.2 5.8L19 12l-5.8 2.2L11 20l-2.2-5.800L3 12l5.800-2.200z M19 3v4 M17 5h4" fill="none" stroke="#d9822b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <text x="352" y="99.06" text-anchor="middle" font-size="18" font-weight="bold" fill="#1c2430"><tspan x="352" dy="0">AI's draft</tspan></text>
+  <text x="352" y="123.35" text-anchor="middle" font-size="15" fill="#1c2430"><tspan x="352" dy="0">Short trips raise </tspan><tspan x="352" dy="19.5">fuel use.</tspan></text>
+  <rect x="492" y="12" width="211" height="171" rx="12" fill="#dbe8fb" stroke="#3b7dd8" stroke-width="2"/>
+  <g transform="translate(582.5 27) scale(1.25)"><path d="M12 4a4 4 0 1 0 0 8a4 4 0 1 0 0 -8z M4 21c0-4.4 3.6-6.5 8-6.5s8 2.1 8 6.5" fill="none" stroke="#3b7dd8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <text x="597.5" y="79.56" text-anchor="middle" font-size="18" font-weight="bold" fill="#1c2430"><tspan x="597.5" dy="0">You notice</tspan></text>
+  <text x="597.5" y="103.85" text-anchor="middle" font-size="15" fill="#1c2430"><tspan x="597.5" dy="0">The winter is gone. A </tspan><tspan x="597.5" dy="19.5">driver who asks in </tspan><tspan x="597.5" dy="19.5">January gets half an </tspan><tspan x="597.5" dy="19.5">answer.</tspan></text>
+  <rect x="748" y="12" width="192" height="171" rx="12" fill="#d8f0e0" stroke="#2e9e5b" stroke-width="2"/>
+  <g transform="translate(829 26) scale(1.25)"><path d="M6 3h8l4 4v14H6z M14 3v4h4 M9 12h6 M9 16h6" fill="none" stroke="#2e9e5b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <text x="844" y="78.56" text-anchor="middle" font-size="18" font-weight="bold" fill="#1c2430"><tspan x="844" dy="0">The reviewed </tspan><tspan x="844" dy="21.6">file</tspan></text>
+  <text x="844" y="124.45" text-anchor="middle" font-size="15" fill="#1c2430"><tspan x="844" dy="0">Short trips raise </tspan><tspan x="844" dy="19.5">fuel use, and more so </tspan><tspan x="844" dy="19.5">in winter.</tspan></text>
+  <path d="M 216 97.5 L 252 97.5" fill="none" stroke="#6b7785" stroke-width="2.6" marker-end="url(#ah)"/>
+  <path d="M 452 97.5 L 488 97.5" fill="none" stroke="#6b7785" stroke-width="2.6" marker-end="url(#ah)"/>
+  <path d="M 707 97.5 L 744 97.5" fill="none" stroke="#6b7785" stroke-width="2.6" marker-end="url(#ah)"/>
+  <rect x="20" y="209" width="16" height="16" rx="4" fill="#dbe8fb" stroke="#3b7dd8" stroke-width="2"/>
+  <text x="44" y="222" text-anchor="start" font-size="15" fill="#7f8b99">You</text>
+  <rect x="94" y="209" width="16" height="16" rx="4" fill="#fde6cf" stroke="#d9822b" stroke-width="2"/>
+  <text x="118" y="222" text-anchor="start" font-size="15" fill="#7f8b99">AI</text>
+  <rect x="160" y="209" width="16" height="16" rx="4" fill="#d8f0e0" stroke="#2e9e5b" stroke-width="2"/>
+  <text x="184" y="222" text-anchor="start" font-size="15" fill="#7f8b99">What you write down</text>
+</svg>

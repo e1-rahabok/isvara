@@ -1,24 +1,61 @@
 # The map of your field
 
-![The mechanic's map, with a verb on each arrow. The weather cools the engine, softens the tyres and thickens the air. Short trips keep the engine cold. A cold engine burns more, soft tyres are harder to roll, and brakes that drag hold the car back. Thick air holds the car back too. All of them raise fuel use.](images/02-map-of-the-field.svg)
+![Four steps to a map. Write the things in your field as boxes. Draw arrows between them, with a verb on each. Circle the problem and tick the causes. Place your topic: the boxes joined to it are its neighbours.](images/02-steps.svg)
 
 <details>
 <summary>Text of the diagram, for readers that cannot see it</summary>
 
+Colour key: blue = You; green = What you write down; grey = Other people and things.
 
 Boxes, nested as drawn:
-- **Trips and driver**
-- **Engine**
-- **Fuel use**: what the owner notices
-- **Weather**
-- **Tyres**
-- **Brakes**
+- **1 Write the things** (You): about ten boxes
+- **2 Draw the arrows** (You): with a verb on each
+- **3 Mark the trouble** (You): circle the problem, tick the causes
+- **4 Place your topic** (You): the boxes joined to it are its neighbours
+
+Arrows (from, to, label):
+- 1 Write the things --> 2 Draw the arrows
+- 2 Draw the arrows --> 3 Mark the trouble
+- 3 Mark the trouble --> 4 Place your topic
+
+Arrows: `-->` solid, `..>` dashed.
+
+</details>
+
+How would you explain your field to a new colleague? A list of subjects is the usual answer, and it looks complete.
+
+But a list doesn't say how the subjects affect each other. You know that from experience, so draw it.
+
+## The steps
+
+1. **You: write the things.** On one large sheet of paper, put the ten or so things that your work is about in boxes.
+2. **You: draw the arrows.** Join each thing to the things it affects. Write a verb on the arrow, such as "slows", "wears" or "hides".
+3. **You: mark the trouble.** Circle the box where people notice a problem. Tick the boxes where the cause usually sits.
+4. **You: place your first topic.** Find its box, or add one. The boxes joined to it are its neighbours, and your files must mention them.
+5. **You: write three questions that lead to it.** Take one from a person with a problem. Take one from a person who plans, and one from a person who pays.
+
+## The example
+
+![The mechanic's map, with a verb on each arrow. The weather cools the engine, softens the tyres and thickens the air. Short trips keep the engine cold. A cold engine burns more, soft tyres are harder to roll, and brakes that drag hold the car back. All of them lead to fuel use, the first topic to write about.](images/02-example.svg)
+
+<details>
+<summary>Text of the diagram, for readers that cannot see it</summary>
+
+Colour key: green = What you write down; grey = Other people and things.
+
+Boxes, nested as drawn:
+- **Short trips** (Other people and things)
+- **Engine** (Other people and things)
+- **Fuel use** (What you write down): the first topic to write about
+- **Weather** (Other people and things)
+- **Tyres** (Other people and things)
+- **Brakes** (Other people and things)
 
 Arrows (from, to, label):
 - Weather --> Engine
 - Weather --> Tyres
 - Weather --> Fuel use
-- Trips and driver --> Engine
+- Short trips --> Engine
 - Engine --> Fuel use
 - Tyres --> Fuel use
 - Brakes --> Fuel use
@@ -36,23 +73,7 @@ Arrows: `-->` solid, `..>` dashed.
 
 </details>
 
-How would you explain your field to a new colleague? A list of subjects is the usual answer, and it looks complete.
-
-A beginner can learn each subject on such a list from a book. The list doesn't say how the subjects affect each other: change something here, and the trouble shows up over there. You know that from experience. Draw it now, because page 4 uses the map to choose your cases and page 7 uses it to link your files.
-
-## The steps
-
-1. Take one large sheet of paper. Write down the ten or so things that your work is about, and put each in a box.
-2. Draw an arrow from each thing to the things it affects. Write a verb on the arrow, such as "slows", "wears" or "hides".
-3. Circle the box where people notice a problem. Then mark the boxes where the cause usually sits.
-4. Find your first topic, or add a box for it. The boxes that an arrow joins to it are its neighbours, and your files must mention them.
-5. Next to your topic, write three questions that lead people to it. Take one from a person with a problem, one from a person who plans, and one from a person who pays.
-
-## The example
-
-The mechanic's map is the picture above. The owner of the car notices one thing: a full tank doesn't take the car as far as before. So fuel use, the litres for each 100 kilometres, gets the circle. The causes sit in the other boxes: soft tyres, brakes that drag, an engine that stays cold on short trips. The weather has three arrows. It cools the engine, softens the tyres and thickens the air, and owners seldom think of it.
-
-These questions lead people to fuel use:
+Three questions lead people to fuel use, the litres a car burns over 100 kilometres:
 
 - Why does my car use more fuel than before?
 - How far can I drive on one tank?
@@ -60,13 +81,13 @@ These questions lead people to fuel use:
 
 ## A lesson from Agent E2
 
-People reach the same file of Agent E2 by different routes. One names the machine that is slow, one names the part inside it, and one is planning for next year. Folders can follow only one of these routes. So each fact stands in one file, and [links lead to it from the others](https://github.com/e1-rahabok/agent-e2/blob/main/project/knowledge-rules/placement.md#slices). Your three questions from step 5 tell you which links you need.
+People reach the same file of Agent E2 by different routes. One names the machine that is slow, one names the part inside it, and one is planning for next year. So each fact stands in one file, and [links lead to it from the others](https://github.com/e1-rahabok/agent-e2/blob/main/project/knowledge-rules/placement.md#slices). Your three questions tell you which links you need.
 
 ## Tips
 
-- Show the map to a colleague and ask which arrow is missing.
-- When the map doesn't fit on one page, you have two fields. Start with one.
+- Show the map to a colleague, and ask which arrow is missing.
+- When the map doesn't fit on one page, start with a part of your field.
 
 ## Your result
 
-You have one page that shows your topic, its neighbours, and the questions that lead people to it.
+One page that shows your topic, its neighbours and the questions that lead to it. You use it on pages 4 and 7.

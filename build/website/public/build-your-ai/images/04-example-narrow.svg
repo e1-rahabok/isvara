@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="806" viewBox="0 0 480 806" role="img" aria-label="A talk between the car mechanic and AI. The questions bring out that short trips cost more fuel in winter, and that line goes into the list" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif">
+  <title>A talk between the car mechanic and AI. The questions bring out that short trips cost more fuel in winter, and that line goes into the list</title>
+  <defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6b7785"/></marker></defs>
+  <rect x="96" y="12" width="370" height="155" rx="12" fill="#dbe8fb" stroke="#3b7dd8" stroke-width="2"/>
+  <text x="116" y="39.8" text-anchor="start" font-size="15" font-weight="bold" fill="#1c2430"><tspan x="116" dy="0">The mechanic</tspan></text>
+  <text x="116" y="64.2" text-anchor="start" font-size="16" fill="#1c2430"><tspan x="116" dy="0">A car used far more fuel than the year </tspan><tspan x="116" dy="20.8">before. The tyres, the brakes and the </tspan><tspan x="116" dy="20.8">engine were fine. But the owner had </tspan><tspan x="116" dy="20.8">changed jobs, and a 40-minute drive had </tspan><tspan x="116" dy="20.8">become a 5-minute one.</tspan></text>
+  <rect x="14" y="177" width="370" height="93" rx="12" fill="#fde6cf" stroke="#d9822b" stroke-width="2"/>
+  <text x="34" y="204.8" text-anchor="start" font-size="15" font-weight="bold" fill="#1c2430"><tspan x="34" dy="0">AI</tspan></text>
+  <text x="34" y="229.2" text-anchor="start" font-size="16" fill="#1c2430"><tspan x="34" dy="0">When does your rule about short trips </tspan><tspan x="34" dy="20.8">fail?</tspan></text>
+  <rect x="316" y="280" width="150" height="72" rx="12" fill="#dbe8fb" stroke="#3b7dd8" stroke-width="2"/>
+  <text x="336" y="307.8" text-anchor="start" font-size="15" font-weight="bold" fill="#1c2430"><tspan x="336" dy="0">The mechanic</tspan></text>
+  <text x="336" y="332.2" text-anchor="start" font-size="16" fill="#1c2430"><tspan x="336" dy="0">It depends.</tspan></text>
+  <rect x="14" y="362" width="150" height="72" rx="12" fill="#fde6cf" stroke="#d9822b" stroke-width="2"/>
+  <text x="34" y="389.8" text-anchor="start" font-size="15" font-weight="bold" fill="#1c2430"><tspan x="34" dy="0">AI</tspan></text>
+  <text x="34" y="414.2" text-anchor="start" font-size="16" fill="#1c2430"><tspan x="34" dy="0">On what?</tspan></text>
+  <rect x="96" y="444" width="370" height="93" rx="12" fill="#dbe8fb" stroke="#3b7dd8" stroke-width="2"/>
+  <text x="116" y="471.8" text-anchor="start" font-size="15" font-weight="bold" fill="#1c2430"><tspan x="116" dy="0">The mechanic</tspan></text>
+  <text x="116" y="496.2" text-anchor="start" font-size="16" fill="#1c2430"><tspan x="116" dy="0">On the season. In winter a short trip </tspan><tspan x="116" dy="20.8">costs a lot more fuel.</tspan></text>
+  <path d="M 240 551 L 240 577" fill="none" stroke="#6b7785" stroke-width="2.6" marker-end="url(#ah)"/>
+  <rect x="14" y="581" width="452" height="91" rx="12" fill="#d8f0e0" stroke="#2e9e5b" stroke-width="2"/>
+  <text x="240" y="609.72" text-anchor="middle" font-size="16" font-weight="bold" fill="#1c2430"><tspan x="240" dy="0">Into the list of claims</tspan></text>
+  <text x="240" y="633.45" text-anchor="middle" font-size="15" fill="#1c2430"><tspan x="240" dy="0">Short trips raise fuel use, and more so in winter, </tspan><tspan x="240" dy="19.5">because a cold engine burns more fuel.</tspan></text>
+  <rect x="14" y="684" width="452" height="72" rx="12" fill="#d8f0e0" stroke="#2e9e5b" stroke-width="2"/>
+  <text x="240" y="712.72" text-anchor="middle" font-size="16" font-weight="bold" fill="#1c2430"><tspan x="240" dy="0">Kept for page 6</tspan></text>
+  <text x="240" y="736.45" text-anchor="middle" font-size="15" fill="#1c2430"><tspan x="240" dy="0">Ask about the trips before you search the car.</tspan></text>
+  <rect x="14" y="782" width="16" height="16" rx="4" fill="#dbe8fb" stroke="#3b7dd8" stroke-width="2"/>
+  <text x="38" y="795" text-anchor="start" font-size="15" fill="#7f8b99">You</text>
+  <rect x="88" y="782" width="16" height="16" rx="4" fill="#fde6cf" stroke="#d9822b" stroke-width="2"/>
+  <text x="112" y="795" text-anchor="start" font-size="15" fill="#7f8b99">AI</text>
+  <rect x="154" y="782" width="16" height="16" rx="4" fill="#d8f0e0" stroke="#2e9e5b" stroke-width="2"/>
+  <text x="178" y="795" text-anchor="start" font-size="15" fill="#7f8b99">What you write down</text>
+</svg>

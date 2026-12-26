@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="254" viewBox="0 0 960 254" role="img" aria-label="You tell a real case, AI asks what you noticed and when your rule fails, you answer, and your list gains reasons, exceptions and warning signs" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif">
+  <title>You tell a real case, AI asks what you noticed and when your rule fails, you answer, and your list gains reasons, exceptions and warning signs</title>
+  <defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6b7785"/></marker></defs>
+  <rect x="20" y="12" width="188" height="130" rx="12" fill="#dbe8fb" stroke="#3b7dd8" stroke-width="2"/>
+  <g transform="translate(99 26) scale(1.25)"><path d="M12 4a4 4 0 1 0 0 8a4 4 0 1 0 0 -8z M4 21c0-4.4 3.6-6.5 8-6.5s8 2.1 8 6.5" fill="none" stroke="#3b7dd8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <text x="114" y="78.56" text-anchor="middle" font-size="18" font-weight="bold" fill="#1c2430"><tspan x="114" dy="0">You tell a case</tspan></text>
+  <text x="114" y="102.85" text-anchor="middle" font-size="15" fill="#1c2430"><tspan x="114" dy="0">from the first sign </tspan><tspan x="114" dy="19.5">to the end</tspan></text>
+  <rect x="252" y="12" width="225" height="130" rx="12" fill="#fde6cf" stroke="#d9822b" stroke-width="2"/>
+  <g transform="translate(349.5 26) scale(1.25)"><path d="M4 4h16v11H11l-5 5v-5H4z M9 9.500h6" fill="none" stroke="#d9822b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <text x="364.5" y="78.56" text-anchor="middle" font-size="18" font-weight="bold" fill="#1c2430"><tspan x="364.5" dy="0">AI asks</tspan></text>
+  <text x="364.5" y="102.85" text-anchor="middle" font-size="15" fill="#1c2430"><tspan x="364.5" dy="0">What did you notice first? </tspan><tspan x="364.5" dy="19.5">When does your rule fail?</tspan></text>
+  <rect x="521" y="12" width="188" height="130" rx="12" fill="#dbe8fb" stroke="#3b7dd8" stroke-width="2"/>
+  <g transform="translate(600 26) scale(1.25)"><path d="M12 4a4 4 0 1 0 0 8a4 4 0 1 0 0 -8z M4 21c0-4.4 3.6-6.5 8-6.5s8 2.1 8 6.5" fill="none" stroke="#3b7dd8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <text x="615" y="78.56" text-anchor="middle" font-size="18" font-weight="bold" fill="#1c2430"><tspan x="615" dy="0">You answer</tspan></text>
+  <text x="615" y="102.85" text-anchor="middle" font-size="15" fill="#1c2430"><tspan x="615" dy="0">and say what "it </tspan><tspan x="615" dy="19.5">depends" on</tspan></text>
+  <rect x="752" y="12" width="188" height="130" rx="12" fill="#d8f0e0" stroke="#2e9e5b" stroke-width="2"/>
+  <g transform="translate(831 26) scale(1.25)"><path d="M9 6h11 M9 12h11 M9 18h11 M4 6h1 M4 12h1 M4 18h1" fill="none" stroke="#2e9e5b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <text x="846" y="78.56" text-anchor="middle" font-size="18" font-weight="bold" fill="#1c2430"><tspan x="846" dy="0">Your list grows</tspan></text>
+  <text x="846" y="102.85" text-anchor="middle" font-size="15" fill="#1c2430"><tspan x="846" dy="0">reasons, exceptions, </tspan><tspan x="846" dy="19.5">warning signs</tspan></text>
+  <path d="M 212 77 L 248 77" fill="none" stroke="#6b7785" stroke-width="2.6" marker-end="url(#ah)"/>
+  <path d="M 481 77 L 517 77" fill="none" stroke="#6b7785" stroke-width="2.6" marker-end="url(#ah)"/>
+  <path d="M 713 77 L 748 77" fill="none" stroke="#6b7785" stroke-width="2.6" marker-end="url(#ah)"/>
+  <path d="M 615 146 L 615 176 L 364.5 176 L 364.5 146" fill="none" stroke="#6b7785" stroke-width="2.6" stroke-dasharray="7 6" marker-end="url(#ah)"/>
+  <text x="489.75" y="198" text-anchor="middle" font-size="15" fill="#7f8b99"><tspan x="489.75" dy="0">the next question</tspan></text>
+  <rect x="20" y="230" width="16" height="16" rx="4" fill="#dbe8fb" stroke="#3b7dd8" stroke-width="2"/>
+  <text x="44" y="243" text-anchor="start" font-size="15" fill="#7f8b99">You</text>
+  <rect x="94" y="230" width="16" height="16" rx="4" fill="#fde6cf" stroke="#d9822b" stroke-width="2"/>
+  <text x="118" y="243" text-anchor="start" font-size="15" fill="#7f8b99">AI</text>
+  <rect x="160" y="230" width="16" height="16" rx="4" fill="#d8f0e0" stroke="#2e9e5b" stroke-width="2"/>
+  <text x="184" y="243" text-anchor="start" font-size="15" fill="#7f8b99">What you write down</text>
+</svg>

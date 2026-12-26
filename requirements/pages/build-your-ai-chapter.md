@@ -9,7 +9,7 @@ Shows one of the nine pages of the guide.
 
 ## Sections, in order
 
-1. The picture, the opening question, the steps, the example, a lesson from Agent E2, tips, and the reader's result.
+1. The picture of the steps, the opening question, the steps as cards that say "You" or "With AI", the example with its picture, a lesson from Agent E2 beside the tips, and the reader's result.
 2. Previous and next at the end.
 
 ## Actions of the visitor

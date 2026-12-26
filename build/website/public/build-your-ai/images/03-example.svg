@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="344" viewBox="0 0 960 344" role="img" aria-label="Three claims of the car mechanic from three sources: one is corrected, one is dropped and one is kept" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif">
+  <title>Three claims of the car mechanic from three sources: one is corrected, one is dropped and one is kept</title>
+  <defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6b7785"/></marker></defs>
+  <rect x="20" y="12" width="285" height="72" rx="12" fill="#ebedf0" stroke="#8a97a6" stroke-width="2"/>
+  <text x="162.5" y="40.72" text-anchor="middle" font-size="16" font-weight="bold" fill="#1c2430"><tspan x="162.5" dy="0">Blog post, 2009</tspan></text>
+  <text x="162.5" y="64.45" text-anchor="middle" font-size="15" fill="#1c2430"><tspan x="162.5" dy="0">A new air filter saves fuel.</tspan></text>
+  <rect x="349" y="12" width="219" height="72" rx="12" fill="#dbe8fb" stroke="#3b7dd8" stroke-width="2"/>
+  <text x="458.5" y="40.72" text-anchor="middle" font-size="16" font-weight="bold" fill="#1c2430"><tspan x="458.5" dy="0">Correct</tspan></text>
+  <text x="458.5" y="64.45" text-anchor="middle" font-size="15" fill="#1c2430"><tspan x="458.5" dy="0">true only in old cars</tspan></text>
+  <rect x="612" y="12" width="328" height="72" rx="12" fill="#d8f0e0" stroke="#2e9e5b" stroke-width="2"/>
+  <text x="776" y="45.25" text-anchor="middle" font-size="15" fill="#1c2430"><tspan x="776" dy="0">A new air filter saves fuel in old cars </tspan><tspan x="776" dy="19.5">only. (engine manuals)</tspan></text>
+  <path d="M 309 48 L 345 48" fill="none" stroke="#6b7785" stroke-width="2.6" marker-end="url(#ah)"/>
+  <path d="M 572 48 L 608 48" fill="none" stroke="#6b7785" stroke-width="2.6" marker-end="url(#ah)"/>
+  <rect x="20" y="98" width="285" height="91" rx="12" fill="#ebedf0" stroke="#8a97a6" stroke-width="2"/>
+  <text x="162.5" y="126.72" text-anchor="middle" font-size="16" font-weight="bold" fill="#1c2430"><tspan x="162.5" dy="0">Email, 2012</tspan></text>
+  <text x="162.5" y="150.45" text-anchor="middle" font-size="15" fill="#1c2430"><tspan x="162.5" dy="0">Fill the tyre to the number on </tspan><tspan x="162.5" dy="19.5">its side.</tspan></text>
+  <rect x="349" y="98" width="219" height="91" rx="12" fill="#dbe8fb" stroke="#3b7dd8" stroke-width="2"/>
+  <text x="458.5" y="126.72" text-anchor="middle" font-size="16" font-weight="bold" fill="#1c2430"><tspan x="458.5" dy="0">Drop</tspan></text>
+  <text x="458.5" y="150.45" text-anchor="middle" font-size="15" fill="#1c2430"><tspan x="458.5" dy="0">that number is the </tspan><tspan x="458.5" dy="19.5">maximum</tspan></text>
+  <rect x="612" y="98" width="328" height="91" rx="12" fill="#d8f0e0" stroke="#2e9e5b" stroke-width="2"/>
+  <text x="776" y="140.75" text-anchor="middle" font-size="15" fill="#1c2430"><tspan x="776" dy="0">At the end of the list, with the </tspan><tspan x="776" dy="19.5">reason. (tyre maker)</tspan></text>
+  <path d="M 309 143.5 L 345 143.5" fill="none" stroke="#6b7785" stroke-width="2.6" marker-end="url(#ah)"/>
+  <path d="M 572 143.5 L 608 143.5" fill="none" stroke="#6b7785" stroke-width="2.6" marker-end="url(#ah)"/>
+  <rect x="20" y="203" width="285" height="91" rx="12" fill="#ebedf0" stroke="#8a97a6" stroke-width="2"/>
+  <text x="162.5" y="231.72" text-anchor="middle" font-size="16" font-weight="bold" fill="#1c2430"><tspan x="162.5" dy="0">Video, 2021</tspan></text>
+  <text x="162.5" y="255.45" text-anchor="middle" font-size="15" fill="#1c2430"><tspan x="162.5" dy="0">Use the pressure on the label in </tspan><tspan x="162.5" dy="19.5">the door frame.</tspan></text>
+  <rect x="349" y="203" width="219" height="91" rx="12" fill="#dbe8fb" stroke="#3b7dd8" stroke-width="2"/>
+  <text x="458.5" y="241.22" text-anchor="middle" font-size="16" font-weight="bold" fill="#1c2430"><tspan x="458.5" dy="0">Keep</tspan></text>
+  <text x="458.5" y="264.95" text-anchor="middle" font-size="15" fill="#1c2430"><tspan x="458.5" dy="0">still true</tspan></text>
+  <rect x="612" y="203" width="328" height="91" rx="12" fill="#d8f0e0" stroke="#2e9e5b" stroke-width="2"/>
+  <text x="776" y="245.75" text-anchor="middle" font-size="15" fill="#1c2430"><tspan x="776" dy="0">Use the pressure on the label in the </tspan><tspan x="776" dy="19.5">door frame. (car maker)</tspan></text>
+  <path d="M 309 248.5 L 345 248.5" fill="none" stroke="#6b7785" stroke-width="2.6" marker-end="url(#ah)"/>
+  <path d="M 572 248.5 L 608 248.5" fill="none" stroke="#6b7785" stroke-width="2.6" marker-end="url(#ah)"/>
+  <rect x="20" y="320" width="16" height="16" rx="4" fill="#dbe8fb" stroke="#3b7dd8" stroke-width="2"/>
+  <text x="44" y="333" text-anchor="start" font-size="15" fill="#7f8b99">You</text>
+  <rect x="94" y="320" width="16" height="16" rx="4" fill="#d8f0e0" stroke="#2e9e5b" stroke-width="2"/>
+  <text x="118" y="333" text-anchor="start" font-size="15" fill="#7f8b99">What you write down</text>
+  <rect x="296" y="320" width="16" height="16" rx="4" fill="#ebedf0" stroke="#8a97a6" stroke-width="2"/>
+  <text x="320" y="333" text-anchor="start" font-size="15" fill="#7f8b99">Other people and things</text>
+</svg>
