@@ -2,41 +2,35 @@
 <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#555555"/></marker></defs>
 <rect width="1300" height="380" fill="#ffffff"/>
 <text x="20" y="26" font-size="16" font-weight="bold" fill="#222" text-anchor="start">Three sessions: the architect, the implementer and QA</text>
-<rect x="20" y="40" width="14" height="14" rx="3" fill="#e6f4e4" stroke="#2e7d32" stroke-width="1.4"/>
-<text x="40" y="52" font-size="11.5" font-weight="normal" fill="#333" text-anchor="start">The person</text>
-<rect x="125.0" y="40" width="14" height="14" rx="3" fill="#e4edfa" stroke="#1f5fae" stroke-width="1.4"/>
-<text x="145.0" y="52" font-size="11.5" font-weight="normal" fill="#333" text-anchor="start">Architect session</text>
-<rect x="274.1" y="40" width="14" height="14" rx="3" fill="#f2f2f2" stroke="#666666" stroke-width="1.4"/>
-<text x="294.1" y="52" font-size="11.5" font-weight="normal" fill="#333" text-anchor="start">Implementer session</text>
-<rect x="435.8" y="40" width="14" height="14" rx="3" fill="#fdebd3" stroke="#c25e00" stroke-width="1.4"/>
-<text x="455.8" y="52" font-size="11.5" font-weight="normal" fill="#333" text-anchor="start">QA session</text>
-<rect x="540.8" y="40" width="14" height="14" rx="3" fill="#fdebd3" stroke="#c25e00" stroke-width="1.4"/>
-<text x="560.8" y="52" font-size="11.5" font-weight="normal" fill="#333" text-anchor="start">Specification</text>
-<rect x="664.6999999999999" y="40" width="14" height="14" rx="3" fill="#ffffff" stroke="#888888" stroke-width="1.4"/>
-<text x="684.6999999999999" y="52" font-size="11.5" font-weight="normal" fill="#333" text-anchor="start">Code and tests</text>
-<rect x="20" y="90" width="180" height="80" rx="6" fill="#e6f4e4" stroke="#2e7d32" stroke-width="1.4"/>
-<text x="30" y="109" font-size="13" font-weight="bold" fill="#173a16" text-anchor="start">The person</text>
-<text x="30" y="128" font-size="11.5" font-weight="normal" fill="#173a16" text-anchor="start">Domain expert and user;</text>
-<text x="30" y="143" font-size="11.5" font-weight="normal" fill="#173a16" text-anchor="start">gives input, reviews</text>
-<rect x="320" y="90" width="240" height="80" rx="6" fill="#e4edfa" stroke="#1f5fae" stroke-width="1.4"/>
-<text x="330" y="109" font-size="13" font-weight="bold" fill="#0d2a4d" text-anchor="start">Architect session</text>
-<text x="330" y="128" font-size="11.5" font-weight="normal" fill="#0d2a4d" text-anchor="start">The one the person talks to;</text>
-<text x="330" y="143" font-size="11.5" font-weight="normal" fill="#0d2a4d" text-anchor="start">writes the specification and</text>
-<text x="330" y="158" font-size="11.5" font-weight="normal" fill="#0d2a4d" text-anchor="start">hand-off; reviews each build</text>
-<rect x="720" y="90" width="240" height="80" rx="6" fill="#f2f2f2" stroke="#666666" stroke-width="1.4"/>
-<text x="730" y="109" font-size="13" font-weight="bold" fill="#222222" text-anchor="start">Implementer session</text>
-<text x="730" y="128" font-size="11.5" font-weight="normal" fill="#222222" text-anchor="start">Starts from the hand-off;</text>
-<text x="730" y="143" font-size="11.5" font-weight="normal" fill="#222222" text-anchor="start">reads the specification;</text>
-<text x="730" y="158" font-size="11.5" font-weight="normal" fill="#222222" text-anchor="start">changes no specification file</text>
-<rect x="320" y="260" width="240" height="80" rx="6" fill="#fdebd3" stroke="#c25e00" stroke-width="1.4"/>
-<text x="330" y="279" font-size="13" font-weight="bold" fill="#4a2400" text-anchor="start">Specification</text>
-<text x="330" y="298" font-size="11.5" font-weight="normal" fill="#4a2400" text-anchor="start">Brief, requirements, design,</text>
-<text x="330" y="313" font-size="11.5" font-weight="normal" fill="#4a2400" text-anchor="start">test plan, roadmap;</text>
-<text x="330" y="328" font-size="11.5" font-weight="normal" fill="#4a2400" text-anchor="start">merged before the build</text>
-<rect x="720" y="260" width="240" height="80" rx="6" fill="#ffffff" stroke="#888888" stroke-width="1.4"/>
-<text x="730" y="279" font-size="13" font-weight="bold" fill="#333333" text-anchor="start">Code and tests</text>
-<text x="730" y="298" font-size="11.5" font-weight="normal" fill="#333333" text-anchor="start">Built only from the</text>
-<text x="730" y="313" font-size="11.5" font-weight="normal" fill="#333333" text-anchor="start">merged specification</text>
+<rect x="20" y="40" width="14" height="14" rx="3" fill="#dbe8fb" stroke="#3b7dd8" stroke-width="1.4"/>
+<text x="40" y="52" font-size="11.5" font-weight="normal" fill="#333" text-anchor="start">You</text>
+<rect x="80.9" y="40" width="14" height="14" rx="3" fill="#fde6cf" stroke="#d9822b" stroke-width="1.4"/>
+<text x="100.9" y="52" font-size="11.5" font-weight="normal" fill="#333" text-anchor="start">AI agent</text>
+<rect x="173.3" y="40" width="14" height="14" rx="3" fill="#d8f0e0" stroke="#2e9e5b" stroke-width="1.4"/>
+<text x="193.3" y="52" font-size="11.5" font-weight="normal" fill="#333" text-anchor="start">Written files</text>
+<rect x="20" y="90" width="180" height="80" rx="6" fill="#dbe8fb" stroke="#3b7dd8" stroke-width="1.4"/>
+<text x="30" y="109" font-size="13" font-weight="bold" fill="#1c2430" text-anchor="start">The person</text>
+<text x="30" y="128" font-size="11.5" font-weight="normal" fill="#1c2430" text-anchor="start">Domain expert and user;</text>
+<text x="30" y="143" font-size="11.5" font-weight="normal" fill="#1c2430" text-anchor="start">gives input, reviews</text>
+<rect x="320" y="90" width="240" height="80" rx="6" fill="#fde6cf" stroke="#d9822b" stroke-width="1.4"/>
+<text x="330" y="109" font-size="13" font-weight="bold" fill="#1c2430" text-anchor="start">Architect session</text>
+<text x="330" y="128" font-size="11.5" font-weight="normal" fill="#1c2430" text-anchor="start">The one the person talks to;</text>
+<text x="330" y="143" font-size="11.5" font-weight="normal" fill="#1c2430" text-anchor="start">writes the specification and</text>
+<text x="330" y="158" font-size="11.5" font-weight="normal" fill="#1c2430" text-anchor="start">hand-off; reviews each build</text>
+<rect x="720" y="90" width="240" height="80" rx="6" fill="#fde6cf" stroke="#d9822b" stroke-width="1.4"/>
+<text x="730" y="109" font-size="13" font-weight="bold" fill="#1c2430" text-anchor="start">Implementer session</text>
+<text x="730" y="128" font-size="11.5" font-weight="normal" fill="#1c2430" text-anchor="start">Starts from the hand-off;</text>
+<text x="730" y="143" font-size="11.5" font-weight="normal" fill="#1c2430" text-anchor="start">reads the specification;</text>
+<text x="730" y="158" font-size="11.5" font-weight="normal" fill="#1c2430" text-anchor="start">changes no specification file</text>
+<rect x="320" y="260" width="240" height="80" rx="6" fill="#d8f0e0" stroke="#2e9e5b" stroke-width="1.4"/>
+<text x="330" y="279" font-size="13" font-weight="bold" fill="#1c2430" text-anchor="start">Specification</text>
+<text x="330" y="298" font-size="11.5" font-weight="normal" fill="#1c2430" text-anchor="start">Brief, requirements, design,</text>
+<text x="330" y="313" font-size="11.5" font-weight="normal" fill="#1c2430" text-anchor="start">test plan, roadmap;</text>
+<text x="330" y="328" font-size="11.5" font-weight="normal" fill="#1c2430" text-anchor="start">merged before the build</text>
+<rect x="720" y="260" width="240" height="80" rx="6" fill="#ebedf0" stroke="#8a97a6" stroke-width="1.4"/>
+<text x="730" y="279" font-size="13" font-weight="bold" fill="#1c2430" text-anchor="start">Code and tests</text>
+<text x="730" y="298" font-size="11.5" font-weight="normal" fill="#1c2430" text-anchor="start">Built only from the</text>
+<text x="730" y="313" font-size="11.5" font-weight="normal" fill="#1c2430" text-anchor="start">merged specification</text>
 <path d="M 200 115 L 320 115" fill="none" stroke="#555555" stroke-width="1.5" marker-end="url(#ah)"/>
 <rect x="241" y="97" width="38" height="15" fill="#ffffff" opacity="0.92"/>
 <text x="260" y="108" font-size="10.5" font-weight="normal" fill="#555555" text-anchor="middle">input</text>
@@ -55,11 +49,11 @@
 <path d="M 840 170 L 840 260" fill="none" stroke="#555555" stroke-width="1.5" marker-end="url(#ah)"/>
 <rect x="818" y="207" width="45" height="15" fill="#ffffff" opacity="0.92"/>
 <text x="840" y="218" font-size="10.5" font-weight="normal" fill="#555555" text-anchor="middle">builds</text>
-<rect x="1040" y="90" width="240" height="80" rx="6" fill="#fdebd3" stroke="#c25e00" stroke-width="1.4"/>
-<text x="1050" y="109" font-size="13" font-weight="bold" fill="#4a2400" text-anchor="start">QA session</text>
-<text x="1050" y="128" font-size="11.5" font-weight="normal" fill="#4a2400" text-anchor="start">Tests the build from the</text>
-<text x="1050" y="143" font-size="11.5" font-weight="normal" fill="#4a2400" text-anchor="start">hand-off; changes no file;</text>
-<text x="1050" y="158" font-size="11.5" font-weight="normal" fill="#4a2400" text-anchor="start">never the one who built it</text>
+<rect x="1040" y="90" width="240" height="80" rx="6" fill="#fde6cf" stroke="#d9822b" stroke-width="1.4"/>
+<text x="1050" y="109" font-size="13" font-weight="bold" fill="#1c2430" text-anchor="start">QA session</text>
+<text x="1050" y="128" font-size="11.5" font-weight="normal" fill="#1c2430" text-anchor="start">Tests the build from the</text>
+<text x="1050" y="143" font-size="11.5" font-weight="normal" fill="#1c2430" text-anchor="start">hand-off; changes no file;</text>
+<text x="1050" y="158" font-size="11.5" font-weight="normal" fill="#1c2430" text-anchor="start">never the one who built it</text>
 <path d="M 960 115 L 1040 115" fill="none" stroke="#555555" stroke-width="1.5" marker-end="url(#ah)"/>
 <rect x="962" y="97" width="75" height="15" fill="#ffffff" opacity="0.92"/>
 <text x="1000" y="108" font-size="10.5" font-weight="normal" fill="#555555" text-anchor="middle">asks for QA</text>

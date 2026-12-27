@@ -11,12 +11,13 @@
 <rect x="100.0" y="124.0" width="800.0" height="80.0" rx="5" fill="#f3f3f3" stroke="#8a8a8a" stroke-width="1.2"/>
 <text x="108.0" y="141.0" font-size="12" font-weight="bold" fill="#222">Title and introduction</text>
 <text x="108.0" y="156.0" font-size="10.5" fill="#333">Spec-driven Development</text>
-<text x="108.0" y="171.0" font-size="10.5" fill="#333">A tutorial on spec-driven development with an AI agent · Start here</text>
+<text x="108.0" y="171.0" font-size="10.5" fill="#333">One line on what it is, a short paragraph · Start with step 1</text>
 <rect x="100.0" y="214.7" width="800.0" height="100.0" rx="5" fill="#dcdcdc" stroke="#5c5c5c" stroke-width="1.2"/>
-<text x="108.0" y="231.7" font-size="12" font-weight="bold" fill="#222">The method: first the specification, then the loop for each piece of work</text>
-<text x="108.0" y="246.7" font-size="10.5" fill="#333">A key of who acts, one colour for each role</text>
-<text x="108.0" y="261.7" font-size="10.5" fill="#333">Step cards; each links to its chapter</text>
-<text x="108.0" y="276.7" font-size="10.5" fill="#333">Also: links and Templates</text>
+<text x="108.0" y="231.7" font-size="12" font-weight="bold" fill="#222">Six step cards, with no sidebar</text>
+<text x="108.0" y="246.7" font-size="10.5" fill="#333">Once, at the start: Set up the agent · Say what you need</text>
+<text x="108.0" y="261.7" font-size="10.5" fill="#333">Again for each piece of work: Write the specification · Build one slice · Test before the merge · Correct and repeat</text>
+<text x="108.0" y="276.7" font-size="10.5" fill="#333">Each card: number, small drawing, one sentence, links to its chapters</text>
+<text x="108.0" y="291.7" font-size="10.5" fill="#333">More to read: one line of links</text>
 <rect x="100.0" y="329.3" width="800.0" height="29.3" rx="5" fill="#f3f3f3" stroke="#8a8a8a" stroke-width="1.2"/>
 <text x="108.0" y="346.3" font-size="12" font-weight="bold" fill="#222">How Isvara works: heading and one sentence</text>
 <rect x="100.0" y="366.7" width="800.0" height="146.7" rx="5" fill="#f3f3f3" stroke="#8a8a8a" stroke-width="1.2"/>

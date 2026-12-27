@@ -2,23 +2,24 @@
 
 import { useWording } from '@/site-logic/wording/WordingProvider';
 
-// The stages of spec-driven development, on the Spec-driven Development card of the home page (R-SITE-002, T-SITE-002i; the author, 2026-12-07):
-// five boxes joined by arrows, left to right, in the style of the Big Picture. The words come from wording/home.md; the drawing holds no other
+// The six steps of spec-driven development, on the Spec-driven Development card of the home page (R-SITE-002, T-SITE-002i; R-CONTENT-035):
+// six boxes joined by arrows, left to right, in the style of the Big Picture. The words come from wording/home.md; the drawing holds no other
 // text. Every colour is a variable of the theme. The drawing is part of the card's link, so it is not a link of its own.
-const W = 132;
+const W = 134;
 const H = 44;
-const STEP = 172;
+const STEP = 160;
 
 export function HomeMethodDiagram() {
   const wording = useWording();
   const names = [
-    wording('home', 'built-step-requirements'),
-    wording('home', 'built-step-architecture'),
-    wording('home', 'built-step-design'),
+    wording('home', 'built-step-set-up'),
+    wording('home', 'built-step-need'),
+    wording('home', 'built-step-specify'),
     wording('home', 'built-step-build'),
     wording('home', 'built-step-test'),
+    wording('home', 'built-step-correct'),
   ];
-  const width = 4 * STEP + W + 4;
+  const width = 5 * STEP + W + 4;
   return (
     <svg data-home-method viewBox={`0 0 ${width} 60`} role="img" aria-label={wording('home', 'built-diagram-label')} focusable="false" style={{ display: 'block', width: '100%', maxWidth: '860px', height: 'auto', marginTop: '16px' }} width={width} height={60}>
       <defs>

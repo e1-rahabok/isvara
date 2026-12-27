@@ -8,46 +8,66 @@ Spec-driven Development: a tutorial
 
 ## browser-description
 <!-- Shown: the short description that search results show under the title -->
-A self-guided tutorial on spec-driven development with an AI agent: the method on one page, one chapter for each step, with drawings and templates.
+A tutorial on spec-driven development with an AI agent, in six steps, with pictures, an example, prompts to copy and templates.
 
 ## page-title
 <!-- Shown: the heading at the top of the page -->
 Spec-driven Development
 
+## page-lead
+<!-- Shown: the first, larger paragraph under the heading -->
+Write down what you need, and let an AI agent build from those files.
+
 ## page-intro
-<!-- Shown: the first paragraph under the heading -->
-A tutorial on spec-driven development with an AI agent. You write down what the system is and must do. The agent builds from those files, and a separate quality assurance (QA) session tests the build before it merges. Open a step to read its chapter.
+<!-- Shown: the second paragraph under the heading -->
+In a chat, an AI agent guesses what you did not say, and forgets what you did. These steps put your knowledge into files that the agent reads before it builds, and that you can correct. The example comes from infrastructure work, and the steps also fit projects of other fields.
 
-## start-here-link
-<!-- Shown: the link at the start of the sentence under the first paragraph -->
-Start here
+## start-button
+<!-- Shown: the button under the introduction, which opens the first step -->
+Start with step 1
 
-## start-here
-<!-- Shown: the rest of that sentence, after the link -->
-for the steps in the order a first project takes them.
+## steps-heading
+<!-- Shown: the heading above the step cards -->
+From what you need to a version people use
 
-## specify-label
-<!-- Shown: the small label above the first row of step cards -->
-First, write the specification
-
-## roles-legend-title
-<!-- Shown: the heading of the key above the step cards -->
-Colour shows who acts
+## start-label
+<!-- Shown: the small label above the cards of steps 1 and 2 -->
+Once, at the start
 
 ## loop-label
-<!-- Shown: the small label above the second row of step cards -->
-Then repeat for every piece of work
+<!-- Shown: the small label above the cards of steps 3 to 6 -->
+Again for each piece of work
 
-## loop-note
-<!-- Shown: the line under the second row of step cards -->
-A failed test goes back to the build. A correction or a new answer starts the next piece of work, and it changes the specification before any code.
+## step-1
+<!-- Shown: the sentence on the card Set up the agent -->
+Write a rules file, and start the session that you talk to, the architect.
+
+## step-2
+<!-- Shown: the sentence on the card Say what you need -->
+Write the goals, the limits and what is out. The agent asks for what is missing.
+
+## step-3
+<!-- Shown: the sentence on the card Write the specification -->
+The agent writes what the next piece of work must do and how to test it. You correct it.
+
+## step-4
+<!-- Shown: the sentence on the card Build one slice -->
+The agent takes one narrow case through every part, before anything else.
+
+## step-5
+<!-- Shown: the sentence on the card Test before the merge -->
+A tester in a new session, quality assurance (QA), tries to make the build fail.
+
+## step-6
+<!-- Shown: the sentence on the card Correct and repeat -->
+Something is wrong? Correct the file first, then let the agent rebuild.
 
 ## also-label
-<!-- Shown: the small label above the links to the other chapters -->
-Also
+<!-- Shown: the small label above the links to the chapters that belong to no step -->
+More to read
 
 ## templates-link
-<!-- Shown: the last link of the line after Also -->
+<!-- Shown: the last link of the line after More to read -->
 Templates
 
 ## architecture-title

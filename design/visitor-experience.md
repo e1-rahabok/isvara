@@ -201,7 +201,7 @@ The home page is one address for everyone. A first visit and a return differ onl
 11. **Quote of the week (half the width, as high as the quiz)** (columns 1 to 6 of 12, to use): One quote: the common belief, in red; Correction block: "The above is wrong. Reason is …", two to three sentences, no label; Click: the detail; CIO brief: the eleven corrections on one page
 12. **Test your skills: quiz of the week (half the width, as high as the quote)** (columns 7 to 12 of 12, to use): Five questions for the week; A score to share
 13. **The Book** (columns 1 to 12 of 12): Left, wide: The SP5 Framework · By Objects: Guest OS · VM · ESXi · Cluster · Datastore; By Technologies: CPU · Memory · Storage · Network · By Operations: Performance · Capacity · Availability · Configuration; Right, narrow: Read as a book (a link): Executive Summary · Part 1 · Part 2 · Part 3 · Part 4
-14. **Spec-driven Development (full width)** (columns 1 to 12 of 12): Tutorial on building; with an AI agent; Diagram: Requirements, Architecture, Design, Build, Test; The whole box is one link
+14. **Spec-driven Development (full width)** (columns 1 to 12 of 12): Tutorial on building; with an AI agent; Diagram: Set up, State the need, Specify, Build, Test, Correct; The whole box is one link
 15. **Build Your AI (full width, desktop only)** (columns 1 to 12 of 12): Label, title and two sentences; Diagram: Find, Recall, Shape, Share; The whole box is one link to /build-your-ai
 
 </details>
@@ -226,7 +226,7 @@ The home page is one address for everyone. A first visit and a return differ onl
 12. **Test your skills: quiz of the week (half the width, as high as the quote)** (columns 7 to 12 of 12, to use): Five questions for the week; Your last score
 13. **Continue reading (return visit only)** (columns 1 to 12 of 12, only in that case): The last page of the Book read, at its section
 14. **The Book** (columns 1 to 12 of 12): The SP5 Framework · By Objects · By Technologies · By Operations · Read as a book (right)
-15. **Spec-driven Development (full width)** (columns 1 to 12 of 12): The tutorial; Diagram: Requirements, Architecture, Design, Build, Test; The whole box is one link
+15. **Spec-driven Development (full width)** (columns 1 to 12 of 12): The tutorial; Diagram: Set up, State the need, Specify, Build, Test, Correct; The whole box is one link
 16. **Build Your AI (full width, desktop only)** (columns 1 to 12 of 12): Label, title and two sentences; Diagram: Find, Recall, Shape, Share; The whole box is one link to /build-your-ai
 
 </details>
@@ -416,8 +416,8 @@ The Spec-driven Development contents page (R-CONTENT-022, R-CONTENT-030):
 <details><summary>The parts, top to bottom</summary>
 
 1. **Header** (full width): isvara · Read · Ask · Applications · Practice · Tools · Downloads · Search ⌘K · theme
-2. **Title and introduction** (columns 1 to 12 of 12): Spec-driven Development; A tutorial on spec-driven development with an AI agent · Start here
-3. **The method: first the specification, then the loop for each piece of work** (columns 1 to 12 of 12, to use): A key of who acts, one colour for each role; Step cards; each links to its chapter; Also: links and Templates
+2. **Title and introduction** (columns 1 to 12 of 12): Spec-driven Development; One line on what it is, a short paragraph · Start with step 1
+3. **Six step cards, with no sidebar** (columns 1 to 12 of 12, to use): Once, at the start: Set up the agent · Say what you need; Again for each piece of work: Write the specification · Build one slice · Test before the merge · Correct and repeat; Each card: number, small drawing, one sentence, links to its chapters; More to read: one line of links
 4. **How Isvara works: heading and one sentence** (columns 1 to 12 of 12): Replaces Powered by. Two pictures; open a box to read more
 5. **Picture 1, from files to a running site** (columns 1 to 12 of 12): Key of the four system colours; Written: The Book, as above · Agent E2 knowledge · The specification; Built and checked: The pinned copies · The site code · Checks · Hosting; Straight lines in rounded corners, with an arrowhead and a shaft
 6. **Picture 2, what runs when a visitor arrives** (columns 1 to 12 of 12): Key of the four system colours; Where it runs: Hosting · Served and used: Reading, Tools, MCP server, Ask guard; Kept and answered: Stores · Agent E2 answers · Agent E2 knowledge
@@ -436,7 +436,7 @@ On a phone, the page stacks the bands:
 
 1. **Header** (full width): isvara · Search · Menu
 2. **Title and introduction** (columns 1 to 4 of 4): Spec-driven Development
-3. **The method, step cards in one column** (columns 1 to 4 of 4, to use): Each links to its chapter
+3. **Six step cards in one column** (columns 1 to 4 of 4, to use): Each links to its page and its chapters
 4. **How Isvara works** (columns 1 to 4 of 4): Open a box to read more
 5. **Picture 1: bands Written and Built and checked, boxes full width** (columns 1 to 4 of 4, to use): Key of colours; arrow down between bands
 6. **Picture 2: bands Served and used and Kept and answered** (columns 1 to 4 of 4, to use): Key of colours; arrow down between bands

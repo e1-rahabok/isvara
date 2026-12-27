@@ -13,7 +13,7 @@ import { resolveHref, resolveImage } from '@/site-logic/tutorial/tutorial.mjs';
 export function TutorialText({ file, text, sha, chapters, templates, commit }: { file: string; text: string; sha: string; chapters: string[]; templates: string[]; commit: string }) {
   const ctx = { chapters, templates, commit };
   return (
-    <div className="sig-site prose sig-prose" data-source-file={file} data-source-sha256={sha}>
+    <div className="sig-site prose sig-prose tutorial-text" data-source-file={file} data-source-sha256={sha}>
       <ReactMarkdown
         remarkPlugins={[remarkGfm]}
         rehypePlugins={[rehypeRaw, rehypeSlug]}

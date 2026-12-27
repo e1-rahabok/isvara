@@ -21,13 +21,13 @@ For anyone using this tutorial in a workshop or a course.
 
 ## Format: two days, or six sessions of 90 minutes
 
-1. **The problem, the method and the map** (chapters 1 to 3). Participants ask an agent to describe a sample repository, then count its mistakes and find the documents that caused them.
-2. **Goals, the interview and the conditions** (chapters 4 to 6). Participants write a goal with a measure. The agent surveys the sample for open questions; participants sort them into input questions, design questions and questions the agent should have answered itself, then sort a list of statements into constraints, assumptions, risks and dependencies.
-3. **Requirements and design** (chapters 7 to 9). Turn a vague goal into requirements with reasons and acceptance criteria. The agent writes two design options for one of them; participants judge its reasons and pick out the constraint that decides. Draw the seams and name their owners.
-4. **Test plan and checks** (chapters 10 and 11). Write a test plan for the sample, trace one requirement from goal to test, write a small check, and break something on purpose.
-5. **Running the work** (chapters 12 to 14). Run one slice with an agent, following the session shape. Give the agent a suggestion and see whether it argues or obeys. Show the agent only a folder tree and count its wrong guesses. Review the result in a fresh session.
-6. **Trust, the case log and a first project** (chapters 15 to 17). Read one day of the case log together. Each participant picks a first project with one seam and writes its brief before the session ends.
-7. **Review, public release and the first loop** (chapters 17, 18 and 20), an optional seventh session. Participants review a sample pull request with the review table of chapter 17, then audit a sample repository against the list of chapter 20.
+1. **The problem, the method and the map** ([The limits of small chats](why-small-chats-fail.md), [The method](the-method.md), [The map](map.md)). Participants ask an agent to describe a sample repository, then count its mistakes and find the documents that caused them.
+2. **Goals, the interview and the conditions** ([Goals and scope](goals-and-scope.md), [The interview](the-interview.md), [Constraints, assumptions, risks and dependencies](constraints-assumptions-risks-dependencies.md)). Participants write a goal with a measure. The agent surveys the sample for open questions; participants sort them into input questions, design questions and questions the agent should have answered itself, then sort a list of statements into constraints, assumptions, risks and dependencies.
+3. **Requirements and design** ([Requirements and acceptance criteria](requirements-and-acceptance.md), [Design](design.md), [Seams and owners](seams-and-owners.md)). Turn a vague goal into requirements with reasons and acceptance criteria. The agent writes two design options for one of them; participants judge its reasons and pick out the constraint that decides. Draw the seams and name their owners.
+4. **Test plan and checks** ([Test plan and traceability](test-plan-and-traceability.md), [Checks](checks.md)). Write a test plan for the sample, trace one requirement from goal to test, write a small check, and break something on purpose.
+5. **Running the work** ([Slices and sessions](slices-and-sessions.md), [Working with the agent](working-with-the-agent.md), [Names and vocabulary](names-and-vocabulary.md)). Run one slice with an agent, following the session shape. Give the agent a suggestion and see whether it argues or obeys. Show the agent only a folder tree and count its wrong guesses. Review the result in a fresh session.
+6. **Trust, the case log and a first project** ([Trust in AI-written content](trust-in-ai-written-content.md), [Case study log](case-study.md), [Your first project](your-first-project.md)). Read one day of the case log together. Each participant picks a first project with one seam and writes its brief before the session ends.
+7. **Review, public release and the first loop** ([Your first project](your-first-project.md), [Signs of failure](signs-of-failure.md), [Making it public](making-it-public.md)), an optional seventh session. Participants review a sample pull request with the review table of the chapter Your first project, then audit a sample repository against the list of the chapter Making it public.
 
 ## Video calls
 
@@ -43,21 +43,21 @@ For a series of video calls, one call per session above:
 
 - The workspace repository and its [contract-checks](../contract-checks) and [tools](../tools) as the worked example.
 - The [templates](templates) for participants' own projects.
-- Any small project with two parts that share something, such as a web app and its API, or a script and the file format it reads. Two repositories of a few dozen files each are enough.
+- Any small project with two parts that share something, such as a web app and its API. A script and the file format it reads also works. Two repositories of a few dozen files each are enough.
 
 ## Discussion questions
 
 - When is prompting the better choice? Where exactly does it stop being enough?
 - An agent describes your system and gets four things wrong. Is that a failure of the agent or of the documentation?
 - An expert says where a shared fact belongs, and the agent designs the master copy and its check. Where is the line between the expert's input and the architect's decision?
-- One paragraph of a decision log holds an outcome, a limit, a behaviour, a design choice and a way of proving it. Sort them into the files of [chapter 2](02-the-method.md). What happens to each kind when it stays in a log?
+- One paragraph of a decision log holds an outcome, a limit, a behaviour, a design choice and a way of proving it. Sort them into the files in the chapter [The method](the-method.md). What happens to each kind when it stays in a log?
 - A question asks you to choose one of three designs for how to protect a page. Which input did the choice need, and who should have made it?
 - Two teams solve the same problem with opposite designs. Which constraint could decide each one?
 - A new check finds a long list of known gaps on its first run. Do you fail every build until they are fixed, or record them as known? What can go wrong with each?
 - A README.md file states a wrong fact and the agent fixes that sentence. What did the fix leave wrong, and what would the architect's step have found first?
 - An oracle reads the system under test with its own calls and shares no code with it. What would a shared reader hide? Name an oracle for a product of your own.
 - An agent turns your suggestion into a decision within an hour. What in the working rules, and in the way answers are recorded, lets that happen?
-- The strongest model available can make every mistake in [chapter 18](18-signs-of-failure.md). What does that say about choosing models?
+- The strongest model available can make every mistake in the chapter [Signs of failure](signs-of-failure.md). What does that say about choosing models?
 - A calculator with no AI in it can still be wrong. How would you prove a calculator right?
 - A plan grows to dozens of requirements you never meant to include, each with a good source. How would you catch it earlier?
 - An agent chooses a product's name when asked to, and you reverse it. Which inputs should you keep giving even when you delegate?

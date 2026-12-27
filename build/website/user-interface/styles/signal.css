@@ -197,7 +197,7 @@ body:has(.sig){background:#0e1014}
 /* The arrow from one stage of the guide to the next shows only where the four stages stand side by side. */
 .sig .byai-stage-arrow{display:none;flex:1;min-width:18px;align-items:center;margin-right:-6px}
 @media (min-width:1160px){.sig .byai-stage-arrow{display:flex}}
-/* A page of the Build Your AI guide (R-CONTENT-034): the steps as numbered cards, the lesson beside the tips, the result as a panel. */
+/* A page of a guide with steps, Build Your AI (R-CONTENT-034) or Spec-driven Development (R-CONTENT-035): the steps as numbered cards, the lesson or the result beside the tips. */
 .sig .byai{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:22px}
 .sig .byai > section{grid-column:1/-1;min-width:0}
 .sig .byai > section > h1:first-child{margin-top:20px;font-size:33px;line-height:1.1}
@@ -210,11 +210,12 @@ body:has(.sig){background:#0e1014}
 .sig .byai blockquote p{font-size:16px;line-height:1.6;margin:0}
 .sig .byai > [data-part="lesson"],.sig .byai > [data-part="tips"]{grid-column:auto;margin-top:40px;padding:22px 24px;border:1px solid rgba(var(--line-rgb),.14);border-radius:12px;background:var(--panel)}
 .sig .byai > [data-part="result"]{margin-top:22px;padding:22px 24px;border:1px solid;border-left-width:6px;border-radius:12px;background:var(--panel)}
+.sig .byai[data-pair] > [data-part="result"]{grid-column:auto;margin-top:40px}
 .sig .byai > :is([data-part="lesson"],[data-part="tips"],[data-part="result"]) h2{margin-top:0;font-size:20px}
 .sig .byai > :is([data-part="lesson"],[data-part="tips"]) :is(p,ul){font-size:16px;line-height:1.6}
 .sig .byai > [data-part="tips"] ul{margin:10px 0 0;padding-left:20px}
-.sig .byai a{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
-@media (max-width:760px){.sig .byai{display:block}.sig .byai > [data-part="tips"]{margin-top:22px}}
+.sig .byai a,.sig .tutorial-text a{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+@media (max-width:760px){.sig .byai{display:block}.sig .byai > [data-part="tips"],.sig .byai[data-pair] > [data-part="result"]{margin-top:22px}}
 
 /* Ask's answers: real Markdown from /api/chat, set in the design's answer type. */
 .sig-md{font-size:17px;line-height:1.7;color:var(--ink2);text-wrap:pretty}

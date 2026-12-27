@@ -225,9 +225,9 @@ try {
     const arrowCards = await page.locator('main [data-home-built], main [data-home-tools] a, main [data-app]').evaluateAll((l) => l.filter((e) => /→/.test(e.textContent || '')).length)
     expect(arrowCards === 0 && !(await page.textContent('[data-home-answer]')).includes('→'), '002i: no card of the home page holds an arrow line')
     const dg = page.locator('[data-home-built] svg[data-home-method]')
-    expect((await dg.locator('text').allTextContents()).join('|') === 'Requirements|Architecture|Design|Build|Test', '002i: the Spec-driven Development card holds the diagram of five stages in order')
-    expect((await dg.locator('[data-arrow]').count()) === 4 && (await dg.getAttribute('aria-label') || '').length > 10, '002i: the diagram has four arrows and an accessible name')
-    const fit = await page.locator('[data-home-built]').first().evaluate((c) => { const r = c.getBoundingClientRect(), s = c.querySelector('svg').getBoundingClientRect(); return { inside: s.left >= r.left && s.right <= r.right && s.bottom <= r.bottom, text: 17.5 * s.width / 824 } })
+    expect((await dg.locator('text').allTextContents()).join('|') === 'Set up|State the need|Specify|Build|Test|Correct', '002i: the Spec-driven Development card holds the diagram of the six steps in order')
+    expect((await dg.locator('[data-arrow]').count()) === 5 && (await dg.getAttribute('aria-label') || '').length > 10, '002i: the diagram has five arrows and an accessible name')
+    const fit = await page.locator('[data-home-built]').first().evaluate((c) => { const r = c.getBoundingClientRect(), s = c.querySelector('svg').getBoundingClientRect(); return { inside: s.left >= r.left && s.right <= r.right && s.bottom <= r.bottom, text: 17.5 * s.width / 938 } })
     expect(fit.inside && fit.text >= 11, `002i: the diagram fits inside its card and its words are at least 11 pixels high (${JSON.stringify(fit)})`)
   }
   // T-SITE-002c: the whole box of the quote is one link; the CIO brief link above it keeps its own address (own browser context, so the visit record of the tests below stays as it is)

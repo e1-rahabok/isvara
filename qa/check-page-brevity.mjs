@@ -7,7 +7,8 @@
 //   kind     a line that only names the kind of the item ("A course", "A point of the grid"), or a small line above the h1 that equals the h1;
 //   layout   a sentence about the page's own layout ("at the left", "one page for each lesson", "in a teaching order");
 //   long     a sentence of more than 25 words;
-//   repeat   a sentence of 8 words or more that stands on 3 routes or more.
+//   repeat   a sentence of 8 words or more that stands on 3 routes or more. The colour key in the text version of a picture is a label, not a
+//            sentence: every picture names the colours it uses (R-WS-052), so the same key stands on several pages.
 // Skipped: the Book's own text, Agent E2's export text, the author's strings and quotes (their data-source mark), code, scripts and drawings,
 // and the routes /read, /knowledge and /admin.
 // Allowed exceptions: qa/page-brevity-exceptions.json holds each existing route and its count for each rule. A count above it fails. A count below it
@@ -20,6 +21,7 @@ const EXCEPTIONS = nodePath.join(nodePath.dirname(fileURLToPath(import.meta.url)
 const MAX_WORDS = 25
 const REPEAT_WORDS = 8
 const REPEAT_ROUTES = 3
+const COLOUR_KEY = /^Colour key: (?:[a-z]+ = [^;.]+(?:; |\.$))+$/
 const COUNT = '(?:two|three|four|five|six|seven|eight|nine|ten|\\d+)'
 const TITLE_KIND = new RegExp(`\\b(?:a|an) (?:[a-z-]+ )?(?:course|guide|tour|series|path) (?:in|of|on|to|for)\\b|: (?:a|an) [a-z -]*\\b(?:lessons?|steps?|parts?|chapters?)\\b|\\bin ${COUNT} (?:lessons|steps|parts|chapters)\\b`, 'i')
 const HEADING_COUNT = new RegExp(`\\bin ${COUNT} (?:lessons|steps|parts|chapters|pages|stages)\\b`, 'i')
@@ -111,7 +113,7 @@ export function repeats(pages) {
     if (SKIP_ROUTE.test(path)) continue
     for (const l of linesOf(html)) {
       if (l.tag === 'title') continue
-      for (const s of sentencesOf(l.text)) if (s.split(' ').length >= REPEAT_WORDS) { if (!where.has(s)) where.set(s, new Set()); where.get(s).add(path) }
+      for (const s of sentencesOf(l.text)) if (s.split(' ').length >= REPEAT_WORDS && !COLOUR_KEY.test(s)) { if (!where.has(s)) where.set(s, new Set()); where.get(s).add(path) }
     }
   }
   const out = {}
@@ -147,6 +149,8 @@ function fixtures() {
   want('a route of the Book text is skipped', checkPage({ path: '/read/x', html: `<p>${words(40)}.</p>` }).length === 0)
   const three = ['/a', '/b', '/c'].map((path) => ({ path, html: '<p>This sentence has exactly nine words and stands on pages.</p>' }))
   want('a sentence on three routes repeats', Object.keys(repeats(three)).length === 3)
+  want('a colour key on three routes does not repeat', Object.keys(repeats(three.map((p) => ({ ...p, html: '<main><p>Colour key: blue = You; orange = AI agent.</p></main>' })))).length === 0)
+  want('a sentence after the words Colour key repeats', Object.keys(repeats(three.map((p) => ({ ...p, html: '<main><p>Colour key: this line explains what every colour of the picture means.</p></main>' })))).length === 3)
   want('a sentence on two routes does not', Object.keys(repeats(three.slice(0, 2))).length === 0)
   return fails
 }

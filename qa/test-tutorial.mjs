@@ -1,6 +1,7 @@
 // Tests T-CONTENT-022a: the check of the site's copy of the tutorial against its pin, with planted breaks, and the
 // rule for the links of a chapter. No framework. Exit 1 on any failure. Run: npm run test:tutorial
-import { missingChapters, SPECIFY, LOOP } from '../build/website/site-logic/tutorial/method.mjs';
+import { readFileSync, readdirSync } from 'node:fs';
+import { neighboursOf, placeOf, readingOrder, stepsOf } from '../build/website/site-logic/tutorial/method.mjs';
 import { checkPin, checkTutorial, resolveHref, resolveImage, chapterSlug, orderChapters } from '../build/website/site-logic/tutorial/tutorial.mjs';
 
 let failed = 0;
@@ -36,32 +37,41 @@ check('no tutorial change in the workspace: fails', checkPin({ pin: hashes, actu
 
 // Names and order.
 check('README is the page start-here', chapterSlug('tutorial/README.md') === 'start-here');
-check('a chapter keeps its file name', chapterSlug('tutorial/13-working-with-the-agent.md') === '13-working-with-the-agent');
-const order = orderChapters(['tutorial/teaching-guide.md', 'tutorial/10-x.md', 'tutorial/README.md', 'tutorial/02-y.md']);
-check('order: README, the numbered chapters, then the rest', order.join() === 'tutorial/README.md,tutorial/02-y.md,tutorial/10-x.md,tutorial/teaching-guide.md');
+check('a chapter keeps its file name', chapterSlug('tutorial/working-with-the-agent.md') === 'working-with-the-agent');
+
+// T-CONTENT-035c: the order comes from the step file, and every file has a place in it.
+const plan = { before: ['why'], steps: [{ page: 'one', chapters: ['x', 'y'] }, { page: 'two', chapters: ['z'] }], more: ['README'] };
+const files = ['README', 'one', 'two', 'why', 'x', 'y', 'z'].map((n) => `tutorial/${n}.md`);
+const thrown = (f) => { try { f(); return ''; } catch (e) { return e.message; } };
+check('the order of the pages is the order of the step file', orderChapters(files, plan).join() === ['why', 'one', 'x', 'y', 'two', 'z', 'README'].map((n) => `tutorial/${n}.md`).join());
+check('a file that the step file does not place: fails and names it', thrown(() => orderChapters([...files, 'tutorial/lost.md'], plan)).includes('tutorial/lost.md'));
+check('a place with no file: fails and names it', thrown(() => orderChapters(files.filter((f) => f !== 'tutorial/z.md'), plan)).includes('tutorial/z.md'));
+{
+  const steps = stepsOf(plan);
+  check('the reading order holds the chapters and no step page', readingOrder(steps).join() === 'why,x,y,z,start-here');
+  check('a step leads to the next step', JSON.stringify(neighboursOf('one', steps)) === '{"prev":null,"next":"two"}');
+  check('a chapter leads to the next chapter, also into the next step', JSON.stringify(neighboursOf('y', steps)) === '{"prev":"x","next":"z"}');
+  check('a chapter knows its step, and a page outside the steps has none', placeOf('z', steps).step === 1 && !placeOf('z', steps).isStep && placeOf('why', steps).step === -1);
+  const folder = new URL('../build/website/book/tutorial/', import.meta.url);
+  const real = JSON.parse(readFileSync(new URL('steps.json', folder), 'utf8'));
+  const own = readdirSync(folder).filter((f) => f.endsWith('.md')).map((f) => `tutorial/${f}`);
+  check('the pinned step file places every pinned chapter', thrown(() => orderChapters(own, real)) === '');
+  check('the pinned tutorial has six steps', real.steps.length === 6);
+  check('no page name holds a chapter number', own.every((f) => !/\/\d/.test(f)));
+}
 
 // Links.
-const ctx = { chapters: ['tutorial/README.md', 'tutorial/05-the-interview.md'], templates: ['tutorial/templates/README.md', 'tutorial/templates/BRIEF.md'], commit: 'abc123' };
-const from = 'tutorial/13-working-with-the-agent.md';
-check('a link to another chapter stays on the site', resolveHref('05-the-interview.md#questions', from, ctx) === '/how-its-built/05-the-interview#questions');
+const ctx = { chapters: ['tutorial/README.md', 'tutorial/the-interview.md'], templates: ['tutorial/templates/README.md', 'tutorial/templates/BRIEF.md'], commit: 'abc123' };
+const from = 'tutorial/working-with-the-agent.md';
+check('a link to another chapter stays on the site', resolveHref('the-interview.md#questions', from, ctx) === '/how-its-built/the-interview#questions');
 check('a link to the README stays on the site', resolveHref('README.md', from, ctx) === '/how-its-built/start-here');
 check('a link to a template stays on the site', resolveHref('templates/BRIEF.md', from, ctx) === '/how-its-built/templates/BRIEF');
 check('a link to the templates folder stays on the site', resolveHref('templates', from, ctx) === '/how-its-built/templates');
-check('a link from a template to a chapter stays on the site', resolveHref('../05-the-interview.md', 'tutorial/templates/BRIEF.md', ctx) === '/how-its-built/05-the-interview');
+check('a link from a template to a chapter stays on the site', resolveHref('../the-interview.md', 'tutorial/templates/BRIEF.md', ctx) === '/how-its-built/the-interview');
 check('a file the site lacks leads to the workspace at the pinned commit', resolveHref('../CLAUDE.md', from, ctx) === 'https://github.com/e1-rahabok/private-cloud-workspace/blob/abc123/CLAUDE.md');
 check('a folder the site lacks leads to the workspace tree', resolveHref('../tools', from, ctx) === 'https://github.com/e1-rahabok/private-cloud-workspace/tree/abc123/tools');
 check('an outside link is kept', resolveHref('https://example.org/x', from, ctx) === 'https://example.org/x');
 check('an anchor is kept', resolveHref('#top', from, ctx) === '#top');
-check('an image is served by the site', resolveImage('../images/tutorial-steps.svg', from) === '/tutorial/images/tutorial-steps.svg');
-
-
-// T-CONTENT-022e: every step of the contents page's drawing opens a chapter that exists.
-{
-  const slugs = ['start-here', '01-why-small-chats-fail', '02-the-method', '03-map', '04-goals-and-scope', '05-the-interview', '06-constraints-assumptions-risks-dependencies', '07-requirements-and-acceptance', '08-design', '10-test-plan-and-traceability', '11-checks', '12-slices-and-sessions', '13-working-with-the-agent', '17-your-first-project', '18-signs-of-failure'];
-  check('the steps of the contents page all open a chapter: passes', missingChapters(slugs).length === 0);
-  const lacking = missingChapters(slugs.filter((s) => s !== '08-design'));
-  check('a step whose chapter is missing: fails and names it', lacking.length === 1 && lacking[0] === '08-design');
-  check('the drawing has seven steps to write the specification and seven for each piece of work', SPECIFY.length === 7 && LOOP.length === 7);
-}
+check('an image is served by the site', resolveImage('../images/tutorial-six-steps.svg', from) === '/tutorial/images/tutorial-six-steps.svg');
 
 process.exit(failed ? 1 : 0);

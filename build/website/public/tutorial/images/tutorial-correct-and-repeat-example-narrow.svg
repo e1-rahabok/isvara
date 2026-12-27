@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="612" viewBox="0 0 480 612" role="img" aria-label="A page showed old numbers. The specification, a check and the page were corrected, in that order" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif">
+  <title>A page showed old numbers. The specification, a check and the page were corrected, in that order</title>
+  <defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6b7785"/></marker></defs>
+  <rect x="14" y="12" width="452" height="110" rx="12" fill="#dbe8fb" stroke="#3b7dd8" stroke-width="2"/>
+  <g transform="translate(225 26) scale(1.25)"><path d="M12 4a4 4 0 1 0 0 8a4 4 0 1 0 0 -8z M4 21c0-4.4 3.6-6.5 8-6.5s8 2.1 8 6.5" fill="none" stroke="#3b7dd8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <text x="240" y="78.56" text-anchor="middle" font-size="18" font-weight="bold" fill="#1c2430"><tspan x="240" dy="0">You say</tspan></text>
+  <text x="240" y="102.85" text-anchor="middle" font-size="15" fill="#1c2430"><tspan x="240" dy="0">The page shows old numbers, and nobody can tell.</tspan></text>
+  <path d="M 240 126 L 240 148" fill="none" stroke="#6b7785" stroke-width="2.6" marker-end="url(#ah)"/>
+  <rect x="14" y="152" width="452" height="130" rx="12" fill="#d8f0e0" stroke="#2e9e5b" stroke-width="2"/>
+  <g transform="translate(225 166) scale(1.25)"><path d="M9 3h7l4 4v10H9z M16 3v4h4 M5 7v14h11" fill="none" stroke="#2e9e5b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <text x="240" y="218.56" text-anchor="middle" font-size="18" font-weight="bold" fill="#1c2430"><tspan x="240" dy="0">The specification</tspan></text>
+  <text x="240" y="242.85" text-anchor="middle" font-size="15" fill="#1c2430"><tspan x="240" dy="0">The page shows when the file was written, and warns </tspan><tspan x="240" dy="19.5">after one day.</tspan></text>
+  <path d="M 240 286 L 240 308" fill="none" stroke="#6b7785" stroke-width="2.6" marker-end="url(#ah)"/>
+  <rect x="14" y="312" width="452" height="110" rx="12" fill="#ebedf0" stroke="#8a97a6" stroke-width="2"/>
+  <g transform="translate(225 326) scale(1.25)"><path d="M9 6h11 M9 12h11 M9 18h11 M4 6h1 M4 12h1 M4 18h1" fill="none" stroke="#8a97a6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <text x="240" y="378.56" text-anchor="middle" font-size="18" font-weight="bold" fill="#1c2430"><tspan x="240" dy="0">The check</tspan></text>
+  <text x="240" y="402.85" text-anchor="middle" font-size="15" fill="#1c2430"><tspan x="240" dy="0">gives the page a file that is two days old</tspan></text>
+  <path d="M 240 426 L 240 448" fill="none" stroke="#6b7785" stroke-width="2.6" marker-end="url(#ah)"/>
+  <rect x="14" y="452" width="452" height="110" rx="12" fill="#ebedf0" stroke="#8a97a6" stroke-width="2"/>
+  <g transform="translate(225 466) scale(1.25)"><path d="M3 5h18v14H3z M3 9h18 M6 7h.1 M9 7h.1" fill="none" stroke="#8a97a6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <text x="240" y="518.56" text-anchor="middle" font-size="18" font-weight="bold" fill="#1c2430"><tspan x="240" dy="0">The page</tspan></text>
+  <text x="240" y="542.85" text-anchor="middle" font-size="15" fill="#1c2430"><tspan x="240" dy="0">now shows a warning</tspan></text>
+  <rect x="14" y="588" width="16" height="16" rx="4" fill="#dbe8fb" stroke="#3b7dd8" stroke-width="2"/>
+  <text x="38" y="601" text-anchor="start" font-size="15" fill="#7f8b99">You</text>
+  <rect x="88" y="588" width="16" height="16" rx="4" fill="#d8f0e0" stroke="#2e9e5b" stroke-width="2"/>
+  <text x="112" y="601" text-anchor="start" font-size="15" fill="#7f8b99">Written files</text>
+  <rect x="242" y="588" width="16" height="16" rx="4" fill="#ebedf0" stroke="#8a97a6" stroke-width="2"/>
+  <text x="266" y="601" text-anchor="start" font-size="15" fill="#7f8b99">Everything else</text>
+</svg>

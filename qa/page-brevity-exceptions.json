@@ -16,80 +16,79 @@
     "long": 11,
     "layout": 2
   },
-  "/how-its-built/01-why-small-chats-fail": {
+  "/how-its-built/why-small-chats-fail": {
     "repeat": 1
   },
-  "/how-its-built/02-the-method": {
-    "long": 4,
+  "/how-its-built/the-method": {
+    "long": 3,
     "repeat": 1
   },
-  "/how-its-built/03-map": {
+  "/how-its-built/map": {
     "long": 1,
     "repeat": 1
   },
-  "/how-its-built/04-goals-and-scope": {
+  "/how-its-built/goals-and-scope": {
     "long": 5
   },
-  "/how-its-built/05-the-interview": {
+  "/how-its-built/the-interview": {
     "long": 5,
     "repeat": 1
   },
-  "/how-its-built/06-constraints-assumptions-risks-dependencies": {
+  "/how-its-built/constraints-assumptions-risks-dependencies": {
     "long": 3,
     "repeat": 1
   },
-  "/how-its-built/07-requirements-and-acceptance": {
+  "/how-its-built/requirements-and-acceptance": {
     "long": 2,
     "repeat": 1
   },
-  "/how-its-built/08-design": {
+  "/how-its-built/design": {
     "long": 2
   },
-  "/how-its-built/09-seams-and-owners": {
+  "/how-its-built/seams-and-owners": {
     "long": 4,
     "repeat": 1
   },
-  "/how-its-built/10-test-plan-and-traceability": {
+  "/how-its-built/test-plan-and-traceability": {
     "long": 8,
     "repeat": 1
   },
-  "/how-its-built/11-checks": {
+  "/how-its-built/checks": {
     "long": 3,
     "repeat": 1
   },
-  "/how-its-built/12-slices-and-sessions": {
+  "/how-its-built/slices-and-sessions": {
     "long": 13,
     "repeat": 1
   },
-  "/how-its-built/13-working-with-the-agent": {
-    "long": 28,
+  "/how-its-built/working-with-the-agent": {
+    "long": 27,
     "repeat": 1
   },
-  "/how-its-built/14-names-and-vocabulary": {
+  "/how-its-built/names-and-vocabulary": {
     "long": 3
   },
-  "/how-its-built/15-trust-in-ai-written-content": {
+  "/how-its-built/trust-in-ai-written-content": {
     "long": 1,
     "repeat": 1
   },
-  "/how-its-built/16-case-study": {
+  "/how-its-built/case-study": {
     "long": 12
   },
-  "/how-its-built/17-your-first-project": {
+  "/how-its-built/your-first-project": {
     "long": 12,
     "repeat": 1
   },
-  "/how-its-built/19-from-two-agents-to-many": {
+  "/how-its-built/from-three-roles-to-many-agents": {
     "long": 3,
     "repeat": 1
   },
-  "/how-its-built/20-making-it-public": {
+  "/how-its-built/making-it-public": {
     "long": 5,
     "repeat": 1
   },
   "/how-its-built/start-here": {
-    "layout": 2,
-    "long": 2,
+    "long": 1,
     "repeat": 1
   },
   "/how-its-built/teaching-guide": {

@@ -1,0 +1,12 @@
+{
+  "before": ["why-small-chats-fail", "the-method"],
+  "steps": [
+    { "page": "set-up-the-agent", "chapters": ["working-with-the-agent", "names-and-vocabulary"] },
+    { "page": "say-what-you-need", "chapters": ["map", "goals-and-scope", "the-interview", "constraints-assumptions-risks-dependencies"] },
+    { "page": "write-the-specification", "chapters": ["requirements-and-acceptance", "design", "seams-and-owners", "test-plan-and-traceability"] },
+    { "page": "build-one-slice", "chapters": ["slices-and-sessions"] },
+    { "page": "test-before-the-merge", "chapters": ["checks", "trust-in-ai-written-content"] },
+    { "page": "correct-and-repeat", "chapters": ["signs-of-failure", "from-three-roles-to-many-agents", "making-it-public"] }
+  ],
+  "more": ["your-first-project", "README", "case-study", "teaching-guide"]
+}
