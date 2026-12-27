@@ -228,6 +228,16 @@ Four connected repositories make one product. A knowledge service answers like a
 - **The colours again.** The lesson of the day before had been applied to one guide only. The pictures of this tutorial still changed the meaning of a colour from one to the next. Both guides now draw from the same four meanings.
 - **Lesson.** Count the entries that a new reader sees before you add one. When a lesson comes from one guide, look at the others the same day.
 
+## Day twenty-six: a build that was set aside
+
+- **The question.** The author asked why the agent reads a troubleshooting flow whole instead of going through its steps in code, and then said to build the step-by-step runner.
+- **What the agent did first.** It specified the runner, with a time limit the author set: five minutes for a right answer is better than one minute for a wrong one. QA found gaps in that text, four of them about time and progress. The median is not a total. The number of phases is unknown while the first one runs. The example was not a real flow. One caller gives up after 280 seconds. Each was fixed before the build.
+- **What the build showed.** The steps came out right, 208 of 208 against 206 of 208 without the runner. The final answer lost detail: 0.86 to 0.89 with it, 0.93 without. Three wordings of the answer step did not close the gap.
+- **The author's call.** Park it, and keep it as an outstanding item. The reading interval the author chose for the day it returns is written with it.
+- **What the parking cost.** Fifteen files in three repositories still said the runner was coming (11 in the agent repository, 2 in the website repository, 2 in the manager repository), and QA found them in three rounds. A search of every repository for the words that name the runner, run before the first push, would have found them in one.
+- **Two checks that named a renamed flow.** The website repository's check had been red on its main branch since the flow was folded into another. It was fixed in the check itself, which now reads the commit its data was taken from. The manager repository's check named the old flow in four demo links, and its main never had a red run. The fix there was the new name, in a pull request of its own.
+- **Lesson.** When you set a build aside, search every repository for the words that said it was coming before you open the pull request. Write the finding, the idea left untested and the condition for reviewing it in the place the author reads open items.
+
 ## Lessons by chapter
 
 | Chapter | Lesson |
@@ -321,3 +331,5 @@ Four connected repositories make one product. A knowledge service answers like a
 | Checks | After a move, rerun the retrieval check: a new file can push an old one out |
 | Requirements | A figure says if it is a peak or an average, and over what time |
 | Checks | Update a table and the commit it names in one change |
+| Requirements | After setting a build aside, search every repository for "coming" wording |
+| Checks | A renamed flow turns another repository's check red: fix the name in its own pull request |
