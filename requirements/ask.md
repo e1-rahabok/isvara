@@ -216,6 +216,8 @@ Test scenarios:
 
 ### R-ASK-014 The Ask screen asks for the flow executor and names the phase at work
 
+Milestone: after release 1.0 (parked by the author, 2026-12-27: "park. Remind me as outstanding item"). It has no use while the executor of R-E2-096 is parked: Agent E2 does not run the executor and reports no phase, so the Ask screen works as before. Nothing says it is coming; it returns with R-E2-096.
+
 Why: an answer that Agent E2 builds step by step can take up to 5 minutes, and the author accepts that for a correct answer; a visitor who sees no sign of work in that time thinks Ask has stopped.
 
 Source: SCOPE-6 (no streaming, but the user always sees that Agent E2 is still working); the author, 2026-12-27: "5 minute total to have correct answer is fine as waiting for human expert can easily be >10 minutes."; [R-E2-096](https://github.com/e1-rahabok/agent-e2/blob/main/project/requirements/flow-structure.md) (the executor and its progress report); R-ASK-002 (the visitor sees Agent E2 working).
