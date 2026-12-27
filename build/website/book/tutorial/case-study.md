@@ -318,3 +318,6 @@ Four connected repositories make one product. A knowledge service answers like a
 | Seams and owners | Give a colour its meaning before the first drawing, and let the script choose it |
 | Method | Count what a new reader sees first: more than six entries need groups |
 | Checks | A lesson from one guide applies to the others: look at them the same day |
+| Checks | After a move, rerun the retrieval check: a new file can push an old one out |
+| Requirements | A figure says if it is a peak or an average, and over what time |
+| Checks | Update a table and the commit it names in one change |
