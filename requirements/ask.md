@@ -213,3 +213,20 @@ Milestone: M5.
 Test scenarios:
 - T-ASK-013a (anywhere, unit test of the detector, to write): a fixture stream of 30 identical words and one of a phrase repeated 9 times trip it; the four sample answers and the text of the Book trip it nowhere.
 - T-ASK-013b (anywhere, page test with a stub Agent E2 that loops, to write): the page shows the notice and the question log holds the loop outcome.
+
+### R-ASK-014 The Ask screen asks for the flow executor and names the phase at work
+
+Why: an answer that Agent E2 builds step by step can take up to 5 minutes, and the author accepts that for a correct answer; a visitor who sees no sign of work in that time thinks Ask has stopped.
+
+Source: SCOPE-6 (no streaming, but the user always sees that Agent E2 is still working); the author, 2026-12-27: "5 minute total to have correct answer is fine as waiting for human expert can easily be >10 minutes."; [R-E2-096](https://github.com/e1-rahabok/agent-e2/blob/main/project/requirements/flow-structure.md) (the executor and its progress report); R-ASK-002 (the visitor sees Agent E2 working).
+
+- Given the Ask screen sends a question to Agent E2 as the job of R-ASK-001
+- When it sends the question
+- Then the request carries `"flow_executor": true`, so the answer is built phase by phase
+- And when the job's stage is `steps` and it holds a `phase` (`number`, `of` and `name`: the flow's own number of the phase and its count of phases, with a skipped phase passed over), the screen names the phase: `Checking "Cause", part 2 of 3`. It never says "Writing the answer" while the phases run
+- And a stage the screen does not know shows as "Agent E2 is working"
+- And the tool `ask_isvara` sends no `flow_executor` field until `get_answer` and the handle of R-MCP-007 are built in M7, because the tool gives up at 280 seconds today; its answers keep the way of R-E2-085 until then
+
+Test scenarios:
+- T-ASK-014a (anywhere, page test): a stub job with the stage `steps` and the phase 2 of 3 named "Cause" shows `Checking "Cause", part 2 of 3`; a stub whose phase 2 is skipped shows part 3 of 3 after part 1 of 3; the same stub with a stage the page does not know shows "Agent E2 is working"; no screen of the job says "Writing the answer" before the stage `write`.
+- T-ASK-014b (anywhere, automated by a unit test with a stub Agent E2, to write): the request of the Ask screen carries `"flow_executor": true`, and the request of `ask_isvara` carries no `flow_executor` field.
