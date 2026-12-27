@@ -47,9 +47,9 @@ A slice is one narrow case that runs through every part, from the first input to
 Colour key: orange = AI agent; grey = Everything else.
 
 Boxes, nested as drawn:
-- **Built** (AI agent): reads it
-- **Built** (AI agent): one column
-- **Built** (AI agent): shows it
+- **AI builds** (AI agent): the reading
+- **AI builds** (AI agent): one column
+- **AI builds** (AI agent): the display
 - **Later** (Everything else)
 - **Later** (Everything else)
 - **Later** (Everything else)
@@ -58,8 +58,8 @@ Boxes, nested as drawn:
 - **Later** (Everything else)
 
 Arrows (from, to, label):
-- Built --> Built
-- Built --> Built
+- AI builds --> AI builds
+- AI builds --> AI builds
 
 Notes on the diagram:
 - The file

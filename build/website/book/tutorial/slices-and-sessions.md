@@ -9,22 +9,21 @@ Build in thin slices. A slice goes through every part it touches but covers only
 <details>
 <summary>Text of the diagram, for readers that cannot see it</summary>
 
-Colour key: orange = AI agent.
 
 Boxes, nested as drawn:
-- **memory** (AI agent)
+- **memory: built**
 - **memory**
 - **memory**
-- **memory** (AI agent)
-- **memory** (AI agent)
-- **memory** (AI agent)
-- **cpu** (AI agent)
+- **memory: built**
+- **memory: built**
+- **memory: built**
+- **cpu: built**
 - **cpu**
 - **cpu**
 - **cpu**
 - **cpu**
 - **cpu**
-- **datastore** (AI agent)
+- **datastore: built**
 - **datastore**
 - **datastore**
 - **datastore**
@@ -40,7 +39,7 @@ Notes on the diagram:
 - Script
 - CSV
 - Dashboard
-- Coloured boxes are built, white boxes are not.
+- Grey boxes are built, white boxes are not.
 - A slice goes end to end across every part but covers one narrow case. After each slice the whole system works and every check passes.
 
 Arrows: `-->` solid, `..>` dashed.
