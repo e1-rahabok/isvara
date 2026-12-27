@@ -238,6 +238,15 @@ Four connected repositories make one product. A knowledge service answers like a
 - **Two checks that named a renamed flow.** The website repository's check had been red on its main branch since the flow was folded into another. It was fixed in the check itself, which now reads the commit its data was taken from. The manager repository's check named the old flow in four demo links, and its main never had a red run. The fix there was the new name, in a pull request of its own.
 - **Lesson.** When you set a build aside, search every repository for the words that said it was coming before you open the pull request. Write the finding, the idea left untested and the condition for reviewing it in the place the author reads open items.
 
+## Day twenty-seven: the flows say what to do
+
+- **The question.** The author wanted each troubleshooting flow short: the steps, and no theory between them. The agent changed them in batches, one pull request each.
+- **How each batch was measured.** The agent wrote questions about the lines it was going to remove. A real model answered them before and after the change. A search check counted whether the files each question needs were still found.
+- **What the measuring found.** Some answers got worse when a reason was removed. The model had used the reason to decide. The repair was to write the reason as an action. One step now says what to do when paging was found: "Solve the memory first."
+- **What the agent got wrong.** A new rule was merged while one batch was in work. The agent opened its pull request without reading the main branch again, and [QA sent it back](https://github.com/e1-rahabok/agent-e2/pull/767#issuecomment-8123207840).
+- **A check that failed only on GitHub.** The last batch added a file. A check compares a table of counts with the files, and [it failed on GitHub](https://github.com/e1-rahabok/agent-e2/actions/runs/52131106115/job/161197942945) after it had passed on the agent's machine. The full copy there still held the older commit that the table named. [The fix](https://github.com/e1-rahabok/agent-e2/commit/94f07ae) measured the table again.
+- **Lesson.** Before you open a pull request, read the rules that were merged since you started. Run each check in the kind of copy that GitHub uses.
+
 ## Lessons by chapter
 
 | Chapter | Lesson |
@@ -334,3 +343,6 @@ Four connected repositories make one product. A knowledge service answers like a
 | Requirements | After setting a build aside, search every repository for "coming" wording |
 | Checks | A renamed flow turns another repository's check red: fix the name in its own pull request |
 | Requirements | Let the person state intent with a switch; a rule on the wording only guesses it |
+| Requirements | When a removed reason makes an answer worse, write it back as an action |
+| Checks | Write questions about the lines you will remove, and ask them before and after |
+| Slices and sessions | Read the rules merged since you started before you open the pull request |
