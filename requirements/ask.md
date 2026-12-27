@@ -30,11 +30,13 @@ Source: SCOPE-6 (no streaming, but the user always sees that Agent E2 is still w
 - Then isvara.io reads the job once every 10 seconds, and not more often
 - And the time so far counts up every second in the browser, with no call to Agent E2
 - And the screen shows the current stage in words, never its code name
+- And when the job's stage is `steps` and it holds a `phase` (`number`, `of` and `name`), the screen names the phase: `Checking "Cause", part 2 of 4`. It never says "Writing the answer" while the phases run. A stage it does not know shows as "Agent E2 is working" (the author, 2026-12-27: "5 minute total to have correct answer is fine", with a sign of progress at each call)
 - And when `updated_at` is more than 60 seconds old, the screen says that Agent E2 is not responding and offers to try again
 - And when the job fails, the screen shows its reason; when Agent E2 cannot be reached, it says that Agent E2 is unavailable
 
 Test scenarios:
 - T-ASK-002a (anywhere, page test): a stub job running 60 seconds is read at most 7 times; the stage shows in words; the answer shows at the end.
+- T-ASK-002c (anywhere, page test): a stub job with the stage `steps` and the phase 2 of 4 named "Cause" shows `Checking "Cause", part 2 of 4`; the same stub with a stage the page does not know shows "Agent E2 is working"; no screen of the job says "Writing the answer" before the stage `write`.
 - T-ASK-002b (anywhere, page test): the stub stops changing `updated_at`; "not responding" shows within 70 seconds.
 
 ### R-ASK-003 Screenshots and CSV files can be attached
