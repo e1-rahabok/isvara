@@ -12,8 +12,8 @@
 <text x="40.8" y="137.8" font-size="12" font-weight="bold" fill="#222">Title and introduction</text>
 <text x="40.8" y="152.8" font-size="10.5" fill="#333">Spec-driven Development</text>
 <rect x="32.8" y="204.0" width="286.4" height="88.0" rx="5" fill="#dcdcdc" stroke="#5c5c5c" stroke-width="1.2"/>
-<text x="40.8" y="221.0" font-size="12" font-weight="bold" fill="#222">The method, step cards in one column</text>
-<text x="40.8" y="236.0" font-size="10.5" fill="#333">Each links to its chapter</text>
+<text x="40.8" y="221.0" font-size="12" font-weight="bold" fill="#222">Six step cards in one column</text>
+<text x="40.8" y="236.0" font-size="10.5" fill="#333">Each links to its page and its chapters</text>
 <rect x="32.8" y="303.2" width="286.4" height="48.0" rx="5" fill="#f3f3f3" stroke="#8a8a8a" stroke-width="1.2"/>
 <text x="40.8" y="320.2" font-size="12" font-weight="bold" fill="#222">How Isvara works</text>
 <text x="40.8" y="335.2" font-size="10.5" fill="#333">Open a box to read more</text>

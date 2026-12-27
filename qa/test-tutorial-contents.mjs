@@ -1,11 +1,12 @@
-// Tests T-CONTENT-022e, 022f, 022g and T-CONTENT-030a, 030o, 030b, 030d, 030f, 030g, 030i, 030j, 030l: the contents page of the tutorial,
-// /how-its-built, in a browser.
+// Tests T-CONTENT-022f, T-CONTENT-035a, 035b and T-CONTENT-030a, 030o, 030b, 030d, 030f, 030g, 030i, 030j, 030l: the front page of the tutorial,
+// /how-its-built, and one step page, in a browser.
 //   BASE_URL=http://localhost:3000 node ../../qa/test-tutorial-contents.mjs     (CHROME_PATH names a Chrome for Playwright)
 // What the server under BASE_URL has connected is told by AGENT_E2_URL and UPSTASH_REDIS_REST_URL in this process's environment, the
 // same variables the server was started with. BASE_URL_OFF (nothing connected) and BASE_URL_BOTH (answer service and store) name two
 // more servers for T-CONTENT-030i. CHECK_EXTERNAL=1 also opens the links to GitHub (T-CONTENT-030l).
 import { readFileSync } from 'node:fs'
-import { LOOP, SPECIFY } from '../build/website/site-logic/tutorial/method.mjs'
+import { ROLES } from '../build/website/site-logic/build-your-ai/rules.mjs'
+import { stepsOf } from '../build/website/site-logic/tutorial/method.mjs'
 import { req } from './lib/website-modules.mjs'
 import { wordingEntry } from './lib/wording.mjs'
 
@@ -19,6 +20,7 @@ const exe = process.env.CHROME_PATH || process.env.CHROMIUM_PATH
 const browser = await chromium.launch({ ...(exe ? { executablePath: exe } : { channel: 'chrome' }), args: ['--no-sandbox'] })
 const main = { url: base, answer: Boolean(process.env.AGENT_E2_URL), store: Boolean(process.env.UPSTASH_REDIS_REST_URL) }
 const counts = (d) => ({ boxes: d.answer ? 13 : 12, arrows: 12 + (d.store ? 1 : 0) + (d.answer ? 3 : 0) })
+const { before, steps, more } = stepsOf(JSON.parse(readFileSync(new URL('../build/website/book/tutorial/steps.json', import.meta.url), 'utf8')))
 const seenExternal = new Set()
 const notices = readFileSync(new URL('../THIRD-PARTY-NOTICES.md', import.meta.url), 'utf8')
 
@@ -48,27 +50,34 @@ async function open(width, url = base, scheme = 'dark', extra = {}) {
 }
 
 try {
-  // ---- 022e, 022f, 030a, 030b, 030d, 030f, 030g, 030j, 030l on the main server ----
+  // ---- 035a, 022f, 030a, 030b, 030d, 030f, 030g, 030j, 030l on the main server ----
   for (const width of [1280, 375]) {
     const page = await open(width)
-    const steps = [...SPECIFY, ...LOOP]
-    const links = await page.$$eval('article a', (l) => l.map((a) => ({ href: a.getAttribute('href'), text: a.textContent })))
-    for (const s of steps) expect(links.some((l) => l.href === `/how-its-built/${s.slug}` && l.text.includes(s.name)), `022e at ${width}: the step "${s.name}" links to its chapter`)
-    const targets = [...new Set(links.map((l) => l.href).filter((h) => h?.startsWith('/how-its-built/')))]
-    for (const h of targets) { const r = await page.request.get(base + h); expect(r.status() === 200, `022e at ${width}: ${h} opens (${r.status()})`) }
+    const cards = await page.$$eval('[data-step-card]', (l) => l.map((c) => ({ page: c.dataset.stepCard, group: c.closest('[data-step-group]').getAttribute('aria-label'), first: c.querySelector('a').getAttribute('href'), chapters: [...c.querySelectorAll('[data-step-chapters] a')].map((a) => a.getAttribute('href').split('/').pop()), drawing: c.querySelectorAll('[data-card-drawing]').length, titleLines: Math.round(c.querySelector('[data-card-title]').getBoundingClientRect().height / parseFloat(getComputedStyle(c.querySelector('[data-card-title]')).lineHeight)) })))
+    expect(cards.map((c) => c.page).join() === steps.map((s) => s.page).join(), `035a at ${width}: the cards follow the step file (${cards.map((c) => c.page).join()})`)
+    cards.forEach((c, i) => {
+      expect(c.first === `/how-its-built/${c.page}`, `035a at ${width}: the card ${c.page} opens its page`)
+      expect(c.chapters.join() === steps[i]?.chapters.join(), `035a at ${width}: the card ${c.page} links to its chapters (${c.chapters.join()})`)
+      expect(c.drawing === 1, `035a at ${width}: the card ${c.page} has one drawing`)
+      expect(c.group === w(i < 2 ? 'start-label' : 'loop-label'), `035a at ${width}: the card ${c.page} stands in its group`)
+      if (width === 1280) expect(c.titleLines === 1, `035a at 1280: the title of ${c.page} takes one line (${c.titleLines})`)
+    })
+    const rest = await page.$$eval('[data-more-to-read] a', (l) => l.map((a) => a.getAttribute('href').split('/').pop()))
+    expect(rest.join() === [...before, ...more, 'templates'].join(), `035a at ${width}: one line links to the rest (${rest.join()})`)
+    expect(await page.$$eval('[data-tutorial-steps]', (l) => l.length) === 0, `035a at ${width}: the front page has no sidebar`)
+    const targets = await page.$$eval('article a', (l) => [...new Set(l.map((a) => a.getAttribute('href')).filter((h) => h?.startsWith('/how-its-built/')))])
+    for (const h of targets) { const r = await page.request.get(base + h); expect(r.status() === 200, `035a at ${width}: ${h} opens (${r.status()})`) }
     expect(await page.textContent('h1') === w('page-title'), `022f at ${width}: the page is titled ${w('page-title')}`)
     expect((await page.title()).includes(w('browser-title')), `022f at ${width}: the browser title is ${w('browser-title')}`)
     const heads = await page.$$eval('article h2, article h3', (h) => h.map((x) => x.textContent))
     expect(heads.includes(w('architecture-title')), `030a at ${width}: the page holds the heading ${w('architecture-title')}`)
     expect(!/powered by/i.test(await page.$eval('article', (e) => e.innerText)), `030a at ${width}: the page has no "Powered by"`)
     expect(await page.$$eval('article [data-architecture] img, article [data-architecture] svg image', (l) => l.length) === 0, `030a at ${width}: the section has no image`)
-    // The step chapters sit in cards, not in a list of chapters.
-    expect(await page.$$eval('article ol', (l) => l.length) === 0, `022e at ${width}: the main text holds no ordered list of chapters`)
     const text = await page.$eval('article', (el) => el.innerText)
     const first = text.search(/\bQA\b/)
-    expect(first >= 0 && /quality assurance \(QA\)|QA \(quality assurance\)/.test(text.slice(Math.max(0, first - 20), first + 25)), `022e at ${width}: the first QA on the page is defined where it first appears`)
+    expect(first >= 0 && /quality assurance \(QA\)|QA \(quality assurance\)/.test(text.slice(Math.max(0, first - 20), first + 25)), `035a at ${width}: the first QA on the page is defined where it first appears`)
     const wide = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)
-    expect(wide <= 0, `022e at ${width}: the page is no wider than the screen (${wide} px over)`)
+    expect(wide <= 0, `035a at ${width}: the page is no wider than the screen (${wide} px over)`)
 
     // 030a: the buttons, one open at a time, the keys.
     const { boxes, arrows } = counts(main)
@@ -117,9 +126,6 @@ try {
       expect(head.w >= 14 && head.units === 'userSpaceOnUse', `030o at 1280: the arrowhead is 14 px long or more (${head.w})`)
       // The lines do not run through each other: no two drawn paths share a segment or cross (tested on the fixture in test-architecture-route.mjs; here the drawn count is checked against the sentences).
       expect(await page.$$eval('[data-figure="serve"] [data-arch-anchor]', (l) => l.length) >= 1, '030o at 1280: the second picture shows its anchor from the first')
-      // 022g: the step cards carry a key of who acts, and each card names its lead in words.
-      const roles = await page.$$eval('[data-key]', (l) => l.filter((k) => !k.closest('[data-figure]')).flatMap((k) => [...k.querySelectorAll('[data-key-item]')].map((i) => i.textContent.trim())))
-      expect(roles.join('|') === ['You', 'Architect', 'You and the architect', 'Implementer', 'QA'].join('|'), `022g at 1280: the key above the step cards names the five roles (${roles.join('|')})`)
     }
     // 030f: Built with.
     const built = await page.$$eval('[data-built-with]', (l) => l.map((li) => ({ id: li.dataset.builtWith, text: li.textContent, a: li.querySelector('a')?.getAttribute('href'), rel: li.querySelector('a')?.getAttribute('rel'), lic: li.querySelector('[data-licence]')?.textContent })))
@@ -151,6 +157,31 @@ try {
       for (const key of ['arrow-specification-code', 'arrow-pins-code', 'arrow-code-checks']) expect(html.includes(w(key)), `030d: the HTML holds the sentence ${key}`)
       expect(!/planned|coming soon|\bwill\b/i.test(await page.$eval('[data-architecture]', (e) => e.textContent)), '030e: no word of the future in the section')
     }
+    await page.close()
+  }
+
+  // ---- 035b: a step page, and a chapter of the same step ----
+  for (const width of [1280, 375]) {
+    const at = 1
+    const page = await browser.newPage({ viewport: { width, height: 900 }, colorScheme: 'dark' })
+    const nav = width === 1280 ? '.sig-tut-side' : '.sig-tut-top'
+    for (const slug of [steps[at].page, steps[at].chapters[0]]) {
+      await page.goto(`${base}/how-its-built/${slug}`, { waitUntil: 'networkidle' })
+      const side = await page.$eval(nav, (n) => ({ steps: [...n.querySelectorAll('[data-tutorial-steps] > li > div > a')].map((a) => a.getAttribute('href').split('/').pop()), chapters: [...n.querySelectorAll('[data-tutorial-chapters] a')].map((a) => a.getAttribute('href').split('/').pop()), more: n.querySelector('[data-tutorial-more]').open }))
+      expect(side.steps.join() === steps.map((s) => s.page).join(), `035b at ${width}: beside ${slug} stand the six steps (${side.steps.join()})`)
+      expect(side.chapters.join() === steps[at].chapters.join(), `035b at ${width}: beside ${slug} stand only the chapters of its step (${side.chapters.join()})`)
+      expect(!side.more, `035b at ${width}: the group More is closed on ${slug}`)
+      const over = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)
+      expect(over <= 0, `035b at ${width}: ${slug} is no wider than the screen (${over} px over)`)
+    }
+    await page.goto(`${base}/how-its-built/${steps[at].page}`, { waitUntil: 'networkidle' })
+    const leads = await page.$$eval('[data-part="steps"] ol > li', (l) => l.map((li) => { const who = li.querySelector('.byai-who'); return { who: who?.textContent, fill: who && getComputedStyle(who).backgroundColor } }))
+    const rgb = (hex) => `rgb(${[1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16)).join(', ')})`
+    expect(leads.length >= 3 && leads.every((s) => (s.who === 'You' && s.fill === rgb(ROLES.you.fill)) || (s.who === 'With AI' && s.fill === rgb(ROLES.ai.fill))), `035b at ${width}: each step says who acts, in the colour of the pictures (${JSON.stringify(leads)})`)
+    const pictures = await page.$$eval('article picture img', async (l) => { for (const i of l) { i.loading = 'eager'; await i.decode().catch(() => {}) } return l.map((i) => ({ src: i.currentSrc, w: i.naturalWidth })) })
+    expect(pictures.length === 2 && pictures.every((p) => p.w > 0 && p.src.endsWith('-narrow.svg') === (width === 375)), `035b at ${width}: two pictures, ${width === 375 ? 'narrow' : 'wide'} (${JSON.stringify(pictures)})`)
+    const last = await page.$$eval('article a', (l) => l[l.length - 1].getAttribute('href'))
+    expect(last === `/how-its-built/${steps[at + 1].page}`, `035b at ${width}: the last link leads to the next step (${last})`)
     await page.close()
   }
 

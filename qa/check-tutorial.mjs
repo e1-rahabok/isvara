@@ -14,7 +14,7 @@ const sha = (b) => createHash('sha256').update(b).digest('hex');
 const pinned = JSON.parse(readFileSync('book/tutorial/pin.json', 'utf8')).files;
 
 const site = {};
-const dirs = [['book/tutorial', 'tutorial/', /\.md$/], ['public/tutorial/templates', 'tutorial/templates/', /\.md$/], ['public/tutorial/images', 'images/', /\.svg$/]];
+const dirs = [['book/tutorial', 'tutorial/', /\.md$|^steps\.json$/], ['public/tutorial/templates', 'tutorial/templates/', /\.md$/], ['public/tutorial/images', 'images/', /\.svg$/]];
 for (const [dir, prefix, re] of dirs) {
   if (!existsSync(dir)) continue;
   for (const name of readdirSync(dir)) if (re.test(name)) site[prefix + name] = sha(readFileSync(join(dir, name)));

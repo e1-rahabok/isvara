@@ -8,13 +8,17 @@ import { fileURLToPath } from 'node:url'
 const FILE = 'qa/page-brevity-exceptions.json'
 const RULES = ['title', 'kind', 'layout', 'long', 'repeat']
 
+/** The tutorial's chapters lost their numbers on 2026-12-27 (R-CONTENT-035): the count of the old address holds for the new one. */
+const renamed = (route) => route.replace(/^\/how-its-built\/\d\d-/, '/how-its-built/').replace(/\/from-two-agents-to-many$/, '/from-three-roles-to-many-agents')
+
 /** Messages for each route and rule whose count is higher in `head` than in `base`. */
 export function growth(base, head) {
   const out = []
+  const before = Object.fromEntries(Object.entries(base).map(([route, rules]) => [renamed(route), rules]))
   for (const [route, rules] of Object.entries(head)) {
     for (const [rule, n] of Object.entries(rules)) {
-      const was = base[route]?.[rule] ?? 0
-      if (n > was) out.push(`${route}: ${rule} ${was} -> ${n}${base[route] ? '' : ' (a new route)'}`)
+      const was = before[route]?.[rule] ?? 0
+      if (n > was) out.push(`${route}: ${rule} ${was} -> ${n}${before[route] ? '' : ' (a new route)'}`)
     }
   }
   return out
@@ -29,6 +33,8 @@ function fixtures() {
   want('a higher count fails', growth({ '/a': { long: 3 } }, { '/a': { long: 4 } }).length === 1)
   want('a new route fails', growth({ '/a': { long: 3 } }, { '/b': { kind: 1 } }).length === 1)
   want('a new rule on a route fails', growth({ '/a': { long: 3 } }, { '/a': { long: 3, title: 1 } }).length === 1)
+  want('a chapter that lost its number keeps its count', growth({ '/how-its-built/02-a': { long: 3 } }, { '/how-its-built/a': { long: 3 } }).length === 0)
+  want('a chapter that lost its number and gained a hit fails', growth({ '/how-its-built/02-a': { long: 3 } }, { '/how-its-built/a': { long: 4 } }).length === 1)
   want('the rules are the five of the check', RULES.length === 5)
   return fails
 }

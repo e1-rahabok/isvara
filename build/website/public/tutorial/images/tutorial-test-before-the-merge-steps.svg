@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="254" viewBox="0 0 960 254" role="img" aria-label="The build passes the checks and a tester who did not build it. A failure goes back. You read the proof, and then the build is merged" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif">
+  <title>The build passes the checks and a tester who did not build it. A failure goes back. You read the proof, and then the build is merged</title>
+  <defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6b7785"/></marker></defs>
+  <rect x="20" y="12" width="149" height="130" rx="12" fill="#fde6cf" stroke="#d9822b" stroke-width="2"/>
+  <g transform="translate(79.5 26) scale(1.25)"><path d="M11 4l2.2 5.8L19 12l-5.8 2.2L11 20l-2.2-5.800L3 12l5.800-2.200z M19 3v4 M17 5h4" fill="none" stroke="#d9822b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <text x="94.5" y="78.56" text-anchor="middle" font-size="18" font-weight="bold" fill="#1c2430"><tspan x="94.5" dy="0">Implementer</tspan></text>
+  <text x="94.5" y="102.85" text-anchor="middle" font-size="15" fill="#1c2430"><tspan x="94.5" dy="0">builds or </tspan><tspan x="94.5" dy="19.5">repairs</tspan></text>
+  <rect x="213" y="12" width="149" height="130" rx="12" fill="#ebedf0" stroke="#8a97a6" stroke-width="2"/>
+  <g transform="translate(272.5 26) scale(1.25)"><path d="M9 6h11 M9 12h11 M9 18h11 M4 6h1 M4 12h1 M4 18h1" fill="none" stroke="#8a97a6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <text x="287.5" y="78.56" text-anchor="middle" font-size="18" font-weight="bold" fill="#1c2430"><tspan x="287.5" dy="0">Checks</tspan></text>
+  <text x="287.5" y="102.85" text-anchor="middle" font-size="15" fill="#1c2430"><tspan x="287.5" dy="0">scripts, on </tspan><tspan x="287.5" dy="19.5">every change</tspan></text>
+  <rect x="406" y="12" width="149" height="130" rx="12" fill="#fde6cf" stroke="#d9822b" stroke-width="2"/>
+  <g transform="translate(465.5 26) scale(1.25)"><path d="M12 4l9 16H3z M12 10v4 M12 17v.2" fill="none" stroke="#d9822b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <text x="480.5" y="78.56" text-anchor="middle" font-size="18" font-weight="bold" fill="#1c2430"><tspan x="480.5" dy="0">Tester</tspan></text>
+  <text x="480.5" y="102.85" text-anchor="middle" font-size="15" fill="#1c2430"><tspan x="480.5" dy="0">runs each test, </tspan><tspan x="480.5" dy="19.5">shows proof</tspan></text>
+  <rect x="598" y="12" width="149" height="130" rx="12" fill="#dbe8fb" stroke="#3b7dd8" stroke-width="2"/>
+  <g transform="translate(657.5 26) scale(1.25)"><path d="M12 4a4 4 0 1 0 0 8a4 4 0 1 0 0 -8z M4 21c0-4.4 3.6-6.5 8-6.5s8 2.1 8 6.5" fill="none" stroke="#3b7dd8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <text x="672.5" y="78.56" text-anchor="middle" font-size="18" font-weight="bold" fill="#1c2430"><tspan x="672.5" dy="0">You read</tspan></text>
+  <text x="672.5" y="102.85" text-anchor="middle" font-size="15" fill="#1c2430"><tspan x="672.5" dy="0">the proof, and </tspan><tspan x="672.5" dy="19.5">try one case</tspan></text>
+  <rect x="791" y="12" width="149" height="130" rx="12" fill="#d8f0e0" stroke="#2e9e5b" stroke-width="2"/>
+  <g transform="translate(850.5 26) scale(1.25)"><path d="M9 3h7l4 4v10H9z M16 3v4h4 M5 7v14h11" fill="none" stroke="#2e9e5b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <text x="865.5" y="78.56" text-anchor="middle" font-size="18" font-weight="bold" fill="#1c2430"><tspan x="865.5" dy="0">Merged</tspan></text>
+  <text x="865.5" y="102.85" text-anchor="middle" font-size="15" fill="#1c2430"><tspan x="865.5" dy="0">the version </tspan><tspan x="865.5" dy="19.5">people use</tspan></text>
+  <path d="M 173 77 L 209 77" fill="none" stroke="#6b7785" stroke-width="2.6" marker-end="url(#ah)"/>
+  <path d="M 366 77 L 402 77" fill="none" stroke="#6b7785" stroke-width="2.6" marker-end="url(#ah)"/>
+  <path d="M 559 77 L 594 77" fill="none" stroke="#6b7785" stroke-width="2.6" marker-end="url(#ah)"/>
+  <path d="M 751 77 L 787 77" fill="none" stroke="#6b7785" stroke-width="2.6" marker-end="url(#ah)"/>
+  <path d="M 480.5 146 L 480.5 176 L 94.5 176 L 94.5 146" fill="none" stroke="#6b7785" stroke-width="2.6" stroke-dasharray="7 6" marker-end="url(#ah)"/>
+  <text x="287.5" y="198" text-anchor="middle" font-size="15" fill="#7f8b99"><tspan x="287.5" dy="0">a failure goes back</tspan></text>
+  <rect x="20" y="230" width="16" height="16" rx="4" fill="#dbe8fb" stroke="#3b7dd8" stroke-width="2"/>
+  <text x="44" y="243" text-anchor="start" font-size="15" fill="#7f8b99">You</text>
+  <rect x="94" y="230" width="16" height="16" rx="4" fill="#fde6cf" stroke="#d9822b" stroke-width="2"/>
+  <text x="118" y="243" text-anchor="start" font-size="15" fill="#7f8b99">AI agent</text>
+  <rect x="208" y="230" width="16" height="16" rx="4" fill="#d8f0e0" stroke="#2e9e5b" stroke-width="2"/>
+  <text x="232" y="243" text-anchor="start" font-size="15" fill="#7f8b99">Written files</text>
+  <rect x="362" y="230" width="16" height="16" rx="4" fill="#ebedf0" stroke="#8a97a6" stroke-width="2"/>
+  <text x="386" y="243" text-anchor="start" font-size="15" fill="#7f8b99">Everything else</text>
+</svg>

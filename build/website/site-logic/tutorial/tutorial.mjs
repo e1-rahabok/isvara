@@ -11,18 +11,14 @@ export function chapterSlug(file) {
   return name === 'README' ? 'start-here' : name;
 }
 
-/** Chapters in reading order: the README first, the numbered chapters, then the rest by name. */
-export function orderChapters(files) {
-  const rank = (f) => {
-    const n = f.replace(/^.*\//, '');
-    if (n === 'README.md') return [0, n];
-    if (/^\d+-/.test(n)) return [1, n];
-    return [2, n];
-  };
-  return [...files].sort((a, b) => {
-    const [ra, na] = rank(a), [rb, nb] = rank(b);
-    return ra - rb || na.localeCompare(nb);
-  });
+/** The tutorial's files in the order of the step file (book/tutorial/steps.json): the chapters before the steps, each step's page with
+ *  its chapters, then the rest. A file that the step file does not place, or a place with no file, stops the build (T-CONTENT-035c). */
+export function orderChapters(files, steps) {
+  const order = [...steps.before, ...steps.steps.flatMap((s) => [s.page, ...s.chapters]), ...steps.more].map((n) => `tutorial/${n}.md`);
+  const unplaced = files.filter((f) => !order.includes(f));
+  const missing = order.filter((f) => !files.includes(f));
+  if (unplaced.length || missing.length) throw new Error(`the tutorial's step file places no ${unplaced.join(', ') || 'file'} and names ${missing.join(', ') || 'no missing file'}`);
+  return order;
 }
 
 /** Where a link written in a tutorial file leads on the site. `from` is the file the link is written in,
@@ -91,7 +87,7 @@ export function checkTutorial({ pin, site, pages }) {
   for (const f of Object.keys(site)) if (!(f in pin)) problems.push(`the site has ${f}, which the pinned tutorial lacks`);
   if (pages) {
     for (const f of Object.keys(pin)) {
-      if (!f.startsWith('tutorial/') || f.includes('/images/') || f.includes('/templates/')) continue;
+      if (!/^tutorial\/[^/]+\.md$/.test(f)) continue;
       if (!(f in pages)) problems.push(`no built page shows ${f}`);
       else if (pages[f] !== pin[f]) problems.push(`the page of ${f} shows text that differs from the pinned chapter`);
     }

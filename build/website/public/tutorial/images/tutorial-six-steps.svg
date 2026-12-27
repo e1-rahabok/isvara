@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="449" viewBox="0 0 960 449" role="img" aria-label="Six steps: set up the agent, say what you need, write the specification, build one slice, test before the merge, correct and repeat. The last four repeat for each new case" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif">
+  <title>Six steps: set up the agent, say what you need, write the specification, build one slice, test before the merge, correct and repeat. The last four repeat for each new case</title>
+  <defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6b7785"/></marker></defs>
+  <rect x="20" y="12" width="278" height="130" rx="12" fill="#dbe8fb" stroke="#3b7dd8" stroke-width="2"/>
+  <g transform="translate(144 26) scale(1.25)"><path d="M6 3h8l4 4v14H6z M14 3v4h4 M9 12h6 M9 16h6" fill="none" stroke="#3b7dd8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <text x="159" y="78.56" text-anchor="middle" font-size="18" font-weight="bold" fill="#1c2430"><tspan x="159" dy="0">Set up the agent</tspan></text>
+  <text x="159" y="102.85" text-anchor="middle" font-size="15" fill="#1c2430"><tspan x="159" dy="0">your rules in a file, three </tspan><tspan x="159" dy="19.5">sessions</tspan></text>
+  <rect x="342" y="12" width="278" height="130" rx="12" fill="#dbe8fb" stroke="#3b7dd8" stroke-width="2"/>
+  <g transform="translate(466 36) scale(1.25)"><path d="M4 4h16v11H11l-5 5v-5H4z M9 9.500h6" fill="none" stroke="#3b7dd8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <text x="481" y="88.56" text-anchor="middle" font-size="18" font-weight="bold" fill="#1c2430"><tspan x="481" dy="0">Say what you need</tspan></text>
+  <text x="481" y="112.85" text-anchor="middle" font-size="15" fill="#1c2430"><tspan x="481" dy="0">goals, limits, and what is out</tspan></text>
+  <path d="M 302 77 L 338 77" fill="none" stroke="#6b7785" stroke-width="2.6" marker-end="url(#ah)"/>
+  <rect x="20" y="186" width="197" height="151" rx="12" fill="#fde6cf" stroke="#d9822b" stroke-width="2"/>
+  <g transform="translate(103.5 200) scale(1.25)"><path d="M9 6h11 M9 12h11 M9 18h11 M4 6h1 M4 12h1 M4 18h1" fill="none" stroke="#d9822b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <text x="118.5" y="252.56" text-anchor="middle" font-size="18" font-weight="bold" fill="#1c2430"><tspan x="118.5" dy="0">Write the </tspan><tspan x="118.5" dy="21.6">specification</tspan></text>
+  <text x="118.5" y="298.45" text-anchor="middle" font-size="15" fill="#1c2430"><tspan x="118.5" dy="0">by AI, corrected by </tspan><tspan x="118.5" dy="19.5">you</tspan></text>
+  <rect x="261" y="186" width="197" height="151" rx="12" fill="#fde6cf" stroke="#d9822b" stroke-width="2"/>
+  <g transform="translate(344.5 210.5) scale(1.25)"><path d="M11 4l2.2 5.8L19 12l-5.8 2.2L11 20l-2.2-5.800L3 12l5.800-2.200z M19 3v4 M17 5h4" fill="none" stroke="#d9822b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <text x="359.5" y="263.06" text-anchor="middle" font-size="18" font-weight="bold" fill="#1c2430"><tspan x="359.5" dy="0">Build one slice</tspan></text>
+  <text x="359.5" y="287.35" text-anchor="middle" font-size="15" fill="#1c2430"><tspan x="359.5" dy="0">one narrow case, </tspan><tspan x="359.5" dy="19.5">through every part</tspan></text>
+  <rect x="502" y="186" width="197" height="151" rx="12" fill="#fde6cf" stroke="#d9822b" stroke-width="2"/>
+  <g transform="translate(585.5 200) scale(1.25)"><path d="M12 4l9 16H3z M12 10v4 M12 17v.2" fill="none" stroke="#d9822b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <text x="600.5" y="252.56" text-anchor="middle" font-size="18" font-weight="bold" fill="#1c2430"><tspan x="600.5" dy="0">Test before the </tspan><tspan x="600.5" dy="21.6">merge</tspan></text>
+  <text x="600.5" y="298.45" text-anchor="middle" font-size="15" fill="#1c2430"><tspan x="600.5" dy="0">by a session that did </tspan><tspan x="600.5" dy="19.5">not build it</tspan></text>
+  <rect x="743" y="186" width="197" height="151" rx="12" fill="#dbe8fb" stroke="#3b7dd8" stroke-width="2"/>
+  <g transform="translate(826.5 200) scale(1.25)"><path d="M12 4a4 4 0 1 0 0 8a4 4 0 1 0 0 -8z M4 21c0-4.4 3.6-6.5 8-6.5s8 2.1 8 6.5" fill="none" stroke="#3b7dd8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <text x="841.5" y="252.56" text-anchor="middle" font-size="18" font-weight="bold" fill="#1c2430"><tspan x="841.5" dy="0">Correct and </tspan><tspan x="841.5" dy="21.6">repeat</tspan></text>
+  <text x="841.5" y="298.45" text-anchor="middle" font-size="15" fill="#1c2430"><tspan x="841.5" dy="0">the file first, then </tspan><tspan x="841.5" dy="19.5">the build</tspan></text>
+  <path d="M 221 261.5 L 257 261.5" fill="none" stroke="#6b7785" stroke-width="2.6" marker-end="url(#ah)"/>
+  <path d="M 462 261.5 L 498 261.5" fill="none" stroke="#6b7785" stroke-width="2.6" marker-end="url(#ah)"/>
+  <path d="M 703 261.5 L 739 261.5" fill="none" stroke="#6b7785" stroke-width="2.6" marker-end="url(#ah)"/>
+  <path d="M 624 77 L 790 77 L 790 164 L 118.5 164 L 118.5 182" fill="none" stroke="#6b7785" stroke-width="2.6" marker-end="url(#ah)"/>
+  <path d="M 841.5 341 L 841.5 371 L 118.5 371 L 118.5 341" fill="none" stroke="#6b7785" stroke-width="2.6" stroke-dasharray="7 6" marker-end="url(#ah)"/>
+  <text x="480" y="393" text-anchor="middle" font-size="15" fill="#7f8b99"><tspan x="480" dy="0">again for each new case</tspan></text>
+  <rect x="20" y="425" width="16" height="16" rx="4" fill="#dbe8fb" stroke="#3b7dd8" stroke-width="2"/>
+  <text x="44" y="438" text-anchor="start" font-size="15" fill="#7f8b99">You</text>
+  <rect x="94" y="425" width="16" height="16" rx="4" fill="#fde6cf" stroke="#d9822b" stroke-width="2"/>
+  <text x="118" y="438" text-anchor="start" font-size="15" fill="#7f8b99">AI agent</text>
+</svg>

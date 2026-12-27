@@ -91,10 +91,10 @@ const folder = (repo, path) => `${GH}/${repo}/tree/main/${path}`;
 export const LINKS = {
   book: [{ key: 'link-book-site', href: '/learn' }, { key: 'link-book-refresh', href: file('agent-e2', '.github/workflows/refresh-books.yml') }],
   knowledge: [{ key: 'link-knowledge-architecture', href: file('agent-e2', 'ARCHITECTURE.md') }, { key: 'link-knowledge-site', href: '/concept' }],
-  specification: [{ key: 'link-specification-chapter', href: '/how-its-built/07-requirements-and-acceptance' }, { key: 'link-specification-pages', href: folder('isvara', 'requirements/pages') }],
+  specification: [{ key: 'link-specification-chapter', href: '/how-its-built/requirements-and-acceptance' }, { key: 'link-specification-pages', href: folder('isvara', 'requirements/pages') }],
   pins: [{ key: 'link-pins-pin', href: file('isvara', 'build/website/book/export-pin.json') }],
   code: [{ key: 'link-code-folder', href: folder('isvara', 'build/website') }, { key: 'link-code-wording', href: folder('isvara', 'build/website/wording') }],
-  checks: [{ key: 'link-checks-chapter', href: '/how-its-built/11-checks' }, { key: 'link-checks-workflow', href: file('isvara', '.github/workflows/checks.yml') }],
+  checks: [{ key: 'link-checks-chapter', href: '/how-its-built/checks' }, { key: 'link-checks-workflow', href: file('isvara', '.github/workflows/checks.yml') }],
   hosting: [{ key: 'link-hosting-deployment', href: file('isvara', 'requirements/deployment.md') }],
   reading: [{ key: 'link-reading-read', href: '/learn' }],
   tools: [{ key: 'link-tools-tools', href: '/tools' }],

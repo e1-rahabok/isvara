@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="312" viewBox="0 0 960 312" role="img" aria-label="Without a rules file you repeat yourself in every session. With one, every new session starts from your rule" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif">
+  <title>Without a rules file you repeat yourself in every session. With one, every new session starts from your rule</title>
+  <defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6b7785"/></marker></defs>
+  <text x="20" y="26" text-anchor="start" font-size="16" fill="#7f8b99"><tspan x="20" dy="0">Without a rules file</tspan></text>
+  <rect x="20" y="40" width="277" height="74" rx="12" fill="#dbe8fb" stroke="#3b7dd8" stroke-width="2"/>
+  <text x="158.5" y="70.56" text-anchor="middle" font-size="18" font-weight="bold" fill="#1c2430"><tspan x="158.5" dy="0">Monday: you say</tspan></text>
+  <text x="158.5" y="94.85" text-anchor="middle" font-size="15" fill="#1c2430"><tspan x="158.5" dy="0">"Use the test system only."</tspan></text>
+  <rect x="341" y="40" width="277" height="74" rx="12" fill="#fde6cf" stroke="#d9822b" stroke-width="2"/>
+  <text x="479.5" y="70.56" text-anchor="middle" font-size="18" font-weight="bold" fill="#1c2430"><tspan x="479.5" dy="0">Tuesday: a new session</tspan></text>
+  <text x="479.5" y="94.85" text-anchor="middle" font-size="15" fill="#1c2430"><tspan x="479.5" dy="0">connects to the live system</tspan></text>
+  <rect x="663" y="40" width="277" height="74" rx="12" fill="#dbe8fb" stroke="#3b7dd8" stroke-width="2"/>
+  <text x="801.5" y="70.56" text-anchor="middle" font-size="18" font-weight="bold" fill="#1c2430"><tspan x="801.5" dy="0">You say it again</tspan></text>
+  <text x="801.5" y="94.85" text-anchor="middle" font-size="15" fill="#1c2430"><tspan x="801.5" dy="0">and again next week</tspan></text>
+  <path d="M 301 77 L 337 77" fill="none" stroke="#6b7785" stroke-width="2.6" marker-end="url(#ah)"/>
+  <path d="M 622 77 L 659 77" fill="none" stroke="#6b7785" stroke-width="2.6" marker-end="url(#ah)"/>
+  <text x="20" y="154" text-anchor="start" font-size="16" fill="#7f8b99"><tspan x="20" dy="0">With a rules file</tspan></text>
+  <rect x="20" y="168" width="277" height="94" rx="12" fill="#d8f0e0" stroke="#2e9e5b" stroke-width="2"/>
+  <text x="158.5" y="208.56" text-anchor="middle" font-size="18" font-weight="bold" fill="#1c2430"><tspan x="158.5" dy="0">The rules file</tspan></text>
+  <text x="158.5" y="232.85" text-anchor="middle" font-size="15" fill="#1c2430"><tspan x="158.5" dy="0">Use the test system only.</tspan></text>
+  <rect x="341" y="168" width="277" height="94" rx="12" fill="#fde6cf" stroke="#d9822b" stroke-width="2"/>
+  <text x="479.5" y="198.56" text-anchor="middle" font-size="18" font-weight="bold" fill="#1c2430"><tspan x="479.5" dy="0">Tuesday: a new session</tspan></text>
+  <text x="479.5" y="222.85" text-anchor="middle" font-size="15" fill="#1c2430"><tspan x="479.5" dy="0">reads the file, uses the test </tspan><tspan x="479.5" dy="19.5">system</tspan></text>
+  <rect x="663" y="168" width="277" height="94" rx="12" fill="#fde6cf" stroke="#d9822b" stroke-width="2"/>
+  <text x="801.5" y="198.56" text-anchor="middle" font-size="18" font-weight="bold" fill="#1c2430"><tspan x="801.5" dy="0">Next week: a new session</tspan></text>
+  <text x="801.5" y="222.85" text-anchor="middle" font-size="15" fill="#1c2430"><tspan x="801.5" dy="0">reads the file, uses the test </tspan><tspan x="801.5" dy="19.5">system</tspan></text>
+  <path d="M 301 215 L 337 215" fill="none" stroke="#6b7785" stroke-width="2.6" marker-end="url(#ah)"/>
+  <path d="M 622 215 L 659 215" fill="none" stroke="#6b7785" stroke-width="2.6" marker-end="url(#ah)"/>
+  <rect x="20" y="288" width="16" height="16" rx="4" fill="#dbe8fb" stroke="#3b7dd8" stroke-width="2"/>
+  <text x="44" y="301" text-anchor="start" font-size="15" fill="#7f8b99">You</text>
+  <rect x="94" y="288" width="16" height="16" rx="4" fill="#fde6cf" stroke="#d9822b" stroke-width="2"/>
+  <text x="118" y="301" text-anchor="start" font-size="15" fill="#7f8b99">AI agent</text>
+  <rect x="208" y="288" width="16" height="16" rx="4" fill="#d8f0e0" stroke="#2e9e5b" stroke-width="2"/>
+  <text x="232" y="301" text-anchor="start" font-size="15" fill="#7f8b99">Written files</text>
+</svg>

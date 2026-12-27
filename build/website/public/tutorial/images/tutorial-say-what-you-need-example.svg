@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="320" viewBox="0 0 960 320" role="img" aria-label="Three questions of the agent: it decides one, looks up the second, and asks you the third, whose answer goes into the brief" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif">
+  <title>Three questions of the agent: it decides one, looks up the second, and asks you the third, whose answer goes into the brief</title>
+  <defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6b7785"/></marker></defs>
+  <rect x="20" y="12" width="438" height="74" rx="12" fill="#fde6cf" stroke="#d9822b" stroke-width="2"/>
+  <text x="239" y="54.56" text-anchor="middle" font-size="18" font-weight="bold" fill="#1c2430"><tspan x="239" dy="0">Which format should the file have?</tspan></text>
+  <rect x="502" y="12" width="438" height="74" rx="12" fill="#fde6cf" stroke="#d9822b" stroke-width="2"/>
+  <text x="721" y="42.56" text-anchor="middle" font-size="18" font-weight="bold" fill="#1c2430"><tspan x="721" dy="0">The agent decides</tspan></text>
+  <text x="721" y="66.85" text-anchor="middle" font-size="15" fill="#1c2430"><tspan x="721" dy="0">and writes down why</tspan></text>
+  <path d="M 462 49 L 498 49" fill="none" stroke="#6b7785" stroke-width="2.6" marker-end="url(#ah)"/>
+  <rect x="20" y="104" width="438" height="74" rx="12" fill="#fde6cf" stroke="#d9822b" stroke-width="2"/>
+  <text x="239" y="146.56" text-anchor="middle" font-size="18" font-weight="bold" fill="#1c2430"><tspan x="239" dy="0">What are the columns called?</tspan></text>
+  <rect x="502" y="104" width="438" height="74" rx="12" fill="#fde6cf" stroke="#d9822b" stroke-width="2"/>
+  <text x="721" y="134.56" text-anchor="middle" font-size="18" font-weight="bold" fill="#1c2430"><tspan x="721" dy="0">The agent looks it up</tspan></text>
+  <text x="721" y="158.85" text-anchor="middle" font-size="15" fill="#1c2430"><tspan x="721" dy="0">in your files</tspan></text>
+  <path d="M 462 141 L 498 141" fill="none" stroke="#6b7785" stroke-width="2.6" marker-end="url(#ah)"/>
+  <rect x="20" y="196" width="277" height="74" rx="12" fill="#fde6cf" stroke="#d9822b" stroke-width="2"/>
+  <text x="158.5" y="228.06" text-anchor="middle" font-size="18" font-weight="bold" fill="#1c2430"><tspan x="158.5" dy="0">Does a template count as </tspan><tspan x="158.5" dy="21.6">a virtual machine?</tspan></text>
+  <rect x="341" y="196" width="277" height="74" rx="12" fill="#dbe8fb" stroke="#3b7dd8" stroke-width="2"/>
+  <text x="479.5" y="226.56" text-anchor="middle" font-size="18" font-weight="bold" fill="#1c2430"><tspan x="479.5" dy="0">Only you know</tspan></text>
+  <text x="479.5" y="250.85" text-anchor="middle" font-size="15" fill="#1c2430"><tspan x="479.5" dy="0">"No, leave templates out."</tspan></text>
+  <rect x="663" y="196" width="277" height="74" rx="12" fill="#d8f0e0" stroke="#2e9e5b" stroke-width="2"/>
+  <text x="801.5" y="226.56" text-anchor="middle" font-size="18" font-weight="bold" fill="#1c2430"><tspan x="801.5" dy="0">The brief</tspan></text>
+  <text x="801.5" y="250.85" text-anchor="middle" font-size="15" fill="#1c2430"><tspan x="801.5" dy="0">Templates are left out.</tspan></text>
+  <path d="M 301 233 L 337 233" fill="none" stroke="#6b7785" stroke-width="2.6" marker-end="url(#ah)"/>
+  <path d="M 622 233 L 659 233" fill="none" stroke="#6b7785" stroke-width="2.6" marker-end="url(#ah)"/>
+  <rect x="20" y="296" width="16" height="16" rx="4" fill="#dbe8fb" stroke="#3b7dd8" stroke-width="2"/>
+  <text x="44" y="309" text-anchor="start" font-size="15" fill="#7f8b99">You</text>
+  <rect x="94" y="296" width="16" height="16" rx="4" fill="#fde6cf" stroke="#d9822b" stroke-width="2"/>
+  <text x="118" y="309" text-anchor="start" font-size="15" fill="#7f8b99">AI agent</text>
+  <rect x="208" y="296" width="16" height="16" rx="4" fill="#d8f0e0" stroke="#2e9e5b" stroke-width="2"/>
+  <text x="232" y="309" text-anchor="start" font-size="15" fill="#7f8b99">Written files</text>
+</svg>

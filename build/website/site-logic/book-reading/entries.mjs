@@ -57,12 +57,12 @@ function slugger() {
 
 function tutorialEntries(root) {
   const pin = JSON.parse(read(root, 'book/tutorial/pin.json'))
-  const files = orderChapters(Object.keys(pin.files).filter((f) => /^tutorial\/[^/]+\.md$/.test(f)))
+  const files = orderChapters(Object.keys(pin.files).filter((f) => /^tutorial\/[^/]+\.md$/.test(f)), JSON.parse(read(root, 'book/tutorial/steps.json')))
   const out = []
   for (const file of files) {
     const md = read(root, `book/${file}`)
     const slug = chapterSlug(file)
-    const chapter = slug === 'start-here' ? 'Spec-driven Development: the steps in order' : titleOf(md, slug)
+    const chapter = slug === 'start-here' ? 'Introduction and VMware terms' : titleOf(md, slug)
     const slugOf = slugger()
     let inFence = false
     let cur = null

@@ -61,7 +61,7 @@
 <text x="108.0" y="833.0" font-size="12" font-weight="bold" fill="#222">Spec-driven Development (full width)</text>
 <text x="108.0" y="848.0" font-size="10.5" fill="#333">Tutorial on building</text>
 <text x="108.0" y="863.0" font-size="10.5" fill="#333">with an AI agent</text>
-<text x="108.0" y="878.0" font-size="10.5" fill="#333">Diagram: Requirements, Architecture, Design, Build, Test</text>
+<text x="108.0" y="878.0" font-size="10.5" fill="#333">Diagram: Set up, State the need, Specify, Build, Test, Correct</text>
 <text x="108.0" y="893.0" font-size="10.5" fill="#333">The whole box is one link</text>
 <rect x="100.0" y="953.3" width="800.0" height="126.7" rx="5" fill="#f3f3f3" stroke="#8a8a8a" stroke-width="1.2"/>
 <text x="108.0" y="970.3" font-size="12" font-weight="bold" fill="#222">Build Your AI (full width, desktop only)</text>

@@ -183,27 +183,31 @@ How Isvara, Agent E2, Private Cloud Manager and the vCommunity adapter were buil
 
 ## built-diagram-label
 <!-- Shown: the description of the diagram on the Spec-driven Development card, for a screen reader -->
-The stages of spec-driven development, in order: Requirements, Architecture, Design, Build, Test
+Six steps joined by arrows: Set up, State the need, Specify, Build, Test, Correct
 
-## built-step-requirements
+## built-step-set-up
 <!-- Shown: the first box of the diagram on the Spec-driven Development card -->
-Requirements
+Set up
 
-## built-step-architecture
-<!-- Shown: the second box of that diagram -->
-Architecture
+## built-step-need
+<!-- Shown: the second box of the diagram on the Spec-driven Development card -->
+State the need
 
-## built-step-design
-<!-- Shown: the third box of that diagram -->
-Design
+## built-step-specify
+<!-- Shown: the third box of the diagram on the Spec-driven Development card -->
+Specify
 
 ## built-step-build
-<!-- Shown: the fourth box of that diagram -->
+<!-- Shown: the fourth box of the diagram on the Spec-driven Development card -->
 Build
 
 ## built-step-test
-<!-- Shown: the last box of that diagram -->
+<!-- Shown: the fifth box of the diagram on the Spec-driven Development card -->
 Test
+
+## built-step-correct
+<!-- Shown: the last box of the diagram on the Spec-driven Development card -->
+Correct
 
 ## build-ai-label
 <!-- Shown: the small label of the Build Your AI box, under the Spec-driven Development box -->

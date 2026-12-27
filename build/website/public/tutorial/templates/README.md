@@ -4,15 +4,15 @@ Empty versions of the files the method produces. Copy them into the root of your
 
 | Template | Chapter | Worked example |
 |---|---|---|
-| [BRIEF.md](BRIEF.md) | [4](../04-goals-and-scope.md), [6](../06-constraints-assumptions-risks-dependencies.md) | [spec/brief.md](../../spec/brief.md) |
-| [OPEN-QUESTIONS.md](OPEN-QUESTIONS.md) | [5. The interview](../05-the-interview.md) | [OPEN-QUESTIONS.md](../../OPEN-QUESTIONS.md) |
-| [REQUIREMENTS.md](REQUIREMENTS.md) | [7. Requirements](../07-requirements-and-acceptance.md) | [spec/requirements](../../spec/requirements) |
-| [DESIGN.md](DESIGN.md) | [3](../03-map.md), [8](../08-design.md), [9](../09-seams-and-owners.md) | [spec/design/system.md](../../spec/design/system.md) |
-| [TEST-PLAN.md](TEST-PLAN.md) | [10. Test plan](../10-test-plan-and-traceability.md) | [spec/test-plan.md](../../spec/test-plan.md) |
-| [ROADMAP.md](ROADMAP.md) | [12. Slices and sessions](../12-slices-and-sessions.md) | [ROADMAP.md](../../ROADMAP.md) |
-| [CLAUDE.md](CLAUDE.md) | [12](../12-slices-and-sessions.md), [13](../13-working-with-the-agent.md) | [CLAUDE.md](../../CLAUDE.md) |
-| [CLAUDE-PROJECT.md](CLAUDE-PROJECT.md) | [12](../12-slices-and-sessions.md), [13](../13-working-with-the-agent.md) | [CLAUDE-PROJECT.md](../../CLAUDE-PROJECT.md) |
-| [GLOSSARY.md](GLOSSARY.md) | [14. Names](../14-names-and-vocabulary.md) | [spec/glossary.md](../../spec/glossary.md) |
+| [BRIEF.md](BRIEF.md) | [Goals and scope](../goals-and-scope.md), [Constraints, assumptions, risks and dependencies](../constraints-assumptions-risks-dependencies.md) | [spec/brief.md](../../spec/brief.md) |
+| [OPEN-QUESTIONS.md](OPEN-QUESTIONS.md) | [The interview](../the-interview.md) | [OPEN-QUESTIONS.md](../../OPEN-QUESTIONS.md) |
+| [REQUIREMENTS.md](REQUIREMENTS.md) | [Requirements and acceptance criteria](../requirements-and-acceptance.md) | [spec/requirements](../../spec/requirements) |
+| [DESIGN.md](DESIGN.md) | [The map](../map.md), [Design](../design.md), [Seams and owners](../seams-and-owners.md) | [spec/design/system.md](../../spec/design/system.md) |
+| [TEST-PLAN.md](TEST-PLAN.md) | [Test plan and traceability](../test-plan-and-traceability.md) | [spec/test-plan.md](../../spec/test-plan.md) |
+| [ROADMAP.md](ROADMAP.md) | [Slices and sessions](../slices-and-sessions.md) | [ROADMAP.md](../../ROADMAP.md) |
+| [CLAUDE.md](CLAUDE.md) | [Slices and sessions](../slices-and-sessions.md), [Working with the agent](../working-with-the-agent.md) | [CLAUDE.md](../../CLAUDE.md) |
+| [CLAUDE-PROJECT.md](CLAUDE-PROJECT.md) | [Slices and sessions](../slices-and-sessions.md), [Working with the agent](../working-with-the-agent.md) | [CLAUDE-PROJECT.md](../../CLAUDE-PROJECT.md) |
+| [GLOSSARY.md](GLOSSARY.md) | [Names and vocabulary](../names-and-vocabulary.md) | [spec/glossary.md](../../spec/glossary.md) |
 
 A prompt to start with:
 

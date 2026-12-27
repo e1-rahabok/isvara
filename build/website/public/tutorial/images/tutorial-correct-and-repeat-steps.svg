@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="254" viewBox="0 0 960 254" role="img" aria-label="You say what is wrong, the specification is corrected first, AI adds a check, and the build is repaired and tested. Then it starts again" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif">
+  <title>You say what is wrong, the specification is corrected first, AI adds a check, and the build is repaired and tested. Then it starts again</title>
+  <defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6b7785"/></marker></defs>
+  <rect x="20" y="12" width="197" height="130" rx="12" fill="#dbe8fb" stroke="#3b7dd8" stroke-width="2"/>
+  <g transform="translate(103.5 26) scale(1.25)"><path d="M12 4a4 4 0 1 0 0 8a4 4 0 1 0 0 -8z M4 21c0-4.4 3.6-6.5 8-6.5s8 2.1 8 6.5" fill="none" stroke="#3b7dd8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <text x="118.5" y="78.56" text-anchor="middle" font-size="18" font-weight="bold" fill="#1c2430"><tspan x="118.5" dy="0">You say</tspan></text>
+  <text x="118.5" y="102.85" text-anchor="middle" font-size="15" fill="#1c2430"><tspan x="118.5" dy="0">what you saw and </tspan><tspan x="118.5" dy="19.5">expected</tspan></text>
+  <rect x="261" y="12" width="197" height="130" rx="12" fill="#d8f0e0" stroke="#2e9e5b" stroke-width="2"/>
+  <g transform="translate(344.5 36) scale(1.25)"><path d="M9 3h7l4 4v10H9z M16 3v4h4 M5 7v14h11" fill="none" stroke="#2e9e5b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <text x="359.5" y="88.56" text-anchor="middle" font-size="18" font-weight="bold" fill="#1c2430"><tspan x="359.5" dy="0">The specification</tspan></text>
+  <text x="359.5" y="112.85" text-anchor="middle" font-size="15" fill="#1c2430"><tspan x="359.5" dy="0">is corrected first</tspan></text>
+  <rect x="502" y="12" width="197" height="130" rx="12" fill="#fde6cf" stroke="#d9822b" stroke-width="2"/>
+  <g transform="translate(585.5 26) scale(1.25)"><path d="M9 6h11 M9 12h11 M9 18h11 M4 6h1 M4 12h1 M4 18h1" fill="none" stroke="#d9822b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <text x="600.5" y="78.56" text-anchor="middle" font-size="18" font-weight="bold" fill="#1c2430"><tspan x="600.5" dy="0">AI adds</tspan></text>
+  <text x="600.5" y="102.85" text-anchor="middle" font-size="15" fill="#1c2430"><tspan x="600.5" dy="0">a check that would </tspan><tspan x="600.5" dy="19.5">have caught it</tspan></text>
+  <rect x="743" y="12" width="197" height="130" rx="12" fill="#fde6cf" stroke="#d9822b" stroke-width="2"/>
+  <g transform="translate(826.5 36) scale(1.25)"><path d="M11 4l2.2 5.8L19 12l-5.8 2.2L11 20l-2.2-5.800L3 12l5.800-2.200z M19 3v4 M17 5h4" fill="none" stroke="#d9822b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <text x="841.5" y="88.56" text-anchor="middle" font-size="18" font-weight="bold" fill="#1c2430"><tspan x="841.5" dy="0">AI repairs</tspan></text>
+  <text x="841.5" y="112.85" text-anchor="middle" font-size="15" fill="#1c2430"><tspan x="841.5" dy="0">the tester tests it</tspan></text>
+  <path d="M 221 77 L 257 77" fill="none" stroke="#6b7785" stroke-width="2.6" marker-end="url(#ah)"/>
+  <path d="M 462 77 L 498 77" fill="none" stroke="#6b7785" stroke-width="2.6" marker-end="url(#ah)"/>
+  <path d="M 703 77 L 739 77" fill="none" stroke="#6b7785" stroke-width="2.6" marker-end="url(#ah)"/>
+  <path d="M 841.5 146 L 841.5 176 L 118.5 176 L 118.5 146" fill="none" stroke="#6b7785" stroke-width="2.6" stroke-dasharray="7 6" marker-end="url(#ah)"/>
+  <text x="480" y="198" text-anchor="middle" font-size="15" fill="#7f8b99"><tspan x="480" dy="0">the next correction, or the next slice</tspan></text>
+  <rect x="20" y="230" width="16" height="16" rx="4" fill="#dbe8fb" stroke="#3b7dd8" stroke-width="2"/>
+  <text x="44" y="243" text-anchor="start" font-size="15" fill="#7f8b99">You</text>
+  <rect x="94" y="230" width="16" height="16" rx="4" fill="#fde6cf" stroke="#d9822b" stroke-width="2"/>
+  <text x="118" y="243" text-anchor="start" font-size="15" fill="#7f8b99">AI agent</text>
+  <rect x="208" y="230" width="16" height="16" rx="4" fill="#d8f0e0" stroke="#2e9e5b" stroke-width="2"/>
+  <text x="232" y="243" text-anchor="start" font-size="15" fill="#7f8b99">Written files</text>
+</svg>

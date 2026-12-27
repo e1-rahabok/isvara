@@ -2,7 +2,7 @@
 //
 //   node scripts/sync-tutorial.mjs <path to a clone of private-cloud-workspace> [commit]
 //
-// Writes book/tutorial/*.md (the chapters), public/tutorial/templates/*.md, public/tutorial/images/*.svg
+// Writes book/tutorial/*.md (the step pages and the chapters), book/tutorial/steps.json (their order, R-CONTENT-035), public/tutorial/templates/*.md, public/tutorial/images/*.svg
 // and book/tutorial/pin.json, which holds the commit and the SHA-256 of every file. Nothing is edited by
 // hand: change the tutorial in the workspace, then run this with the new commit. qa/check-tutorial.mjs
 // fails when a copied file or the pin differ.
@@ -21,7 +21,12 @@ const chapters = listed.filter(wanted);
 // Images the tutorial files name: only those are copied.
 const text = Object.fromEntries(chapters.map((f) => [f, git('show', `${commit}:${f}`)]));
 const images = new Set();
-for (const t of Object.values(text)) for (const m of t.matchAll(/!\[[^\]]*\]\((?:\.\.\/)+(images\/[^)\s]+)\)/g)) images.add(m[1]);
+for (const t of Object.values(text)) for (const m of t.matchAll(/!\[[^\]]*\]\((?:\.\.\/)+(images\/[^)\s]+)\)/g)) {
+  images.add(m[1]);
+  // The narrow drawing for a phone, where a picture has one.
+  const narrow = m[1].replace(/\.svg$/, '-narrow.svg');
+  if (listed.includes(narrow)) images.add(narrow);
+}
 
 for (const d of ['book/tutorial', 'public/tutorial']) rmSync(d, { recursive: true, force: true });
 mkdirSync('book/tutorial', { recursive: true });
@@ -35,6 +40,7 @@ for (const f of chapters) {
   const name = f.replace(/^.*\//, '');
   put(f.startsWith('tutorial/templates/') ? join('public/tutorial/templates', name) : join('book/tutorial', name), f, text[f]);
 }
+put('book/tutorial/steps.json', 'tutorial/steps.json', git('show', `${commit}:tutorial/steps.json`));
 for (const f of [...images].sort()) {
   const body = execFileSync('git', ['-C', source, 'show', `${commit}:${f}`], { maxBuffer: 1 << 26 });
   put(join('public/tutorial/images', f.replace(/^images\//, '')), f, body);

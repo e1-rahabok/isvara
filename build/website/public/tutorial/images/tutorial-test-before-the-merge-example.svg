@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="197" viewBox="0 0 960 197" role="img" aria-label="The implementer tested the easy case and said done. The tester tried a small machine, found a fault, and tested again after the repair" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif">
+  <title>The implementer tested the easy case and said done. The tester tried a small machine, found a fault, and tested again after the repair</title>
+  <defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6b7785"/></marker></defs>
+  <rect x="20" y="12" width="197" height="135" rx="12" fill="#fde6cf" stroke="#d9822b" stroke-width="2"/>
+  <g transform="translate(103.5 26) scale(1.25)"><path d="M11 4l2.2 5.8L19 12l-5.8 2.2L11 20l-2.2-5.800L3 12l5.800-2.200z M19 3v4 M17 5h4" fill="none" stroke="#d9822b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <text x="118.5" y="78.56" text-anchor="middle" font-size="18" font-weight="bold" fill="#1c2430"><tspan x="118.5" dy="0">Implementer</tspan></text>
+  <text x="118.5" y="102.85" text-anchor="middle" font-size="15" fill="#1c2430"><tspan x="118.5" dy="0">8,192 MB shows 8 GB.</tspan></text>
+  <text x="118.5" y="127.35" text-anchor="middle" font-size="15" fill="#1c2430"><tspan x="118.5" dy="0">"Done."</tspan></text>
+  <rect x="261" y="12" width="197" height="135" rx="12" fill="#fde6cf" stroke="#d9822b" stroke-width="2"/>
+  <g transform="translate(344.5 26) scale(1.25)"><path d="M12 4l9 16H3z M12 10v4 M12 17v.2" fill="none" stroke="#d9822b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <text x="359.5" y="78.56" text-anchor="middle" font-size="18" font-weight="bold" fill="#1c2430"><tspan x="359.5" dy="0">Tester</tspan></text>
+  <text x="359.5" y="102.85" text-anchor="middle" font-size="15" fill="#1c2430"><tspan x="359.5" dy="0">512 MB shows 0 GB.</tspan></text>
+  <text x="359.5" y="127.35" text-anchor="middle" font-size="15" fill="#1c2430"><tspan x="359.5" dy="0">"Failed."</tspan></text>
+  <rect x="502" y="12" width="197" height="135" rx="12" fill="#fde6cf" stroke="#d9822b" stroke-width="2"/>
+  <g transform="translate(585.5 26) scale(1.25)"><path d="M11 4l2.2 5.8L19 12l-5.8 2.2L11 20l-2.2-5.800L3 12l5.800-2.200z M19 3v4 M17 5h4" fill="none" stroke="#d9822b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <text x="600.5" y="78.56" text-anchor="middle" font-size="18" font-weight="bold" fill="#1c2430"><tspan x="600.5" dy="0">Implementer</tspan></text>
+  <text x="600.5" y="102.85" text-anchor="middle" font-size="15" fill="#1c2430"><tspan x="600.5" dy="0">repairs the rounding</tspan></text>
+  <text x="600.5" y="127.35" text-anchor="middle" font-size="15" fill="#1c2430"><tspan x="600.5" dy="0">"Done."</tspan></text>
+  <rect x="743" y="12" width="197" height="135" rx="12" fill="#fde6cf" stroke="#d9822b" stroke-width="2"/>
+  <g transform="translate(826.5 26) scale(1.25)"><path d="M12 4l9 16H3z M12 10v4 M12 17v.2" fill="none" stroke="#d9822b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <text x="841.5" y="78.56" text-anchor="middle" font-size="18" font-weight="bold" fill="#1c2430"><tspan x="841.5" dy="0">Tester</tspan></text>
+  <text x="841.5" y="102.85" text-anchor="middle" font-size="15" fill="#1c2430"><tspan x="841.5" dy="0">512 MB shows 0.5 GB.</tspan></text>
+  <text x="841.5" y="127.35" text-anchor="middle" font-size="15" fill="#1c2430"><tspan x="841.5" dy="0">"Passed."</tspan></text>
+  <path d="M 221 79.5 L 257 79.5" fill="none" stroke="#6b7785" stroke-width="2.6" marker-end="url(#ah)"/>
+  <path d="M 462 79.5 L 498 79.5" fill="none" stroke="#6b7785" stroke-width="2.6" marker-end="url(#ah)"/>
+  <path d="M 703 79.5 L 739 79.5" fill="none" stroke="#6b7785" stroke-width="2.6" marker-end="url(#ah)"/>
+  <rect x="20" y="173" width="16" height="16" rx="4" fill="#fde6cf" stroke="#d9822b" stroke-width="2"/>
+  <text x="44" y="186" text-anchor="start" font-size="15" fill="#7f8b99">AI agent</text>
+</svg>
