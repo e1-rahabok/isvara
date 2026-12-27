@@ -12,8 +12,8 @@ No model on isvara.io writes the answer itself, and isvara.io holds no knowledge
 ## The Ask screen
 
 - The guard stands before Agent E2: the pre-scan, the fence around the visitor's turn and one small model call. The MCP tool passes the same guard.
-- The question goes as an asynchronous job, with the role of a reader, the earlier turns of the topic and no facts. It asks for the flow executor (`"flow_executor": true`), so Agent E2 goes through a troubleshooting flow one phase at a time. The MCP tool does not ask for it.
-- The screen reads the job every 10 seconds and shows the stage in words. While a flow runs, it names the phase: `Checking "Cause", part 2 of 3`. When the job stops changing for 60 seconds, the screen says that Agent E2 is not responding and offers to try again.
+- The question goes as an asynchronous job, with the role of a reader, the earlier turns of the topic and no facts. It does not ask for the flow executor: the executor is parked (R-ASK-014), so Agent E2 answers as before.
+- The screen reads the job every 10 seconds and shows the stage in words. When the job stops changing for 60 seconds, the screen says that Agent E2 is not responding and offers to try again.
 - The answer lists its sources as knowledge file ids. Each opens at `/knowledge/<id>`, with a note that the file is written for an AI model, and at the section of the Book, when the course map names one for it.
 - The code is in [`build/website/site-logic/answering/`](../build/website/site-logic/answering). The secret goes only into the call to Agent E2.
 - Planned: the Ask screen reads the scope file to know which questions Agent E2 answers. isvara's requirement for it is written with the Ask requirements ([ask.md](../requirements/ask.md)).
