@@ -15,7 +15,7 @@ permissions:
 jobs:
   checks:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 25 # A passing run took up to 15 minutes; the Ask page test waits in real time for reads 10 seconds apart.
     defaults:
       run:
         working-directory: build/website

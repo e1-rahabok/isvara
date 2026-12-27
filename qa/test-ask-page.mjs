@@ -2,7 +2,7 @@
 //   AGENT_E2_URL=http://127.0.0.1:4599 AGENT_E2_SECRET=stub-secret GUARD_MODEL_BASE_URL=http://127.0.0.1:4599/v1 npx next start -p 3000
 //   node ../../qa/stub-agent-e2.mjs 4599 &
 //   BASE_URL=http://localhost:3000 STUB_URL=http://127.0.0.1:4599 CHROME_PATH=... node ../../qa/test-ask-page.mjs
-// T-ASK-001a, 002a, 002b, 003a, 003b, 003d, 004a, 005a, 007a, 008a, 010a, 011a, 013b (page parts).
+// T-ASK-001a, 002a, 002b, 003a, 003b, 003d, 004a, 005a, 007a, 008a, 010a, 011a, 013b, 014a (page parts).
 import { req } from './lib/website-modules.mjs'
 import { wordingEntry } from './lib/wording.mjs';
 const { chromium } = req('playwright-core');
@@ -134,6 +134,37 @@ expect(await p.locator('[data-source-link]').count() === 2, '002a: the answer sh
 expect(reads <= 7 && reads >= 5, `002a: the job was read ${reads} times in about a minute`);
 const stages = [...seen].map((s) => s.split(' · ')[0]);
 expect(stages.length >= 2 && stages.every((s) => /\s/.test(s) && !/^(topic|shape|understand|plan|compute|write|check|rewrite)$/.test(s)), `002a: the stage shows in words (${stages.join(' / ')})`);
+
+// T-ASK-014a: the phase at work in words, a skipped phase, and a stage the page does not know. Each case has its own page, side by side.
+// They ask from a second address, because one address may ask 10 questions an hour (R-PROTECT-003) and the tests above use most of them.
+await clear();
+const visitor = await browser.newContext({ viewport: { width: 1280, height: 900 }, extraHTTPHeaders: { 'x-forwarded-for': '192.0.2.14' } });
+const linesUntilAnswer = async (question) => {
+  const page = await visitor.newPage();
+  await page.goto(`${base}/ask`, { waitUntil: 'networkidle' });
+  await page.getByLabel('Ask a question').fill(question);
+  await page.getByRole('button', { name: 'Ask', exact: true }).click();
+  await page.locator('[data-stage]').waitFor({ timeout: 10000 });
+  const lines = [];
+  const end = Date.now() + 90000;
+  while (Date.now() < end && !(await page.locator('[data-source-link]').count())) {
+    const line = await page.evaluate(() => document.querySelector('[data-stage]')?.textContent ?? '');
+    const words = line.split(' · ')[0].trim();
+    if (words && words !== lines.at(-1)) lines.push(words);
+    await page.waitForTimeout(250);
+  }
+  expect(await page.locator('[data-source-link]').count() === 2, `014a: the answer shows at the end (${question})`);
+  await page.close();
+  return lines.filter((l) => l !== 'Sending your question' && l !== 'Waiting for Agent E2 to start');
+};
+const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+const [three, skip, later] = await Promise.all(['PHASES my VM is slow', 'SKIPPED my VM is slow', 'NEWSTAGE my VM is slow'].map(linesUntilAnswer));
+expect(same(three, ['Checking "Symptom", part 1 of 3', 'Checking "Cause", part 2 of 3', 'Checking "Action", part 3 of 3', 'Writing the answer']), `014a: each phase shows in words, and "Writing the answer" only at the stage write (${three.join(' / ')})`);
+expect(same(skip, ['Checking "Symptom", part 1 of 3', 'Checking "Action", part 3 of 3', 'Writing the answer']), `014a: with phase 2 skipped, part 3 of 3 follows part 1 of 3 (${skip.join(' / ')})`);
+expect(same(later, ['Agent E2 is working']), `014a: a stage the page does not know shows as working (${later.join(' / ')})`);
+const asked = await answers();
+expect(asked.length === 3 && asked.every((c) => c.body.flow_executor === true), '014b: the stub received flow_executor: true from the Ask screen, on each question');
+await visitor.close();
 
 // T-ASK-002b: a job that stops changing
 await fresh();
