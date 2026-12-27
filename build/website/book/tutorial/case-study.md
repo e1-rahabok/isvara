@@ -333,3 +333,4 @@ Four connected repositories make one product. A knowledge service answers like a
 | Checks | Update a table and the commit it names in one change |
 | Requirements | After setting a build aside, search every repository for "coming" wording |
 | Checks | A renamed flow turns another repository's check red: fix the name in its own pull request |
+| Requirements | Let the person state intent with a switch; a rule on the wording only guesses it |
