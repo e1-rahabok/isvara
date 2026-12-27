@@ -216,7 +216,7 @@ Test scenarios:
 
 ### R-ASK-014 The Ask screen asks for the flow executor and names the phase at work
 
-Milestone: after release 1.0 (parked by the author, 2026-12-27: "park. Remind me as outstanding item"). It has no use while the executor of R-E2-096 is parked: Agent E2 does not run the executor and reports no phase, so the Ask screen works as before. Nothing says it is coming; it returns with R-E2-096.
+Milestone: after release 1.0 (parked by the author, 2026-12-27: "park. Remind me as outstanding item"). It has no use while the executor of R-E2-096 is parked: Agent E2 does not run the executor and reports no phase, so the Ask screen works as before. Nothing says it is coming; it returns with R-E2-096, and then the Ask screen reads the job every 4 seconds instead of the 10 seconds of R-ASK-002 while a job runs (the author, 2026-12-27: "How about A but every 4 seconds?").
 
 Why: an answer that Agent E2 builds step by step can take up to 5 minutes, and the author accepts that for a correct answer; a visitor who sees no sign of work in that time thinks Ask has stopped.
 
