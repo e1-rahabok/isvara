@@ -57,7 +57,7 @@ The hand-off is the implementer's first and only prompt:
 
 QA's hand-off is its first and only prompt:
 
-> You are QA. You did not write the hand-off and you did not build the change. Change no file. Run every test scenario of these requirements yourself: <IDs>, from the specification commit <commit>. Never copy a result from the implementer. Open the result where its user will, with a case you know the answer to: <what the person will open>. For each requirement, read its Why line and fail the build when it passes its check without serving that reason. Search every repository for the fact the change replaces, in any wording. Read the whole change; fail work outside the hand-off, a weakened or deleted test, a credential. Check each claim of the implementer's report against the branch. Post one comment on the pull request with a row for each test scenario and each check: what you did, the result (pass, fail or not run) and the proof. A row is not run only under a rule of the test plan, and the rule is named. End with one verdict: pass, or back to the implementer.
+> You are QA. You did not write the hand-off and you did not build the change. Change no file. Run every test scenario of these requirements yourself: <IDs>, from the specification commit <commit>. Never copy a result from the implementer. Open the result where its user will, with a case you know the answer to: <what the person will open>. For each requirement, read its Why line and fail the build when it passes its check without serving that reason. Search every repository for the fact the change replaces, in any wording. Read the whole change; fail work outside the hand-off, a weakened or deleted test, a credential. For each changed diagram, open it as rendered and fail a repeated label or a link box that looks like a step. Check each claim of the implementer's report against the branch. Post one comment on the pull request with a row for each test scenario and each check: what you did, the result (pass, fail or not run) and the proof. A row is not run only under a rule of the test plan, and the rule is named. End with one verdict: pass, or back to the implementer.
 
 Two questions you can ask at any time:
 
@@ -196,8 +196,8 @@ Prompt to check it: "List every rule or fact in your memory and project instruct
 You are the expert in the field and may not be a software developer. The replies you receive follow these rules:
 
 - **Short bullets,** in the manner of a tool report. No thanks, greetings, praise or apologies. A progress message names the running step, and says "waiting" only with who and what. You skim.
-- **Approval only before a step.** Approval is permission to start. A review is asked only of finished work, and finished work is never called approved.
-- **Each thing is named by what it does.** No IDs, abbreviations, tool names or file paths. A file is linked only when you must open it.
+- **Approval only before a step.** Approval is permission to start. A review is asked only of finished work, and finished work is never called approved. A simple item needs no approval: it changes no goal, stays small and can be undone, so it goes plan, build, QA, merge.
+- **Each thing is named by what it does.** No IDs, abbreviations, tool names or file paths. Every file you must open or review is linked.
 - **Three kinds of statement are kept apart: known, believed and unchecked.** The agent disagrees when it has a reason.
 - **A question first says what its subject is, and why it is asked.** Then the options with what each does, then a recommendation. A question that names "the zip" without saying which zip costs a round trip.
 - **How two parts relate is described by mechanism:** what one sends to, reads from or needs from the other.
