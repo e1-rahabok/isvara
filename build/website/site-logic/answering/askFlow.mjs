@@ -70,7 +70,7 @@ export async function handleAsk(body, { guard, sampleAnswer, scan, modelGuard, e
 
   const sent = await e2.startJob({
     question: b.turns.length ? b.question : questionForAgent(b), history: b.history, turns: b.turns,
-    attachments: files.map((f) => ({ name: f.name, data: f.data })),
+    attachments: files.map((f) => ({ name: f.name, data: f.data })), flowExecutor: true,
   });
   if (!sent.ok || !sent.data?.job) {
     const why = e2.refusalOf(sent);
@@ -122,7 +122,8 @@ export async function handleJob(body, { e2, log, cut, sectionFor, now = () => Da
 
 /**
  * The MCP tool `ask_isvara` (R-ASK-006, R-ASK-013): the same guard, then one job at Agent E2, read every few seconds until it ends.
- * Returns the text for the caller's agent, with the sources listed as links to their knowledge files.
+ * Returns the text for the caller's agent, with the sources listed as links to their knowledge files. It does not ask for the
+ * flow executor, because it gives up at 280 seconds (R-ASK-014).
  */
 export async function askForTool({ question, chapter }, { scan, modelGuard, e2, cut, origin = '', pollMs = 5000, limitMs = 280_000, sleep = (ms) => new Promise((r) => setTimeout(r, ms)) }) {
   const b = readBody({ question, chapter });

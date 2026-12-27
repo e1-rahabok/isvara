@@ -18,10 +18,18 @@ export const STAGE_WORDS = {
   rewrite: 'Improving the answer',
 };
 
-/** The stage in words, never its code name (R-ASK-002). */
+/** The phase of the flow at work, `Checking "Cause", part 2 of 3`; empty when the job holds no phase that can be named (R-ASK-014). */
+function phaseWords(phase) {
+  const { number, of } = phase ?? {};
+  const name = typeof phase?.name === 'string' ? phase.name.replace(/[\s"]+/g, ' ').trim().slice(0, 80) : '';
+  if (!name || !Number.isInteger(number) || !Number.isInteger(of) || number < 1 || number > of) return '';
+  return `Checking "${name}", part ${number} of ${of}`;
+}
+
+/** The stage in words, never its code name (R-ASK-002). A stage this file does not know shows as Agent E2 working. */
 export function stageWords(job) {
   if (job?.state === 'queued') return 'Waiting for Agent E2 to start';
-  if (job?.state === 'running') return STAGE_WORDS[job.stage] ?? 'Agent E2 is working';
+  if (job?.state === 'running') return (job.stage === 'steps' ? phaseWords(job.phase) : STAGE_WORDS[job.stage]) || 'Agent E2 is working';
   return '';
 }
 
@@ -51,11 +59,14 @@ async function call(method, path, body, { fetchImpl = fetch, env = process.env, 
 /**
  * Starts an answer job. `turn` holds the question, the earlier turns of the topic and, for a clarifying round, `turns`.
  * No facts are sent: isvara.io has none (R-ASK-001). `page` is never sent for a page of the Book (R-ASK-005).
+ * `flowExecutor` asks Agent E2 to build the answer phase by phase, which can take minutes: only a caller that shows the
+ * phase at work sets it (R-ASK-014).
  */
 export function startJob(turn, deps) {
   const body = { question: turn.question, role: 'reader', async: true, history: turn.history ?? [] };
   if (turn.turns?.length) body.turns = turn.turns;
   if (turn.attachments?.length) body.attachments = turn.attachments;
+  if (turn.flowExecutor) body.flow_executor = true;
   return call('POST', '/v1/answer', body, deps);
 }
 
