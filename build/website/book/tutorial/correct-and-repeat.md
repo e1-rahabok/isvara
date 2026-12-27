@@ -45,12 +45,12 @@ People will use the result, and you will see something wrong. If you correct it 
 <details>
 <summary>Text of the diagram, for readers that cannot see it</summary>
 
-Colour key: blue = You; orange = AI agent; green = Written files; grey = Everything else.
+Colour key: blue = You; green = Written files; grey = Everything else.
 
 Boxes, nested as drawn:
 - **You say** (You): The page shows old numbers, and nobody can tell.
 - **The specification** (Written files): The page shows when the file was written, and warns after one day.
-- **The check** (AI agent): gives the page a file that is two days old
+- **The check** (Everything else): gives the page a file that is two days old
 - **The page** (Everything else): now shows a warning
 
 Arrows (from, to, label):

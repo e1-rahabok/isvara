@@ -5,13 +5,13 @@
 <details>
 <summary>Text of the diagram, for readers that cannot see it</summary>
 
-Colour key: blue = You; orange = AI agent; green = Written files.
+Colour key: blue = You; orange = AI agent; grey = Everything else.
 
 Boxes, nested as drawn:
 - **You choose** (You): one narrow case
 - **Architect** (AI agent): writes the hand-off
 - **Implementer** (AI agent): builds on a branch
-- **One slice** (Written files): every part, one case
+- **One slice** (Everything else): every part, one case
 
 Arrows (from, to, label):
 - You choose --> Architect

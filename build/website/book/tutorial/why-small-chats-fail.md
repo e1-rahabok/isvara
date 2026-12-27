@@ -72,7 +72,7 @@ Spec-driven development has costs:
 
 - **It takes your time.** The agent asks questions, and someone has to read them.
 - **A wrong spec is built faithfully.** The agent implements a mistaken requirement as carefully as a correct one. Read the spec as you would read code.
-- **Specs need upkeep.** A spec that no longer matches the system misleads every session that reads it. The checks of [Checks](checks.md) and the habit of writing corrections back keep it true.
+- **Specs need upkeep.** A spec that no longer matches the system misleads every session that reads it. The scripts that the chapter [Checks](checks.md) describes and the habit of writing corrections back keep it true.
 - **The agent slips back.** Even with the method written down, it drifts back to building first and asking later. [Signs of failure](signs-of-failure.md) lists the signs and the question that brings it back.
 
 ## Exercise

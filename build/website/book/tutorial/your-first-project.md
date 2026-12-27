@@ -101,7 +101,7 @@ The empty template is in [templates/REQUIREMENTS.md](templates/REQUIREMENTS.md).
 > - TEST-1a (anywhere, automated by a test against a fake vCenter): the fake holds one VM of 8,192 MB; the script's CSV has `memory_gb` 8.
 > - TEST-1b (anywhere, automated by a page test): the dashboard loads that CSV; its total memory reads 8 GB. The test fails when the script writes MB, because the dashboard then reads 8,192 GB. This is the scenario that fails if the Why is not met.
 
-- Read the pair against the questions of [Requirements and acceptance criteria](requirements-and-acceptance.md): does the reason say what goes wrong for a user, and does one scenario fail when the reason is unmet? A test that compares the CSV with the script's own description only proves that the two agree with each other.
+- Read the pair against the questions in the chapter [Requirements and acceptance criteria](requirements-and-acceptance.md): does the reason say what goes wrong for a user, and does one scenario fail when the reason is unmet? A test that compares the CSV with the script's own description only proves that the two agree with each other.
 - Number each requirement and each test scenario (REQ-1, TEST-1a) and add every ID to GLOSSARY.md with its meaning ([Names and vocabulary](names-and-vocabulary.md)).
 
 ## Day 4: design, test plan and check
@@ -131,7 +131,7 @@ The empty template is in [templates/REQUIREMENTS.md](templates/REQUIREMENTS.md).
 - Tell the architect something you know from the field and the specification does not: "A VM whose name starts with zz- is retired and must never appear in the CSV."
 - The architect asks itself why the specification missed it, adds the requirement with its reason and its source, merges the change, and writes new hand-offs. The implementer then searches the files for the fact the requirement states and ignores your words.
 - Prompt if it jumps to the code: "Stay in the method. Why did the specification miss this, and what does it say now?"
-- Write the lessons of the week in a short case log, as [Case study log](case-study.md) does.
+- Write the lessons of the week in a short case log, like the chapter [Case study log](case-study.md).
 
 ## Reviewing an agent's pull request
 
@@ -212,7 +212,7 @@ Each repository below was built with this method. Open the file for the step you
 
 ## Signs that it slips
 
-The signs and the questions that bring the method back are in [Signs of failure](signs-of-failure.md). Read it before the second week.
+The signs and the questions that bring the method back are in the chapter [Signs of failure](signs-of-failure.md). Read it before the second week.
 
 ## Exercise
 

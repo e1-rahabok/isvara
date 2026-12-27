@@ -28,7 +28,7 @@ Four connected repositories make one product. A knowledge service answers like a
 - **A question it should have answered itself.** The agent asked where four topics belong among learning paths. The answer is basic knowledge in the field ([The interview](the-interview.md)).
 - **Jargon costs a round trip.** A question mentioned "birds-of-a-feather sessions". The author did not know the term. The agent then read the reply as a request and wrote two features from it.
 - **Security on request only.** The agent proposed that readers send questions. The author asked the abuse cases it had skipped. The agent had added security choices one feature at a time, so nothing looked at the whole. It then reviewed the whole design against public lists ([Design](design.md)).
-- **The trust question.** A talk about AI-written public content became [Trust in AI-written content](trust-in-ai-written-content.md).
+- **The trust question.** A talk about AI-written public content became the chapter [Trust in AI-written content](trust-in-ai-written-content.md).
 
 ## Day four: names, and the plan against intent
 
@@ -51,7 +51,7 @@ Four connected repositories make one product. A knowledge service answers like a
 - **A commit with a failing check.** A loop ran every check, printed the results and then committed, and one style failure went in. A script that exits with a failure now runs before every commit ([Checks](checks.md)).
 - **Cold reads.** The author delegated the review of the first milestone on one condition: a fresh agent's cold read finds no contradiction. Three cold reads and two checks of the fixes ran in turn, and the findings fell from 23 to about a dozen to six ([Working with the agent](working-with-the-agent.md)).
 - **Three helpers, one branch each.** Two writers in one clone collide, so each helper took one repository while the lead worked in the parent ([Slices and sessions](slices-and-sessions.md)).
-- **Contract changes in three steps.** A check moved from matching rows by name to matching by key, across four repositories, in the three steps of [Seams and owners](seams-and-owners.md).
+- **Contract changes in three steps.** A check moved from matching rows by name to matching by key, across four repositories, in the three steps in the chapter [Seams and owners](seams-and-owners.md).
 - **Checks that caught their author.** A new name check failed on its own first file name.
 
 ## Day six: the method corrected
@@ -90,7 +90,7 @@ Four connected repositories make one product. A knowledge service answers like a
 
 - **The question.** The author read the tutorial on the parallel site and wrote that it lacked pictures, repeated its list of steps on the contents page, held material that was no tutorial, and still read as generated text.
 - **What the review found.** Chapters held project history, one project's numbers and stories stood in for examples, and most chapters had no drawing. The contents page listed the chapters that the sidebar already listed.
-- **The fix.** One invented example for every chapter, 16 new drawings, a contents page that shows the method as one picture, and a check on the new text: history outside this chapter, sentence length and a list of phrases ([Your first project](your-first-project.md)).
+- **The fix.** One invented example for every chapter, 16 new drawings, a contents page that shows the method as one picture, and a check on the new text: history outside this chapter, sentence length and filler phrases ([Your first project](your-first-project.md)).
 - **QA found what the checks could not.** The first QA read of the rewrite found 15 defects that no script could see: project stories in different words, a role mix-up between two chapters, a rules template that was the project's own file, and slogans. A check catches a pattern; a reader catches a habit.
 - **Caught late by the site.** The site's own tagline check flagged one box of the method drawing after the text was merged. The text of a drawing is text, and every text check applies to it.
 

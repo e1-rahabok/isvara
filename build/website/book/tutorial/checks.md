@@ -9,13 +9,12 @@ A check is a short script that reads two sides of a seam and fails when they dis
 <details>
 <summary>Text of the diagram, for readers that cannot see it</summary>
 
-Colour key: green = Written files.
 
 Boxes, nested as drawn:
-- **Export script** (Written files): Its column list
+- **Export script**: Its column list
 - **Pass**: The lists are equal
 - **Check script**: Reads both lists, compares them, runs on every change
-- **Dashboard** (Written files): Its expected columns
+- **Dashboard**: Its expected columns
 - **Fail**: Names the column that differs
 - **Prove it can fail**: Rename one column on a copy of the script, run the check, expect Fail, restore the copy.
 
@@ -108,4 +107,4 @@ A scanner finds what it was built to find. A clean result says that nothing of t
 
 ## Exercise
 
-Pick the seam from the exercise of [Seams and owners](seams-and-owners.md). Write a script that reads both sides and compares one thing. Break one side on purpose. Did the script fail?
+Pick the seam from the exercise in the chapter [Seams and owners](seams-and-owners.md). Write a script that reads both sides and compares one thing. Break one side on purpose. Did the script fail?

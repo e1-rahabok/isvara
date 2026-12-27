@@ -1,24 +1,24 @@
 # Test before the merge
 
-![The checks run by themselves. A tester who did not build it runs every test. A failure goes back to the implementer. When all tests pass, you read the proof and the build is merged.](../images/tutorial-test-before-the-merge-steps.svg)
+![The checks run by themselves. A tester who did not build it runs every test. A failure goes back to the implementer. When all tests pass, the build is merged. Then you read the proof and try one case.](../images/tutorial-test-before-the-merge-steps.svg)
 
 <details>
 <summary>Text of the diagram, for readers that cannot see it</summary>
 
-Colour key: blue = You; orange = AI agent; green = Written files; grey = Everything else.
+Colour key: blue = You; orange = AI agent; grey = Everything else.
 
 Boxes, nested as drawn:
 - **Implementer** (AI agent): builds or repairs
 - **Checks** (Everything else): scripts, on every change
 - **Tester** (AI agent): runs each test, shows proof
-- **You read** (You): the proof, and try one case
-- **Merged** (Written files): the version people use
+- **Merged** (Everything else): the version people use
+- **You try it** (You): read the proof, try one case
 
 Arrows (from, to, label):
 - Implementer --> Checks
 - Checks --> Tester
-- Tester --> You read
-- You read --> Merged
+- Tester --> Merged
+- Merged --> You try it
 - Tester ..> Implementer
 
 Notes on the diagram:
@@ -35,8 +35,8 @@ To merge means that the branch becomes the version people use. Before that, some
 1. **With AI: run the checks.** A check is a script that the agent writes. A service such as GitHub runs it on every change. It stops the change when a test fails or two parts disagree.
 2. **With AI: test in a new session.** The architect's second hand-off starts the tester. It runs each test itself, adds cases of its own, and shows what it saw.
 3. **With AI: send failures back.** The implementer repairs, and the tester tests again. The tester changes nothing.
-4. **You: read the proof.** Then open the result and try one case of your own.
-5. **With AI: merge.** The implementer does it, once the checks and the tester have passed the build.
+4. **With AI: merge.** The implementer does it, once the checks and the tester have passed the build.
+5. **You: try the result.** Read the tester's proof, open the result, and try one case of your own. A fault goes to the next step, [Correct and repeat](correct-and-repeat.md).
 
 > **Lines for the hand-off:** You are the tester. You did not build this. Test every requirement below, and try values that no test names. For each one show what you ran, what you expected and what you saw. Change no file.
 

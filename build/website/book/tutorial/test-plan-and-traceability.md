@@ -113,7 +113,7 @@ Boxes, nested as drawn:
 - **Your input** (You): Answers to questions, recorded as given
 - **Brief** (Written files): Goals, scope, principles, constraints, assumptions, risks, dependencies
 - **Requirements** (Written files): Why, source, given, when, then; test scenarios
-- **Tests and code** (Written files): Generated from the specification
+- **Tests and code**: Generated from the specification
 - **Test plan** (Written files): Levels, environments, data, pass rules, traceability
 
 Arrows (from, to, label):

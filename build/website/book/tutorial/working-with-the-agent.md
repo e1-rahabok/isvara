@@ -27,7 +27,7 @@ Boxes, nested as drawn:
 - **Implementer session** (AI agent): Starts from the hand-off; reads the specification; changes no specification file
 - **QA session** (AI agent): Tests the build from the hand-off; changes no file; never the one who built it
 - **Specification** (Written files): Brief, requirements, design, test plan, roadmap; merged before the build
-- **Code and tests** (Written files): Built only from the merged specification
+- **Code and tests**: Built only from the merged specification
 
 Arrows (from, to, label):
 - The person --> Architect session: input

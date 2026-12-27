@@ -89,7 +89,7 @@ export default function SpecDrivenDevelopment() {
               <span style={{ display: 'block', marginTop: '6px', fontSize: '15.5px', lineHeight: 1.5, color: 'var(--ink3)' }}>{c.line}</span>
             </Link>
             <ul data-step-chapters style={{ listStyle: 'none', margin: 0, padding: '14px 0 0', display: 'grid', alignContent: 'start', gridTemplateColumns: own.length > ONCE ? '1fr' : 'repeat(auto-fit, minmax(min(100%, 230px), 1fr))', gap: '7px 18px' }}>
-              {c.chapters.map((slug) => <li key={slug} style={{ margin: 0, lineHeight: 1.45 }}>{chapterLink(slug)}</li>)}
+              {c.chapters.map((slug) => <li key={slug} style={{ margin: 0, fontSize: '14.5px', lineHeight: 1.45 }}>{chapterLink(slug)}</li>)}
             </ul>
           </li>
         ))}

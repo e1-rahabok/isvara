@@ -55,7 +55,7 @@ Finishing one repository before starting the next sounds tidy, but it pushes eve
 
 ## Sessions
 
-Each slice runs in three sessions, one for each role of [Working with the agent](working-with-the-agent.md). Each session follows the same shape.
+Each slice runs in three sessions, one for each role in the chapter [Working with the agent](working-with-the-agent.md). Each session follows the same shape.
 
 **The architect, before the build:**
 
