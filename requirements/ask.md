@@ -31,15 +31,15 @@ Source: SCOPE-6 (no streaming, but the user always sees that Agent E2 is still w
 - And the time so far counts up every second in the browser, with no call to Agent E2
 - And the screen shows the current stage in words, never its code name
 - And when the job's stage is `steps` and it holds a `phase` (`number`, `of` and `name`: the flow's own number of the phase and its count of phases, with a skipped phase passed over), the screen names the phase: `Checking "Cause", part 2 of 3`. It never says "Writing the answer" while the phases run. A stage it does not know shows as "Agent E2 is working"
-- And an answer with the executor on can take up to 5 minutes (the author, 2026-12-27: "5 minute total to have correct answer is fine"). The Ask screen sends the question as it does today and gets the executor. The tool `ask_isvara` gives up at 280 seconds today, so it sends `"flow_executor": false` with the question (R-E2-096) until `get_answer` and the handle of R-MCP-007 are built in M7; its answers keep the way of R-E2-085 until then
+- And an answer with the executor on can take up to 5 minutes (the author, 2026-12-27: "5 minute total to have correct answer is fine"). The Ask screen sends `"flow_executor": true` with the question and shows the phase at work (R-E2-096). The tool `ask_isvara` sends nothing of the kind until `get_answer` and the handle of R-MCP-007 are built in M7, because it gives up at 280 seconds today; its answers keep the way of R-E2-085 until then
 - And when `updated_at` is more than 60 seconds old, the screen says that Agent E2 is not responding and offers to try again
 - And when the job fails, the screen shows its reason; when Agent E2 cannot be reached, it says that Agent E2 is unavailable
 
 Test scenarios:
 - T-ASK-002a (anywhere, page test): a stub job running 60 seconds is read at most 7 times; the stage shows in words; the answer shows at the end.
 - T-ASK-002c (anywhere, page test): a stub job with the stage `steps` and the phase 2 of 3 named "Cause" shows `Checking "Cause", part 2 of 3`; a stub whose phase 2 is skipped shows part 3 of 3 after part 1 of 3; the same stub with a stage the page does not know shows "Agent E2 is working"; no screen of the job says "Writing the answer" before the stage `write`.
-- T-ASK-002d (anywhere, automated by a unit test with a stub Agent E2, to write): the request of the Ask screen carries no `flow_executor` field, and the request of `ask_isvara` carries `"flow_executor": false`.
-- T-ASK-002e (anywhere, automated by a unit test with a stub job that runs 6 minutes, to write in M7 with the build of R-MCP-007): `ask_isvara` returns a handle at 55 seconds and never the message "Agent E2 took too long to answer"; `get_answer` returns the answer when the stub is done; the request then drops `"flow_executor": false`.
+- T-ASK-002d (anywhere, automated by a unit test with a stub Agent E2, to write): the request of the Ask screen carries `"flow_executor": true`, and the request of `ask_isvara` carries no `flow_executor` field.
+- T-ASK-002e (anywhere, automated by a unit test with a stub job that runs 6 minutes, to write in M7 with the build of R-MCP-007): `ask_isvara` returns a handle at 55 seconds and never the message "Agent E2 took too long to answer"; `get_answer` returns the answer when the stub is done; the request then carries `"flow_executor": true`.
 - T-ASK-002b (anywhere, page test): the stub stops changing `updated_at`; "not responding" shows within 70 seconds.
 
 ### R-ASK-003 Screenshots and CSV files can be attached
