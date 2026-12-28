@@ -191,7 +191,7 @@ Each repository below was built with this method. Open the file for the step you
 | Step | Where to look | Repository |
 |---|---|---|
 | Brief and goals | [spec/brief.md](../spec/brief.md) | private-cloud-workspace |
-| Interview | [OPEN-QUESTIONS.md](../OPEN-QUESTIONS.md), [spec/author-input](../spec/author-input) | private-cloud-workspace |
+| Interview | [OPEN-QUESTIONS.md](../OPEN-QUESTIONS.md) | private-cloud-workspace |
 | Requirement with Why and tests | [spec/requirements/workspace.md](../spec/requirements/workspace.md) | private-cloud-workspace |
 | Design choices | [spec/design/system.md](../spec/design/system.md) | private-cloud-workspace |
 | Test plan | [spec/test-plan.md](../spec/test-plan.md) | private-cloud-workspace |
