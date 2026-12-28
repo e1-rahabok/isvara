@@ -1,6 +1,6 @@
 {
   "repo": "e1-rahabok/private-cloud-workspace",
-  "commit": "b3e4df9692b51817cf0f193eb4e634423cf3e0d1",
+  "commit": "d345bdefdbe0d54edac63c8173700311f63dc83b",
   "files": {
     "tutorial/README.md": "be8a3dd4e36d2b231056bf173ff39ebb17bdd5b90c17492bf024866df7d5a502",
     "tutorial/build-one-slice.md": "0ca205d66ee9a4062114be5cbcc2c31d592d482e1f1c4540320dd143b9c84e87",
