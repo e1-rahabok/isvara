@@ -244,7 +244,7 @@ Source: DESIGN-3; the author, 2026-11-29 ("Shouldn't you have a plan so we can r
 
 Test scenarios:
 - T-CONTENT-012a (anywhere, automated by the check of the course map): a fixture course with no review date is left out of `/learn`; one with a date is shown.
-- T-CONTENT-012b (anywhere, automated by the check of the course map, to write; would fail if a draft course claimed the author's review): every course of the real map whose `reviewed` is empty renders its page with no review date and no draft remark, and the check fails when a `reviewed` date is set without a line of the author's word in the project's interview rounds that names that course.
+- T-CONTENT-012b (anywhere, automated by the check of the course map, to write; would fail if a draft course claimed the author's review): every course of the real map whose `reviewed` is empty renders its page with no review date and no draft remark, and the check fails a `reviewed` date that is not of the form YYYY-MM-DD; QA compares each `reviewed` date of a pull request with the author's word before it passes the pull request.
 - T-CONTENT-012c (anywhere, page test and sitemap check; would fail if an unreviewed point were indexed): every `/learn` point page whose courses all have an empty `reviewed` shows no draft remark and carries `noindex`, and no such address is in the sitemap; a fixture point listed by one reviewed course is indexed and in the sitemap.
 
 ## Search, infographics and old addresses
