@@ -195,7 +195,7 @@ Test scenarios:
 
 Why: the daily question and the quiz of the week test the same topic, so one of them is a duplicate; the quiz of the week stays because it comes with the quote of the week and a score to share (the author, 2026-12-06: "Why do we have Quiz of the week, today question and quiz? They are redundant as the topic is the same. Just have quiz of the week.").
 
-Source: the author, 2026-12-06 (above), recorded in the workspace's spec/author-input/interview-round-9.md. Claude's call: the quiz rounds (R-PRACTICE-002) stay, because a reader picks its topic and the mastery map (R-PRACTICE-004) is filled from its rounds, which the quiz of the week does not give. It replaces the former requirement of a daily question (SCOPE-9).
+Source: the author, 2026-12-06 (above). Claude's call: the quiz rounds (R-PRACTICE-002) stay, because a reader picks its topic and the mastery map (R-PRACTICE-004) is filled from its rounds, which the quiz of the week does not give. It replaces the former requirement of a daily question (SCOPE-9).
 
 - Given the site
 - When any page, menu or link is read
@@ -212,7 +212,7 @@ Milestone: M6.
 
 Why: the site is designed for a weekly visit, and a short quiz for the week is the fun reason to come back each week; the author: "the quote is deep and the quiz is fun".
 
-Source: SCOPE-9 (the quiz, with anonymous percentiles and a share card); the author, 2026-11-29 ([round 6](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/author-input/interview-round-6.md)); [design-directions.md](../design/design-directions.md), section The rhythm of a visit. Claude's call (a design call, no author input needed): each week of [quote-of-the-week.md](quote-of-the-week.md) names a `Topic file:` (the Agent E2 knowledge file that holds the quote's idea) and a `Topic:` derived from that path; the five questions are drawn from the pool by a fixed seed from the ISO week, so no database, no random number and no visitor state decide them. Options rejected: a random draw on each visit (two visitors would see different quizzes and a shared score would mean nothing); a draw stored on a server (needs a store, which R-PRACTICE-015 keeps out of the quiz).
+Source: SCOPE-9 (the quiz, with anonymous percentiles and a share card); the author, 2026-11-29; [design-directions.md](../design/design-directions.md), section The rhythm of a visit. Claude's call (a design call, no author input needed): each week of [quote-of-the-week.md](quote-of-the-week.md) names a `Topic file:` (the Agent E2 knowledge file that holds the quote's idea) and a `Topic:` derived from that path; the five questions are drawn from the pool by a fixed seed from the ISO week, so no database, no random number and no visitor state decide them. Options rejected: a random draw on each visit (two visitors would see different quizzes and a shared score would mean nothing); a draw stored on a server (needs a store, which R-PRACTICE-015 keeps out of the quiz).
 
 - Given the quote of the week, chosen in the weekly workflow, and its `Topic:` line in [quote-of-the-week.md](quote-of-the-week.md) (R-SITE-013)
 - When a visitor opens the quiz of the week from the home page or `/practice/week`

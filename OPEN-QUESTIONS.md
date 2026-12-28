@@ -180,7 +180,7 @@ A fresh session guessed each folder from its name alone (T-WS-007b in the worksp
 
 Answer: "AGREE" (2026-11-28).
 
-- Follows: replaced on 2026-11-28, when the author asked for the whole layout to be designed (round 6 in the workspace's [author input](https://github.com/e1-rahabok/private-cloud-workspace/tree/main/spec/author-input)). R-REPO-010 in [clean-up.md](requirements/clean-up.md) sets every folder in M2, these five included: `Input File/` went with Homelabs (R-REPO-011), `Tools/` is `build/website/site-logic/calculators/workbooks/`, `build/website/app/estate/` is `build/website/app/(tools)/health-check/` with a redirect from `/estate`, `build/website/public/brand/` is `build/website/public/partner-logos/`, and `build/website/app/_signal/` is `build/website/user-interface/`.
+- Follows: replaced on 2026-11-28, when the author asked for the whole layout to be designed. R-REPO-010 in [clean-up.md](requirements/clean-up.md) sets every folder in M2, these five included: `Input File/` went with Homelabs (R-REPO-011), `Tools/` is `build/website/site-logic/calculators/workbooks/`, `build/website/app/estate/` is `build/website/app/(tools)/health-check/` with a redirect from `/estate`, `build/website/public/brand/` is `build/website/public/partner-logos/`, and `build/website/app/_signal/` is `build/website/user-interface/`.
 
 ### Q-ISVARA-12 Does M4 ship the Word files now in the project files folder?
 

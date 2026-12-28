@@ -1,6 +1,6 @@
 # Requirements: deployment of isvara.io
 
-Where isvara's code is served, and how the rebuild reaches isvara.io. Since 2026-12-08 isvara.io is served by the Vercel project `isvara-next`, built from `main` of e1-rahabok/isvara, at the author's word ([interview round 10](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/author-input/interview-round-10.md#release-the-new-site-as-isvaraio)); the old project `isvara` keeps `isvara.vercel.app` and `isvara-old.vercel.app`. Where a requirement below still speaks of isvara.io as built from agent-isv/isvara, it has a Status line that says what holds now. The design is DESIGN-29 in the workspace's [system design](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/design/system.md), and the rule behind it is CONSTRAINT-10 in its [brief](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/brief.md); other IDs are explained in the [glossary](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/glossary.md).
+Where isvara's code is served, and how the rebuild reaches isvara.io. Since 2026-12-08 isvara.io is served by the Vercel project `isvara-next`, built from `main` of e1-rahabok/isvara, at the author's word; the old project `isvara` keeps `isvara.vercel.app` and `isvara-old.vercel.app`. Where a requirement below still speaks of isvara.io as built from agent-isv/isvara, it has a Status line that says what holds now. The design is DESIGN-29 in the workspace's [system design](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/design/system.md), and the rule behind it is CONSTRAINT-10 in its [brief](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/brief.md); other IDs are explained in the [glossary](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/glossary.md).
 
 ### R-DEPLOY-001 The repository is served as a parallel site
 
@@ -8,14 +8,14 @@ Milestone: M2.
 
 Why: the author compares the rebuilt site with isvara.io side by side before the live site changes, so the rebuild needs a stable address of its own.
 
-Source: CONSTRAINT-10 (the live site changes only after the author's side-by-side review); DESIGN-29 (the parallel site, open without sign-in); the author's messages of 2026-11-28 in [round 6](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/author-input/interview-round-6.md#isvaraios-deployment).
+Source: CONSTRAINT-10 (the live site changes only after the author's side-by-side review); DESIGN-29 (the parallel site, open without sign-in); the author's messages of 2026-11-28.
 
 - Given the Vercel project `isvara-next` in the team Agent ISV (`agent-isv`), connected to the repository e1-rahabok/isvara
 - When a commit reaches `main`
 - Then it is built from `build/website/`, the project's Root Directory (R-REPO-013 in [clean-up.md](clean-up.md)), and served at `https://isvara-next.vercel.app` as the project's production deployment
 - And each pull request of this repository gets a preview deployment of its own from the same project
 - And anyone with the address can open it, with no sign-in, and no search engine indexes it (R-DEPLOY-002)
-- And, since 2026-12-08, `isvara-next` is also the project that serves isvara.io, so a commit on `main` reaches isvara.io once it is built (Status: the domain moved on the author's word, [interview round 10](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/author-input/interview-round-10.md#release-the-new-site-as-isvaraio))
+- And, since 2026-12-08, `isvara-next` is also the project that serves isvara.io, so a commit on `main` reaches isvara.io once it is built (Status: the domain moved on the author's word)
 
 Test scenarios:
 - T-DEPLOY-001a (anywhere, manual by Claude through the Vercel connector, or by the author): after a merge to `main`, the production deployment of `isvara-next` names that commit and is ready, and isvara.io serves that deployment.
@@ -67,11 +67,11 @@ Test scenarios:
 
 Milestone: M7.
 
-Status: overtaken in part. On 2026-12-08 the author released the new site as isvara.io early: the domain moved from the project `isvara` to `isvara-next`, with no change to the Git source of `isvara` ([interview round 10](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/author-input/interview-round-10.md#release-the-new-site-as-isvaraio)). The bullets below describe the original plan of changing the Git source of `isvara`; they stay as the record of that plan. M7's side-by-side comparison and the old-address redirects are still open. Since 2026-12-22 the author reviews small changes and fixes on isvara.io itself; Build Your AI keeps the side-by-side review (workspace brief, CONSTRAINT-10).
+Status: overtaken in part. On 2026-12-08 the author released the new site as isvara.io early: the domain moved from the project `isvara` to `isvara-next`, with no change to the Git source of `isvara`. The bullets below describe the original plan of changing the Git source of `isvara`; they stay as the record of that plan. M7's side-by-side comparison and the old-address redirects are still open. Since 2026-12-22 the author reviews small changes and fixes on isvara.io itself; Build Your AI keeps the side-by-side review (workspace brief, CONSTRAINT-10).
 
 Why: isvara.io is visible to the world, and only the author can judge that the rebuild is ready from the side-by-side comparison.
 
-Source: CONSTRAINT-10; DESIGN-29 (the switch-over changes the live project's Git source to this repository); the author's message of 2026-11-28 in [round 6](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/author-input/interview-round-6.md#isvaraios-deployment) ("Only when I'm satisfied, we replace the old site").
+Source: CONSTRAINT-10; DESIGN-29 (the switch-over changes the live project's Git source to this repository); the author's message of 2026-11-28 ("Only when I'm satisfied, we replace the old site").
 
 - Given the author's review of the parallel site beside isvara.io, from M7's review page, and the author's approval of the switch-over
 - When the live project `isvara`'s Git source is changed from agent-isv/isvara to e1-rahabok/isvara, branch `main`

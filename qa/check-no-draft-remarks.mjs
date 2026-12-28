@@ -1,6 +1,6 @@
 // Fails when a page of the site, the wording folder or the MCP course tools says that the author has not reviewed something,
-// or marks a page, a link or a list entry as a draft (R-CONTENT-012, R-CONTENT-014, R-DIAGRAM-004; E1, 2026-12-07, round 10 of the
-// workspace's spec/author-input: no draft remark shows). The review date stays as an internal gate; nothing says so to a visitor.
+// or marks a page, a link or a list entry as a draft (R-CONTENT-012, R-CONTENT-014, R-DIAGRAM-004; E1, 2026-12-07:
+// no draft remark shows). The review date stays as an internal gate; nothing says so to a visitor.
 //
 //   node ../../qa/check-no-draft-remarks.mjs                                   the rules on planted text, then the wording folder
 //   BASE_URL=http://localhost:3000 node ../../qa/check-no-draft-remarks.mjs     also every course, point and drawing page of a running build

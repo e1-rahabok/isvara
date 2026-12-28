@@ -78,7 +78,7 @@ Test scenarios:
 
 Why: an agent that wants one fact would otherwise download a Part or ask the model, so a reader's agent needs the same search the reader has, and its answer must cite the Book so the agent's own answer can be checked.
 
-Source: SCOPE-9; the author, 2026-12-01 ([round 7](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/author-input/interview-round-7.md#the-richer-mcp-server): "redesign the MCP so that it is richer and providing greater functionality"); R-CONTENT-013 (the search over the Book, figures, glossary, misreadings and metric names); R-CONTENT-017 (the export feeds search, numbers and the quiz's questions only); R-CONTENT-024 (every citation opens the Book where it can); the author, 2026-11-29 ("Can it return image, not just text?").
+Source: SCOPE-9; the author, 2026-12-01 ("redesign the MCP so that it is richer and providing greater functionality"); R-CONTENT-013 (the search over the Book, figures, glossary, misreadings and metric names); R-CONTENT-017 (the export feeds search, numbers and the quiz's questions only); R-CONTENT-024 (every citation opens the Book where it can); the author, 2026-11-29 ("Can it return image, not just text?").
 
 - Given the search index of R-CONTENT-013, built with the site
 - When an agent calls `search_book` with `query`, and optionally `kind` (section, note, figure, term, misreading, metric) and `regex` (default off)
@@ -97,7 +97,7 @@ Test scenarios:
 
 Why: the Book is the author's text and a reader's agent that quotes it must quote it exactly, with the edition it comes from (CONSTRAINT-11).
 
-Source: SCOPE-9; the author, 2026-12-01 ([round 7](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/author-input/interview-round-7.md#the-richer-mcp-server): "redesign the MCP so that it is richer and providing greater functionality"); R-CONTENT-003 (a page keeps the Word book's text); R-CONTENT-005 (figures, with alt text); R-CONTENT-016 (an edition); R-CONTENT-025 (notes are pages of the Book); the author, 2026-11-29 ("It's not a collection of independent article").
+Source: SCOPE-9; the author, 2026-12-01 ("redesign the MCP so that it is richer and providing greater functionality"); R-CONTENT-003 (a page keeps the Word book's text); R-CONTENT-005 (figures, with alt text); R-CONTENT-016 (an edition); R-CONTENT-025 (notes are pages of the Book); the author, 2026-11-29 ("It's not a collection of independent article").
 
 - Given a section ID from a search, a course or a citation
 - When an agent calls `read_section` with the ID, and optionally `next`
@@ -134,7 +134,7 @@ Test scenarios:
 
 Why: the glossary, the misreadings, the metric names and the catalog's limits are what Agent E2 knows best, and an agent that reads them directly gets the same words and numbers a visitor's Ask answer rests on.
 
-Source: the author, 2026-12-01 ([round 7](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/author-input/interview-round-7.md#the-richer-mcp-server): "redesign the MCP so that it is richer and providing greater functionality"); R-CONTENT-017 (the export feeds search, numbers and the quiz's questions); R-CONTENT-024 (the knowledge file at `/knowledge/<id>`, with its note); R-EXPORT-002 (isvara.io reads only what the schema names); DESIGN-2 (isvara.io holds no knowledge of its own).
+Source: the author, 2026-12-01 ("redesign the MCP so that it is richer and providing greater functionality"); R-CONTENT-017 (the export feeds search, numbers and the quiz's questions); R-CONTENT-024 (the knowledge file at `/knowledge/<id>`, with its note); R-EXPORT-002 (isvara.io reads only what the schema names); DESIGN-2 (isvara.io holds no knowledge of its own).
 
 - Given Agent E2's export at the pinned commit
 - When an agent calls `lookup_term` with a word, or `read_knowledge` with a knowledge file ID
@@ -234,7 +234,7 @@ Test scenarios:
 
 Why: an agent chooses a tool by its description and its schema, so a vague one is called wrongly or not at all; and the two workflows that agents get wrong most, scoring VMs and citing, are worth a ready sequence.
 
-Source: SCOPE-9; the author, 2026-12-01 ([round 7](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/author-input/interview-round-7.md#the-richer-mcp-server): "redesign the MCP so that it is richer and providing greater functionality"); the design of `health_check` and `isvara://thresholds` (the 99th percentile of 5-minute averages over a month, which an agent once replaced with the worst interval); R-CONTENT-024; the MCP specification's tool annotations, output schemas and prompts.
+Source: SCOPE-9; the author, 2026-12-01 ("redesign the MCP so that it is richer and providing greater functionality"); the design of `health_check` and `isvara://thresholds` (the 99th percentile of 5-minute averages over a month, which an agent once replaced with the worst interval); R-CONTENT-024; the MCP specification's tool annotations, output schemas and prompts.
 
 - Given the tool list
 - When a client reads it
@@ -268,7 +268,7 @@ Test scenarios:
 
 Why: an agent's owner decides to add the server from its page, and a page that lists names only does not show what a call returns or what it costs.
 
-Source: SCOPE-9; R-SITE-006; the page `/mcp` of the site map; the author, 2026-12-01 ([round 7](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/author-input/interview-round-7.md#the-richer-mcp-server): "redesign the MCP so that it is richer and providing greater functionality").
+Source: SCOPE-9; R-SITE-006; the page `/mcp` of the site map; the author, 2026-12-01 ("redesign the MCP so that it is richer and providing greater functionality").
 
 - Given `/mcp`
 - When a visitor opens it

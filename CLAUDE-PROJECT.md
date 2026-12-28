@@ -34,7 +34,7 @@ Releases and milestones are set for all repositories in the workspace's [ROADMAP
 
 The deployment is DESIGN-29 in the workspace's [system design](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/design/system.md) and [requirements/deployment.md](requirements/deployment.md):
 
-- This repository, e1-rahabok/isvara, is public and not a fork. isvara.io is served from its `main`: a merge here reaches isvara.io once Vercel has built it (the author, 2026-12-08, in [interview round 10](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/author-input/interview-round-10.md#release-the-new-site-as-isvaraio)).
+- This repository, e1-rahabok/isvara, is public and not a fork. isvara.io is served from its `main`: a merge here reaches isvara.io once Vercel has built it (the author, 2026-12-08).
 - isvara.io is the Vercel project `isvara-next` in the team Agent ISV (`agent-isv`), built from `main` of e1-rahabok/isvara. The old project `isvara`, built from agent-isv/isvara, keeps `isvara.vercel.app` and `isvara-old.vercel.app`; it no longer serves isvara.io.
 - Route of a small change: a branch, a pull request, the checks and QA, a merge, then Vercel builds and serves it. Rollback: remove `isvara.io` from `isvara-next`, add it to `isvara`, and redeploy `isvara`.
 - The same project also answers at `https://isvara-next.vercel.app`. Each pull request of this repository gets a preview there.

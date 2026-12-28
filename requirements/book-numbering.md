@@ -1,6 +1,6 @@
 # Numbering of the Book
 
-The number of each chapter and section of the Book, taken from the author's Word books, and where the site's numbers differ today. Requirement: R-CONTENT-028 in [content.md](content.md). The author's words: [round 8](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/author-input/interview-round-8.md#the-chapters-of-the-book).
+The number of each chapter and section of the Book, taken from the author's Word books, and where the site's numbers differ today. Requirement: R-CONTENT-028 in [content.md](content.md).
 
 ## The table-of-contents files
 

@@ -1,6 +1,6 @@
 # Requirements: clean-up of isvara
 
-The clean-up of isvara in milestone M2 of the workspace's [ROADMAP.md](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/ROADMAP.md), and its correction in M3.5: folders a reader can guess, and the pages the author no longer needs. Question IDs point at the author's recorded input ([round 6](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/author-input/interview-round-6.md)); other IDs are explained in the [glossary](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/glossary.md).
+The clean-up of isvara in milestone M2 of the workspace's [ROADMAP.md](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/ROADMAP.md), and its correction in M3.5: folders a reader can guess, and the pages the author no longer needs. Question IDs point at the author's recorded input; other IDs are explained in the [glossary](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/glossary.md).
 
 ### R-REPO-010 A reader new to Next.js can guess every folder
 
@@ -8,7 +8,7 @@ Milestone: M2.
 
 Why: the author reads the repository as a domain expert, not as a Next.js developer, and could not guess `app/`, `components/` or `app/estate/` from their names; a folder that only a framework's users can read hides the code from the person who owns it.
 
-Source: DESIGN-6 (names a reader can guess); DESIGN-1 (Agent E2 replaces AskIO); the author's messages of 2026-11-28 in [round 6](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/author-input/interview-round-6.md) ("I'm unable to guess what those top level folders are for"; "Why AskIO? It will be 100% gone").
+Source: DESIGN-6 (names a reader can guess); DESIGN-1 (Agent E2 replaces AskIO); the author's messages of 2026-11-28 ("I'm unable to guess what those top level folders are for"; "Why AskIO? It will be 100% gone").
 
 - Given the repository's tree
 - When a reader who knows the field but not Next.js reads a folder's name
@@ -31,7 +31,7 @@ Milestone: M2.
 
 Why: the author no longer needs the Homelabs pages, and a page kept without an owner goes stale.
 
-Source: SCOPE-9 (the site serves the four return reasons, and Homelabs serves none); the author's messages of 2026-11-28 in [round 6](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/author-input/interview-round-6.md) ("homelabs can be removed as it's no longer required"; "if deleted, why redirect? ... Completely delete it").
+Source: SCOPE-9 (the site serves the four return reasons, and Homelabs serves none); the author's messages of 2026-11-28 ("homelabs can be removed as it's no longer required"; "if deleted, why redirect? ... Completely delete it").
 
 - Given the site and the repository
 - When a visitor opens `/homelabs` or `/homelabs/present`
@@ -50,7 +50,7 @@ Status: replaced by R-REPO-014 once the third pull request of its move plan merg
 
 Why: the author opens the repository and meets eleven folders at the top, two of them named by the framework, beside a README table of all 32 folders. A reader who must open a map to read the tree has documentation where a name would do, and the M2 check passed whatever the names were: it compared the map with the disk.
 
-Source: DESIGN-6 (the top level as a table of contents; a map only for a name a framework fixes); DESIGN-29 (the Vercel projects build from `website/`); the author, 2026-11-30, in [round 6](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/author-input/interview-round-6.md#the-author-as-the-tester-and-rules-kept-in-memory): "I notice you did not redesign isvara top level folder structure so it's self explanatory. It does not meet your design spec where you minimize documentation."; the author, 2026-11-28: "Design the folder properly. Maybe you need additional layer of folder hierarchy?"
+Source: DESIGN-6 (the top level as a table of contents; a map only for a name a framework fixes); DESIGN-29 (the Vercel projects build from `website/`); the author, 2026-11-30: "I notice you did not redesign isvara top level folder structure so it's self explanatory. It does not meet your design spec where you minimize documentation."; the author, 2026-11-28: "Design the folder properly. Maybe you need additional layer of folder hierarchy?"
 
 - Given the repository's tree
 - When a reader who knows private cloud operations, and neither Next.js nor software development, opens the repository's front page
@@ -82,7 +82,7 @@ Milestone: M4.
 
 Why: the folders of the website's development reflect professional software development in five areas, where today they show two. Today `spec/` mixes requirements, page specifications, design and the author's review lists, and no file says in what order they are read. `website/` holds code and the tests together, and `fleet-console/` sits at the top level though it is a second application.
 
-Source: the author, 2026-12-05, in [round 8](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/author-input/interview-round-8.md#the-website-folders-follow-the-order-of-professional-software-development): "Shouldn't be Requirements --> Architecture --> Design --> Build --> QA? This means 5 top level folders, not 2." and "You're the website application architect. You know the best practice of web application development. Review and improve as you deem appropriate. You have my full approval."; DESIGN-6 (the top level as a table of contents); DESIGN-29 (the Vercel projects build from one Root Directory).
+Source: the author, 2026-12-05: "Shouldn't be Requirements --> Architecture --> Design --> Build --> QA? This means 5 top level folders, not 2." and "You're the website application architect. You know the best practice of web application development. Review and improve as you deem appropriate. You have my full approval."; DESIGN-6 (the top level as a table of contents); DESIGN-29 (the Vercel projects build from one Root Directory).
 
 - Given the repository's tree
 - When a reader opens the repository's front page

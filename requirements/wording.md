@@ -1,6 +1,6 @@
 # Requirements: the site's wording
 
-Where the words of the site live, so the author can change a sentence, a button or a heading by editing one plain file on GitHub, with no description of the change to Claude and no code to read. Written from the author's rulings of 2026-12-05 and 2026-12-06 ([round 8](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/author-input/interview-round-8.md), section Wording kept apart from code). The workspace's [R-WS-045](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/requirements/workspace.md) covers the pull request of wording alone and the style check. IDs are explained in the [glossary](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/glossary.md).
+Where the words of the site live, so the author can change a sentence, a button or a heading by editing one plain file on GitHub, with no description of the change to Claude and no code to read. Written from the author's rulings of 2026-12-05 and 2026-12-06. The workspace's [R-WS-045](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/requirements/workspace.md) covers the pull request of wording alone and the style check. IDs are explained in the [glossary](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/glossary.md).
 
 ### R-WORDING-001 The words a visitor reads sit in one folder, one file for each page
 
@@ -175,7 +175,7 @@ Test scenarios:
 
 Why: the word list finds only the strings it lists, so a new wordy line of the same kind passed the build; a check that reads the kind of line keeps the pages plain after the fix.
 
-Source: the author, 2026-12-07 ([round 10](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/author-input/interview-round-10.md), section Plain text on every page); R-WS-049 in the workspace's [workspace.md](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/requirements/workspace.md); DESIGN-7.
+Source: the author, 2026-12-07; R-WS-049 in the workspace's [workspace.md](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/requirements/workspace.md); DESIGN-7.
 
 Milestone: M4.
 
