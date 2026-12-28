@@ -186,7 +186,7 @@ Test scenarios:
 
 Why: the author asked that the guard and the evals be documented so people can follow them (Q-WS-136).
 
-Source: answer to Q-WS-136 ("Document the answers so human readers can learn from it"); DESIGN-10. Round 6 keeps the explanation as it was put to the author until this page exists.
+Source: answer to Q-WS-136 ("Document the answers so human readers can learn from it"); DESIGN-10. The explanation stays as it is until this page exists.
 
 - Given `qa/README.md`, a document for people, linked from README.md
 - When a reader who has not seen isvara.io's code reads it

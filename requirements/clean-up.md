@@ -1,6 +1,6 @@
 # Requirements: clean-up of isvara
 
-The clean-up of isvara in milestone M2 of the workspace's [ROADMAP.md](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/ROADMAP.md), and its correction in M3.5: folders a reader can guess, and the pages the author no longer needs. Question IDs point at the author's recorded input; other IDs are explained in the [glossary](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/glossary.md).
+The clean-up of isvara in milestone M2 of the workspace's [ROADMAP.md](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/ROADMAP.md), and its correction in M3.5: folders a reader can guess, and the pages the author no longer needs. Question IDs (Q-) name a question the author answered earlier; other IDs are explained in the [glossary](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/glossary.md).
 
 ### R-REPO-010 A reader new to Next.js can guess every folder
 
