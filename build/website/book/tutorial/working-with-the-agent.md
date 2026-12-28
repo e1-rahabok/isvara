@@ -89,10 +89,6 @@ You are the domain expert and the user. The agent has three roles: architect, im
   - the checks, the code and the tests.
 - **Both write together:** the acceptance criteria, the test plan, the risks, the dependencies and the glossary.
 
-## Facts of your field
-
-The agent states no fact of your field from memory. Keep the facts in knowledge files, and have each session read only the files its task covers. Every number, threshold, term and diagram label that a change states comes from one of them. QA writes a row for each fact, with the file, the section and the quoted line, and a fact with no file fails the build. When the files settle a field question, the agent decides it and says why. When the files are silent on a fact the work needs, the agent adds it to the right file with its source, and the change goes through QA like any other. It asks you only for what no file holds, or when the files disagree.
-
 ## Input and rulings
 
 Do not let your answers become orders. If every answer is recorded as a numbered decision, the agent reads your words as the authority and goes straight to execution. Your answers are knowledge to design with. Four habits follow:
