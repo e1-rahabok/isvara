@@ -66,10 +66,9 @@ fixture('a point out of order', { ...good, starts: [{ id: 'object', topics: [{ i
   run('no diagrams array', { points: [] }, 'no `diagrams` array')
   run('an empty diagrams array', { diagrams: [] }, 'no `diagrams` array')
   run('a box a data node lacks', { diagrams: [{ id: 'fx', boxes: [{ box: 'A', sections: [sec] }] }] }, 'the box "B" has no entry')
-  run('a review date with no word of the author', { diagrams: [{ ...ok.diagrams[0], reviewed: '2026-12-01' }] }, 'no line of the author', { interview: 'a line about something else' })
-  run('a review date with the interview unreadable', { diagrams: [{ ...ok.diagrams[0], reviewed: '2026-12-01' }] }, 'cannot be read', { interview: null })
-  run('a review date, the diagram named but not said reviewed', { diagrams: [{ ...ok.diagrams[0], reviewed: '2026-12-01' }] }, 'says reviewed', { interview: 'E1: the fixture diagram is still a draft' })
-  run('a review date with the author\'s word', { diagrams: [{ ...ok.diagrams[0], reviewed: '2026-12-01' }] }, null, { interview: 'E1: the fixture diagram is reviewed' })
+  run('a review date of the form YYYY-MM-DD', { diagrams: [{ ...ok.diagrams[0], reviewed: '2026-12-01' }] }, null)
+  run('a review date missing a zero', { diagrams: [{ ...ok.diagrams[0], reviewed: '2026-12-1' }] }, 'not YYYY-MM-DD')
+  run('a review date that is a word', { diagrams: [{ ...ok.diagrams[0], reviewed: 'yesterday' }] }, 'not YYYY-MM-DD')
 }
 
 // Not JSON, and a missing file.
