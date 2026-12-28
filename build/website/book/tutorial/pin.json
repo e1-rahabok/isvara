@@ -1,10 +1,10 @@
 {
   "repo": "e1-rahabok/private-cloud-workspace",
-  "commit": "245bdae81d0e5d79d69c6a7cd5de90d395cd2ba0",
+  "commit": "0df7f68852c25ea7b0fc41057037d36ba4024b12",
   "files": {
     "tutorial/README.md": "be8a3dd4e36d2b231056bf173ff39ebb17bdd5b90c17492bf024866df7d5a502",
     "tutorial/build-one-slice.md": "0ca205d66ee9a4062114be5cbcc2c31d592d482e1f1c4540320dd143b9c84e87",
-    "tutorial/case-study.md": "1a68d79e7ace204d57db767b3752c79dd6bb63dbefc4c8895669d40cc203389d",
+    "tutorial/case-study.md": "f905ac675671ff9b959f0d9e34a32318a9e0f65f9dc6c04d0fd409a46fe25fea",
     "tutorial/checks.md": "3d57b7a4b5c3b75f540dc6ee8496e4014900664440503409220d69af7ef14614",
     "tutorial/constraints-assumptions-risks-dependencies.md": "eaa051e6445f67cfb70f41c2988b375ef6911b4ad3cf764cd67015fcd4a5e1ce",
     "tutorial/correct-and-repeat.md": "7d145c3206643ebce39c9fc2545b0fc82de0b02cc2631ae2b75cb48a334584b7",
