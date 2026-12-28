@@ -110,7 +110,7 @@ Colour key: blue = You; green = Written files.
 
 Boxes, nested as drawn:
 - **Design** (Written files): How, and why: choices with rejected options; contracts between parts
-- **Your input** (You): Answers to questions, recorded as given
+- **Your input** (You): Answers to questions, written into the spec
 - **Brief** (Written files): Goals, scope, principles, constraints, assumptions, risks, dependencies
 - **Requirements** (Written files): Why, source, given, when, then; test scenarios
 - **Tests and code**: Generated from the specification
