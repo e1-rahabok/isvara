@@ -133,7 +133,7 @@ The roadmap is also the ledger: each pull request that merges is named in it, by
 - **A pull request names its line.** Its description holds one line, `Roadmap: M3, <the start of a work line>`, where M3 is the third milestone, or `Roadmap: none, <a reason>`. A check fails the pull request when the line is missing or names a line that does not exist, so a build cannot start before its line is written.
 - **A daily check reads the merges.** Every pull request merged more than 24 hours ago is named in the roadmap or carries `Roadmap: none` with its reason.
 - **A pull request starts with its attribution lines.** They name who asked for the work and which session did it, and sit above the `Roadmap:` line, so every merged change can be traced to its request.
-- **A ruling that moves work edits the roadmap.** When your answer moves, defers, adds or drops work, the same pull request edits the roadmap, with your words quoted. A check reads every requirement whose milestone line says "after the first release" and fails when the roadmap section for later work does not name it.
+- **A ruling that moves work edits the roadmap.** When your answer moves, defers, adds or drops work, the same pull request edits the roadmap. A check reads every requirement whose milestone line says "after the first release" and fails when the roadmap section for later work does not name it.
 - **A tick needs proof.** A line is ticked only with a link to QA's report, or with the words that it changes the specification alone.
 - **Why:** a requirement that waits in its own file and sits in no plan is forgotten. The rule "the architect updates the roadmap after each merge" has no trigger when each step runs in its own session, so it fails. Write such a rule as a check.
 

@@ -96,7 +96,7 @@ Do not let your answers become orders. If every answer is recorded as a numbered
 - **Ask for knowledge, and decide the rest.** A question asks for a goal, a fact, a constraint or a reason, and says what the agent will assume until you answer ([The interview](the-interview.md)).
 - **Show the design.** You read the design to learn and to catch a domain mistake, so each choice carries its options and its reasons ([Design](design.md)).
 - **Write the outcome where it takes effect.** An answer changes the brief, a requirement or the design directly, with your words as the reason ([The method](the-method.md)).
-- **Record each ruling in your words, before anyone acts on it.** The architect writes what you said, word for word, into a folder of your input, and writes the change into the requirement or the roadmap line it affects. A session that is told a ruling reads the specification first. When the ruling is missing there, it sends the ruling to the architect to record and waits. Before each hand-off, the architect rereads your input for rulings on the build's subject.
+- **Write each ruling into the specification, before anyone acts on it.** The architect writes the change into the requirement or the roadmap line it affects, and keeps no copy of your words and no history of what you said. A session that is told a ruling reads the specification first. When the ruling is missing there, it sends the ruling to the architect and waits. Before each hand-off, the architect rereads the requirements for rulings on the build's subject.
 
 Put the rule into the rules file in one line: "Ask the person only for input. Never ask the person to approve a design choice or to choose between designs."
 

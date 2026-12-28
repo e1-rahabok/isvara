@@ -348,3 +348,4 @@ Four connected repositories make one product. A knowledge service answers like a
 | Slices and sessions | Read the rules merged since you started before you open the pull request |
 | Working with the agent | Read every file a change reaches before you recommend it |
 | Working with the agent | When a rule is removed, fix its tutorial chapter and map in the same change |
+| Checks | A move of text can shift a retrieval number: run the check before and after |
