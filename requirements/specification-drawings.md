@@ -8,7 +8,7 @@ Milestone: M4.
 
 Why: the author reviews the drawings on GitHub, and GitHub shows an SVG only when it is well-formed XML on its own; three sketches had a repeated attribute and showed "Invalid image source" in place of the drawing. A check through an HTML page missed it, because a browser forgives broken XML inside HTML and not in an image.
 
-Source: the author, 2026-11-28 ([round 6](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/author-input/interview-round-6.md#isvaraios-look-and-its-audience)): "images don't render"; DESIGN-7 (every diagram is drawn by a script, with its text generated underneath).
+Source: the author, 2026-11-28: "images don't render"; DESIGN-7 (every diagram is drawn by a script, with its text generated underneath).
 
 - Given any `.svg` file under `requirements/`, `architecture/` or `design/`
 - When GitHub or a browser opens it as an image

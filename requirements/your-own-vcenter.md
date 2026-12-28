@@ -125,7 +125,7 @@ Why: isvara.io is visible to the world, and a page added without a side-by-side 
 
 Source: CONSTRAINT-10; DESIGN-29 (the parallel site, then the pull request into the original); the author, 2026-11-29 (the parallel-site process applies).
 
-Status: since 2026-12-08 the project `isvara-next` serves isvara.io, so a merge to `main` reaches isvara.io, and the parallel site and isvara.io are one production deployment (CLAUDE-PROJECT.md, section Deploy). A page that waits for the author's review waits on its pull request's Vercel preview address, as the author ruled on 2026-12-22 ("you decide. what is important is you actually show me the link so it can be reviewed. Without seeing the page I cannot review.", [record](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/author-input/2026-12-22-review-on-preview-link.md)). The steps below are the rule for this page as it now stands.
+Status: since 2026-12-08 the project `isvara-next` serves isvara.io, so a merge to `main` reaches isvara.io, and the parallel site and isvara.io are one production deployment (CLAUDE-PROJECT.md, section Deploy). A page that waits for the author's review waits on its pull request's Vercel preview address, as the author ruled on 2026-12-22 ("you decide. what is important is you actually show me the link so it can be reviewed. Without seeing the page I cannot review."). The steps below are the rule for this page as it now stands.
 
 - Given a change that adds or alters the application
 - When its pull request is open

@@ -15,12 +15,12 @@ The sketches are rough on purpose, in the style of the [wireframes](visitor-expe
 
 ## The current look
 
-- The Signal design, kept until today by the author's answer to Q-WS-44 in [interview round 1](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/author-input/interview-round-1.md): "Same overall UX theme, look and feel, but totally different functionality."
+- The Signal design, kept until today by the author's answer to Q-WS-44: "Same overall UX theme, look and feel, but totally different functionality."
 - Its home page: a large headline, a chat box and four sample questions on a dark ground with one lime accent.
 - Its tools page: a headline and a grid of cards.
 - Its reader: a documentation layout, with chapters on the left, the text in the middle and an outline on the right.
 - Each of these patterns is common on the sites of software products. None of them comes from what the knowledge says.
-- The author, 2026-11-28: "It is good, but it is not unique." The full words are in the workspace's [round 6](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/author-input/interview-round-6.md#isvaraios-look-and-its-audience).
+- The author, 2026-11-28: "It is good, but it is not unique."
 
 ## Assets unique to this content
 
