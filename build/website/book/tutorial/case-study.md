@@ -247,6 +247,14 @@ Four connected repositories make one product. A knowledge service answers like a
 - **A check that failed only on GitHub.** The last batch added a file. A check compares a table of counts with the files, and [it failed on GitHub](https://github.com/e1-rahabok/agent-e2/actions/runs/52131106115/job/161197942945) after it had passed on the agent's machine. The full copy there still held the older commit that the table named. [The fix](https://github.com/e1-rahabok/agent-e2/commit/94f07ae) measured the table again.
 - **Lesson.** Before you open a pull request, read the rules that were merged since you started. Run each check in the kind of copy that GitHub uses.
 
+## Day twenty-nine: a phase for the sibling check
+
+- **The question.** The check whether sibling objects have the same problem sat inside the first phase, and a flow reached it only from one step. The author wanted it after the problem is confirmed, as a phase of its own.
+- **What the measuring found.** The new step added about a thousand characters to each CPU flow. The reading budget has no slack, so a check of the files each question needs lost files. The first build gave 252 of 291 questions and 997 of 1,044 files, under the floor of 255 and 1,001.
+- **The repair.** The group test and the six readings were written once in a shared file. Each flow keeps a short step and links it. The reading plan gives that file once, after the first flow step that names it. One question still needed 425 tokens more, so the author set the budget to 33,000 tokens. The result is 255 of 291 and 1,002 of 1,044.
+- **What QA found.** Four stale step numbers in plan text, and a list line at the wrong indent that made the bullets after it nest under it. A test now checks the indent.
+- **Lesson.** When a rule adds text to many flows, write the text once and link it. Measure the budget first, and say how many tokens a rule costs before you build it.
+
 ## Lessons by chapter
 
 | Chapter | Lesson |
@@ -353,3 +361,5 @@ Four connected repositories make one product. A knowledge service answers like a
 | Checks | Before deleting a record, list each check that reads it |
 | Working with the agent | A check written for one counter: ask if it holds for every counter and object |
 | Checks | Keep one list of what is allowed; with two lists, the checker flags allowed lines |
+| Working with the agent | Write each handoff to its own file that a replaced chat can list |
+| Checks | Write text that many flows share once, and link it |
