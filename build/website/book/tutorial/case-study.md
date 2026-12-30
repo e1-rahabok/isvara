@@ -255,6 +255,14 @@ Four connected repositories make one product. A knowledge service answers like a
 - **What QA found.** Four stale step numbers in plan text, and a list line at the wrong indent that made the bullets after it nest under it. A test now checks the indent.
 - **Lesson.** When a rule adds text to many flows, write the text once and link it. Measure the budget first, and say how many tokens a rule costs before you build it.
 
+## Day thirty: the last thirteen flows
+
+- The same move was made in three batches of the flows that remained: storage and network, memory, and the last six. Each batch had its own pull request.
+- The step "Am I alone?" got shorter in every flow, because the shared file holds the reading. A shorter step is not free. A shorter step in a Linux flow made that flow rank first for one question, ahead of the flow that the question needed. Two lines of the old wording restored the order.
+- A larger reading window did not help that question. Find the cause before you raise a limit: print the reading order for the failing question with and without the change.
+- Old step numbers hide in catalog rows, knowledge files, plans, tests and other repositories. Search every repository for the name of each moved flow next to the word "step", and read each hit.
+- Merge in the order of the dependencies. The flow change goes first. Then the pull request that follows its step numbers in the other repository. Then the stacked batch.
+
 ## Lessons by chapter
 
 | Chapter | Lesson |
@@ -363,3 +371,6 @@ Four connected repositories make one product. A knowledge service answers like a
 | Checks | Keep one list of what is allowed; with two lists, the checker flags allowed lines |
 | Working with the agent | Write each handoff to its own file that a replaced chat can list |
 | Checks | Write text that many flows share once, and link it |
+| Checks | A shorter step can move a search ranking: check each batch |
+| Checks | Before you raise a limit, find which file takes the place |
+| Working with the agent | Search every repository for the name of a moved flow next to the word step |
