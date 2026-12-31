@@ -263,6 +263,12 @@ Four connected repositories make one product. A knowledge service answers like a
 - Old step numbers hide in catalog rows, knowledge files, plans, tests and other repositories. Search every repository for the name of each moved flow next to the word "step", and read each hit.
 - Merge in the order of the dependencies. The flow change goes first. Then the pull request that follows its step numbers in the other repository. Then the stacked batch.
 
+## Day thirty-one: NUMA in one place
+
+- **The question.** The author moved the NUMA check from the VM CPU flow to the VM flow, because NUMA covers the CPU and the memory. A new source note came with it.
+- **What the review found.** The move left parts behind. The CPU flow still named the removed step, and seven links broke. One of the three commits held no change. A check now fails when a technology flow gets a NUMA step or loses its pointer to the VM flow.
+- **What QA found.** The builder cited a Broadcom page for the meaning of some counters. The page names the command and explains another fault. The builder had read only the summary of a search engine, which mixes several pages. The same page held a cause that the flow lacked: memory that is placed on another node when the VM starts.
+
 ## Lessons by chapter
 
 | Chapter | Lesson |
@@ -374,3 +380,6 @@ Four connected repositories make one product. A knowledge service answers like a
 | Checks | A shorter step can move a search ranking: check each batch |
 | Checks | Before you raise a limit, find which file takes the place |
 | Working with the agent | Search every repository for the name of a moved flow next to the word step |
+| Requirements | When a check moves to another flow, leave a pointer and test for it |
+| Trust | A search summary mixes pages: check which page holds each fact |
+| Trust | Read the title and purpose of a page before you cite it |
