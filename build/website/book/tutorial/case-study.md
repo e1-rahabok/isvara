@@ -269,6 +269,30 @@ Four connected repositories make one product. A knowledge service answers like a
 - **What the review found.** The move left parts behind. The CPU flow still named the removed step, and seven links broke. One of the three commits held no change. A check now fails when a technology flow gets a NUMA step or loses its pointer to the VM flow.
 - **What QA found.** The builder cited a Broadcom page for the meaning of some counters. The page names the command and explains another fault. The builder had read only the summary of a search engine, which mixes several pages. The same page held a cause that the flow lacked: memory that is placed on another node when the VM starts.
 
+## Day thirty-two: instructions that the model can carry out
+
+- **The question.** The author read "Find why" in a troubleshooting flow and asked who finds out, where, and what comes out of it. The model reads text and writes text. It opens no system and changes nothing.
+- **What was wrong.** Many lines said "read" or "compare" and stopped. Others gave the model an order that only a person can carry out.
+- **The repair.** Each line now collects a value, reads it, chooses the next step, advises a named person, or sets a limit on the advice. A check fails on a vague verb and on an order to change something. The author reviewed the first flow before the other nine followed.
+- **What QA found.** One step called a setting "not the cause" when it was equal on every host. The corrected text was right, and 9 of 11 answers of the real model still drew the wrong conclusion. The exception stood in the last line of the step. It was moved next to the line it limits, and 8 of 8 answers were right.
+- **The last sixteen flows.** Each reading got a line that says when its cause is ruled out. QA found eight such lines that were wrong: another line or file still held the cause open. One said that a host takes no memory when its swap rates are 0, and the balloon was still taking it. The builder then asked the same question of every other line of this kind and found fifteen more.
+- **The health checks and decision trees.** The same form went to the last 21 files. The model called a resource pool healthy when nobody had given it a reading. A general line, that a missing value is no finding, did not stop it. A line at the result did: healthy only when every value of the first phase is given and nothing was found. QA also found advice that can cut a network, and the same advice stood in two flows that had passed before.
+- **Lesson.** Correct text is half of the work. Ask the real model the question that the step answers, with one value missing.
+
+## Day thirty-three: research from another model
+
+- **The question.** The author brought a research report on virtual NUMA that another AI model had written, to correct the knowledge files.
+- **What the builder did.** The report served as a list of places to look. Each claim was read again in the vendor's own documents, and only those pages are cited. The documents contradict themselves on one default value, so the files now state no default and tell the reader what to measure.
+- **What QA found.** Two other files still gave the old, incomplete advice, and the model read one of them. The builder had searched for the name of the option and had not read each hit against the new fact.
+- **What QA corrected in its own work.** Its test questions carried the page facts of another VM. Some wrong answers came from those facts and not from the files.
+
+## Day thirty-four: a grader that contradicted itself
+
+- **The fault.** An automatic grader failed a right answer, and its own reason said that the answer was right. It wrote the score first and the reason after. The same answer got the wrong mark in about half of its gradings.
+- **The correction.** The grader now compares the answer with the key first and writes the score last. It grades three times, and the middle score counts.
+- **What three gradings did not settle.** On one question the key did not say where a wrong answer begins, so the gradings split evenly. One line in the key settled it.
+- **What the author added.** The author read one marked answer and found a fault that the key did not test. The builder wrote the rule down with the word "together", and the model took it for a sum. The author then said when the two values are added and when not.
+
 ## Lessons by chapter
 
 | Chapter | Lesson |
@@ -383,3 +407,17 @@ Four connected repositories make one product. A knowledge service answers like a
 | Requirements | When a check moves to another flow, leave a pointer and test for it |
 | Trust | A search summary mixes pages: check which page holds each fact |
 | Trust | Read the title and purpose of a page before you cite it |
+| Checks | When a test fails, read the failing answers first: the grader can be the fault |
+| Checks | Test a new rule also on a case where it must not act |
+| Requirements | For each instruction, name who acts, what they read and what each result means |
+| Checks | Put an exception next to the line it limits; the model passes over the last line |
+| Checks | Ask the real model with one value missing, and see if it clears the cause |
+| Checks | If an answer lacks a sentence, read the draft: a later step can remove it |
+| Checks | Before a line rules out a cause, search for another line that still holds it open |
+| Trust | Use another model's research as leads; cite only the source you opened |
+| Checks | Check the test question too: facts of another case in it can cause the wrong answer |
+| Checks | Put the condition for a good result next to the line that gives the result |
+| Checks | When QA finds a wrong line, search all files for the same advice |
+| Checks | Ask a grader for the comparison first and the score last |
+| Checks | If repeated gradings split, look for the line that the key does not draw |
+| Trust | When an expert's rule has two readings, ask which one before you write it |
